@@ -203,6 +203,45 @@ func TestExtraModsKeepChoiceIsRemembered(t *testing.T) {
 	}
 }
 
+func TestOldVersionsOfPackModsRemovedWithoutAsking(t *testing.T) {
+	pairs := map[string]string{ // antigo -> do pack
+		"DistantHorizons-3.3.3-1.21.1-fabric-neoforge.jar": "DistantHorizons-3.3.4-cubic.27-1.21.1-fabric-neoforge.jar",
+		"arcane-ward-1.21.1-0.2.3.jar":                     "arcane-ward-1.21.1-0.4.0.jar",
+		"citadel-2.7.1-1.21.1.jar":                         "citadel-1.21.1-2.7.6.jar",
+		"curios-neoforge-9.1.4+1.21.0.jar":                 "curios-neoforge-9.6.1-1.21.1.jar",
+	}
+	for old, cur := range pairs {
+		if modKey(old) != modKey(cur) {
+			t.Errorf("%s e %s deveriam ser o mesmo mod (%q x %q)", old, cur, modKey(old), modKey(cur))
+		}
+	}
+	if modKey("create-1.21.1-6.0.4.jar") == modKey("create_enchantment_industry-1.21.1-2.0.jar") {
+		t.Error("addon não pode ser confundido com o mod principal")
+	}
+
+	prof := t.TempDir()
+	mods := filepath.Join(prof, "mods")
+	os.MkdirAll(mods, 0o755)
+	os.WriteFile(filepath.Join(mods, "citadel-2.7.1-1.21.1.jar"), []byte("velho"), 0o644)
+	os.WriteFile(filepath.Join(mods, "meu-mod-extra.jar"), []byte("x"), 0o644)
+	body := []byte("novo")
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) { w.Write(body) }))
+	defer srv.Close()
+	man := &Manifest{Mods: []Entry{{File: "citadel-1.21.1-2.7.6.jar", SHA1: sum(body), Size: 4, URL: srv.URL}}}
+	var asked []string
+	defer func(old func([]string) []string) { decideExtras = old }(decideExtras)
+	decideExtras = func(e []string) []string { asked = append(asked, e...); return nil }
+	if err := syncAll(prof, man); err != nil {
+		t.Fatal(err)
+	}
+	if exists(filepath.Join(mods, "citadel-2.7.1-1.21.1.jar")) || !exists(filepath.Join(mods, "citadel-1.21.1-2.7.6.jar")) {
+		t.Error("citadel antigo deveria sair e o novo entrar")
+	}
+	if len(asked) != 1 || asked[0] != "meu-mod-extra.jar" {
+		t.Errorf("só o mod que não é do pack deveria ser perguntado, perguntou: %v", asked)
+	}
+}
+
 func TestSyncReportsCorruptDownload(t *testing.T) {
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) { w.Write([]byte("errado")) }))
 	defer srv.Close()

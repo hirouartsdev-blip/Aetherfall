@@ -381,6 +381,24 @@ func validateManifest(m *Manifest) error {
 // Padrão: nenhum (o modo texto e a janela trocam por uma pergunta de verdade).
 var decideExtras = func(extras []string) []string { return nil }
 
+// modKey identifica o mod pelo nome sem versão: só as letras antes do primeiro número.
+// "citadel-1.21.1-2.7.6.jar" e "citadel-2.7.1-1.21.1.jar" -> "citadel".
+func modKey(file string) string {
+	var b strings.Builder
+	for _, r := range strings.ToLower(strings.TrimSuffix(strings.ToLower(file), ".jar")) {
+		if r >= '0' && r <= '9' {
+			break
+		}
+		if r >= 'a' && r <= 'z' {
+			b.WriteRune(r)
+		}
+	}
+	if b.Len() < 3 {
+		return ""
+	}
+	return b.String()
+}
+
 // removeFile apaga um mod que não é do servidor (no Windows, manda para a Lixeira).
 var removeFile = moveToRecycleBin
 
@@ -444,6 +462,33 @@ func syncAll(prof string, man *Manifest) error {
 			extras = append(extras, n)
 		}
 	}
+	// versões antigas de mods que estão no pack (ex. citadel-2.7.1 com o pack trazendo citadel-2.7.6)
+	// saem sem perguntar: manter as duas faria o jogo não abrir
+	packKeys := map[string]bool{}
+	for _, m := range man.Mods {
+		if k := modKey(m.File); k != "" {
+			packKeys[k] = true
+		}
+	}
+	var oldVersions, others []string
+	for _, n := range extras {
+		if packKeys[modKey(n)] {
+			oldVersions = append(oldVersions, n)
+		} else {
+			others = append(others, n)
+		}
+	}
+	if len(oldVersions) > 0 {
+		removed := 0
+		for _, n := range oldVersions {
+			if removeFile(filepath.Join(modsDir, n)) == nil {
+				removed++
+			}
+		}
+		rep.Status(fmt.Sprintf("%d versão(ões) antiga(s) de mods do pack trocada(s) pela do servidor", removed))
+	}
+	extras = others
+
 	if len(extras) > 0 {
 		keep := map[string]bool{}
 		for _, k := range decideExtras(extras) {
