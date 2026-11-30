@@ -1,9 +1,12 @@
 name: Gerar AetherfallLauncher.exe
+# Compila o launcher em Go (launcher-go/) e publica no Release "launcher".
+# Link fixo para os jogadores:
+#   https://github.com/hirouartsdev-blip/Aetherfall/releases/download/launcher/AetherfallLauncher.zip
 on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ["launcher/**", ".github/workflows/build-launcher.yml"]
+    paths: ["launcher-go/**", ".github/workflows/build-launcher.yml"]
 permissions:
   contents: write
 jobs:
@@ -11,15 +14,23 @@ jobs:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-go@v5
         with:
-          python-version: "3.12"
-      - run: pip install pyinstaller==6.11.1
-      - run: pyinstaller --onefile --noconsole --name AetherfallLauncher launcher/aetherfall_launcher.py
+          go-version: "1.27.4"
+          cache-dependency-path: launcher-go/go.sum
+      - name: Testar
+        working-directory: launcher-go
+        run: go test ./...
+      - name: Compilar
+        working-directory: launcher-go
+        run: go build -trimpath -ldflags="-s -w -H windowsgui" -o AetherfallLauncher.exe .
+      - name: Zipar
+        shell: pwsh
+        run: Compress-Archive -Path launcher-go/AetherfallLauncher.exe -DestinationPath AetherfallLauncher.zip
       - name: Publicar no Release "launcher"
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release view launcher >/dev/null 2>&1 || gh release create launcher --title "Aetherfall Launcher" --notes "Baixe o AetherfallLauncher.exe abaixo, abra e clique em ATUALIZAR E JOGAR."
-          gh release upload launcher dist/AetherfallLauncher.exe --clobber
+          gh release view launcher >/dev/null 2>&1 || gh release create launcher --title "Aetherfall Launcher" --notes "Baixe o AetherfallLauncher.zip abaixo, extraia, abra o AetherfallLauncher.exe e clique em ATUALIZAR E JOGAR."
+          gh release upload launcher AetherfallLauncher.zip --clobber
