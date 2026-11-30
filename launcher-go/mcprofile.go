@@ -8,21 +8,18 @@ import (
 	_ "embed"
 	"encoding/base64"
 	"encoding/json"
-	"encoding/xml"
 	"errors"
 	"fmt"
 	"os"
 	"os/exec"
 	"path/filepath"
 	"sort"
-	"strconv"
 	"strings"
 	"time"
 )
 
 const (
 	neoforgeMaven  = "https://maven.neoforged.net/releases/net/neoforged/neoforge/"
-	mcVersionLine  = "21.1." // NeoForge para Minecraft 1.21.1
 	profileKey     = "aetherfall"
 	profilesBackup = "launcher_profiles.json.antes_do_aetherfall"
 )
@@ -45,35 +42,15 @@ func minecraftDir() string {
 	return filepath.Join(os.Getenv("APPDATA"), ".minecraft")
 }
 
-// neoforgeVersion usa a versão fixada no manifest ("neoforge"); senão, a 21.1.x estável mais nova.
-func neoforgeVersion(man *Manifest) (string, error) {
+// serverNeoForge é a versão do NeoForge do servidor Aetherfall. O campo "neoforge" do manifest, se existir, manda mais.
+const serverNeoForge = "21.1.268"
+
+// neoforgeVersion é a versão que o launcher instala (Minecraft Launcher) e exige (CurseForge).
+func neoforgeVersion(man *Manifest) string {
 	if v := strings.TrimSpace(man.NeoForge); v != "" {
-		return v, nil
+		return v
 	}
-	data, err := httpGetShort(neoforgeMaven + "maven-metadata.xml")
-	if err != nil {
-		return "", err
-	}
-	var md struct {
-		Versions []string `xml:"versioning>versions>version"`
-	}
-	if err := xml.Unmarshal(data, &md); err != nil {
-		return "", err
-	}
-	best, bestN := "", -1
-	for _, v := range md.Versions {
-		if !strings.HasPrefix(v, mcVersionLine) {
-			continue
-		}
-		n, err := strconv.Atoi(strings.TrimPrefix(v, mcVersionLine))
-		if err == nil && n > bestN {
-			best, bestN = v, n
-		}
-	}
-	if best == "" {
-		return "", errors.New("não achei uma versão do NeoForge para 1.21.1")
-	}
-	return best, nil
+	return serverNeoForge
 }
 
 // findJava procura o Java que o Minecraft Launcher baixa (javaw.exe não abre janela de console).
@@ -217,17 +194,6 @@ func ensureLauncherProfile(mcDir, gameDir, versionID string) error {
 	return os.Rename(tmp, p)
 }
 
-// minNeoForge é o NeoForge mínimo que os mods do pack aceitam (o Curios 9.6.1 pede 21.1.265).
-// O campo "neoforge" do manifest, se existir, manda mais.
-const minNeoForge = "21.1.265"
-
-func requiredNeoForge(man *Manifest) string {
-	if v := strings.TrimSpace(man.NeoForge); v != "" {
-		return v
-	}
-	return minNeoForge
-}
-
 // curseforgeNeoForge lê a versão do NeoForge do perfil do CurseForge (minecraftinstance.json).
 func curseforgeNeoForge(profile string) string {
 	data, err := os.ReadFile(filepath.Join(profile, "minecraftinstance.json"))
@@ -250,7 +216,7 @@ func checkCurseForgeLoader(profile string, man *Manifest) error {
 	if usesOfficialLauncher(profile) {
 		return nil
 	}
-	have, need := curseforgeNeoForge(profile), requiredNeoForge(man)
+	have, need := curseforgeNeoForge(profile), neoforgeVersion(man)
 	if have == "" || !newerVersion(need, have) {
 		return nil
 	}
@@ -264,10 +230,7 @@ func setupOfficialLauncher(profile string, man *Manifest) error {
 	if !usesOfficialLauncher(profile) {
 		return nil
 	}
-	ver, err := neoforgeVersion(man)
-	if err != nil {
-		return err
-	}
+	ver := neoforgeVersion(man)
 	mcDir := minecraftDir()
 	if !neoforgeInstalled(ver, mcDir) {
 		rep.Status("Instalando o NeoForge " + ver + " (só na primeira vez, leva 1 ou 2 minutos)...")

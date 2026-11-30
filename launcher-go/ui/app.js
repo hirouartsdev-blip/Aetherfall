@@ -54,7 +54,7 @@ const GUIDE={
   cf:[
     'Instale o **CurseForge** (curseforge.com/download/app), abra e escolha **Minecraft**.|Se já tem o CurseForge, pule este passo.',
     'Clique em **Create Custom Profile** (Criar perfil personalizado).',
-    'Nome: **Aetherfall**. Versão do jogo: **1.21.1**. Mod loader: **NeoForge**, versão **21.1.265 ou mais nova** (escolha a mais nova da lista). Clique em **Create**.|Se o perfil já existe com NeoForge mais velho: 3 pontinhos do perfil > Profile Options > Modloader version.',
+    'Nome: **Aetherfall**. Versão do jogo: **1.21.1**. Mod loader: **NeoForge**, versão **21.1.268** (a do servidor). Clique em **Create**.|Se o perfil já existe com NeoForge mais velho: 3 pontinhos do perfil > Profile Options > Modloader version.',
     'Memória: no CurseForge, engrenagem (**Settings**) > **Minecraft** > **Allocated Memory**: coloque **8 GB**.|Se o PC tiver só 8 GB de RAM no total, use 6 GB.',
     'Aqui no Aetherfall Launcher, clique em **PASTA** e escolha **...\\curseforge\\minecraft\\Instances\\Aetherfall**.|Ela aparece na lista. Se não aparecer: no CurseForge, botão direito no perfil > Open Folder, e escolha essa pasta em PROCURAR OUTRA PASTA.',
     'Clique em **ATUALIZAR E JOGAR**.|Na primeira vez ele baixa todos os mods; pode levar alguns minutos.',
@@ -155,6 +155,23 @@ window.ae={
   onLauncherRestart(){fill.style.width='100%';setMsg('Launcher atualizado! Abrindo a versão nova...')},
   onManifestError(e){setMsg(e,true);addLog(e);go.textContent='TENTAR DE NOVO';go.disabled=false;state.manFailed=true},
   onFolderPicked(p){if(p)useProfile(p);else{setMsg('Nenhuma pasta escolhida.');askProfile()}},
+  // mods que não são do servidor: a pessoa marca os que quer manter; o resto vai para a Lixeira
+  onExtraMods(list){
+    modal({
+      title:'MODS QUE NÃO SÃO DO SERVIDOR',
+      text:'Os desmarcados vão para a Lixeira. Marque só os que você quer usar junto com o pack (ficam na pasta mods e o launcher lembra deles). Mod extra pode dar conflito: se o jogo der erro, tire ele da pasta mods.',
+      buttons:[{label:'CONTINUAR',onClick:()=>{
+        const keep=[...document.querySelectorAll('#mchoices input:checked')].map(i=>i.value);
+        closeModal();addLog(keep.length?'Mantidos: '+keep.join(', '):'Nenhum mod de fora mantido');aeKeepMods(keep);
+      }}]
+    });
+    const mc=$('mchoices');
+    for(const name of list){
+      const lab=document.createElement('label');lab.className='choice keep';
+      const cb=document.createElement('input');cb.type='checkbox';cb.value=name;
+      lab.append(cb,document.createTextNode(' '+name));mc.appendChild(lab);
+    }
+  },
   onNeedGame(){
     modal({
       title:'Tudo atualizado! Qual programa abre o seu Minecraft?',

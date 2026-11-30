@@ -28,6 +28,31 @@ var (
 	procCoTaskMemFree         = modOle32.NewProc("CoTaskMemFree")
 )
 
+// moveToRecycleBin manda o arquivo para a Lixeira do Windows (dá para recuperar se precisar).
+func moveToRecycleBin(path string) error {
+	from := utf16.Encode([]rune(path + "\x00\x00")) // lista terminada por \0 duplo
+	op := struct {
+		hwnd                  uintptr
+		wFunc                 uint32
+		pFrom                 *uint16
+		pTo                   *uint16
+		fFlags                uint16
+		fAnyOperationsAborted int32
+		hNameMappings         uintptr
+		lpszProgressTitle     *uint16
+	}{
+		wFunc: 3, // FO_DELETE
+		pFrom: &from[0],
+		// FOF_ALLOWUNDO (Lixeira) | FOF_NOCONFIRMATION | FOF_SILENT | FOF_NOERRORUI
+		fFlags: 0x40 | 0x10 | 0x4 | 0x400,
+	}
+	r, _, _ := modShell32.NewProc("SHFileOperationW").Call(uintptr(unsafe.Pointer(&op)))
+	if r != 0 || op.fAnyOperationsAborted != 0 {
+		return fmt.Errorf("não consegui mandar %s para a Lixeira (código %d)", filepath.Base(path), r)
+	}
+	return nil
+}
+
 // totalRAMGB devolve a memória RAM total do PC em GB (8 se não der para ler).
 func totalRAMGB() int {
 	var ms struct {

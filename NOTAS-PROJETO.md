@@ -17,7 +17,7 @@
     SHA-256, renomeia o atual para `.old`, coloca o novo e reabre. Build local = versão "dev" (nunca se atualiza).
     Para testar: `AETHERFALL_UPDATE_JSON=<link de um launcher.json>`.
   - Minecraft Launcher oficial (`mcprofile.go`): se o perfil não é do CurseForge/Modrinth, instala o NeoForge
-    (campo opcional `neoforge` no manifest; sem ele, a 21.1.x mais nova) com o Java do próprio Minecraft Launcher
+    (versão `serverNeoForge` = 21.1.268 em `mcprofile.go`, ou o campo opcional `neoforge` do manifest) com o Java do próprio Minecraft Launcher
     e cria a instalação "Aetherfall" no `launcher_profiles.json` (gameDir = pasta do perfil, 8 GB de memória ou 6 GB em PC com até 8 GB de RAM,
     selecionada). `AETHERFALL_MCDIR` troca a pasta .minecraft para testes.
   - Botão mostra "JOGAR" quando `lastVersion` (config) == versão do manifest; senão "ATUALIZAR E JOGAR".
@@ -35,7 +35,7 @@
   são lidos por HTTP Range de dentro do zip público do Drive "Nova pasta.zip" (ID `1IPDEjzwf9MHGbNPb-COjmExVx7v8cm4_`),
   usando `zipOffset` {o = offset dos dados, c = tamanho comprimido, m = 0 store / 8 deflate}. Tudo é verificado por SHA-1.
 - Estado por jogador: `<perfil>/.aetherfall_state.json`; config do exe: `%APPDATA%\AetherfallLauncher\config.json`.
-- Mods que não estão no manifest são movidos para `<perfil>/mods_removidos_aetherfall`.
+- Mods que não estão no manifest: a pessoa marca quais manter (lembrados em `keepMods` no config); o resto vai para a Lixeira.
 - Toda execução confere TUDO pelo SHA-1 (mods e config/resourcepacks/shaderpacks) e corrige qualquer diferença;
   configs mexidas pelo jogador voltam ao padrão do servidor.
 - Pasta pública no Drive: "Aetherfall Launcher" (ID `1dbdc_MUUrR34HlTmAf2kzadrATzMKepm`), com `AetherfallLauncher.zip` e `manifest.json`.

@@ -145,9 +145,8 @@ func TestSyncEndToEnd(t *testing.T) {
 	for _, e := range man.Files {
 		check(e.Path, files["Nova pasta/"+e.Path])
 	}
-	check(backupDir+"/extra.jar", []byte("x"))
 	if exists(filepath.Join(prof, "mods", "extra.jar")) {
-		t.Error("extra.jar deveria ter sido movido")
+		t.Error("extra.jar (não é do servidor) deveria ter sido apagado")
 	}
 
 	// segunda execução: nada para baixar
@@ -168,6 +167,39 @@ func TestSyncEndToEnd(t *testing.T) {
 	srv.Close()
 	if err := syncAll(prof, man); err != nil {
 		t.Fatalf("execução sem diferenças tentou baixar: %v", err)
+	}
+}
+
+// nos testes, apagar de verdade em vez de mandar para a Lixeira do PC
+func init() { removeFile = os.Remove }
+
+func TestExtraModsKeepChoiceIsRemembered(t *testing.T) {
+	prof := t.TempDir()
+	mods := filepath.Join(prof, "mods")
+	os.MkdirAll(mods, 0o755)
+	for _, n := range []string{"minimapa.jar", "lixo.jar"} {
+		os.WriteFile(filepath.Join(mods, n), []byte("x"), 0o644)
+	}
+	t.Setenv("APPDATA", t.TempDir()) // config de teste
+	cfg := Config{Profile: prof}
+	asked := 0
+	defer func(old func([]string) []string) { decideExtras = old }(decideExtras)
+	decideExtras = keepWithMemory(&cfg, func(newOnes []string) []string {
+		asked++
+		return []string{"minimapa.jar"}
+	})
+	if err := syncAll(prof, &Manifest{}); err != nil {
+		t.Fatal(err)
+	}
+	if !exists(filepath.Join(mods, "minimapa.jar")) || exists(filepath.Join(mods, "lixo.jar")) {
+		t.Fatal("deveria manter minimapa.jar e apagar lixo.jar")
+	}
+	// segunda vez: o mantido não é perguntado de novo
+	if err := syncAll(prof, &Manifest{}); err != nil {
+		t.Fatal(err)
+	}
+	if asked != 1 || !exists(filepath.Join(mods, "minimapa.jar")) {
+		t.Fatalf("perguntou %d vezes / minimapa sumiu", asked)
 	}
 }
 

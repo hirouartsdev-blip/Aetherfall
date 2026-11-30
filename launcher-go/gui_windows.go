@@ -37,6 +37,26 @@ type gui struct {
 
 	updateOnce sync.Once
 	restartExe string // exe novo para abrir quando a janela fechar
+
+	keepCh chan []string // resposta da página: mods de fora que a pessoa quer manter
+}
+
+// askKeep mostra na página os mods que não são do servidor e espera a escolha.
+func (g *gui) askKeep(extras []string) []string {
+	g.emit("onExtraMods", extras)
+	return <-g.keepCh
+}
+
+// decideExtras da janela: lembra os mods já mantidos e pergunta só os novos.
+func (g *gui) decideExtras(extras []string) []string {
+	g.mu.Lock()
+	c := g.cfg
+	g.mu.Unlock()
+	keep := keepWithMemory(&c, g.askKeep)(extras)
+	g.mu.Lock()
+	g.cfg.KeepMods = c.KeepMods
+	g.mu.Unlock()
+	return keep
 }
 
 func runGUI() bool {
@@ -70,8 +90,10 @@ func runGUI() bool {
 	dialogOwner = uintptr(w.Window())
 	go cleanupOldExe()
 
-	g := &gui{w: w, cfg: loadConfig()}
+	g := &gui{w: w, cfg: loadConfig(), keepCh: make(chan []string)}
 	rep = &guiReporter{g: g}
+	decideExtras = g.decideExtras
+	w.Bind("aeKeepMods", func(keep []string) { go func() { g.keepCh <- keep }() })
 	w.Bind("aeInit", g.init)
 	w.Bind("aeSetProfile", g.setProfile)
 	w.Bind("aePickFolder", func() { go func() { g.emit("onFolderPicked", pickFolderDialog()) }() })

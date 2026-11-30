@@ -2,7 +2,12 @@
 
 package main
 
-import "os/exec"
+import (
+	"os"
+	"os/exec"
+)
+
+func moveToRecycleBin(path string) error { return os.Remove(path) }
 
 func setupConsole()  {}
 func ensureConsole() {}

@@ -16,6 +16,7 @@ import (
 	"os"
 	"path/filepath"
 	"sort"
+	"strconv"
 	"strings"
 	"sync"
 	"time"
@@ -54,7 +55,7 @@ type Manifest struct {
 	Files   []Entry `json:"files"`
 	// Opcional (o launcher antigo ignora): novidades mostradas na janela, da mais nova para a mais antiga.
 	Changelog []ChangeEntry `json:"changelog,omitempty"`
-	// Opcional: versão exata do NeoForge do servidor (ex. "21.1.228"). Sem ela, usa a 21.1.x mais nova.
+	// Opcional: versão do NeoForge do servidor (ex. "21.1.270"). Sem ela, usa serverNeoForge (mcprofile.go).
 	NeoForge string `json:"neoforge,omitempty"`
 
 	embedded bool // true quando veio da lista embutida no exe (sem internet/Drive fora)
@@ -76,6 +77,8 @@ type Config struct {
 	Profile     string `json:"profile"`
 	Game        string `json:"game"`
 	LastVersion string `json:"lastVersion,omitempty"` // última versão do pack instalada neste PC
+	// mods que não são do servidor e que a pessoa escolheu manter (não são apagados nem perguntados de novo)
+	KeepMods []string `json:"keepMods,omitempty"`
 }
 
 type job struct {
@@ -198,6 +201,7 @@ func run() error {
 	if err := validateManifest(man); err != nil {
 		return err
 	}
+	decideExtras = keepWithMemory(&cfg, consoleAskKeep)
 	if err := syncAll(cfg.Profile, man); err != nil {
 		return err
 	}
@@ -217,6 +221,23 @@ func run() error {
 	}
 	launchGame(&cfg)
 	return nil
+}
+
+// consoleAskKeep pergunta no modo texto quais mods de fora manter.
+func consoleAskKeep(extras []string) []string {
+	fmt.Println("\nEstes mods NÃO são do servidor e vão para a Lixeira:")
+	for i, e := range extras {
+		fmt.Printf("  %d) %s\n", i+1, e)
+	}
+	fmt.Print("Digite os números dos que quer MANTER (ex: 1 3) ou só Enter para apagar todos: ")
+	ans, _ := readLine()
+	var keep []string
+	for _, f := range strings.FieldsFunc(ans, func(r rune) bool { return r == ' ' || r == ',' || r == ';' }) {
+		if n, err := strconv.Atoi(strings.TrimSpace(f)); err == nil && n >= 1 && n <= len(extras) {
+			keep = append(keep, extras[n-1])
+		}
+	}
+	return keep
 }
 
 func hasArg(a string) bool {
@@ -356,6 +377,41 @@ func validateManifest(m *Manifest) error {
 
 // ---------- sincronização ----------
 
+// decideExtras recebe os mods que não são do servidor e devolve os que a pessoa quer manter.
+// Padrão: nenhum (o modo texto e a janela trocam por uma pergunta de verdade).
+var decideExtras = func(extras []string) []string { return nil }
+
+// removeFile apaga um mod que não é do servidor (no Windows, manda para a Lixeira).
+var removeFile = moveToRecycleBin
+
+// keepWithMemory envolve uma pergunta: mods já mantidos antes não são perguntados de novo,
+// e os escolhidos agora ficam salvos no config.
+func keepWithMemory(cfg *Config, ask func(newOnes []string) []string) func([]string) []string {
+	return func(extras []string) []string {
+		known := map[string]bool{}
+		for _, k := range cfg.KeepMods {
+			known[strings.ToLower(k)] = true
+		}
+		var kept, newOnes []string
+		for _, e := range extras {
+			if known[strings.ToLower(e)] {
+				kept = append(kept, e)
+			} else {
+				newOnes = append(newOnes, e)
+			}
+		}
+		if len(newOnes) == 0 {
+			return kept
+		}
+		chosen := ask(newOnes)
+		if len(chosen) > 0 {
+			cfg.KeepMods = append(cfg.KeepMods, chosen...)
+			saveConfig(*cfg)
+		}
+		return append(kept, chosen...)
+	}
+}
+
 func syncAll(prof string, man *Manifest) error {
 	modsDir := filepath.Join(prof, "mods")
 	if err := os.MkdirAll(modsDir, 0o755); err != nil {
@@ -379,20 +435,36 @@ func syncAll(prof string, man *Manifest) error {
 		jobs = append(jobs, job{e: m, dest: dest})
 	}
 
-	moved := 0
+	// mods que não são do servidor: a pessoa escolhe quais manter; o resto vai para a Lixeira
+	var extras []string
 	ents, _ := os.ReadDir(modsDir)
 	for _, d := range ents {
 		n := d.Name()
 		if !d.IsDir() && strings.HasSuffix(strings.ToLower(n), ".jar") && !wanted[strings.ToLower(n)] {
-			b := filepath.Join(prof, backupDir)
-			os.MkdirAll(b, 0o755)
-			if os.Rename(filepath.Join(modsDir, n), filepath.Join(b, n)) == nil {
-				moved++
-			}
+			extras = append(extras, n)
 		}
 	}
-	if moved > 0 {
-		rep.Status(fmt.Sprintf("%d mod(s) que não são do servidor foram movidos para %s", moved, backupDir))
+	if len(extras) > 0 {
+		keep := map[string]bool{}
+		for _, k := range decideExtras(extras) {
+			keep[strings.ToLower(k)] = true
+		}
+		removed, kept := 0, 0
+		for _, n := range extras {
+			if keep[strings.ToLower(n)] {
+				kept++
+				continue
+			}
+			if removeFile(filepath.Join(modsDir, n)) == nil {
+				removed++
+			}
+		}
+		if removed > 0 {
+			rep.Status(fmt.Sprintf("%d mod(s) que não são do servidor foram para a Lixeira", removed))
+		}
+		if kept > 0 {
+			rep.Status(fmt.Sprintf("%d mod(s) seus mantidos na pasta mods", kept))
+		}
 	}
 
 	// configs/resourcepacks/shaderpacks: confere o conteúdo de verdade toda vez, para desfazer
