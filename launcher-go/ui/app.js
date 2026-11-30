@@ -30,6 +30,7 @@ function askProfile(){
     text:hasProfile?'Pasta atual: '+info.profile:'É a pasta da instância (no CurseForge: botão direito no perfil > Abrir pasta). O launcher vai cuidar da pasta mods dela.',
     choices:(info?.candidates||[]).map(p=>({label:p,onClick:()=>useProfile(p)})),
     buttons:[
+      {label:'AINDA NÃO TENHO PERFIL',onClick:()=>{closeModal();openGuide(()=>{if(!state.info?.profileOk)askProfile()})}},
       {label:'PROCURAR OUTRA PASTA...',onClick:()=>{setMsg('Escolha a pasta na janela que abriu...');aePickFolder()}},
       ...(hasProfile?[{label:'CANCELAR',onClick:closeModal}]:[])
     ]
@@ -43,6 +44,59 @@ async function useProfile(p){
   setMsg('Perfil escolhido. Clique em ATUALIZAR E JOGAR.');
   go.disabled=state.busy||!state.man;
 }
+
+// ---------- passo a passo de instalação ----------
+// **texto** vira destaque; "|" separa a dica (linha menor) do passo.
+const GUIDE={
+  cf:[
+    'Instale o **CurseForge** (curseforge.com/download/app), abra e escolha **Minecraft**.|Se já tem o CurseForge, pule este passo.',
+    'Clique em **Create Custom Profile** (Criar perfil personalizado).',
+    'Nome: **Aetherfall**. Versão do jogo: **1.21.1**. Mod loader: **NeoForge** (a versão recomendada). Clique em **Create**.',
+    'Memória: no CurseForge, engrenagem (**Settings**) > **Minecraft** > **Allocated Memory**: coloque **8 GB**.|Se o PC tiver só 8 GB de RAM no total, use 6 GB.',
+    'Aqui no Aetherfall Launcher, clique em **PASTA** e escolha **...\\curseforge\\minecraft\\Instances\\Aetherfall**.|Ela aparece na lista. Se não aparecer: no CurseForge, botão direito no perfil > Open Folder, e escolha essa pasta em PROCURAR OUTRA PASTA.',
+    'Clique em **ATUALIZAR E JOGAR**.|Na primeira vez ele baixa todos os mods; pode levar alguns minutos.',
+    'O CurseForge abre sozinho: clique em **Play** no perfil **Aetherfall**.',
+    'No Minecraft, entre em **Multijogador**: o servidor **Aetherfall** já está na lista.'
+  ],
+  mc:[
+    'Baixe o instalador do **NeoForge 1.21.1** em **neoforged.net** (a versão 21.1 mais nova), abra e escolha **Install client** > **OK**.|O instalador precisa do Java. Se ele não abrir, instale o Java 21 (adoptium.net) e tente de novo.',
+    'Crie uma pasta vazia só para o pack, por exemplo **C:\\Aetherfall**.',
+    'No **Minecraft Launcher**: **Instalações** > **Nova instalação**. Versão: **neoforge-21.1...**. Diretório do jogo: a pasta do passo 2. Clique em **Criar**.',
+    'Na mesma instalação, **Mais opções** > **Argumentos da JVM**: troque **-Xmx2G** por **-Xmx8G** (8 GB de memória).|Se o PC tiver só 8 GB de RAM no total, use -Xmx6G.',
+    'Aqui no Aetherfall Launcher, clique em **PASTA** > **PROCURAR OUTRA PASTA...** e escolha a pasta do passo 2.',
+    'Clique em **ATUALIZAR E JOGAR**.|Na primeira vez ele baixa todos os mods; pode levar alguns minutos.',
+    'No Minecraft Launcher, escolha a instalação **NeoForge** e clique em **Jogar**.',
+    'No Minecraft, entre em **Multijogador**: o servidor **Aetherfall** já está na lista.'
+  ]
+};
+const APP_NAME={curseforge:'CURSEFORGE',minecraft:'MINECRAFT LAUNCHER',modrinth:'MODRINTH APP'};
+function richText(el,s){
+  s.split('**').forEach((part,i)=>{if(!part)return;if(i%2){const b=document.createElement('b');b.textContent=part;el.appendChild(b)}else el.appendChild(document.createTextNode(part))});
+}
+function showGuideTab(k){
+  document.querySelectorAll('#guide .tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.k===k));
+  const ol=$('gsteps');ol.replaceChildren();
+  for(const step of GUIDE[k]){
+    const [main,tip]=step.split('|');const li=document.createElement('li'),div=document.createElement('div');
+    richText(div,main);if(tip){const sm=document.createElement('small');richText(sm,tip);div.appendChild(sm)}
+    li.appendChild(div);ol.appendChild(li);
+  }
+  ol.scrollTop=0;
+  // botão para abrir o programa certo, se ele foi achado no PC
+  const kind=state.info?.gameKind||'',match=(k==='cf'&&kind==='curseforge')||(k==='mc'&&kind==='minecraft');
+  const open=$('gopen');open.hidden=!match;if(match)open.textContent='ABRIR '+APP_NAME[kind];
+  const found=$('gfound');found.hidden=!match;if(match)found.textContent='Achei o '+(kind==='curseforge'?'CurseForge':'Minecraft Launcher')+' neste PC.';
+}
+function openGuide(after){
+  const kind=state.info?.gameKind;
+  showGuideTab(kind==='minecraft'?'mc':'cf');
+  state.afterGuide=after||null;$('guide').hidden=false;$('gclose').focus();
+}
+document.querySelectorAll('#guide .tab').forEach(t=>t.onclick=()=>showGuideTab(t.dataset.k));
+$('gopen').onclick=()=>aeOpenGameApp();
+$('gclose').onclick=()=>{$('guide').hidden=true;const a=state.afterGuide;state.afterGuide=null;if(a)a()};
+$('helpbtn').onclick=()=>openGuide();
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('guide').hidden)$('gclose').click()});
 
 // ---------- novidades ----------
 function renderChangelog(man,last){
@@ -72,7 +126,10 @@ window.ae={
   onManifest(m){
     state.man=m;const last=state.info?.lastVersion||'';
     renderChangelog(m,last);
-    $('srv').textContent='Servidor: '+m.server;
+    // endereço em linha própria; pode quebrar depois de "." ou ":", nunca no meio do número
+    const srv=$('srv'),addr=document.createElement('span');
+    addr.textContent=m.server.replace(/([.:])/g,'$1​');
+    srv.replaceChildren('Servidor:',addr);
     pct.textContent='v'+m.version;
     if(m.embedded)setMsg('Sem conexão com a lista online; usando a lista que veio no launcher.',true);
     else if(!last)setMsg('Primeira vez? Clique para instalar o pack.');

@@ -75,6 +75,7 @@ func runGUI() bool {
 	w.Bind("aePickGame", g.pickGame)
 	w.Bind("aeSkipGame", func() { g.emit("onDone", doneMsg{OK: true}) })
 	w.Bind("aeClose", func() { w.Terminate() })
+	w.Bind("aeOpenGameApp", g.openGameApp)
 
 	w.Navigate("http://" + ln.Addr().String() + "/index.html")
 	w.Run()
@@ -119,6 +120,34 @@ type initInfo struct {
 	ProfileOK   bool     `json:"profileOk"`
 	Candidates  []string `json:"candidates"`
 	LastVersion string   `json:"lastVersion"`
+	GameKind    string   `json:"gameKind"` // "curseforge", "minecraft", "modrinth" ou "" (nenhum achado)
+}
+
+// gameApp devolve o programa que abre o jogo (o salvo ou o achado no PC) e de que tipo ele é.
+func (g *gui) gameApp() (path, kind string) {
+	path = g.cfg.Game
+	if path == "" || !exists(path) {
+		path = findGameLauncher()
+	}
+	l := strings.ToLower(path)
+	switch {
+	case path == "":
+	case strings.Contains(l, "curseforge"):
+		kind = "curseforge"
+	case strings.Contains(l, "modrinth"):
+		kind = "modrinth"
+	default:
+		kind = "minecraft"
+	}
+	return path, kind
+}
+
+// openGameApp abre o CurseForge/Minecraft Launcher (usado pelo passo a passo).
+func (g *gui) openGameApp() bool {
+	g.mu.Lock()
+	p, _ := g.gameApp()
+	g.mu.Unlock()
+	return p != "" && startDetached(p) == nil
 }
 
 type manifestInfo struct {
@@ -146,11 +175,13 @@ func (g *gui) init() initInfo {
 	} else if g.man != nil {
 		go g.sendManifest(g.man) // página recarregada: manda de novo
 	}
+	_, kind := g.gameApp()
 	return initInfo{
 		Profile:     g.cfg.Profile,
 		ProfileOK:   g.cfg.Profile != "" && isDir(g.cfg.Profile),
 		Candidates:  candidates(),
 		LastVersion: g.cfg.LastVersion,
+		GameKind:    kind,
 	}
 }
 
