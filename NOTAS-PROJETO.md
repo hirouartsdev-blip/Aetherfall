@@ -11,7 +11,9 @@
   - `AETHERFALL_MANIFEST=<arquivo ou link>` faz o exe usar outro manifest (para testar antes de subir no Drive).
   Build (Windows): `cd launcher-go && go build -trimpath -ldflags="-s -w -H windowsgui" -o AetherfallLauncher.exe .`
   Ícone/versão/manifest do exe: `launcher-go/rsrc_windows_amd64.syso` (já no repo; o `go build` usa sozinho).
-  Para refazer depois de mudar `winres/icon.png` (gerado por `tools/icone`) ou `winres/winres.json`:
+  Os ícones `winres/icon-*.png` (16 a 256 px, pixel exato, sem suavização) saem de `tools/icone`:
+  `cd tools/icone && go run main.go ../../launcher-go/winres`.
+  Para refazer depois de mudar os ícones ou `winres/winres.json`:
   `go run github.com/tc-hib/go-winres@v0.3.3 make --arch amd64` dentro de `launcher-go/`.
   O exe declara DPI "per monitor v2": `windowSize()` multiplica o tamanho da janela pelo zoom da tela.
 - O exe lê o manifest do Drive (ID `1zYRU62ygevDyMNeZR-XlcuXZOYc4S-_5`) e, se falhar, usa o `launcher-go/manifest.json` embutido.
