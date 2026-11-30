@@ -151,18 +151,20 @@ func ensureProfilesFile(mcDir string) error {
 	return os.WriteFile(p, []byte(`{"profiles":{},"version":3}`), 0o644)
 }
 
-// memoryArgs escolhe a memória do jogo pela RAM do PC.
-func memoryArgs() string {
-	gb := totalRAMGB()
-	mem := 4
-	switch {
-	case gb >= 16:
-		mem = 8
-	case gb >= 12:
+// memoryArgs: 8 GB para o jogo (recomendado para o pack); 6 GB só em PC com 8 GB de RAM ou menos,
+// porque 8 GB para o jogo travaria o Windows nesses PCs.
+func memoryArgs() string { return memoryArgsFor(totalRAMGB()) }
+
+func memoryArgsFor(totalGB int) string {
+	mem := 8
+	if totalGB <= 8 {
 		mem = 6
 	}
-	return fmt.Sprintf("-Xmx%dG -Xms2G -XX:+UseG1GC -XX:+UnlockExperimentalVMOptions -XX:G1NewSizePercent=20 -XX:G1ReservePercent=20 -XX:MaxGCPauseMillis=50", mem)
+	return fmt.Sprintf("-Xmx%dG -Xms2G %s", mem, ourGCArgs)
 }
+
+// ourGCArgs marca os argumentos criados pelo launcher (para saber se o jogador mudou a memória na mão).
+const ourGCArgs = "-XX:+UseG1GC -XX:+UnlockExperimentalVMOptions -XX:G1NewSizePercent=20 -XX:G1ReservePercent=20 -XX:MaxGCPauseMillis=50"
 
 // ensureLauncherProfile cria/atualiza a instalação "Aetherfall" no launcher_profiles.json,
 // preservando todo o resto do arquivo, e a deixa como a última usada (selecionada).
@@ -194,7 +196,8 @@ func ensureLauncherProfile(mcDir, gameDir, versionID string) error {
 	prof["gameDir"] = gameDir
 	prof["lastUsed"] = now
 	prof["icon"] = "data:image/png;base64," + base64.StdEncoding.EncodeToString(profileIcon)
-	if _, ok := prof["javaArgs"]; !ok {
+	// argumentos criados por nós são atualizados; se o jogador escreveu os dele, ficam como estão
+	if args, _ := prof["javaArgs"].(string); args == "" || strings.HasSuffix(args, ourGCArgs) {
 		prof["javaArgs"] = memoryArgs()
 	}
 	profiles[profileKey] = prof

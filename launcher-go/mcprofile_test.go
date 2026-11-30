@@ -66,6 +66,27 @@ func TestEnsureLauncherProfileKeepsOthers(t *testing.T) {
 	}
 }
 
+func TestMemoryDefault8GB(t *testing.T) {
+	for gb, want := range map[int]string{32: "-Xmx8G", 16: "-Xmx8G", 12: "-Xmx8G", 8: "-Xmx6G", 4: "-Xmx6G"} {
+		if got := memoryArgsFor(gb); got[:len(want)] != want {
+			t.Errorf("PC com %d GB: %q, queria %s", gb, got, want)
+		}
+	}
+	// argumentos antigos criados pelo launcher (ex. 4 GB) são trocados pelo padrão novo
+	mc := t.TempDir()
+	os.WriteFile(filepath.Join(mc, "launcher_profiles.json"),
+		[]byte(`{"profiles":{"aetherfall":{"name":"Aetherfall","javaArgs":"-Xmx4G -Xms2G `+ourGCArgs+`"}}}`), 0o644)
+	if err := ensureLauncherProfile(mc, mc, "neoforge-x"); err != nil {
+		t.Fatal(err)
+	}
+	var root map[string]any
+	b, _ := os.ReadFile(filepath.Join(mc, "launcher_profiles.json"))
+	json.Unmarshal(b, &root)
+	if a := root["profiles"].(map[string]any)[profileKey].(map[string]any)["javaArgs"].(string); a != memoryArgs() {
+		t.Errorf("javaArgs antigo não foi atualizado: %q", a)
+	}
+}
+
 func TestEnsureLauncherProfileLeavesBrokenFile(t *testing.T) {
 	mc := t.TempDir()
 	p := filepath.Join(mc, "launcher_profiles.json")
