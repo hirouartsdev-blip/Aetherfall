@@ -54,6 +54,8 @@ type Manifest struct {
 	Files   []Entry `json:"files"`
 	// Opcional (o launcher antigo ignora): novidades mostradas na janela, da mais nova para a mais antiga.
 	Changelog []ChangeEntry `json:"changelog,omitempty"`
+	// Opcional: versão exata do NeoForge do servidor (ex. "21.1.228"). Sem ela, usa a 21.1.x mais nova.
+	NeoForge string `json:"neoforge,omitempty"`
 
 	embedded bool // true quando veio da lista embutida no exe (sem internet/Drive fora)
 }
@@ -206,6 +208,9 @@ func run() error {
 		fmt.Println("(não consegui adicionar o servidor na lista do jogo:", err, ")")
 	} else if added {
 		fmt.Println("Servidor Aetherfall adicionado na sua lista de servidores do Minecraft.")
+	}
+	if err := setupOfficialLauncher(cfg.Profile, man); err != nil {
+		return fmt.Errorf("os mods estão prontos, mas não consegui preparar o NeoForge: %v", err)
 	}
 	launchGame(&cfg)
 	return nil
@@ -592,7 +597,11 @@ func launchGame(cfg *Config) {
 		fmt.Println("Não consegui abrir o launcher:", err)
 		return
 	}
-	fmt.Println("No launcher, abra o perfil 1.21.1 NeoForge e clique em Jogar.")
+	if usesOfficialLauncher(cfg.Profile) {
+		fmt.Println("No Minecraft Launcher, deixe selecionada a instalação Aetherfall e clique em Jogar.")
+	} else {
+		fmt.Println("No launcher, abra o perfil Aetherfall (1.21.1 NeoForge) e clique em Jogar.")
+	}
 }
 
 func findGameLauncher() string {

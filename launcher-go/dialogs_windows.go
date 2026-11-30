@@ -6,7 +6,7 @@ package main
 // Antes isso era feito com PowerShell e cmd escondidos, o que faz antivírus desconfiarem do exe.
 
 import (
-	"errors"
+	"fmt"
 	"path/filepath"
 	"runtime"
 	"syscall"
@@ -28,6 +28,22 @@ var (
 	procCoTaskMemFree         = modOle32.NewProc("CoTaskMemFree")
 )
 
+// totalRAMGB devolve a memória RAM total do PC em GB (8 se não der para ler).
+func totalRAMGB() int {
+	var ms struct {
+		length, memoryLoad                   uint32
+		totalPhys, availPhys                 uint64
+		totalPageFile, availPageFile         uint64
+		totalVirtual, availVirtual, availExt uint64
+	}
+	ms.length = uint32(unsafe.Sizeof(ms))
+	r, _, _ := syscall.NewLazyDLL("kernel32.dll").NewProc("GlobalMemoryStatusEx").Call(uintptr(unsafe.Pointer(&ms)))
+	if r == 0 || ms.totalPhys == 0 {
+		return 8
+	}
+	return int((ms.totalPhys + (1 << 29)) >> 30)
+}
+
 // dialogOwner é a janela do launcher (as caixas de diálogo abrem por cima dela).
 var dialogOwner uintptr
 
@@ -35,10 +51,14 @@ func u16(s string) *uint16 { p, _ := syscall.UTF16PtrFromString(s); return p }
 
 // startDetached abre o programa do jogo (exe, atalho .lnk ou .url) como um duplo clique.
 func startDetached(path string) error {
-	r, _, _ := procShellExecuteW.Call(0, uintptr(unsafe.Pointer(u16("open"))), uintptr(unsafe.Pointer(u16(path))),
-		0, uintptr(unsafe.Pointer(u16(filepath.Dir(path)))), 1 /* SW_SHOWNORMAL */)
+	var r uintptr
+	// o ShellExecute precisa de COM iniciado na thread que chama
+	withCOM(func() {
+		r, _, _ = procShellExecuteW.Call(0, 0, uintptr(unsafe.Pointer(u16(path))),
+			0, uintptr(unsafe.Pointer(u16(filepath.Dir(path)))), 1 /* SW_SHOWNORMAL */)
+	})
 	if r <= 32 {
-		return errors.New("o Windows não conseguiu abrir o programa")
+		return fmt.Errorf("o Windows não conseguiu abrir o programa (código %d)", r)
 	}
 	return nil
 }

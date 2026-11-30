@@ -16,6 +16,10 @@
   - Autoatualização (`update.go`): ao abrir, o exe lê o `launcher.json`; se a versão for maior, baixa o exe, confere o
     SHA-256, renomeia o atual para `.old`, coloca o novo e reabre. Build local = versão "dev" (nunca se atualiza).
     Para testar: `AETHERFALL_UPDATE_JSON=<link de um launcher.json>`.
+  - Minecraft Launcher oficial (`mcprofile.go`): se o perfil não é do CurseForge/Modrinth, instala o NeoForge
+    (campo opcional `neoforge` no manifest; sem ele, a 21.1.x mais nova) com o Java do próprio Minecraft Launcher
+    e cria a instalação "Aetherfall" no `launcher_profiles.json` (gameDir = pasta do perfil, memória pela RAM,
+    selecionada). `AETHERFALL_MCDIR` troca a pasta .minecraft para testes.
   - Botão mostra "JOGAR" quando `lastVersion` (config) == versão do manifest; senão "ATUALIZAR E JOGAR".
   Build (Windows): `cd launcher-go && go build -trimpath -ldflags="-H windowsgui" -o AetherfallLauncher.exe .`
   (sem `-s -w` e sem PowerShell/cmd escondidos: isso fazia antivírus acusarem o exe; diálogos e abertura do jogo

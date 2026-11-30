@@ -13,3 +13,5 @@ func pickFileDialog() string   { return "" }
 func pickFolderDialog() string { return "" }
 
 func runGUI() bool { return false }
+
+func totalRAMGB() int { return 8 }

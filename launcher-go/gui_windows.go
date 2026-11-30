@@ -325,6 +325,9 @@ func (g *gui) update() *doneMsg {
 	} else if added {
 		res.ServerMsg = "Servidor Aetherfall adicionado na sua lista de Multijogador."
 	}
+	if err := setupOfficialLauncher(prof, man); err != nil {
+		return &doneMsg{Error: "Os mods estão prontos, mas não consegui preparar o NeoForge: " + err.Error()}
+	}
 
 	g.mu.Lock()
 	g.cfg.LastVersion = man.Version

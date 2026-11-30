@@ -62,13 +62,12 @@ const GUIDE={
     'No Minecraft, entre em **Multijogador**: o servidor **Aetherfall** já está na lista.'
   ],
   mc:[
-    'Baixe o instalador do **NeoForge 1.21.1** em **neoforged.net** (a versão 21.1 mais nova), abra e escolha **Install client** > **OK**.|O instalador precisa do Java. Se ele não abrir, instale o Java 21 (adoptium.net) e tente de novo.',
-    'Crie uma pasta vazia só para o pack, por exemplo **C:\\Aetherfall**.',
-    'No **Minecraft Launcher**: **Instalações** > **Nova instalação**. Versão: **neoforge-21.1...**. Diretório do jogo: a pasta do passo 2. Clique em **Criar**.',
-    'Na mesma instalação, **Mais opções** > **Argumentos da JVM**: troque **-Xmx2G** por **-Xmx8G** (8 GB de memória).|Se o PC tiver só 8 GB de RAM no total, use -Xmx6G.',
+    'Abra o **Minecraft Launcher** e jogue a versão normal **uma vez** (pode fechar logo depois).|Isso baixa o Java que o Aetherfall Launcher usa para instalar o NeoForge.',
+    'Crie uma pasta vazia só para o pack, por exemplo **C:\\Aetherfall**.|Também funciona escolher a própria pasta .minecraft.',
     'Aqui no Aetherfall Launcher, clique em **PASTA** > **PROCURAR OUTRA PASTA...** e escolha a pasta do passo 2.',
-    'Clique em **ATUALIZAR E JOGAR**.|Na primeira vez ele baixa todos os mods; pode levar alguns minutos.',
-    'No Minecraft Launcher, escolha a instalação **NeoForge** e clique em **Jogar**.',
+    'Clique em **ATUALIZAR E JOGAR**.|Na primeira vez ele baixa todos os mods e instala o **NeoForge** sozinho; pode levar alguns minutos.',
+    'O launcher cria a instalação **Aetherfall** no Minecraft Launcher (já com memória ajustada) e abre o Minecraft Launcher.',
+    'No Minecraft Launcher, confira se **Aetherfall** está selecionado ao lado do botão verde e clique em **JOGAR**.|Não use a "Última versão": ela abre sem mods.',
     'No Minecraft, entre em **Multijogador**: o servidor **Aetherfall** já está na lista.'
   ]
 };
