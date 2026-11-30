@@ -152,8 +152,8 @@ func main() {
 		readLine()
 		os.Exit(1)
 	}
-	fmt.Print("\nEsta janela fecha sozinha em 15 segundos (ou aperte Enter).")
-	waitLine(15 * time.Second)
+	fmt.Print("\nFechando o launcher...")
+	waitLine(3 * time.Second)
 }
 
 func run() error {

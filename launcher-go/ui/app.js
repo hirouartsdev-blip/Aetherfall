@@ -1,7 +1,7 @@
 // Interface do launcher. As funções ae* são do Go (window.aeInit etc.); o Go chama de volta ae.onAlgo(...).
 const $=id=>document.getElementById(id);
 const go=$('go'),fill=$('fill'),msg=$('msg'),pct=$('pct'),log=$('log'),logbtn=$('logbtn'),cfgbtn=$('cfg');
-const state={info:null,man:null,busy:false,closeTimer:null,lastLogged:''};
+const state={info:null,man:null,busy:false,lastLogged:''};
 
 function setMsg(t,err){msg.textContent=t;msg.classList.toggle('err',!!err);msg.title=t}
 function addLog(t){
@@ -175,15 +175,13 @@ window.ae={
     fill.style.width='100%';go.textContent=mainLabel();
     if(r.serverMsg)addLog(r.serverMsg);
     if(r.launched){
-      addLog('No launcher do jogo, abra o perfil 1.21.1 NeoForge e entre no servidor Aetherfall.');
-      let n=15;const say=()=>setMsg('Minecraft aberto! Esta janela fecha em '+n+' s.');say();
-      state.closeTimer=setInterval(()=>{n--;if(n<=0){clearInterval(state.closeTimer);aeClose();return}say()},1000);
+      // fecha logo depois de abrir o jogo, para não ficar ocupando memória
+      go.disabled=true;cfgbtn.disabled=true;
+      setMsg('Minecraft aberto! Fechando o launcher...');
+      setTimeout(()=>aeClose(),2000);
     }else setMsg('Tudo atualizado! Abra o jogo pelo seu launcher e entre no servidor.');
   }
 };
-
-// cancelar o fechamento automático se a pessoa mexer na janela
-document.addEventListener('pointerdown',()=>{if(state.closeTimer){clearInterval(state.closeTimer);state.closeTimer=null;setMsg('Minecraft aberto! Pode fechar esta janela quando quiser.')}});
 
 go.onclick=()=>{
   if(state.manFailed){location.reload();return}
