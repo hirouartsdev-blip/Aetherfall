@@ -11,6 +11,9 @@ function addLog(t){
   log.scrollTop=log.scrollHeight;
 }
 function setBusy(b){state.busy=b;go.disabled=b;cfgbtn.disabled=b}
+// "JOGAR" quando a versão instalada já é a do servidor; senão "ATUALIZAR E JOGAR"
+function upToDate(){return !!(state.man&&!state.man.embedded&&state.info?.lastVersion===state.man.version)}
+function mainLabel(){return upToDate()?'JOGAR':'ATUALIZAR E JOGAR'}
 
 // ---------- janela de escolha (modal) ----------
 function modal({title,text='',choices=[],buttons=[]}){
@@ -131,12 +134,26 @@ window.ae={
     addr.textContent=m.server.replace(/([.:])/g,'$1​');
     srv.replaceChildren('Servidor:',addr);
     pct.textContent='v'+m.version;
-    if(m.embedded)setMsg('Sem conexão com a lista online; usando a lista que veio no launcher.',true);
+    if(state.busy){/* atualizando o launcher: mantém a mensagem dele */}
+    else if(m.embedded)setMsg('Sem conexão com a lista online; usando a lista que veio no launcher.',true);
     else if(!last)setMsg('Primeira vez? Clique para instalar o pack.');
     else if(last!==m.version)setMsg('Nova versão do pack disponível!');
     else setMsg('Seu pack está em dia. Clique para jogar.');
+    if(!state.busy)go.textContent=mainLabel();
     go.disabled=state.busy||!state.info?.profileOk;
   },
+  // atualização do próprio launcher
+  onLauncherUpdate(v){
+    setBusy(true);go.textContent='ATUALIZANDO O LAUNCHER...';fill.style.width='0';
+    setMsg('Launcher novo disponível (v'+v+'). Baixando...');addLog('Atualizando o launcher para v'+v);
+  },
+  onLauncherUpdateProgress(d,t){if(t>0){fill.style.width=(d/t*100)+'%';pct.textContent=Math.round(d/t*100)+'%'}},
+  onLauncherUpdateFailed(e){
+    setBusy(false);fill.style.width='0';pct.textContent=state.man?'v'+state.man.version:'';
+    go.textContent=mainLabel();go.disabled=!state.man||!state.info?.profileOk;
+    setMsg('Não deu para atualizar o launcher agora. Pode jogar normal.',true);addLog('Atualização do launcher falhou: '+e);
+  },
+  onLauncherRestart(){fill.style.width='100%';setMsg('Launcher atualizado! Abrindo a versão nova...')},
   onManifestError(e){setMsg(e,true);addLog(e);go.textContent='TENTAR DE NOVO';go.disabled=false;state.manFailed=true},
   onFolderPicked(p){if(p)useProfile(p);else{setMsg('Nenhuma pasta escolhida.');askProfile()}},
   onNeedGame(){
@@ -154,7 +171,8 @@ window.ae={
     if(!r.ok){
       setMsg(r.error,true);addLog('ERRO: '+r.error);go.textContent='TENTAR DE NOVO';return;
     }
-    fill.style.width='100%';go.textContent='ATUALIZAR E JOGAR';
+    if(state.info&&state.man)state.info.lastVersion=state.man.version;
+    fill.style.width='100%';go.textContent=mainLabel();
     if(r.serverMsg)addLog(r.serverMsg);
     if(r.launched){
       addLog('No launcher do jogo, abra o perfil 1.21.1 NeoForge e entre no servidor Aetherfall.');
@@ -170,7 +188,7 @@ document.addEventListener('pointerdown',()=>{if(state.closeTimer){clearInterval(
 go.onclick=()=>{
   if(state.manFailed){location.reload();return}
   if(!state.info?.profileOk){askProfile();return}
-  setBusy(true);go.textContent='ATUALIZANDO...';fill.style.width='0';log.replaceChildren();state.lastLogged='';
+  setBusy(true);go.textContent=upToDate()?'CONFERINDO...':'ATUALIZANDO...';fill.style.width='0';log.replaceChildren();state.lastLogged='';
   aeStart();
 };
 logbtn.onclick=()=>{const o=log.classList.toggle('open');logbtn.setAttribute('aria-expanded',o)};
@@ -179,6 +197,7 @@ cfgbtn.onclick=()=>askProfile();
 (async()=>{
   if(typeof aeInit!=='function'){setMsg('Abra pelo AetherfallLauncher.exe.',true);return}
   const info=await aeInit();state.info=info;
+  $('lver').textContent='launcher '+(info.launcherVersion==='dev'?'(teste)':'v'+info.launcherVersion);
   if(info.profileOk){cfgbtn.title='Perfil: '+info.profile;addLog('Perfil: '+info.profile)}
   else askProfile();
 })();

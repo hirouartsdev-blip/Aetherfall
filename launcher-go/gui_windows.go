@@ -34,6 +34,9 @@ type gui struct {
 	manErr  error
 	manDone chan struct{}
 	busy    bool
+
+	updateOnce sync.Once
+	restartExe string // exe novo para abrir quando a janela fechar
 }
 
 func runGUI() bool {
@@ -63,8 +66,8 @@ func runGUI() bool {
 		ln.Close()
 		return false
 	}
-	defer w.Destroy()
 	w.SetSize(int(minW), int(minH), webview2.HintMin)
+	go cleanupOldExe()
 
 	g := &gui{w: w, cfg: loadConfig()}
 	rep = &guiReporter{g: g}
@@ -79,7 +82,47 @@ func runGUI() bool {
 
 	w.Navigate("http://" + ln.Addr().String() + "/index.html")
 	w.Run()
+	w.Destroy()
+	// launcher atualizado: abre o exe novo só depois desta janela fechar
+	if g.restartExe != "" {
+		restartInto(g.restartExe)
+	}
 	return true
+}
+
+// checkSelfUpdate procura um launcher mais novo no GitHub; se achar, troca o exe e reabre.
+func (g *gui) checkSelfUpdate() {
+	u, err := checkUpdate()
+	if err != nil || u == nil {
+		return
+	}
+	g.mu.Lock()
+	if g.busy { // a pessoa já clicou para atualizar o pack: fica para a próxima vez
+		g.mu.Unlock()
+		return
+	}
+	g.busy = true
+	g.mu.Unlock()
+	g.emit("onLauncherUpdate", u.Version)
+	var last time.Time
+	exe, err := applyUpdate(u, func(done, total int64) {
+		if time.Since(last) > 100*time.Millisecond || done == total {
+			last = time.Now()
+			g.emit("onLauncherUpdateProgress", done, total)
+		}
+	})
+	if err != nil {
+		g.mu.Lock()
+		g.busy = false
+		g.mu.Unlock()
+		g.emit("onLauncherUpdateFailed", err.Error())
+		return
+	}
+	g.restartExe = exe
+	g.emit("onLauncherRestart")
+	time.Sleep(1200 * time.Millisecond)
+	// Terminate precisa rodar na thread da janela (PostQuitMessage só vale para a thread que chama)
+	g.w.Dispatch(func() { g.w.Terminate() })
 }
 
 // windowSize: janela de no máximo 1000x600 e no máximo ~70% da tela, para não cobrir a tela toda.
@@ -121,6 +164,8 @@ type initInfo struct {
 	Candidates  []string `json:"candidates"`
 	LastVersion string   `json:"lastVersion"`
 	GameKind    string   `json:"gameKind"` // "curseforge", "minecraft", "modrinth" ou "" (nenhum achado)
+
+	LauncherVersion string `json:"launcherVersion"`
 }
 
 // gameApp devolve o programa que abre o jogo (o salvo ou o achado no PC) e de que tipo ele é.
@@ -175,8 +220,10 @@ func (g *gui) init() initInfo {
 	} else if g.man != nil {
 		go g.sendManifest(g.man) // página recarregada: manda de novo
 	}
+	g.updateOnce.Do(func() { go g.checkSelfUpdate() })
 	_, kind := g.gameApp()
 	return initInfo{
+		LauncherVersion: launcherVersion,
 		Profile:     g.cfg.Profile,
 		ProfileOK:   g.cfg.Profile != "" && isDir(g.cfg.Profile),
 		Candidates:  candidates(),

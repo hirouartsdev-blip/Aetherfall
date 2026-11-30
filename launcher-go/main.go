@@ -157,6 +157,16 @@ func main() {
 }
 
 func run() error {
+	cleanupOldExe()
+	if u, err := checkUpdate(); err == nil && u != nil {
+		fmt.Println("\nAtualizando o launcher para a versão", u.Version, "...")
+		if exe, err := applyUpdate(u, nil); err != nil {
+			fmt.Println("(não consegui atualizar o launcher agora:", err, ")")
+		} else if restartInto(exe) == nil {
+			fmt.Println("Launcher atualizado! Abrindo a versão nova...")
+			os.Exit(0)
+		}
+	}
 	cfg := loadConfig()
 	if cfg.Profile == "" || !isDir(cfg.Profile) {
 		p, err := chooseProfile()

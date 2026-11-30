@@ -9,6 +9,14 @@
   - Adiciona o servidor no topo do `servers.dat` do perfil (`servers.go`, leitor/escritor NBT que preserva tudo;
     guarda o original em `servers.dat.antes_do_aetherfall`; não mexe se o arquivo estiver ilegível).
   - `AETHERFALL_MANIFEST=<arquivo ou link>` faz o exe usar outro manifest (para testar antes de subir no Drive).
+  - Distribuição: GitHub Actions (`.github/workflows/build-launcher.yml`) compila a cada push na `main` que mexe em
+    `launcher-go/` e publica no Release "launcher": `AetherfallLauncher.zip` (link para os jogadores),
+    `AetherfallLauncher.exe` e `launcher.json` ({version 2.0.<run>, url, sha256}).
+    Link fixo: https://github.com/hirouartsdev-blip/Aetherfall/releases/download/launcher/AetherfallLauncher.zip
+  - Autoatualização (`update.go`): ao abrir, o exe lê o `launcher.json`; se a versão for maior, baixa o exe, confere o
+    SHA-256, renomeia o atual para `.old`, coloca o novo e reabre. Build local = versão "dev" (nunca se atualiza).
+    Para testar: `AETHERFALL_UPDATE_JSON=<link de um launcher.json>`.
+  - Botão mostra "JOGAR" quando `lastVersion` (config) == versão do manifest; senão "ATUALIZAR E JOGAR".
   Build (Windows): `cd launcher-go && go build -trimpath -ldflags="-s -w -H windowsgui" -o AetherfallLauncher.exe .`
   Ícone/versão/manifest do exe: `launcher-go/rsrc_windows_amd64.syso` (já no repo; o `go build` usa sozinho).
   Os ícones `winres/icon-*.png` (16 a 256 px, pixel exato, sem suavização) saem de `tools/icone`:

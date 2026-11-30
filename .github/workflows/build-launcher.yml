@@ -23,14 +23,24 @@ jobs:
         run: go test ./...
       - name: Compilar
         working-directory: launcher-go
-        run: go build -trimpath -ldflags="-s -w -H windowsgui" -o AetherfallLauncher.exe .
-      - name: Zipar
+        shell: bash
+        run: go build -trimpath -ldflags="-s -w -H windowsgui -X main.launcherVersion=2.0.${{ github.run_number }}" -o AetherfallLauncher.exe .
+      - name: Zipar e gerar launcher.json (usado pela atualização automática)
         shell: pwsh
-        run: Compress-Archive -Path launcher-go/AetherfallLauncher.exe -DestinationPath AetherfallLauncher.zip
+        run: |
+          Copy-Item launcher-go/AetherfallLauncher.exe AetherfallLauncher.exe
+          Compress-Archive -Path AetherfallLauncher.exe -DestinationPath AetherfallLauncher.zip
+          $sha = (Get-FileHash AetherfallLauncher.exe -Algorithm SHA256).Hash.ToLower()
+          @{ version = "2.0.${{ github.run_number }}"; sha256 = $sha
+             url = "https://github.com/${{ github.repository }}/releases/download/launcher/AetherfallLauncher.exe" } |
+            ConvertTo-Json | Set-Content -Encoding utf8NoBOM launcher.json
+          Get-Content launcher.json
       - name: Publicar no Release "launcher"
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release view launcher >/dev/null 2>&1 || gh release create launcher --title "Aetherfall Launcher" --notes "Baixe o AetherfallLauncher.zip abaixo, extraia, abra o AetherfallLauncher.exe e clique em ATUALIZAR E JOGAR."
-          gh release upload launcher AetherfallLauncher.zip --clobber
+          # o exe primeiro e o launcher.json por último, para o json nunca apontar para um exe que ainda não subiu
+          gh release upload launcher AetherfallLauncher.zip AetherfallLauncher.exe --clobber
+          gh release upload launcher launcher.json --clobber
