@@ -1,0 +1,25 @@
+name: Gerar AetherfallLauncher.exe
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["launcher/**", ".github/workflows/build-launcher.yml"]
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pyinstaller==6.11.1
+      - run: pyinstaller --onefile --noconsole --name AetherfallLauncher launcher/aetherfall_launcher.py
+      - name: Publicar no Release "launcher"
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view launcher >/dev/null 2>&1 || gh release create launcher --title "Aetherfall Launcher" --notes "Baixe o AetherfallLauncher.exe abaixo, abra e clique em ATUALIZAR E JOGAR."
+          gh release upload launcher dist/AetherfallLauncher.exe --clobber
