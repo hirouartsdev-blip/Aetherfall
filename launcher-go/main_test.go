@@ -1,0 +1,211 @@
+package main
+
+import (
+	"archive/zip"
+	"bytes"
+	"crypto/sha1"
+	"encoding/hex"
+	"encoding/json"
+	"net/http"
+	"net/http/httptest"
+	"os"
+	"path/filepath"
+	"strings"
+	"testing"
+	"time"
+)
+
+func sum(b []byte) string { h := sha1.Sum(b); return hex.EncodeToString(h[:]) }
+
+func TestEmbeddedManifestIsValid(t *testing.T) {
+	var m Manifest
+	if err := json.Unmarshal(embeddedManifest, &m); err != nil {
+		t.Fatal(err)
+	}
+	if len(m.Mods) == 0 || len(m.Files) == 0 {
+		t.Fatal("manifest embutido vazio")
+	}
+	if err := validateManifest(&m); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestValidateRejectsBadPaths(t *testing.T) {
+	z := &ZipLoc{O: 0, C: 1}
+	bad := []Manifest{
+		{Mods: []Entry{{File: "../evil.jar", URL: "x"}}},
+		{Mods: []Entry{{File: `..\evil.jar`, URL: "x"}}},
+		{Mods: []Entry{{File: "C:evil.jar", URL: "x"}}},
+		{Mods: []Entry{{File: "evil.bat", URL: "x"}}},
+		{Mods: []Entry{{File: "ok.jar"}}}, // sem origem
+		{Files: []Entry{{Path: "../../AppData/Roaming/x.bat", ZipLoc: z}}},
+		{Files: []Entry{{Path: "config/../../x.bat", ZipLoc: z}}},
+		{Files: []Entry{{Path: "/etc/x", ZipLoc: z}}},
+		{Files: []Entry{{Path: "C:/Windows/x", ZipLoc: z}}},
+		{Files: []Entry{{Path: `config\..\..\x`, ZipLoc: z}}},
+		{Files: []Entry{{Path: "saves/x.dat", ZipLoc: z}}},
+		{Files: []Entry{{Path: "config", ZipLoc: z}}},
+		{Files: []Entry{{Path: "config/a.toml"}}}, // sem origem
+		{Files: []Entry{{Path: "config/a.toml", ZipLoc: &ZipLoc{O: 0, C: 1, M: 12}}}},
+	}
+	for i, m := range bad {
+		if validateManifest(&m) == nil {
+			t.Errorf("caso %d deveria ser recusado: %+v", i, m)
+		}
+	}
+	ok := Manifest{
+		Mods:  []Entry{{File: "Mod-1.0.JAR", URL: "x"}},
+		Files: []Entry{{Path: "config/sub/a.toml", ZipLoc: z}, {Path: "shaderpacks/s.zip", ZipLoc: z}},
+	}
+	if err := validateManifest(&ok); err != nil {
+		t.Errorf("manifest válido recusado: %v", err)
+	}
+}
+
+// zipLoc acha onde estão os dados de um arquivo dentro do zip (como o gerar_manifest_drive.py).
+func zipLoc(t *testing.T, data []byte, name string) *ZipLoc {
+	r, err := zip.NewReader(bytes.NewReader(data), int64(len(data)))
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, f := range r.File {
+		if f.Name == name {
+			off, err := f.DataOffset()
+			if err != nil {
+				t.Fatal(err)
+			}
+			return &ZipLoc{O: off, C: int64(f.CompressedSize64), M: int(f.Method)}
+		}
+	}
+	t.Fatalf("%s não está no zip", name)
+	return nil
+}
+
+func TestSyncEndToEnd(t *testing.T) {
+	files := map[string][]byte{
+		"Nova pasta/mods/fromzip.jar":       bytes.Repeat([]byte("zipmod"), 5000),
+		"Nova pasta/config/a.toml":          []byte("a = 1\n"),
+		"Nova pasta/config/sub/b.json":      []byte(`{"b":2}`),
+		"Nova pasta/resourcepacks/pack.zip": []byte("PK-stored"),
+		"Nova pasta/shaderpacks/shader.txt": bytes.Repeat([]byte("s"), 100000),
+	}
+	var zb bytes.Buffer
+	zw := zip.NewWriter(&zb)
+	for _, n := range []string{"Nova pasta/mods/fromzip.jar", "Nova pasta/config/a.toml",
+		"Nova pasta/config/sub/b.json", "Nova pasta/resourcepacks/pack.zip", "Nova pasta/shaderpacks/shader.txt"} {
+		method := zip.Deflate
+		if strings.HasSuffix(n, ".zip") {
+			method = zip.Store
+		}
+		w, _ := zw.CreateHeader(&zip.FileHeader{Name: n, Method: method})
+		w.Write(files[n])
+	}
+	zw.Close()
+	zipData := zb.Bytes()
+
+	direct := []byte("direct mod bytes")
+	mux := http.NewServeMux()
+	mux.HandleFunc("/pack.zip", func(w http.ResponseWriter, r *http.Request) {
+		http.ServeContent(w, r, "pack.zip", time.Time{}, bytes.NewReader(zipData))
+	})
+	mux.HandleFunc("/direct.jar", func(w http.ResponseWriter, r *http.Request) { w.Write(direct) })
+	srv := httptest.NewServer(mux)
+	defer srv.Close()
+
+	man := &Manifest{Zip: srv.URL + "/pack.zip", Server: "test"}
+	man.Mods = []Entry{
+		{File: "direct.jar", SHA1: sum(direct), Size: int64(len(direct)), URL: srv.URL + "/direct.jar"},
+		{File: "fromzip.jar", SHA1: sum(files["Nova pasta/mods/fromzip.jar"]),
+			Size: int64(len(files["Nova pasta/mods/fromzip.jar"])), ZipLoc: zipLoc(t, zipData, "Nova pasta/mods/fromzip.jar")},
+	}
+	for _, rel := range []string{"config/a.toml", "config/sub/b.json", "resourcepacks/pack.zip", "shaderpacks/shader.txt"} {
+		d := files["Nova pasta/"+rel]
+		man.Files = append(man.Files, Entry{Path: rel, SHA1: sum(d), Size: int64(len(d)), ZipLoc: zipLoc(t, zipData, "Nova pasta/"+rel)})
+	}
+	if err := validateManifest(man); err != nil {
+		t.Fatal(err)
+	}
+
+	prof := t.TempDir()
+	os.MkdirAll(filepath.Join(prof, "mods"), 0o755)
+	os.WriteFile(filepath.Join(prof, "mods", "extra.jar"), []byte("x"), 0o644)
+	os.WriteFile(filepath.Join(prof, "mods", "direct.jar"), []byte("velho"), 0o644)
+
+	if err := syncAll(prof, man); err != nil {
+		t.Fatal(err)
+	}
+	check := func(rel string, want []byte) {
+		got, err := os.ReadFile(filepath.Join(prof, filepath.FromSlash(rel)))
+		if err != nil || !bytes.Equal(got, want) {
+			t.Errorf("%s: conteúdo errado (err=%v)", rel, err)
+		}
+	}
+	check("mods/direct.jar", direct)
+	check("mods/fromzip.jar", files["Nova pasta/mods/fromzip.jar"])
+	for _, e := range man.Files {
+		check(e.Path, files["Nova pasta/"+e.Path])
+	}
+	check(backupDir+"/extra.jar", []byte("x"))
+	if exists(filepath.Join(prof, "mods", "extra.jar")) {
+		t.Error("extra.jar deveria ter sido movido")
+	}
+
+	// segunda execução: nada para baixar
+	srv.Close()
+	if err := syncAll(prof, man); err != nil {
+		t.Fatalf("segunda execução tentou baixar de novo: %v", err)
+	}
+}
+
+func TestSyncReportsCorruptDownload(t *testing.T) {
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) { w.Write([]byte("errado")) }))
+	defer srv.Close()
+	man := &Manifest{Mods: []Entry{{File: "m.jar", SHA1: sum([]byte("certo")), Size: 5, URL: srv.URL}}}
+	prof := t.TempDir()
+	if err := syncAll(prof, man); err == nil {
+		t.Fatal("deveria falhar com hash errado")
+	}
+	if exists(filepath.Join(prof, "mods", "m.jar")) {
+		t.Error("arquivo corrompido não deveria ficar no perfil")
+	}
+}
+
+func TestShortRangeResponseDoesNotCrash(t *testing.T) {
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.WriteHeader(http.StatusPartialContent)
+		w.Write([]byte("ab")) // bem menos do que foi pedido
+	}))
+	defer srv.Close()
+	man := &Manifest{Zip: srv.URL, Files: []Entry{{Path: "config/x", SHA1: sum([]byte("0123456789")), Size: 10, ZipLoc: &ZipLoc{O: 0, C: 10}}}}
+	if err := syncAll(t.TempDir(), man); err == nil {
+		t.Fatal("deveria retornar erro em vez de travar")
+	}
+}
+
+func TestWaitLineDoesNotStealNextAnswer(t *testing.T) {
+	// Simula: pergunta de 4s expira, depois o usuário responde a próxima pergunta.
+	time.Sleep(50 * time.Millisecond)
+	select {
+	case _, ok := <-lines:
+		if !ok {
+			t.Skip("stdin fechado neste ambiente; rode com: go test < /dev/tty ou via pipe aberto")
+		}
+		t.Skip("stdin do teste não está vazio")
+	default:
+	}
+	if waitLine(50*time.Millisecond) != "" {
+		t.Fatal("não deveria haver linha")
+	}
+	done := make(chan string, 1)
+	go func() { s, _ := readLine(); done <- s }()
+	time.Sleep(20 * time.Millisecond)
+	lines <- "resposta\n" // como se o leitor do stdin tivesse recebido a linha
+	select {
+	case s := <-done:
+		if s != "resposta\n" {
+			t.Fatalf("recebeu %q", s)
+		}
+	case <-time.After(time.Second):
+		t.Fatal("a resposta foi perdida")
+	}
+}

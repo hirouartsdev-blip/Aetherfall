@@ -67,9 +67,48 @@ type job struct {
 }
 
 var (
-	in     = bufio.NewReader(os.Stdin)
 	client = &http.Client{Timeout: 10 * time.Minute}
+	// Todas as leituras do teclado passam por este canal. Um único goroutine lê o
+	// stdin, então uma pergunta com tempo esgotado não "rouba" a próxima resposta.
+	lines = make(chan string)
 )
+
+func init() {
+	go func() {
+		r := bufio.NewReader(os.Stdin)
+		for {
+			s, err := r.ReadString('\n')
+			if s != "" || err == nil {
+				lines <- s
+			}
+			if err != nil {
+				close(lines)
+				return
+			}
+		}
+	}()
+}
+
+// readLine espera uma linha digitada; ok=false se o stdin fechou.
+func readLine() (string, bool) {
+	flushInput()
+	s, ok := <-lines
+	return s, ok
+}
+
+// flushInput descarta o que foi digitado enquanto ninguém estava perguntando nada.
+func flushInput() {
+	for {
+		select {
+		case _, ok := <-lines:
+			if !ok {
+				return
+			}
+		default:
+			return
+		}
+	}
+}
 
 func main() {
 	setupConsole()
@@ -82,7 +121,7 @@ func main() {
 		fmt.Println("ERRO:", err)
 		fmt.Println("Confira sua internet e tente de novo. Se continuar, mande um print disso pro dono do servidor.")
 		fmt.Print("\nAperte Enter para fechar...")
-		in.ReadString('\n')
+		readLine()
 		os.Exit(1)
 	}
 	fmt.Print("\nEsta janela fecha sozinha em 15 segundos (ou aperte Enter).")
@@ -114,6 +153,9 @@ func run() error {
 
 	man, err := getManifest()
 	if err != nil {
+		return err
+	}
+	if err := validateManifest(man); err != nil {
 		return err
 	}
 	if err := syncAll(cfg.Profile, man); err != nil {
@@ -158,8 +200,8 @@ func chooseProfile() (string, error) {
 		fmt.Println("  E) Escolher outra pasta (abre uma janela)")
 		fmt.Println("  Ou cole/arraste a pasta aqui")
 		fmt.Print("> ")
-		ans, err := in.ReadString('\n')
-		if err != nil && ans == "" {
+		ans, ok := readLine()
+		if !ok && ans == "" {
 			return "", errors.New("nenhuma pasta escolhida")
 		}
 		ans = strings.Trim(strings.TrimSpace(ans), "\"")
@@ -210,6 +252,42 @@ func getManifest() (*Manifest, error) {
 		return nil, err
 	}
 	return &m, nil
+}
+
+// validateManifest recusa um manifest que tente gravar fora das pastas do
+// perfil ou que tenha arquivos sem origem de download.
+func validateManifest(m *Manifest) error {
+	bad := func(what, name, why string) error {
+		return fmt.Errorf("lista de mods inválida (%s %q: %s). Avise o dono do servidor", what, name, why)
+	}
+	for _, e := range m.Mods {
+		if e.File == "" || e.File != filepath.Base(e.File) || strings.ContainsAny(e.File, `/\:`) ||
+			!strings.HasSuffix(strings.ToLower(e.File), ".jar") {
+			return bad("mod", e.File, "nome de arquivo não permitido")
+		}
+		if e.URL == "" && e.ZipLoc == nil {
+			return bad("mod", e.File, "sem link de download")
+		}
+	}
+	allowed := map[string]bool{"config": true, "resourcepacks": true, "shaderpacks": true}
+	for _, e := range m.Files {
+		p := e.Path
+		clean := filepath.ToSlash(filepath.Clean(filepath.FromSlash(p)))
+		top := strings.SplitN(clean, "/", 2)[0]
+		if p == "" || clean != p || filepath.IsAbs(filepath.FromSlash(p)) || strings.Contains(p, ":") ||
+			strings.Contains(p, "\\") || strings.HasPrefix(clean, "../") || !allowed[top] || !strings.Contains(clean, "/") {
+			return bad("arquivo", p, "caminho não permitido")
+		}
+		if e.URL == "" && e.ZipLoc == nil {
+			return bad("arquivo", p, "sem link de download")
+		}
+	}
+	for _, e := range append(append([]Entry{}, m.Mods...), m.Files...) {
+		if z := e.ZipLoc; z != nil && (z.O < 0 || z.C < 0 || (z.M != 0 && z.M != 8)) {
+			return bad("arquivo", e.File+e.Path, "posição no zip inválida")
+		}
+	}
+	return nil
 }
 
 // ---------- sincronização ----------
@@ -342,6 +420,10 @@ func syncAll(prof string, man *Manifest) error {
 					continue
 				}
 				z := j.e.ZipLoc
+				if z.O-start+z.C > int64(len(buf)) {
+					finish(j, errors.New("o Drive enviou o arquivo incompleto"))
+					continue
+				}
 				raw := buf[z.O-start : z.O-start+z.C]
 				data := raw
 				if z.M == 8 {
@@ -439,7 +521,7 @@ func launchGame(cfg *Config) {
 		fmt.Println("\nNão achei o CurseForge/launcher do Minecraft automaticamente.")
 		fmt.Println("Arraste aqui o atalho/programa que abre o Minecraft e aperte Enter")
 		fmt.Print("(ou só Enter para pular e abrir você mesmo): ")
-		ans, _ := in.ReadString('\n')
+		ans, _ := readLine()
 		ans = strings.Trim(strings.TrimSpace(ans), "\"")
 		if ans == "" || !exists(ans) {
 			fmt.Println("Ok! Abra o jogo pelo seu launcher e entre no servidor.")
@@ -500,13 +582,9 @@ func saveConfig(c Config) {
 }
 
 func waitLine(d time.Duration) string {
-	ch := make(chan string, 1)
-	go func() {
-		s, _ := in.ReadString('\n')
-		ch <- s
-	}()
+	flushInput()
 	select {
-	case s := <-ch:
+	case s := <-lines:
 		return s
 	case <-time.After(d):
 		return ""
