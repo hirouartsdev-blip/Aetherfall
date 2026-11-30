@@ -212,6 +212,9 @@ func run() error {
 	if err := setupOfficialLauncher(cfg.Profile, man); err != nil {
 		return fmt.Errorf("os mods estão prontos, mas não consegui preparar o NeoForge: %v", err)
 	}
+	if err := checkCurseForgeLoader(cfg.Profile, man); err != nil {
+		return err
+	}
 	launchGame(&cfg)
 	return nil
 }

@@ -54,7 +54,7 @@ const GUIDE={
   cf:[
     'Instale o **CurseForge** (curseforge.com/download/app), abra e escolha **Minecraft**.|Se já tem o CurseForge, pule este passo.',
     'Clique em **Create Custom Profile** (Criar perfil personalizado).',
-    'Nome: **Aetherfall**. Versão do jogo: **1.21.1**. Mod loader: **NeoForge** (a versão recomendada). Clique em **Create**.',
+    'Nome: **Aetherfall**. Versão do jogo: **1.21.1**. Mod loader: **NeoForge**, versão **21.1.265 ou mais nova** (escolha a mais nova da lista). Clique em **Create**.|Se o perfil já existe com NeoForge mais velho: 3 pontinhos do perfil > Profile Options > Modloader version.',
     'Memória: no CurseForge, engrenagem (**Settings**) > **Minecraft** > **Allocated Memory**: coloque **8 GB**.|Se o PC tiver só 8 GB de RAM no total, use 6 GB.',
     'Aqui no Aetherfall Launcher, clique em **PASTA** e escolha **...\\curseforge\\minecraft\\Instances\\Aetherfall**.|Ela aparece na lista. Se não aparecer: no CurseForge, botão direito no perfil > Open Folder, e escolha essa pasta em PROCURAR OUTRA PASTA.',
     'Clique em **ATUALIZAR E JOGAR**.|Na primeira vez ele baixa todos os mods; pode levar alguns minutos.',
@@ -168,7 +168,10 @@ window.ae={
   onDone(r){
     setBusy(false);
     if(!r.ok){
-      setMsg(r.error,true);addLog('ERRO: '+r.error);go.textContent='TENTAR DE NOVO';return;
+      setMsg(r.error,true);addLog('ERRO: '+r.error);go.textContent='TENTAR DE NOVO';
+      // mensagem inteira numa caixa (na linha de status ela fica cortada)
+      modal({title:r.error.startsWith('Quase lá')?'FALTA SÓ UM PASSO':'ALGO DEU ERRADO',text:r.error,buttons:[{label:'OK',onClick:closeModal}]});
+      return;
     }
     if(state.info&&state.man)state.info.lastVersion=state.man.version;
     fill.style.width='100%';go.textContent=mainLabel();

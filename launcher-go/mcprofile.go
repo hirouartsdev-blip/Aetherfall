@@ -217,6 +217,48 @@ func ensureLauncherProfile(mcDir, gameDir, versionID string) error {
 	return os.Rename(tmp, p)
 }
 
+// minNeoForge é o NeoForge mínimo que os mods do pack aceitam (o Curios 9.6.1 pede 21.1.265).
+// O campo "neoforge" do manifest, se existir, manda mais.
+const minNeoForge = "21.1.265"
+
+func requiredNeoForge(man *Manifest) string {
+	if v := strings.TrimSpace(man.NeoForge); v != "" {
+		return v
+	}
+	return minNeoForge
+}
+
+// curseforgeNeoForge lê a versão do NeoForge do perfil do CurseForge (minecraftinstance.json).
+func curseforgeNeoForge(profile string) string {
+	data, err := os.ReadFile(filepath.Join(profile, "minecraftinstance.json"))
+	if err != nil {
+		return ""
+	}
+	var inst struct {
+		BaseModLoader struct {
+			Name string `json:"name"`
+		} `json:"baseModLoader"`
+	}
+	if json.Unmarshal(data, &inst) != nil {
+		return ""
+	}
+	return strings.TrimPrefix(strings.ToLower(inst.BaseModLoader.Name), "neoforge-")
+}
+
+// checkCurseForgeLoader impede abrir o jogo com um NeoForge velho demais no perfil do CurseForge.
+func checkCurseForgeLoader(profile string, man *Manifest) error {
+	if usesOfficialLauncher(profile) {
+		return nil
+	}
+	have, need := curseforgeNeoForge(profile), requiredNeoForge(man)
+	if have == "" || !newerVersion(need, have) {
+		return nil
+	}
+	return fmt.Errorf("os mods estão certos, mas o perfil do CurseForge está com o NeoForge %s e o pack precisa do %s ou mais novo. "+
+		"No CurseForge: clique nos 3 pontinhos do perfil > Profile Options > Modloader version > escolha a 21.1 mais nova > Confirm. "+
+		"Depois clique em JOGAR aqui de novo", have, need)
+}
+
 // setupOfficialLauncher garante NeoForge + instalação "Aetherfall" para quem usa o Minecraft Launcher.
 func setupOfficialLauncher(profile string, man *Manifest) error {
 	if !usesOfficialLauncher(profile) {

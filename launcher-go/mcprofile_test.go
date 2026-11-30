@@ -87,6 +87,33 @@ func TestMemoryDefault8GB(t *testing.T) {
 	}
 }
 
+func TestCurseForgeLoaderCheck(t *testing.T) {
+	base := t.TempDir()
+	prof := filepath.Join(base, "curseforge", "minecraft", "Instances", "mel hi")
+	os.MkdirAll(prof, 0o755)
+	write := func(v string) {
+		os.WriteFile(filepath.Join(prof, "minecraftinstance.json"),
+			[]byte(`{"name":"mel hi","baseModLoader":{"name":"neoforge-`+v+`","forgeVersion":"`+v+`"}}`), 0o644)
+	}
+	man := &Manifest{}
+	write("21.1.259")
+	if err := checkCurseForgeLoader(prof, man); err == nil {
+		t.Error("NeoForge 21.1.259 deveria ser recusado (precisa 21.1.265)")
+	}
+	write("21.1.268")
+	if err := checkCurseForgeLoader(prof, man); err != nil {
+		t.Errorf("21.1.268 deveria passar: %v", err)
+	}
+	man.NeoForge = "21.1.300"
+	if err := checkCurseForgeLoader(prof, man); err == nil {
+		t.Error("manifest pedindo 21.1.300 deveria recusar 21.1.268")
+	}
+	os.Remove(filepath.Join(prof, "minecraftinstance.json"))
+	if err := checkCurseForgeLoader(prof, man); err != nil {
+		t.Errorf("sem minecraftinstance.json não dá para saber; não deveria bloquear: %v", err)
+	}
+}
+
 func TestEnsureLauncherProfileLeavesBrokenFile(t *testing.T) {
 	mc := t.TempDir()
 	p := filepath.Join(mc, "launcher_profiles.json")

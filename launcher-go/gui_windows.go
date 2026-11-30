@@ -337,6 +337,9 @@ func (g *gui) update() *doneMsg {
 	if err := setupOfficialLauncher(prof, man); err != nil {
 		return &doneMsg{Error: "Os mods estão prontos, mas não consegui preparar o NeoForge: " + err.Error()}
 	}
+	if err := checkCurseForgeLoader(prof, man); err != nil {
+		return &doneMsg{Error: "Quase lá! " + err.Error() + "."}
+	}
 
 	g.mu.Lock()
 	g.cfg.LastVersion = man.Version
