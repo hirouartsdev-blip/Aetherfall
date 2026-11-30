@@ -1,0 +1,291 @@
+//go:build windows
+
+package main
+
+// Janela gráfica do launcher (WebView2, que já vem no Windows 10/11).
+// A página fica em ui/ (embutida no exe) e é servida só para este PC (127.0.0.1).
+// Se o WebView2 não existir, runGUI devolve false e o launcher usa o modo texto.
+
+import (
+	"embed"
+	"encoding/json"
+	"fmt"
+	"io/fs"
+	"net"
+	"net/http"
+	"path/filepath"
+	"strings"
+	"sync"
+	"time"
+
+	webview2 "github.com/jchv/go-webview2"
+)
+
+//go:embed ui
+var uiFiles embed.FS
+
+type gui struct {
+	w  webview2.WebView
+	mu sync.Mutex
+
+	cfg     Config
+	man     *Manifest
+	manErr  error
+	manDone chan struct{}
+	busy    bool
+}
+
+func runGUI() bool {
+	sub, err := fs.Sub(uiFiles, "ui")
+	if err != nil {
+		return false
+	}
+	ln, err := net.Listen("tcp", "127.0.0.1:0")
+	if err != nil {
+		return false
+	}
+	files := http.FileServer(http.FS(sub))
+	go http.Serve(ln, http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Cache-Control", "no-store")
+		files.ServeHTTP(w, r)
+	}))
+
+	w := webview2.NewWithOptions(webview2.WebViewOptions{
+		DataPath:  filepath.Join(filepath.Dir(cfgPath()), "webview2"),
+		AutoFocus: true,
+		WindowOptions: webview2.WindowOptions{
+			Title: "Aetherfall Launcher", Width: 1180, Height: 700, IconId: 1, Center: true,
+		},
+	})
+	if w == nil {
+		ln.Close()
+		return false
+	}
+	defer w.Destroy()
+	w.SetSize(960, 600, webview2.HintMin)
+
+	g := &gui{w: w, cfg: loadConfig()}
+	rep = &guiReporter{g: g}
+	w.Bind("aeInit", g.init)
+	w.Bind("aeSetProfile", g.setProfile)
+	w.Bind("aePickFolder", func() { go func() { g.emit("onFolderPicked", pickFolderDialog()) }() })
+	w.Bind("aeStart", g.start)
+	w.Bind("aePickGame", g.pickGame)
+	w.Bind("aeSkipGame", func() { g.emit("onDone", doneMsg{OK: true}) })
+	w.Bind("aeClose", func() { w.Terminate() })
+
+	w.Navigate("http://" + ln.Addr().String() + "/index.html")
+	w.Run()
+	return true
+}
+
+// emit chama ae.<nome>(args...) na página, a partir de qualquer goroutine.
+func (g *gui) emit(name string, args ...any) {
+	parts := make([]string, len(args))
+	for i, a := range args {
+		b, _ := json.Marshal(a)
+		parts[i] = string(b)
+	}
+	js := fmt.Sprintf("window.ae&&ae.%s(%s)", name, strings.Join(parts, ","))
+	g.w.Dispatch(func() { g.w.Eval(js) })
+}
+
+type initInfo struct {
+	Profile     string   `json:"profile"`
+	ProfileOK   bool     `json:"profileOk"`
+	Candidates  []string `json:"candidates"`
+	LastVersion string   `json:"lastVersion"`
+}
+
+type manifestInfo struct {
+	Version   string        `json:"version"`
+	Server    string        `json:"server"`
+	Changelog []ChangeEntry `json:"changelog"`
+	Embedded  bool          `json:"embedded"`
+}
+
+type doneMsg struct {
+	OK        bool   `json:"ok"`
+	Error     string `json:"error,omitempty"`
+	Launched  bool   `json:"launched"`
+	ServerMsg string `json:"serverMsg,omitempty"`
+}
+
+// init é chamado quando a página abre: devolve o perfil salvo e começa a buscar o manifest.
+func (g *gui) init() initInfo {
+	g.mu.Lock()
+	defer g.mu.Unlock()
+	if g.manDone == nil || g.manErr != nil {
+		g.manDone = make(chan struct{})
+		g.man, g.manErr = nil, nil
+		go g.fetchManifest(g.manDone)
+	} else if g.man != nil {
+		go g.sendManifest(g.man) // página recarregada: manda de novo
+	}
+	return initInfo{
+		Profile:     g.cfg.Profile,
+		ProfileOK:   g.cfg.Profile != "" && isDir(g.cfg.Profile),
+		Candidates:  candidates(),
+		LastVersion: g.cfg.LastVersion,
+	}
+}
+
+func (g *gui) fetchManifest(done chan struct{}) {
+	man, err := getManifest()
+	if err == nil {
+		err = validateManifest(man)
+	}
+	g.mu.Lock()
+	g.man, g.manErr = man, err
+	g.mu.Unlock()
+	close(done)
+	if err != nil {
+		g.emit("onManifestError", "Não consegui ler a lista de mods: "+err.Error())
+		return
+	}
+	g.sendManifest(man)
+}
+
+func (g *gui) sendManifest(man *Manifest) {
+	g.emit("onManifest", manifestInfo{
+		Version: man.Version, Server: man.Server, Changelog: man.Changelog,
+		Embedded: man.embedded,
+	})
+}
+
+type profileResult struct {
+	OK    bool   `json:"ok"`
+	Path  string `json:"path,omitempty"`
+	Error string `json:"error,omitempty"`
+}
+
+func (g *gui) setProfile(p string) profileResult {
+	p = filepath.Clean(strings.Trim(strings.TrimSpace(p), `"`))
+	if strings.EqualFold(filepath.Base(p), "mods") {
+		p = filepath.Dir(p)
+	}
+	if p == "." || !isDir(p) {
+		return profileResult{Error: "Pasta não encontrada: " + p}
+	}
+	g.mu.Lock()
+	g.cfg.Profile = p
+	saveConfig(g.cfg)
+	g.mu.Unlock()
+	return profileResult{OK: true, Path: p}
+}
+
+// start atualiza tudo e abre o jogo. Roda em segundo plano; o resultado chega em ae.onDone.
+func (g *gui) start() bool {
+	g.mu.Lock()
+	if g.busy {
+		g.mu.Unlock()
+		return false
+	}
+	g.busy = true
+	g.mu.Unlock()
+	go func() {
+		res := g.update()
+		g.mu.Lock()
+		g.busy = false
+		g.mu.Unlock()
+		if res != nil {
+			g.emit("onDone", *res)
+		}
+	}()
+	return true
+}
+
+func (g *gui) update() *doneMsg {
+	g.mu.Lock()
+	done, prof := g.manDone, g.cfg.Profile
+	g.mu.Unlock()
+	if done == nil {
+		return &doneMsg{Error: "A lista de mods ainda não foi carregada."}
+	}
+	<-done
+	g.mu.Lock()
+	man, err := g.man, g.manErr
+	g.mu.Unlock()
+	if err != nil {
+		return &doneMsg{Error: "Não consegui ler a lista de mods: " + err.Error()}
+	}
+	if prof == "" || !isDir(prof) {
+		return &doneMsg{Error: "Escolha a pasta do perfil (botão PASTA)."}
+	}
+	if err := syncAll(prof, man); err != nil {
+		return &doneMsg{Error: err.Error() + " — confira sua internet e tente de novo."}
+	}
+
+	res := doneMsg{OK: true}
+	if added, err := addServer(prof, man.Server); err != nil {
+		res.ServerMsg = "Não consegui pôr o servidor na lista do jogo: " + err.Error()
+	} else if added {
+		res.ServerMsg = "Servidor Aetherfall adicionado na sua lista de Multijogador."
+	}
+
+	g.mu.Lock()
+	g.cfg.LastVersion = man.Version
+	game := g.cfg.Game
+	if game == "" || !exists(game) {
+		game = findGameLauncher()
+	}
+	if game != "" {
+		g.cfg.Game = game
+	}
+	saveConfig(g.cfg)
+	g.mu.Unlock()
+
+	if game == "" {
+		if res.ServerMsg != "" {
+			rep.Status(res.ServerMsg)
+		}
+		g.emit("onNeedGame")
+		return nil // a página responde com aePickGame ou aeSkipGame
+	}
+	rep.Status("Abrindo " + filepath.Base(game) + "...")
+	if err := startDetached(game); err != nil {
+		return &doneMsg{OK: true, ServerMsg: res.ServerMsg, Error: "Não consegui abrir o jogo: " + err.Error()}
+	}
+	res.Launched = true
+	return &res
+}
+
+func (g *gui) pickGame() {
+	go func() {
+		p := pickFileDialog()
+		if p == "" {
+			g.emit("onNeedGame")
+			return
+		}
+		g.mu.Lock()
+		g.cfg.Game = p
+		saveConfig(g.cfg)
+		g.mu.Unlock()
+		if err := startDetached(p); err != nil {
+			g.emit("onDone", doneMsg{OK: false, Error: "Não consegui abrir o programa: " + err.Error()})
+			return
+		}
+		g.emit("onDone", doneMsg{OK: true, Launched: true})
+	}()
+}
+
+// guiReporter manda status e progresso para a página (o progresso no máximo ~15x por segundo).
+type guiReporter struct {
+	g    *gui
+	mu   sync.Mutex
+	last time.Time
+}
+
+func (r *guiReporter) Status(msg string) { r.g.emit("onStatus", msg) }
+
+func (r *guiReporter) Progress(done, total int, name string) {
+	r.mu.Lock()
+	defer r.mu.Unlock()
+	if done < total && time.Since(r.last) < 65*time.Millisecond {
+		return
+	}
+	r.last = time.Now()
+	r.g.emit("onProgress", done, total, name)
+}
+
+func (r *guiReporter) ProgressEnd() {}

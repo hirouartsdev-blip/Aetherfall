@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aetherfall Launcher</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap">
+<style>
+/* Layout: capa animada ocupando a janela, painel de novidades à direita, controles sobre a parte de baixo da capa */
+:root{
+  --void:#0d0a24; --panel:#1a1440; --edge:#4b3a9a; --violet:#b98cff; --aether:#9fd8ff;
+  --stone:#e9e4f5; --grass:#5fd35a; --grass-d:#2f8a3a; --text:#efeaff; --dim:#a79bd6; --bad:#ff7b7b;
+  --pixel:"Press Start 2P","Courier New",monospace; --term:"VT323","Consolas",monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;background:var(--void);color:var(--text);font-family:var(--term);font-size:20px;overflow:hidden;user-select:none}
+.win{height:100%;display:grid;grid-template-columns:minmax(0,1fr) 300px}
+.stage{position:relative;min-width:0;overflow:hidden;background:#2a1f6a}
+.art{position:absolute;inset:0;overflow:hidden}
+.layer{position:absolute;inset:-1.5%;transition:transform .4s ease-out}
+.breath{position:absolute;inset:0;animation:breathe 20s ease-in-out infinite alternate}
+@keyframes breathe{from{transform:scale(1)}to{transform:scale(1.025) translateY(-.6%)}}
+.art canvas{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;image-rendering:pixelated}
+.vignette{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,#0000 55%,#0a061f99 100%)}
+.dock{position:absolute;left:0;right:0;bottom:0;padding:48px 20px 18px;background:linear-gradient(#0000,#0d0a24d9 40%,#0d0a24f2);display:grid;gap:10px}
+.status{display:flex;justify-content:space-between;gap:14px;font-size:22px;text-shadow:2px 2px 0 #000;min-width:0}
+.status #msg{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.status #msg.err{color:var(--bad)}
+.status .v{color:var(--violet);font-variant-numeric:tabular-nums;white-space:nowrap}
+.bar{height:18px;background:#000;border:3px solid #000;box-shadow:inset 0 0 0 2px #3a2f66}
+.fill{height:100%;width:0;background:repeating-linear-gradient(90deg,var(--grass) 0 14px,var(--grass-d) 14px 16px);box-shadow:inset 0 -4px 0 #0003,inset 0 3px 0 #fff4;transition:width .15s steps(4)}
+.row{display:flex;gap:10px;align-items:stretch}
+button{font-family:var(--pixel);cursor:pointer;border:3px solid #000;color:var(--text)}
+button:focus-visible{outline:3px solid var(--violet);outline-offset:2px}
+.btn{flex:1;font-size:15px;color:#fff;padding:17px 10px;background:#4b9b3a;box-shadow:inset 3px 3px 0 #8fe07a,inset -3px -3px 0 #2a5e1f;text-shadow:2px 2px 0 #1d3f15}
+.btn:hover{background:#56b043}
+.btn:active{box-shadow:inset -3px -3px 0 #8fe07a,inset 3px 3px 0 #2a5e1f}
+.btn[disabled]{background:#4a4466;box-shadow:inset 3px 3px 0 #7a7399,inset -3px -3px 0 #2a2540;color:#cfc8ee;cursor:default;text-shadow:none}
+.ghost{font-size:9px;background:#3b2f6e;box-shadow:inset 3px 3px 0 #6d5bb5,inset -3px -3px 0 #221a45;padding:0 14px}
+.ghost:hover{background:#46388a}
+.ghost[disabled]{opacity:.5;cursor:default}
+.log{display:none;max-height:120px;overflow:auto;font-size:17px;color:var(--dim);background:#000b;padding:6px 10px;user-select:text}
+.log.open{display:block}
+aside{border-left:4px solid #000;background:var(--panel);display:flex;flex-direction:column;min-width:0;min-height:0}
+aside header{padding:16px 16px 12px;font-family:var(--pixel);font-size:10px;color:var(--violet);border-bottom:3px solid #000;box-shadow:0 3px 0 var(--edge)}
+.feed{overflow:auto;padding:14px 16px;display:grid;gap:18px;align-content:start;flex:1;min-height:0}
+.empty{color:var(--dim);font-size:18px}
+.ver h3{margin:0 0 6px;font-family:var(--pixel);font-size:9px;color:var(--stone);display:flex;gap:8px;align-items:center;flex-wrap:wrap;line-height:1.5}
+.tag{font-size:7px;padding:3px 5px;background:#7b4fd6;color:#fff}
+.tag.mine{background:#2d2560;color:var(--dim)}
+.ver time{display:block;color:var(--dim);font-size:17px;margin-bottom:4px}
+.ver ul{margin:0;padding:0;list-style:none;display:grid;gap:3px;line-height:1.05}
+.ver li{padding-left:18px;position:relative}
+.ver li::before{content:"";position:absolute;left:2px;top:7px;width:8px;height:8px;background:var(--k,var(--aether))}
+.ver li.add{--k:var(--grass)} .ver li.fix{--k:#ffd25a} .ver li.del{--k:#ff6b6b}
+.legend{padding:10px 16px;border-top:3px solid #000;font-size:16px;color:var(--dim);display:flex;gap:12px;flex-wrap:wrap}
+.legend i{display:inline-block;width:8px;height:8px;margin-right:5px;background:var(--k)}
+.srv{padding:0 16px 12px;font-size:16px;color:var(--dim);user-select:text;word-break:break-all}
+.modal{position:fixed;inset:0;background:#07051acc;display:grid;place-items:center;z-index:10;padding:20px}
+.modal[hidden]{display:none}
+.box{width:min(640px,100%);max-height:100%;overflow:auto;background:var(--panel);border:4px solid #000;box-shadow:0 0 0 4px var(--edge),0 18px 60px #000c;padding:20px;display:grid;gap:14px}
+.box h2{margin:0;font-family:var(--pixel);font-size:12px;line-height:1.6;color:var(--violet)}
+.box p{margin:0;color:var(--dim);font-size:19px;line-height:1.1}
+.choices{display:grid;gap:8px}
+.choice{font-family:var(--term);font-size:19px;text-align:left;padding:10px 12px;background:#2a2160;box-shadow:inset 2px 2px 0 #5a4aa5,inset -2px -2px 0 #160f33;word-break:break-all}
+.choice:hover{background:#352a78}
+.box .row{justify-content:flex-end;flex-wrap:wrap}
+.box .ghost{padding:12px 14px}
+@media (prefers-reduced-motion:reduce){.breath{animation:none}.fill{transition:none}}
+</style>
+</head>
+<body>
+<div class="win">
+  <div class="stage">
+    <div class="art" role="img" aria-label="Ilhas flutuantes de Aetherfall com castelo, portal e cachoeiras">
+      <div class="layer" id="layer"><div class="breath">
+        <canvas id="art" width="1536" height="1024"></canvas>
+        <canvas id="fx" width="384" height="256"></canvas>
+      </div></div>
+      <div class="vignette"></div>
+    </div>
+    <div class="dock">
+      <div class="status"><span id="msg">Carregando...</span><span class="v" id="pct"></span></div>
+      <div class="bar"><div class="fill" id="fill"></div></div>
+      <div class="row">
+        <button class="btn" id="go" disabled>ATUALIZAR E JOGAR</button>
+        <button class="ghost" id="logbtn" aria-expanded="false">DETALHES</button>
+        <button class="ghost" id="cfg">PASTA</button>
+      </div>
+      <div class="log" id="log"></div>
+    </div>
+  </div>
+  <aside>
+    <header>NOVIDADES DO PACK</header>
+    <div class="feed" id="feed"><p class="empty">Buscando as novidades...</p></div>
+    <p class="srv" id="srv"></p>
+    <div class="legend"><span><i style="--k:var(--grass)"></i>novo</span><span><i style="--k:#ffd25a"></i>corrigido</span><span><i style="--k:#ff6b6b"></i>removido</span></div>
+  </aside>
+</div>
+
+<div class="modal" id="modal" hidden>
+  <div class="box" role="dialog" aria-modal="true" aria-labelledby="mtitle">
+    <h2 id="mtitle"></h2>
+    <p id="mtext"></p>
+    <div class="choices" id="mchoices"></div>
+    <div class="row" id="mbuttons"></div>
+  </div>
+</div>
+
+<script src="capa.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

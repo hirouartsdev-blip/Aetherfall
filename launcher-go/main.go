@@ -14,7 +14,6 @@ import (
 	"io"
 	"net/http"
 	"os"
-	"os/exec"
 	"path/filepath"
 	"sort"
 	"strings"
@@ -53,11 +52,28 @@ type Manifest struct {
 	Zip     string  `json:"zip"`
 	Mods    []Entry `json:"mods"`
 	Files   []Entry `json:"files"`
+	// Opcional (o launcher antigo ignora): novidades mostradas na janela, da mais nova para a mais antiga.
+	Changelog []ChangeEntry `json:"changelog,omitempty"`
+
+	embedded bool // true quando veio da lista embutida no exe (sem internet/Drive fora)
+}
+
+type ChangeEntry struct {
+	Version string       `json:"version"`
+	Date    string       `json:"date,omitempty"`
+	Items   []ChangeItem `json:"items"`
+}
+
+// ChangeItem.Type: "add" (novo), "fix" (corrigido), "del" (removido) ou vazio.
+type ChangeItem struct {
+	Type string `json:"type,omitempty"`
+	Text string `json:"text"`
 }
 
 type Config struct {
-	Profile string `json:"profile"`
-	Game    string `json:"game"`
+	Profile     string `json:"profile"`
+	Game        string `json:"game"`
+	LastVersion string `json:"lastVersion,omitempty"` // última versão do pack instalada neste PC
 }
 
 type job struct {
@@ -70,27 +86,33 @@ var (
 	client = &http.Client{Timeout: 10 * time.Minute}
 	// Todas as leituras do teclado passam por este canal. Um único goroutine lê o
 	// stdin, então uma pergunta com tempo esgotado não "rouba" a próxima resposta.
-	lines = make(chan string)
+	lines     = make(chan string)
+	inputOnce sync.Once
 )
 
-func init() {
-	go func() {
-		r := bufio.NewReader(os.Stdin)
-		for {
-			s, err := r.ReadString('\n')
-			if s != "" || err == nil {
-				lines <- s
+// startInput liga o leitor do teclado. Só é chamado no modo console, depois que
+// a janela de console existe (o exe gráfico nasce sem console).
+func startInput() {
+	inputOnce.Do(func() {
+		go func() {
+			r := bufio.NewReader(os.Stdin)
+			for {
+				s, err := r.ReadString('\n')
+				if s != "" || err == nil {
+					lines <- s
+				}
+				if err != nil {
+					close(lines)
+					return
+				}
 			}
-			if err != nil {
-				close(lines)
-				return
-			}
-		}
-	}()
+		}()
+	})
 }
 
 // readLine espera uma linha digitada; ok=false se o stdin fechou.
 func readLine() (string, bool) {
+	startInput()
 	flushInput()
 	s, ok := <-lines
 	return s, ok
@@ -98,6 +120,7 @@ func readLine() (string, bool) {
 
 // flushInput descarta o que foi digitado enquanto ninguém estava perguntando nada.
 func flushInput() {
+	startInput()
 	for {
 		select {
 		case _, ok := <-lines:
@@ -111,6 +134,11 @@ func flushInput() {
 }
 
 func main() {
+	if !hasArg("-console") && runGUI() {
+		return
+	}
+	// sem WebView2 (ou com -console): modo texto de sempre
+	ensureConsole()
 	setupConsole()
 	fmt.Println("==============================================")
 	fmt.Println("   AETHERFALL LAUNCHER  -  modpack do servidor")
@@ -161,9 +189,25 @@ func run() error {
 	if err := syncAll(cfg.Profile, man); err != nil {
 		return err
 	}
+	cfg.LastVersion = man.Version
+	saveConfig(cfg)
 	fmt.Println("\nTUDO ATUALIZADO! Servidor:", man.Server)
+	if added, err := addServer(cfg.Profile, man.Server); err != nil {
+		fmt.Println("(não consegui adicionar o servidor na lista do jogo:", err, ")")
+	} else if added {
+		fmt.Println("Servidor Aetherfall adicionado na sua lista de servidores do Minecraft.")
+	}
 	launchGame(&cfg)
 	return nil
+}
+
+func hasArg(a string) bool {
+	for _, s := range os.Args[1:] {
+		if strings.EqualFold(s, a) {
+			return true
+		}
+	}
+	return false
 }
 
 // ---------- perfil ----------
@@ -230,7 +274,7 @@ func pickFolderDialog() string {
 	ps := `[Console]::OutputEncoding=[Text.Encoding]::UTF8; Add-Type -AssemblyName System.Windows.Forms; ` +
 		`$f=New-Object System.Windows.Forms.FolderBrowserDialog; $f.Description='Escolha a pasta do perfil do Minecraft'; ` +
 		`if($f.ShowDialog() -eq 'OK'){ $f.SelectedPath }`
-	out, err := exec.Command("powershell", "-NoProfile", "-STA", "-Command", ps).Output()
+	out, err := hiddenPowerShell(ps).Output()
 	if err != nil {
 		return ""
 	}
@@ -240,17 +284,30 @@ func pickFolderDialog() string {
 // ---------- manifest ----------
 
 func getManifest() (*Manifest, error) {
-	fmt.Println("Buscando a lista de mods do servidor...")
+	rep.Status("Buscando a lista de mods do servidor...")
 	var m Manifest
-	data, err := httpGet(manifestURL, "")
+	// AETHERFALL_MANIFEST (arquivo ou link) permite testar um manifest novo antes de subir no Drive.
+	src := manifestURL
+	if v := os.Getenv("AETHERFALL_MANIFEST"); v != "" {
+		src = v
+	}
+	var data []byte
+	var err error
+	if strings.HasPrefix(src, "http://") || strings.HasPrefix(src, "https://") {
+		data, err = httpGet(src, "")
+	} else {
+		data, err = os.ReadFile(src)
+	}
 	if err == nil && json.Unmarshal(data, &m) == nil && len(m.Mods) > 0 {
-		fmt.Println("Versão do pack:", m.Version)
+		rep.Status("Versão do pack: " + m.Version)
 		return &m, nil
 	}
-	fmt.Println("(não consegui baixar a lista online, usando a lista embutida)")
+	m = Manifest{}
+	rep.Status("(não consegui baixar a lista online, usando a lista embutida)")
 	if err := json.Unmarshal(embeddedManifest, &m); err != nil {
 		return nil, err
 	}
+	m.embedded = true
 	return &m, nil
 }
 
@@ -303,7 +360,7 @@ func syncAll(prof string, man *Manifest) error {
 		json.Unmarshal(b, &state)
 	}
 
-	fmt.Println("Conferindo seus mods...")
+	rep.Status("Conferindo seus mods...")
 	var jobs []job
 	wanted := map[string]bool{}
 	for _, m := range man.Mods {
@@ -328,7 +385,7 @@ func syncAll(prof string, man *Manifest) error {
 		}
 	}
 	if moved > 0 {
-		fmt.Printf("%d mod(s) que não são do servidor foram movidos para %s\n", moved, backupDir)
+		rep.Status(fmt.Sprintf("%d mod(s) que não são do servidor foram movidos para %s", moved, backupDir))
 	}
 
 	for _, f := range man.Files {
@@ -345,10 +402,10 @@ func syncAll(prof string, man *Manifest) error {
 
 	total := len(jobs)
 	if total == 0 {
-		fmt.Println("Você já está com tudo atualizado.")
+		rep.Status("Você já está com tudo atualizado.")
 		return nil
 	}
-	fmt.Printf("Baixando %d arquivo(s)...\n", total)
+	rep.Status(fmt.Sprintf("Baixando %d arquivo(s)...", total))
 
 	var mu sync.Mutex
 	done := 0
@@ -362,7 +419,7 @@ func syncAll(prof string, man *Manifest) error {
 		} else if j.rel != "" {
 			state[j.rel] = j.e.SHA1
 		}
-		fmt.Printf("\r  [%3d%%] %d/%d  %-50.50s", done*100/total, done, total, filepath.Base(j.dest))
+		rep.Progress(done, total, filepath.Base(j.dest))
 	}
 
 	var direct, fromZip []job
@@ -439,7 +496,7 @@ func syncAll(prof string, man *Manifest) error {
 		}(sp)
 	}
 	wg.Wait()
-	fmt.Println()
+	rep.ProgressEnd()
 
 	if b, err := json.MarshalIndent(state, "", " "); err == nil {
 		os.WriteFile(statePath, b, 0o644)

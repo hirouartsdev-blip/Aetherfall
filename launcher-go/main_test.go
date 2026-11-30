@@ -184,6 +184,7 @@ func TestShortRangeResponseDoesNotCrash(t *testing.T) {
 
 func TestWaitLineDoesNotStealNextAnswer(t *testing.T) {
 	// Simula: pergunta de 4s expira, depois o usuário responde a próxima pergunta.
+	startInput()
 	time.Sleep(50 * time.Millisecond)
 	select {
 	case _, ok := <-lines:
