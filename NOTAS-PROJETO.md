@@ -10,8 +10,10 @@
     guarda o original em `servers.dat.antes_do_aetherfall`; não mexe se o arquivo estiver ilegível).
   - `AETHERFALL_MANIFEST=<arquivo ou link>` faz o exe usar outro manifest (para testar antes de subir no Drive).
   Build (Windows): `cd launcher-go && go build -trimpath -ldflags="-s -w -H windowsgui" -o AetherfallLauncher.exe .`
-  Ícone: `launcher-go/winres/icon.png` (gerado por `tools/icone`). Para gravar no exe:
-  `go run github.com/tc-hib/go-winres@v0.3.3 make --arch amd64` dentro de `launcher-go/` (gera o .syso) e compilar.
+  Ícone/versão/manifest do exe: `launcher-go/rsrc_windows_amd64.syso` (já no repo; o `go build` usa sozinho).
+  Para refazer depois de mudar `winres/icon.png` (gerado por `tools/icone`) ou `winres/winres.json`:
+  `go run github.com/tc-hib/go-winres@v0.3.3 make --arch amd64` dentro de `launcher-go/`.
+  O exe declara DPI "per monitor v2": `windowSize()` multiplica o tamanho da janela pelo zoom da tela.
 - O exe lê o manifest do Drive (ID `1zYRU62ygevDyMNeZR-XlcuXZOYc4S-_5`) e, se falhar, usa o `launcher-go/manifest.json` embutido.
 - Mods: 185 baixam direto do Modrinth (campo `url`); os demais e todos os config/resourcepacks/shaderpacks
   são lidos por HTTP Range de dentro do zip público do Drive "Nova pasta.zip" (ID `1IPDEjzwf9MHGbNPb-COjmExVx7v8cm4_`),
@@ -37,5 +39,6 @@
   (publica mods via Releases + manifest no repo). Pode substituir o fluxo do Drive se for mais prático.
 
 ## Ideias pendentes
-- Gravar o ícone no exe (go-winres, ver acima) e publicar a v2.
+- Publicar a v2 no Drive (AetherfallLauncher.zip) depois do OK do dono.
+- Criar sozinho uma instalação "Aetherfall" no Minecraft Launcher oficial (NeoForge + launcher_profiles.json).
 - Automatizar o passo 6 (upload no Drive) com a API do Drive.

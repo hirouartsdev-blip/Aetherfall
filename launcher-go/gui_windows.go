@@ -51,7 +51,7 @@ func runGUI() bool {
 		files.ServeHTTP(w, r)
 	}))
 
-	ww, wh := windowSize()
+	ww, wh, minW, minH := windowSize()
 	w := webview2.NewWithOptions(webview2.WebViewOptions{
 		DataPath:  filepath.Join(filepath.Dir(cfgPath()), "webview2"),
 		AutoFocus: true,
@@ -64,7 +64,7 @@ func runGUI() bool {
 		return false
 	}
 	defer w.Destroy()
-	w.SetSize(720, 450, webview2.HintMin)
+	w.SetSize(int(minW), int(minH), webview2.HintMin)
 
 	g := &gui{w: w, cfg: loadConfig()}
 	rep = &guiReporter{g: g}
@@ -82,16 +82,25 @@ func runGUI() bool {
 }
 
 // windowSize: janela de no máximo 1000x600 e no máximo ~70% da tela, para não cobrir a tela toda.
-func windowSize() (uint, uint) {
-	gsm := syscall.NewLazyDLL("user32.dll").NewProc("GetSystemMetrics")
+// O exe declara "per monitor v2" (winres), então as medidas são em pixels reais: multiplica pelo zoom da tela.
+func windowSize() (w, h, minW, minH uint) {
+	u32 := syscall.NewLazyDLL("user32.dll")
+	s := 1.0
+	if p := u32.NewProc("GetDpiForSystem"); p.Find() == nil {
+		if dpi, _, _ := p.Call(); dpi >= 96 {
+			s = float64(dpi) / 96
+		}
+	}
+	gsm := u32.NewProc("GetSystemMetrics")
 	sw, _, _ := gsm.Call(0) // SM_CXSCREEN
 	sh, _, _ := gsm.Call(1) // SM_CYSCREEN
-	w, h := 1000.0, 600.0
+	fw, fh := 1000*s, 600*s
+	mw, mh := 720*s, 450*s
 	if sw > 0 && sh > 0 {
-		w = min(w, float64(sw)*0.70)
-		h = min(h, float64(sh)*0.72)
+		fw, fh = min(fw, float64(sw)*0.70), min(fh, float64(sh)*0.72)
+		mw, mh = min(mw, float64(sw)*0.9), min(mh, float64(sh)*0.85)
 	}
-	return uint(max(w, 720)), uint(max(h, 450))
+	return uint(max(fw, mw)), uint(max(fh, mh)), uint(mw), uint(mh)
 }
 
 // emit chama ae.<nome>(args...) na página, a partir de qualquer goroutine.
