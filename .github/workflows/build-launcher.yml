@@ -24,7 +24,8 @@ jobs:
       - name: Compilar
         working-directory: launcher-go
         shell: bash
-        run: go build -trimpath -ldflags="-s -w -H windowsgui -X main.launcherVersion=2.0.${{ github.run_number }}" -o AetherfallLauncher.exe .
+        # sem -s -w: exe "enxugado" (sem símbolos) é marcado como suspeito por antivírus com mais frequência
+        run: go build -trimpath -ldflags="-H windowsgui -X main.launcherVersion=2.0.${{ github.run_number }}" -o AetherfallLauncher.exe .
       - name: Zipar e gerar launcher.json (usado pela atualização automática)
         shell: pwsh
         run: |

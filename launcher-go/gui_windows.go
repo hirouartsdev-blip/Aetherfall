@@ -67,6 +67,7 @@ func runGUI() bool {
 		return false
 	}
 	w.SetSize(int(minW), int(minH), webview2.HintMin)
+	dialogOwner = uintptr(w.Window())
 	go cleanupOldExe()
 
 	g := &gui{w: w, cfg: loadConfig()}
@@ -224,11 +225,11 @@ func (g *gui) init() initInfo {
 	_, kind := g.gameApp()
 	return initInfo{
 		LauncherVersion: launcherVersion,
-		Profile:     g.cfg.Profile,
-		ProfileOK:   g.cfg.Profile != "" && isDir(g.cfg.Profile),
-		Candidates:  candidates(),
-		LastVersion: g.cfg.LastVersion,
-		GameKind:    kind,
+		Profile:         g.cfg.Profile,
+		ProfileOK:       g.cfg.Profile != "" && isDir(g.cfg.Profile),
+		Candidates:      candidates(),
+		LastVersion:     g.cfg.LastVersion,
+		GameKind:        kind,
 	}
 }
 

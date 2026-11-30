@@ -1,0 +1,143 @@
+//go:build windows
+
+package main
+
+// Janelas nativas do Windows (escolher pasta/programa) e abertura do jogo pelo ShellExecute.
+// Antes isso era feito com PowerShell e cmd escondidos, o que faz antivírus desconfiarem do exe.
+
+import (
+	"errors"
+	"path/filepath"
+	"runtime"
+	"syscall"
+	"unicode/utf16"
+	"unsafe"
+)
+
+var (
+	modShell32  = syscall.NewLazyDLL("shell32.dll")
+	modComdlg32 = syscall.NewLazyDLL("comdlg32.dll")
+	modOle32    = syscall.NewLazyDLL("ole32.dll")
+
+	procShellExecuteW         = modShell32.NewProc("ShellExecuteW")
+	procSHBrowseForFolderW    = modShell32.NewProc("SHBrowseForFolderW")
+	procSHGetPathFromIDListEx = modShell32.NewProc("SHGetPathFromIDListEx")
+	procGetOpenFileNameW      = modComdlg32.NewProc("GetOpenFileNameW")
+	procCoInitializeEx        = modOle32.NewProc("CoInitializeEx")
+	procCoUninitialize        = modOle32.NewProc("CoUninitialize")
+	procCoTaskMemFree         = modOle32.NewProc("CoTaskMemFree")
+)
+
+// dialogOwner é a janela do launcher (as caixas de diálogo abrem por cima dela).
+var dialogOwner uintptr
+
+func u16(s string) *uint16 { p, _ := syscall.UTF16PtrFromString(s); return p }
+
+// startDetached abre o programa do jogo (exe, atalho .lnk ou .url) como um duplo clique.
+func startDetached(path string) error {
+	r, _, _ := procShellExecuteW.Call(0, uintptr(unsafe.Pointer(u16("open"))), uintptr(unsafe.Pointer(u16(path))),
+		0, uintptr(unsafe.Pointer(u16(filepath.Dir(path)))), 1 /* SW_SHOWNORMAL */)
+	if r <= 32 {
+		return errors.New("o Windows não conseguiu abrir o programa")
+	}
+	return nil
+}
+
+// withCOM roda f numa thread fixa com COM inicializado (as caixas de diálogo precisam disso).
+func withCOM(f func()) {
+	done := make(chan struct{})
+	go func() {
+		runtime.LockOSThread()
+		defer runtime.UnlockOSThread()
+		hr, _, _ := procCoInitializeEx.Call(0, 2 /* COINIT_APARTMENTTHREADED */)
+		if int32(hr) >= 0 {
+			defer procCoUninitialize.Call()
+		}
+		f()
+		close(done)
+	}()
+	<-done
+}
+
+type browseInfo struct {
+	owner       uintptr
+	root        uintptr
+	displayName *uint16
+	title       *uint16
+	flags       uint32
+	callback    uintptr
+	lParam      uintptr
+	image       int32
+}
+
+// pickFolderDialog abre a janela do Windows para escolher a pasta do perfil.
+func pickFolderDialog() (path string) {
+	withCOM(func() {
+		name := make([]uint16, 260)
+		bi := browseInfo{
+			owner:       dialogOwner,
+			displayName: &name[0],
+			title:       u16("Escolha a pasta do perfil do Minecraft 1.21.1 + NeoForge"),
+			flags:       0x1 | 0x10 | 0x40, // BIF_RETURNONLYFSDIRS | BIF_EDITBOX | BIF_NEWDIALOGSTYLE
+		}
+		pidl, _, _ := procSHBrowseForFolderW.Call(uintptr(unsafe.Pointer(&bi)))
+		if pidl == 0 {
+			return
+		}
+		defer procCoTaskMemFree.Call(pidl)
+		buf := make([]uint16, 32768)
+		if r, _, _ := procSHGetPathFromIDListEx.Call(pidl, uintptr(unsafe.Pointer(&buf[0])), uintptr(len(buf)), 0); r != 0 {
+			path = syscall.UTF16ToString(buf)
+		}
+	})
+	return path
+}
+
+type openFileName struct {
+	structSize    uint32
+	owner         uintptr
+	instance      uintptr
+	filter        *uint16
+	customFilter  *uint16
+	maxCustFilter uint32
+	filterIndex   uint32
+	file          *uint16
+	maxFile       uint32
+	fileTitle     *uint16
+	maxFileTitle  uint32
+	initialDir    *uint16
+	title         *uint16
+	flags         uint32
+	fileOffset    uint16
+	fileExtension uint16
+	defExt        *uint16
+	custData      uintptr
+	hook          uintptr
+	templateName  *uint16
+	reserved      uintptr
+	reserved2     uint32
+	flagsEx       uint32
+}
+
+// pickFileDialog abre a janela do Windows para escolher o programa que abre o Minecraft.
+func pickFileDialog() (path string) {
+	withCOM(func() {
+		// pares "descrição\0padrão\0" terminados por \0 extra (por isso utf16.Encode, que aceita os \0)
+		filter := utf16.Encode([]rune("Programas e atalhos\x00*.exe;*.lnk;*.url\x00Todos os arquivos\x00*.*\x00\x00"))
+		buf := make([]uint16, 32768)
+		ofn := openFileName{
+			owner:  dialogOwner,
+			filter: &filter[0],
+			file:   &buf[0],
+			title:  u16("Escolha o programa que abre o Minecraft (CurseForge, Minecraft Launcher...)"),
+			// OFN_FILEMUSTEXIST | OFN_PATHMUSTEXIST | OFN_NOCHANGEDIR | OFN_EXPLORER | OFN_NODEREFERENCELINKS
+			flags: 0x1000 | 0x800 | 0x8 | 0x80000 | 0x100000,
+		}
+		ofn.maxFile = uint32(len(buf))
+		ofn.structSize = uint32(unsafe.Sizeof(ofn))
+		if r, _, _ := procGetOpenFileNameW.Call(uintptr(unsafe.Pointer(&ofn))); r != 0 {
+			path = syscall.UTF16ToString(buf)
+		}
+	})
+	return path
+}

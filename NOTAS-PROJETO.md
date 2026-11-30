@@ -17,7 +17,9 @@
     SHA-256, renomeia o atual para `.old`, coloca o novo e reabre. Build local = versão "dev" (nunca se atualiza).
     Para testar: `AETHERFALL_UPDATE_JSON=<link de um launcher.json>`.
   - Botão mostra "JOGAR" quando `lastVersion` (config) == versão do manifest; senão "ATUALIZAR E JOGAR".
-  Build (Windows): `cd launcher-go && go build -trimpath -ldflags="-s -w -H windowsgui" -o AetherfallLauncher.exe .`
+  Build (Windows): `cd launcher-go && go build -trimpath -ldflags="-H windowsgui" -o AetherfallLauncher.exe .`
+  (sem `-s -w` e sem PowerShell/cmd escondidos: isso fazia antivírus acusarem o exe; diálogos e abertura do jogo
+  usam a API do Windows em `dialogs_windows.go`).
   Ícone/versão/manifest do exe: `launcher-go/rsrc_windows_amd64.syso` (já no repo; o `go build` usa sozinho).
   Os ícones `winres/icon-*.png` (16 a 256 px, pixel exato, sem suavização) saem de `tools/icone`:
   `cd tools/icone && go run main.go ../../launcher-go/winres`.

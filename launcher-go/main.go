@@ -280,17 +280,6 @@ func chooseProfile() (string, error) {
 	}
 }
 
-func pickFolderDialog() string {
-	ps := `[Console]::OutputEncoding=[Text.Encoding]::UTF8; Add-Type -AssemblyName System.Windows.Forms; ` +
-		`$f=New-Object System.Windows.Forms.FolderBrowserDialog; $f.Description='Escolha a pasta do perfil do Minecraft'; ` +
-		`if($f.ShowDialog() -eq 'OK'){ $f.SelectedPath }`
-	out, err := hiddenPowerShell(ps).Output()
-	if err != nil {
-		return ""
-	}
-	return strings.TrimSpace(string(out))
-}
-
 // ---------- manifest ----------
 
 func getManifest() (*Manifest, error) {

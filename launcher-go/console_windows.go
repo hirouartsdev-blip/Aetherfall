@@ -4,8 +4,6 @@ package main
 
 import (
 	"os"
-	"os/exec"
-	"strings"
 	"syscall"
 )
 
@@ -41,29 +39,4 @@ func ensureConsole() {
 func uintptrStr(s string) uintptr {
 	p, _ := syscall.UTF16PtrFromString(s)
 	return uintptr(unsafePointer(p))
-}
-
-func startDetached(path string) error {
-	cmd := exec.Command("cmd", "/c", "start", "", path)
-	cmd.SysProcAttr = &syscall.SysProcAttr{HideWindow: true}
-	return cmd.Start()
-}
-
-func hiddenPowerShell(script string) *exec.Cmd {
-	cmd := exec.Command("powershell", "-NoProfile", "-STA", "-Command", script)
-	cmd.SysProcAttr = &syscall.SysProcAttr{HideWindow: true}
-	return cmd
-}
-
-// pickFileDialog abre a janela do Windows para escolher o programa que abre o Minecraft.
-func pickFileDialog() string {
-	ps := `[Console]::OutputEncoding=[Text.Encoding]::UTF8; Add-Type -AssemblyName System.Windows.Forms; ` +
-		`$f=New-Object System.Windows.Forms.OpenFileDialog; $f.Title='Escolha o programa que abre o Minecraft (CurseForge, Minecraft Launcher...)'; ` +
-		`$f.Filter='Programas e atalhos|*.exe;*.lnk;*.url|Todos os arquivos|*.*'; $f.DereferenceLinks=$false; ` +
-		`if($f.ShowDialog() -eq 'OK'){ $f.FileName }`
-	out, err := hiddenPowerShell(ps).Output()
-	if err != nil {
-		return ""
-	}
-	return strings.TrimSpace(string(out))
 }
