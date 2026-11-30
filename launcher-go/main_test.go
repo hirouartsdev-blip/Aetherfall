@@ -151,9 +151,23 @@ func TestSyncEndToEnd(t *testing.T) {
 	}
 
 	// segunda execução: nada para baixar
+	if err := syncAll(prof, man); err != nil {
+		t.Fatalf("segunda execução falhou: %v", err)
+	}
+
+	// o jogador mexeu numa config e apagou um mod: a próxima execução desfaz tudo
+	os.WriteFile(filepath.Join(prof, "config", "a.toml"), []byte("a = 999\n"), 0o644)
+	os.Remove(filepath.Join(prof, "mods", "fromzip.jar"))
+	if err := syncAll(prof, man); err != nil {
+		t.Fatal(err)
+	}
+	check("config/a.toml", files["Nova pasta/config/a.toml"])
+	check("mods/fromzip.jar", files["Nova pasta/mods/fromzip.jar"])
+
+	// com tudo certo, não precisa nem do servidor
 	srv.Close()
 	if err := syncAll(prof, man); err != nil {
-		t.Fatalf("segunda execução tentou baixar de novo: %v", err)
+		t.Fatalf("execução sem diferenças tentou baixar: %v", err)
 	}
 }
 

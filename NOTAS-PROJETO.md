@@ -36,6 +36,8 @@
   usando `zipOffset` {o = offset dos dados, c = tamanho comprimido, m = 0 store / 8 deflate}. Tudo é verificado por SHA-1.
 - Estado por jogador: `<perfil>/.aetherfall_state.json`; config do exe: `%APPDATA%\AetherfallLauncher\config.json`.
 - Mods que não estão no manifest são movidos para `<perfil>/mods_removidos_aetherfall`.
+- Toda execução confere TUDO pelo SHA-1 (mods e config/resourcepacks/shaderpacks) e corrige qualquer diferença;
+  configs mexidas pelo jogador voltam ao padrão do servidor.
 - Pasta pública no Drive: "Aetherfall Launcher" (ID `1dbdc_MUUrR34HlTmAf2kzadrATzMKepm`), com `AetherfallLauncher.zip` e `manifest.json`.
 
 ## Como publicar uma atualização do modpack (fluxo atual, via Drive)

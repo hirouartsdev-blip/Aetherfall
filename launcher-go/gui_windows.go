@@ -208,6 +208,15 @@ type doneMsg struct {
 	Error     string `json:"error,omitempty"`
 	Launched  bool   `json:"launched"`
 	ServerMsg string `json:"serverMsg,omitempty"`
+	Hint      string `json:"hint,omitempty"` // o que fazer no programa do jogo (ex. em qual perfil dar Play)
+}
+
+// playHint diz em qual perfil/instalação clicar, para a pessoa não abrir um perfil que o launcher não cuida.
+func playHint(profile string) string {
+	if usesOfficialLauncher(profile) {
+		return "No Minecraft Launcher, deixe \"Aetherfall\" selecionado e clique em JOGAR."
+	}
+	return "No CurseForge, dê Play no perfil \"" + filepath.Base(profile) + "\"."
 }
 
 // init é chamado quando a página abre: devolve o perfil salvo e começa a buscar o manifest.
@@ -353,6 +362,7 @@ func (g *gui) update() *doneMsg {
 		return &doneMsg{OK: true, ServerMsg: res.ServerMsg, Error: "Não consegui abrir o jogo: " + err.Error()}
 	}
 	res.Launched = true
+	res.Hint = playHint(prof)
 	return &res
 }
 
@@ -366,12 +376,13 @@ func (g *gui) pickGame() {
 		g.mu.Lock()
 		g.cfg.Game = p
 		saveConfig(g.cfg)
+		prof := g.cfg.Profile
 		g.mu.Unlock()
 		if err := startDetached(p); err != nil {
 			g.emit("onDone", doneMsg{OK: false, Error: "Não consegui abrir o programa: " + err.Error()})
 			return
 		}
-		g.emit("onDone", doneMsg{OK: true, Launched: true})
+		g.emit("onDone", doneMsg{OK: true, Launched: true, Hint: playHint(prof)})
 	}()
 }
 

@@ -176,8 +176,10 @@ window.ae={
     if(r.launched){
       // fecha logo depois de abrir o jogo, para não ficar ocupando memória
       go.disabled=true;cfgbtn.disabled=true;
-      setMsg('Minecraft aberto! Fechando o launcher...');
-      setTimeout(()=>aeClose(),2000);
+      // mostra em qual perfil clicar (dá tempo de ler) e fecha
+      setMsg(r.hint||'Minecraft aberto! Fechando o launcher...');
+      if(r.hint)addLog(r.hint);
+      setTimeout(()=>aeClose(),r.hint?5000:2000);
     }else setMsg('Tudo atualizado! Abra o jogo pelo seu launcher e entre no servidor.');
   }
 };

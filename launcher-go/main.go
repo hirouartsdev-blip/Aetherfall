@@ -392,12 +392,11 @@ func syncAll(prof string, man *Manifest) error {
 		rep.Status(fmt.Sprintf("%d mod(s) que não são do servidor foram movidos para %s", moved, backupDir))
 	}
 
+	// configs/resourcepacks/shaderpacks: confere o conteúdo de verdade toda vez, para desfazer
+	// qualquer diferença do servidor (inclusive arquivo mexido depois de instalado)
 	for _, f := range man.Files {
 		dest := filepath.Join(prof, filepath.FromSlash(f.Path))
-		if state[f.Path] == f.SHA1 && exists(dest) {
-			continue
-		}
-		if exists(dest) && fileSHA1(dest) == f.SHA1 {
+		if fi, err := os.Stat(dest); err == nil && !fi.IsDir() && (f.Size == 0 || fi.Size() == f.Size) && fileSHA1(dest) == f.SHA1 {
 			state[f.Path] = f.SHA1
 			continue
 		}
@@ -600,7 +599,7 @@ func launchGame(cfg *Config) {
 	if usesOfficialLauncher(cfg.Profile) {
 		fmt.Println("No Minecraft Launcher, deixe selecionada a instalação Aetherfall e clique em Jogar.")
 	} else {
-		fmt.Println("No launcher, abra o perfil Aetherfall (1.21.1 NeoForge) e clique em Jogar.")
+		fmt.Printf("No CurseForge, dê Play no perfil %q.\n", filepath.Base(cfg.Profile))
 	}
 }
 
