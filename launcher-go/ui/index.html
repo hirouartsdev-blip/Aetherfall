@@ -15,7 +15,7 @@
 }
 *{box-sizing:border-box}
 html,body{height:100%;margin:0;background:var(--void);color:var(--text);font-family:var(--term);font-size:20px;overflow:hidden;user-select:none}
-.win{height:100%;display:grid;grid-template-columns:minmax(0,1fr) 300px}
+.win{height:100%;display:grid;grid-template-columns:minmax(0,1fr) clamp(210px,27vw,290px)}
 .stage{position:relative;min-width:0;overflow:hidden;background:#2a1f6a}
 .art{position:absolute;inset:0;overflow:hidden}
 .layer{position:absolute;inset:-1.5%;transition:transform .4s ease-out}
@@ -56,7 +56,7 @@ aside header{padding:16px 16px 12px;font-family:var(--pixel);font-size:10px;colo
 .ver li.add{--k:var(--grass)} .ver li.fix{--k:#ffd25a} .ver li.del{--k:#ff6b6b}
 .legend{padding:10px 16px;border-top:3px solid #000;font-size:16px;color:var(--dim);display:flex;gap:12px;flex-wrap:wrap}
 .legend i{display:inline-block;width:8px;height:8px;margin-right:5px;background:var(--k)}
-.srv{padding:0 16px 12px;font-size:16px;color:var(--dim);user-select:text;word-break:break-all}
+.srv{padding:0 16px 12px;font-size:16px;color:var(--dim);user-select:text;overflow-wrap:anywhere}
 .modal{position:fixed;inset:0;background:#07051acc;display:grid;place-items:center;z-index:10;padding:20px}
 .modal[hidden]{display:none}
 .box{width:min(640px,100%);max-height:100%;overflow:auto;background:var(--panel);border:4px solid #000;box-shadow:0 0 0 4px var(--edge),0 18px 60px #000c;padding:20px;display:grid;gap:14px}
@@ -67,6 +67,19 @@ aside header{padding:16px 16px 12px;font-family:var(--pixel);font-size:10px;colo
 .choice:hover{background:#352a78}
 .box .row{justify-content:flex-end;flex-wrap:wrap}
 .box .ghost{padding:12px 14px}
+/* janelas menores (notebooks): tudo um pouco mais compacto */
+@media (max-height:620px),(max-width:960px){
+  body{font-size:18px}
+  .dock{padding:36px 14px 12px;gap:8px}
+  .status{font-size:19px}
+  .bar{height:14px}
+  .btn{font-size:12px;padding:13px 8px}
+  .ghost{font-size:8px;padding:0 10px}
+  aside header{padding:12px 12px 10px;font-size:9px}
+  .feed{padding:10px 12px;gap:14px}
+  .ver li,.empty{font-size:17px}
+  .legend,.srv{font-size:15px;padding-left:12px;padding-right:12px}
+}
 @media (prefers-reduced-motion:reduce){.breath{animation:none}.fill{transition:none}}
 </style>
 </head>

@@ -16,6 +16,7 @@ import (
 	"path/filepath"
 	"strings"
 	"sync"
+	"syscall"
 	"time"
 
 	webview2 "github.com/jchv/go-webview2"
@@ -50,11 +51,12 @@ func runGUI() bool {
 		files.ServeHTTP(w, r)
 	}))
 
+	ww, wh := windowSize()
 	w := webview2.NewWithOptions(webview2.WebViewOptions{
 		DataPath:  filepath.Join(filepath.Dir(cfgPath()), "webview2"),
 		AutoFocus: true,
 		WindowOptions: webview2.WindowOptions{
-			Title: "Aetherfall Launcher", Width: 1180, Height: 700, IconId: 1, Center: true,
+			Title: "Aetherfall Launcher", Width: ww, Height: wh, IconId: 1, Center: true,
 		},
 	})
 	if w == nil {
@@ -62,7 +64,7 @@ func runGUI() bool {
 		return false
 	}
 	defer w.Destroy()
-	w.SetSize(960, 600, webview2.HintMin)
+	w.SetSize(720, 450, webview2.HintMin)
 
 	g := &gui{w: w, cfg: loadConfig()}
 	rep = &guiReporter{g: g}
@@ -77,6 +79,19 @@ func runGUI() bool {
 	w.Navigate("http://" + ln.Addr().String() + "/index.html")
 	w.Run()
 	return true
+}
+
+// windowSize: janela de no máximo 1000x600 e no máximo ~70% da tela, para não cobrir a tela toda.
+func windowSize() (uint, uint) {
+	gsm := syscall.NewLazyDLL("user32.dll").NewProc("GetSystemMetrics")
+	sw, _, _ := gsm.Call(0) // SM_CXSCREEN
+	sh, _, _ := gsm.Call(1) // SM_CYSCREEN
+	w, h := 1000.0, 600.0
+	if sw > 0 && sh > 0 {
+		w = min(w, float64(sw)*0.70)
+		h = min(h, float64(sh)*0.72)
+	}
+	return uint(max(w, 720)), uint(max(h, 450))
 }
 
 // emit chama ae.<nome>(args...) na página, a partir de qualquer goroutine.
