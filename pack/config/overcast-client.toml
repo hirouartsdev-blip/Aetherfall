@@ -1,0 +1,146 @@
+[clouds]
+	#Draw Cloud's Cloudy Clouds (and hide the game's own).
+	enabled = true
+	#A preset fills in the look below; CUSTOM keeps your own numbers.
+	#DEFAULT: clouds at 160, 8-block cells, 4 km. LOW_AND_NEAR: the game's own height and reach.
+	#STYLIZED: toon style, chunky pixels. HIGH_AND_HUGE: the sky scaled 8x, clouds over a kilometre up, 32 km.
+	#Allowed Values: CUSTOM, DEFAULT, LOW_AND_NEAR, STYLIZED, HIGH_AND_HUGE
+	preset = "CUSTOM"
+	#The bottom of the low clouds, blocks (before the scale).
+	# Default: 192.0
+	# Range: 16.0 ~ 4000.0
+	cloudHeight = 248.0
+	#Multiplies every height and size: the clouds look the same from the ground, but are larger and higher.
+	#On an integrated server this is the world's scale; a dedicated server uses its own config.
+	# Default: 1.0
+	# Range: 0.25 ~ 32.0
+	scale = 1.0
+	#How far clouds are drawn, blocks at scale 1 (multiplied by the scale).
+	# Default: 4096
+	# Range: 512 ~ 65536
+	drawDistance = 4096
+	#Unused since the shape menu (key H, /overcast menu) took over the cell size, the smoothing, the smallest piece and the shapes; those live in config/overcast-shapes.json.
+	# Default: 4
+	# Range: 2 ~ 32
+	cellSize = 4
+	#Clouds are drawn at 1/N of the screen resolution: 1 is sharp, 2 the default, 3-4 chunky and cheap.
+	# Default: 2
+	# Range: 1 ~ 4
+	pixelSize = 2
+	#Under a temporal upscaler (Temporal Upscaling draws the frame smaller and enlarges it after): true keeps the cloud layers at the SCREEN's size, as they are without the upscaler (the cloud detail and a shader pack's fat pixels stay the screen's; about 0.3 ms more a frame at 5120x1440 than false); false draws them at the smaller size (cheaper; the cloud detail is coarser by the upscaler's ratio). No difference without an upscaler.
+	targetsFollowWindow = true
+	#Without a shader pack: SOFT shading like Simple Clouds, or TOON bands.
+	#Allowed Values: SOFT, TOON
+	style = "SOFT"
+	#Clouds built of cubes, like the game's own blocks (the voxel look).
+	#WITHOUT_SHADERS (the default): while no shader pack draws the clouds; under a pack that knows the mod (Wisp) they are the painted clouds.
+	#ALWAYS: under such a pack too. OFF: never.
+	#The cubes' size on the screen, their soft outline and their shading are the studio's (key H, Studio, the Sky tab; config/overcast-shapes.json).
+	#Allowed Values: OFF, WITHOUT_SHADERS, ALWAYS
+	voxels = "WITHOUT_SHADERS"
+	#Unused: the shape menu's mode (PUFFS, SIMPLE_CLOUDS, OVERCAST) is in config/overcast-shapes.json.
+	#Allowed Values: PUFFS, SIMPLE_CLOUDS, OVERCAST
+	shapes = "PUFFS"
+	#Simple Clouds shapes drawn as that mod draws them, in 8-block cubes; off, a smooth surface through the same shapes.
+	cubes = false
+	#Unused: the shape menu's Min piece (config/overcast-shapes.json).
+	# Default: 24.0
+	# Range: 0.0 ~ 64.0
+	minPiece = 24.0
+	#Unused: the shape menu's Smoothing (config/overcast-shapes.json).
+	# Default: 1.0
+	# Range: 0.0 ~ 1.0
+	smoothing = 1.0
+	#Cloud opacity without a shader pack.
+	# Default: 0.92
+	# Range: 0.3 ~ 1.0
+	opacity = 0.78
+	lowClouds = true
+	midClouds = true
+	highClouds = true
+	#High clouds as meshes (the old look). Off, the high clouds are the veil: a translucent sheet of streaks the shaders draw (the shape menu's Veil tab).
+	highMesh = true
+
+[light]
+	#Clouds shade the land.
+	shadows = true
+	# Default: 0.55
+	# Range: 0.0 ~ 1.0
+	shadowStrength = 0.55
+	#The inside of a cloud is the cloud itself: a dense fog in the cloud's own tones, lighter under its sunward
+	#side and toward the way out, the land and the player veiled by their distance. Flying in, the cloud's cubes
+	#give way to it right before you; flying out, it thins until you are through.
+	#With and without a shader pack. Costs nothing unless the camera is at or in a cloud.
+	cloudInterior = true
+	#With cloudInterior off (or under a shader pack that does not know it): a plain cloud-coloured fog while the
+	#camera is inside a cloud.
+	insideFog = true
+	#How far you see inside a cloud, blocks (the fog takes about two thirds of what is this far off).
+	#Smaller: a thicker cloud.
+	# Default: 10.0
+	# Range: 4.0 ~ 64.0
+	interiorSight = 10.0
+	#Up close the painted clouds turn into cubes (the same cloud and the same colours, stepped instead of
+	#curved). The steps grow out of the smooth cloud as you come near, so there is no place where it changes;
+	#from further off the clouds are the painted ones.
+	#(Without a shader pack the voxels setting above can build the clouds of cubes at any distance instead.)
+	nearVoxels = true
+	#The edge of those cubes, blocks. Their layers lie on the game's block layers; across, they ride with the cloud.
+	# Default: 2.0
+	# Range: 1.0 ~ 8.0
+	nearVoxelSize = 2.0
+	#How near a cloud's surface must be for its cubes to begin to form, blocks;
+	#they are whole at half this distance. 0: by the cubes' size on the screen (they begin where a cube is
+	#about as wide as one of the clouds' fat pixels, so no step can be seen coming; never nearer than 128).
+	# Default: 0.0
+	# Range: 0.0 ~ 2048.0
+	nearVoxelDistance = 0.0
+
+[rain]
+	#The rain you see and hear follows the clouds over you, not the game's world-wide weather.
+	localRain = true
+	#Rain under far storms, in slanted columns that thicken as it comes near, without a shader pack (the Wisp pack has its own Far rain switch).
+	rainCurtains = true
+	#The mod draws the rain and snow: slanted with the wind, splashes shaped by what they hit (ground, puddles, water), rain visible far off. Off, the game's own.
+	ownRain = true
+	#How many drops the mod's rain carries: 1 about the game's own, 2 twice as many.
+	# Default: 1.0
+	# Range: 0.25 ~ 3.0
+	rainDensity = 1.0
+	#How wide a far drop is, in screen pixels (the near ones are the game's own size).
+	# Default: 2.0
+	# Range: 1.0 ~ 4.0
+	rainPixel = 2.0
+
+[world]
+	#-1 mostly clear .. 1 mostly overcast (the world setting in singleplayer).
+	# Default: 0.0
+	# Range: -1.0 ~ 1.0
+	coverageBias = 0.0
+	#How many thunderstorms live at a time, 0 none .. 2 many.
+	# Default: 1.0
+	# Range: 0.0 ~ 2.0
+	stormFrequency = 1.0
+	#How fast the weather changes; 1 turns a cumulus field over in about twenty minutes.
+	# Default: 1.0
+	# Range: 0.1 ~ 10.0
+	evolutionSpeed = 1.0
+	#The internal wind, blocks per second at scale 1 (Living Wind's own strength maps onto it when installed).
+	# Default: 1.2
+	# Range: 0.0 ~ 30.0
+	windSpeed = 1.2
+	#WEATHER: the weather decides (every kind of cloud, rain and storms that come and go).
+	#The others are a climate: the weather still differs from place to place and moves, but leans that way.
+	#FAIR: mostly fair-weather cumulus with some high streaks, few storms. HUMID: towering cumulus. BUNS: stratocumulus.
+	#OVERCAST: grey stratus sheets. STORM: thunderstorms. The rain and thunder follow the clouds.
+	#The world setting in singleplayer (the clouds menu's Sky); a dedicated server uses its own.
+	#Allowed Values: WEATHER, FAIR, HUMID, BUNS, OVERCAST, STORM
+	sky = "WEATHER"
+
+[performance]
+	#Worker threads that build cloud meshes; 0 picks from the cores.
+	# Default: 0
+	# Range: 0 ~ 16
+	meshThreads = 0
+	#Numbers on the screen: chunks, vertices, build times, the weather at the camera.
+	debugHud = false
