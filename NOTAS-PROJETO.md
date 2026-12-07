@@ -60,3 +60,9 @@
 - Publicar a v2 no Drive (AetherfallLauncher.zip) depois do OK do dono.
 - Criar sozinho uma instalação "Aetherfall" no Minecraft Launcher oficial (NeoForge + launcher_profiles.json).
 - Automatizar o passo 6 (upload no Drive) com a API do Drive.
+
+## Configs do pack (desde 2026.12.06)
+- O manifest do Drive tem `files` com link do GitHub (`pack/config/` no repo, URL presa a um commit):
+  `DistantHorizons.toml` (100 chunks, `enableCloudRendering = false` para não duplicar as nuvens) e
+  `overcast-client.toml` (nuvens do Cloud's Cloudy Clouds). O launcher força essas configs a cada abertura.
+- Para mudar: troque o arquivo em `pack/config/`, faça commit/push, e no manifest atualize url (novo commit), sha1 e size.
