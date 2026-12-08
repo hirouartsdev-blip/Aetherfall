@@ -66,3 +66,9 @@
   `DistantHorizons.toml` (100 chunks, `enableCloudRendering = false` para não duplicar as nuvens) e
   `overcast-client.toml` (nuvens do Cloud's Cloudy Clouds). O launcher força essas configs a cada abertura.
 - Para mudar: troque o arquivo em `pack/config/`, faça commit/push, e no manifest atualize url (novo commit), sha1 e size.
+
+## Configuração de vídeo do anfitrião (manifest 2026.12.07-2215)
+- Campo opcional `hostVideo` no manifest: `{version, options (chaves do options.txt), files (config/, resourcepacks/, shaderpacks/)}`. Launcher antigo ignora.
+- Launcher (`launcher-go/hostvideo.go`): caixinha aplica UMA vez (config `hostVideo`/`hostVideoApplied`); "Restaurar" zera `hostVideoApplied`. Backup em `options.txt.antes_do_anfitriao`.
+- Dados em `pack/host/` (copiados da instância Minezinho; `pack/host/options.json` = opções escolhidas, sem fov/guiScale/fullscreen).
+- Shaders "+ Aetherfall Nuvens" (padrão já com nuvens da shader desligadas) e Wisp vão para todos via `files`.
