@@ -126,8 +126,17 @@ void main() {
     }
 
     float alpha = cloudA * (1.0 - mistA) + mistA;
+    vec3 col = alpha > 0.0 ? (cloudCol * cloudA * (1.0 - mistA) + mistCol * mistA) / alpha : vec3(0.0);
+
+    // com a câmera dentro da nuvem a tela inteira vira a névoa da nuvem (sem ver as divisas entre as bolotas)
+    float inside = smoothstep(0.3, 0.62, clamp(afParam(1).y, 0.0, 1.0));
+    if (inside > 0.0) {
+        vec3 fogCol = mix(shadeC, litC, 0.62);
+        float a2 = 1.0 - (1.0 - alpha) * (1.0 - inside);
+        col = (fogCol * inside + col * alpha * (1.0 - inside)) / max(a2, 1.0e-4);
+        alpha = a2;
+    }
     if (alpha <= 0.004) discard;
-    vec3 col = (cloudCol * cloudA * (1.0 - mistA) + mistCol * mistA) / alpha;
 
 #ifdef AF_GAMMA_OUT
     vec3 outCol = col * AF_GAIN;                      // Complementary trabalha com a cor sem linearizar

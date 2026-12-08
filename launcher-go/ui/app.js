@@ -140,6 +140,7 @@ window.ae={
     else setMsg('Seu pack está em dia. Clique para jogar.');
     if(!state.busy)go.textContent=mainLabel();
     go.disabled=state.busy||!state.info?.profileOk;
+    hostVideoUI(m);
   },
   // atualização do próprio launcher
   onLauncherUpdate(v){
@@ -209,6 +210,26 @@ go.onclick=()=>{
   if(!state.info?.profileOk){askProfile();return}
   setBusy(true);go.textContent=upToDate()?'CONFERINDO...':'ATUALIZANDO...';fill.style.width='0';log.replaceChildren();state.lastLogged='';
   aeStart();
+};
+// configuração de vídeo do anfitrião (opcional): aplicada uma vez; depois a pessoa muda o que quiser
+function hvNote(){
+  const on=$('hvbox').checked,done=state.info?.hostVideoDone;
+  $('hvnote').textContent=!on?'Desligado: suas opções de vídeo ficam como estão.'
+    :done?'Já aplicada. Pode mudar o que quiser no jogo; o launcher não troca de novo.'
+    :'Vai ser aplicada no próximo JOGAR (feche o Minecraft antes).';
+}
+function hostVideoUI(m){
+  if(!m.hasHostVideo||typeof aeSetHostVideo!=='function'){$('hv').hidden=true;return}
+  $('hv').hidden=false;$('hvbox').checked=!!state.info?.hostVideo;hvNote();
+}
+$('hvbox').onchange=async e=>{
+  const done=await aeSetHostVideo(e.target.checked);
+  if(state.info)state.info.hostVideo=e.target.checked,state.info.hostVideoDone=done;hvNote();
+};
+$('hvreset').onclick=async()=>{
+  await aeResetHostVideo();
+  if(state.info)state.info.hostVideo=true,state.info.hostVideoDone=false;
+  $('hvbox').checked=true;hvNote();addLog('A configuração de vídeo do anfitrião será aplicada no próximo JOGAR.');
 };
 logbtn.onclick=()=>{const o=log.classList.toggle('open');logbtn.setAttribute('aria-expanded',o)};
 cfgbtn.onclick=()=>askProfile();

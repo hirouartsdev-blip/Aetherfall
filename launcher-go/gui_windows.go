@@ -102,6 +102,8 @@ func runGUI() bool {
 	w.Bind("aeSkipGame", func() { g.emit("onDone", doneMsg{OK: true}) })
 	w.Bind("aeClose", func() { w.Terminate() })
 	w.Bind("aeOpenGameApp", g.openGameApp)
+	w.Bind("aeSetHostVideo", g.setHostVideo)
+	w.Bind("aeResetHostVideo", g.resetHostVideo)
 
 	w.Navigate("http://" + ln.Addr().String() + "/index.html")
 	w.Run()
@@ -189,6 +191,8 @@ type initInfo struct {
 	GameKind    string   `json:"gameKind"` // "curseforge", "minecraft", "modrinth" ou "" (nenhum achado)
 
 	LauncherVersion string `json:"launcherVersion"`
+	HostVideo       bool   `json:"hostVideo"`
+	HostVideoDone   bool   `json:"hostVideoDone"`
 }
 
 // gameApp devolve o programa que abre o jogo (o salvo ou o achado no PC) e de que tipo ele é.
@@ -223,6 +227,7 @@ type manifestInfo struct {
 	Server    string        `json:"server"`
 	Changelog []ChangeEntry `json:"changelog"`
 	Embedded  bool          `json:"embedded"`
+	HasHostVideo bool `json:"hasHostVideo"`
 }
 
 type doneMsg struct {
@@ -261,6 +266,8 @@ func (g *gui) init() initInfo {
 		Candidates:      candidates(),
 		LastVersion:     g.cfg.LastVersion,
 		GameKind:        kind,
+		HostVideo:       g.cfg.HostVideo,
+		HostVideoDone:   g.cfg.HostVideoApplied != "",
 	}
 }
 
@@ -283,7 +290,7 @@ func (g *gui) fetchManifest(done chan struct{}) {
 func (g *gui) sendManifest(man *Manifest) {
 	g.emit("onManifest", manifestInfo{
 		Version: man.Version, Server: man.Server, Changelog: man.Changelog,
-		Embedded: man.embedded,
+		Embedded: man.embedded, HasHostVideo: man.HostVideo != nil,
 	})
 }
 
@@ -351,6 +358,19 @@ func (g *gui) update() *doneMsg {
 	}
 
 	res := doneMsg{OK: true}
+	g.mu.Lock()
+	due := hostVideoDue(&g.cfg, man)
+	g.mu.Unlock()
+	if due {
+		if err := applyHostVideo(prof, man.HostVideo); err != nil {
+			res.ServerMsg = "Não consegui aplicar a configuração de vídeo do anfitrião: " + err.Error()
+		} else {
+			g.mu.Lock()
+			g.cfg.HostVideoApplied = man.HostVideo.Version
+			saveConfig(g.cfg)
+			g.mu.Unlock()
+		}
+	}
 	if added, err := addServer(prof, man.Server); err != nil {
 		res.ServerMsg = "Não consegui pôr o servidor na lista do jogo: " + err.Error()
 	} else if added {
@@ -431,3 +451,23 @@ func (r *guiReporter) Progress(done, total int, name string) {
 }
 
 func (r *guiReporter) ProgressEnd() {}
+
+// setHostVideo liga/desliga a caixinha. Ligar aplica a configuração do anfitrião no próximo JOGAR (se ainda não foi
+// aplicada); desligar não desfaz nada, só deixa de oferecer.
+func (g *gui) setHostVideo(on bool) bool {
+	g.mu.Lock()
+	defer g.mu.Unlock()
+	g.cfg.HostVideo = on
+	saveConfig(g.cfg)
+	return g.cfg.HostVideoApplied != ""
+}
+
+// resetHostVideo: "Restaurar" -- a configuração do anfitrião volta a ser aplicada no próximo JOGAR.
+func (g *gui) resetHostVideo() bool {
+	g.mu.Lock()
+	defer g.mu.Unlock()
+	g.cfg.HostVideo = true
+	g.cfg.HostVideoApplied = ""
+	saveConfig(g.cfg)
+	return true
+}

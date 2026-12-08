@@ -57,6 +57,8 @@ type Manifest struct {
 	Changelog []ChangeEntry `json:"changelog,omitempty"`
 	// Opcional: versão do NeoForge do servidor (ex. "21.1.270"). Sem ela, usa serverNeoForge (mcprofile.go).
 	NeoForge string `json:"neoforge,omitempty"`
+	// Opcional: configuração de vídeo do anfitrião, aplicada só para quem marcar a caixinha (hostvideo.go).
+	HostVideo *HostVideo `json:"hostVideo,omitempty"`
 
 	embedded bool // true quando veio da lista embutida no exe (sem internet/Drive fora)
 }
@@ -79,6 +81,9 @@ type Config struct {
 	LastVersion string `json:"lastVersion,omitempty"` // última versão do pack instalada neste PC
 	// mods que não são do servidor e que a pessoa escolheu manter (não são apagados nem perguntados de novo)
 	KeepMods []string `json:"keepMods,omitempty"`
+	// caixinha "usar a configuração de vídeo do anfitrião" e a versão dela já aplicada ("" = aplicar no próximo JOGAR)
+	HostVideo        bool   `json:"hostVideo,omitempty"`
+	HostVideoApplied string `json:"hostVideoApplied,omitempty"`
 }
 
 type job struct {
@@ -204,6 +209,13 @@ func run() error {
 	decideExtras = keepWithMemory(&cfg, consoleAskKeep)
 	if err := syncAll(cfg.Profile, man); err != nil {
 		return err
+	}
+	if hostVideoDue(&cfg, man) {
+		if err := applyHostVideo(cfg.Profile, man.HostVideo); err != nil {
+			fmt.Println("(não consegui aplicar a configuração de vídeo do anfitrião:", err, ")")
+		} else {
+			cfg.HostVideoApplied = man.HostVideo.Version
+		}
 	}
 	cfg.LastVersion = man.Version
 	saveConfig(cfg)
@@ -366,6 +378,9 @@ func validateManifest(m *Manifest) error {
 		if e.URL == "" && e.ZipLoc == nil {
 			return bad("arquivo", p, "sem link de download")
 		}
+	}
+	if err := validateHostVideo(m.HostVideo); err != nil {
+		return err
 	}
 	for _, e := range append(append([]Entry{}, m.Mods...), m.Files...) {
 		if z := e.ZipLoc; z != nil && (z.O < 0 || z.C < 0 || (z.M != 0 && z.M != 8)) {

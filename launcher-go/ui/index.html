@@ -58,6 +58,11 @@ aside header{padding:16px 16px 12px;font-family:var(--pixel);font-size:10px;colo
 .legend i{display:inline-block;width:8px;height:8px;margin-right:5px;background:var(--k)}
 .srv{padding:0 16px 12px;font-size:16px;color:var(--dim);user-select:text}
 .srv span{display:block;color:var(--text)}
+.hv{padding:0 16px 12px;font-size:15px;color:var(--dim)}
+.hv label{display:flex;gap:8px;align-items:center;color:var(--text);cursor:pointer}
+.hv input{width:16px;height:16px;accent-color:#6d5bb5}
+.hv p{margin:6px 0}
+.hv .ghost{padding:8px 10px;font-size:8px}
 .lver{margin-top:-6px;font-size:14px;opacity:.8}
 .guide{width:min(760px,100%)}
 .tabs{display:flex;gap:8px;flex-wrap:wrap}
@@ -125,6 +130,11 @@ aside header{padding:16px 16px 12px;font-family:var(--pixel);font-size:10px;colo
     <div class="feed" id="feed"><p class="empty">Buscando as novidades...</p></div>
     <p class="srv" id="srv"></p>
     <p class="srv lver" id="lver"></p>
+    <div class="hv" id="hv" hidden>
+      <label><input type="checkbox" id="hvbox"> Usar a configuração de vídeo do anfitrião</label>
+      <p id="hvnote"></p>
+      <button class="ghost" id="hvreset" title="Aplica de novo a configuração do anfitrião no próximo JOGAR">RESTAURAR CONFIG. DO ANFITRIÃO</button>
+    </div>
     <div class="legend"><span><i style="--k:var(--grass)"></i>novo</span><span><i style="--k:#ffd25a"></i>corrigido</span><span><i style="--k:#ff6b6b"></i>removido</span></div>
   </aside>
 </div>

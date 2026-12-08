@@ -59,6 +59,12 @@ def patch(src, dst, fam):
                 data = vsh.encode()
             elif rel == "shaders/world0/gbuffers_clouds.fsh":
                 data = fsh.encode()
+            elif rel in ("shaders/lib/settings.glsl", "shaders/lib/common.glsl"):
+                # padrão da própria shader já sem as nuvens dela (funciona mesmo sem o .txt de opções)
+                key, val = prof["option"]
+                text = data.decode("utf-8", errors="surrogateescape")
+                text = re.sub(r"(?m)^(\s*#define\s+" + key + r"\s+)-?\d+", lambda m: m.group(1) + val, text, count=1)
+                data = text.encode("utf-8", errors="surrogateescape")
             elif rel == "shaders/shaders.properties":
                 text = data.decode("utf-8", errors="surrogateescape")
                 # o mod só passa as nuvens se o jogo não estiver com as nuvens desligadas pela shader
