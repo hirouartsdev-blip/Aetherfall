@@ -49,6 +49,28 @@ neoForge {
 repositories {
     maven { url = 'https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/' ; content { includeGroup 'software.bernie.geckolib' } }
     maven { url = 'https://dl.cloudsmith.io/public/tslat/sbl/maven/' ; content { includeGroup 'net.tslat.smartbrainlib' } }
+    maven { url = 'https://api.modrinth.com/maven' ; content { includeGroup 'maven.modrinth' } }
+}
+
+// Módulos opcionais (compatibilidade): só para compilar. O jar do mod não leva nada disso e o mod
+// funciona sem esses mods instalados. Versões = as do Aetherfall (Create 6.0.10, Aeronautics 1.3.3, Sable 2.0.6).
+configurations { compatJars { transitive = false } }
+dependencies {
+    compatJars 'maven.modrinth:create:UjX6dr61'
+    compatJars 'maven.modrinth:create-aeronautics:demX2roU'
+    compatJars 'maven.modrinth:sable:fg9dTRz9'
+}
+// Aeronautics, Simulated e o "companion" do Sable vêm dentro de outros jars (jar-in-jar): tira para fora.
+var extractCompatJars = tasks.register('extractCompatJars', Sync) {
+    from(configurations.compatJars)
+    from({ configurations.compatJars.collect { zipTree(it).matching { include 'META-INF/jarjar/*.jar' } } }) {
+        eachFile { path = name }
+        includeEmptyDirs = false
+    }
+    into layout.buildDirectory.dir('compat-libs')
+}
+dependencies {
+    compileOnly files({ fileTree(layout.buildDirectory.dir('compat-libs')).files }) { builtBy extractCompatJars }
 }
 
 dependencies {
