@@ -85,7 +85,7 @@ public final class SettlementEconomy {
         boolean stocked = reserve >= 2f * config.reserveDays();
         int[] r = new int[12];
         building(buildings, stock, r, true);
-        gathering(stock, survey, demand, hungry, random, r);
+        gathering(farm, stock, survey, demand, hungry, now, random, r);
         crafting(farm, stock, demand, r);
         farming(farm, stock, residents, stocked, now, random, r);
         husbandry(farm, stock, survey, hungry, now, random, r);
@@ -111,16 +111,19 @@ public final class SettlementEconomy {
      * só é procurada com a reserva baixa. O rendimento cai quando a região tem pouco do recurso.
      *
      * <p>A coleta abstrata não muda o mundo (as árvores continuam lá); a coleta física, perto dos
-     * jogadores, é outra etapa.
+     * jogadores, é outra etapa. Recurso com reposição limitada (madeira) tem cota diária: a aldeia
+     * só tira por dia o que a região repõe, nunca mais que isso.
      */
-    private void gathering(Stock stock, Survey survey, Map<Key, Integer> demand, boolean hungry,
-                           SplittableRandom random, int[] r) {
+    private void gathering(Farm farm, Stock stock, Survey survey, Map<Key, Integer> demand, boolean hungry,
+                           long now, SplittableRandom random, int[] r) {
+        long day = Math.floorDiv(now, dev.aetherfall.lwe.sim.time.SimTime.TICKS_PER_DAY);
         while (credits.getOrDefault(WorkKind.GATHER, 0f) >= 1f) {
             GatherDef best = null;
             float bestScore = 0f;
             for (GatherDef g : gatherables) {
                 float avail = g.availability(survey);
                 if (avail <= 0f) continue;
+                if (farm.takenOn(day, g.id()) >= g.dailyQuota(survey)) continue;
                 int want = g.food() ? (hungry ? config.rawTarget() * 4 : 0)
                         : g.stockTarget() + demand.getOrDefault(g.item(), 0);
                 int have = stock.count(g.item());
@@ -133,7 +136,10 @@ public final class SettlementEconomy {
             if (stock.freeSlots() <= RESERVED_SLOTS) return;
             spend(WorkKind.GATHER, 1f);
             int n = round(best.perWorkerHour() * best.availability(survey), random);
+            int quota = best.dailyQuota(survey);
+            if (quota != Integer.MAX_VALUE) n = Math.min(n, quota - farm.takenOn(day, best.id()));
             int got = stock.in(best.item(), n, StockReason.PRODUCED);
+            if (quota != Integer.MAX_VALUE) farm.take(day, best.id(), got);
             r[8] += got;
             if (got < n) return; // estoque cheio
         }

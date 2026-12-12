@@ -17,9 +17,12 @@ import java.util.List;
  * @param food          é comida: só é coletado com prioridade quando a reserva está baixa
  * @param blocks        blocos ou tags ({@code #minecraft:logs}) que o levantamento conta; usado só do lado do jogo
  * @param stockTarget   quanto os coletores mantêm guardado sem ninguém pedir (0 = só coletam quando uma obra pede)
+ * @param regrowthPerDay quanto a região repõe por dia, como fração do que o levantamento achou (0 = sem limite).
+ *                      Madeira usa isto: a aldeia só tira por dia o que a floresta replantada consegue repor,
+ *                      então a coleta abstrata nunca desmata a região.
  */
 public record GatherDef(Key id, Key item, float perWorkerHour, int saturation, boolean everywhere, boolean food,
-                        List<String> blocks, int stockTarget) {
+                        List<String> blocks, int stockTarget, float regrowthPerDay) {
     public static final Codec<GatherDef> CODEC = RecordCodecBuilder.create(i -> i.group(
             Key.CODEC.fieldOf("id").forGetter(GatherDef::id),
             Key.CODEC.fieldOf("item").forGetter(GatherDef::item),
@@ -28,8 +31,33 @@ public record GatherDef(Key id, Key item, float perWorkerHour, int saturation, b
             Codec.BOOL.optionalFieldOf("everywhere", false).forGetter(GatherDef::everywhere),
             Codec.BOOL.optionalFieldOf("food", false).forGetter(GatherDef::food),
             Codec.STRING.listOf().optionalFieldOf("blocks", List.of()).forGetter(GatherDef::blocks),
-            Codec.intRange(0, 100_000).optionalFieldOf("stock_target", 0).forGetter(GatherDef::stockTarget)
+            Codec.intRange(0, 100_000).optionalFieldOf("stock_target", 0).forGetter(GatherDef::stockTarget),
+            Codec.floatRange(0, 1).optionalFieldOf("regrowth_per_day", 0f).forGetter(GatherDef::regrowthPerDay)
     ).apply(i, GatherDef::new));
+
+    /** Sem limite de reposição (pedra, areia, argila...). */
+    public GatherDef(Key id, Key item, float perWorkerHour, int saturation, boolean everywhere, boolean food,
+                     List<String> blocks, int stockTarget) {
+        this(id, item, perWorkerHour, saturation, everywhere, food, blocks, stockTarget, 0f);
+    }
+
+    /** O mesmo recurso, contando também estes blocos no levantamento (ex.: galhos do Dynamic Trees). */
+    public GatherDef withBlocks(List<String> more) {
+        List<String> all = new java.util.ArrayList<>(blocks);
+        for (String b : more) if (!all.contains(b)) all.add(b);
+        return new GatherDef(id, item, perWorkerHour, saturation, everywhere, food, List.copyOf(all), stockTarget, regrowthPerDay);
+    }
+
+    /**
+     * Quanto se pode tirar por dia sem esgotar a região ({@link Integer#MAX_VALUE} = sem limite).
+     * Com algo achado, nunca é menos que 1.
+     */
+    public int dailyQuota(Survey survey) {
+        if (regrowthPerDay <= 0f || everywhere) return Integer.MAX_VALUE;
+        int found = survey.resource(id);
+        if (found <= 0) return 0;
+        return Math.max(1, Math.round(found * regrowthPerDay));
+    }
 
     /** Quanto do ritmo cheio a região permite (0 a 1). */
     public float availability(Survey survey) {

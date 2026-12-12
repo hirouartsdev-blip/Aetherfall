@@ -90,13 +90,47 @@ public final class LweServer {
         FoodBooks.Result r = FoodBooks.build(crops, animals, server.getRecipeManager(), server.registryAccess(), catalog);
         for (String why : r.skipped()) LivingWorld.LOG.info("Living World: ignorado — {}", why);
         sim.setFoodBook(r.book());
-        List<GatherDef> okGather = gatherables.stream()
-                .filter(g -> net.minecraft.core.registries.BuiltInRegistries.ITEM.containsKey(ItemCatalogs.id(g.item()))).toList();
+        List<GatherDef> okGather = withDynamicTrees(gatherables.stream()
+                .filter(g -> net.minecraft.core.registries.BuiltInRegistries.ITEM.containsKey(ItemCatalogs.id(g.item()))).toList());
         sim.setGatherables(okGather);
         surveyor.setGatherables(okGather);
         LivingWorld.LOG.info("Living World: {} lavouras, {} animais de criação, {} receitas de comida, {} recursos coletáveis",
                 r.book().crops().size(), r.book().animals().size(), r.book().recipes().size(), okGather.size());
         rebuildBlueprints(r.book(), okGather);
+    }
+
+    /**
+     * Com o Dynamic Trees, as árvores do mundo são galhos e não troncos comuns. Cada coletável de
+     * madeira passa a contar também os galhos que dão aquele tronco; troncos de outros mods
+     * (Biomes O' Plenty, Quark...) que não têm coletável ganham um, com a mesma reposição
+     * limitada da madeira vanilla.
+     */
+    private static List<GatherDef> withDynamicTrees(List<GatherDef> base) {
+        var byLog = dev.aetherfall.lwe.compat.DynamicTreesCompat.branchesByLog();
+        if (byLog.isEmpty()) return base;
+        List<GatherDef> out = new java.util.ArrayList<>();
+        java.util.Set<Key> covered = new java.util.HashSet<>();
+        GatherDef model = null;
+        for (GatherDef g : base) {
+            var branches = byLog.get(ItemCatalogs.id(g.item()));
+            if (branches != null) {
+                g = g.withBlocks(branches.stream().map(Object::toString).toList());
+                covered.add(g.item());
+                if (model == null || g.id().path().equals("oak_wood")) model = g;
+            }
+            out.add(g);
+        }
+        for (var e : byLog.entrySet()) {
+            Key log = ItemCatalogs.key(e.getKey());
+            if (covered.contains(log)) continue;
+            java.util.List<String> blocks = new java.util.ArrayList<>();
+            e.getValue().forEach(b -> blocks.add(b.toString()));
+            if (net.minecraft.core.registries.BuiltInRegistries.BLOCK.containsKey(e.getKey())) blocks.add(e.getKey().toString());
+            out.add(new GatherDef(Key.lwe("tree/" + log.namespace() + "/" + log.path()), log,
+                    model != null ? model.perWorkerHour() : 6f, model != null ? model.saturation() : 96, false, false,
+                    List.copyOf(blocks), 0, model != null ? model.regrowthPerDay() : 0.05f));
+        }
+        return List.copyOf(out);
     }
 
     /**

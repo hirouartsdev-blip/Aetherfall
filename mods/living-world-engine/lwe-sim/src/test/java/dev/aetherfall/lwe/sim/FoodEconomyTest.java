@@ -182,6 +182,33 @@ class FoodEconomyTest {
     }
 
     @Test
+    void woodNeverOutpacesTheForest() {
+        // Floresta pequena (200 troncos achados) que repõe 5% por dia: no máximo 10 troncos por dia,
+        // por mais coletores que a aldeia tenha e por mais madeira que peça.
+        GatherDef wood = new GatherDef(Key.lwe("wood"), LOG, 6, 64, false, false, List.of("#minecraft:logs"), 500, 0.05f);
+        WorldSim w = world(16);
+        w.setGatherables(List.of(wood, GATHER.get(1), GATHER.get(2)));
+        Settlement s = camp(w, 20, GATHERER);
+        s.setSurvey(new Survey(0, Map.of(Key.lwe("wood"), 200), Map.of(), 25));
+        assertEquals(10, wood.dailyQuota(s.survey()));
+        int before = 0;
+        for (int day = 0; day < 5; day++) {
+            run(w, (long) day * SimTime.TICKS_PER_DAY + (day == 0 ? 0 : 1), (long) (day + 1) * SimTime.TICKS_PER_DAY);
+            int logs = s.stockpile().count(LOG);
+            assertTrue(logs - before <= 10, "dia " + (day + 1) + ": tiraram " + (logs - before) + " troncos, a floresta só repõe 10");
+            assertTrue(logs - before >= 9, "dia " + (day + 1) + ": mas tiraram o que podiam (" + (logs - before) + ")");
+            before = logs;
+        }
+        // A conta do dia sobrevive ao salvar: reiniciar o servidor não libera uma cota nova.
+        var json = Settlement.CODEC.encodeStart(com.mojang.serialization.JsonOps.INSTANCE, s).getOrThrow();
+        Settlement back = Settlement.CODEC.parse(com.mojang.serialization.JsonOps.INSTANCE, json).getOrThrow();
+        long today = 5 * SimTime.TICKS_PER_DAY / SimTime.TICKS_PER_DAY - 1;
+        assertEquals(s.farm().takenOn(today, Key.lwe("wood")), back.farm().takenOn(today, Key.lwe("wood")));
+        assertTrue(back.farm().takenOn(today, Key.lwe("wood")) > 0);
+        assertEquals(List.of(), s.ledger().reconcile(s.stockpile()));
+    }
+
+    @Test
     void farmSurvivesSaveAndLoad() {
         WorldSim w = world(13);
         Settlement s = camp(w, 10, FARMER);

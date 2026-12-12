@@ -22,7 +22,9 @@ public final class Farm {
     public static final Codec<Farm> CODEC = RecordCodecBuilder.create(i -> i.group(
             Field.CODEC.listOf().optionalFieldOf("fields", List.of()).forGetter(f -> List.copyOf(f.fields)),
             Herd.CODEC.listOf().optionalFieldOf("herds", List.of()).forGetter(f -> List.copyOf(f.herds.values())),
-            Key.CODEC.listOf().optionalFieldOf("stations", List.of()).forGetter(f -> List.copyOf(f.stations))
+            Key.CODEC.listOf().optionalFieldOf("stations", List.of()).forGetter(f -> List.copyOf(f.stations)),
+            Codec.LONG.optionalFieldOf("taken_day", -1L).forGetter(f -> f.takenDay),
+            Codec.unboundedMap(Key.CODEC, Codec.INT).optionalFieldOf("taken", Map.of()).forGetter(f -> Map.copyOf(f.taken))
     ).apply(i, Farm::new));
 
     /** O que todo acampamento tem desde o primeiro dia: uma fogueira e uma bancada improvisada. */
@@ -31,11 +33,31 @@ public final class Farm {
     private final List<Field> fields;
     private final Map<Key, Herd> herds = new LinkedHashMap<>();
     private final Set<Key> stations;
+    /** Quanto de cada recurso com reposição limitada (madeira) já saiu da região no dia {@link #takenDay}. */
+    private long takenDay;
+    private final Map<Key, Integer> taken = new LinkedHashMap<>();
 
     public Farm(List<Field> fields, List<Herd> herds, List<Key> stations) {
+        this(fields, herds, stations, -1L, Map.of());
+    }
+
+    private Farm(List<Field> fields, List<Herd> herds, List<Key> stations, long takenDay, Map<Key, Integer> taken) {
         this.fields = new ArrayList<>(fields);
         for (Herd h : herds) this.herds.put(h.animal(), h);
         this.stations = new LinkedHashSet<>(stations);
+        this.takenDay = takenDay;
+        this.taken.putAll(taken);
+    }
+
+    /** Quanto de {@code resource} já foi tirado da região no dia {@code day}. */
+    public int takenOn(long day, Key resource) {
+        return day == takenDay ? taken.getOrDefault(resource, 0) : 0;
+    }
+
+    /** Registra o que foi tirado da região hoje (zera a conta quando o dia muda). */
+    public void take(long day, Key resource, int amount) {
+        if (day != takenDay) { taken.clear(); takenDay = day; }
+        taken.merge(resource, amount, Integer::sum);
     }
 
     public static Farm camp() {
