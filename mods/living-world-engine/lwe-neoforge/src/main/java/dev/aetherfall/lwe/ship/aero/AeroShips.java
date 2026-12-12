@@ -171,7 +171,11 @@ public final class AeroShips {
             spots.add(p.immutable());
         }
         spots.sort(java.util.Comparator.comparingDouble(p -> p.distSqr(helm)));
-        return spots.size() > 12 ? new ArrayList<>(spots.subList(0, 12)) : spots;
+        if (spots.size() <= 12) return spots;
+        // Espalhados pelo convés inteiro, não amontoados perto do timão.
+        List<BlockPos> out = new ArrayList<>();
+        for (int i = 0; i < 12; i++) out.add(spots.get(i * spots.size() / 12));
+        return out;
     }
 
     @Nullable

@@ -293,8 +293,12 @@ final class ShipCrew {
     private static List<BlockPos> freeDeck(AeroShip ship) {
         List<BlockPos> out = new ArrayList<>();
         for (BlockPos d : ship.deck) {
-            boolean taken = d.equals(ship.post) || d.equals(ship.helm) || d.equals(ship.lookout);
-            for (AeroShip.Cannon c : ship.cannons) taken |= d.equals(c.pos) || d.equals(c.post());
+            BlockPos below = d.below();
+            // Nunca em cima de um controle (timão, alavancas, motor) nem de um canhão.
+            boolean taken = d.equals(ship.post) || d.equals(ship.helm) || d.equals(ship.lookout)
+                    || below.equals(ship.helm) || below.equals(ship.throttle) || below.equals(ship.engineLever)
+                    || below.equals(ship.engine) || below.equals(ship.burner);
+            for (AeroShip.Cannon c : ship.cannons) taken |= d.equals(c.pos) || d.equals(c.post()) || below.equals(c.pos);
             if (!taken) out.add(d);
         }
         return out;

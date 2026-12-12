@@ -29,8 +29,8 @@ import java.util.UUID;
 final class ShipGunnery {
     /** Velocidade da bala na boca, em blocos por tick. */
     static final double SPEED = 2.2;
-    /** Arco de mira: até 70° para cada lado, de 45° para baixo a 30° para cima. */
-    static final double MAX_YAW = 70, MIN_PITCH = -45, MAX_PITCH = 30;
+    /** Arco de mira: até 70° para cada lado, de 65° para baixo (alvos no chão, embaixo da nave) a 30° para cima. */
+    static final double MAX_YAW = 70, MIN_PITCH = -65, MAX_PITCH = 30;
 
     private ShipGunnery() {}
 
