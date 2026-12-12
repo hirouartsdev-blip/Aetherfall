@@ -336,11 +336,11 @@ final class ShipCrew {
             b.setItemSlot(net.minecraft.world.entity.EquipmentSlot.MAINHAND, want.copy());
     }
 
-    /** Onde o capitão fica: no posto, 0,35 bloco mais longe do timão do que o meio do bloco. */
+    /** Onde o capitão fica: um bloco atrás do timão, quase no fim do posto (longe o bastante para não encostar no manche). */
     @Nullable
     static Vec3 behindHelm(ServerLevel level, AeroShip ship) {
         double dx = ship.post.getX() - ship.helm.getX(), dz = ship.post.getZ() - ship.helm.getZ();
-        Vec3 plot = new Vec3(ship.post.getX() + 0.5 + dx * 0.35, ship.post.getY() + 0.05, ship.post.getZ() + 0.5 + dz * 0.35);
+        Vec3 plot = new Vec3(ship.post.getX() + 0.5 + dx * 0.85, ship.post.getY() + 0.05, ship.post.getZ() + 0.5 + dz * 0.85);
         return AeroShips.body(level, ship).map(b -> b.logicalPose().transformPosition(plot)).orElse(null);
     }
 
