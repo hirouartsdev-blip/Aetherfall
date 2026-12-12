@@ -34,8 +34,11 @@ public final class LweConfig {
     public static final ModConfigSpec.DoubleValue CANNON_DAMAGE;
     public static final ModConfigSpec.DoubleValue CANNON_EXPLOSION;
     public static final ModConfigSpec.BooleanValue CANNON_BREAKS_BLOCKS;
+    public static final ModConfigSpec.BooleanValue CANNON_DAMAGES_SHIPS;
     public static final ModConfigSpec.IntValue REPAIR_SECONDS;
     public static final ModConfigSpec.IntValue LOOKOUT_RANGE;
+    public static final ModConfigSpec.BooleanValue ENGAGE;
+    public static final ModConfigSpec.IntValue ENGAGE_LEASH;
 
     static {
         ModConfigSpec.Builder b = new ModConfigSpec.Builder();
@@ -99,8 +102,15 @@ public final class LweConfig {
                 .defineInRange("cannonExplosion", 1.5, 0.0, 6.0);
         CANNON_BREAKS_BLOCKS = b.comment("Se a explosão da bala quebra blocos do mundo. Desligado por padrão para não estragar construções de jogadores.")
                 .define("cannonBreaksBlocks", false);
-        LOOKOUT_RANGE = b.comment("Distância em blocos que o vigia com luneta enxerga inimigos.")
-                .defineInRange("lookoutRange", 80, 16, 192);
+        CANNON_DAMAGES_SHIPS = b.comment("Se a bala que acerta uma nave quebra um bloco dela (no máximo um por bala). Só naves; nunca construções.")
+                .define("cannonDamagesShips", true);
+        LOOKOUT_RANGE = b.comment("Distância em blocos que o vigia com luneta enxerga inimigos.",
+                        "Só existem inimigos onde o mundo está carregado (perto de jogadores); acima da distância de simulação do servidor não adianta.")
+                .defineInRange("lookoutRange", 160, 16, 256);
+        ENGAGE = b.comment("Se o capitão leva a nave para cima do inimigo que o vigia avistou.")
+                .define("engage", true);
+        ENGAGE_LEASH = b.comment("Distância máxima (blocos) do ponto onde a nave estava que o capitão aceita perseguir um inimigo.")
+                .defineInRange("engageLeash", 192, 16, 1024);
         REPAIR_SECONDS = b.comment("Segundos de trabalho de um tripulante para consertar um bloco da nave.")
                 .defineInRange("repairSeconds", 5, 1, 300);
         b.pop();

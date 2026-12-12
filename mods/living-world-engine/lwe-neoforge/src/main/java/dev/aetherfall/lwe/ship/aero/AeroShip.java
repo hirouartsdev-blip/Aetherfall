@@ -66,6 +66,8 @@ public final class AeroShip {
     /** Até quando dura o alarme do vigia (tick do jogo) e quem ele avistou. */
     long alarmUntil;
     long lastWatch;
+    /** Para onde voltar quando o combate acabar (destino anterior ou ponto onde estava parada). */
+    @Nullable Vec3 resume;
     /** Última notícia de combate (vigia e canhões), mostrada no info. */
     String combat = "";
     @Nullable UUID alarmTarget;
@@ -147,6 +149,11 @@ public final class AeroShip {
             t.putDouble("tz", target.z);
         }
         if (!Double.isNaN(holdY)) t.putDouble("hold_y", holdY);
+        if (resume != null) {
+            t.putDouble("rx", resume.x);
+            t.putDouble("ry", resume.y);
+            t.putDouble("rz", resume.z);
+        }
         t.putInt("coal", coal);
         t.putInt("ammo", ammo);
         ListTag cs = new ListTag();
@@ -195,6 +202,7 @@ public final class AeroShip {
         for (Tag x : t.getList("crew", Tag.TAG_COMPOUND)) s.crew.add(((CompoundTag) x).getUUID("id"));
         if (t.contains("tx")) s.target = new Vec3(t.getDouble("tx"), t.getDouble("ty"), t.getDouble("tz"));
         if (t.contains("hold_y")) s.holdY = t.getDouble("hold_y");
+        if (t.contains("rx")) s.resume = new Vec3(t.getDouble("rx"), t.getDouble("ry"), t.getDouble("rz"));
         s.coal = t.getInt("coal");
         s.ammo = t.getInt("ammo");
         s.repairStock = t.getInt("repair_stock");

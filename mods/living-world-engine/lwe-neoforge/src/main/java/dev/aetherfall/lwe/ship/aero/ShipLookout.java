@@ -78,21 +78,22 @@ final class ShipLookout {
         }
     }
 
-    /** A ameaça mais perto que dá para ver (linha livre de blocos do mundo). */
+    /** A ameaça mais perto que dá para ver (linha livre de blocos do mundo); no máximo 6 testes de visão. */
     @Nullable
     static LivingEntity spot(ServerLevel level, AeroShip ship, CivilianBody who, Vec3 eye, int range) {
         Set<UUID> crew = new HashSet<>(ship.crew);
-        LivingEntity best = null;
-        double bestD = Double.MAX_VALUE;
+        java.util.List<LivingEntity> found = new java.util.ArrayList<>();
         for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, new AABB(eye, eye).inflate(range), who::isThreat)) {
             if (e instanceof CivilianBody cb && cb.personaId().map(crew::contains).orElse(false)) continue;
-            double d = e.distanceToSqr(eye);
-            if (d >= bestD || d > (double) range * range) continue;
-            if (level.clip(new ClipContext(eye, e.getEyePosition(), ClipContext.Block.VISUAL, ClipContext.Fluid.NONE, who)).getType() != HitResult.Type.MISS)
-                continue;
-            best = e;
-            bestD = d;
+            if (e.distanceToSqr(eye) > (double) range * range) continue;
+            found.add(e);
         }
-        return best;
+        found.sort(java.util.Comparator.comparingDouble(e -> e.distanceToSqr(eye)));
+        for (int i = 0; i < Math.min(6, found.size()); i++) {
+            LivingEntity e = found.get(i);
+            if (level.clip(new ClipContext(eye, e.getEyePosition(), ClipContext.Block.VISUAL, ClipContext.Fluid.NONE, who)).getType() == HitResult.Type.MISS)
+                return e;
+        }
+        return null;
     }
 }
