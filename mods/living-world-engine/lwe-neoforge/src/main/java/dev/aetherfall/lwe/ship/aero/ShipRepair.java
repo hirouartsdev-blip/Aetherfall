@@ -4,6 +4,7 @@ import dev.aetherfall.lwe.LivingWorld;
 import dev.aetherfall.lwe.core.LweConfig;
 import dev.aetherfall.lwe.entity.CivilianBody;
 import net.minecraft.core.BlockPos;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.BlockParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
@@ -109,6 +110,17 @@ final class ShipRepair {
         BlockState want = ship.designState.get(job.index);
         if (level.getBlockState(p).isAir() || level.getBlockState(p).canBeReplaced()) {
             level.setBlock(p, want, Block.UPDATE_ALL);
+            // O bloco volta com os mesmos ajustes de antes (um link de redstone sem a frequência não passaria
+            // o sinal da alavanca para o queimador, e a nave não subiria mais).
+            CompoundTag data = ship.designData.get(p);
+            net.minecraft.world.level.block.entity.BlockEntity be = level.getBlockEntity(p);
+            if (data != null && be != null) {
+                be.loadWithComponents(data, level.registryAccess());
+                be.setChanged();
+                level.sendBlockUpdated(p, want, want, Block.UPDATE_ALL);
+            }
+            // Avisa os vizinhos, para redstone e peças do Create relerem o bloco novo.
+            level.updateNeighborsAt(p, want.getBlock());
             ship.repairStock--;
             AeroShips.dirty();
             level.playSound(null, target.x, target.y, target.z, want.getSoundType().getPlaceSound(), SoundSource.NEUTRAL, 1f, 1f);

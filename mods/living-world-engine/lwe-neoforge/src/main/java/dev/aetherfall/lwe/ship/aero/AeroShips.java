@@ -151,6 +151,8 @@ public final class AeroShips {
             if (st.isAir() || path(st).contains("sail") || path(st).endsWith("_wool")) continue;
             ship.designPos.add(q);
             ship.designState.add(st);
+            BlockEntity be = level.getBlockEntity(q);
+            if (be != null) ship.designData.put(q, be.saveWithoutMetadata(level.registryAccess()));
         }
         for (BlockPos w : cannonWorld) {
             // A direção da boca no plot: o Sable monta sem girar, então é a mesma do bloco no mundo.

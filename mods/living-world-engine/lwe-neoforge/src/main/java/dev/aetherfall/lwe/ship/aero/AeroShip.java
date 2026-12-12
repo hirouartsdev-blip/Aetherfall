@@ -69,6 +69,8 @@ public final class AeroShip {
     /** Projeto da nave: cada bloco (posição no plot) e o estado que tinha ao ser montada. Base do reparo. */
     public final List<BlockPos> designPos = new ArrayList<>();
     public final List<net.minecraft.world.level.block.state.BlockState> designState = new ArrayList<>();
+    /** Dados dos blocos com conteúdo (frequência do link de redstone, ajuste do queimador…), por posição no plot. */
+    public final java.util.Map<BlockPos, CompoundTag> designData = new java.util.HashMap<>();
     /** Onde o vigia fica (com a luneta), no plot; nulo se o modelo não tem vigia. */
     @Nullable public BlockPos lookout;
     /** Até quando dura o alarme do vigia (tick do jogo) e quem ele avistou. */
@@ -220,6 +222,14 @@ public final class AeroShip {
             dz.put("palette", palette);
             dz.putIntArray("state", idx);
             dz.putLongArray("pos", pos);
+            ListTag data = new ListTag();
+            for (var e : designData.entrySet()) {
+                CompoundTag x = new CompoundTag();
+                x.putLong("p", e.getKey().asLong());
+                x.put("d", e.getValue());
+                data.add(x);
+            }
+            dz.put("data", data);
             t.put("design", dz);
         }
         t.putString("state", state.name());
@@ -261,6 +271,8 @@ public final class AeroShip {
                 s.designPos.add(BlockPos.of(pos[i]));
                 s.designState.add(states.get(idx[i]));
             }
+            for (Tag x : d.getList("data", Tag.TAG_COMPOUND))
+                s.designData.put(BlockPos.of(((CompoundTag) x).getLong("p")), ((CompoundTag) x).getCompound("d"));
         }
         for (Tag x : t.getList("cannons", Tag.TAG_COMPOUND)) {
             CompoundTag e = (CompoundTag) x;

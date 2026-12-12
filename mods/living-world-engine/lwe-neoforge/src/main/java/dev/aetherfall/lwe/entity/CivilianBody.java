@@ -280,7 +280,7 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
         double d2 = distanceToPostSqr();
         if (d2 > 0.09) {
             // Num convés apertado o caminho reto pode estar tampado (barril, motor, canhão). Se não chega mais
-            // perto em 2 s, passa por cima devagar, como quem se espreme entre as coisas, até chegar ao posto.
+            // perto em 2 s, se espreme e passa de uma vez para o posto.
             if (d2 < dutyBest - 0.05) {
                 dutyBest = d2;
                 dutyStuck = 0;
@@ -288,14 +288,11 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
                 dutySqueeze = true;
             }
             if (dutySqueeze) {
-                noPhysics = true;
-                setNoGravity(true);
-                fallDistance = 0;
+                // Passa de uma vez para o posto (fica com física: a nave continua carregando ele).
+                teleportTo(dutyPost.x, dutyPost.y, dutyPost.z);
                 setDeltaMovement(net.minecraft.world.phys.Vec3.ZERO);
-                net.minecraft.world.phys.Vec3 d = dutyPost.subtract(position());
-                double len = d.length();
-                net.minecraft.world.phys.Vec3 step = d.scale(Math.min(SQUEEZE_SPEED, len) / len);
-                setPos(getX() + step.x, getY() + step.y, getZ() + step.z);
+                fallDistance = 0;
+                endSqueeze();
             } else {
                 getMoveControl().setWantedPosition(dutyPost.x, dutyPost.y, dutyPost.z, 0.7);
             }
@@ -305,7 +302,6 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
         if (dutyLook != null) getLookControl().setLookAt(dutyLook.x, dutyLook.y, dutyLook.z);
     }
 
-    private static final double SQUEEZE_SPEED = 0.1;
     private double dutyBest = Double.MAX_VALUE;
     private int dutyStuck;
     private boolean dutySqueeze;
@@ -313,11 +309,7 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
     private void endSqueeze() {
         dutyBest = Double.MAX_VALUE;
         dutyStuck = 0;
-        if (dutySqueeze) {
-            dutySqueeze = false;
-            noPhysics = false;
-            setNoGravity(false);
-        }
+        dutySqueeze = false;
     }
 
     @Override

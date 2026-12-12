@@ -47,7 +47,7 @@ final class ShipCamera {
             Vec3 ab = b.subtract(a);
             double span = Math.sqrt(ab.x * ab.x + ab.z * ab.z);
             Vec3 perp = span < 1 ? new Vec3(1, 0, 0) : new Vec3(-ab.z / span, 0, ab.x / span);
-            double dist = Math.max(45, span * 1.3 + 25);
+            double dist = Math.max(28, span * 0.85 + 12);
             Vec3 want = mid.add(perp.scale(dist * w.side())).add(0, dist * 0.35, 0);
             Vec3 cam = CAM.getOrDefault(e.getKey(), want);
             cam = cam.add(want.subtract(cam).scale(0.06));
