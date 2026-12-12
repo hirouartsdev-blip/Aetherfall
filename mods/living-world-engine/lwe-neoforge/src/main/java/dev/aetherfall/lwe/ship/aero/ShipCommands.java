@@ -51,7 +51,16 @@ public final class ShipCommands {
                                         .then(Commands.argument("pos", net.minecraft.commands.arguments.coordinates.Vec3Argument.vec3()).executes(ShipCommands::goTo)))
                                 .then(Commands.literal("hold").executes(ShipCommands::hold))
                                 .then(Commands.literal("view")
-                                        .then(Commands.argument("offset", net.minecraft.commands.arguments.coordinates.Vec3Argument.vec3(false)).executes(ShipCommands::view)))
+                                        .then(Commands.argument("offset", net.minecraft.commands.arguments.coordinates.Vec3Argument.vec3(false)).executes(ShipCommands::view)
+                                                .then(Commands.argument("look", net.minecraft.commands.arguments.coordinates.Vec3Argument.vec3(false)).executes(ShipCommands::view))))
+                                .then(Commands.literal("materials")
+                                        .then(Commands.argument("count", IntegerArgumentType.integer(0, 100000)).executes(ShipCommands::materials)))
+                                .then(Commands.literal("damage")
+                                        .then(Commands.argument("count", IntegerArgumentType.integer(1, 500)).executes(ShipCommands::damage)))
+                                .then(Commands.literal("ammo")
+                                        .then(Commands.argument("count", IntegerArgumentType.integer(0, 4096)).executes(ShipCommands::ammo)))
+                                .then(Commands.literal("fire")
+                                        .then(Commands.argument("pos", net.minecraft.commands.arguments.coordinates.Vec3Argument.vec3()).executes(ShipCommands::fire)))
                                 .then(Commands.literal("coal")
                                         .then(Commands.argument("count", IntegerArgumentType.integer(0, 4096)).executes(ShipCommands::coal)))
                                 .then(Commands.literal("fuel")
@@ -103,10 +112,10 @@ public final class ShipCommands {
         Vec3 v = AeroShips.velocity(body);
         String helmWorld = AeroShips.worldPos(level, s, s.helm).map(h -> fmt(h.x, h.y, h.z)).orElse("?");
         c.getSource().sendSuccess(() -> Component.literal(String.format(Locale.ROOT,
-                "Nave %d [%s]: posição %s · proa %.0f° · velocidade %.2f m/s (vertical %.2f) · timão no mundo em %s · aceleração %d · hélice %s · combustível %ds + %d carvões · tripulação %d · %s",
+                "Nave %d [%s]: posição %s · proa %.0f° · velocidade %.2f m/s (vertical %.2f) · timão no mundo em %s · aceleração %d · hélice %s · combustível %ds + %d carvões · canhões %d, %d balas · reparo: %d blocos faltando, %d de material · tripulação %d · %s",
                 s.id, s.state, fmt(p.x(), p.y(), p.z()), AeroShips.yaw(body), v.length(), v.y, helmWorld,
                 AeroShips.throttle(level, s), String.valueOf(AeroShips.engineLever(level, s)), AeroShips.fuel(level, s) / 20,
-                s.coal, s.crew.size(), s.status)), false);
+                s.coal, s.cannons.size(), s.ammo, s.damaged.size(), s.repairStock, s.crew.size(), s.status)), false);
         return 1;
     }
 
@@ -198,7 +207,13 @@ public final class ShipCommands {
         Vec3 off = net.minecraft.commands.arguments.coordinates.Vec3Argument.getCoordinates(c, "offset").getPosition(c.getSource().withPosition(Vec3.ZERO));
         var body = AeroShips.body(level, s).orElseThrow(() -> fail("Nave " + s.id + " não está no mundo carregado"));
         Vec3 eye = body.logicalPose().transformPosition(new Vec3(s.post.getX() + 0.5 + off.x, s.post.getY() + off.y, s.post.getZ() + 0.5 + off.z));
-        Vec3 look = body.logicalPose().transformPosition(new Vec3(s.post.getX() + 0.5, s.post.getY() + 1.0, s.post.getZ() + 0.5));
+        Vec3 lo = Vec3.ZERO;
+        try {
+            lo = net.minecraft.commands.arguments.coordinates.Vec3Argument.getCoordinates(c, "look").getPosition(c.getSource().withPosition(Vec3.ZERO));
+        } catch (IllegalArgumentException ignored) {
+            // sem "look": olha para o capitão
+        }
+        Vec3 look = body.logicalPose().transformPosition(new Vec3(s.post.getX() + 0.5 + lo.x, s.post.getY() + 1.0 + lo.y, s.post.getZ() + 0.5 + lo.z));
         Vec3 d = look.subtract(eye);
         float yaw = (float) Math.toDegrees(Math.atan2(-d.x, d.z));
         float pitch = (float) -Math.toDegrees(Math.atan2(d.y, Math.sqrt(d.x * d.x + d.z * d.z)));
@@ -220,6 +235,40 @@ public final class ShipCommands {
         s.coal = IntegerArgumentType.getInteger(c, "count");
         AeroShips.dirty();
         c.getSource().sendSuccess(() -> Component.literal("Nave " + s.id + ": " + s.coal + " carvões a bordo"), true);
+        return 1;
+    }
+
+    private static int materials(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
+        AeroShip s = ship(c);
+        s.repairStock = IntegerArgumentType.getInteger(c, "count");
+        AeroShips.dirty();
+        c.getSource().sendSuccess(() -> Component.literal("Nave " + s.id + ": " + s.repairStock + " de material de reparo a bordo"), true);
+        return 1;
+    }
+
+    /** Teste do administrador: arranca blocos ao acaso para ver a tripulação consertar. */
+    private static int damage(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
+        AeroShip s = ship(c);
+        int n = ShipRepair.damage(c.getSource().getLevel(), s, IntegerArgumentType.getInteger(c, "count"));
+        c.getSource().sendSuccess(() -> Component.literal("Nave " + s.id + ": " + n + " blocos arrancados"), true);
+        return 1;
+    }
+
+    private static int ammo(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
+        AeroShip s = ship(c);
+        s.ammo = IntegerArgumentType.getInteger(c, "count");
+        AeroShips.dirty();
+        c.getSource().sendSuccess(() -> Component.literal("Nave " + s.id + ": " + s.ammo + " balas de canhão a bordo"), true);
+        return 1;
+    }
+
+    /** Teste: o artilheiro atira nesse ponto por 30 s (se estiver no arco e no alcance do canhão). */
+    private static int fire(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
+        AeroShip s = ship(c);
+        if (s.cannons.isEmpty()) throw fail("Nave " + s.id + " não tem canhão");
+        s.fireAt = net.minecraft.commands.arguments.coordinates.Vec3Argument.getVec3(c, "pos");
+        s.fireUntil = c.getSource().getLevel().getGameTime() + 600;
+        c.getSource().sendSuccess(() -> Component.literal("Nave " + s.id + ": artilheiro mirando em " + fmt(s.fireAt.x, s.fireAt.y, s.fireAt.z)), true);
         return 1;
     }
 

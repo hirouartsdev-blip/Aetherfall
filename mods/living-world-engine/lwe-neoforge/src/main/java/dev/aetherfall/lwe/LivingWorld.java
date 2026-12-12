@@ -34,6 +34,7 @@ public final class LivingWorld {
     public LivingWorld(IEventBus modBus, ModContainer container) {
         container.registerConfig(ModConfig.Type.SERVER, LweConfig.SPEC);
         LweEntities.register(modBus);
+        dev.aetherfall.lwe.block.LweBlocks.register(modBus);
         modBus.addListener((ModConfigEvent.Reloading e) -> {
             if (e.getConfig().getSpec() == LweConfig.SPEC) LweServer.get().ifPresent(LweServer::reloadConfig);
         });

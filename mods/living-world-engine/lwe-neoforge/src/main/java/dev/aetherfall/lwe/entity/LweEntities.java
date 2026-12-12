@@ -38,6 +38,14 @@ public final class LweEntities {
                     .clientTrackingRange(10)
                     .build(LivingWorld.MOD_ID + ":ogre"));
 
+    /** Bala de canhão. */
+    public static final DeferredHolder<EntityType<?>, EntityType<Cannonball>> CANNONBALL = ENTITIES.register("cannonball",
+            () -> EntityType.Builder.<Cannonball>of(Cannonball::new, MobCategory.MISC)
+                    .sized(0.4f, 0.4f)
+                    .clientTrackingRange(8)
+                    .updateInterval(2)
+                    .build(LivingWorld.MOD_ID + ":cannonball"));
+
     private LweEntities() {}
 
     public static void register(IEventBus modBus) {

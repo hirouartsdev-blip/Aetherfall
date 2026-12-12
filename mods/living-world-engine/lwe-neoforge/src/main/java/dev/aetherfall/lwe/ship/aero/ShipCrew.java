@@ -14,6 +14,8 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
 
 import javax.annotation.Nullable;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
@@ -46,9 +48,11 @@ final class ShipCrew {
         WorldSim sim = lwe.sim().get();
         EmbodimentManager emb = lwe.embodiment().get();
 
-        // Quem ainda está vivo, em ordem de comando.
+        // Quem ainda está vivo, em ordem de comando: capitão, depois um artilheiro por canhão, depois o convés.
         int alive = 0;
         CivilianBody captain = null;
+        List<CivilianBody> gunners = new ArrayList<>();
+        List<BlockPos> free = freeDeck(ship);
         int deckIndex = 0;
         for (UUID id : ship.crew) {
             Optional<Persona> p = sim.personas().get(id).filter(Persona::alive);
@@ -57,15 +61,28 @@ final class ShipCrew {
                 continue;
             }
             alive++;
-            CivilianBody b = crewBody(level, ship, emb, p.get(), captain == null ? ship.post : spot(ship, deckIndex));
+            BlockPos where;
+            if (captain == null) where = ship.post;
+            else if (gunners.size() < ship.cannons.size()) where = ship.cannons.get(gunners.size()).post();
+            else where = free.isEmpty() ? ship.post : free.get(deckIndex % free.size());
+            CivilianBody b = crewBody(level, ship, emb, p.get(), where);
             if (b == null) continue;
             if (captain == null) {
                 captain = b;
                 b.setDuty(at(level, ship, ship.post), center(level, ship, ship.helm));
+            } else if (gunners.size() < ship.cannons.size()) {
+                AeroShip.Cannon c = ship.cannons.get(gunners.size());
+                b.setDuty(at(level, ship, c.post()), center(level, ship, c.pos));
+                gunners.add(b);
             } else {
-                b.setDuty(at(level, ship, spot(ship, deckIndex++)), null);
+                // O resto da tripulação conserta a nave quando falta algum bloco; se não, fica no convés.
+                BlockPos spot = free.isEmpty() ? ship.post : free.get(deckIndex++ % free.size());
+                if (!ShipRepair.work(level, ship, b, id, spot)) b.setDuty(at(level, ship, spot), null);
             }
         }
+        ShipRepair.scan(level, ship);
+        for (int i = 0; i < gunners.size(); i++)
+            ShipGunnery.tick(level, ship, body.get(), ship.cannons.get(i), gunners.get(i), now);
         if (alive == 0) {
             if (!ship.crew.isEmpty()) lost(level, ship); // nave recém-montada, ainda sem ninguém, não está "perdida"
             else ship.status = "sem tripulação";
@@ -217,18 +234,25 @@ final class ShipCrew {
         return b.filter(x -> x instanceof CivilianBody && x.isAlive()).map(x -> (CivilianBody) x).orElse(null);
     }
 
-    private static BlockPos spot(AeroShip ship, int i) {
-        return ship.deck.isEmpty() ? ship.post : ship.deck.get(Math.min(i + 1, ship.deck.size() - 1) % ship.deck.size());
+    /** Lugares do convés que não são o posto do capitão, um canhão ou o lugar de um artilheiro. */
+    private static List<BlockPos> freeDeck(AeroShip ship) {
+        List<BlockPos> out = new ArrayList<>();
+        for (BlockPos d : ship.deck) {
+            boolean taken = d.equals(ship.post) || d.equals(ship.helm);
+            for (AeroShip.Cannon c : ship.cannons) taken |= d.equals(c.pos) || d.equals(c.post());
+            if (!taken) out.add(d);
+        }
+        return out;
     }
 
     /** Onde ficar de pé: o chão do bloco, no mundo. */
     @Nullable
-    private static Vec3 at(ServerLevel level, AeroShip ship, BlockPos plot) {
+    static Vec3 at(ServerLevel level, AeroShip ship, BlockPos plot) {
         return AeroShips.body(level, ship).map(b -> b.logicalPose().transformPosition(new Vec3(plot.getX() + 0.5, plot.getY() + 0.05, plot.getZ() + 0.5))).orElse(null);
     }
 
     @Nullable
-    private static Vec3 center(ServerLevel level, AeroShip ship, BlockPos plot) {
+    static Vec3 center(ServerLevel level, AeroShip ship, BlockPos plot) {
         return AeroShips.worldPos(level, ship, plot).orElse(null);
     }
 }

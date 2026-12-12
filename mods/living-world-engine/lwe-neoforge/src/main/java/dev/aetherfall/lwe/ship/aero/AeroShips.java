@@ -78,10 +78,17 @@ public final class AeroShips {
         for (BlockPos p : BlockPos.betweenClosed(box.minX(), box.minY(), box.minZ(), box.maxX(), box.maxY(), box.maxZ()))
             if (!level.getBlockState(p).isAir()) throw new ShipException("o espaço da nave não está vazio em " + p.toShortString());
         t.placeInWorld(level, at, at, settings, level.random, Block.UPDATE_CLIENTS);
-        // Pedido do dono do pack: o capitão pilota de pé, então o assento ao lado do timão sai da nave.
-        for (BlockPos p : BlockPos.betweenClosed(box.minX(), box.minY(), box.minZ(), box.maxX(), box.maxY(), box.maxZ()))
-            if (path(level.getBlockState(p)).endsWith("_seat") && "create".equals(ns(level.getBlockState(p))))
-                level.setBlock(p, net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(), Block.UPDATE_CLIENTS);
+        // Ajustes do modelo (data/livingworld/ship_layouts/<modelo>.json): blocos retirados e canhões postos.
+        ShipLayout layout = ShipLayout.load(level.getServer(), template);
+        for (BlockPos rel : layout.remove())
+            level.setBlock(StructureTemplate.calculateRelativePosition(settings, rel).offset(at), net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(), Block.UPDATE_CLIENTS);
+        List<BlockPos> cannonWorld = new ArrayList<>();
+        for (ShipLayout.Mount m : layout.cannons()) {
+            BlockPos w = StructureTemplate.calculateRelativePosition(settings, m.pos()).offset(at);
+            level.setBlock(w, dev.aetherfall.lwe.block.LweBlocks.CANNON.get().defaultBlockState()
+                    .setValue(dev.aetherfall.lwe.block.CannonBlock.FACING, rotation.rotate(m.facing())), Block.UPDATE_CLIENTS);
+            cannonWorld.add(w);
+        }
 
         BlockPos helm = find(level, box, s -> is(s, "simulated:steering_wheel"));
         if (helm == null) throw new ShipException("modelo sem timão");
@@ -122,6 +129,22 @@ public final class AeroShips {
             BlockPos q = toPlot(pose, b);
             x0 = Math.min(x0, q.getX()); y0 = Math.min(y0, q.getY()); z0 = Math.min(z0, q.getZ());
             x1 = Math.max(x1, q.getX()); y1 = Math.max(y1, q.getY()); z1 = Math.max(z1, q.getZ());
+        }
+        // Projeto para o reparo: o que está no plot logo depois de montar.
+        for (BlockPos b : blocks) {
+            BlockPos q = toPlot(pose, b);
+            BlockState st = level.getBlockState(q);
+            if (st.isAir()) continue;
+            ship.designPos.add(q);
+            ship.designState.add(st);
+        }
+        for (BlockPos w : cannonWorld) {
+            // A direção da boca no plot: o Sable monta sem girar, então é a mesma do bloco no mundo.
+            BlockState cs = level.getBlockState(toPlot(pose, w));
+            net.minecraft.core.Direction f = cs.hasProperty(dev.aetherfall.lwe.block.CannonBlock.FACING)
+                    ? cs.getValue(dev.aetherfall.lwe.block.CannonBlock.FACING) : null;
+            if (f != null) ship.cannons.add(new AeroShip.Cannon(toPlot(pose, w), f));
+            else LivingWorld.LOG.warn("Living World: canhão da nave {} não apareceu no plot em {}", ship.id, toPlot(pose, w));
         }
         ship.min = new BlockPos(x0, y0, z0);
         ship.max = new BlockPos(x1, y1, z1);

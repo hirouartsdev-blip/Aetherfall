@@ -50,6 +50,40 @@ public final class AeroShip {
     /** Carvão a bordo para o motor. */
     public int coal;
     public State state = State.CREWED;
+    /** Canhões a bordo (posição no plot e para onde a boca aponta no plot). */
+    public final List<Cannon> cannons = new ArrayList<>();
+    /** Balas de canhão a bordo (compartilhadas por todos os canhões). */
+    public int ammo;
+    /** Alvo pedido por comando (teste): o artilheiro atira nesse ponto até {@code fireUntil}. */
+    @Nullable Vec3 fireAt;
+    long fireUntil;
+
+    /** Projeto da nave: cada bloco (posição no plot) e o estado que tinha ao ser montada. Base do reparo. */
+    public final List<BlockPos> designPos = new ArrayList<>();
+    public final List<net.minecraft.world.level.block.state.BlockState> designState = new ArrayList<>();
+    /** Material de reparo a bordo (1 por bloco consertado). */
+    public int repairStock;
+
+    // Reparo (transitório: refeito pela varredura depois de reiniciar)
+    final java.util.LinkedHashSet<Integer> damaged = new java.util.LinkedHashSet<>();
+    final java.util.Map<UUID, ShipRepair.Job> jobs = new java.util.HashMap<>();
+    int scanAt;
+
+    public static final class Cannon {
+        public final BlockPos pos;
+        public final net.minecraft.core.Direction facing;
+        long lastShot = -100000;
+
+        public Cannon(BlockPos pos, net.minecraft.core.Direction facing) {
+            this.pos = pos;
+            this.facing = facing;
+        }
+
+        /** Onde o artilheiro fica: atrás da culatra. */
+        public BlockPos post() {
+            return pos.relative(facing.getOpposite());
+        }
+    }
 
     // Transitório (não salvo)
     float manualHelm = Float.NaN;
@@ -102,6 +136,38 @@ public final class AeroShip {
         }
         if (!Double.isNaN(holdY)) t.putDouble("hold_y", holdY);
         t.putInt("coal", coal);
+        t.putInt("ammo", ammo);
+        ListTag cs = new ListTag();
+        for (Cannon cn : cannons) {
+            CompoundTag e = new CompoundTag();
+            e.putLong("pos", cn.pos.asLong());
+            e.putString("facing", cn.facing.getSerializedName());
+            cs.add(e);
+        }
+        t.put("cannons", cs);
+        t.putInt("repair_stock", repairStock);
+        if (!designPos.isEmpty()) {
+            java.util.Map<net.minecraft.world.level.block.state.BlockState, Integer> index = new java.util.HashMap<>();
+            ListTag palette = new ListTag();
+            int[] idx = new int[designPos.size()];
+            long[] pos = new long[designPos.size()];
+            for (int i = 0; i < designPos.size(); i++) {
+                var st = designState.get(i);
+                Integer k = index.get(st);
+                if (k == null) {
+                    k = palette.size();
+                    index.put(st, k);
+                    palette.add(net.minecraft.nbt.NbtUtils.writeBlockState(st));
+                }
+                idx[i] = k;
+                pos[i] = designPos.get(i).asLong();
+            }
+            CompoundTag dz = new CompoundTag();
+            dz.put("palette", palette);
+            dz.putIntArray("state", idx);
+            dz.putLongArray("pos", pos);
+            t.put("design", dz);
+        }
         t.putString("state", state.name());
         put(t, "min", min);
         put(t, "max", max);
@@ -117,6 +183,27 @@ public final class AeroShip {
         if (t.contains("tx")) s.target = new Vec3(t.getDouble("tx"), t.getDouble("ty"), t.getDouble("tz"));
         if (t.contains("hold_y")) s.holdY = t.getDouble("hold_y");
         s.coal = t.getInt("coal");
+        s.ammo = t.getInt("ammo");
+        s.repairStock = t.getInt("repair_stock");
+        if (t.contains("design")) {
+            CompoundTag d = t.getCompound("design");
+            ListTag palette = d.getList("palette", Tag.TAG_COMPOUND);
+            List<net.minecraft.world.level.block.state.BlockState> states = new ArrayList<>();
+            for (Tag x : palette)
+                states.add(net.minecraft.nbt.NbtUtils.readBlockState(net.minecraft.core.registries.BuiltInRegistries.BLOCK.asLookup(), (CompoundTag) x));
+            int[] idx = d.getIntArray("state");
+            long[] pos = d.getLongArray("pos");
+            for (int i = 0; i < Math.min(idx.length, pos.length); i++) {
+                if (idx[i] < 0 || idx[i] >= states.size()) continue;
+                s.designPos.add(BlockPos.of(pos[i]));
+                s.designState.add(states.get(idx[i]));
+            }
+        }
+        for (Tag x : t.getList("cannons", Tag.TAG_COMPOUND)) {
+            CompoundTag e = (CompoundTag) x;
+            net.minecraft.core.Direction f = net.minecraft.core.Direction.byName(e.getString("facing"));
+            if (f != null) s.cannons.add(new Cannon(BlockPos.of(e.getLong("pos")), f));
+        }
         s.min = get(t, "min");
         s.max = get(t, "max");
         try {

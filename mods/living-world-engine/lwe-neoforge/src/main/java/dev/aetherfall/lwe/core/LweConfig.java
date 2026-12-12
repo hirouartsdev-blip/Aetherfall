@@ -29,6 +29,12 @@ public final class LweConfig {
     public static final ModConfigSpec.IntValue BLOCKS_PER_SECOND;
     public static final ModConfigSpec.DoubleValue WOOD_REGROWTH;
     public static final ModConfigSpec.DoubleValue WOOD_REGROWTH_DYNAMIC_TREES;
+    public static final ModConfigSpec.IntValue CANNON_RELOAD_SECONDS;
+    public static final ModConfigSpec.IntValue CANNON_RANGE;
+    public static final ModConfigSpec.DoubleValue CANNON_DAMAGE;
+    public static final ModConfigSpec.DoubleValue CANNON_EXPLOSION;
+    public static final ModConfigSpec.BooleanValue CANNON_BREAKS_BLOCKS;
+    public static final ModConfigSpec.IntValue REPAIR_SECONDS;
 
     static {
         ModConfigSpec.Builder b = new ModConfigSpec.Builder();
@@ -79,6 +85,21 @@ public final class LweConfig {
                 .define("enabled", true);
         BLOCKS_PER_SECOND = b.comment("Blocos postos por segundo no servidor inteiro, somando todas as obras.")
                 .defineInRange("blocksPerSecond", 48, 1, 2000);
+        b.pop();
+
+        b.comment("Naves: canhões operados pela tripulação").push("ships");
+        CANNON_RELOAD_SECONDS = b.comment("Segundos para o artilheiro recarregar o canhão.")
+                .defineInRange("cannonReloadSeconds", 4, 1, 120);
+        CANNON_RANGE = b.comment("Distância máxima em blocos para o artilheiro escolher um alvo.")
+                .defineInRange("cannonRange", 64, 8, 160);
+        CANNON_DAMAGE = b.comment("Dano do impacto direto da bala (corações x2).")
+                .defineInRange("cannonDamage", 10.0, 0.0, 100.0);
+        CANNON_EXPLOSION = b.comment("Força da explosão da bala (TNT = 4).")
+                .defineInRange("cannonExplosion", 1.5, 0.0, 6.0);
+        CANNON_BREAKS_BLOCKS = b.comment("Se a explosão da bala quebra blocos do mundo. Desligado por padrão para não estragar construções de jogadores.")
+                .define("cannonBreaksBlocks", false);
+        REPAIR_SECONDS = b.comment("Segundos de trabalho de um tripulante para consertar um bloco da nave.")
+                .defineInRange("repairSeconds", 5, 1, 300);
         b.pop();
 
         SPEC = b.build();

@@ -220,8 +220,45 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
         return dx * dx + dz * dz;
     }
 
+    /** Subindo pela nave (corda/escada imaginária) até um ponto: sem gravidade e sem colisão, devagar. */
+    @javax.annotation.Nullable private net.minecraft.world.phys.Vec3 climbTarget;
+    /** Velocidade de escalada em blocos por tick. */
+    private static final double CLIMB_SPEED = 0.12;
+
+    /** Liga a escalada até {@code target} (posição dos pés no mundo); nulo volta a andar normalmente. */
+    public void setClimb(@javax.annotation.Nullable net.minecraft.world.phys.Vec3 target) {
+        this.climbTarget = target;
+        if (target == null && isNoGravity()) {
+            setNoGravity(false);
+            noPhysics = false;
+        }
+    }
+
+    public boolean climbing() {
+        return climbTarget != null;
+    }
+
+    /** Distância (ao quadrado, em 3D) até o ponto de escalada. */
+    public double distanceToClimbSqr() {
+        return climbTarget == null ? Double.MAX_VALUE : position().distanceToSqr(climbTarget);
+    }
+
     private void tickDuty() {
         getNavigation().stop();
+        if (climbTarget != null) {
+            setNoGravity(true);
+            noPhysics = true;
+            fallDistance = 0;
+            setDeltaMovement(net.minecraft.world.phys.Vec3.ZERO);
+            net.minecraft.world.phys.Vec3 d = climbTarget.subtract(position());
+            double len = d.length();
+            if (len > 0.02) {
+                net.minecraft.world.phys.Vec3 step = d.scale(Math.min(CLIMB_SPEED, len) / len);
+                setPos(getX() + step.x, getY() + step.y, getZ() + step.z);
+            }
+            if (dutyLook != null) getLookControl().setLookAt(dutyLook.x, dutyLook.y, dutyLook.z);
+            return;
+        }
         if (distanceToPostSqr() > 0.09) getMoveControl().setWantedPosition(dutyPost.x, dutyPost.y, dutyPost.z, 0.7);
         if (dutyLook != null) getLookControl().setLookAt(dutyLook.x, dutyLook.y, dutyLook.z);
     }
