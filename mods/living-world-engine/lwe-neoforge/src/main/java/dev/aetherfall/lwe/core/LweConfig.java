@@ -35,6 +35,8 @@ public final class LweConfig {
     public static final ModConfigSpec.DoubleValue CANNON_EXPLOSION;
     public static final ModConfigSpec.BooleanValue CANNON_BREAKS_BLOCKS;
     public static final ModConfigSpec.BooleanValue CANNON_DAMAGES_SHIPS;
+    public static final ModConfigSpec.BooleanValue SHIP_EXPLODES;
+    public static final ModConfigSpec.IntValue SHIP_EXPLODE_DELAY;
     public static final ModConfigSpec.IntValue REPAIR_SECONDS;
     public static final ModConfigSpec.IntValue LOOKOUT_RANGE;
     public static final ModConfigSpec.BooleanValue ENGAGE;
@@ -104,6 +106,10 @@ public final class LweConfig {
                 .define("cannonBreaksBlocks", false);
         CANNON_DAMAGES_SHIPS = b.comment("Se a bala que acerta uma nave quebra um bloco dela (no máximo um por bala). Só naves; nunca construções.")
                 .define("cannonDamagesShips", true);
+        SHIP_EXPLODES = b.comment("Se a nave explode quando toda a tripulação morre. A explosão arranca blocos só da nave (sem soltar itens) e não quebra nada do mundo.")
+                .define("explodeWhenCrewLost", true);
+        SHIP_EXPLODE_DELAY = b.comment("Segundos entre a morte do último tripulante e a explosão (fumaça antes).")
+                .defineInRange("explodeDelaySeconds", 5, 0, 120);
         LOOKOUT_RANGE = b.comment("Distância em blocos que o vigia com luneta enxerga inimigos.",
                         "Só existem inimigos onde o mundo está carregado (perto de jogadores); acima da distância de simulação do servidor não adianta.")
                 .defineInRange("lookoutRange", 160, 16, 256);

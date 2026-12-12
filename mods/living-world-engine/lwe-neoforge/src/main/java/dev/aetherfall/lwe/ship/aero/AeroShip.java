@@ -79,6 +79,8 @@ public final class AeroShip {
     /** Balão rasgando depois que a tripulação morreu: último bloco perdido e quantos já foram. */
     long lastTear;
     int torn;
+    /** Já explodiu depois de perder a tripulação. */
+    boolean exploded;
     /** Última notícia de combate (vigia e canhões), mostrada no info. */
     String combat = "";
     @Nullable UUID alarmTarget;
@@ -153,6 +155,7 @@ public final class AeroShip {
         if (turnLeft != null) t.putLong("turn_l", turnLeft.asLong());
         if (turnRight != null) t.putLong("turn_r", turnRight.asLong());
         t.putInt("turn_sign", turnSign);
+        if (exploded) t.putBoolean("exploded", true);
         if (thrust != null) t.putLong("thrust", thrust.asLong());
         putList(t, "extra_lift", extraLift);
         putList(t, "extra_engines", extraEngines);
@@ -233,6 +236,7 @@ public final class AeroShip {
         for (Tag x : t.getList("crew", Tag.TAG_COMPOUND)) s.crew.add(((CompoundTag) x).getUUID("id"));
         if (t.contains("tx")) s.target = new Vec3(t.getDouble("tx"), t.getDouble("ty"), t.getDouble("tz"));
         if (t.contains("hold_y")) s.holdY = t.getDouble("hold_y");
+        s.exploded = t.getBoolean("exploded");
         s.turnLeft = get(t, "turn_l");
         s.turnRight = get(t, "turn_r");
         if (t.contains("turn_sign")) s.turnSign = t.getInt("turn_sign");

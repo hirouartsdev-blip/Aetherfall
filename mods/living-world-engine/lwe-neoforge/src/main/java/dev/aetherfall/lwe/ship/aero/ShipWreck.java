@@ -1,5 +1,6 @@
 package dev.aetherfall.lwe.ship.aero;
 
+import dev.aetherfall.lwe.core.LweConfig;
 import dev.aetherfall.lwe.LivingWorld;
 import dev.ryanhcode.sable.companion.SubLevelAccess;
 import net.minecraft.core.BlockPos;
@@ -48,6 +49,13 @@ final class ShipWreck {
             return;
         }
         ship.status = String.format(java.util.Locale.ROOT, "sem tripulação: caindo (%.1f m/s)", -v.y);
+        // Pedido do dono do pack: sem ninguém vivo, a nave explode alguns segundos depois. As explosões
+        // arrancam blocos da própria nave (motor, queimador, timão e pedaços do balão), sem soltar itens e sem
+        // quebrar nada do mundo; o que sobra perde sustentação, cai e vira destroço ao bater.
+        if (!ship.exploded && LweConfig.SHIP_EXPLODES.get() && now - ship.lostAt >= LweConfig.SHIP_EXPLODE_DELAY.get() * 20L) {
+            explode(level, ship, body.get());
+            return;
+        }
         // Sem ninguém cuidando, o balão vai rasgando: a cada 2 s um bloco do balão se perde (até 1/4 dele),
         // e sai fumaça. Assim a nave perde sustentação de verdade e desce, em vez de ficar boiando.
         Vec3 c = body.get().logicalPose().transformPosition(Vec3.atCenterOf(ship.helm));
@@ -66,6 +74,39 @@ final class ShipWreck {
                 ship.torn++;
             }
         }
+    }
+
+    /** Pontos de explosão: motor, queimador, timão e 4 pontos do balão; cada um arranca a nave num raio de 2,5. */
+    static void explode(ServerLevel level, AeroShip ship, SubLevelAccess body) {
+        ship.exploded = true;
+        RandomSource r = level.getRandom();
+        List<BlockPos> centers = new java.util.ArrayList<>();
+        for (BlockPos p : new BlockPos[] {ship.engine, ship.burner, ship.helm}) if (p != null) centers.add(p);
+        List<BlockPos> env = new java.util.ArrayList<>();
+        for (int i = 0; i < ship.designPos.size(); i++)
+            if (ship.designState.get(i).getBlock().builtInRegistryHolder().key().location().getPath().contains("envelope")) env.add(ship.designPos.get(i));
+        for (int i = 0; i < 4 && !env.isEmpty(); i++) centers.add(env.remove(r.nextInt(env.size())));
+        int removed = 0;
+        for (BlockPos c : centers) {
+            for (BlockPos p : BlockPos.betweenClosed(c.offset(-3, -3, -3), c.offset(3, 3, 3))) {
+                if (ship.min != null && (p.getX() < ship.min.getX() || p.getY() < ship.min.getY() || p.getZ() < ship.min.getZ()
+                        || p.getX() > ship.max.getX() || p.getY() > ship.max.getY() || p.getZ() > ship.max.getZ())) continue;
+                double d = Math.sqrt(p.distSqr(c));
+                if (d > 2.5 || r.nextFloat() < d / 3.5) continue; // borda irregular
+                BlockState st = level.getBlockState(p);
+                if (st.isAir() || st.getDestroySpeed(level, p) < 0) continue;
+                level.setBlock(p, Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);
+                removed++;
+            }
+            Vec3 w = body.logicalPose().transformPosition(Vec3.atCenterOf(c));
+            level.explode(null, w.x, w.y, w.z, 3f, false, Level.ExplosionInteraction.NONE);
+            level.sendParticles(net.minecraft.core.particles.ParticleTypes.EXPLOSION_EMITTER, w.x, w.y, w.z, 1, 0, 0, 0, 0);
+        }
+        Vec3 c = body.logicalPose().transformPosition(Vec3.atCenterOf(ship.helm));
+        level.playSound(null, c.x, c.y, c.z, SoundEvents.GENERIC_EXPLODE.value(), SoundSource.BLOCKS, 6f, 0.5f);
+        ship.status = "explodiu: " + removed + " blocos arrancados, caindo";
+        AeroShips.dirty();
+        LivingWorld.LOG.info("Living World: nave {} explodiu sem tripulação ({} blocos arrancados)", ship.id, removed);
     }
 
     private static int envelopeCount(AeroShip ship) {
