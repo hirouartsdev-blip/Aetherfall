@@ -8,3 +8,51 @@ Cada decisão sua é registrada aqui, com data. Nada é substituído sem nova co
 | 2026-12-12 | Naves | Devem ser **construções do Create Aeronautics** | Barcos `csa_warship` e `csa_boat` (Create Structures Arise) **descartados** |
 | 2026-12-12 | `airship.nbt` do [Creat Aeronautics Structures](https://modrinth.com/mod/creat-aeronautics-structures) (MIT, autor Pael1as, v1.1.0-Beta-3.1) | **Aprovada** | Dirigível de envelope azul. Jar baixado do Modrinth com SHA-1 `f60358df1d049491b0b03a99483d8803060bd99a` conferido. Todos os blocos existem no Aeronautics 1.3.3 do pack. |
 | 2026-12-12 | Aeronautics Horizons (mod separado) | Ideia sua, proposta escrita no doc 07 | Aguardando aprovação de prioridade |
+| 2026-12-12 | As 40 estruturas de blocos das pranchas 2 a 5 (casas, produção, torres/castelos/Pillagers, comércio/infraestrutura) | **Aprovadas** ("As imagens das estruturas eu apoio") | Lista abaixo. As outras 9 naves e destroços do Creat Aeronautics Structures **continuam aguardando** decisão |
+
+## Estruturas aprovadas (2026-12-12)
+
+Condições de uso: manter crédito e aviso de licença de cada origem; arquivos de Moog's Voyager (LGPL-3.0) ficam numa pasta própria, com o texto da licença, e eventuais modificações são publicadas sob a mesma licença.
+
+| Categoria | Estrutura | Origem e licença | Arquivo |
+|---|---|---|---|
+| Casas | Create Arise House | Create Structures Arise (MIT) | `create_arise_house.nbt` |
+| Casas | Smart House | Create Structures Arise (MIT) | `smart_house.nbt` |
+| Casas | Create House GP | Create Structures Arise (MIT) | `createhousegp.nbt` |
+| Casas | Dead Lord's House | Create Structures Arise (MIT) | `dead_lords_house1.nbt` |
+| Produção | Windmill Structure | Create Structures Arise (MIT) | `windmill_structure.nbt` |
+| Produção | Create Arise Windmill | Create Structures Arise (MIT) | `create_arise_windmill.nbt` |
+| Produção | Create Arise Crane | Create Structures Arise (MIT) | `create_arise_crane.nbt` |
+| Produção | Train Station | Create Structures Arise (MIT) | `create_arise_train_station.nbt` |
+| Torres e castelos | Crimsite Tower | Create Structures Arise (MIT) | `crimsite_tower.nbt` |
+| Torres e castelos | Darkest Castle | Create Structures Arise (MIT) | `darkest_castle111.nbt` |
+| Torres e castelos | Ruined Castle (destruído) | Create Structures Arise (MIT) | `ruined_castle3.nbt` |
+| Torres e castelos | Tower of Ochrum | Create Structures Arise (MIT) | `tower_of_ochrum.nbt` |
+| Torres e castelos | Mini Sky Village | Create Structures Arise (MIT) | `create_mini_sky_village_new.nbt` |
+| Casas | House | Moog's Voyager Structures (LGPL-3.0) | `house.nbt` |
+| Casas | Tall House | Moog's Voyager Structures (LGPL-3.0) | `tall_house.nbt` |
+| Casas | Deepslate House | Moog's Voyager Structures (LGPL-3.0) | `deepslate_house.nbt` |
+| Casas | Small Swamp House | Moog's Voyager Structures (LGPL-3.0) | `small_swamp_house.nbt` |
+| Casas | Desert House | Moog's Voyager Structures (LGPL-3.0) | `desert_house.nbt` |
+| Produção | Barn | Moog's Voyager Structures (LGPL-3.0) | `barn.nbt` |
+| Comércio e caravanas | Red Stall | Moog's Voyager Structures (LGPL-3.0) | `red_stall.nbt` |
+| Comércio e caravanas | Large Cart 1 | Moog's Voyager Structures (LGPL-3.0) | `large_cart_1.nbt` |
+| Comércio e caravanas | Large Cart 2 | Moog's Voyager Structures (LGPL-3.0) | `large_cart_2.nbt` |
+| Torres e castelos | Diorite Tower | Moog's Voyager Structures (LGPL-3.0) | `diorite_tower.nbt` |
+| Torres e castelos | Cartographer Tower (base) | Moog's Voyager Structures (LGPL-3.0) | `base.nbt` |
+| Infraestrutura | Oak Well | Moog's Voyager Structures (LGPL-3.0) | `oak_well.nbt` |
+| Infraestrutura | Spruce Well | Moog's Voyager Structures (LGPL-3.0) | `spruce_well.nbt` |
+| Casas | Plains Small House 1 | Minecraft vanilla | `plains_small_house_1.nbt` |
+| Casas | Plains Medium House 1 | Minecraft vanilla | `plains_medium_house_1.nbt` |
+| Casas | Plains Big House 1 | Minecraft vanilla | `plains_big_house_1.nbt` |
+| Casas | Taiga Medium House 1 | Minecraft vanilla | `taiga_medium_house_1.nbt` |
+| Produção | Plains Weaponsmith | Minecraft vanilla | `plains_weaponsmith_1.nbt` |
+| Produção | Taiga Armorer House | Minecraft vanilla | `taiga_armorer_house_1.nbt` |
+| Produção | Plains Stable | Minecraft vanilla | `plains_stable_1.nbt` |
+| Produção | Plains Large Farm | Minecraft vanilla | `plains_large_farm_1.nbt` |
+| Produção | Plains Fisher Cottage | Minecraft vanilla | `plains_fisher_cottage_1.nbt` |
+| Infraestrutura | Plains Library | Minecraft vanilla | `plains_library_1.nbt` |
+| Infraestrutura | Plains Temple | Minecraft vanilla | `plains_temple_3.nbt` |
+| Militar Pillager | Pillager Watchtower | Minecraft vanilla | `watchtower.nbt` |
+| Militar Pillager | Pillager Tent | Minecraft vanilla | `feature_tent1.nbt` |
+| Militar Pillager | Pillager Cage | Minecraft vanilla | `feature_cage1.nbt` |
