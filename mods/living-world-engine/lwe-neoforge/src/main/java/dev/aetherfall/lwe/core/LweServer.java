@@ -107,6 +107,10 @@ public final class LweServer {
      */
     private static List<GatherDef> withDynamicTrees(List<GatherDef> base) {
         var byLog = dev.aetherfall.lwe.compat.DynamicTreesCompat.branchesByLog();
+        // Madeira (recurso com reposição limitada): alcance e reposição vêm da configuração do servidor.
+        int reach = LweConfig.WOOD_REACH.get();
+        float regrowth = (byLog.isEmpty() ? LweConfig.WOOD_REGROWTH.get() : LweConfig.WOOD_REGROWTH_DYNAMIC_TREES.get()).floatValue();
+        base = base.stream().map(g -> g.regrowthPerDay() > 0 ? g.withRange(reach, regrowth) : g).toList();
         if (byLog.isEmpty()) return base;
         List<GatherDef> out = new java.util.ArrayList<>();
         java.util.Set<Key> covered = new java.util.HashSet<>();
@@ -128,7 +132,7 @@ public final class LweServer {
             if (net.minecraft.core.registries.BuiltInRegistries.BLOCK.containsKey(e.getKey())) blocks.add(e.getKey().toString());
             out.add(new GatherDef(Key.lwe("tree/" + log.namespace() + "/" + log.path()), log,
                     model != null ? model.perWorkerHour() : 6f, model != null ? model.saturation() : 96, false, false,
-                    List.copyOf(blocks), 0, model != null ? model.regrowthPerDay() : 0.05f));
+                    List.copyOf(blocks), 0, regrowth, reach));
         }
         return List.copyOf(out);
     }

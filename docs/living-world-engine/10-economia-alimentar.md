@@ -48,3 +48,30 @@ Profissões novas: `farmer` (lavoura), `herder` (criador), `cook` (cozinheiro).
 - **Limitação:** a coleta longe dos jogadores é abstrata e não derruba as árvores de verdade. A coleta física, perto dos jogadores, é a etapa E6c.
 - Dados: `data/livingworld/livingworld/gatherables/*.json`.
 - Testes: floresta junta madeira até a meta e para; deserto não junta madeira nem captura vacas; GameTest com árvores e uma vaca reais confere o levantamento.
+
+## Dynamic Trees, alcance da madeira e reposição (pedido do dono do pack)
+
+Pedido: "Meu modpack usa as árvores do Dynamic Trees, então tem que ter essa compatibilidade. E eles
+também poder replantar essas árvores, senão eles vão desmatar meu mapa inteiro" e "coloca para eles
+ir buscar madeira mais longe, porque as árvores do Dynamic Trees demoram muito para crescer".
+
+**Reconhecimento das árvores.** Sem usar nenhuma classe do Dynamic Trees (só dados que ele publica):
+cada galho `<mod>:<família>_branch` é ligado ao tronco comum da família, lido do campo
+`primitive_log` em `trees/<mod>/families/<família>.json` dentro do jar do mod. Vale para o DT e os
+addons (dtbop, dtquark, dtterralith, dtru, dtnatures_spirit). Troncos de outros mods sem coletável
+próprio ganham um automaticamente. Sem o Dynamic Trees, nada muda (`compat/DynamicTreesCompat`).
+
+**Alcance.** A madeira é procurada até `wood.reach` blocos do centro (padrão 128). Dentro do
+assentamento o levantamento amostra 16 colunas por chunk; fora, 4 colunas por chunk (até 440 chunks),
+só para recursos com alcance. O que está fora rende metade (`Survey.FAR_YIELD`), por causa da
+caminhada. Continua valendo: só chunks já carregados, nunca força carregamento.
+
+**Reposição (cota diária).** Cada recurso com `regrowth_per_day` só pode ter tirada por dia essa
+fração do que a região tem (perto + longe). Padrão: 5% com árvores vanilla, 3% com o Dynamic Trees
+(crescem mais devagar). A conta do dia é salva com o assentamento: reiniciar o servidor não libera
+cota nova. Ajustável em `livingworld-server.toml`, seção `[wood]`. `/lwe settlement info` mostra
+"tirado da região hoje".
+
+**Ainda não feito (próximo passo, E6c).** A coleta abstrata não derruba árvores. O corte físico,
+perto de jogadores, terá replantio obrigatório da mesma espécie (semente do DT / muda vanilla), só
+de árvores naturais e nunca mais que 30% das árvores da área de uma vez.

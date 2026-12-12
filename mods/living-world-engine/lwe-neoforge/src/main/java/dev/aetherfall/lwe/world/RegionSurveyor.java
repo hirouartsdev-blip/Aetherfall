@@ -42,28 +42,36 @@ import java.util.function.Predicate;
  * <p>Cada levantamento amostra 16 colunas por chunk, do topo do terreno até 12 blocos abaixo (onde
  * ficam árvores e o solo), e é feito em pedaços dentro do orçamento de tempo do tick. Um
  * assentamento é levantado de novo no máximo uma vez por dia de jogo.
+ *
+ * <p>Recursos com alcance ({@link GatherDef#reach()}, madeira) também são procurados fora do
+ * assentamento, até esse alcance, com amostra mais leve (4 colunas por chunk). Isso fica separado
+ * no levantamento porque rende menos (caminhada).
  */
 public final class RegionSurveyor {
     static final long EVERY = 24_000L;
     static final int MAX_CHUNKS = 49;
     static final int COLUMNS = 16;
     static final int DEPTH = 12;
+    static final int FAR_COLUMNS = 4;
+    static final int MAX_FAR_CHUNKS = 440;
 
     private final MinecraftServer server;
     private final WorldSim sim;
     private List<Matcher> matchers = List.of();
 
-    private record Matcher(Key id, Predicate<BlockState> test) {}
+    private record Matcher(Key id, Predicate<BlockState> test, int reach) {}
+    private record Spot(ChunkPos pos, boolean far, int distance) {}
 
     /** Levantamento em andamento. */
     private static final class Job {
         final UUID settlement;
         final ServerLevel level;
-        final Deque<ChunkPos> chunks;
+        final Deque<Spot> chunks;
         final Map<Key, Integer> counts = new HashMap<>();
+        final Map<Key, Integer> far = new HashMap<>();
         int sampled;
 
-        Job(UUID settlement, ServerLevel level, Deque<ChunkPos> chunks) {
+        Job(UUID settlement, ServerLevel level, Deque<Spot> chunks) {
             this.settlement = settlement;
             this.level = level;
             this.chunks = chunks;
@@ -95,7 +103,7 @@ public final class RegionSurveyor {
                     parts.add(st -> st.is(block));
                 }
             }
-            if (!parts.isEmpty()) out.add(new Matcher(g.id(), st -> parts.stream().anyMatch(p -> p.test(st))));
+            if (!parts.isEmpty()) out.add(new Matcher(g.id(), st -> parts.stream().anyMatch(p -> p.test(st)), g.reach()));
         }
         matchers = List.copyOf(out);
         job = null;
@@ -103,7 +111,8 @@ public final class RegionSurveyor {
 
     /** Pede um levantamento já (comando de administração ou assentamento novo). */
     public void requestNow(Settlement s) {
-        s.setSurvey(new Survey(Long.MIN_VALUE / 2, s.survey().resources(), s.survey().animals(), s.survey().chunks()));
+        Survey old = s.survey();
+        s.setSurvey(new Survey(Long.MIN_VALUE / 2, old.resources(), old.animals(), old.chunks(), old.far()));
     }
 
     private boolean slice(long tick, Budget budget) {
@@ -111,10 +120,10 @@ public final class RegionSurveyor {
         Job j = job;
         while (!j.chunks.isEmpty()) {
             if (!budget.hasTime()) return false;
-            ChunkPos cp = j.chunks.poll();
-            LevelChunk chunk = j.level.getChunkSource().getChunkNow(cp.x, cp.z);
+            Spot spot = j.chunks.poll();
+            LevelChunk chunk = j.level.getChunkSource().getChunkNow(spot.pos().x, spot.pos().z);
             if (chunk == null) continue; // não carregado: fica fora, sem carregar
-            sample(chunk, j);
+            sample(chunk, spot, j);
         }
         finish(j, tick);
         job = null;
@@ -133,33 +142,49 @@ public final class RegionSurveyor {
             if (level.getChunkSource().getChunkNow(c.getX() >> 4, c.getZ() >> 4) == null) continue;
             cursor = (cursor + n + 1) % all.size();
             int r = Math.max(1, s.radius() >> 4);
+            int reach = matchers.stream().mapToInt(Matcher::reach).max().orElse(0);
+            int rFar = Math.max(r, (reach + 15) >> 4);
             ChunkPos center = new ChunkPos(c);
-            List<ChunkPos> around = new ArrayList<>();
-            for (int dx = -r; dx <= r; dx++) for (int dz = -r; dz <= r; dz++) around.add(new ChunkPos(center.x + dx, center.z + dz));
-            around.sort(Comparator.comparingInt(p -> (p.x - center.x) * (p.x - center.x) + (p.z - center.z) * (p.z - center.z)));
-            job = new Job(s.id(), level, new ArrayDeque<>(around.subList(0, Math.min(MAX_CHUNKS, around.size()))));
+            List<Spot> near = new ArrayList<>(), far = new ArrayList<>();
+            for (int dx = -rFar; dx <= rFar; dx++) for (int dz = -rFar; dz <= rFar; dz++) {
+                ChunkPos p = new ChunkPos(center.x + dx, center.z + dz);
+                int blocks = (int) Math.round(Math.sqrt(dx * dx + dz * dz) * 16);
+                if (Math.abs(dx) <= r && Math.abs(dz) <= r) near.add(new Spot(p, false, blocks));
+                else if (blocks <= reach) far.add(new Spot(p, true, blocks));
+            }
+            near.sort(Comparator.comparingInt(Spot::distance));
+            far.sort(Comparator.comparingInt(Spot::distance));
+            Deque<Spot> queue = new ArrayDeque<>(near.subList(0, Math.min(MAX_CHUNKS, near.size())));
+            queue.addAll(far.subList(0, Math.min(MAX_FAR_CHUNKS, far.size())));
+            job = new Job(s.id(), level, queue);
             return true;
         }
         return false;
     }
 
-    private void sample(LevelChunk chunk, Job j) {
-        if (matchers.isEmpty()) return;
+    private void sample(LevelChunk chunk, Spot spot, Job j) {
+        List<Matcher> use = spot.far() ? matchers.stream().filter(m -> m.reach() >= spot.distance()).toList() : matchers;
+        if (use.isEmpty()) return;
         BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
         int baseX = chunk.getPos().getMinBlockX(), baseZ = chunk.getPos().getMinBlockZ();
         Map<Key, Integer> here = new HashMap<>();
-        for (int i = 0; i < COLUMNS; i++) {
-            // grade fixa 4×4 de colunas, sempre as mesmas (resultado estável entre levantamentos)
-            int x = (i & 3) * 4 + 1, z = (i >> 2) * 4 + 1;
+        int columns = spot.far() ? FAR_COLUMNS : COLUMNS;
+        for (int i = 0; i < columns; i++) {
+            // grade fixa de colunas, sempre as mesmas (resultado estável entre levantamentos):
+            // 4×4 perto, 2×2 longe
+            int x, z;
+            if (spot.far()) { x = (i & 1) * 8 + 4; z = (i >> 1) * 8 + 4; }
+            else { x = (i & 3) * 4 + 1; z = (i >> 2) * 4 + 1; }
             int top = chunk.getHeight(Heightmap.Types.MOTION_BLOCKING, x, z);
             for (int y = top; y > top - DEPTH && y >= chunk.getMinBuildHeight(); y--) {
                 BlockState st = chunk.getBlockState(pos.set(baseX + x, y, baseZ + z));
                 if (st.isAir()) continue;
-                for (Matcher m : matchers) if (m.test().test(st)) here.merge(m.id(), 1, Integer::sum);
+                for (Matcher m : use) if (m.test().test(st)) here.merge(m.id(), 1, Integer::sum);
             }
         }
-        // 16 colunas de 256: cada bloco achado vale ~16 no chunk inteiro
-        here.forEach((k, v) -> j.counts.merge(k, v * (256 / COLUMNS), Integer::sum));
+        // N colunas de 256: cada bloco achado vale 256/N no chunk inteiro
+        Map<Key, Integer> into = spot.far() ? j.far : j.counts;
+        here.forEach((k, v) -> into.merge(k, v * (256 / columns), Integer::sum));
         j.sampled++;
     }
 
@@ -173,8 +198,8 @@ public final class RegionSurveyor {
         for (Animal a : j.level.getEntitiesOfClass(Animal.class, area, a -> !a.hasCustomName() && !a.isLeashed())) {
             animals.merge(ItemCatalogs.key(EntityType.getKey(a.getType())), 1, Integer::sum);
         }
-        s.setSurvey(new Survey(tick, j.counts, animals, j.sampled));
+        s.setSurvey(new Survey(tick, j.counts, animals, j.sampled, j.far));
         dev.aetherfall.lwe.core.LweServer.get().ifPresent(dev.aetherfall.lwe.core.LweServer::markDirty);
-        LivingWorld.LOG.debug("Levantamento de {}: {} chunks, recursos {}, animais {}", s.name(), j.sampled, j.counts, animals);
+        LivingWorld.LOG.debug("Levantamento de {}: {} chunks, recursos {}, longe {}, animais {}", s.name(), j.sampled, j.counts, j.far, animals);
     }
 }

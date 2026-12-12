@@ -20,9 +20,11 @@ import java.util.List;
  * @param regrowthPerDay quanto a região repõe por dia, como fração do que o levantamento achou (0 = sem limite).
  *                      Madeira usa isto: a aldeia só tira por dia o que a floresta replantada consegue repor,
  *                      então a coleta abstrata nunca desmata a região.
+ * @param reach         até onde (blocos do centro) os coletores vão buscar; 0 = só dentro do assentamento.
+ *                      O que fica fora do assentamento rende {@link Survey#FAR_YIELD} por causa da caminhada.
  */
 public record GatherDef(Key id, Key item, float perWorkerHour, int saturation, boolean everywhere, boolean food,
-                        List<String> blocks, int stockTarget, float regrowthPerDay) {
+                        List<String> blocks, int stockTarget, float regrowthPerDay, int reach) {
     public static final Codec<GatherDef> CODEC = RecordCodecBuilder.create(i -> i.group(
             Key.CODEC.fieldOf("id").forGetter(GatherDef::id),
             Key.CODEC.fieldOf("item").forGetter(GatherDef::item),
@@ -32,20 +34,31 @@ public record GatherDef(Key id, Key item, float perWorkerHour, int saturation, b
             Codec.BOOL.optionalFieldOf("food", false).forGetter(GatherDef::food),
             Codec.STRING.listOf().optionalFieldOf("blocks", List.of()).forGetter(GatherDef::blocks),
             Codec.intRange(0, 100_000).optionalFieldOf("stock_target", 0).forGetter(GatherDef::stockTarget),
-            Codec.floatRange(0, 1).optionalFieldOf("regrowth_per_day", 0f).forGetter(GatherDef::regrowthPerDay)
+            Codec.floatRange(0, 1).optionalFieldOf("regrowth_per_day", 0f).forGetter(GatherDef::regrowthPerDay),
+            Codec.intRange(0, 512).optionalFieldOf("reach", 0).forGetter(GatherDef::reach)
     ).apply(i, GatherDef::new));
 
     /** Sem limite de reposição (pedra, areia, argila...). */
     public GatherDef(Key id, Key item, float perWorkerHour, int saturation, boolean everywhere, boolean food,
                      List<String> blocks, int stockTarget) {
-        this(id, item, perWorkerHour, saturation, everywhere, food, blocks, stockTarget, 0f);
+        this(id, item, perWorkerHour, saturation, everywhere, food, blocks, stockTarget, 0f, 0);
+    }
+
+    public GatherDef(Key id, Key item, float perWorkerHour, int saturation, boolean everywhere, boolean food,
+                     List<String> blocks, int stockTarget, float regrowthPerDay) {
+        this(id, item, perWorkerHour, saturation, everywhere, food, blocks, stockTarget, regrowthPerDay, 0);
+    }
+
+    /** O mesmo recurso com outro alcance e outra reposição (ajustes do administrador para madeira). */
+    public GatherDef withRange(int newReach, float newRegrowth) {
+        return new GatherDef(id, item, perWorkerHour, saturation, everywhere, food, blocks, stockTarget, newRegrowth, newReach);
     }
 
     /** O mesmo recurso, contando também estes blocos no levantamento (ex.: galhos do Dynamic Trees). */
     public GatherDef withBlocks(List<String> more) {
         List<String> all = new java.util.ArrayList<>(blocks);
         for (String b : more) if (!all.contains(b)) all.add(b);
-        return new GatherDef(id, item, perWorkerHour, saturation, everywhere, food, List.copyOf(all), stockTarget, regrowthPerDay);
+        return new GatherDef(id, item, perWorkerHour, saturation, everywhere, food, List.copyOf(all), stockTarget, regrowthPerDay, reach);
     }
 
     /**
@@ -54,7 +67,7 @@ public record GatherDef(Key id, Key item, float perWorkerHour, int saturation, b
      */
     public int dailyQuota(Survey survey) {
         if (regrowthPerDay <= 0f || everywhere) return Integer.MAX_VALUE;
-        int found = survey.resource(id);
+        int found = survey.resource(id) + survey.far(id);
         if (found <= 0) return 0;
         return Math.max(1, Math.round(found * regrowthPerDay));
     }
@@ -62,7 +75,7 @@ public record GatherDef(Key id, Key item, float perWorkerHour, int saturation, b
     /** Quanto do ritmo cheio a região permite (0 a 1). */
     public float availability(Survey survey) {
         if (everywhere) return 1f;
-        int found = survey.resource(id);
-        return Math.min(1f, found / (float) saturation);
+        float found = survey.resource(id) + survey.far(id) * Survey.FAR_YIELD;
+        return Math.min(1f, found / saturation);
     }
 }

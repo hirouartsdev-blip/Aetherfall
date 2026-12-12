@@ -209,6 +209,23 @@ class FoodEconomyTest {
     }
 
     @Test
+    void farTreesCountButYieldLess() {
+        // Assentamento sem árvores dentro, mas com floresta até o alcance: buscam longe, rendendo metade.
+        GatherDef wood = new GatherDef(Key.lwe("wood"), LOG, 6, 64, false, false, List.of(), 64, 0.05f, 128);
+        Survey onlyFar = new Survey(0, Map.of(), Map.of(), 25, Map.of(Key.lwe("wood"), 64));
+        assertEquals(0.5f, wood.availability(onlyFar), 1e-6, "64 achados longe valem 32 perto");
+        assertEquals(3, wood.dailyQuota(onlyFar), "a cota conta as árvores de longe também");
+        WorldSim w = world(17);
+        w.setGatherables(List.of(wood, GATHER.get(1), GATHER.get(2)));
+        Settlement s = camp(w, 6, GATHERER);
+        s.setSurvey(new Survey(0, Map.of(), Map.of(), 25, Map.of(Key.lwe("wood"), 2000)));
+        run(w, 0, SimTime.TICKS_PER_DAY);
+        assertTrue(s.stockpile().count(LOG) > 0, "trouxeram madeira de fora do assentamento");
+        var json = Survey.CODEC.encodeStart(com.mojang.serialization.JsonOps.INSTANCE, s.survey()).getOrThrow();
+        assertEquals(s.survey(), Survey.CODEC.parse(com.mojang.serialization.JsonOps.INSTANCE, json).getOrThrow());
+    }
+
+    @Test
     void farmSurvivesSaveAndLoad() {
         WorldSim w = world(13);
         Settlement s = camp(w, 10, FARMER);

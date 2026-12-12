@@ -273,7 +273,7 @@ public final class LweCommands {
                 farm.stations().stream().map(Key::path).toList())));
         var sv = s.survey();
         src.sendSystemMessage(Component.literal(sv.done()
-                ? "Região (" + sv.chunks() + " chunks): recursos " + new java.util.TreeMap<>(sv.resources()) + " · animais " + new java.util.TreeMap<>(sv.animals())
+                ? "Região (" + sv.chunks() + " chunks): recursos " + new java.util.TreeMap<>(sv.resources()) + (sv.far().isEmpty() ? "" : " · fora do assentamento " + new java.util.TreeMap<>(sv.far())) + " · animais " + new java.util.TreeMap<>(sv.animals())
                 : "Região: ainda sem levantamento (feito quando alguém estiver por perto)"));
         long day = Math.floorDiv(now(c), dev.aetherfall.lwe.sim.time.SimTime.TICKS_PER_DAY);
         String quotas = sim.gatherables().stream().filter(g -> g.dailyQuota(sv) != Integer.MAX_VALUE && sv.resource(g.id()) > 0)

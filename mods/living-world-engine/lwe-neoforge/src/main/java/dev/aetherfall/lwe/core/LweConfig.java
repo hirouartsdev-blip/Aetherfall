@@ -24,6 +24,9 @@ public final class LweConfig {
     public static final ModConfigSpec.IntValue MAX_BODIES_PER_PLAYER;
     public static final ModConfigSpec.IntValue HOURS_UNTIL_HUNGRY;
     public static final ModConfigSpec.IntValue DAYS_TO_STARVE;
+    public static final ModConfigSpec.IntValue WOOD_REACH;
+    public static final ModConfigSpec.DoubleValue WOOD_REGROWTH;
+    public static final ModConfigSpec.DoubleValue WOOD_REGROWTH_DYNAMIC_TREES;
 
     static {
         ModConfigSpec.Builder b = new ModConfigSpec.Builder();
@@ -57,6 +60,16 @@ public final class LweConfig {
         HOURS_UNTIL_HUNGRY = b.comment("Horas depois de comer até o NPC sentir fome. Padrão 108 (4,5 dias): cerca de meio pão por NPC por dia.")
                 .defineInRange("hoursUntilHungry", 108, 6, 2400);
         DAYS_TO_STARVE = b.comment("Dias de fome total até o NPC morrer.").defineInRange("daysToStarve", 4, 1, 100);
+        b.pop();
+
+        b.comment("Madeira: até onde os NPCs vão buscar e quanto podem tirar por dia sem desmatar").push("wood");
+        WOOD_REACH = b.comment("Distância (blocos do centro do assentamento) até onde vão buscar madeira.",
+                        "Árvores fora do assentamento rendem metade, por causa da caminhada. Só conta o que está carregado.")
+                .defineInRange("reach", 128, 0, 512);
+        WOOD_REGROWTH = b.comment("Fração das árvores achadas que a aldeia pode tirar por dia (árvores vanilla).")
+                .defineInRange("regrowthPerDay", 0.05, 0.0, 1.0);
+        WOOD_REGROWTH_DYNAMIC_TREES = b.comment("O mesmo, com o Dynamic Trees instalado (árvores crescem mais devagar).")
+                .defineInRange("regrowthPerDayDynamicTrees", 0.03, 0.0, 1.0);
         b.pop();
 
         SPEC = b.build();

@@ -15,23 +15,34 @@ import java.util.Map;
  * @param resources     id de {@link GatherDef} → blocos estimados
  * @param animals       id da criatura → quantidade vista
  * @param chunks        quantos chunks entraram na amostra
+ * @param far           id de {@link GatherDef} → blocos achados fora do assentamento, até o alcance do recurso
  */
-public record Survey(long at, Map<Key, Integer> resources, Map<Key, Integer> animals, int chunks) {
-    public static final Survey NONE = new Survey(-1, Map.of(), Map.of(), 0);
+public record Survey(long at, Map<Key, Integer> resources, Map<Key, Integer> animals, int chunks, Map<Key, Integer> far) {
+    public static final Survey NONE = new Survey(-1, Map.of(), Map.of(), 0, Map.of());
+
+    /** Quanto rende o que fica longe, comparado ao que está dentro do assentamento (tempo de caminhada). */
+    public static final float FAR_YIELD = 0.5f;
+
+    public Survey(long at, Map<Key, Integer> resources, Map<Key, Integer> animals, int chunks) {
+        this(at, resources, animals, chunks, Map.of());
+    }
 
     public static final Codec<Survey> CODEC = RecordCodecBuilder.create(i -> i.group(
             Codec.LONG.fieldOf("at").forGetter(Survey::at),
             Codec.unboundedMap(Key.CODEC, Codec.INT).optionalFieldOf("resources", Map.of()).forGetter(Survey::resources),
             Codec.unboundedMap(Key.CODEC, Codec.INT).optionalFieldOf("animals", Map.of()).forGetter(Survey::animals),
-            Codec.INT.optionalFieldOf("chunks", 0).forGetter(Survey::chunks)
+            Codec.INT.optionalFieldOf("chunks", 0).forGetter(Survey::chunks),
+            Codec.unboundedMap(Key.CODEC, Codec.INT).optionalFieldOf("far", Map.of()).forGetter(Survey::far)
     ).apply(i, Survey::new));
 
     public Survey {
         resources = Map.copyOf(resources);
         animals = Map.copyOf(animals);
+        far = Map.copyOf(far);
     }
 
     public boolean done() { return at >= 0; }
     public int resource(Key id) { return resources.getOrDefault(id, 0); }
+    public int far(Key id) { return far.getOrDefault(id, 0); }
     public int animal(Key id) { return animals.getOrDefault(id, 0); }
 }
