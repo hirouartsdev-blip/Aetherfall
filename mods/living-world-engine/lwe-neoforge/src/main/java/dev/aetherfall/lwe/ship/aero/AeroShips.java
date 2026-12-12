@@ -303,6 +303,7 @@ public final class AeroShips {
 
     /** Tripulação e comandos de teste (o timão precisa ser "segurado" de novo a cada poucos ticks). */
     public static void tick(net.minecraft.server.MinecraftServer server) {
+        ShipCamera.tick(server);
         if (data == null || data.ships.isEmpty()) return;
         ServerLevel level = server.overworld();
         long now = level.getGameTime();

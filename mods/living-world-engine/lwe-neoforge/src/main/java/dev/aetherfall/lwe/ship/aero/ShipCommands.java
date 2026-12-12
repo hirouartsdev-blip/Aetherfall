@@ -50,6 +50,13 @@ public final class ShipCommands {
                                 .then(Commands.literal("goto")
                                         .then(Commands.argument("pos", net.minecraft.commands.arguments.coordinates.Vec3Argument.vec3()).executes(ShipCommands::goTo)))
                                 .then(Commands.literal("hold").executes(ShipCommands::hold))
+                                .then(Commands.literal("watch")
+                                        .then(Commands.argument("other", IntegerArgumentType.integer(1)).executes(ShipCommands::watch)
+                                                .then(Commands.argument("side", com.mojang.brigadier.arguments.DoubleArgumentType.doubleArg(-1, 1)).executes(ShipCommands::watch))))
+                                .then(Commands.literal("unwatch").executes(c -> {
+                                    ShipCamera.stop(c.getSource().getPlayerOrException());
+                                    return 1;
+                                }))
                                 .then(Commands.literal("view")
                                         .then(Commands.argument("offset", net.minecraft.commands.arguments.coordinates.Vec3Argument.vec3(false)).executes(ShipCommands::view)
                                                 .then(Commands.argument("look", net.minecraft.commands.arguments.coordinates.Vec3Argument.vec3(false)).executes(ShipCommands::view))))
@@ -233,6 +240,21 @@ public final class ShipCommands {
         float yaw = (float) Math.toDegrees(Math.atan2(-d.x, d.z));
         float pitch = (float) -Math.toDegrees(Math.atan2(d.y, Math.sqrt(d.x * d.x + d.z * d.z)));
         player.teleportTo(level, eye.x, eye.y - player.getEyeHeight(), eye.z, yaw, pitch);
+        return 1;
+    }
+
+    /** Câmera de gravação: acompanha esta nave e a outra, de lado (side 1 ou -1). */
+    private static int watch(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
+        AeroShip s = ship(c);
+        int other = IntegerArgumentType.getInteger(c, "other");
+        double side = 1;
+        try {
+            side = com.mojang.brigadier.arguments.DoubleArgumentType.getDouble(c, "side");
+        } catch (IllegalArgumentException ignored) {
+            // lado padrão
+        }
+        ShipCamera.watch(c.getSource().getPlayerOrException(), s.id, other, side >= 0 ? 1 : -1);
+        c.getSource().sendSuccess(() -> Component.literal("Câmera acompanhando as naves " + s.id + " e " + other), false);
         return 1;
     }
 
