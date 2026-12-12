@@ -8,7 +8,9 @@ import com.mojang.brigadier.exceptions.SimpleCommandExceptionType;
 import dev.aetherfall.lwe.entity.PersonaBody;
 import dev.aetherfall.lwe.sim.civ.Definitions;
 import dev.aetherfall.lwe.sim.id.Key;
+import dev.aetherfall.lwe.sim.memory.Deed;
 import dev.aetherfall.lwe.sim.memory.Opinion;
+import dev.aetherfall.lwe.sim.rumor.Rumor;
 import dev.aetherfall.lwe.sim.memory.Subject;
 import dev.aetherfall.lwe.sim.persona.AttitudeContext;
 import dev.aetherfall.lwe.sim.persona.AttitudeDecider;
@@ -57,6 +59,13 @@ public final class LweCommands {
                                                 LweServer.definitions().allFactions().stream().map(f -> DimensionKeys.rl(f.id())), b))
                                         .executes(c -> spawn(c, ResourceLocationArgument.getId(c, "faction"))))))
                 .then(Commands.literal("info").executes(LweCommands::info))
+                .then(Commands.literal("debug")
+                        .then(Commands.literal("witness")
+                                .then(Commands.argument("deed", StringArgumentType.word())
+                                        .suggests((c, b) -> SharedSuggestionProvider.suggest(
+                                                java.util.Arrays.stream(Deed.values()).map(x -> x.name().toLowerCase(Locale.ROOT)), b))
+                                        .then(Commands.argument("radius", com.mojang.brigadier.arguments.IntegerArgumentType.integer(1, 256))
+                                                .executes(LweCommands::debugWitness)))))
                 .then(Commands.literal("settlement")
                         .then(Commands.literal("create")
                                 .then(Commands.argument("name", StringArgumentType.string())
@@ -168,6 +177,36 @@ public final class LweCommands {
                     + AttitudeDecider.decide(p.personality(), o, AttitudeContext.CALM).attitude()));
         }
         return 1;
+    }
+
+    /**
+     * Teste: as Personas no raio presenciam a quem executou o comando fazendo algo à comunidade
+     * mais próxima. Do console, o autor é um jogador fictício "console".
+     */
+    private static int debugWitness(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
+        WorldSim sim = sim();
+        Deed deed;
+        try {
+            deed = Deed.valueOf(StringArgumentType.getString(c, "deed").toUpperCase(Locale.ROOT));
+        } catch (IllegalArgumentException e) {
+            throw new SimpleCommandExceptionType(Component.literal("Ato desconhecido")).create();
+        }
+        int radius = com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(c, "radius");
+        var where = DimensionKeys.location(c.getSource().getLevel(), c.getSource().getPosition());
+        List<Persona> witnesses = sim.personas().near(where, radius);
+        if (witnesses.isEmpty()) throw NO_PERSONA.create();
+        Subject actor = c.getSource().getEntity() != null ? Subject.player(c.getSource().getEntity().getUUID())
+                : Subject.player(UUID.nameUUIDFromBytes("console".getBytes(java.nio.charset.StandardCharsets.UTF_8)));
+        Optional<Settlement> near = sim.communities().settlements().stream()
+                .filter(s -> s.center().horizontalDistance(where) <= s.radius())
+                .min(Comparator.comparingDouble(s -> s.center().horizontalDistance(where)));
+        Subject victim = near.map(s -> Subject.settlement(s.id())).orElse(witnesses.get(0).asSubject());
+        long now = now(c);
+        sim.witness(new Rumor(UUID.randomUUID(), deed, actor, victim, near.flatMap(Settlement::faction), near.map(Settlement::id),
+                now, Optional.of(where), 1f), witnesses, now);
+        LweServer.get().ifPresent(LweServer::markDirty);
+        c.getSource().sendSuccess(() -> Component.literal(witnesses.size() + " testemunhas de " + deed), true);
+        return witnesses.size();
     }
 
     private static int createSettlement(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {

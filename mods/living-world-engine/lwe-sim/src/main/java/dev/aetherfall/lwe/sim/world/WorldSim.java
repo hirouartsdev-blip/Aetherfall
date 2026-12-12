@@ -56,7 +56,6 @@ public final class WorldSim {
     private final Map<UUID, long[]> talksToday = new HashMap<>();
     private int gossipCursor;
     private int forgivenessCursor;
-    private long gossipDay = Long.MIN_VALUE;
     private long forgivenessDay = Long.MIN_VALUE;
 
     public WorldSim(Definitions defs, SimConfig config, WorldData data, BudgetScheduler scheduler) {
@@ -344,19 +343,18 @@ public final class WorldSim {
 
     // ------------------------------------------------------------------ trabalhos periódicos
 
-    /** Conversas do dia dentro de cada assentamento, fatiadas pelo orçamento. */
+    /**
+     * Uma rodada de conversas em todos os assentamentos, fatiada pelo orçamento. Roda várias vezes
+     * por dia; quem fala muito esbarra no limite diário de conversas de cada Persona.
+     */
     private boolean gossipSlice(long tick, Budget budget) {
-        long day = SimTime.day(tick);
-        if (day != gossipDay) {
-            gossipDay = day;
-            gossipCursor = 0;
-        }
         List<Settlement> all = new ArrayList<>(data.communities.settlements());
         while (gossipCursor < all.size()) {
             if (!budget.hasTime()) return false;
             gossipIn(all.get(gossipCursor), tick);
             gossipCursor++;
         }
+        gossipCursor = 0;
         return true;
     }
 

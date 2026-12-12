@@ -149,6 +149,19 @@ class RumorAndReputationTest {
     }
 
     @Test
+    void scheduledGossipRunsSeveralRoundsButRespectsDailyLimit() {
+        WorldSim w = world(13);
+        Settlement a = settlement(w, "Brejo", MOSSFANG_CLAN, 0, 0);
+        List<Persona> inA = populate(w, a, 40);
+        w.witness(attack(w, inA.get(0), a, 0), inA.subList(0, 1), 0);
+        for (long t = 0; t < DAY; t += 20) w.scheduler().tick(t, 50_000_000);
+        long knowers = inA.stream().filter(p -> !w.rumors().knownBy(p.id()).isEmpty()).count();
+        // Uma testemunha só conta para até maxTalksPerDay pessoas por dia; quem ouviu também reconta.
+        assertTrue(knowers > 2, "várias rodadas no mesmo dia: " + knowers);
+        assertTrue(knowers < 40, "mas não o assentamento inteiro em um dia: " + knowers);
+    }
+
+    @Test
     void layersAggregateAndLeaderWeighsMore() {
         WorldSim w = world(8);
         Settlement s = settlement(w, "Toca", MOSSFANG_CLAN, 0, 0);

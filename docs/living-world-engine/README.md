@@ -30,6 +30,7 @@ Status: **Fase 1 concluída, aguardando suas decisões.** Nenhuma linha de códi
 | [06-assets-pesquisa.md](06-assets-pesquisa.md) | Catálogo de assets para aprovação, licenças, plano de integração |
 | [07-aeronautics-horizons.md](07-aeronautics-horizons.md) | Proposta do mod separado que renderiza naves de longe |
 | [08-riscos-e-cronograma.md](08-riscos-e-cronograma.md) | Maiores dificuldades, riscos e entregas pequenas e testáveis |
+| [09-fase2-resultados.md](09-fase2-resultados.md) | Fase 2: núcleo da simulação, testes, números do servidor e limitações |
 | [aprovacoes.md](aprovacoes.md) | Registro de tudo o que você já aprovou ou descartou |
 
 ## Decisões

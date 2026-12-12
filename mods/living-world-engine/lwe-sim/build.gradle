@@ -23,3 +23,8 @@ test {
     useJUnitPlatform { includeEngines 'junit-jupiter', 'jqwik' }
     testLogging { events 'failed'; exceptionFormat 'full' }
 }
+
+// Diagnóstico opcional: ./gradlew :lwe-sim:test -PgcLog
+if (project.hasProperty('gcLog')) {
+    test { jvmArgs '-Xlog:gc:file=' + layout.buildDirectory.file('gc.log').get().asFile.path }
+}

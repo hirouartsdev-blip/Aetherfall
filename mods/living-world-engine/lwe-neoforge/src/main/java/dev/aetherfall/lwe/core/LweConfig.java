@@ -48,7 +48,7 @@ public final class LweConfig {
         EMBODIMENT_RADIUS = b.comment("Distância (blocos) de um jogador em que um NPC ganha corpo. Nunca carrega chunks.")
                 .defineInRange("radius", 48, 16, 128);
         MAX_BODIES = b.comment("Máximo de corpos ao mesmo tempo no servidor.").defineInRange("maxBodies", 200, 0, 5000);
-        MAX_BODIES_PER_PLAYER = b.comment("Máximo de corpos criados em volta de cada jogador.").defineInRange("maxBodiesPerPlayer", 40, 0, 500);
+        MAX_BODIES_PER_PLAYER = b.comment("Máximo de corpos criados em volta de cada jogador. Padrão 20: com 10 jogadores espalhados, 10 × 20 = maxBodies (200).").defineInRange("maxBodiesPerPlayer", 20, 0, 500);
         b.pop();
 
         SPEC = b.build();
