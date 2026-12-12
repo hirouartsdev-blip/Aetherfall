@@ -40,6 +40,25 @@ public final class LweClient {
         CivilianRenderer(EntityRendererProvider.Context ctx, String name, float shadow) {
             super(ctx, new DefaultedEntityGeoModel<>(ResourceLocation.fromNamespaceAndPath(LivingWorld.MOD_ID, name), true));
             this.shadowRadius = shadow;
+            // O que o NPC tem na mão direita (luneta do vigia, ferramenta…) aparece na mão do modelo.
+            addRenderLayer(new software.bernie.geckolib.renderer.layer.BlockAndItemGeoLayer<>(this,
+                    (bone, e) -> "forearm_r".equals(bone.getName()) ? e.getMainHandItem() : null, (bone, e) -> null) {
+                @Override
+                protected net.minecraft.world.item.ItemDisplayContext getTransformTypeForStack(software.bernie.geckolib.cache.object.GeoBone bone,
+                        net.minecraft.world.item.ItemStack stack, CivilianBody e) {
+                    return net.minecraft.world.item.ItemDisplayContext.THIRD_PERSON_RIGHT_HAND;
+                }
+
+                @Override
+                protected void renderStackForBone(com.mojang.blaze3d.vertex.PoseStack pose, software.bernie.geckolib.cache.object.GeoBone bone,
+                        net.minecraft.world.item.ItemStack stack, CivilianBody e, net.minecraft.client.renderer.MultiBufferSource buf,
+                        float partial, int light, int overlay) {
+                    // Do cotovelo até a mão, depois a mesma pose de item na mão do Minecraft.
+                    pose.translate(0, -0.3, -0.05);
+                    pose.mulPose(com.mojang.math.Axis.XP.rotationDegrees(-90));
+                    super.renderStackForBone(pose, bone, stack, e, buf, partial, light, overlay);
+                }
+            });
         }
     }
 

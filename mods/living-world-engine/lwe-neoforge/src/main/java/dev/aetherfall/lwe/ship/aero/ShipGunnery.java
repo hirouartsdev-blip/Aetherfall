@@ -54,7 +54,11 @@ final class ShipGunnery {
             what = "o ponto pedido";
         } else {
             ship.fireAt = null;
-            LivingEntity t = pickTarget(level, ship, gunner, muzzle, forward);
+            // Primeiro o inimigo que o vigia apontou, se estiver no arco deste canhão; se não, outro à vista.
+            LivingEntity t = null;
+            if (ship.alarmTarget != null && level.getEntity(ship.alarmTarget) instanceof LivingEntity a && a.isAlive()
+                    && solve(muzzle, a.position().add(0, a.getBbHeight() * 0.5, 0), forward) != null) t = a;
+            if (t == null) t = pickTarget(level, ship, gunner, muzzle, forward);
             if (t == null) return;
             // Mira adiantada: onde o alvo vai estar quando a bala chegar.
             double flight = muzzle.distanceTo(t.position()) / SPEED;

@@ -48,12 +48,15 @@ final class ShipCrew {
         WorldSim sim = lwe.sim().get();
         EmbodimentManager emb = lwe.embodiment().get();
 
-        // Quem ainda está vivo, em ordem de comando: capitão, depois um artilheiro por canhão, depois o convés.
+        // Quem ainda está vivo, em ordem de comando: capitão, vigia (se a nave tem posto de vigia), um
+        // artilheiro por canhão e o resto (conserto e convés).
         int alive = 0;
-        CivilianBody captain = null;
+        CivilianBody captain = null, lookout = null;
         List<CivilianBody> gunners = new ArrayList<>();
+        List<UUID> gunnerIds = new ArrayList<>();
+        List<CivilianBody> others = new ArrayList<>();
+        List<UUID> otherIds = new ArrayList<>();
         List<BlockPos> free = freeDeck(ship);
-        int deckIndex = 0;
         for (UUID id : ship.crew) {
             Optional<Persona> p = sim.personas().get(id).filter(Persona::alive);
             if (p.isEmpty()) {
@@ -63,26 +66,48 @@ final class ShipCrew {
             alive++;
             BlockPos where;
             if (captain == null) where = ship.post;
+            else if (lookout == null && ship.lookout != null) where = ship.lookout;
             else if (gunners.size() < ship.cannons.size()) where = ship.cannons.get(gunners.size()).post();
-            else where = free.isEmpty() ? ship.post : free.get(deckIndex % free.size());
+            else where = free.isEmpty() ? ship.post : free.get(others.size() % free.size());
             CivilianBody b = crewBody(level, ship, emb, p.get(), where);
             if (b == null) continue;
             if (captain == null) {
                 captain = b;
-                b.setDuty(at(level, ship, ship.post), center(level, ship, ship.helm));
+                // De pé um pouco atrás do timão, para não entrar no manche.
+                b.setDuty(behindHelm(level, ship), center(level, ship, ship.helm));
+                hold(b, null);
+            } else if (lookout == null && ship.lookout != null) {
+                lookout = b;
             } else if (gunners.size() < ship.cannons.size()) {
-                AeroShip.Cannon c = ship.cannons.get(gunners.size());
-                b.setDuty(at(level, ship, c.post()), center(level, ship, c.pos));
                 gunners.add(b);
+                gunnerIds.add(id);
+                hold(b, null);
             } else {
-                // O resto da tripulação conserta a nave quando falta algum bloco; se não, fica no convés.
-                BlockPos spot = free.isEmpty() ? ship.post : free.get(deckIndex++ % free.size());
-                if (!ShipRepair.work(level, ship, b, id, spot)) b.setDuty(at(level, ship, spot), null);
+                others.add(b);
+                otherIds.add(id);
+                hold(b, null);
             }
         }
         ShipRepair.scan(level, ship);
-        for (int i = 0; i < gunners.size(); i++)
-            ShipGunnery.tick(level, ship, body.get(), ship.cannons.get(i), gunners.get(i), now);
+        if (lookout != null) ShipLookout.tick(level, ship, body.get(), lookout, now);
+        else if (!gunners.isEmpty()) ShipLookout.selfWatch(level, ship, body.get(), gunners.get(0), now);
+        boolean alarm = now < ship.alarmUntil;
+        reshuffleIdle(ship, now);
+        for (int i = 0; i < gunners.size(); i++) {
+            CivilianBody g = gunners.get(i);
+            AeroShip.Cannon c = ship.cannons.get(i);
+            if (alarm || (ship.fireAt != null && now < ship.fireUntil)) {
+                // Alarme: volta correndo para o canhão (larga o conserto) e atira quando puder.
+                ship.jobs.remove(gunnerIds.get(i));
+                g.setClimb(null);
+                g.setDuty(at(level, ship, c.post()), center(level, ship, c.pos));
+                ShipGunnery.tick(level, ship, body.get(), c, g, now);
+            } else {
+                // Sem inimigo à vista: pode sair do canhão, ajudar no conserto ou dar uma volta no convés.
+                idle(level, ship, g, gunnerIds.get(i), free);
+            }
+        }
+        for (int i = 0; i < others.size(); i++) idle(level, ship, others.get(i), otherIds.get(i), free);
         if (alive == 0) {
             if (!ship.crew.isEmpty()) lost(level, ship); // nave recém-montada, ainda sem ninguém, não está "perdida"
             else ship.status = "sem tripulação";
@@ -234,11 +259,41 @@ final class ShipCrew {
         return b.filter(x -> x instanceof CivilianBody && x.isAlive()).map(x -> (CivilianBody) x).orElse(null);
     }
 
+    /** Fora do posto: conserta o que faltar; se não há nada, fica num lugar de folga do convés. */
+    private static void idle(ServerLevel level, AeroShip ship, CivilianBody b, UUID id, List<BlockPos> free) {
+        BlockPos spot = free.isEmpty() ? ship.post : free.get(Math.floorMod(ship.idleSpot.computeIfAbsent(id, k -> level.random.nextInt(1000)), free.size()));
+        if (!ShipRepair.work(level, ship, b, id, spot)) b.setDuty(at(level, ship, spot), null);
+    }
+
+    /** De tempos em tempos (30 s) cada um troca de lugar de folga: andam pelo convés em vez de ficarem parados. */
+    private static void reshuffleIdle(AeroShip ship, long now) {
+        if (now - ship.idleShuffle < 600) return;
+        ship.idleShuffle = now;
+        ship.idleSpot.replaceAll((k, v) -> v + 1 + (int) (Math.random() * 3));
+    }
+
+    /** Tira a luneta de quem não é mais vigia. */
+    static void hold(CivilianBody b, @Nullable net.minecraft.world.item.ItemStack stack) {
+        net.minecraft.world.item.ItemStack want = stack == null ? net.minecraft.world.item.ItemStack.EMPTY : stack;
+        net.minecraft.world.item.ItemStack have = b.getMainHandItem();
+        if (stack == null && !have.is(net.minecraft.world.item.Items.SPYGLASS)) return;
+        if (!net.minecraft.world.item.ItemStack.isSameItem(have, want))
+            b.setItemSlot(net.minecraft.world.entity.EquipmentSlot.MAINHAND, want.copy());
+    }
+
+    /** Onde o capitão fica: no posto, 0,35 bloco mais longe do timão do que o meio do bloco. */
+    @Nullable
+    static Vec3 behindHelm(ServerLevel level, AeroShip ship) {
+        double dx = ship.post.getX() - ship.helm.getX(), dz = ship.post.getZ() - ship.helm.getZ();
+        Vec3 plot = new Vec3(ship.post.getX() + 0.5 + dx * 0.35, ship.post.getY() + 0.05, ship.post.getZ() + 0.5 + dz * 0.35);
+        return AeroShips.body(level, ship).map(b -> b.logicalPose().transformPosition(plot)).orElse(null);
+    }
+
     /** Lugares do convés que não são o posto do capitão, um canhão ou o lugar de um artilheiro. */
     private static List<BlockPos> freeDeck(AeroShip ship) {
         List<BlockPos> out = new ArrayList<>();
         for (BlockPos d : ship.deck) {
-            boolean taken = d.equals(ship.post) || d.equals(ship.helm);
+            boolean taken = d.equals(ship.post) || d.equals(ship.helm) || d.equals(ship.lookout);
             for (AeroShip.Cannon c : ship.cannons) taken |= d.equals(c.pos) || d.equals(c.post());
             if (!taken) out.add(d);
         }

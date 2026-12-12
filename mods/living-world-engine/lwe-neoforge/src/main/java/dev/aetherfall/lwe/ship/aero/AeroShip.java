@@ -61,6 +61,15 @@ public final class AeroShip {
     /** Projeto da nave: cada bloco (posição no plot) e o estado que tinha ao ser montada. Base do reparo. */
     public final List<BlockPos> designPos = new ArrayList<>();
     public final List<net.minecraft.world.level.block.state.BlockState> designState = new ArrayList<>();
+    /** Onde o vigia fica (com a luneta), no plot; nulo se o modelo não tem vigia. */
+    @Nullable public BlockPos lookout;
+    /** Até quando dura o alarme do vigia (tick do jogo) e quem ele avistou. */
+    long alarmUntil;
+    @Nullable UUID alarmTarget;
+    /** Lugar de folga de cada tripulante fora do posto (troca de tempos em tempos). */
+    final java.util.Map<UUID, Integer> idleSpot = new java.util.HashMap<>();
+    long idleShuffle;
+
     /** Material de reparo a bordo (1 por bloco consertado). */
     public int repairStock;
 
@@ -146,6 +155,7 @@ public final class AeroShip {
         }
         t.put("cannons", cs);
         t.putInt("repair_stock", repairStock);
+        put(t, "lookout", lookout);
         if (!designPos.isEmpty()) {
             java.util.Map<net.minecraft.world.level.block.state.BlockState, Integer> index = new java.util.HashMap<>();
             ListTag palette = new ListTag();
@@ -185,6 +195,7 @@ public final class AeroShip {
         s.coal = t.getInt("coal");
         s.ammo = t.getInt("ammo");
         s.repairStock = t.getInt("repair_stock");
+        s.lookout = get(t, "lookout");
         if (t.contains("design")) {
             CompoundTag d = t.getCompound("design");
             ListTag palette = d.getList("palette", Tag.TAG_COMPOUND);

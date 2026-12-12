@@ -1,0 +1,95 @@
+package dev.aetherfall.lwe.ship.aero;
+
+import dev.aetherfall.lwe.core.LweConfig;
+import dev.aetherfall.lwe.entity.CivilianBody;
+import dev.ryanhcode.sable.companion.SubLevelAccess;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.ClipContext;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.HitResult;
+import net.minecraft.world.phys.Vec3;
+
+import javax.annotation.Nullable;
+import java.util.HashSet;
+import java.util.Set;
+import java.util.UUID;
+
+/**
+ * O vigia: fica na proa com a luneta, varrendo o horizonte. Quando avista uma ameaça, toca o alarme (os
+ * artilheiros voltam para os canhões) e fica olhando para ela. O alarme dura enquanto ele ainda vê o inimigo
+ * e mais um tempo depois. Sem vigia vivo, os artilheiros só percebem ameaças bem mais perto.
+ */
+final class ShipLookout {
+    /** Quanto tempo o alarme continua depois de o inimigo sumir de vista (ticks). */
+    static final int ALARM_TICKS = 600;
+    /** Sem luneta, um artilheiro de folga só percebe ameaças até aqui. */
+    static final int NAKED_EYE = 24;
+
+    private ShipLookout() {}
+
+    static void tick(ServerLevel level, AeroShip ship, SubLevelAccess body, CivilianBody lookout, long now) {
+        ShipCrew.hold(lookout, new ItemStack(Items.SPYGLASS));
+        Vec3 stand = ShipCrew.at(level, ship, ship.lookout);
+        // Para onde olhar sem alarme: à frente da nave, varrendo devagar 40° para cada lado.
+        var pose = body.logicalPose();
+        Vec3 c = new Vec3(ship.lookout.getX() + 0.5, ship.lookout.getY() + 1.5, ship.lookout.getZ() + 0.5);
+        Vec3 ahead = pose.transformPosition(c.add(1, 0, 0)).subtract(pose.transformPosition(c)).normalize();
+        double sweep = Math.toRadians(40 * Math.sin(now / 80.0));
+        Vec3 dir = new Vec3(ahead.x * Math.cos(sweep) - ahead.z * Math.sin(sweep), -0.15, ahead.x * Math.sin(sweep) + ahead.z * Math.cos(sweep));
+        Vec3 eye = lookout.getEyePosition();
+        Vec3 look = eye.add(dir.scale(20));
+
+        if (now % 20 == 0) {
+            LivingEntity seen = spot(level, ship, lookout, eye, LweConfig.LOOKOUT_RANGE.get());
+            if (seen != null) {
+                if (now >= ship.alarmUntil || !seen.getUUID().equals(ship.alarmTarget)) {
+                    // Alarme novo: sino e aviso.
+                    level.playSound(null, eye.x, eye.y, eye.z, SoundEvents.BELL_BLOCK, SoundSource.NEUTRAL, 1.5f, 1.2f);
+                    ship.status = String.format(java.util.Locale.ROOT, "%s avistou %s a %.0f blocos!",
+                            lookout.getName().getString(), seen.getName().getString(), seen.distanceTo(lookout));
+                    dev.aetherfall.lwe.LivingWorld.LOG.debug("Living World: nave {}: {}", ship.id, ship.status);
+                }
+                ship.alarmTarget = seen.getUUID();
+                ship.alarmUntil = now + ALARM_TICKS;
+            }
+        }
+        if (now < ship.alarmUntil && ship.alarmTarget != null) {
+            var t = level.getEntity(ship.alarmTarget);
+            if (t != null && t.isAlive()) look = t.getEyePosition();
+        }
+        lookout.setDuty(stand, look);
+    }
+
+    /** Sem vigia: o primeiro artilheiro percebe ameaças perto, a olho nu. */
+    static void selfWatch(ServerLevel level, AeroShip ship, SubLevelAccess body, CivilianBody gunner, long now) {
+        if (now % 20 != 0) return;
+        LivingEntity seen = spot(level, ship, gunner, gunner.getEyePosition(), NAKED_EYE);
+        if (seen != null) {
+            ship.alarmTarget = seen.getUUID();
+            ship.alarmUntil = now + ALARM_TICKS;
+        }
+    }
+
+    /** A ameaça mais perto que dá para ver (linha livre de blocos do mundo). */
+    @Nullable
+    static LivingEntity spot(ServerLevel level, AeroShip ship, CivilianBody who, Vec3 eye, int range) {
+        Set<UUID> crew = new HashSet<>(ship.crew);
+        LivingEntity best = null;
+        double bestD = Double.MAX_VALUE;
+        for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, new AABB(eye, eye).inflate(range), who::isThreat)) {
+            if (e instanceof CivilianBody cb && cb.personaId().map(crew::contains).orElse(false)) continue;
+            double d = e.distanceToSqr(eye);
+            if (d >= bestD || d > (double) range * range) continue;
+            if (level.clip(new ClipContext(eye, e.getEyePosition(), ClipContext.Block.VISUAL, ClipContext.Fluid.NONE, who)).getType() != HitResult.Type.MISS)
+                continue;
+            best = e;
+            bestD = d;
+        }
+        return best;
+    }
+}

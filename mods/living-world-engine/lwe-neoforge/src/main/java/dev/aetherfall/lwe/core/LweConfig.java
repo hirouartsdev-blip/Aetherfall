@@ -35,6 +35,7 @@ public final class LweConfig {
     public static final ModConfigSpec.DoubleValue CANNON_EXPLOSION;
     public static final ModConfigSpec.BooleanValue CANNON_BREAKS_BLOCKS;
     public static final ModConfigSpec.IntValue REPAIR_SECONDS;
+    public static final ModConfigSpec.IntValue LOOKOUT_RANGE;
 
     static {
         ModConfigSpec.Builder b = new ModConfigSpec.Builder();
@@ -98,6 +99,8 @@ public final class LweConfig {
                 .defineInRange("cannonExplosion", 1.5, 0.0, 6.0);
         CANNON_BREAKS_BLOCKS = b.comment("Se a explosão da bala quebra blocos do mundo. Desligado por padrão para não estragar construções de jogadores.")
                 .define("cannonBreaksBlocks", false);
+        LOOKOUT_RANGE = b.comment("Distância em blocos que o vigia com luneta enxerga inimigos.")
+                .defineInRange("lookoutRange", 80, 16, 192);
         REPAIR_SECONDS = b.comment("Segundos de trabalho de um tripulante para consertar um bloco da nave.")
                 .defineInRange("repairSeconds", 5, 1, 300);
         b.pop();

@@ -130,11 +130,12 @@ public final class AeroShips {
             x0 = Math.min(x0, q.getX()); y0 = Math.min(y0, q.getY()); z0 = Math.min(z0, q.getZ());
             x1 = Math.max(x1, q.getX()); y1 = Math.max(y1, q.getY()); z1 = Math.max(z1, q.getZ());
         }
-        // Projeto para o reparo: o que está no plot logo depois de montar.
+        // Projeto para o reparo: o que está no plot logo depois de montar. As velas das hélices ficam de fora:
+        // quando a hélice gira, o Create as transforma numa peça giratória e elas somem do plot sem estarem quebradas.
         for (BlockPos b : blocks) {
             BlockPos q = toPlot(pose, b);
             BlockState st = level.getBlockState(q);
-            if (st.isAir()) continue;
+            if (st.isAir() || path(st).contains("sail")) continue;
             ship.designPos.add(q);
             ship.designState.add(st);
         }
@@ -146,6 +147,8 @@ public final class AeroShips {
             if (f != null) ship.cannons.add(new AeroShip.Cannon(toPlot(pose, w), f));
             else LivingWorld.LOG.warn("Living World: canhão da nave {} não apareceu no plot em {}", ship.id, toPlot(pose, w));
         }
+        if (layout.lookout() != null)
+            ship.lookout = toPlot(pose, StructureTemplate.calculateRelativePosition(settings, layout.lookout()).offset(at));
         ship.min = new BlockPos(x0, y0, z0);
         ship.max = new BlockPos(x1, y1, z1);
         sub.setName("LWE nave " + ship.id + " (" + template + ")");
