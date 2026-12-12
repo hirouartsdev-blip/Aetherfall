@@ -321,6 +321,7 @@ public final class AeroShips {
                 continue;
             }
             if (s.state == AeroShip.State.WRECKED) continue;
+            if (s.state == AeroShip.State.CREWED) ShipRope.tick(level, s, now);
             if (!Float.isNaN(s.manualHelm)) helm(level, s, s.manualHelm);
             else if ((now + s.id) % 5 == 0) ShipCrew.tick(level, s, now);
         }

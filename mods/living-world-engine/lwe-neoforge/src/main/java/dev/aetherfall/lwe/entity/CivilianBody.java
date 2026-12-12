@@ -278,6 +278,8 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
             return;
         }
         double d2 = distanceToPostSqr();
+        // Bem embaixo (ou em cima) do posto não é "chegou": ficou para trás no chão, embaixo da nave.
+        if (Math.abs(getY() - dutyPost.y) > 2.5) d2 = Math.max(d2, 1.0);
         if (d2 > 0.09) {
             // Num convés apertado o caminho reto pode estar tampado (barril, motor, canhão). Se não chega mais
             // perto em 2 s, se espreme e passa de uma vez para o posto.

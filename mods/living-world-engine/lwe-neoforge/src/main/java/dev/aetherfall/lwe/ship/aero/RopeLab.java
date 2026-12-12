@@ -39,12 +39,39 @@ public final class RopeLab {
 
     private static BlockPos hookBlock; // bloco do gancho dentro do plot do sub-level
     private static BlockPos winchPos;
+    private static BlockPos crankPos;
+    private static int crankTicks;
+    private static boolean crankBack;
+
+    /** Gira a manivela como um jogador segurando o botão: {@code turn} a cada tick. */
+    public static void tick(net.minecraft.server.MinecraftServer server) {
+        if (crankTicks <= 0 || crankPos == null) return;
+        crankTicks--;
+        if (server.overworld().getBlockEntity(crankPos) instanceof com.simibubi.create.content.kinetics.crank.HandCrankBlockEntity c)
+            c.turn(crankBack);
+    }
 
     public static void register(CommandDispatcher<CommandSourceStack> d) {
         d.register(Commands.literal("lwe").requires(s -> s.hasPermission(2)).then(Commands.literal("rope")
                 .then(Commands.literal("hang").then(Commands.argument("pos", BlockPosArgument.blockPos())
                         .executes(c -> hang(c, BlockPosArgument.getLoadedBlockPos(c, "pos")))))
-                .then(Commands.literal("where").executes(RopeLab::where))));
+                .then(Commands.literal("where").executes(RopeLab::where))
+                .then(Commands.literal("post").then(Commands.argument("pos", BlockPosArgument.blockPos()).executes(c -> {
+                    // poste com um conector livre em cima: lugar para prender a ponta
+                    BlockPos at = BlockPosArgument.getLoadedBlockPos(c, "pos");
+                    ServerLevel l = c.getSource().getLevel();
+                    l.setBlock(at, Blocks.OAK_FENCE.defaultBlockState(), Block.UPDATE_ALL);
+                    BlockState cs = block("simulated:rope_connector");
+                    if (cs.hasProperty(DirectionalBlock.FACING)) cs = cs.setValue(DirectionalBlock.FACING, Direction.UP);
+                    l.setBlock(at.above(), cs, Block.UPDATE_ALL);
+                    return 1;
+                })))
+                .then(Commands.literal("crank").then(Commands.argument("ticks", com.mojang.brigadier.arguments.IntegerArgumentType.integer(1))
+                        .then(Commands.argument("back", com.mojang.brigadier.arguments.BoolArgumentType.bool()).executes(c -> {
+                            crankTicks = com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(c, "ticks");
+                            crankBack = com.mojang.brigadier.arguments.BoolArgumentType.getBool(c, "back");
+                            return 1;
+                        }))))));
     }
 
     private static BlockState block(String id) {
@@ -54,30 +81,21 @@ public final class RopeLab {
     private static int hang(CommandContext<CommandSourceStack> c, BlockPos at) {
         ServerLevel level = c.getSource().getLevel();
         BlockPos winch = at;
-        BlockPos hook = at.offset(4, -1, 0); // de lado: se a física pega, ele balança e para embaixo do carretel
+        BlockPos hook = at.below(3);
         level.setBlock(winch.above(), Blocks.STONE.defaultBlockState(), Block.UPDATE_ALL);
-        level.setBlock(winch, block("simulated:rope_winch"), Block.UPDATE_ALL);
+        BlockState ws = block("simulated:rope_winch");
+        if (ws.hasProperty(DirectionalBlock.FACING)) ws = ws.setValue(DirectionalBlock.FACING, Direction.DOWN);
+        level.setBlock(winch, ws, Block.UPDATE_ALL);
+        // Manivela no eixo do carretel (é ela que o NPC gira para descer e subir a corda).
+        Direction.Axis axis = ((com.simibubi.create.content.kinetics.base.IRotate) ws.getBlock()).getRotationAxis(ws);
+        Direction side = Direction.fromAxisAndDirection(axis, Direction.AxisDirection.POSITIVE);
+        crankPos = winch.relative(side);
+        level.setBlock(crankPos, block("create:hand_crank").setValue(DirectionalBlock.FACING, side), Block.UPDATE_ALL);
         BlockState hs = block("simulated:rope_connector");
         if (hs.hasProperty(DirectionalBlock.FACING)) hs = hs.setValue(DirectionalBlock.FACING, Direction.UP);
-        level.setBlock(hook, hs, Block.UPDATE_ALL);
 
-        List<BlockPos> blocks = List.of(hook);
-        ServerSubLevel sub;
-        try {
-            sub = SubLevelAssemblyHelper.assembleBlocks(level, hook, blocks, BoundingBox3i.from(blocks));
-        } catch (RuntimeException e) {
-            c.getSource().sendFailure(Component.literal("o Sable recusou montar o gancho: " + e));
-            return 0;
-        }
-        if (sub == null) { c.getSource().sendFailure(Component.literal("o Sable não montou o gancho")); return 0; }
-        BlockPos plot = BlockPos.containing(sub.logicalPose().transformPositionInverse(Vec3.atCenterOf(hook)));
-
-        RopeStrandHolderBehavior w = behavior(level, winch), h = behavior(level, plot);
-        if (w == null || h == null) {
-            c.getSource().sendFailure(Component.literal("sem comportamento de corda: carretel " + (w != null) + ", gancho " + (h != null) + " em " + plot));
-            return 0;
-        }
-        boolean ok = w.createRope(h, false);
+        BlockPos plot = FreeRope.spawnHook(level, winch, hook);
+        boolean ok = plot != null;
         hookBlock = plot;
         winchPos = winch;
         c.getSource().sendSuccess(() -> Component.literal("corda criada: " + ok + " · gancho no plot " + plot.toShortString()), true);
@@ -97,7 +115,8 @@ public final class RopeLab {
         RopeStrandHolderBehavior w = behavior(level, winchPos);
         ServerRopeStrand s = w == null ? null : w.getOwnedStrand();
         String rope = s == null ? "sem corda" : s.getPoints().size() + " pontos, extensão " + String.format(Locale.ROOT, "%.2f", s.getExtension());
-        c.getSource().sendSuccess(() -> Component.literal("gancho " + pos + " · " + rope), false);
+        float rpm = level.getBlockEntity(winchPos) instanceof com.simibubi.create.content.kinetics.base.KineticBlockEntity k ? k.getSpeed() : 0;
+        c.getSource().sendSuccess(() -> Component.literal("gancho " + pos + " · " + rope + " · carretel " + rpm + " rpm"), false);
         return 1;
     }
 

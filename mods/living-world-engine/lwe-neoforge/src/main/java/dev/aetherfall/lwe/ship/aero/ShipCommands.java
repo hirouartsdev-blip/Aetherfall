@@ -35,6 +35,17 @@ public final class ShipCommands {
                         .then(Commands.literal("list").executes(ShipCommands::list))
                         .then(Commands.argument("id", IntegerArgumentType.integer(1))
                                 .then(Commands.literal("info").executes(ShipCommands::info))
+                                .then(Commands.literal("rope")
+                                        .then(Commands.literal("install").executes(c -> rope(c, ShipRope.install(c.getSource().getLevel(), ship(c)))))
+                                        .then(Commands.literal("remove").executes(c -> rope(c, ShipRope.remove(c.getSource().getLevel(), ship(c)))))
+                                        .then(Commands.literal("down").then(Commands.argument("count", IntegerArgumentType.integer(1, 20))
+                                                .executes(c -> rope(c, ShipRope.disembark(c.getSource().getLevel(), ship(c), IntegerArgumentType.getInteger(c, "count"))))))
+                                        .then(Commands.literal("up").executes(c -> rope(c, ShipRope.embark(c.getSource().getLevel(), ship(c)))))
+                                        .then(Commands.literal("status").executes(c -> rope(c, ShipRope.status(c.getSource().getLevel(), ship(c)))))
+                                        .then(Commands.literal("cam").executes(c -> {
+                                            ShipCamera.watchRope(c.getSource().getPlayerOrException(), ship(c).id);
+                                            return rope(c, "câmera na corda (pare com /lwe ship <id> unwatch)");
+                                        })))
                                 .then(Commands.literal("helm")
                                         .then(Commands.argument("degrees", FloatArgumentType.floatArg(-90, 90)).executes(ShipCommands::helm))
                                         .then(Commands.literal("release").executes(ShipCommands::release)))
@@ -72,6 +83,12 @@ public final class ShipCommands {
                                         .then(Commands.argument("count", IntegerArgumentType.integer(0, 4096)).executes(ShipCommands::coal)))
                                 .then(Commands.literal("fuel")
                                         .then(Commands.argument("seconds", IntegerArgumentType.integer(0, 36000)).executes(ShipCommands::fuel))))));
+    }
+
+    private static int rope(CommandContext<CommandSourceStack> c, String msg) throws CommandSyntaxException {
+        AeroShip s = ship(c);
+        c.getSource().sendSuccess(() -> Component.literal("Nave " + s.id + ", corda: " + msg), true);
+        return 1;
     }
 
     private static AeroShip ship(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {

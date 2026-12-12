@@ -65,6 +65,7 @@ final class ShipCrew {
                 continue;
             }
             alive++;
+            if (ShipRope.busy(ship, id)) continue; // na corda, em terra ou na manivela
             BlockPos where;
             if (captain == null) where = ship.post;
             else if (lookout == null && ship.lookout != null) where = ship.lookout;
@@ -340,7 +341,8 @@ final class ShipCrew {
             // Nunca em cima de um controle (timão, alavancas, motor) nem de um canhão.
             boolean taken = d.equals(ship.post) || d.equals(ship.helm) || d.equals(ship.lookout)
                     || below.equals(ship.helm) || below.equals(ship.throttle) || below.equals(ship.engineLever)
-                    || below.equals(ship.engine) || below.equals(ship.burner);
+                    || below.equals(ship.engine) || below.equals(ship.burner)
+                    || d.equals(ship.crank) || d.equals(ship.crankPost); // manivela da corda e quem gira
             for (AeroShip.Cannon c : ship.cannons) taken |= d.equals(c.pos) || d.equals(c.post()) || below.equals(c.pos);
             if (!taken) out.add(d);
         }

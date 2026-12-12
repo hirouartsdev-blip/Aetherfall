@@ -27,12 +27,57 @@ final class ShipCamera {
         CAM.remove(p.getUUID());
     }
 
+    /** Câmera da corda: de frente para o costado onde fica o carretel, enquadrando do carretel até o chão. */
+    private static final Map<UUID, Integer> ROPE = new HashMap<>();
+
+    static void watchRope(ServerPlayer p, int ship) {
+        WATCH.remove(p.getUUID());
+        ROPE.put(p.getUUID(), ship);
+        CAM.remove(p.getUUID());
+    }
+
+    private static void tickRope(MinecraftServer server, ServerLevel level) {
+        for (var e : ROPE.entrySet()) {
+            ServerPlayer p = server.getPlayerList().getPlayer(e.getKey());
+            AeroShip s = AeroShips.get(e.getValue()).orElse(null);
+            if (p == null || s == null || s.winch == null) continue;
+            Vec3 w = AeroShips.worldPos(level, s, s.winch).orElse(null), c = AeroShips.worldPos(level, s, s.helm).orElse(null);
+            if (w == null || c == null) continue;
+            double ground = level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, (int) Math.floor(w.x), (int) Math.floor(w.z));
+            // O alvo é o meio da corda; a câmera fica para fora do costado, um pouco de lado, longe o bastante
+            // para caber a corda inteira e o convés.
+            Vec3 mid = new Vec3(w.x, (w.y + ground) / 2 + 1, w.z);
+            // Para fora da portinhola: da caixa de engrenagens (do lado de dentro) para o carretel.
+            Vec3 in = s.ropeParts.isEmpty() ? c : AeroShips.worldPos(level, s, s.ropeParts.get(0)).orElse(c);
+            Vec3 out = new Vec3(w.x - in.x, 0, w.z - in.z);
+            out = out.lengthSqr() < 1e-4 ? new Vec3(1, 0, 0) : out.normalize();
+            Vec3 side = new Vec3(-out.z, 0, out.x);
+            double dist = Math.max(10, (w.y - ground) * 0.8);
+            Vec3 want = mid.add(out.scale(dist)).add(side.scale(dist * 0.35)).add(0, 1.0, 0);
+            Vec3 cam = CAM.getOrDefault(e.getKey(), want);
+            cam = cam.add(want.subtract(cam).scale(0.04));
+            CAM.put(e.getKey(), cam);
+            Vec3 aim = LOOK.getOrDefault(e.getKey(), mid);
+            aim = aim.add(mid.subtract(aim).scale(0.06));
+            LOOK.put(e.getKey(), aim);
+            Vec3 d = aim.subtract(cam);
+            float yaw = (float) Math.toDegrees(Math.atan2(-d.x, d.z));
+            float pitch = (float) -Math.toDegrees(Math.atan2(d.y, Math.sqrt(d.x * d.x + d.z * d.z)));
+            p.teleportTo(level, cam.x, cam.y - p.getEyeHeight(), cam.z, yaw, pitch);
+        }
+    }
+
+    private static final Map<UUID, Vec3> LOOK = new HashMap<>();
+
     static void stop(ServerPlayer p) {
+        ROPE.remove(p.getUUID());
+        LOOK.remove(p.getUUID());
         WATCH.remove(p.getUUID());
         CAM.remove(p.getUUID());
     }
 
     static void tick(MinecraftServer server) {
+        if (!ROPE.isEmpty()) tickRope(server, server.overworld());
         if (WATCH.isEmpty()) return;
         ServerLevel level = server.overworld();
         for (var e : WATCH.entrySet()) {
