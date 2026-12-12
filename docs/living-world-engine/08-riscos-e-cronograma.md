@@ -36,6 +36,7 @@ Cada entrega termina com os testes do doc 04 passando e os resultados commitados
 | E6 | Acampamento Goblin: depósito, coleta real, estoque da sociedade | 3/4 | G | Coleta → depósito → livro-caixa reconciliado |
 | E7 | Construção com recursos usando as estruturas aprovadas | 4 | G | Um construtor ergue uma casa aprovada com os materiais certos |
 | E8 | Evolução do assentamento e moradia estilo Terraria | 4 | M | Um migrante chega quando há uma casa válida |
+| E10 | Unidades novas da Fase 5 (aprovadas em 2026-12-12): Campeão Villager, Bruto Pillager, Pillager mecânico, estudioso, mago (Iron's Spells, opcional) e golem dos Pillagers | 5 | G | Cada unidade com arte aprovada, papel próprio e teste de combate |
 | E9 | Aeronautics Horizons (mod separado, se aprovado) | — | M | Tráfego medido; renderização validada |
 | E10+ | Villagers, Pillagers, diplomacia, caravanas, guerras e aeronaves (Fases 5–7), cada uma dividida da mesma forma | 5–7 | — | — |
 

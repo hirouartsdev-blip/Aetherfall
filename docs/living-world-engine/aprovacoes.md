@@ -99,3 +99,15 @@ Resposta: "Bom, as texturas ficaram maravilhosas. Eu gostei das texturas dos mod
 |---|---|
 | D3 | **Ogros próprios** na civilização Goblin/Ogro. Os do Kings and Monsters ficam como facção selvagem separada |
 | Modelo, textura e animações do Goblin e do Ogro | Aprovados. Arte original, gerada por `mods/living-world-engine/art/`. O K&M serviu só como referência do nível de detalhe, sem copiar pixels |
+
+## Iron's Spells e ordem de trabalho (2026-12-12)
+
+Proposta: Pillager mago usando a API de criaturas conjuradoras do Iron's Spells (3.16.3, licença "All Rights Reserved"; usamos só a interface pública, sem copiar nem distribuir nada dele; sem o mod, o mago usa magias vanilla do Evocador). Ordem: terminar o básico das construções (Fase 4) antes das unidades novas (Villager e Pillager bombados, Pillager mecânico, estudioso e mago, golem dos Pillagers).
+
+Resposta: "Sim, aprovo o Iron's Spells e a ordem, pode continuar".
+
+| Item | Decisão |
+|---|---|
+| Integração Iron's Spells | **Aprovada** como módulo opcional (só carrega se o mod estiver instalado) |
+| Ordem | Fase 4 (construção, recursos, moradia) → Fase 5 com as unidades novas |
+| Unidades novas (Fase 5) | Planejadas: Campeão Villager, Bruto Pillager, Pillager mecânico, estudioso, mago e golem dos Pillagers. Arte própria, mostrada em fotos para aprovação antes de entrar |
