@@ -56,3 +56,20 @@ Condições de uso: manter crédito e aviso de licença de cada origem; arquivos
 | Militar Pillager | Pillager Watchtower | Minecraft vanilla | `watchtower.nbt` |
 | Militar Pillager | Pillager Tent | Minecraft vanilla | `feature_tent1.nbt` |
 | Militar Pillager | Pillager Cage | Minecraft vanilla | `feature_cage1.nbt` |
+
+## Naves do Creat Aeronautics Structures (2026-12-12)
+
+Resposta: "Eu só reprovo o avião e a casa do engenheiro, o resto eu aprovo".
+
+| Estrutura | Uso planejado | Decisão |
+|---|---|---|
+| `airship` | Batedor/Corsário Villager ou Humano | Aprovada (antes) |
+| `pillager_airship` | Corsário Pillager | **Aprovada** |
+| `airballoon` | Batedor leve e transporte | **Aprovada** |
+| `pillager_airballoon` | Batedor Pillager | **Aprovada** |
+| `crash_airship` | Destroço da aeronave | **Aprovada** |
+| `crash_pillager_airship` | Destroço da aeronave Pillager | **Aprovada** |
+| `crash_airballoon` | Destroço de balão | **Aprovada** |
+| `crash_plane` | Destroço de avião | Aprovada, mas **sem uso** enquanto o avião estiver reprovado |
+| `plane` | Batedor rápido | **Reprovada** |
+| `engineering_house` | Oficina e hangar | **Reprovada** (oficina e hangar serão escolhidos depois) |

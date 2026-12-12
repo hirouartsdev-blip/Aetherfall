@@ -31,13 +31,13 @@
 | Estrutura | Tamanho | Blocos | Uso proposto | Situação |
 |---|---|---|---|---|
 | `airship` | 27×19×12 | 1.018 | Batedor/Corsário Villager ou Humano | **Aprovada** |
-| `pillager_airship` | 17×25×34 | 1.345 | Corsário Pillager | Aguardando |
-| `airballoon` | 9×17×9 | 318 | Batedor e transporte leve | Aguardando |
-| `pillager_airballoon` | 10×20×17 | 350 | Batedor Pillager | Aguardando |
-| `plane` | 21×8×25 | 219 | Batedor rápido | Aguardando |
-| `crash_airship`, `crash_pillager_airship`, `crash_airballoon`, `crash_plane` | — | 137–496 | Destroços após queda | Aguardando |
-| `engineering_house` | 26×37×19 | 2.248 | Oficina e hangar de engenharia | Aguardando |
-| `boat` | 4×5×9 | 27 | — | Aguardando |
+| `pillager_airship` | 17×25×34 | 1.345 | Corsário Pillager | **Aprovada** |
+| `airballoon` | 9×17×9 | 318 | Batedor e transporte leve | **Aprovada** |
+| `pillager_airballoon` | 10×20×17 | 350 | Batedor Pillager | **Aprovada** |
+| `plane` | 21×8×25 | 219 | Batedor rápido | Reprovada |
+| `crash_airship`, `crash_pillager_airship`, `crash_airballoon`, `crash_plane` | — | 137–496 | Destroços após queda | **Aprovados** (o do avião fica sem uso) |
+| `engineering_house` | 26×37×19 | 2.248 | Oficina e hangar de engenharia | Reprovada |
+| `boat` | 4×5×9 | 27 | — | Fora do plano (barco simples, sem peças do Aeronautics) |
 
 ### Aeronave aprovada (`airship.nbt`)
 
