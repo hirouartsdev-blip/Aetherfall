@@ -167,7 +167,8 @@ public final class AeroShips {
             if (!level.getBlockState(p).isAir() || !level.getBlockState(p.above()).isAir()) continue;
             BlockState below = level.getBlockState(p.below());
             if (!below.isFaceSturdy(level, p.below(), net.minecraft.core.Direction.UP)) continue;
-            if (Math.abs(p.getY() - helm.getY()) > 2) continue;
+            // Só o piso do convés (mesma altura do timão): nada de ficar em cima de barris e caixas.
+            if (p.getY() != helm.getY()) continue;
             spots.add(p.immutable());
         }
         spots.sort(java.util.Comparator.comparingDouble(p -> p.distSqr(helm)));
