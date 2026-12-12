@@ -99,6 +99,8 @@ public final class AeroShip {
     @Nullable public BlockPos winch, crank, crankPost, hook;
     /** Outras peças da corda (caixa de engrenagens e eixo, quando o carretel fica embaixo do balão). */
     public final List<BlockPos> ropeParts = new ArrayList<>();
+    /** A beirada da portinhola: onde se fica de pé para passar do convés para a corda (no plot). */
+    @Nullable public BlockPos board;
 
     /** Direção da proa no plot. */
     public net.minecraft.world.phys.Vec3 bowLocal() {
@@ -240,6 +242,7 @@ public final class AeroShip {
         put(t, "crank_post", crankPost);
         put(t, "hook", hook);
         putList(t, "rope_parts", ropeParts);
+        put(t, "board", board);
         if (!designPos.isEmpty()) {
             java.util.Map<net.minecraft.world.level.block.state.BlockState, Integer> index = new java.util.HashMap<>();
             ListTag palette = new ListTag();
@@ -302,6 +305,7 @@ public final class AeroShip {
         s.crankPost = get(t, "crank_post");
         s.hook = get(t, "hook");
         getList(t, "rope_parts", s.ropeParts);
+        s.board = get(t, "board");
         if (t.contains("design")) {
             CompoundTag d = t.getCompound("design");
             ListTag palette = d.getList("palette", Tag.TAG_COMPOUND);

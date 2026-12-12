@@ -342,7 +342,7 @@ final class ShipCrew {
             boolean taken = d.equals(ship.post) || d.equals(ship.helm) || d.equals(ship.lookout)
                     || below.equals(ship.helm) || below.equals(ship.throttle) || below.equals(ship.engineLever)
                     || below.equals(ship.engine) || below.equals(ship.burner)
-                    || d.equals(ship.crank) || d.equals(ship.crankPost); // manivela da corda e quem gira
+                    || d.equals(ship.crank) || d.equals(ship.crankPost) || d.equals(ship.board); // manivela, quem gira e a portinhola
             for (AeroShip.Cannon c : ship.cannons) taken |= d.equals(c.pos) || d.equals(c.post()) || below.equals(c.pos);
             if (!taken) out.add(d);
         }

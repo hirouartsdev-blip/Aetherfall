@@ -56,6 +56,8 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
     private static final EntityDataAccessor<Byte> ACTIVITY = SynchedEntityData.defineId(CivilianBody.class, EntityDataSerializers.BYTE);
     /** Comendo neste momento (para a animação de comer). */
     private static final EntityDataAccessor<Boolean> EATING = SynchedEntityData.defineId(CivilianBody.class, EntityDataSerializers.BOOLEAN);
+    /** Agarrado numa corda (pose de escalada, sem animação de andar). */
+    private static final EntityDataAccessor<Boolean> ON_ROPE = SynchedEntityData.defineId(CivilianBody.class, EntityDataSerializers.BOOLEAN);
 
     static final RawAnimation IDLE = RawAnimation.begin().thenLoop("idle");
     static final RawAnimation WALK = RawAnimation.begin().thenLoop("walk");
@@ -64,6 +66,7 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
     static final RawAnimation SLEEP = RawAnimation.begin().thenLoop("sleep");
     static final RawAnimation EAT = RawAnimation.begin().thenLoop("eat");
     static final RawAnimation ATTACK = RawAnimation.begin().thenPlay("attack");
+    static final RawAnimation CLIMB = RawAnimation.begin().thenLoop("climb");
 
     private final AnimatableInstanceCache geoCache = GeckoLibUtil.createInstanceCache(this);
     private int eatingTicks;
@@ -112,6 +115,7 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
         super.defineSynchedData(builder);
         builder.define(ACTIVITY, (byte) -1);
         builder.define(EATING, false);
+        builder.define(ON_ROPE, false);
     }
 
     @Override
@@ -246,11 +250,24 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
     /** Liga a escalada até {@code target} (posição dos pés no mundo); nulo volta a andar normalmente. */
     public void setClimb(@javax.annotation.Nullable net.minecraft.world.phys.Vec3 target) {
         this.climbTarget = target;
+        if (target == null) setOnRope(null);
         if (target == null && isNoGravity()) {
             setNoGravity(false);
             noPhysics = false;
         }
     }
+
+    /** Agarrado na corda: pose de escalada e o corpo virado para {@code facing} (a corda). Nulo larga. */
+    public void setOnRope(@javax.annotation.Nullable net.minecraft.world.phys.Vec3 facing) {
+        entityData.set(ON_ROPE, facing != null);
+        ropeFacing = facing;
+    }
+
+    public boolean onRope() {
+        return entityData.get(ON_ROPE);
+    }
+
+    @javax.annotation.Nullable private net.minecraft.world.phys.Vec3 ropeFacing;
 
     public boolean climbing() {
         return climbTarget != null;
@@ -273,6 +290,16 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
             if (len > 0.02) {
                 net.minecraft.world.phys.Vec3 step = d.scale(Math.min(CLIMB_SPEED, len) / len);
                 setPos(getX() + step.x, getY() + step.y, getZ() + step.z);
+            }
+            if (ropeFacing != null) {
+                double fx = ropeFacing.x - getX(), fz = ropeFacing.z - getZ();
+                if (fx * fx + fz * fz > 1e-4) {
+                    float yaw = (float) Math.toDegrees(Math.atan2(-fx, fz));
+                    setYRot(yaw);
+                    yBodyRot = yaw;
+                    yHeadRot = yaw;
+                }
+                return;
             }
             if (dutyLook != null) getLookControl().setLookAt(dutyLook.x, dutyLook.y, dutyLook.z);
             return;
@@ -391,6 +418,7 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
     @Override
     public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
         controllers.add(new AnimationController<>(this, "main", 5, state -> {
+            if (onRope()) return state.setAndContinue(CLIMB);
             if (isEating()) return state.setAndContinue(EAT);
             Activity a = activity().orElse(null);
             if (state.isMoving()) {
