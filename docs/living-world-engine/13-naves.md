@@ -20,6 +20,23 @@ Sem eles o resto do mod funciona igual.
     pelo menos 15 blocos acima do topo do terreno, árvores incluídas. Se a nave fica parada por 10 s com a hélice
     ligada, ele pede mais 8 blocos de altura (até 40).
   - Carvão: `/lwe ship <id> coal <n>` (provisório; depois vem do estoque da facção).
+- **Canhões:** o `airship` recebe dois canhões próprios do mod, um em cada lateral (`ship_layouts/airship.json`).
+  - Cada canhão tem um artilheiro. Sem inimigo, os artilheiros saem do canhão, andam pelo convés e ajudam no reparo;
+    com alarme, voltam ao canhão e atiram (arco baixo com gravidade, mira adiantada pela velocidade do alvo).
+  - Recarga 4 s, alcance 64, dano 10. A explosão não quebra blocos do mundo (`cannonBreaksBlocks = false`).
+  - Bala que acerta uma nave que não é a de quem atirou quebra **no máximo 1 bloco** dela, sem soltar item
+    (`cannonDamagesShips`). Construções e terreno nunca são quebrados por isso.
+  - Munição: `/lwe ship <id> ammo <n>` (provisório; depois vem do estoque da facção).
+- **Vigia:** um Goblin com luneta na proa varre o horizonte e enxerga até 160 blocos (`lookoutRange`, até 256),
+  só onde há linha de visão. Ao avistar um inimigo, toca o sino e dá o alarme (30 s, renovado enquanto ele vê o alvo).
+  Só existem inimigos em área carregada, então o alcance real é limitado pela distância de simulação do servidor.
+- **Ataque:** com alarme, o capitão leva a nave até o inimigo; a ~40 blocos passa a rodeá-lo com a lateral virada
+  para ele, mantendo ~20 blocos acima. Não persegue mais de 192 blocos (`engageLeash`) do ponto onde estava. Quando
+  o alarme acaba, volta para o destino anterior ou para onde estava parado (`engage = false` desliga o ataque).
+- **Reparo:** a nave guarda o projeto dela na montagem. Um tripulante sem tarefa acha o bloco que falta, sobe até
+  ele (inclusive no balão) e leva 5 s (`repairSeconds`) para recolocá-lo, gastando 1 de material
+  (`/lwe ship <id> materials <n>`, provisório). Prioridade: controles, motor, queimador, canhões e hélice; depois
+  o balão; depois o resto. As velas da hélice ficam fora do projeto (quando giram, o Create as tira do plot).
 - **Queda (N3, código pronto, teste pendente):** se ninguém vivo sobra a bordo, timão solto, aceleração 0 e
   hélice desligada. Ao bater no chão, parte dos blocos é destruída (controles, motor, queimador e hélices sempre;
   o resto com chance que cresce com a velocidade do impacto) sem soltar itens. Explosão só visual.
