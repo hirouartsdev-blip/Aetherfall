@@ -158,16 +158,16 @@ final class ShipCrew {
         AeroShips.helm(level, ship, helm);
         Boolean lever = AeroShips.engineLever(level, ship);
         if (lever != null && lever != engineOn) AeroShips.engineLever(level, ship, engineOn);
-        // Altitude: o queimador acha o próprio equilíbrio; o capitão sobe ou desce um ponto da alavanca por vez.
-        // O ar quente demora a responder: um ponto a cada 4 s, freando se já estiver subindo ou descendo rápido.
-        if (now - ship.lastThrottleChange >= 80) {
+        // Altitude: o queimador acha o próprio equilíbrio; o capitão quer subir ou descer devagar (no máximo
+        // 1,5 bloco/s, mais devagar perto da altura certa) e mexe um ponto da alavanca por vez, a cada 2 s,
+        // conforme a nave está mais rápida ou mais lenta do que ele quer. O ar quente demora a responder.
+        if (now - ship.lastThrottleChange >= 40) {
             int t = AeroShips.throttle(level, ship);
             if (t >= 0) {
+                double want = Mth.clamp((targetY - pos.y()) / 8.0, -1.5, 1.5);
                 int next = t;
-                if (v.y > 1.5) next = Math.max(0, t - 1);
-                else if (v.y < -1.5) next = Math.min(15, t + 1);
-                else if (pos.y() < targetY - 3 && v.y < 0.4) next = Math.min(15, t + 1);
-                else if (pos.y() > targetY + 3 && v.y > -0.4) next = Math.max(0, t - 1);
+                if (v.y < want - 0.35) next = Math.min(15, t + 1);
+                else if (v.y > want + 0.35) next = Math.max(0, t - 1);
                 if (next != t) {
                     AeroShips.throttle(level, ship, next);
                     ship.lastThrottleChange = now;

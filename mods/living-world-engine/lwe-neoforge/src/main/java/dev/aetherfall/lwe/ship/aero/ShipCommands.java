@@ -116,6 +116,17 @@ public final class ShipCommands {
                 s.id, s.state, fmt(p.x(), p.y(), p.z()), AeroShips.yaw(body), v.length(), v.y, helmWorld,
                 AeroShips.throttle(level, s), String.valueOf(AeroShips.engineLever(level, s)), AeroShips.fuel(level, s) / 20,
                 s.coal, s.cannons.size(), s.ammo, s.damaged.size(), s.repairStock, s.crew.size(), s.status)), false);
+        if (!s.damaged.isEmpty()) {
+            StringBuilder sb = new StringBuilder("Faltando: ");
+            int k = 0;
+            for (int i : s.damaged) {
+                if (k++ >= 8) { sb.append("…"); break; }
+                var p0 = s.designPos.get(i);
+                sb.append(net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(s.designState.get(i).getBlock()).getPath())
+                        .append(" (agora ").append(net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(level.getBlockState(p0).getBlock()).getPath()).append(") ");
+            }
+            c.getSource().sendSuccess(() -> Component.literal(sb.toString()), false);
+        }
         return 1;
     }
 
