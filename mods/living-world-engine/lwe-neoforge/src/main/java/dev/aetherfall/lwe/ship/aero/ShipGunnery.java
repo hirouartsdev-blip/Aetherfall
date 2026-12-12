@@ -80,7 +80,7 @@ final class ShipGunnery {
         level.playSound(null, muzzle.x, muzzle.y, muzzle.z, SoundEvents.GENERIC_EXPLODE.value(), SoundSource.NEUTRAL, 1.6f, 1.5f);
         level.sendParticles(ParticleTypes.CLOUD, muzzle.x, muzzle.y, muzzle.z, 8, 0.15, 0.15, 0.15, 0.03);
         level.sendParticles(ParticleTypes.FLAME, muzzle.x, muzzle.y, muzzle.z, 4, 0.05, 0.05, 0.05, 0.02);
-        ship.status = gunner.getName().getString() + " disparou em " + what + " (" + ship.ammo + " balas)";
+        ship.combat = gunner.getName().getString() + " disparou em " + what + " (" + ship.ammo + " balas)";
         LivingWorld.LOG.debug("Living World: nave {} disparou em {}", ship.id, what);
     }
 

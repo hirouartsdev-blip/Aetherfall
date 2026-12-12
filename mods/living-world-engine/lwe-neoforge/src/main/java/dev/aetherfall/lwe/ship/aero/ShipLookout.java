@@ -44,15 +44,17 @@ final class ShipLookout {
         Vec3 eye = lookout.getEyePosition();
         Vec3 look = eye.add(dir.scale(20));
 
-        if (now % 20 == 0) {
+        // A tripulação é tratada a cada 5 ticks (em qualquer fase), então o intervalo é contado, não um múltiplo.
+        if (now - ship.lastWatch >= 20) {
+            ship.lastWatch = now;
             LivingEntity seen = spot(level, ship, lookout, eye, LweConfig.LOOKOUT_RANGE.get());
             if (seen != null) {
                 if (now >= ship.alarmUntil || !seen.getUUID().equals(ship.alarmTarget)) {
                     // Alarme novo: sino e aviso.
                     level.playSound(null, eye.x, eye.y, eye.z, SoundEvents.BELL_BLOCK, SoundSource.NEUTRAL, 1.5f, 1.2f);
-                    ship.status = String.format(java.util.Locale.ROOT, "%s avistou %s a %.0f blocos!",
+                    ship.combat = String.format(java.util.Locale.ROOT, "%s avistou %s a %.0f blocos!",
                             lookout.getName().getString(), seen.getName().getString(), seen.distanceTo(lookout));
-                    dev.aetherfall.lwe.LivingWorld.LOG.debug("Living World: nave {}: {}", ship.id, ship.status);
+                    dev.aetherfall.lwe.LivingWorld.LOG.info("Living World: nave {}: {}", ship.id, ship.combat);
                 }
                 ship.alarmTarget = seen.getUUID();
                 ship.alarmUntil = now + ALARM_TICKS;
@@ -67,7 +69,8 @@ final class ShipLookout {
 
     /** Sem vigia: o primeiro artilheiro percebe ameaças perto, a olho nu. */
     static void selfWatch(ServerLevel level, AeroShip ship, SubLevelAccess body, CivilianBody gunner, long now) {
-        if (now % 20 != 0) return;
+        if (now - ship.lastWatch < 20) return;
+        ship.lastWatch = now;
         LivingEntity seen = spot(level, ship, gunner, gunner.getEyePosition(), NAKED_EYE);
         if (seen != null) {
             ship.alarmTarget = seen.getUUID();

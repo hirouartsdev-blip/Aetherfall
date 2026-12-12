@@ -65,6 +65,9 @@ public final class AeroShip {
     @Nullable public BlockPos lookout;
     /** Até quando dura o alarme do vigia (tick do jogo) e quem ele avistou. */
     long alarmUntil;
+    long lastWatch;
+    /** Última notícia de combate (vigia e canhões), mostrada no info. */
+    String combat = "";
     @Nullable UUID alarmTarget;
     /** Lugar de folga de cada tripulante fora do posto (troca de tempos em tempos). */
     final java.util.Map<UUID, Integer> idleSpot = new java.util.HashMap<>();

@@ -116,6 +116,10 @@ public final class ShipCommands {
                 s.id, s.state, fmt(p.x(), p.y(), p.z()), AeroShips.yaw(body), v.length(), v.y, helmWorld,
                 AeroShips.throttle(level, s), String.valueOf(AeroShips.engineLever(level, s)), AeroShips.fuel(level, s) / 20,
                 s.coal, s.cannons.size(), s.ammo, s.damaged.size(), s.repairStock, s.crew.size(), s.status)), false);
+        if (!s.combat.isEmpty()) {
+            long left = (s.alarmUntil - level.getGameTime()) / 20;
+            c.getSource().sendSuccess(() -> Component.literal("Combate: " + s.combat + (left > 0 ? " · alarme por mais " + left + " s" : " · sem alarme")), false);
+        }
         if (!s.damaged.isEmpty()) {
             StringBuilder sb = new StringBuilder("Faltando: ");
             int k = 0;
