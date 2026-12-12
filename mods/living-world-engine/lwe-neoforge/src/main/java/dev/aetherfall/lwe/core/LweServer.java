@@ -47,6 +47,7 @@ public final class LweServer {
     private final EmbodimentManager embodiment;
     private final BudgetScheduler scheduler;
     private final RegionSurveyor surveyor;
+    private final dev.aetherfall.lwe.build.BuildPlacer placer;
     private long lastTickNanos;
     private long maxTickNanos;
     private long ticks;
@@ -58,6 +59,7 @@ public final class LweServer {
         this.scheduler = scheduler;
         this.embodiment = sim == null ? null : new EmbodimentManager(server, sim, scheduler);
         this.surveyor = sim == null ? null : new RegionSurveyor(server, sim, scheduler);
+        this.placer = sim == null ? null : new dev.aetherfall.lwe.build.BuildPlacer(server, sim, scheduler);
         if (sim != null) {
             sim.setCatalog(ItemCatalogs.fromRegistry());
             sim.setLifeConfig(LweConfig.lifeConfig());

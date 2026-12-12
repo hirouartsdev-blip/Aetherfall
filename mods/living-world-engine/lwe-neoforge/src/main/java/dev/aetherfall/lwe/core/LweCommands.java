@@ -91,6 +91,13 @@ public final class LweCommands {
                                                 .executes(LweCommands::settlementStock)))))
                 .then(Commands.literal("building")
                         .then(Commands.literal("list").executes(LweCommands::buildingList))
+                        .then(Commands.literal("plan")
+                                .then(Commands.argument("id", ResourceLocationArgument.id())
+                                        .suggests((c, b) -> SharedSuggestionProvider.suggestResource(
+                                                LweServer.get().flatMap(LweServer::sim).map(sm -> sm.blueprints().plans().stream()
+                                                        .map(p -> DimensionKeys.rl(p.id()))).orElse(java.util.stream.Stream.empty()), b))
+                                        .executes(LweCommands::buildingPlan)))
+                        .then(Commands.literal("complete").executes(LweCommands::buildingComplete))
                         .then(Commands.literal("info")
                                 .then(Commands.argument("id", ResourceLocationArgument.id())
                                         .suggests((c, b) -> SharedSuggestionProvider.suggestResource(
@@ -280,6 +287,11 @@ public final class LweCommands {
                 .map(g -> g.item().path() + " " + farm.takenOn(day, g.id()) + "/" + g.dailyQuota(sv))
                 .collect(java.util.stream.Collectors.joining(", "));
         if (!quotas.isEmpty()) src.sendSystemMessage(Component.literal("Tirado da região hoje (limite pela reposição): " + quotas));
+        for (var b : s.buildings()) {
+            src.sendSystemMessage(Component.literal(String.format(Locale.ROOT, "Obra %s · %s · %d/%d no papel · %d no mundo · lote %d, %s, %d%s",
+                    b.plan().path(), b.stage().name().toLowerCase(Locale.ROOT), b.done(), b.steps(), b.placed(), b.x(),
+                    b.sited() ? String.valueOf(b.y()) : "?", b.z(), b.blocked().isEmpty() ? "" : " · §cparada: " + b.blocked() + "§r")));
+        }
         List<String> problems = s.ledger().reconcile(stock);
         src.sendSystemMessage(Component.literal(problems.isEmpty() ? "Livro-caixa: §aem dia§r" : "Livro-caixa: §cdivergente§r " + problems));
         for (StockReason r : StockReason.values()) {
@@ -329,6 +341,28 @@ public final class LweCommands {
                     p.sizeX(), p.sizeY(), p.sizeZ(), items, p.beds(), p.buildable() ? "" : " · faltam " + p.missing())));
         }
         return sim.blueprints().plans().size();
+    }
+
+    private static int buildingPlan(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
+        WorldSim sim = sim();
+        Settlement s = settlementHere(c, sim);
+        Key id = DimensionKeys.key(ResourceLocationArgument.getId(c, "id"));
+        var p = sim.blueprints().plan(id).orElseThrow(() -> new SimpleCommandExceptionType(Component.literal("Construção desconhecida: " + id)).create());
+        var b = dev.aetherfall.lwe.sim.build.SettlementPlanner.force(s, p, new java.util.SplittableRandom(now(c)), now(c))
+                .orElseThrow(() -> new SimpleCommandExceptionType(Component.literal("Já há uma obra em andamento ou não cabe no assentamento")).create());
+        LweServer.get().ifPresent(LweServer::markDirty);
+        c.getSource().sendSuccess(() -> Component.literal("Obra " + p.id() + " planejada em " + b.x() + ", " + b.z()), true);
+        return 1;
+    }
+
+    private static int buildingComplete(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
+        WorldSim sim = sim();
+        Settlement s = settlementHere(c, sim);
+        var b = s.activeBuilding().orElseThrow(() -> new SimpleCommandExceptionType(Component.literal("Nenhuma obra em andamento")).create());
+        b.adminComplete();
+        LweServer.get().ifPresent(LweServer::markDirty);
+        c.getSource().sendSuccess(() -> Component.literal("Obra " + b.plan() + " terminada no papel (administrador); os blocos vão aparecendo com o chunk carregado"), true);
+        return 1;
     }
 
     private static int buildingInfo(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {

@@ -25,6 +25,8 @@ public final class LweConfig {
     public static final ModConfigSpec.IntValue HOURS_UNTIL_HUNGRY;
     public static final ModConfigSpec.IntValue DAYS_TO_STARVE;
     public static final ModConfigSpec.IntValue WOOD_REACH;
+    public static final ModConfigSpec.BooleanValue BUILDING_ENABLED;
+    public static final ModConfigSpec.IntValue BLOCKS_PER_SECOND;
     public static final ModConfigSpec.DoubleValue WOOD_REGROWTH;
     public static final ModConfigSpec.DoubleValue WOOD_REGROWTH_DYNAMIC_TREES;
 
@@ -70,6 +72,13 @@ public final class LweConfig {
                 .defineInRange("regrowthPerDay", 0.05, 0.0, 1.0);
         WOOD_REGROWTH_DYNAMIC_TREES = b.comment("O mesmo, com o Dynamic Trees instalado (árvores crescem mais devagar).")
                 .defineInRange("regrowthPerDayDynamicTrees", 0.03, 0.0, 1.0);
+        b.pop();
+
+        b.comment("Construções: blocos postos no mundo quando os chunks do lote estão carregados").push("building");
+        BUILDING_ENABLED = b.comment("Desligado, as obras continuam no papel (a aldeia ganha a função) mas nenhum bloco é posto.")
+                .define("enabled", true);
+        BLOCKS_PER_SECOND = b.comment("Blocos postos por segundo no servidor inteiro, somando todas as obras.")
+                .defineInRange("blocksPerSecond", 48, 1, 2000);
         b.pop();
 
         SPEC = b.build();

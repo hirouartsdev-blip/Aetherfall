@@ -647,6 +647,20 @@ public final class WorldSim {
         return b;
     }
 
+    /**
+     * O terreno do lote não serve (árvores, água, obra de jogador, morro): tenta outro lote que o lado
+     * do jogo aprove. Sem lote bom, a obra fica parada com o motivo.
+     */
+    public boolean relocate(Settlement s, dev.aetherfall.lwe.sim.build.Building b,
+                            dev.aetherfall.lwe.sim.build.SettlementPlanner.LotCheck check, String why) {
+        var plan = blueprints.plan(b.plan()).orElse(null);
+        if (plan == null) return false;
+        SplittableRandom random = new SplittableRandom(b.id().getLeastSignificantBits() ^ b.x() * 31L ^ b.z());
+        boolean moved = dev.aetherfall.lwe.sim.build.SettlementPlanner.relocate(s, b, plan, random, check);
+        if (!moved) b.block(why + " e nenhum outro lote livre serve");
+        return moved;
+    }
+
     /** Os materiais brutos da construção existem na região (ou já estão guardados)? */
     boolean feasible(Settlement s, dev.aetherfall.lwe.sim.build.BuildingPlan plan, SettlementEconomy econ) {
         Map<Key, Integer> all = blueprints.expand(plan.materials(), k -> s.stockpile().count(k), econ::isRaw);

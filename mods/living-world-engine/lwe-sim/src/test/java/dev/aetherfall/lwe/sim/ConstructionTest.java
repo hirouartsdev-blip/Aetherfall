@@ -127,6 +127,9 @@ class ConstructionTest {
         Settlement s = village(w, FOREST_BEACH);
         run(w, 0, 2 * SimTime.TICKS_PER_DAY);
         assertFalse(s.buildings().isEmpty(), "planejaram uma obra");
+        s.buildings().get(0).site(64);
+        s.buildings().get(0).markPlaced(s.buildings().get(0).done() / 2);
+        s.buildings().get(0).block("teste");
         var json = Settlement.CODEC.encodeStart(com.mojang.serialization.JsonOps.INSTANCE, s).getOrThrow();
         Settlement back = Settlement.CODEC.parse(com.mojang.serialization.JsonOps.INSTANCE, json).getOrThrow();
         Building a = s.buildings().get(0), b = back.buildings().get(0);
@@ -134,5 +137,32 @@ class ConstructionTest {
         assertEquals(a.done(), b.done());
         assertEquals(a.delivered(), b.delivered());
         assertEquals(a.stage(), b.stage());
+        assertEquals(a.y(), b.y());
+        assertEquals(a.placed(), b.placed());
+        assertEquals("teste", b.blocked());
+    }
+
+    @Test
+    void aBadLotMovesTheBuildingElsewhere() {
+        WorldSim w = world(24, hut(2));
+        Settlement s = village(w, FOREST_BEACH);
+        run(w, 0, 2 * SimTime.TICKS_PER_DAY);
+        Building b = s.buildings().get(0);
+        int x0 = b.x(), z0 = b.z();
+        // O lado do jogo diz que só os lotes a leste do centro servem (o resto é morro, árvore, água...).
+        double cx = s.center().x();
+        assertTrue(w.relocate(s, b, (ox, oz, wd, d, r) -> ox > cx + 6, "árvore no lote"));
+        assertTrue(b.x() > cx + 6 && (b.x() != x0 || b.z() != z0), "mudou para um lote aprovado: " + b.x() + ", " + b.z());
+        assertFalse(b.sited(), "a altura do lote novo é decidida de novo");
+        for (Building o : s.buildings()) if (o != b) assertFalse(o.overlaps(b.x(), b.z(), b.sizeX(), b.sizeZ(), 0));
+        // Nenhum lote serve: a obra fica parada com o motivo, sem sumir.
+        assertFalse(w.relocate(s, b, (ox, oz, wd, d, r) -> false, "água no lote"));
+        assertTrue(b.blocked().startsWith("água no lote"));
+        // Depois de pôr o primeiro bloco no mundo, a obra não muda mais de lugar.
+        b.site(64);
+        b.markPlaced(1);
+        int xb = b.x();
+        assertFalse(w.relocate(s, b, (ox, oz, wd, d, r) -> true, "teste"));
+        assertEquals(xb, b.x());
     }
 }
