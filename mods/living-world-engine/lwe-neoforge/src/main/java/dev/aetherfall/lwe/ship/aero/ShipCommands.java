@@ -125,7 +125,9 @@ public final class ShipCommands {
                 s.coal, s.cannons.size(), s.ammo, s.damaged.size(), s.repairStock, s.crew.size(), s.status)), false);
         if (!s.combat.isEmpty()) {
             long left = (s.alarmUntil - level.getGameTime()) / 20;
-            c.getSource().sendSuccess(() -> Component.literal("Combate: " + s.combat + (left > 0 ? " · alarme por mais " + left + " s" : " · sem alarme")), false);
+            c.getSource().sendSuccess(() -> Component.literal("Combate: " + s.combat + (left > 0 ? " · alarme por mais " + left + " s" : " · sem alarme")
+                    + String.format(Locale.ROOT, " · manobra: %s · força %.1f × %.1f · integridade %.0f%%", s.tactic.label, s.myPower, s.foePower,
+                    100 * ShipTactics.integrity(s))), false);
         }
         if (!s.damaged.isEmpty()) {
             StringBuilder sb = new StringBuilder("Faltando: ");

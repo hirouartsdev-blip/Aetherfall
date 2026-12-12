@@ -124,6 +124,16 @@ public final class AeroShip {
     double fallPeak;
     @Nullable UUID lastCaptain;
     String status = "";
+    /** Combate (transitório): manobra atual do capitão, desde quando, próxima reavaliação e forças estimadas. */
+    ShipTactics.Tactic tactic = ShipTactics.Tactic.CRUISE;
+    long tacticSince;
+    long nextAssess;
+    long corneredSince = -1;
+    /** Lado da volta em torno do inimigo (+1 ou -1; 0 = ainda não escolhido). */
+    int orbitSign;
+    double myPower, foePower;
+    /** Tripulantes vivos na última contagem. */
+    int aliveCrew;
 
     public AeroShip(int id, String template, BlockPos helm, BlockPos post, @Nullable BlockPos throttle, @Nullable BlockPos engineLever,
                     @Nullable BlockPos engine, @Nullable BlockPos burner, List<BlockPos> deck) {

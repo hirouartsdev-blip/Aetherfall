@@ -89,6 +89,7 @@ final class ShipCrew {
                 hold(b, null);
             }
         }
+        ship.aliveCrew = alive;
         ShipRepair.scan(level, ship);
         if (lookout != null) ShipLookout.tick(level, ship, body.get(), lookout, now);
         else if (!gunners.isEmpty()) ShipLookout.selfWatch(level, ship, body.get(), gunners.get(0), now);
@@ -131,11 +132,12 @@ final class ShipCrew {
             ship.status = captain.getName().getString() + " indo para o timão";
             return;
         }
-        pilot(level, ship, body.get(), now, captain);
+        float courage = sim.personas().get(capId).map(p -> p.personality().get(dev.aetherfall.lwe.sim.civ.Trait.COURAGE)).orElse(0.5f);
+        pilot(level, ship, body.get(), now, captain, courage);
     }
 
     /** O capitão no timão: aponta a proa para o destino, liga ou desliga a hélice e ajusta a altitude. */
-    private static void pilot(ServerLevel level, AeroShip ship, SubLevelAccess body, long now, CivilianBody captain) {
+    private static void pilot(ServerLevel level, AeroShip ship, SubLevelAccess body, long now, CivilianBody captain, float courage) {
         var pos = body.logicalPose().position();
         Vec3 v = AeroShips.velocity(body);
         double targetY;
@@ -144,31 +146,19 @@ final class ShipCrew {
         String doing;
         net.minecraft.world.entity.Entity enemy = engageTarget(level, ship, now);
         if (enemy != null) {
-            // Combate: o capitão vai para cima do inimigo que o vigia apontou. Longe, aponta a proa para ele;
-            // perto, dá a volta em torno dele com a lateral virada para ele, para os canhões alcançarem.
+            // Combate: o capitão compara as forças e manobra (atacar, rodear, recuar, perseguir, desviar).
             if (ship.resume == null) {
                 ship.resume = ship.target != null ? ship.target : new Vec3(pos.x(), Double.isNaN(ship.holdY) ? pos.y() : ship.holdY, pos.z());
-                LivingWorld.LOG.info("Living World: nave {} vai atacar {}", ship.id, enemy.getName().getString());
+                LivingWorld.LOG.info("Living World: nave {} em combate com {}", ship.id, enemy.getName().getString());
             }
-            double dx = enemy.getX() - pos.x(), dz = enemy.getZ() - pos.z();
-            double dist = Math.sqrt(dx * dx + dz * dz);
-            double bearing = Math.toDegrees(Math.atan2(-dx, dz));
-            double yaw = AeroShips.yaw(body);
-            double want = bearing;
-            if (dist < STANDOFF) {
-                // Lado mais próximo da proa atual: +90 ou -90 a partir da direção do inimigo.
-                double a = bearing + 90, b = bearing - 90;
-                want = Math.abs(Mth.wrapDegrees(a - yaw)) < Math.abs(Mth.wrapDegrees(b - yaw)) ? a : b;
-            }
-            double err = Mth.wrapDegrees(want - yaw);
+            ShipTactics.Steer st = ShipTactics.steer(level, ship, body, enemy, now, courage, captain.getName().getString());
+            double err = Mth.wrapDegrees(st.heading() - AeroShips.yaw(body));
             helm = (float) Mth.clamp(-err * 1.5, -45, 45);
-            engineOn = true;
-            // Inimigo no chão: fica uns 20 blocos acima dele. Inimigo em outra nave: mantém a altura em que estava
-            // quando o combate começou (se cada uma seguisse a altura da outra, as duas subiriam juntas sem parar).
-            double enemyY = ShipDamage.shipOf(enemy) != null ? ship.resume.y : enemy.getY() + ABOVE_ENEMY;
-            targetY = Math.max(enemyY, clearance(level, pos.x(), pos.z(), want)) + ship.climb;
-            doing = String.format(java.util.Locale.ROOT, "atacando %s (%.0f blocos)", enemy.getName().getString(), dist);
+            engineOn = st.engine();
+            targetY = Math.max(st.targetY(), clearance(level, pos.x(), pos.z(), st.heading())) + ship.climb;
+            doing = st.doing();
         } else if (ship.target != null) {
+            ShipTactics.calm(ship, now);
             double dx = ship.target.x - pos.x(), dz = ship.target.z - pos.z();
             double dist = Math.sqrt(dx * dx + dz * dz);
             double want = Math.toDegrees(Math.atan2(-dx, dz));
@@ -200,6 +190,7 @@ final class ShipCrew {
                 doing = "chegou";
             }
         } else {
+            ShipTactics.calm(ship, now);
             if (ship.resume != null) {
                 // Fim do combate: volta para onde estava (ou retoma a rota).
                 ship.target = ship.resume;
@@ -235,11 +226,6 @@ final class ShipCrew {
         ship.status = captain.getName().getString() + " no timão, " + doing;
     }
 
-    /** Perto disso (blocos, no plano) o capitão para de ir reto e passa a rodear o inimigo de lado. */
-    static final double STANDOFF = 40;
-    /** Altura acima do inimigo que o capitão procura. */
-    static final double ABOVE_ENEMY = 20;
-
     /**
      * O inimigo a perseguir: o que o vigia apontou, vivo, com alarme ativo e a no máximo
      * {@code ships.engageLeash} blocos de onde a nave estava quando o combate começou.
@@ -249,7 +235,7 @@ final class ShipCrew {
         if (!LweConfig.ENGAGE.get() || now >= ship.alarmUntil || ship.alarmTarget == null) return null;
         var e = level.getEntity(ship.alarmTarget);
         if (e == null || !e.isAlive()) return null;
-        if (ship.resume != null) {
+        if (ship.resume != null && !ship.tactic.fleeing()) {
             double leash = LweConfig.ENGAGE_LEASH.get();
             double dx = e.getX() - ship.resume.x, dz = e.getZ() - ship.resume.z;
             if (dx * dx + dz * dz > leash * leash) return null;
