@@ -140,6 +140,8 @@ public final class SettlementEconomy {
             if (quota != Integer.MAX_VALUE) n = Math.min(n, quota - farm.takenOn(day, best.id()));
             int got = stock.in(best.item(), n, StockReason.PRODUCED);
             if (quota != Integer.MAX_VALUE) farm.take(day, best.id(), got);
+            // Recurso renovável (árvore): o que saiu no papel tem que sair do mundo também, com replantio.
+            if (best.regrowthPerDay() > 0f) farm.oweFelling(best.item(), got);
             r[8] += got;
             if (got < n) return; // estoque cheio
         }

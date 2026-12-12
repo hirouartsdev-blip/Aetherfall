@@ -66,7 +66,7 @@ public final class DynamicTreesCompat {
     }
 
     /** O tronco comum que um galho dá; vazio se for galho descascado ou sem família conhecida. */
-    static Optional<ResourceLocation> logOf(ResourceLocation branch) {
+    public static Optional<ResourceLocation> logOf(ResourceLocation branch) {
         String path = branch.getPath();
         if (!path.endsWith("_branch") || path.startsWith("stripped_")) return Optional.empty();
         Optional<ResourceLocation> fromFile = familyFile(branch).flatMap(DynamicTreesCompat::primitiveLog);
@@ -79,6 +79,33 @@ public final class DynamicTreesCompat {
             if (BuiltInRegistries.ITEM.containsKey(guess)) return Optional.of(guess);
         }
         return Optional.empty();
+    }
+
+    /**
+     * A muda que replanta a árvore de um galho: {@code <mod>:<família>_sapling}, ou a da espécie comum
+     * da família ({@code common_species}), ou a muda vanilla da família. Vazio se nenhuma existir.
+     */
+    public static Optional<ResourceLocation> saplingOf(ResourceLocation branch) {
+        String path = branch.getPath();
+        if (!path.endsWith("_branch")) return Optional.empty();
+        String family = path.substring(0, path.length() - "_branch".length());
+        java.util.List<ResourceLocation> guesses = new java.util.ArrayList<>();
+        guesses.add(ResourceLocation.fromNamespaceAndPath(branch.getNamespace(), family + "_sapling"));
+        familyFile(branch).flatMap(f -> field(f, "common_species")).ifPresent(sp ->
+                guesses.add(sp.contains(":") ? ResourceLocation.parse(sp + "_sapling")
+                        : ResourceLocation.fromNamespaceAndPath(branch.getNamespace(), sp + "_sapling")));
+        guesses.add(ResourceLocation.withDefaultNamespace(family + "_sapling"));
+        for (ResourceLocation g : guesses) if (BuiltInRegistries.BLOCK.containsKey(g)) return Optional.of(g);
+        return Optional.empty();
+    }
+
+    private static Optional<String> field(Path file, String name) {
+        try (Reader r = Files.newBufferedReader(file)) {
+            JsonObject o = JsonParser.parseReader(r).getAsJsonObject();
+            return o.has(name) ? Optional.of(o.get(name).getAsString()) : Optional.empty();
+        } catch (Exception e) {
+            return Optional.empty();
+        }
     }
 
     /** {@code primitive_log} do arquivo de família; sem prefixo de mod quer dizer minecraft. */

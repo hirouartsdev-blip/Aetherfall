@@ -287,6 +287,11 @@ public final class LweCommands {
                 .map(g -> g.item().path() + " " + farm.takenOn(day, g.id()) + "/" + g.dailyQuota(sv))
                 .collect(java.util.stream.Collectors.joining(", "));
         if (!quotas.isEmpty()) src.sendSystemMessage(Component.literal("Tirado da região hoje (limite pela reposição): " + quotas));
+        if (!farm.fellDebt().isEmpty() || !farm.saplings().isEmpty()) {
+            String st = LweServer.get().flatMap(LweServer::woodCutter).map(w -> w.status(s)).orElse("");
+            src.sendSystemMessage(Component.literal("Árvores: a derrubar no mundo " + new java.util.TreeMap<>(farm.fellDebt())
+                    + " · mudas crescendo " + farm.saplings().size() + (st.isEmpty() ? "" : " · " + st)));
+        }
         for (var b : s.buildings()) {
             src.sendSystemMessage(Component.literal(String.format(Locale.ROOT, "Obra %s · %s · %d/%d no papel · %d no mundo · lote %d, %s, %d%s",
                     b.plan().path(), b.stage().name().toLowerCase(Locale.ROOT), b.done(), b.steps(), b.placed(), b.x(),

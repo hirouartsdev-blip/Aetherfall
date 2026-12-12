@@ -122,6 +122,25 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
         return profession().map(ProfessionDef::armed).orElse(false);
     }
 
+    /** Árvore que o coletor foi mandado cortar (não é salva: some se o corpo sair do mundo). */
+    @javax.annotation.Nullable private net.minecraft.core.BlockPos treeTarget;
+    private long choppingSince = -1;
+
+    public void assignTree(net.minecraft.core.BlockPos base) {
+        treeTarget = base;
+        choppingSince = -1;
+    }
+
+    @javax.annotation.Nullable public net.minecraft.core.BlockPos treeTarget() { return treeTarget; }
+
+    public void clearTreeTarget() {
+        treeTarget = null;
+        choppingSince = -1;
+    }
+
+    public long choppingSince() { return choppingSince; }
+    public void startChopping(long now) { choppingSince = now; }
+
     public Optional<Activity> activity() {
         byte b = entityData.get(ACTIVITY);
         return b < 0 || b >= Activity.values().length ? Optional.empty() : Optional.of(Activity.values()[b]);

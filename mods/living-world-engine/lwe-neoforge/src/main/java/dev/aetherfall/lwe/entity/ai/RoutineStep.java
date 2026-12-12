@@ -27,8 +27,9 @@ import java.util.UUID;
  * andar. Roda de tempos em tempos (não a cada tick) e só define o destino; quem anda é o
  * MoveToWalkTarget.
  *
- * <p>Limitação até a entrega E6: no trabalho, quem não é patrulheiro vai até o seu posto e faz a
- * animação de trabalho, mas ainda não coleta nem fabrica nada no mundo.
+ * <p>No trabalho, o coletor que recebeu uma árvore ({@link CivilianBody#treeTarget()}) vai até ela,
+ * trabalha uns segundos e a derruba (com replantio, ver {@code WoodCutter}). Os outros ofícios vão até
+ * o seu posto e fazem a animação de trabalho; o que produzem é contado pela simulação.
  */
 public class RoutineStep extends ExtendedBehaviour<CivilianBody> {
     private static final List<Pair<MemoryModuleType<?>, MemoryStatus>> MEMORIES =
@@ -59,6 +60,10 @@ public class RoutineStep extends ExtendedBehaviour<CivilianBody> {
         Optional<Settlement> home = sim.homeOf(p);
         Vec3 anchor = home.map(s -> new Vec3(s.center().x(), s.center().y(), s.center().z())).orElse(body.position());
         double radius = home.map(Settlement::radius).orElse(12);
+        if (activity == Activity.WORK && body.treeTarget() != null) {
+            chop(body, level, gameTime);
+            return;
+        }
         if (anchor.distanceToSqr(body.position()) > radius * radius * 1.5) {
             walk(body, level, anchor, 0.9f); // longe de casa: volta
             return;
@@ -79,6 +84,30 @@ public class RoutineStep extends ExtendedBehaviour<CivilianBody> {
             case LEISURE -> {
                 if (body.getRandom().nextBoolean()) walk(body, level, random(body, anchor, radius * 0.5), 0.5f);
             }
+        }
+    }
+
+    /** Segundos de machado antes de a árvore cair (2 passos de rotina, no mínimo). */
+    static final long CHOP_TICKS = 60;
+
+    private static void chop(CivilianBody body, ServerLevel level, long now) {
+        BlockPos t = body.treeTarget();
+        double dx = t.getX() + 0.5 - body.getX(), dz = t.getZ() + 0.5 - body.getZ();
+        if (dx * dx + dz * dz > 9) {
+            walk(body, level, Vec3.atBottomCenterOf(t), 0.75f);
+            return;
+        }
+        body.getNavigation().stop();
+        body.getLookControl().setLookAt(Vec3.atCenterOf(t.above()));
+        if (body.choppingSince() < 0) {
+            body.startChopping(now);
+            body.triggerAnim("action", "attack");
+            return;
+        }
+        body.triggerAnim("action", "attack");
+        if (now - body.choppingSince() >= CHOP_TICKS) {
+            dev.aetherfall.lwe.core.LweServer.get().flatMap(dev.aetherfall.lwe.core.LweServer::woodCutter)
+                    .ifPresentOrElse(w -> w.fellBy(body, t), body::clearTreeTarget);
         }
     }
 
