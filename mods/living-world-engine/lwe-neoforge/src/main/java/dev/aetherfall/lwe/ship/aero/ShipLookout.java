@@ -62,7 +62,13 @@ final class ShipLookout {
         }
         if (now < ship.alarmUntil && ship.alarmTarget != null) {
             var t = level.getEntity(ship.alarmTarget);
-            if (t != null && t.isAlive()) look = t.getEyePosition();
+            if (t != null && t.isAlive()) {
+                look = t.getEyePosition();
+                // Inimigo já avistado: o vigia acompanha com a luneta enquanto ele estiver no alcance,
+                // mesmo que o casco ou o balão tampem a vista por um momento durante as curvas.
+                double r = LweConfig.LOOKOUT_RANGE.get();
+                if (t.distanceToSqr(eye) <= r * r) ship.alarmUntil = Math.max(ship.alarmUntil, now + 100);
+            }
         }
         lookout.setDuty(stand, look);
     }
@@ -91,7 +97,10 @@ final class ShipLookout {
         found.sort(java.util.Comparator.comparingDouble(e -> e.distanceToSqr(eye)));
         for (int i = 0; i < Math.min(6, found.size()); i++) {
             LivingEntity e = found.get(i);
-            if (level.clip(new ClipContext(eye, e.getEyePosition(), ClipContext.Block.VISUAL, ClipContext.Fluid.NONE, who)).getType() == HitResult.Type.MISS)
+            // A linha de visão começa 2,5 blocos à frente do olho, para a amurada da própria nave não tampar a vista.
+            Vec3 to = e.getEyePosition();
+            Vec3 from = eye.add(to.subtract(eye).normalize().scale(2.5));
+            if (level.clip(new ClipContext(from, to, ClipContext.Block.VISUAL, ClipContext.Fluid.NONE, who)).getType() == HitResult.Type.MISS)
                 return e;
         }
         return null;

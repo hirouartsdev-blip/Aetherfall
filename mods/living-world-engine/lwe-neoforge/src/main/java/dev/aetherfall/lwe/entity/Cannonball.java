@@ -28,6 +28,12 @@ public class Cannonball extends ThrowableItemProjectile {
     @org.jetbrains.annotations.Nullable private java.util.UUID ownShip;
     private boolean shipChecked;
 
+    /** A nave de onde a bala sai: ela nunca é atingida pela própria bala. */
+    public void setOwnShip(@org.jetbrains.annotations.Nullable java.util.UUID ship) {
+        this.ownShip = ship;
+        this.shipChecked = ship != null;
+    }
+
     public Cannonball(EntityType<? extends Cannonball> type, Level level) {
         super(type, level);
     }

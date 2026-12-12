@@ -36,6 +36,14 @@ public final class AeroShip {
     @Nullable public final BlockPos engineLever;
     @Nullable public final BlockPos engine;
     @Nullable public final BlockPos burner;
+    /** Nave sem timão: alavancas de virar (nulas numa nave com timão) e o lado que cada uma vira (±1). */
+    @Nullable public BlockPos turnLeft, turnRight;
+    public int turnSign = 1;
+    /** Nave sem timão: alavanca de aceleração da hélice principal (nula: a hélice é ligada pela alavanca do câmbio). */
+    @Nullable public BlockPos thrust;
+    /** Outras alavancas de queimador e outros motores (recebem o mesmo sinal e o mesmo carvão). */
+    public final List<BlockPos> extraLift = new ArrayList<>();
+    public final List<BlockPos> extraEngines = new ArrayList<>();
     /** Lugares no convés para o resto da tripulação. */
     public final List<BlockPos> deck;
     /** Caixa da nave no plot (para achar todos os blocos dela). */
@@ -123,8 +131,28 @@ public final class AeroShip {
         this.deck = List.copyOf(deck);
     }
 
+    public boolean leverHelm() {
+        return turnLeft != null && turnRight != null;
+    }
+
+    private static void putList(CompoundTag t, String k, List<BlockPos> l) {
+        long[] a = new long[l.size()];
+        for (int i = 0; i < a.length; i++) a[i] = l.get(i).asLong();
+        t.putLongArray(k, a);
+    }
+
+    private static void getList(CompoundTag t, String k, List<BlockPos> into) {
+        for (long v : t.getLongArray(k)) into.add(BlockPos.of(v));
+    }
+
     public CompoundTag save() {
         CompoundTag t = new CompoundTag();
+        if (turnLeft != null) t.putLong("turn_l", turnLeft.asLong());
+        if (turnRight != null) t.putLong("turn_r", turnRight.asLong());
+        t.putInt("turn_sign", turnSign);
+        if (thrust != null) t.putLong("thrust", thrust.asLong());
+        putList(t, "extra_lift", extraLift);
+        putList(t, "extra_engines", extraEngines);
         t.putInt("id", id);
         t.putString("template", template);
         t.putLong("helm", helm.asLong());
@@ -202,6 +230,12 @@ public final class AeroShip {
         for (Tag x : t.getList("crew", Tag.TAG_COMPOUND)) s.crew.add(((CompoundTag) x).getUUID("id"));
         if (t.contains("tx")) s.target = new Vec3(t.getDouble("tx"), t.getDouble("ty"), t.getDouble("tz"));
         if (t.contains("hold_y")) s.holdY = t.getDouble("hold_y");
+        s.turnLeft = get(t, "turn_l");
+        s.turnRight = get(t, "turn_r");
+        if (t.contains("turn_sign")) s.turnSign = t.getInt("turn_sign");
+        s.thrust = get(t, "thrust");
+        getList(t, "extra_lift", s.extraLift);
+        getList(t, "extra_engines", s.extraEngines);
         if (t.contains("rx")) s.resume = new Vec3(t.getDouble("rx"), t.getDouble("ry"), t.getDouble("rz"));
         s.coal = t.getInt("coal");
         s.ammo = t.getInt("ammo");

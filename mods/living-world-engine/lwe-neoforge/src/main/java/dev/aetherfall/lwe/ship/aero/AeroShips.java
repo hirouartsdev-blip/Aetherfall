@@ -69,8 +69,12 @@ public final class AeroShips {
 
     /** Coloca o modelo, monta como nave do Sable e guarda onde ficaram os controles. */
     public static AeroShip spawn(ServerLevel level, String template, BlockPos at, Rotation rotation) throws ShipException {
-        ResourceLocation id = ResourceLocation.fromNamespaceAndPath(LivingWorld.MOD_ID, "ships/" + template);
-        StructureTemplate t = level.getStructureManager().get(id).orElseThrow(() -> new ShipException("modelo de nave desconhecido: " + id));
+        // Ajustes do modelo (data/livingworld/ship_layouts/<modelo>.json): variante de outro modelo, cores trocadas,
+        // blocos retirados e canhões postos. O arquivo do modelo nunca é alterado.
+        ShipLayout layout = ShipLayout.load(level.getServer(), template);
+        String blocksOf = layout.base() != null ? layout.base() : template;
+        ResourceLocation id = ResourceLocation.fromNamespaceAndPath(LivingWorld.MOD_ID, "ships/" + blocksOf);
+        StructureTemplate t = level.getStructureManager().get(id).orElseThrow(() -> new ShipException("modelo de nave desconhecido: " + template));
         StructurePlaceSettings settings = new StructurePlaceSettings().setRotation(rotation).setIgnoreEntities(true);
         BoundingBox box = t.getBoundingBox(settings, at);
         if (!level.isLoaded(new BlockPos(box.minX(), box.minY(), box.minZ())) || !level.isLoaded(new BlockPos(box.maxX(), box.maxY(), box.maxZ())))
@@ -78,8 +82,16 @@ public final class AeroShips {
         for (BlockPos p : BlockPos.betweenClosed(box.minX(), box.minY(), box.minZ(), box.maxX(), box.maxY(), box.maxZ()))
             if (!level.getBlockState(p).isAir()) throw new ShipException("o espaço da nave não está vazio em " + p.toShortString());
         t.placeInWorld(level, at, at, settings, level.random, Block.UPDATE_CLIENTS);
-        // Ajustes do modelo (data/livingworld/ship_layouts/<modelo>.json): blocos retirados e canhões postos.
-        ShipLayout layout = ShipLayout.load(level.getServer(), template);
+        if (!layout.recolor().isEmpty()) {
+            for (BlockPos p : BlockPos.betweenClosed(box.minX(), box.minY(), box.minZ(), box.maxX(), box.maxY(), box.maxZ())) {
+                BlockState st = level.getBlockState(p);
+                ResourceLocation to = layout.recolor().get(net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(st.getBlock()));
+                if (to == null) continue;
+                Block nb = net.minecraft.core.registries.BuiltInRegistries.BLOCK.get(to);
+                if (nb == net.minecraft.world.level.block.Blocks.AIR) continue;
+                level.setBlock(p, nb.withPropertiesOf(st), Block.UPDATE_CLIENTS);
+            }
+        }
         for (BlockPos rel : layout.remove())
             level.setBlock(StructureTemplate.calculateRelativePosition(settings, rel).offset(at), net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(), Block.UPDATE_CLIENTS);
         List<BlockPos> cannonWorld = new ArrayList<>();

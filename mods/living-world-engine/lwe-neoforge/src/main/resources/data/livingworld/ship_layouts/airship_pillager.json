@@ -1,0 +1,41 @@
+{
+ "_comentario": "Nave azul nas cores da Legião Pillager (pedido do dono do pack): azul-claro vira cinza, azul-escuro vira preto, ciano vira cinza-claro. Mesmo arquivo de blocos do airship.",
+ "base": "airship",
+ "recolor": {
+  "aeronautics:light_blue_envelope": "aeronautics:gray_envelope",
+  "aeronautics:light_blue_envelope_encased_shaft": "aeronautics:gray_envelope_encased_shaft",
+  "aeronautics:blue_envelope": "aeronautics:black_envelope",
+  "aeronautics:cyan_envelope": "aeronautics:light_gray_envelope",
+  "minecraft:light_blue_wool": "minecraft:gray_wool"
+ },
+ "remove": [
+  [
+   17,
+   4,
+   5
+  ]
+ ],
+ "cannons": [
+  {
+   "pos": [
+    12,
+    4,
+    2
+   ],
+   "facing": "north"
+  },
+  {
+   "pos": [
+    12,
+    4,
+    8
+   ],
+   "facing": "south"
+  }
+ ],
+ "lookout": [
+  21,
+  4,
+  5
+ ]
+}

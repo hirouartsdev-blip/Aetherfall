@@ -38,6 +38,22 @@ public final class LweEntities {
                     .clientTrackingRange(10)
                     .build(LivingWorld.MOD_ID + ":ogre"));
 
+    /** Villager: mesmo tamanho do Villager do Minecraft. Comércio, lavoura e, nas naves, tripulação da Liga. */
+    public static final DeferredHolder<EntityType<?>, EntityType<CivilianBody>> VILLAGER = ENTITIES.register("villager",
+            () -> EntityType.Builder.of(CivilianBody::new, MobCategory.MISC)
+                    .sized(0.6f, 1.95f)
+                    .eyeHeight(1.62f)
+                    .clientTrackingRange(10)
+                    .build(LivingWorld.MOD_ID + ":villager"));
+
+    /** Pillager: soldado da Legião; nas naves, tripulação da Legião. */
+    public static final DeferredHolder<EntityType<?>, EntityType<CivilianBody>> PILLAGER = ENTITIES.register("pillager",
+            () -> EntityType.Builder.of(CivilianBody::new, MobCategory.MISC)
+                    .sized(0.6f, 1.95f)
+                    .eyeHeight(1.62f)
+                    .clientTrackingRange(10)
+                    .build(LivingWorld.MOD_ID + ":pillager"));
+
     /** Bala de canhão. */
     public static final DeferredHolder<EntityType<?>, EntityType<Cannonball>> CANNONBALL = ENTITIES.register("cannonball",
             () -> EntityType.Builder.<Cannonball>of(Cannonball::new, MobCategory.MISC)
@@ -57,5 +73,7 @@ public final class LweEntities {
         event.put(PERSONA_BODY.get(), PersonaBody.createAttributes().build());
         event.put(GOBLIN.get(), CivilianBody.goblinAttributes().build());
         event.put(OGRE.get(), CivilianBody.ogreAttributes().build());
+        event.put(VILLAGER.get(), CivilianBody.villagerAttributes().build());
+        event.put(PILLAGER.get(), CivilianBody.pillagerAttributes().build());
     }
 }

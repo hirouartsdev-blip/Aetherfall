@@ -80,6 +80,22 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
                 .add(Attributes.FOLLOW_RANGE, 24.0);
     }
 
+    public static AttributeSupplier.Builder villagerAttributes() {
+        return Mob.createMobAttributes()
+                .add(Attributes.MAX_HEALTH, 20.0)
+                .add(Attributes.MOVEMENT_SPEED, 0.3)
+                .add(Attributes.ATTACK_DAMAGE, 3.0)
+                .add(Attributes.FOLLOW_RANGE, 24.0);
+    }
+
+    public static AttributeSupplier.Builder pillagerAttributes() {
+        return Mob.createMobAttributes()
+                .add(Attributes.MAX_HEALTH, 24.0)
+                .add(Attributes.MOVEMENT_SPEED, 0.32)
+                .add(Attributes.ATTACK_DAMAGE, 5.0)
+                .add(Attributes.FOLLOW_RANGE, 24.0);
+    }
+
     public static AttributeSupplier.Builder ogreAttributes() {
         return Mob.createMobAttributes()
                 .add(Attributes.MAX_HEALTH, 60.0)
@@ -304,9 +320,29 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
                 new AnimatableMeleeAttack<CivilianBody>(6).whenStarting(e -> e.triggerAnim("action", "attack")));
     }
 
-    /** Monstros instintivos são ameaça para todas as sociedades (regra 12). */
+    /**
+     * Monstros instintivos são ameaça para todas as sociedades (regra 12). Um NPC de outra facção é ameaça quando
+     * as civilizações das duas facções estão hostis ou em guerra (diplomacia da simulação).
+     */
     public boolean isThreat(LivingEntity e) {
-        return e.isAlive() && e instanceof Enemy && !(e instanceof CivilianBody);
+        if (!e.isAlive()) return false;
+        if (e instanceof CivilianBody other) return hostileTo(other);
+        return e instanceof Enemy;
+    }
+
+    /** As civilizações das duas facções estão hostis ou em guerra. Sem facção, ninguém é inimigo de ninguém. */
+    public boolean hostileTo(CivilianBody other) {
+        if (level().isClientSide) return false;
+        Optional<Persona> me = persona(), them = other.persona();
+        if (me.isEmpty() || them.isEmpty() || me.get().faction().isEmpty() || them.get().faction().isEmpty()) return false;
+        if (me.get().faction().equals(them.get().faction())) return false;
+        var sim = dev.aetherfall.lwe.core.LweServer.get().flatMap(dev.aetherfall.lwe.core.LweServer::sim);
+        if (sim.isEmpty()) return false;
+        var defs = sim.get().definitions();
+        var civA = defs.faction(me.get().faction().get()).flatMap(f -> f.civilization());
+        var civB = defs.faction(them.get().faction().get()).flatMap(f -> f.civilization());
+        if (civA.isEmpty() || civB.isEmpty()) return false;
+        return sim.get().diplomacy().get(civA.get(), civB.get(), defs).status().isHostile();
     }
 
     public boolean isAlly(CivilianBody other) {

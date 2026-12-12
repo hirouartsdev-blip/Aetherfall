@@ -69,6 +69,7 @@ final class ShipGunnery {
         if (aim == null) return;
 
         Cannonball ball = new Cannonball(level, gunner);
+        AeroShips.body(level, ship).ifPresent(b -> ball.setOwnShip(b.getUniqueId()));
         ball.setPos(muzzle.x, muzzle.y, muzzle.z);
         Vec3 v = aim.scale(SPEED).add(shipVel);
         ball.setDeltaMovement(v.add(level.random.triangle(0, 0.03), level.random.triangle(0, 0.03), level.random.triangle(0, 0.03)));

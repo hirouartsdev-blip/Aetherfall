@@ -32,14 +32,42 @@ public final class LweClient {
         event.registerEntityRenderer(LweEntities.PERSONA_BODY.get(), PersonaBodyRenderer::new);
         event.registerEntityRenderer(LweEntities.GOBLIN.get(), ctx -> new CivilianRenderer(ctx, "goblin", 0.45f));
         event.registerEntityRenderer(LweEntities.OGRE.get(), ctx -> new CivilianRenderer(ctx, "ogre", 0.9f));
+        // Villager e Pillager: modelo com a mesma forma dos do Minecraft e as texturas do próprio jogo
+        // (referenciadas, não copiadas). O Villager leva por cima a roupa da planície, como o vanilla.
+        event.registerEntityRenderer(LweEntities.VILLAGER.get(), ctx -> new CivilianRenderer(ctx, "villager", 0.5f,
+                ResourceLocation.withDefaultNamespace("textures/entity/villager/villager.png"),
+                ResourceLocation.withDefaultNamespace("textures/entity/villager/type/plains.png")));
+        event.registerEntityRenderer(LweEntities.PILLAGER.get(), ctx -> new CivilianRenderer(ctx, "pillager", 0.5f,
+                ResourceLocation.withDefaultNamespace("textures/entity/illager/pillager.png"), null));
         event.registerEntityRenderer(LweEntities.CANNONBALL.get(), ctx -> new net.minecraft.client.renderer.entity.ThrownItemRenderer<>(ctx, 1.4f, false));
     }
 
     /** Modelo, textura e animações em assets/livingworld/{geo,textures,animations}/entity/<nome>. */
     static final class CivilianRenderer extends GeoEntityRenderer<CivilianBody> {
         CivilianRenderer(EntityRendererProvider.Context ctx, String name, float shadow) {
-            super(ctx, new DefaultedEntityGeoModel<>(ResourceLocation.fromNamespaceAndPath(LivingWorld.MOD_ID, name), true));
+            this(ctx, name, shadow, null, null);
+        }
+
+        CivilianRenderer(EntityRendererProvider.Context ctx, String name, float shadow,
+                         @org.jetbrains.annotations.Nullable ResourceLocation texture, @org.jetbrains.annotations.Nullable ResourceLocation overlay) {
+            super(ctx, new DefaultedEntityGeoModel<CivilianBody>(ResourceLocation.fromNamespaceAndPath(LivingWorld.MOD_ID, name), true) {
+                @Override
+                public ResourceLocation getTextureResource(CivilianBody e) {
+                    return texture != null ? texture : super.getTextureResource(e);
+                }
+            });
             this.shadowRadius = shadow;
+            if (overlay != null) {
+                addRenderLayer(new software.bernie.geckolib.renderer.layer.GeoRenderLayer<>(this) {
+                    @Override
+                    public void render(com.mojang.blaze3d.vertex.PoseStack pose, CivilianBody e, software.bernie.geckolib.cache.object.BakedGeoModel model,
+                                       net.minecraft.client.renderer.RenderType type, net.minecraft.client.renderer.MultiBufferSource buf,
+                                       com.mojang.blaze3d.vertex.VertexConsumer vc, float partial, int light, int overlayTex) {
+                        var rt = net.minecraft.client.renderer.RenderType.entityCutoutNoCull(overlay);
+                        getRenderer().reRender(model, pose, buf, e, rt, buf.getBuffer(rt), partial, light, overlayTex, -1);
+                    }
+                });
+            }
             // O que o NPC tem na mão direita (luneta do vigia, ferramenta…) aparece na mão do modelo.
             addRenderLayer(new software.bernie.geckolib.renderer.layer.BlockAndItemGeoLayer<>(this,
                     (bone, e) -> "forearm_r".equals(bone.getName()) ? e.getMainHandItem() : null, (bone, e) -> null) {
