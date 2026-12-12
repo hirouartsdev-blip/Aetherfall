@@ -31,6 +31,9 @@ Status: **Fase 1 concluída, aguardando suas decisões.** Nenhuma linha de códi
 | [07-aeronautics-horizons.md](07-aeronautics-horizons.md) | Proposta do mod separado que renderiza naves de longe |
 | [08-riscos-e-cronograma.md](08-riscos-e-cronograma.md) | Maiores dificuldades, riscos e entregas pequenas e testáveis |
 | [09-fase2-resultados.md](09-fase2-resultados.md) | Fase 2: núcleo da simulação, testes, números do servidor e limitações |
+| [10-economia-alimentar.md](10-economia-alimentar.md) | Comida, plantações, criação, cozinha, coleta, Dynamic Trees e alcance da madeira |
+| [11-construcoes.md](11-construcoes.md) | Construções: catálogo, obra na simulação e blocos aparecendo no mundo |
+| [12-corte-de-arvores.md](12-corte-de-arvores.md) | Corte de árvores no mundo com replantio obrigatório |
 | [aprovacoes.md](aprovacoes.md) | Registro de tudo o que você já aprovou ou descartou |
 
 ## Decisões

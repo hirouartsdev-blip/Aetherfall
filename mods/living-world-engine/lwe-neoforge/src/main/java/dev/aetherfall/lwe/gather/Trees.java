@@ -74,14 +74,18 @@ public final class Trees {
         return st.is(BlockTags.SAPLINGS) || st.is(DT_SAPLINGS) || st.is(Blocks.MANGROVE_PROPAGULE);
     }
 
+    /** Solo onde árvore nasce (terra, solo de raiz do Dynamic Trees, areia, lama). */
+    public static boolean isSoil(BlockState below) {
+        return below.is(BlockTags.DIRT) || below.is(DT_ROOTY_SOIL) || below.is(BlockTags.SAND) || below.is(Blocks.MUD);
+    }
+
     /** Desce de um bloco de madeira até a base da árvore (madeira apoiada em solo). */
     public static Optional<BlockPos> baseBelow(ServerLevel level, BlockPos wood) {
         BlockPos.MutableBlockPos p = wood.mutable();
         for (int i = 0; i < 48; i++) {
             BlockState below = level.getBlockState(p.below());
             if (isWood(below)) { p.move(Direction.DOWN); continue; }
-            if (below.is(BlockTags.DIRT) || below.is(DT_ROOTY_SOIL) || below.is(BlockTags.SAND) || below.is(Blocks.MUD))
-                return Optional.of(p.immutable());
+            if (isSoil(below)) return Optional.of(p.immutable());
             return Optional.empty();
         }
         return Optional.empty();

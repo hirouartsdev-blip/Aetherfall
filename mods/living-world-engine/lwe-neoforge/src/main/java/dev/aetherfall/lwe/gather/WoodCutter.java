@@ -16,6 +16,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraft.world.level.levelgen.Heightmap;
 
@@ -47,7 +48,10 @@ public final class WoodCutter {
     /** Mudas crescendo / árvores maduras na área: acima disso, ninguém corta. */
     public static final float MAX_YOUNG_FRACTION = 0.30f;
     static final int TREES_PER_PASS = 2;
-    static final int MAX_SEARCH_CHUNKS = 64;
+    /** Chunks vasculhados por inteiro (256 colunas) a cada passada, por assentamento. */
+    static final int CHUNKS_PER_SCAN = 3;
+    /** Árvores conhecidas guardadas por assentamento (as mais perto do centro ficam). */
+    static final int MAX_KNOWN = 512;
     static final int CORE = 8;
     static final long ASSIGNMENT_TIMEOUT = 2400;
     static final double WITNESS_DISTANCE = 32;
@@ -57,6 +61,16 @@ public final class WoodCutter {
     private int cursor;
     private final Map<UUID, Assignment> assignments = new HashMap<>();
     private final Map<UUID, String> status = new HashMap<>();
+    private final Map<UUID, Scan> scans = new HashMap<>();
+
+    /** Varredura incremental da área de coleta: as bases achadas ficam guardadas e são conferidas na hora de usar. */
+    private static final class Scan {
+        final Set<BlockPos> known = new LinkedHashSet<>();
+        List<ChunkPos> order = List.of();
+        int next;
+        BlockPos center;
+        int reach;
+    }
 
     private record Assignment(BlockPos base, UUID persona, long since) {}
 
@@ -97,18 +111,22 @@ public final class WoodCutter {
             assignments.remove(s.id());
             bodyFor(s, a.persona()).ifPresent(CivilianBody::clearTreeTarget);
         }
-        List<BlockPos> bases = search(level, s, center);
+        Scan scan = scan(level, s, center);
         int young = s.farm().saplings().size();
-        if (young >= Math.max(1, Math.ceil(MAX_YOUNG_FRACTION * bases.size()))) {
-            status.put(s.id(), young + " mudas crescendo para " + bases.size() + " árvores: esperando crescerem");
+        int mature = scan.known.size();
+        if (young > 0 && young >= Math.ceil(MAX_YOUNG_FRACTION * mature)) {
+            status.put(s.id(), young + " mudas crescendo para " + mature + " árvores adultas conhecidas: esperando crescerem");
             return 0;
         }
+        List<BlockPos> bases = new ArrayList<>(scan.known);
         bases.sort(Comparator.comparingDouble(b -> b.distSqr(center)));
         int tries = 0;
         for (BlockPos base : bases) {
             if (++tries > 8) break;
+            if (!Trees.loaded(level, base)) continue;
             Optional<Trees.Tree> tree = Trees.at(level, base);
-            if (tree.isEmpty() || !s.farm().fellDebt().containsKey(tree.get().log())) continue;
+            if (tree.isEmpty()) { scan.known.remove(base); continue; }
+            if (!s.farm().fellDebt().containsKey(tree.get().log())) continue;
             Optional<CivilianBody> worker = gatherer(s, level);
             if (worker.isPresent()) {
                 worker.get().assignTree(base);
@@ -118,7 +136,12 @@ public final class WoodCutter {
             }
             if (level.getNearestPlayer(base.getX() + 0.5, base.getY(), base.getZ() + 0.5, WITNESS_DISTANCE, false) != null) continue;
             fell(level, s, tree.get());
+            scan.known.remove(base);
             return 1;
+        }
+        if (mature == 0 && scan.next < scan.order.size()) {
+            status.put(s.id(), "procurando árvores (" + scan.next + "/" + scan.order.size() + " chunks vistos)");
+            return 0;
         }
         status.put(s.id(), "nenhuma árvore natural livre de construções na área carregada");
         return 0;
@@ -155,37 +178,69 @@ public final class WoodCutter {
         }
     }
 
-    /** Bases de árvores na área de coleta (amostra 4×4 colunas por chunk carregado, do mais perto ao mais longe). */
-    static List<BlockPos> search(ServerLevel level, Settlement s, BlockPos center) {
+    /** Avança a varredura do assentamento em alguns chunks carregados e devolve o que já se sabe. */
+    Scan scan(ServerLevel level, Settlement s, BlockPos center) {
         int reach = Math.max(s.radius(), LweConfig.WOOD_REACH.get());
+        Scan scan = scans.computeIfAbsent(s.id(), k -> new Scan());
+        if (!center.equals(scan.center) || reach != scan.reach) {
+            scan.center = center;
+            scan.reach = reach;
+            scan.known.clear();
+            scan.order = chunksAround(center, reach);
+            scan.next = 0;
+        }
+        int done = 0;
+        for (int n = 0; n < scan.order.size() && done < CHUNKS_PER_SCAN; n++) {
+            if (scan.next >= scan.order.size()) scan.next = 0; // recomeça: árvores novas crescem, outras somem
+            ChunkPos cp = scan.order.get(scan.next++);
+            LevelChunk chunk = level.getChunkSource().getChunkNow(cp.x, cp.z);
+            if (chunk == null) continue;
+            done++;
+            scanChunk(level, chunk, center, reach, scan.known);
+        }
+        if (scan.known.size() > MAX_KNOWN) {
+            List<BlockPos> keep = new ArrayList<>(scan.known);
+            keep.sort(Comparator.comparingDouble(b -> b.distSqr(center)));
+            scan.known.clear();
+            scan.known.addAll(keep.subList(0, MAX_KNOWN));
+        }
+        return scan;
+    }
+
+    static List<ChunkPos> chunksAround(BlockPos center, int reach) {
         int r = (reach + 15) >> 4;
         ChunkPos c = new ChunkPos(center);
         List<ChunkPos> chunks = new ArrayList<>();
         for (int dx = -r; dx <= r; dx++) for (int dz = -r; dz <= r; dz++) chunks.add(new ChunkPos(c.x + dx, c.z + dz));
         chunks.sort(Comparator.comparingInt(p -> (p.x - c.x) * (p.x - c.x) + (p.z - c.z) * (p.z - c.z)));
-        Set<BlockPos> bases = new LinkedHashSet<>();
-        int seen = 0;
+        return chunks;
+    }
+
+    /**
+     * Todas as colunas do chunk: desce da copa até achar madeira apoiada no solo (o tronco).
+     * Troncos do Dynamic Trees têm um bloco de largura, então amostrar colunas perderia a maioria.
+     */
+    static void scanChunk(ServerLevel level, LevelChunk chunk, BlockPos center, int reach, Set<BlockPos> out) {
         BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
-        for (ChunkPos cp : chunks) {
-            if (seen >= MAX_SEARCH_CHUNKS) break;
-            LevelChunk chunk = level.getChunkSource().getChunkNow(cp.x, cp.z);
-            if (chunk == null) continue;
-            seen++;
-            for (int i = 0; i < 16; i++) {
-                int x = cp.getMinBlockX() + (i & 3) * 4 + 1, z = cp.getMinBlockZ() + (i >> 2) * 4 + 1;
-                double dx = x - center.getX(), dz = z - center.getZ();
-                double d2 = dx * dx + dz * dz;
-                if (d2 > (double) reach * reach || d2 < CORE * CORE) continue;
-                int top = chunk.getHeight(Heightmap.Types.MOTION_BLOCKING, x & 15, z & 15);
-                for (int y = top; y > top - 24; y--) {
-                    if (Trees.isWood(chunk.getBlockState(p.set(x, y, z)))) {
-                        Trees.baseBelow(level, p.immutable()).ifPresent(bases::add);
-                        break;
-                    }
+        for (int i = 0; i < 256; i++) {
+            int x = chunk.getPos().getMinBlockX() + (i & 15), z = chunk.getPos().getMinBlockZ() + (i >> 4);
+            double dx = x - center.getX(), dz = z - center.getZ();
+            double d2 = dx * dx + dz * dz;
+            if (d2 > (double) reach * reach || d2 < CORE * CORE) continue;
+            int top = chunk.getHeight(Heightmap.Types.MOTION_BLOCKING, x & 15, z & 15);
+            for (int y = top; y > top - 40; y--) {
+                BlockState st = chunk.getBlockState(p.set(x, y, z));
+                if (Trees.isWood(st)) {
+                    BlockState below = chunk.getBlockState(p.set(x, y - 1, z));
+                    if (Trees.isWood(below)) continue;
+                    if (Trees.isSoil(below)) out.add(new BlockPos(x, y, z));
+                    break; // madeira solta no ar (galho): a coluna do tronco é outra
                 }
+                if (st.isAir() || st.is(net.minecraft.tags.BlockTags.LEAVES) || st.is(Trees.DT_LEAVES)
+                        || st.is(net.minecraft.tags.BlockTags.REPLACEABLE)) continue;
+                break; // chão ou outra coisa sólida
             }
         }
-        return new ArrayList<>(bases);
     }
 
     private Optional<CivilianBody> gatherer(Settlement s, ServerLevel level) {

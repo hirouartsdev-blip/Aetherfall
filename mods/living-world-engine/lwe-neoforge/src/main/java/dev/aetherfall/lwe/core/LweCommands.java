@@ -80,6 +80,15 @@ public final class LweCommands {
                                                         LweServer.definitions().allFactions().stream().map(f -> DimensionKeys.rl(f.id())), b))
                                                 .executes(LweCommands::createSettlement))))
                         .then(Commands.literal("info").executes(LweCommands::settlementInfo))
+                        .then(Commands.literal("populate")
+                                .then(Commands.argument("species", ResourceLocationArgument.id())
+                                        .suggests((c, b) -> SharedSuggestionProvider.suggestResource(
+                                                LweServer.definitions().allSpecies().stream().map(x -> DimensionKeys.rl(x.id())), b))
+                                        .then(Commands.argument("profession", ResourceLocationArgument.id())
+                                                .suggests((c, b) -> SharedSuggestionProvider.suggestResource(
+                                                        LweServer.definitions().allProfessions().stream().map(x -> DimensionKeys.rl(x.id())), b))
+                                                .then(Commands.argument("count", IntegerArgumentType.integer(1, 64))
+                                                        .executes(LweCommands::settlementPopulate)))))
                         .then(Commands.literal("station")
                                 .then(Commands.argument("block", ResourceLocationArgument.id())
                                         .suggests((c, b) -> SharedSuggestionProvider.suggestResource(BuiltInRegistries.BLOCK.keySet(), b))
@@ -346,6 +355,36 @@ public final class LweCommands {
                     p.sizeX(), p.sizeY(), p.sizeZ(), items, p.beds(), p.buildable() ? "" : " · faltam " + p.missing())));
         }
         return sim.blueprints().plans().size();
+    }
+
+    /** Administrador: moradores novos (da facção do assentamento) com a profissão dada. */
+    private static int settlementPopulate(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
+        WorldSim sim = sim();
+        Settlement s = settlementHere(c, sim);
+        Key species = DimensionKeys.key(ResourceLocationArgument.getId(c, "species"));
+        Key profession = DimensionKeys.key(ResourceLocationArgument.getId(c, "profession"));
+        int count = IntegerArgumentType.getInteger(c, "count"), made = 0;
+        for (int i = 0; i < count; i++) {
+            String name = species.path().substring(0, 1).toUpperCase(Locale.ROOT) + species.path().substring(1) + " " + (sim.personas().size() + 1);
+            Optional<Persona> p;
+            try {
+                p = sim.createPersona(name, species, s.faction(), s.center(), now(c));
+            } catch (IllegalArgumentException e) {
+                throw new SimpleCommandExceptionType(Component.literal(e.getMessage())).create();
+            }
+            if (p.isEmpty()) break;
+            if (!sim.assignProfession(p.get(), profession))
+                throw new SimpleCommandExceptionType(Component.literal(species + " não pode ser " + profession)).create();
+            sim.moveIn(s, p.get());
+            made++;
+        }
+        LweServer.get().ifPresent(LweServer::markDirty);
+        int n = made;
+        if (made == 0) throw new SimpleCommandExceptionType(Component.literal(
+                "Limite de Personas atingido (" + sim.personas().size() + "): nenhum morador criado. Aumente maxPersonas na configuração.")).create();
+        String partial = made < count ? " (parou no limite de Personas)" : "";
+        c.getSource().sendSuccess(() -> Component.literal(n + " moradores (" + profession.path() + ") em " + s.name() + partial), true);
+        return n;
     }
 
     private static int buildingPlan(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
