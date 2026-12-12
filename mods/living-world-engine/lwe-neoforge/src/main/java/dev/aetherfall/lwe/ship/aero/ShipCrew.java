@@ -163,7 +163,10 @@ final class ShipCrew {
             double err = Mth.wrapDegrees(want - yaw);
             helm = (float) Mth.clamp(-err * 1.5, -45, 45);
             engineOn = true;
-            targetY = Math.max(enemy.getY() + ABOVE_ENEMY, clearance(level, pos.x(), pos.z(), want)) + ship.climb;
+            // Inimigo no chão: fica uns 20 blocos acima dele. Inimigo em outra nave: na mesma altura dela
+            // (se as duas tentassem ficar acima uma da outra, subiriam sem parar).
+            double enemyY = ShipDamage.shipOf(enemy) != null ? enemy.getY() : enemy.getY() + ABOVE_ENEMY;
+            targetY = Math.max(enemyY, clearance(level, pos.x(), pos.z(), want)) + ship.climb;
             doing = String.format(java.util.Locale.ROOT, "atacando %s (%.0f blocos)", enemy.getName().getString(), dist);
         } else if (ship.target != null) {
             double dx = ship.target.x - pos.x(), dz = ship.target.z - pos.z();

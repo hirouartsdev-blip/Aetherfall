@@ -56,7 +56,9 @@ final class ShipGunnery {
             ship.fireAt = null;
             // Primeiro o inimigo que o vigia apontou, se estiver no arco deste canhão; se não, outro à vista.
             LivingEntity t = null;
+            int range = LweConfig.CANNON_RANGE.get();
             if (ship.alarmTarget != null && level.getEntity(ship.alarmTarget) instanceof LivingEntity a && a.isAlive()
+                    && a.distanceToSqr(muzzle) <= (double) range * range
                     && solve(muzzle, a.position().add(0, a.getBbHeight() * 0.5, 0), forward) != null) t = a;
             if (t == null) t = pickTarget(level, ship, gunner, muzzle, forward);
             if (t == null) return;

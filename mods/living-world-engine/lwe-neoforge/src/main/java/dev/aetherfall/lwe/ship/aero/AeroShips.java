@@ -147,7 +147,8 @@ public final class AeroShips {
         for (BlockPos b : blocks) {
             BlockPos q = toPlot(pose, b);
             BlockState st = level.getBlockState(q);
-            if (st.isAir() || path(st).contains("sail")) continue;
+            // Velas (e lã, que o Create também usa como vela) viram peça giratória quando a hélice gira.
+            if (st.isAir() || path(st).contains("sail") || path(st).endsWith("_wool")) continue;
             ship.designPos.add(q);
             ship.designState.add(st);
         }
