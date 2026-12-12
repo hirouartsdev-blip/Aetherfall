@@ -36,21 +36,50 @@ def read_nbt(data):
 
 # ---------- cores ----------
 TEX = {}
+FULL = {}
+MODELS = {}
 def load_textures(jars):
     for j in jars:
         z = zipfile.ZipFile(j)
         for n in z.namelist():
-            m = re.match(r'assets/([^/]+)/textures/block/(.+)\.png$', n)
-            if m and '/' not in m.group(2):
-                TEX.setdefault((m.group(1), m.group(2)), (z, n))
+            m = re.match(r'assets/([^/]+)/textures/(.+)\.png$', n)
+            if m:
+                FULL.setdefault((m.group(1), m.group(2)), (z, n))
+                if m.group(2).startswith('block/') and '/' not in m.group(2)[6:]:
+                    TEX.setdefault((m.group(1), m.group(2)[6:]), (z, n))
+            m = re.match(r'assets/([^/]+)/models/block/(.+)\.json$', n)
+            if m:
+                MODELS.setdefault((m.group(1), m.group(2)), (z, n))
+
+def model_texture(ns, name, depth=0):
+    if (ns, name) not in MODELS or depth > 4: return None
+    z, n = MODELS[(ns, name)]
+    try: mj = json.loads(z.read(n))
+    except Exception: return None
+    t = mj.get('textures', {})
+    for k in ('all', 'side', 'top', 'texture', 'end', 'wool', 'particle', '0', '1'):
+        v = t.get(k)
+        if isinstance(v, str) and not v.startswith('#'):
+            tns, tp = v.split(':', 1) if ':' in v else ('minecraft', v)
+            if (tns, tp) in FULL: return FULL[(tns, tp)]
+    for v in t.values():
+        if isinstance(v, str) and not v.startswith('#'):
+            tns, tp = v.split(':', 1) if ':' in v else ('minecraft', v)
+            if (tns, tp) in FULL: return FULL[(tns, tp)]
+    par = mj.get('parent')
+    if par and 'block/' in par:
+        pns, pp = par.split(':', 1) if ':' in par else ('minecraft', par)
+        return model_texture(pns, pp.split('block/', 1)[1], depth + 1)
+    return None
 
 _cache = {}
 def tex_color(ns, name):
     key = (ns, name)
     if key in _cache: return _cache[key]
     c = None
-    if key in TEX:
-        z, n = TEX[key]
+    src = TEX.get(key) or model_texture(ns, name)
+    if src:
+        z, n = src
         try:
             im = Image.open(io.BytesIO(z.read(n))).convert('RGBA')
             im = im.crop((0, 0, im.width, min(im.height, im.width)))

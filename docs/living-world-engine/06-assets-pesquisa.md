@@ -16,7 +16,7 @@
 | [Create: Structures Arise](https://modrinth.com/mod/create-structures-arise) | SmartStreamLabs | **MIT** (no jar) | Sim | Sim, mantendo o aviso | Já no pack |
 | [Moog's Voyager Structures](https://modrinth.com/mod/moogs-voyager-structures) | FinnDog (construções: Phantax) | **LGPL-3.0** no jar e **MIT** no Modrinth (divergência) | Sim | Sim, mas alterações nos arquivos ficam LGPL | Já no pack |
 | Estruturas vanilla (vilas, posto Pillager) | Mojang | Parte do jogo | Uso no jogo | Referenciamos o arquivo do próprio jogo, sem redistribuir | No Minecraft |
-| [Creat Aeronautics Structures](https://modrinth.com/mod/creat-aeronautics-structures) (**naves do Create Aeronautics**) | Paelias | **MIT** | Sim | Sim | **Fora do pack. Preciso de autorização para baixar e analisar** |
+| [Creat Aeronautics Structures](https://modrinth.com/mod/creat-aeronautics-structures) (**naves do Create Aeronautics**) | Pael1as | **MIT** | Sim | Sim | Fora do pack. Baixado para análise depois da sua aprovação da aeronave azul |
 | [Create Aeronautics Discovery](https://modrinth.com/mod/create-aeronautics-discovery) | Corvinoo | All Rights Reserved (código público no GitHub) | — | Não | Só referência técnica |
 | [createmod.com](https://createmod.com/mods/aeronautics) (naves de jogadores) | Vários | Conteúdo de usuários, **sem licença aberta** | Pedir ao autor | Pedir ao autor | O site bloqueia acesso automatizado (Cloudflare). Você pode navegar e escolher, e aí pedimos permissão a cada autor. |
 | Planet Minecraft | Vários | Por criador; sem licença declarada = sem permissão | Pedir ao autor | Pedir ao autor | Idem |
@@ -25,10 +25,26 @@
 
 ## Naves do Create Aeronautics: Creat Aeronautics Structures (MIT)
 
-- Versão: 1.1.0-Beta-3.1 (`cr_aero_structures.jar`, 263 KB), para NeoForge 1.21.1.
-- Contém: aeronave com envelope e convés, "balão de ladrões", balões de ar quente, barcos abandonados e a casa do engenheiro com aldeão engenheiro. Tudo é construído com blocos do Create e do Aeronautics.
-- As imagens estão na página do catálogo (galeria oficial do autor no Modrinth).
-- **Próximo passo, se você autorizar:** baixar o jar (MIT), renderizar cada nave individualmente, listar as peças do Aeronautics (envelopes, queimadores, hélices, timão) e a lista de materiais, e testar a montagem como nave física num servidor de teste.
+- Versão 1.1.0-Beta-3.1 (`cr_aero_structures.jar`), para NeoForge 1.21.1. Declara Create `[6.0.9, 6.0.10]` e Aeronautics `[1.1.3,)`, compatíveis com o pack.
+- **Todos os IDs de bloco das 12 estruturas existem no Aeronautics 1.3.3 do pack** (verificado contra os blockstates dos jars).
+
+| Estrutura | Tamanho | Blocos | Uso proposto | Situação |
+|---|---|---|---|---|
+| `airship` | 27×19×12 | 1.018 | Batedor/Corsário Villager ou Humano | **Aprovada** |
+| `pillager_airship` | 17×25×34 | 1.345 | Corsário Pillager | Aguardando |
+| `airballoon` | 9×17×9 | 318 | Batedor e transporte leve | Aguardando |
+| `pillager_airballoon` | 10×20×17 | 350 | Batedor Pillager | Aguardando |
+| `plane` | 21×8×25 | 219 | Batedor rápido | Aguardando |
+| `crash_airship`, `crash_pillager_airship`, `crash_airballoon`, `crash_plane` | — | 137–496 | Destroços após queda | Aguardando |
+| `engineering_house` | 26×37×19 | 2.248 | Oficina e hangar de engenharia | Aguardando |
+| `boat` | 4×5×9 | 27 | — | Aguardando |
+
+### Aeronave aprovada (`airship.nbt`)
+
+- **Sustentação:** 550 blocos de envelope (light blue, cyan e blue) mais 1 queimador ajustável.
+- **Propulsão:** 1 motor portátil e 1 hélice giroscópica, com eixos, engrenagens e caixas de câmbio do Create.
+- **Controle:** timão (`simulated:steering_wheel`), alavanca de aceleração, câmbio direcional, swivel bearing e assento do piloto. Essas são as estações para a tripulação NPC (doc 05).
+- **Principais materiais** (o que a civilização precisa coletar ou fabricar): 374 envelope azul-claro, 90 envelope ciano, 84 envelope azul, 98 tábuas e 84 escadas de abeto, 39 alçapões de abeto, 30 tábuas de bétula, 20 correntes, 17 eixos e 7 engrenagens do Create, 13 lanternas e 10 blocos de esmeralda.
 
 ## Estruturas em blocos (prévias renderizadas)
 
