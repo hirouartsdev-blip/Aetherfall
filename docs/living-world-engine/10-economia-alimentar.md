@@ -36,5 +36,15 @@ Profissões novas: `farmer` (lavoura), `herder` (criador), `cook` (cozinheiro).
 ## Limitações honestas
 
 1. **Tudo isso é abstrato por enquanto.** Os NPCs ainda não aram a terra nem levam vacas para um cercado real; a lavoura e o rebanho são números salvos. A versão física (blocos de plantação, cercados e animais de verdade, conferidos quando o chunk carrega) depende das construções da Fase 4.
-2. **A captura de animais não olha o ambiente:** uma aldeia num deserto captura vacas igual a uma na planície. O levantamento de recursos da região (E6b) vai corrigir isso.
+2. ~~A captura de animais não olhava o ambiente~~ — corrigido na E6b: só capturam animais que o levantamento da região viu.
 3. NPCs com corpo (perto do jogador) contam como trabalhando na lavoura abstrata, para a aldeia não passar fome só porque alguém está por perto.
+
+## Coleta e levantamento da região (E6b)
+
+- **Levantamento:** uma vez por dia de jogo, para cada assentamento com o centro carregado, o servidor olha os chunks **já carregados** num raio do assentamento (até 49), amostra 16 colunas por chunk do topo do terreno até 12 blocos abaixo e conta árvores de cada tipo, areia, cascalho, argila, terra, arbustos de frutas e macieiras. Também conta os animais soltos na área. Nunca carrega chunk. Fica salvo no assentamento e aparece em `/lwe settlement info`.
+- **Coleta:** cada hora de coletor vai para o recurso que mais falta, entre os que a região tem. Madeira (32 de cada tipo encontrado), pedra (64) e carvão (16) ficam guardados sempre; o resto só é coletado quando uma obra pedir. Frutas silvestres são procuradas quando a comida está baixa. Com pouco do recurso na região, o rendimento cai.
+- **Subsolo:** pedra, carvão, cobre e ferro existem em qualquer lugar do Overworld (mineração), em ritmos baixos para os minérios.
+- **Espaço:** a coleta nunca ocupa as 4 últimas pilhas do estoque, que ficam para colheita, abate e cozinha.
+- **Limitação:** a coleta longe dos jogadores é abstrata e não derruba as árvores de verdade. A coleta física, perto dos jogadores, é a etapa E6c.
+- Dados: `data/livingworld/livingworld/gatherables/*.json`.
+- Testes: floresta junta madeira até a meta e para; deserto não junta madeira nem captura vacas; GameTest com árvores e uma vaca reais confere o levantamento.

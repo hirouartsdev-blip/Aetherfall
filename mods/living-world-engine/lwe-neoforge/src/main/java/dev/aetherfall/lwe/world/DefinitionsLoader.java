@@ -2,6 +2,7 @@ package dev.aetherfall.lwe.world;
 
 import dev.aetherfall.lwe.sim.economy.AnimalDef;
 import dev.aetherfall.lwe.sim.economy.CropDef;
+import dev.aetherfall.lwe.sim.economy.GatherDef;
 import dev.aetherfall.lwe.sim.life.ProfessionDef;
 
 import com.google.gson.Gson;
@@ -49,23 +50,31 @@ public final class DefinitionsLoader extends SimpleJsonResourceReloadListener {
         LweServer.setDefinitions(defs);
         List<CropDef> crops = new ArrayList<>();
         List<AnimalDef> animals = new ArrayList<>();
+        List<GatherDef> gatherables = new ArrayList<>();
         List<String> problems = new ArrayList<>();
-        parseFood(files, crops, animals, problems);
+        parseFood(files, crops, animals, gatherables, problems);
         for (String p : problems) LivingWorld.LOG.warn("Definições: {}", p);
-        LweServer.setFoodDefinitions(crops, animals);
+        LweServer.setFoodDefinitions(crops, animals, gatherables);
     }
 
     /** Lavouras e animais: só os campos do arquivo; o que falta no jogo é filtrado depois, em FoodBooks. */
     public static void parseFood(Map<ResourceLocation, JsonElement> files, List<CropDef> crops, List<AnimalDef> animals,
-                                 List<String> problems) {
+                                 List<GatherDef> gatherables, List<String> problems) {
         files.entrySet().stream().sorted(Map.Entry.comparingByKey()).forEach(e -> {
             String path = e.getKey().getPath();
-            Codec<?> codec = path.startsWith("crops/") ? CropDef.CODEC : path.startsWith("animals/") ? AnimalDef.CODEC : null;
+            Codec<?> codec = path.startsWith("crops/") ? CropDef.CODEC : path.startsWith("animals/") ? AnimalDef.CODEC
+                    : path.startsWith("gatherables/") ? GatherDef.CODEC : null;
             if (codec == null) return;
-            DataResult<?> r = codec.parse(JsonOps.INSTANCE, e.getValue());
+            JsonElement json = e.getValue();
+            if (json.isJsonObject() && !json.getAsJsonObject().has("id")) {
+                json = json.deepCopy();
+                json.getAsJsonObject().addProperty("id", e.getKey().getNamespace() + ":" + path.substring(path.indexOf('/') + 1));
+            }
+            DataResult<?> r = codec.parse(JsonOps.INSTANCE, json);
             r.error().ifPresent(err -> problems.add(e.getKey() + ": " + err.message()));
             r.result().ifPresent(v -> {
                 if (v instanceof CropDef c) crops.add(c);
+                else if (v instanceof GatherDef g) gatherables.add(g);
                 else animals.add((AnimalDef) v);
             });
         });
@@ -93,7 +102,7 @@ public final class DefinitionsLoader extends SimpleJsonResourceReloadListener {
                 case "factions" -> decode(FactionDef.CODEC, json, file, b, b::faction);
                 case "civilizations" -> decode(CivilizationDef.CODEC, json, file, b, b::civilization);
                 case "professions" -> decode(ProfessionDef.CODEC, json, file, b, b::profession);
-                case "crops", "animals" -> { } // lidos por parseFood
+                case "crops", "animals", "gatherables" -> { } // lidos por parseFood
                 default -> b.problem("Tipo desconhecido '" + type + "' em " + file);
             }
         });

@@ -8,8 +8,9 @@ import java.util.function.Predicate;
 import dev.aetherfall.lwe.sim.civ.Definitions;
 import dev.aetherfall.lwe.sim.civ.DiplomacyTable;
 import dev.aetherfall.lwe.sim.economy.EconomyConfig;
+import dev.aetherfall.lwe.sim.economy.GatherDef;
 import dev.aetherfall.lwe.sim.economy.FoodBook;
-import dev.aetherfall.lwe.sim.economy.FoodEconomy;
+import dev.aetherfall.lwe.sim.economy.SettlementEconomy;
 import dev.aetherfall.lwe.sim.economy.StockReason;
 import dev.aetherfall.lwe.sim.id.Key;
 import dev.aetherfall.lwe.sim.memory.Closeness;
@@ -79,9 +80,10 @@ public final class WorldSim {
     private List<Persona> lifeRound = List.of();
     private int lifeCursor;
     private FoodBook foodBook = FoodBook.EMPTY;
+    private List<GatherDef> gatherables = List.of();
     private EconomyConfig economyConfig = EconomyConfig.DEFAULT;
     /** Créditos de trabalho de cada assentamento (não precisa ser salvo: no máximo um dia se perde). */
-    private final Map<UUID, FoodEconomy> economies = new HashMap<>();
+    private final Map<UUID, SettlementEconomy> economies = new HashMap<>();
     private final Object2LongOpenHashMap<UUID> lastEconomy = new Object2LongOpenHashMap<>();
     private List<Settlement> economyRound = List.of();
     private int economyCursor;
@@ -549,6 +551,8 @@ public final class WorldSim {
 
     public FoodBook foodBook() { return foodBook; }
     public void setFoodBook(FoodBook book) { this.foodBook = book; economies.clear(); }
+    public List<GatherDef> gatherables() { return gatherables; }
+    public void setGatherables(List<GatherDef> g) { this.gatherables = List.copyOf(g); economies.clear(); }
     public EconomyConfig economyConfig() { return economyConfig; }
     public void setEconomyConfig(EconomyConfig c) { this.economyConfig = c; economies.clear(); }
 
@@ -570,30 +574,31 @@ public final class WorldSim {
         return lifeConfig.hungerPerHour() * 24f * lifeConfig.nutritionScale();
     }
 
-    public FoodEconomy.Stock stockOf(Settlement s, long now) {
-        return new FoodEconomy.Stock() {
+    public SettlementEconomy.Stock stockOf(Settlement s, long now) {
+        return new SettlementEconomy.Stock() {
             public int count(Key item) { return s.stockpile().count(item); }
             public int in(Key item, int amount, StockReason reason) { return stockIn(s, item, amount, reason, now); }
             public int out(Key item, int amount, StockReason reason) { return stockOut(s, item, amount, reason, now); }
             public Iterable<Key> items() { return new ArrayList<>(s.stockpile().items()); }
+            public int freeSlots() { return s.stockpile().slots() - s.stockpile().usedSlots(); }
         };
     }
 
     public float reserveDays(Settlement s) {
         int alive = 0;
         for (UUID id : s.residents()) if (data.personas.get(id).filter(Persona::alive).isPresent()) alive++;
-        return FoodEconomy.reserveDays(stockOf(s, 0), catalog, alive, dailyFoodPoints());
+        return SettlementEconomy.reserveDays(stockOf(s, 0), catalog, alive, dailyFoodPoints());
     }
 
     /**
      * Uma hora de trabalho agrícola do assentamento até {@code now}. Conta quem está trabalhando
-     * em cada ofício nesta hora (pela rotina de cada um) e entrega à {@link FoodEconomy}.
+     * em cada ofício nesta hora (pela rotina de cada um) e entrega à {@link SettlementEconomy}.
      *
      * <p>Limitação atual (até a coleta física da E6c): moradores com corpo também contam aqui,
      * porque o corpo ainda não planta nem cria de verdade; sem isso o assentamento passaria fome
      * só por ter um jogador por perto.
      */
-    public FoodEconomy.Report economyHour(Settlement s, long now) {
+    public SettlementEconomy.Report economyHour(Settlement s, long now) {
         Map<WorkKind, Integer> labor = new EnumMap<>(WorkKind.class);
         int alive = 0;
         for (UUID id : s.residentList()) {
@@ -603,11 +608,16 @@ public final class WorldSim {
             if (activityOf(p, now) != Activity.WORK) continue;
             professionOf(p).ifPresent(prof -> labor.merge(prof.work(), 1, Integer::sum));
         }
-        FoodEconomy econ = economies.computeIfAbsent(s.id(), k -> new FoodEconomy(foodBook, catalog, economyConfig));
+        SettlementEconomy econ = economies.computeIfAbsent(s.id(), k -> new SettlementEconomy(foodBook, gatherables, catalog, economyConfig));
         SplittableRandom random = new SplittableRandom(data.seed ^ s.id().getMostSignificantBits() ^ now);
-        FoodEconomy.Report r = econ.hour(s.farm(), stockOf(s, now), labor, alive, dailyFoodPoints(), now, random);
+        SettlementEconomy.Report r = econ.hour(s.farm(), stockOf(s, now), s.survey(), demandOf(s), labor, alive, dailyFoodPoints(), now, random);
         if (now / SimTime.TICKS_PER_DAY != (now - 1000) / SimTime.TICKS_PER_DAY) rebalanceJobs(s);
         return r;
+    }
+
+    /** Materiais que a aldeia precisa além do estoque normal (obras em andamento). */
+    public Map<Key, Integer> demandOf(Settlement s) {
+        return Map.of();
     }
 
     /**

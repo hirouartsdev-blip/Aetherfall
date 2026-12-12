@@ -8,6 +8,8 @@ import dev.aetherfall.lwe.sim.economy.AnimalDef;
 import dev.aetherfall.lwe.sim.economy.CookRecipe;
 import dev.aetherfall.lwe.sim.economy.CropDef;
 import dev.aetherfall.lwe.sim.economy.FoodBook;
+import dev.aetherfall.lwe.sim.economy.GatherDef;
+import dev.aetherfall.lwe.sim.economy.Survey;
 import dev.aetherfall.lwe.sim.economy.Herd;
 import dev.aetherfall.lwe.sim.economy.StockReason;
 import dev.aetherfall.lwe.sim.id.Key;
@@ -39,10 +41,11 @@ class FoodEconomyTest {
     static final Key COW = mc("cow"), HEN = mc("chicken");
     static final Key FARMER = Key.lwe("farmer"), HERDER = Key.lwe("herder"), COOK = Key.lwe("cook");
     static final Key GATHERER = Key.lwe("gatherer"), HAULER = Key.lwe("hauler");
+    static final Key GATHER_JOB = GATHERER;
 
     static Key mc(String path) { return new Key("minecraft", path); }
 
-    static final ItemCatalog CATALOG = ItemCatalog.of(Map.of(BREAD, 5, CARROT, 3, BEEF, 3, COOKED_BEEF, 8, CHICKEN, 2));
+    static final ItemCatalog CATALOG = ItemCatalog.of(Map.of(BREAD, 5, CARROT, 3, BEEF, 3, COOKED_BEEF, 8, CHICKEN, 2, mc("sweet_berries"), 2));
 
     static final FoodBook BOOK = new FoodBook(
             List.of(new CropDef(WHEAT, SEEDS, WHEAT, 1f, 1.6f, 48, List.of()),
@@ -52,6 +55,16 @@ class FoodEconomyTest {
                             Optional.of(new AnimalDef.Drop(EGG, 0, 1)), 24, 4)),
             List.of(new CookRecipe(Key.lwe("bread"), List.of(new CookRecipe.Ingredient(List.of(WHEAT), 3)), BREAD, 1, mc("crafting_table")),
                     new CookRecipe(Key.lwe("beef"), List.of(new CookRecipe.Ingredient(List.of(BEEF), 1)), COOKED_BEEF, 1, mc("campfire"))));
+
+    static final Key LOG = mc("oak_log"), COBBLE = mc("cobblestone"), BERRIES = mc("sweet_berries");
+    static final List<GatherDef> GATHER = List.of(
+            new GatherDef(Key.lwe("wood"), LOG, 6, 64, false, false, List.of("#minecraft:logs"), 64),
+            new GatherDef(Key.lwe("stone"), COBBLE, 10, 1, true, false, List.of(), 64),
+            new GatherDef(Key.lwe("berries"), BERRIES, 4, 16, false, true, List.of("minecraft:sweet_berry_bush"), 0));
+
+    /** Planície com floresta, vacas e galinhas por perto. */
+    static final Survey MEADOW = new Survey(0, Map.of(Key.lwe("wood"), 300, Key.lwe("berries"), 20),
+            Map.of(COW, 12, HEN, 9), 25);
 
     static Definitions definitions() {
         List<Key> jobs = List.of(GATHERER, HAULER, FARMER, HERDER, COOK);
@@ -70,6 +83,7 @@ class FoodEconomyTest {
         WorldSim w = new WorldSim(definitions(), SimConfig.DEFAULT, WorldData.fresh(seed), new BudgetScheduler());
         w.setCatalog(CATALOG);
         w.setFoodBook(BOOK);
+        w.setGatherables(GATHER);
         return w;
     }
 
@@ -80,6 +94,7 @@ class FoodEconomyTest {
     /** Acampamento recém-fundado: só a comida da viagem e um punhado de sementes. */
     static Settlement camp(WorldSim w, int people, Key job) {
         Settlement s = settlement(w, "Toca", MOSSFANG_CLAN, 0, 0);
+        s.setSurvey(MEADOW);
         for (int i = 0; i < people; i++) {
             Persona p = resident(w, s, "g" + i, GOBLIN);
             assertTrue(w.assignProfession(p, job));
@@ -148,6 +163,25 @@ class FoodEconomyTest {
     }
 
     @Test
+    void gatherersBringWhatTheRegionHas() {
+        WorldSim w = world(14);
+        Settlement forest = camp(w, 6, GATHERER);
+        run(w, 0, 3 * SimTime.TICKS_PER_DAY);
+        int logs = forest.stockpile().count(LOG), cobble = forest.stockpile().count(COBBLE);
+        assertTrue(logs >= 64 && logs < 64 + 6, "juntaram troncos até a meta e pararam: " + logs);
+        assertTrue(cobble >= 64 && cobble < 64 + 10, "e pedra do subsolo: " + cobble);
+
+        WorldSim w2 = world(15);
+        Settlement desert = camp(w2, 6, GATHER_JOB);
+        desert.setSurvey(new Survey(0, Map.of(), Map.of(), 25)); // deserto: sem árvores, sem animais
+        run(w2, 0, 3 * SimTime.TICKS_PER_DAY);
+        assertEquals(0, desert.stockpile().count(LOG), "sem árvores na região, nada de madeira");
+        assertTrue(desert.stockpile().count(COBBLE) > 0, "pedra existe em qualquer lugar");
+        assertEquals(0, desert.farm().herd(COW).map(Herd::total).orElse(0), "sem vacas na região, ninguém captura vaca");
+        assertEquals(List.of(), desert.ledger().reconcile(desert.stockpile()));
+    }
+
+    @Test
     void farmSurvivesSaveAndLoad() {
         WorldSim w = world(13);
         Settlement s = camp(w, 10, FARMER);
@@ -157,6 +191,7 @@ class FoodEconomyTest {
         assertEquals(s.farm().totalPlots(), back.farm().totalPlots());
         assertEquals(s.farm().fields().size(), back.farm().fields().size());
         assertEquals(s.farm().herds().size(), back.farm().herds().size());
+        assertEquals(s.survey(), back.survey());
         assertEquals(List.of(), back.ledger().reconcile(back.stockpile()));
     }
 }

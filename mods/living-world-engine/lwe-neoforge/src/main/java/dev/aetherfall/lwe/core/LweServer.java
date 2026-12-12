@@ -4,6 +4,8 @@ import dev.aetherfall.lwe.life.FoodBooks;
 import dev.aetherfall.lwe.life.ItemCatalogs;
 import dev.aetherfall.lwe.sim.economy.AnimalDef;
 import dev.aetherfall.lwe.sim.economy.CropDef;
+import dev.aetherfall.lwe.sim.economy.GatherDef;
+import dev.aetherfall.lwe.world.RegionSurveyor;
 
 import dev.aetherfall.lwe.LivingWorld;
 import dev.aetherfall.lwe.embodiment.EmbodimentManager;
@@ -26,12 +28,14 @@ public final class LweServer {
     private static volatile LweServer instance;
     private static volatile List<CropDef> crops = List.of();
     private static volatile List<AnimalDef> animals = List.of();
+    private static volatile List<GatherDef> gatherables = List.of();
 
     private final MinecraftServer server;
     private final LweSavedData saved;
     private final WorldSim sim;
     private final EmbodimentManager embodiment;
     private final BudgetScheduler scheduler;
+    private final RegionSurveyor surveyor;
     private long lastTickNanos;
     private long maxTickNanos;
     private long ticks;
@@ -42,6 +46,7 @@ public final class LweServer {
         this.sim = sim;
         this.scheduler = scheduler;
         this.embodiment = sim == null ? null : new EmbodimentManager(server, sim, scheduler);
+        this.surveyor = sim == null ? null : new RegionSurveyor(server, sim, scheduler);
         if (sim != null) {
             sim.setCatalog(ItemCatalogs.fromRegistry());
             sim.setLifeConfig(LweConfig.lifeConfig());
@@ -53,9 +58,10 @@ public final class LweServer {
     }
 
     /** Lavouras e animais lidos do datapack. O livro de comida é remontado quando as receitas também estiverem prontas. */
-    public static void setFoodDefinitions(List<CropDef> c, List<AnimalDef> a) {
+    public static void setFoodDefinitions(List<CropDef> c, List<AnimalDef> a, List<GatherDef> g) {
         crops = List.copyOf(c);
         animals = List.copyOf(a);
+        gatherables = List.copyOf(g);
     }
 
     /**
@@ -69,8 +75,12 @@ public final class LweServer {
         FoodBooks.Result r = FoodBooks.build(crops, animals, server.getRecipeManager(), server.registryAccess(), catalog);
         for (String why : r.skipped()) LivingWorld.LOG.info("Living World: ignorado — {}", why);
         sim.setFoodBook(r.book());
-        LivingWorld.LOG.info("Living World: {} lavouras, {} animais de criação, {} receitas de comida",
-                r.book().crops().size(), r.book().animals().size(), r.book().recipes().size());
+        List<GatherDef> okGather = gatherables.stream()
+                .filter(g -> net.minecraft.core.registries.BuiltInRegistries.ITEM.containsKey(ItemCatalogs.id(g.item()))).toList();
+        sim.setGatherables(okGather);
+        surveyor.setGatherables(okGather);
+        LivingWorld.LOG.info("Living World: {} lavouras, {} animais de criação, {} receitas de comida, {} recursos coletáveis",
+                r.book().crops().size(), r.book().animals().size(), r.book().recipes().size(), okGather.size());
     }
 
     public static void start(MinecraftServer server) {
@@ -131,6 +141,7 @@ public final class LweServer {
     public MinecraftServer server() { return server; }
     public Optional<WorldSim> sim() { return Optional.ofNullable(sim); }
     public Optional<EmbodimentManager> embodiment() { return Optional.ofNullable(embodiment); }
+    public Optional<RegionSurveyor> surveyor() { return Optional.ofNullable(surveyor); }
     public LweSavedData saved() { return saved; }
     public BudgetScheduler scheduler() { return scheduler; }
     public long lastTickNanos() { return lastTickNanos; }

@@ -263,6 +263,10 @@ public final class LweCommands {
         src.sendSystemMessage(Component.literal(String.format(Locale.ROOT, "Comida: reserva de %.1f dias · lavoura: %s · cercados: %s · estações: %s",
                 sim.reserveDays(s), fields.isEmpty() ? "nenhuma" : fields, herds.isEmpty() ? "nenhum" : herds,
                 farm.stations().stream().map(Key::path).toList())));
+        var sv = s.survey();
+        src.sendSystemMessage(Component.literal(sv.done()
+                ? "Região (" + sv.chunks() + " chunks): recursos " + new java.util.TreeMap<>(sv.resources()) + " · animais " + new java.util.TreeMap<>(sv.animals())
+                : "Região: ainda sem levantamento (feito quando alguém estiver por perto)"));
         List<String> problems = s.ledger().reconcile(stock);
         src.sendSystemMessage(Component.literal(problems.isEmpty() ? "Livro-caixa: §aem dia§r" : "Livro-caixa: §cdivergente§r " + problems));
         for (StockReason r : StockReason.values()) {
@@ -336,6 +340,7 @@ public final class LweCommands {
             }
         }
         sim.foundingKit(s, new Key("minecraft", "bread"), 10, now(c));
+        LweServer.get().flatMap(LweServer::surveyor).ifPresent(sv -> sv.requestNow(s));
         LweServer.get().ifPresent(LweServer::markDirty);
         int n = moved;
         c.getSource().sendSuccess(() -> Component.literal("Assentamento " + name + " criado com " + n + " moradores"), true);

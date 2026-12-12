@@ -12,9 +12,10 @@ package dev.aetherfall.lwe.sim.economy;
  * @param cookBatchesPerHour    receitas que um cozinheiro faz por hora
  * @param reserveDays           dias de comida que o assentamento tenta manter guardados
  * @param feedReserve           quanto de cada ração os cozinheiros não usam (fica para os animais)
+ * @param rawTarget             quanto de cada material bruto (tronco, pedra, areia...) os coletores tentam manter guardado
  */
 public record EconomyConfig(float plotsPerFarmerHour, int plotsPerResident, float plotsClearedPerHour,
                             float penSpacesPerHerdHour, int penTarget, float captureChance,
-                            float cookBatchesPerHour, int reserveDays, int feedReserve) {
-    public static final EconomyConfig DEFAULT = new EconomyConfig(8f, 3, 1f, 0.5f, 10, 0.15f, 4f, 20, 8);
+                            float cookBatchesPerHour, int reserveDays, int feedReserve, int rawTarget) {
+    public static final EconomyConfig DEFAULT = new EconomyConfig(8f, 3, 1f, 0.5f, 10, 0.15f, 4f, 20, 8, 64);
 }

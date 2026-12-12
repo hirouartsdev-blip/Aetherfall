@@ -12,33 +12,40 @@ import java.util.Map;
 import java.util.SplittableRandom;
 
 /**
- * Uma hora de trabalho agrícola de um assentamento: plantar, colher, abrir canteiros, cuidar dos
- * cercados (capturar, procriar, abater sem acabar com o rebanho) e cozinhar.
+ * Uma hora de trabalho de um assentamento: coletar o que a região oferece, plantar, colher, abrir
+ * canteiros, cuidar dos cercados (capturar, procriar, abater sem acabar com o rebanho) e cozinhar.
  *
  * <p>Quanto se faz depende de quantos moradores estão trabalhando em cada ofício nesta hora: as
  * horas de trabalho viram "créditos" que as tarefas gastam, e o que sobra passa para a hora seguinte.
  * Tudo que entra ou sai do estoque passa pelo livro-caixa.
  */
-public final class FoodEconomy {
+public final class SettlementEconomy {
     /** Acesso ao estoque do assentamento (com lançamento no livro). */
     public interface Stock {
         int count(Key item);
         int in(Key item, int amount, StockReason reason);
         int out(Key item, int amount, StockReason reason);
         Iterable<Key> items();
+        /** Pilhas livres no estoque. */
+        int freeSlots();
     }
 
     /** O que aconteceu nesta hora (para testes e diagnóstico). */
     public record Report(int harvested, int sown, int plotsOpened, int born, int captured, int slaughtered,
-                         int cooked, int products) {}
+                         int cooked, int products, int gathered) {}
+
+    /** Pilhas do estoque que a coleta nunca ocupa (ficam para colheita, abate e cozinha). */
+    static final int RESERVED_SLOTS = 4;
 
     private final FoodBook book;
+    private final List<GatherDef> gatherables;
     private final ItemCatalog catalog;
     private final EconomyConfig config;
     private final Map<WorkKind, Float> credits = new EnumMap<>(WorkKind.class);
 
-    public FoodEconomy(FoodBook book, ItemCatalog catalog, EconomyConfig config) {
+    public SettlementEconomy(FoodBook book, List<GatherDef> gatherables, ItemCatalog catalog, EconomyConfig config) {
         this.book = book;
+        this.gatherables = List.copyOf(gatherables);
         this.catalog = catalog;
         this.config = config;
     }
@@ -51,20 +58,25 @@ public final class FoodEconomy {
         return points / (residents * dailyPoints);
     }
 
-    public Report hour(Farm farm, Stock stock, Map<WorkKind, Integer> labor, int residents, float dailyPoints,
-                       long now, SplittableRandom random) {
+    /**
+     * @param survey  o que há na região (limita coleta e captura de animais)
+     * @param demand  quanto de cada item a aldeia precisa além do normal (ex.: material de uma obra)
+     */
+    public Report hour(Farm farm, Stock stock, Survey survey, Map<Key, Integer> demand, Map<WorkKind, Integer> labor,
+                       int residents, float dailyPoints, long now, SplittableRandom random) {
         for (var e : labor.entrySet()) credits.merge(e.getKey(), (float) e.getValue(), Float::sum);
         float reserve = reserveDays(stock, catalog, residents, dailyPoints);
         boolean hungry = reserve < config.reserveDays();
         // Despensa com o dobro da reserva: colhem o que já está plantado, mas não semeiam de novo.
         boolean stocked = reserve >= 2f * config.reserveDays();
-        int[] r = new int[8];
+        int[] r = new int[9];
+        gathering(stock, survey, demand, hungry, random, r);
         farming(farm, stock, residents, stocked, now, random, r);
-        husbandry(farm, stock, hungry, now, random, r);
+        husbandry(farm, stock, survey, hungry, now, random, r);
         cooking(farm, stock, r);
         // Crédito não acumula sem limite: no máximo um dia de trabalho guardado por ofício.
         credits.replaceAll((k, v) -> Math.min(v, 24f * Math.max(1, labor.getOrDefault(k, 0))));
-        return new Report(r[0], r[1], r[2], r[3], r[4], r[5], r[6], r[7]);
+        return new Report(r[0], r[1], r[2], r[3], r[4], r[5], r[6], r[7], r[8]);
     }
 
     private boolean spend(WorkKind kind, float amount) {
@@ -72,6 +84,42 @@ public final class FoodEconomy {
         if (have < amount) return false;
         credits.put(kind, have - amount);
         return true;
+    }
+
+    // ------------------------------------------------------------------ coleta
+
+    /**
+     * Cada hora de coletor vai para o recurso que mais falta, entre os que a região tem. Material
+     * bruto tenta ficar na meta de estoque dele (mais o que uma obra pedir); comida silvestre
+     * só é procurada com a reserva baixa. O rendimento cai quando a região tem pouco do recurso.
+     *
+     * <p>A coleta abstrata não muda o mundo (as árvores continuam lá); a coleta física, perto dos
+     * jogadores, é outra etapa.
+     */
+    private void gathering(Stock stock, Survey survey, Map<Key, Integer> demand, boolean hungry,
+                           SplittableRandom random, int[] r) {
+        while (credits.getOrDefault(WorkKind.GATHER, 0f) >= 1f) {
+            GatherDef best = null;
+            float bestScore = 0f;
+            for (GatherDef g : gatherables) {
+                float avail = g.availability(survey);
+                if (avail <= 0f) continue;
+                int want = g.food() ? (hungry ? config.rawTarget() * 4 : 0)
+                        : g.stockTarget() + demand.getOrDefault(g.item(), 0);
+                int have = stock.count(g.item());
+                if (want <= have) continue;
+                float score = (want - have) / (float) Math.max(1, want) * avail;
+                if (score > bestScore) { bestScore = score; best = g; }
+            }
+            if (best == null) return;
+            // As últimas pilhas livres ficam para a colheita e os abates.
+            if (stock.freeSlots() <= RESERVED_SLOTS) return;
+            spend(WorkKind.GATHER, 1f);
+            int n = round(best.perWorkerHour() * best.availability(survey), random);
+            int got = stock.in(best.item(), n, StockReason.GATHERED);
+            r[8] += got;
+            if (got < n) return; // estoque cheio
+        }
     }
 
     // ------------------------------------------------------------------ lavoura
@@ -130,7 +178,7 @@ public final class FoodEconomy {
 
     // ------------------------------------------------------------------ cercados
 
-    private void husbandry(Farm farm, Stock stock, boolean hungry, long now, SplittableRandom random, int[] r) {
+    private void husbandry(Farm farm, Stock stock, Survey survey, boolean hungry, long now, SplittableRandom random, int[] r) {
         for (AnimalDef a : book.animals()) {
             Herd h = farm.herdOrCreate(a.id());
             h.growUp(now, a.growUpHours() * 1000);
@@ -144,9 +192,10 @@ public final class FoodEconomy {
             }
             // construir cercado
             if (h.capacity() < config.penTarget() && spend(WorkKind.HERD, 1f / config.penSpacesPerHerdHour())) h.enlarge(1);
-            // capturar animal selvagem enquanto não há casal para procriar
-            if (h.adults() < 2 && !h.full() && spend(WorkKind.HERD, 1f)) {
-                if (random.nextFloat() < config.captureChance()) {
+            // capturar animal selvagem enquanto não há casal para procriar (só se há desses animais na região)
+            float wild = Math.min(1f, survey.animal(a.id()) / 8f);
+            if (wild > 0f && h.adults() < 2 && !h.full() && spend(WorkKind.HERD, 1f)) {
+                if (random.nextFloat() < config.captureChance() * wild) {
                     h.addAdult();
                     r[4]++;
                 }

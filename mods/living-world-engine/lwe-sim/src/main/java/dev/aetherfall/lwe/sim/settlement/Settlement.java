@@ -2,6 +2,7 @@ package dev.aetherfall.lwe.sim.settlement;
 
 import dev.aetherfall.lwe.sim.economy.Farm;
 import dev.aetherfall.lwe.sim.economy.Ledger;
+import dev.aetherfall.lwe.sim.economy.Survey;
 import dev.aetherfall.lwe.sim.life.Inventory;
 
 import com.mojang.serialization.Codec;
@@ -36,13 +37,15 @@ public final class Settlement {
             Codecs.UUID_CODEC.optionalFieldOf("leader").forGetter(Settlement::leader),
             Inventory.CODEC.optionalFieldOf("stockpile").forGetter(s -> Optional.of(s.stockpile)),
             Ledger.CODEC.optionalFieldOf("ledger").forGetter(s -> Optional.of(s.ledger)),
-            Farm.CODEC.optionalFieldOf("farm").forGetter(s -> Optional.of(s.farm))
-    ).apply(i, (id, name, faction, center, radius, residents, leader, stock, ledger, farm) -> {
+            Farm.CODEC.optionalFieldOf("farm").forGetter(s -> Optional.of(s.farm)),
+            Survey.CODEC.optionalFieldOf("survey", Survey.NONE).forGetter(Settlement::survey)
+    ).apply(i, (id, name, faction, center, radius, residents, leader, stock, ledger, farm, survey) -> {
         Inventory inv = stock.orElseGet(() -> new Inventory(DEFAULT_STOCKPILE_SLOTS));
         // Saves sem livro-caixa: o estoque que já existia vira saldo de abertura.
         Settlement st = new Settlement(id, name, faction, center, radius, residents, leader, inv,
                 ledger.orElseGet(() -> Ledger.openingFrom(inv)));
         farm.ifPresent(f -> st.farm = f);
+        st.survey = survey;
         return st;
     }));
 
@@ -56,6 +59,7 @@ public final class Settlement {
     private final Inventory stockpile;
     private final Ledger ledger;
     private Farm farm = Farm.camp();
+    private Survey survey = Survey.NONE;
 
     public Settlement(UUID id, String name, Optional<Key> faction, Location center, int radius,
                       List<UUID> residents, Optional<UUID> leader) {
@@ -98,6 +102,10 @@ public final class Settlement {
 
     /** Lavouras, cercados e onde se cozinha. */
     public Farm farm() { return farm; }
+
+    /** Último levantamento de recursos e animais da região. */
+    public Survey survey() { return survey; }
+    public void setSurvey(Survey survey) { this.survey = survey; }
 
     public void setFaction(Optional<Key> faction) { this.faction = faction; }
     public void setLeader(Optional<UUID> leader) { this.leader = leader; }

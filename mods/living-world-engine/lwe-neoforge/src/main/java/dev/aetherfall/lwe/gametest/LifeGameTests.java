@@ -100,6 +100,23 @@ public final class LifeGameTests {
     }
 
     /** Cada espécie ganha a sua entidade (definida no JSON da espécie). */
+    /** O levantamento da região acha as árvores e os animais em volta, só com chunks carregados. */
+    @GameTest(template = "empty", timeoutTicks = 1200)
+    public static void surveyFindsTreesAndAnimals(GameTestHelper h) {
+        for (int x = 1; x <= 7; x++) for (int z = 1; z <= 4; z++) for (int y = FLOOR; y <= FLOOR + 2; y++)
+            h.setBlock(new BlockPos(x, y, z), net.minecraft.world.level.block.Blocks.OAK_LOG);
+        h.spawn(EntityType.COW, new BlockPos(4, FLOOR, 7));
+        Settlement s = camp(h);
+        LweServer.get().flatMap(LweServer::surveyor).orElseThrow().requestNow(s);
+        h.succeedWhen(() -> {
+            h.assertTrue(s.survey().done(), "levantamento ainda não terminou");
+            h.assertTrue(s.survey().resource(Key.lwe("oak_wood")) > 0, "achou carvalho: " + s.survey().resources());
+            h.assertTrue(s.survey().animal(new Key("minecraft", "cow")) >= 1, "achou a vaca: " + s.survey().animals());
+            h.assertTrue(s.survey().resource(Key.lwe("spruce_wood")) == 0, "não inventou pinheiro");
+            sim().abandonSettlement(s);
+        });
+    }
+
     /** O livro de comida veio dos dados e das receitas do próprio jogo. */
     @GameTest(template = "empty")
     public static void foodBookComesFromDataAndGameRecipes(GameTestHelper h) {
