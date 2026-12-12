@@ -220,6 +220,8 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
 
     /** O controle da nave atualiza o posto a cada poucos ticks (a nave anda); nulo devolve o NPC à rotina. */
     public void setDuty(@javax.annotation.Nullable net.minecraft.world.phys.Vec3 post, @javax.annotation.Nullable net.minecraft.world.phys.Vec3 look) {
+        // Posto novo (não só a nave andando um pouco): recomeça a contagem de "preso no caminho".
+        if (post == null || dutyPost == null || post.distanceToSqr(dutyPost) > 2.25) endSqueeze();
         this.dutyPost = post;
         this.dutyLook = look;
         if (post != null) setActivity(Activity.WORK);
@@ -275,8 +277,47 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
             if (dutyLook != null) getLookControl().setLookAt(dutyLook.x, dutyLook.y, dutyLook.z);
             return;
         }
-        if (distanceToPostSqr() > 0.09) getMoveControl().setWantedPosition(dutyPost.x, dutyPost.y, dutyPost.z, 0.7);
+        double d2 = distanceToPostSqr();
+        if (d2 > 0.09) {
+            // Num convés apertado o caminho reto pode estar tampado (barril, motor, canhão). Se não chega mais
+            // perto em 2 s, passa por cima devagar, como quem se espreme entre as coisas, até chegar ao posto.
+            if (d2 < dutyBest - 0.05) {
+                dutyBest = d2;
+                dutyStuck = 0;
+            } else if (++dutyStuck > 40) {
+                dutySqueeze = true;
+            }
+            if (dutySqueeze) {
+                noPhysics = true;
+                setNoGravity(true);
+                fallDistance = 0;
+                setDeltaMovement(net.minecraft.world.phys.Vec3.ZERO);
+                net.minecraft.world.phys.Vec3 d = dutyPost.subtract(position());
+                double len = d.length();
+                net.minecraft.world.phys.Vec3 step = d.scale(Math.min(SQUEEZE_SPEED, len) / len);
+                setPos(getX() + step.x, getY() + step.y, getZ() + step.z);
+            } else {
+                getMoveControl().setWantedPosition(dutyPost.x, dutyPost.y, dutyPost.z, 0.7);
+            }
+        } else {
+            endSqueeze();
+        }
         if (dutyLook != null) getLookControl().setLookAt(dutyLook.x, dutyLook.y, dutyLook.z);
+    }
+
+    private static final double SQUEEZE_SPEED = 0.1;
+    private double dutyBest = Double.MAX_VALUE;
+    private int dutyStuck;
+    private boolean dutySqueeze;
+
+    private void endSqueeze() {
+        dutyBest = Double.MAX_VALUE;
+        dutyStuck = 0;
+        if (dutySqueeze) {
+            dutySqueeze = false;
+            noPhysics = false;
+            setNoGravity(false);
+        }
     }
 
     @Override
