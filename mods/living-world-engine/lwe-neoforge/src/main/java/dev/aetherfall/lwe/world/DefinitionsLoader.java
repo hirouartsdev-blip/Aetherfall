@@ -1,5 +1,6 @@
 package dev.aetherfall.lwe.world;
 
+import dev.aetherfall.lwe.sim.build.BuildingDef;
 import dev.aetherfall.lwe.sim.economy.AnimalDef;
 import dev.aetherfall.lwe.sim.economy.CropDef;
 import dev.aetherfall.lwe.sim.economy.GatherDef;
@@ -53,8 +54,24 @@ public final class DefinitionsLoader extends SimpleJsonResourceReloadListener {
         List<GatherDef> gatherables = new ArrayList<>();
         List<String> problems = new ArrayList<>();
         parseFood(files, crops, animals, gatherables, problems);
+        List<BuildingDef> buildings = new ArrayList<>();
+        files.entrySet().stream().sorted(Map.Entry.comparingByKey()).filter(e -> e.getKey().getPath().startsWith("buildings/")).forEach(e -> {
+            JsonElement json = withId(e.getValue(), e.getKey());
+            DataResult<BuildingDef> r = BuildingDef.CODEC.parse(JsonOps.INSTANCE, json);
+            r.error().ifPresent(err -> problems.add(e.getKey() + ": " + err.message()));
+            r.result().ifPresent(buildings::add);
+        });
         for (String p : problems) LivingWorld.LOG.warn("Definições: {}", p);
         LweServer.setFoodDefinitions(crops, animals, gatherables);
+        LweServer.setBuildingDefinitions(buildings);
+    }
+
+    private static JsonElement withId(JsonElement json, ResourceLocation file) {
+        if (!json.isJsonObject() || json.getAsJsonObject().has("id")) return json;
+        String path = file.getPath();
+        JsonElement copy = json.deepCopy();
+        copy.getAsJsonObject().addProperty("id", file.getNamespace() + ":" + path.substring(path.indexOf('/') + 1));
+        return copy;
     }
 
     /** Lavouras e animais: só os campos do arquivo; o que falta no jogo é filtrado depois, em FoodBooks. */
@@ -102,7 +119,7 @@ public final class DefinitionsLoader extends SimpleJsonResourceReloadListener {
                 case "factions" -> decode(FactionDef.CODEC, json, file, b, b::faction);
                 case "civilizations" -> decode(CivilizationDef.CODEC, json, file, b, b::civilization);
                 case "professions" -> decode(ProfessionDef.CODEC, json, file, b, b::profession);
-                case "crops", "animals", "gatherables" -> { } // lidos por parseFood
+                case "crops", "animals", "gatherables", "buildings" -> { } // lidos à parte
                 default -> b.problem("Tipo desconhecido '" + type + "' em " + file);
             }
         });

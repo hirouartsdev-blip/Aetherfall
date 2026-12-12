@@ -89,6 +89,14 @@ public final class LweCommands {
                                         .suggests((c, b) -> SharedSuggestionProvider.suggestResource(BuiltInRegistries.ITEM.keySet(), b))
                                         .then(Commands.argument("amount", IntegerArgumentType.integer(-100_000, 100_000))
                                                 .executes(LweCommands::settlementStock)))))
+                .then(Commands.literal("building")
+                        .then(Commands.literal("list").executes(LweCommands::buildingList))
+                        .then(Commands.literal("info")
+                                .then(Commands.argument("id", ResourceLocationArgument.id())
+                                        .suggests((c, b) -> SharedSuggestionProvider.suggestResource(
+                                                LweServer.get().flatMap(LweServer::sim).map(sm -> sm.blueprints().plans().stream()
+                                                        .map(p -> DimensionKeys.rl(p.id()))).orElse(java.util.stream.Stream.empty()), b))
+                                        .executes(LweCommands::buildingInfo))))
                 .then(Commands.literal("profession")
                         .then(Commands.argument("profession", ResourceLocationArgument.id())
                                 .suggests((c, b) -> SharedSuggestionProvider.suggestResource(
@@ -304,6 +312,33 @@ public final class LweCommands {
         s.farm().addStation(DimensionKeys.key(id));
         LweServer.get().ifPresent(LweServer::markDirty);
         c.getSource().sendSuccess(() -> Component.literal(s.name() + " agora cozinha em: " + s.farm().stations()), true);
+        return 1;
+    }
+
+    private static int buildingList(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
+        WorldSim sim = sim();
+        for (var p : sim.blueprints().plans()) {
+            int items = p.materials().values().stream().mapToInt(Integer::intValue).sum();
+            c.getSource().sendSystemMessage(Component.literal(String.format(Locale.ROOT, "%s%s§r · %s · %dx%dx%d · %d blocos · %d camas%s",
+                    p.buildable() ? "§a" : "§c", p.id(), p.def().function().name().toLowerCase(Locale.ROOT),
+                    p.sizeX(), p.sizeY(), p.sizeZ(), items, p.beds(), p.buildable() ? "" : " · faltam " + p.missing())));
+        }
+        return sim.blueprints().plans().size();
+    }
+
+    private static int buildingInfo(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
+        WorldSim sim = sim();
+        Key id = DimensionKeys.key(ResourceLocationArgument.getId(c, "id"));
+        var p = sim.blueprints().plan(id).orElseThrow(() -> new SimpleCommandExceptionType(Component.literal("Construção desconhecida: " + id)).create());
+        var src = c.getSource();
+        src.sendSystemMessage(Component.literal("§6" + p.id() + "§r (" + p.def().template() + ") · estações " + p.stations()
+                + " · armazenamento " + p.storage() + " · quem constrói " + (p.def().builders().isEmpty() ? "todos" : p.def().builders())));
+        p.materials().entrySet().stream().sorted(java.util.Map.Entry.<Key, Integer>comparingByValue().reversed()).forEach(e -> {
+            String how = sim.blueprints().recipes().stream().filter(r -> r.output().equals(e.getKey())).findFirst()
+                    .map(r -> " ← " + r.inputs().stream().map(i -> i.count() + "×" + i.options().get(0).path()).toList() + " (" + r.station().path() + ")")
+                    .orElse(p.missing().contains(e.getKey()) ? " §c(sem caminho)§r" : " (coleta)");
+            src.sendSystemMessage(Component.literal("  " + e.getValue() + " " + e.getKey() + how));
+        });
         return 1;
     }
 

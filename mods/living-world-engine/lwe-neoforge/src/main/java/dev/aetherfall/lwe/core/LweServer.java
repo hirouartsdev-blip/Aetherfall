@@ -6,6 +6,14 @@ import dev.aetherfall.lwe.sim.economy.AnimalDef;
 import dev.aetherfall.lwe.sim.economy.CropDef;
 import dev.aetherfall.lwe.sim.economy.GatherDef;
 import dev.aetherfall.lwe.world.RegionSurveyor;
+import dev.aetherfall.lwe.build.Blueprint;
+import dev.aetherfall.lwe.build.BlueprintAnalyzer;
+import dev.aetherfall.lwe.build.BlueprintReader;
+import dev.aetherfall.lwe.build.MaterialBooks;
+import dev.aetherfall.lwe.sim.build.BuildingDef;
+import dev.aetherfall.lwe.sim.build.BuildingPlan;
+import dev.aetherfall.lwe.sim.build.Blueprints;
+import dev.aetherfall.lwe.sim.id.Key;
 
 import dev.aetherfall.lwe.LivingWorld;
 import dev.aetherfall.lwe.embodiment.EmbodimentManager;
@@ -29,6 +37,9 @@ public final class LweServer {
     private static volatile List<CropDef> crops = List.of();
     private static volatile List<AnimalDef> animals = List.of();
     private static volatile List<GatherDef> gatherables = List.of();
+    private static volatile List<BuildingDef> buildingDefs = List.of();
+    /** Blocos de cada construção, na ordem de obra (só do lado do jogo; a simulação vê o BuildingPlan). */
+    private final java.util.Map<Key, Blueprint> blueprintBlocks = new java.util.HashMap<>();
 
     private final MinecraftServer server;
     private final LweSavedData saved;
@@ -58,6 +69,10 @@ public final class LweServer {
     }
 
     /** Lavouras e animais lidos do datapack. O livro de comida é remontado quando as receitas também estiverem prontas. */
+    public static void setBuildingDefinitions(List<BuildingDef> defs) {
+        buildingDefs = List.copyOf(defs);
+    }
+
     public static void setFoodDefinitions(List<CropDef> c, List<AnimalDef> a, List<GatherDef> g) {
         crops = List.copyOf(c);
         animals = List.copyOf(a);
@@ -81,6 +96,48 @@ public final class LweServer {
         surveyor.setGatherables(okGather);
         LivingWorld.LOG.info("Living World: {} lavouras, {} animais de criação, {} receitas de comida, {} recursos coletáveis",
                 r.book().crops().size(), r.book().animals().size(), r.book().recipes().size(), okGather.size());
+        rebuildBlueprints(r.book(), okGather);
+    }
+
+    /**
+     * Lê as estruturas das construções, calcula os materiais e acha as receitas que levam do que a
+     * aldeia coleta até cada material. Construção com material sem caminho fica marcada como não construível.
+     */
+    private void rebuildBlueprints(dev.aetherfall.lwe.sim.economy.FoodBook food, List<GatherDef> okGather) {
+        java.util.Set<Key> base = new java.util.HashSet<>();
+        okGather.forEach(g -> base.add(g.item()));
+        food.crops().forEach(c -> { base.add(c.seed()); base.add(c.product()); });
+        food.animals().forEach(a -> { a.meat().forEach(d -> base.add(d.item())); a.product().ifPresent(d -> base.add(d.item())); });
+        blueprintBlocks.clear();
+        List<BuildingPlan> raw = new java.util.ArrayList<>();
+        java.util.Set<Key> needed = new java.util.HashSet<>();
+        for (BuildingDef def : buildingDefs) {
+            var bp = BlueprintReader.read(server, ItemCatalogs.id(def.template()));
+            if (bp.isEmpty()) {
+                LivingWorld.LOG.warn("Living World: construção {} ignorada — estrutura {} não existe", def.id(), def.template());
+                continue;
+            }
+            blueprintBlocks.put(def.id(), bp.get());
+            BuildingPlan plan = BlueprintAnalyzer.analyze(def, bp.get());
+            raw.add(plan);
+            needed.addAll(plan.materials().keySet());
+        }
+        MaterialBooks.Result mats = MaterialBooks.resolve(needed, base, server.getRecipeManager(), server.registryAccess());
+        List<BuildingPlan> plans = new java.util.ArrayList<>();
+        for (BuildingPlan p : raw) {
+            java.util.Set<Key> missing = new java.util.TreeSet<>(java.util.Comparator.comparing(Key::toString));
+            for (Key m : p.materials().keySet()) if (mats.unobtainable().contains(m)) missing.add(m);
+            plans.add(new BuildingPlan(p.def(), p.sizeX(), p.sizeY(), p.sizeZ(), p.steps(), p.materials(), p.stations(),
+                    p.beds(), p.storage(), missing));
+            if (!missing.isEmpty()) LivingWorld.LOG.info("Living World: {} ainda não construível — faltam {}", p.id(), missing);
+        }
+        sim.setBlueprints(new Blueprints(plans, List.copyOf(mats.recipes().values())));
+        LivingWorld.LOG.info("Living World: {} construções ({} construíveis), {} receitas de material",
+                plans.size(), plans.stream().filter(BuildingPlan::buildable).count(), mats.recipes().size());
+    }
+
+    public java.util.Optional<Blueprint> blueprintBlocks(Key building) {
+        return java.util.Optional.ofNullable(blueprintBlocks.get(building));
     }
 
     public static void start(MinecraftServer server) {

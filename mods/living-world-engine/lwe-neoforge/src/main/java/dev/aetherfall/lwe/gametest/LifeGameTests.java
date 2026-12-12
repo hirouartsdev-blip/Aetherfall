@@ -100,6 +100,22 @@ public final class LifeGameTests {
     }
 
     /** Cada espécie ganha a sua entidade (definida no JSON da espécie). */
+    /** As construções aprovadas viram lista de materiais, com receitas a partir do que se coleta. */
+    @GameTest(template = "empty")
+    public static void buildingsBecomeMaterialLists(GameTestHelper h) {
+        var bp = sim().blueprints();
+        var house = bp.plan(Key.lwe("plains_small_house")).orElseThrow(() -> new AssertionError("casa pequena não carregou"));
+        h.assertTrue(house.buildable(), "casa pequena construível, faltam " + house.missing());
+        h.assertTrue(house.beds() >= 1, "tem cama: " + house.beds());
+        h.assertTrue(house.materials().getOrDefault(new Key("minecraft", "cobblestone"), 0) > 10, "leva pedregulho: " + house.materials());
+        h.assertFalse(house.materials().containsKey(new Key("minecraft", "jigsaw")), "bloco de encaixe não vira material");
+        Key planks = new Key("minecraft", "oak_planks");
+        h.assertTrue(bp.recipes().stream().anyMatch(r -> r.output().equals(planks)
+                && r.inputs().stream().anyMatch(i -> i.options().contains(new Key("minecraft", "oak_log")))), "tábua vem de tronco");
+        h.assertTrue(bp.plans().size() >= 14, "as 14 construções aprovadas carregaram: " + bp.plans().size());
+        h.succeed();
+    }
+
     /** O levantamento da região acha as árvores e os animais em volta, só com chunks carregados. */
     @GameTest(template = "empty", timeoutTicks = 1200)
     public static void surveyFindsTreesAndAnimals(GameTestHelper h) {

@@ -81,6 +81,7 @@ public final class WorldSim {
     private int lifeCursor;
     private FoodBook foodBook = FoodBook.EMPTY;
     private List<GatherDef> gatherables = List.of();
+    private dev.aetherfall.lwe.sim.build.Blueprints blueprints = dev.aetherfall.lwe.sim.build.Blueprints.EMPTY;
     private EconomyConfig economyConfig = EconomyConfig.DEFAULT;
     /** Créditos de trabalho de cada assentamento (não precisa ser salvo: no máximo um dia se perde). */
     private final Map<UUID, SettlementEconomy> economies = new HashMap<>();
@@ -552,6 +553,8 @@ public final class WorldSim {
     public FoodBook foodBook() { return foodBook; }
     public void setFoodBook(FoodBook book) { this.foodBook = book; economies.clear(); }
     public List<GatherDef> gatherables() { return gatherables; }
+    public dev.aetherfall.lwe.sim.build.Blueprints blueprints() { return blueprints; }
+    public void setBlueprints(dev.aetherfall.lwe.sim.build.Blueprints b) { this.blueprints = b; }
     public void setGatherables(List<GatherDef> g) { this.gatherables = List.copyOf(g); economies.clear(); }
     public EconomyConfig economyConfig() { return economyConfig; }
     public void setEconomyConfig(EconomyConfig c) { this.economyConfig = c; economies.clear(); }

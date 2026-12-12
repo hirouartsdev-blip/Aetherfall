@@ -41,14 +41,6 @@ import java.util.function.Predicate;
 public final class FoodBooks {
     private FoodBooks() {}
 
-    /** Estação (bloco) onde cada tipo de receita é feita. */
-    static final Map<ResourceLocation, Key> STATIONS = Map.of(
-            BuiltInRegistries.RECIPE_TYPE.getKey(RecipeType.CAMPFIRE_COOKING), new Key("minecraft", "campfire"),
-            BuiltInRegistries.RECIPE_TYPE.getKey(RecipeType.SMOKING), new Key("minecraft", "smoker"),
-            BuiltInRegistries.RECIPE_TYPE.getKey(RecipeType.SMELTING), new Key("minecraft", "furnace"),
-            BuiltInRegistries.RECIPE_TYPE.getKey(RecipeType.CRAFTING), new Key("minecraft", "crafting_table"),
-            ResourceLocation.fromNamespaceAndPath("farmersdelight", "cooking"), new Key("farmersdelight", "cooking_pot"));
-
     public record Result(FoodBook book, List<String> skipped) {}
 
     public static Result build(List<CropDef> crops, List<AnimalDef> animals, RecipeManager recipes,
@@ -114,36 +106,8 @@ public final class FoodBooks {
     }
 
     private static CookRecipe convert(RecipeHolder<?> holder, HolderLookup.Provider registries, ItemCatalog catalog) {
-        Recipe<?> recipe = holder.value();
-        ResourceLocation type = BuiltInRegistries.RECIPE_TYPE.getKey(recipe.getType());
-        Key station = type == null ? null : STATIONS.get(type);
-        if (station == null || recipe.isSpecial()) return null;
-        ItemStack out;
-        try {
-            out = recipe.getResultItem(registries);
-        } catch (RuntimeException e) {
-            return null; // receitas de outros mods que não sabem responder fora de uma bancada
-        }
-        if (out.isEmpty()) return null;
-        Key output = ItemCatalogs.key(BuiltInRegistries.ITEM.getKey(out.getItem()));
-        if (catalog.nutrition(output) <= 0) return null;
-
-        // Ingredientes iguais viram um só com contagem (3 trigos = trigo ×3).
-        Map<List<Key>, Integer> grouped = new LinkedHashMap<>();
-        for (Ingredient ing : recipe.getIngredients()) {
-            if (ing.isEmpty()) continue;
-            List<Key> options = new ArrayList<>();
-            for (ItemStack s : ing.getItems()) {
-                Key k = ItemCatalogs.key(BuiltInRegistries.ITEM.getKey(s.getItem()));
-                if (!options.contains(k)) options.add(k);
-            }
-            if (options.isEmpty()) return null;
-            grouped.merge(List.copyOf(options), 1, Integer::sum);
-        }
-        if (grouped.isEmpty()) return null;
-        List<CookRecipe.Ingredient> inputs = new ArrayList<>();
-        grouped.forEach((opts, n) -> inputs.add(new CookRecipe.Ingredient(opts, n)));
-        return new CookRecipe(ItemCatalogs.key(holder.id()), inputs, output, out.getCount(), station);
+        CookRecipe r = RecipeReader.convert(holder, registries);
+        return r != null && catalog.nutrition(r.output()) > 0 && !r.station().path().equals("stonecutter") ? r : null;
     }
 
     private static String missing(List<String> mods, Predicate<String> modLoaded, Key... items) {
