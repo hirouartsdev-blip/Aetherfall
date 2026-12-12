@@ -126,3 +126,23 @@ Regras adotadas:
 | Território | Só cortam dentro do raio do assentamento |
 | Floresta em pé | No máximo 30% das árvores da área cortadas, esperando as replantadas crescerem |
 | Longe dos jogadores | Madeira por dia limitada ao ritmo de recrescimento da floresta |
+
+## Tripulação das aeronaves (2026-12-12) — regras do dono do pack
+
+Pedidos, nas palavras dele:
+- "não precisa fazer ele sentar, só dele pilotar, mesmo que seja de pé ali, ele ficar de pé na frente
+  do manche, pilotando, e caso o capitão sair da frente do manche, ele meio que pare de ser controlado"
+- "tem que ser aquele capitão ali fazendo o negócio virar, subir, descer, parar"
+- "caso todos os NPCs de uma aeronave morram, a aeronave caia e se destrua, para o jogador não correr
+  o risco de ficar colecionando naves"
+- "se caso só o capitão morrer, outra pessoa pode assumir, tipo outro NPC"
+
+Regras registradas:
+1. O capitão pilota de pé, na frente do timão. Não precisa sentar.
+2. Só quem está no timão controla: virar, subir, descer, acelerar e parar saem das ações dele nos
+   controles da própria nave (timão, alavanca de aceleração, câmbio), não de forças inventadas.
+3. Se o capitão sai da frente do timão, a nave deixa de ser controlada.
+4. Se o capitão morre, outro tripulante vivo assume o timão (ordem de sucessão: imediato, depois o
+   tripulante mais próximo). Enquanto ninguém chega ao timão, a nave fica sem controle.
+5. Se toda a tripulação morre, a nave perde a sustentação, cai e se destrói ao bater, sobrando só
+   destroços com recuperação limitada de materiais. O jogador não fica com a nave.

@@ -66,3 +66,25 @@ Opções para impedir que o jogador "roube" uma nave inteira (decisão D9):
 
 - O [Create Aeronautics Discovery](https://github.com/Corvinoo/CreateAeronauticsDiscovery) (All Rights Reserved, código público) já gera aeronaves que **são montadas como naves físicas voando**, com mobs pilotos. Ele prova que a abordagem é viável, mas o código não pode ser copiado.
 - O [Aeroship Saver](https://github.com/levisnakes/aeroship-saver) (CC BY-NC) salva e carrega naves com contraptions, que é o mesmo problema do nosso sistema de plantas. Também é só para estudo.
+
+## Controles da nave acionados por NPC (verificação no código, 2026-12-12)
+
+Verificado com `javap` no Simulated 1.3.3 (código MIT; os assets são "todos os direitos reservados"
+e não são copiados). Ainda **não testado com a nave montada no jogo**.
+
+- **Timão** (`simulated:steering_wheel`, `SteeringWheelBlockEntity`): o pacote que vem do cliente
+  (`SteeringWheelPacket`) só confere a distância do jogador e depois chama métodos públicos do bloco:
+  grava o ângulo desejado em `targetAngleToUpdate` (limitado pelo `angleInput`) e chama
+  `startHolding()` / `stopHolding()`. O `tick()` do bloco tem um contador `inUse` que se esgota
+  quando ninguém segura, o que já combina com a regra "saiu do timão, perde o controle".
+- **Alavanca de aceleração** (`simulated:throttle_lever`, `ThrottleLeverBlockEntity`): o pacote
+  `ThrottleLeverSignalPacket` também só confere a distância e chama o método público `setSignal(int)`.
+- **Câmbio direcional** (`simulated:directional_gearshift`): é controlado por redstone (alavanca e
+  redstone links da nave), como no Create.
+- **Montagem da nave**: o Sable tem `SubLevelAssemblyHelper.assembleBlocks(level, origem, blocos, caixa)`
+  e `gatherConnectedBlocks(...)`, públicos.
+
+Conclusão: o capitão pode pilotar chamando, no servidor, os mesmos métodos que o pacote do jogador
+chama, sem jogador falso e sem mexer no código do Aeronautics. A nave se move pela física dela
+(hélice, queimador, velas). O que falta provar no jogo: montar a nave aprovada, acionar os controles
+por código e ver a nave virar, subir, descer e parar; e a queda quando a tripulação morre.
