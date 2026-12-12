@@ -276,7 +276,7 @@ public final class LweCommands {
                 ? "Região (" + sv.chunks() + " chunks): recursos " + new java.util.TreeMap<>(sv.resources()) + (sv.far().isEmpty() ? "" : " · fora do assentamento " + new java.util.TreeMap<>(sv.far())) + " · animais " + new java.util.TreeMap<>(sv.animals())
                 : "Região: ainda sem levantamento (feito quando alguém estiver por perto)"));
         long day = Math.floorDiv(now(c), dev.aetherfall.lwe.sim.time.SimTime.TICKS_PER_DAY);
-        String quotas = sim.gatherables().stream().filter(g -> g.dailyQuota(sv) != Integer.MAX_VALUE && sv.resource(g.id()) > 0)
+        String quotas = sim.gatherables().stream().filter(g -> g.dailyQuota(sv) != Integer.MAX_VALUE && g.dailyQuota(sv) > 0)
                 .map(g -> g.item().path() + " " + farm.takenOn(day, g.id()) + "/" + g.dailyQuota(sv))
                 .collect(java.util.stream.Collectors.joining(", "));
         if (!quotas.isEmpty()) src.sendSystemMessage(Component.literal("Tirado da região hoje (limite pela reposição): " + quotas));

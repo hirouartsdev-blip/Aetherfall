@@ -72,6 +72,14 @@ fração do que a região tem (perto + longe). Padrão: 5% com árvores vanilla,
 cota nova. Ajustável em `livingworld-server.toml`, seção `[wood]`. `/lwe settlement info` mostra
 "tirado da região hoje".
 
+**Teste no servidor com o pack completo (225 mods, mundo de teste separado, 2026-12-12).**
+O log mostrou "Dynamic Trees — 81 tipos de galho ligados a 81 troncos" e 104 coletáveis (31 do mod
++ 73 troncos de outros mods). Aldeia criada numa floresta em (-720, -656), com a área mantida
+carregada por `/forceload` só no mundo de teste. Resultado do levantamento (108 chunks):
+perto — carvalho 320, selva 288, abeto (Nature's Spirit) 352; longe — selva 1536, coqueiro 320,
+abeto 448, pinheiro (Regions Unexplored) 384, carvalho 64. Cota do dia: selva 55, carvalho 12, abeto 24.
+Como o Dynamic Trees substitui as árvores do mundo, esses números vêm dos galhos dele.
+
 **Ainda não feito (próximo passo, E6c).** A coleta abstrata não derruba árvores. O corte físico,
 perto de jogadores, terá replantio obrigatório da mesma espécie (semente do DT / muda vanilla), só
 de árvores naturais e nunca mais que 30% das árvores da área de uma vez.
