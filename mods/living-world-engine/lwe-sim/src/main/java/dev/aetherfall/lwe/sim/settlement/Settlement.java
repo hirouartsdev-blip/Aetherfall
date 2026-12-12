@@ -1,5 +1,6 @@
 package dev.aetherfall.lwe.sim.settlement;
 
+import dev.aetherfall.lwe.sim.build.Building;
 import dev.aetherfall.lwe.sim.economy.Farm;
 import dev.aetherfall.lwe.sim.economy.Ledger;
 import dev.aetherfall.lwe.sim.economy.Survey;
@@ -38,14 +39,16 @@ public final class Settlement {
             Inventory.CODEC.optionalFieldOf("stockpile").forGetter(s -> Optional.of(s.stockpile)),
             Ledger.CODEC.optionalFieldOf("ledger").forGetter(s -> Optional.of(s.ledger)),
             Farm.CODEC.optionalFieldOf("farm").forGetter(s -> Optional.of(s.farm)),
-            Survey.CODEC.optionalFieldOf("survey", Survey.NONE).forGetter(Settlement::survey)
-    ).apply(i, (id, name, faction, center, radius, residents, leader, stock, ledger, farm, survey) -> {
+            Survey.CODEC.optionalFieldOf("survey", Survey.NONE).forGetter(Settlement::survey),
+            Building.CODEC.listOf().optionalFieldOf("buildings", List.of()).forGetter(s -> List.copyOf(s.buildings))
+    ).apply(i, (id, name, faction, center, radius, residents, leader, stock, ledger, farm, survey, buildings) -> {
         Inventory inv = stock.orElseGet(() -> new Inventory(DEFAULT_STOCKPILE_SLOTS));
         // Saves sem livro-caixa: o estoque que já existia vira saldo de abertura.
         Settlement st = new Settlement(id, name, faction, center, radius, residents, leader, inv,
                 ledger.orElseGet(() -> Ledger.openingFrom(inv)));
         farm.ifPresent(f -> st.farm = f);
         st.survey = survey;
+        st.buildings.addAll(buildings);
         return st;
     }));
 
@@ -60,6 +63,7 @@ public final class Settlement {
     private final Ledger ledger;
     private Farm farm = Farm.camp();
     private Survey survey = Survey.NONE;
+    private final List<Building> buildings = new ArrayList<>();
 
     public Settlement(UUID id, String name, Optional<Key> faction, Location center, int radius,
                       List<UUID> residents, Optional<UUID> leader) {
@@ -102,6 +106,14 @@ public final class Settlement {
 
     /** Lavouras, cercados e onde se cozinha. */
     public Farm farm() { return farm; }
+
+    /** Construções do assentamento (planejadas, em obra e prontas), na ordem em que foram planejadas. */
+    public List<Building> buildings() { return buildings; }
+
+    /** A obra em andamento (ou a próxima planejada), se houver. */
+    public Optional<Building> activeBuilding() {
+        return buildings.stream().filter(b -> b.stage() != Building.Stage.DONE).findFirst();
+    }
 
     /** Último levantamento de recursos e animais da região. */
     public Survey survey() { return survey; }

@@ -1,0 +1,138 @@
+package dev.aetherfall.lwe.sim;
+
+import dev.aetherfall.lwe.sim.build.Blueprints;
+import dev.aetherfall.lwe.sim.build.Building;
+import dev.aetherfall.lwe.sim.build.BuildingDef;
+import dev.aetherfall.lwe.sim.build.BuildingFunction;
+import dev.aetherfall.lwe.sim.build.BuildingPlan;
+import dev.aetherfall.lwe.sim.civ.Definitions;
+import dev.aetherfall.lwe.sim.civ.FactionDef;
+import dev.aetherfall.lwe.sim.civ.FactionValues;
+import dev.aetherfall.lwe.sim.civ.SpeciesDef;
+import dev.aetherfall.lwe.sim.economy.CookRecipe;
+import dev.aetherfall.lwe.sim.economy.StockReason;
+import dev.aetherfall.lwe.sim.economy.Survey;
+import dev.aetherfall.lwe.sim.id.Key;
+import dev.aetherfall.lwe.sim.life.ProfessionDef;
+import dev.aetherfall.lwe.sim.life.Schedule;
+import dev.aetherfall.lwe.sim.life.WorkKind;
+import dev.aetherfall.lwe.sim.persona.Persona;
+import dev.aetherfall.lwe.sim.settlement.Settlement;
+import dev.aetherfall.lwe.sim.time.BudgetScheduler;
+import dev.aetherfall.lwe.sim.time.SimTime;
+import dev.aetherfall.lwe.sim.world.SimConfig;
+import dev.aetherfall.lwe.sim.world.WorldData;
+import dev.aetherfall.lwe.sim.world.WorldSim;
+import org.junit.jupiter.api.Test;
+
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+import java.util.Set;
+
+import static dev.aetherfall.lwe.sim.Fixtures.*;
+import static dev.aetherfall.lwe.sim.FoodEconomyTest.*;
+import static org.junit.jupiter.api.Assertions.*;
+
+/** Uma aldeia escolhe, junta material, fabrica e ergue uma casa sozinha. */
+class ConstructionTest {
+    static final Key PLANKS = mc("oak_planks"), DOOR = mc("oak_door"), STICK = mc("stick"), TORCH = mc("torch"),
+            COAL = mc("coal"), GLASS = mc("glass"), SAND = mc("sand"), FURNACE = mc("furnace");
+    static final Key BUILDER = Key.lwe("builder"), ENGINEER = Key.lwe("engineer");
+    static final Key TABLE = mc("crafting_table");
+
+    static final List<CookRecipe> RECIPES = List.of(
+            new CookRecipe(Key.lwe("planks"), List.of(new CookRecipe.Ingredient(List.of(LOG), 1)), PLANKS, 4, TABLE),
+            new CookRecipe(Key.lwe("door"), List.of(new CookRecipe.Ingredient(List.of(PLANKS), 6)), DOOR, 3, TABLE),
+            new CookRecipe(Key.lwe("stick"), List.of(new CookRecipe.Ingredient(List.of(PLANKS), 2)), STICK, 4, TABLE),
+            new CookRecipe(Key.lwe("torch"), List.of(new CookRecipe.Ingredient(List.of(COAL), 1),
+                    new CookRecipe.Ingredient(List.of(STICK), 1)), TORCH, 4, TABLE),
+            new CookRecipe(Key.lwe("furnace"), List.of(new CookRecipe.Ingredient(List.of(COBBLE), 8)), FURNACE, 1, TABLE),
+            new CookRecipe(Key.lwe("glass"), List.of(new CookRecipe.Ingredient(List.of(SAND), 1)), GLASS, 1, mc("furnace")));
+
+    static BuildingPlan hut(int beds) {
+        BuildingDef def = new BuildingDef(Key.lwe("hut"), BuildingFunction.HOUSING, mc("village/hut"), List.of(), 0);
+        return new BuildingPlan(def, 7, 5, 7, 120, Map.of(PLANKS, 60, COBBLE, 40, DOOR, 1, TORCH, 4, GLASS, 4),
+                Set.of(TABLE), beds, 27, Set.of());
+    }
+
+    static WorldSim world(long seed, BuildingPlan... plans) {
+        List<Key> jobs = List.of(GATHERER, BUILDER, ENGINEER, FARMER, HERDER, COOK, HAULER);
+        Definitions defs = Definitions.builder()
+                .species(new SpeciesDef(GOBLIN, true, 300, Map.of(), jobs, Optional.empty(), 9))
+                .faction(new FactionDef(MOSSFANG_CLAN, "Clã", Optional.empty(), List.of(GOBLIN), List.of(), FactionValues.DEFAULT))
+                .profession(new ProfessionDef(GATHERER, WorkKind.GATHER, Schedule.DEFAULT, false))
+                .profession(new ProfessionDef(HAULER, WorkKind.HAUL, Schedule.DEFAULT, false))
+                .profession(new ProfessionDef(BUILDER, WorkKind.BUILD, Schedule.DEFAULT, false))
+                .profession(new ProfessionDef(ENGINEER, WorkKind.CRAFT, Schedule.DEFAULT, false))
+                .profession(new ProfessionDef(FARMER, WorkKind.FARM, Schedule.DEFAULT, false))
+                .profession(new ProfessionDef(HERDER, WorkKind.HERD, Schedule.DEFAULT, false))
+                .profession(new ProfessionDef(COOK, WorkKind.COOK, Schedule.DEFAULT, false))
+                .build();
+        WorldSim w = new WorldSim(defs, SimConfig.DEFAULT, WorldData.fresh(seed), new BudgetScheduler());
+        w.setCatalog(CATALOG);
+        w.setFoodBook(BOOK);
+        List<dev.aetherfall.lwe.sim.economy.GatherDef> g = new java.util.ArrayList<>(GATHER);
+        g.add(new dev.aetherfall.lwe.sim.economy.GatherDef(Key.lwe("sand"), SAND, 12, 64, false, false, List.of(), 0));
+        g.add(new dev.aetherfall.lwe.sim.economy.GatherDef(Key.lwe("coal"), COAL, 1.5f, 1, true, false, List.of(), 16));
+        w.setGatherables(g);
+        w.setBlueprints(new Blueprints(List.of(plans), RECIPES));
+        return w;
+    }
+
+    static Settlement village(WorldSim w, Survey survey) {
+        Settlement s = settlement(w, "Toca", MOSSFANG_CLAN, 0, 0);
+        s.setSurvey(survey);
+        Key[] jobs = {GATHERER, GATHERER, GATHERER, GATHERER, BUILDER, ENGINEER, FARMER, FARMER, HERDER, COOK};
+        for (int i = 0; i < jobs.length; i++) assertTrue(w.assignProfession(resident(w, s, "g" + i, GOBLIN), jobs[i]));
+        w.foundingKit(s, BREAD, 10, 0);
+        return s;
+    }
+
+    static final Survey FOREST_BEACH = new Survey(0, Map.of(Key.lwe("wood"), 300, Key.lwe("sand"), 200), Map.of(COW, 6, HEN, 6), 25);
+
+    @Test
+    void aVillageBuildsItsFirstHouseFromScratch() {
+        WorldSim w = world(21, hut(2));
+        Settlement s = village(w, FOREST_BEACH);
+        int day = 0;
+        for (; day < 20 && w.beds(s) == 0; day++)
+            run(w, (long) day * SimTime.TICKS_PER_DAY + (day == 0 ? 0 : 1), (long) (day + 1) * SimTime.TICKS_PER_DAY);
+        Building b = s.buildings().get(0);
+        System.out.println("casa pronta no dia " + day + "; profissões " + s.residentList().stream()
+                .map(id -> w.personas().get(id).orElseThrow().profession().map(Key::path).orElse("-")).sorted().toList()
+                + "; estoque " + s.stockpile().asMap() + "; estações " + s.farm().stations());
+        assertEquals(Building.Stage.DONE, b.stage(), "a casa ficou pronta em " + day + " dias: " + b.done() + "/" + b.steps()
+                + " entregue " + b.delivered() + " estoque " + s.stockpile().asMap());
+        assertEquals(2, w.beds(s));
+        assertTrue(s.farm().stations().contains(mc("furnace")), "fizeram e instalaram uma fornalha para o vidro");
+        assertEquals(4, b.delivered().get(GLASS), "o vidro veio da areia, na fornalha");
+        assertEquals(List.of(), s.ledger().reconcile(s.stockpile()), "todo material passou pelo livro-caixa");
+        assertTrue(s.ledger().total(StockReason.BUILT) < 0, "o material saiu do estoque para a obra");
+        assertTrue(s.stockpile().slots() > Settlement.DEFAULT_STOCKPILE_SLOTS, "o baú da casa aumentou o estoque");
+        assertTrue(b.x() * b.x() + b.z() * b.z() > 25, "o lote fica fora da praça");
+    }
+
+    @Test
+    void noWoodNoWoodenHouse() {
+        WorldSim w = world(22, hut(2));
+        Settlement s = village(w, new Survey(0, Map.of(Key.lwe("sand"), 200), Map.of(), 25)); // deserto
+        run(w, 0, 3 * SimTime.TICKS_PER_DAY);
+        assertTrue(s.buildings().isEmpty(), "sem árvores na região, não planejam casa de madeira");
+    }
+
+    @Test
+    void buildingsSurviveSaveAndLoad() {
+        WorldSim w = world(23, hut(2));
+        Settlement s = village(w, FOREST_BEACH);
+        run(w, 0, 2 * SimTime.TICKS_PER_DAY);
+        assertFalse(s.buildings().isEmpty(), "planejaram uma obra");
+        var json = Settlement.CODEC.encodeStart(com.mojang.serialization.JsonOps.INSTANCE, s).getOrThrow();
+        Settlement back = Settlement.CODEC.parse(com.mojang.serialization.JsonOps.INSTANCE, json).getOrThrow();
+        Building a = s.buildings().get(0), b = back.buildings().get(0);
+        assertEquals(a.id(), b.id());
+        assertEquals(a.done(), b.done());
+        assertEquals(a.delivered(), b.delivered());
+        assertEquals(a.stage(), b.stage());
+    }
+}

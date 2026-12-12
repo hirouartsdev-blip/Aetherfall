@@ -15,6 +15,8 @@ public final class SimEvents {
 
     /** Morreu de fome (publicado antes de {@link PersonaDied}). */
     public record Starved(long tick, UUID persona) implements DomainEvent {}
+    /** Um assentamento reservou lote para uma nova construção. */
+    public record BuildingPlanned(long tick, UUID settlement, UUID building, dev.aetherfall.lwe.sim.id.Key plan) implements DomainEvent {}
 
     public record MemoryChanged(long tick, UUID persona, Subject about) implements DomainEvent {}
 

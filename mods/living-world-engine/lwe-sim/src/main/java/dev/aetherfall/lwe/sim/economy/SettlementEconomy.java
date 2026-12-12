@@ -1,5 +1,8 @@
 package dev.aetherfall.lwe.sim.economy;
 
+import dev.aetherfall.lwe.sim.build.Blueprints;
+import dev.aetherfall.lwe.sim.build.Building;
+import dev.aetherfall.lwe.sim.build.BuildingAccess;
 import dev.aetherfall.lwe.sim.id.Key;
 import dev.aetherfall.lwe.sim.life.ItemCatalog;
 import dev.aetherfall.lwe.sim.life.WorkKind;
@@ -32,20 +35,31 @@ public final class SettlementEconomy {
 
     /** O que aconteceu nesta hora (para testes e diagnóstico). */
     public record Report(int harvested, int sown, int plotsOpened, int born, int captured, int slaughtered,
-                         int cooked, int products, int gathered) {}
+                         int cooked, int products, int gathered, int crafted, int delivered, int placed) {}
 
     /** Pilhas do estoque que a coleta nunca ocupa (ficam para colheita, abate e cozinha). */
     static final int RESERVED_SLOTS = 4;
 
     private final FoodBook book;
     private final List<GatherDef> gatherables;
+    private final Blueprints blueprints;
+    private final java.util.function.Predicate<Key> raw;
+    /** Fração de combustível já paga (uma unidade de carvão ou tronco queima 8 receitas de fornalha). */
+    private float fuel;
     private final ItemCatalog catalog;
     private final EconomyConfig config;
     private final Map<WorkKind, Float> credits = new EnumMap<>(WorkKind.class);
 
-    public SettlementEconomy(FoodBook book, List<GatherDef> gatherables, ItemCatalog catalog, EconomyConfig config) {
+    public SettlementEconomy(FoodBook book, List<GatherDef> gatherables, Blueprints blueprints, ItemCatalog catalog,
+                             EconomyConfig config) {
         this.book = book;
         this.gatherables = List.copyOf(gatherables);
+        this.blueprints = blueprints;
+        java.util.Set<Key> rawItems = new java.util.HashSet<>();
+        gatherables.forEach(g -> rawItems.add(g.item()));
+        book.crops().forEach(c -> { rawItems.add(c.seed()); rawItems.add(c.product()); });
+        book.animals().forEach(a -> { a.meat().forEach(d -> rawItems.add(d.item())); a.product().ifPresent(d -> rawItems.add(d.item())); });
+        this.raw = rawItems::contains;
         this.catalog = catalog;
         this.config = config;
     }
@@ -62,21 +76,24 @@ public final class SettlementEconomy {
      * @param survey  o que há na região (limita coleta e captura de animais)
      * @param demand  quanto de cada item a aldeia precisa além do normal (ex.: material de uma obra)
      */
-    public Report hour(Farm farm, Stock stock, Survey survey, Map<Key, Integer> demand, Map<WorkKind, Integer> labor,
-                       int residents, float dailyPoints, long now, SplittableRandom random) {
+    public Report hour(Farm farm, List<Building> buildings, Stock stock, Survey survey, Map<Key, Integer> demand,
+                       Map<WorkKind, Integer> labor, int residents, float dailyPoints, long now, SplittableRandom random) {
         for (var e : labor.entrySet()) credits.merge(e.getKey(), (float) e.getValue(), Float::sum);
         float reserve = reserveDays(stock, catalog, residents, dailyPoints);
         boolean hungry = reserve < config.reserveDays();
         // Despensa com o dobro da reserva: colhem o que já está plantado, mas não semeiam de novo.
         boolean stocked = reserve >= 2f * config.reserveDays();
-        int[] r = new int[9];
+        int[] r = new int[12];
+        building(buildings, stock, r, true);
         gathering(stock, survey, demand, hungry, random, r);
+        crafting(farm, stock, demand, r);
         farming(farm, stock, residents, stocked, now, random, r);
         husbandry(farm, stock, survey, hungry, now, random, r);
         cooking(farm, stock, r);
+        building(buildings, stock, r, false);
         // Crédito não acumula sem limite: no máximo um dia de trabalho guardado por ofício.
         credits.replaceAll((k, v) -> Math.min(v, 24f * Math.max(1, labor.getOrDefault(k, 0))));
-        return new Report(r[0], r[1], r[2], r[3], r[4], r[5], r[6], r[7], r[8]);
+        return new Report(r[0], r[1], r[2], r[3], r[4], r[5], r[6], r[7], r[8], r[9], r[10], r[11]);
     }
 
     private boolean spend(WorkKind kind, float amount) {
@@ -116,10 +133,109 @@ public final class SettlementEconomy {
             if (stock.freeSlots() <= RESERVED_SLOTS) return;
             spend(WorkKind.GATHER, 1f);
             int n = round(best.perWorkerHour() * best.availability(survey), random);
-            int got = stock.in(best.item(), n, StockReason.GATHERED);
+            int got = stock.in(best.item(), n, StockReason.PRODUCED);
             r[8] += got;
             if (got < n) return; // estoque cheio
         }
+    }
+
+    // ------------------------------------------------------------------ oficina
+
+    /** Itens que se obtêm sem receita (coleta, lavoura, criação). */
+    public boolean isRaw(Key item) { return raw.test(item); }
+
+    /**
+     * Artesãos (e construtores sem obra para tocar) fazem os materiais que a obra pede: tábuas,
+     * escadas, portas, vidro... Cada receita precisa da sua estação; se falta uma estação que se pode
+     * fabricar (fornalha), ela é feita e instalada como qualquer outro material.
+     */
+    private void crafting(Farm farm, Stock stock, Map<Key, Integer> demand, int[] r) {
+        if (demand.isEmpty()) return;
+        float per = 1f / config.craftBatchesPerHour();
+        Map<Key, Integer> made = new java.util.HashMap<>();
+        // Os mais fundos da árvore primeiro (tábua antes da porta): a ordem de entrada da expansão é do topo para baixo.
+        List<Key> order = new ArrayList<>(demand.keySet());
+        java.util.Collections.reverse(order);
+        boolean progress = true;
+        while (progress) {
+            progress = false;
+            for (Key item : order) {
+                if (raw.test(item)) continue;
+                if (made.getOrDefault(item, 0) >= demand.get(item)) continue;
+                CookRecipe rec = blueprints.recipeFor(item).orElse(null);
+                if (rec == null || !stationReady(rec.station(), farm, stock, r)) continue;
+                List<Key> picks = new ArrayList<>();
+                boolean ok = true;
+                for (CookRecipe.Ingredient in : rec.inputs()) {
+                    Key k = blueprints.pick(in, stock::count, raw);
+                    if (stock.count(k) < in.count()) { ok = false; break; }
+                    picks.add(k);
+                }
+                boolean furnace = rec.station().path().equals("furnace");
+                if (!ok || (furnace && !fuelReady(stock))) continue;
+                if (!spend(WorkKind.CRAFT, per) && !spend(WorkKind.BUILD, per)) return;
+                for (int i = 0; i < picks.size(); i++) stock.out(picks.get(i), rec.inputs().get(i).count(), StockReason.CRAFTED);
+                if (furnace) fuel -= 1f / 8f;
+                stock.in(rec.output(), rec.count(), StockReason.CRAFTED);
+                made.merge(item, rec.count(), Integer::sum);
+                r[9]++;
+                progress = true;
+            }
+        }
+    }
+
+    private boolean stationReady(Key station, Farm farm, Stock stock, int[] r) {
+        if (station.namespace().equals("livingworld") && station.path().equals("hand")) return true;
+        if (farm.stations().contains(station)) return true;
+        // a estação existe como item (fornalha, cortador de pedra): instala
+        if (stock.count(station) > 0 && stock.out(station, 1, StockReason.BUILT) == 1) {
+            farm.addStation(station);
+            return true;
+        }
+        return false;
+    }
+
+    /** Garante combustível para a próxima receita de fornalha: carvão, carvão vegetal ou tronco. */
+    private boolean fuelReady(Stock stock) {
+        if (fuel > 0f) return true;
+        for (Key k : stock.items()) {
+            boolean ok = k.path().equals("coal") || k.path().equals("charcoal") || k.path().endsWith("_log");
+            if (ok && stock.out(k, 1, StockReason.FUEL) == 1) {
+                fuel += 1f;
+                return true;
+            }
+        }
+        return false;
+    }
+
+    // ------------------------------------------------------------------ obra
+
+    /**
+     * Construtores levam material do estoque ao canteiro e erguem a obra até onde o material permite.
+     * Primeiro só entregam (antes da coleta, para abrir espaço no estoque); no fim da hora entregam o que
+     * foi feito e colocam blocos.
+     */
+    private void building(List<Building> buildings, Stock stock, int[] r, boolean deliverOnly) {
+        Building b = buildings.stream().filter(x -> x.stage() != Building.Stage.DONE).findFirst().orElse(null);
+        if (b == null) return;
+        float carryCost = 1f / config.carryPerBuilderHour();
+        for (var e : b.remaining().entrySet()) {
+            int have = stock.count(e.getKey());
+            if (have <= 0) continue;
+            int want = Math.min(have, e.getValue());
+            float credit = Math.max(credits.getOrDefault(WorkKind.BUILD, 0f), 0f) + credits.getOrDefault(WorkKind.HAUL, 0f);
+            want = Math.min(want, (int) (credit / carryCost));
+            if (want <= 0) break;
+            int moved = stock.out(e.getKey(), want, StockReason.BUILT);
+            if (!spend(WorkKind.HAUL, moved * carryCost)) spend(WorkKind.BUILD, moved * carryCost);
+            BuildingAccess.deliver(b, e.getKey(), moved);
+            r[10] += moved;
+        }
+        if (deliverOnly) return;
+        float c = credits.getOrDefault(WorkKind.BUILD, 0f);
+        int moved = BuildingAccess.advance(b, (int) (c * config.stepsPerBuilderHour()));
+        spend(WorkKind.BUILD, moved / config.stepsPerBuilderHour());
+        r[11] += moved;
     }
 
     // ------------------------------------------------------------------ lavoura

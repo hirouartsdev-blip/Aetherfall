@@ -26,6 +26,12 @@ public enum StockReason {
     /** Levado por alguém de fora sem permissão. */
     STOLEN,
     /** Mudança feita por um administrador. */
+    /** Feito numa estação ou à mão a partir de outros itens (tábua, vidro, porta...). */
+    CRAFTED,
+    /** Levado do estoque para o canteiro de uma obra (ou instalado como estação). */
+    BUILT,
+    /** Queimado como combustível de fornalha. */
+    FUEL,
     ADMIN;
 
     public static final Codec<StockReason> CODEC = Codecs.enumCodec(StockReason.class);

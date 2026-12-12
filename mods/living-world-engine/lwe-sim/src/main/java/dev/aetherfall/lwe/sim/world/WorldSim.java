@@ -554,7 +554,7 @@ public final class WorldSim {
     public void setFoodBook(FoodBook book) { this.foodBook = book; economies.clear(); }
     public List<GatherDef> gatherables() { return gatherables; }
     public dev.aetherfall.lwe.sim.build.Blueprints blueprints() { return blueprints; }
-    public void setBlueprints(dev.aetherfall.lwe.sim.build.Blueprints b) { this.blueprints = b; }
+    public void setBlueprints(dev.aetherfall.lwe.sim.build.Blueprints b) { this.blueprints = b; economies.clear(); }
     public void setGatherables(List<GatherDef> g) { this.gatherables = List.copyOf(g); economies.clear(); }
     public EconomyConfig economyConfig() { return economyConfig; }
     public void setEconomyConfig(EconomyConfig c) { this.economyConfig = c; economies.clear(); }
@@ -611,16 +611,100 @@ public final class WorldSim {
             if (activityOf(p, now) != Activity.WORK) continue;
             professionOf(p).ifPresent(prof -> labor.merge(prof.work(), 1, Integer::sum));
         }
-        SettlementEconomy econ = economies.computeIfAbsent(s.id(), k -> new SettlementEconomy(foodBook, gatherables, catalog, economyConfig));
+        SettlementEconomy econ = economies.computeIfAbsent(s.id(), k -> new SettlementEconomy(foodBook, gatherables, blueprints, catalog, economyConfig));
         SplittableRandom random = new SplittableRandom(data.seed ^ s.id().getMostSignificantBits() ^ now);
-        SettlementEconomy.Report r = econ.hour(s.farm(), stockOf(s, now), s.survey(), demandOf(s), labor, alive, dailyFoodPoints(), now, random);
-        if (now / SimTime.TICKS_PER_DAY != (now - 1000) / SimTime.TICKS_PER_DAY) rebalanceJobs(s);
+        SettlementEconomy.Report r = econ.hour(s.farm(), s.buildings(), stockOf(s, now), s.survey(), demandOf(s), labor, alive,
+                dailyFoodPoints(), now, random);
+        applyBuildings(s);
+        if (now / SimTime.TICKS_PER_DAY != (now - 1000) / SimTime.TICKS_PER_DAY) {
+            planBuilding(s, now, random);
+            rebalanceJobs(s);
+        }
         return r;
+    }
+
+    private SettlementEconomy economyOf(Settlement s) {
+        return economies.computeIfAbsent(s.id(), k -> new SettlementEconomy(foodBook, gatherables, blueprints, catalog, economyConfig));
+    }
+
+    /** Espécie mais comum entre os moradores vivos (quem decide o estilo das construções). */
+    public Optional<Key> dominantSpecies(Settlement s) {
+        Map<Key, Integer> n = new HashMap<>();
+        for (UUID id : s.residentList()) data.personas.get(id).filter(Persona::alive).ifPresent(p -> n.merge(p.species(), 1, Integer::sum));
+        return n.entrySet().stream().max(Map.Entry.<Key, Integer>comparingByValue().thenComparing(e -> e.getKey().toString()))
+                .map(Map.Entry::getKey);
+    }
+
+    /** Uma vez por dia: se não há obra, escolhe a próxima pela necessidade da aldeia. */
+    public Optional<dev.aetherfall.lwe.sim.build.Building> planBuilding(Settlement s, long now, SplittableRandom random) {
+        Optional<Key> species = dominantSpecies(s);
+        if (species.isEmpty()) return Optional.empty();
+        int alive = (int) s.residentList().stream().filter(id -> data.personas.get(id).filter(Persona::alive).isPresent()).count();
+        SettlementEconomy econ = economyOf(s);
+        var b = dev.aetherfall.lwe.sim.build.SettlementPlanner.next(s, blueprints, alive, species.get(),
+                plan -> feasible(s, plan, econ), random, now);
+        b.ifPresent(x -> bus.publish(new SimEvents.BuildingPlanned(now, s.id(), x.id(), x.plan())));
+        return b;
+    }
+
+    /** Os materiais brutos da construção existem na região (ou já estão guardados)? */
+    boolean feasible(Settlement s, dev.aetherfall.lwe.sim.build.BuildingPlan plan, SettlementEconomy econ) {
+        Map<Key, Integer> all = blueprints.expand(plan.materials(), k -> s.stockpile().count(k), econ::isRaw);
+        for (Key k : all.keySet()) {
+            if (!econ.isRaw(k)) {
+                if (blueprints.recipeFor(k).isEmpty()) return false;
+                continue;
+            }
+            if (s.stockpile().count(k) > 0) continue;
+            GatherDef g = gatherables.stream().filter(x -> x.item().equals(k)).findFirst().orElse(null);
+            if (g != null && g.availability(s.survey()) <= 0f) return false;
+        }
+        return true;
+    }
+
+    /** Efeitos das construções prontas: estações de trabalho e espaço de armazenamento. */
+    void applyBuildings(Settlement s) {
+        int storage = 0;
+        for (var b : s.buildings()) {
+            if (b.stage() != dev.aetherfall.lwe.sim.build.Building.Stage.DONE) continue;
+            var plan = blueprints.plan(b.plan()).orElse(null);
+            if (plan == null) continue;
+            plan.stations().forEach(st -> s.farm().addStation(st));
+            storage += plan.storage();
+        }
+        int slots = Settlement.DEFAULT_STOCKPILE_SLOTS + storage / 27 * 27;
+        if (s.stockpile().slots() < slots) s.stockpile().setSlots(slots);
+    }
+
+    /** Camas das moradias prontas. */
+    public int beds(Settlement s) {
+        int beds = 0;
+        for (var b : s.buildings()) {
+            if (b.stage() != dev.aetherfall.lwe.sim.build.Building.Stage.DONE) continue;
+            var plan = blueprints.plan(b.plan()).orElse(null);
+            if (plan != null && plan.def().function() == dev.aetherfall.lwe.sim.build.BuildingFunction.HOUSING) beds += plan.beds();
+        }
+        return beds;
     }
 
     /** Materiais que a aldeia precisa além do estoque normal (obras em andamento). */
     public Map<Key, Integer> demandOf(Settlement s) {
-        return Map.of();
+        var active = s.activeBuilding().orElse(null);
+        if (active == null) return Map.of();
+        SettlementEconomy econ = economyOf(s);
+        Map<Key, Integer> need = new LinkedHashMap<>(active.remaining());
+        Map<Key, Integer> out = new LinkedHashMap<>(blueprints.expand(need, k -> s.stockpile().count(k), econ::isRaw));
+        // Estações que faltam para alguma receita da cadeia (ex.: fornalha para o vidro) também viram pedido.
+        Map<Key, Integer> stations = new LinkedHashMap<>();
+        for (Key k : out.keySet()) {
+            blueprints.recipeFor(k).map(r -> r.station())
+                    .filter(st -> !st.namespace().equals("livingworld") && !s.farm().stations().contains(st))
+                    .filter(st -> blueprints.recipeFor(st).isPresent())
+                    .ifPresent(st -> stations.put(st, 1));
+        }
+        if (!stations.isEmpty()) blueprints.expand(stations, k -> s.stockpile().count(k), econ::isRaw)
+                .forEach((k, v) -> out.merge(k, v, Integer::sum));
+        return out;
     }
 
     /**
@@ -628,6 +712,34 @@ public final class WorldSim {
      * gente da coleta, do transporte e do comércio para plantar, criar e cozinhar.
      */
     public int rebalanceJobs(Settlement s) {
+        return rebalanceBuilders(s) + rebalanceFood(s);
+    }
+
+    /** Com obra em andamento e ninguém construindo, 15% dos coletores e carregadores viram construtores. */
+    int rebalanceBuilders(Settlement s) {
+        if (s.activeBuilding().isEmpty()) return 0;
+        List<Persona> people = new ArrayList<>();
+        for (UUID id : s.residentList()) data.personas.get(id).filter(Persona::alive).ifPresent(people::add);
+        long builders = people.stream().filter(p -> professionOf(p).map(d -> d.work() == WorkKind.BUILD).orElse(false)).count();
+        int want = (int) Math.ceil(people.size() * 0.15);
+        int moved = 0;
+        for (WorkKind from : List.of(WorkKind.GATHER, WorkKind.HAUL, WorkKind.TRADE)) {
+            for (Persona p : people) {
+                if (builders >= want) return moved;
+                ProfessionDef cur = professionOf(p).orElse(null);
+                if (cur != null && (cur.work() != from || cur.armed())) continue;
+                Optional<Key> target = defs.species(p.species()).flatMap(sp -> sp.professions().stream()
+                        .filter(k -> defs.profession(k).map(d -> d.work() == WorkKind.BUILD).orElse(false)).findFirst());
+                if (target.isPresent() && assignProfession(p, target.get())) {
+                    builders++;
+                    moved++;
+                }
+            }
+        }
+        return moved;
+    }
+
+    int rebalanceFood(Settlement s) {
         float reserve = reserveDays(s);
         List<Persona> people = new ArrayList<>();
         for (UUID id : s.residentList()) data.personas.get(id).filter(Persona::alive).ifPresent(people::add);

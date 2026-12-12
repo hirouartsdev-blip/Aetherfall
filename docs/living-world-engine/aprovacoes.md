@@ -111,3 +111,18 @@ Resposta: "Sim, aprovo o Iron's Spells e a ordem, pode continuar".
 | Integração Iron's Spells | **Aprovada** como módulo opcional (só carrega se o mod estiver instalado) |
 | Ordem | Fase 4 (construção, recursos, moradia) → Fase 5 com as unidades novas |
 | Unidades novas (Fase 5) | Planejadas: Campeão Villager, Bruto Pillager, Pillager mecânico, estudioso, mago e golem dos Pillagers. Arte própria, mostrada em fotos para aprovação antes de entrar |
+
+## Dynamic Trees e replantio (2026-12-12) — exigência
+
+Pedido: "Meu modpack usa as árvores do Dynamic Trees, então tem que ter essa compatibilidade. E eles também poder replantar essas árvores, senão eles vão desmatar meu mapa inteiro".
+
+Regras adotadas:
+
+| Regra | Como |
+|---|---|
+| Compatibilidade | O levantamento reconhece galhos do Dynamic Trees (1.7.2, MIT) e dos addons pelo tronco que cada família dá |
+| Replantio obrigatório | Toda árvore cortada fisicamente é replantada no mesmo lugar, com a semente/muda da mesma espécie |
+| Só árvores naturais | Dynamic Trees: só árvores com solo de raiz; vanilla: só troncos ligados a folhas naturais. Nunca blocos de construção |
+| Território | Só cortam dentro do raio do assentamento |
+| Floresta em pé | No máximo 30% das árvores da área cortadas, esperando as replantadas crescerem |
+| Longe dos jogadores | Madeira por dia limitada ao ritmo de recrescimento da floresta |

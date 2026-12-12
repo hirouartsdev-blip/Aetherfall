@@ -45,7 +45,7 @@ class FoodEconomyTest {
 
     static Key mc(String path) { return new Key("minecraft", path); }
 
-    static final ItemCatalog CATALOG = ItemCatalog.of(Map.of(BREAD, 5, CARROT, 3, BEEF, 3, COOKED_BEEF, 8, CHICKEN, 2, mc("sweet_berries"), 2));
+    public static final ItemCatalog CATALOG = ItemCatalog.of(Map.of(BREAD, 5, CARROT, 3, BEEF, 3, COOKED_BEEF, 8, CHICKEN, 2, mc("sweet_berries"), 2));
 
     static final FoodBook BOOK = new FoodBook(
             List.of(new CropDef(WHEAT, SEEDS, WHEAT, 1f, 1.6f, 48, List.of()),
@@ -87,7 +87,7 @@ class FoodEconomyTest {
         return w;
     }
 
-    static void run(WorldSim w, long from, long to) {
+    public static void run(WorldSim w, long from, long to) {
         for (long t = from; t <= to; t++) w.scheduler().tick(t, 1_000_000_000L);
     }
 
