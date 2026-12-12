@@ -1,5 +1,7 @@
 package dev.aetherfall.lwe.sim.civ;
 
+import dev.aetherfall.lwe.sim.life.ProfessionDef;
+
 import dev.aetherfall.lwe.sim.id.Key;
 
 import java.util.ArrayList;
@@ -15,15 +17,18 @@ import java.util.TreeMap;
  * Use {@link #builder()} e depois {@link Builder#build()}, que valida as referências cruzadas.
  */
 public final class Definitions {
-    public static final Definitions EMPTY = new Definitions(Map.of(), Map.of(), Map.of(), List.of());
+    public static final Definitions EMPTY = new Definitions(Map.of(), Map.of(), Map.of(), Map.of(), List.of());
 
     private final Map<Key, SpeciesDef> species;
     private final Map<Key, FactionDef> factions;
     private final Map<Key, CivilizationDef> civilizations;
+    private final Map<Key, ProfessionDef> professions;
     private final List<String> problems;
 
     private Definitions(Map<Key, SpeciesDef> species, Map<Key, FactionDef> factions,
-                        Map<Key, CivilizationDef> civilizations, List<String> problems) {
+                        Map<Key, CivilizationDef> civilizations, Map<Key, ProfessionDef> professions,
+                        List<String> problems) {
+        this.professions = Collections.unmodifiableMap(professions);
         this.species = Collections.unmodifiableMap(species);
         this.factions = Collections.unmodifiableMap(factions);
         this.civilizations = Collections.unmodifiableMap(civilizations);
@@ -40,6 +45,14 @@ public final class Definitions {
 
     public Optional<CivilizationDef> civilization(Key id) {
         return Optional.ofNullable(civilizations.get(id));
+    }
+
+    public Optional<ProfessionDef> profession(Key id) {
+        return Optional.ofNullable(professions.get(id));
+    }
+
+    public Collection<ProfessionDef> allProfessions() {
+        return professions.values();
     }
 
     public Collection<SpeciesDef> allSpecies() {
@@ -76,6 +89,7 @@ public final class Definitions {
         private final Map<Key, SpeciesDef> species = new TreeMap<>();
         private final Map<Key, FactionDef> factions = new TreeMap<>();
         private final Map<Key, CivilizationDef> civilizations = new TreeMap<>();
+        private final Map<Key, ProfessionDef> professions = new TreeMap<>();
         private final List<String> problems = new ArrayList<>();
 
         public Builder species(SpeciesDef def) {
@@ -90,6 +104,11 @@ public final class Definitions {
 
         public Builder civilization(CivilizationDef def) {
             if (civilizations.put(def.id(), def) != null) problems.add("Civilização repetida (a última venceu): " + def.id());
+            return this;
+        }
+
+        public Builder profession(ProfessionDef def) {
+            if (professions.put(def.id(), def) != null) problems.add("Profissão repetida (a última venceu): " + def.id());
             return this;
         }
 
@@ -117,7 +136,12 @@ public final class Definitions {
                 }
                 valid.put(f.id(), f);
             }
-            return new Definitions(new TreeMap<>(species), valid, new TreeMap<>(civilizations), problems);
+            for (SpeciesDef s : species.values()) {
+                for (Key p : s.professions()) {
+                    if (!professions.containsKey(p)) problems.add("Espécie " + s.id() + " cita a profissão inexistente " + p + " (será ignorada)");
+                }
+            }
+            return new Definitions(new TreeMap<>(species), valid, new TreeMap<>(civilizations), new TreeMap<>(professions), problems);
         }
     }
 }

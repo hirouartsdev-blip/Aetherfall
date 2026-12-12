@@ -1,0 +1,171 @@
+package dev.aetherfall.lwe.gametest;
+
+import dev.aetherfall.lwe.LivingWorld;
+import dev.aetherfall.lwe.core.LweServer;
+import dev.aetherfall.lwe.embodiment.EmbodimentManager;
+import dev.aetherfall.lwe.entity.CivilianBody;
+import dev.aetherfall.lwe.entity.LweEntities;
+import dev.aetherfall.lwe.entity.PersonaBody;
+import dev.aetherfall.lwe.sim.id.Key;
+import dev.aetherfall.lwe.sim.life.Activity;
+import dev.aetherfall.lwe.sim.persona.Persona;
+import dev.aetherfall.lwe.sim.settlement.Settlement;
+import dev.aetherfall.lwe.sim.world.WorldSim;
+import dev.aetherfall.lwe.world.DimensionKeys;
+import net.minecraft.core.BlockPos;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.gametest.GameTestHolder;
+import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+
+import java.util.List;
+import java.util.Optional;
+import java.util.UUID;
+
+/**
+ * Fase 3 (E5): corpos de espécie com IA de rotina, dentro de um servidor real.
+ * Cada teste cria sua própria Persona e seu assentamento e limpa tudo no fim.
+ */
+@GameTestHolder(LivingWorld.MOD_ID)
+@PrefixGameTestTemplate(false)
+public final class LifeGameTests {
+    private static final Key GOBLIN = Key.lwe("goblin");
+    private static final Key OGRE = Key.lwe("ogre");
+    private static final Key CLAN = Key.lwe("mossfang_clan");
+    private static final Key BREAD = new Key("minecraft", "bread");
+    /** No modelo "empty" o piso de pedra fica na camada 1: quem fica de pé está na camada 2. */
+    private static final int FLOOR = 2;
+
+    private LifeGameTests() {}
+
+    private static WorldSim sim() {
+        return LweServer.get().flatMap(LweServer::sim).orElseThrow(() -> new IllegalStateException("simulação não iniciou"));
+    }
+
+    private static EmbodimentManager bodies() {
+        return LweServer.get().flatMap(LweServer::embodiment).orElseThrow();
+    }
+
+    private static Settlement camp(GameTestHelper h) {
+        Vec3 c = Vec3.atBottomCenterOf(h.absolutePos(new BlockPos(4, FLOOR, 4)));
+        Settlement s = new Settlement(UUID.randomUUID(), "Teste", Optional.of(CLAN), DimensionKeys.location(h.getLevel(), c),
+                8, List.of(), Optional.empty());
+        sim().communities().addSettlement(s);
+        return s;
+    }
+
+    private static Persona resident(GameTestHelper h, Settlement s, Key species, Key profession, BlockPos at) {
+        Vec3 pos = Vec3.atBottomCenterOf(h.absolutePos(at));
+        Persona p = sim().createPersona("t", species, Optional.of(CLAN), DimensionKeys.location(h.getLevel(), pos),
+                h.getLevel().getGameTime()).orElseThrow();
+        if (!sim().assignProfession(p, profession)) throw new AssertionError("profissão recusada: " + profession);
+        sim().moveIn(s, p);
+        return p;
+    }
+
+    /**
+     * Um jogador simulado perto da área. Sem ele, o gerenciador desmaterializa os corpos na
+     * varredura seguinte (corpos só existem perto de jogadores) e o teste olharia um corpo removido.
+     */
+    private static ServerPlayer observer(GameTestHelper h) {
+        ServerPlayer pl = h.makeMockServerPlayerInLevel();
+        Vec3 at = Vec3.atBottomCenterOf(h.absolutePos(new BlockPos(0, FLOOR, 0)));
+        pl.moveTo(at.x, at.y, at.z);
+        return pl;
+    }
+
+    private static void leave(GameTestHelper h, ServerPlayer pl) {
+        h.getLevel().removePlayerImmediately(pl, Entity.RemovalReason.DISCARDED);
+    }
+
+    private static CivilianBody embody(GameTestHelper h, Persona p) {
+        PersonaBody b = bodies().embody(h.getLevel(), p).orElseThrow(() -> new AssertionError("não materializou"));
+        if (!(b instanceof CivilianBody c)) throw new AssertionError("o corpo deveria ser de espécie, veio " + b.getType());
+        return c;
+    }
+
+    private static void cleanup(Settlement s, Persona... ps) {
+        for (Persona p : ps) {
+            bodies().body(p.id()).ifPresent(Entity::discard);
+            sim().killPersona(p, 0);
+            sim().personas().remove(p.id());
+        }
+        sim().abandonSettlement(s);
+    }
+
+    /** Cada espécie ganha a sua entidade (definida no JSON da espécie). */
+    @GameTest(template = "empty")
+    public static void speciesGetTheirOwnBodies(GameTestHelper h) {
+        Settlement s = camp(h);
+        Persona g = resident(h, s, GOBLIN, Key.lwe("trader"), new BlockPos(2, FLOOR, 2));
+        Persona o = resident(h, s, OGRE, Key.lwe("warrior"), new BlockPos(6, FLOOR, 6));
+        CivilianBody gb = embody(h, g), ob = embody(h, o);
+        h.assertTrue(gb.getType() == LweEntities.GOBLIN.get(), "Goblin com corpo errado");
+        h.assertTrue(ob.getType() == LweEntities.OGRE.get(), "Ogro com corpo errado");
+        h.assertTrue(ob.isFighter() && !gb.isFighter(), "só o guerreiro anda armado");
+        cleanup(s, g, o);
+        h.succeed();
+    }
+
+    /** Com fome e comida no estoque, o corpo come de verdade (e a simulação abstrata não come por ele). */
+    @GameTest(template = "empty", timeoutTicks = 300)
+    public static void hungryBodyEatsFromTheStockpile(GameTestHelper h) {
+        h.getLevel().setDayTime(6000);
+        Settlement s = camp(h);
+        s.stockpile().add(BREAD, 5);
+        Persona p = resident(h, s, GOBLIN, Key.lwe("trader"), new BlockPos(4, FLOOR, 4));
+        p.needs().setHunger(0.8f);
+        ServerPlayer watcher = observer(h);
+        CivilianBody body = embody(h, p);
+        h.succeedWhen(() -> {
+            h.assertTrue(!body.isRemoved(), "o corpo foi desmaterializado: " + body.getRemovalReason() + " vivo=" + body.isAlive() + " dano=" + body.getLastDamageSource() + (body.getLastDamageSource() == null ? "" : " " + body.getLastDamageSource().getMsgId()) + " jogador=" + watcher.position() + " corpo=" + body.position());
+            h.assertTrue(s.stockpile().count(BREAD) < 5, "não comeu do estoque");
+            h.assertTrue(p.needs().hunger() < 0.8f, "a fome não baixou");
+            h.assertTrue(body.activity().orElse(null) == Activity.EAT, "a atividade mostrada não é comer");
+            cleanup(s, p);
+            leave(h, watcher);
+        });
+    }
+
+    /** Quem não anda armado foge de um monstro por perto. */
+    @GameTest(template = "empty", timeoutTicks = 200)
+    public static void unarmedGoblinFleesFromAMonster(GameTestHelper h) {
+        h.getLevel().setDayTime(6000);
+        Settlement s = camp(h);
+        Persona p = resident(h, s, GOBLIN, Key.lwe("trader"), new BlockPos(3, FLOOR, 3));
+        ServerPlayer watcher = observer(h);
+        CivilianBody body = embody(h, p);
+        Mob zombie = h.spawnWithNoFreeWill(EntityType.HUSK, new BlockPos(5, FLOOR, 5));   // husk: não queima no sol
+        double start = body.distanceTo(zombie);
+        h.succeedWhen(() -> {
+            h.assertTrue(!body.isRemoved(), "o corpo foi desmaterializado: " + body.getRemovalReason() + " vivo=" + body.isAlive() + " dano=" + body.getLastDamageSource() + (body.getLastDamageSource() == null ? "" : " " + body.getLastDamageSource().getMsgId()) + " jogador=" + watcher.position() + " corpo=" + body.position());
+            h.assertTrue(body.distanceTo(zombie) > start + 3, "o Goblin não fugiu (distância " + body.distanceTo(zombie) + ")");
+            zombie.discard();
+            cleanup(s, p);
+            leave(h, watcher);
+        });
+    }
+
+    /** O guerreiro enfrenta o monstro em vez de fugir. */
+    @GameTest(template = "empty", timeoutTicks = 300)
+    public static void armedOgreAttacksAMonster(GameTestHelper h) {
+        h.getLevel().setDayTime(6000);
+        Settlement s = camp(h);
+        Persona p = resident(h, s, OGRE, Key.lwe("warrior"), new BlockPos(2, FLOOR, 2));
+        ServerPlayer watcher = observer(h);
+        CivilianBody ogre = embody(h, p);
+        Mob zombie = h.spawnWithNoFreeWill(EntityType.HUSK, new BlockPos(6, FLOOR, 6));   // husk: não queima no sol
+        h.succeedWhen(() -> {
+            h.assertTrue(!ogre.isRemoved(), "o corpo foi desmaterializado");
+            h.assertTrue(zombie.getLastHurtByMob() == ogre, "o Ogro não atacou: alvo=" + net.tslat.smartbrainlib.util.BrainUtils.getMemory(ogre, net.minecraft.world.entity.ai.memory.MemoryModuleType.ATTACK_TARGET) + " dist=" + ogre.distanceTo(zombie) + " removido=" + ogre.getRemovalReason() + " vêHusk=" + java.util.Optional.ofNullable(net.tslat.smartbrainlib.util.BrainUtils.getMemory(ogre, net.minecraft.world.entity.ai.memory.MemoryModuleType.NEAREST_VISIBLE_LIVING_ENTITIES)).map(v -> v.contains(zombie)).orElse(null) + " ameaça=" + ogre.isThreat(zombie) + " lutador=" + ogre.isFighter() + " atividade=" + ogre.getBrain().getActiveNonCoreActivity());
+            zombie.discard();
+            cleanup(s, p);
+            leave(h, watcher);
+        });
+    }
+}

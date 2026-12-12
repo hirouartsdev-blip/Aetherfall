@@ -154,11 +154,25 @@ class RumorAndReputationTest {
         Settlement a = settlement(w, "Brejo", MOSSFANG_CLAN, 0, 0);
         List<Persona> inA = populate(w, a, 40);
         w.witness(attack(w, inA.get(0), a, 0), inA.subList(0, 1), 0);
-        for (long t = 0; t < DAY; t += 20) w.scheduler().tick(t, 50_000_000);
+        for (long t = 0; t < 400; t += 20) w.scheduler().tick(t, 50_000_000);
+        long early = inA.stream().filter(p -> !w.rumors().knownBy(p.id()).isEmpty()).count();
+        for (long t = 400; t < DAY; t += 20) w.scheduler().tick(t, 50_000_000);
         long knowers = inA.stream().filter(p -> !w.rumors().knownBy(p.id()).isEmpty()).count();
-        // Uma testemunha só conta para até maxTalksPerDay pessoas por dia; quem ouviu também reconta.
-        assertTrue(knowers > 2, "várias rodadas no mesmo dia: " + knowers);
-        assertTrue(knowers < 40, "mas não o assentamento inteiro em um dia: " + knowers);
+        // Várias rodadas no mesmo dia: quem ouviu também reconta.
+        assertTrue(knowers > early, "a notícia continuou se espalhando ao longo do dia: " + early + " -> " + knowers);
+        assertTrue(early < 40, "nos primeiros 20 segundos ainda não chegou a todos: " + early);
+    }
+
+    @Test
+    void nobodyTalksMoreThanTheDailyLimit() {
+        // Sem o limite, 120 rodadas por dia x 40 pessoas dariam milhares de conversas.
+        WorldSim w = world(13);
+        Settlement a = settlement(w, "Brejo", MOSSFANG_CLAN, 0, 0);
+        List<Persona> inA = populate(w, a, 40);
+        w.witness(attack(w, inA.get(0), a, 0), inA.subList(0, 1), 0);
+        int told = 0;
+        for (long t = 0; t < DAY; t += 200) told += w.gossipIn(a, t);
+        assertTrue(told <= 40 * SimConfig.DEFAULT.maxTalksPerDay(), "conversas no dia: " + told);
     }
 
     @Test

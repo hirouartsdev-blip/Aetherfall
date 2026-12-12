@@ -1,5 +1,7 @@
 package dev.aetherfall.lwe.world;
 
+import dev.aetherfall.lwe.sim.life.ProfessionDef;
+
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.google.gson.JsonElement;
@@ -37,8 +39,8 @@ public final class DefinitionsLoader extends SimpleJsonResourceReloadListener {
     protected void apply(Map<ResourceLocation, JsonElement> files, ResourceManager manager, ProfilerFiller profiler) {
         Definitions defs = parse(files);
         for (String p : defs.problems()) LivingWorld.LOG.warn("Definições: {}", p);
-        LivingWorld.LOG.info("Living World: {} espécies, {} facções, {} civilizações carregadas",
-                defs.allSpecies().size(), defs.allFactions().size(), defs.allCivilizations().size());
+        LivingWorld.LOG.info("Living World: {} espécies, {} facções, {} civilizações, {} profissões carregadas",
+                defs.allSpecies().size(), defs.allFactions().size(), defs.allCivilizations().size(), defs.allProfessions().size());
         LweServer.setDefinitions(defs);
     }
 
@@ -63,6 +65,7 @@ public final class DefinitionsLoader extends SimpleJsonResourceReloadListener {
                 case "species" -> decode(SpeciesDef.CODEC, json, file, b, b::species);
                 case "factions" -> decode(FactionDef.CODEC, json, file, b, b::faction);
                 case "civilizations" -> decode(CivilizationDef.CODEC, json, file, b, b::civilization);
+                case "professions" -> decode(ProfessionDef.CODEC, json, file, b, b::profession);
                 default -> b.problem("Tipo desconhecido '" + type + "' em " + file);
             }
         });

@@ -1,5 +1,9 @@
 package dev.aetherfall.lwe.sim.persona;
 
+import dev.aetherfall.lwe.sim.life.Inventory;
+import dev.aetherfall.lwe.sim.life.Needs;
+import java.util.List;
+
 import dev.aetherfall.lwe.sim.civ.Definitions;
 import dev.aetherfall.lwe.sim.civ.FactionDef;
 import dev.aetherfall.lwe.sim.civ.Personality;
@@ -35,7 +39,11 @@ public final class PersonaFactory {
             }
         }
         UUID id = new UUID(random.nextLong(), random.nextLong());
-        return new Persona(id, name, species, faction, Optional.empty(), Optional.empty(),
-                Personality.roll(s, random), new Mind(new EpisodicMemory(memoryCapacity)), where, now, 1f, true);
+        Personality personality = Personality.roll(s, random);
+        List<Key> known = s.professions().stream().filter(k -> defs.profession(k).isPresent()).toList();
+        Optional<Key> profession = known.isEmpty() ? Optional.empty() : Optional.of(known.get(random.nextInt(known.size())));
+        return new Persona(id, name, species, faction, profession, Optional.empty(),
+                personality, new Mind(new EpisodicMemory(memoryCapacity)), where, now, 1f, true,
+                new Inventory(s.carrySlots()), Needs.fresh());
     }
 }

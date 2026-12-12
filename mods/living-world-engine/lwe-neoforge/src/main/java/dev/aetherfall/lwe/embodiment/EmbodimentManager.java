@@ -1,5 +1,10 @@
 package dev.aetherfall.lwe.embodiment;
 
+import dev.aetherfall.lwe.sim.civ.SpeciesDef;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.entity.EntityType;
+
 import dev.aetherfall.lwe.LivingWorld;
 import dev.aetherfall.lwe.core.LweConfig;
 import dev.aetherfall.lwe.entity.LweEntities;
@@ -121,7 +126,7 @@ public final class EmbodimentManager {
             skippedUnloadedChunk++;
             return Optional.empty();
         }
-        PersonaBody body = LweEntities.PERSONA_BODY.get().create(level);
+        PersonaBody body = createBody(level, p);
         if (body == null) return Optional.empty();
         body.moveTo(p.location().x(), p.location().y(), p.location().z(), level.random.nextFloat() * 360f, 0f);
         body.bind(p.id());
@@ -131,6 +136,18 @@ public final class EmbodimentManager {
         bodies.put(p.id(), body);
         spawned++;
         return Optional.of(body);
+    }
+
+    /**
+     * Entidade da espécie ({@code body} no JSON da espécie). Sem definição, ou se a entidade não
+     * for um corpo de Persona, usa o corpo genérico.
+     */
+    private PersonaBody createBody(ServerLevel level, Persona p) {
+        Optional<EntityType<?>> type = sim.definitions().species(p.species())
+                .flatMap(SpeciesDef::body)
+                .flatMap(k -> BuiltInRegistries.ENTITY_TYPE.getOptional(ResourceLocation.fromNamespaceAndPath(k.namespace(), k.path())));
+        if (type.isPresent() && type.get().create(level) instanceof PersonaBody body) return body;
+        return LweEntities.PERSONA_BODY.get().create(level);
     }
 
     /** Devolve posição e vida do corpo para a Persona. */

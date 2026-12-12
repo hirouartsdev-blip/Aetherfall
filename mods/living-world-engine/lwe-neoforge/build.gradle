@@ -13,6 +13,17 @@ neoForge {
             programArgument '--nogui'
             systemProperty 'neoforge.enabledGameTestNamespaces', mod_id
         }
+        client {
+            client()
+            gameDirectory = project.file('run-client')
+            programArguments.addAll '--username', 'Tester', '--width', '1280', '--height', '720'
+            // Prévias automáticas (ferramenta de desenvolvimento): -PlwePreview=<roteiro>
+            if (project.hasProperty('lwePreview')) {
+                programArguments.addAll '--quickPlaySingleplayer', 'preview'
+                systemProperty 'livingworld.preview', project.property('lwePreview')
+            }
+            systemProperty 'neoforge.enabledGameTestNamespaces', mod_id
+        }
         gameTestServer {
             type = 'gameTestServer'
             systemProperty 'neoforge.enabledGameTestNamespaces', mod_id
@@ -31,8 +42,16 @@ neoForge {
     }
 }
 
+repositories {
+    maven { url = 'https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/' ; content { includeGroup 'software.bernie.geckolib' } }
+    maven { url = 'https://dl.cloudsmith.io/public/tslat/sbl/maven/' ; content { includeGroup 'net.tslat.smartbrainlib' } }
+}
+
 dependencies {
     implementation project(':lwe-sim')
+    // Mesmas versões que o Aetherfall usa (D8 e decisão GeckoLib de 2026-12-12).
+    implementation "software.bernie.geckolib:geckolib-neoforge-${minecraft_version}:${geckolib_version}"
+    implementation "net.tslat.smartbrainlib:SmartBrainLib-neoforge-${minecraft_version}:${sbl_version}"
 }
 
 // lwe-sim vai embutido no jar do mod (são classes nossas).
@@ -56,6 +75,8 @@ var generateModMetadata = tasks.register('generateModMetadata', ProcessResources
             mod_license            : mod_license,
             mod_version            : mod_version,
             mod_authors            : mod_authors,
+            geckolib_version       : geckolib_version,
+            sbl_version            : sbl_version,
     ]
     inputs.properties replaceProperties
     expand replaceProperties

@@ -4,6 +4,8 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import dev.aetherfall.lwe.sim.civ.Personality;
 import dev.aetherfall.lwe.sim.id.Key;
+import dev.aetherfall.lwe.sim.life.Inventory;
+import dev.aetherfall.lwe.sim.life.Needs;
 import dev.aetherfall.lwe.sim.memory.Mind;
 import dev.aetherfall.lwe.sim.memory.Subject;
 import dev.aetherfall.lwe.sim.persist.Codecs;
@@ -17,6 +19,9 @@ import java.util.UUID;
  * A entidade no mundo é só o "corpo" temporário desta Persona.
  */
 public final class Persona {
+    /** Usado para saves anteriores ao inventário (o limite real vem da espécie). */
+    public static final int DEFAULT_CARRY_SLOTS = 9;
+
     public static final Codec<Persona> CODEC = RecordCodecBuilder.create(i -> i.group(
             Codecs.UUID_CODEC.fieldOf("id").forGetter(Persona::id),
             Codec.STRING.fieldOf("name").forGetter(Persona::name),
@@ -29,8 +34,12 @@ public final class Persona {
             Location.CODEC.fieldOf("location").forGetter(Persona::location),
             Codec.LONG.fieldOf("born").forGetter(Persona::bornTick),
             Codec.floatRange(0f, 1f).optionalFieldOf("health", 1f).forGetter(Persona::health),
-            Codec.BOOL.optionalFieldOf("alive", true).forGetter(Persona::alive)
-    ).apply(i, Persona::new));
+            Codec.BOOL.optionalFieldOf("alive", true).forGetter(Persona::alive),
+            Inventory.CODEC.optionalFieldOf("inventory").forGetter(p -> Optional.of(p.inventory)),
+            Needs.CODEC.optionalFieldOf("needs").forGetter(p -> Optional.of(p.needs))
+    ).apply(i, (id, name, species, faction, profession, home, personality, mind, location, born, health, alive, inv, needs) ->
+            new Persona(id, name, species, faction, profession, home, personality, mind, location, born, health, alive,
+                    inv.orElseGet(() -> new Inventory(DEFAULT_CARRY_SLOTS)), needs.orElseGet(Needs::fresh))));
 
     private final UUID id;
     private String name;
@@ -44,10 +53,12 @@ public final class Persona {
     private final long bornTick;
     private float health;
     private boolean alive;
+    private final Inventory inventory;
+    private final Needs needs;
 
     public Persona(UUID id, String name, Key species, Optional<Key> faction, Optional<Key> profession,
                    Optional<UUID> home, Personality personality, Mind mind, Location location,
-                   long bornTick, float health, boolean alive) {
+                   long bornTick, float health, boolean alive, Inventory inventory, Needs needs) {
         this.id = id;
         this.name = name;
         this.species = species;
@@ -60,6 +71,8 @@ public final class Persona {
         this.bornTick = bornTick;
         this.health = health;
         this.alive = alive;
+        this.inventory = inventory;
+        this.needs = needs;
     }
 
     public UUID id() { return id; }
@@ -74,6 +87,9 @@ public final class Persona {
     public long bornTick() { return bornTick; }
     public float health() { return health; }
     public boolean alive() { return alive; }
+    /** O que a Persona carrega consigo. */
+    public Inventory inventory() { return inventory; }
+    public Needs needs() { return needs; }
 
     public Subject asSubject() {
         return Subject.persona(id);

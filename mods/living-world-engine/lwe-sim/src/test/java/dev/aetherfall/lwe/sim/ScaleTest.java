@@ -25,16 +25,20 @@ import static org.junit.jupiter.api.Assertions.*;
  * e perdão passando pelo agendador com orçamento de 2 ms por tick. Mede o pior tick.
  */
 class ScaleTest {
-    record Result(long knowers, long maxTickNanos, long digest, long over3ms, long p999, String worstJob) {}
+    record Result(long starved, long knowers, long maxTickNanos, long digest, long over3ms, long p999, String worstJob) {}
 
     static Result run(long seed) {
         WorldSim w = world(seed, new SimConfig(5000, 32, 16, 0.8f, 0.15f, 4, 8, 4));
+        w.setCatalog(LifeTest.FOOD);
         SplittableRandom r = new SplittableRandom(seed);
         List<Settlement> settlements = new ArrayList<>();
         for (int i = 0; i < 50; i++) {
             Settlement s = settlement(w, "s" + i, i % 2 == 0 ? MOSSFANG_CLAN : IRONBELLY_CLAN, r.nextInt(-20000, 20000), r.nextInt(-20000, 20000));
             settlements.add(s);
             for (int j = 0; j < 40; j++) resident(w, s, "p" + i + "-" + j, j % 5 == 0 ? OGRE : GOBLIN);
+            // Comida para os 100 dias (senão todos morrem de fome, que é o comportamento correto).
+            s.stockpile().setSlots(300);
+            s.stockpile().add(LifeTest.BREAD, 300 * 64);
         }
         List<UUID> players = List.of(UUID.randomUUID(), UUID.randomUUID(), UUID.randomUUID());
         long maxTick = 0;
@@ -71,7 +75,8 @@ class ScaleTest {
         java.util.Arrays.sort(sorted);
         String worst = w.scheduler().stats().stream().max(java.util.Comparator.comparingLong(x -> x.maxNanos()))
                 .map(x -> x.name() + " " + x.maxNanos() / 1000 + "µs").orElse("");
-        return new Result(knowers, maxTick, digest, over, sorted[(int) (n * 0.999)], worst);
+        long starved = w.personas().all().stream().filter(p -> !p.alive()).count();
+        return new Result(starved, knowers, maxTick, digest, over, sorted[(int) (n * 0.999)], worst);
     }
 
     @Test
@@ -82,6 +87,7 @@ class ScaleTest {
         System.out.printf("ScaleTest: %.1f s para 100 dias; pior tick %.2f ms; p99.9 %.3f ms; ticks > 3 ms após aquecer: %d; pior trabalho: %s; %d Personas sabem de algo%n",
                 seconds, res.maxTickNanos() / 1e6, res.p999() / 1e6, res.over3ms(), res.worstJob(), res.knowers());
         assertTrue(res.knowers() > 100, "os boatos circularam");
+        assertEquals(0, res.starved(), "com comida no estoque ninguém morre de fome");
         assertTrue(seconds < 120, "100 dias simulados em menos de 2 minutos");
         // O orçamento é verificado entre unidades de trabalho: um tick pode passar um pouco.
         assertTrue(res.maxTickNanos() < 25_000_000, "nenhum tick acima de 25 ms: " + res.maxTickNanos() / 1e6 + " ms");

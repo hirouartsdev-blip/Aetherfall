@@ -82,7 +82,7 @@ public final class LweGameTests {
         h.assertTrue(bodies().body(p.id()).isEmpty(), "o corpo continuou registrado");
         h.assertTrue(p.alive(), "a Persona morreu ao descarregar");
         h.assertTrue(p.location().distanceSqr(DimensionKeys.location(h.getLevel(), moved)) < 0.01, "posição não voltou para a Persona");
-        h.assertTrue(Math.abs(p.health() - 7f / 20f) < 1e-4, "vida não voltou para a Persona: " + p.health());
+        h.assertTrue(Math.abs(p.health() - 7f / first.getMaxHealth()) < 1e-4, "vida não voltou para a Persona: " + p.health());
 
         PersonaBody second = bodies().embody(h.getLevel(), p).orElseThrow(() -> new AssertionError("não rematerializou"));
         h.assertTrue(second != first, "reaproveitou a entidade antiga");

@@ -1,5 +1,7 @@
 package dev.aetherfall.lwe.core;
 
+import dev.aetherfall.lwe.life.ItemCatalogs;
+
 import dev.aetherfall.lwe.LivingWorld;
 import dev.aetherfall.lwe.embodiment.EmbodimentManager;
 import dev.aetherfall.lwe.sim.civ.Definitions;
@@ -34,6 +36,12 @@ public final class LweServer {
         this.sim = sim;
         this.scheduler = scheduler;
         this.embodiment = sim == null ? null : new EmbodimentManager(server, sim, scheduler);
+        if (sim != null) {
+            sim.setCatalog(ItemCatalogs.fromRegistry());
+            // As rotinas seguem o relógio do Overworld (dormir pula a noite, /time set muda a hora).
+            sim.setDayTime(tick -> server.overworld().getDayTime());
+            sim.setEmbodied(id -> embodiment.body(id).isPresent());
+        }
     }
 
     public static void start(MinecraftServer server) {

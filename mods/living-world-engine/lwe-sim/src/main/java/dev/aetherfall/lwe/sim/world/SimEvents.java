@@ -13,6 +13,9 @@ public final class SimEvents {
 
     public record PersonaDied(long tick, UUID persona) implements DomainEvent {}
 
+    /** Morreu de fome (publicado antes de {@link PersonaDied}). */
+    public record Starved(long tick, UUID persona) implements DomainEvent {}
+
     public record MemoryChanged(long tick, UUID persona, Subject about) implements DomainEvent {}
 
     public record RumorLearned(long tick, UUID persona, UUID rumor, int hops) implements DomainEvent {}

@@ -34,6 +34,19 @@ class DefinitionsTest {
     }
 
     @Test
+    void sameTickCreationsNeverRepeatIds() {
+        // Bug achado no GameTest: a semente usava o tamanho da lista, que volta ao mesmo valor
+        // quando alguém é removido no mesmo tick, e a Persona nova herdava o ID da removida.
+        WorldSim w = world(1);
+        Persona a = w.createPersona("A", GOBLIN, Optional.of(MOSSFANG_CLAN), at(0, 0), 5).orElseThrow();
+        w.personas().remove(a.id());
+        Persona b = w.createPersona("B", GOBLIN, Optional.of(MOSSFANG_CLAN), at(0, 0), 5).orElseThrow();
+        Persona c = w.createPersona("C", GOBLIN, Optional.of(MOSSFANG_CLAN), at(0, 0), 5).orElseThrow();
+        assertNotEquals(a.id(), b.id());
+        assertNotEquals(b.id(), c.id());
+    }
+
+    @Test
     void refusesInvalidMemberships() {
         WorldSim w = world(1);
         assertThrows(IllegalArgumentException.class,
@@ -47,8 +60,8 @@ class DefinitionsTest {
     @Test
     void validationDropsBrokenFactionsAndReportsWhy() {
         Definitions d = Definitions.builder()
-                .species(new SpeciesDef(GOBLIN, true, 100, java.util.Map.of(), List.of(), Optional.empty()))
-                .species(new SpeciesDef(ZOMBIE, false, 100, java.util.Map.of(), List.of(), Optional.empty()))
+                .species(new SpeciesDef(GOBLIN, true, 100, java.util.Map.of(), List.of(), Optional.empty(), 9))
+                .species(new SpeciesDef(ZOMBIE, false, 100, java.util.Map.of(), List.of(), Optional.empty(), 9))
                 .faction(new FactionDef(Key.lwe("a"), "A", Optional.of(Key.lwe("nao_existe")), List.of(), List.of(), FactionValues.DEFAULT))
                 .faction(new FactionDef(Key.lwe("b"), "B", Optional.empty(), List.of(Key.lwe("elfo")), List.of(), FactionValues.DEFAULT))
                 .faction(new FactionDef(Key.lwe("c"), "C", Optional.empty(), List.of(ZOMBIE), List.of(), FactionValues.DEFAULT))

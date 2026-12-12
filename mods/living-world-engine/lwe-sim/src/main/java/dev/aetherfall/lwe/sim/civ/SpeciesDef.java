@@ -17,16 +17,18 @@ import java.util.Optional;
  * @param inclinations tendências de personalidade; traços ausentes usam {@link Inclination#NEUTRAL}
  * @param professions  profissões que a espécie pode exercer
  * @param body         tipo de entidade usado como corpo quando a Persona é materializada
+ * @param carrySlots   quantas pilhas de itens um indivíduo consegue carregar
  */
 public record SpeciesDef(Key id, boolean sentient, int lifespanDays, Map<Trait, Inclination> inclinations,
-                         List<Key> professions, Optional<Key> body) {
+                         List<Key> professions, Optional<Key> body, int carrySlots) {
     public static final Codec<SpeciesDef> CODEC = RecordCodecBuilder.create(i -> i.group(
             Key.CODEC.fieldOf("id").forGetter(SpeciesDef::id),
             Codec.BOOL.optionalFieldOf("sentient", true).forGetter(SpeciesDef::sentient),
             Codec.intRange(1, 1_000_000).optionalFieldOf("lifespan_days", 400).forGetter(SpeciesDef::lifespanDays),
             Codec.unboundedMap(Trait.CODEC, Inclination.CODEC).optionalFieldOf("inclinations", Map.of()).forGetter(SpeciesDef::inclinations),
             Key.CODEC.listOf().optionalFieldOf("professions", List.of()).forGetter(SpeciesDef::professions),
-            Key.CODEC.optionalFieldOf("body").forGetter(SpeciesDef::body)
+            Key.CODEC.optionalFieldOf("body").forGetter(SpeciesDef::body),
+            Codec.intRange(0, 256).optionalFieldOf("carry_slots", 9).forGetter(SpeciesDef::carrySlots)
     ).apply(i, SpeciesDef::new));
 
     public SpeciesDef {

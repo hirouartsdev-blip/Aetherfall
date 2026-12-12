@@ -45,6 +45,13 @@ public final class Communities {
         epoch++;
     }
 
+    /** Remove o assentamento (abandonado ou destruído). Os moradores ficam sem casa. */
+    public Optional<Settlement> removeSettlement(UUID id) {
+        Settlement s = settlements.remove(id);
+        if (s != null) epoch++;
+        return Optional.ofNullable(s);
+    }
+
     public void addGroup(Group g) {
         groups.put(g.id(), g);
         for (UUID m : g.members()) groupsOfPersona.computeIfAbsent(m, k -> new ArrayList<>()).add(g.id());

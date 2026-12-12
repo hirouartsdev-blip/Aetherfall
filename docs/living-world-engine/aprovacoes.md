@@ -81,3 +81,10 @@ Resposta: "Eu só reprovo o avião e a casa do engenheiro, o resto eu aprovo".
 | D3 Ogros | "Se vc acha q consegue criar ogros tão bons quanto os de Kings and monsters pode criar" | Em aberto. O comportamento posso fazer melhor; a arte (modelo, textura e animação) é o risco. O K&M tem 10 tipos de Ogro, com animações GeckoLib de 40 a 270 KB cada, feitas à mão. Proposta: protótipo visual de 1 Ogro, mostrado em imagens e vídeo para você comparar antes de seguir |
 | D5 Canhões | "Faz oq quiser" | Canhão próprio simples primeiro, compatibilidade opcional com Create Big Cannons depois |
 | D12 Repositório | "Vc escolhe" | Pasta `mods/living-world-engine/` neste repositório |
+
+## GeckoLib como dependência obrigatória (2026-12-12)
+
+Pergunta: usar o GeckoLib (4.9.3, MIT, já no pack) como dependência obrigatória para os modelos e animações dos Goblins e Ogros?
+Resposta: "Sim, usar GeckoLib (Recomendado)".
+
+Junto com a D8 (SmartBrainLib 1.16.11, MPL-2.0, já no pack), o mod passa a exigir: NeoForge, GeckoLib ≥ 4.9.3 e SmartBrainLib ≥ 1.16.11. Nenhuma das duas bibliotecas é copiada para dentro do nosso jar; são usadas como mods separados.

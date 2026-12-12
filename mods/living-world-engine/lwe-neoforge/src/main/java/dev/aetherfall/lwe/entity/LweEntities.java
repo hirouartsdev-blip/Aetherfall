@@ -22,6 +22,22 @@ public final class LweEntities {
                     .clientTrackingRange(10)
                     .build(LivingWorld.MOD_ID + ":persona_body"));
 
+    /** Goblin: pequeno, ágil, engenheiro e comerciante. */
+    public static final DeferredHolder<EntityType<?>, EntityType<CivilianBody>> GOBLIN = ENTITIES.register("goblin",
+            () -> EntityType.Builder.of(CivilianBody::new, MobCategory.MISC)
+                    .sized(0.6f, 1.25f)
+                    .eyeHeight(1.05f)
+                    .clientTrackingRange(10)
+                    .build(LivingWorld.MOD_ID + ":goblin"));
+
+    /** Ogro: grande e forte; carrega, constrói e luta. */
+    public static final DeferredHolder<EntityType<?>, EntityType<CivilianBody>> OGRE = ENTITIES.register("ogre",
+            () -> EntityType.Builder.of(CivilianBody::new, MobCategory.MISC)
+                    .sized(1.3f, 2.7f)
+                    .eyeHeight(2.35f)
+                    .clientTrackingRange(10)
+                    .build(LivingWorld.MOD_ID + ":ogre"));
+
     private LweEntities() {}
 
     public static void register(IEventBus modBus) {
@@ -31,5 +47,7 @@ public final class LweEntities {
 
     private static void attributes(EntityAttributeCreationEvent event) {
         event.put(PERSONA_BODY.get(), PersonaBody.createAttributes().build());
+        event.put(GOBLIN.get(), CivilianBody.goblinAttributes().build());
+        event.put(OGRE.get(), CivilianBody.ogreAttributes().build());
     }
 }

@@ -1,0 +1,250 @@
+package dev.aetherfall.lwe.entity;
+
+import dev.aetherfall.lwe.core.LweServer;
+import dev.aetherfall.lwe.entity.ai.FleeDanger;
+import dev.aetherfall.lwe.entity.ai.RoutineStep;
+import dev.aetherfall.lwe.sim.life.Activity;
+import dev.aetherfall.lwe.sim.life.ProfessionDef;
+import dev.aetherfall.lwe.sim.persona.Persona;
+import dev.aetherfall.lwe.sim.world.WorldSim;
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.PathfinderMob;
+import net.minecraft.world.entity.ai.Brain;
+import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.monster.Enemy;
+import net.minecraft.world.level.Level;
+import net.tslat.smartbrainlib.api.SmartBrainOwner;
+import net.tslat.smartbrainlib.api.core.BrainActivityGroup;
+import net.tslat.smartbrainlib.api.core.SmartBrainProvider;
+import net.tslat.smartbrainlib.api.core.behaviour.FirstApplicableBehaviour;
+import net.tslat.smartbrainlib.api.core.behaviour.custom.attack.AnimatableMeleeAttack;
+import net.tslat.smartbrainlib.api.core.behaviour.custom.look.LookAtTarget;
+import net.tslat.smartbrainlib.api.core.behaviour.custom.move.FloatToSurfaceOfFluid;
+import net.tslat.smartbrainlib.api.core.behaviour.custom.move.MoveToWalkTarget;
+import net.tslat.smartbrainlib.api.core.behaviour.custom.path.SetWalkTargetToAttackTarget;
+import net.tslat.smartbrainlib.api.core.behaviour.custom.target.InvalidateAttackTarget;
+import net.tslat.smartbrainlib.api.core.behaviour.custom.target.SetPlayerLookTarget;
+import net.tslat.smartbrainlib.api.core.behaviour.custom.target.TargetOrRetaliate;
+import net.tslat.smartbrainlib.api.core.sensor.ExtendedSensor;
+import net.tslat.smartbrainlib.api.core.sensor.vanilla.HurtBySensor;
+import net.tslat.smartbrainlib.api.core.sensor.vanilla.NearbyLivingEntitySensor;
+import net.tslat.smartbrainlib.api.core.sensor.vanilla.NearbyPlayersSensor;
+import software.bernie.geckolib.animatable.GeoEntity;
+import software.bernie.geckolib.animatable.instance.AnimatableInstanceCache;
+import software.bernie.geckolib.animation.AnimatableManager;
+import software.bernie.geckolib.animation.AnimationController;
+import software.bernie.geckolib.animation.PlayState;
+import software.bernie.geckolib.animation.RawAnimation;
+import software.bernie.geckolib.util.GeckoLibUtil;
+
+import java.util.List;
+import java.util.Optional;
+
+/**
+ * Corpo de um membro de uma sociedade (Goblin, Ogro…): modelo e animações do GeckoLib e IA do
+ * SmartBrainLib. Toda decisão de rotina vem da simulação ({@link WorldSim#activityOf}), para que o
+ * corpo e a Persona distante sigam exatamente a mesma regra.
+ */
+public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOwner<CivilianBody> {
+    /** Atividade atual (ordinal de {@link Activity}; -1 = nenhuma), enviada ao cliente para a animação. */
+    private static final EntityDataAccessor<Byte> ACTIVITY = SynchedEntityData.defineId(CivilianBody.class, EntityDataSerializers.BYTE);
+    /** Comendo neste momento (para a animação de comer). */
+    private static final EntityDataAccessor<Boolean> EATING = SynchedEntityData.defineId(CivilianBody.class, EntityDataSerializers.BOOLEAN);
+
+    static final RawAnimation IDLE = RawAnimation.begin().thenLoop("idle");
+    static final RawAnimation WALK = RawAnimation.begin().thenLoop("walk");
+    static final RawAnimation RUN = RawAnimation.begin().thenLoop("run");
+    static final RawAnimation WORK = RawAnimation.begin().thenLoop("work");
+    static final RawAnimation SLEEP = RawAnimation.begin().thenLoop("sleep");
+    static final RawAnimation EAT = RawAnimation.begin().thenLoop("eat");
+    static final RawAnimation ATTACK = RawAnimation.begin().thenPlay("attack");
+
+    private final AnimatableInstanceCache geoCache = GeckoLibUtil.createInstanceCache(this);
+    private int eatingTicks;
+
+    public CivilianBody(EntityType<? extends PathfinderMob> type, Level level) {
+        super(type, level);
+    }
+
+    public static AttributeSupplier.Builder goblinAttributes() {
+        return Mob.createMobAttributes()
+                .add(Attributes.MAX_HEALTH, 14.0)
+                .add(Attributes.MOVEMENT_SPEED, 0.3)
+                .add(Attributes.ATTACK_DAMAGE, 2.0)
+                .add(Attributes.FOLLOW_RANGE, 24.0);
+    }
+
+    public static AttributeSupplier.Builder ogreAttributes() {
+        return Mob.createMobAttributes()
+                .add(Attributes.MAX_HEALTH, 60.0)
+                .add(Attributes.MOVEMENT_SPEED, 0.23)
+                .add(Attributes.ATTACK_DAMAGE, 9.0)
+                .add(Attributes.ATTACK_KNOCKBACK, 1.2)
+                .add(Attributes.KNOCKBACK_RESISTANCE, 0.6)
+                .add(Attributes.STEP_HEIGHT, 1.0)
+                .add(Attributes.FOLLOW_RANGE, 24.0);
+    }
+
+    @Override
+    protected void defineSynchedData(SynchedEntityData.Builder builder) {
+        super.defineSynchedData(builder);
+        builder.define(ACTIVITY, (byte) -1);
+        builder.define(EATING, false);
+    }
+
+    @Override
+    protected void registerGoals() {
+        // Sem Goals: a IA é o Brain do SmartBrainLib.
+    }
+
+    // ------------------------------------------------------------------ ligação com a simulação
+
+    public Optional<WorldSim> sim() {
+        return LweServer.get().flatMap(LweServer::sim);
+    }
+
+    public Optional<Persona> persona() {
+        return personaId().flatMap(id -> sim().flatMap(s -> s.personas().get(id)));
+    }
+
+    public Optional<ProfessionDef> profession() {
+        return persona().flatMap(p -> sim().flatMap(s -> s.professionOf(p)));
+    }
+
+    /** Anda armado e defende o assentamento (guerreiros, guardas). */
+    public boolean isFighter() {
+        return profession().map(ProfessionDef::armed).orElse(false);
+    }
+
+    public Optional<Activity> activity() {
+        byte b = entityData.get(ACTIVITY);
+        return b < 0 || b >= Activity.values().length ? Optional.empty() : Optional.of(Activity.values()[b]);
+    }
+
+    public void setActivity(Activity a) {
+        entityData.set(ACTIVITY, (byte) a.ordinal());
+    }
+
+    public boolean isEating() {
+        return entityData.get(EATING);
+    }
+
+    /** Começa a animação de comer por alguns segundos. */
+    public void startEating(int ticks) {
+        eatingTicks = ticks;
+        entityData.set(EATING, true);
+    }
+
+    /**
+     * Para prévias e para administradores: {@code /summon livingworld:goblin ~ ~ ~ {LwePose:"work"}}
+     * cria um corpo sem Persona parado na animação pedida.
+     */
+    @Override
+    public void readAdditionalSaveData(net.minecraft.nbt.CompoundTag tag) {
+        super.readAdditionalSaveData(tag);
+        if (tag.contains("LwePose")) {
+            String pose = tag.getString("LwePose").toUpperCase(java.util.Locale.ROOT);
+            if (pose.equals("EAT")) startEating(Integer.MAX_VALUE);
+            else for (Activity a : Activity.values()) if (a.name().equals(pose)) setActivity(a);
+        }
+    }
+
+    @Override
+    public void aiStep() {
+        super.aiStep();
+        if (!level().isClientSide && eatingTicks > 0 && --eatingTicks == 0) entityData.set(EATING, false);
+    }
+
+    // ------------------------------------------------------------------ SmartBrainLib
+
+    @Override
+    protected Brain.Provider<?> brainProvider() {
+        return new SmartBrainProvider<>(this);
+    }
+
+    @Override
+    protected void customServerAiStep() {
+        tickBrain(this);
+    }
+
+    @Override
+    public List<? extends ExtendedSensor<? extends CivilianBody>> getSensors() {
+        return List.of(
+                // Varreduras espaçadas: um corpo não precisa olhar em volta a cada tick.
+                new NearbyLivingEntitySensor<CivilianBody>().setRadius(16, 6).setScanRate(e -> 20),
+                new NearbyPlayersSensor<CivilianBody>().setRadius(10).setScanRate(e -> 40),
+                new HurtBySensor<CivilianBody>());
+    }
+
+    @Override
+    public BrainActivityGroup<? extends CivilianBody> getCoreTasks() {
+        return BrainActivityGroup.coreTasks(
+                new FloatToSurfaceOfFluid<>(),
+                new LookAtTarget<>(),
+                new MoveToWalkTarget<>());
+    }
+
+    @Override
+    public BrainActivityGroup<? extends CivilianBody> getIdleTasks() {
+        return BrainActivityGroup.idleTasks(
+                new FirstApplicableBehaviour<CivilianBody>(
+                        // Quem é armado defende; quem não é foge (ver FleeDanger).
+                        new TargetOrRetaliate<CivilianBody>()
+                                .attackablePredicate(this::isThreat)
+                                .isAllyIf((self, other) -> other instanceof CivilianBody c && self.isAlly(c))
+                                .alertAlliesWhen((self, attacker) -> true)
+                                .startCondition(CivilianBody::isFighter),
+                        new FleeDanger(),
+                        new SetPlayerLookTarget<CivilianBody>().lookPredicate((self, player) -> self.distanceToSqr(player) < 36)
+                                .cooldownForBetween(40, 120),
+                        new RoutineStep()));
+    }
+
+    @Override
+    public BrainActivityGroup<? extends CivilianBody> getFightTasks() {
+        return BrainActivityGroup.fightTasks(
+                new InvalidateAttackTarget<CivilianBody>().invalidateIf((self, target) -> !target.isAlive() || self.distanceToSqr(target) > 24 * 24),
+                new SetWalkTargetToAttackTarget<CivilianBody>().speedMod((self, target) -> 1.15f),
+                new AnimatableMeleeAttack<CivilianBody>(6).whenStarting(e -> e.triggerAnim("action", "attack")));
+    }
+
+    /** Monstros instintivos são ameaça para todas as sociedades (regra 12). */
+    public boolean isThreat(LivingEntity e) {
+        return e.isAlive() && e instanceof Enemy && !(e instanceof CivilianBody);
+    }
+
+    public boolean isAlly(CivilianBody other) {
+        Optional<Persona> me = persona(), them = other.persona();
+        return me.isPresent() && them.isPresent() && me.get().faction().isPresent()
+                && me.get().faction().equals(them.get().faction());
+    }
+
+    // ------------------------------------------------------------------ GeckoLib
+
+    @Override
+    public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
+        controllers.add(new AnimationController<>(this, "main", 5, state -> {
+            if (isEating()) return state.setAndContinue(EAT);
+            Activity a = activity().orElse(null);
+            if (state.isMoving()) {
+                return state.setAndContinue(getDeltaMovement().horizontalDistanceSqr() > 0.012 ? RUN : WALK);
+            }
+            if (a == Activity.SLEEP) return state.setAndContinue(SLEEP);
+            if (a == Activity.WORK) return state.setAndContinue(WORK);
+            return state.setAndContinue(IDLE);
+        }));
+        controllers.add(new AnimationController<>(this, "action", 0, state -> PlayState.STOP)
+                .triggerableAnim("attack", ATTACK));
+    }
+
+    @Override
+    public AnimatableInstanceCache getAnimatableInstanceCache() {
+        return geoCache;
+    }
+}

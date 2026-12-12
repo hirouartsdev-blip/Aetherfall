@@ -1,5 +1,10 @@
 package dev.aetherfall.lwe.sim.world;
 
+import dev.aetherfall.lwe.sim.life.*;
+import it.unimi.dsi.fastutil.objects.Object2LongOpenHashMap;
+import java.util.function.LongUnaryOperator;
+import java.util.function.Predicate;
+
 import dev.aetherfall.lwe.sim.civ.Definitions;
 import dev.aetherfall.lwe.sim.civ.DiplomacyTable;
 import dev.aetherfall.lwe.sim.id.Key;
@@ -54,9 +59,20 @@ public final class WorldSim {
     private final BudgetScheduler scheduler;
     /** Conversas já feitas hoje por Persona: [dia, quantidade]. Não precisa ser salvo. */
     private final Map<UUID, long[]> talksToday = new HashMap<>();
+    private long creations;
     private int gossipCursor;
     private int forgivenessCursor;
     private long forgivenessDay = Long.MIN_VALUE;
+    private LifeConfig lifeConfig = LifeConfig.DEFAULT;
+    private ItemCatalog catalog = ItemCatalog.EMPTY;
+    /** Relógio do mundo (dayTime do Minecraft). Nos testes, igual ao tick. */
+    private LongUnaryOperator dayTime = tick -> tick;
+    /** Personas com corpo no mundo: elas comem pela IA do corpo, não pela simulação abstrata. */
+    private Predicate<UUID> embodied = id -> false;
+    /** Último tick em que as necessidades de cada Persona foram atualizadas. Não precisa ser salvo. */
+    private final Object2LongOpenHashMap<UUID> lastLife = new Object2LongOpenHashMap<>();
+    private List<Persona> lifeRound = List.of();
+    private int lifeCursor;
 
     public WorldSim(Definitions defs, SimConfig config, WorldData data, BudgetScheduler scheduler) {
         this.defs = defs;
@@ -72,6 +88,7 @@ public final class WorldSim {
         });
         scheduler.register("livingworld:gossip", 200, 7, this::gossipSlice);
         scheduler.register("livingworld:forgiveness", 1200, 13, this::forgivenessSlice);
+        scheduler.register("livingworld:life", 1000, 3, this::lifeSlice);
         scheduler.register("livingworld:rumor-gc", SimTime.TICKS_PER_DAY, 101, (tick, budget) -> {
             data.rumors.collectGarbage();
             return true;
@@ -103,13 +120,29 @@ public final class WorldSim {
         data.personas.setLimit(config.maxPersonas());
     }
 
+    public LifeConfig lifeConfig() { return lifeConfig; }
+    public void setLifeConfig(LifeConfig c) { this.lifeConfig = c; }
+    public ItemCatalog catalog() { return catalog; }
+    public void setCatalog(ItemCatalog c) { this.catalog = c; }
+    public void setDayTime(LongUnaryOperator dayTimeOfTick) { this.dayTime = dayTimeOfTick; }
+    public void setEmbodied(Predicate<UUID> embodied) { this.embodied = embodied; }
+
     // ------------------------------------------------------------------ Personas
 
     /** Cria e registra uma Persona; vazio se o limite de Personas foi atingido. */
     public Optional<Persona> createPersona(String name, Key species, Optional<Key> faction, Location where, long now) {
-        SplittableRandom random = new SplittableRandom(data.seed ^ now * 0x9E3779B97F4A7C15L ^ data.personas.size());
-        Persona p = new PersonaFactory(defs, config.memoryCapacity()).create(name, species, faction, where, now, random);
-        if (!data.personas.add(p)) return Optional.empty();
+        // A semente combina o mundo, o tick e um contador que só cresce: duas Personas criadas no
+        // mesmo tick nunca repetem a semente, mesmo que alguém tenha sido removido entre elas.
+        PersonaFactory factory = new PersonaFactory(defs, config.memoryCapacity());
+        long salt = ++creations;
+        Persona p;
+        int attempt = 0;
+        do {
+            SplittableRandom random = new SplittableRandom(data.seed ^ now * 0x9E3779B97F4A7C15L
+                    ^ salt * 0xBF58476D1CE4E5B9L ^ attempt * 0x94D049BB133111EBL);
+            p = factory.create(name, species, faction, where, now, random);
+        } while (data.personas.get(p.id()).isPresent() && ++attempt < 16);
+        if (data.personas.get(p.id()).isPresent() || !data.personas.add(p)) return Optional.empty();
         bus.publish(new SimEvents.PersonaCreated(now, p.id()));
         return Optional.of(p);
     }
@@ -120,6 +153,7 @@ public final class WorldSim {
         data.communities.forget(p.id());
         data.rumors.forgetPersona(p.id());
         talksToday.remove(p.id());
+        lastLife.removeLong(p.id());
         epochs.bumpAll();
         bus.publish(new SimEvents.PersonaDied(now, p.id()));
     }
@@ -131,6 +165,16 @@ public final class WorldSim {
     public boolean moveIn(Settlement s, Persona p) {
         p.setHome(Optional.of(s.id()));
         return data.communities.moveIn(s, p.id());
+    }
+
+    /** O assentamento deixa de existir; os moradores continuam vivos, mas sem casa. */
+    public void abandonSettlement(Settlement s) {
+        for (UUID id : s.residentList()) {
+            data.personas.get(id).filter(p -> p.home().filter(s.id()::equals).isPresent())
+                    .ifPresent(p -> p.setHome(Optional.empty()));
+        }
+        data.communities.removeSettlement(s.id());
+        epochs.bumpAll();
     }
 
     public boolean join(Group g, Persona p) {
@@ -390,6 +434,97 @@ public final class WorldSim {
             for (Subject s : p.mind().knownSubjects()) forgive(p, s, tick);
         }
         forgivenessCursor = 0;
+        return true;
+    }
+
+    // ------------------------------------------------------------------ vida diária
+
+    public Optional<ProfessionDef> professionOf(Persona p) {
+        return p.profession().flatMap(defs::profession);
+    }
+
+    /** Troca a profissão; recusa se a espécie não exerce essa profissão ou se ela não existe. */
+    public boolean assignProfession(Persona p, Key profession) {
+        boolean allowed = defs.profession(profession).isPresent()
+                && defs.species(p.species()).map(s -> s.professions().contains(profession)).orElse(false);
+        if (allowed) p.setProfession(Optional.of(profession));
+        return allowed;
+    }
+
+    public Schedule scheduleOf(Persona p) {
+        return professionOf(p).map(ProfessionDef::schedule).orElse(Schedule.DEFAULT);
+    }
+
+    public Optional<Settlement> homeOf(Persona p) {
+        return p.home().flatMap(data.communities::settlement);
+    }
+
+    /** Se há comida ao alcance: no que a Persona carrega ou no estoque do assentamento dela. */
+    public boolean hasFood(Persona p) {
+        if (p.inventory().first(catalog::isFood) != null) return true;
+        return homeOf(p).map(s -> s.stockpile().first(catalog::isFood) != null).orElse(false);
+    }
+
+    /** Atividade da Persona agora. A mesma regra vale para o corpo e para a simulação distante. */
+    public Activity activityOf(Persona p, long now) {
+        return Routine.decide(scheduleOf(p), p.needs(), Routine.hourOf(dayTime.applyAsLong(now)),
+                Routine.personalShift(p.id()), hasFood(p));
+    }
+
+    /**
+     * Come até matar a fome ou acabar a comida: primeiro o que carrega, depois o estoque de casa.
+     * Devolve os pontos de comida consumidos.
+     */
+    public int eat(Persona p, long now) {
+        int eaten = 0;
+        for (int n = 0; n < lifeConfig.maxItemsPerMeal() && p.needs().hunger() > 0.1f; n++) {
+            Inventory from = p.inventory();
+            Key food = from.first(catalog::isFood);
+            if (food == null) {
+                Optional<Settlement> home = homeOf(p);
+                if (home.isEmpty()) break;
+                from = home.get().stockpile();
+                food = from.first(catalog::isFood);
+                if (food == null) break;
+            }
+            from.remove(food, 1);
+            int points = catalog.nutrition(food);
+            eaten += points;
+            p.needs().setHunger(p.needs().hunger() - points / lifeConfig.nutritionScale());
+        }
+        return eaten;
+    }
+
+    /** Atualiza as necessidades de uma Persona até {@code now}. */
+    public void live(Persona p, long now) {
+        if (!p.alive()) return;
+        long last = lastLife.getOrDefault(p.id(), Long.MIN_VALUE);
+        lastLife.put(p.id(), now);
+        if (last == Long.MIN_VALUE || now <= last) return;
+        float hours = Math.min(24f, (now - last) / 1000f);
+        Needs needs = p.needs();
+        Activity act = activityOf(p, now);
+        needs.setHunger(needs.hunger() + lifeConfig.hungerPerHour() * hours);
+        if (act == Activity.SLEEP) needs.setFatigue(needs.fatigue() - lifeConfig.restPerSleepHour() * hours);
+        else needs.setFatigue(needs.fatigue() + lifeConfig.fatiguePerAwakeHour() * hours);
+        if (!embodied.test(p.id()) && (act == Activity.EAT || needs.hunger() >= Needs.HUNGRY)) eat(p, now);
+        if (needs.starving()) {
+            p.setHealth(p.health() - lifeConfig.starvationPerHour() * hours);
+            if (p.health() <= 0f) {
+                bus.publish(new SimEvents.Starved(now, p.id()));
+                killPersona(p, now);
+            }
+        }
+    }
+
+    private boolean lifeSlice(long tick, Budget budget) {
+        if (lifeCursor == 0) lifeRound = new ArrayList<>(data.personas.all());
+        while (lifeCursor < lifeRound.size()) {
+            if (!budget.hasTime()) return false;
+            live(lifeRound.get(lifeCursor++), tick);
+        }
+        lifeCursor = 0;
+        lifeRound = List.of();
         return true;
     }
 }
