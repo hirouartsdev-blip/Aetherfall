@@ -47,6 +47,7 @@ public final class LivingWorld {
             LOG.info("Living World: Create Aeronautics encontrado, naves ativas");
             bus.addListener((RegisterCommandsEvent e) -> dev.aetherfall.lwe.ship.aero.ShipCommands.register(e.getDispatcher()));
             bus.addListener((ServerTickEvent.Post e) -> dev.aetherfall.lwe.ship.aero.AeroShips.tick(e.getServer()));
+            bus.addListener((net.neoforged.neoforge.event.server.ServerStartedEvent e) -> dev.aetherfall.lwe.ship.aero.AeroShips.start(e.getServer()));
             bus.addListener((ServerStoppedEvent e) -> dev.aetherfall.lwe.ship.aero.AeroShips.clear());
         }
         bus.addListener((ServerStartingEvent e) -> LweServer.start(e.getServer()));

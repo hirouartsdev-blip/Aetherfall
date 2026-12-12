@@ -43,6 +43,17 @@ public final class ShipCommands {
                                 .then(Commands.literal("engine")
                                         .then(Commands.literal("on").executes(c -> engine(c, true)))
                                         .then(Commands.literal("off").executes(c -> engine(c, false))))
+                                .then(Commands.literal("crew")
+                                        .then(Commands.argument("species", net.minecraft.commands.arguments.ResourceLocationArgument.id())
+                                                .then(Commands.argument("faction", net.minecraft.commands.arguments.ResourceLocationArgument.id())
+                                                        .then(Commands.argument("count", IntegerArgumentType.integer(1, 16)).executes(ShipCommands::crew)))))
+                                .then(Commands.literal("goto")
+                                        .then(Commands.argument("pos", net.minecraft.commands.arguments.coordinates.Vec3Argument.vec3()).executes(ShipCommands::goTo)))
+                                .then(Commands.literal("hold").executes(ShipCommands::hold))
+                                .then(Commands.literal("view")
+                                        .then(Commands.argument("offset", net.minecraft.commands.arguments.coordinates.Vec3Argument.vec3(false)).executes(ShipCommands::view)))
+                                .then(Commands.literal("coal")
+                                        .then(Commands.argument("count", IntegerArgumentType.integer(0, 4096)).executes(ShipCommands::coal)))
                                 .then(Commands.literal("fuel")
                                         .then(Commands.argument("seconds", IntegerArgumentType.integer(0, 36000)).executes(ShipCommands::fuel))))));
     }
@@ -92,9 +103,10 @@ public final class ShipCommands {
         Vec3 v = AeroShips.velocity(body);
         String helmWorld = AeroShips.worldPos(level, s, s.helm).map(h -> fmt(h.x, h.y, h.z)).orElse("?");
         c.getSource().sendSuccess(() -> Component.literal(String.format(Locale.ROOT,
-                "Nave %d: posição %s · proa %.0f° · velocidade %.2f m/s (vertical %.2f) · timão no mundo em %s · aceleração %d · hélice %s · combustível %ds",
-                s.id, fmt(p.x(), p.y(), p.z()), AeroShips.yaw(body), v.length(), v.y, helmWorld,
-                AeroShips.throttle(level, s), String.valueOf(AeroShips.engineLever(level, s)), AeroShips.fuel(level, s) / 20)), false);
+                "Nave %d [%s]: posição %s · proa %.0f° · velocidade %.2f m/s (vertical %.2f) · timão no mundo em %s · aceleração %d · hélice %s · combustível %ds + %d carvões · tripulação %d · %s",
+                s.id, s.state, fmt(p.x(), p.y(), p.z()), AeroShips.yaw(body), v.length(), v.y, helmWorld,
+                AeroShips.throttle(level, s), String.valueOf(AeroShips.engineLever(level, s)), AeroShips.fuel(level, s) / 20,
+                s.coal, s.crew.size(), s.status)), false);
         return 1;
     }
 
@@ -131,6 +143,83 @@ public final class ShipCommands {
         AeroShip s = ship(c);
         if (!AeroShips.engineLever(c.getSource().getLevel(), s, on)) throw fail("Alavanca da hélice não encontrada");
         c.getSource().sendSuccess(() -> Component.literal("Hélice da nave " + s.id + (on ? " ligada" : " desligada")), true);
+        return 1;
+    }
+
+    private static int crew(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
+        AeroShip s = ship(c);
+        var lwe = dev.aetherfall.lwe.core.LweServer.get().orElseThrow(() -> fail("Living World não está ativo"));
+        var sim = lwe.sim().orElseThrow(() -> fail("Living World não está ativo"));
+        var species = key(net.minecraft.commands.arguments.ResourceLocationArgument.getId(c, "species"));
+        var faction = key(net.minecraft.commands.arguments.ResourceLocationArgument.getId(c, "faction"));
+        ServerLevel level = c.getSource().getLevel();
+        Vec3 at = AeroShips.worldPos(level, s, s.post).orElseThrow(() -> fail("Nave " + s.id + " não está no mundo carregado"));
+        int n = IntegerArgumentType.getInteger(c, "count"), made = 0;
+        for (int i = 0; i < n; i++) {
+            String name = species.path().substring(0, 1).toUpperCase(Locale.ROOT) + species.path().substring(1) + " " + (sim.personas().size() + 1);
+            java.util.Optional<dev.aetherfall.lwe.sim.persona.Persona> p;
+            try {
+                p = sim.createPersona(name, species, java.util.Optional.of(faction), dev.aetherfall.lwe.world.DimensionKeys.location(level, at), level.getGameTime());
+            } catch (IllegalArgumentException e) {
+                throw fail(e.getMessage());
+            }
+            if (p.isEmpty()) break;
+            s.crew.add(p.get().id());
+            made++;
+        }
+        if (made == 0) throw fail("Limite de Personas atingido: ninguém embarcou");
+        s.state = AeroShip.State.CREWED;
+        AeroShips.dirty();
+        lwe.markDirty();
+        int m = made;
+        c.getSource().sendSuccess(() -> Component.literal(m + " tripulantes embarcaram na nave " + s.id + " (o primeiro é o capitão)"), true);
+        return m;
+    }
+
+    private static dev.aetherfall.lwe.sim.id.Key key(net.minecraft.resources.ResourceLocation id) {
+        return dev.aetherfall.lwe.world.DimensionKeys.key(id);
+    }
+
+    private static int goTo(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
+        AeroShip s = ship(c);
+        Vec3 t = net.minecraft.commands.arguments.coordinates.Vec3Argument.getVec3(c, "pos");
+        s.target = t;
+        s.manualHelm = Float.NaN;
+        AeroShips.dirty();
+        c.getSource().sendSuccess(() -> Component.literal("Nave " + s.id + ": destino " + fmt(t.x, t.y, t.z) + " (o capitão é quem pilota)"), true);
+        return 1;
+    }
+
+    /** Câmera para prévias: leva quem executou até um ponto do convés (relativo ao posto do capitão, no referencial da nave), olhando para o timão. */
+    private static int view(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
+        AeroShip s = ship(c);
+        ServerLevel level = c.getSource().getLevel();
+        net.minecraft.server.level.ServerPlayer player = c.getSource().getPlayerOrException();
+        Vec3 off = net.minecraft.commands.arguments.coordinates.Vec3Argument.getCoordinates(c, "offset").getPosition(c.getSource().withPosition(Vec3.ZERO));
+        var body = AeroShips.body(level, s).orElseThrow(() -> fail("Nave " + s.id + " não está no mundo carregado"));
+        Vec3 eye = body.logicalPose().transformPosition(new Vec3(s.post.getX() + 0.5 + off.x, s.post.getY() + off.y, s.post.getZ() + 0.5 + off.z));
+        Vec3 look = body.logicalPose().transformPosition(new Vec3(s.post.getX() + 0.5, s.post.getY() + 1.0, s.post.getZ() + 0.5));
+        Vec3 d = look.subtract(eye);
+        float yaw = (float) Math.toDegrees(Math.atan2(-d.x, d.z));
+        float pitch = (float) -Math.toDegrees(Math.atan2(d.y, Math.sqrt(d.x * d.x + d.z * d.z)));
+        player.teleportTo(level, eye.x, eye.y - player.getEyeHeight(), eye.z, yaw, pitch);
+        return 1;
+    }
+
+    private static int hold(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
+        AeroShip s = ship(c);
+        s.target = null;
+        s.holdY = Double.NaN;
+        AeroShips.dirty();
+        c.getSource().sendSuccess(() -> Component.literal("Nave " + s.id + ": parar e manter a altitude"), true);
+        return 1;
+    }
+
+    private static int coal(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
+        AeroShip s = ship(c);
+        s.coal = IntegerArgumentType.getInteger(c, "count");
+        AeroShips.dirty();
+        c.getSource().sendSuccess(() -> Component.literal("Nave " + s.id + ": " + s.coal + " carvões a bordo"), true);
         return 1;
     }
 

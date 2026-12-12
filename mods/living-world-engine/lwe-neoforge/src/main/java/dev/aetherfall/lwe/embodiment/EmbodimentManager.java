@@ -56,6 +56,8 @@ public final class EmbodimentManager {
     private final WorldSim sim;
     private final Map<UUID, PersonaBody> bodies = new HashMap<>();
     private final Map<String, Long> lastHurtRumor = new HashMap<>();
+    /** Corpos que ficam mesmo sem jogador por perto (tripulação de nave carregada no mundo). */
+    private final java.util.Set<UUID> pinned = new java.util.HashSet<>();
     private long spawned, despawned, unloaded, skippedUnloadedChunk;
 
     public EmbodimentManager(MinecraftServer server, WorldSim sim, BudgetScheduler scheduler) {
@@ -93,7 +95,7 @@ public final class EmbodimentManager {
             }
             writeBack(body);
             Player near = body.level().getNearestPlayer(body, keep);
-            if (near == null || near.isSpectator()) {
+            if ((near == null || near.isSpectator()) && !pinned.contains(e.getKey())) {
                 it.remove();
                 body.discard(); // onBodyRemoved já não acha o corpo no mapa: escrevemos antes
                 despawned++;
@@ -113,6 +115,26 @@ public final class EmbodimentManager {
             }
         }
         return true;
+    }
+
+    /** Mantém o corpo vivo sem jogador por perto (quem fixa é responsável por soltar). */
+    public void pin(UUID persona) {
+        pinned.add(persona);
+    }
+
+    public void unpin(UUID persona) {
+        pinned.remove(persona);
+    }
+
+    public boolean pinned(UUID persona) {
+        return pinned.contains(persona);
+    }
+
+    /** Leva a Persona até {@code pos} e cria o corpo lá (se o chunk estiver carregado). */
+    public Optional<PersonaBody> embodyAt(ServerLevel level, Persona p, net.minecraft.world.phys.Vec3 pos) {
+        if (!p.alive() || bodies.containsKey(p.id())) return Optional.empty();
+        sim.movePersona(p, DimensionKeys.location(level, pos));
+        return embody(level, p);
     }
 
     /**

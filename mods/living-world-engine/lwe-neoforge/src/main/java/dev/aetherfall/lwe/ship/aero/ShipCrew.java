@@ -1,0 +1,234 @@
+package dev.aetherfall.lwe.ship.aero;
+
+import dev.aetherfall.lwe.LivingWorld;
+import dev.aetherfall.lwe.core.LweServer;
+import dev.aetherfall.lwe.embodiment.EmbodimentManager;
+import dev.aetherfall.lwe.entity.CivilianBody;
+import dev.aetherfall.lwe.entity.PersonaBody;
+import dev.aetherfall.lwe.sim.persona.Persona;
+import dev.aetherfall.lwe.sim.world.WorldSim;
+import dev.ryanhcode.sable.companion.SubLevelAccess;
+import net.minecraft.core.BlockPos;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.Mth;
+import net.minecraft.world.phys.Vec3;
+
+import javax.annotation.Nullable;
+import java.util.Optional;
+import java.util.UUID;
+
+/**
+ * A tripulação de uma nave (regras do dono do pack, aprovacoes.md "Tripulação das aeronaves"):
+ * <ol>
+ *   <li>o capitão pilota de pé na frente do timão;</li>
+ *   <li>longe do timão, a nave fica sem comando (o timão é solto);</li>
+ *   <li>virar, subir, descer, andar e parar saem das mãos do capitão, nos controles da própria nave;</li>
+ *   <li>capitão morto: o próximo da tripulação (em ordem de comando) vai até o timão e assume;</li>
+ *   <li>todos mortos: controles soltos, queimador e hélice desligados — a nave cai.</li>
+ * </ol>
+ * Nada empurra a nave: o capitão só mexe nos controles; quem move é a física do Sable e do Aeronautics.
+ */
+final class ShipCrew {
+    /** Ao chegar a menos disso (blocos, no plano) do posto o capitão está "no timão". */
+    static final double AT_POST = 0.8;
+    /** Ticks por carvão no motor portátil (o mesmo do carvão numa fornalha). */
+    static final int COAL_TICKS = 1600;
+    static final double ARRIVE = 16;
+
+    private ShipCrew() {}
+
+    static void tick(ServerLevel level, AeroShip ship, long now) {
+        Optional<SubLevelAccess> body = AeroShips.body(level, ship);
+        if (body.isEmpty()) return;
+        if (ship.state != AeroShip.State.CREWED) return;
+        LweServer lwe = LweServer.get().orElse(null);
+        if (lwe == null || lwe.sim().isEmpty() || lwe.embodiment().isEmpty()) return;
+        WorldSim sim = lwe.sim().get();
+        EmbodimentManager emb = lwe.embodiment().get();
+
+        // Quem ainda está vivo, em ordem de comando.
+        int alive = 0;
+        CivilianBody captain = null;
+        int deckIndex = 0;
+        for (UUID id : ship.crew) {
+            Optional<Persona> p = sim.personas().get(id).filter(Persona::alive);
+            if (p.isEmpty()) {
+                emb.unpin(id);
+                continue;
+            }
+            alive++;
+            CivilianBody b = crewBody(level, ship, emb, p.get(), captain == null ? ship.post : spot(ship, deckIndex));
+            if (b == null) continue;
+            if (captain == null) {
+                captain = b;
+                b.setDuty(at(level, ship, ship.post), center(level, ship, ship.helm));
+            } else {
+                b.setDuty(at(level, ship, spot(ship, deckIndex++)), null);
+            }
+        }
+        if (alive == 0) {
+            if (!ship.crew.isEmpty()) lost(level, ship); // nave recém-montada, ainda sem ninguém, não está "perdida"
+            else ship.status = "sem tripulação";
+            return;
+        }
+        if (captain == null) {
+            ship.status = "tripulação fora do mundo carregado";
+            return;
+        }
+        UUID capId = captain.personaId().orElse(null);
+        if (capId != null && !capId.equals(ship.lastCaptain)) {
+            if (ship.lastCaptain != null)
+                LivingWorld.LOG.info("Living World: nave {}: {} assume o timão", ship.id, captain.getName().getString());
+            ship.lastCaptain = capId;
+        }
+        refuel(level, ship);
+        if (captain.distanceToPostSqr() > AT_POST * AT_POST) {
+            // Regra 2: ninguém no timão = nave sem comando.
+            AeroShips.releaseHelm(level, ship);
+            ship.status = captain.getName().getString() + " indo para o timão";
+            return;
+        }
+        pilot(level, ship, body.get(), now, captain);
+    }
+
+    /** O capitão no timão: aponta a proa para o destino, liga ou desliga a hélice e ajusta a altitude. */
+    private static void pilot(ServerLevel level, AeroShip ship, SubLevelAccess body, long now, CivilianBody captain) {
+        var pos = body.logicalPose().position();
+        Vec3 v = AeroShips.velocity(body);
+        double targetY;
+        float helm = 0;
+        boolean engineOn = false;
+        String doing;
+        if (ship.target != null) {
+            double dx = ship.target.x - pos.x(), dz = ship.target.z - pos.z();
+            double dist = Math.sqrt(dx * dx + dz * dz);
+            double want = Math.toDegrees(Math.atan2(-dx, dz));
+            double err = Mth.wrapDegrees(want - AeroShips.yaw(body));
+            // Timão positivo vira a proa para o lado de yaw menor (medido no pack).
+            helm = (float) Mth.clamp(-err * 1.5, -45, 45);
+            // A hélice gira junto com o leme: sem empurrão a nave não vira. Fica ligada até chegar.
+            engineOn = dist > ARRIVE;
+            // Não bater no terreno: o capitão olha o chão embaixo e à frente (só onde já está carregado)
+            // e sobe se for preciso. Se mesmo assim ficar preso, pede mais altura.
+            targetY = Math.max(ship.target.y, clearance(level, pos.x(), pos.z(), want)) + ship.climb;
+            double hs = Math.sqrt(v.x * v.x + v.z * v.z);
+            if (hs < 0.15 && dist > ARRIVE) {
+                if (ship.stuckSince < 0) ship.stuckSince = now;
+                else if (now - ship.stuckSince > 200 && ship.climb < 40) {
+                    ship.climb += 8;
+                    ship.stuckSince = now;
+                    LivingWorld.LOG.info("Living World: nave {} presa, o capitão sobe mais {} blocos", ship.id, 8);
+                }
+            } else if (hs > 0.4) {
+                ship.stuckSince = -1;
+            }
+            doing = String.format(java.util.Locale.ROOT, "rumo a %.0f %.0f %.0f (%.0f blocos, desvio %.0f°)", ship.target.x, ship.target.y, ship.target.z, dist, err);
+            if (dist <= ARRIVE) {
+                ship.holdY = targetY;
+                ship.climb = 0;
+                ship.target = null;
+                AeroShips.dirty();
+                doing = "chegou";
+            }
+        } else {
+            if (Double.isNaN(ship.holdY)) {
+                ship.holdY = pos.y();
+                AeroShips.dirty();
+            }
+            targetY = ship.holdY;
+            doing = "parada";
+        }
+        AeroShips.helm(level, ship, helm);
+        Boolean lever = AeroShips.engineLever(level, ship);
+        if (lever != null && lever != engineOn) AeroShips.engineLever(level, ship, engineOn);
+        // Altitude: o queimador acha o próprio equilíbrio; o capitão sobe ou desce um ponto da alavanca por vez.
+        // O ar quente demora a responder: um ponto a cada 4 s, freando se já estiver subindo ou descendo rápido.
+        if (now - ship.lastThrottleChange >= 80) {
+            int t = AeroShips.throttle(level, ship);
+            if (t >= 0) {
+                int next = t;
+                if (v.y > 1.5) next = Math.max(0, t - 1);
+                else if (v.y < -1.5) next = Math.min(15, t + 1);
+                else if (pos.y() < targetY - 3 && v.y < 0.4) next = Math.min(15, t + 1);
+                else if (pos.y() > targetY + 3 && v.y > -0.4) next = Math.max(0, t - 1);
+                if (next != t) {
+                    AeroShips.throttle(level, ship, next);
+                    ship.lastThrottleChange = now;
+                }
+            }
+        }
+        ship.status = captain.getName().getString() + " no timão, " + doing;
+    }
+
+    /** Distância mínima do chão: a quilha fica uns 5 blocos abaixo do timão; o capitão quer mais 10 de folga. */
+    static final double HULL = 5, CLEAR = 10;
+
+    /** Altura mínima segura para o timão: o mais alto do chão (árvores incluídas) aqui e até 32 blocos à frente. */
+    private static double clearance(ServerLevel level, double x, double z, double headingDeg) {
+        double rad = Math.toRadians(headingDeg);
+        double fx = -Math.sin(rad), fz = Math.cos(rad);
+        int top = Integer.MIN_VALUE;
+        for (int d = 0; d <= 32; d += 8) {
+            int bx = Mth.floor(x + fx * d), bz = Mth.floor(z + fz * d);
+            if (!level.hasChunk(bx >> 4, bz >> 4)) continue; // nunca carregar chunk para olhar o chão
+            top = Math.max(top, level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING, bx, bz));
+        }
+        return top == Integer.MIN_VALUE ? Double.NEGATIVE_INFINITY : top + HULL + CLEAR;
+    }
+
+    /** Engenharia básica: com alguém vivo a bordo, o carvão vai para o motor quando o fogo está acabando. */
+    private static void refuel(ServerLevel level, AeroShip ship) {
+        if (ship.coal <= 0) return;
+        int burn = AeroShips.fuel(level, ship);
+        if (burn >= 0 && burn < 600) {
+            AeroShips.fuel(level, ship, burn + COAL_TICKS);
+            ship.coal--;
+            AeroShips.dirty();
+        }
+    }
+
+    /** Regra 5: ninguém vivo a bordo. Soltar tudo e desligar: sem ar quente e sem hélice a nave cai. */
+    static void lost(ServerLevel level, AeroShip ship) {
+        AeroShips.releaseHelm(level, ship);
+        AeroShips.throttle(level, ship, 0);
+        AeroShips.engineLever(level, ship, false);
+        ship.state = AeroShip.State.LOST;
+        ship.target = null;
+        ship.status = "sem tripulação: caindo";
+        AeroShips.dirty();
+        LivingWorld.LOG.info("Living World: nave {} perdeu toda a tripulação e está caindo", ship.id);
+    }
+
+    /** A nave saiu do mundo carregado: a tripulação deixa de ser fixada (some com a nave, como qualquer NPC). */
+    static void unloaded(AeroShip ship) {
+        LweServer.get().flatMap(LweServer::embodiment).ifPresent(e -> ship.crew.forEach(e::unpin));
+    }
+
+    /** O corpo do tripulante; se ele não estiver no mundo, aparece no posto dele, na nave. */
+    @Nullable
+    private static CivilianBody crewBody(ServerLevel level, AeroShip ship, EmbodimentManager emb, Persona p, BlockPos spot) {
+        emb.pin(p.id());
+        Optional<PersonaBody> b = emb.body(p.id());
+        if (b.isEmpty()) {
+            Vec3 where = at(level, ship, spot);
+            if (where == null) return null;
+            b = emb.embodyAt(level, p, where);
+        }
+        return b.filter(x -> x instanceof CivilianBody && x.isAlive()).map(x -> (CivilianBody) x).orElse(null);
+    }
+
+    private static BlockPos spot(AeroShip ship, int i) {
+        return ship.deck.isEmpty() ? ship.post : ship.deck.get(Math.min(i + 1, ship.deck.size() - 1) % ship.deck.size());
+    }
+
+    /** Onde ficar de pé: o chão do bloco, no mundo. */
+    @Nullable
+    private static Vec3 at(ServerLevel level, AeroShip ship, BlockPos plot) {
+        return AeroShips.body(level, ship).map(b -> b.logicalPose().transformPosition(new Vec3(plot.getX() + 0.5, plot.getY() + 0.05, plot.getZ() + 0.5))).orElse(null);
+    }
+
+    @Nullable
+    private static Vec3 center(ServerLevel level, AeroShip ship, BlockPos plot) {
+        return AeroShips.worldPos(level, ship, plot).orElse(null);
+    }
+}

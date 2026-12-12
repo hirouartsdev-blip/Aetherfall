@@ -189,7 +189,41 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
 
     @Override
     protected void customServerAiStep() {
+        if (dutyPost != null) {
+            tickDuty();
+            return;
+        }
         tickBrain(this);
+    }
+
+    // ------------------------------------------------------------------ posto (tripulação de nave)
+
+    /** Posto de serviço no mundo (de pé na frente do timão, no convés): a rotina da aldeia fica parada. */
+    @javax.annotation.Nullable private net.minecraft.world.phys.Vec3 dutyPost;
+    @javax.annotation.Nullable private net.minecraft.world.phys.Vec3 dutyLook;
+
+    /** O controle da nave atualiza o posto a cada poucos ticks (a nave anda); nulo devolve o NPC à rotina. */
+    public void setDuty(@javax.annotation.Nullable net.minecraft.world.phys.Vec3 post, @javax.annotation.Nullable net.minecraft.world.phys.Vec3 look) {
+        this.dutyPost = post;
+        this.dutyLook = look;
+        if (post != null) setActivity(Activity.WORK);
+    }
+
+    public boolean onDuty() {
+        return dutyPost != null;
+    }
+
+    /** Distância (ao quadrado, só no plano) até o posto. */
+    public double distanceToPostSqr() {
+        if (dutyPost == null) return Double.MAX_VALUE;
+        double dx = getX() - dutyPost.x, dz = getZ() - dutyPost.z;
+        return dx * dx + dz * dz;
+    }
+
+    private void tickDuty() {
+        getNavigation().stop();
+        if (distanceToPostSqr() > 0.09) getMoveControl().setWantedPosition(dutyPost.x, dutyPost.y, dutyPost.z, 0.7);
+        if (dutyLook != null) getLookControl().setLookAt(dutyLook.x, dutyLook.y, dutyLook.z);
     }
 
     @Override

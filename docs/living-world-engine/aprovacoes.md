@@ -146,3 +146,9 @@ Regras registradas:
    tripulante mais próximo). Enquanto ninguém chega ao timão, a nave fica sem controle.
 5. Se toda a tripulação morre, a nave perde a sustentação, cai e se destrói ao bater, sobrando só
    destroços com recuperação limitada de materiais. O jogador não fica com a nave.
+
+## Assento da aeronave azul (2026-12-12)
+
+Pedido: "Consegue tirar o banquinho?" → o `create:red_seat` ao lado do timão do `airship` é retirado na
+montagem da nave (o capitão pilota de pé). O arquivo `.nbt` aprovado não foi alterado; a remoção é feita
+pelo mod ao montar. A licença MIT permite a modificação.

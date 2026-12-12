@@ -34,6 +34,7 @@ Status: **Fase 1 concluída, aguardando suas decisões.** Nenhuma linha de códi
 | [10-economia-alimentar.md](10-economia-alimentar.md) | Comida, plantações, criação, cozinha, coleta, Dynamic Trees e alcance da madeira |
 | [11-construcoes.md](11-construcoes.md) | Construções: catálogo, obra na simulação e blocos aparecendo no mundo |
 | [12-corte-de-arvores.md](12-corte-de-arvores.md) | Corte de árvores no mundo com replantio obrigatório |
+| [13-naves.md](13-naves.md) | Naves do Create Aeronautics com tripulação NPC |
 | [aprovacoes.md](aprovacoes.md) | Registro de tudo o que você já aprovou ou descartou |
 
 ## Decisões

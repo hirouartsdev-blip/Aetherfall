@@ -27,9 +27,7 @@ import org.joml.Vector3d;
 
 import javax.annotation.Nullable;
 import java.util.ArrayList;
-import java.util.LinkedHashMap;
 import java.util.List;
-import java.util.Map;
 import java.util.Optional;
 import java.util.function.Predicate;
 
@@ -41,22 +39,32 @@ import java.util.function.Predicate;
  * <p>Nada aqui empurra a nave: quem a move é a física do Sable com as peças do Aeronautics.
  */
 public final class AeroShips {
-    private static final Map<Integer, AeroShip> SHIPS = new LinkedHashMap<>();
-    private static int nextId = 1;
+    @Nullable private static ShipsData data;
 
     private AeroShips() {}
 
-    public static List<AeroShip> all() {
-        return new ArrayList<>(SHIPS.values());
-    }
-
-    public static Optional<AeroShip> get(int id) {
-        return Optional.ofNullable(SHIPS.get(id));
+    /** Carrega as naves salvas do mundo (chamado quando o servidor inicia). */
+    public static void start(net.minecraft.server.MinecraftServer server) {
+        data = server.overworld().getDataStorage().computeIfAbsent(ShipsData.factory(), ShipsData.NAME);
+        LivingWorld.LOG.info("Living World: {} naves conhecidas", data.ships.size());
     }
 
     public static void clear() {
-        SHIPS.clear();
-        nextId = 1;
+        data = null;
+    }
+
+    static void dirty() {
+        if (data != null) data.setDirty();
+    }
+
+    public static List<AeroShip> all() {
+        return data == null ? List.of() : new ArrayList<>(data.ships);
+    }
+
+    public static Optional<AeroShip> get(int id) {
+        if (data == null) return Optional.empty();
+        for (AeroShip s : data.ships) if (s.id == id) return Optional.of(s);
+        return Optional.empty();
     }
 
     /** Coloca o modelo, monta como nave do Sable e guarda onde ficaram os controles. */
@@ -70,6 +78,10 @@ public final class AeroShips {
         for (BlockPos p : BlockPos.betweenClosed(box.minX(), box.minY(), box.minZ(), box.maxX(), box.maxY(), box.maxZ()))
             if (!level.getBlockState(p).isAir()) throw new ShipException("o espaço da nave não está vazio em " + p.toShortString());
         t.placeInWorld(level, at, at, settings, level.random, Block.UPDATE_CLIENTS);
+        // Pedido do dono do pack: o capitão pilota de pé, então o assento ao lado do timão sai da nave.
+        for (BlockPos p : BlockPos.betweenClosed(box.minX(), box.minY(), box.minZ(), box.maxX(), box.maxY(), box.maxZ()))
+            if (path(level.getBlockState(p)).endsWith("_seat") && "create".equals(ns(level.getBlockState(p))))
+                level.setBlock(p, net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(), Block.UPDATE_CLIENTS);
 
         BlockPos helm = find(level, box, s -> is(s, "simulated:steering_wheel"));
         if (helm == null) throw new ShipException("modelo sem timão");
@@ -80,6 +92,7 @@ public final class AeroShips {
         BlockPos gearshift = find(level, box, s -> is(s, "simulated:directional_gearshift"));
         if (gearshift != null) lever = find(level, new BoundingBox(gearshift).inflatedBy(1), s -> s.getBlock() instanceof LeverBlock);
 
+        List<BlockPos> deckSpots = deckSpots(level, box, helm);
         // Os modelos aprovados não trazem cola do Create (foram feitos como estrutura parada), então a busca
         // de blocos colados do Create pegaria só o timão. A nave é exatamente o modelo: todos os blocos dele.
         List<BlockPos> blocks = new ArrayList<>();
@@ -93,15 +106,46 @@ public final class AeroShips {
             throw new ShipException("o Sable recusou montar: " + e.getMessage());
         }
         if (sub == null) throw new ShipException("o Sable não montou a nave");
+        if (data == null) throw new ShipException("servidor ainda iniciando");
         var pose = sub.logicalPose();
-        AeroShip ship = new AeroShip(nextId++, template, toPlot(pose, helm), toPlot(pose, throttle), toPlot(pose, lever),
-                toPlot(pose, engine), toPlot(pose, burner));
+        // Posto do capitão: o lado para onde o timão está virado (onde um jogador fica para girá-lo).
+        BlockPos postWorld = helm;
+        BlockState helmState = level.getBlockState(helm);
+        if (helmState.hasProperty(net.minecraft.world.level.block.HorizontalDirectionalBlock.FACING))
+            postWorld = helm.relative(helmState.getValue(net.minecraft.world.level.block.HorizontalDirectionalBlock.FACING));
+        List<BlockPos> deck = new ArrayList<>();
+        for (BlockPos d : deckSpots) deck.add(toPlot(pose, d));
+        AeroShip ship = new AeroShip(data.nextId++, template, toPlot(pose, helm), toPlot(pose, postWorld), toPlot(pose, throttle),
+                toPlot(pose, lever), toPlot(pose, engine), toPlot(pose, burner), deck);
+        int x0 = Integer.MAX_VALUE, y0 = Integer.MAX_VALUE, z0 = Integer.MAX_VALUE, x1 = Integer.MIN_VALUE, y1 = Integer.MIN_VALUE, z1 = Integer.MIN_VALUE;
+        for (BlockPos b : blocks) {
+            BlockPos q = toPlot(pose, b);
+            x0 = Math.min(x0, q.getX()); y0 = Math.min(y0, q.getY()); z0 = Math.min(z0, q.getZ());
+            x1 = Math.max(x1, q.getX()); y1 = Math.max(y1, q.getY()); z1 = Math.max(z1, q.getZ());
+        }
+        ship.min = new BlockPos(x0, y0, z0);
+        ship.max = new BlockPos(x1, y1, z1);
         sub.setName("LWE nave " + ship.id + " (" + template + ")");
         if (!(level.getBlockEntity(ship.helm) instanceof SteeringWheelBlockEntity))
             throw new ShipException("montou, mas o timão não apareceu onde o Sable diz (" + ship.helm.toShortString() + ")");
-        SHIPS.put(ship.id, ship);
+        data.ships.add(ship);
+        data.setDirty();
         LivingWorld.LOG.info("Living World: nave {} ({}) montada; timão no plot em {}", ship.id, template, ship.helm);
         return ship;
+    }
+
+    /** Lugares de pé no convés (ar com ar em cima e chão firme embaixo), dos mais perto do timão. */
+    private static List<BlockPos> deckSpots(ServerLevel level, BoundingBox box, BlockPos helm) {
+        List<BlockPos> spots = new ArrayList<>();
+        for (BlockPos p : BlockPos.betweenClosed(box.minX(), box.minY() + 1, box.minZ(), box.maxX(), box.maxY() - 1, box.maxZ())) {
+            if (!level.getBlockState(p).isAir() || !level.getBlockState(p.above()).isAir()) continue;
+            BlockState below = level.getBlockState(p.below());
+            if (!below.isFaceSturdy(level, p.below(), net.minecraft.core.Direction.UP)) continue;
+            if (Math.abs(p.getY() - helm.getY()) > 2) continue;
+            spots.add(p.immutable());
+        }
+        spots.sort(java.util.Comparator.comparingDouble(p -> p.distSqr(helm)));
+        return spots.size() > 12 ? new ArrayList<>(spots.subList(0, 12)) : spots;
     }
 
     @Nullable
@@ -119,6 +163,10 @@ public final class AeroShips {
 
     private static boolean is(BlockState s, String id) {
         return BuiltInRegistries.BLOCK.getKey(s.getBlock()).toString().equals(id);
+    }
+
+    private static String ns(BlockState s) {
+        return BuiltInRegistries.BLOCK.getKey(s.getBlock()).getNamespace();
     }
 
     private static String path(BlockState s) {
@@ -209,12 +257,23 @@ public final class AeroShips {
         return plot == null ? null : level.getBlockEntity(plot);
     }
 
-    /** Comandos de teste que ficam valendo: o timão precisa ser "segurado" de novo a cada poucos ticks. */
+    /** Tripulação e comandos de teste (o timão precisa ser "segurado" de novo a cada poucos ticks). */
     public static void tick(net.minecraft.server.MinecraftServer server) {
-        if (SHIPS.isEmpty()) return;
+        if (data == null || data.ships.isEmpty()) return;
         ServerLevel level = server.overworld();
-        for (AeroShip s : SHIPS.values()) {
-            if (!Float.isNaN(s.manualHelm) && level.isLoaded(s.helm)) helm(level, s, s.manualHelm);
+        long now = level.getGameTime();
+        for (AeroShip s : data.ships) {
+            if (!level.isLoaded(s.helm)) {
+                ShipCrew.unloaded(s);
+                continue;
+            }
+            if (s.state == AeroShip.State.LOST) {
+                if ((now + s.id) % 5 == 0) ShipWreck.tick(level, s, now);
+                continue;
+            }
+            if (s.state == AeroShip.State.WRECKED) continue;
+            if (!Float.isNaN(s.manualHelm)) helm(level, s, s.manualHelm);
+            else if ((now + s.id) % 5 == 0) ShipCrew.tick(level, s, now);
         }
     }
 
