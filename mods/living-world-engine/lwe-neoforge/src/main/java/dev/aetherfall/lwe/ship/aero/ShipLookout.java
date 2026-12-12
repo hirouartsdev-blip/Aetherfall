@@ -38,7 +38,7 @@ final class ShipLookout {
         // Para onde olhar sem alarme: à frente da nave, varrendo devagar 40° para cada lado.
         var pose = body.logicalPose();
         Vec3 c = new Vec3(ship.lookout.getX() + 0.5, ship.lookout.getY() + 1.5, ship.lookout.getZ() + 0.5);
-        Vec3 ahead = pose.transformPosition(c.add(1, 0, 0)).subtract(pose.transformPosition(c)).normalize();
+        Vec3 ahead = pose.transformPosition(c.add(ship.bowLocal())).subtract(pose.transformPosition(c)).normalize();
         double sweep = Math.toRadians(40 * Math.sin(now / 80.0));
         Vec3 dir = new Vec3(ahead.x * Math.cos(sweep) - ahead.z * Math.sin(sweep), -0.15, ahead.x * Math.sin(sweep) + ahead.z * Math.cos(sweep));
         Vec3 eye = lookout.getEyePosition();

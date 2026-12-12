@@ -164,6 +164,7 @@ public final class AeroShips {
         }
         if (layout.lookout() != null)
             ship.lookout = toPlot(pose, StructureTemplate.calculateRelativePosition(settings, layout.lookout()).offset(at));
+        ship.bowRot = rotation.ordinal();
         ship.min = new BlockPos(x0, y0, z0);
         ship.max = new BlockPos(x1, y1, z1);
         sub.setName("LWE nave " + ship.id + " (" + template + ")");
@@ -232,10 +233,11 @@ public final class AeroShips {
         return body(level, ship).map(b -> b.logicalPose().transformPosition(Vec3.atCenterOf(plot)));
     }
 
-    /** Proa: para onde a nave aponta (graus, como o yaw do Minecraft). */
-    public static double yaw(SubLevelAccess b) {
+    /** Proa: para onde a nave aponta (graus, como o yaw do Minecraft), contando o giro da montagem. */
+    public static double yaw(SubLevelAccess b, AeroShip ship) {
         Quaterniondc q = b.logicalPose().orientation();
-        Vector3d fwd = q.transform(new Vector3d(1, 0, 0));
+        Vec3 bow = ship.bowLocal();
+        Vector3d fwd = q.transform(new Vector3d(bow.x, bow.y, bow.z));
         return Math.toDegrees(Math.atan2(-fwd.x, fwd.z));
     }
 

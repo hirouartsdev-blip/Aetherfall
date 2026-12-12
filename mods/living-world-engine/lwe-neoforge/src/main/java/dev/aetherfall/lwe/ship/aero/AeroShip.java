@@ -90,6 +90,22 @@ public final class AeroShip {
     final java.util.Map<UUID, Integer> idleSpot = new java.util.HashMap<>();
     long idleShuffle;
 
+    /**
+     * Giro com que o modelo foi montado (quartos de volta). O Sable monta sem girar o plot, então a proa
+     * no plot é o +X do modelo girado por isto.
+     */
+    public int bowRot;
+
+    /** Direção da proa no plot. */
+    public net.minecraft.world.phys.Vec3 bowLocal() {
+        return switch (bowRot & 3) {
+            case 1 -> new net.minecraft.world.phys.Vec3(0, 0, 1);
+            case 2 -> new net.minecraft.world.phys.Vec3(-1, 0, 0);
+            case 3 -> new net.minecraft.world.phys.Vec3(0, 0, -1);
+            default -> new net.minecraft.world.phys.Vec3(1, 0, 0);
+        };
+    }
+
     /** Material de reparo a bordo (1 por bloco consertado). */
     public int repairStock;
 
@@ -132,6 +148,8 @@ public final class AeroShip {
     /** Lado da volta em torno do inimigo (+1 ou -1; 0 = ainda não escolhido). */
     int orbitSign;
     double myPower, foePower;
+    /** Onde a nave estava quando o combate começou (o limite de perseguição conta daqui). */
+    @Nullable Vec3 engagedFrom;
     /** Tripulantes vivos na última contagem. */
     int aliveCrew;
 
@@ -211,6 +229,7 @@ public final class AeroShip {
         }
         t.put("cannons", cs);
         t.putInt("repair_stock", repairStock);
+        if (bowRot != 0) t.putInt("bow_rot", bowRot);
         put(t, "lookout", lookout);
         if (!designPos.isEmpty()) {
             java.util.Map<net.minecraft.world.level.block.state.BlockState, Integer> index = new java.util.HashMap<>();
@@ -267,6 +286,7 @@ public final class AeroShip {
         s.coal = t.getInt("coal");
         s.ammo = t.getInt("ammo");
         s.repairStock = t.getInt("repair_stock");
+        s.bowRot = t.getInt("bow_rot");
         s.lookout = get(t, "lookout");
         if (t.contains("design")) {
             CompoundTag d = t.getCompound("design");

@@ -149,10 +149,11 @@ final class ShipCrew {
             // Combate: o capitão compara as forças e manobra (atacar, rodear, recuar, perseguir, desviar).
             if (ship.resume == null) {
                 ship.resume = ship.target != null ? ship.target : new Vec3(pos.x(), Double.isNaN(ship.holdY) ? pos.y() : ship.holdY, pos.z());
+                ship.engagedFrom = new Vec3(pos.x(), pos.y(), pos.z());
                 LivingWorld.LOG.info("Living World: nave {} em combate com {}", ship.id, enemy.getName().getString());
             }
             ShipTactics.Steer st = ShipTactics.steer(level, ship, body, enemy, now, courage, captain.getName().getString());
-            double err = Mth.wrapDegrees(st.heading() - AeroShips.yaw(body));
+            double err = Mth.wrapDegrees(st.heading() - AeroShips.yaw(body, ship));
             helm = (float) Mth.clamp(-err * 1.5, -45, 45);
             engineOn = st.engine();
             targetY = Math.max(st.targetY(), clearance(level, pos.x(), pos.z(), st.heading())) + ship.climb;
@@ -162,7 +163,7 @@ final class ShipCrew {
             double dx = ship.target.x - pos.x(), dz = ship.target.z - pos.z();
             double dist = Math.sqrt(dx * dx + dz * dz);
             double want = Math.toDegrees(Math.atan2(-dx, dz));
-            double err = Mth.wrapDegrees(want - AeroShips.yaw(body));
+            double err = Mth.wrapDegrees(want - AeroShips.yaw(body, ship));
             // Timão positivo vira a proa para o lado de yaw menor (medido no pack).
             helm = (float) Mth.clamp(-err * 1.5, -45, 45);
             // A hélice gira junto com o leme: sem empurrão a nave não vira. Fica ligada até chegar.
@@ -195,6 +196,7 @@ final class ShipCrew {
                 // Fim do combate: volta para onde estava (ou retoma a rota).
                 ship.target = ship.resume;
                 ship.resume = null;
+                ship.engagedFrom = null;
                 AeroShips.dirty();
             }
             if (Double.isNaN(ship.holdY)) {
@@ -235,9 +237,9 @@ final class ShipCrew {
         if (!LweConfig.ENGAGE.get() || now >= ship.alarmUntil || ship.alarmTarget == null) return null;
         var e = level.getEntity(ship.alarmTarget);
         if (e == null || !e.isAlive()) return null;
-        if (ship.resume != null && !ship.tactic.fleeing()) {
+        if (ship.engagedFrom != null && !ship.tactic.fleeing()) {
             double leash = LweConfig.ENGAGE_LEASH.get();
-            double dx = e.getX() - ship.resume.x, dz = e.getZ() - ship.resume.z;
+            double dx = e.getX() - ship.engagedFrom.x, dz = e.getZ() - ship.engagedFrom.z;
             if (dx * dx + dz * dz > leash * leash) return null;
         }
         return e;

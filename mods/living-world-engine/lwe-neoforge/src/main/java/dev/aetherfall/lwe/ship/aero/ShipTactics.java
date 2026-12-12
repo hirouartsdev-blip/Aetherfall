@@ -113,7 +113,7 @@ final class ShipTactics {
     /** Decide (de tempos em tempos) e devolve o que fazer nos controles neste momento. */
     static Steer steer(ServerLevel level, AeroShip ship, SubLevelAccess body, Entity enemy, long now, float courage, String captain) {
         var pos = body.logicalPose().position();
-        double yaw = AeroShips.yaw(body);
+        double yaw = AeroShips.yaw(body, ship);
         AeroShip foe = shipOf(level, enemy);
         Vec3 foePos = enemy.position();
         Vec3 foeVel = Vec3.ZERO;

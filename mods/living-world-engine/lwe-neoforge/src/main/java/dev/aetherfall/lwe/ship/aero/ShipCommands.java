@@ -120,7 +120,7 @@ public final class ShipCommands {
         String helmWorld = AeroShips.worldPos(level, s, s.helm).map(h -> fmt(h.x, h.y, h.z)).orElse("?");
         c.getSource().sendSuccess(() -> Component.literal(String.format(Locale.ROOT,
                 "Nave %d [%s]: posição %s · proa %.0f° · velocidade %.2f m/s (vertical %.2f) · timão no mundo em %s · aceleração %d · hélice %s · combustível %ds + %d carvões · canhões %d, %d balas · reparo: %d blocos faltando, %d de material · tripulação %d · %s",
-                s.id, s.state, fmt(p.x(), p.y(), p.z()), AeroShips.yaw(body), v.length(), v.y, helmWorld,
+                s.id, s.state, fmt(p.x(), p.y(), p.z()), AeroShips.yaw(body, s), v.length(), v.y, helmWorld,
                 AeroShips.throttle(level, s), String.valueOf(AeroShips.engineLever(level, s)), AeroShips.fuel(level, s) / 20,
                 s.coal, s.cannons.size(), s.ammo, s.damaged.size(), s.repairStock, s.crew.size(), s.status)), false);
         if (!s.combat.isEmpty()) {
