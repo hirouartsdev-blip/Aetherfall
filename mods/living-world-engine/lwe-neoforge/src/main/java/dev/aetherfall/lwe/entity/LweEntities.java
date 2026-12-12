@@ -1,0 +1,35 @@
+package dev.aetherfall.lwe.entity;
+
+import dev.aetherfall.lwe.LivingWorld;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.MobCategory;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent;
+import net.neoforged.neoforge.registries.DeferredHolder;
+import net.neoforged.neoforge.registries.DeferredRegister;
+
+public final class LweEntities {
+    private static final DeferredRegister<EntityType<?>> ENTITIES = DeferredRegister.create(Registries.ENTITY_TYPE, LivingWorld.MOD_ID);
+
+    /**
+     * Corpo genérico de teste da Fase 2. As espécies próprias (Goblin, Ogro…) ganham entidades
+     * e modelos próprios a partir da Fase 3.
+     */
+    public static final DeferredHolder<EntityType<?>, EntityType<PersonaBody>> PERSONA_BODY = ENTITIES.register("persona_body",
+            () -> EntityType.Builder.of(PersonaBody::new, MobCategory.MISC)
+                    .sized(0.6f, 1.95f)
+                    .clientTrackingRange(10)
+                    .build(LivingWorld.MOD_ID + ":persona_body"));
+
+    private LweEntities() {}
+
+    public static void register(IEventBus modBus) {
+        ENTITIES.register(modBus);
+        modBus.addListener(LweEntities::attributes);
+    }
+
+    private static void attributes(EntityAttributeCreationEvent event) {
+        event.put(PERSONA_BODY.get(), PersonaBody.createAttributes().build());
+    }
+}

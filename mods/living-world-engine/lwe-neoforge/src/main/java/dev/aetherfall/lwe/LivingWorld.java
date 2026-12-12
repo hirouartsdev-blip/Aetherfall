@@ -1,0 +1,54 @@
+package dev.aetherfall.lwe;
+
+import dev.aetherfall.lwe.core.LweCommands;
+import dev.aetherfall.lwe.core.LweConfig;
+import dev.aetherfall.lwe.core.LweServer;
+import dev.aetherfall.lwe.entity.LweEntities;
+import dev.aetherfall.lwe.gametest.LweGameTests;
+import dev.aetherfall.lwe.world.DefinitionsLoader;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.ModContainer;
+import net.neoforged.fml.common.Mod;
+import net.neoforged.fml.config.ModConfig;
+import net.neoforged.fml.event.config.ModConfigEvent;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.AddReloadListenerEvent;
+import net.neoforged.neoforge.event.RegisterCommandsEvent;
+import net.neoforged.neoforge.event.RegisterGameTestsEvent;
+import net.neoforged.neoforge.event.level.LevelEvent;
+import net.neoforged.neoforge.event.server.ServerStartingEvent;
+import net.neoforged.neoforge.event.server.ServerStoppedEvent;
+import net.neoforged.neoforge.event.server.ServerStoppingEvent;
+import net.neoforged.neoforge.event.tick.ServerTickEvent;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.Level;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
+@Mod(LivingWorld.MOD_ID)
+public final class LivingWorld {
+    public static final String MOD_ID = "livingworld";
+    public static final Logger LOG = LoggerFactory.getLogger("LivingWorld");
+
+    public LivingWorld(IEventBus modBus, ModContainer container) {
+        container.registerConfig(ModConfig.Type.SERVER, LweConfig.SPEC);
+        LweEntities.register(modBus);
+        modBus.addListener((ModConfigEvent.Reloading e) -> {
+            if (e.getConfig().getSpec() == LweConfig.SPEC) LweServer.get().ifPresent(LweServer::reloadConfig);
+        });
+        modBus.addListener((RegisterGameTestsEvent e) -> e.register(LweGameTests.class));
+
+        IEventBus bus = NeoForge.EVENT_BUS;
+        bus.addListener((AddReloadListenerEvent e) -> e.addListener(new DefinitionsLoader()));
+        bus.addListener((RegisterCommandsEvent e) -> LweCommands.register(e.getDispatcher()));
+        bus.addListener((ServerStartingEvent e) -> LweServer.start(e.getServer()));
+        bus.addListener((ServerStoppingEvent e) -> LweServer.stop());
+        bus.addListener((ServerStoppedEvent e) -> LweServer.stop());
+        bus.addListener((ServerTickEvent.Post e) -> LweServer.get().ifPresent(LweServer::tick));
+        bus.addListener((LevelEvent.Save e) -> {
+            if (e.getLevel() instanceof ServerLevel l && l.dimension() == Level.OVERWORLD) {
+                LweServer.get().ifPresent(LweServer::markDirty);
+            }
+        });
+    }
+}

@@ -1,0 +1,62 @@
+package dev.aetherfall.lwe.sim.world;
+
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
+import dev.aetherfall.lwe.sim.civ.DiplomacyTable;
+import dev.aetherfall.lwe.sim.persist.VersionedCodec;
+import dev.aetherfall.lwe.sim.persona.Persona;
+import dev.aetherfall.lwe.sim.persona.PersonaRegistry;
+import dev.aetherfall.lwe.sim.reputation.Decree;
+import dev.aetherfall.lwe.sim.rumor.RumorBook;
+import dev.aetherfall.lwe.sim.settlement.Communities;
+
+import java.util.ArrayList;
+import java.util.List;
+
+/**
+ * Tudo o que a simulação grava no save. As definições (espécies, facções…) NÃO entram aqui:
+ * vêm dos datapacks a cada carregamento.
+ */
+public final class WorldData {
+    /** Versão atual do esquema. Ao mudar o formato, aumente e registre a migração em {@link #CODEC}. */
+    public static final int SCHEMA = 1;
+
+    private static final Codec<WorldData> RAW = RecordCodecBuilder.create(i -> i.group(
+            Codec.LONG.fieldOf("seed").forGetter(w -> w.seed),
+            Persona.CODEC.listOf().optionalFieldOf("personas", List.of()).forGetter(w -> List.copyOf(w.personas.all())),
+            Communities.CODEC.optionalFieldOf("communities").forGetter(w -> java.util.Optional.of(w.communities)),
+            RumorBook.CODEC.optionalFieldOf("rumors").forGetter(w -> java.util.Optional.of(w.rumors)),
+            Decree.CODEC.listOf().optionalFieldOf("decrees", List.of()).forGetter(w -> List.copyOf(w.decrees)),
+            DiplomacyTable.CODEC.optionalFieldOf("diplomacy").forGetter(w -> java.util.Optional.of(w.diplomacy))
+    ).apply(i, (seed, personas, comm, rumors, decrees, dipl) -> {
+        WorldData w = new WorldData(seed, comm.orElseGet(Communities::new), rumors.orElseGet(RumorBook::new),
+                new ArrayList<>(decrees), dipl.orElseGet(DiplomacyTable::new));
+        for (Persona p : personas) w.personas.restore(p);
+        return w;
+    }));
+
+    public static final VersionedCodec<WorldData> CODEC = VersionedCodec.of(RAW, SCHEMA);
+
+    final long seed;
+    final PersonaRegistry personas = new PersonaRegistry(SimConfig.DEFAULT.maxPersonas());
+    final Communities communities;
+    final RumorBook rumors;
+    final List<Decree> decrees;
+    final DiplomacyTable diplomacy;
+
+    private WorldData(long seed, Communities communities, RumorBook rumors, List<Decree> decrees, DiplomacyTable diplomacy) {
+        this.seed = seed;
+        this.communities = communities;
+        this.rumors = rumors;
+        this.decrees = decrees;
+        this.diplomacy = diplomacy;
+    }
+
+    public static WorldData fresh(long seed) {
+        return new WorldData(seed, new Communities(), new RumorBook(), new ArrayList<>(), new DiplomacyTable());
+    }
+
+    public long seed() {
+        return seed;
+    }
+}

@@ -1,0 +1,216 @@
+package dev.aetherfall.lwe.embodiment;
+
+import dev.aetherfall.lwe.LivingWorld;
+import dev.aetherfall.lwe.core.LweConfig;
+import dev.aetherfall.lwe.entity.LweEntities;
+import dev.aetherfall.lwe.entity.PersonaBody;
+import dev.aetherfall.lwe.sim.id.Key;
+import dev.aetherfall.lwe.sim.memory.Deed;
+import dev.aetherfall.lwe.sim.memory.Subject;
+import dev.aetherfall.lwe.sim.persona.Persona;
+import dev.aetherfall.lwe.sim.rumor.Rumor;
+import dev.aetherfall.lwe.sim.space.Location;
+import dev.aetherfall.lwe.sim.time.Budget;
+import dev.aetherfall.lwe.sim.time.BudgetScheduler;
+import dev.aetherfall.lwe.sim.world.WorldSim;
+import dev.aetherfall.lwe.world.DimensionKeys;
+import net.minecraft.core.BlockPos;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.player.Player;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+import java.util.UUID;
+
+/**
+ * Dá e tira corpos das Personas conforme a presença de jogadores.
+ *
+ * <ul>
+ *   <li>Só materializa Personas a até {@code radius} blocos de um jogador e cujo chunk já está
+ *       carregado e processando entidades. <b>Nunca carrega chunks.</b></li>
+ *   <li>Desmaterializa quando nenhum jogador está a menos de {@code radius + 16} blocos (folga
+ *       para não ficar criando e apagando na borda) ou quando o chunk descarrega. A posição e a
+ *       vida voltam para a Persona.</li>
+ *   <li>Tudo roda pelo agendador com orçamento: a varredura para quando o tempo do tick acaba.</li>
+ * </ul>
+ */
+public final class EmbodimentManager {
+    private static final int HYSTERESIS = 16;
+    private static final long HURT_RUMOR_COOLDOWN = 200;
+
+    private final MinecraftServer server;
+    private final WorldSim sim;
+    private final Map<UUID, PersonaBody> bodies = new HashMap<>();
+    private final Map<String, Long> lastHurtRumor = new HashMap<>();
+    private long spawned, despawned, unloaded, skippedUnloadedChunk;
+
+    public EmbodimentManager(MinecraftServer server, WorldSim sim, BudgetScheduler scheduler) {
+        this.server = server;
+        this.sim = sim;
+        scheduler.register("livingworld:embodiment", 20, 3, this::pass);
+    }
+
+    public int bodyCount() { return bodies.size(); }
+    public long spawned() { return spawned; }
+    public long despawned() { return despawned; }
+    public long unloaded() { return unloaded; }
+    public long skippedUnloadedChunk() { return skippedUnloadedChunk; }
+
+    public Optional<PersonaBody> body(UUID persona) {
+        PersonaBody b = bodies.get(persona);
+        return b == null || b.isRemoved() ? Optional.empty() : Optional.of(b);
+    }
+
+    /** Uma passada: atualiza posições, remove corpos longe e cria corpos perto de jogadores. */
+    private boolean pass(long tick, Budget budget) {
+        if (!LweConfig.EMBODIMENT_ENABLED.get()) {
+            disembodyAll();
+            return true;
+        }
+        int radius = LweConfig.EMBODIMENT_RADIUS.get();
+        double keep = radius + HYSTERESIS;
+        Iterator<Map.Entry<UUID, PersonaBody>> it = bodies.entrySet().iterator();
+        while (it.hasNext()) {
+            Map.Entry<UUID, PersonaBody> e = it.next();
+            PersonaBody body = e.getValue();
+            if (body.isRemoved()) {
+                it.remove();
+                continue;
+            }
+            writeBack(body);
+            Player near = body.level().getNearestPlayer(body, keep);
+            if (near == null || near.isSpectator()) {
+                it.remove();
+                body.discard(); // onBodyRemoved já não acha o corpo no mapa: escrevemos antes
+                despawned++;
+            }
+        }
+        int maxBodies = LweConfig.MAX_BODIES.get(), perPlayer = LweConfig.MAX_BODIES_PER_PLAYER.get();
+        for (ServerLevel level : server.getAllLevels()) {
+            for (ServerPlayer player : level.players()) {
+                if (player.isSpectator()) continue;
+                if (!budget.hasTime() || bodies.size() >= maxBodies) return true;
+                int made = 0;
+                for (Persona p : sim.personas().near(DimensionKeys.location(level, player.position()), radius)) {
+                    if (made >= perPlayer || bodies.size() >= maxBodies) break;
+                    if (bodies.containsKey(p.id())) continue;
+                    if (embody(level, p).isPresent()) made++;
+                }
+            }
+        }
+        return true;
+    }
+
+    /**
+     * Cria o corpo da Persona, se o chunk estiver carregado. Não carrega chunk nenhum.
+     */
+    public Optional<PersonaBody> embody(ServerLevel level, Persona p) {
+        if (!p.alive() || bodies.containsKey(p.id())) return Optional.empty();
+        if (!DimensionKeys.dimension(level).equals(p.location().dimension())) return Optional.empty();
+        BlockPos pos = DimensionKeys.blockPos(p.location());
+        if (!level.isPositionEntityTicking(pos)) {
+            skippedUnloadedChunk++;
+            return Optional.empty();
+        }
+        PersonaBody body = LweEntities.PERSONA_BODY.get().create(level);
+        if (body == null) return Optional.empty();
+        body.moveTo(p.location().x(), p.location().y(), p.location().z(), level.random.nextFloat() * 360f, 0f);
+        body.bind(p.id());
+        body.setCustomName(Component.literal(p.name()));
+        body.setHealth(Math.max(1f, p.health() * body.getMaxHealth()));
+        if (!level.addFreshEntity(body)) return Optional.empty();
+        bodies.put(p.id(), body);
+        spawned++;
+        return Optional.of(body);
+    }
+
+    /** Devolve posição e vida do corpo para a Persona. */
+    public void writeBack(PersonaBody body) {
+        body.personaId().flatMap(sim.personas()::get).filter(Persona::alive).ifPresent(p -> {
+            Location loc = DimensionKeys.location(body.level(), body.position());
+            if (p.location().distanceSqr(loc) > 0.01) sim.movePersona(p, loc);
+            p.setHealth(body.getHealth() / body.getMaxHealth());
+        });
+    }
+
+    public void disembodyAll() {
+        for (PersonaBody body : new ArrayList<>(bodies.values())) {
+            writeBack(body);
+            body.discard();
+        }
+        bodies.clear();
+    }
+
+    /** Chamado quando o corpo sai do mundo por qualquer motivo que não seja morte. */
+    public void onBodyRemoved(PersonaBody body, Entity.RemovalReason reason) {
+        UUID id = body.personaId().orElse(null);
+        if (id == null) return;
+        PersonaBody tracked = bodies.get(id);
+        if (tracked != body) return; // já tratado (por exemplo, desmaterializado pela passada)
+        writeBack(body);
+        bodies.remove(id);
+        if (reason == Entity.RemovalReason.UNLOADED_TO_CHUNK || reason == Entity.RemovalReason.UNLOADED_WITH_PLAYER) unloaded++;
+        else despawned++;
+    }
+
+    /** Um jogador feriu o corpo: a vítima e quem viu lembram (no máximo um boato a cada 10 s). */
+    public void onHurtByPlayer(PersonaBody body, Player player) {
+        Optional<Persona> victim = body.personaId().flatMap(sim.personas()::get);
+        if (victim.isEmpty() || !victim.get().alive()) return;
+        long now = server.overworld().getGameTime();
+        String key = player.getUUID() + "|" + victim.get().id();
+        Long last = lastHurtRumor.get(key);
+        if (last != null && now - last < HURT_RUMOR_COOLDOWN) return;
+        lastHurtRumor.put(key, now);
+        if (lastHurtRumor.size() > 4096) lastHurtRumor.clear();
+        List<Persona> witnesses = witnesses(body, 16);
+        witnesses.add(victim.get());
+        sim.witness(fact(Deed.ATTACKED_ME, Subject.player(player.getUUID()), victim.get(), body, now), witnesses, now);
+    }
+
+    /** O corpo morreu: a Persona morre, e quem estava perto viu quem matou. */
+    public void onBodyDied(PersonaBody body, DamageSource source) {
+        Optional<Persona> victim = body.personaId().flatMap(sim.personas()::get);
+        bodies.remove(body.personaId().orElse(null));
+        if (victim.isEmpty()) return;
+        long now = server.overworld().getGameTime();
+        writeBack(body);
+        Entity killer = source.getEntity();
+        Subject actor = killer instanceof Player pl ? Subject.player(pl.getUUID())
+                : killer instanceof PersonaBody pb && pb.personaId().isPresent() ? Subject.persona(pb.personaId().get())
+                : null;
+        if (actor != null) {
+            List<Persona> witnesses = witnesses(body, 24);
+            sim.witness(fact(Deed.KILLED_KIN, actor, victim.get(), body, now), witnesses, now);
+        }
+        sim.killPersona(victim.get(), now);
+        LivingWorld.LOG.debug("Persona {} morreu ({})", victim.get(), source.getMsgId());
+    }
+
+    private Rumor fact(Deed deed, Subject actor, Persona victim, PersonaBody body, long now) {
+        return new Rumor(UUID.randomUUID(), deed, actor, victim.asSubject(), victim.faction(), victim.home(), now,
+                Optional.of(DimensionKeys.location(body.level(), body.position())), 1f);
+    }
+
+    /** Personas com corpo perto do ponto, exceto o próprio corpo. */
+    private List<Persona> witnesses(PersonaBody center, double radius) {
+        List<Persona> out = new ArrayList<>();
+        Key dim = DimensionKeys.dimension(center.level());
+        double r2 = radius * radius;
+        for (PersonaBody other : bodies.values()) {
+            if (other == center || other.isRemoved() || !DimensionKeys.dimension(other.level()).equals(dim)) continue;
+            if (other.distanceToSqr(center) > r2) continue;
+            other.personaId().flatMap(sim.personas()::get).filter(Persona::alive).ifPresent(out::add);
+        }
+        return out;
+    }
+}

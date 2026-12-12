@@ -1,0 +1,65 @@
+package dev.aetherfall.lwe.core;
+
+import dev.aetherfall.lwe.sim.world.SimConfig;
+import net.neoforged.neoforge.common.ModConfigSpec;
+
+/**
+ * Configuração do servidor ({@code world/serverconfig/livingworld-server.toml}).
+ * Cada mundo tem a sua; o administrador pode desligar módulos e ajustar limites.
+ */
+public final class LweConfig {
+    public static final ModConfigSpec SPEC;
+
+    public static final ModConfigSpec.BooleanValue SIMULATION_ENABLED;
+    public static final ModConfigSpec.IntValue TICK_BUDGET_MICROS;
+    public static final ModConfigSpec.IntValue MAX_PERSONAS;
+    public static final ModConfigSpec.IntValue MEMORY_CAPACITY;
+    public static final ModConfigSpec.IntValue RUMORS_PER_PERSONA;
+    public static final ModConfigSpec.DoubleValue RETELL_RETENTION;
+    public static final ModConfigSpec.IntValue MAX_TALKS_PER_DAY;
+
+    public static final ModConfigSpec.BooleanValue EMBODIMENT_ENABLED;
+    public static final ModConfigSpec.IntValue EMBODIMENT_RADIUS;
+    public static final ModConfigSpec.IntValue MAX_BODIES;
+    public static final ModConfigSpec.IntValue MAX_BODIES_PER_PLAYER;
+
+    static {
+        ModConfigSpec.Builder b = new ModConfigSpec.Builder();
+        b.comment("Núcleo da simulação").push("simulation");
+        SIMULATION_ENABLED = b.comment("Liga ou desliga toda a simulação. Desligada, os dados continuam salvos e intactos.")
+                .define("enabled", true);
+        TICK_BUDGET_MICROS = b.comment("Tempo máximo de CPU por tick para a simulação, em microssegundos (2000 = 2 ms).",
+                        "O trabalho que não couber continua no tick seguinte.")
+                .defineInRange("tickBudgetMicros", 2000, 100, 20000);
+        MAX_PERSONAS = b.comment("Limite de NPCs (Personas) vivos no servidor inteiro.")
+                .defineInRange("maxPersonas", 2000, 0, 100000);
+        b.pop();
+
+        b.comment("Memória e boatos").push("memory");
+        MEMORY_CAPACITY = b.comment("Lembranças guardadas por NPC.").defineInRange("capacity", 32, 4, 256);
+        RUMORS_PER_PERSONA = b.comment("Boatos que cada NPC consegue guardar.").defineInRange("rumorsPerPersona", 16, 1, 128);
+        RETELL_RETENTION = b.comment("Fração da fidelidade que sobra cada vez que um boato é recontado.")
+                .defineInRange("retellRetention", 0.8, 0.1, 1.0);
+        MAX_TALKS_PER_DAY = b.comment("Conversas por dia do NPC mais sociável.").defineInRange("maxTalksPerDay", 4, 1, 32);
+        b.pop();
+
+        b.comment("Corpos: entidades que representam NPCs perto de jogadores").push("embodiment");
+        EMBODIMENT_ENABLED = b.define("enabled", true);
+        EMBODIMENT_RADIUS = b.comment("Distância (blocos) de um jogador em que um NPC ganha corpo. Nunca carrega chunks.")
+                .defineInRange("radius", 48, 16, 128);
+        MAX_BODIES = b.comment("Máximo de corpos ao mesmo tempo no servidor.").defineInRange("maxBodies", 200, 0, 5000);
+        MAX_BODIES_PER_PLAYER = b.comment("Máximo de corpos criados em volta de cada jogador.").defineInRange("maxBodiesPerPlayer", 40, 0, 500);
+        b.pop();
+
+        SPEC = b.build();
+    }
+
+    private LweConfig() {}
+
+    public static SimConfig simConfig() {
+        SimConfig d = SimConfig.DEFAULT;
+        return new SimConfig(MAX_PERSONAS.get(), MEMORY_CAPACITY.get(), RUMORS_PER_PERSONA.get(),
+                RETELL_RETENTION.get().floatValue(), d.minRetellFidelity(), MAX_TALKS_PER_DAY.get(),
+                d.courierCargo(), d.courierAudience());
+    }
+}

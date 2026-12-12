@@ -32,9 +32,9 @@ Status: **Fase 1 concluída, aguardando suas decisões.** Nenhuma linha de códi
 | [08-riscos-e-cronograma.md](08-riscos-e-cronograma.md) | Maiores dificuldades, riscos e entregas pequenas e testáveis |
 | [aprovacoes.md](aprovacoes.md) | Registro de tudo o que você já aprovou ou descartou |
 
-## Decisões que preciso de você
+## Decisões
 
-Nada abaixo será implementado sem sua resposta. Silêncio não conta como aprovação.
+Em 2026-12-12 você aprovou adotar as minhas recomendações para D1, D2, D4, D6, D7, D8, D9, D10, D11 e D14 ("Sim"), deixou D5 e D12 comigo e aprovou as estruturas e naves (D13, ver [aprovacoes.md](aprovacoes.md)). D3 segue em aberto até o protótipo visual do Ogro.
 
 | # | Decisão | Minha recomendação |
 |---|---|---|

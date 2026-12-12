@@ -1,0 +1,25 @@
+// Núcleo da simulação: Java puro, sem Minecraft. Usa apenas bibliotecas que o
+// Minecraft 1.21.1 já traz no classpath (DataFixerUpper, Gson, fastutil, SLF4J),
+// nas mesmas versões, por isso elas são compileOnly e não vão dentro do jar.
+apply plugin: 'java-library'
+
+dependencies {
+    compileOnlyApi "com.mojang:datafixerupper:${datafixerupper_version}"
+    compileOnlyApi "com.google.code.gson:gson:${gson_version}"
+    compileOnlyApi "it.unimi.dsi:fastutil:${fastutil_version}"
+    compileOnlyApi "org.slf4j:slf4j-api:${slf4j_version}"
+
+    testImplementation "com.mojang:datafixerupper:${datafixerupper_version}"
+    testImplementation "com.google.code.gson:gson:${gson_version}"
+    testImplementation "it.unimi.dsi:fastutil:${fastutil_version}"
+    testImplementation "org.slf4j:slf4j-api:${slf4j_version}"
+    testImplementation platform("org.junit:junit-bom:${junit_version}")
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testImplementation "net.jqwik:jqwik:${jqwik_version}"
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+test {
+    useJUnitPlatform { includeEngines 'junit-jupiter', 'jqwik' }
+    testLogging { events 'failed'; exceptionFormat 'full' }
+}
