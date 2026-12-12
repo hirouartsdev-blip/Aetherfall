@@ -76,6 +76,9 @@ public final class AeroShip {
     long lastWatch;
     /** Para onde voltar quando o combate acabar (destino anterior ou ponto onde estava parada). */
     @Nullable Vec3 resume;
+    /** Balão rasgando depois que a tripulação morreu: último bloco perdido e quantos já foram. */
+    long lastTear;
+    int torn;
     /** Última notícia de combate (vigia e canhões), mostrada no info. */
     String combat = "";
     @Nullable UUID alarmTarget;

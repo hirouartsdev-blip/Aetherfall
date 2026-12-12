@@ -14,6 +14,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 
+import java.util.List;
 import java.util.Optional;
 
 /**
@@ -42,8 +43,35 @@ final class ShipWreck {
         ship.fallPeak = Math.min(ship.fallPeak, v.y);
         boolean hit = ship.fallPeak < -IMPACT_SPEED && v.y > -0.5;
         boolean stuck = now - ship.lostAt > GIVE_UP && v.length() < 0.2;
-        if (hit || stuck) crash(level, ship, body.get(), Math.abs(ship.fallPeak));
-        else ship.status = String.format(java.util.Locale.ROOT, "sem tripulação: caindo (%.1f m/s)", -v.y);
+        if (hit || stuck) {
+            crash(level, ship, body.get(), Math.abs(ship.fallPeak));
+            return;
+        }
+        ship.status = String.format(java.util.Locale.ROOT, "sem tripulação: caindo (%.1f m/s)", -v.y);
+        // Sem ninguém cuidando, o balão vai rasgando: a cada 2 s um bloco do balão se perde (até 1/4 dele),
+        // e sai fumaça. Assim a nave perde sustentação de verdade e desce, em vez de ficar boiando.
+        Vec3 c = body.get().logicalPose().transformPosition(Vec3.atCenterOf(ship.helm));
+        if (now % 10 == 0)
+            level.sendParticles(net.minecraft.core.particles.ParticleTypes.LARGE_SMOKE, c.x, c.y + 3, c.z, 6, 1.5, 1.5, 1.5, 0.02);
+        if (now - ship.lastTear >= 40 && ship.torn < envelopeCount(ship) / 4) {
+            ship.lastTear = now;
+            List<BlockPos> env = new java.util.ArrayList<>();
+            for (int i = 0; i < ship.designPos.size(); i++) {
+                BlockPos p = ship.designPos.get(i);
+                if (level.getBlockState(p).getBlock().builtInRegistryHolder().key().location().getPath().contains("envelope")) env.add(p);
+            }
+            if (!env.isEmpty()) {
+                BlockPos p = env.get(level.getRandom().nextInt(env.size()));
+                level.destroyBlock(p, false);
+                ship.torn++;
+            }
+        }
+    }
+
+    private static int envelopeCount(AeroShip ship) {
+        int n = 0;
+        for (var st : ship.designState) if (st.getBlock().builtInRegistryHolder().key().location().getPath().contains("envelope")) n++;
+        return n;
     }
 
     static void crash(ServerLevel level, AeroShip ship, SubLevelAccess body, double speed) {
