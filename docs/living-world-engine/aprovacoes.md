@@ -73,3 +73,11 @@ Resposta: "Eu só reprovo o avião e a casa do engenheiro, o resto eu aprovo".
 | `crash_plane` | Destroço de avião | Aprovada, mas **sem uso** enquanto o avião estiver reprovado |
 | `plane` | Batedor rápido | **Reprovada** |
 | `engineering_house` | Oficina e hangar | **Reprovada** (oficina e hangar serão escolhidos depois) |
+
+## Decisões de projeto (2026-12-12)
+
+| Decisão | Resposta | Resultado |
+|---|---|---|
+| D3 Ogros | "Se vc acha q consegue criar ogros tão bons quanto os de Kings and monsters pode criar" | Em aberto. O comportamento posso fazer melhor; a arte (modelo, textura e animação) é o risco. O K&M tem 10 tipos de Ogro, com animações GeckoLib de 40 a 270 KB cada, feitas à mão. Proposta: protótipo visual de 1 Ogro, mostrado em imagens e vídeo para você comparar antes de seguir |
+| D5 Canhões | "Faz oq quiser" | Canhão próprio simples primeiro, compatibilidade opcional com Create Big Cannons depois |
+| D12 Repositório | "Vc escolhe" | Pasta `mods/living-world-engine/` neste repositório |

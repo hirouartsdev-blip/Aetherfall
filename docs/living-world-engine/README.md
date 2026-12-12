@@ -40,16 +40,16 @@ Nada abaixo será implementado sem sua resposta. Silêncio não conta como aprov
 |---|---|---|
 | D1 | Versão do NeoForge: 21.1.259 (especificação) ou 21.1.268 (servidor atual) | Compilar contra a **21.1.268** e declarar `[21.1.259,)` |
 | D2 | Millénaire e MineColonies | **Não instalar.** Usar só como referência de design. Código GPL do MineColonies **não** pode ser copiado sem tornar o nosso mod GPL |
-| D3 | Ogros: usar as entidades do *Kings and Monsters*, criar as nossas ou combinar as duas | **Entidades próprias** para a civilização Goblin/Ogro. Os Ogros do K&M continuam como uma facção selvagem separada. Uma compatibilidade de "adoção" pode vir depois |
+| D3 | Ogros: usar as entidades do *Kings and Monsters*, criar as nossas ou combinar as duas | **Entidades próprias** para a civilização Goblin/Ogro. Os Ogros do K&M continuam como uma facção selvagem separada. Uma compatibilidade de "adoção" pode vir depois | — **Em aberto:** você autorizou criar se a qualidade ficar igual à do K&M (ver aprovacoes.md)
 | D4 | Goblins: entidade própria ou o Goblin Trader | **Entidade própria.** O Goblin Trader segue como está (MIT, só referência) |
-| D5 | Canhões das aeronaves: Create Big Cannons (adicionar ao pack) ou canhão próprio | **Canhão próprio simples** primeiro, com compatibilidade opcional com o CBC depois |
+| D5 | Canhões das aeronaves: Create Big Cannons (adicionar ao pack) ou canhão próprio | **Canhão próprio simples** primeiro, com compatibilidade opcional com o CBC depois | — **Decidido (2026-12-12): você deixou a escolha comigo; fica a recomendação**
 | D6 | Villagers magos | **Módulo opcional para o Iron's** (o mago herda `AbstractSpellCastingMob`), com magia básica própria quando o Iron's não estiver presente |
 | D7 | Guardas: adicionar o mod *Guard Villagers* ou implementar | **Implementar** no nosso mod, sem nova dependência |
 | D8 | Biblioteca de IA: SmartBrainLib (já está no pack, MPL-2.0) ou os Goals vanilla | **SmartBrainLib.** Os sensores têm frequência configurável, o que é melhor para desempenho |
 | D9 | Regra anti-roubo de naves inimigas | Ver as opções em [05-aeronaves-sable.md](05-aeronaves-sable.md#5-destroços-e-anti-roubo) |
 | D10 | Vilas já geradas pelo CTOV, Sky Villages etc.: adotá-las como assentamentos da civilização Villager? | **Sim, adotar.** Detectamos os POIs e camas no jogo, sem copiar estruturas (o CTOV é CC BY-NC-ND) |
 | D11 | Aeronautics Horizons como mod separado | **Aprovar**, depois da Fase 2 |
-| D12 | Onde o código do mod vai morar | **Um repositório novo e privado** (`living-world-engine`). Este repositório é o do pack e do launcher, e por enquanto só recebe a documentação |
+| D12 | Onde o código vai morar | **Decidido (2026-12-12), escolha minha a seu pedido: pasta `mods/living-world-engine/` dentro deste repositório.** O acesso ao GitHub já funciona aqui (um repositório novo precisaria instalar o app de novo), a documentação já está aqui e o CI do launcher só roda com mudanças em `launcher-go/`. Se um dia quiser separar, dá para extrair a pasta com todo o histórico |
 | D13 | Quais estruturas do catálogo você aprova, e se autoriza baixar o Creat Aeronautics Structures (MIT) para analisar as naves | Use a página do catálogo para marcar e copiar sua escolha |
 | D14 | Licença do nosso mod | Igual aos mods da casa: "All rights reserved (Aetherfall)" |
 
