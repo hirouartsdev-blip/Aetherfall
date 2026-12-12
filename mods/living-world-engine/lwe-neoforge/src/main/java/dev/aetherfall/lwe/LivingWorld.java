@@ -13,6 +13,7 @@ import net.neoforged.fml.config.ModConfig;
 import net.neoforged.fml.event.config.ModConfigEvent;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.AddReloadListenerEvent;
+import net.neoforged.neoforge.event.OnDatapackSyncEvent;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
 import net.neoforged.neoforge.event.RegisterGameTestsEvent;
 import net.neoforged.neoforge.event.level.LevelEvent;
@@ -42,6 +43,10 @@ public final class LivingWorld {
         bus.addListener((AddReloadListenerEvent e) -> e.addListener(new DefinitionsLoader()));
         bus.addListener((RegisterCommandsEvent e) -> LweCommands.register(e.getDispatcher()));
         bus.addListener((ServerStartingEvent e) -> LweServer.start(e.getServer()));
+        // Depois de um /reload (jogador nulo) as receitas novas já estão no servidor.
+        bus.addListener((OnDatapackSyncEvent e) -> {
+            if (e.getPlayer() == null) LweServer.get().ifPresent(LweServer::rebuildFoodBook);
+        });
         bus.addListener((ServerStoppingEvent e) -> LweServer.stop());
         bus.addListener((ServerStoppedEvent e) -> LweServer.stop());
         bus.addListener((ServerTickEvent.Post e) -> LweServer.get().ifPresent(LweServer::tick));

@@ -1,5 +1,7 @@
 package dev.aetherfall.lwe.world;
 
+import dev.aetherfall.lwe.sim.economy.AnimalDef;
+import dev.aetherfall.lwe.sim.economy.CropDef;
 import dev.aetherfall.lwe.sim.life.ProfessionDef;
 
 import com.google.gson.Gson;
@@ -19,12 +21,15 @@ import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.server.packs.resources.SimpleJsonResourceReloadListener;
 import net.minecraft.util.profiling.ProfilerFiller;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Map;
 import java.util.function.Consumer;
 
 /**
- * Lê espécies, facções e civilizações dos datapacks:
- * {@code data/<namespace>/livingworld/species|factions|civilizations/<nome>.json}.
+ * Lê espécies, facções, civilizações e profissões dos datapacks:
+ * {@code data/<namespace>/livingworld/species|factions|civilizations|professions/<nome>.json},
+ * e também lavouras e animais de criação ({@code crops/} e {@code animals/}).
  * O campo "id" é opcional: sem ele, o id vem do arquivo ({@code namespace:nome}).
  * Entradas inválidas são ignoradas com aviso no log; nunca derrubam o servidor.
  */
@@ -42,6 +47,28 @@ public final class DefinitionsLoader extends SimpleJsonResourceReloadListener {
         LivingWorld.LOG.info("Living World: {} espécies, {} facções, {} civilizações, {} profissões carregadas",
                 defs.allSpecies().size(), defs.allFactions().size(), defs.allCivilizations().size(), defs.allProfessions().size());
         LweServer.setDefinitions(defs);
+        List<CropDef> crops = new ArrayList<>();
+        List<AnimalDef> animals = new ArrayList<>();
+        List<String> problems = new ArrayList<>();
+        parseFood(files, crops, animals, problems);
+        for (String p : problems) LivingWorld.LOG.warn("Definições: {}", p);
+        LweServer.setFoodDefinitions(crops, animals);
+    }
+
+    /** Lavouras e animais: só os campos do arquivo; o que falta no jogo é filtrado depois, em FoodBooks. */
+    public static void parseFood(Map<ResourceLocation, JsonElement> files, List<CropDef> crops, List<AnimalDef> animals,
+                                 List<String> problems) {
+        files.entrySet().stream().sorted(Map.Entry.comparingByKey()).forEach(e -> {
+            String path = e.getKey().getPath();
+            Codec<?> codec = path.startsWith("crops/") ? CropDef.CODEC : path.startsWith("animals/") ? AnimalDef.CODEC : null;
+            if (codec == null) return;
+            DataResult<?> r = codec.parse(JsonOps.INSTANCE, e.getValue());
+            r.error().ifPresent(err -> problems.add(e.getKey() + ": " + err.message()));
+            r.result().ifPresent(v -> {
+                if (v instanceof CropDef c) crops.add(c);
+                else animals.add((AnimalDef) v);
+            });
+        });
     }
 
     public static Definitions parse(Map<ResourceLocation, JsonElement> files) {
@@ -66,6 +93,7 @@ public final class DefinitionsLoader extends SimpleJsonResourceReloadListener {
                 case "factions" -> decode(FactionDef.CODEC, json, file, b, b::faction);
                 case "civilizations" -> decode(CivilizationDef.CODEC, json, file, b, b::civilization);
                 case "professions" -> decode(ProfessionDef.CODEC, json, file, b, b::profession);
+                case "crops", "animals" -> { } // lidos por parseFood
                 default -> b.problem("Tipo desconhecido '" + type + "' em " + file);
             }
         });

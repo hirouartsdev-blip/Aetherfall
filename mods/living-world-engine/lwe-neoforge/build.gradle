@@ -15,11 +15,15 @@ neoForge {
         }
         client {
             client()
-            gameDirectory = project.file('run-client')
-            programArguments.addAll '--username', 'Tester', '--width', '1280', '--height', '720'
+            gameDirectory = project.file(project.findProperty('lweClientDir') ?: 'run-client')
+            programArguments.addAll '--username', (project.findProperty('lweUser') ?: 'Tester'), '--width', '1280', '--height', '720'
+            // Teste multiplayer (ferramenta de desenvolvimento): -PlweJoin=host:porta
+            if (project.hasProperty('lweJoin')) {
+                programArguments.addAll '--quickPlayMultiplayer', project.property('lweJoin')
+            }
             // Prévias automáticas (ferramenta de desenvolvimento): -PlwePreview=<roteiro>
             if (project.hasProperty('lwePreview')) {
-                programArguments.addAll '--quickPlaySingleplayer', 'preview'
+                if (!project.hasProperty('lweJoin')) programArguments.addAll '--quickPlaySingleplayer', 'preview'
                 systemProperty 'livingworld.preview', project.property('lwePreview')
             }
             systemProperty 'neoforge.enabledGameTestNamespaces', mod_id

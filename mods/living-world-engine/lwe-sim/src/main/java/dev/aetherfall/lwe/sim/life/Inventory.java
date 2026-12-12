@@ -110,6 +110,20 @@ public final class Inventory {
         return null;
     }
 
+    /** O item com maior valor (ex.: nutrição) acima de zero, ou null. */
+    public Key best(java.util.function.ToIntFunction<Key> value) {
+        Key best = null;
+        int top = 0;
+        for (Key k : counts.keySet()) {
+            int v = value.applyAsInt(k);
+            if (v > top) {
+                top = v;
+                best = k;
+            }
+        }
+        return best;
+    }
+
     /** Move até {@code amount} deste item para outro inventário; devolve quanto foi movido. */
     public int transferTo(Inventory other, Key item, int amount) {
         int moving = Math.min(Math.min(amount, count(item)), other.room(item));

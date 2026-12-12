@@ -1,9 +1,24 @@
 {
   "lifespan_days": 600,
   "inclinations": {
-    "aggression": {"mean": 0.7, "spread": 0.15},
-    "loyalty": {"mean": 0.7, "spread": 0.15},
-    "empathy": {"mean": 0.3, "spread": 0.15}
+    "aggression": {
+      "mean": 0.7,
+      "spread": 0.15
+    },
+    "loyalty": {
+      "mean": 0.7,
+      "spread": 0.15
+    },
+    "empathy": {
+      "mean": 0.3,
+      "spread": 0.15
+    }
   },
-  "professions": ["livingworld:soldier", "livingworld:evoker", "livingworld:engineer", "livingworld:scout"]
+  "professions": [
+    "livingworld:soldier",
+    "livingworld:evoker",
+    "livingworld:engineer",
+    "livingworld:scout",
+    "livingworld:cook"
+  ]
 }

@@ -3,6 +3,7 @@ package dev.aetherfall.lwe.sim;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.mojang.serialization.JsonOps;
+import dev.aetherfall.lwe.sim.economy.StockReason;
 import dev.aetherfall.lwe.sim.event.DomainEvent;
 import dev.aetherfall.lwe.sim.id.Key;
 import dev.aetherfall.lwe.sim.life.*;
@@ -130,17 +131,17 @@ class LifeTest {
         Settlement camp = settlement(w, "Acampamento", MOSSFANG_CLAN, 0, 0);
         List<Persona> people = new ArrayList<>();
         for (int i = 0; i < 5; i++) people.add(resident(w, camp, "g" + i, GOBLIN));
-        camp.stockpile().add(BREAD, 27 * 64);
+        w.stockIn(camp, BREAD, 27 * 64, StockReason.ADMIN, 0);
         int before = camp.stockpile().count(BREAD);
-        run(w, 0, 10 * 24_000);
+        run(w, 0, 30 * 24_000);
         for (Persona p : people) {
             assertTrue(p.alive());
-            assertTrue(p.needs().hunger() < Needs.HUNGRY, "fome " + p.needs().hunger());
+            assertTrue(p.needs().hunger() <= Needs.HUNGRY + 0.01f, "fome " + p.needs().hunger());
             assertEquals(1f, p.health());
         }
         int eaten = before - camp.stockpile().count(BREAD);
-        // 5 Goblins x 10 dias, ~0,6 de fome por dia, pão tira 0,25: entre 1 e 4 pães por dia cada.
-        assertTrue(eaten >= 5 * 10 && eaten <= 5 * 10 * 4, "pães comidos: " + eaten);
+        // NPCs comem bem menos que o jogador: fome em 108 h, pão tira 0,25 => ~0,5 pão por dia cada.
+        assertTrue(eaten >= 5 * 30 * 0.3 && eaten <= 5 * 30, "pães comidos em 30 dias por 5 Goblins: " + eaten);
     }
 
     @Test
@@ -150,7 +151,7 @@ class LifeTest {
         Settlement camp = settlement(w, "Acampamento", MOSSFANG_CLAN, 0, 0);
         Persona g = resident(w, camp, "g", GOBLIN);
         g.inventory().add(BREAD, 2);
-        camp.stockpile().add(BREAD, 10);
+        w.stockIn(camp, BREAD, 10, StockReason.ADMIN, 0);
         g.needs().setHunger(0.5f);
         w.eat(g, 0);
         assertEquals(0, g.inventory().count(BREAD));
@@ -165,10 +166,10 @@ class LifeTest {
         Persona g = resident(w, camp, "g", GOBLIN);
         List<DomainEvent> events = new ArrayList<>();
         w.bus().subscribe(SimEvents.Starved.class, events::add);
-        run(w, 0, 2 * 24_000);
-        assertTrue(g.alive(), "dois dias sem comer ainda não matam");
-        run(w, 2 * 24_000 + 1, 8 * 24_000);
-        assertFalse(g.alive());
+        run(w, 0, 8 * 24_000);
+        assertTrue(g.alive(), "oito dias sem comer ainda não matam (fome total só em ~7,5 dias)");
+        run(w, 8 * 24_000 + 1, 14 * 24_000);
+        assertFalse(g.alive(), "depois de ~4 dias de fome total, morre");
         assertEquals(1, events.size());
     }
 
@@ -178,11 +179,11 @@ class LifeTest {
         w.setCatalog(FOOD);
         Settlement camp = settlement(w, "Acampamento", MOSSFANG_CLAN, 0, 0);
         Persona g = resident(w, camp, "g", GOBLIN);
-        camp.stockpile().add(BREAD, 64);
+        w.stockIn(camp, BREAD, 64, StockReason.ADMIN, 0);
         w.setEmbodied(id -> id.equals(g.id()));
-        run(w, 0, 2 * 24_000);
+        run(w, 0, 6 * 24_000);
         assertEquals(64, camp.stockpile().count(BREAD));
-        assertTrue(g.needs().hunger() > 0.5f);
+        assertTrue(g.needs().hunger() > Needs.HUNGRY, "com corpo, quem come é o corpo, não a simulação distante");
     }
 
     @Test
@@ -204,7 +205,7 @@ class LifeTest {
         Persona g = resident(w, camp, "g", GOBLIN);
         g.inventory().add(LOG, 12);
         g.needs().setHunger(0.4f);
-        camp.stockpile().add(BREAD, 30);
+        w.stockIn(camp, BREAD, 30, StockReason.ADMIN, 0);
         JsonElement saved = WorldData.CODEC.encodeStart(JsonOps.INSTANCE, w.data()).getOrThrow();
         WorldData back = WorldData.CODEC.parse(JsonOps.INSTANCE, saved).getOrThrow();
         Persona g2 = wrap(back).personas().get(g.id()).orElseThrow();
@@ -219,12 +220,23 @@ class LifeTest {
             p.getAsJsonObject().remove("inventory");
             p.getAsJsonObject().remove("needs");
         }
-        String oldText = old.toString().replaceAll(",\"stockpile\":\\{[^}]*\\[[^\\]]*\\]\\}", "");
+        stripKeys(old, "stockpile", "ledger");
+        String oldText = old.toString();
         assertFalse(oldText.contains("stockpile"), "o teste precisa simular um save sem estoque");
         WorldData legacy = WorldData.CODEC.parse(JsonOps.INSTANCE, com.google.gson.JsonParser.parseString(oldText)).getOrThrow();
         Persona g3 = wrap(legacy).personas().get(g.id()).orElseThrow();
         assertTrue(g3.inventory().isEmpty());
         assertEquals(0f, g3.needs().hunger());
         assertEquals(Settlement.DEFAULT_STOCKPILE_SLOTS, wrap(legacy).communities().settlement(camp.id()).orElseThrow().stockpile().slots());
+    }
+
+    /** Remove as chaves em qualquer nível do JSON (simula um save de antes delas existirem). */
+    static void stripKeys(JsonElement e, String... keys) {
+        if (e.isJsonObject()) {
+            for (String k : keys) e.getAsJsonObject().remove(k);
+            for (var entry : e.getAsJsonObject().entrySet()) stripKeys(entry.getValue(), keys);
+        } else if (e.isJsonArray()) {
+            for (JsonElement x : e.getAsJsonArray()) stripKeys(x, keys);
+        }
     }
 }

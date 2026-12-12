@@ -72,6 +72,7 @@ public final class LifeGameTests {
      * Um jogador simulado perto da área. Sem ele, o gerenciador desmaterializa os corpos na
      * varredura seguinte (corpos só existem perto de jogadores) e o teste olharia um corpo removido.
      */
+    @SuppressWarnings("removal")   // ainda é a forma suportada em 1.21.1 de pôr um jogador falso no nível
     private static ServerPlayer observer(GameTestHelper h) {
         ServerPlayer pl = h.makeMockServerPlayerInLevel();
         Vec3 at = Vec3.atBottomCenterOf(h.absolutePos(new BlockPos(0, FLOOR, 0)));
@@ -99,6 +100,23 @@ public final class LifeGameTests {
     }
 
     /** Cada espécie ganha a sua entidade (definida no JSON da espécie). */
+    /** O livro de comida veio dos dados e das receitas do próprio jogo. */
+    @GameTest(template = "empty")
+    public static void foodBookComesFromDataAndGameRecipes(GameTestHelper h) {
+        var book = sim().foodBook();
+        Key bread = new Key("minecraft", "bread"), wheat = new Key("minecraft", "wheat");
+        h.assertTrue(book.crop(wheat).isPresent(), "lavoura de trigo carregada");
+        h.assertTrue(book.animal(new Key("minecraft", "cow")).isPresent(), "vacas carregadas");
+        h.assertTrue(book.recipes().stream().anyMatch(r -> r.output().equals(bread) && r.station().path().equals("crafting_table")
+                && r.inputs().stream().anyMatch(i -> i.options().contains(wheat) && i.count() == 3)), "pão = 3 trigos na bancada");
+        h.assertTrue(book.recipes().stream().anyMatch(r -> r.output().path().equals("cooked_beef") && r.station().path().equals("campfire")),
+                "carne assada na fogueira");
+        h.assertFalse(book.recipes().stream().anyMatch(r -> r.output().path().equals("cake")), "bolo fica de fora (ninguém produz leite nem açúcar)");
+        boolean fd = net.neoforged.fml.ModList.get().isLoaded("farmersdelight");
+        h.assertTrue(book.crop(new Key("farmersdelight", "tomatoes")).isPresent() == fd, "tomate só com o Farmer's Delight");
+        h.succeed();
+    }
+
     @GameTest(template = "empty")
     public static void speciesGetTheirOwnBodies(GameTestHelper h) {
         Settlement s = camp(h);

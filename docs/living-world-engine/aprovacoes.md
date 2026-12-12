@@ -88,3 +88,14 @@ Pergunta: usar o GeckoLib (4.9.3, MIT, já no pack) como dependência obrigatór
 Resposta: "Sim, usar GeckoLib (Recomendado)".
 
 Junto com a D8 (SmartBrainLib 1.16.11, MPL-2.0, já no pack), o mod passa a exigir: NeoForge, GeckoLib ≥ 4.9.3 e SmartBrainLib ≥ 1.16.11. Nenhuma das duas bibliotecas é copiada para dentro do nosso jar; são usadas como mods separados.
+
+## Ogros e Goblins próprios (D3) e texturas (2026-12-12)
+
+Comparação feita no jogo: nosso Ogro ao lado do `ogre_grunt` do Kings and Monsters, mais folhas de frente, três quartos, costas e rosto do Ogro e do Goblin.
+
+Resposta: "Bom, as texturas ficaram maravilhosas. Eu gostei das texturas dos modelos [...] Nossa, as texturas ficou muito bonita. E agora é continuar".
+
+| Item | Decisão |
+|---|---|
+| D3 | **Ogros próprios** na civilização Goblin/Ogro. Os do Kings and Monsters ficam como facção selvagem separada |
+| Modelo, textura e animações do Goblin e do Ogro | Aprovados. Arte original, gerada por `mods/living-world-engine/art/`. O K&M serviu só como referência do nível de detalhe, sem copiar pixels |

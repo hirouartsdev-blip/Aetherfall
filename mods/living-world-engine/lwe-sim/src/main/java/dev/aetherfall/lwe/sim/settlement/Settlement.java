@@ -1,5 +1,7 @@
 package dev.aetherfall.lwe.sim.settlement;
 
+import dev.aetherfall.lwe.sim.economy.Farm;
+import dev.aetherfall.lwe.sim.economy.Ledger;
 import dev.aetherfall.lwe.sim.life.Inventory;
 
 import com.mojang.serialization.Codec;
@@ -32,9 +34,17 @@ public final class Settlement {
             Codec.intRange(8, 2048).optionalFieldOf("radius", 64).forGetter(Settlement::radius),
             Codecs.UUID_CODEC.listOf().optionalFieldOf("residents", List.of()).forGetter(s -> List.copyOf(s.residents)),
             Codecs.UUID_CODEC.optionalFieldOf("leader").forGetter(Settlement::leader),
-            Inventory.CODEC.optionalFieldOf("stockpile").forGetter(s -> Optional.of(s.stockpile))
-    ).apply(i, (id, name, faction, center, radius, residents, leader, stock) -> new Settlement(id, name, faction,
-            center, radius, residents, leader, stock.orElseGet(() -> new Inventory(DEFAULT_STOCKPILE_SLOTS)))));
+            Inventory.CODEC.optionalFieldOf("stockpile").forGetter(s -> Optional.of(s.stockpile)),
+            Ledger.CODEC.optionalFieldOf("ledger").forGetter(s -> Optional.of(s.ledger)),
+            Farm.CODEC.optionalFieldOf("farm").forGetter(s -> Optional.of(s.farm))
+    ).apply(i, (id, name, faction, center, radius, residents, leader, stock, ledger, farm) -> {
+        Inventory inv = stock.orElseGet(() -> new Inventory(DEFAULT_STOCKPILE_SLOTS));
+        // Saves sem livro-caixa: o estoque que já existia vira saldo de abertura.
+        Settlement st = new Settlement(id, name, faction, center, radius, residents, leader, inv,
+                ledger.orElseGet(() -> Ledger.openingFrom(inv)));
+        farm.ifPresent(f -> st.farm = f);
+        return st;
+    }));
 
     private final UUID id;
     private final String name;
@@ -44,6 +54,8 @@ public final class Settlement {
     private final Set<UUID> residents;
     private Optional<UUID> leader;
     private final Inventory stockpile;
+    private final Ledger ledger;
+    private Farm farm = Farm.camp();
 
     public Settlement(UUID id, String name, Optional<Key> faction, Location center, int radius,
                       List<UUID> residents, Optional<UUID> leader) {
@@ -52,6 +64,11 @@ public final class Settlement {
 
     public Settlement(UUID id, String name, Optional<Key> faction, Location center, int radius,
                       List<UUID> residents, Optional<UUID> leader, Inventory stockpile) {
+        this(id, name, faction, center, radius, residents, leader, stockpile, Ledger.openingFrom(stockpile));
+    }
+
+    public Settlement(UUID id, String name, Optional<Key> faction, Location center, int radius,
+                      List<UUID> residents, Optional<UUID> leader, Inventory stockpile, Ledger ledger) {
         this.id = id;
         this.name = name;
         this.faction = faction;
@@ -60,6 +77,7 @@ public final class Settlement {
         this.residents = new LinkedHashSet<>(residents);
         this.leader = leader;
         this.stockpile = stockpile;
+        this.ledger = ledger;
     }
 
     public UUID id() { return id; }
@@ -70,7 +88,16 @@ public final class Settlement {
     public Set<UUID> residents() { return Collections.unmodifiableSet(residents); }
     public Optional<UUID> leader() { return leader; }
     /** Estoque da sociedade: o que é de todos no assentamento. */
+    /**
+     * O estoque. Para mudar, use {@code WorldSim.stockIn/stockOut}, que lançam no livro-caixa;
+     * mexer direto aqui deixa o livro fora de conciliação.
+     */
     public Inventory stockpile() { return stockpile; }
+
+    public Ledger ledger() { return ledger; }
+
+    /** Lavouras, cercados e onde se cozinha. */
+    public Farm farm() { return farm; }
 
     public void setFaction(Optional<Key> faction) { this.faction = faction; }
     public void setLeader(Optional<UUID> leader) { this.leader = leader; }

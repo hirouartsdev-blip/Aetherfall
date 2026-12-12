@@ -7,6 +7,10 @@ import java.util.function.Predicate;
 
 import dev.aetherfall.lwe.sim.civ.Definitions;
 import dev.aetherfall.lwe.sim.civ.DiplomacyTable;
+import dev.aetherfall.lwe.sim.economy.EconomyConfig;
+import dev.aetherfall.lwe.sim.economy.FoodBook;
+import dev.aetherfall.lwe.sim.economy.FoodEconomy;
+import dev.aetherfall.lwe.sim.economy.StockReason;
 import dev.aetherfall.lwe.sim.id.Key;
 import dev.aetherfall.lwe.sim.memory.Closeness;
 import dev.aetherfall.lwe.sim.memory.Episode;
@@ -37,6 +41,7 @@ import java.util.Comparator;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.EnumMap;
 import java.util.Map;
 import java.util.Optional;
 import java.util.SplittableRandom;
@@ -73,6 +78,13 @@ public final class WorldSim {
     private final Object2LongOpenHashMap<UUID> lastLife = new Object2LongOpenHashMap<>();
     private List<Persona> lifeRound = List.of();
     private int lifeCursor;
+    private FoodBook foodBook = FoodBook.EMPTY;
+    private EconomyConfig economyConfig = EconomyConfig.DEFAULT;
+    /** Créditos de trabalho de cada assentamento (não precisa ser salvo: no máximo um dia se perde). */
+    private final Map<UUID, FoodEconomy> economies = new HashMap<>();
+    private final Object2LongOpenHashMap<UUID> lastEconomy = new Object2LongOpenHashMap<>();
+    private List<Settlement> economyRound = List.of();
+    private int economyCursor;
 
     public WorldSim(Definitions defs, SimConfig config, WorldData data, BudgetScheduler scheduler) {
         this.defs = defs;
@@ -89,6 +101,7 @@ public final class WorldSim {
         scheduler.register("livingworld:gossip", 200, 7, this::gossipSlice);
         scheduler.register("livingworld:forgiveness", 1200, 13, this::forgivenessSlice);
         scheduler.register("livingworld:life", 1000, 3, this::lifeSlice);
+        scheduler.register("livingworld:economy", 1000, 5, this::economySlice);
         scheduler.register("livingworld:rumor-gc", SimTime.TICKS_PER_DAY, 101, (tick, budget) -> {
             data.rumors.collectGarbage();
             return true;
@@ -478,21 +491,36 @@ public final class WorldSim {
     public int eat(Persona p, long now) {
         int eaten = 0;
         for (int n = 0; n < lifeConfig.maxItemsPerMeal() && p.needs().hunger() > 0.1f; n++) {
-            Inventory from = p.inventory();
-            Key food = from.first(catalog::isFood);
-            if (food == null) {
+            Key food = p.inventory().best(catalog::nutrition);
+            if (food != null) {
+                p.inventory().remove(food, 1);
+            } else {
                 Optional<Settlement> home = homeOf(p);
                 if (home.isEmpty()) break;
-                from = home.get().stockpile();
-                food = from.first(catalog::isFood);
-                if (food == null) break;
+                food = home.get().stockpile().best(catalog::nutrition);
+                if (food == null || stockOut(home.get(), food, 1, StockReason.CONSUMED, now) == 0) break;
             }
-            from.remove(food, 1);
             int points = catalog.nutrition(food);
             eaten += points;
             p.needs().setHunger(p.needs().hunger() - points / lifeConfig.nutritionScale());
         }
         return eaten;
+    }
+
+    // ------------------------------------------------------------------ estoque (com livro-caixa)
+
+    /** Guarda no estoque do assentamento e lança no livro. Devolve quanto coube. */
+    public int stockIn(Settlement s, Key item, int amount, StockReason reason, long now) {
+        int in = s.stockpile().add(item, amount);
+        s.ledger().record(now, item, in, reason);
+        return in;
+    }
+
+    /** Tira do estoque do assentamento e lança no livro. Devolve quanto saiu. */
+    public int stockOut(Settlement s, Key item, int amount, StockReason reason, long now) {
+        int out = s.stockpile().remove(item, amount);
+        s.ledger().record(now, item, -out, reason);
+        return out;
     }
 
     /** Atualiza as necessidades de uma Persona até {@code now}. */
@@ -515,6 +543,147 @@ public final class WorldSim {
                 killPersona(p, now);
             }
         }
+    }
+
+    // ------------------------------------------------------------------ economia de comida
+
+    public FoodBook foodBook() { return foodBook; }
+    public void setFoodBook(FoodBook book) { this.foodBook = book; economies.clear(); }
+    public EconomyConfig economyConfig() { return economyConfig; }
+    public void setEconomyConfig(EconomyConfig c) { this.economyConfig = c; economies.clear(); }
+
+    /**
+     * O que um grupo traz ao fundar um assentamento: um punhado de sementes de cada lavoura conhecida
+     * e {@code days} dias de {@code provision} para os moradores atuais (no mínimo uma pilha). Tudo
+     * entra no livro-caixa como coletado, para a conta fechar desde o primeiro dia.
+     */
+    public void foundingKit(Settlement s, Key provision, int days, long now) {
+        for (var crop : foodBook.crops()) stockIn(s, crop.seed(), 16, StockReason.GATHERED, now);
+        int points = Math.max(1, catalog.nutrition(provision));
+        int people = (int) s.residentList().stream().filter(id -> data.personas.get(id).filter(Persona::alive).isPresent()).count();
+        int need = (int) Math.ceil(people * days * dailyFoodPoints() / points);
+        stockIn(s, provision, Math.max(64, need), StockReason.GATHERED, now);
+    }
+
+    /** Pontos de comida que um NPC come por dia (pão = 5). */
+    public float dailyFoodPoints() {
+        return lifeConfig.hungerPerHour() * 24f * lifeConfig.nutritionScale();
+    }
+
+    public FoodEconomy.Stock stockOf(Settlement s, long now) {
+        return new FoodEconomy.Stock() {
+            public int count(Key item) { return s.stockpile().count(item); }
+            public int in(Key item, int amount, StockReason reason) { return stockIn(s, item, amount, reason, now); }
+            public int out(Key item, int amount, StockReason reason) { return stockOut(s, item, amount, reason, now); }
+            public Iterable<Key> items() { return new ArrayList<>(s.stockpile().items()); }
+        };
+    }
+
+    public float reserveDays(Settlement s) {
+        int alive = 0;
+        for (UUID id : s.residents()) if (data.personas.get(id).filter(Persona::alive).isPresent()) alive++;
+        return FoodEconomy.reserveDays(stockOf(s, 0), catalog, alive, dailyFoodPoints());
+    }
+
+    /**
+     * Uma hora de trabalho agrícola do assentamento até {@code now}. Conta quem está trabalhando
+     * em cada ofício nesta hora (pela rotina de cada um) e entrega à {@link FoodEconomy}.
+     *
+     * <p>Limitação atual (até a coleta física da E6c): moradores com corpo também contam aqui,
+     * porque o corpo ainda não planta nem cria de verdade; sem isso o assentamento passaria fome
+     * só por ter um jogador por perto.
+     */
+    public FoodEconomy.Report economyHour(Settlement s, long now) {
+        Map<WorkKind, Integer> labor = new EnumMap<>(WorkKind.class);
+        int alive = 0;
+        for (UUID id : s.residentList()) {
+            Persona p = data.personas.get(id).orElse(null);
+            if (p == null || !p.alive()) continue;
+            alive++;
+            if (activityOf(p, now) != Activity.WORK) continue;
+            professionOf(p).ifPresent(prof -> labor.merge(prof.work(), 1, Integer::sum));
+        }
+        FoodEconomy econ = economies.computeIfAbsent(s.id(), k -> new FoodEconomy(foodBook, catalog, economyConfig));
+        SplittableRandom random = new SplittableRandom(data.seed ^ s.id().getMostSignificantBits() ^ now);
+        FoodEconomy.Report r = econ.hour(s.farm(), stockOf(s, now), labor, alive, dailyFoodPoints(), now, random);
+        if (now / SimTime.TICKS_PER_DAY != (now - 1000) / SimTime.TICKS_PER_DAY) rebalanceJobs(s);
+        return r;
+    }
+
+    /**
+     * Uma vez por dia: se a comida guardada está abaixo da reserva desejada, o assentamento tira
+     * gente da coleta, do transporte e do comércio para plantar, criar e cozinhar.
+     */
+    public int rebalanceJobs(Settlement s) {
+        float reserve = reserveDays(s);
+        List<Persona> people = new ArrayList<>();
+        for (UUID id : s.residentList()) data.personas.get(id).filter(Persona::alive).ifPresent(people::add);
+        int n = people.size();
+        if (reserve >= 2f * economyConfig.reserveDays()) return releaseFoodWorkers(people);
+        if (reserve >= economyConfig.reserveDays()) return 0;
+        Map<WorkKind, Integer> want = new EnumMap<>(WorkKind.class);
+        want.put(WorkKind.FARM, (int) Math.ceil(n * 0.30));
+        want.put(WorkKind.HERD, (int) Math.ceil(n * 0.10));
+        want.put(WorkKind.COOK, (int) Math.ceil(n / 10.0));
+        List<WorkKind> donors = List.of(WorkKind.GATHER, WorkKind.HAUL, WorkKind.TRADE, WorkKind.CRAFT, WorkKind.BUILD);
+        int moved = 0;
+        for (var goal : want.entrySet()) {
+            long have = people.stream().filter(p -> professionOf(p).map(d -> d.work() == goal.getKey()).orElse(false)).count();
+            for (WorkKind from : donors) {
+                for (Persona p : people) {
+                    if (have >= goal.getValue()) break;
+                    ProfessionDef cur = professionOf(p).orElse(null);
+                    if (cur != null && (cur.work() != from || cur.armed())) continue;
+                    Optional<Key> target = defs.species(p.species()).flatMap(sp -> sp.professions().stream()
+                            .filter(k -> defs.profession(k).map(d -> d.work() == goal.getKey()).orElse(false)).findFirst());
+                    if (target.isPresent() && assignProfession(p, target.get())) {
+                        have++;
+                        moved++;
+                    }
+                }
+            }
+        }
+        return moved;
+    }
+
+    /**
+     * Com o dobro da reserva guardado, quem sobra na lavoura, nos cercados e na cozinha volta a
+     * coletar (madeira, pedra e o resto que a aldeia também precisa). Fica uma equipe mínima para a
+     * comida não parar: entre uma e duas vezes a reserva nada muda, para não trocar de ofício todo dia.
+     */
+    private int releaseFoodWorkers(List<Persona> people) {
+        int n = people.size();
+        Map<WorkKind, Integer> keep = new EnumMap<>(WorkKind.class);
+        keep.put(WorkKind.FARM, (int) Math.ceil(n * 0.15));
+        keep.put(WorkKind.HERD, 1);
+        keep.put(WorkKind.COOK, 1);
+        Map<WorkKind, Integer> seen = new EnumMap<>(WorkKind.class);
+        int moved = 0;
+        for (Persona p : people) {
+            ProfessionDef cur = professionOf(p).orElse(null);
+            if (cur == null || !keep.containsKey(cur.work())) continue;
+            if (seen.merge(cur.work(), 1, Integer::sum) <= keep.get(cur.work())) continue;
+            Optional<Key> gather = defs.species(p.species()).flatMap(sp -> sp.professions().stream()
+                    .filter(k -> defs.profession(k).map(d -> d.work() == WorkKind.GATHER).orElse(false)).findFirst());
+            if (gather.isPresent() && assignProfession(p, gather.get())) moved++;
+        }
+        return moved;
+    }
+
+    private boolean economySlice(long tick, Budget budget) {
+        if (economyCursor == 0) economyRound = new ArrayList<>(data.communities.settlements());
+        while (economyCursor < economyRound.size()) {
+            if (!budget.hasTime()) return false;
+            Settlement s = economyRound.get(economyCursor++);
+            long last = lastEconomy.containsKey(s.id()) ? lastEconomy.getLong(s.id()) : tick - 1000;
+            // Recupera as horas que faltaram (servidor atrasado), no máximo dois dias de uma vez.
+            long from = Math.max(last, tick - 48_000L);
+            for (long t = from + 1000; t <= tick; t += 1000) economyHour(s, t);
+            lastEconomy.put(s.id(), Math.max(last, from + ((tick - from) / 1000) * 1000));
+        }
+        economyCursor = 0;
+        economyRound = List.of();
+        return true;
     }
 
     private boolean lifeSlice(long tick, Budget budget) {

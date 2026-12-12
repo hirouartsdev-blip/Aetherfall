@@ -35,13 +35,13 @@ Status: **Fase 1 concluída, aguardando suas decisões.** Nenhuma linha de códi
 
 ## Decisões
 
-Em 2026-12-12 você aprovou adotar as minhas recomendações para D1, D2, D4, D6, D7, D8, D9, D10, D11 e D14 ("Sim"), deixou D5 e D12 comigo e aprovou as estruturas e naves (D13, ver [aprovacoes.md](aprovacoes.md)). D3 segue em aberto até o protótipo visual do Ogro.
+Em 2026-12-12 você aprovou adotar as minhas recomendações para D1, D2, D4, D6, D7, D8, D9, D10, D11 e D14 ("Sim"), deixou D5 e D12 comigo e aprovou as estruturas e naves (D13, ver [aprovacoes.md](aprovacoes.md)). D3 foi decidida em 2026-12-12, depois da comparação no jogo: Ogros próprios.
 
 | # | Decisão | Minha recomendação |
 |---|---|---|
 | D1 | Versão do NeoForge: 21.1.259 (especificação) ou 21.1.268 (servidor atual) | Compilar contra a **21.1.268** e declarar `[21.1.259,)` |
 | D2 | Millénaire e MineColonies | **Não instalar.** Usar só como referência de design. Código GPL do MineColonies **não** pode ser copiado sem tornar o nosso mod GPL |
-| D3 | Ogros: usar as entidades do *Kings and Monsters*, criar as nossas ou combinar as duas | **Entidades próprias** para a civilização Goblin/Ogro. Os Ogros do K&M continuam como uma facção selvagem separada. Uma compatibilidade de "adoção" pode vir depois | — **Em aberto:** você autorizou criar se a qualidade ficar igual à do K&M (ver aprovacoes.md)
+| D3 | Ogros: usar as entidades do *Kings and Monsters*, criar as nossas ou combinar as duas | **Entidades próprias** para a civilização Goblin/Ogro. Os Ogros do K&M continuam como uma facção selvagem separada. Uma compatibilidade de "adoção" pode vir depois | **Aprovado:** Ogros próprios, depois da comparação no jogo (ver aprovacoes.md)
 | D4 | Goblins: entidade própria ou o Goblin Trader | **Entidade própria.** O Goblin Trader segue como está (MIT, só referência) |
 | D5 | Canhões das aeronaves: Create Big Cannons (adicionar ao pack) ou canhão próprio | **Canhão próprio simples** primeiro, com compatibilidade opcional com o CBC depois | — **Decidido (2026-12-12): você deixou a escolha comigo; fica a recomendação**
 | D6 | Villagers magos | **Módulo opcional para o Iron's** (o mago herda `AbstractSpellCastingMob`), com magia básica própria quando o Iron's não estiver presente |

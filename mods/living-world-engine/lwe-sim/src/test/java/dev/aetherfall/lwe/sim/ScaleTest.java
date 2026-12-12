@@ -1,5 +1,6 @@
 package dev.aetherfall.lwe.sim;
 
+import dev.aetherfall.lwe.sim.economy.StockReason;
 import dev.aetherfall.lwe.sim.memory.Deed;
 import dev.aetherfall.lwe.sim.memory.Subject;
 import dev.aetherfall.lwe.sim.persona.Persona;
@@ -38,7 +39,7 @@ class ScaleTest {
             for (int j = 0; j < 40; j++) resident(w, s, "p" + i + "-" + j, j % 5 == 0 ? OGRE : GOBLIN);
             // Comida para os 100 dias (senão todos morrem de fome, que é o comportamento correto).
             s.stockpile().setSlots(300);
-            s.stockpile().add(LifeTest.BREAD, 300 * 64);
+            w.stockIn(s, LifeTest.BREAD, 300 * 64, StockReason.ADMIN, 0);
         }
         List<UUID> players = List.of(UUID.randomUUID(), UUID.randomUUID(), UUID.randomUUID());
         long maxTick = 0;
@@ -67,6 +68,9 @@ class ScaleTest {
             maxTick = Math.max(maxTick, spent);
             samples[n++] = spent;
             if (spent > 3_000_000 && tick > 20 * SimTime.TICKS_PER_DAY) over++;
+        }
+        for (Settlement s : settlements) {
+            assertTrue(s.ledger().reconcile(s.stockpile()).isEmpty(), "livro de " + s.name() + " fora de conciliação");
         }
         long knowers = w.personas().all().stream().filter(p -> !w.rumors().knownBy(p.id()).isEmpty()).count();
         long digest = 0;

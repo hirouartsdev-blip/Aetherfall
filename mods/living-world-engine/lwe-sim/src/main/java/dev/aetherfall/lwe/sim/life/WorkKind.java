@@ -7,6 +7,12 @@ import dev.aetherfall.lwe.sim.persist.Codecs;
 public enum WorkKind {
     /** Coleta recursos em volta do assentamento e leva ao depósito. */
     GATHER,
+    /** Planta, cuida e colhe as lavouras. */
+    FARM,
+    /** Captura, cria, procria e abate animais dos cercados. */
+    HERD,
+    /** Prepara comida (fogueira, defumador, panela...). */
+    COOK,
     /** Transporta carga entre depósitos e obras. */
     HAUL,
     /** Constrói e repara prédios com materiais do depósito. */

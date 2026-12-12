@@ -1,13 +1,16 @@
 package dev.aetherfall.lwe.core;
 
 import com.mojang.brigadier.CommandDispatcher;
+import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.mojang.brigadier.exceptions.SimpleCommandExceptionType;
 import dev.aetherfall.lwe.entity.PersonaBody;
 import dev.aetherfall.lwe.sim.civ.Definitions;
+import dev.aetherfall.lwe.sim.economy.StockReason;
 import dev.aetherfall.lwe.sim.id.Key;
+import dev.aetherfall.lwe.sim.life.Inventory;
 import dev.aetherfall.lwe.sim.memory.Deed;
 import dev.aetherfall.lwe.sim.memory.Opinion;
 import dev.aetherfall.lwe.sim.rumor.Rumor;
@@ -23,6 +26,7 @@ import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.SharedSuggestionProvider;
 import net.minecraft.commands.arguments.ResourceLocationArgument;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
@@ -41,6 +45,8 @@ public final class LweCommands {
             new SimpleCommandExceptionType(Component.literal("A simulação não está ativa (veja /lwe diag)"));
     private static final SimpleCommandExceptionType NO_PERSONA =
             new SimpleCommandExceptionType(Component.literal("Nenhum NPC do Living World a até 8 blocos"));
+    private static final SimpleCommandExceptionType NO_SETTLEMENT =
+            new SimpleCommandExceptionType(Component.literal("Você não está dentro de nenhum assentamento"));
 
     private LweCommands() {}
 
@@ -72,7 +78,22 @@ public final class LweCommands {
                                         .then(Commands.argument("faction", ResourceLocationArgument.id())
                                                 .suggests((c, b) -> SharedSuggestionProvider.suggestResource(
                                                         LweServer.definitions().allFactions().stream().map(f -> DimensionKeys.rl(f.id())), b))
-                                                .executes(LweCommands::createSettlement))))));
+                                                .executes(LweCommands::createSettlement))))
+                        .then(Commands.literal("info").executes(LweCommands::settlementInfo))
+                        .then(Commands.literal("station")
+                                .then(Commands.argument("block", ResourceLocationArgument.id())
+                                        .suggests((c, b) -> SharedSuggestionProvider.suggestResource(BuiltInRegistries.BLOCK.keySet(), b))
+                                        .executes(LweCommands::settlementStation)))
+                        .then(Commands.literal("stock")
+                                .then(Commands.argument("item", ResourceLocationArgument.id())
+                                        .suggests((c, b) -> SharedSuggestionProvider.suggestResource(BuiltInRegistries.ITEM.keySet(), b))
+                                        .then(Commands.argument("amount", IntegerArgumentType.integer(-100_000, 100_000))
+                                                .executes(LweCommands::settlementStock)))))
+                .then(Commands.literal("profession")
+                        .then(Commands.argument("profession", ResourceLocationArgument.id())
+                                .suggests((c, b) -> SharedSuggestionProvider.suggestResource(
+                                        LweServer.definitions().allProfessions().stream().map(x -> DimensionKeys.rl(x.id())), b))
+                                .executes(LweCommands::setProfession))));
     }
 
     private static WorldSim sim() throws CommandSyntaxException {
@@ -209,6 +230,94 @@ public final class LweCommands {
         return witnesses.size();
     }
 
+    /** Assentamento cujo raio contém a posição de quem rodou o comando (o mais próximo). */
+    private static Settlement settlementHere(CommandContext<CommandSourceStack> c, WorldSim sim) throws CommandSyntaxException {
+        var where = DimensionKeys.location(c.getSource().getLevel(), c.getSource().getPosition());
+        return sim.communities().settlements().stream()
+                .filter(s -> s.center().horizontalDistance(where) <= s.radius())
+                .min(Comparator.comparingDouble(s -> s.center().horizontalDistance(where)))
+                .orElseThrow(NO_SETTLEMENT::create);
+    }
+
+    private static int settlementInfo(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
+        WorldSim sim = sim();
+        Settlement s = settlementHere(c, sim);
+        CommandSourceStack src = c.getSource();
+        java.util.Map<String, Integer> jobs = new java.util.TreeMap<>();
+        for (UUID id : s.residentList()) {
+            sim.personas().get(id).filter(Persona::alive)
+                    .ifPresent(p -> jobs.merge(p.profession().map(Key::path).orElse("sem profissão"), 1, Integer::sum));
+        }
+        src.sendSystemMessage(Component.literal("§6" + s.name() + "§r · " + s.faction().map(Key::toString).orElse("sem facção")
+                + " · raio " + s.radius() + " · " + s.residents().size() + " moradores " + jobs));
+        Inventory stock = s.stockpile();
+        src.sendSystemMessage(Component.literal(String.format(Locale.ROOT, "Estoque: %d/%d pilhas · %s",
+                stock.usedSlots(), stock.slots(), stock.isEmpty() ? "vazio" : stock.asMap())));
+        var farm = s.farm();
+        String herds = farm.herds().stream().filter(h -> h.total() > 0 || h.capacity() > 0)
+                .map(h -> h.animal().path() + " " + h.adults() + "+" + h.youngCount() + "/" + h.capacity())
+                .collect(java.util.stream.Collectors.joining(", "));
+        String fields = farm.fields().stream().filter(f -> f.plots() > 0)
+                .map(f -> f.crop().path() + " " + f.plots() + (f.planted() ? " (plantado)" : ""))
+                .collect(java.util.stream.Collectors.joining(", "));
+        src.sendSystemMessage(Component.literal(String.format(Locale.ROOT, "Comida: reserva de %.1f dias · lavoura: %s · cercados: %s · estações: %s",
+                sim.reserveDays(s), fields.isEmpty() ? "nenhuma" : fields, herds.isEmpty() ? "nenhum" : herds,
+                farm.stations().stream().map(Key::path).toList())));
+        List<String> problems = s.ledger().reconcile(stock);
+        src.sendSystemMessage(Component.literal(problems.isEmpty() ? "Livro-caixa: §aem dia§r" : "Livro-caixa: §cdivergente§r " + problems));
+        for (StockReason r : StockReason.values()) {
+            long t = s.ledger().total(r);
+            if (t != 0) src.sendSystemMessage(Component.literal("  " + r.name().toLowerCase(Locale.ROOT) + ": " + (t > 0 ? "+" : "") + t));
+        }
+        return s.residents().size();
+    }
+
+    private static int settlementStock(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
+        WorldSim sim = sim();
+        Settlement s = settlementHere(c, sim);
+        ResourceLocation id = ResourceLocationArgument.getId(c, "item");
+        if (!BuiltInRegistries.ITEM.containsKey(id)) throw new SimpleCommandExceptionType(Component.literal("Item desconhecido: " + id)).create();
+        Key item = DimensionKeys.key(id);
+        int amount = IntegerArgumentType.getInteger(c, "amount");
+        long now = now(c);
+        int moved = amount >= 0 ? sim.stockIn(s, item, amount, StockReason.ADMIN, now)
+                : -sim.stockOut(s, item, -amount, StockReason.ADMIN, now);
+        LweServer.get().ifPresent(LweServer::markDirty);
+        c.getSource().sendSuccess(() -> Component.literal("Estoque de " + s.name() + ": " + (moved >= 0 ? "+" : "") + moved + " " + id
+                + " (agora " + s.stockpile().count(item) + ")"), true);
+        return Math.abs(moved);
+    }
+
+    /**
+     * Registra uma estação de cozinha no assentamento (ex.: {@code farmersdelight:cooking_pot}).
+     * Provisório: na Fase 4 as estações passam a vir das construções reais da aldeia.
+     */
+    private static int settlementStation(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
+        WorldSim sim = sim();
+        Settlement s = settlementHere(c, sim);
+        ResourceLocation id = ResourceLocationArgument.getId(c, "block");
+        if (!BuiltInRegistries.BLOCK.containsKey(id)) throw new SimpleCommandExceptionType(Component.literal("Bloco desconhecido: " + id)).create();
+        s.farm().addStation(DimensionKeys.key(id));
+        LweServer.get().ifPresent(LweServer::markDirty);
+        c.getSource().sendSuccess(() -> Component.literal(s.name() + " agora cozinha em: " + s.farm().stations()), true);
+        return 1;
+    }
+
+    private static int setProfession(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
+        WorldSim sim = sim();
+        CommandSourceStack src = c.getSource();
+        PersonaBody body = src.getLevel().getEntitiesOfClass(PersonaBody.class, src.getEntityOrException().getBoundingBox().inflate(8))
+                .stream().min(Comparator.comparingDouble(b -> b.distanceToSqr(src.getPosition()))).orElseThrow(NO_PERSONA::create);
+        Persona p = body.personaId().flatMap(sim.personas()::get).orElseThrow(NO_PERSONA::create);
+        Key prof = DimensionKeys.key(ResourceLocationArgument.getId(c, "profession"));
+        if (!sim.assignProfession(p, prof)) {
+            throw new SimpleCommandExceptionType(Component.literal("Profissão desconhecida ou não permitida para " + p.species() + ": " + prof)).create();
+        }
+        LweServer.get().ifPresent(LweServer::markDirty);
+        src.sendSuccess(() -> Component.literal(p.name() + " agora é " + prof), true);
+        return 1;
+    }
+
     private static int createSettlement(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
         WorldSim sim = sim();
         String name = StringArgumentType.getString(c, "name");
@@ -226,6 +335,7 @@ public final class LweCommands {
                 moved++;
             }
         }
+        sim.foundingKit(s, new Key("minecraft", "bread"), 10, now(c));
         LweServer.get().ifPresent(LweServer::markDirty);
         int n = moved;
         c.getSource().sendSuccess(() -> Component.literal("Assentamento " + name + " criado com " + n + " moradores"), true);

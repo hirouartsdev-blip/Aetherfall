@@ -1,6 +1,9 @@
 package dev.aetherfall.lwe.core;
 
+import dev.aetherfall.lwe.life.FoodBooks;
 import dev.aetherfall.lwe.life.ItemCatalogs;
+import dev.aetherfall.lwe.sim.economy.AnimalDef;
+import dev.aetherfall.lwe.sim.economy.CropDef;
 
 import dev.aetherfall.lwe.LivingWorld;
 import dev.aetherfall.lwe.embodiment.EmbodimentManager;
@@ -11,6 +14,7 @@ import dev.aetherfall.lwe.world.LweSavedData;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 
+import java.util.List;
 import java.util.Optional;
 
 /**
@@ -20,6 +24,8 @@ import java.util.Optional;
 public final class LweServer {
     private static volatile Definitions definitions = Definitions.EMPTY;
     private static volatile LweServer instance;
+    private static volatile List<CropDef> crops = List.of();
+    private static volatile List<AnimalDef> animals = List.of();
 
     private final MinecraftServer server;
     private final LweSavedData saved;
@@ -38,10 +44,33 @@ public final class LweServer {
         this.embodiment = sim == null ? null : new EmbodimentManager(server, sim, scheduler);
         if (sim != null) {
             sim.setCatalog(ItemCatalogs.fromRegistry());
+            sim.setLifeConfig(LweConfig.lifeConfig());
             // As rotinas seguem o relógio do Overworld (dormir pula a noite, /time set muda a hora).
             sim.setDayTime(tick -> server.overworld().getDayTime());
             sim.setEmbodied(id -> embodiment.body(id).isPresent());
+            rebuildFoodBook();
         }
+    }
+
+    /** Lavouras e animais lidos do datapack. O livro de comida é remontado quando as receitas também estiverem prontas. */
+    public static void setFoodDefinitions(List<CropDef> c, List<AnimalDef> a) {
+        crops = List.copyOf(c);
+        animals = List.copyOf(a);
+    }
+
+    /**
+     * Remonta o livro de comida (lavouras, animais e receitas do jogo). Chamado ao iniciar o servidor
+     * e depois de cada {@code /reload}, quando o gerenciador de receitas já tem as receitas novas.
+     */
+    public void rebuildFoodBook() {
+        if (sim == null) return;
+        var catalog = ItemCatalogs.fromRegistry();
+        sim.setCatalog(catalog);
+        FoodBooks.Result r = FoodBooks.build(crops, animals, server.getRecipeManager(), server.registryAccess(), catalog);
+        for (String why : r.skipped()) LivingWorld.LOG.info("Living World: ignorado — {}", why);
+        sim.setFoodBook(r.book());
+        LivingWorld.LOG.info("Living World: {} lavouras, {} animais de criação, {} receitas de comida",
+                r.book().crops().size(), r.book().animals().size(), r.book().recipes().size());
     }
 
     public static void start(MinecraftServer server) {

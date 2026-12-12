@@ -22,6 +22,8 @@ public final class LweConfig {
     public static final ModConfigSpec.IntValue EMBODIMENT_RADIUS;
     public static final ModConfigSpec.IntValue MAX_BODIES;
     public static final ModConfigSpec.IntValue MAX_BODIES_PER_PLAYER;
+    public static final ModConfigSpec.IntValue HOURS_UNTIL_HUNGRY;
+    public static final ModConfigSpec.IntValue DAYS_TO_STARVE;
 
     static {
         ModConfigSpec.Builder b = new ModConfigSpec.Builder();
@@ -51,10 +53,20 @@ public final class LweConfig {
         MAX_BODIES_PER_PLAYER = b.comment("Máximo de corpos criados em volta de cada jogador. Padrão 20: com 10 jogadores espalhados, 10 × 20 = maxBodies (200).").defineInRange("maxBodiesPerPlayer", 20, 0, 500);
         b.pop();
 
+        b.comment("Necessidades dos NPCs (horas e dias de jogo)").push("life");
+        HOURS_UNTIL_HUNGRY = b.comment("Horas depois de comer até o NPC sentir fome. Padrão 108 (4,5 dias): cerca de meio pão por NPC por dia.")
+                .defineInRange("hoursUntilHungry", 108, 6, 2400);
+        DAYS_TO_STARVE = b.comment("Dias de fome total até o NPC morrer.").defineInRange("daysToStarve", 4, 1, 100);
+        b.pop();
+
         SPEC = b.build();
     }
 
     private LweConfig() {}
+
+    public static dev.aetherfall.lwe.sim.life.LifeConfig lifeConfig() {
+        return dev.aetherfall.lwe.sim.life.LifeConfig.of(HOURS_UNTIL_HUNGRY.get(), DAYS_TO_STARVE.get());
+    }
 
     public static SimConfig simConfig() {
         SimConfig d = SimConfig.DEFAULT;

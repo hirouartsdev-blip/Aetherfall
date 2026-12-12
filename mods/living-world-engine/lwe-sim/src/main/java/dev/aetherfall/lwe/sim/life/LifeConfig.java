@@ -12,6 +12,20 @@ package dev.aetherfall.lwe.sim.life;
  */
 public record LifeConfig(float hungerPerHour, float fatiguePerAwakeHour, float restPerSleepHour,
                          float starvationPerHour, float nutritionScale, int maxItemsPerMeal) {
-    /** Duas a três refeições de pão por dia; 16 horas acordado cansam; 8 de sono recuperam. */
-    public static final LifeConfig DEFAULT = new LifeConfig(1f / 40f, 1f / 18f, 1f / 7f, 0.04f, 20f, 3);
+    /**
+     * NPCs comem muito menos que o jogador (senão nenhuma sociedade se sustentaria): ficam com fome
+     * depois de 108 horas (4,5 dias) e comem uns 2 pães de cada vez, ou seja, cerca de meio pão por dia.
+     * Sem comida nenhuma, levam mais 3 dias para a fome ficar total e então 4 dias até morrer.
+     * 16 horas acordado cansam; 8 de sono recuperam.
+     */
+    public static final LifeConfig DEFAULT = of(108, 4);
+
+    /**
+     * @param hoursUntilHungry horas desde a última refeição até ficar com fome ({@link Needs#HUNGRY})
+     * @param daysToStarve     dias de fome total até morrer
+     */
+    public static LifeConfig of(int hoursUntilHungry, int daysToStarve) {
+        return new LifeConfig(Needs.HUNGRY / Math.max(1, hoursUntilHungry), 1f / 18f, 1f / 7f,
+                1f / (24f * Math.max(1, daysToStarve)), 20f, 3);
+    }
 }
