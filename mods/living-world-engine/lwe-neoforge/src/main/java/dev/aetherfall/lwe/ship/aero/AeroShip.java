@@ -114,6 +114,8 @@ public final class AeroShip {
 
     /** Material de reparo a bordo (1 por bloco consertado). */
     public int repairStock;
+    /** Reabastecimento na vila amiga (ver {@link ShipSupply}). */
+    public final ShipSupply.State supply = new ShipSupply.State();
 
     // Reparo (transitório: refeito pela varredura depois de reiniciar)
     final java.util.LinkedHashSet<Integer> damaged = new java.util.LinkedHashSet<>();
@@ -240,6 +242,7 @@ public final class AeroShip {
         }
         t.put("cannons", cs);
         t.putInt("repair_stock", repairStock);
+        supply.save(t);
         if (bowRot != 0) t.putInt("bow_rot", bowRot);
         put(t, "lookout", lookout);
         put(t, "winch", winch);
@@ -303,6 +306,7 @@ public final class AeroShip {
         s.coal = t.getInt("coal");
         s.ammo = t.getInt("ammo");
         s.repairStock = t.getInt("repair_stock");
+        s.supply.load(t);
         s.bowRot = t.getInt("bow_rot");
         s.lookout = get(t, "lookout");
         s.winch = get(t, "winch");

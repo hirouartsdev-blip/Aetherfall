@@ -79,6 +79,7 @@ public final class ShipCommands {
                                         .then(Commands.argument("count", IntegerArgumentType.integer(0, 4096)).executes(ShipCommands::ammo)))
                                 .then(Commands.literal("fire")
                                         .then(Commands.argument("pos", net.minecraft.commands.arguments.coordinates.Vec3Argument.vec3()).executes(ShipCommands::fire)))
+                                .then(Commands.literal("supply").executes(ShipCommands::supply))
                                 .then(Commands.literal("coal")
                                         .then(Commands.argument("count", IntegerArgumentType.integer(0, 4096)).executes(ShipCommands::coal)))
                                 .then(Commands.literal("fuel")
@@ -139,7 +140,7 @@ public final class ShipCommands {
                 "Nave %d [%s]: posição %s · proa %.0f° · velocidade %.2f m/s (vertical %.2f) · timão no mundo em %s · aceleração %d · hélice %s · combustível %ds + %d carvões · canhões %d, %d balas · reparo: %d blocos faltando, %d de material · tripulação %d · %s",
                 s.id, s.state, fmt(p.x(), p.y(), p.z()), AeroShips.yaw(body, s), v.length(), v.y, helmWorld,
                 AeroShips.throttle(level, s), String.valueOf(AeroShips.engineLever(level, s)), AeroShips.fuel(level, s) / 20,
-                s.coal, s.cannons.size(), s.ammo, s.damaged.size(), s.repairStock, s.crew.size(), s.status)), false);
+                s.coal, s.cannons.size(), s.ammo, s.damaged.size(), s.repairStock, s.crew.size(), s.status) + ShipSupply.describe(s)), false);
         if (!s.combat.isEmpty()) {
             long left = (s.alarmUntil - level.getGameTime()) / 20;
             c.getSource().sendSuccess(() -> Component.literal("Combate: " + s.combat + (left > 0 ? " · alarme por mais " + left + " s" : " · sem alarme")
@@ -287,6 +288,27 @@ public final class ShipCommands {
         s.holdY = Double.NaN;
         AeroShips.dirty();
         c.getSource().sendSuccess(() -> Component.literal("Nave " + s.id + ": parar e manter a altitude"), true);
+        return 1;
+    }
+
+    /** Manda a nave reabastecer agora na vila mais perto da facção da tripulação. */
+    private static int supply(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
+        AeroShip s = ship(c);
+        ServerLevel level = c.getSource().getLevel();
+        var body = AeroShips.body(level, s).orElseThrow(() -> fail("Nave " + s.id + " não está no mundo carregado"));
+        var sim = dev.aetherfall.lwe.core.LweServer.get().flatMap(dev.aetherfall.lwe.core.LweServer::sim)
+                .orElseThrow(() -> fail("Living World não está ativo"));
+        java.util.Optional<dev.aetherfall.lwe.sim.id.Key> faction = java.util.Optional.empty();
+        for (java.util.UUID id : s.crew) {
+            var p = sim.personas().get(id).filter(dev.aetherfall.lwe.sim.persona.Persona::alive);
+            if (p.isPresent()) {
+                faction = p.get().faction();
+                break;
+            }
+        }
+        var pos = body.logicalPose().position();
+        String msg = ShipSupply.order(level, s, sim, faction, new Vec3(pos.x(), pos.y(), pos.z()));
+        c.getSource().sendSuccess(() -> Component.literal("Nave " + s.id + ": " + msg), true);
         return 1;
     }
 
