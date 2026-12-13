@@ -203,3 +203,21 @@ Correções:
 - Teste novo (`ConstructionTest.buildersGoMiningWhenTheHouseWaitsForStone`): vila só com
   construtores e carga pequena; a casa só fica pronta porque eles mesmos vão minerar. Sem a correção
   do construtor minerador, o teste falha (a casa nunca recebe a pedra).
+
+## Quinto vilarejo de teste: Aldeia no dia 8, ninguém morreu (2026-12-13)
+
+| | Vilarejo 3 | Vilarejo 5 |
+|---|---|---|
+| Mortes | 0 | 0 |
+| Idas à mina | 14 (7 fugiram) | 22 (6 fugiram) |
+| Virou Aldeia | dia 8 | entre os dias 6 e 8 |
+| Prontos no dia 21 | 4 casas (plantação parada em 131/173) | 4 casas e a plantação grande; armeiro em 347/350 |
+| Camas / moradores | 8 / 8 | 8 / 8 |
+
+- O grupo empacado do vilarejo 4 não se repetiu (nem num teste curto só da mina, com 4 idas).
+- Falta para virar Vila: 12 moradores (tem 8) e 2 guardas (tem 1). Ninguém chegou porque não havia
+  cama sobrando: o planejador pôs o armeiro (oficina, pedida pela Vila) antes de mais casas, e o
+  armeiro esperou ferro (2 barras de ferro) até o fim.
+- Correção: se o próximo nível pede mais moradores, a vila primeiro faz camas para quem vai chegar
+  (até 2 a mais que os moradores), e só depois os prédios do nível. Teste
+  `VillageTest.bedsForNewcomersComeBeforeTheNextTiersBuildings`.

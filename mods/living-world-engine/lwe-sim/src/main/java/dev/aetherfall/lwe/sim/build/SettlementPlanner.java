@@ -43,6 +43,10 @@ public final class SettlementPlanner {
         if (beds < residents) return Optional.of(new Need(BuildingFunction.HOUSING, beds + " camas para " + residents + " moradores"));
         // Os prédios que o próximo nível pede vêm antes dos extras.
         var next = s.tier().next();
+        // Mas se o próximo nível pede mais gente, as camas para quem vai chegar vêm primeiro: uma obra que espera
+        // material raro (ferro do armeiro) não pode segurar o crescimento da vila (vilarejo de teste 5).
+        if (next != s.tier() && next.residents() > residents && beds < Math.min(residents + 2, s.tier().maxResidents()))
+            return Optional.of(new Need(BuildingFunction.HOUSING, "camas para quem vai chegar (para virar " + next.label() + ")"));
         if (next != s.tier()) {
             for (BuildingFunction f : next.buildings()) {
                 if (!has[f.ordinal()]) return Optional.of(new Need(f, "para virar " + next.label()));

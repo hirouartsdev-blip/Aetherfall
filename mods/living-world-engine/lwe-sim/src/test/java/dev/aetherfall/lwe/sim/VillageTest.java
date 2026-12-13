@@ -202,6 +202,22 @@ class VillageTest {
     }
 
     @Test
+    void bedsForNewcomersComeBeforeTheNextTiersBuildings() {
+        // Vilarejo de teste 5: Aldeia com 8 camas para 8 moradores ficou esperando ferro para o armeiro
+        // e ninguém novo chegava. Se o próximo nível pede mais gente, primeiro as camas.
+        WorldSim w = world(11);
+        Settlement s = village(w, 6, 1);
+        built(s, HOUSE, 2);
+        built(s, FARM, 1);
+        s.setTier(SettlementTier.HAMLET);
+        var need = dev.aetherfall.lwe.sim.build.SettlementPlanner.need(s, w.blueprints(), 6, VILLAGER);
+        assertEquals(BuildingFunction.HOUSING, need.orElseThrow().function(), "6 camas para 6 moradores: casa antes da oficina");
+        built(s, HOUSE, 1);
+        need = dev.aetherfall.lwe.sim.build.SettlementPlanner.need(s, w.blueprints(), 6, VILLAGER);
+        assertEquals(BuildingFunction.WORKSHOP, need.orElseThrow().function(), "com camas sobrando, a oficina");
+    }
+
+    @Test
     void tierSurvivesSaveAndLoad() {
         WorldSim w = world(10);
         Settlement s = village(w, 3, 1);
