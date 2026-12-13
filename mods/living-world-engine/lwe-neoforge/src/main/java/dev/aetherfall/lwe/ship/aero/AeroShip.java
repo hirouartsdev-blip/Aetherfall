@@ -135,6 +135,8 @@ public final class AeroShip {
      * Sable): quem segura o timão faz a curva pela física, numa velocidade de giro proporcional ao timão.
      */
     public boolean turnAssist;
+    /** Sem ordem, o diretor manda a nave conforme a facção (ShipDirector). */
+    public boolean auto = true;
     /** Quantos tripulantes cabem no convés (0: sem limite). Num convés pequeno e sem amurada, gente demais cai. */
     public int maxCrew;
     /** Último ângulo pedido ao timão (NaN: ninguém segurando). */
@@ -295,6 +297,7 @@ public final class AeroShip {
         if (bowRot != 0) t.putInt("bow_rot", bowRot);
         if (bowBase != net.minecraft.core.Direction.EAST) t.putString("bow_base", bowBase.getName());
         if (turnAssist) t.putBoolean("turn_assist", true);
+        if (!auto) t.putBoolean("manual", true);
         if (maxCrew > 0) t.putInt("max_crew", maxCrew);
         put(t, "lookout", lookout);
         put(t, "winch", winch);
@@ -380,6 +383,7 @@ public final class AeroShip {
             if (b != null && b.getAxis().isHorizontal()) s.bowBase = b;
         }
         s.turnAssist = t.getBoolean("turn_assist");
+        s.auto = !t.getBoolean("manual");
         s.maxCrew = t.getInt("max_crew");
         s.lookout = get(t, "lookout");
         s.winch = get(t, "winch");

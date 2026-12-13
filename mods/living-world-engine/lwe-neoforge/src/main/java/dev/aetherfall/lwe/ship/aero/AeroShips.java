@@ -183,6 +183,8 @@ public final class AeroShips {
             ship.turnAssist = hc.turnAssist();
             ship.maxCrew = hc.maxCrew();
         }
+        // Modelo cujo timão não vira a nave sozinho (o leme é fraco para o tamanho dela): ajuda do mod.
+        if (layout.turnAssist()) ship.turnAssist = true;
         if (layout.lookout() != null)
             ship.lookout = toPlot(pose, StructureTemplate.calculateRelativePosition(settings, layout.lookout()).offset(at));
         ship.bowRot = rotation.ordinal();
@@ -391,6 +393,16 @@ public final class AeroShips {
     }
 
     /** Tripulação e comandos de teste (o timão precisa ser "segurado" de novo a cada poucos ticks). */
+    static {
+        // Quem está a bordo (não caiu nem desceu pela corda) só ganha corpo no convés, pelo ShipCrew.
+        dev.aetherfall.lwe.embodiment.EmbodimentManager.placedElsewhere(id -> {
+            if (data == null) return false;
+            for (AeroShip s : data.ships)
+                if (s.crew.contains(id)) return s.state == AeroShip.State.CREWED && !s.fallen.contains(id) && !ShipRope.busy(s, id);
+            return false;
+        });
+    }
+
     public static void tick(net.minecraft.server.MinecraftServer server) {
         ShipCamera.tick(server);
         if (data == null || data.ships.isEmpty()) return;
@@ -426,6 +438,7 @@ public final class AeroShips {
             if (s.state == AeroShip.State.CREWED) ShipRope.tick(level, s, now);
             if (s.state == AeroShip.State.CREWED && (now + s.id) % 20 == 0) {
                 ShipMission.tick(level, s, now);
+                ShipDirector.tick(level, s, now);
                 ShipContract.tick(level, s, now);
             }
             if (!Float.isNaN(s.manualHelm)) helm(level, s, s.manualHelm);

@@ -1,11 +1,34 @@
 {
-  "_comment": "Ajustes feitos pelo mod ao montar a nave azul (posições do modelo, antes de girar). O .nbt aprovado não é alterado. Os canhões entram no lugar de um pedaço da amurada, um de cada lado; o vigia fica na proa.",
-  "remove": [
-    [17, 4, 5]
-  ],
-  "cannons": [
-    { "pos": [12, 4, 2], "facing": "north" },
-    { "pos": [12, 4, 8], "facing": "south" }
-  ],
-  "lookout": [21, 4, 5]
+ "_comment": "Ajustes feitos pelo mod ao montar a nave azul (posições do modelo, antes de girar). O .nbt aprovado não é alterado. Os canhões entram no lugar de um pedaço da amurada, um de cada lado; o vigia fica na proa.",
+ "remove": [
+  [
+   17,
+   4,
+   5
+  ]
+ ],
+ "cannons": [
+  {
+   "pos": [
+    12,
+    4,
+    2
+   ],
+   "facing": "north"
+  },
+  {
+   "pos": [
+    12,
+    4,
+    8
+   ],
+   "facing": "south"
+  }
+ ],
+ "lookout": [
+  21,
+  4,
+  5
+ ],
+ "turn_assist": true
 }

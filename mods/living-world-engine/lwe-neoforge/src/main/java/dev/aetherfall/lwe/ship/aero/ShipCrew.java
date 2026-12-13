@@ -71,6 +71,8 @@ final class ShipCrew {
             if (ship.fallen.contains(id)) {
                 // Caiu: está em terra e só volta pela corda (ShipRope). Se na verdade está de pé na nave, desmarca.
                 var fb = emb.body(id).filter(x -> x instanceof CivilianBody && x.isAlive()).map(x -> (CivilianBody) x).orElse(null);
+                // Fixado, o laço geral de corpos não cria quem está em terra: cria aqui, onde a Persona ficou.
+                if (fb == null) fb = emb.embody(level, p.get()).filter(x -> x instanceof CivilianBody && x.isAlive()).map(x -> (CivilianBody) x).orElse(null);
                 Vec3 d0 = at(level, ship, ship.post);
                 if (fb == null || d0 == null || !fb.onGround() || onTerrain(level, fb) || fb.position().distanceToSqr(d0) > 30 * 30
                         || fb.getY() < d0.y - 8 || fb.getY() > d0.y + 4) continue;
@@ -227,7 +229,8 @@ final class ShipCrew {
             double err = Mth.wrapDegrees(st.heading() - AeroShips.yaw(body, ship));
             helm = (float) Mth.clamp(-err * 1.5, -45, 45);
             engineOn = st.engine();
-            targetY = Math.max(st.targetY(), clearance(level, pos.x(), pos.z(), st.heading())) + ship.climb;
+            // Combate no alto: pelo menos COMBAT_FLOOR blocos acima do chão (quem cai de lá não se levanta).
+            targetY = Math.max(st.targetY(), clearance(level, pos.x(), pos.z(), st.heading()) + COMBAT_FLOOR - CLEAR) + ship.climb;
             doing = st.doing();
         } else if (ship.target != null) {
             ShipTactics.calm(ship, now);
@@ -243,7 +246,9 @@ final class ShipCrew {
             engineOn = dist > ARRIVE && (!ship.turnAssist || Math.abs(err) < 60);
             // Não bater no terreno: o capitão olha o chão embaixo e à frente (só onde já está carregado)
             // e sobe se for preciso. Se mesmo assim ficar preso, pede mais altura.
-            targetY = Math.max(ship.target.y, clearance(level, pos.x(), pos.z(), want)) + ship.climb;
+            // Viagem em altitude de cruzeiro (CRUISE blocos acima do chão e das árvores); só desce perto do destino.
+            double floor = dist > 60 ? cruise(level, pos.x(), pos.z(), want) : clearance(level, pos.x(), pos.z(), want);
+            targetY = Math.max(ship.target.y, floor) + ship.climb;
             String landNote = "";
             if (ship.landTarget != null && ship.target.distanceToSqr(ship.landTarget) < 1) {
                 // Pouso: desce em rampa enquanto anda, olhando o caminho com a largura do casco (ShipApproach).
@@ -257,7 +262,7 @@ final class ShipCrew {
                 double glide = ship.target.y + Math.max(0, dist - ARRIVE) * slope;
                 double wantY = Math.max(ship.target.y, Math.min(ship.routeY, glide));
                 double safe = ShipApproach.pathSafe(level, ship, body, pos.x(), pos.z(), AeroShips.yaw(body, ship), ship.target);
-                if (dist > 80) safe = Math.max(safe, clearance(level, pos.x(), pos.z(), want)); // longe: a folga de cruzeiro
+                if (dist > 80) safe = Math.max(safe, cruise(level, pos.x(), pos.z(), want)); // longe: altitude de cruzeiro
                 targetY = Math.max(wantY, safe) + ship.climb;
                 if (safe > wantY + 1.5) {
                     landNote = String.format(java.util.Locale.ROOT, " · algo embaixo do caminho: segura %.0f blocos acima da rampa e desce depois", safe - wantY);
@@ -399,6 +404,16 @@ final class ShipCrew {
 
     /** Distância mínima do chão: a quilha fica uns 5 blocos abaixo do timão; o capitão quer mais 10 de folga. */
     static final double HULL = 5, CLEAR = 10;
+    /**
+     * Altitude de cruzeiro e piso do combate, em blocos acima do chão embaixo do timão. Antes a nave viajava e lutava
+     * a 15 blocos do chão (só a folga mínima), parecendo um barco no mato; o dono quer as naves no alto de verdade.
+     */
+    static final double CRUISE = 45, COMBAT_FLOOR = 35;
+
+    /** Altura de cruzeiro para o timão: o chão mais alto aqui e à frente, mais {@link #CRUISE}. */
+    private static double cruise(ServerLevel level, double x, double z, double headingDeg) {
+        return clearance(level, x, z, headingDeg) + CRUISE - CLEAR;
+    }
 
     /** Altura mínima segura para o timão: o mais alto do chão (árvores incluídas) aqui e até 32 blocos à frente. */
     private static double clearance(ServerLevel level, double x, double z, double headingDeg) {
@@ -447,7 +462,8 @@ final class ShipCrew {
         emb.pin(p.id());
         Optional<PersonaBody> b = emb.body(p.id());
         if (b.isEmpty()) {
-            if (ship.fallen.contains(p.id())) return null; // está em terra: não aparece no convés
+            // Está em terra: o corpo aparece onde a Persona está (no chão), não no convés.
+            if (ship.fallen.contains(p.id())) return emb.embody(level, p).filter(x -> x instanceof CivilianBody && x.isAlive()).map(x -> (CivilianBody) x).orElse(null);
             Vec3 where = at(level, ship, spot);
             if (where == null) return null;
             b = emb.embodyAt(level, p, where);

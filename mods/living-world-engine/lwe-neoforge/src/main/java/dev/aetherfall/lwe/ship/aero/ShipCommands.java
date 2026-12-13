@@ -33,6 +33,11 @@ public final class ShipCommands {
                                         .executes(c -> spawn(c, 0))
                                         .then(Commands.argument("rotation", IntegerArgumentType.integer(0, 3)).executes(c -> spawn(c, IntegerArgumentType.getInteger(c, "rotation"))))))
                         .then(Commands.literal("list").executes(ShipCommands::list))
+                        .then(Commands.literal("towns").executes(c -> {
+                            String t = ShipDirector.towns(c.getSource().getLevel());
+                            c.getSource().sendSuccess(() -> Component.literal(t), false);
+                            return 1;
+                        }))
                         .then(Commands.argument("id", IntegerArgumentType.integer(1))
                                 .then(Commands.literal("info").executes(ShipCommands::info))
                                 .then(Commands.literal("rope")
@@ -103,6 +108,10 @@ public final class ShipCommands {
                                 .then(Commands.literal("fire")
                                         .then(Commands.argument("pos", net.minecraft.commands.arguments.coordinates.Vec3Argument.vec3()).executes(ShipCommands::fire)))
                                 .then(Commands.literal("supply").executes(ShipCommands::supply))
+                                .then(Commands.literal("auto")
+                                        .then(Commands.literal("on").executes(c -> { AeroShip s = ship(c); s.auto = true; AeroShips.dirty(); c.getSource().sendSuccess(() -> Component.literal("Nave " + s.id + ": o diretor escolhe as viagens"), true); return 1; }))
+                                        .then(Commands.literal("off").executes(c -> { AeroShip s = ship(c); s.auto = false; AeroShips.dirty(); c.getSource().sendSuccess(() -> Component.literal("Nave " + s.id + ": só com ordens"), true); return 1; })))
+                                .then(Commands.literal("assist").executes(c -> { AeroShip s = ship(c); s.turnAssist = !s.turnAssist; AeroShips.dirty(); c.getSource().sendSuccess(() -> Component.literal("Nave " + s.id + ": leme assistido " + (s.turnAssist ? "ligado" : "desligado")), true); return 1; }))
                                 .then(Commands.literal("walkmap").executes(c -> {
                                     AeroShip s = ship(c);
                                     ShipWalk.Grid g = ShipWalk.grid(c.getSource().getLevel(), s, c.getSource().getLevel().getGameTime());
@@ -261,6 +270,8 @@ public final class ShipCommands {
             }
             if (p.isEmpty()) break;
             s.crew.add(p.get().id());
+            // Fixa já: senão o laço geral de corpos cria o tripulante no chão embaixo da nave antes de ele embarcar.
+            lwe.embodiment().ifPresent(e -> e.pin(p.get().id()));
             made++;
         }
         if (made == 0) throw fail("Limite de Personas atingido: ninguém embarcou");

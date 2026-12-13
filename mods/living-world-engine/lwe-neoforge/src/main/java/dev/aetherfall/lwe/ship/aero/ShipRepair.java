@@ -192,6 +192,9 @@ final class ShipRepair {
 
     /** Teste do administrador: arranca {@code n} blocos ao acaso (nunca o timão nem o canhão). */
     static int damage(ServerLevel level, AeroShip ship, int n) {
+        // Avariada de propósito: não "restaura o que o Sable perdeu" por cima do estrago. Pôr de volta o conector da
+        // corda de uma nave destruída deixava um suporte sem corda, e o Simulated derrubava o servidor.
+        ship.restoreUntil = 1;
         java.util.List<Integer> present = new java.util.ArrayList<>();
         for (int i = 0; i < ship.designPos.size(); i++) {
             BlockPos p = ship.designPos.get(i);
