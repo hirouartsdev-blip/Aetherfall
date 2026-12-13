@@ -221,3 +221,19 @@ Correções:
 - Correção: se o próximo nível pede mais moradores, a vila primeiro faz camas para quem vai chegar
   (até 2 a mais que os moradores), e só depois os prédios do nível. Teste
   `VillageTest.bedsForNewcomersComeBeforeTheNextTiersBuildings`.
+
+## Sexto vilarejo de teste: virou Vila sozinho no dia 15 (2026-12-13)
+
+- Acampamento (8 moradores) → **Aldeia** entre os dias 8 e 10 → **Vila** entre os dias 12 e 15, sem
+  nenhum comando: chegaram 5 moradores novos (a correção das camas funcionou).
+- 7 casas, a plantação grande e o armeiro; 18 idas à mina (5 fugiram); 1 morador morto por zumbi.
+- Do dia 15 ao 21 nada mais andou: 12 camas para 12 moradores, e o armeiro (347/350) seguiu esperando
+  2 barras de ferro. Como a vila toca uma obra por vez, ele segurou as casas que a Cidade pede.
+
+Correções:
+- **Fila de obras**: uma obra que já dá para usar (paredes, piso, telhado, portas) e está parada há 2
+  dias sem receber material vai para o fim da fila; a vila começa a próxima e volta a ela quando o
+  material chegar ao estoque ou quando não houver outra. Fica salvo no mundo (`parked`). Teste
+  `ConstructionTest.aUsableBuildingStuckOnMaterialGoesToTheBackOfTheQueue`.
+- **Camas**: a contagem de camas para a chegada de moradores agora vale para casa que já dá para
+  morar, como o planejador e o nível já contavam (antes só casa 100% pronta).

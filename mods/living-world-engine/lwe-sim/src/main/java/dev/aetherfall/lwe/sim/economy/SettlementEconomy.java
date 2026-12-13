@@ -225,7 +225,8 @@ public final class SettlementEconomy {
      * foi feito e colocam blocos.
      */
     private void building(List<Building> buildings, Stock stock, int[] r, boolean deliverOnly) {
-        Building b = buildings.stream().filter(x -> x.stage() != Building.Stage.DONE).findFirst().orElse(null);
+        Building b = buildings.stream().filter(x -> x.stage() != Building.Stage.DONE && !x.parked()).findFirst()
+                .or(() -> buildings.stream().filter(x -> x.stage() != Building.Stage.DONE).findFirst()).orElse(null);
         if (b == null) return;
         float carryCost = 1f / config.carryPerBuilderHour();
         for (var e : b.remaining().entrySet()) {

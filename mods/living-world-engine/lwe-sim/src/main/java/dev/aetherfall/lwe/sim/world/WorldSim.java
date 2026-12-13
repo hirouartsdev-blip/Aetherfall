@@ -740,6 +740,7 @@ public final class WorldSim {
         applyBuildings(s);
         if (now / SimTime.TICKS_PER_DAY != (now - 1000) / SimTime.TICKS_PER_DAY) {
             villages.day(s, now, random);
+            parkStalled(s, now);
             planBuilding(s, now, random);
             rebalanceJobs(s);
         }
@@ -756,6 +757,35 @@ public final class WorldSim {
         for (UUID id : s.residentList()) data.personas.get(id).filter(Persona::alive).ifPresent(p -> n.merge(p.species(), 1, Integer::sum));
         return n.entrySet().stream().max(Map.Entry.<Key, Integer>comparingByValue().thenComparing(e -> e.getKey().toString()))
                 .map(Map.Entry::getKey);
+    }
+
+    /** Dias sem avançar (nem receber material) antes de uma obra usável ir para o fim da fila. */
+    public static final int PARK_AFTER_DAYS = 2;
+    private final Map<UUID, long[]> buildingProgress = new HashMap<>();
+
+    /**
+     * Uma vez por dia. Uma obra que já serve (paredes, piso, telhado, portas, camas) e está parada há
+     * {@link #PARK_AFTER_DAYS} dias esperando material vai para o fim da fila: a vila começa a próxima e volta a
+     * ela quando não houver outra (vilarejo de teste 6: o armeiro esperou 2 barras de ferro e a Vila parou de crescer).
+     * Quando o material aparece no estoque, ela volta para a frente.
+     */
+    public void parkStalled(Settlement s, long now) {
+        for (var b : s.buildings()) {
+            if (b.stage() == dev.aetherfall.lwe.sim.build.Building.Stage.DONE) { buildingProgress.remove(b.id()); continue; }
+            long sig = b.done() * 100_003L + b.delivered().values().stream().mapToLong(Integer::longValue).sum();
+            long[] last = buildingProgress.get(b.id());
+            if (last == null || last[0] != sig) { buildingProgress.put(b.id(), new long[] {sig, now}); last = buildingProgress.get(b.id()); }
+            if (b.parked()) {
+                SettlementEconomy econ = economyOf(s);
+                boolean ready = blueprints.expand(new LinkedHashMap<>(b.remaining()), k -> s.stockpile().count(k), econ::isRaw)
+                        .entrySet().stream().noneMatch(e -> econ.isRaw(e.getKey()) && e.getValue() > 0);
+                if (ready) b.parked(false);
+                continue;
+            }
+            var plan = blueprints.plan(b.plan()).orElse(null);
+            if (plan == null || !plan.usable(b)) continue;
+            if (now - last[1] >= PARK_AFTER_DAYS * SimTime.TICKS_PER_DAY) b.parked(true);
+        }
     }
 
     /** Uma vez por dia: se não há obra, escolhe a próxima pela necessidade da aldeia. */
@@ -832,13 +862,12 @@ public final class WorldSim {
         if (s.stockpile().slots() < slots) s.stockpile().setSlots(slots);
     }
 
-    /** Camas das moradias prontas. */
+    /** Camas das moradias que já dão para morar (paredes, piso, telhado, portas e camas prontos). */
     public int beds(Settlement s) {
         int beds = 0;
         for (var b : s.buildings()) {
-            if (b.stage() != dev.aetherfall.lwe.sim.build.Building.Stage.DONE) continue;
             var plan = blueprints.plan(b.plan()).orElse(null);
-            if (plan != null && plan.def().function() == dev.aetherfall.lwe.sim.build.BuildingFunction.HOUSING) beds += plan.beds();
+            if (plan != null && plan.usable(b) && plan.def().function() == dev.aetherfall.lwe.sim.build.BuildingFunction.HOUSING) beds += plan.beds();
         }
         return beds;
     }

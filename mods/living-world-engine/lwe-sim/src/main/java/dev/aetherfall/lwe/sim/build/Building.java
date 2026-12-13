@@ -47,16 +47,18 @@ public final class Building {
             Codec.unboundedMap(Key.CODEC, Codec.INT).optionalFieldOf("delivered", Map.of()).forGetter(b -> b.delivered),
             Stage.CODEC.optionalFieldOf("stage", Stage.PLANNED).forGetter(Building::stage),
             Codec.LONG.optionalFieldOf("started_at", 0L).forGetter(Building::startedAt),
-            World.MAP_CODEC.forGetter(b -> new World(b.placed, b.blocked, b.wood))
+            World.MAP_CODEC.forGetter(b -> new World(b.placed, b.blocked, b.wood, b.parked))
     ).apply(i, (id, plan, x, y, z, rot, sx, sz, steps, done, needed, delivered, stage, started, w) ->
-            new Building(id, plan, x, y, z, rot, sx, sz, steps, done, needed, delivered, stage, started, w.placed(), w.blocked(), w.wood())));
+            new Building(id, plan, x, y, z, rot, sx, sz, steps, done, needed, delivered, stage, started, w.placed(), w.blocked(), w.wood())
+                    .parked(w.parked())));
 
     /** Campos do lado do mundo (no save ficam soltos, junto dos outros: o formato antigo continua valendo). */
-    private record World(int placed, String blocked, Optional<Key> wood) {
+    private record World(int placed, String blocked, Optional<Key> wood, boolean parked) {
         static final com.mojang.serialization.MapCodec<World> MAP_CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
                 Codec.INT.optionalFieldOf("placed", 0).forGetter(World::placed),
                 Codec.STRING.optionalFieldOf("blocked", "").forGetter(World::blocked),
-                Key.CODEC.optionalFieldOf("wood").forGetter(World::wood)
+                Key.CODEC.optionalFieldOf("wood").forGetter(World::wood),
+                Codec.BOOL.optionalFieldOf("parked", false).forGetter(World::parked)
         ).apply(i, World::new));
     }
 
@@ -134,6 +136,11 @@ public final class Building {
     public int steps() { return steps; }
     public int done() { return done; }
     public Stage stage() { return stage; }
+
+    // Obra já usável que ficou parada esperando material raro: vai para o fim da fila e a vila toca a próxima.
+    private boolean parked;
+    public boolean parked() { return parked; }
+    public Building parked(boolean v) { parked = v; return this; }
     public long startedAt() { return startedAt; }
     public Optional<Key> wood() { return wood; }
     public boolean sited() { return y != UNSITED; }

@@ -221,4 +221,36 @@ class ConstructionTest {
         assertFalse(miners.isEmpty(), "com a obra esperando pedra, os construtores foram minerar");
         assertFalse(w.mining().buildingWaitsForMined(s), "sem obra, ninguém espera pedra");
     }
+
+    @Test
+    void aUsableBuildingStuckOnMaterialGoesToTheBackOfTheQueue() {
+        // Vilarejo de teste 6: o armeiro, já de pé, esperou 2 barras de ferro e a Vila parou de crescer.
+        BuildingPlan h = hut(2);
+        WorldSim w = world(41, new BuildingPlan(h.def(), 7, 5, 7, 120, h.materials(), h.stations(), 2, 27, Set.of(), 90));
+        Settlement s = settlement(w, "Fila", MOSSFANG_CLAN, 0, 0);
+        Building stuck = new Building(java.util.UUID.randomUUID(), Key.lwe("hut"), 0, 64, 0, 0, 7, 7, 120, 100,
+                Map.of(COBBLE, 40), Map.of(), Building.Stage.BUILDING, 0);
+        s.buildings().add(stuck);
+        w.parkStalled(s, 0);
+        assertFalse(stuck.parked(), "acabou de parar");
+        w.parkStalled(s, WorldSim.PARK_AFTER_DAYS * SimTime.TICKS_PER_DAY);
+        assertTrue(stuck.parked(), "usável e parada há 2 dias: fim da fila");
+        assertEquals(Optional.of(stuck), s.activeBuilding(), "sem outra obra, continua sendo a da vez");
+
+        Building next = new Building(java.util.UUID.randomUUID(), Key.lwe("hut"), 20, 64, 0, 0, 7, 7, 120, 0,
+                Map.of(PLANKS, 60), Map.of(), Building.Stage.PLANNED, 0);
+        s.buildings().add(next);
+        assertEquals(Optional.of(next), s.activeBuilding(), "a obra nova passa na frente");
+
+        w.stockIn(s, COBBLE, 40, StockReason.ADMIN, 0);
+        w.parkStalled(s, (WorldSim.PARK_AFTER_DAYS + 1) * SimTime.TICKS_PER_DAY);
+        assertFalse(stuck.parked(), "o material chegou: volta para a frente");
+
+        Building fresh = new Building(java.util.UUID.randomUUID(), Key.lwe("hut"), 40, 64, 0, 0, 7, 7, 120, 10,
+                Map.of(COBBLE, 40), Map.of(), Building.Stage.BUILDING, 0);
+        s.buildings().add(fresh);
+        w.parkStalled(s, 0);
+        w.parkStalled(s, 10 * SimTime.TICKS_PER_DAY);
+        assertFalse(fresh.parked(), "obra que ainda não dá para usar nunca vai para o fim da fila");
+    }
 }

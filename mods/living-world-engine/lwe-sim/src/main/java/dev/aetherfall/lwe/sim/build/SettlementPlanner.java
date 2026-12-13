@@ -86,7 +86,7 @@ public final class SettlementPlanner {
      */
     public static Optional<Building> next(Settlement s, Blueprints bp, int residents, Key species, Optional<Key> wood,
                                           Predicate<BuildingPlan> feasible, SplittableRandom random, long now) {
-        if (s.activeBuilding().isPresent()) return Optional.empty();
+        if (s.activeBuilding().filter(b -> !b.parked()).isPresent()) return Optional.empty();
         Optional<Need> need = need(s, bp, residents, species);
         if (need.isEmpty()) return Optional.empty();
         BuildingFunction f = need.get().function();

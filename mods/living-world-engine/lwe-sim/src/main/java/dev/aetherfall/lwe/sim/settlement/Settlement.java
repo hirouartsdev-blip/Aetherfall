@@ -114,8 +114,10 @@ public final class Settlement {
     public List<Building> buildings() { return buildings; }
 
     /** A obra em andamento (ou a próxima planejada), se houver. */
+    /** A obra em que a vila trabalha: a primeira inacabada que não foi deixada de lado; senão, uma deixada de lado. */
     public Optional<Building> activeBuilding() {
-        return buildings.stream().filter(b -> b.stage() != Building.Stage.DONE).findFirst();
+        Optional<Building> open = buildings.stream().filter(b -> b.stage() != Building.Stage.DONE && !b.parked()).findFirst();
+        return open.isPresent() ? open : buildings.stream().filter(b -> b.stage() != Building.Stage.DONE).findFirst();
     }
 
     /** Último levantamento de recursos e animais da região. */
