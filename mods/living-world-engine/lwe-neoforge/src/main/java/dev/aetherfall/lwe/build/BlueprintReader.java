@@ -63,6 +63,8 @@ public final class BlueprintReader {
                 nbt = null;
             }
             if (state.is(Blocks.STRUCTURE_VOID)) continue;
+            // Bloco de estrutura (marcador de dados do autor) nunca vai para o mundo: vira ar.
+            if (state.is(Blocks.STRUCTURE_BLOCK)) state = Blocks.AIR.defaultBlockState();
             if (state.isAir()) {
                 clear.add(pos);
                 continue;

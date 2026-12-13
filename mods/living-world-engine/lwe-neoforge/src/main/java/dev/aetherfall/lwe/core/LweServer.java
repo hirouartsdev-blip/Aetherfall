@@ -152,6 +152,18 @@ public final class LweServer {
      * Lê as estruturas das construções, calcula os materiais e acha as receitas que levam do que a
      * aldeia coleta até cada material. Construção com material sem caminho fica marcada como não construível.
      */
+    /** Enfeite sem custo: no máximo tantos blocos de cada material que a aldeia não faz... */
+    static final int DECOR_MAX_EACH = 16;
+    /** ...e no total, no máximo esta fração dos blocos da obra. */
+    static final double DECOR_MAX_SHARE = 0.08;
+
+    static boolean vegetation(Key k) {
+        String path = k.toString();
+        for (String w : new String[]{"leaves", "vine", "grass", "fern", "moss_carpet", "coral", "potted", "azalea", "lily_pad", "dead_bush"})
+            if (path.contains(w)) return true;
+        return false;
+    }
+
     private void rebuildBlueprints(dev.aetherfall.lwe.sim.economy.FoodBook food, List<GatherDef> okGather) {
         java.util.Set<Key> base = new java.util.HashSet<>();
         okGather.forEach(g -> base.add(g.item()));
@@ -192,8 +204,26 @@ public final class LweServer {
         for (BuildingPlan p : raw) {
             java.util.Set<Key> missing = new java.util.TreeSet<>(java.util.Comparator.comparing(Key::toString));
             for (Key m : p.materials().keySet()) if (mats.unobtainable().contains(m)) missing.add(m);
-            plans.add(new BuildingPlan(p.def(), p.sizeX(), p.sizeY(), p.sizeZ(), p.steps(), p.materials(), p.stations(),
+            // Enfeite: material que a aldeia não sabe fazer (vaso de flor, vela, concreto colorido, folhas...),
+            // em pouca quantidade, é posto sem custo. Se o que falta for parte grande da obra, ela não é construível.
+            java.util.Map<Key, Integer> materials = new java.util.LinkedHashMap<>(p.materials());
+            java.util.Set<Key> decor = new java.util.TreeSet<>(java.util.Comparator.comparing(Key::toString));
+            // Planta de enfeite (folhas, trepadeira, capim, vaso de flor, musgo, coral) sempre entra sem custo.
+            for (java.util.Iterator<Key> it = missing.iterator(); it.hasNext(); ) {
+                Key m = it.next();
+                if (vegetation(m)) { decor.add(m); materials.remove(m); it.remove(); }
+            }
+            int decorBlocks = 0;
+            for (Key m : missing) decorBlocks += p.materials().get(m);
+            boolean fewEach = missing.stream().allMatch(m -> p.materials().get(m) <= DECOR_MAX_EACH);
+            if (!missing.isEmpty() && fewEach && decorBlocks <= Math.max(4, p.steps() * DECOR_MAX_SHARE)) {
+                decor.addAll(missing);
+                decor.forEach(materials::remove);
+                missing.clear();
+            }
+            plans.add(new BuildingPlan(p.def(), p.sizeX(), p.sizeY(), p.sizeZ(), p.steps(), materials, p.stations(),
                     p.beds(), p.storage(), missing));
+            if (!decor.isEmpty()) LivingWorld.LOG.info("Living World: {} com enfeites sem custo: {}", p.id(), decor);
             if (!missing.isEmpty()) LivingWorld.LOG.info("Living World: {} ainda não construível — faltam {}", p.id(), missing);
         }
         sim.setBlueprints(new Blueprints(plans, List.copyOf(mats.recipes().values()), woods));

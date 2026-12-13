@@ -159,7 +159,9 @@ public final class BuildPlacer {
             b.markPlaced(1);
             return Step.SKIPPED;
         }
-        if (!natural(here)) {
+        // Água solta (bloco de água puro) dentro do lote só pode ter vindo da própria obra (o lote foi escolhido
+        // sem água): o lago do pescador escorre enquanto as paredes não sobem. Pode ser trocada.
+        if (!natural(here) && !here.is(Blocks.WATER)) {
             b.block("bloco " + net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(here.getBlock())
                     + " em " + at.toShortString() + " no caminho (não é natural; a obra não destrói construções)");
             return Step.BLOCKED;
