@@ -442,3 +442,11 @@ Pedido: "Os goblins e ogros, eles podem também morar em cavernas. Eles fazem ca
   (campo aberto não serve; encosta serve com a porta para fora; porta virada para a pedra não serve;
   cava o vão, constrói, deixa a rocha por cima e não mexe na frente). Total: 135 testes da simulação e
   29 GameTests passando.
+
+## Porta dupla para os Ogros (2026-12-13)
+
+Pedido: "Tem a fazer uma entrada de 2 portas para os ogros". O Ogro tem 1,3 bloco de largura e 2,7 de
+altura, então não passava numa porta comum de 1×2. A casa comprida, a tenda grande e a toca de pedra
+agora têm porta dupla (2 de largura) com um bloco livre em cima (vão de 3 de altura).
+
+![Porta dupla dos Ogros](img/ogros-porta-dupla.png)
