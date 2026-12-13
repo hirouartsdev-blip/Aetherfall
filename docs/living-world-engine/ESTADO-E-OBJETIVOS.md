@@ -61,7 +61,13 @@ Um mundo vivo no Aetherfall. Civilizações existem sem o jogador: crescem, cons
 | Construtores no canteiro: com jogador perto, cada bloco é colocado por um construtor ao alcance | Pronto; testado dentro do jogo | [11](11-construcoes.md) |
 | Aldeia pequena (menos de 12 moradores) foca no crescimento: cozinheiro, criador etc. ajudam na obra e na coleta metade do tempo | Pronto na simulação | [11](11-construcoes.md) |
 | Casa do pescador com cama (bloco extra acrescentado pelo mod) | Pronto | [11](11-construcoes.md) |
-| Construções aprovadas do Moog's e do Create Structures Arise usadas do mod instalado (sem copiar arquivos); poço com 6 moradores, mercado com 12; variedade de casas | Feito; falta teste no pack | [11](11-construcoes.md) |
+| Construções aprovadas do Moog's usadas do mod instalado (sem copiar arquivos); poço com 6 moradores, mercado com 12; variedade de casas | Feito; falta teste no pack (Arise retirado: não é medieval) | [11](11-construcoes.md) |
+| Estruturas dos mods do pack (CTOV, Towns and Towers, Iron's Spells, Ice and Fire, Kings and Monsters, Dungeons Arise, Terralith e outros), usadas do mod instalado; nunca a mansão Pillager | Ligado; parte ainda não construível (pedras e enfeites de outros mods) | [11](11-construcoes.md), [aprovacoes](aprovacoes.md) |
+| Casa conta como moradia quando paredes, piso, telhado, porta e cama estão prontos (enfeites depois) | Pronto e testado | [11](11-construcoes.md) |
+| Vila pequena manda qualquer morador minerar (não só coletores) | Pronto; teste na simulação | [15](15-mineracao-e-vila.md) |
+| De noite cada morador vai para uma cama das casas da vila | Pronto; testado dentro do jogo | [15](15-mineracao-e-vila.md) |
+| Todos fogem de creeper a 12 blocos (o guarda não luta com ele); Enderman só é ameaça quando está bravo | Pronto | [15](15-mineracao-e-vila.md) |
+| Povoados surgem sozinhos (Villager, Goblin/Ogro, Pillager) pelo bioma, perto de jogadores mas fora da vista, só em área carregada, natural e plana | Pronto; testado na simulação e o terreno dentro do jogo; falta teste no pack | [15](15-mineracao-e-vila.md#povoados-que-surgem-sozinhos) |
 
 ## O que falta (em ordem)
 
@@ -85,6 +91,7 @@ Outras etapas (esta IA). Pedidos do dono em 2026-12-13, que entram na ordem abai
 6. ~~Trabalhadores no canteiro de obra e madeira da região~~: feito. Falta: fotos do vilarejo crescendo (em andamento) e teste das construções do Moog's/Arise no pack.
 7. **E6d — depósito:** bloco com o estoque da sociedade; roubar ou doar gera memória nos NPCs.
 8. Ruas entre as casas.
+- **Prioridade agora (pedido do dono, 2026-12-13): vilas jogáveis.** Vilas surgindo sozinhas (feito), vila crescendo sem travar até virar Aldeia (fornalha, vidro, tochas, abrigo de noite; rodando o teste), construções dos Goblins e Ogros (rascunho), mundo de teste separado. As naves com objetivos ficam com a outra IA (texto de passagem em [14-pendencias-e-planos](14-pendencias-e-planos.md)).
 9. **Fase 5 — unidades novas:** Villager bombado (Campeão), Pillager bombado (Bruto), Pillager mecânico, Pillager estudioso, Pillager mago (Iron's Spells, opcional), Golem dos Pillagers. Modelos e texturas próprios, mostrados ao dono antes.
 10. Teste multiplayer com cliente real no pack completo (ainda não foi feito).
 11. Aeronautics Horizons (mod separado que renderiza naves de longe): aprovado como ideia, para depois. Veja [07](07-aeronautics-horizons.md).

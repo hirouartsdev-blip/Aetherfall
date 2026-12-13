@@ -110,3 +110,41 @@ Comandos: `/lwe mine list`, `/lwe mine send` (o assentamento onde você está ma
   carvão, ferro e cobre na região. O grupo (3 + 1 escolta) foi até uma encosta de pedra a 110 blocos (conferido no
   mundo: pedra exposta ao lado do ponto) e voltou em ~6 minutos reais com 70 pedras e 8 carvões.
 - A área foi mantida carregada com `/forceload` só neste mundo de teste; o mod nunca força carregamento.
+
+
+## Vila pequena, noite e creepers (2026-12-13)
+
+O teste de 21 dias no cliente mostrou três problemas:
+
+- **Ninguém voltava a minerar:** o grupo precisava de 2 coletores ou carregadores, e a vila tinha 1. Agora, numa vila
+  pequena, qualquer morador que não seja guarda vai junto. O construtor fica se houver obra, e ninguém vai se a
+  vila tiver menos de 1 dia de comida. Teste: `MiningTest.aSmallVillageWithOneGathererStillSendsMiners`.
+- **Moradores morrendo de noite:** 5 de 8 morreram para creepers, zumbis e um Enderman. Mudanças:
+  - De noite, cada morador vai para uma cama das construções da vila; só conta cama que está de fato no mundo.
+    Sem cama, dormem juntos perto do centro. Teste: `BuildGameTests.bedsCountOnlyOnceTheyAreInTheWorld`.
+  - Todos fogem de creeper a partir de 12 blocos, até o guarda, que não parte mais para cima dele.
+  - Enderman e outros neutros só são ameaça quando estão bravos.
+- **Pedras novas:** andesito, diorito, granito, tufo, ardósia, calcita, ametista e lama só são mineradas quando uma
+  obra pede (meta de estoque 0), e cada uma conta só o seu bloco.
+
+## Povoados que surgem sozinhos
+
+- **Tipos de povoado em `data/<ns>/livingworld/founding/*.json`:** facção, biomas (id ou `#tag`), peso, moradores
+  (espécie, ofício e quantos), nomes e comida dos primeiros dias. Hoje são três:
+  - `villager_camp`: Guilda Mercante, em biomas de vila do Minecraft, campina e floresta.
+  - `goblin_camp`: Clã Presa-de-Musgo, com Goblins e Ogros, em floresta, taiga, selva e pântano.
+  - `pillager_camp`: Legião Pillager, com um Goblin lavrador, em biomas de posto Pillager, floresta escura e taiga.
+- **Quando:** a cada `intervalMinutes` minutos reais (padrão 15), perto de um jogador escolhido ao acaso, entre
+  `playerMinDistance` (96) e `playerMaxDistance` (160) blocos dele. Assim ninguém vê o povoado aparecer.
+- **Onde:** só em área já carregada (o mod nunca carrega chunk para isso), a pelo menos `minDistance` (400) blocos
+  de qualquer outro assentamento, e com o terreno certo:
+  - num raio de 14 blocos, só coisa natural (árvore e água contam), nenhum bloco de jogador;
+  - no meio, chão firme, sem água e com no máximo 5 blocos de desnível.
+- **Limites:** no máximo `maxSettlements` (24) assentamentos no servidor; também respeita o limite de NPCs. Tudo
+  fica na seção `[founding]` da configuração do servidor.
+- **Comandos de administrador:** `/lwe found here` (funda onde você está, se o terreno servir) e `/lwe found now`
+  (uma rodada agora, perto de um jogador).
+- **Limitações:**
+  - Os Pillagers não têm lavrador próprio; o Goblin lavrador e a comida de 16 dias seguram o começo.
+  - Os humanos ainda não fundam povoados.
+  - Falta teste no servidor com o pack completo.
