@@ -51,25 +51,25 @@ public final class SettlementPlanner {
             for (BuildingFunction f : next.buildings()) {
                 // Sem planta que a espécie saiba construir (ex.: torre de Villager só vem de mods do pack), não
                 // trava a fila: o nível também não pede (ver VillageService.check).
-                if (!has[f.ordinal()] && bp.canBuild(f, species)) return Optional.of(new Need(f, "para virar " + next.label()));
+                if (!has[f.ordinal()] && bp.canBuild(f, species, s.tier())) return Optional.of(new Need(f, "para virar " + next.label()));
             }
         }
-        if (residents >= 6 && !has[BuildingFunction.FARM.ordinal()] && bp.canBuild(BuildingFunction.FARM, species)) return Optional.of(new Need(BuildingFunction.FARM, "lavoura construída"));
+        if (residents >= 6 && !has[BuildingFunction.FARM.ordinal()] && bp.canBuild(BuildingFunction.FARM, species, s.tier())) return Optional.of(new Need(BuildingFunction.FARM, "lavoura construída"));
         boolean animals = s.farm().herds().stream().anyMatch(h -> h.adults() > 0);
-        if (animals && !has[BuildingFunction.PEN.ordinal()] && bp.canBuild(BuildingFunction.PEN, species)) return Optional.of(new Need(BuildingFunction.PEN, "estábulo para os animais"));
-        if (residents >= 8 && !has[BuildingFunction.WORKSHOP.ordinal()] && bp.canBuild(BuildingFunction.WORKSHOP, species)) return Optional.of(new Need(BuildingFunction.WORKSHOP, "oficina"));
-        if (residents >= 6 && !has[BuildingFunction.STORAGE.ordinal()] && bp.canBuild(BuildingFunction.STORAGE, species))
+        if (animals && !has[BuildingFunction.PEN.ordinal()] && bp.canBuild(BuildingFunction.PEN, species, s.tier())) return Optional.of(new Need(BuildingFunction.PEN, "estábulo para os animais"));
+        if (residents >= 8 && !has[BuildingFunction.WORKSHOP.ordinal()] && bp.canBuild(BuildingFunction.WORKSHOP, species, s.tier())) return Optional.of(new Need(BuildingFunction.WORKSHOP, "oficina"));
+        if (residents >= 6 && !has[BuildingFunction.STORAGE.ordinal()] && bp.canBuild(BuildingFunction.STORAGE, species, s.tier()))
             return Optional.of(new Need(BuildingFunction.STORAGE, "depósito"));
-        if (residents >= 6 && !has[BuildingFunction.WATCHTOWER.ordinal()] && bp.canBuild(BuildingFunction.WATCHTOWER, species))
+        if (residents >= 6 && !has[BuildingFunction.WATCHTOWER.ordinal()] && bp.canBuild(BuildingFunction.WATCHTOWER, species, s.tier()))
             return Optional.of(new Need(BuildingFunction.WATCHTOWER, "torre de vigia"));
         // Poço e mercado só se a espécie sabe construir: senão a fila parava num pedido que ninguém atende (Goblins e
         // Pillagers não tinham poço e nunca mais faziam casa).
-        if (residents >= 6 && !has[BuildingFunction.WELL.ordinal()] && bp.canBuild(BuildingFunction.WELL, species))
+        if (residents >= 6 && !has[BuildingFunction.WELL.ordinal()] && bp.canBuild(BuildingFunction.WELL, species, s.tier()))
             return Optional.of(new Need(BuildingFunction.WELL, "poço"));
-        if (residents >= 12 && !has[BuildingFunction.MARKET.ordinal()] && bp.canBuild(BuildingFunction.MARKET, species))
+        if (residents >= 12 && !has[BuildingFunction.MARKET.ordinal()] && bp.canBuild(BuildingFunction.MARKET, species, s.tier()))
             return Optional.of(new Need(BuildingFunction.MARKET, "banca de mercado"));
-        if (residents >= 20 && !has[BuildingFunction.LIBRARY.ordinal()] && bp.canBuild(BuildingFunction.LIBRARY, species)) return Optional.of(new Need(BuildingFunction.LIBRARY, "biblioteca"));
-        if (residents >= 20 && !has[BuildingFunction.TEMPLE.ordinal()] && bp.canBuild(BuildingFunction.TEMPLE, species)) return Optional.of(new Need(BuildingFunction.TEMPLE, "templo"));
+        if (residents >= 20 && !has[BuildingFunction.LIBRARY.ordinal()] && bp.canBuild(BuildingFunction.LIBRARY, species, s.tier())) return Optional.of(new Need(BuildingFunction.LIBRARY, "biblioteca"));
+        if (residents >= 20 && !has[BuildingFunction.TEMPLE.ordinal()] && bp.canBuild(BuildingFunction.TEMPLE, species, s.tier())) return Optional.of(new Need(BuildingFunction.TEMPLE, "templo"));
         // Camas sobrando chamam moradores novos (até o teto do nível).
         if (beds < Math.min(residents + 2, s.tier().maxResidents()))
             return Optional.of(new Need(BuildingFunction.HOUSING, "camas para quem vai chegar"));
@@ -98,7 +98,7 @@ public final class SettlementPlanner {
         BuildingFunction f = need.get().function();
         List<BuildingPlan> options = new ArrayList<>();
         for (BuildingPlan p : bp.plans()) {
-            if (p.def().function() != f || !p.buildable() || !p.def().builtBy(species)) continue;
+            if (p.def().function() != f || !p.buildable() || !p.def().builtBy(species) || !p.def().allowedAt(s.tier())) continue;
             if (f == BuildingFunction.HOUSING && p.beds() == 0) continue; // moradia sem cama não abriga ninguém
             BuildingPlan local = bp.withWood(p, wood);
             if (feasible.test(local)) options.add(local);

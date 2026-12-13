@@ -380,3 +380,38 @@ Por isso as tendas ainda não entram no catálogo; dependem da decisão do dono 
 ![Balões](img/baloes-por-faccao.png)
 
 **Também neste dia:** fundar povoado não é mais recusado por enfeites naturais de outros mods (pedrinhas, chapéu de cogumelo gigante, pedregulho solto). Sinais de gente (plantação, tábua, cerca, porta, vidro, baú, tocha) continuam impedindo. Até 4 blocos estranhos na volta são tolerados; no meio do lote, nenhum. Teste: `FoundingGameTests` (28 testes no jogo passaram).
+
+## Materiais por nível e comerciante (2026-12-13)
+
+Pedido do dono: no começo os Goblins e Ogros usam o que tem em volta (madeira, folhas, pedra, barro, argila). Com o tempo, a vila cresce e passa a usar outros materiais, que um comerciante vem vender.
+
+**Construções do começo** (desde o acampamento):
+
+| Construção | Material | Camas |
+|---|---|---|
+| Cabana de galhos (`lwe_goblin_branch_hut`) | troncos e folhas | 2 |
+| Cabana de barro (`lwe_goblin_mud_hut`) | barro socado, tijolo de barro, terracota (argila cozida) | 2 |
+| Cabana de terracota (`lwe_goblin_badlands_hut`) | terracota vermelha e laranja do chão das terras vermelhas; só é escolhida se o levantamento achar esse chão perto | 2 |
+| Toca de pedra dos Ogros (`lwe_ogre_stone_den`) | pedra bruta, troncos, folhas | 3 |
+
+![Começo](img/goblin-comeco.png)
+
+**Tendas de lã e osso** (`lwe_goblin_tent`, `lwe_ogre_tent`): só numa **Vila** (campo novo `min_tier` nas construções) e só quando o estoque já tem o osso e o corante.
+
+**Comerciante** (`data/livingworld/livingworld/trade/merchant_guild.json`):
+- sai de uma vila de verdade da Guilda dos Mercadores (Villagers), a até 1500 blocos, que não esteja em guerra com a vila visitada;
+- visita vilas a partir de Aldeia, a cada 4 dias;
+- vende o que falta para a construção mais barata que a vila já pode fazer e não tira da região: osso, corante marrom, verde e preto, cacau e cacto;
+- leva sobras como pagamento (couro, ferro, cobre, carvão, lã, trigo, troncos, pedregulho), sempre deixando 32 de cada item e o que as obras pedem; o pagamento vai para o estoque da vila dele;
+- sem vila de comerciante por perto, ninguém aparece: o material não surge do nada.
+- `/lwe settlement info` mostra a última visita e de onde ele viria; `/lwe settlement trader` chama o comerciante na hora (teste).
+
+**Terracota colorida:** coletável onde o chão já é de terracota (terras vermelhas): vermelha, laranja, marrom, amarela, branca, cinza-claro e a comum.
+
+**Sobre tingir:** argila cozida (terracota), concreto e lã só mudam de cor com corante. Por isso o comerciante vende corante. A terracota comum já é marrom-alaranjada sem corante, e a das terras vermelhas já nasce colorida.
+
+**Testes:** `TradeTest` (5 testes: comerciante traz o material e leva sobras; não vem de longe nem em guerra; a vila só compra o que pode pagar; a tenda espera o nível e o material; a visita fica no save). 132 testes da simulação e 28 dentro do jogo passaram. No mod de teste, as 30 construções ficaram construíveis.
+
+**Falta:**
+- comerciante com corpo andando até a vila quando há jogador perto (hoje a visita é só na simulação);
+- casas improvisadas em cavernas (Goblins e Ogros morando em cavernas): planejado, ainda não feito.

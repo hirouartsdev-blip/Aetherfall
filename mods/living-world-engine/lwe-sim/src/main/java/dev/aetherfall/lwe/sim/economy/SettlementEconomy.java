@@ -44,6 +44,8 @@ public final class SettlementEconomy {
     private final List<GatherDef> gatherables;
     private final Blueprints blueprints;
     private final java.util.function.Predicate<Key> raw;
+    /** Itens brutos: coletados, plantados, criados ou comprados de comerciantes (nunca fabricados aqui). */
+    private final java.util.Set<Key> rawItems = new java.util.HashSet<>();
     /** Fração de combustível já paga (uma unidade de carvão ou tronco queima 8 receitas de fornalha). */
     private float fuel;
     private final ItemCatalog catalog;
@@ -55,13 +57,17 @@ public final class SettlementEconomy {
         this.book = book;
         this.gatherables = List.copyOf(gatherables);
         this.blueprints = blueprints;
-        java.util.Set<Key> rawItems = new java.util.HashSet<>();
         gatherables.forEach(g -> rawItems.add(g.item()));
         book.crops().forEach(c -> { rawItems.add(c.seed()); rawItems.add(c.product()); });
         book.animals().forEach(a -> { a.meat().forEach(d -> rawItems.add(d.item())); a.product().ifPresent(d -> rawItems.add(d.item())); });
         this.raw = rawItems::contains;
         this.catalog = catalog;
         this.config = config;
+    }
+
+    /** Material que só chega por comércio (osso, corante): bruto como o coletado, nunca fabricado na vila. */
+    public void addTraded(java.util.Collection<Key> items) {
+        rawItems.addAll(items);
     }
 
     /** Dias de comida guardada para {@code residents} moradores que comem {@code dailyPoints} cada. */

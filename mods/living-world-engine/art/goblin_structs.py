@@ -238,3 +238,75 @@ s.set(0, 4, 1, 'minecraft:bone_block[axis=x]'); s.set(2, 4, 1, 'minecraft:bone_b
 s.set(1, 5, 1, 'minecraft:carved_pumpkin[facing=north]'); s.set(1, 6, 1, 'minecraft:spruce_fence')
 s.set(0, 1, 0, 'minecraft:brown_carpet'); s.set(2, 1, 2, 'minecraft:green_carpet')
 s.save('goblin_totem')
+
+# ---------------------------------------------------------------------------------------------
+# Começo do acampamento (pedido do dono, 2026-12-13): só o que tem em volta — madeira, folhas, pedra,
+# terra, barro e argila. Lã e osso ficam para quando a vila crescer e um comerciante vender.
+
+LEAF = 'minecraft:oak_leaves[distance=1,persistent=true,waterlogged=false]'
+
+# 9) Cabana de galhos: armação de troncos, paredes de galhos (cerca) e folhas, telhado de folhas, 2 camas
+s = S(7, 6, 7)
+s.box(0, 0, 0, 6, 0, 6, 'minecraft:coarse_dirt')
+s.box(1, 0, 1, 5, 0, 5, 'minecraft:dirt')
+for x, z in [(1, 1), (5, 1), (1, 5), (5, 5)]: s.box(x, 1, z, x, 3, z, 'minecraft:oak_log[axis=y]')
+for x in range(2, 5):
+    for z in (1, 5): s.set(x, 1, z, 'minecraft:oak_log[axis=x]'); s.set(x, 2, z, LEAF); s.set(x, 3, z, 'minecraft:oak_log[axis=x]')
+for z in range(2, 5):
+    for x in (1, 5): s.set(x, 1, z, 'minecraft:oak_log[axis=z]'); s.set(x, 2, z, LEAF); s.set(x, 3, z, 'minecraft:oak_log[axis=z]')
+s.box(0, 4, 0, 6, 4, 6, LEAF); s.box(1, 5, 1, 5, 5, 5, LEAF)
+s.set(3, 1, 1, 'minecraft:oak_door[facing=north,half=lower,hinge=left,open=false]'); s.set(3, 2, 1, 'minecraft:oak_door[facing=north,half=upper,hinge=left,open=false]')
+s.set(2, 1, 4, 'minecraft:white_bed[facing=north,part=head]'); s.set(2, 1, 3, 'minecraft:white_bed[facing=north,part=foot]')
+s.set(4, 1, 4, 'minecraft:white_bed[facing=north,part=head]'); s.set(4, 1, 3, 'minecraft:white_bed[facing=north,part=foot]')
+s.set(3, 3, 3, 'minecraft:lantern[hanging=true]')
+s.set(0, 1, 3, 'minecraft:oak_fence'); s.set(6, 1, 3, 'minecraft:oak_fence')
+s.save('goblin_branch_hut')
+
+# 10) Cabana de barro: redonda, paredes de barro socado e tijolo de barro, faixa de terracota, telhado de folhas
+def mud_hut(name, wall, band, base):
+    s = S(9, 7, 9)
+    s.box(0, 0, 0, 8, 0, 8, 'minecraft:coarse_dirt')
+    s.box(2, 0, 2, 6, 0, 6, base)
+    for x in range(1, 8):
+        for z in range(1, 8):
+            d = max(abs(x - 4), abs(z - 4))
+            if d == 3 and not (abs(x - 4) == 3 and abs(z - 4) == 3):
+                s.set(x, 1, z, wall); s.set(x, 2, z, band if (x + z) % 2 == 0 else wall); s.set(x, 3, z, wall)
+    for x, z in [(2, 2), (6, 2), (2, 6), (6, 6)]: s.box(x, 1, z, x, 3, z, 'minecraft:spruce_log[axis=y]')
+    s.set(4, 1, 1, 'minecraft:spruce_door[facing=north,half=lower,hinge=left,open=false]'); s.set(4, 2, 1, 'minecraft:spruce_door[facing=north,half=upper,hinge=left,open=false]')
+    s.set(1, 2, 4, 'minecraft:spruce_trapdoor[facing=west,half=bottom,open=true]'); s.set(7, 2, 4, 'minecraft:spruce_trapdoor[facing=east,half=bottom,open=true]')
+    for x in range(1, 8):
+        for z in range(1, 8):
+            if max(abs(x - 4), abs(z - 4)) <= 3: s.set(x, 4, z, 'minecraft:spruce_slab[type=bottom]')
+    for x in range(2, 7):
+        for z in range(2, 7): s.set(x, 4, z, LEAF)
+    s.box(3, 5, 3, 5, 5, 5, LEAF); s.set(4, 6, 4, 'minecraft:spruce_fence')
+    s.set(3, 1, 6, 'minecraft:white_bed[facing=east,part=head]'); s.set(2, 1, 6, 'minecraft:white_bed[facing=east,part=foot]')
+    s.set(5, 1, 6, 'minecraft:white_bed[facing=west,part=head]'); s.set(6, 1, 6, 'minecraft:white_bed[facing=west,part=foot]')
+    s.set(6, 1, 3, 'minecraft:barrel[facing=up]'); s.set(2, 1, 3, 'minecraft:crafting_table'); s.set(4, 3, 4, 'minecraft:lantern[hanging=true]')
+    s.save(name)
+
+mud_hut('goblin_mud_hut', 'minecraft:packed_mud', 'minecraft:terracotta', 'minecraft:mud_bricks')
+# Variante das terras vermelhas (Badlands): terracota vermelha e laranja, que já nasce colorida no chão de lá.
+mud_hut('goblin_badlands_hut', 'minecraft:red_terracotta', 'minecraft:orange_terracotta', 'minecraft:terracotta')
+
+# 11) Toca de pedra dos Ogros: comprida, paredes de pedra bruta, vigas de tronco, telhado de folhas, 3 camas
+s = S(11, 7, 9)
+s.box(0, 0, 0, 10, 0, 8, 'minecraft:coarse_dirt')
+s.box(1, 0, 1, 9, 0, 7, 'minecraft:cobblestone')
+s.box(1, 1, 1, 9, 3, 7, 'minecraft:cobblestone', hollow=True)
+for x in (1, 5, 9):
+    for z in (1, 7): s.box(x, 1, z, x, 3, z, 'minecraft:spruce_log[axis=y]')
+s.air(2, 1, 2, 8, 3, 6)
+s.set(5, 1, 1, 'minecraft:air'); s.set(5, 2, 1, 'minecraft:air')
+s.box(4, 1, 1, 4, 2, 1, 'minecraft:spruce_log[axis=y]'); s.box(6, 1, 1, 6, 2, 1, 'minecraft:spruce_log[axis=y]')
+s.set(5, 1, 1, 'minecraft:spruce_door[facing=north,half=lower,hinge=left,open=false]'); s.set(5, 2, 1, 'minecraft:spruce_door[facing=north,half=upper,hinge=left,open=false]')
+for x in (3, 7): s.set(x, 2, 1, 'minecraft:spruce_trapdoor[facing=north,half=bottom,open=true]')
+for x in range(0, 11): s.set(x, 4, 0, 'minecraft:spruce_log[axis=x]'); s.set(x, 4, 8, 'minecraft:spruce_log[axis=x]')
+s.box(0, 4, 1, 10, 4, 7, LEAF); s.box(1, 5, 2, 9, 5, 6, LEAF); s.box(2, 6, 3, 8, 6, 5, LEAF)
+for x in (2, 5, 8):
+    s.set(x, 1, 6, 'minecraft:white_bed[facing=south,part=head]'); s.set(x, 1, 5, 'minecraft:white_bed[facing=south,part=foot]')
+s.set(5, 1, 3, 'minecraft:campfire[facing=north,lit=true]')
+s.set(8, 1, 2, 'minecraft:barrel[facing=up]'); s.set(2, 1, 2, 'minecraft:chest[facing=south,type=single]')
+s.set(3, 3, 4, 'minecraft:lantern[hanging=true]'); s.set(7, 3, 4, 'minecraft:lantern[hanging=true]')
+s.save('ogre_stone_den')

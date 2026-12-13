@@ -36,7 +36,9 @@ public enum StockReason {
     PLUNDERED,
     /** Saque trazido para casa por uma tropa que venceu. */
     LOOT,
-    ADMIN;
+    ADMIN,
+    /** Trocado com um comerciante de fora: entra o que ele vendeu, sai o que a vila deu em pagamento. */
+    TRADED;
 
     public static final Codec<StockReason> CODEC = Codecs.enumCodec(StockReason.class);
 }
