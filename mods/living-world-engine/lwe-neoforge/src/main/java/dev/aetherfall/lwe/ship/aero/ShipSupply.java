@@ -35,8 +35,13 @@ public final class ShipSupply {
     static final int COAL_CAP = 16, AMMO_CAP = 24, REPAIR_CAP = 32;
     /** Abaixo disto vai reabastecer. */
     static final int COAL_LOW = 2, AMMO_LOW = 4, REPAIR_LOW = 4;
-    /** Até onde procura uma vila amiga (blocos, no plano). */
+    /** Até onde procura uma vila amiga (blocos, no plano) quando mandado por comando. */
     static final double SEARCH = 2000;
+    /**
+     * Faltando algo, só vai até uma vila amiga se ela estiver a até esta distância; mais longe, acampa ali mesmo e a
+     * tripulação se vira com o que há em volta ({@link ShipCamp}). Com o carvão acabando não dá para arriscar viagem longa.
+     */
+    static final double SEARCH_NEAR = 300;
     /** Perto assim do centro da vila (no plano) já dá para carregar. */
     static final double DOCK = 28;
     /** Parada a até esta distância de uma vila amiga, completa a carga sozinha. */
@@ -74,6 +79,8 @@ public final class ShipSupply {
         int cobbleChange;
         /** Estacionada na vila esperando estoque (a tripulação em terra ajudando a juntar). */
         boolean parked, recalling;
+        /** Acampada no meio do caminho (sem vila): ver {@link ShipCamp}. */
+        boolean camp;
         long parkedSince, lastWork;
         /** Frações de produção ainda não entregues (minério, pedra, toras). */
         double coalAcc, cobbleAcc, logAcc;
@@ -90,6 +97,7 @@ public final class ShipSupply {
             s.putLong("next_try", nextTry);
             s.putInt("cobble", cobbleChange);
             s.putBoolean("parked", parked);
+            s.putBoolean("camp", camp);
             s.putBoolean("recalling", recalling);
             s.putLong("parked_since", parkedSince);
             s.putLong("last_work", lastWork);
@@ -108,6 +116,7 @@ public final class ShipSupply {
             nextTry = s.getLong("next_try");
             cobbleChange = s.getInt("cobble");
             parked = s.getBoolean("parked");
+            camp = s.getBoolean("camp");
             recalling = s.getBoolean("recalling");
             parkedSince = s.getLong("parked_since");
             lastWork = s.getLong("last_work");
@@ -152,6 +161,10 @@ public final class ShipSupply {
         boolean combat = now < ship.alarmUntil || ship.resume != null;
         if (st.active) {
             if (combat) return; // o combate guarda a rota (que agora é a vila) e volta para ela quando acabar
+            if (st.camp) {
+                ShipCamp.tick(level, ship, st, body, now);
+                return;
+            }
             Settlement port = st.port == null ? null : sim.communities().settlement(st.port).orElse(null);
             if (port == null) {
                 finish(ship, "a vila sumiu");
@@ -190,14 +203,14 @@ public final class ShipSupply {
             else if (moved == 0) startParking(level, ship, st, port, now);
             return;
         }
-        if (combat || faction.isEmpty() || now < st.nextTry) return;
+        if (combat || now < st.nextTry) return;
         String low = lacking(ship);
         Key dim = DimensionKeys.dimension(level);
         if (!low.isEmpty()) {
-            Settlement port = nearestFriendly(sim, faction.get(), dim, p.x(), p.z(), SEARCH);
+            Settlement port = faction.isEmpty() ? null : nearestFriendly(sim, faction.get(), dim, p.x(), p.z(), SEARCH_NEAR);
             if (port == null) {
-                st.nextTry = now + RETRY_TICKS;
-                st.last = "falta " + low + ", sem vila amiga por perto";
+                // Longe de qualquer vila amiga: param aqui mesmo e se viram (minério, carvão vegetal, pedra, madeira).
+                if (!ShipCamp.begin(level, ship, st, body, now, low)) st.nextTry = now + RETRY_TICKS;
                 return;
             }
             start(ship, st, port, p.x(), p.y(), p.z(), true);
@@ -206,7 +219,7 @@ public final class ShipSupply {
             return;
         }
         // Parada perto de uma vila amiga: completa o que falta.
-        if (ship.target == null && !full(ship)) {
+        if (faction.isPresent() && ship.target == null && !full(ship)) {
             Settlement port = nearestFriendly(sim, faction.get(), dim, p.x(), p.z(), TOP_OFF);
             if (port != null && hasAnything(port)) start(ship, st, port, p.x(), p.y(), p.z(), false);
         }
