@@ -551,6 +551,9 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
     public boolean isThreat(LivingEntity e) {
         if (!e.isAlive()) return false;
         if (e instanceof CivilianBody other) return hostileTo(other);
+        // Neutro (Enderman, Piglin zumbificado...) só é ameaça quando está bravo: provocar um Enderman
+        // matava os moradores.
+        if (e instanceof net.minecraft.world.entity.NeutralMob n && !n.isAngry()) return false;
         return e instanceof Enemy;
     }
 
