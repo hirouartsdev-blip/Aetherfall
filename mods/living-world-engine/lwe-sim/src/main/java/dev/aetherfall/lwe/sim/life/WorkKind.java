@@ -11,6 +11,8 @@ public enum WorkKind {
     FARM,
     /** Captura, cria, procria e abate animais dos cercados. */
     HERD,
+    /** Pesca na beira da água (lago, rio, mar) com vara de pescar. */
+    FISH,
     /** Prepara comida (fogueira, defumador, panela...). */
     COOK,
     /** Transporta carga entre depósitos e obras. */

@@ -12,15 +12,43 @@ Atualizado em 2026-12-13. Branch: `claude/lwe-guardas-bombados`.
 | Lutava até morrer | **Recuo:** com menos de 25% da vida, larga a luta e volta para o centro da vila (ou se afasta de quem o feriu); volta a lutar com 60% |
 | Sem defesa | **Escudo:** entre um golpe e outro levanta o escudo (bloqueio do próprio Minecraft: golpe de frente não machuca) |
 
-**Equipamento de quem luta** (peças comuns do Minecraft, existem em qualquer pack):
+**Equipamento que evolui** (pedido do dono, 2026-12-13: "eles podem evoluir também, conforme a vila se desenvolve. E cada villager vai se desenvolvendo individualmente também"):
+
+- **Patente de cada um**, pela experiência de luta (inimigos derrotados, guardada na Persona e no save):
+
+  | Patente | Experiência | Material que pede |
+  |---|---|---|
+  | Recruta | 0 | malha |
+  | Soldado | 3 | ferro |
+  | Veterano | 10 | diamante |
+  | Elite | 25 | netherite |
+
+  O Campeão começa uma patente acima.
+- **Teto da vila**, pelo nível: Acampamento couro, Aldeia malha, Vila ferro, Cidade diamante, Capital netherite.
+- **O que cada um veste é o menor dos dois.** Um recruta numa Cidade usa malha; um veterano numa Aldeia espera a vila crescer.
+- **Quantas peças:** couro e malha, capacete e peito; ferro ganha botas; diamante e netherite, o conjunto inteiro. Espada (ou machado) do mesmo material (pedra no couro).
+- **Quando muda:** o corpo confere a cada 2 segundos e troca só as peças que mudaram.
+- **Ouro:** não entra na escada, porque no Minecraft protege menos que o ferro. Se o Campeão vestir ouro, a cor dele aparece certa.
+- **Ainda não:** as peças não saem do estoque da vila (a vila não precisa ter o ferro guardado). Isso é da economia.
 
 | Corpo | Mão | Outra mão | Armadura |
 |---|---|---|---|
-| Guarda Villager | espada de ferro | escudo | capacete de ferro, cota de malha |
-| Soldado Pillager | espada de ferro | — | cota de malha |
-| Guerreiro Goblin | espada de ferro | — | capacete e peitoral de couro |
-| Ogro guerreiro | machado de ferro | — | nenhuma visível (protegido "por dentro", como antes) |
-| Campeão Villager | machado de ferro | — | capacete de ferro (peito nu, com talabarte) |
+| Guarda Villager | espada | escudo | modelo próprio com a armadura desenhada (chapéu de ferro, coifa, cota de malha, ombreiras), na cor do material |
+| Soldado Pillager | espada | — | pelo material |
+| Guerreiro Goblin | espada | — | pelo material |
+| Ogro guerreiro | machado | — | nenhuma visível (protegido "por dentro", como antes) |
+| Campeão Villager | machado | — | conjunto inteiro, desenhado pelo próprio modelo na cor do material |
+
+**Guarda Villager com modelo próprio** (`art/guard.py`, entidade `villager_guard`). A armadura comum do Minecraft não encaixava no corpo do Villager: o peito ia parar no pé, os braços ficavam tortos e o escudo atravessava o corpo (o dono viu nas fotos). Agora a armadura é desenhada no próprio modelo, numa textura de metal em tons de cinza pintada com a cor do material vestido, como no Campeão. Só o guarda da espécie Villager usa esse corpo (campo `bodies` da profissão); o guarda Ogro continua com o corpo de Ogro. Quem vira guarda (ou deixa de ser) troca de corpo sozinho, fora de luta. O escudo fica do lado de fora do braço.
+
+**Vigia com luneta e besta ou arco** (pedido do dono: "um vigia pode ter uma besta e uma luneta, ou um arco e uma luneta"):
+- Quem põe a luneta na mão do vigia é o posto de vigia (torre da vila e nave, feitos por outros chats). NPC com luneta na mão principal é vigia.
+- Vigiando: a luneta fica no olho, como a do jogador, e a arma fica na outra mão. Cada vigia tem sempre a mesma arma, besta ou arco.
+- Inimigo à vista a até 20 blocos: troca de mão, mira e atira, sem sair do posto. O arco atira mais rápido; a besta demora mais e a flecha vai mais reta.
+- Três segundos sem inimigo: volta para a luneta.
+- Funciona também no posto da nave.
+- As flechas não saem do estoque e não podem ser recolhidas.
+- Flecha ou golpe de alguém da mesma facção não machuca (fogo amigo desligado).
 
 O equipamento nunca cai no chão quando o NPC morre, e some quando ele deixa de ser lutador.
 
@@ -30,12 +58,30 @@ A guarda da noite já existia: o guarda trabalha das 20h às 4h.
 
 Unidade nova da Fase 5, pedida pelo dono: "um villager mais bombado, mais forte, pra bater de frente com os pillagers".
 
-- **Modelo, textura e animações próprios**, gerados por `mods/living-world-engine/art/champion.py` (arte original; nenhum pixel de outro mod ou do Minecraft). Nariz grande, sobrancelha única e olhos verdes de Villager; ombros largos, braços grossos, peito nu com talabarte, saiote marrom com barra verde, tabardo verde com a esmeralda da Liga, braçadeiras e botas de couro, ombreira de ferro no ombro esquerdo. Altura: 2,4 blocos (o Villager tem 1,95).
-- **Força:** 52 de vida (Villager guarda: 32), 11 de dano com o machado, quase não é empurrado. Fica abaixo do Ogro.
-- **Na guerra em números:** vale 2,5 guardas (campo `combat` da profissão).
+- **Modelo, textura e animações próprios**, gerados por `mods/living-world-engine/art/champion.py`. As imagens de referência do dono (2026-12-13) servem só de estilo; nenhum pixel foi copiado. É um cavaleiro Villager: nariz grande e olhos verdes, capacete com crista e a esmeralda da Liga na testa, capa vermelha, cota de malha sobre túnica vermelha, ombreiras, manoplas, joelheiras e botas. Sem braços cruzados (o dono disse que os braços cruzados das imagens foram um acidente).
+- **Cor da armadura:** o metal (capacete, crista, ombreiras, manoplas, joelheiras) fica numa segunda textura em tons de cinza (`villager_champion_armor.png`), que o jogo pinta com a cor do material vestido: ferro, ouro, diamante, netherite... Trocou a armadura, os detalhes mudam de cor junto.
+- **Altura:** 2,3 blocos.
+- **Força** (pedido do dono: "tem que ser forte e rápido o suficiente para enfrentar os ogros"): a mesma vida do Ogro (60, ou 72 com o bônus de quem luta), dano parecido (8 base, 12 com o bônus, mais o machado), mais rápido (0,31 contra 0,23 do Ogro) e tão difícil de empurrar quanto ele (0,6). O Ogro ainda empurra mais longe com o golpe.
+- **Na guerra em números:** força 3, igual à do Ogro (força do Villager 0,8 × 3,75).
 - **De onde vem:** a partir do nível Vila, 1 de cada 3 guardas é promovido a Campeão (os mais antigos primeiro). Continua contando como guarda.
 - **Profissão:** `livingworld:champion` (`data/livingworld/livingworld/professions/champion.json`). Campo novo `body` diz que o corpo é `livingworld:villager_champion`.
-- **Status:** aguardando aprovação visual do dono (fotos em `img/`).
+- **Status:** aguardando aprovação visual do dono (fotos em `img/guardas/`).
+
+## Pescador (pedido do dono, 2026-12-13)
+
+"Quando ele for pescar, ele realmente pescar [...] joga a linha da vara e pesca no lago e fica pescando. Que nem os players fazem."
+
+- Profissão nova `livingworld:fisher` (trabalho `fish`), para Villager e Humano.
+- **Com jogador perto:**
+  1. O pescador procura a beira da água perto da vila. A procura é feita no máximo uma vez a cada 5 minutos por vila e só em chunks carregados; cada pescador fica com um dos lugares achados.
+  2. Ele vai até lá, lança a linha e a boia cai na água e boia.
+  3. Quando o peixe morde, a boia afunda, espirra e faz o som da pesca. Ele puxa a linha e lança de novo.
+- **O que vem no anzol** sai da tabela de pesca do próprio Minecraft (peixes e, às vezes, lixo) e vai para o estoque da vila. Tesouro não vem: essa tabela só dá tesouro ao anzol do jogador.
+- **Pose:** as duas mãos juntas na frente segurando a vara no meio, como um Villager.
+- **Boia e linha:** a boia é nossa (`npc_bobber`), porque o anzol do Minecraft só funciona com jogador. Ela usa a textura do anzol do jogo, referenciada e não copiada; a linha faz a mesma barriga da linha do jogador.
+- **Falta (economia, outro chat):**
+  - longe dos jogadores, a pesca ainda não produz nada;
+  - a vila ainda não escolhe sozinha quem vira pescador.
 
 ## Armaduras nos modelos GeckoLib
 
@@ -45,7 +91,7 @@ Uma camada nova (`client/NpcArmorLayer.java`) usa a camada de armadura do própr
 - pergunta ao NeoForge se o item tem modelo próprio, então armaduras de outros mods com modelo 3D também aparecem (inclusive as feitas com GeckoLib, como Fantasy Armor e Knight Quest, que estão no pack);
 - estica cada peça até o tamanho da parte do corpo de cada modelo (capacete do tamanho da cabeça do Ogro).
 
-Vale para Goblin, Ogro, Villager, Pillager e Campeão (os cinco usam os mesmos nomes de ossos).
+Vale para Goblin e Pillager. O Campeão e o guarda Villager têm a armadura desenhada no próprio modelo. No Ogro a armadura comum ficava espalhada (o corpo é diferente demais do humano): ele precisa de armadura própria, como a do Campeão, e até lá fica protegido "por dentro", sem aparecer.
 
 **Limitações:**
 - A perna dos nossos modelos é uma peça só: calça e bota ficam na mesma peça (bota desenhada por cima).
@@ -80,11 +126,25 @@ Nos três casos, sem o Better Combat tudo continua com as nossas animações, e 
 ## Testes
 
 - **Simulação (`./gradlew :lwe-sim:test`):** 133 testes, todos passando. Novos: ronda em anel (guardas nunca no mesmo ponto, dois guardas sempre em lados opostos, o anel inteiro é percorrido), socorro (só os 2 mais perto e livres, dentro do alcance), recuo com folga, leitura dos campos novos da profissão, promoção a Campeão a partir de Vila e força 2,5× na guerra.
-- **Dentro do jogo (`./gradlew :lwe-neoforge:runGameTestServer`):** novos testes em `entity/GuardGameTests.java`: equipamento do guarda e do Campeão (e devolução ao deixar de ser guarda), socorro chamando os guardas mais perto, escudo entre golpes, recuo quando muito ferido.
-- **Fotos:** cliente de teste (`runClient` com roteiro), em `img/`.
+- **Dentro do jogo (`./gradlew :lwe-neoforge:runGameTestServer`):** 33 testes, todos passando. Novos em `entity/GuardGameTests.java` e `gather/FishingGameTests.java`:
+  - equipamento do guarda e do Campeão, e devolução ao deixar de ser guarda;
+  - equipamento que sobe com a vila e com a experiência;
+  - vigia fica com a luneta e ganha besta ou arco;
+  - vigia atira no zumbi sem sair do lugar e volta para a luneta;
+  - socorro chama os guardas mais perto;
+  - escudo entre golpes;
+  - recuo quando muito ferido;
+  - pescador lança a boia no lago e o peixe entra no estoque.
+- **Fotos:** cliente de teste (`runClient` com roteiro), em `img/guardas/`. Para o cliente de teste abrir direto no mundo, o `run-client/options.txt` precisa de `onboardAccessibility:false`; sem isso ele para na tela de boas-vindas.
+
+![Guardas por material](img/guardas/guardas-por-material.jpg)
+![Campeão e Ogro](img/guardas/campeao-e-ogro.jpg)
+![Pescador](img/guardas/pescador.jpg)
 
 ## Mudanças fora da minha área (mínimas)
 
 - `lwe-sim/.../world/WarService.java`: a força de luta multiplica pelo `combat` da profissão (1 linha).
 - `lwe-sim/.../world/VillageService.java`: `keepChampions` (promoção a Campeão) e a chamada dele no dia da vila.
 - `lwe-sim/.../life/ProfessionDef.java`: campos opcionais `combat` (padrão 1) e `body`; arquivos antigos continuam valendo.
+- `lwe-sim/.../life/WorkKind.java`: trabalho novo `FISH`.
+- `lwe-sim/.../persona/Persona.java`: campo `veterancy` (experiência de luta), opcional no save (saves antigos começam do zero).

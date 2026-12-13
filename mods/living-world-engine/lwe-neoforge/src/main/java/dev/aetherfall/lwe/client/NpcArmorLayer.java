@@ -41,6 +41,15 @@ final class NpcArmorLayer extends ItemArmorGeoLayer<CivilianBody> {
     @Override
     @Nullable
     protected ItemStack getArmorItemForBone(GeoBone bone, CivilianBody entity) {
+        // O Campeão tem a armadura no próprio modelo (pintada com a cor do material): não desenha a peça por cima.
+        if (entity.getType() == dev.aetherfall.lwe.entity.LweEntities.VILLAGER_CHAMPION.get()
+                || entity.getType() == dev.aetherfall.lwe.entity.LweEntities.VILLAGER_GUARD.get()) return null;
+        // Ogro: o corpo é diferente demais do humano; as peças comuns ficam espalhadas (vista nas fotos de 2026-12-13).
+        // Precisa de armadura própria, como a do Campeão. Até lá, protegido "por dentro", sem aparecer.
+        if (entity.getType() == dev.aetherfall.lwe.entity.LweEntities.OGRE.get()) return null;
+        // Villager: o manto cobre as pernas; calça e bota esticadas sobre a perna inteira apareciam por cima do manto.
+        if (entity.getType() == dev.aetherfall.lwe.entity.LweEntities.VILLAGER.get()
+                && (bone.getName().startsWith("leg_") || bone.getName().equals("hips"))) return null;
         // Osso sem cubo (o quadril do Villager, coberto pelo manto) não tem tamanho para a peça se ajustar.
         if (bone.getCubes().isEmpty()) return null;
         ItemStack stack = boots

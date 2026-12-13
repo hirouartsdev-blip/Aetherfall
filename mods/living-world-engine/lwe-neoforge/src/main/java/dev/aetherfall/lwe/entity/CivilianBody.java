@@ -3,6 +3,7 @@ package dev.aetherfall.lwe.entity;
 import dev.aetherfall.lwe.core.LweServer;
 import dev.aetherfall.lwe.entity.ai.FleeDanger;
 import dev.aetherfall.lwe.entity.ai.RoutineStep;
+import dev.aetherfall.lwe.sim.guard.GearTier;
 import dev.aetherfall.lwe.sim.guard.GuardDuty;
 import dev.aetherfall.lwe.sim.life.Activity;
 import dev.aetherfall.lwe.sim.life.ProfessionDef;
@@ -64,6 +65,16 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
     public static final byte HANDS_CRANK = 2;
     /** Segurando o timão da nave (capitão): pose de mãos no volante, braços acompanhando o giro. */
     public static final byte HANDS_HELM = 3;
+    /** Pescando: as duas mãos juntas na frente, segurando a vara no meio (pose de Villager). */
+    public static final byte HANDS_FISH = 4;
+    /** Vigia puxando o arco / carregando a besta (ver {@link LookoutArcher}). */
+    public static final byte HANDS_BOW = 5, HANDS_CROSSBOW = 6;
+    /** Vigia: luneta e arma de longe. */
+    public final LookoutArcher.State archer = new LookoutArcher.State();
+
+    public boolean isLookout() {
+        return LookoutArcher.isLookout(this);
+    }
     /** Ângulo do timão em graus (o mesmo que o capitão manda para o volante), para os braços girarem junto. */
     private static final EntityDataAccessor<Float> HELM_ANGLE = SynchedEntityData.defineId(CivilianBody.class, EntityDataSerializers.FLOAT);
 
@@ -76,6 +87,7 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
     static final RawAnimation CLIMB = RawAnimation.begin().thenLoop("climb");
     static final RawAnimation CRANK = RawAnimation.begin().thenLoop("crank");
     static final RawAnimation HELM = RawAnimation.begin().thenLoop("helm");
+    static final RawAnimation FISH = RawAnimation.begin().thenLoop("fish");
 
     private final AnimatableInstanceCache geoCache = GeckoLibUtil.createInstanceCache(this);
     private int eatingTicks;
@@ -109,17 +121,18 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
     }
 
     /**
-     * Campeão Villager: quase três vezes a vida de um Villager, bate como um Pillager com machado e quase não é
-     * empurrado. Fica abaixo do Ogro (60 de vida, 9 de dano). Com a arma e o bônus de quem luta: 52 de vida e 11 de dano.
+     * Campeão Villager: feito para enfrentar o Ogro de igual para igual (pedido do dono). O Ogro tem 60 de vida, 9 de
+     * dano, anda a 0,23 e quase não é empurrado. O Campeão tem a mesma vida, bate parecido, anda mais rápido (0,31) e
+     * aguenta empurrão igual; a armadura vestida e o bônus de quem luta (+12 de vida, +4 de dano) o deixam um pouco à
+     * frente, e o Ogro compensa com o golpe que empurra longe. Com o kit: 72 de vida e 12 de dano mais o machado.
      */
     public static AttributeSupplier.Builder championAttributes() {
         return Mob.createMobAttributes()
-                .add(Attributes.MAX_HEALTH, 40.0)
-                .add(Attributes.MOVEMENT_SPEED, 0.28)
-                .add(Attributes.ATTACK_DAMAGE, 7.0)
-                .add(Attributes.ATTACK_KNOCKBACK, 0.8)
-                .add(Attributes.KNOCKBACK_RESISTANCE, 0.5)
-                .add(Attributes.ARMOR, 4.0)
+                .add(Attributes.MAX_HEALTH, 60.0)
+                .add(Attributes.MOVEMENT_SPEED, 0.31)
+                .add(Attributes.ATTACK_DAMAGE, 8.0)
+                .add(Attributes.ATTACK_KNOCKBACK, 1.0)
+                .add(Attributes.KNOCKBACK_RESISTANCE, 0.6)
                 .add(Attributes.STEP_HEIGHT, 1.0)
                 .add(Attributes.FOLLOW_RANGE, 24.0);
     }
@@ -230,6 +243,9 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
                 new net.minecraft.world.entity.ai.memory.WalkTarget(target, speed, 1));
     }
 
+    /** Pesca em andamento (ver {@code Fisher}); não é salva. */
+    @javax.annotation.Nullable public dev.aetherfall.lwe.gather.Fisher.Trip fishing;
+
     /** Bloco que o minerador está cavando (não é salvo). Usa o mesmo relógio do machado. */
     @javax.annotation.Nullable private net.minecraft.core.BlockPos mineTarget;
 
@@ -333,7 +349,7 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
 
     /**
      * Para prévias e para administradores: {@code /summon livingworld:goblin ~ ~ ~ {LwePose:"work"}}
-     * cria um corpo sem Persona parado na animação pedida.
+     * cria um corpo sem Persona parado na animação pedida ({@code "fish"}: pose de pesca).
      */
     @Override
     public void readAdditionalSaveData(net.minecraft.nbt.CompoundTag tag) {
@@ -341,6 +357,9 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
         if (tag.contains("LwePose")) {
             String pose = tag.getString("LwePose").toUpperCase(java.util.Locale.ROOT);
             if (pose.equals("EAT")) startEating(Integer.MAX_VALUE);
+            else if (pose.equals("FISH")) busyHands(HANDS_FISH, Integer.MAX_VALUE);
+            else if (pose.equals("BOW")) busyHands(HANDS_BOW, Integer.MAX_VALUE);
+            else if (pose.equals("CROSSBOW")) busyHands(HANDS_CROSSBOW, Integer.MAX_VALUE);
             else for (Activity a : Activity.values()) if (a.name().equals(pose)) setActivity(a);
         }
     }
@@ -365,69 +384,151 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
 
     /**
      * Quem é armado (guarda, soldado, guerreiro, Campeão) anda com arma e armadura de verdade, que aparecem no modelo
-     * (ver {@code NpcArmorLayer}) e protegem pelas regras do Minecraft. Sem isso o guarda tinha a força de um zumbi e
-     * morria para dois de uma vez. Quem deixa de ser armado perde tudo.
+     * (ver {@code NpcArmorLayer}) e protegem pelas regras do Minecraft. O material evolui com a vila e com cada um (ver
+     * {@link GearTier}): a cada 2 segundos o corpo confere e troca as peças que mudaram. Quem deixa de ser armado
+     * devolve tudo. Vigia com luneta na mão fica com a luneta (quem põe e tira é o posto de vigia).
      */
     void refreshArms() {
         boolean armed = isFighter();
         var hp = getAttribute(Attributes.MAX_HEALTH);
         boolean has = hp != null && hp.hasModifier(ARMS);
-        if (armed && !has) {
-            Kit kit = Kit.of(this);
-            add(Attributes.MAX_HEALTH, 12);
-            add(Attributes.ATTACK_DAMAGE, 4);
-            // Corpo grande demais para as peças (Ogro): a proteção continua, só que sem aparecer.
-            if (kit.armorless()) add(Attributes.ARMOR, 6);
-            if (getMainHandItem().isEmpty() || workItemTicks > 0) workItemTicks = 0;
-            for (var e : kit.items().entrySet()) {
-                if (e.getKey() != net.minecraft.world.entity.EquipmentSlot.MAINHAND && !getItemBySlot(e.getKey()).isEmpty()) continue;
-                setItemSlot(e.getKey(), new net.minecraft.world.item.ItemStack(e.getValue()));
-                setDropChance(e.getKey(), 0f);
-                kitSlots.add(e.getKey());
+        if (armed) {
+            Kit kit = Kit.of(this, gearMaterial());
+            if (isLookout()) {
+                // Vigia: as duas mãos são da luneta e da arma de longe (LookoutArcher).
+                kit.items().remove(net.minecraft.world.entity.EquipmentSlot.MAINHAND);
+                kit.items().remove(net.minecraft.world.entity.EquipmentSlot.OFFHAND);
             }
-            setHealth(getMaxHealth());
-        } else if (!armed && has) {
+            if (!has) {
+                add(Attributes.MAX_HEALTH, 12);
+                add(Attributes.ATTACK_DAMAGE, 4);
+                // Corpo grande demais para as peças (Ogro): a proteção continua, só que sem aparecer.
+                if (kit.armorless()) add(Attributes.ARMOR, 6);
+                if (workItemTicks > 0) workItemTicks = 0;
+            }
+            for (var e : kit.items().entrySet()) {
+                var slot = e.getKey();
+                var cur = getItemBySlot(slot);
+                if (cur.is(e.getValue())) continue;
+                if (slot == net.minecraft.world.entity.EquipmentSlot.MAINHAND && cur.is(net.minecraft.world.item.Items.SPYGLASS)) continue;
+                if (!cur.isEmpty() && !kitSlots.contains(slot) && workItemTicks <= 0) continue; // não é nosso: não mexe
+                setItemSlot(slot, new net.minecraft.world.item.ItemStack(e.getValue()));
+                setDropChance(slot, 0f);
+                kitSlots.add(slot);
+            }
+            // Peça que saiu do kit (mudou de corpo): tira.
+            for (var it = kitSlots.iterator(); it.hasNext(); ) {
+                var slot = it.next();
+                if (kit.items().containsKey(slot)) continue;
+                if (isLookout() && (slot == net.minecraft.world.entity.EquipmentSlot.MAINHAND || slot == net.minecraft.world.entity.EquipmentSlot.OFFHAND)) {
+                    it.remove();
+                    continue;
+                }
+                if (!getItemBySlot(slot).is(net.minecraft.world.item.Items.SPYGLASS)) setItemSlot(slot, net.minecraft.world.item.ItemStack.EMPTY);
+                it.remove();
+            }
+            if (!has) setHealth(getMaxHealth());
+        } else if (has) {
             for (var a : List.of(Attributes.MAX_HEALTH, Attributes.ARMOR, Attributes.ATTACK_DAMAGE)) {
                 var inst = getAttribute(a);
                 if (inst != null) inst.removeModifier(ARMS);
             }
             if (getHealth() > getMaxHealth()) setHealth(getMaxHealth());
-            for (var slot : kitSlots) setItemSlot(slot, net.minecraft.world.item.ItemStack.EMPTY);
+            for (var slot : kitSlots) {
+                if (!getItemBySlot(slot).is(net.minecraft.world.item.Items.SPYGLASS)) setItemSlot(slot, net.minecraft.world.item.ItemStack.EMPTY);
+            }
             kitSlots.clear();
             retreating = false;
         }
     }
 
+    /** Material do equipamento: patente de cada um (experiência) e teto do nível da vila. Sem Persona (prévia): ferro. */
+    public GearTier.Material gearMaterial() {
+        var p = persona().orElse(null);
+        if (p == null) return GearTier.Material.IRON;
+        boolean elite = profession().map(d -> d.combat() > 1f).orElse(false);
+        int tier = sim().flatMap(s -> s.homeOf(p)).map(h -> h.tier().ordinal()).orElse(2);
+        return GearTier.of(p.veterancy(), elite, tier);
+    }
+
+    /** Derrotou um inimigo: ganha experiência (a patente e o equipamento sobem com ela). */
+    @Override
+    public boolean killedEntity(net.minecraft.server.level.ServerLevel level, LivingEntity victim) {
+        boolean r = super.killedEntity(level, victim);
+        if (isFighter() && (victim instanceof Enemy || victim instanceof CivilianBody)) persona().ifPresent(p -> p.addVeterancy(1));
+        return r;
+    }
+
     /**
-     * Arma e armadura de quem luta, por corpo. Peças comuns do Minecraft (ferro, malha, couro): servem em qualquer
-     * pack. O Campeão luta de machado e peito nu (o modelo dele já tem as tiras de couro e as braçadeiras).
+     * Arma e armadura de quem luta, por corpo e material. Peças comuns do Minecraft: servem em qualquer pack. Quanto
+     * melhor o material, mais peças: couro e malha só capacete e peito; ferro ganha botas; diamante e netherite, o
+     * conjunto inteiro. O Campeão sempre veste o conjunto inteiro (o modelo dele desenha a própria armadura, na cor
+     * do material).
      */
     public record Kit(java.util.Map<net.minecraft.world.entity.EquipmentSlot, net.minecraft.world.item.Item> items, boolean armorless) {
-        static Kit of(CivilianBody b) {
+        static Kit of(CivilianBody b, GearTier.Material m) {
             var map = new java.util.EnumMap<net.minecraft.world.entity.EquipmentSlot, net.minecraft.world.item.Item>(net.minecraft.world.entity.EquipmentSlot.class);
             var t = b.getType();
             if (t == LweEntities.OGRE.get()) {
-                map.put(net.minecraft.world.entity.EquipmentSlot.MAINHAND, net.minecraft.world.item.Items.IRON_AXE);
+                map.put(net.minecraft.world.entity.EquipmentSlot.MAINHAND, axe(m));
                 return new Kit(map, true);
             }
-            if (t == LweEntities.VILLAGER_CHAMPION.get()) {
-                map.put(net.minecraft.world.entity.EquipmentSlot.MAINHAND, net.minecraft.world.item.Items.IRON_AXE);
-                map.put(net.minecraft.world.entity.EquipmentSlot.HEAD, net.minecraft.world.item.Items.IRON_HELMET);
+            if (t == LweEntities.VILLAGER_GUARD.get()) {
+                // Guarda Villager: a armadura é desenhada pelo modelo (cor do material); as peças vestidas protegem.
+                map.put(net.minecraft.world.entity.EquipmentSlot.MAINHAND, sword(m));
+                map.put(net.minecraft.world.entity.EquipmentSlot.OFFHAND, net.minecraft.world.item.Items.SHIELD);
+                for (var slot : List.of(net.minecraft.world.entity.EquipmentSlot.HEAD, net.minecraft.world.entity.EquipmentSlot.CHEST,
+                        net.minecraft.world.entity.EquipmentSlot.LEGS, net.minecraft.world.entity.EquipmentSlot.FEET))
+                    map.put(slot, armor(m, slot));
                 return new Kit(map, false);
             }
-            map.put(net.minecraft.world.entity.EquipmentSlot.MAINHAND, net.minecraft.world.item.Items.IRON_SWORD);
-            if (t == LweEntities.GOBLIN.get()) {
-                map.put(net.minecraft.world.entity.EquipmentSlot.HEAD, net.minecraft.world.item.Items.LEATHER_HELMET);
-                map.put(net.minecraft.world.entity.EquipmentSlot.CHEST, net.minecraft.world.item.Items.LEATHER_CHESTPLATE);
-            } else if (t == LweEntities.PILLAGER.get()) {
-                map.put(net.minecraft.world.entity.EquipmentSlot.CHEST, net.minecraft.world.item.Items.CHAINMAIL_CHESTPLATE);
-            } else {
-                // Guarda Villager (e quem mais tiver corpo de gente): espada, escudo, capacete e cota de malha.
-                map.put(net.minecraft.world.entity.EquipmentSlot.OFFHAND, net.minecraft.world.item.Items.SHIELD);
-                map.put(net.minecraft.world.entity.EquipmentSlot.HEAD, net.minecraft.world.item.Items.IRON_HELMET);
-                map.put(net.minecraft.world.entity.EquipmentSlot.CHEST, net.minecraft.world.item.Items.CHAINMAIL_CHESTPLATE);
+            if (t == LweEntities.VILLAGER_CHAMPION.get()) {
+                map.put(net.minecraft.world.entity.EquipmentSlot.MAINHAND, axe(m));
+                for (var slot : List.of(net.minecraft.world.entity.EquipmentSlot.HEAD, net.minecraft.world.entity.EquipmentSlot.CHEST,
+                        net.minecraft.world.entity.EquipmentSlot.LEGS, net.minecraft.world.entity.EquipmentSlot.FEET))
+                    map.put(slot, armor(m, slot));
+                return new Kit(map, false);
             }
+            map.put(net.minecraft.world.entity.EquipmentSlot.MAINHAND, sword(m));
+            map.put(net.minecraft.world.entity.EquipmentSlot.HEAD, armor(m, net.minecraft.world.entity.EquipmentSlot.HEAD));
+            map.put(net.minecraft.world.entity.EquipmentSlot.CHEST, armor(m, net.minecraft.world.entity.EquipmentSlot.CHEST));
+            if (m.ordinal() >= GearTier.Material.IRON.ordinal())
+                map.put(net.minecraft.world.entity.EquipmentSlot.FEET, armor(m, net.minecraft.world.entity.EquipmentSlot.FEET));
+            if (m.ordinal() >= GearTier.Material.DIAMOND.ordinal())
+                map.put(net.minecraft.world.entity.EquipmentSlot.LEGS, armor(m, net.minecraft.world.entity.EquipmentSlot.LEGS));
+            // Guarda Villager (e quem tem corpo de gente, menos o Pillager e o Goblin): escudo na outra mão.
+            if (t != LweEntities.GOBLIN.get() && t != LweEntities.PILLAGER.get())
+                map.put(net.minecraft.world.entity.EquipmentSlot.OFFHAND, net.minecraft.world.item.Items.SHIELD);
             return new Kit(map, false);
+        }
+
+        static net.minecraft.world.item.Item sword(GearTier.Material m) {
+            return switch (m) {
+                case LEATHER -> net.minecraft.world.item.Items.STONE_SWORD;
+                case CHAINMAIL, IRON -> net.minecraft.world.item.Items.IRON_SWORD;
+                case DIAMOND -> net.minecraft.world.item.Items.DIAMOND_SWORD;
+                case NETHERITE -> net.minecraft.world.item.Items.NETHERITE_SWORD;
+            };
+        }
+
+        static net.minecraft.world.item.Item axe(GearTier.Material m) {
+            return switch (m) {
+                case LEATHER -> net.minecraft.world.item.Items.STONE_AXE;
+                case CHAINMAIL, IRON -> net.minecraft.world.item.Items.IRON_AXE;
+                case DIAMOND -> net.minecraft.world.item.Items.DIAMOND_AXE;
+                case NETHERITE -> net.minecraft.world.item.Items.NETHERITE_AXE;
+            };
+        }
+
+        static net.minecraft.world.item.Item armor(GearTier.Material m, net.minecraft.world.entity.EquipmentSlot slot) {
+            int i = switch (slot) { case HEAD -> 0; case CHEST -> 1; case LEGS -> 2; default -> 3; };
+            net.minecraft.world.item.Item[][] t = {
+                    {net.minecraft.world.item.Items.LEATHER_HELMET, net.minecraft.world.item.Items.LEATHER_CHESTPLATE, net.minecraft.world.item.Items.LEATHER_LEGGINGS, net.minecraft.world.item.Items.LEATHER_BOOTS},
+                    {net.minecraft.world.item.Items.CHAINMAIL_HELMET, net.minecraft.world.item.Items.CHAINMAIL_CHESTPLATE, net.minecraft.world.item.Items.CHAINMAIL_LEGGINGS, net.minecraft.world.item.Items.CHAINMAIL_BOOTS},
+                    {net.minecraft.world.item.Items.IRON_HELMET, net.minecraft.world.item.Items.IRON_CHESTPLATE, net.minecraft.world.item.Items.IRON_LEGGINGS, net.minecraft.world.item.Items.IRON_BOOTS},
+                    {net.minecraft.world.item.Items.DIAMOND_HELMET, net.minecraft.world.item.Items.DIAMOND_CHESTPLATE, net.minecraft.world.item.Items.DIAMOND_LEGGINGS, net.minecraft.world.item.Items.DIAMOND_BOOTS},
+                    {net.minecraft.world.item.Items.NETHERITE_HELMET, net.minecraft.world.item.Items.NETHERITE_CHESTPLATE, net.minecraft.world.item.Items.NETHERITE_LEGGINGS, net.minecraft.world.item.Items.NETHERITE_BOOTS}};
+            return t[m.ordinal()][i];
         }
     }
 
@@ -493,6 +594,8 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
 
     @Override
     public boolean hurt(net.minecraft.world.damagesource.DamageSource source, float amount) {
+        // Fogo amigo: flecha ou golpe de alguém da mesma facção não machuca.
+        if (!level().isClientSide && source.getEntity() instanceof CivilianBody other && other != this && isAlly(other)) return false;
         boolean hurt = super.hurt(source, amount);
         if (hurt && !level().isClientSide && !isFighter() && source.getEntity() instanceof LivingEntity attacker
                 && attacker != this && isThreat(attacker)) callGuards(attacker);
@@ -506,7 +609,7 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
     void callGuards(LivingEntity attacker) {
         double r = GuardDuty.ALARM_RANGE;
         List<CivilianBody> guards = level().getEntitiesOfClass(CivilianBody.class, getBoundingBox().inflate(r, 8, r),
-                g -> g != this && g.isAlive() && g.isFighter() && g.isAlly(this) && !g.onDuty());
+                g -> g != this && g.isAlive() && g.isFighter() && g.isAlly(this) && !g.onDuty() && !g.isLookout());
         if (guards.isEmpty()) return;
         double[] d = new double[guards.size()];
         boolean[] busy = new boolean[guards.size()];
@@ -534,9 +637,17 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
 
     @Override
     protected void customServerAiStep() {
+        // Mudou de profissão e o corpo é outro (virou guarda ou Campeão): troca de corpo fora de luta.
+        if (tickCount % 100 == 50 && getTarget() == null && !onDuty() && level() instanceof net.minecraft.server.level.ServerLevel sl) {
+            LweServer.get().flatMap(LweServer::embodiment).ifPresent(m -> m.rebodyIfNeeded(sl, this));
+            if (isRemoved()) return;
+        }
         if (tickCount % 40 == 0) refreshArms();
         if (tickCount % 10 == 0) tickRetreat();
         tickShield();
+        if (level() instanceof net.minecraft.server.level.ServerLevel sl) LookoutArcher.tick(this, sl);
+        if (fishing != null && tickCount % 5 == 0 && level() instanceof net.minecraft.server.level.ServerLevel sl)
+            dev.aetherfall.lwe.gather.Fisher.tick(this, sl, sl.getGameTime());
         // Alvo velho ou de quem não luta: o aviso de um aliado ("estão me atacando") punha um alvo em todos, até em
         // quem não luta; ele ficava parado olhando o zumbi para sempre (vilarejo de teste 9: mineiros parados dias).
         if (tickCount % 10 == 0 && getTarget() != null && staleTarget(getTarget())) dropTarget();
@@ -793,7 +904,7 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
                                 .attackablePredicate(e -> isThreat(e) && !(e instanceof net.minecraft.world.entity.monster.Creeper))
                                 .isAllyIf((self, other) -> other instanceof CivilianBody c && self.isAlly(c))
                                 .alertAlliesWhen((self, attacker) -> true)
-                                .startCondition(b -> b.isFighter() && !b.retreating()),
+                                .startCondition(b -> b.isFighter() && !b.retreating() && !b.isLookout()),
                         new SetPlayerLookTarget<CivilianBody>().lookPredicate((self, player) -> self.distanceToSqr(player) < 36)
                                 .cooldownForBetween(40, 120),
                         new RoutineStep()));
@@ -857,6 +968,7 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
             if (a == Activity.SLEEP) return state.setAndContinue(SLEEP);
             // Nada de martelar no ar: a única pose de trabalho em laço é girar uma manivela que está girando.
             if (hands() == HANDS_CRANK) return state.setAndContinue(CRANK);
+            if (hands() == HANDS_FISH) return state.setAndContinue(FISH);
             return state.setAndContinue(IDLE);
         }));
         controllers.add(new AnimationController<>(this, "action", 0, state -> PlayState.STOP)
