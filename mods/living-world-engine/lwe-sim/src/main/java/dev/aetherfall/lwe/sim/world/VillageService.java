@@ -82,7 +82,12 @@ public final class VillageService {
             if (p.def().function() == BuildingFunction.HOUSING) houses++;
         }
         if (houses < tier.houses()) missing.add(houses + "/" + tier.houses() + " casas");
-        for (BuildingFunction f : tier.buildings()) if (!done.contains(f)) missing.add(f.name().toLowerCase());
+        // Um prédio que a espécie não sabe construir (nenhuma planta dela) não é cobrado: a vila não pode travar
+        // num nível por falta de uma planta que não existe no servidor.
+        Optional<Key> sp = species(s);
+        for (BuildingFunction f : tier.buildings())
+            if (!done.contains(f) && (sp.isEmpty() || sim.blueprints().plans().isEmpty() || sim.blueprints().canBuild(f, sp.get())))
+                missing.add(f.name().toLowerCase());
         int guards = guards(s).size();
         if (guards < tier.guards()) missing.add(guards + "/" + tier.guards() + " guardas");
         float food = sim.reserveDays(s);

@@ -114,6 +114,16 @@ public final class Blueprints {
         return p.def().wood().isPresent() ? p.def().wood() : regional;
     }
 
+    /** Existe alguma planta desta função que a espécie sabe construir (moradia precisa ter cama). */
+    public boolean canBuild(BuildingFunction f, Key species) {
+        for (BuildingPlan p : plans.values()) {
+            if (p.def().function() != f || !p.buildable() || !p.def().builtBy(species)) continue;
+            if (f == BuildingFunction.HOUSING && p.beds() == 0) continue;
+            return true;
+        }
+        return false;
+    }
+
     public Collection<BuildingPlan> plans() { return Collections.unmodifiableCollection(plans.values()); }
     public Optional<BuildingPlan> plan(Key id) { return Optional.ofNullable(plans.get(id)); }
     /** Receitas de material (uma por item produzido). */

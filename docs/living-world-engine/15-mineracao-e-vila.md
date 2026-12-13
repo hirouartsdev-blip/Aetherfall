@@ -275,3 +275,26 @@ Correções:
   próprio NPC não luta (quem não luta foge do perigo). Teste dentro do jogo
   `TargetGameTests.aWorkerDoesNotKeepAFightTarget` (falha sem a correção).
 - Provavelmente é a mesma causa do grupo preso dos vilarejos 4 e 5.
+
+## Nono vilarejo: virou Vila (2026-12-13)
+
+![vilarejo 9](img/vilarejo-9-dia-a-dia.jpg)
+
+30 dias, com todas as correções (ferro, feno, chegada mais rápida, mineiros sem alvo velho):
+
+| | Vilarejo 7 | Vilarejo 8 | **Vilarejo 9** |
+|---|---|---|---|
+| Aldeia | dia ~10 | dia 8 | **dia 6–8** |
+| Vila | — | — | **dia 12–15** |
+| Moradores no fim | 11 (dia 21) | 10 (dia 21) | **17 (dia 30)** |
+| Mortes | 1 | 0 | **0** |
+| Chegadas | 6 | 2 | **11** |
+
+- 10 obras prontas: 2 casas de pescador, 2 pequenas, 2 médias, 3 grandes, plantação. 20 camas.
+- O armeiro ficou em 347/350 esperando 2 barras de ferro (no fim da fila, sem travar ninguém).
+- Para virar Cidade faltavam 24 moradores, 4 guardas e uma **torre de vigia**. No cliente de teste não há
+  nenhuma torre que Villagers saibam construir (as deles vêm de mods do pack: Moog's, Iron's Spells,
+  Apotheosis). O planejador ficava pedindo a torre e parava de construir. Corrigido: um prédio sem
+  nenhuma planta da espécie não é pedido pelo planejador nem cobrado pelo nível. Teste:
+  `VillageTest.aBuildingNobodyCanBuildDoesNotBlockTheVillage`. No servidor com o pack, a torre existe e
+  continua sendo pedida.

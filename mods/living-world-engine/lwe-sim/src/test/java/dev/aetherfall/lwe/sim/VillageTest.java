@@ -233,6 +233,22 @@ class VillageTest {
     }
 
     @Test
+    void aBuildingNobodyCanBuildDoesNotBlockTheVillage() {
+        // Vilarejo de teste 9: a Vila parou de construir pedindo uma torre de vigia que nenhuma planta de Villager tem
+        // (as torres deles vêm de mods do pack).
+        WorldSim w = world(11);
+        Settlement s = village(w, 15, 2);
+        built(s, HOUSE, 7);
+        built(s, FARM, 1);
+        built(s, WORKSHOP, 1);
+        s.setTier(SettlementTier.VILLAGE);
+        var missing = w.villages().check(s, SettlementTier.TOWN).missing();
+        assertFalse(missing.contains("watchtower"), "sem planta de torre, a Cidade não cobra torre: " + missing);
+        var need = dev.aetherfall.lwe.sim.build.SettlementPlanner.need(s, w.blueprints(), 17, VILLAGER);
+        assertTrue(need.isEmpty() || need.get().function() != BuildingFunction.WATCHTOWER, "não pede torre que não sabe fazer: " + need);
+    }
+
+    @Test
     void tierSurvivesSaveAndLoad() {
         WorldSim w = world(10);
         Settlement s = village(w, 3, 1);
