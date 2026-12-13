@@ -50,20 +50,44 @@ final class VillagerPlayerRenderer extends HumanoidMobRenderer<CivilianBody, Pla
     static final ModelLayerLocation CAPE = new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(LivingWorld.MOD_ID, "villager_cape"), "main");
     private static final ResourceLocation CAPE_TEXTURE = ResourceLocation.fromNamespaceAndPath(LivingWorld.MOD_ID, "textures/entity/villager_champion_cape.png");
     static final ModelLayerLocation HEAD = new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(LivingWorld.MOD_ID, "villager_head"), "main");
-    private static final ResourceLocation VILLAGER = ResourceLocation.withDefaultNamespace("textures/entity/villager/villager.png");
-    private static final ResourceLocation PLAINS = ResourceLocation.withDefaultNamespace("textures/entity/villager/type/plains.png");
-    private static final ResourceLocation SKIN = ResourceLocation.fromNamespaceAndPath(LivingWorld.MOD_ID, "dynamic/villager_player_skin");
-    private static boolean skinMade;
+    /**
+     * Quem é desenhado: Villager (com a roupa da planície por cima, braço + mão dos braços cruzados) ou Pillager (braços
+     * retos próprios). Os dois têm a mesma cabeça de 8x10x8 com nariz e o mesmo manto.
+     */
+    enum Look {
+        VILLAGER("textures/entity/villager/villager.png", "textures/entity/villager/type/plains.png", true),
+        PILLAGER("textures/entity/illager/pillager.png", null, false);
+
+        final ResourceLocation texture;
+        @Nullable final ResourceLocation overlay;
+        final boolean crossedArms;
+        final ResourceLocation skin;
+        boolean made;
+
+        Look(String texture, @Nullable String overlay, boolean crossedArms) {
+            this.texture = ResourceLocation.withDefaultNamespace(texture);
+            this.overlay = overlay == null ? null : ResourceLocation.withDefaultNamespace(overlay);
+            this.crossedArms = crossedArms;
+            this.skin = ResourceLocation.fromNamespaceAndPath(LivingWorld.MOD_ID, "dynamic/" + name().toLowerCase(java.util.Locale.ROOT) + "_player_skin");
+        }
+    }
+
     private final float scale;
+    private final Look look;
 
     VillagerPlayerRenderer(EntityRendererProvider.Context ctx, float scale, boolean cape) {
+        this(ctx, scale, cape, Look.VILLAGER);
+    }
+
+    VillagerPlayerRenderer(EntityRendererProvider.Context ctx, float scale, boolean cape, Look look) {
         super(ctx, new VillagerPlayerModel(ctx.bakeLayer(ModelLayers.PLAYER)), 0.5f * scale);
         this.scale = scale;
+        this.look = look;
         if (cape) addLayer(new CapeLayer(this, ctx.bakeLayer(CAPE)));
         // Armadura com a cabeça do Villager (o capacete senta mais alto, como no Villager zumbi).
         addLayer(new HumanoidArmorLayer<>(this, new HumanoidArmorModel<>(ctx.bakeLayer(ModelLayers.ZOMBIE_VILLAGER_INNER_ARMOR)),
                 new HumanoidArmorModel<>(ctx.bakeLayer(ModelLayers.ZOMBIE_VILLAGER_OUTER_ARMOR)), ctx.getModelManager()));
-        addLayer(new HeadLayer(this, ctx.bakeLayer(HEAD)));
+        addLayer(new HeadLayer(this, ctx.bakeLayer(HEAD), look));
     }
 
     /** Cabeça do Villager (8x10x8 com o nariz), no mesmo arranjo de textura do Villager do jogo. */
@@ -107,7 +131,7 @@ final class VillagerPlayerRenderer extends HumanoidMobRenderer<CivilianBody, Pla
 
     @Override
     public ResourceLocation getTextureLocation(CivilianBody e) {
-        return skin();
+        return skin(look);
     }
 
     @Override
@@ -156,10 +180,12 @@ final class VillagerPlayerRenderer extends HumanoidMobRenderer<CivilianBody, Pla
     /** Cabeça do Villager presa na cabeça do modelo (segue o olhar e as animações). */
     static final class HeadLayer extends RenderLayer<CivilianBody, PlayerModel<CivilianBody>> {
         private final ModelPart head;
+        private final Look look;
 
-        HeadLayer(RenderLayerParent<CivilianBody, PlayerModel<CivilianBody>> parent, ModelPart root) {
+        HeadLayer(RenderLayerParent<CivilianBody, PlayerModel<CivilianBody>> parent, ModelPart root, Look look) {
             super(parent);
             this.head = root.getChild("head");
+            this.look = look;
         }
 
         @Override
@@ -172,8 +198,8 @@ final class VillagerPlayerRenderer extends HumanoidMobRenderer<CivilianBody, Pla
             head.copyFrom(parent);
             head.visible = true;
             int overlay = LivingEntityRendererAccess.overlay(e);
-            head.render(pose, buf.getBuffer(RenderType.entityCutoutNoCull(VILLAGER)), light, overlay);
-            head.render(pose, buf.getBuffer(RenderType.entityCutoutNoCull(PLAINS)), light, overlay);
+            head.render(pose, buf.getBuffer(RenderType.entityCutoutNoCull(look.texture)), light, overlay);
+            if (look.overlay != null) head.render(pose, buf.getBuffer(RenderType.entityCutoutNoCull(look.overlay)), light, overlay);
             pose.popPose();
         }
     }
@@ -188,17 +214,19 @@ final class VillagerPlayerRenderer extends HumanoidMobRenderer<CivilianBody, Pla
     // ------------------------------------------------------------------ pele do Villager no formato do jogador
 
     static void clear() {
-        if (skinMade) Minecraft.getInstance().getTextureManager().release(SKIN);
-        skinMade = false;
+        for (Look l : Look.values()) {
+            if (l.made) Minecraft.getInstance().getTextureManager().release(l.skin);
+            l.made = false;
+        }
     }
 
     /**
-     * Pele do jogador (64x64) feita com a textura do Villager do pacote ativo (com a roupa da planície por cima): corpo,
+     * Pele do jogador (64x64) feita com a textura do Villager (ou do Pillager) do pacote ativo (com a roupa da planície por cima): corpo,
      * braços (braço + mão do Villager), pernas, e o manto nas camadas de cima (jaqueta e calça). A cabeça vai à parte.
      */
-    static ResourceLocation skin() {
-        if (skinMade) return SKIN;
-        try (NativeImage v = read(VILLAGER); NativeImage plains = read(PLAINS)) {
+    static ResourceLocation skin(Look look) {
+        if (look.made) return look.skin;
+        try (NativeImage v = read(look.texture); NativeImage plains = look.overlay == null ? null : read(look.overlay)) {
             NativeImage out = new NativeImage(64, 64, true);
             out.fillRect(0, 0, 64, 64, 0);
             if (v != null) {
@@ -208,18 +236,23 @@ final class VillagerPlayerRenderer extends HumanoidMobRenderer<CivilianBody, Pla
                 box(src, 0, 0, 8, 10, 8, out, 0, 0, 8, 8, 8);           // cabeça (reserva; a de verdade vai à parte)
                 box(src, 16, 20, 8, 12, 6, out, 16, 16, 8, 12, 4);      // corpo
                 box(src, 0, 38, 8, 12, 6, out, 16, 32, 8, 12, 4);       // manto, metade de cima (jaqueta)
-                arm(src, out, 40, 16);                                 // braço direito
-                arm(src, out, 32, 48);                                 // braço esquerdo
+                if (look.crossedArms) {
+                    arm(src, out, 40, 16);                             // braço direito
+                    arm(src, out, 32, 48);                             // braço esquerdo
+                } else {
+                    box(src, 40, 46, 4, 12, 4, out, 40, 16, 4, 12, 4); // braços retos do Pillager
+                    box(src, 40, 46, 4, 12, 4, out, 32, 48, 4, 12, 4);
+                }
                 box(src, 0, 22, 4, 12, 4, out, 0, 16, 4, 12, 4);        // perna direita
                 box(src, 0, 22, 4, 12, 4, out, 16, 48, 4, 12, 4);       // perna esquerda
                 robeSkirt(src, out, 0, 32);                            // manto, metade de baixo (calças)
                 robeSkirt(src, out, 0, 48);
                 src.close();
             }
-            Minecraft.getInstance().getTextureManager().register(SKIN, new DynamicTexture(out));
+            Minecraft.getInstance().getTextureManager().register(look.skin, new DynamicTexture(out));
         }
-        skinMade = true;
-        return SKIN;
+        look.made = true;
+        return look.skin;
     }
 
     /** Braço do jogador (4x12x4): 8 linhas do braço do Villager e 4 da mão. */

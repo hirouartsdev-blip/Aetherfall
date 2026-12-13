@@ -88,7 +88,9 @@ Unidade nova da Fase 5, pedida pelo dono: "um villager mais bombado, mais forte,
 
 ## Villagers com o corpo do jogador (2026-12-13, pedido do dono)
 
-O dono perguntou se dava para usar o modelo e as animações do jogador, só com a cabeça do Villager. Depois do teste, passou a valer para **Villager, guarda e Campeão** (`client/VillagerPlayerRenderer.java`, `client/VillagerPlayerModel.java`). Pillager, Goblin e Ogro continuam com os modelos GeckoLib.
+O dono perguntou se dava para usar o modelo e as animações do jogador, só com a cabeça do Villager. Depois do teste, passou a valer para **Villager, guarda, Campeão e Pillager** (`client/VillagerPlayerRenderer.java`, `client/VillagerPlayerModel.java`). Goblin e Ogro continuam com os modelos GeckoLib.
+
+O Pillager usa a cabeça, o nariz e a pele do Pillager do pacote ativo (os braços retos dele vão direto para os braços do jogador). Testado numa luta contra um zumbi: o Better Mob Combat aplicou os golpes do Better Combat nele também.
 
 - **Corpo:** o modelo do próprio jogador (`ModelLayers.PLAYER`).
 - **Pele:** a do Villager do pacote ativo, reorganizada no formato da pele do jogador. Os braços são o braço e a mão do Villager; a metade de cima do manto vai na jaqueta e a de baixo nas calças. A pele é montada na hora e nada é copiado.
@@ -112,6 +114,8 @@ O dono perguntou se dava para usar o modelo e as animações do jogador, só com
 ![Villager, guarda e Campeões](img/guardas/villagers-corpo-de-jogador.jpg)
 ![Luta com os golpes do Better Combat](img/guardas/luta-better-combat.jpg)
 ![Timão, pesca e manivela](img/guardas/poses-timao-pesca-manivela.jpg)
+![Pillagers](img/guardas/pillagers-corpo-de-jogador.jpg)
+![Luta do Pillager com os golpes do Better Combat](img/guardas/luta-pillager-better-combat.jpg)
 
 ## Pescador (pedido do dono, 2026-12-13)
 
@@ -150,7 +154,7 @@ Decidido pelo dono em 2026-12-13 com o teste do corpo de jogador (ver "Villagers
 
 - Better Combat 2.4.0+1.21.1: "todos os direitos reservados". Usado só como mod instalado.
 - Player Animator 2.0.4 (MIT) e Better Mob Combat Reimagined 1.1.17 (MIT): também no pack.
-- O Better Mob Combat assume o golpe de qualquer mob com arma conhecida pelo Better Combat (lado do servidor) e anima modelos comuns do Minecraft no cliente (não os GeckoLib). Por isso, Pillager, Goblin e Ogro, que são GeckoLib, recebem o tempo e o arco do golpe do Better Combat, mas não a animação. Isso foi deduzido do código e do registro; falta ver no jogo com o pack completo.
+- O Better Mob Combat assume o golpe de qualquer mob com arma conhecida pelo Better Combat (lado do servidor) e anima modelos comuns do Minecraft no cliente (não os GeckoLib). Por isso, Goblin e Ogro, que são GeckoLib, recebem o tempo e o arco do golpe do Better Combat, mas não a animação. Villager, guarda, Campeão e Pillager, com o corpo de jogador, recebem a animação também. Isso foi deduzido do código e do registro; falta ver no jogo com o pack completo.
 
 ## Testes
 

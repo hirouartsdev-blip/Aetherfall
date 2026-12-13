@@ -56,8 +56,8 @@ public final class LweClient {
         // (referenciadas, não copiadas). O Villager leva por cima a roupa da planície, como o vanilla.
         // Villager: corpo do jogador com a cabeça e a pele do Villager do pacote ativo (VillagerPlayerRenderer).
         event.registerEntityRenderer(LweEntities.VILLAGER.get(), ctx -> new VillagerPlayerRenderer(ctx, 1.0f, false));
-        event.registerEntityRenderer(LweEntities.PILLAGER.get(), ctx -> new CivilianRenderer(ctx, "pillager", 0.5f,
-                ResourceLocation.withDefaultNamespace("textures/entity/illager/pillager.png"), null));
+        // Pillager: corpo do jogador com a cabeça e a pele do Pillager do pacote ativo (golpes do Better Combat, besta).
+        event.registerEntityRenderer(LweEntities.PILLAGER.get(), ctx -> new VillagerPlayerRenderer(ctx, 1.0f, false, VillagerPlayerRenderer.Look.PILLAGER));
         // Campeão Villager: mesmo rosto do Villager, corpo mais largo, armadura do jogo e capa (art/armored_villagers.py).
         // Campeão: o mesmo corpo de jogador com cabeça de Villager, 15% maior e com capa.
         event.registerEntityRenderer(LweEntities.VILLAGER_CHAMPION.get(), ctx -> new VillagerPlayerRenderer(ctx, 1.15f, true));
