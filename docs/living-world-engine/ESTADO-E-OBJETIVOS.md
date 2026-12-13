@@ -53,6 +53,9 @@ Um mundo vivo no Aetherfall. Civilizações existem sem o jogador: crescem, cons
 | Naves: montagem, capitão no timão, vigia, canhões, conserto, queda, explosão, destroços | Funciona no cliente de teste | [13](13-naves.md) |
 | Naves: IA tática, corda da tripulação | Feito no branch das naves | [13](13-naves.md) |
 | Guerra em terra: decisão, marcha, batalha (com corpos ou em números), saque, memória | Pronto; testado na simulação e dentro do jogo | [14](14-guerra.md) |
+| Preparo do terreno (aplainar, fundação, nada flutuando) | Pronto; testado dentro do jogo | [11](11-construcoes.md#preparo-do-terreno-2026-12-13) |
+| Mineração em grupo (2-3 + escolta, de noite também, monstros, blocos reais perto de jogador) | Pronto; testado na simulação e dentro do jogo | [15](15-mineracao-e-vila.md) |
+| Evolução da vila, guardas por nível, moradores novos, reserva de suprimentos | Pronto na simulação | [15](15-mineracao-e-vila.md) |
 
 ## O que falta (em ordem)
 
@@ -70,8 +73,8 @@ Outras etapas (esta IA). Pedidos do dono em 2026-12-13, que entram na ordem abai
 
 1. ~~G1 — guerra em terra~~: feito ([14](14-guerra.md)). Falta: destruir construções, cercos, paz e trégua, patrulhas e emboscadas.
 2. ~~Preparo do terreno e fundação~~: feito ([11](11-construcoes.md#preparo-do-terreno-2026-12-13)). Falta: terra cavada e usada passar pelo estoque; teste no terreno real do pack.
-3. **Mineração em grupo** com guarda de escolta.
-4. **Evolução da vila** e estoque de suprimentos para quem chega.
+3. ~~Mineração em grupo~~: feito ([15](15-mineracao-e-vila.md)).
+4. ~~Evolução da vila e reserva de suprimentos~~: feito ([15](15-mineracao-e-vila.md)). Falta: fabricar flechas; reserva com a madeira da região.
 5. **Captura de animais:** NPC leva o animal na guia até um cercado que existe de verdade no mundo.
 6. **Trabalhadores no canteiro de obra** e madeira da região nas construções (abeto numa floresta de abeto).
 7. **E6d — depósito:** bloco com o estoque da sociedade; roubar ou doar gera memória nos NPCs.

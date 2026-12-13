@@ -38,6 +38,7 @@ Status: **Fase 1 concluída, aguardando suas decisões.** Nenhuma linha de códi
 | [12-corte-de-arvores.md](12-corte-de-arvores.md) | Corte de árvores no mundo com replantio obrigatório |
 | [13-naves.md](13-naves.md) | Naves do Create Aeronautics com tripulação NPC |
 | [14-guerra.md](14-guerra.md) | Guerra em terra entre assentamentos |
+| [15-mineracao-e-vila.md](15-mineracao-e-vila.md) | Mineração em grupo e evolução da vila |
 | [aprovacoes.md](aprovacoes.md) | Registro de tudo o que você já aprovou ou descartou |
 
 ## Decisões

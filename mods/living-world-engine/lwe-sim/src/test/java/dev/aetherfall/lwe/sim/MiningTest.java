@@ -183,6 +183,30 @@ class MiningTest {
     }
 
     @Test
+    void checkingMoreOftenDoesNotChangeDangerOrYield() {
+        // O servidor confere a cada 200 ticks; o teste antigo a cada 1000. O resultado por hora tem de ser parecido.
+        int[] ambush = new int[2], haul = new int[2];
+        int[] step = {1000, 200};
+        for (int seed = 0; seed < 40; seed++) {
+            for (int k = 0; k < 2; k++) {
+                Fixture f = village(300 + seed, 3, 2, site(30, 30, Map.of()));
+                f.w().mining().setConfig(new MiningConfig(true, 3, 6f, 150, 160, 0.12f, 64));
+                Expedition e = f.w().mining().plan(f.home(), 0).orElseThrow();
+                int kk = k;
+                f.w().bus().subscribe(dev.aetherfall.lwe.sim.world.SimEvents.ExpeditionAmbushed.class, ev -> ambush[kk]++);
+                long t = 0;
+                while (f.w().mining().book().get(e.id()).isPresent() && t < 72_000) {
+                    t += step[k];
+                    f.w().mining().advance(t);
+                }
+                haul[k] += f.home().stockpile().count(COBBLE) + f.home().stockpile().count(COAL) + f.home().stockpile().count(IRON);
+            }
+        }
+        assertTrue(ambush[1] < ambush[0] * 1.6 + 5, "emboscadas: a cada hora " + ambush[0] + ", a cada 200 ticks " + ambush[1]);
+        assertTrue(haul[1] < haul[0] * 1.25 && haul[1] > haul[0] * 0.75, "carga: a cada hora " + haul[0] + ", a cada 200 ticks " + haul[1]);
+    }
+
+    @Test
     void ordinaryGatheringNoLongerProducesMinedThings() {
         Fixture f = village(8, 3, 0, site(60, 30, Map.of()));
         f.w().mining().setConfig(new MiningConfig(false, 3, 6f, 150, 160, 0f, 64));

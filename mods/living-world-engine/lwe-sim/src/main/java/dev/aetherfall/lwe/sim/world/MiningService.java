@@ -228,8 +228,11 @@ public final class MiningService {
         for (Map.Entry<Key, Integer> h : e.haul().entrySet()) need.computeIfPresent(h.getKey(), (k, v) -> Math.max(0, v - h.getValue()));
         int workers = (int) alive.stream().filter(p -> e.workers().contains(p.id())).count();
         float workerHours = workers * hours;
+        // O passo pode ser uma fração de hora (o servidor confere os grupos a cada 200 ticks): a parte
+        // quebrada vira chance, para o total por hora não depender de quantas vezes se confere.
+        int turns = (int) workerHours + (random.nextFloat() < workerHours - (int) workerHours ? 1 : 0);
         // Cada hora de trabalhador vai para o que mais falta, pesando o que existe no lugar.
-        for (int h = 0; h < Math.round(workerHours) && e.carried() < capacity(e); h++) {
+        for (int h = 0; h < turns && e.carried() < capacity(e); h++) {
             GatherDef best = null;
             float bestScore = 0;
             for (GatherDef g : sim.gatherables()) {
@@ -245,9 +248,10 @@ public final class MiningService {
             addHaul(e, best.id(), n);
             need.computeIfPresent(best.id(), (k, v) -> Math.max(0, v - n));
         }
-        // Monstros dentro da mina.
-        for (int h = 0; h < Math.ceil(hours); h++) {
-            if (random.nextFloat() >= config.dangerPerHour()) continue;
+        // Monstros dentro da mina: chance por hora, proporcional ao pedaço de hora deste passo.
+        float chance = 1f - (float) Math.pow(1f - config.dangerPerHour(), hours);
+        for (int h = 0; h < 1; h++) {
+            if (random.nextFloat() >= chance) continue;
             if (!skirmish(e, alive, random, now)) {
                 e.dropHalf();
                 e.setPhase(Expedition.Phase.RETURN, now);

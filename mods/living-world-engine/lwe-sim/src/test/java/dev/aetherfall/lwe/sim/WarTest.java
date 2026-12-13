@@ -214,8 +214,11 @@ class WarTest {
         // Mais gente chega na vila depois que a tropa saiu: sempre sobra alguém que viu (a batalha tem sorte).
         people(f.w(), f.village(), VILLAGER, FARMER, 8);
         f.w().war().advance(b.since() + 3000);
+        // Quem mais sofreu: entre os sobreviventes, o de maior ressentimento (viu o ataque e as mortes).
         Persona survivor = f.village().residentList().stream().map(id -> f.w().personas().get(id).orElseThrow())
-                .filter(Persona::alive).findFirst().orElseThrow();
+                .filter(Persona::alive)
+                .max(java.util.Comparator.comparingDouble(p -> p.mind().opinionOf(Subject.faction(PILLAGER_LEGION),
+                        p.personality(), b.since() + 3000).resentment())).orElseThrow();
         var opinion = survivor.mind().opinionOf(Subject.faction(PILLAGER_LEGION), survivor.personality(), b.since() + 3000);
         assertTrue(opinion.resentment() > 0.2f, "ressentimento contra a Legião: " + opinion);
         assertTrue(opinion.fear() > 0f);

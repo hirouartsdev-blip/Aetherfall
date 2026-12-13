@@ -1,0 +1,81 @@
+# 15 — Mineração em grupo e evolução da vila (2026-12-13)
+
+Pedido do dono do pack: as vilas precisam minerar em grupo, crescer de nível, manter guardas e deixar
+suprimentos prontos para quem chega.
+
+## Mineração em grupo
+
+- Pedra, carvão, ferro e cobre **não saem mais da coleta comum**: só de mineração (`"mined": true` em
+  `gatherables/*.json`). Madeira, areia e frutas continuam na coleta comum.
+- **Quando:** uma vez por dia, a vila confere o que falta (meta de estoque + o que as obras pedem + a reserva
+  do nível). Se falta pedra ou minério, manda um grupo.
+- **Quem vai:** 2 ou 3 trabalhadores (coletores primeiro, depois carregadores). Se a vila tem pelo menos 2
+  lutadores em casa, 1 vai de escolta; o outro fica protegendo a vila. Levam comida do estoque.
+- **Aonde:** o levantamento da região agora acha **lugares para minerar**: pedra exposta ao lado de ar
+  (encosta, paredão, boca de caverna), com chão para ficar de pé. Conta também os minérios vistos ali.
+  Escolhe o melhor por pedra exposta + minério (minério vale 6×), descontando a distância (até 160 blocos).
+  Se o levantamento não achou nada, abrem uma pedreira rasa logo fora da vila.
+- **Quanto tempo:** 6 horas de jogo cavando, **de dia ou de noite** — não voltam porque escureceu. Voltam antes
+  se a carga encher (64 por trabalhador).
+- **Longe dos jogadores (em números):** cada hora de trabalho vai para o que mais falta, pesando o que existe
+  no lugar (rocha sai em qualquer lugar; minério conforme o que se viu ali, mais um pouco achado cavando).
+  A cada hora há 12% de chance de topar com 1 a 3 monstros; a luta é resolvida como as batalhas da guerra:
+  a escolta luta inteira, os trabalhadores pela metade. Quem perde foge e larga metade da carga.
+- **Perto de um jogador (de verdade):** os trabalhadores andam até o lugar e quebram blocos reais (2,5 s de
+  picareta por bloco). Só blocos naturais: rocha do subsolo e os minérios. O bloco tem de estar exposto e
+  **tudo em volta dele tem de ser natural** — uma pedra encostada numa tábua (parede de alguém) nunca é cavada.
+  Nada dentro de um assentamento e só em chunks já carregados. O bloco some sem soltar item; vai para a carga.
+  A escolta ronda o lugar e luta com os monstros de verdade (a IA de combate que já existia).
+- **Na volta:** a carga entra no estoque pelo livro-caixa (`GATHERED`).
+- **Salvo no mundo:** os grupos fora de casa (`expeditions` no save, campo opcional: saves antigos abrem).
+- Quem está fora (tropa ou mineração) não conta como trabalhador em casa.
+
+Configuração `[mining]`: `enabled`, `workers`, `workHours`, `maxDistance`, `dangerPerHour`, `carryPerWorker`.
+Comandos: `/lwe mine list`, `/lwe mine send` (o assentamento onde você está manda um grupo agora).
+
+## Evolução da vila
+
+| Nível | Moradores | Casas | Prédios | Guardas | Comida guardada | Raio | Teto de moradores |
+|---|---|---|---|---|---|---|---|
+| Acampamento | — | — | — | 0 | — | 24 | 10 |
+| Aldeia | 6 | 2 | lavoura | 1 | 2 dias | 32 | 18 |
+| Vila | 12 | 4 | + oficina | 2 | 3 dias | 48 | 32 |
+| Cidade | 24 | 8 | + torre de vigia | 4 | 4 dias | 64 | 60 |
+| Capital | 48 | 15 | + biblioteca e templo | 8 | 5 dias | 96 | 120 |
+
+- Sobe **um degrau por dia** no máximo, só com tudo cumprido ao mesmo tempo. Cai um degrau quando os moradores
+  ficam abaixo de 60% do mínimo do nível (guerra, fome). O raio só cresce.
+- O planejador de obras pede primeiro os prédios que o próximo nível exige; depois os extras; e por fim
+  **camas sobrando** para quem vai chegar (até o teto do nível).
+- **Guardas:** se faltam guardas para o nível, coletores, carregadores ou comerciantes viram guardas (a
+  profissão armada da espécie). Nunca mais que 1 guarda para cada 3 moradores.
+- **Moradores novos** (como as casas de Terraria): com cama sobrando, abaixo do teto, com a comida guardada que
+  o nível pede, há 50% de chance por dia de chegar alguém da espécie mais comum da vila. Quem chega vira guarda
+  se faltar guarda; senão pega a primeira profissão não armada da espécie, e a troca de ofícios ajusta depois.
+- **Reserva de suprimentos para quem chega:** cada nível guarda flechas, pedra, madeira e ferro (ex.: Vila: 48
+  flechas, 64 pedras, 32 troncos, 4 ferros). O que falta da reserva entra no que a vila precisa juntar, então
+  coletores e mineiros a enchem aos poucos. Quem chega pega do estoque comida para 2 dias e, se for guarda, 16
+  flechas. Tudo passa pelo livro-caixa.
+- Comandos: `/lwe settlement info` (nível, o que falta para subir, por que ninguém chega, reserva),
+  `/lwe settlement tier <nível>`, `/lwe settlement arrive`.
+
+## Testes
+
+- Simulação: `MiningTest` (12) e `VillageTest` (11), dentro dos 105 testes da simulação. Incluem: sai com 2-3 +
+  escolta só se ficar 1 guarda em casa; trabalha a noite toda; com escolta segura mais lutas e os trabalhadores
+  se ferem menos; a coleta comum não dá mais pedra; salvar e carregar; vila sobe só com tudo cumprido, cai ao
+  perder gente, guardas por nível, morador novo só com cama e comida, guarda novo pega flechas, a reserva vira
+  pedido, a vila cresce sozinha em 20 dias.
+- Dentro do jogo: `MiningGameTests` — dois Villagers cavam à meia-noite um paredão com carvão; o carvão e a pedra
+  vão para a carga; a pedra encostada numa tábua fica. 19 de 19 testes do jogo passando.
+
+## Limites conhecidos
+
+- O levantamento só vê cavernas até 24 blocos abaixo da superfície nas colunas de amostra; caverna funda e
+  fechada não é achada (de propósito: não carregamos nada e é barato).
+- Com corpo, os mineiros podem cavar a borda de um morro natural perto da casa de um jogador se não houver
+  nenhum bloco de jogador encostado; só não cavam dentro de assentamentos.
+- A reserva usa `oak_log`; numa floresta de abeto a vila junta abeto e a reserva de carvalho fica incompleta
+  (fica junto com a "madeira da região nas construções").
+- Flechas ainda não são fabricadas (não há receita no livro de materiais): a reserva de flechas só enche por
+  saque, troca ou administrador. Fica para as unidades novas da Fase 5.
