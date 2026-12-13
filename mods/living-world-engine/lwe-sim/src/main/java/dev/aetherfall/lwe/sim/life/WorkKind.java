@@ -23,6 +23,8 @@ public enum WorkKind {
     CRAFT,
     /** Negocia com outros assentamentos e com jogadores. */
     TRADE,
+    /** Estuda magia na biblioteca (magos). */
+    STUDY,
     /** Patrulha o assentamento e enfrenta ameaças. */
     PATROL,
     /** Comanda: decide prioridades do assentamento. */
