@@ -47,6 +47,12 @@ public final class LweConfig {
     public static final ModConfigSpec.IntValue WAR_MARCH_PER_HOUR;
     public static final ModConfigSpec.IntValue WAR_COOLDOWN_DAYS;
     public static final ModConfigSpec.IntValue WAR_MAX_BANDS;
+    public static final ModConfigSpec.BooleanValue MINING_ENABLED;
+    public static final ModConfigSpec.IntValue MINING_WORKERS;
+    public static final ModConfigSpec.DoubleValue MINING_HOURS;
+    public static final ModConfigSpec.IntValue MINING_DISTANCE;
+    public static final ModConfigSpec.DoubleValue MINING_DANGER;
+    public static final ModConfigSpec.IntValue MINING_CARRY;
     public static final ModConfigSpec.IntValue LOOKOUT_RANGE;
     public static final ModConfigSpec.BooleanValue ENGAGE;
     public static final ModConfigSpec.IntValue ENGAGE_LEASH;
@@ -77,6 +83,18 @@ public final class LweConfig {
                 .defineInRange("marchPerHour", 120, 10, 2000);
         WAR_COOLDOWN_DAYS = b.comment("Dias de descanso de um assentamento depois de um ataque.").defineInRange("raidCooldownDays", 3, 0, 100);
         WAR_MAX_BANDS = b.comment("Tropas em marcha ao mesmo tempo no mundo inteiro.").defineInRange("maxBands", 6, 0, 100);
+        b.pop();
+
+        b.comment("Mineração em grupo (pedra, carvão, ferro e cobre só vêm daqui)").push("mining");
+        MINING_ENABLED = b.comment("As vilas mandam grupos minerar em encostas e entradas de caverna.").define("enabled", true);
+        MINING_WORKERS = b.comment("Trabalhadores por grupo (mais 1 guarda de escolta, se a vila tiver 2 ou mais).")
+                .defineInRange("workers", 3, 2, 8);
+        MINING_HOURS = b.comment("Horas de jogo cavando antes de voltar (de dia ou de noite).").defineInRange("workHours", 6.0, 1.0, 24.0);
+        MINING_DISTANCE = b.comment("Até onde (blocos do centro da vila) vão procurar um lugar para minerar.")
+                .defineInRange("maxDistance", 160, 16, 512);
+        MINING_DANGER = b.comment("Chance por hora de topar com monstros na mina, longe dos jogadores (perto deles, os monstros são os de verdade).")
+                .defineInRange("dangerPerHour", 0.12, 0.0, 1.0);
+        MINING_CARRY = b.comment("Quanto cada trabalhador carrega de volta.").defineInRange("carryPerWorker", 64, 1, 1024);
         b.pop();
 
         b.comment("Memória e boatos").push("memory");
@@ -161,6 +179,13 @@ public final class LweConfig {
                 WAR_GARRISON.get().floatValue(), WAR_ATTACK_RATIO.get().floatValue(), WAR_RETREAT_RATIO.get().floatValue(),
                 d.minReserveDays(), WAR_MARCH_PER_HOUR.get(), WAR_COOLDOWN_DAYS.get(), WAR_MAX_BANDS.get(),
                 d.battleTimeoutTicks(), d.carryPerFighter());
+    }
+
+    public static dev.aetherfall.lwe.sim.work.MiningConfig miningConfig() {
+        var d = dev.aetherfall.lwe.sim.work.MiningConfig.DEFAULT;
+        return new dev.aetherfall.lwe.sim.work.MiningConfig(MINING_ENABLED.get(), MINING_WORKERS.get(),
+                MINING_HOURS.get().floatValue(), d.walkPerHour(), MINING_DISTANCE.get(), MINING_DANGER.get().floatValue(),
+                MINING_CARRY.get());
     }
 
     public static SimConfig simConfig() {

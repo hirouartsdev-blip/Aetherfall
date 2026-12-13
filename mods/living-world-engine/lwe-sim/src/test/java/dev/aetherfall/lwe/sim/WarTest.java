@@ -44,6 +44,10 @@ class WarTest {
     static final Key BREAD = new Key("minecraft", "bread"), IRON = new Key("minecraft", "iron_ingot");
 
     static Definitions defs() {
+        return defsBuilder().build();
+    }
+
+    static Definitions.Builder defsBuilder() {
         return Definitions.builder()
                 .species(new SpeciesDef(ILLAGER, true, 600, Map.of(), List.of(SOLDIER, FARMER), Optional.empty(), 9, 1.2f))
                 .species(new SpeciesDef(VILLAGER, true, 600, Map.of(), List.of(GUARD, FARMER), Optional.empty(), 9, 0.8f))
@@ -58,8 +62,7 @@ class WarTest {
                 .faction(new FactionDef(PILLAGER_LEGION, "Legião Pillager", Optional.of(ILLAGER_EMPIRE), List.of(), List.of(),
                         new FactionValues(0.2f, 0.8f, 0.7f, 1f)))
                 .faction(new FactionDef(MERCHANT_GUILD, "Guilda Mercante", Optional.of(VILLAGER_LEAGUE), List.of(), List.of(), FactionValues.DEFAULT))
-                .faction(new FactionDef(MOSSFANG_CLAN, "Clã Presa-de-Musgo", Optional.of(GOBLINOID), List.of(), List.of(), FactionValues.DEFAULT))
-                .build();
+                .faction(new FactionDef(MOSSFANG_CLAN, "Clã Presa-de-Musgo", Optional.of(GOBLINOID), List.of(), List.of(), FactionValues.DEFAULT));
     }
 
     static WorldSim world(long seed) {

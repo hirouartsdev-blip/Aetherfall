@@ -81,6 +81,9 @@ public final class LweCommands {
                                                 LweServer.get().flatMap(LweServer::sim).map(w -> w.communities().settlements().stream()
                                                         .map(Settlement::name).toList()).orElse(java.util.List.of()), b))
                                         .executes(LweCommands::warRaid))))
+                .then(Commands.literal("mine")
+                        .then(Commands.literal("list").executes(LweCommands::mineList))
+                        .then(Commands.literal("send").executes(LweCommands::mineSend)))
                 .then(Commands.literal("settlement")
                         .then(Commands.literal("create")
                                 .then(Commands.argument("name", StringArgumentType.string())
@@ -315,6 +318,34 @@ public final class LweCommands {
         return band.isPresent() ? 1 : 0;
     }
 
+    private static int mineList(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
+        WorldSim sim = sim();
+        var all = sim.mining().book().all();
+        c.getSource().sendSystemMessage(Component.literal("§6Grupos minerando: " + all.size()));
+        for (var e : all) {
+            String home = sim.communities().settlement(e.home()).map(Settlement::name).orElse("?");
+            long bodies = e.members().stream().filter(sim::isEmbodied).count();
+            c.getSource().sendSystemMessage(Component.literal(String.format(Locale.ROOT,
+                    "%s · %s · %d trabalhadores + %d escolta (%d com corpo) · mina em %.0f %.0f %.0f · %.1f h cavadas · carga %s",
+                    home, e.phase(), e.workers().size(), e.escorts().size(), bodies,
+                    e.site().x(), e.site().y(), e.site().z(), e.worked(), e.haul())));
+        }
+        return all.size();
+    }
+
+    /** O assentamento onde você está manda um grupo minerar agora (ignora o "uma vez por dia" e a falta). */
+    private static int mineSend(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
+        WorldSim sim = sim();
+        Settlement s = settlementHere(c, sim);
+        var site = sim.mining().bestSite(s);
+        var e = site.flatMap(m -> sim.mining().send(s, m, now(c)));
+        c.getSource().sendSystemMessage(Component.literal(e.isPresent()
+                ? String.format(Locale.ROOT, "⛏ %d de %s foram minerar em %.0f %.0f %.0f", e.get().members().size(), s.name(),
+                        e.get().site().x(), e.get().site().y(), e.get().site().z())
+                : s.name() + " não tem 2 trabalhadores livres (coletores ou carregadores), ou já tem um grupo fora"));
+        return e.isPresent() ? 1 : 0;
+    }
+
     private static int settlementInfo(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
         WorldSim sim = sim();
         Settlement s = settlementHere(c, sim);
@@ -341,7 +372,7 @@ public final class LweCommands {
                 farm.stations().stream().map(Key::path).toList())));
         var sv = s.survey();
         src.sendSystemMessage(Component.literal(sv.done()
-                ? "Região (" + sv.chunks() + " chunks): recursos " + new java.util.TreeMap<>(sv.resources()) + (sv.far().isEmpty() ? "" : " · fora do assentamento " + new java.util.TreeMap<>(sv.far())) + " · animais " + new java.util.TreeMap<>(sv.animals())
+                ? "Região (" + sv.chunks() + " chunks): recursos " + new java.util.TreeMap<>(sv.resources()) + (sv.far().isEmpty() ? "" : " · fora do assentamento " + new java.util.TreeMap<>(sv.far())) + " · animais " + new java.util.TreeMap<>(sv.animals()) + " · lugares para minerar " + sv.mines().size()
                 : "Região: ainda sem levantamento (feito quando alguém estiver por perto)"));
         long day = Math.floorDiv(now(c), dev.aetherfall.lwe.sim.time.SimTime.TICKS_PER_DAY);
         String quotas = sim.gatherables().stream().filter(g -> g.dailyQuota(sv) != Integer.MAX_VALUE && g.dailyQuota(sv) > 0)

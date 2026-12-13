@@ -69,6 +69,7 @@ public final class LweServer {
             sim.setDayTime(tick -> server.overworld().getDayTime());
             sim.setEmbodied(id -> embodiment.body(id).isPresent());
             sim.war().setConfig(LweConfig.warConfig());
+            sim.mining().setConfig(LweConfig.miningConfig());
             dev.aetherfall.lwe.war.WarLog.attach(server, sim);
             rebuildFoodBook();
         }
@@ -100,6 +101,7 @@ public final class LweServer {
                 .filter(g -> net.minecraft.core.registries.BuiltInRegistries.ITEM.containsKey(ItemCatalogs.id(g.item()))).toList());
         sim.setGatherables(okGather);
         surveyor.setGatherables(okGather);
+        dev.aetherfall.lwe.gather.Miner.setGatherables(okGather);
         LivingWorld.LOG.info("Living World: {} lavouras, {} animais de criação, {} receitas de comida, {} recursos coletáveis",
                 r.book().crops().size(), r.book().animals().size(), r.book().recipes().size(), okGather.size());
         rebuildBlueprints(r.book(), okGather);

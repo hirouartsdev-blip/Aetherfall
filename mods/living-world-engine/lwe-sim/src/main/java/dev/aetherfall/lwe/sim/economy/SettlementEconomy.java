@@ -121,6 +121,7 @@ public final class SettlementEconomy {
             GatherDef best = null;
             float bestScore = 0f;
             for (GatherDef g : gatherables) {
+                if (g.mined()) continue;   // pedra e minério só vêm da mineração em grupo
                 float avail = g.availability(survey);
                 if (avail <= 0f) continue;
                 if (farm.takenOn(day, g.id()) >= g.dailyQuota(survey)) continue;

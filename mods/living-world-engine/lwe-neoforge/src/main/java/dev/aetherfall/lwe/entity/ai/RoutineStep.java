@@ -73,6 +73,14 @@ public class RoutineStep extends ExtendedBehaviour<CivilianBody> {
             });
             return;
         }
+        // Num grupo de mineração: ir até a mina, cavar (de dia ou de noite) e voltar. A escolta ronda o lugar.
+        var expedition = sim.mining().of(p.id());
+        if (expedition.isPresent()) {
+            body.setActivity(Activity.WORK);
+            if (body.getTarget() != null) return;
+            expedition(body, level, sim, expedition.get(), gameTime);
+            return;
+        }
         Activity activity = sim.activityOf(p, gameTime);
         body.setActivity(activity);
 
@@ -104,6 +112,61 @@ public class RoutineStep extends ExtendedBehaviour<CivilianBody> {
                 if (body.getRandom().nextBoolean()) walk(body, level, random(body, anchor, radius * 0.5), 0.5f);
             }
         }
+    }
+
+    private static void expedition(CivilianBody body, ServerLevel level, WorldSim sim,
+                                   dev.aetherfall.lwe.sim.work.Expedition e, long now) {
+        var dest = sim.mining().objective(e).orElse(null);
+        if (dest == null) return;
+        Vec3 to = new Vec3(dest.x(), dest.y(), dest.z());
+        boolean atSite = e.phase() == dev.aetherfall.lwe.sim.work.Expedition.Phase.WORK
+                && to.distanceToSqr(body.position()) <= 20 * 20;
+        if (!atSite) {
+            body.clearMineTarget();
+            Vec3 d = to.subtract(body.position());
+            double len = Math.sqrt(d.x * d.x + d.z * d.z);
+            Vec3 step = len <= 24 ? to : body.position().add(d.x / len * 24, 0, d.z / len * 24);
+            walk(body, level, step, 0.8f);
+            return;
+        }
+        BlockPos site = BlockPos.containing(to);
+        if (e.escorts().contains(body.persona().map(dev.aetherfall.lwe.sim.persona.Persona::id).orElse(null))) {
+            if (body.getNavigation().isDone()) walkExact(body, random(body, to, 6), 0.6f);
+            return;
+        }
+        BlockPos t = body.mineTarget();
+        if (t == null) {
+            var pick = dev.aetherfall.lwe.gather.Miner.pick(level, sim, site, body.blockPosition());
+            if (pick.isEmpty()) {
+                if (body.getNavigation().isDone()) walkExact(body, random(body, to, 4), 0.6f);
+                return;
+            }
+            body.assignMine(pick.get());
+            t = pick.get();
+        }
+        if (Vec3.atCenterOf(t).distanceToSqr(body.getEyePosition()) > 4.5 * 4.5) {
+            walkExact(body, Vec3.atBottomCenterOf(t), 0.75f);
+            if (body.choppingSince() < 0) body.startChopping(now); // conta como tentativa: desiste se não chegar
+            else if (now - body.choppingSince() > 400) body.clearMineTarget();
+            return;
+        }
+        body.getNavigation().stop();
+        body.getLookControl().setLookAt(Vec3.atCenterOf(t));
+        body.triggerAnim("action", "attack");
+        if (body.choppingSince() < 0 || now - body.choppingSince() > 400) {
+            body.startChopping(now);
+            return;
+        }
+        if (now - body.choppingSince() >= dev.aetherfall.lwe.gather.Miner.MINE_TICKS) {
+            dev.aetherfall.lwe.gather.Miner.mineBy(body, sim, e, t);
+        }
+    }
+
+    /** Anda até um ponto exato (dentro de caverna o ponto não está na superfície). */
+    private static void walkExact(CivilianBody body, Vec3 target, float speed) {
+        BlockPos column = BlockPos.containing(target);
+        if (!body.level().hasChunk(column.getX() >> 4, column.getZ() >> 4)) return;
+        BrainUtils.setMemory(body, MemoryModuleType.WALK_TARGET, new WalkTarget(target, speed, 1));
     }
 
     /** Segundos de machado antes de a árvore cair (2 passos de rotina, no mínimo). */

@@ -43,4 +43,13 @@ public final class SimEvents {
 
     /** A tropa deixou de existir (voltou para casa ou morreu toda). */
     public record RaidEnded(long tick, UUID band, UUID home, UUID target, String why) implements DomainEvent {}
+
+    /** Um grupo saiu para minerar. */
+    public record ExpeditionLeft(long tick, UUID expedition, UUID home, int workers, int escorts) implements DomainEvent {}
+
+    /** Monstros atacaram um grupo na mina; {@code held}: o grupo ficou com o campo. */
+    public record ExpeditionAmbushed(long tick, UUID expedition, UUID home, boolean held) implements DomainEvent {}
+
+    /** O grupo de mineração terminou (voltou para casa ou ninguém sobrou). */
+    public record ExpeditionEnded(long tick, UUID expedition, UUID home, String why) implements DomainEvent {}
 }

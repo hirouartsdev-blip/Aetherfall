@@ -163,6 +163,21 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
     }
 
     public long choppingSince() { return choppingSince; }
+
+    /** Bloco que o minerador está cavando (não é salvo). Usa o mesmo relógio do machado. */
+    @javax.annotation.Nullable private net.minecraft.core.BlockPos mineTarget;
+
+    public void assignMine(net.minecraft.core.BlockPos pos) {
+        mineTarget = pos;
+        choppingSince = -1;
+    }
+
+    @javax.annotation.Nullable public net.minecraft.core.BlockPos mineTarget() { return mineTarget; }
+
+    public void clearMineTarget() {
+        mineTarget = null;
+        choppingSince = -1;
+    }
     public void startChopping(long now) { choppingSince = now; }
 
     public Optional<Activity> activity() {

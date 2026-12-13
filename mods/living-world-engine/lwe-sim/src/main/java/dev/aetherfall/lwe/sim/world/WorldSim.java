@@ -89,6 +89,7 @@ public final class WorldSim {
     private List<Settlement> economyRound = List.of();
     private int economyCursor;
     private final WarService war;
+    private final MiningService mining;
 
     public WorldSim(Definitions defs, SimConfig config, WorldData data, BudgetScheduler scheduler) {
         this.defs = defs;
@@ -109,6 +110,9 @@ public final class WorldSim {
         this.war = new WarService(this, data.war);
         scheduler.register("livingworld:war-bands", 200, 11, war::bandsSlice);
         scheduler.register("livingworld:war-council", 1000, 17, war::councilSlice);
+        this.mining = new MiningService(this, data.expeditions);
+        scheduler.register("livingworld:mining-groups", 200, 19, mining::slice);
+        scheduler.register("livingworld:mining-council", 1000, 23, mining::councilSlice);
         scheduler.register("livingworld:rumor-gc", SimTime.TICKS_PER_DAY, 101, (tick, budget) -> {
             data.rumors.collectGarbage();
             return true;
@@ -129,6 +133,11 @@ public final class WorldSim {
     public EventBus bus() { return bus; }
     public BudgetScheduler scheduler() { return scheduler; }
     public WarService war() { return war; }
+    public MiningService mining() { return mining; }
+    /** Se a Persona está fora de casa (numa tropa ou num grupo de mineração). */
+    public boolean isAway(UUID persona) {
+        return war.bandOf(persona).isPresent() || mining.of(persona).isPresent();
+    }
     /** Se a Persona tem corpo no mundo agora. */
     public boolean isEmbodied(UUID persona) { return embodied.test(persona); }
 
@@ -615,7 +624,7 @@ public final class WorldSim {
             Persona p = data.personas.get(id).orElse(null);
             if (p == null || !p.alive()) continue;
             alive++;
-            if (activityOf(p, now) != Activity.WORK) continue;
+            if (activityOf(p, now) != Activity.WORK || isAway(p.id())) continue;
             professionOf(p).ifPresent(prof -> labor.merge(prof.work(), 1, Integer::sum));
         }
         SettlementEconomy econ = economies.computeIfAbsent(s.id(), k -> new SettlementEconomy(foodBook, gatherables, blueprints, catalog, economyConfig));

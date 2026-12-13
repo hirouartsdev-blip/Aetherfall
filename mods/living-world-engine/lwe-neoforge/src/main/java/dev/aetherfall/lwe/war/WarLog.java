@@ -29,6 +29,12 @@ public final class WarLog {
                 e.attackersWon() ? "atacantes venceram" : "defensores venceram",
                 e.attackersDead(), e.defendersDead(), e.loot()));
         sim.bus().subscribe(SimEvents.RaidEnded.class, e -> say(server, "§c⚔§r Tropa de %s: %s", name(sim, e.home()), e.why()));
+        sim.bus().subscribe(SimEvents.ExpeditionLeft.class, e -> LivingWorld.LOG.info("Living World: ⛏ {} mandou {} minerar ({} de escolta)",
+                name(sim, e.home()), e.workers(), e.escorts()));
+        sim.bus().subscribe(SimEvents.ExpeditionAmbushed.class, e -> LivingWorld.LOG.info("Living World: ⛏ grupo de {} topou com monstros na mina: {}",
+                name(sim, e.home()), e.held() ? "venceu" : "fugiu largando metade da carga"));
+        sim.bus().subscribe(SimEvents.ExpeditionEnded.class, e -> LivingWorld.LOG.info("Living World: ⛏ grupo de {}: {}",
+                name(sim, e.home()), e.why()));
     }
 
     private static String name(WorldSim sim, UUID settlement) {

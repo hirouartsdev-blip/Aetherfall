@@ -69,6 +69,7 @@ public final class RegionSurveyor {
         final Deque<Spot> chunks;
         final Map<Key, Integer> counts = new HashMap<>();
         final Map<Key, Integer> far = new HashMap<>();
+        final List<dev.aetherfall.lwe.sim.economy.MineSite> mines = new ArrayList<>();
         int sampled;
 
         Job(UUID settlement, ServerLevel level, Deque<Spot> chunks) {
@@ -112,7 +113,7 @@ public final class RegionSurveyor {
     /** Pede um levantamento já (comando de administração ou assentamento novo). */
     public void requestNow(Settlement s) {
         Survey old = s.survey();
-        s.setSurvey(new Survey(Long.MIN_VALUE / 2, old.resources(), old.animals(), old.chunks(), old.far()));
+        s.setSurvey(new Survey(Long.MIN_VALUE / 2, old.resources(), old.animals(), old.chunks(), old.far(), old.mines()));
     }
 
     private boolean slice(long tick, Budget budget) {
@@ -142,7 +143,8 @@ public final class RegionSurveyor {
             if (level.getChunkSource().getChunkNow(c.getX() >> 4, c.getZ() >> 4) == null) continue;
             cursor = (cursor + n + 1) % all.size();
             int r = Math.max(1, s.radius() >> 4);
-            int reach = matchers.stream().mapToInt(Matcher::reach).max().orElse(0);
+            int reach = Math.max(matchers.stream().mapToInt(Matcher::reach).max().orElse(0),
+                    sim.mining().config().enabled() ? sim.mining().config().maxDistance() : 0);
             int rFar = Math.max(r, (reach + 15) >> 4);
             ChunkPos center = new ChunkPos(c);
             List<Spot> near = new ArrayList<>(), far = new ArrayList<>();
@@ -163,6 +165,7 @@ public final class RegionSurveyor {
     }
 
     private void sample(LevelChunk chunk, Spot spot, Job j) {
+        if (sim.mining().config().enabled() && spot.distance() <= sim.mining().config().maxDistance()) findMine(chunk, spot, j);
         List<Matcher> use = spot.far() ? matchers.stream().filter(m -> m.reach() >= spot.distance()).toList() : matchers;
         if (use.isEmpty()) return;
         BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
@@ -188,6 +191,46 @@ public final class RegionSurveyor {
         j.sampled++;
     }
 
+    static final int MINE_DEPTH = 24;
+    static final int MAX_MINES = 12;
+
+    /**
+     * Procura pedra exposta (encosta, paredão, boca de caverna) nas colunas de amostra do chunk.
+     * Só olha dentro do próprio chunk, que já está carregado. Guarda o ponto de chão ao lado da pedra.
+     */
+    private void findMine(LevelChunk chunk, Spot spot, Job j) {
+        BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos(), n = new BlockPos.MutableBlockPos();
+        int baseX = chunk.getPos().getMinBlockX(), baseZ = chunk.getPos().getMinBlockZ();
+        int faces = 0;
+        Map<Key, Integer> ores = new HashMap<>();
+        BlockPos stand = null;
+        int[][] dirs = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};
+        for (int i = 0; i < 16; i += spot.far() ? 4 : 1) {
+            int x = (i & 3) * 4 + 2, z = (i >> 2) * 4 + 2;   // 2..14: os vizinhos ficam no mesmo chunk
+            int top = chunk.getHeight(Heightmap.Types.WORLD_SURFACE, x, z);
+            for (int y = top; y > top - MINE_DEPTH && y > chunk.getMinBuildHeight(); y--) {
+                BlockState st = chunk.getBlockState(pos.set(baseX + x, y, baseZ + z));
+                java.util.Optional<Key> kind = dev.aetherfall.lwe.gather.Miner.kind(st);
+                if (kind.isEmpty()) continue;
+                for (int[] d : dirs) {
+                    BlockState side = chunk.getBlockState(n.set(baseX + x + d[0], y, baseZ + z + d[1]));
+                    if (!side.isAir()) continue;
+                    faces++;
+                    if (dev.aetherfall.lwe.gather.Miner.isOre(st)) ores.merge(kind.get(), 1, Integer::sum);
+                    // De pé no ar ao lado da pedra, com chão embaixo.
+                    if (stand == null && chunk.getBlockState(n.set(baseX + x + d[0], y - 1, baseZ + z + d[1])).isSolid()) {
+                        stand = new BlockPos(baseX + x + d[0], y, baseZ + z + d[1]);
+                    }
+                    break;
+                }
+            }
+        }
+        if (stand == null || faces < 3) return;
+        var dim = DimensionKeys.dimension(j.level);
+        j.mines.add(new dev.aetherfall.lwe.sim.economy.MineSite(
+                new dev.aetherfall.lwe.sim.space.Location(dim, stand.getX() + 0.5, stand.getY(), stand.getZ() + 0.5), faces, ores));
+    }
+
     private void finish(Job j, long tick) {
         Settlement s = sim.communities().settlement(j.settlement).orElse(null);
         if (s == null) return;
@@ -198,7 +241,11 @@ public final class RegionSurveyor {
         for (Animal a : j.level.getEntitiesOfClass(Animal.class, area, a -> !a.hasCustomName() && !a.isLeashed())) {
             animals.merge(ItemCatalogs.key(EntityType.getKey(a.getType())), 1, Integer::sum);
         }
-        s.setSurvey(new Survey(tick, j.counts, animals, j.sampled, j.far));
+        // Fora do assentamento (não se cava dentro da vila), os melhores primeiro.
+        List<dev.aetherfall.lwe.sim.economy.MineSite> mines = j.mines.stream()
+                .filter(m -> m.at().horizontalDistance(s.center()) > s.radius())
+                .sorted(Comparator.comparingDouble(m -> -m.score())).limit(MAX_MINES).toList();
+        s.setSurvey(new Survey(tick, j.counts, animals, j.sampled, j.far, mines));
         dev.aetherfall.lwe.core.LweServer.get().ifPresent(dev.aetherfall.lwe.core.LweServer::markDirty);
         LivingWorld.LOG.debug("Levantamento de {}: {} chunks, recursos {}, longe {}, animais {}", s.name(), j.sampled, j.counts, j.far, animals);
     }
