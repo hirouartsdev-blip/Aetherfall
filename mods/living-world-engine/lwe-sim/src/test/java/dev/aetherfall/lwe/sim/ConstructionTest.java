@@ -188,4 +188,37 @@ class ConstructionTest {
                 + " estoque " + s.stockpile().asMap());
         assertEquals(builder.profession(), w.personas().get(builder.id()).orElseThrow().profession(), "o construtor segue construtor");
     }
+
+    @Test
+    void buildersGoMiningWhenTheHouseWaitsForStone() {
+        // Vilarejo de teste 2: sem coletor, a casa esperava pedra para sempre. Aqui só há construtores,
+        // então o grupo de mineração só sai se eles próprios forem.
+        WorldSim w = world(31, hut(2));
+        List<dev.aetherfall.lwe.sim.economy.GatherDef> g = new java.util.ArrayList<>(w.gatherables());
+        g.removeIf(d -> d.item().equals(COBBLE));
+        g.add(new dev.aetherfall.lwe.sim.economy.GatherDef(Key.lwe("stone"), COBBLE, 10, 1, true, false, List.of(), 0, 0f, 0, true)); // só a obra pede pedra
+        w.setGatherables(g);
+        // Cada um traz pouco (5 pedras), para a obra precisar de várias idas; sem monstros na mina.
+        w.mining().setConfig(new dev.aetherfall.lwe.sim.work.MiningConfig(true, 3, 6f, 150, 160, 0f, 5));
+        Settlement s = settlement(w, "Sem Pedra", MOSSFANG_CLAN, 0, 0);
+        s.setSurvey(FOREST_BEACH);
+        Key[] jobs = {BUILDER, BUILDER};
+        for (int i = 0; i < jobs.length; i++) assertTrue(w.assignProfession(resident(w, s, "m" + i, GOBLIN), jobs[i]));
+        w.foundingKit(s, BREAD, 12, 0);
+        java.util.List<java.util.UUID> miners = new java.util.ArrayList<>();
+        w.bus().subscribe(dev.aetherfall.lwe.sim.world.SimEvents.ExpeditionLeft.class, ev ->
+                w.mining().book().get(ev.expedition()).ifPresent(e -> miners.addAll(e.workers())));
+        long t = 0, hour = SimTime.TICKS_PER_DAY / 24;
+        for (; t < 4 * SimTime.TICKS_PER_DAY && s.buildings().isEmpty(); t += hour) run(w, t, t + hour - 1);
+        assertFalse(s.buildings().isEmpty(), "planejaram a primeira casa");
+        // A reserva do acampamento já pode ter mandado um grupo antes da obra: espera ele voltar.
+        for (; t < 6 * SimTime.TICKS_PER_DAY && w.mining().book().from(s.id()).isPresent(); t += hour) run(w, t, t + hour - 1);
+        assertTrue(w.mining().buildingWaitsForMined(s), "a casa pede pedra e não há no estoque: demanda " + w.demandOf(s));
+        miners.clear();
+        Building b = s.buildings().get(0);
+        for (; t < 30 * SimTime.TICKS_PER_DAY && b.stage() != Building.Stage.DONE; t += hour) run(w, t, t + hour - 1);
+        assertEquals(Building.Stage.DONE, b.stage(), "a casa ficou pronta só com pedra minerada: entregue " + b.delivered());
+        assertFalse(miners.isEmpty(), "com a obra esperando pedra, os construtores foram minerar");
+        assertFalse(w.mining().buildingWaitsForMined(s), "sem obra, ninguém espera pedra");
+    }
 }

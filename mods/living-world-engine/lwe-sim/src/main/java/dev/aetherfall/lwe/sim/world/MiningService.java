@@ -101,7 +101,7 @@ public final class MiningService {
     }
 
     /** A obra em andamento pede pedra ou minério que o estoque não tem. */
-    boolean buildingWaitsForMined(Settlement s) {
+    public boolean buildingWaitsForMined(Settlement s) {
         if (s.activeBuilding().isEmpty()) return false;
         Map<Key, Integer> demand = sim.demandOf(s);
         for (GatherDef g : sim.gatherables())
