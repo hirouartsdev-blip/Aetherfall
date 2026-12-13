@@ -39,8 +39,10 @@ import java.util.UUID;
  * do que a vila precisa juntar, então coletores e mineiros a enchem aos poucos.
  */
 public final class VillageService {
-    /** Chance por dia de chegar alguém quando há vaga e comida. */
+    /** Chance por dia de chegar alguém quando há vaga e comida (com 1 cama sobrando; sobe com mais camas vazias). */
     public static final float ARRIVAL_CHANCE = 0.5f;
+    /** Quanto cada cama vazia a mais aumenta a chance do dia, até {@link #ARRIVAL_CHANCE_MAX}. */
+    static final float ARRIVAL_CHANCE_PER_BED = 0.15f, ARRIVAL_CHANCE_MAX = 0.9f;
     static final int ARROWS_PER_GUARD = 16;
     private final WorldSim sim;
     private boolean enabled = true;
@@ -57,7 +59,7 @@ public final class VillageService {
         if (!enabled) return;
         evolve(s, now);
         keepGuards(s);
-        if (random.nextFloat() < ARRIVAL_CHANCE) arrive(s, now, random);
+        if (random.nextFloat() < arrivalChance(s)) arrive(s, now, random);
     }
 
     // ------------------------------------------------------------------ nível
@@ -167,6 +169,13 @@ public final class VillageService {
             if (p != null && p.usable(b) && p.def().function() == BuildingFunction.HOUSING) beds += p.beds();
         }
         return beds;
+    }
+
+    /** Chance de chegar alguém hoje: casa nova e vazia atrai gente mais depressa. */
+    public float arrivalChance(Settlement s) {
+        int free = beds(s) - alive(s).size();
+        if (free <= 0) return 0f;
+        return Math.min(ARRIVAL_CHANCE_MAX, ARRIVAL_CHANCE + ARRIVAL_CHANCE_PER_BED * (free - 1));
     }
 
     /** Por que ninguém chega agora (vazio = pode chegar). */

@@ -32,6 +32,7 @@ import java.util.Set;
 import java.util.SplittableRandom;
 import java.util.UUID;
 
+import dev.aetherfall.lwe.sim.world.VillageService;
 import static dev.aetherfall.lwe.sim.Fixtures.*;
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -215,6 +216,20 @@ class VillageTest {
         built(s, HOUSE, 1);
         need = dev.aetherfall.lwe.sim.build.SettlementPlanner.need(s, w.blueprints(), 6, VILLAGER);
         assertEquals(BuildingFunction.WORKSHOP, need.orElseThrow().function(), "com camas sobrando, a oficina");
+    }
+
+    @Test
+    void moreEmptyBedsBringNewcomersFaster() {
+        // Vilarejo de teste 8: com 2 camas vazias só chegaram 2 moradores em 10 dias.
+        WorldSim w = world(11);
+        Settlement s = village(w, 6, 1);
+        built(s, HOUSE, 2);
+        assertEquals(0f, w.villages().arrivalChance(s), 1e-6, "sem cama vazia ninguém vem");
+        built(s, HOUSE, 1);
+        int free = w.villages().beds(s) - 6;
+        assertTrue(free >= 2, "a casa nova trouxe camas vazias: " + free);
+        assertTrue(w.villages().arrivalChance(s) > VillageService.ARRIVAL_CHANCE, "com várias camas vazias vem gente mais depressa");
+        assertTrue(w.villages().arrivalChance(s) <= 0.9f);
     }
 
     @Test

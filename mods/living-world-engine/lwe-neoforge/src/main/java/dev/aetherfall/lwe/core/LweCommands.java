@@ -439,7 +439,7 @@ public final class LweCommands {
                 : " · para virar " + tier.next().label() + " falta: " + String.join(", ", nextCheck.missing()))));
         var blockers = sim.villages().arrivalBlockers(s);
         src.sendSystemMessage(Component.literal("Moradores novos: " + sim.villages().beds(s) + " camas · "
-                + (blockers.isEmpty() ? "§apode chegar gente§r" : "ninguém chega: " + String.join(", ", blockers))));
+                + (blockers.isEmpty() ? "§apode chegar gente§r (" + Math.round(sim.villages().arrivalChance(s) * 100) + "% por dia)" : "ninguém chega: " + String.join(", ", blockers))));
         var supplies = sim.villages().suppliesMissing(s);
         if (!tier.supplies().isEmpty()) src.sendSystemMessage(Component.literal("Reserva do nível " + new java.util.TreeMap<>(sim.villages().suppliesFor(s))
                 + (supplies.isEmpty() ? " · §acompleta§r" : " · falta " + new java.util.TreeMap<>(supplies))));
