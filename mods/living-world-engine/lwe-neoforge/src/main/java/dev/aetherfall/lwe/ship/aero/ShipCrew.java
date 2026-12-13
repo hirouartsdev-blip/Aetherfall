@@ -57,7 +57,7 @@ final class ShipCrew {
         List<UUID> gunnerIds = new ArrayList<>();
         List<CivilianBody> others = new ArrayList<>();
         List<UUID> otherIds = new ArrayList<>();
-        List<BlockPos> free = freeDeck(ship);
+        List<BlockPos> free = freeDeck(level, ship);
         for (UUID id : ship.crew) {
             Optional<Persona> p = sim.personas().get(id).filter(Persona::alive);
             if (p.isEmpty()) {
@@ -414,7 +414,7 @@ final class ShipCrew {
     }
 
     /** Lugares do convés que não são o posto do capitão, um canhão ou o lugar de um artilheiro. */
-    private static List<BlockPos> freeDeck(AeroShip ship) {
+    private static List<BlockPos> freeDeck(ServerLevel level, AeroShip ship) {
         List<BlockPos> out = new ArrayList<>();
         for (BlockPos d : ship.deck) {
             BlockPos below = d.below();
@@ -424,6 +424,9 @@ final class ShipCrew {
                     || below.equals(ship.engine) || below.equals(ship.burner)
                     || d.equals(ship.crank) || d.equals(ship.crankPost) || d.equals(ship.board); // manivela, quem gira e a portinhola
             for (AeroShip.Cannon c : ship.cannons) taken |= d.equals(c.pos) || d.equals(c.post()) || below.equals(c.pos);
+            // O convés muda depois da montagem (corda instalada, estrago): só vale onde ainda há chão e espaço livre.
+            taken |= d.equals(ship.winch) || level.getBlockState(below).getCollisionShape(level, below).isEmpty()
+                    || !level.getBlockState(d).getCollisionShape(level, d).isEmpty();
             if (!taken) out.add(d);
         }
         return out;

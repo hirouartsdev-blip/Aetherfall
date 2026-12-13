@@ -171,6 +171,7 @@ public final class AeroShips {
             if (f != null) ship.cannons.add(new AeroShip.Cannon(toPlot(pose, w), f));
             else LivingWorld.LOG.warn("Living World: canhão da nave {} não apareceu no plot em {}", ship.id, toPlot(pose, w));
         }
+        ship.restoreUntil = level.getGameTime() + 200;
         // Todos os motores portáteis do modelo recebem carvão juntos (o Akis tem três, o Starter dois).
         for (BlockPos p : engines) ship.extraEngines.add(toPlot(pose, p));
         if (hc != null) {
@@ -381,6 +382,7 @@ public final class AeroShips {
         long now = level.getGameTime();
         for (AeroShip s : data.ships) {
             if (!level.isLoaded(s.helm)) {
+                s.restoreUntil = 0; // ao carregar de novo, confere os blocos que o Sable perde
                 ShipCrew.unloaded(s);
                 continue;
             }
@@ -390,6 +392,20 @@ public final class AeroShips {
             }
             if (s.state == AeroShip.State.WRECKED) continue;
             if (!s.linksTuned) s.linksTuned = tuneLinks(level, s);
+            if (s.restoreUntil == 0) s.restoreUntil = now + 200;
+            if (now < s.restoreUntil && (now + s.id) % 10 == 0) {
+                // Ao montar e ao carregar, o Sable perde alguns blocos (barris, alçapões, tronco, conector de corda: na
+                // Starter, o chão do convés); põe de volta só esses, para não desfazer estrago de batalha.
+                for (int i = 0; i < s.designPos.size(); i++) {
+                    BlockPos p = s.designPos.get(i);
+                    String kind = path(s.designState.get(i));
+                    boolean lost = kind.equals("barrel") || kind.endsWith("_trapdoor") || kind.startsWith("stripped_") || kind.equals("rope_connector");
+                    if (lost && level.getBlockState(p).isAir()) {
+                        level.setBlock(p, s.designState.get(i), Block.UPDATE_ALL);
+                        LivingWorld.LOG.info("Living World: nave {}: bloco {} sumiu na montagem e voltou", s.id, path(s.designState.get(i)));
+                    }
+                }
+            }
             if (s.turnAssist && !Float.isNaN(s.helmCmd)) turnAssist(level, s);
             if (s.state == AeroShip.State.CREWED) ShipRope.tick(level, s, now);
             if (s.state == AeroShip.State.CREWED && (now + s.id) % 20 == 0) {

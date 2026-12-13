@@ -163,8 +163,7 @@ public final class ShipRope {
                 for (int k = 1; k <= 10 && clear; k++) clear = level.getBlockState(w.below(k)).isAir();
                 if (!clear) continue;
                 BlockPos stand = d.relative(dir.getOpposite());
-                boolean standOk = deck.contains(stand) || (level.getBlockState(stand).isAir() && level.getBlockState(stand.above()).isAir()
-                        && !level.getBlockState(stand.below()).isAir());
+                boolean standOk = standable(level, stand);
                 if (!standOk || stand.equals(ship.post) || stand.equals(ship.helm)) continue;
                 double score = d.distSqr(ship.helm); // longe do timão, para não atrapalhar o capitão
                 if (score > bestScore) {
@@ -185,7 +184,7 @@ public final class ShipRope {
                     if (!decor(level.getBlockState(c)) || !level.getBlockState(c.above()).isAir() || !decor(level.getBlockState(w))) continue;
                     boolean clear = true;
                     for (int k = 1; k <= 10 && clear; k++) clear = level.getBlockState(w.below(k)).isAir();
-                    if (!clear || d.equals(ship.post) || d.equals(ship.helm)) continue;
+                    if (!clear || d.equals(ship.post) || d.equals(ship.helm) || !standable(level, d)) continue;
                     double score = d.distSqr(ship.helm);
                     if (score > bestScore) {
                         bestScore = score;
@@ -193,6 +192,31 @@ public final class ShipRope {
                         bestCrank = c;
                         bestStand = d;
                         bestDir = dir;
+                    }
+                }
+            }
+        }
+        if (best == null) {
+            // Convés estreito (a Starter: só o topo do baú de carga, dois blocos de largura): não cabe quem gira atrás
+            // da manivela. A manivela fica na beirada, presa no carretel por fora, e quem gira fica ao lado dela.
+            for (BlockPos d : ship.deck) {
+                for (Direction dir : Direction.Plane.HORIZONTAL) {
+                    BlockPos w = d.relative(dir);
+                    if (!decor(level.getBlockState(w)) || d.equals(ship.post) || d.equals(ship.helm)) continue;
+                    boolean clear = true;
+                    for (int k = 1; k <= 10 && clear; k++) clear = level.getBlockState(w.below(k)).isAir();
+                    if (!clear) continue;
+                    for (Direction sd : new Direction[]{dir.getClockWise(), dir.getCounterClockWise()}) {
+                        BlockPos stand = d.relative(sd);
+                        if (!deck.contains(stand) || !standable(level, stand) || stand.equals(ship.post) || stand.equals(ship.helm)) continue;
+                        double score = d.distSqr(ship.helm);
+                        if (score > bestScore) {
+                            bestScore = score;
+                            best = w;
+                            bestCrank = d;
+                            bestStand = stand;
+                            bestDir = dir;
+                        }
                     }
                 }
             }
@@ -229,6 +253,17 @@ public final class ShipRope {
      * só dá um passo para dentro. Como o carretel fica lá em cima, a manivela fica no convés e o giro sobe por um eixo
      * vertical até uma caixa de engrenagens ao lado do carretel. Nulo se o balão não sobra por fora do casco.
      */
+    /**
+     * Dá para ficar de pé ali o tempo todo: chão firme embaixo (alçapão aberto da escotilha não conta, cai no porão)
+     * e espaço livre para o corpo.
+     */
+    private static boolean standable(ServerLevel level, BlockPos p) {
+        BlockPos below = p.below();
+        return !level.getBlockState(below).getCollisionShape(level, below).isEmpty()
+                && level.getBlockState(p).getCollisionShape(level, p).isEmpty()
+                && level.getBlockState(p.above()).getCollisionShape(level, p.above()).isEmpty();
+    }
+
     /** Enfeite que pode sair para abrir passagem (portinhola na amurada): cerca, corrente, lanterna, alçapão, grade. */
     private static boolean decor(BlockState st) {
         if (st.isAir()) return true;
@@ -282,8 +317,7 @@ public final class ShipRope {
                     for (int k = 1; k <= top && col; k++) col = decor(level.getBlockState(sf.above(k)));
                     if (!col) continue;
                     BlockPos stand = sf.above().relative(dir.getOpposite());
-                    boolean standOk = deck.contains(stand) || (level.getBlockState(stand).isAir() && level.getBlockState(stand.above()).isAir()
-                            && !level.getBlockState(stand.below()).isAir());
+                    boolean standOk = standable(level, stand);
                     if (!standOk || stand.equals(ship.post) || stand.equals(ship.helm)) continue;
                     side = sd;
                     break;
@@ -470,7 +504,9 @@ public final class ShipRope {
         double deck = deckY(level, ship);
         if (r == null || hook.isEmpty()) { abort(level, ship, o, "o gancho ou quem ia descer sumiu"); return; }
         if (body.isEmpty() || Double.isNaN(deck)) return;
-        if (!o.riderAtEdge && atEdge(level, ship, r, hook.get())) o.riderAtEdge = true;
+        // O capitão que vai no gancho fica no timão pilotando a descida; só depois anda até a portinhola.
+        boolean riderIsCaptain = !ship.crew.isEmpty() && ship.crew.get(0).equals(o.rider);
+        if (!riderIsCaptain && !o.riderAtEdge && atEdge(level, ship, r, hook.get())) o.riderAtEdge = true;
         double py = body.get().logicalPose().position().y();
         if (Double.isNaN(o.moorY)) {
             o.cruiseY = Double.isNaN(ship.holdY) ? py : ship.holdY;
@@ -486,9 +522,13 @@ public final class ShipRope {
         if (Math.abs(err) < 1.0 && Math.abs(vy) < 0.2) o.settle++;
         else if (err > 0 && err < 20 && AeroShips.throttle(level, ship) == 0 && Math.abs(vy) < 0.05) o.settle++; // queimador no mínimo e parou (subindo ainda não conta): fica nessa altura
         else o.settle = 0;
-        // Parada na altura (ou no mais baixo que consegue) por 2 s seguidos, ou 1 minuto tentando: solta o gancho.
-        boolean riderIsCaptain = !ship.crew.isEmpty() && ship.crew.get(0).equals(o.rider);
-        if ((o.settle > 40 || ++o.timer > 1200) && (o.riderAtEdge || riderIsCaptain)) {
+        // Parada na altura (ou no mais baixo que consegue) por 2 s seguidos, ou 5 minutos tentando: solta o gancho.
+        if (++o.timer > 6000 && o.settle <= 40 && err > 25) {
+            // Cinco minutos tentando e a nave não desce: a corda não alcançaria o chão daqui.
+            abort(level, ship, o, String.format(java.util.Locale.ROOT, "a nave não conseguiu descer (ainda a %.0f blocos da altura de ancorar)", err));
+            return;
+        }
+        if ((o.settle > 40 || o.timer > 6000) && (o.riderAtEdge || riderIsCaptain)) {
             o.phase = Phase.RIDER_TO_HOOK;
             o.timer = 0;
             say(ship, "nave parada a " + (int) MOOR_HEIGHT + " blocos do chão; " + name(o.rider) + " vai no gancho");
@@ -604,7 +644,11 @@ public final class ShipRope {
         double len = footS(level, rope);
         // Desce o próximo quando quem está na frente já se afastou do topo.
         boolean topFree = o.climbing.stream().noneMatch(c -> (c.down && (c.step == Step.TO_EDGE || c.step == Step.TO_ROPE || c.s < 3)) || (!c.down && c.step == Step.ON_ROPE && c.s < 3) || c.step == Step.JUMP);
-        if (!o.down.isEmpty() && topFree) o.climbing.add(new Climber(o.down.poll(), true));
+        if (!o.down.isEmpty() && topFree) {
+            UUID id = o.down.poll();
+            LivingWorld.LOG.info("Living World: nave {}: {} começa a descer pela corda", ship.id, name(id));
+            o.climbing.add(new Climber(id, true));
+        }
         boolean bottomFree = o.climbing.stream().noneMatch(c -> c.step == Step.ON_ROPE && (c.down ? c.s > len - 3 : true));
         if (!o.up.isEmpty() && bottomFree && o.climbing.stream().noneMatch(c -> !c.down)) {
             UUID id = o.up.poll();
@@ -613,8 +657,11 @@ public final class ShipRope {
         for (var it = o.climbing.iterator(); it.hasNext(); ) {
             Climber c = it.next();
             CivilianBody b = body(c.id);
-            if (b == null) { it.remove(); o.ashore.remove(c.id); continue; }
-            if (tickClimber(level, ship, o, c, b, rope, len)) it.remove();
+            if (b == null) { LivingWorld.LOG.info("Living World: nave {}: {} sumiu da corda", ship.id, name(c.id)); it.remove(); o.ashore.remove(c.id); continue; }
+            if (tickClimber(level, ship, o, c, b, rope, len)) {
+                LivingWorld.LOG.info("Living World: nave {}: {} terminou de {}", ship.id, name(c.id), c.down ? "descer" : "subir");
+                it.remove();
+            }
         }
         shoreLeave(level, o, rope.get(rope.size() - 1), now);
         if (!o.climbing.isEmpty()) {
@@ -702,7 +749,9 @@ public final class ShipRope {
         Vec3 top = rope.get(0);
         // Ia descer mas já está no chão, fora da nave (escorregou da beirada com a nave baixa): conta como em terra.
         double dy = deckY(level, ship);
-        if (c.down && c.step != Step.ON_ROPE && b.onGround() && !Double.isNaN(dy) && b.getY() < dy - 1.5) {
+        if (c.down && c.step != Step.ON_ROPE && !b.catching() && b.onGround() && !Double.isNaN(dy) && b.getY() < dy - 1.5
+                && b.getY() < groundY(level, b.position()) + 0.6) {
+            LivingWorld.LOG.info("Living World: nave {}: {} já estava no chão, conta como em terra", ship.id, name(c.id));
             b.setClimb(null);
             b.setDuty(b.position(), null);
             o.ashore.add(c.id);

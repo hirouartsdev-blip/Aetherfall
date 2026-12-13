@@ -62,6 +62,8 @@ public final class AeroShip {
     public double holdY = Double.NaN;
     /** Altitude de cruzeiro guardada enquanto a corda está ancorada (salva: o servidor pode reiniciar no meio). */
     public double ropeCruiseY = Double.NaN;
+    /** Logo depois de montar, alguns blocos somem do plot (barris, alçapões): até este tick, são recolocados. */
+    public transient long restoreUntil;
     /** Carvão a bordo para o motor. */
     public int coal;
     public State state = State.CREWED;
