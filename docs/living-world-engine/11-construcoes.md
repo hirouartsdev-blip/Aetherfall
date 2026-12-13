@@ -96,3 +96,25 @@ Pedido do dono: nenhuma construção flutuando nem enterrada. Antes do primeiro 
 - **Lote sobre caverna funda.** Não dá para montar esse caso no modelo de teste, que tem só 5 blocos de altura.
 
 **Limitação:** a terra para encher e o que é cavado ainda não passam pelo estoque da vila. A terra cavada não vira recurso e a terra usada não é cobrada.
+
+## Madeira da região, construtores no canteiro e aldeia pequena (2026-12-13)
+
+- **Madeira da região:** a aldeia usa a madeira que mais tem por perto (tronco que ela coleta e que existe no
+  levantamento). As tábuas, portas, escadas e cercas de carvalho da planta viram as da madeira da região
+  (`WoodPalettes`). Se a madeira da região não tiver alguma peça, aquela peça continua de carvalho.
+- **Construtores no canteiro:** com um jogador a até 48 blocos da obra, só sobe bloco se houver construtor a
+  até 9,5 blocos dele; cada construtor põe um bloco por vez, olha para o bloco, mexe o braço e o som toca.
+  Sem jogador perto, a obra continua nos números e os blocos aparecem quando alguém chega.
+- **Aldeia pequena (menos de 12 moradores, até o nível Aldeia):** o foco é crescer. Quem tem ofício que não é
+  de armas (cozinheiro, criador, agricultor...) trabalha metade do tempo no ofício e metade ajudando na obra ou
+  na coleta, enquanto houver comida para pelo menos metade da reserva. Na troca de ofícios por fome, ficam sempre
+  pelo menos 2 coletores e 1 construtor.
+- **Casa do pescador:** a estrutura do jogo não tem cama; o mod acrescenta uma no canto ao lado do baú
+  (`extra_blocks` no JSON da construção).
+- **Construções do Moog's Voyager Structures (LGPL-3.0) e do Create Structures Arise (MIT):** aprovadas pelo
+  dono. O mod só aponta para a estrutura do mod instalado (`mvs:1_21_0/...`, `create_structures_arise:...`);
+  nenhum arquivo é copiado nem distribuído. Sem o mod, a construção é ignorada no carregamento. Usadas: casa,
+  casa de deepslate, celeiro (estábulo), banca vermelha (mercado), poço de carvalho, torre de diorito (vigia),
+  torre do cartógrafo (biblioteca), 3 casas do Arise (precisam de peças do Create; só entram se a aldeia
+  conseguir fabricar os materiais). O planejador pede poço com 6 moradores e mercado com 12, e prefere a
+  planta que a aldeia tem menos vezes, para não repetir a mesma casa em fila.

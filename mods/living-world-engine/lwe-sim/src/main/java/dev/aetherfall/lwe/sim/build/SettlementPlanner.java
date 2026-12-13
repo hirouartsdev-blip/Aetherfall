@@ -54,6 +54,10 @@ public final class SettlementPlanner {
         if (residents >= 8 && !has[BuildingFunction.WORKSHOP.ordinal()]) return Optional.of(new Need(BuildingFunction.WORKSHOP, "oficina"));
         if (species.path().equals("illager") && !has[BuildingFunction.WATCHTOWER.ordinal()])
             return Optional.of(new Need(BuildingFunction.WATCHTOWER, "torre de vigia"));
+        if (residents >= 6 && !has[BuildingFunction.WELL.ordinal()] && bp.plans().stream().anyMatch(p -> p.def().function() == BuildingFunction.WELL))
+            return Optional.of(new Need(BuildingFunction.WELL, "poço"));
+        if (residents >= 12 && !has[BuildingFunction.MARKET.ordinal()] && bp.plans().stream().anyMatch(p -> p.def().function() == BuildingFunction.MARKET))
+            return Optional.of(new Need(BuildingFunction.MARKET, "banca de mercado"));
         if (residents >= 20 && !has[BuildingFunction.LIBRARY.ordinal()]) return Optional.of(new Need(BuildingFunction.LIBRARY, "biblioteca"));
         if (residents >= 20 && !has[BuildingFunction.TEMPLE.ordinal()]) return Optional.of(new Need(BuildingFunction.TEMPLE, "templo"));
         // Camas sobrando chamam moradores novos (até o teto do nível).
@@ -94,7 +98,11 @@ public final class SettlementPlanner {
         // Aldeia pequena começa pelo mais simples; aldeia grande prefere os prédios maiores.
         Comparator<BuildingPlan> cost = Comparator.comparingInt(p -> p.materials().values().stream().mapToInt(Integer::intValue).sum());
         Comparator<BuildingPlan> byPriority = Comparator.comparingInt(p -> p.def().priority());
-        options.sort(residents < 10 ? byPriority.thenComparing(cost) : byPriority.reversed().thenComparing(cost));
+        // Variedade: a planta que a aldeia já tem menos vezes vem antes (não repete a mesma casa em fila).
+        java.util.Map<Key, Integer> built = new java.util.HashMap<>();
+        for (Building b : s.buildings()) built.merge(b.plan(), 1, Integer::sum);
+        Comparator<BuildingPlan> fresh = Comparator.comparingInt(p -> built.getOrDefault(p.id(), 0));
+        options.sort(fresh.thenComparing(residents < 10 ? byPriority.thenComparing(cost) : byPriority.reversed().thenComparing(cost)));
         for (BuildingPlan p : options) {
             Optional<Key> used = bp.plan(p.id()).filter(orig -> orig != p).isPresent() ? wood : Optional.empty();
             Optional<Building> placed = place(s, p, random, now, used);

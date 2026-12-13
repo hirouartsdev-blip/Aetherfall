@@ -57,6 +57,11 @@ Um mundo vivo no Aetherfall. Civilizações existem sem o jogador: crescem, cons
 | Mineração em grupo (2-3 + escolta, de noite também, monstros, blocos reais perto de jogador) | Pronto; testado na simulação e dentro do jogo | [15](15-mineracao-e-vila.md) |
 | Evolução da vila, guardas por nível, moradores novos, reserva de suprimentos | Pronto na simulação | [15](15-mineracao-e-vila.md) |
 | Criador leva animal selvagem na guia até o estábulo; estábulo segue o rebanho | Pronto; testado dentro do jogo | [15](15-mineracao-e-vila.md) |
+| Madeira da região nas construções (abeto numa floresta de abeto) | Pronto; testado na simulação e dentro do jogo | [11](11-construcoes.md) |
+| Construtores no canteiro: com jogador perto, cada bloco é colocado por um construtor ao alcance | Pronto; testado dentro do jogo | [11](11-construcoes.md) |
+| Aldeia pequena (menos de 12 moradores) foca no crescimento: cozinheiro, criador etc. ajudam na obra e na coleta metade do tempo | Pronto na simulação | [11](11-construcoes.md) |
+| Casa do pescador com cama (bloco extra acrescentado pelo mod) | Pronto | [11](11-construcoes.md) |
+| Construções aprovadas do Moog's e do Create Structures Arise usadas do mod instalado (sem copiar arquivos); poço com 6 moradores, mercado com 12; variedade de casas | Feito; falta teste no pack | [11](11-construcoes.md) |
 
 ## O que falta (em ordem)
 
@@ -77,7 +82,7 @@ Outras etapas (esta IA). Pedidos do dono em 2026-12-13, que entram na ordem abai
 3. ~~Mineração em grupo~~: feito ([15](15-mineracao-e-vila.md)).
 4. ~~Evolução da vila e reserva de suprimentos~~: feito ([15](15-mineracao-e-vila.md)). Falta: fabricar flechas; reserva com a madeira da região.
 5. ~~Captura de animais com guia até o estábulo~~: feito ([15](15-mineracao-e-vila.md#animais-levados-na-guia-até-o-estábulo)). Falta: roubo de animal da vila gerar memória.
-6. **Trabalhadores no canteiro de obra** e madeira da região nas construções (abeto numa floresta de abeto).
+6. ~~Trabalhadores no canteiro de obra e madeira da região~~: feito. Falta: fotos do vilarejo crescendo (em andamento) e teste das construções do Moog's/Arise no pack.
 7. **E6d — depósito:** bloco com o estoque da sociedade; roubar ou doar gera memória nos NPCs.
 8. Ruas entre as casas.
 9. **Fase 5 — unidades novas:** Villager bombado (Campeão), Pillager bombado (Bruto), Pillager mecânico, Pillager estudioso, Pillager mago (Iron's Spells, opcional), Golem dos Pillagers. Modelos e texturas próprios, mostrados ao dono antes.
