@@ -200,6 +200,7 @@ public final class ShipSupply {
             st.lastBatch = now;
             int moved = batch(sim, port, ship, st, now);
             if (full(ship)) finish(ship, "carga completa em " + port.name());
+            else if (moved == 0 && lacking(ship).isEmpty()) finish(ship, "completou o que " + port.name() + " tinha");
             else if (moved == 0) startParking(level, ship, st, port, now);
             return;
         }
@@ -219,9 +220,14 @@ public final class ShipSupply {
             return;
         }
         // Parada perto de uma vila amiga: completa o que falta.
-        if (faction.isPresent() && ship.target == null && !full(ship)) {
+        // Só vale a pena com uma falta de verdade (não por cada carvão queimado parada), e no máximo a cada 2 min.
+        boolean worth = ship.coal <= COAL_CAP - 6 || (!ship.cannons.isEmpty() && ship.ammo <= AMMO_CAP - 8) || ship.repairStock <= REPAIR_CAP - 8;
+        if (faction.isPresent() && ship.target == null && worth) {
             Settlement port = nearestFriendly(sim, faction.get(), dim, p.x(), p.z(), TOP_OFF);
-            if (port != null && hasAnything(port)) start(ship, st, port, p.x(), p.y(), p.z(), false);
+            if (port != null && hasAnything(port)) {
+                start(ship, st, port, p.x(), p.y(), p.z(), false);
+                st.nextTry = now + 2400;
+            }
         }
     }
 
