@@ -96,6 +96,7 @@ final class ShipRepair {
             return true;
         }
         job.progress += 5;
+        b.busyHands(CivilianBody.HANDS_WORK, 15); // martelando o bloco
         if (job.progress % 20 == 0) {
             b.triggerAnim("action", "attack");
             level.playSound(null, target.x, target.y, target.z, ship.designState.get(job.index).getSoundType().getHitSound(),

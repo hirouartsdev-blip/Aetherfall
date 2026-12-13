@@ -58,6 +58,9 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
     private static final EntityDataAccessor<Boolean> EATING = SynchedEntityData.defineId(CivilianBody.class, EntityDataSerializers.BOOLEAN);
     /** Agarrado numa corda (pose de escalada, sem animação de andar). */
     private static final EntityDataAccessor<Boolean> ON_ROPE = SynchedEntityData.defineId(CivilianBody.class, EntityDataSerializers.BOOLEAN);
+    /** Mãos ocupadas de verdade: 0 nada, 1 trabalho (martelar, cavar), 2 girando uma manivela. */
+    private static final EntityDataAccessor<Byte> HANDS = SynchedEntityData.defineId(CivilianBody.class, EntityDataSerializers.BYTE);
+    public static final byte HANDS_WORK = 1, HANDS_CRANK = 2;
 
     static final RawAnimation IDLE = RawAnimation.begin().thenLoop("idle");
     static final RawAnimation WALK = RawAnimation.begin().thenLoop("walk");
@@ -67,6 +70,7 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
     static final RawAnimation EAT = RawAnimation.begin().thenLoop("eat");
     static final RawAnimation ATTACK = RawAnimation.begin().thenPlay("attack");
     static final RawAnimation CLIMB = RawAnimation.begin().thenLoop("climb");
+    static final RawAnimation CRANK = RawAnimation.begin().thenLoop("crank");
 
     private final AnimatableInstanceCache geoCache = GeckoLibUtil.createInstanceCache(this);
     private int eatingTicks;
@@ -116,6 +120,7 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
         builder.define(ACTIVITY, (byte) -1);
         builder.define(EATING, false);
         builder.define(ON_ROPE, false);
+        builder.define(HANDS, (byte) 0);
     }
 
     @Override
@@ -170,6 +175,21 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
         entityData.set(ACTIVITY, (byte) a.ordinal());
     }
 
+    private int handsTicks;
+
+    /**
+     * Mãos ocupadas por mais {@code ticks} (quem está fazendo algo chama de novo enquanto faz). Sem isso o corpo
+     * fica parado com as mãos livres: a animação de trabalho só toca quando há trabalho de verdade.
+     */
+    public void busyHands(byte kind, int ticks) {
+        handsTicks = Math.max(handsTicks, ticks);
+        if (entityData.get(HANDS) != kind) entityData.set(HANDS, kind);
+    }
+
+    public byte hands() {
+        return entityData.get(HANDS);
+    }
+
     public boolean isEating() {
         return entityData.get(EATING);
     }
@@ -191,13 +211,16 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
             String pose = tag.getString("LwePose").toUpperCase(java.util.Locale.ROOT);
             if (pose.equals("EAT")) startEating(Integer.MAX_VALUE);
             else for (Activity a : Activity.values()) if (a.name().equals(pose)) setActivity(a);
+            if (pose.equals("WORK")) busyHands(HANDS_WORK, Integer.MAX_VALUE);
         }
     }
 
     @Override
     public void aiStep() {
         super.aiStep();
+        if (softLanding && onGround()) softLanding = false;
         if (!level().isClientSide && eatingTicks > 0 && --eatingTicks == 0) entityData.set(EATING, false);
+        if (!level().isClientSide && handsTicks > 0 && --handsTicks == 0) entityData.set(HANDS, (byte) 0);
     }
 
     // ------------------------------------------------------------------ SmartBrainLib
@@ -247,8 +270,21 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
     /** Velocidade de escalada em blocos por tick. */
     private static final double CLIMB_SPEED = 0.12;
 
+    /** Acabou de largar a corda (ou a nave): o primeiro pouso não machuca, mesmo se a nave balançou. */
+    private boolean softLanding;
+
+    @Override
+    public boolean causeFallDamage(float distance, float multiplier, net.minecraft.world.damagesource.DamageSource source) {
+        if (softLanding) {
+            softLanding = false;
+            return false;
+        }
+        return super.causeFallDamage(distance, multiplier, source);
+    }
+
     /** Liga a escalada até {@code target} (posição dos pés no mundo); nulo volta a andar normalmente. */
     public void setClimb(@javax.annotation.Nullable net.minecraft.world.phys.Vec3 target) {
+        if (target == null && climbTarget != null) softLanding = true;
         this.climbTarget = target;
         if (target == null) setOnRope(null);
         if (target == null && isNoGravity()) {
@@ -425,7 +461,9 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
                 return state.setAndContinue(getDeltaMovement().horizontalDistanceSqr() > 0.012 ? RUN : WALK);
             }
             if (a == Activity.SLEEP) return state.setAndContinue(SLEEP);
-            if (a == Activity.WORK) return state.setAndContinue(WORK);
+            // Trabalho só com as mãos ocupadas de verdade; estar "no serviço" sem nada nas mãos é ficar parado.
+            if (hands() == HANDS_CRANK) return state.setAndContinue(CRANK);
+            if (hands() == HANDS_WORK) return state.setAndContinue(WORK);
             return state.setAndContinue(IDLE);
         }));
         controllers.add(new AnimationController<>(this, "action", 0, state -> PlayState.STOP)

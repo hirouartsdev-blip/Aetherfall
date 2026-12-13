@@ -402,11 +402,12 @@ public final class ShipRope {
         Vec3 h = hook.get();
         grip(level, ship, r, h.add(0, 1.4, 0), h.add(ON_HOOK));
         double ground = groundY(level, h);
-        boolean down = h.y - ground < 1.3;
-        if (!down) crank(level, ship, o, false);
+        // No chão só quando o gancho chegou e quem vai nele está agarrado nele (não ficou para trás, no ar).
+        boolean near = h.y - ground < 1.3, down = near && r.distanceToClimbSqr() < 0.36;
+        if (!near) crank(level, ship, o, false);
         else crankerStandBy(level, ship, o);
         // Corda no fim (alcance máximo) ou o gancho não desce mais: desiste e sobe.
-        if (!Double.isNaN(o.lastHookY) && o.lastHookY - h.y < 0.005 && !down) {
+        if (!Double.isNaN(o.lastHookY) && o.lastHookY - h.y < 0.005 && !near) {
             if (++o.stall > 200) { o.phase = Phase.RAISING; o.status = "a corda não alcança o chão: recolhendo"; return; }
         } else o.stall = 0;
         o.lastHookY = h.y;
@@ -426,7 +427,7 @@ public final class ShipRope {
         CivilianBody r = body(o.rider);
         crankerStandBy(level, ship, o);
         if (r == null) { abort(level, ship, o, "quem desceu sumiu"); return; }
-        if (o.timer % 8 == 0) r.swing(InteractionHand.MAIN_HAND);
+        r.busyHands(CivilianBody.HANDS_WORK, 5); // fincando o poste
         if (--o.timer > 0) return;
         BlockPos fence = o.post.below();
         if (level.getBlockState(fence).canBeReplaced()) level.setBlock(fence, Blocks.SPRUCE_FENCE.defaultBlockState(), Block.UPDATE_ALL);
@@ -630,7 +631,7 @@ public final class ShipRope {
         Vec3 post = Vec3.atCenterOf(o.post);
         r.setDuty(new Vec3(post.x - 0.9, o.post.getY() - 1, post.z), post);
         if (r.distanceToPostSqr() > 0.4) return;
-        r.swing(InteractionHand.MAIN_HAND);
+        r.busyHands(CivilianBody.HANDS_WORK, 20); // desamarrando
         BlockPos hook = FreeRope.release(level, o.post, post.add(0, 1.2, 0));
         if (hook == null) { abort(level, ship, o, "não consegui soltar a corda do poste"); return; }
         ship.hook = hook;
@@ -701,7 +702,7 @@ public final class ShipRope {
         k.setDuty(at, handle);
         if (k.distanceToPostSqr() > 0.6) return;
         if (level.getBlockEntity(ship.crank) instanceof HandCrankBlockEntity hc) hc.turn(back);
-        if (level.getGameTime() % 6 == 0) k.swing(InteractionHand.MAIN_HAND);
+        k.busyHands(CivilianBody.HANDS_CRANK, 5);
     }
 
     private static void crankerStandBy(ServerLevel level, AeroShip ship, Op o) {

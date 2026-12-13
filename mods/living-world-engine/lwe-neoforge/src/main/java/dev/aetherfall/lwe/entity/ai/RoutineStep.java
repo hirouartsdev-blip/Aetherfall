@@ -99,6 +99,7 @@ public class RoutineStep extends ExtendedBehaviour<CivilianBody> {
         }
         body.getNavigation().stop();
         body.getLookControl().setLookAt(Vec3.atCenterOf(t.above()));
+        body.busyHands(CivilianBody.HANDS_WORK, 50); // machado na árvore
         if (body.choppingSince() < 0) {
             body.startChopping(now);
             body.triggerAnim("action", "attack");
