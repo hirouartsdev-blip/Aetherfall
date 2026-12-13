@@ -69,13 +69,26 @@ public final class SettlementPlanner {
      */
     public static Optional<Building> next(Settlement s, Blueprints bp, int residents, Key species,
                                           Predicate<BuildingPlan> feasible, SplittableRandom random, long now) {
+        return next(s, bp, residents, species, Optional.empty(), feasible, random, now);
+    }
+
+    /**
+     * Como {@link #next(Settlement, Blueprints, int, Key, Predicate, SplittableRandom, long)}, com a madeira da
+     * região no lugar do carvalho das plantas (os materiais e a viabilidade já contam com ela).
+     */
+    public static Optional<Building> next(Settlement s, Blueprints bp, int residents, Key species, Optional<Key> wood,
+                                          Predicate<BuildingPlan> feasible, SplittableRandom random, long now) {
         if (s.activeBuilding().isPresent()) return Optional.empty();
         Optional<Need> need = need(s, bp, residents, species);
         if (need.isEmpty()) return Optional.empty();
         BuildingFunction f = need.get().function();
         List<BuildingPlan> options = new ArrayList<>();
         for (BuildingPlan p : bp.plans()) {
-            if (p.def().function() == f && p.buildable() && p.def().builtBy(species) && feasible.test(p)) options.add(p);
+            if (p.def().function() != f || !p.buildable() || !p.def().builtBy(species)) continue;
+            if (f == BuildingFunction.HOUSING && p.beds() == 0) continue; // moradia sem cama não abriga ninguém
+            BuildingPlan local = bp.withWood(p, wood);
+            if (feasible.test(local)) options.add(local);
+            else if (local != p && feasible.test(p)) options.add(p); // sem a madeira da região, vai de carvalho
         }
         if (options.isEmpty()) return Optional.empty();
         // Aldeia pequena começa pelo mais simples; aldeia grande prefere os prédios maiores.
@@ -83,7 +96,8 @@ public final class SettlementPlanner {
         Comparator<BuildingPlan> byPriority = Comparator.comparingInt(p -> p.def().priority());
         options.sort(residents < 10 ? byPriority.thenComparing(cost) : byPriority.reversed().thenComparing(cost));
         for (BuildingPlan p : options) {
-            Optional<Building> placed = place(s, p, random, now);
+            Optional<Key> used = bp.plan(p.id()).filter(orig -> orig != p).isPresent() ? wood : Optional.empty();
+            Optional<Building> placed = place(s, p, random, now, used);
             if (placed.isPresent()) {
                 s.buildings().add(placed.get());
                 return placed;
@@ -128,8 +142,12 @@ public final class SettlementPlanner {
 
     /** Acha um lote livre no anel em volta do centro, dentro do raio. */
     static Optional<Building> place(Settlement s, BuildingPlan p, SplittableRandom random, long now) {
+        return place(s, p, random, now, Optional.empty());
+    }
+
+    static Optional<Building> place(Settlement s, BuildingPlan p, SplittableRandom random, long now, Optional<Key> wood) {
         return spot(s, p, random, null, (ox, oz, w, d, r) -> true)
-                .map(v -> Building.planned(new UUID(random.nextLong(), random.nextLong()), p, v[0], v[1], v[2], now));
+                .map(v -> Building.planned(new UUID(random.nextLong(), random.nextLong()), p, v[0], v[1], v[2], now, wood));
     }
 
     /** Primeiro lote livre (sem contar {@code ignore}) que passa em {@code check}: {x, z, rotação}. */

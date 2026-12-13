@@ -7,6 +7,7 @@ import dev.aetherfall.lwe.sim.persist.Codecs;
 
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Optional;
 import java.util.UUID;
 
 /**
@@ -46,9 +47,18 @@ public final class Building {
             Codec.unboundedMap(Key.CODEC, Codec.INT).optionalFieldOf("delivered", Map.of()).forGetter(b -> b.delivered),
             Stage.CODEC.optionalFieldOf("stage", Stage.PLANNED).forGetter(Building::stage),
             Codec.LONG.optionalFieldOf("started_at", 0L).forGetter(Building::startedAt),
-            Codec.INT.optionalFieldOf("placed", 0).forGetter(Building::placed),
-            Codec.STRING.optionalFieldOf("blocked", "").forGetter(Building::blocked)
-    ).apply(i, Building::new));
+            World.MAP_CODEC.forGetter(b -> new World(b.placed, b.blocked, b.wood))
+    ).apply(i, (id, plan, x, y, z, rot, sx, sz, steps, done, needed, delivered, stage, started, w) ->
+            new Building(id, plan, x, y, z, rot, sx, sz, steps, done, needed, delivered, stage, started, w.placed(), w.blocked(), w.wood())));
+
+    /** Campos do lado do mundo (no save ficam soltos, junto dos outros: o formato antigo continua valendo). */
+    private record World(int placed, String blocked, Optional<Key> wood) {
+        static final com.mojang.serialization.MapCodec<World> MAP_CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
+                Codec.INT.optionalFieldOf("placed", 0).forGetter(World::placed),
+                Codec.STRING.optionalFieldOf("blocked", "").forGetter(World::blocked),
+                Key.CODEC.optionalFieldOf("wood").forGetter(World::wood)
+        ).apply(i, World::new));
+    }
 
     private final UUID id;
     private final Key plan;
@@ -64,6 +74,8 @@ public final class Building {
     private final Map<Key, Integer> delivered;
     private Stage stage;
     private final long startedAt;
+    /** Madeira usada no lugar do carvalho da planta (vazio: a da planta). */
+    private final Optional<Key> wood;
 
     public Building(UUID id, Key plan, int x, int y, int z, int rotation, int sizeX, int sizeZ, int steps, int done,
                     Map<Key, Integer> needed, Map<Key, Integer> delivered, Stage stage, long startedAt) {
@@ -72,6 +84,13 @@ public final class Building {
 
     public Building(UUID id, Key plan, int x, int y, int z, int rotation, int sizeX, int sizeZ, int steps, int done,
                     Map<Key, Integer> needed, Map<Key, Integer> delivered, Stage stage, long startedAt, int placed, String blocked) {
+        this(id, plan, x, y, z, rotation, sizeX, sizeZ, steps, done, needed, delivered, stage, startedAt, placed, blocked, Optional.empty());
+    }
+
+    public Building(UUID id, Key plan, int x, int y, int z, int rotation, int sizeX, int sizeZ, int steps, int done,
+                    Map<Key, Integer> needed, Map<Key, Integer> delivered, Stage stage, long startedAt, int placed, String blocked,
+                    Optional<Key> wood) {
+        this.wood = wood;
         this.id = id;
         this.plan = plan;
         this.x = x;
@@ -96,6 +115,13 @@ public final class Building {
                 p.steps(), 0, p.materials(), Map.of(), Stage.PLANNED, now);
     }
 
+    /** Planejada com outra madeira: {@code p} já vem com os materiais trocados ({@link Blueprints#withWood}). */
+    public static Building planned(UUID id, BuildingPlan p, int x, int z, int rotation, long now, Optional<Key> wood) {
+        boolean turned = (rotation & 1) == 1;
+        return new Building(id, p.id(), x, UNSITED, z, rotation, turned ? p.sizeZ() : p.sizeX(), turned ? p.sizeX() : p.sizeZ(),
+                p.steps(), 0, p.materials(), Map.of(), Stage.PLANNED, now, 0, "", wood);
+    }
+
     public UUID id() { return id; }
     public Key plan() { return plan; }
     /** Canto do lote (menor x e z, já com a rotação aplicada ao tamanho). */
@@ -109,6 +135,7 @@ public final class Building {
     public int done() { return done; }
     public Stage stage() { return stage; }
     public long startedAt() { return startedAt; }
+    public Optional<Key> wood() { return wood; }
     public boolean sited() { return y != UNSITED; }
     public Map<Key, Integer> needed() { return needed; }
     public Map<Key, Integer> delivered() { return java.util.Collections.unmodifiableMap(delivered); }

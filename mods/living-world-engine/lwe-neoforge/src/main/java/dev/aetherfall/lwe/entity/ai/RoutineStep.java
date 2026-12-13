@@ -104,9 +104,17 @@ public class RoutineStep extends ExtendedBehaviour<CivilianBody> {
                 }
             }
             case WORK -> {
-                WorkKind kind = body.profession().map(ProfessionDef::work).orElse(WorkKind.HAUL);
+                WorkKind kind = sim.workNow(p, gameTime).orElse(WorkKind.HAUL); // numa vila pequena, todos ajudam na obra
                 if (kind == WorkKind.HERD && home.isPresent()
                         && dev.aetherfall.lwe.gather.Herder.step(body, level, sim, home.get(), gameTime)) return;
+                if (kind == WorkKind.BUILD && home.isPresent()) {
+                    // No canteiro: fica na beira do lote, do lado do próximo bloco (quem põe é o BuildPlacer).
+                    var site = dev.aetherfall.lwe.build.BuildPlacer.crewSpot(level, home.get());
+                    if (site.isPresent()) {
+                        goTo(body, level, site.get(), 0.7f);
+                        return;
+                    }
+                }
                 if (kind == WorkKind.PATROL) walk(body, level, random(body, anchor, radius), 0.6f);
                 else goTo(body, level, spot(p.id(), anchor, radius * 0.6, 2), 0.7f);
             }

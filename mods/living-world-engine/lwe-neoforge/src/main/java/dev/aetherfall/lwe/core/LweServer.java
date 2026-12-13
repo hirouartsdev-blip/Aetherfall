@@ -40,6 +40,7 @@ public final class LweServer {
     private static volatile List<BuildingDef> buildingDefs = List.of();
     /** Blocos de cada construção, na ordem de obra (só do lado do jogo; a simulação vê o BuildingPlan). */
     private final java.util.Map<Key, Blueprint> blueprintBlocks = new java.util.HashMap<>();
+    private dev.aetherfall.lwe.build.WoodPalettes woodPalettes = new dev.aetherfall.lwe.build.WoodPalettes(java.util.Map.of());
 
     private final MinecraftServer server;
     private final LweSavedData saved;
@@ -165,12 +166,28 @@ public final class LweServer {
                 LivingWorld.LOG.warn("Living World: construção {} ignorada — estrutura {} não existe", def.id(), def.template());
                 continue;
             }
-            blueprintBlocks.put(def.id(), bp.get());
-            BuildingPlan plan = BlueprintAnalyzer.analyze(def, bp.get());
+            Blueprint full = BlueprintReader.withExtras(bp.get(), def.extraBlocks(),
+                    server.registryAccess().lookupOrThrow(net.minecraft.core.registries.Registries.BLOCK));
+            blueprintBlocks.put(def.id(), full);
+            BuildingPlan plan = BlueprintAnalyzer.analyze(def, full);
             raw.add(plan);
             needed.addAll(plan.materials().keySet());
         }
-        MaterialBooks.Result mats = MaterialBooks.resolve(needed, base, server.getRecipeManager(), server.registryAccess());
+        // Madeira da região: cada tronco coletável que não é carvalho ganha uma paleta (tábua de carvalho →
+        // tábua dessa madeira...). Os materiais novos entram na busca de receitas junto com os da planta.
+        java.util.Set<Key> logs = new java.util.LinkedHashSet<>();
+        okGather.stream().filter(g -> g.regrowthPerDay() > 0f).forEach(g -> logs.add(g.item()));
+        var woodCandidates = dev.aetherfall.lwe.build.WoodPalettes.itemCandidates(needed, logs);
+        java.util.Set<Key> allNeeded = new java.util.HashSet<>(needed);
+        woodCandidates.values().forEach(m -> allNeeded.addAll(m.values()));
+        MaterialBooks.Result mats = MaterialBooks.resolve(allNeeded, base, server.getRecipeManager(), server.registryAccess());
+        java.util.Map<Key, java.util.Map<Key, Key>> woods = new java.util.LinkedHashMap<>();
+        woodCandidates.forEach((log, pal) -> {
+            java.util.Map<Key, Key> ok = new java.util.LinkedHashMap<>();
+            pal.forEach((from, to) -> { if (!mats.unobtainable().contains(to)) ok.put(from, to); });
+            if (!ok.isEmpty()) woods.put(log, ok);
+        });
+        woodPalettes = new dev.aetherfall.lwe.build.WoodPalettes(woods);
         List<BuildingPlan> plans = new java.util.ArrayList<>();
         for (BuildingPlan p : raw) {
             java.util.Set<Key> missing = new java.util.TreeSet<>(java.util.Comparator.comparing(Key::toString));
@@ -179,10 +196,13 @@ public final class LweServer {
                     p.beds(), p.storage(), missing));
             if (!missing.isEmpty()) LivingWorld.LOG.info("Living World: {} ainda não construível — faltam {}", p.id(), missing);
         }
-        sim.setBlueprints(new Blueprints(plans, List.copyOf(mats.recipes().values())));
-        LivingWorld.LOG.info("Living World: {} construções ({} construíveis), {} receitas de material",
-                plans.size(), plans.stream().filter(BuildingPlan::buildable).count(), mats.recipes().size());
+        sim.setBlueprints(new Blueprints(plans, List.copyOf(mats.recipes().values()), woods));
+        LivingWorld.LOG.info("Living World: {} construções ({} construíveis), {} receitas de material, {} madeiras da região",
+                plans.size(), plans.stream().filter(BuildingPlan::buildable).count(), mats.recipes().size(), woods.size());
     }
+
+    /** Troca de carvalho pela madeira da obra (vazio até as plantas serem lidas). */
+    public dev.aetherfall.lwe.build.WoodPalettes woodPalettes() { return woodPalettes; }
 
     public java.util.Optional<Blueprint> blueprintBlocks(Key building) {
         return java.util.Optional.ofNullable(blueprintBlocks.get(building));

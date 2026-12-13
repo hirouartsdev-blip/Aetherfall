@@ -412,6 +412,7 @@ public final class LweCommands {
             src.sendSystemMessage(Component.literal("Árvores: a derrubar no mundo " + new java.util.TreeMap<>(farm.fellDebt())
                     + " · mudas crescendo " + farm.saplings().size() + (st.isEmpty() ? "" : " · " + st)));
         }
+        src.sendSystemMessage(Component.literal("Madeira das construções: " + sim.regionalWood(s).map(Key::toString).orElse("carvalho (a das plantas)")));
         var tier = s.tier();
         var nextCheck = sim.villages().check(s, tier.next());
         src.sendSystemMessage(Component.literal("Nível: §6" + tier.label() + "§r (até " + tier.maxResidents() + " moradores, "
@@ -421,12 +422,13 @@ public final class LweCommands {
         src.sendSystemMessage(Component.literal("Moradores novos: " + sim.villages().beds(s) + " camas · "
                 + (blockers.isEmpty() ? "§apode chegar gente§r" : "ninguém chega: " + String.join(", ", blockers))));
         var supplies = sim.villages().suppliesMissing(s);
-        if (!tier.supplies().isEmpty()) src.sendSystemMessage(Component.literal("Reserva do nível " + new java.util.TreeMap<>(tier.supplies())
+        if (!tier.supplies().isEmpty()) src.sendSystemMessage(Component.literal("Reserva do nível " + new java.util.TreeMap<>(sim.villages().suppliesFor(s))
                 + (supplies.isEmpty() ? " · §acompleta§r" : " · falta " + new java.util.TreeMap<>(supplies))));
         for (var b : s.buildings()) {
             src.sendSystemMessage(Component.literal(String.format(Locale.ROOT, "Obra %s · %s · %d/%d no papel · %d no mundo · lote %d, %s, %d%s",
                     b.plan().path(), b.stage().name().toLowerCase(Locale.ROOT), b.done(), b.steps(), b.placed(), b.x(),
-                    b.sited() ? String.valueOf(b.y()) : "?", b.z(), b.blocked().isEmpty() ? "" : " · §cparada: " + b.blocked() + "§r")));
+                    b.sited() ? String.valueOf(b.y()) : "?", b.z(), (b.wood().map(w -> " · de " + w.path()).orElse(""))
+                            + (b.blocked().isEmpty() ? "" : " · §cparada: " + b.blocked() + "§r"))));
         }
         List<String> problems = s.ledger().reconcile(stock);
         src.sendSystemMessage(Component.literal(problems.isEmpty() ? "Livro-caixa: §aem dia§r" : "Livro-caixa: §cdivergente§r " + problems));

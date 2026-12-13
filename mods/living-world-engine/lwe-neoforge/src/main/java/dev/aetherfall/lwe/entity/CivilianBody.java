@@ -270,6 +270,17 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
         return net.minecraft.util.Mth.lerp(partial, helmGripPrev, helmGrip);
     }
 
+    /** Item que o construtor segura enquanto põe blocos (some sozinho quando ele para). */
+    private int workItemTicks;
+
+    /** Segura {@code stack} na mão por alguns segundos (o bloco que está colocando). Nunca cai no chão. */
+    public void holdForWork(net.minecraft.world.item.ItemStack stack) {
+        if (!getMainHandItem().isEmpty() && workItemTicks <= 0) return; // já segura outra coisa (arma de guarda...)
+        setItemSlot(net.minecraft.world.entity.EquipmentSlot.MAINHAND, stack);
+        setDropChance(net.minecraft.world.entity.EquipmentSlot.MAINHAND, 0f);
+        workItemTicks = 60;
+    }
+
     public boolean isEating() {
         return entityData.get(EATING);
     }
@@ -301,6 +312,8 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
         if (level().isClientSide) tickHelmSmoothing();
         if (!level().isClientSide && eatingTicks > 0 && --eatingTicks == 0) entityData.set(EATING, false);
         if (!level().isClientSide && handsTicks > 0 && --handsTicks == 0) entityData.set(HANDS, (byte) 0);
+        if (!level().isClientSide && workItemTicks > 0 && --workItemTicks == 0)
+            setItemSlot(net.minecraft.world.entity.EquipmentSlot.MAINHAND, net.minecraft.world.item.ItemStack.EMPTY);
     }
 
     // ------------------------------------------------------------------ SmartBrainLib

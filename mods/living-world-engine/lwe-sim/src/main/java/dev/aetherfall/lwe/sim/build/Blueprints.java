@@ -18,10 +18,24 @@ public final class Blueprints {
     public static final Blueprints EMPTY = new Blueprints(List.of(), List.of());
 
     private final Map<Key, BuildingPlan> plans = new LinkedHashMap<>();
+    /** Tronco da região → (item de carvalho da planta → item dessa madeira). Só pares que a aldeia sabe fazer. */
+    private final Map<Key, Map<Key, Key>> woods;
     private final List<CookRecipe> recipes;
     private final Map<Key, CookRecipe> byOutput = new LinkedHashMap<>();
 
     public Blueprints(List<BuildingPlan> plans, List<CookRecipe> recipes) {
+        this(plans, recipes, Map.of());
+    }
+
+    /**
+     * @param woods  para cada tronco que dá para usar no lugar do carvalho, o que vira o quê
+     *               (minecraft:oak_planks → minecraft:spruce_planks...). Vem do lado do jogo, que confere o
+     *               registro de itens e as receitas.
+     */
+    public Blueprints(List<BuildingPlan> plans, List<CookRecipe> recipes, Map<Key, Map<Key, Key>> woods) {
+        Map<Key, Map<Key, Key>> w = new LinkedHashMap<>();
+        woods.forEach((k, v) -> w.put(k, Map.copyOf(v)));
+        this.woods = Collections.unmodifiableMap(w);
         for (BuildingPlan p : plans) this.plans.put(p.id(), p);
         this.recipes = List.copyOf(recipes);
         for (CookRecipe r : recipes) byOutput.putIfAbsent(r.output(), r);
@@ -71,6 +85,25 @@ public final class Blueprints {
         for (CookRecipe.Ingredient in : r.inputs()) {
             expand(pick(in, have, raw), batches * in.count(), have, raw, used, out, depth + 1);
         }
+    }
+
+    /** Troncos que podem trocar o carvalho das plantas. */
+    public java.util.Set<Key> woods() { return woods.keySet(); }
+
+    /** O que vira o quê com esta madeira (vazio: fica tudo de carvalho). */
+    public Map<Key, Key> palette(Key wood) { return woods.getOrDefault(wood, Map.of()); }
+
+    /**
+     * A mesma construção feita com outra madeira: os materiais de carvalho viram os desta madeira. Sem
+     * paleta para ela, devolve a planta como está.
+     */
+    public BuildingPlan withWood(BuildingPlan p, java.util.Optional<Key> wood) {
+        if (wood.isEmpty()) return p;
+        Map<Key, Key> pal = palette(wood.get());
+        if (pal.isEmpty()) return p;
+        Map<Key, Integer> mats = new LinkedHashMap<>();
+        p.materials().forEach((k, n) -> mats.merge(pal.getOrDefault(k, k), n, Integer::sum));
+        return new BuildingPlan(p.def(), p.sizeX(), p.sizeY(), p.sizeZ(), p.steps(), mats, p.stations(), p.beds(), p.storage(), p.missing());
     }
 
     public Collection<BuildingPlan> plans() { return Collections.unmodifiableCollection(plans.values()); }

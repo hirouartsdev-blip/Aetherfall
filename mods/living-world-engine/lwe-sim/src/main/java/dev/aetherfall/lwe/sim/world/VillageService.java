@@ -224,9 +224,19 @@ public final class VillageService {
     // ------------------------------------------------------------------ reserva de suprimentos
 
     /** Quanto falta da reserva do nível (entra no que a vila precisa juntar). */
+    /** A reserva do nível, com o tronco de carvalho trocado pela madeira da região. */
+    public Map<Key, Integer> suppliesFor(Settlement s) {
+        Optional<Key> wood = sim.regionalWood(s);
+        if (wood.isEmpty()) return s.tier().supplies();
+        Key oak = new Key("minecraft", "oak_log");
+        Map<Key, Integer> out = new LinkedHashMap<>();
+        s.tier().supplies().forEach((k, n) -> out.merge(k.equals(oak) ? wood.get() : k, n, Integer::sum));
+        return out;
+    }
+
     public Map<Key, Integer> suppliesMissing(Settlement s) {
         Map<Key, Integer> out = new LinkedHashMap<>();
-        for (var e : s.tier().supplies().entrySet()) {
+        for (var e : suppliesFor(s).entrySet()) {
             int missing = e.getValue() - s.stockpile().count(e.getKey());
             if (missing > 0) out.put(e.getKey(), missing);
         }

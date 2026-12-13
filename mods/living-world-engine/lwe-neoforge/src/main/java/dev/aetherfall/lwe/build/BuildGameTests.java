@@ -142,4 +142,55 @@ public final class BuildGameTests {
         h.assertBlockPresent(Blocks.AIR, new BlockPos(3, FLOOR + 2, 3));
         h.succeed();
     }
+
+    /** Numa floresta de abeto, a cabana de carvalho sai de abeto: tábuas e porta trocadas, porta virada certa. */
+    @GameTest(template = "empty")
+    public static void regionalWoodSwapsOakForSpruce(GameTestHelper h) {
+        Blueprint bp = hut();
+        int steps = bp.blocks().size();
+        meadow(h);
+        BlockPos o = h.absolutePos(new BlockPos(2, 0, 2));
+        Building b = new Building(UUID.randomUUID(), Key.lwe("test_hut"), o.getX(), Building.UNSITED, o.getZ(), 0, 5, 5,
+                steps, steps, Map.of(), Map.of(), Building.Stage.DONE, 0, 0, "", java.util.Optional.of(new Key("minecraft", "spruce_log")));
+        var site = BuildPlacer.evaluate(h.getLevel(), bp, b.x(), b.z(), b.rotation());
+        h.assertTrue(site.ok(), "lote serve: " + site.why());
+        b.site(site.y());
+        BuildPlacer.prepare(h.getLevel(), bp, b);
+        var woods = dev.aetherfall.lwe.core.LweServer.get().map(dev.aetherfall.lwe.core.LweServer::woodPalettes).orElseThrow();
+        h.assertTrue(woods.items().containsKey(new Key("minecraft", "spruce_log")), "há paleta de abeto: " + woods.items().keySet());
+        BuildPlacer.place(h.getLevel(), b, bp, 10_000, Budget.unlimited());
+        h.assertTrue(b.placed() == steps, "terminou: " + b.placed() + "/" + steps);
+        int spruce = 0;
+        for (int x = 2; x <= 6; x++) for (int z = 2; z <= 6; z++) for (int y = FLOOR; y <= FLOOR + 1; y++) {
+            BlockState st = h.getBlockState(new BlockPos(x, y, z));
+            h.assertFalse(st.is(Blocks.OAK_PLANKS) || st.is(Blocks.OAK_DOOR), "sobrou carvalho em " + x + "," + y + "," + z + ": " + st);
+            if (st.is(Blocks.SPRUCE_PLANKS)) spruce++;
+        }
+        h.assertTrue(spruce > 20, "paredes de abeto: " + spruce);
+        BlockState door = h.getLevel().getBlockState(new BuildPlacer.Placement(bp.size(), b).world(new BlockPos(2, 1, 0)));
+        h.assertTrue(door.is(Blocks.SPRUCE_DOOR) && door.getValue(DoorBlock.FACING) == Direction.NORTH, "porta de abeto virada certa: " + door);
+        h.succeed();
+    }
+
+    /** Com um jogador olhando, só o construtor põe os blocos, um de cada vez, e só perto dele. */
+    @GameTest(template = "empty", timeoutTicks = 200)
+    public static void watchedSiteNeedsABuilderNearby(GameTestHelper h) {
+        Blueprint bp = hut();
+        int steps = bp.blocks().size();
+        meadow(h);
+        BlockPos o = h.absolutePos(new BlockPos(2, 0, 2));
+        Building b = new Building(UUID.randomUUID(), Key.lwe("test_hut"), o.getX(), Building.UNSITED, o.getZ(), 0, 5, 5,
+                steps, steps, Map.of(), Map.of(), Building.Stage.DONE, 0, 0, "");
+        var site = BuildPlacer.evaluate(h.getLevel(), bp, b.x(), b.z(), b.rotation());
+        b.site(site.y());
+        BuildPlacer.prepare(h.getLevel(), bp, b);
+        var body = h.spawn(dev.aetherfall.lwe.entity.LweEntities.VILLAGER.get(), new BlockPos(0, FLOOR, 0));
+        int n = BuildPlacer.placeByCrew(h.getLevel(), b, bp, List.of(body), Budget.unlimited());
+        h.assertTrue(n == 1, "um construtor põe um bloco por passada: " + n);
+        body.teleportTo(body.getX() + 40, body.getY(), body.getZ());
+        int before = b.placed();
+        int m = BuildPlacer.placeByCrew(h.getLevel(), b, bp, List.of(body), Budget.unlimited());
+        h.assertTrue(m == 0 && b.placed() == before, "longe do bloco, não põe nada: " + m);
+        h.succeed();
+    }
 }

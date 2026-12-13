@@ -1,1 +1,6 @@
-{"function":"housing","template":"minecraft:village/plains/houses/plains_fisher_cottage_1","builders":["livingworld:villager","livingworld:human"]}
+{"function":"housing","template":"minecraft:village/plains/houses/plains_fisher_cottage_1","builders":["livingworld:villager","livingworld:human"],
+ "_cama":"A estrutura do jogo não tem cama: o mod acrescenta uma no canto livre ao lado do baú (pedido do dono do pack).",
+ "extra_blocks":[
+  {"pos":[2,3,6],"state":"minecraft:red_bed[facing=east,part=foot]"},
+  {"pos":[3,3,6],"state":"minecraft:red_bed[facing=east,part=head]"}
+ ]}

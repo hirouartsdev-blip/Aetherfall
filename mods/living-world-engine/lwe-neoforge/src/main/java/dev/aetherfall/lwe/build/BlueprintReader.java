@@ -82,6 +82,41 @@ public final class BlueprintReader {
         return new Blueprint(size, all, clear);
     }
 
+    /**
+     * A estrutura com blocos a mais (definidos no arquivo da construção). Cada um substitui o que houver
+     * naquela posição. Estado inválido é ignorado com aviso no log.
+     */
+    public static Blueprint withExtras(Blueprint bp, List<dev.aetherfall.lwe.sim.build.BuildingDef.ExtraBlock> extras,
+                                       HolderLookup.RegistryLookup<Block> lookup) {
+        if (extras.isEmpty()) return bp;
+        java.util.Map<BlockPos, Blueprint.Block> byPos = new java.util.LinkedHashMap<>();
+        for (Blueprint.Block b : bp.blocks()) byPos.put(b.pos(), b);
+        List<BlockPos> clear = new ArrayList<>(bp.clear());
+        for (var e : extras) {
+            BlockPos pos = new BlockPos(e.pos().get(0), e.pos().get(1), e.pos().get(2));
+            try {
+                BlockState st = BlockStateParser.parseForBlock(lookup, e.state(), false).blockState();
+                byPos.put(pos, new Blueprint.Block(pos, st, null));
+                clear.remove(pos);
+            } catch (CommandSyntaxException ex) {
+                dev.aetherfall.lwe.LivingWorld.LOG.warn("Living World: bloco extra inválido {} — {}", e.state(), ex.getMessage());
+            }
+        }
+        List<Blueprint.Block> solid = new ArrayList<>(), attached = new ArrayList<>();
+        for (Blueprint.Block b : byPos.values()) {
+            boolean needsSupport = !b.state().isCollisionShapeFullBlock(net.minecraft.world.level.EmptyBlockGetter.INSTANCE, BlockPos.ZERO)
+                    || !b.state().getFluidState().isEmpty();
+            (needsSupport ? attached : solid).add(b);
+        }
+        Comparator<Blueprint.Block> order = Comparator.<Blueprint.Block>comparingInt(b -> b.pos().getY())
+                .thenComparingInt(b -> b.pos().getX()).thenComparingInt(b -> b.pos().getZ());
+        solid.sort(order);
+        attached.sort(order);
+        List<Blueprint.Block> all = new ArrayList<>(solid);
+        all.addAll(attached);
+        return new Blueprint(bp.size(), all, clear);
+    }
+
     private static BlockState finalState(CompoundTag nbt, HolderLookup.RegistryLookup<Block> lookup) {
         if (nbt == null || !nbt.contains("final_state")) return Blocks.AIR.defaultBlockState();
         try {

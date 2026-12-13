@@ -500,6 +500,47 @@ public final class WorldSim {
     }
 
     /** Atividade da Persona agora. A mesma regra vale para o corpo e para a simulação distante. */
+    /**
+     * O que a Persona faz nesta hora de trabalho. Numa vila pequena (acampamento e aldeia), quem não é
+     * guarda, coletor nem construtor continua com o seu ofício, mas passa metade das horas ajudando a
+     * erguer a vila: buscando material ou na obra. Numa fome de verdade (menos de meia reserva), cada um
+     * fica no seu ofício.
+     */
+    public Optional<WorkKind> workNow(Persona p, long now) {
+        Optional<ProfessionDef> prof = professionOf(p);
+        if (prof.isEmpty()) return Optional.empty();
+        WorkKind k = prof.get().work();
+        Settlement s = homeOf(p).orElse(null);
+        if (s == null || !helpsBuild(prof.get()) || !small(s)) return Optional.of(k);
+        if (reserveDays(s) < economyConfig.reserveDays() / 2f) return Optional.of(k);
+        return Optional.of(helpShift(p, s, now, k));
+    }
+
+    /** Moradores vivos abaixo disto: vila pequena, todo mundo ajuda a erguê-la. */
+    public static final int SMALL_VILLAGE = 12;
+
+    /** Vila pequena: poucos moradores e ainda sem o nível de Vila. */
+    public boolean small(Settlement s) {
+        if (s.tier().ordinal() > dev.aetherfall.lwe.sim.settlement.SettlementTier.HAMLET.ordinal()) return false;
+        int alive = 0;
+        for (UUID id : s.residentList()) if (data.personas.get(id).filter(Persona::alive).isPresent() && ++alive >= SMALL_VILLAGE) return false;
+        return true;
+    }
+
+    /** Este ofício ajuda a erguer a vila quando ela é pequena (guarda, coletor e construtor já trabalham nisso). */
+    private static boolean helpsBuild(ProfessionDef prof) {
+        WorkKind k = prof.work();
+        return !(prof.armed() || k == WorkKind.GATHER || k == WorkKind.BUILD || k == WorkKind.PATROL);
+    }
+
+    /** Metade das horas no ofício; na outra metade, obra (com uma em andamento) ou coleta, alternando. */
+    private static WorkKind helpShift(Persona p, Settlement s, long now, WorkKind own) {
+        long hour = now / 1000;
+        if (((hour + (p.id().getLeastSignificantBits() & 1)) & 1) == 0) return own;
+        boolean building = s.activeBuilding().isPresent() || s.buildings().stream().anyMatch(b -> b.toPlace() > 0);
+        return building && (hour / 2) % 2 == 0 ? WorkKind.BUILD : WorkKind.GATHER;
+    }
+
     public Activity activityOf(Persona p, long now) {
         return Routine.decide(scheduleOf(p), p.needs(), Routine.hourOf(dayTime.applyAsLong(now)),
                 Routine.personalShift(p.id()), hasFood(p));
@@ -633,13 +674,17 @@ public final class WorldSim {
      */
     public SettlementEconomy.Report economyHour(Settlement s, long now) {
         Map<WorkKind, Integer> labor = new EnumMap<>(WorkKind.class);
+        boolean helping = small(s) && reserveDays(s) >= economyConfig.reserveDays() / 2f;
         int alive = 0;
         for (UUID id : s.residentList()) {
             Persona p = data.personas.get(id).orElse(null);
             if (p == null || !p.alive()) continue;
             alive++;
             if (activityOf(p, now) != Activity.WORK || isAway(p.id())) continue;
-            professionOf(p).ifPresent(prof -> labor.merge(prof.work(), 1, Integer::sum));
+            ProfessionDef prof = professionOf(p).orElse(null);
+            if (prof == null) continue;
+            WorkKind k = helping && helpsBuild(prof) ? helpShift(p, s, now, prof.work()) : prof.work();
+            labor.merge(k, 1, Integer::sum);
         }
         SettlementEconomy econ = economies.computeIfAbsent(s.id(), k -> new SettlementEconomy(foodBook, gatherables, blueprints, catalog, economyConfig));
         SplittableRandom random = new SplittableRandom(data.seed ^ s.id().getMostSignificantBits() ^ now);
@@ -672,10 +717,29 @@ public final class WorldSim {
         if (species.isEmpty()) return Optional.empty();
         int alive = (int) s.residentList().stream().filter(id -> data.personas.get(id).filter(Persona::alive).isPresent()).count();
         SettlementEconomy econ = economyOf(s);
-        var b = dev.aetherfall.lwe.sim.build.SettlementPlanner.next(s, blueprints, alive, species.get(),
+        var b = dev.aetherfall.lwe.sim.build.SettlementPlanner.next(s, blueprints, alive, species.get(), regionalWood(s),
                 plan -> feasible(s, plan, econ), random, now);
         b.ifPresent(x -> bus.publish(new SimEvents.BuildingPlanned(now, s.id(), x.id(), x.plan())));
         return b;
+    }
+
+    /**
+     * A madeira mais farta da região (pelo levantamento, perto e longe), se não for carvalho e se as
+     * construções souberem usá-la. Vazio: carvalho, como nas plantas.
+     */
+    public Optional<Key> regionalWood(Settlement s) {
+        Key best = null;
+        int bestN = 0;
+        for (GatherDef g : gatherables) {
+            if (g.regrowthPerDay() <= 0f) continue; // só madeira tem reposição limitada
+            int n = s.survey().resource(g.id()) + s.survey().far(g.id());
+            if (n > bestN || (n == bestN && n > 0 && best != null && g.item().toString().compareTo(best.toString()) < 0)) {
+                best = g.item();
+                bestN = n;
+            }
+        }
+        if (best == null || !blueprints.woods().contains(best)) return Optional.empty();
+        return Optional.of(best);
     }
 
     /**
@@ -795,10 +859,25 @@ public final class WorldSim {
         if (reserve >= 2f * economyConfig.reserveDays()) return releaseFoodWorkers(people);
         if (reserve >= economyConfig.reserveDays()) return 0;
         Map<WorkKind, Integer> want = new EnumMap<>(WorkKind.class);
-        want.put(WorkKind.FARM, (int) Math.ceil(n * 0.30));
-        want.put(WorkKind.HERD, (int) Math.ceil(n * 0.10));
-        want.put(WorkKind.COOK, (int) Math.ceil(n / 10.0));
-        List<WorkKind> donors = List.of(WorkKind.GATHER, WorkKind.HAUL, WorkKind.TRADE, WorkKind.CRAFT, WorkKind.BUILD);
+        // Vila pequena foca em crescer: só vira lavrador quem precisa; cozinheiro e criador extra só numa fome
+        // de verdade (o que cozinha e cria hoje já ajuda na obra metade do tempo, ver workNow).
+        boolean small = small(s);
+        boolean hungry = reserve < economyConfig.reserveDays() / 2f;
+        want.put(WorkKind.FARM, (int) Math.ceil(n * (small && !hungry ? 0.25 : 0.30)));
+        if (!small || hungry) {
+            want.put(WorkKind.HERD, (int) Math.ceil(n * 0.10));
+            want.put(WorkKind.COOK, (int) Math.ceil(n / 10.0));
+        }
+        // Quem cede gente: primeiro transporte, comércio e oficina; coleta e obra por último. Fora de uma fome
+        // de verdade (menos de meia reserva), a aldeia não fica sem coletor nem sem construtor: sem eles ninguém
+        // traz madeira e pedra e nada mais se constrói.
+        List<WorkKind> donors = List.of(WorkKind.HAUL, WorkKind.TRADE, WorkKind.CRAFT, WorkKind.GATHER, WorkKind.BUILD);
+        boolean severe = reserve < economyConfig.reserveDays() / 2f;
+        Map<WorkKind, Integer> keepAtLeast = new EnumMap<>(WorkKind.class);
+        keepAtLeast.put(WorkKind.GATHER, severe ? 1 : 2);
+        keepAtLeast.put(WorkKind.BUILD, severe ? 0 : 1);
+        Map<WorkKind, Integer> count = new EnumMap<>(WorkKind.class);
+        for (Persona p : people) professionOf(p).ifPresent(d -> count.merge(d.work(), 1, Integer::sum));
         int moved = 0;
         for (var goal : want.entrySet()) {
             long have = people.stream().filter(p -> professionOf(p).map(d -> d.work() == goal.getKey()).orElse(false)).count();
@@ -807,6 +886,7 @@ public final class WorldSim {
                     if (have >= goal.getValue()) break;
                     ProfessionDef cur = professionOf(p).orElse(null);
                     if (cur != null && (cur.work() != from || cur.armed())) continue;
+                    if (cur != null && count.getOrDefault(from, 0) <= keepAtLeast.getOrDefault(from, 0)) break;
                     Optional<Key> target = defs.species(p.species()).flatMap(sp -> sp.professions().stream()
                             .filter(k -> defs.profession(k).map(d -> d.work() == goal.getKey()).orElse(false)).findFirst());
                     if (target.isPresent() && assignProfession(p, target.get())) {
