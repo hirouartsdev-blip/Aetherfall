@@ -427,7 +427,6 @@ public final class ShipRope {
         CivilianBody r = body(o.rider);
         crankerStandBy(level, ship, o);
         if (r == null) { abort(level, ship, o, "quem desceu sumiu"); return; }
-        r.busyHands(CivilianBody.HANDS_WORK, 5); // fincando o poste
         if (--o.timer > 0) return;
         BlockPos fence = o.post.below();
         if (level.getBlockState(fence).canBeReplaced()) level.setBlock(fence, Blocks.SPRUCE_FENCE.defaultBlockState(), Block.UPDATE_ALL);
@@ -631,7 +630,6 @@ public final class ShipRope {
         Vec3 post = Vec3.atCenterOf(o.post);
         r.setDuty(new Vec3(post.x - 0.9, o.post.getY() - 1, post.z), post);
         if (r.distanceToPostSqr() > 0.4) return;
-        r.busyHands(CivilianBody.HANDS_WORK, 20); // desamarrando
         BlockPos hook = FreeRope.release(level, o.post, post.add(0, 1.2, 0));
         if (hook == null) { abort(level, ship, o, "não consegui soltar a corda do poste"); return; }
         ship.hook = hook;
@@ -701,8 +699,11 @@ public final class ShipRope {
         k.setClimb(null);
         k.setDuty(at, handle);
         if (k.distanceToPostSqr() > 0.6) return;
-        if (level.getBlockEntity(ship.crank) instanceof HandCrankBlockEntity hc) hc.turn(back);
-        k.busyHands(CivilianBody.HANDS_CRANK, 5);
+        if (level.getBlockEntity(ship.crank) instanceof HandCrankBlockEntity hc) {
+            hc.turn(back);
+            // Só faz o gesto se a manivela gira mesmo (travada ou sem força, fica parado).
+            if (Math.abs(hc.getSpeed()) > 0.01f) k.busyHands(CivilianBody.HANDS_CRANK, 3);
+        }
     }
 
     private static void crankerStandBy(ServerLevel level, AeroShip ship, Op o) {

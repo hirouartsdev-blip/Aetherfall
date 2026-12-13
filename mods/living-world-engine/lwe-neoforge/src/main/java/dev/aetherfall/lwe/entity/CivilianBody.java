@@ -58,14 +58,13 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
     private static final EntityDataAccessor<Boolean> EATING = SynchedEntityData.defineId(CivilianBody.class, EntityDataSerializers.BOOLEAN);
     /** Agarrado numa corda (pose de escalada, sem animação de andar). */
     private static final EntityDataAccessor<Boolean> ON_ROPE = SynchedEntityData.defineId(CivilianBody.class, EntityDataSerializers.BOOLEAN);
-    /** Mãos ocupadas de verdade: 0 nada, 1 trabalho (martelar, cavar), 2 girando uma manivela. */
+    /** Mãos ocupadas de verdade: 0 nada, 2 girando uma manivela. */
     private static final EntityDataAccessor<Byte> HANDS = SynchedEntityData.defineId(CivilianBody.class, EntityDataSerializers.BYTE);
-    public static final byte HANDS_WORK = 1, HANDS_CRANK = 2;
+    public static final byte HANDS_CRANK = 2;
 
     static final RawAnimation IDLE = RawAnimation.begin().thenLoop("idle");
     static final RawAnimation WALK = RawAnimation.begin().thenLoop("walk");
     static final RawAnimation RUN = RawAnimation.begin().thenLoop("run");
-    static final RawAnimation WORK = RawAnimation.begin().thenLoop("work");
     static final RawAnimation SLEEP = RawAnimation.begin().thenLoop("sleep");
     static final RawAnimation EAT = RawAnimation.begin().thenLoop("eat");
     static final RawAnimation ATTACK = RawAnimation.begin().thenPlay("attack");
@@ -211,7 +210,6 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
             String pose = tag.getString("LwePose").toUpperCase(java.util.Locale.ROOT);
             if (pose.equals("EAT")) startEating(Integer.MAX_VALUE);
             else for (Activity a : Activity.values()) if (a.name().equals(pose)) setActivity(a);
-            if (pose.equals("WORK")) busyHands(HANDS_WORK, Integer.MAX_VALUE);
         }
     }
 
@@ -461,9 +459,8 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
                 return state.setAndContinue(getDeltaMovement().horizontalDistanceSqr() > 0.012 ? RUN : WALK);
             }
             if (a == Activity.SLEEP) return state.setAndContinue(SLEEP);
-            // Trabalho só com as mãos ocupadas de verdade; estar "no serviço" sem nada nas mãos é ficar parado.
+            // Nada de martelar no ar: a única pose de trabalho em laço é girar uma manivela que está girando.
             if (hands() == HANDS_CRANK) return state.setAndContinue(CRANK);
-            if (hands() == HANDS_WORK) return state.setAndContinue(WORK);
             return state.setAndContinue(IDLE);
         }));
         controllers.add(new AnimationController<>(this, "action", 0, state -> PlayState.STOP)
