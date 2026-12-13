@@ -178,7 +178,7 @@ mina, construtor buscando material e minerando, guardas do próximo nível). Fot
 | Mortes em 21 dias | 5 de 8 (2 zumbis na 1ª noite, 2 mineiros, 1 creeper/outro) | **nenhuma** |
 | Casas prontas | 2 (dia 10) | 4 (dia 8) + horta |
 | Nível | Acampamento | **Aldeia no dia 8** |
-| Mineração | grupo inteiro morto no dia 2 | 7 idas, fugiu 4 vezes sem perder ninguém |
+| Mineração | grupo inteiro morto no dia 2 | 14 idas, fugiu de monstros 7 vezes sem perder ninguém |
 
 Problema que sobrou: do dia 8 ao 21 a horta grande ficou parada esperando 38 sementes de trigo (a vila
 planta cenoura). Corrigido depois do teste: a plantação desenhada na planta não cobra semente e nasce como
