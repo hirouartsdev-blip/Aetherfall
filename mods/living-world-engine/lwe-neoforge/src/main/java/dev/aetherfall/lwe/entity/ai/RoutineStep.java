@@ -2,6 +2,7 @@ package dev.aetherfall.lwe.entity.ai;
 
 import com.mojang.datafixers.util.Pair;
 import dev.aetherfall.lwe.entity.CivilianBody;
+import dev.aetherfall.lwe.sim.guard.GuardDuty;
 import dev.aetherfall.lwe.sim.life.Activity;
 import dev.aetherfall.lwe.sim.life.ProfessionDef;
 import dev.aetherfall.lwe.sim.life.WorkKind;
@@ -124,6 +125,9 @@ public class RoutineStep extends ExtendedBehaviour<CivilianBody> {
             }
             case WORK -> {
                 WorkKind kind = sim.workNow(p, gameTime).orElse(WorkKind.HAUL); // numa vila pequena, todos ajudam na obra
+                if (kind != WorkKind.FISH && body.fishing != null) dev.aetherfall.lwe.gather.Fisher.stop(body);
+                if (kind == WorkKind.FISH && home.isPresent()
+                        && dev.aetherfall.lwe.gather.Fisher.step(body, level, sim, home.get(), gameTime)) return;
                 if (kind == WorkKind.HERD && home.isPresent()
                         && dev.aetherfall.lwe.gather.Herder.step(body, level, sim, home.get(), gameTime)) return;
                 if (kind == WorkKind.BUILD && home.isPresent()) {
@@ -134,8 +138,12 @@ public class RoutineStep extends ExtendedBehaviour<CivilianBody> {
                         return;
                     }
                 }
-                if (kind == WorkKind.PATROL) walk(body, level, random(body, anchor, radius), 0.6f);
-                else goTo(body, level, spot(p.id(), anchor, radius * 0.6, 2), 0.7f);
+                if (kind == WorkKind.PATROL) {
+                    if (home.isPresent()) patrol(body, level, sim, home.get(), p, gameTime);
+                    else walk(body, level, random(body, anchor, radius), 0.6f);
+                }
+                // Sem tarefa agora: não fica em pé parado num ponto (bug 18-1); anda em volta do seu canto da vila.
+                else potter(body, level, spot(p.id(), anchor, radius * 0.6, 2));
             }
             case LEISURE -> {
                 if (body.getRandom().nextBoolean()) walk(body, level, random(body, anchor, radius * 0.5), 0.5f);
@@ -255,10 +263,41 @@ public class RoutineStep extends ExtendedBehaviour<CivilianBody> {
         }
     }
 
+    /**
+     * Ronda: cada guarda segue o anel de pontos em volta da vila ({@link GuardDuty}), espaçado dos outros. Chegando ao
+     * ponto, olha em volta por perto dele até a hora de seguir para o próximo.
+     */
+    private static void patrol(CivilianBody body, ServerLevel level, WorldSim sim, Settlement home, Persona p, long now) {
+        List<UUID> guards = new java.util.ArrayList<>();
+        for (UUID id : home.residentList()) {
+            sim.personas().get(id).filter(Persona::alive)
+                    .filter(g -> sim.professionOf(g).map(ProfessionDef::armed).orElse(false))
+                    .filter(g -> !sim.isAway(g.id()))
+                    .ifPresent(g -> guards.add(g.id()));
+        }
+        int index = GuardDuty.indexOf(p.id(), guards);
+        if (index < 0) {
+            walk(body, level, random(body, new Vec3(home.center().x(), home.center().y(), home.center().z()), home.radius()), 0.6f);
+            return;
+        }
+        int point = GuardDuty.patrolPoint(index, guards.size(), now);
+        double[] xz = GuardDuty.pointXZ(home.center().x(), home.center().z(), home.radius(), point);
+        Vec3 at = new Vec3(xz[0], home.center().y(), xz[1]);
+        if (at.distanceToSqr(body.position().x, at.y, body.position().z) > 9) walk(body, level, at, 0.6f);
+        else if (body.getRandom().nextInt(3) == 0) walk(body, level, random(body, at, 3), 0.45f); // vigia em volta do ponto
+    }
+
     /** Vai até o ponto, se ainda não estiver perto dele. */
     private static void goTo(CivilianBody body, ServerLevel level, Vec3 target, float speed) {
         if (target.distanceToSqr(body.position()) > 4) walk(body, level, target, speed);
         else body.getNavigation().stop();
+    }
+
+    /** Anda devagar em volta de {@code spot} (até 4 blocos), como um villager comum, em vez de ficar parado. */
+    private static void potter(CivilianBody body, ServerLevel level, Vec3 spot) {
+        if (spot.distanceToSqr(body.position()) > 25) walk(body, level, spot, 0.7f);
+        else if (!body.getNavigation().isInProgress() && body.getRandom().nextInt(3) == 0)
+            walk(body, level, random(body, spot, 4), 0.5f);
     }
 
     private static void walk(CivilianBody body, ServerLevel level, Vec3 target, float speed) {
@@ -266,6 +305,9 @@ public class RoutineStep extends ExtendedBehaviour<CivilianBody> {
         // Nunca consultar a altura de um chunk descarregado: isso o carregaria (regra 16).
         if (!level.hasChunk(column.getX() >> 4, column.getZ() >> 4)) return;
         int y = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, column.getX(), column.getZ());
+        // Destino em cima d'água (lago, rio): não vai. Era assim que moradores entravam na água e ficavam boiando
+        // (bug 18-2). O pescador não passa por aqui: ele escolhe a beira da água sozinho (Fisher).
+        if (!level.getFluidState(new BlockPos(column.getX(), y - 1, column.getZ())).isEmpty()) return;
         BrainUtils.setMemory(body, MemoryModuleType.WALK_TARGET, new WalkTarget(new Vec3(target.x, y, target.z), speed, 1));
     }
 

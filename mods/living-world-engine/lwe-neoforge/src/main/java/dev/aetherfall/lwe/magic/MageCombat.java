@@ -1,0 +1,147 @@
+package dev.aetherfall.lwe.magic;
+
+import dev.aetherfall.lwe.entity.CivilianBody;
+import dev.aetherfall.lwe.sim.magic.Circle;
+import dev.aetherfall.lwe.sim.magic.MagicService;
+import dev.aetherfall.lwe.sim.magic.SpellInfo;
+import dev.aetherfall.lwe.sim.magic.SpellInfo.Role;
+import dev.aetherfall.lwe.sim.persona.Persona;
+import dev.aetherfall.lwe.sim.world.WorldSim;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.phys.Vec3;
+import org.jetbrains.annotations.Nullable;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.UUID;
+
+/**
+ * O mago em luta. Fica a meia distância (6 a 14 blocos), olha o alvo e lança as magias que sabe:
+ * <ul>
+ *   <li>vida abaixo da metade: cura ou proteção, se souber;</li>
+ *   <li>sem ajudantes invocados há um tempo: invoca, se souber (nunca a bordo: o ajudante cairia da nave);</li>
+ *   <li>o resto do tempo: ataque.</li>
+ * </ul>
+ * Entre uma magia e outra espera um pouco (menos quanto maior o grau), e cada magia tem o seu tempo de espera.
+ * Cada magia lançada em luta dá experiência ao mago ({@link MagicService#practice}).
+ *
+ * <p><b>A bordo de uma nave</b>: não usa magias de mover nem de invocar, e só lança se a linha até o alvo não passa
+ * por um bloco da própria nave. Aliados nunca são feridos: o Iron's e o Living World conferem a facção no dano.
+ */
+public final class MageCombat {
+    static final double NEAR = 6, FAR = 14;
+    /** Espera entre magias por grau (Aprendiz ... Arquimago). */
+    static final int[] GAP = {50, 40, 30, 24, 18};
+
+    private MageCombat() {}
+
+    /** Estado do mago em luta (não é salvo). */
+    public static final class State {
+        final Map<String, Long> ready = new HashMap<>();
+        long next;
+        long summonedAt = -100000;
+        boolean casting;
+        @Nullable LivingEntity castTarget;
+    }
+
+    public static boolean isMage(CivilianBody b) {
+        return MagicService.isMage(b.profession());
+    }
+
+    /** Uma vez por tick, no servidor, para quem é mago. */
+    public static void tick(CivilianBody b, ServerLevel level, WorldSim sim) {
+        State st = b.mageState();
+        Spellcaster caster = Spellcaster.get();
+        LivingEntity target = b.getTarget();
+        if (st.casting) {
+            if (target != null && !target.isAlive()) target = null;
+            st.casting = caster.tick(b, level, st.castTarget == b ? b : target);
+            if (st.casting && st.castTarget != b && target == null) {
+                caster.cancel(b, level);
+                st.casting = false;
+            }
+            if (st.casting) {
+                b.getNavigation().stop();
+                return;
+            }
+        }
+        if (target == null || !target.isAlive() || b.retreating()) return;
+        Persona p = b.persona().orElse(null);
+        if (p == null) return;
+        double d = Math.sqrt(b.distanceToSqr(target));
+        UUID ship = ShipLine.shipOf(b);
+        position(b, target, d, ship != null);
+        b.getLookControl().setLookAt(target, 30f, 30f);
+        long now = level.getGameTime();
+        if (now < st.next || d > FAR + 6 || !b.hasLineOfSight(target)) return;
+
+        MagicService magic = sim.magic();
+        Circle circle = magic.circle(p);
+        List<SpellInfo> known = new ArrayList<>(magic.usable(p));
+        boolean builtin = magic.catalog().isEmpty();
+        if (builtin) known.addAll(PotionCaster.builtin());
+        SpellInfo pick = choose(b, st, known, target, now, ship != null);
+        if (pick == null) return;
+        if (pick.role() == Role.ATTACK && ship != null
+                && ShipLine.blockedByOwn(level, b.getEyePosition(), target.getEyePosition(), ship)) return;
+        int lvl = builtin ? 1 + circle.ordinal() / 2 : magic.levelOf(p, pick);
+        LivingEntity aim = pick.role() == Role.ATTACK ? target : b;
+        if (!caster.begin(b, level, pick, lvl, aim)) {
+            st.ready.put(pick.id(), now + 40); // não deu agora (alvo fora do alcance da magia): tenta outra
+            return;
+        }
+        st.casting = !builtin && dev.aetherfall.lwe.magic.Spellcaster.get() != null && b.isCastingSpell();
+        st.castTarget = aim;
+        st.ready.put(pick.id(), now + caster.cooldown(pick, lvl));
+        st.next = now + GAP[Math.min(GAP.length - 1, circle.ordinal())];
+        if (pick.role() == Role.SUMMON) st.summonedAt = now;
+        magic.practice(p);
+    }
+
+    @Nullable
+    static SpellInfo choose(CivilianBody b, State st, List<SpellInfo> known, LivingEntity target, long now, boolean aboard) {
+        float hp = b.getHealth() / b.getMaxHealth();
+        List<Role> wanted = new ArrayList<>();
+        if (hp < 0.5f) {
+            wanted.add(Role.SUPPORT);
+            wanted.add(Role.DEFENSE);
+        }
+        if (!aboard && now - st.summonedAt > 600) wanted.add(Role.SUMMON);
+        wanted.add(Role.ATTACK);
+        boolean allyNearTarget = allyNear(b, target);
+        for (Role role : wanted) {
+            List<SpellInfo> options = new ArrayList<>();
+            for (SpellInfo s : known) {
+                if (s.role() != role || st.ready.getOrDefault(s.id(), 0L) > now) continue;
+                // Poção de veneno ou lentidão pega em quem está do lado do alvo: com aliado perto, só a de dano.
+                if (allyNearTarget && (s == PotionCaster.POISON || s == PotionCaster.SLOW)) continue;
+                options.add(s);
+            }
+            if (!options.isEmpty()) return options.get(b.getRandom().nextInt(options.size()));
+        }
+        return null;
+    }
+
+    private static boolean allyNear(CivilianBody b, LivingEntity target) {
+        return !b.level().getEntitiesOfClass(CivilianBody.class, target.getBoundingBox().inflate(3),
+                o -> o != b && o.isAlly(b)).isEmpty();
+    }
+
+    /** Meia distância: chega perto se está longe ou sem ver o alvo; recua se o alvo está perto. A bordo, fica onde está. */
+    private static void position(CivilianBody b, LivingEntity target, double d, boolean aboard) {
+        if (aboard || b.onDuty()) return;
+        if (d > FAR || !b.hasLineOfSight(target)) {
+            if (b.tickCount % 10 == 0) b.getNavigation().moveTo(target, 1.0);
+        } else if (d < NEAR) {
+            if (b.tickCount % 10 == 0) {
+                Vec3 away = b.position().subtract(target.position()).normalize().scale(6);
+                b.getNavigation().moveTo(b.getX() + away.x, b.getY(), b.getZ() + away.z, 1.15);
+            }
+        } else if (b.getNavigation().isInProgress() && b.tickCount % 10 == 0) {
+            b.getNavigation().stop();
+        }
+    }
+}

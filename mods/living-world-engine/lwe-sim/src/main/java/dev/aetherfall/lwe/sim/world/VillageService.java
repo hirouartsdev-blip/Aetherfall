@@ -59,6 +59,9 @@ public final class VillageService {
         if (!enabled) return;
         evolve(s, now);
         keepGuards(s);
+        keepChampions(s);
+        keepMages(s);
+        sim.magic().studyDay(s, random);
         if (random.nextFloat() < arrivalChance(s)) arrive(s, now, random);
     }
 
@@ -119,13 +122,13 @@ public final class VillageService {
     }
 
     private List<Persona> guards(Settlement s) {
-        return alive(s).stream().filter(p -> sim.professionOf(p).map(ProfessionDef::armed).orElse(false)).toList();
+        return alive(s).stream().filter(p -> sim.professionOf(p).map(d -> d.armed() && !d.magic()).orElse(false)).toList();
     }
 
     /** Profissão armada que a espécie pode ter (guarda, soldado...). */
     private Optional<Key> armedJob(Persona p) {
         return sim.definitions().species(p.species()).flatMap(sp -> sp.professions().stream()
-                .filter(k -> sim.definitions().profession(k).map(ProfessionDef::armed).orElse(false)).findFirst());
+                .filter(k -> sim.definitions().profession(k).map(d -> d.armed() && !d.magic()).orElse(false)).findFirst());
     }
 
     /**
@@ -138,6 +141,66 @@ public final class VillageService {
         if (next == cur || next.guards() <= cur.guards()) return cur.guards();
         boolean onlyGuardsMissing = check(s, next).missing().stream().allMatch(m -> m.endsWith("guardas"));
         return onlyGuardsMissing ? next.guards() : cur.guards();
+    }
+
+    /** Profissão de elite (armada e mais forte que o guarda, como o Campeão Villager), primeira da lista da espécie. */
+    private Optional<Key> eliteJob(Persona p) {
+        return sim.definitions().species(p.species()).flatMap(sp -> sp.professions().stream()
+                .filter(k -> sim.definitions().profession(k).map(d -> d.armed() && !d.magic() && d.combat() > 1f).orElse(false)).findFirst());
+    }
+
+    private boolean elite(Persona p) {
+        return sim.professionOf(p).map(d -> d.armed() && !d.magic() && d.combat() > 1f).orElse(false);
+    }
+
+    /**
+     * Campeões (Fase 5, pedido do dono: "um villager mais bombado [...] pra bater de frente com os pillagers"): a
+     * partir de Vila, 1 de cada 3 guardas é promovido a Campeão, se a espécie tiver essa profissão. Os mais antigos
+     * na lista de moradores são promovidos primeiro. Devolve quantos foram promovidos.
+     */
+    public int keepChampions(Settlement s) {
+        if (s.tier().ordinal() < SettlementTier.VILLAGE.ordinal()) return 0;
+        List<Persona> g = guards(s);
+        int want = g.size() / 3;
+        long have = g.stream().filter(this::elite).count();
+        int moved = 0;
+        for (Persona p : g) {
+            if (have >= want) break;
+            if (sim.isAway(p.id()) || elite(p)) continue;
+            Optional<Key> job = eliteJob(p);
+            if (job.isEmpty()) break;
+            if (sim.assignProfession(p, job.get())) {
+                have++;
+                moved++;
+            }
+        }
+        return moved;
+    }
+
+    /**
+     * Magos (pedido do dono, 2026-12-13): a vila com biblioteca forma magos, um por biblioteca e mais um por nível
+     * acima de Vila ({@link dev.aetherfall.lwe.sim.magic.MagicService#magesWanted}). Vêm de coletores, carregadores e
+     * comerciantes, como os guardas, e nunca mais de 1 para cada 6 moradores. Devolve quantos viraram mago.
+     */
+    public int keepMages(Settlement s) {
+        var magic = sim.magic();
+        int want = Math.min(magic.magesWanted(s), alive(s).size() / 6);
+        int have = (int) alive(s).stream().filter(magic::isMage).count();
+        int moved = 0;
+        for (WorkKind from : List.of(WorkKind.GATHER, WorkKind.HAUL, WorkKind.TRADE)) {
+            for (Persona p : alive(s)) {
+                if (have >= want) return moved;
+                if (sim.isAway(p.id())) continue;
+                ProfessionDef cur = sim.professionOf(p).orElse(null);
+                if (cur != null && (cur.work() != from || cur.armed())) continue;
+                Optional<Key> job = magic.mageJob(p);
+                if (job.isPresent() && sim.assignProfession(p, job.get())) {
+                    have++;
+                    moved++;
+                }
+            }
+        }
+        return moved;
     }
 
     /** Completa os guardas do nível. Devolve quantos viraram guarda. */

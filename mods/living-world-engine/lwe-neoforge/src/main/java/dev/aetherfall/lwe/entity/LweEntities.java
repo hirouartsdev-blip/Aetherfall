@@ -54,6 +54,34 @@ public final class LweEntities {
                     .clientTrackingRange(10)
                     .build(LivingWorld.MOD_ID + ":pillager"));
 
+    /** Guarda Villager: mesmo tamanho do Villager, com a armadura desenhada no modelo (cor pelo material). */
+    public static final DeferredHolder<EntityType<?>, EntityType<CivilianBody>> VILLAGER_GUARD = ENTITIES.register("villager_guard",
+            () -> EntityType.Builder.of(CivilianBody::new, MobCategory.MISC)
+                    .sized(0.6f, 1.95f)
+                    .eyeHeight(1.62f)
+                    .clientTrackingRange(10)
+                    .build(LivingWorld.MOD_ID + ":villager_guard"));
+
+    /**
+     * Campeão Villager (Fase 5): um Villager treinado para a guerra, maior e musculoso, feito para enfrentar os
+     * Pillagers de frente. Corpo da profissão {@code livingworld:champion}.
+     */
+    public static final DeferredHolder<EntityType<?>, EntityType<CivilianBody>> VILLAGER_CHAMPION = ENTITIES.register("villager_champion",
+            () -> EntityType.Builder.of(CivilianBody::new, MobCategory.MISC)
+                    .sized(0.85f, 2.35f)
+                    .eyeHeight(1.95f)
+                    .clientTrackingRange(10)
+                    .build(LivingWorld.MOD_ID + ":villager_champion"));
+
+    /** Boia da linha de pesca do pescador NPC. */
+    public static final DeferredHolder<EntityType<?>, EntityType<NpcBobber>> NPC_BOBBER = ENTITIES.register("npc_bobber",
+            () -> EntityType.Builder.<NpcBobber>of(NpcBobber::new, MobCategory.MISC)
+                    .sized(0.25f, 0.25f)
+                    .clientTrackingRange(4)
+                    .updateInterval(5)
+                    .noSave()
+                    .build(LivingWorld.MOD_ID + ":npc_bobber"));
+
     /** Bala de canhão. */
     public static final DeferredHolder<EntityType<?>, EntityType<Cannonball>> CANNONBALL = ENTITIES.register("cannonball",
             () -> EntityType.Builder.<Cannonball>of(Cannonball::new, MobCategory.MISC)
@@ -75,5 +103,7 @@ public final class LweEntities {
         event.put(OGRE.get(), CivilianBody.ogreAttributes().build());
         event.put(VILLAGER.get(), CivilianBody.villagerAttributes().build());
         event.put(PILLAGER.get(), CivilianBody.pillagerAttributes().build());
+        event.put(VILLAGER_CHAMPION.get(), CivilianBody.championAttributes().build());
+        event.put(VILLAGER_GUARD.get(), CivilianBody.villagerAttributes().build());
     }
 }

@@ -188,7 +188,7 @@ def strap_diag(px, x0, y0, w, h, rng):
 
 
 # ------------------------------------------------------------------ modelo
-m = Model("goblin", 128, 64, seed=7)
+m = Model("goblin", 128, 96, seed=7)
 root = m.bone("root", (0, 0, 0))
 hips = m.bone("hips", (0, 7, 0), "root")
 hips.cube((-3, 5.5, -1.75), (6, 2.5, 3.5), pants)
@@ -239,13 +239,44 @@ for side in (1, -1):
     l.cube((lx - 0.5, 0, -3.5), (3, 1.6, 5), skin, decals={"north": foot})                    # pé comprido
     l.cube((lx - 0.5, 0, -3.5), (3, 0.6, 0.5), nail)
 
-used = m.pack()
+L1, L2 = (0, 64), (64, 64)
+
+# ---------------------------------------------------------------- armadura do jogo, sob medida (2026-12-13)
+# Peças com UV fixo nas camadas da armadura vestida, que o jogo monta abaixo desta textura (VillagerArmorAtlas):
+# camada 1 (capacete, peito, braços, botas) em L1 e camada 2 (calça) em L2. Sem a peça, a parte fica transparente.
+def _bone(name):
+    return next(b for b in m.bones if b.name == name)
+
+
+def _l1(u, v, w, h, d, rows=None):
+    return box_faces(L1[0] + u, L1[1] + v, w, h, d, rows)
+
+
+def _l2(u, v, w, h, d, rows=None):
+    return box_faces(L2[0] + u, L2[1] + v, w, h, d, rows)
+
+
+ARMOR = Material((0, 0, 0))
+
+_bone("head").cube((-4.2, 16, -5.3), (8.4, 5.2, 7.6), ARMOR, fixed=_l1(0, 0, 8, 8, 8))                  # capacete
+_bone("torso").cube((-4.2, 7.5, -2.7), (8.4, 7.2, 5.4), ARMOR, fixed=_l1(16, 16, 8, 12, 4))              # peitoral
+_bone("hips").cube((-3.6, 5.1, -2.3), (7.2, 3.1, 4.6), ARMOR, fixed=_l2(16, 16, 8, 12, 4, rows=(0, 6)))  # cintura da calça
+for side in (1, -1):
+    n = "l" if side > 0 else "r"
+    ax = 3.6 if side > 0 else -5.6
+    _bone("arm_" + n).cube((ax - 0.4, 8.9, -1.4), (2.8, 5.0, 2.8), ARMOR, fixed=_l1(40, 16, 4, 12, 4, rows=(0, 6)))
+    _bone("forearm_" + n).cube((ax - 0.4, 5.0, -1.4), (2.8, 4.9, 2.8), ARMOR, fixed=_l1(40, 16, 4, 12, 4, rows=(6, 12)))
+    lx = 0.75 if side > 0 else -2.75
+    _bone("leg_" + n).cube((lx - 0.4, 1.4, -1.4), (2.8, 5.8, 2.8), ARMOR, fixed=_l2(0, 16, 4, 12, 4))
+    _bone("leg_" + n).cube((lx - 0.8, -0.2, -3.8), (3.6, 2.4, 5.6), ARMOR, fixed=_l1(0, 16, 4, 12, 4, rows=(7, 12)))  # bota
+
+used = m.pack(region=(0, 0, 128, 64))
 img = m.paint()
 os.makedirs(f"{OUT}/geo/entity", exist_ok=True)
 os.makedirs(f"{OUT}/animations/entity", exist_ok=True)
 os.makedirs(f"{OUT}/textures/entity", exist_ok=True)
 write(f"{OUT}/geo/entity/goblin.geo.json", m.geo_json(visible=(3, 2.5, 1)))
-img.save(f"{OUT}/textures/entity/goblin.png")
+img.crop((0, 0, 128, 64)).save(f"{OUT}/textures/entity/goblin.png")
 
 # ------------------------------------------------------------------ animações
 S = math.sin

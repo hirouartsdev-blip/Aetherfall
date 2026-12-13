@@ -184,11 +184,35 @@ public final class EmbodimentManager {
      * for um corpo de Persona, usa o corpo genérico.
      */
     private PersonaBody createBody(ServerLevel level, Persona p) {
-        Optional<EntityType<?>> type = sim.definitions().species(p.species())
-                .flatMap(SpeciesDef::body)
-                .flatMap(k -> BuiltInRegistries.ENTITY_TYPE.getOptional(ResourceLocation.fromNamespaceAndPath(k.namespace(), k.path())));
+        Optional<EntityType<?>> type = bodyType(p);
         if (type.isPresent() && type.get().create(level) instanceof PersonaBody body) return body;
         return LweEntities.PERSONA_BODY.get().create(level);
+    }
+
+    /** Corpo da Persona: o da profissão para a espécie (guarda Villager, Campeão), senão o da espécie. */
+    private Optional<EntityType<?>> bodyType(Persona p) {
+        return sim.professionOf(p).flatMap(d -> d.bodyFor(p.species()))
+                .or(() -> sim.definitions().species(p.species()).flatMap(SpeciesDef::body))
+                .flatMap(k -> BuiltInRegistries.ENTITY_TYPE.getOptional(ResourceLocation.fromNamespaceAndPath(k.namespace(), k.path())));
+    }
+
+    /**
+     * O corpo deixou de ser o certo (o coletor virou guarda, o guarda virou Campeão): troca pelo corpo novo no mesmo
+     * lugar, com a mesma vida. Quem chama é o próprio corpo, de vez em quando e fora de luta.
+     */
+    public void rebodyIfNeeded(ServerLevel level, PersonaBody body) {
+        UUID id = body.personaId().orElse(null);
+        if (id == null || bodies.get(id) != body) return;
+        Persona p = sim.personas().get(id).filter(Persona::alive).orElse(null);
+        if (p == null) return;
+        Optional<EntityType<?>> want = bodyType(p);
+        if (want.isEmpty() || want.get() == body.getType()) return;
+        writeBack(body);
+        bodies.remove(id);
+        double x = body.getX(), y = body.getY(), z = body.getZ();
+        float yaw = body.getYRot();
+        body.discard();
+        embody(level, p).ifPresent(nb -> nb.moveTo(x, y, z, yaw, 0f));
     }
 
     /** Devolve posição e vida do corpo para a Persona. */

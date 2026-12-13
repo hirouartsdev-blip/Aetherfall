@@ -61,7 +61,7 @@ class Material:
 
 
 class Cube:
-    def __init__(self, origin, size, material, inflate=0.0, faces=FACES, decals=None, name=None):
+    def __init__(self, origin, size, material, inflate=0.0, faces=FACES, decals=None, name=None, fixed=None):
         self.origin = origin
         self.size = size
         self.material = material
@@ -70,6 +70,11 @@ class Cube:
         self.decals = decals or {}   # face -> função(img, x, y, w, h, rng)
         self.uv = {}
         self.name = name
+        # UV fixo por face {face: (x, y, largura, altura)} numa textura que não é pintada aqui (ex.: a textura do
+        # Villager ou da armadura do jogo, montadas no jogo). Largura/altura negativas espelham, como no Blockbench.
+        self.fixed = fixed
+        if fixed:
+            self.faces = tuple(f for f in FACES if f in fixed)
 
 
 class Bone:
@@ -105,10 +110,15 @@ class Model:
         return b
 
     # -------------------------------------------------------------- empacota as faces na textura
-    def pack(self):
+    def pack(self, region=None):
+        """Empacota as faces pintadas aqui. {@code region} = (x, y, largura, altura) da parte da textura a usar."""
+        rx, ry, rw, rh = region or (0, 0, self.tw, self.th)
         rects = []
         for b in self.bones:
             for c in b.cubes:
+                if c.fixed:
+                    c.uv = dict(c.fixed)
+                    continue
                 for f in c.faces:
                     w, h = face_size(c, f)
                     w, h = max(1, math.ceil(w)), max(1, math.ceil(h))
@@ -116,11 +126,11 @@ class Model:
         rects.sort(key=lambda r: (-r[0], -r[1]))
         x = y = row_h = 0
         for h, w, c, f in rects:
-            if x + w > self.tw:
+            if x + w > rw:
                 x, y, row_h = 0, y + row_h, 0
-            if y + h > self.th:
-                raise RuntimeError(f"Textura {self.tw}x{self.th} pequena demais para {self.name}")
-            c.uv[f] = (x, y, w, h)
+            if y + h > rh:
+                raise RuntimeError(f"Textura {rw}x{rh} pequena demais para {self.name}")
+            c.uv[f] = (rx + x, ry + y, w, h)
             x += w
             row_h = max(row_h, h)
         return y + row_h
@@ -131,6 +141,8 @@ class Model:
         px = img.load()
         for b in self.bones:
             for c in b.cubes:
+                if c.fixed:
+                    continue
                 m = c.material
                 for f, (x0, y0, w, h) in c.uv.items():
                     rng = random.Random(zlib.crc32(f"{b.name}|{f}|{x0}|{y0}".encode()))
@@ -175,7 +187,7 @@ class Model:
                 for f in FACES:
                     if f in c.uv:
                         x, y, w, h = c.uv[f]
-                        fw, fh = face_size(c, f)
+                        fw, fh = (w, h) if c.fixed else face_size(c, f)
                         jc["uv"][f] = {"uv": [x, y], "uv_size": [fw, fh]}
                 cubes.append(jc)
             if cubes:
@@ -325,3 +337,26 @@ def ramp_fill(px, x0, y0, w, h, f, rng, ramp, cell=3, light=0.25, ao=0.35, amp=1
             v = 0.5 + (n[y][x] - 0.5) * amp + (n2[y][x] - 0.5) * fine + grad
             i = max(0, min(k - 1, int(v * k)))
             px[x0 + x, y0 + y] = tuple(ramp[i]) + (255,)
+
+
+# ------------------------------------------------------------------ UV de caixa do Minecraft/Blockbench
+
+def box_faces(u, v, w, h, d, rows=None):
+    """
+    UV por face de uma caixa (largura w, altura h, profundidade d) com o canto em (u, v), no mesmo arranjo que o
+    Minecraft usa nas texturas de mob e de armadura (e o Blockbench no formato Bedrock). Serve para pôr numa peça de
+    outro tamanho a textura de uma caixa padrão (ela estica). {@code rows} = (de, até) pega só uma faixa da altura
+    (ex.: só a parte de cima do braço); nesse caso a face de cima só entra se de == 0 e a de baixo se até == h.
+    """
+    r0, r1 = rows or (0, h)
+    out = {
+        "east": (u, v + d + r0, d, r1 - r0),
+        "north": (u + d, v + d + r0, w, r1 - r0),
+        "west": (u + d + w, v + d + r0, d, r1 - r0),
+        "south": (u + 2 * d + w, v + d + r0, w, r1 - r0),
+    }
+    if r0 == 0:
+        out["up"] = (u + d + w, v + d, -w, -d)
+    if r1 == h:
+        out["down"] = (u + d + 2 * w, v, -w, d)
+    return out

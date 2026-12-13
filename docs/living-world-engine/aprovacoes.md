@@ -183,3 +183,16 @@ ideia é sentir q tudo é interligado" — "Pode usar tudo".
   ser reaproveitadas.
 - **Torre de vigia:** com um vigia lá em cima, a vila enxerga inimigos até 150 blocos, inclusive
   inimigos voando (naves, monstros voadores).
+
+## Guardas, Campeão, Pillager e Villagers com corpo de jogador (2026-12-13)
+
+Resposta do dono depois das fotos: "Aprovado".
+
+| Item | Decisão |
+|---|---|
+| Villager, guarda Villager, Campeão Villager e Pillager com o corpo do jogador e a cabeça do Villager/Pillager | **Aprovado** |
+| Pele e armadura lidas do pacote de texturas ativo (Whimscape no pack), sem copiar | **Aprovado** |
+| Golpes do Better Combat pelo Better Mob Combat (já no pack), poses do jogador (escudo, arco, besta, luneta) | **Aprovado** |
+| Campeão: forte e rápido o bastante para enfrentar o Ogro, 15% maior, capa vermelha | **Aprovado** |
+| Equipamento que evolui com a vila e com a experiência de cada um | Pedido do dono |
+| Goblin e Ogro | Pedido: "faz lá, der pra fazer com um nível de qualidade equivalente" |

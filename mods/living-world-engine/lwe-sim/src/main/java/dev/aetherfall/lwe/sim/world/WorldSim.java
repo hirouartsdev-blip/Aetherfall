@@ -94,6 +94,7 @@ public final class WorldSim {
     private final WarService war;
     private final MiningService mining;
     private final VillageService villages = new VillageService(this);
+    private final dev.aetherfall.lwe.sim.magic.MagicService magic = new dev.aetherfall.lwe.sim.magic.MagicService(this);
     private final TradeService trade = new TradeService(this);
 
     public WorldSim(Definitions defs, SimConfig config, WorldData data, BudgetScheduler scheduler) {
@@ -140,6 +141,7 @@ public final class WorldSim {
     public WarService war() { return war; }
     public MiningService mining() { return mining; }
     public VillageService villages() { return villages; }
+    public dev.aetherfall.lwe.sim.magic.MagicService magic() { return magic; }
     /** Se a Persona está fora de casa (numa tropa ou num grupo de mineração). */
     public boolean isAway(UUID persona) {
         return war.bandOf(persona).isPresent() || mining.of(persona).isPresent();

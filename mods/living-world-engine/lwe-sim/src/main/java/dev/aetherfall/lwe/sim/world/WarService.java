@@ -89,7 +89,10 @@ public final class WarService {
     // ------------------------------------------------------------------ força
 
     private float combat(Persona p) {
-        return sim.definitions().species(p.species()).map(SpeciesDef::combat).orElse(1f);
+        float species = sim.definitions().species(p.species()).map(SpeciesDef::combat).orElse(1f);
+        // Profissão de elite (Campeão Villager) multiplica a força da espécie.
+        return species * p.profession().flatMap(sim.definitions()::profession).map(ProfessionDef::combat).orElse(1f)
+                * sim.magic().combatBonus(p); // mago: mais forte a cada grau
     }
 
     private boolean armed(Persona p) {

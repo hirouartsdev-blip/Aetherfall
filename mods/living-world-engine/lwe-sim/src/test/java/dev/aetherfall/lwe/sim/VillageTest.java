@@ -128,6 +128,32 @@ class VillageTest {
     }
 
     @Test
+    void aVillagePromotesOneGuardInThreeToChampion() {
+        Key champion = Key.lwe("champion");
+        Definitions defs = Definitions.builder()
+                .species(new SpeciesDef(VILLAGER, true, 600, Map.of(), List.of(GATHERER, GUARD, champion), Optional.empty(), 9, 0.8f))
+                .faction(new FactionDef(MERCHANT_GUILD, "Guilda", Optional.empty(), List.of(VILLAGER), List.of(), FactionValues.DEFAULT))
+                .profession(new ProfessionDef(GATHERER, WorkKind.GATHER, Schedule.DEFAULT, false))
+                .profession(new ProfessionDef(GUARD, WorkKind.PATROL, Schedule.DEFAULT, true))
+                .profession(new ProfessionDef(champion, WorkKind.PATROL, Schedule.DEFAULT, true, 2.5f, Optional.of(Key.lwe("villager_champion"))))
+                .build();
+        WorldSim w = new WorldSim(defs, SimConfig.DEFAULT, WorldData.fresh(9), new BudgetScheduler());
+        Settlement s = village(w, 12, 6);
+        assertEquals(0, w.villages().keepChampions(s), "aldeia pequena não tem campeão");
+        s.setTier(SettlementTier.VILLAGE);
+        assertEquals(2, w.villages().keepChampions(s));
+        assertEquals(0, w.villages().keepChampions(s));
+        // Campeões continuam contando como guardas (armados): a vila não troca mais ninguém de profissão por isso.
+        assertEquals(0, w.villages().keepGuards(s));
+        // Na guerra, o Campeão vale 2,5 guardas.
+        Persona champ = s.residentList().stream().map(id -> w.personas().get(id).orElseThrow())
+                .filter(p -> p.profession().equals(Optional.of(champion))).findFirst().orElseThrow();
+        Persona guard = s.residentList().stream().map(id -> w.personas().get(id).orElseThrow())
+                .filter(p -> p.profession().equals(Optional.of(GUARD))).findFirst().orElseThrow();
+        assertEquals(2.5f * w.war().fighter(guard).power(), w.war().fighter(champ).power(), 1e-4);
+    }
+
+    @Test
     void theTierKeepsItsGuards() {
         WorldSim w = world(4);
         Settlement s = village(w, 12, 0);
