@@ -122,6 +122,17 @@ public final class MiningService {
                 if (!sim.war().isFighter(p) && work(p) == kind && !workers.contains(p)) workers.add(p);
             }
         }
+        // Vila pequena: todo mundo ajuda a erguê-la, então quem tem outro ofício também vai minerar
+        // (o construtor fica, se há obra; ninguém vai se a vila está passando fome).
+        if (workers.size() < 2 && sim.small(home) && sim.reserveDays(home) >= 1f) {
+            boolean building = home.activeBuilding().isPresent();
+            for (Persona p : free) {
+                if (workers.size() >= config.maxWorkers()) break;
+                if (sim.war().isFighter(p) || workers.contains(p)) continue;
+                if (building && work(p) == WorkKind.BUILD) continue;
+                workers.add(p);
+            }
+        }
         if (workers.size() < 2) return Optional.empty();
         List<Persona> fighters = free.stream().filter(sim.war()::isFighter).toList();
         List<UUID> escorts = fighters.size() >= 2 ? List.of(fighters.get(0).id()) : List.of();

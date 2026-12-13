@@ -568,13 +568,14 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
     public BrainActivityGroup<? extends CivilianBody> getIdleTasks() {
         return BrainActivityGroup.idleTasks(
                 new FirstApplicableBehaviour<CivilianBody>(
-                        // Quem é armado defende; quem não é foge (ver FleeDanger).
+                        // Creeper perto: todos fogem, até o guarda. Fora isso, quem é armado defende e quem
+                        // não é foge (ver FleeDanger).
+                        new FleeDanger(),
                         new TargetOrRetaliate<CivilianBody>()
-                                .attackablePredicate(this::isThreat)
+                                .attackablePredicate(e -> isThreat(e) && !(e instanceof net.minecraft.world.entity.monster.Creeper))
                                 .isAllyIf((self, other) -> other instanceof CivilianBody c && self.isAlly(c))
                                 .alertAlliesWhen((self, attacker) -> true)
                                 .startCondition(CivilianBody::isFighter),
-                        new FleeDanger(),
                         new SetPlayerLookTarget<CivilianBody>().lookPredicate((self, player) -> self.distanceToSqr(player) < 36)
                                 .cooldownForBetween(40, 120),
                         new RoutineStep()));
