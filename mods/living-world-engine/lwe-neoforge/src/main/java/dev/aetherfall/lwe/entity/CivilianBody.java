@@ -427,6 +427,16 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
                 move(net.minecraft.world.entity.MoverType.SELF,
                         new net.minecraft.world.phys.Vec3((dutyPost.x - getX()) * k, 0, (dutyPost.z - getZ()) * k));
             }
+            // No posto, o corpo inteiro vira (devagar) para onde ele trabalha: no timão, de frente para o volante.
+            if (dutyLook != null) {
+                double fx = dutyLook.x - getX(), fz = dutyLook.z - getZ();
+                if (fx * fx + fz * fz > 1e-4) {
+                    float want = (float) Math.toDegrees(Math.atan2(-fx, fz));
+                    float yaw = net.minecraft.util.Mth.approachDegrees(yBodyRot, want, 8f);
+                    setYRot(yaw);
+                    yBodyRot = yaw;
+                }
+            }
         }
         if (dutyLook != null) getLookControl().setLookAt(dutyLook.x, dutyLook.y, dutyLook.z);
     }
