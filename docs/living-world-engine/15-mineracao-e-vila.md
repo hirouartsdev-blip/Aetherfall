@@ -184,3 +184,22 @@ Problema que sobrou: do dia 8 ao 21 a horta grande ficou parada esperando 38 sem
 planta cenoura). Corrigido depois do teste: a plantação desenhada na planta não cobra semente e nasce como
 broto; a lavoura da vila já desconta a semente quando planta. Sem a horta pronta, o planejador não chegou a
 pedir casas com camas sobrando, então ninguém novo chegou (8 camas, 8 moradores).
+
+## Quarto vilarejo de teste: mineiros empacados no caminho (2026-12-13)
+
+- Até o dia 12: casa do pescador e casa pequena prontas; a casa média parou em 455/530 esperando
+  71 pedras e 3 tochas.
+- A pedra não sumia: as 40 pedras da primeira ida entraram na casa média antes de ela aparecer
+  no status. O problema era o grupo seguinte, que saiu no dia 9 e **nunca chegou à mina**: os
+  corpos ficaram parados no caminho (a mina estava a ~170 blocos, com rio e morro no meio).
+- Em 6 idas, 5 toparam com monstros e fugiram (a chance era 12% por hora de trabalho, ~54% por ida).
+
+Correções:
+- **Grupo empacado**: cada mineiro mede se está chegando mais perto da mina. Se em 30 segundos não
+  chegou 2 blocos mais perto, desvia para um lado; se não tem nenhum jogador a menos de 32 blocos,
+  passa o obstáculo (aparece 24 blocos adiante, no chão, só em chunk já carregado e nunca na água).
+- **Monstros na mina**: chance padrão baixou para 5% por hora (~26% por ida). Ajustável em
+  `[mining] dangerPerHour`.
+- Teste novo (`ConstructionTest.buildersGoMiningWhenTheHouseWaitsForStone`): vila só com
+  construtores e carga pequena; a casa só fica pronta porque eles mesmos vão minerar. Sem a correção
+  do construtor minerador, o teste falha (a casa nunca recebe a pedra).
