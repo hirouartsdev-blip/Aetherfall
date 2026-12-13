@@ -7,6 +7,7 @@ import dev.ryanhcode.sable.companion.math.BoundingBox3i;
 import dev.ryanhcode.sable.companion.SubLevelAccess;
 import dev.ryanhcode.sable.sublevel.ServerSubLevel;
 import dev.simulated_team.simulated.content.blocks.portable_engine.PortableEngineBlockEntity;
+import dev.ryanhcode.sable.api.physics.handle.RigidBodyHandle;
 import dev.simulated_team.simulated.content.blocks.steering_wheel.SteeringWheelBlockEntity;
 import dev.simulated_team.simulated.content.blocks.throttle_lever.ThrottleLeverBlockEntity;
 import net.minecraft.core.BlockPos;
@@ -104,14 +105,21 @@ public final class AeroShips {
 
         BlockPos helm = find(level, box, s -> is(s, "simulated:steering_wheel"));
         if (helm == null) throw new ShipException("modelo sem timão");
-        BlockPos throttle = find(level, box, s -> is(s, "simulated:throttle_lever"));
+        ShipLayout.HelmControls hc = layout.helmControls();
+        java.util.function.Function<BlockPos, BlockPos> rel = p -> p == null ? null : StructureTemplate.calculateRelativePosition(settings, p).offset(at);
+        BlockPos throttle = hc != null && hc.burner() != null ? rel.apply(hc.burner()) : find(level, box, s -> is(s, "simulated:throttle_lever"));
         BlockPos engine = find(level, box, s -> path(s).endsWith("portable_engine"));
         BlockPos burner = find(level, box, s -> path(s).endsWith("burner"));
+        List<BlockPos> engines = new ArrayList<>();
+        for (BlockPos p : BlockPos.betweenClosed(box.minX(), box.minY(), box.minZ(), box.maxX(), box.maxY(), box.maxZ()))
+            if (!p.equals(engine) && path(level.getBlockState(p)).endsWith("portable_engine")) engines.add(p.immutable());
         BlockPos lever = null;
         BlockPos gearshift = find(level, box, s -> is(s, "simulated:directional_gearshift"));
         if (gearshift != null) lever = find(level, new BoundingBox(gearshift).inflatedBy(1), s -> s.getBlock() instanceof LeverBlock);
 
-        List<BlockPos> deckSpots = deckSpots(level, box, helm);
+        // Num timão preso na parede ou no teto, o piso do convés não é a altura do timão: é onde o capitão fica de pé.
+        BlockPos captainWorld = hc != null ? rel.apply(hc.captain()) : null;
+        List<BlockPos> deckSpots = deckSpots(level, box, helm, captainWorld);
         // Os modelos aprovados não trazem cola do Create (foram feitos como estrutura parada), então a busca
         // de blocos colados do Create pegaria só o timão. A nave é exatamente o modelo: todos os blocos dele.
         List<BlockPos> blocks = new ArrayList<>();
@@ -130,7 +138,8 @@ public final class AeroShips {
         // Posto do capitão: o lado para onde o timão está virado (onde um jogador fica para girá-lo).
         BlockPos postWorld = helm;
         BlockState helmState = level.getBlockState(helm);
-        if (helmState.hasProperty(net.minecraft.world.level.block.HorizontalDirectionalBlock.FACING))
+        if (captainWorld != null) postWorld = captainWorld;
+        else if (helmState.hasProperty(net.minecraft.world.level.block.HorizontalDirectionalBlock.FACING))
             postWorld = helm.relative(helmState.getValue(net.minecraft.world.level.block.HorizontalDirectionalBlock.FACING));
         List<BlockPos> deck = new ArrayList<>();
         for (BlockPos d : deckSpots) deck.add(toPlot(pose, d));
@@ -162,6 +171,17 @@ public final class AeroShips {
             if (f != null) ship.cannons.add(new AeroShip.Cannon(toPlot(pose, w), f));
             else LivingWorld.LOG.warn("Living World: canhão da nave {} não apareceu no plot em {}", ship.id, toPlot(pose, w));
         }
+        // Todos os motores portáteis do modelo recebem carvão juntos (o Akis tem três, o Starter dois).
+        for (BlockPos p : engines) ship.extraEngines.add(toPlot(pose, p));
+        if (hc != null) {
+            ship.thrust = toPlot(pose, rel.apply(hc.thrust()));
+            ship.reverse = toPlot(pose, rel.apply(hc.reverse()));
+            ship.reverseForward = hc.reverseForward();
+            ship.captainSpot = toPlot(pose, rel.apply(hc.captain()));
+            if (hc.bow() != null && hc.bow().getAxis().isHorizontal()) ship.bowBase = hc.bow();
+            ship.turnAssist = hc.turnAssist();
+            ship.maxCrew = hc.maxCrew();
+        }
         if (layout.lookout() != null)
             ship.lookout = toPlot(pose, StructureTemplate.calculateRelativePosition(settings, layout.lookout()).offset(at));
         ship.bowRot = rotation.ordinal();
@@ -177,14 +197,26 @@ public final class AeroShips {
     }
 
     /** Lugares de pé no convés (ar com ar em cima e chão firme embaixo), dos mais perto do timão. */
-    private static List<BlockPos> deckSpots(ServerLevel level, BoundingBox box, BlockPos helm) {
+    private static List<BlockPos> deckSpots(ServerLevel level, BoundingBox box, BlockPos helm, @Nullable BlockPos captain) {
+        int deckY = captain != null ? captain.getY() : helm.getY();
         List<BlockPos> spots = new ArrayList<>();
         for (BlockPos p : BlockPos.betweenClosed(box.minX(), box.minY() + 1, box.minZ(), box.maxX(), box.maxY() - 1, box.maxZ())) {
             if (!level.getBlockState(p).isAir() || !level.getBlockState(p.above()).isAir()) continue;
             BlockState below = level.getBlockState(p.below());
             if (!below.isFaceSturdy(level, p.below(), net.minecraft.core.Direction.UP)) continue;
-            // Só o piso do convés (mesma altura do timão): nada de ficar em cima de barris e caixas.
-            if (p.getY() != helm.getY()) continue;
+            // Só o piso do convés (altura do timão, ou do posto do capitão): nada de ficar em cima de barris e caixas.
+            if (p.getY() != deckY) continue;
+            // O lugar do capitão e o que fica entre ele e o timão são só dele.
+            if (captain != null && Math.abs(p.getX() - captain.getX()) + Math.abs(p.getZ() - captain.getZ()) <= 1) continue;
+            if (p.getX() == helm.getX() && p.getZ() == helm.getZ()) continue;
+            // Poleiro isolado (um degrau do lado de fora da amurada): sem nenhum vizinho onde se ficar de pé, é beirada.
+            int around = 0;
+            for (net.minecraft.core.Direction d : net.minecraft.core.Direction.Plane.HORIZONTAL) {
+                BlockPos q = p.relative(d);
+                if (level.getBlockState(q).isAir() && level.getBlockState(q.above()).isAir()
+                        && level.getBlockState(q.below()).isFaceSturdy(level, q.below(), net.minecraft.core.Direction.UP)) around++;
+            }
+            if (around == 0) continue;
             spots.add(p.immutable());
         }
         spots.sort(java.util.Comparator.comparingDouble(p -> p.distSqr(helm)));
@@ -253,6 +285,7 @@ public final class AeroShips {
         if (!(level.getBlockEntity(ship.helm) instanceof SteeringWheelBlockEntity w)) return false;
         float limit = w.angleInput.getValue();
         w.targetAngleToUpdate = Math.max(-limit, Math.min(limit, degrees));
+        ship.helmCmd = degrees;
         w.startHolding();
         return true;
     }
@@ -260,21 +293,51 @@ public final class AeroShips {
     /** Solta o timão: sem ninguém segurando, ele para de mandar comando. */
     public static void releaseHelm(ServerLevel level, AeroShip ship) {
         if (level.getBlockEntity(ship.helm) instanceof SteeringWheelBlockEntity w) w.stopHolding();
+        ship.helmCmd = Float.NaN;
     }
 
     public static boolean throttle(ServerLevel level, AeroShip ship, int signal) {
-        if (ship.throttle == null || !(level.getBlockEntity(ship.throttle) instanceof ThrottleLeverBlockEntity t)) return false;
-        t.setSignal(Math.max(0, Math.min(15, signal)));
+        return lever(level, ship.throttle, signal);
+    }
+
+    /**
+     * Põe uma alavanca de aceleração no sinal pedido (0 a 15). Alavanca "invertida" solta o contrário do que marca,
+     * então ela é posta em 15 − sinal: quem chama pensa sempre no sinal que sai.
+     */
+    static boolean lever(ServerLevel level, @Nullable BlockPos at, int signal) {
+        if (at == null || !(level.getBlockEntity(at) instanceof ThrottleLeverBlockEntity t)) return false;
+        int s = Math.max(0, Math.min(15, signal));
+        t.setSignal(inverted(level.getBlockState(at)) ? 15 - s : s);
         return true;
     }
 
+    static int lever(ServerLevel level, @Nullable BlockPos at) {
+        if (at == null || !(level.getBlockEntity(at) instanceof ThrottleLeverBlockEntity t)) return -1;
+        return inverted(level.getBlockState(at)) ? 15 - t.getState() : t.getState();
+    }
+
+    private static boolean inverted(BlockState s) {
+        for (var p : s.getProperties()) if (p.getName().equals("inverted") && s.getValue(p) instanceof Boolean b) return b;
+        return false;
+    }
+
     public static int throttle(ServerLevel level, AeroShip ship) {
-        return ship.throttle != null && level.getBlockEntity(ship.throttle) instanceof ThrottleLeverBlockEntity t ? t.getState() : -1;
+        return lever(level, ship.throttle);
     }
 
     /** Alavanca do câmbio da hélice: liga ou desliga. */
     public static boolean engineLever(ServerLevel level, AeroShip ship, boolean on) {
-        if (ship.engineLever == null) return false;
+        if (ship.engineLever == null) {
+            // Sem alavanca de câmbio: a força da hélice vem da alavanca de aceleração "thrust" (transmissão analógica),
+            // e a alavanca de ré fica sempre no "para a frente". A transmissão analógica do Simulated passa
+            // 1 - (sinal + 1) / 16 da rotação e trava em 15: sinal 0 é força total, 15 é hélice parada.
+            if (ship.reverse != null) {
+                BlockState r = level.getBlockState(ship.reverse);
+                if (r.getBlock() instanceof LeverBlock lv && r.getValue(LeverBlock.POWERED) != ship.reverseForward)
+                    lv.pull(r, level, ship.reverse, null);
+            }
+            return lever(level, ship.thrust, on ? 0 : 15);
+        }
         BlockState s = level.getBlockState(ship.engineLever);
         if (!(s.getBlock() instanceof LeverBlock lever)) return false;
         if (s.getValue(LeverBlock.POWERED) != on) lever.pull(s, level, ship.engineLever, null);
@@ -283,7 +346,10 @@ public final class AeroShips {
 
     @Nullable
     public static Boolean engineLever(ServerLevel level, AeroShip ship) {
-        if (ship.engineLever == null) return null;
+        if (ship.engineLever == null) {
+            int t = lever(level, ship.thrust);
+            return t < 0 ? null : t < 15;
+        }
         BlockState s = level.getBlockState(ship.engineLever);
         return s.getBlock() instanceof LeverBlock ? s.getValue(LeverBlock.POWERED) : null;
     }
@@ -293,6 +359,8 @@ public final class AeroShips {
         if (ship.engine == null || !(level.getBlockEntity(ship.engine) instanceof PortableEngineBlockEntity e)) return false;
         e.setCurrentBurnTime(ticks);
         e.setChanged();
+        for (BlockPos x : ship.extraEngines)
+            if (level.getBlockEntity(x) instanceof PortableEngineBlockEntity o) { o.setCurrentBurnTime(ticks); o.setChanged(); }
         return true;
     }
 
@@ -321,10 +389,58 @@ public final class AeroShips {
                 continue;
             }
             if (s.state == AeroShip.State.WRECKED) continue;
+            if (!s.linksTuned) s.linksTuned = tuneLinks(level, s);
+            if (s.turnAssist && !Float.isNaN(s.helmCmd)) turnAssist(level, s);
             if (s.state == AeroShip.State.CREWED) ShipRope.tick(level, s, now);
+            if (s.state == AeroShip.State.CREWED && (now + s.id) % 20 == 0) {
+                ShipMission.tick(level, s, now);
+                ShipContract.tick(level, s, now);
+            }
             if (!Float.isNaN(s.manualHelm)) helm(level, s, s.manualHelm);
             else if ((now + s.id) % 5 == 0) ShipCrew.tick(level, s, now);
         }
+    }
+
+    /** Giro máximo do leme assistido, em graus por segundo (timão todo para um lado). */
+    static final double ASSIST_RATE = 10;
+
+    /**
+     * Leme assistido: puxa a velocidade de giro da nave (em torno do eixo vertical) para a que o timão pede. Timão
+     * positivo diminui o yaw, como nas naves cujo leme funciona sozinho. Só o giro em pé: inclinação fica com a física.
+     */
+    private static void turnAssist(ServerLevel level, AeroShip ship) {
+        var sub = body(level, ship).orElse(null);
+        if (!(sub instanceof ServerSubLevel ss)) return;
+        RigidBodyHandle rb = RigidBodyHandle.of(ss);
+        if (rb == null || !rb.isValid()) return;
+        double want = Math.toRadians(ship.helmCmd / 45.0 * ASSIST_RATE);
+        org.joml.Vector3d w = rb.getAngularVelocity(new org.joml.Vector3d());
+        rb.addLinearAndAngularVelocity(new org.joml.Vector3d(), new org.joml.Vector3d(0, (want - w.y) * 0.2, 0));
+    }
+
+    /**
+     * Dá aos links de redstone da nave uma frequência só dela. Duas naves do mesmo modelo traziam a mesma frequência
+     * (no Starter, "lã branca de vela"), e o link do Create junta todos os transmissores ao alcance: a alavanca de uma
+     * nave mexia na hélice da outra. O primeiro item da frequência fica o do modelo; o segundo vira um item escolhido
+     * pelo número da nave. Refeito a cada carga do mundo (o mesmo item de novo não muda nada).
+     */
+    private static boolean tuneLinks(ServerLevel level, AeroShip ship) {
+        if (ship.min == null || ship.max == null) return true;
+        var items = net.minecraft.core.registries.BuiltInRegistries.ITEM;
+        int n = items.size();
+        net.minecraft.world.item.Item mark = items.byId(1 + Math.floorMod(ship.id * 7919, n - 1));
+        net.minecraft.world.item.ItemStack stack = new net.minecraft.world.item.ItemStack(mark);
+        for (BlockPos p : BlockPos.betweenClosed(ship.min, ship.max)) {
+            if (!level.isLoaded(p)) return false;
+            if (!(level.getBlockEntity(p) instanceof com.simibubi.create.foundation.blockEntity.SmartBlockEntity be)) continue;
+            var link = com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour.get(be,
+                    com.simibubi.create.content.redstone.link.LinkBehaviour.TYPE);
+            if (link == null) continue;
+            link.setFrequency(false, stack);
+            be.setChanged();
+            be.sendData();
+        }
+        return true;
     }
 
     public static final class ShipException extends Exception {

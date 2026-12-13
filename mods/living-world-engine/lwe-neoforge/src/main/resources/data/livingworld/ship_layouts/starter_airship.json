@@ -1,0 +1,14 @@
+{
+  "_comentario": "Starter Airship With Cargo Storage (modelo enviado pelo dono do pack): nave pequena, de uma ou duas pessoas (o convés tem uns quatro lugares e não tem amurada; com mais gente, cai alguém). Duas alavancas de aceleração no piso, ao lado do timão: a da esquerda (x=3) liga o queimador pelo link de redstone 'white_envelope'; a da direita (x=5) dá força à hélice pela transmissão analógica (link 'white_sail').",
+  "helm_controls": {
+    "burner": [3, 3, 8],
+    "thrust": [5, 3, 8],
+    "bow": "south",
+    "turn_assist": true,
+    "max_crew": 2
+  },
+  "_comentario_carga": "Os cofres do Create (item_vault) somem quando o Sable monta a nave; viram barris, que fazem o papel de carga.",
+  "recolor": {
+    "create:item_vault": "minecraft:barrel"
+  }
+}

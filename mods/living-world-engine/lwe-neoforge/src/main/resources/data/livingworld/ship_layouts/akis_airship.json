@@ -1,0 +1,17 @@
+{
+  "_comentario": "Akis Airship Mini Base (modelo enviado pelo dono do pack). No teto, perto do timão: a alavanca de aceleração invertida (x=9) fica presa no queimador; a outra (x=7) liga, pelo link 'lime_wool', a transmissão analógica das quatro hélices; a alavanca comum (z=19) liga, pelo link 'red_wool', o câmbio que inverte as hélices (desligada é para a frente: ligada, como veio no modelo, a nave anda de ré). O timão fica pendurado no alto, então o capitão fica de pé no piso, logo atrás dele.",
+  "helm_controls": {
+    "burner": [9, 9, 18],
+    "thrust": [7, 9, 18],
+    "reverse": [8, 9, 19],
+    "reverse_forward": false,
+    "captain": [8, 6, 19],
+    "bow": "north",
+    "turn_assist": true
+  },
+  "_comentario_banco": "Saem: o banco do Create no meio da gôndola (8,6,20), que prendia quem pisasse, e a janelinha da cabine de baixo (5,2,20), que ficava no caminho da corda (o carretel vai a dois blocos do convés, para fora da cabine).",
+  "remove": [
+    [8, 6, 20],
+    [5, 2, 20]
+  ]
+}

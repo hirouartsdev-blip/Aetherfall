@@ -64,6 +64,7 @@ final class ShipRepair {
      * verdadeiro quando está indo, trabalhando ou descendo de volta.
      */
     static boolean work(ServerLevel level, AeroShip ship, CivilianBody b, UUID who, BlockPos deckSpot) {
+        if (b.catching()) return true; // escorregou: termina de subir de volta antes de qualquer coisa
         Job job = ship.jobs.get(who);
         if (job != null && !ship.damaged.contains(job.index)) {
             ship.jobs.remove(who);

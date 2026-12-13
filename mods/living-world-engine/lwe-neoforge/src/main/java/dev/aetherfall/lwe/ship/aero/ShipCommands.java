@@ -61,6 +61,29 @@ public final class ShipCommands {
                                 .then(Commands.literal("goto")
                                         .then(Commands.argument("pos", net.minecraft.commands.arguments.coordinates.Vec3Argument.vec3()).executes(ShipCommands::goTo)))
                                 .then(Commands.literal("hold").executes(ShipCommands::hold))
+                                .then(Commands.literal("mission")
+                                        .then(Commands.literal("patrol").then(Commands.argument("a", net.minecraft.commands.arguments.coordinates.Vec3Argument.vec3()).then(Commands.argument("b", net.minecraft.commands.arguments.coordinates.Vec3Argument.vec3())
+                                                .executes(c -> mission(c, ShipMission.Kind.PATROL, 0))
+                                                .then(Commands.argument("c", net.minecraft.commands.arguments.coordinates.Vec3Argument.vec3()).executes(c -> mission(c, ShipMission.Kind.PATROL, 0))))))
+                                        .then(Commands.literal("cargo").then(Commands.argument("a", net.minecraft.commands.arguments.coordinates.Vec3Argument.vec3()).then(Commands.argument("b", net.minecraft.commands.arguments.coordinates.Vec3Argument.vec3())
+                                                .executes(c -> mission(c, ShipMission.Kind.CARGO, 0)))))
+                                        .then(Commands.literal("transport").then(Commands.argument("a", net.minecraft.commands.arguments.coordinates.Vec3Argument.vec3()).then(Commands.argument("b", net.minecraft.commands.arguments.coordinates.Vec3Argument.vec3())
+                                                .then(Commands.argument("passengers", IntegerArgumentType.integer(1, 8))
+                                                        .executes(c -> mission(c, ShipMission.Kind.TRANSPORT, IntegerArgumentType.getInteger(c, "passengers")))))))
+                                        .then(Commands.literal("trade").then(Commands.argument("a", net.minecraft.commands.arguments.coordinates.Vec3Argument.vec3()).then(Commands.argument("b", net.minecraft.commands.arguments.coordinates.Vec3Argument.vec3())
+                                                .executes(c -> mission(c, ShipMission.Kind.TRADE, 0))
+                                                .then(Commands.argument("c", net.minecraft.commands.arguments.coordinates.Vec3Argument.vec3()).executes(c -> mission(c, ShipMission.Kind.TRADE, 0))))))
+                                        .then(Commands.literal("stop").executes(ShipCommands::missionStop)))
+                                .then(Commands.literal("escort")
+                                        .then(Commands.argument("lead", IntegerArgumentType.integer(1)).executes(ShipCommands::escort))
+                                        .then(Commands.literal("stop").executes(c -> {
+                                            AeroShip s = ship(c);
+                                            s.escortOf = -1;
+                                            s.target = null;
+                                            AeroShips.dirty();
+                                            c.getSource().sendSuccess(() -> Component.literal("Nave " + s.id + " deixou a escolta"), true);
+                                            return 1;
+                                        })))
                                 .then(Commands.literal("watch")
                                         .then(Commands.argument("other", IntegerArgumentType.integer(1)).executes(ShipCommands::watch)
                                                 .then(Commands.argument("side", com.mojang.brigadier.arguments.DoubleArgumentType.doubleArg(-1, 1)).executes(ShipCommands::watch))))
@@ -141,6 +164,10 @@ public final class ShipCommands {
                 s.id, s.state, fmt(p.x(), p.y(), p.z()), AeroShips.yaw(body, s), v.length(), v.y, helmWorld,
                 AeroShips.throttle(level, s), String.valueOf(AeroShips.engineLever(level, s)), AeroShips.fuel(level, s) / 20,
                 s.coal, s.cannons.size(), s.ammo, s.damaged.size(), s.repairStock, s.crew.size(), s.status) + ShipSupply.describe(s)), false);
+        if (s.mission != null || s.escortOf >= 0 || !s.contracts.isEmpty())
+            c.getSource().sendSuccess(() -> Component.literal("Serviço: " + (s.mission != null ? s.mission.describe() : "nenhum")
+                    + (s.escortOf >= 0 ? " · escoltando a nave " + s.escortOf : "")
+                    + (s.contracts.isEmpty() ? "" : " · " + s.contracts.size() + " soldado(s) com contrato")), false);
         if (!s.combat.isEmpty()) {
             long left = (s.alarmUntil - level.getGameTime()) / 20;
             c.getSource().sendSuccess(() -> Component.literal("Combate: " + s.combat + (left > 0 ? " · alarme por mais " + left + " s" : " · sem alarme")
@@ -206,6 +233,10 @@ public final class ShipCommands {
         ServerLevel level = c.getSource().getLevel();
         Vec3 at = AeroShips.worldPos(level, s, s.post).orElseThrow(() -> fail("Nave " + s.id + " não está no mundo carregado"));
         int n = IntegerArgumentType.getInteger(c, "count"), made = 0;
+        if (s.maxCrew > 0) {
+            n = Math.min(n, s.maxCrew - s.crew.size());
+            if (n <= 0) throw fail("A nave " + s.id + " já está cheia (cabem " + s.maxCrew + ")");
+        }
         for (int i = 0; i < n; i++) {
             String name = species.path().substring(0, 1).toUpperCase(Locale.ROOT) + species.path().substring(1) + " " + (sim.personas().size() + 1);
             java.util.Optional<dev.aetherfall.lwe.sim.persona.Persona> p;
@@ -229,6 +260,83 @@ public final class ShipCommands {
 
     private static dev.aetherfall.lwe.sim.id.Key key(net.minecraft.resources.ResourceLocation id) {
         return dev.aetherfall.lwe.world.DimensionKeys.key(id);
+    }
+
+    private static int mission(CommandContext<CommandSourceStack> c, ShipMission.Kind kind, int passengers) throws CommandSyntaxException {
+        AeroShip s = ship(c);
+        ServerLevel level = c.getSource().getLevel();
+        ShipMission m = new ShipMission(kind);
+        for (String a : new String[] {"a", "b", "c"}) {
+            try {
+                m.stops.add(net.minecraft.commands.arguments.coordinates.Vec3Argument.getVec3(c, a));
+            } catch (IllegalArgumentException e) {
+                // argumento opcional que não veio
+            }
+        }
+        StringBuilder note = new StringBuilder();
+        if (kind == ShipMission.Kind.TRADE) m.cargo = ShipTrade.STOCK;
+        if (kind != ShipMission.Kind.PATROL && (s.winch == null || s.hook == null)) {
+            // Carga e passageiros descem pela corda: instala uma se a nave não tem.
+            note.append(" · corda: ").append(ShipRope.install(level, s));
+        }
+        if (kind == ShipMission.Kind.TRANSPORT) {
+            var lwe = dev.aetherfall.lwe.core.LweServer.get().orElseThrow(() -> fail("Living World não está ativo"));
+            var sim = lwe.sim().orElseThrow(() -> fail("Living World não está ativo"));
+            CivilianBodyRef cap = captainPersona(s);
+            if (cap == null) throw fail("A nave precisa de tripulação antes de levar passageiros");
+            Vec3 at = AeroShips.worldPos(level, s, s.post).orElseThrow(() -> fail("Nave " + s.id + " não está no mundo carregado"));
+            for (int i = 0; i < passengers; i++) {
+                String name = "Passageiro " + (sim.personas().size() + 1);
+                var p = sim.createPersona(name, cap.species(), cap.faction(), dev.aetherfall.lwe.world.DimensionKeys.location(level, at), level.getGameTime());
+                if (p.isEmpty()) break;
+                s.crew.add(p.get().id());
+                m.passengers.add(p.get().id());
+            }
+            lwe.markDirty();
+        }
+        // Começa indo para o primeiro ponto (de onde sai a carga ou os passageiros).
+        m.leg = 0;
+        s.mission = m;
+        s.target = m.stops.get(0);
+        s.resume = null;
+        s.engagedFrom = null;
+        s.manualHelm = Float.NaN;
+        AeroShips.dirty();
+        c.getSource().sendSuccess(() -> Component.literal("Nave " + s.id + " em serviço: " + m.describe() + note), true);
+        return 1;
+    }
+
+    private record CivilianBodyRef(dev.aetherfall.lwe.sim.id.Key species, java.util.Optional<dev.aetherfall.lwe.sim.id.Key> faction) {}
+
+    private static CivilianBodyRef captainPersona(AeroShip s) {
+        var sim = dev.aetherfall.lwe.core.LweServer.get().flatMap(dev.aetherfall.lwe.core.LweServer::sim).orElse(null);
+        if (sim == null) return null;
+        for (java.util.UUID id : s.crew) {
+            var p = sim.personas().get(id).filter(dev.aetherfall.lwe.sim.persona.Persona::alive).orElse(null);
+            if (p != null) return new CivilianBodyRef(p.species(), p.faction());
+        }
+        return null;
+    }
+
+    private static int missionStop(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
+        AeroShip s = ship(c);
+        s.mission = null;
+        s.target = null;
+        AeroShips.dirty();
+        c.getSource().sendSuccess(() -> Component.literal("Nave " + s.id + " fora de serviço"), true);
+        return 1;
+    }
+
+    private static int escort(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
+        AeroShip s = ship(c);
+        int lead = IntegerArgumentType.getInteger(c, "lead");
+        if (lead == s.id || AeroShips.get(lead).isEmpty()) throw fail("Nave " + lead + " não existe");
+        s.escortOf = lead;
+        s.resume = null;
+        s.manualHelm = Float.NaN;
+        AeroShips.dirty();
+        c.getSource().sendSuccess(() -> Component.literal("Nave " + s.id + " escoltando a nave " + lead), true);
+        return 1;
     }
 
     private static int goTo(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {

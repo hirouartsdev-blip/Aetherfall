@@ -41,6 +41,11 @@ public final class AeroShip {
     public int turnSign = 1;
     /** Nave sem timão: alavanca de aceleração da hélice principal (nula: a hélice é ligada pela alavanca do câmbio). */
     @Nullable public BlockPos thrust;
+    /** Alavanca comum que inverte a hélice (nula: não tem) e o estado dela que leva a nave para a frente. */
+    @Nullable public BlockPos reverse;
+    public boolean reverseForward = true;
+    /** Onde o capitão fica de pé, se o modelo diz (nulo: atrás do timão, no chão). */
+    @Nullable public BlockPos captainSpot;
     /** Outras alavancas de queimador e outros motores (recebem o mesmo sinal e o mesmo carvão). */
     public final List<BlockPos> extraLift = new ArrayList<>();
     public final List<BlockPos> extraEngines = new ArrayList<>();
@@ -55,6 +60,8 @@ public final class AeroShip {
     @Nullable public Vec3 target;
     /** Altitude a manter quando parada. */
     public double holdY = Double.NaN;
+    /** Altitude de cruzeiro guardada enquanto a corda está ancorada (salva: o servidor pode reiniciar no meio). */
+    public double ropeCruiseY = Double.NaN;
     /** Carvão a bordo para o motor. */
     public int coal;
     public State state = State.CREWED;
@@ -102,14 +109,29 @@ public final class AeroShip {
     /** A beirada da portinhola: onde se fica de pé para passar do convés para a corda (no plot). */
     @Nullable public BlockPos board;
 
+    /** Serviço da nave (patrulha, cargueiro, transporte); null: só obedece a ordens. */
+    @Nullable public ShipMission mission;
+    /** Escolta: número da nave que esta acompanha; -1 nenhuma. */
+    public int escortOf = -1;
+    /** Jogadores a bordo com contrato de escolta. */
+    public final List<ShipContract.Contract> contracts = new ArrayList<>();
+
+    /** Para onde a proa aponta no modelo antes de girar (os primeiros modelos, +X; o Starter, +Z). */
+    public net.minecraft.core.Direction bowBase = net.minecraft.core.Direction.EAST;
+    /**
+     * O leme do modelo não vira a nave sozinho (o do Starter fica num rolamento e as velas dele não pegam vento no
+     * Sable): quem segura o timão faz a curva pela física, numa velocidade de giro proporcional ao timão.
+     */
+    public boolean turnAssist;
+    /** Quantos tripulantes cabem no convés (0: sem limite). Num convés pequeno e sem amurada, gente demais cai. */
+    public int maxCrew;
+    /** Último ângulo pedido ao timão (NaN: ninguém segurando). */
+    transient float helmCmd = Float.NaN;
+
     /** Direção da proa no plot. */
     public net.minecraft.world.phys.Vec3 bowLocal() {
-        return switch (bowRot & 3) {
-            case 1 -> new net.minecraft.world.phys.Vec3(0, 0, 1);
-            case 2 -> new net.minecraft.world.phys.Vec3(-1, 0, 0);
-            case 3 -> new net.minecraft.world.phys.Vec3(0, 0, -1);
-            default -> new net.minecraft.world.phys.Vec3(1, 0, 0);
-        };
+        net.minecraft.core.Direction d = net.minecraft.world.level.block.Rotation.values()[bowRot & 3].rotate(bowBase);
+        return new net.minecraft.world.phys.Vec3(d.getStepX(), 0, d.getStepZ());
     }
 
     /** Material de reparo a bordo (1 por bloco consertado). */
@@ -147,6 +169,8 @@ public final class AeroShip {
     /** Alavanca do queimador "contínua" que o capitão quer (NaN: começa da atual) e o resto para alternar pontos. */
     double burnerWant = Double.NaN, dither;
     long lostAt = -1;
+    /** Os links de redstone da nave já ganharam a frequência própria dela nesta carga do mundo. */
+    boolean linksTuned;
     /** Altura extra que o capitão pede quando a nave fica presa (transitória). */
     double climb = 0;
     long stuckSince = -1;
@@ -200,6 +224,9 @@ public final class AeroShip {
         t.putInt("turn_sign", turnSign);
         if (exploded) t.putBoolean("exploded", true);
         if (thrust != null) t.putLong("thrust", thrust.asLong());
+        if (reverse != null) t.putLong("reverse", reverse.asLong());
+        t.putBoolean("reverse_fwd", reverseForward);
+        if (captainSpot != null) t.putLong("captain_spot", captainSpot.asLong());
         putList(t, "extra_lift", extraLift);
         putList(t, "extra_engines", extraEngines);
         t.putInt("id", id);
@@ -226,6 +253,7 @@ public final class AeroShip {
             t.putDouble("tz", target.z);
         }
         if (!Double.isNaN(holdY)) t.putDouble("hold_y", holdY);
+        if (!Double.isNaN(ropeCruiseY)) t.putDouble("rope_cruise_y", ropeCruiseY);
         if (resume != null) {
             t.putDouble("rx", resume.x);
             t.putDouble("ry", resume.y);
@@ -244,6 +272,9 @@ public final class AeroShip {
         t.putInt("repair_stock", repairStock);
         supply.save(t);
         if (bowRot != 0) t.putInt("bow_rot", bowRot);
+        if (bowBase != net.minecraft.core.Direction.EAST) t.putString("bow_base", bowBase.getName());
+        if (turnAssist) t.putBoolean("turn_assist", true);
+        if (maxCrew > 0) t.putInt("max_crew", maxCrew);
         put(t, "lookout", lookout);
         put(t, "winch", winch);
         put(t, "crank", crank);
@@ -284,6 +315,13 @@ public final class AeroShip {
         t.putString("state", state.name());
         put(t, "min", min);
         put(t, "max", max);
+        if (mission != null) t.put("mission", mission.save());
+        if (escortOf >= 0) t.putInt("escort_of", escortOf);
+        if (!contracts.isEmpty()) {
+            net.minecraft.nbt.ListTag cl = new net.minecraft.nbt.ListTag();
+            for (ShipContract.Contract k : contracts) cl.add(k.save());
+            t.put("contracts", cl);
+        }
         return t;
     }
 
@@ -295,11 +333,15 @@ public final class AeroShip {
         for (Tag x : t.getList("crew", Tag.TAG_COMPOUND)) s.crew.add(((CompoundTag) x).getUUID("id"));
         if (t.contains("tx")) s.target = new Vec3(t.getDouble("tx"), t.getDouble("ty"), t.getDouble("tz"));
         if (t.contains("hold_y")) s.holdY = t.getDouble("hold_y");
+        if (t.contains("rope_cruise_y")) s.ropeCruiseY = t.getDouble("rope_cruise_y");
         s.exploded = t.getBoolean("exploded");
         s.turnLeft = get(t, "turn_l");
         s.turnRight = get(t, "turn_r");
         if (t.contains("turn_sign")) s.turnSign = t.getInt("turn_sign");
         s.thrust = get(t, "thrust");
+        s.reverse = get(t, "reverse");
+        if (t.contains("reverse_fwd")) s.reverseForward = t.getBoolean("reverse_fwd");
+        s.captainSpot = get(t, "captain_spot");
         getList(t, "extra_lift", s.extraLift);
         getList(t, "extra_engines", s.extraEngines);
         if (t.contains("rx")) s.resume = new Vec3(t.getDouble("rx"), t.getDouble("ry"), t.getDouble("rz"));
@@ -308,6 +350,12 @@ public final class AeroShip {
         s.repairStock = t.getInt("repair_stock");
         s.supply.load(t);
         s.bowRot = t.getInt("bow_rot");
+        if (t.contains("bow_base")) {
+            net.minecraft.core.Direction b = net.minecraft.core.Direction.byName(t.getString("bow_base"));
+            if (b != null && b.getAxis().isHorizontal()) s.bowBase = b;
+        }
+        s.turnAssist = t.getBoolean("turn_assist");
+        s.maxCrew = t.getInt("max_crew");
         s.lookout = get(t, "lookout");
         s.winch = get(t, "winch");
         s.crank = get(t, "crank");
@@ -343,6 +391,10 @@ public final class AeroShip {
         } catch (IllegalArgumentException e) {
             s.state = State.CREWED;
         }
+        if (t.contains("mission")) s.mission = ShipMission.load(t.getCompound("mission"));
+        s.escortOf = t.contains("escort_of") ? t.getInt("escort_of") : -1;
+        for (net.minecraft.nbt.Tag e : t.getList("contracts", net.minecraft.nbt.Tag.TAG_COMPOUND))
+            s.contracts.add(ShipContract.Contract.load((CompoundTag) e));
         return s;
     }
 
