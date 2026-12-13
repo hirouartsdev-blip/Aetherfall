@@ -27,10 +27,24 @@ public final class LweClient {
 
     private LweClient() {}
 
+    @SubscribeEvent
+    public static void setup(net.neoforged.fml.event.lifecycle.FMLClientSetupEvent event) {
+        event.enqueueWork(EmfCompat::register);
+    }
+
     /** Troca de pacote de texturas: as texturas montadas do guarda e do Campeão são refeitas. */
     @SubscribeEvent
     public static void reloadListeners(net.neoforged.neoforge.client.event.RegisterClientReloadListenersEvent event) {
-        event.registerReloadListener((net.minecraft.server.packs.resources.ResourceManagerReloadListener) rm -> VillagerArmorAtlas.clear());
+        event.registerReloadListener((net.minecraft.server.packs.resources.ResourceManagerReloadListener) rm -> {
+            VillagerArmorAtlas.clear();
+            VillagerPlayerRenderer.clear();
+        });
+    }
+
+    @SubscribeEvent
+    public static void layers(EntityRenderersEvent.RegisterLayerDefinitions event) {
+        event.registerLayerDefinition(VillagerPlayerRenderer.HEAD, VillagerPlayerRenderer::headLayer);
+        event.registerLayerDefinition(VillagerPlayerRenderer.CAPE, VillagerPlayerRenderer::capeLayer);
     }
 
     @SubscribeEvent
@@ -40,15 +54,17 @@ public final class LweClient {
         event.registerEntityRenderer(LweEntities.OGRE.get(), ctx -> new CivilianRenderer(ctx, "ogre", 0.9f));
         // Villager e Pillager: modelo com a mesma forma dos do Minecraft e as texturas do próprio jogo
         // (referenciadas, não copiadas). O Villager leva por cima a roupa da planície, como o vanilla.
-        event.registerEntityRenderer(LweEntities.VILLAGER.get(), ctx -> new CivilianRenderer(ctx, "villager", 0.5f,
-                ResourceLocation.withDefaultNamespace("textures/entity/villager/villager.png"),
-                ResourceLocation.withDefaultNamespace("textures/entity/villager/type/plains.png")));
+        // Villager: corpo do jogador com a cabeça e a pele do Villager do pacote ativo (VillagerPlayerRenderer).
+        event.registerEntityRenderer(LweEntities.VILLAGER.get(), ctx -> new VillagerPlayerRenderer(ctx, 1.0f, false));
         event.registerEntityRenderer(LweEntities.PILLAGER.get(), ctx -> new CivilianRenderer(ctx, "pillager", 0.5f,
                 ResourceLocation.withDefaultNamespace("textures/entity/illager/pillager.png"), null));
         // Campeão Villager: mesmo rosto do Villager, corpo mais largo, armadura do jogo e capa (art/armored_villagers.py).
-        event.registerEntityRenderer(LweEntities.VILLAGER_CHAMPION.get(), ctx -> new CivilianRenderer(ctx, "villager_champion", 0.7f));
+        // Campeão: o mesmo corpo de jogador com cabeça de Villager, 15% maior e com capa.
+        event.registerEntityRenderer(LweEntities.VILLAGER_CHAMPION.get(), ctx -> new VillagerPlayerRenderer(ctx, 1.15f, true));
         // Guarda Villager: corpo de Villager com a armadura do jogo vestida (art/armored_villagers.py).
-        event.registerEntityRenderer(LweEntities.VILLAGER_GUARD.get(), ctx -> new CivilianRenderer(ctx, "villager_guard", 0.5f));
+        // Teste do dono (2026-12-13): guarda com o corpo do jogador e a cabeça do Villager (poses do jogador, EMF/FA,
+        // Better Mob Combat). O modelo GeckoLib (art/armored_villagers.py) continua no mod como alternativa.
+        event.registerEntityRenderer(LweEntities.VILLAGER_GUARD.get(), ctx -> new VillagerPlayerRenderer(ctx, 1.0f, false));
         event.registerEntityRenderer(LweEntities.NPC_BOBBER.get(), NpcBobberRenderer::new);
         event.registerEntityRenderer(LweEntities.CANNONBALL.get(), ctx -> new net.minecraft.client.renderer.entity.ThrownItemRenderer<>(ctx, 1.4f, false));
     }

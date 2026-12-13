@@ -86,6 +86,33 @@ Unidade nova da Fase 5, pedida pelo dono: "um villager mais bombado, mais forte,
 - **Profissão:** `livingworld:champion` (`data/livingworld/livingworld/professions/champion.json`). Campo novo `body` diz que o corpo é `livingworld:villager_champion`.
 - **Status:** aguardando aprovação visual do dono (fotos em `img/guardas/`).
 
+## Villagers com o corpo do jogador (2026-12-13, pedido do dono)
+
+O dono perguntou se dava para usar o modelo e as animações do jogador, só com a cabeça do Villager. Depois do teste, passou a valer para **Villager, guarda e Campeão** (`client/VillagerPlayerRenderer.java`, `client/VillagerPlayerModel.java`). Pillager, Goblin e Ogro continuam com os modelos GeckoLib.
+
+- **Corpo:** o modelo do próprio jogador (`ModelLayers.PLAYER`).
+- **Pele:** a do Villager do pacote ativo, reorganizada no formato da pele do jogador. Os braços são o braço e a mão do Villager; a metade de cima do manto vai na jaqueta e a de baixo nas calças. A pele é montada na hora e nada é copiado.
+- **Cabeça:** a do Villager de verdade, com o nariz, presa na cabeça do modelo e seguindo os movimentos dela. A cabeça do jogador fica escondida.
+- **Poses do jogador:**
+  - escudo segurado (de lado, apontando para a frente) e escudo levantado na frente do corpo ao defender;
+  - arco puxado, besta, luneta no olho;
+  - golpe de espada;
+  - andar e correr.
+- **Better Combat:** testado no cliente de teste com o Better Combat 2.4.0, o Player Animator 2.0.4 e o Better Mob Combat Reimagined 1.1.17 (os três estão no pack). O Better Mob Combat aplica no guarda a sequência de golpes do Better Combat por tipo de arma, como no jogador. Com a espada, o registro mostrou corte para a direita, corte para a esquerda e estocada, todos encontrados no cliente. Nenhum arquivo do Better Combat foi copiado. Sem esses mods, ficam o golpe e as poses do jogador.
+- **FA+Player e Fresh Moves** (pacotes de modelo animado do pack, aplicados pelo EMF 3.3.12): o EMF troca o modelo do jogador quando o jogo o carrega, então os Villagers também recebem esses pacotes.
+- **Poses próprias por cima do FA:** timão da nave (os braços giram com o volante), corda, manivela, pesca (mãos juntas na vara), comer e dormir sentado. Nessas poses, as animações do pacote pausam pela API pública do EMF (`EMFAnimationApi.registerPauseCondition`, por reflexão em `client/EmfCompat.java`); sem o EMF, nada disso roda.
+- **Armadura:** a camada de armadura do jogo, com o formato de armadura do Villager zumbi (o capacete senta certo na cabeça do Villager). Vale qualquer armadura de mod, como no jogador. Com o Whimscape, as armaduras ficam no estilo dele.
+- **Campeão:** o mesmo corpo, 15% maior, com capa vermelha própria (textura `villager_champion_cape.png`, arte original). A capa abre quando ele anda.
+- **Fica no mod, mas sem uso:** o modelo GeckoLib anterior do guarda e do Campeão (`art/armored_villagers.py`, `VillagerArmorAtlas`).
+- **Limitações e riscos:**
+  - Cada pacote de animação foi feito para o jogador; alguma animação pode ficar estranha no Villager. Os testes de pose foram feitos com o FA+Player, o Fresh Moves e o Whimscape ligados.
+  - A troca do modelo pelo EMF não foi conferida parte por parte; o que foi visto é que as poses próprias funcionam por cima dele.
+  - Se outro mod trocar o modelo do jogador de um jeito diferente, o Villager pode mudar junto.
+
+![Villager, guarda e Campeões](img/guardas/villagers-corpo-de-jogador.jpg)
+![Luta com os golpes do Better Combat](img/guardas/luta-better-combat.jpg)
+![Timão, pesca e manivela](img/guardas/poses-timao-pesca-manivela.jpg)
+
 ## Pescador (pedido do dono, 2026-12-13)
 
 "Quando ele for pescar, ele realmente pescar [...] joga a linha da vara e pesca no lago e fica pescando. Que nem os players fazem."
@@ -117,30 +144,13 @@ Vale para Goblin e Pillager. O Campeão e o guarda Villager têm a armadura dese
 - No Villager e no Pillager, o quadril não tem peça própria (o manto cobre): a parte de cima da calça não aparece.
 - Partes de armaduras de outros mods que não ficam presas a uma das seis partes do corpo do jogador (capa, asas, cauda) podem não aparecer ou ficar esticadas. Só dá para conferir olhando, armadura por armadura.
 
-## Better Combat (pergunta ao dono, não implementado)
+## Better Combat
 
-Verificado nos jars do pack (SHA-1 conferido pelo `launcher-go/manifest.json`):
+Decidido pelo dono em 2026-12-13 com o teste do corpo de jogador (ver "Villagers com o corpo do jogador"): os Villagers usam os golpes do Better Combat pelo Better Mob Combat, que já está no pack. Análise feita antes da decisão:
 
-| Mod | Versão | Licença | Situação |
-|---|---|---|---|
-| Better Combat | 2.4.0+1.21.1 (NeoForge) | **Todos os direitos reservados** (no jar e no Modrinth) | No pack |
-| Player Animator (dependência do Better Combat) | 2.0.4+1.21.1 | MIT | No pack |
-| Better Mob Combat: Reimagined | 1.1.17 | MIT | **Já está no pack** |
-
-O que o Better Combat oferece de verdade (lido nas classes do jar, sem inventar):
-- `net.bettercombat.logic.WeaponRegistry.getAttributes(ItemStack)` devolve os atributos da arma: `category` (espada, machado, lança...), `attack_range`, `two_handed`, `pose` e a lista de golpes do combo (`attacks`), cada um com forma do golpe, ângulo, tempo de preparo (`upswing`), multiplicador de dano e o **nome da animação** (ex.: `bettercombat:one_handed_slash_horizontal_right`).
-- As animações (31 arquivos) estão no formato do Player Animator, feitas para o **corpo do jogador** (cabeça, tronco, dois braços, duas pernas, com dobra de cotovelo e joelho).
-- O Player Animator (MIT) carrega essas animações e deixa ler a posição de cada parte do corpo em cada instante (`PlayerAnimationRegistry.getAnimation`, `IAnimation.get3DTransform`).
-
-**Descoberta importante:** o pack já tem o **Better Mob Combat: Reimagined**, que dá o combate do Better Combat a todos os mobs. Lendo o código dele: no servidor, ele assume o golpe de qualquer mob que segure uma arma conhecida pelo Better Combat (a lista de exceções do pack está vazia), e isso inclui os nossos guardas com espada. No cliente, ele só anima modelos comuns do Minecraft, não os nossos modelos GeckoLib. Resultado provável no pack hoje: o dano do golpe dos nossos NPCs segue o tempo e o arco do Better Combat, mas o movimento que aparece é o nosso, podendo ficar fora de sincronia. Isso ainda **não foi visto no jogo**; foi deduzido lendo o código.
-
-Opções apresentadas ao dono:
-
-1. **Nossas animações, escolhidas pelo Better Combat:** ler do Better Combat o tipo da arma, o alcance e a sequência do combo, e tocar animações nossas equivalentes (corte para a direita, corte para a esquerda, estocada, golpe por cima, golpe com as duas mãos), feitas para cada corpo. Seguro; fica bom no Goblin e no Ogro; não é idêntico ao jogador.
-2. **As mesmas animações do jogador:** usar o Player Animator para tocar nos nossos modelos a própria animação do Better Combat instalado (lida do mod instalado na hora, sem copiar arquivo, como fizemos com as estruturas). Mais fiel; risco de ficar estranho nos corpos diferentes do jogador (Ogro, Goblin) e de quebrar se o Better Combat mudar o formato numa atualização (aí voltam as nossas).
-3. **As duas:** opção 2 nos corpos de gente (Villager, Pillager, Campeão) e opção 1 no Goblin e no Ogro.
-
-Nos três casos, sem o Better Combat tudo continua com as nossas animações, e o dano dos golpes pode seguir o Better Mob Combat (já no pack) ou ficar só com a regra do nosso mod.
+- Better Combat 2.4.0+1.21.1: "todos os direitos reservados". Usado só como mod instalado.
+- Player Animator 2.0.4 (MIT) e Better Mob Combat Reimagined 1.1.17 (MIT): também no pack.
+- O Better Mob Combat assume o golpe de qualquer mob com arma conhecida pelo Better Combat (lado do servidor) e anima modelos comuns do Minecraft no cliente (não os GeckoLib). Por isso, Pillager, Goblin e Ogro, que são GeckoLib, recebem o tempo e o arco do golpe do Better Combat, mas não a animação. Isso foi deduzido do código e do registro; falta ver no jogo com o pack completo.
 
 ## Testes
 

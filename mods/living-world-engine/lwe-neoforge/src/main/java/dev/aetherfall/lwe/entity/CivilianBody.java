@@ -359,6 +359,10 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
             if (pose.equals("EAT")) startEating(Integer.MAX_VALUE);
             else if (pose.equals("FISH")) busyHands(HANDS_FISH, Integer.MAX_VALUE);
             else if (pose.equals("BOW")) busyHands(HANDS_BOW, Integer.MAX_VALUE);
+            else if (pose.equals("HELM")) busyHands(HANDS_HELM, Integer.MAX_VALUE);
+            else if (pose.equals("CRANK")) busyHands(HANDS_CRANK, Integer.MAX_VALUE);
+            else if (pose.equals("BLOCK") && getOffhandItem().is(net.minecraft.world.item.Items.SHIELD))
+                startUsingItem(net.minecraft.world.InteractionHand.OFF_HAND); // prévia: escudo levantado
             else if (pose.equals("CROSSBOW")) busyHands(HANDS_CROSSBOW, Integer.MAX_VALUE);
             else for (Activity a : Activity.values()) if (a.name().equals(pose)) setActivity(a);
         }
@@ -915,7 +919,10 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
         return BrainActivityGroup.fightTasks(
                 new InvalidateAttackTarget<CivilianBody>().invalidateIf((self, target) -> !target.isAlive() || self.distanceToSqr(target) > 24 * 24),
                 new SetWalkTargetToAttackTarget<CivilianBody>().speedMod((self, target) -> 1.15f),
-                new AnimatableMeleeAttack<CivilianBody>(6).whenStarting(e -> e.triggerAnim("action", "attack")));
+                new AnimatableMeleeAttack<CivilianBody>(6).whenStarting(e -> {
+                    e.triggerAnim("action", "attack");
+                    e.swing(net.minecraft.world.InteractionHand.MAIN_HAND); // golpe do braço no corpo de jogador
+                }));
     }
 
     /**
