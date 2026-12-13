@@ -420,6 +420,13 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
             }
         } else {
             endSqueeze();
+            // Ajuste fino: o andar normal para a até 0,3 bloco do posto, e atrás de um timão isso já é o corpo dentro
+            // do volante. Chega no ponto exato devagar, respeitando colisão.
+            if (d2 > 0.0025) {
+                double len = Math.sqrt(d2), k = Math.min(0.04, len) / len;
+                move(net.minecraft.world.entity.MoverType.SELF,
+                        new net.minecraft.world.phys.Vec3((dutyPost.x - getX()) * k, 0, (dutyPost.z - getZ()) * k));
+            }
         }
         if (dutyLook != null) getLookControl().setLookAt(dutyLook.x, dutyLook.y, dutyLook.z);
     }
