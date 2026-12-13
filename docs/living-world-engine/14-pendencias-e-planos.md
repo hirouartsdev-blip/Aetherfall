@@ -4,6 +4,9 @@ Atualizado em 2026-12-13. Complementa o [13-naves.md](13-naves.md).
 
 ## Feito nesta etapa
 
+- **Chão da Starter:** o Sable perdia os barris (o chão do convés), alçapões e outros blocos ao montar e ao
+  carregar a nave; agora a nave os recoloca logo depois. Era isso que derrubava a tripulação.
+
 - **Starter (2 lugares) e Akis.** Os dois modelos foram adaptados à tripulação:
   - Controles por nave em `ship_layouts/*.json` (`helm_controls`: queimador, aceleração, ré, posto do capitão,
     proa, `turn_assist`, `max_crew`).
@@ -44,22 +47,17 @@ Atualizado em 2026-12-13. Complementa o [13-naves.md](13-naves.md).
 | Contrato: oferta, aceite, abate contado, 4 esmeraldas pagas na chegada | ok |
 | Instalação da corda na Akis | ok |
 | Corda nos modelos antigos (`airship`) | ok |
+| Starter: os dois descem (capitão no gancho, o da manivela por último) e voltam (o da manivela sobe primeiro e puxa o gancho), sem quedas | ok |
 
 ## Pendências (ainda não verificadas ou com defeito)
 
-1. **Ciclo completo da corda na Starter:** todos descem e, na volta, o da manivela sobe primeiro.
-   - Na última tentativa, a nave estava baixa demais e "não consegui amarrar a corda".
-   - Investigar o `FreeRope.tie` quando o gancho já começa no chão.
-2. **Tripulantes num laço de "escorregou e se agarrou"** na Starter (a cada ~1 s).
-   - Existe um log de diagnóstico com a posição e o posto do tripulante.
-   - O próximo passo é ler esse log para descobrir por que o posto fica acima do vazio.
-3. **Ciclo completo da corda na Akis** e a **missão de transporte**: os passageiros descem e ficam na cidade.
-4. **Fluxo do mercador** de ponta a ponta: o primeiro teste perdeu a nave na descida rápida, que já foi trocada
+1. **Ciclo completo da corda na Akis** e a **missão de transporte**: os passageiros descem e ficam na cidade.
+2. **Fluxo do mercador** de ponta a ponta: o primeiro teste perdeu a nave na descida rápida, que já foi trocada
    por uma descida lenta.
-5. **Reinício do servidor:** a operação da corda em andamento não é salva.
+3. **Reinício do servidor:** a operação da corda em andamento não é salva.
    - Hoje a nave só volta a subir, e quem estava em terra sobe de volta.
    - O ideal seria retomar a operação de onde parou.
-6. `run/config/livingworld-server.toml` com `engage=false` é só para teste e não vai para o repositório.
+4. `run/config/livingworld-server.toml` com `engage=false` é só para teste e não vai para o repositório.
 
 ## Planos futuros
 
