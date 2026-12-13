@@ -73,7 +73,7 @@ public final class LweGameTests {
         Persona p = persona(h, "Nub", new BlockPos(2, 1, 2));
         PersonaBody first = bodies().embody(h.getLevel(), p).orElseThrow(() -> new AssertionError("não materializou"));
         h.assertTrue(first.personaId().orElseThrow().equals(p.id()), "corpo ligado à Persona errada");
-        Vec3 moved = Vec3.atBottomCenterOf(h.absolutePos(new BlockPos(6, 1, 5)));
+        Vec3 moved = Vec3.atBottomCenterOf(h.absolutePos(new BlockPos(6, 2, 5))); // em cima do piso (y=1 é o piso de pedra)
         first.teleportTo(moved.x, moved.y, moved.z);
         first.setHealth(7f);
         h.assertTrue(bodies().embody(h.getLevel(), p).isEmpty(), "criou um segundo corpo para a mesma Persona");
@@ -86,7 +86,7 @@ public final class LweGameTests {
 
         PersonaBody second = bodies().embody(h.getLevel(), p).orElseThrow(() -> new AssertionError("não rematerializou"));
         h.assertTrue(second != first, "reaproveitou a entidade antiga");
-        h.assertTrue(second.position().distanceToSqr(moved) < 0.01, "voltou no lugar errado");
+        h.assertTrue(second.position().distanceToSqr(moved) < 0.01, "voltou no lugar errado: " + second.position() + " em vez de " + moved + " bloco " + h.getLevel().getBlockState(BlockPos.containing(moved)) + " altura " + second.getBbHeight());
         h.assertTrue(Math.abs(second.getHealth() - 7f) < 1e-3, "voltou com vida errada: " + second.getHealth());
         h.assertTrue(!second.shouldBeSaved(), "o corpo não deve ser gravado no chunk");
         cleanup(h, p);

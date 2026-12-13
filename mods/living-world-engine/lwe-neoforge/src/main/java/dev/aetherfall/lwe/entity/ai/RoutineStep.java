@@ -205,11 +205,15 @@ public class RoutineStep extends ExtendedBehaviour<CivilianBody> {
     private static void hop(CivilianBody body, ServerLevel level, Vec3 target) {
         BlockPos column = BlockPos.containing(target);
         if (!level.hasChunk(column.getX() >> 4, column.getZ() >> 4)) return;
-        int y = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, column.getX(), column.getZ());
+        // Altura com folhas: sem elas o corpo podia aparecer dentro de uma copa e sufocar (vilarejo de teste 7).
+        int y = level.getHeight(Heightmap.Types.MOTION_BLOCKING, column.getX(), column.getZ());
         BlockPos ground = new BlockPos(column.getX(), y - 1, column.getZ());
         if (!level.getFluidState(ground).isEmpty()) return;
+        if (level.getBlockState(ground).is(net.minecraft.tags.BlockTags.LEAVES)) return; // em cima de árvore, não
+        double ox = body.getX(), oy = body.getY(), oz = body.getZ();
         body.getNavigation().stop();
         body.teleportTo(target.x, y, target.z);
+        if (dev.aetherfall.lwe.embodiment.EmbodimentManager.insideBlock(level, body)) body.teleportTo(ox, oy, oz);
     }
 
     /** Anda até um ponto exato (dentro de caverna o ponto não está na superfície). */
