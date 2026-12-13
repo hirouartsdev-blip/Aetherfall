@@ -211,10 +211,14 @@ public final class LweServer {
             // em pouca quantidade, é posto sem custo. Se o que falta for parte grande da obra, ela não é construível.
             java.util.Map<Key, Integer> materials = new java.util.LinkedHashMap<>(p.materials());
             java.util.Set<Key> decor = new java.util.TreeSet<>(java.util.Comparator.comparing(Key::toString));
-            // Planta de enfeite (folhas, trepadeira, capim, vaso de flor, musgo, coral) sempre entra sem custo.
+            // Cama não custa material: sem ovelha por perto a aldeia nunca teria lã, nunca terminaria a primeira
+            // casa e nunca cresceria. Os moradores improvisam (palha); a cama aparece pronta na obra.
+            materials.keySet().removeIf(m -> m.path().endsWith("_bed"));
+            // Planta de enfeite (folhas, trepadeira, capim, vaso de flor, musgo, coral) sempre entra sem custo. Cama
+            // colorida que a aldeia não sabe fazer (sem tinta) também: a casa não pode ficar sem onde dormir.
             for (java.util.Iterator<Key> it = missing.iterator(); it.hasNext(); ) {
                 Key m = it.next();
-                if (vegetation(m)) { decor.add(m); materials.remove(m); it.remove(); }
+                if (vegetation(m) || m.path().endsWith("_bed")) { decor.add(m); materials.remove(m); it.remove(); }
             }
             int decorBlocks = 0;
             for (Key m : missing) decorBlocks += p.materials().get(m);

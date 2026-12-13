@@ -428,7 +428,9 @@ public final class LweCommands {
             src.sendSystemMessage(Component.literal(String.format(Locale.ROOT, "Obra %s · %s · %d/%d no papel · %d no mundo · lote %d, %s, %d%s",
                     b.plan().path(), b.stage().name().toLowerCase(Locale.ROOT), b.done(), b.steps(), b.placed(), b.x(),
                     b.sited() ? String.valueOf(b.y()) : "?", b.z(), (b.wood().map(w -> " · de " + w.path()).orElse(""))
-                            + (b.blocked().isEmpty() ? "" : " · §cparada: " + b.blocked() + "§r"))));
+                            + (b.blocked().isEmpty() ? "" : " · §cparada: " + b.blocked() + "§r")
+                            + (b.stage() == dev.aetherfall.lwe.sim.build.Building.Stage.DONE || b.remaining().isEmpty() ? ""
+                                : " · falta material " + new java.util.TreeMap<>(b.remaining())))));
         }
         List<String> problems = s.ledger().reconcile(stock);
         src.sendSystemMessage(Component.literal(problems.isEmpty() ? "Livro-caixa: §aem dia§r" : "Livro-caixa: §cdivergente§r " + problems));
