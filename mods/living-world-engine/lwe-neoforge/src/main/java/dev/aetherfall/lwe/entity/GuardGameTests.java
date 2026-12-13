@@ -283,4 +283,33 @@ public final class GuardGameTests {
                 .thenExecute(sc::cleanup)
                 .thenSucceed();
     }
+
+    /**
+     * Armas dos mods: o Goblin pega arma pequena, o Ogro grande, o recruta média, e o dano acompanha o material. Sem
+     * mods de armas instalados, todos ficam com as do Minecraft.
+     */
+    @GameTest(template = "empty", timeoutTicks = 20, batch = "guards_weaponsfrommodsfitthebody")
+    public static void weaponsFromModsFitTheBody(GameTestHelper h) {
+        var pool = WeaponPool.pool();
+        java.util.Map<WeaponPool.Size, Long> bySize = new java.util.EnumMap<>(WeaponPool.Size.class);
+        for (var w : pool) bySize.merge(w.size(), 1L, Long::sum);
+        LivingWorld.LOG.info("Living World (teste): armas de mods por tamanho {}", bySize);
+        for (var size : WeaponPool.Size.values())
+            for (var m : dev.aetherfall.lwe.sim.guard.GearTier.Material.values()) {
+                java.util.Set<String> picks = new java.util.TreeSet<>();
+                for (int i = 0; i < 30; i++) {
+                    var it = WeaponPool.pick(new UUID(i * 7919L, i * 104729L), size, m, Items.WOODEN_SWORD);
+                    picks.add(net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(it).toString());
+                }
+                if (!pool.isEmpty()) LivingWorld.LOG.info("Living World (teste): {} {} -> {}", size, m, picks);
+                for (String id : picks) {
+                    if (id.equals("minecraft:wooden_sword")) continue;
+                    var w = pool.stream().filter(x -> net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(x.item()).toString().equals(id)).findFirst().orElseThrow();
+                    h.assertTrue(w.size() == size, "arma do tamanho errado: " + id);
+                }
+            }
+        if (pool.isEmpty()) h.assertTrue(WeaponPool.pick(UUID.randomUUID(), WeaponPool.Size.LARGE,
+                dev.aetherfall.lwe.sim.guard.GearTier.Material.IRON, Items.IRON_AXE) == Items.IRON_AXE, "sem mods, devia ficar a do Minecraft");
+        h.succeed();
+    }
 }

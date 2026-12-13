@@ -236,3 +236,16 @@ embarcados na tripulação das naves (sessão das naves); nenhuma foto no jogo a
 
 **Bugs da vila 18-1 e 18-2 (parte deste lado)**: sem tarefa, o morador anda devagar em volta do canto dele em vez de
 ficar parado; destino em cima d'água é recusado; quem fica mais de 3 s na água sem motivo vai para o chão seco mais perto.
+
+## Armas dos mods (2026-12-13)
+
+Os NPCs que lutam usam as armas de corpo a corpo dos outros mods do pack (`entity/WeaponPool.java`):
+- Goblin: arma pequena (adaga, sai, faca...). Ogro e Campeão: arma grande (claymore, martelão, alabarda, foice...).
+  Os outros: média (espada, katana, rapieira...); veteranos (10+ de experiência) passam para as grandes.
+- O material da arma acompanha a patente e a vila (recruta: madeira/pedra/cobre; ferro; diamante; netherite). Arma sem
+  material no nome entra pelo dano.
+- Ficam de fora: armas raras e épicas, as únicas do Simply Swords (com nome próprio e poderes), as rúnicas e as de
+  arremesso. Um em cada três fica com a arma do Minecraft. Arma grande é de duas mãos: sem escudo.
+- No Ogro a arma é desenhada 60% maior, do tamanho da mão dele.
+- Teste com Iron's + Simply Swords + Medieval Armory: 60 armas escolhidas, cada uma no tamanho certo
+  (`weaponsFromModsFitTheBody`). Sem mods de armas: as do Minecraft (39 GameTests passam).

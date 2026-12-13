@@ -486,7 +486,7 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
             if (dev.aetherfall.lwe.magic.MageCombat.isMage(b)) return dev.aetherfall.lwe.magic.MageKit.of(b, map);
             if (t == LweEntities.OGRE.get()) {
                 // Ogro: machado e armadura feita sob medida no modelo (aparece na cor do material).
-                map.put(net.minecraft.world.entity.EquipmentSlot.MAINHAND, axe(m));
+                map.put(net.minecraft.world.entity.EquipmentSlot.MAINHAND, weapon(b, m, axe(m)));
                 for (var slot : List.of(net.minecraft.world.entity.EquipmentSlot.HEAD, net.minecraft.world.entity.EquipmentSlot.CHEST,
                         net.minecraft.world.entity.EquipmentSlot.LEGS, net.minecraft.world.entity.EquipmentSlot.FEET))
                     map.put(slot, armor(m, slot));
@@ -494,21 +494,23 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
             }
             if (t == LweEntities.VILLAGER_GUARD.get()) {
                 // Guarda Villager: a armadura é desenhada pelo modelo (cor do material); as peças vestidas protegem.
-                map.put(net.minecraft.world.entity.EquipmentSlot.MAINHAND, sword(m));
-                map.put(net.minecraft.world.entity.EquipmentSlot.OFFHAND, net.minecraft.world.item.Items.SHIELD);
+                map.put(net.minecraft.world.entity.EquipmentSlot.MAINHAND, weapon(b, m, sword(m)));
+                // Arma grande é de duas mãos: sem escudo.
+                if (!WeaponPool.large(map.get(net.minecraft.world.entity.EquipmentSlot.MAINHAND)))
+                    map.put(net.minecraft.world.entity.EquipmentSlot.OFFHAND, net.minecraft.world.item.Items.SHIELD);
                 for (var slot : List.of(net.minecraft.world.entity.EquipmentSlot.HEAD, net.minecraft.world.entity.EquipmentSlot.CHEST,
                         net.minecraft.world.entity.EquipmentSlot.LEGS, net.minecraft.world.entity.EquipmentSlot.FEET))
                     map.put(slot, armor(m, slot));
                 return new Kit(map, false);
             }
             if (t == LweEntities.VILLAGER_CHAMPION.get()) {
-                map.put(net.minecraft.world.entity.EquipmentSlot.MAINHAND, axe(m));
+                map.put(net.minecraft.world.entity.EquipmentSlot.MAINHAND, weapon(b, m, axe(m)));
                 for (var slot : List.of(net.minecraft.world.entity.EquipmentSlot.HEAD, net.minecraft.world.entity.EquipmentSlot.CHEST,
                         net.minecraft.world.entity.EquipmentSlot.LEGS, net.minecraft.world.entity.EquipmentSlot.FEET))
                     map.put(slot, armor(m, slot));
                 return new Kit(map, false);
             }
-            map.put(net.minecraft.world.entity.EquipmentSlot.MAINHAND, sword(m));
+            map.put(net.minecraft.world.entity.EquipmentSlot.MAINHAND, weapon(b, m, sword(m)));
             map.put(net.minecraft.world.entity.EquipmentSlot.HEAD, armor(m, net.minecraft.world.entity.EquipmentSlot.HEAD));
             map.put(net.minecraft.world.entity.EquipmentSlot.CHEST, armor(m, net.minecraft.world.entity.EquipmentSlot.CHEST));
             if (m.ordinal() >= GearTier.Material.IRON.ordinal())
@@ -516,9 +518,17 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
             if (m.ordinal() >= GearTier.Material.DIAMOND.ordinal())
                 map.put(net.minecraft.world.entity.EquipmentSlot.LEGS, armor(m, net.minecraft.world.entity.EquipmentSlot.LEGS));
             // Guarda Villager (e quem tem corpo de gente, menos o Pillager e o Goblin): escudo na outra mão.
-            if (t != LweEntities.GOBLIN.get() && t != LweEntities.PILLAGER.get())
+            if (t != LweEntities.GOBLIN.get() && t != LweEntities.PILLAGER.get()
+                    && !WeaponPool.large(map.get(net.minecraft.world.entity.EquipmentSlot.MAINHAND)))
                 map.put(net.minecraft.world.entity.EquipmentSlot.OFFHAND, net.minecraft.world.item.Items.SHIELD);
             return new Kit(map, false);
+        }
+
+        /** Arma de outro mod, do tamanho do corpo e da patente (ver {@link WeaponPool}); sem nenhuma, {@code vanilla}. */
+        static net.minecraft.world.item.Item weapon(CivilianBody b, GearTier.Material m, net.minecraft.world.item.Item vanilla) {
+            int vet = b.persona().map(dev.aetherfall.lwe.sim.persona.Persona::veterancy).orElse(0);
+            java.util.UUID who = b.personaId().orElse(b.getUUID());
+            return WeaponPool.pick(who, WeaponPool.sizeFor(b, vet), m, vanilla);
         }
 
         static net.minecraft.world.item.Item sword(GearTier.Material m) {

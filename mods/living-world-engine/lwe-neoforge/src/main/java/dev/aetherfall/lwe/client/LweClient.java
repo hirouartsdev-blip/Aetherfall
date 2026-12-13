@@ -76,6 +76,7 @@ public final class LweClient {
     /** Modelo, textura e animações em assets/livingworld/{geo,textures,animations}/entity/<nome>. */
     static final class CivilianRenderer extends GeoEntityRenderer<CivilianBody> {
         private final float grip;
+        private final boolean big;
 
         CivilianRenderer(EntityRendererProvider.Context ctx, String name, float shadow) {
             this(ctx, name, shadow, null, null);
@@ -106,6 +107,7 @@ public final class LweClient {
             });
             this.shadowRadius = shadow;
             // Distância do cotovelo até o meio da mão, em blocos, por modelo.
+            this.big = name.equals("ogre");
             this.grip = switch (name) {
                 case "ogre" -> 0.95f;
                 case "goblin" -> 0.24f;
@@ -157,6 +159,8 @@ public final class LweClient {
                     if (!left && stack.getItem() instanceof net.minecraft.world.item.ShieldItem) pose.translate(0, 0.125, -0.25);
                     // Só segurando, o escudo fica de lado, apontando para a frente, como o do jogador (o dono escolheu esta
                     // posição na foto de 2026-12-13). Levantado para defender: ver shieldArm.
+                    // Ogro: a arma cresce junto com a mão dele (pedido do dono: "machadão, martelão grande").
+                    if (big && !(stack.getItem() instanceof net.minecraft.world.item.ShieldItem)) pose.scale(1.6f, 1.6f, 1.6f);
                     net.minecraft.client.Minecraft.getInstance().getItemRenderer().renderStatic(e, stack,
                             getTransformTypeForStack(bone, stack, e), left, pose, buf, e.level(), light, overlay, e.getId());
                 }
