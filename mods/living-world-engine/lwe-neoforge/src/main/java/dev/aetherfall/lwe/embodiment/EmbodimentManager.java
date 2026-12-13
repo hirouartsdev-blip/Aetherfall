@@ -184,8 +184,9 @@ public final class EmbodimentManager {
      * for um corpo de Persona, usa o corpo genérico.
      */
     private PersonaBody createBody(ServerLevel level, Persona p) {
-        Optional<EntityType<?>> type = sim.definitions().species(p.species())
-                .flatMap(SpeciesDef::body)
+        // Profissão com corpo próprio (Campeão Villager) vem antes do corpo da espécie.
+        Optional<EntityType<?>> type = sim.professionOf(p).flatMap(dev.aetherfall.lwe.sim.life.ProfessionDef::body)
+                .or(() -> sim.definitions().species(p.species()).flatMap(SpeciesDef::body))
                 .flatMap(k -> BuiltInRegistries.ENTITY_TYPE.getOptional(ResourceLocation.fromNamespaceAndPath(k.namespace(), k.path())));
         if (type.isPresent() && type.get().create(level) instanceof PersonaBody body) return body;
         return LweEntities.PERSONA_BODY.get().create(level);

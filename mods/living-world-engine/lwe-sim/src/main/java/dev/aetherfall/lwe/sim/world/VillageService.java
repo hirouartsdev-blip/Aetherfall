@@ -59,6 +59,7 @@ public final class VillageService {
         if (!enabled) return;
         evolve(s, now);
         keepGuards(s);
+        keepChampions(s);
         if (random.nextFloat() < arrivalChance(s)) arrive(s, now, random);
     }
 
@@ -138,6 +139,40 @@ public final class VillageService {
         if (next == cur || next.guards() <= cur.guards()) return cur.guards();
         boolean onlyGuardsMissing = check(s, next).missing().stream().allMatch(m -> m.endsWith("guardas"));
         return onlyGuardsMissing ? next.guards() : cur.guards();
+    }
+
+    /** Profissão de elite (armada e mais forte que o guarda, como o Campeão Villager), primeira da lista da espécie. */
+    private Optional<Key> eliteJob(Persona p) {
+        return sim.definitions().species(p.species()).flatMap(sp -> sp.professions().stream()
+                .filter(k -> sim.definitions().profession(k).map(d -> d.armed() && d.combat() > 1f).orElse(false)).findFirst());
+    }
+
+    private boolean elite(Persona p) {
+        return sim.professionOf(p).map(d -> d.armed() && d.combat() > 1f).orElse(false);
+    }
+
+    /**
+     * Campeões (Fase 5, pedido do dono: "um villager mais bombado [...] pra bater de frente com os pillagers"): a
+     * partir de Vila, 1 de cada 3 guardas é promovido a Campeão, se a espécie tiver essa profissão. Os mais antigos
+     * na lista de moradores são promovidos primeiro. Devolve quantos foram promovidos.
+     */
+    public int keepChampions(Settlement s) {
+        if (s.tier().ordinal() < SettlementTier.VILLAGE.ordinal()) return 0;
+        List<Persona> g = guards(s);
+        int want = g.size() / 3;
+        long have = g.stream().filter(this::elite).count();
+        int moved = 0;
+        for (Persona p : g) {
+            if (have >= want) break;
+            if (sim.isAway(p.id()) || elite(p)) continue;
+            Optional<Key> job = eliteJob(p);
+            if (job.isEmpty()) break;
+            if (sim.assignProfession(p, job.get())) {
+                have++;
+                moved++;
+            }
+        }
+        return moved;
     }
 
     /** Completa os guardas do nível. Devolve quantos viraram guarda. */

@@ -3,6 +3,7 @@ package dev.aetherfall.lwe.entity;
 import dev.aetherfall.lwe.core.LweServer;
 import dev.aetherfall.lwe.entity.ai.FleeDanger;
 import dev.aetherfall.lwe.entity.ai.RoutineStep;
+import dev.aetherfall.lwe.sim.guard.GuardDuty;
 import dev.aetherfall.lwe.sim.life.Activity;
 import dev.aetherfall.lwe.sim.life.ProfessionDef;
 import dev.aetherfall.lwe.sim.persona.Persona;
@@ -104,6 +105,22 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
                 .add(Attributes.MAX_HEALTH, 24.0)
                 .add(Attributes.MOVEMENT_SPEED, 0.32)
                 .add(Attributes.ATTACK_DAMAGE, 5.0)
+                .add(Attributes.FOLLOW_RANGE, 24.0);
+    }
+
+    /**
+     * Campeão Villager: quase três vezes a vida de um Villager, bate como um Pillager com machado e quase não é
+     * empurrado. Fica abaixo do Ogro (60 de vida, 9 de dano). Com a arma e o bônus de quem luta: 52 de vida e 11 de dano.
+     */
+    public static AttributeSupplier.Builder championAttributes() {
+        return Mob.createMobAttributes()
+                .add(Attributes.MAX_HEALTH, 40.0)
+                .add(Attributes.MOVEMENT_SPEED, 0.28)
+                .add(Attributes.ATTACK_DAMAGE, 7.0)
+                .add(Attributes.ATTACK_KNOCKBACK, 0.8)
+                .add(Attributes.KNOCKBACK_RESISTANCE, 0.5)
+                .add(Attributes.ARMOR, 4.0)
+                .add(Attributes.STEP_HEIGHT, 1.0)
                 .add(Attributes.FOLLOW_RANGE, 24.0);
     }
 
@@ -342,32 +359,75 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
     private static final net.minecraft.resources.ResourceLocation ARMS =
             net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(dev.aetherfall.lwe.LivingWorld.MOD_ID, "armed");
 
+    /** Equipamento que o mod deu (para tirar só o que é nosso quando ele deixa de ser armado). */
+    private final java.util.EnumSet<net.minecraft.world.entity.EquipmentSlot> kitSlots =
+            java.util.EnumSet.noneOf(net.minecraft.world.entity.EquipmentSlot.class);
+
     /**
-     * Quem é armado (guarda, soldado, guerreiro) anda com espada e proteção: mais vida, armadura e dano. Sem isso o
-     * guarda tinha a força de um zumbi e morria para dois de uma vez. Quem deixa de ser armado perde tudo.
+     * Quem é armado (guarda, soldado, guerreiro, Campeão) anda com arma e armadura de verdade, que aparecem no modelo
+     * (ver {@code NpcArmorLayer}) e protegem pelas regras do Minecraft. Sem isso o guarda tinha a força de um zumbi e
+     * morria para dois de uma vez. Quem deixa de ser armado perde tudo.
      */
     void refreshArms() {
         boolean armed = isFighter();
         var hp = getAttribute(Attributes.MAX_HEALTH);
         boolean has = hp != null && hp.hasModifier(ARMS);
         if (armed && !has) {
+            Kit kit = Kit.of(this);
             add(Attributes.MAX_HEALTH, 12);
-            add(Attributes.ARMOR, 6);
             add(Attributes.ATTACK_DAMAGE, 4);
-            setHealth(getMaxHealth());
-            if (getMainHandItem().isEmpty() || workItemTicks > 0) {
-                workItemTicks = 0;
-                setItemSlot(net.minecraft.world.entity.EquipmentSlot.MAINHAND, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.IRON_SWORD));
-                setDropChance(net.minecraft.world.entity.EquipmentSlot.MAINHAND, 0f);
+            // Corpo grande demais para as peças (Ogro): a proteção continua, só que sem aparecer.
+            if (kit.armorless()) add(Attributes.ARMOR, 6);
+            if (getMainHandItem().isEmpty() || workItemTicks > 0) workItemTicks = 0;
+            for (var e : kit.items().entrySet()) {
+                if (e.getKey() != net.minecraft.world.entity.EquipmentSlot.MAINHAND && !getItemBySlot(e.getKey()).isEmpty()) continue;
+                setItemSlot(e.getKey(), new net.minecraft.world.item.ItemStack(e.getValue()));
+                setDropChance(e.getKey(), 0f);
+                kitSlots.add(e.getKey());
             }
+            setHealth(getMaxHealth());
         } else if (!armed && has) {
             for (var a : List.of(Attributes.MAX_HEALTH, Attributes.ARMOR, Attributes.ATTACK_DAMAGE)) {
                 var inst = getAttribute(a);
                 if (inst != null) inst.removeModifier(ARMS);
             }
             if (getHealth() > getMaxHealth()) setHealth(getMaxHealth());
-            if (getMainHandItem().is(net.minecraft.world.item.Items.IRON_SWORD))
-                setItemSlot(net.minecraft.world.entity.EquipmentSlot.MAINHAND, net.minecraft.world.item.ItemStack.EMPTY);
+            for (var slot : kitSlots) setItemSlot(slot, net.minecraft.world.item.ItemStack.EMPTY);
+            kitSlots.clear();
+            retreating = false;
+        }
+    }
+
+    /**
+     * Arma e armadura de quem luta, por corpo. Peças comuns do Minecraft (ferro, malha, couro): servem em qualquer
+     * pack. O Campeão luta de machado e peito nu (o modelo dele já tem as tiras de couro e as braçadeiras).
+     */
+    public record Kit(java.util.Map<net.minecraft.world.entity.EquipmentSlot, net.minecraft.world.item.Item> items, boolean armorless) {
+        static Kit of(CivilianBody b) {
+            var map = new java.util.EnumMap<net.minecraft.world.entity.EquipmentSlot, net.minecraft.world.item.Item>(net.minecraft.world.entity.EquipmentSlot.class);
+            var t = b.getType();
+            if (t == LweEntities.OGRE.get()) {
+                map.put(net.minecraft.world.entity.EquipmentSlot.MAINHAND, net.minecraft.world.item.Items.IRON_AXE);
+                return new Kit(map, true);
+            }
+            if (t == LweEntities.VILLAGER_CHAMPION.get()) {
+                map.put(net.minecraft.world.entity.EquipmentSlot.MAINHAND, net.minecraft.world.item.Items.IRON_AXE);
+                map.put(net.minecraft.world.entity.EquipmentSlot.HEAD, net.minecraft.world.item.Items.IRON_HELMET);
+                return new Kit(map, false);
+            }
+            map.put(net.minecraft.world.entity.EquipmentSlot.MAINHAND, net.minecraft.world.item.Items.IRON_SWORD);
+            if (t == LweEntities.GOBLIN.get()) {
+                map.put(net.minecraft.world.entity.EquipmentSlot.HEAD, net.minecraft.world.item.Items.LEATHER_HELMET);
+                map.put(net.minecraft.world.entity.EquipmentSlot.CHEST, net.minecraft.world.item.Items.LEATHER_CHESTPLATE);
+            } else if (t == LweEntities.PILLAGER.get()) {
+                map.put(net.minecraft.world.entity.EquipmentSlot.CHEST, net.minecraft.world.item.Items.CHAINMAIL_CHESTPLATE);
+            } else {
+                // Guarda Villager (e quem mais tiver corpo de gente): espada, escudo, capacete e cota de malha.
+                map.put(net.minecraft.world.entity.EquipmentSlot.OFFHAND, net.minecraft.world.item.Items.SHIELD);
+                map.put(net.minecraft.world.entity.EquipmentSlot.HEAD, net.minecraft.world.item.Items.IRON_HELMET);
+                map.put(net.minecraft.world.entity.EquipmentSlot.CHEST, net.minecraft.world.item.Items.CHAINMAIL_CHESTPLATE);
+            }
+            return new Kit(map, false);
         }
     }
 
@@ -375,6 +435,94 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
         var inst = getAttribute(a);
         if (inst != null && !inst.hasModifier(ARMS)) inst.addPermanentModifier(new net.minecraft.world.entity.ai.attributes.AttributeModifier(
                 ARMS, v, net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_VALUE));
+    }
+
+    // ------------------------------------------------------------------ guarda: escudo, recuo e socorro
+
+    /** Ferido demais: largou a luta e está voltando para perto dos seus até sarar (ver {@link GuardDuty#retreating}). */
+    private boolean retreating;
+
+    public boolean retreating() {
+        return retreating;
+    }
+
+    /**
+     * Entre um golpe e outro, quem tem escudo o levanta (bloqueio de verdade do Minecraft: o golpe de frente não
+     * machuca). Baixa o escudo para bater de novo. Ninguém fica atrás do escudo para sempre: só no intervalo do golpe.
+     */
+    private void tickShield() {
+        boolean shield = getOffhandItem().is(net.minecraft.world.item.Items.SHIELD);
+        LivingEntity t = getTarget();
+        boolean cooling = net.tslat.smartbrainlib.util.BrainUtils.hasMemory(this,
+                net.minecraft.world.entity.ai.memory.MemoryModuleType.ATTACK_COOLING_DOWN);
+        boolean want = shield && !retreating && t != null && t.isAlive() && cooling && distanceToSqr(t) < 5 * 5;
+        if (want && !isUsingItem()) startUsingItem(net.minecraft.world.InteractionHand.OFF_HAND);
+        else if (!want && isUsingItem() && getUsedItemHand() == net.minecraft.world.InteractionHand.OFF_HAND) stopUsingItem();
+    }
+
+    /**
+     * Recuo: muito ferido, larga a luta e se afasta (para o centro da vila, se estiver perto; senão para longe de quem
+     * o feriu). Volta quando sarar. Tripulante no posto da nave não recua (não tem para onde ir).
+     */
+    private void tickRetreat() {
+        boolean was = retreating;
+        retreating = isFighter() && !onDuty() && GuardDuty.retreating(retreating, getHealth() / getMaxHealth());
+        if (!retreating) return;
+        if (!was) {
+            dropTarget();
+            if (isUsingItem()) stopUsingItem();
+        }
+        if (getTarget() != null) dropTarget();
+        // Curativo enquanto recua (o guarda que só sarasse meio coração a cada 10 s ficaria fora da luta minutos).
+        if (tickCount % 40 == 0 && getLastHurtByMobTimestamp() + 60 < tickCount) heal(1f);
+        if (net.tslat.smartbrainlib.util.BrainUtils.hasMemory(this, net.minecraft.world.entity.ai.memory.MemoryModuleType.WALK_TARGET)) return;
+        var home = persona().flatMap(p -> sim().flatMap(s -> s.homeOf(p)))
+                .map(h -> new net.minecraft.world.phys.Vec3(h.center().x(), getY(), h.center().z()))
+                .filter(c -> c.distanceToSqr(position()) < 64 * 64);
+        LivingEntity hurter = getLastHurtByMob();
+        net.minecraft.world.phys.Vec3 to = home.map(c -> {
+            int x = (int) Math.floor(c.x) + getRandom().nextInt(7) - 3, z = (int) Math.floor(c.z) + getRandom().nextInt(7) - 3;
+            if (!level().hasChunk(x >> 4, z >> 4)) return null;
+            return new net.minecraft.world.phys.Vec3(x + 0.5,
+                    level().getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z), z + 0.5);
+        }).orElse(null);
+        if (to == null && hurter != null)
+            to = net.minecraft.world.entity.ai.util.DefaultRandomPos.getPosAway(this, 12, 6, hurter.position());
+        if (to != null) walkExactlyTo(to, 1.2f);
+    }
+
+    @Override
+    public boolean hurt(net.minecraft.world.damagesource.DamageSource source, float amount) {
+        boolean hurt = super.hurt(source, amount);
+        if (hurt && !level().isClientSide && !isFighter() && source.getEntity() instanceof LivingEntity attacker
+                && attacker != this && isThreat(attacker)) callGuards(attacker);
+        return hurt;
+    }
+
+    /**
+     * Socorro: um morador que não luta foi atacado. Os dois guardas livres mais perto (até 32 blocos) largam a ronda e
+     * vão atrás do agressor; os outros continuam onde estão. Só roda quando alguém apanha, nunca por tick.
+     */
+    void callGuards(LivingEntity attacker) {
+        double r = GuardDuty.ALARM_RANGE;
+        List<CivilianBody> guards = level().getEntitiesOfClass(CivilianBody.class, getBoundingBox().inflate(r, 8, r),
+                g -> g != this && g.isAlive() && g.isFighter() && g.isAlly(this) && !g.onDuty());
+        if (guards.isEmpty()) return;
+        double[] d = new double[guards.size()];
+        boolean[] busy = new boolean[guards.size()];
+        for (int i = 0; i < d.length; i++) {
+            CivilianBody g = guards.get(i);
+            d[i] = g.distanceToSqr(this);
+            busy[i] = g.retreating() || (g.getTarget() != null && g.getTarget().isAlive());
+        }
+        for (int i : GuardDuty.responders(d, busy)) guards.get(i).engage(attacker);
+    }
+
+    /** Ataca {@code target} agora (socorro, ordem). */
+    public void engage(LivingEntity target) {
+        if (retreating || !isFighter()) return;
+        setTarget(target);
+        net.tslat.smartbrainlib.util.BrainUtils.setMemory(this, net.minecraft.world.entity.ai.memory.MemoryModuleType.ATTACK_TARGET, target);
     }
 
     // ------------------------------------------------------------------ SmartBrainLib
@@ -387,6 +535,8 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
     @Override
     protected void customServerAiStep() {
         if (tickCount % 40 == 0) refreshArms();
+        if (tickCount % 10 == 0) tickRetreat();
+        tickShield();
         // Alvo velho ou de quem não luta: o aviso de um aliado ("estão me atacando") punha um alvo em todos, até em
         // quem não luta; ele ficava parado olhando o zumbi para sempre (vilarejo de teste 9: mineiros parados dias).
         if (tickCount % 10 == 0 && getTarget() != null && staleTarget(getTarget())) dropTarget();
@@ -643,7 +793,7 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
                                 .attackablePredicate(e -> isThreat(e) && !(e instanceof net.minecraft.world.entity.monster.Creeper))
                                 .isAllyIf((self, other) -> other instanceof CivilianBody c && self.isAlly(c))
                                 .alertAlliesWhen((self, attacker) -> true)
-                                .startCondition(CivilianBody::isFighter),
+                                .startCondition(b -> b.isFighter() && !b.retreating()),
                         new SetPlayerLookTarget<CivilianBody>().lookPredicate((self, player) -> self.distanceToSqr(player) < 36)
                                 .cooldownForBetween(40, 120),
                         new RoutineStep()));

@@ -2,6 +2,7 @@ package dev.aetherfall.lwe.entity.ai;
 
 import com.mojang.datafixers.util.Pair;
 import dev.aetherfall.lwe.entity.CivilianBody;
+import dev.aetherfall.lwe.sim.guard.GuardDuty;
 import dev.aetherfall.lwe.sim.life.Activity;
 import dev.aetherfall.lwe.sim.life.ProfessionDef;
 import dev.aetherfall.lwe.sim.life.WorkKind;
@@ -126,7 +127,10 @@ public class RoutineStep extends ExtendedBehaviour<CivilianBody> {
                         return;
                     }
                 }
-                if (kind == WorkKind.PATROL) walk(body, level, random(body, anchor, radius), 0.6f);
+                if (kind == WorkKind.PATROL) {
+                    if (home.isPresent()) patrol(body, level, sim, home.get(), p, gameTime);
+                    else walk(body, level, random(body, anchor, radius), 0.6f);
+                }
                 else goTo(body, level, spot(p.id(), anchor, radius * 0.6, 2), 0.7f);
             }
             case LEISURE -> {
@@ -245,6 +249,30 @@ public class RoutineStep extends ExtendedBehaviour<CivilianBody> {
             dev.aetherfall.lwe.core.LweServer.get().flatMap(dev.aetherfall.lwe.core.LweServer::woodCutter)
                     .ifPresentOrElse(w -> w.fellBy(body, t), body::clearTreeTarget);
         }
+    }
+
+    /**
+     * Ronda: cada guarda segue o anel de pontos em volta da vila ({@link GuardDuty}), espaçado dos outros. Chegando ao
+     * ponto, olha em volta por perto dele até a hora de seguir para o próximo.
+     */
+    private static void patrol(CivilianBody body, ServerLevel level, WorldSim sim, Settlement home, Persona p, long now) {
+        List<UUID> guards = new java.util.ArrayList<>();
+        for (UUID id : home.residentList()) {
+            sim.personas().get(id).filter(Persona::alive)
+                    .filter(g -> sim.professionOf(g).map(ProfessionDef::armed).orElse(false))
+                    .filter(g -> !sim.isAway(g.id()))
+                    .ifPresent(g -> guards.add(g.id()));
+        }
+        int index = GuardDuty.indexOf(p.id(), guards);
+        if (index < 0) {
+            walk(body, level, random(body, new Vec3(home.center().x(), home.center().y(), home.center().z()), home.radius()), 0.6f);
+            return;
+        }
+        int point = GuardDuty.patrolPoint(index, guards.size(), now);
+        double[] xz = GuardDuty.pointXZ(home.center().x(), home.center().z(), home.radius(), point);
+        Vec3 at = new Vec3(xz[0], home.center().y(), xz[1]);
+        if (at.distanceToSqr(body.position().x, at.y, body.position().z) > 9) walk(body, level, at, 0.6f);
+        else if (body.getRandom().nextInt(3) == 0) walk(body, level, random(body, at, 3), 0.45f); // vigia em volta do ponto
     }
 
     /** Vai até o ponto, se ainda não estiver perto dele. */
