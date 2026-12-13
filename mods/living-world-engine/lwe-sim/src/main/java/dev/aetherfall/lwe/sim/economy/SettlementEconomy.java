@@ -87,7 +87,7 @@ public final class SettlementEconomy {
         building(buildings, stock, r, true);
         gathering(farm, stock, survey, demand, hungry, now, random, r);
         crafting(farm, stock, demand, r);
-        farming(farm, stock, residents, stocked, now, random, r);
+        farming(farm, stock, residents, stocked, demand, now, random, r);
         husbandry(farm, stock, survey, hungry, now, random, r);
         cooking(farm, stock, r);
         building(buildings, stock, r, false);
@@ -250,7 +250,8 @@ public final class SettlementEconomy {
 
     // ------------------------------------------------------------------ lavoura
 
-    private void farming(Farm farm, Stock stock, int residents, boolean stocked, long now, SplittableRandom random, int[] r) {
+    private void farming(Farm farm, Stock stock, int residents, boolean stocked, Map<Key, Integer> demand, long now,
+                         SplittableRandom random, int[] r) {
         float perPlot = 1f / config.plotsPerFarmerHour();
         // 1. colher o que amadureceu
         for (Field f : farm.fields()) {
@@ -263,23 +264,45 @@ public final class SettlementEconomy {
             if (seeds > 0) stock.in(crop.seed(), seeds, StockReason.PRODUCED);
             f.clear();
         }
-        if (stocked) return;
+        // Uma obra (ou a reserva) pede o produto de uma lavoura (ex.: trigo para o fardo de feno): planta isso
+        // primeiro, mesmo com a comida em dia, até cobrir o que falta contando o que já está crescendo.
+        CropDef wanted = null;
+        int wantedPlots = 0;
+        for (CropDef c : book.crops()) {
+            int need = demand.getOrDefault(c.product(), 0);
+            if (need <= 0 || stock.count(c.seed()) == 0) continue;
+            float growing = 0;
+            for (Field f : farm.fields()) if (f.planted() && f.crop().equals(c.id())) growing += f.sown() * c.productPerPlot();
+            int shortPlots = (int) Math.ceil((need - stock.count(c.product()) - growing) / Math.max(0.01f, c.productPerPlot()));
+            if (shortPlots > wantedPlots) {
+                wanted = c;
+                wantedPlots = shortPlots;
+            }
+        }
+        if (stocked && wanted == null) return;
         // 2. semear os canteiros vazios (escolhe de novo a cultura se acabou a semente)
         for (Field f : farm.fields()) {
             if (f.planted() || f.plots() == 0) continue;
             CropDef crop = book.crop(f.crop()).orElse(null);
-            if (crop == null || stock.count(crop.seed()) == 0) {
+            if (wanted != null && wantedPlots > 0) {
+                crop = wanted;
+                f.setCrop(crop.id());
+            } else if (stocked) {
+                break;
+            } else if (crop == null || stock.count(crop.seed()) == 0) {
                 crop = bestCropWithSeeds(stock);
                 if (crop == null) break;
                 f.setCrop(crop.id());
             }
             int n = Math.min(f.plots(), stock.count(crop.seed()));
+            if (crop == wanted && wantedPlots > 0) n = Math.min(n, wantedPlots);
             int affordable = (int) (credits.getOrDefault(WorkKind.FARM, 0f) / perPlot);
             n = Math.min(n, affordable);
             if (n <= 0) break;
             spend(WorkKind.FARM, n * perPlot);
             n = stock.out(crop.seed(), n, StockReason.PLANTED);
             f.sow(now, n);
+            if (crop == wanted) wantedPlots -= n;
             r[1] += n;
         }
         // 3. abrir mais canteiros até o tamanho que a população pede

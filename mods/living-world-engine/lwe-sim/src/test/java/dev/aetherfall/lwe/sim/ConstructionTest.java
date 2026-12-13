@@ -114,6 +114,28 @@ class ConstructionTest {
     }
 
     @Test
+    void theFarmPlantsWheatWhenABuildingAsksForHay() {
+        Key hay = mc("hay_block");
+        BuildingDef def = new BuildingDef(Key.lwe("barn"), BuildingFunction.HOUSING, mc("village/barn"), List.of(), 0);
+        BuildingPlan barn = new BuildingPlan(def, 7, 5, 7, 60, Map.of(PLANKS, 20, hay, 3), Set.of(TABLE), 2, 27, Set.of());
+        WorldSim w = world(33, barn);
+        w.setBlueprints(new Blueprints(List.of(barn), new java.util.ArrayList<>(RECIPES) {{
+            add(new CookRecipe(Key.lwe("hay"), List.of(new CookRecipe.Ingredient(List.of(FoodEconomyTest.WHEAT), 9)), hay, 1, TABLE));
+        }}));
+        Settlement s = village(w, FOREST_BEACH);
+        s.stockpile().remove(FoodEconomyTest.WHEAT, s.stockpile().count(FoodEconomyTest.WHEAT));
+        // Comida de sobra (como no vilarejo do jogo): a fazenda não precisa plantar para comer.
+        s.stockpile().add(CARROT, 600);
+        for (int day = 0; day < 30 && !s.buildings().stream().anyMatch(b -> b.stage() == Building.Stage.DONE); day++)
+            run(w, (long) day * SimTime.TICKS_PER_DAY + (day == 0 ? 0 : 1), (long) (day + 1) * SimTime.TICKS_PER_DAY);
+        Building b = s.buildings().get(0);
+        assertEquals(Building.Stage.DONE, b.stage(), "o celeiro esperou o feno: " + b.done() + "/" + b.steps()
+                + " entregue " + b.delivered() + " estoque " + s.stockpile().asMap() + " lavouras " + s.farm().fields().stream()
+                .map(f -> f.crop().path() + "x" + f.plots()).toList());
+        assertEquals(3, b.delivered().get(hay), "o feno veio do trigo plantado");
+    }
+
+    @Test
     void noWoodNoWoodenHouse() {
         WorldSim w = world(22, hut(2));
         Settlement s = village(w, new Survey(0, Map.of(Key.lwe("sand"), 200), Map.of(), 25)); // deserto

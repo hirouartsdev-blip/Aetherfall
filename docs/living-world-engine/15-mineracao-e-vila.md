@@ -248,3 +248,18 @@ Correções:
   de 2 mineiros; com minério à vista, bem mais).
 - 1 morador morreu sufocado ao ganhar corpo dentro de uma copa de árvore → corrigido (ver commit
   "corpos nunca nascem nem pulam para dentro de um bloco").
+
+## Oitavo vilarejo de teste: mais ferro, nenhuma morte (2026-12-13)
+
+![vilarejo 8](img/vilarejo-8-dia-a-dia.jpg)
+
+- Aldeia no dia 8 (o 7 levou 10). **Nenhuma morte** em 21 dias.
+- Com o ferro triplicado, o **armeiro ficou pronto** (estava travado nos vilarejos 6 e 7 por 2 barras de ferro).
+  Sobraram 14 barras de ferro no estoque.
+- 10 obras prontas no dia 21: 2 casas de pescador, 2 pequenas, 2 médias, 1 grande, plantação, armeiro.
+- Moradores: 8 → 10 (12 camas). Falta para Vila: 12 moradores e o 2º guarda.
+- Estábulo parou em 336/342 esperando **5 fardos de feno**: a fazenda só plantava cenoura (a que dá mais
+  comida) e, com a comida em dia, não plantava nada. Corrigido: se uma obra ou a reserva pede o produto de
+  uma lavoura (trigo para o feno), a fazenda planta isso primeiro, mesmo com a comida em dia, só até
+  cobrir o que falta. Teste novo: `ConstructionTest.theFarmPlantsWheatWhenABuildingAsksForHay` (falhava
+  antes da correção: o celeiro parava em 52/60 sem nenhuma lavoura).
