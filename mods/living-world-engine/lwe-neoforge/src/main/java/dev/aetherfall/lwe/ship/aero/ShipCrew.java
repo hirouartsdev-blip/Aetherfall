@@ -76,7 +76,7 @@ final class ShipCrew {
             if (captain == null) {
                 captain = b;
                 // De pé um pouco atrás do timão, para não entrar no manche.
-                b.setDuty(behindHelm(level, ship), center(level, ship, ship.helm));
+                b.setDuty(behindHelm(level, ship), overHelm(level, ship));
                 hold(b, null);
             } else if (lookout == null && ship.lookout != null) {
                 lookout = b;
@@ -208,6 +208,7 @@ final class ShipCrew {
             doing = "parada";
         }
         AeroShips.helm(level, ship, helm);
+        captain.holdHelm(helm); // mãos no volante, braços girando com ele
         Boolean lever = AeroShips.engineLever(level, ship);
         if (lever != null && lever != engineOn) AeroShips.engineLever(level, ship, engineOn);
         // Altitude: o ar quente demora uns segundos a responder e um ponto da alavanca é grosso demais (num a
@@ -344,11 +345,22 @@ final class ShipCrew {
             b.setItemSlot(net.minecraft.world.entity.EquipmentSlot.MAINHAND, want.copy());
     }
 
-    /** Onde o capitão fica: um bloco atrás do timão, quase no fim do posto (longe o bastante para não encostar no manche). */
+    /**
+     * Onde o capitão fica: no posto, logo atrás do volante (o volante sai ~0,4 bloco do centro do timão). Assim ele
+     * alcança o aro com as duas mãos sem o corpo encostar no manche.
+     */
     @Nullable
     static Vec3 behindHelm(ServerLevel level, AeroShip ship) {
         double dx = ship.post.getX() - ship.helm.getX(), dz = ship.post.getZ() - ship.helm.getZ();
-        Vec3 plot = new Vec3(ship.post.getX() + 0.5 + dx * 0.85, ship.post.getY() + 0.05, ship.post.getZ() + 0.5 + dz * 0.85);
+        Vec3 plot = new Vec3(ship.post.getX() + 0.5 + dx * 0.1, ship.post.getY() + 0.05, ship.post.getZ() + 0.5 + dz * 0.1);
+        return AeroShips.body(level, ship).map(b -> b.logicalPose().transformPosition(plot)).orElse(null);
+    }
+
+    /** Para onde o capitão olha: por cima do volante, para a frente (olhar o centro do timão de perto entortava o pescoço). */
+    @Nullable
+    static Vec3 overHelm(ServerLevel level, AeroShip ship) {
+        double dx = ship.helm.getX() - ship.post.getX(), dz = ship.helm.getZ() - ship.post.getZ();
+        Vec3 plot = new Vec3(ship.helm.getX() + 0.5 + dx * 3, ship.helm.getY() + 1.2, ship.helm.getZ() + 0.5 + dz * 3);
         return AeroShips.body(level, ship).map(b -> b.logicalPose().transformPosition(plot)).orElse(null);
     }
 
