@@ -159,7 +159,10 @@ public final class LweServer {
 
     static boolean vegetation(Key k) {
         String path = k.toString();
-        for (String w : new String[]{"leaves", "vine", "grass", "fern", "moss_carpet", "coral", "potted", "azalea", "lily_pad", "dead_bush"})
+        if (path.startsWith("block:")) return true; // bloco sem item (fogo, coluna de bolhas, caule preso): enfeite
+        for (String w : new String[]{"leaves", "vine", "grass", "fern", "moss_carpet", "coral", "potted", "azalea", "lily_pad", "dead_bush",
+                "banner", "candle", "carpet", "cobweb", "skull", "_head", "bell", "flower", "tulip", "lilac", "peony", "rose", "mushroom",
+                "lichen", "roots", "sapling", "pile", "cave_painting", "jar", "_plant"})
             if (path.contains(w)) return true;
         return false;
     }
