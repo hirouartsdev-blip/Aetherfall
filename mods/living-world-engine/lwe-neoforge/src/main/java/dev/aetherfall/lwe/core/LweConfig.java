@@ -160,7 +160,7 @@ public final class LweConfig {
         CANNON_RELOAD_SECONDS = b.comment("Segundos para o artilheiro recarregar o canhão.")
                 .defineInRange("cannonReloadSeconds", 4, 1, 120);
         CANNON_RANGE = b.comment("Distância máxima em blocos para o artilheiro escolher um alvo.")
-                .defineInRange("cannonRange", 64, 8, 160);
+                .defineInRange("cannonRange", 110, 8, 160);
         CANNON_DAMAGE = b.comment("Dano do impacto direto da bala (corações x2).")
                 .defineInRange("cannonDamage", 10.0, 0.0, 100.0);
         CANNON_EXPLOSION = b.comment("Força da explosão da bala (TNT = 4).")

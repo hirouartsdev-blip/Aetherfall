@@ -58,6 +58,8 @@ final class ShipCrew {
         List<CivilianBody> others = new ArrayList<>();
         List<UUID> otherIds = new ArrayList<>();
         List<BlockPos> free = freeDeck(level, ship);
+        promoteNearest(level, ship, sim, emb);
+        orderGuns(level, ship, body.get(), now);
         List<UUID> dead = new ArrayList<>();
         for (UUID id : ship.crew) {
             Optional<Persona> p = sim.personas().get(id).filter(Persona::alive);
@@ -82,7 +84,7 @@ final class ShipCrew {
             BlockPos where;
             if (captain == null) where = ship.post;
             else if (lookout == null && ship.lookout != null) where = ship.lookout;
-            else if (gunners.size() < ship.cannons.size()) where = ship.cannons.get(gunners.size()).post();
+            else if (gunners.size() < ship.cannons.size()) where = gun(ship, gunners.size()).post();
             else {
                 // Os outros nascem espalhados pelo convés (antes nasciam todos juntos na cabine do capitão).
                 where = free.isEmpty() ? ship.post : free.get(others.size() % free.size());
@@ -146,7 +148,7 @@ final class ShipCrew {
         reshuffleIdle(ship, now);
         for (int i = 0; i < gunners.size(); i++) {
             CivilianBody g = gunners.get(i);
-            AeroShip.Cannon c = ship.cannons.get(i);
+            AeroShip.Cannon c = gun(ship, i);
             if (alarm || (ship.fireAt != null && now < ship.fireUntil)) {
                 // Alarme: volta correndo para o canhão (larga o conserto) e atira quando puder.
                 ship.jobs.remove(gunnerIds.get(i));
@@ -201,9 +203,16 @@ final class ShipCrew {
             // Regra 2: ninguém no timão = nave sem comando. A hélice para: sem ela a nave não sai voando sozinha.
             AeroShips.releaseHelm(level, ship);
             if (Boolean.TRUE.equals(AeroShips.engineLever(level, ship))) AeroShips.engineLever(level, ship, false);
+            // Sem ninguém no timão a nave só perde o comando: não anda nem vira, mas o balão segura a altura (o ar
+            // quente não some porque o capitão morreu). Antes ela despencava até o chão.
+            var p0 = body.get().logicalPose().position();
+            if (Double.isNaN(ship.orphanY)) ship.orphanY = p0.y();
+            ship.thrustWant = 0;
+            altitude(level, ship, AeroShips.velocity(body.get()), p0.y(), ship.orphanY, now);
             ship.status = captain.getName().getString() + " indo para o timão (a " + String.format("%.1f", Math.sqrt(captain.distanceToPostSqr())) + " bloco)";
             return;
         }
+        ship.orphanY = Double.NaN;
         float courage = sim.personas().get(capId).map(p -> p.personality().get(dev.aetherfall.lwe.sim.civ.Trait.COURAGE)).orElse(0.5f);
         ShipSupply.tick(level, ship, body.get(), sim, sim.personas().get(capId).flatMap(Persona::faction), now);
         pilot(level, ship, body.get(), now, captain, courage);
@@ -216,6 +225,7 @@ final class ShipCrew {
         double targetY;
         float helm = 0;
         boolean engineOn = false, back = false;
+        double speed = CRUISE_SPEED; // blocos/s que o capitão quer à frente (hélice assistida)
         String doing;
         net.minecraft.world.entity.Entity enemy = engageTarget(level, ship, now);
         if (enemy != null) {
@@ -232,6 +242,7 @@ final class ShipCrew {
             // Combate no alto: pelo menos COMBAT_FLOOR blocos acima do chão (quem cai de lá não se levanta).
             targetY = Math.max(st.targetY(), clearance(level, pos.x(), pos.z(), st.heading()) + COMBAT_FLOOR - CLEAR) + ship.climb;
             doing = st.doing();
+            speed = st.speed();
         } else if (ship.target != null) {
             ShipTactics.calm(ship, now);
             double dx = ship.target.x - pos.x(), dz = ship.target.z - pos.z();
@@ -244,6 +255,9 @@ final class ShipCrew {
             // Com leme assistido a nave vira parada: muito fora do rumo, desliga e gira no lugar (rápida, ela
             // ficaria rodando em volta do destino sem nunca chegar).
             engineOn = dist > ARRIVE && (!ship.turnAssist || Math.abs(err) < 60);
+            // Perto do destino vai freando (a hélice assistida não deixa a nave passar do ponto).
+            speed = Mth.clamp(dist / 10.0, 1.5, CRUISE_SPEED);
+            if (ship.landTarget != null) speed = Math.min(speed, 3.0);
             // Não bater no terreno: o capitão olha o chão embaixo e à frente (só onde já está carregado)
             // e sobe se for preciso. Se mesmo assim ficar preso, pede mais altura.
             // Viagem em altitude de cruzeiro (CRUISE blocos acima do chão e das árvores); só desce perto do destino.
@@ -332,6 +346,7 @@ final class ShipCrew {
                 doing = String.format(java.util.Locale.ROOT, "ajustando a posição para ancorar (%.1f blocos %s)", Math.abs(along), along >= 0 ? "à frente" : "atrás");
             }
         }
+        ship.thrustWant = back ? -2.0 : engineOn && ship.nudge == null ? speed : 0;
         AeroShips.helm(level, ship, helm);
         captain.holdHelm(helm); // mãos no volante, braços girando com ele
         Boolean lever = AeroShips.engineLever(level, ship);
@@ -350,6 +365,12 @@ final class ShipCrew {
         //  - guarda na cabeça uma alavanca "entre pontos" que vai corrigindo aos poucos;
         //  - e alterna os dois pontos vizinhos na proporção certa (5 e 6, por exemplo, meio a meio).
         // Quer subir ou descer devagar: no máximo 1 bloco/s, cada vez mais devagar perto da altura certa.
+        altitude(level, ship, v, pos.y(), targetY, now);
+        ship.status = captain.getName().getString() + " no timão, " + doing;
+    }
+
+    /** Altura: o queimador, com o atraso do ar quente (ver os comentários em pilot). Também sem ninguém no timão. */
+    private static void altitude(ServerLevel level, AeroShip ship, Vec3 v, double posY, double targetY, long now) {
         if (now - ship.lastVyAt >= 20) {
             int t = AeroShips.throttle(level, ship);
             if (t >= 0) {
@@ -357,7 +378,7 @@ final class ShipCrew {
                 double accel = Double.isNaN(ship.lastVy) ? 0 : (v.y - ship.lastVy) / dt;
                 ship.lastVy = v.y;
                 ship.lastVyAt = now;
-                double err = targetY - pos.y();
+                double err = targetY - posY;
                 if (Double.isNaN(err) || Double.isNaN(ship.burnerWant) && t < 0) {
                     LivingWorld.LOG.warn("Living World: nave {}: altura desejada inválida ({}), segura onde está", ship.id, targetY);
                     err = 0;
@@ -377,7 +398,71 @@ final class ShipCrew {
                 }
             }
         }
-        ship.status = captain.getName().getString() + " no timão, " + doing;
+    }
+
+    /** O canhão do i-ésimo artilheiro, na ordem de prioridade (ver {@link #orderGuns}). */
+    static AeroShip.Cannon gun(AeroShip ship, int i) {
+        if (ship.gunOrder.size() != ship.cannons.size()) return ship.cannons.get(i);
+        return ship.cannons.get(ship.gunOrder.get(i));
+    }
+
+    /**
+     * Com menos artilheiros do que canhões, os que há vão para os canhões virados para o inimigo: fugindo, o de
+     * popa; perseguindo, o de proa; rodeando, o do lado de dentro da volta. Reavaliado a cada 10 s, para ninguém
+     * ficar correndo de um canhão para outro a cada curva.
+     */
+    private static void orderGuns(ServerLevel level, AeroShip ship, SubLevelAccess body, long now) {
+        if (now - ship.gunOrderAt < 200 && ship.gunOrder.size() == ship.cannons.size()) return;
+        ship.gunOrderAt = now;
+        List<Integer> idx = new ArrayList<>();
+        for (int i = 0; i < ship.cannons.size(); i++) idx.add(i);
+        var e = ship.alarmTarget != null && now < ship.alarmUntil ? level.getEntity(ship.alarmTarget) : null;
+        if (e != null) {
+            var pose = body.logicalPose();
+            Vec3 me = new Vec3(pose.position().x(), pose.position().y(), pose.position().z());
+            Vec3 to = e.position().subtract(me).multiply(1, 0, 1).normalize();
+            java.util.Map<Integer, Double> score = new java.util.HashMap<>();
+            for (int i : idx) {
+                AeroShip.Cannon c = ship.cannons.get(i);
+                Vec3 cp = new Vec3(c.pos.getX() + 0.5, c.pos.getY(), c.pos.getZ() + 0.5);
+                Vec3 f = pose.transformPosition(cp.add(c.facing.getStepX(), 0, c.facing.getStepZ())).subtract(pose.transformPosition(cp));
+                score.put(i, -(f.x * to.x + f.z * to.z));
+            }
+            idx.sort(java.util.Comparator.comparingDouble(score::get));
+        }
+        ship.gunOrder.clear();
+        ship.gunOrder.addAll(idx);
+    }
+
+    /**
+     * O capitão é o primeiro vivo da lista. Morreu (ou caiu): assume quem está mais perto do timão, não o próximo da
+     * lista, que podia estar na outra ponta da nave (e a nave ficava sem comando enquanto ele atravessava).
+     */
+    private static void promoteNearest(ServerLevel level, AeroShip ship, WorldSim sim, EmbodimentManager emb) {
+        if (ship.crew.isEmpty() || ship.lastCaptain == null) return;
+        UUID first = null;
+        for (UUID id : ship.crew) {
+            if (sim.personas().get(id).filter(Persona::alive).isEmpty() || ship.fallen.contains(id) || ShipRope.busy(ship, id)) continue;
+            first = id;
+            break;
+        }
+        if (first == null || first.equals(ship.lastCaptain)) return;
+        if (sim.personas().get(ship.lastCaptain).filter(Persona::alive).isPresent() && !ship.fallen.contains(ship.lastCaptain)) return;
+        Vec3 helm = behindHelm(level, ship);
+        if (helm == null) return;
+        UUID best = null;
+        double bd = Double.MAX_VALUE;
+        for (UUID id : ship.crew) {
+            if (sim.personas().get(id).filter(Persona::alive).isEmpty() || ship.fallen.contains(id) || ShipRope.busy(ship, id)) continue;
+            var b = emb.body(id).orElse(null);
+            if (b == null) continue;
+            double d = b.position().distanceToSqr(helm);
+            if (d < bd) { bd = d; best = id; }
+        }
+        if (best == null) return;
+        ship.crew.remove(best);
+        ship.crew.add(0, best);
+        AeroShips.dirty();
     }
 
     /**
@@ -389,6 +474,9 @@ final class ShipCrew {
         if (!LweConfig.ENGAGE.get() || now >= ship.alarmUntil || ship.alarmTarget == null) return null;
         var e = level.getEntity(ship.alarmTarget);
         if (e == null || !e.isAlive()) return null;
+        // Manobra de combate só contra outra nave (ou alguém bem perto): rodear um sujeito no chão lá embaixo é
+        // desperdício (e a nave ficava gastando bala de canhão num tripulante inimigo que sobrou no mato).
+        if (ShipTactics.shipOf(level, e) == null && e.distanceToSqr(AeroShips.worldPos(level, ship, ship.post).orElse(e.position())) > 30 * 30) return null;
         if (ship.engagedFrom != null && !ship.tactic.fleeing()) {
             double leash = LweConfig.ENGAGE_LEASH.get();
             double dx = e.getX() - ship.engagedFrom.x, dz = e.getZ() - ship.engagedFrom.z;
@@ -409,6 +497,8 @@ final class ShipCrew {
      * a 15 blocos do chão (só a folga mínima), parecendo um barco no mato; o dono quer as naves no alto de verdade.
      */
     static final double CRUISE = 45, COMBAT_FLOOR = 35;
+    /** Velocidade de viagem (blocos/s) com a hélice assistida. */
+    static final double CRUISE_SPEED = 5;
 
     /** Altura de cruzeiro para o timão: o chão mais alto aqui e à frente, mais {@link #CRUISE}. */
     private static double cruise(ServerLevel level, double x, double z, double headingDeg) {

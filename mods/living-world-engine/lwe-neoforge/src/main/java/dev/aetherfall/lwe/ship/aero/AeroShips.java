@@ -23,6 +23,7 @@ import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
 import net.minecraft.world.phys.Vec3;
+import net.minecraft.util.Mth;
 import org.joml.Quaterniondc;
 import org.joml.Vector3d;
 
@@ -435,6 +436,7 @@ public final class AeroShips {
                 }
             }
             if (s.turnAssist && !Float.isNaN(s.helmCmd)) turnAssist(level, s);
+            if (s.turnAssist && s.thrustWant != 0) thrustAssist(level, s);
             if (s.state == AeroShip.State.CREWED) ShipRope.tick(level, s, now);
             if (s.state == AeroShip.State.CREWED && (now + s.id) % 20 == 0) {
                 ShipMission.tick(level, s, now);
@@ -461,6 +463,32 @@ public final class AeroShips {
         double want = Math.toRadians(ship.helmCmd / 45.0 * ASSIST_RATE);
         org.joml.Vector3d w = rb.getAngularVelocity(new org.joml.Vector3d());
         rb.addLinearAndAngularVelocity(new org.joml.Vector3d(), new org.joml.Vector3d(0, (want - w.y) * 0.2, 0));
+    }
+
+    /**
+     * Hélice assistida: a hélice do modelo empurra pouco (cerca de 1 bloco/s), e a nave parecia parada no combate,
+     * levando minutos para dar uma volta no inimigo. Com a hélice ligada, o motor inteiro e combustível, a nave chega
+     * à velocidade que o capitão pede. Motor atingido ou sem fogo: o empurrão some e a nave fica à deriva.
+     * A deriva de lado também é amortecida um pouco, para a curva "pegar".
+     */
+    private static void thrustAssist(ServerLevel level, AeroShip ship) {
+        var sub = body(level, ship).orElse(null);
+        if (!(sub instanceof ServerSubLevel ss)) return;
+        if (ship.engine != null && level.getBlockState(ship.engine).isAir()) return; // motor arrancado
+        if (fuel(level, ship) == 0) return;
+        Boolean lever = engineLever(level, ship);
+        if (ship.thrustWant > 0 && !Boolean.TRUE.equals(lever)) return;
+        RigidBodyHandle rb = RigidBodyHandle.of(ss);
+        if (rb == null || !rb.isValid()) return;
+        double rad = Math.toRadians(yaw(sub, ship));
+        double fx = -Math.sin(rad), fz = Math.cos(rad);
+        Vec3 v = velocity(sub);
+        double fwd = v.x * fx + v.z * fz;
+        double side = -v.x * fz + v.z * fx;
+        double push = Mth.clamp((ship.thrustWant - fwd) * 0.06, -0.08, 0.08);
+        if (ship.thrustWant > 0 && push < 0) push = 0; // não freia: só não deixa passar do que a hélice já dá
+        double damp = -side * 0.03;
+        rb.addLinearAndAngularVelocity(new org.joml.Vector3d(fx * push - fz * damp, 0, fz * push + fx * damp), new org.joml.Vector3d());
     }
 
     /**

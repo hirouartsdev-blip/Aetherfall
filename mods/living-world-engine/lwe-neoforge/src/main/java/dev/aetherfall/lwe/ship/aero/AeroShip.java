@@ -141,6 +141,17 @@ public final class AeroShip {
     public int maxCrew;
     /** Último ângulo pedido ao timão (NaN: ninguém segurando). */
     transient float helmCmd = Float.NaN;
+    /** Velocidade à frente que o capitão quer (blocos/s; negativa = ré). Só vale com a hélice ligada e o motor inteiro. */
+    transient double thrustWant;
+    /** Guinada de combate: até quando, e quanto de rumo (graus) e altura (blocos). */
+    transient long jinkUntil;
+    transient double jinkYaw, jinkY;
+    /** Último alvo de canhão na nave inimiga (para o status) e a distância dele. */
+    transient String aimWhat = "";
+    transient double aimDist;
+    /** Ordem em que os artilheiros ocupam os canhões (índices de {@link #cannons}) e quando foi decidida. */
+    transient final List<Integer> gunOrder = new ArrayList<>();
+    transient long gunOrderAt = -100000;
 
     /** Direção da proa no plot. */
     public net.minecraft.world.phys.Vec3 bowLocal() {
@@ -198,6 +209,8 @@ public final class AeroShip {
     transient boolean backing;
     double fallPeak;
     @Nullable UUID lastCaptain;
+    /** Altura em que a nave ficou sem ninguém no timão (o balão segura ali até alguém assumir). */
+    transient double orphanY = Double.NaN;
     String status = "";
     /** Combate (transitório): manobra atual do capitão, desde quando, próxima reavaliação e forças estimadas. */
     ShipTactics.Tactic tactic = ShipTactics.Tactic.CRUISE;

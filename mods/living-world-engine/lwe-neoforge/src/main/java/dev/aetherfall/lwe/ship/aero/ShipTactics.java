@@ -51,12 +51,12 @@ final class ShipTactics {
     }
 
     /** O que o capitão faz nos controles. */
-    record Steer(double heading, double targetY, boolean engine, String doing) {}
+    record Steer(double heading, double targetY, boolean engine, String doing, double speed) {}
 
     /** Perto disso (blocos, no plano) para de ir reto e passa a rodear de costado; longe disso volta a aproximar. */
-    static final double STANDOFF = 45, STANDOFF_OUT = 70;
+    static final double STANDOFF = 75, STANDOFF_OUT = 105;
     /** Distância da volta em torno do inimigo que o capitão procura. */
-    static final double ORBIT = 32;
+    static final double ORBIT = 50;
     /** Tempo mínimo numa manobra antes de trocar (ticks), para não ficar indeciso. */
     static final int DWELL = 200;
     /** De quanto em quanto tempo o capitão reavalia a luta (ticks). */
@@ -149,11 +149,19 @@ final class ShipTactics {
         }
 
         double t = (now - ship.tacticSince) / 20.0;
-        double heading, wantY;
+        double heading, wantY, speed = 6;
+        // Desvio: de tempos em tempos o capitão dá uma guinada (rumo e altura) para não ser alvo fácil.
+        if (now >= ship.jinkUntil) {
+            ship.jinkUntil = now + 80 + level.random.nextInt(100);
+            ship.jinkYaw = (level.random.nextDouble() * 2 - 1) * 28;
+            ship.jinkY = (level.random.nextDouble() * 2 - 1) * 7;
+        }
+        boolean bow = hasGun(ship, body, true), stern = hasGun(ship, body, false);
         switch (ship.tactic) {
             case APPROACH -> {
-                heading = intercept(pos.x(), pos.z(), foePos, foeVel, dist);
-                wantY = Mth.clamp(foePos.y + 6, baseY - 15, baseY + 20);
+                heading = intercept(pos.x(), pos.z(), foePos, foeVel, dist) + ship.jinkYaw * 0.5;
+                wantY = Mth.clamp(foePos.y + 6, baseY - 15, baseY + 20) + ship.jinkY * 0.5;
+                speed = 6;
             }
             case BROADSIDE -> {
                 if (ship.orbitSign == 0) {
@@ -164,13 +172,16 @@ final class ShipTactics {
                 // A distância-alvo da volta "respira" (fecha e abre) para a luta não virar um círculo parado.
                 double orbit = ORBIT + 10 * Math.sin(t / 25.0);
                 double pull = Mth.clamp((dist - orbit) * 2.0, -40, 40);
-                heading = bearing + ship.orbitSign * (90 - pull);
-                wantY = Mth.clamp(foePos.y + 4, baseY - 15, baseY + 20) + 7 * Math.sin(t / 9.5);
+                heading = bearing + ship.orbitSign * (90 - pull) + ship.jinkYaw;
+                wantY = Mth.clamp(foePos.y + 4, baseY - 15, baseY + 20) + 7 * Math.sin(t / 9.5) + ship.jinkY;
+                speed = 5 + 1.5 * Math.sin(t / 7.0); // acelera e alivia: o inimigo erra a mira adiantada
             }
             case PURSUE -> {
                 heading = intercept(pos.x(), pos.z(), foePos, foeVel, dist);
-                // Já perto: em diagonal, para a lateral (onde estão os canhões) alcançar o fujão.
-                if (dist < 30) {
+                speed = 7;
+                // Já perto: em diagonal, para a lateral (onde estão os canhões) alcançar o fujão. Com canhão de
+                // proa, vai reto atrás dele atirando pela frente.
+                if (dist < 45 && !bow) {
                     if (ship.orbitSign == 0) ship.orbitSign = 1;
                     heading = bearing + ship.orbitSign * 55;
                 }
@@ -180,7 +191,10 @@ final class ShipTactics {
                 double away = bearing + 180;
                 // Qualquer rumo a até 45° do "para longe" serve: fica com o que exige menos curva.
                 double off = Mth.wrapDegrees(yaw - away);
-                heading = away + Mth.clamp(off, -45, 45);
+                // Com canhão de popa foge reto (a popa fica virada para o perseguidor e o canhão de trás atira);
+                // sem ele, qualquer rumo a até 45° do "para longe" serve, ziguezagueando.
+                heading = stern ? away + ship.jinkYaw * 0.6 : away + Mth.clamp(off, -45, 45) + ship.jinkYaw;
+                speed = 7;
                 if (ship.tactic == Tactic.RETREAT) wantY = baseY + 25;
                 else wantY = foePos.y > pos.y() ? baseY - 12 : baseY + 18;
             }
@@ -191,7 +205,7 @@ final class ShipTactics {
         }
         String doing = String.format(Locale.ROOT, "%s %s (%.0f blocos, força %.1f × %.1f)", ship.tactic.label,
                 enemy.getName().getString(), dist, ship.myPower, ship.foePower);
-        return new Steer(heading, wantY, true, doing);
+        return new Steer(heading, wantY, true, doing, speed);
     }
 
     /** Compara as forças e escolhe a manobra. */
@@ -217,6 +231,17 @@ final class ShipTactics {
                     switchTo(ship, Tactic.EVADE, now, null);
                 }
             }
+            case APPROACH, BROADSIDE, PURSUE -> {
+                if (ship.ammo <= 0) {
+                    // Sem bala de canhão não adianta rodear: larga a luta e se afasta (só as bestas, de perto).
+                    say(ship, captain + ": acabou a munição dos canhões, sai da luta!");
+                    switchTo(ship, Tactic.RETREAT, now, null);
+                    return;
+                }
+            }
+            default -> {}
+        }
+        switch (ship.tactic) {
             case APPROACH, BROADSIDE -> {
                 // Sem munição ou em desvantagem clara, recua já; senão, só depois do tempo mínimo da manobra.
                 if (ratio < retreatAt && (dwelt || ship.ammo <= 0 || ratio < retreatAt * 0.6)) {
@@ -244,6 +269,16 @@ final class ShipTactics {
                 }
             }
         }
+    }
+
+    /** A nave tem canhão apontado para a proa ({@code bow}) ou para a popa (no plot, pela proa do modelo). */
+    static boolean hasGun(AeroShip ship, SubLevelAccess body, boolean bow) {
+        Vec3 b = ship.bowLocal();
+        for (AeroShip.Cannon c : ship.cannons) {
+            double dot = c.facing.getStepX() * b.x + c.facing.getStepZ() * b.z;
+            if (bow ? dot > 0.7 : dot < -0.7) return true;
+        }
+        return false;
     }
 
     /** Rumo para onde o inimigo vai estar quando a nave chegar (no máximo 30 s à frente). */
