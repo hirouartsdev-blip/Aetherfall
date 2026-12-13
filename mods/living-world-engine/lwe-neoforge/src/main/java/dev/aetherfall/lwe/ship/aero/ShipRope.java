@@ -585,7 +585,7 @@ public final class ShipRope {
     /** Solta mais corda depois de amarrar: amarrada esticada, a corda puxa o costado e a nave tomba. */
     private static void slacking(ServerLevel level, AeroShip ship, Op o, long now) {
         List<Vec3> rope = ropePoints(level, ship);
-        if (rope.size() >= 2) shoreLeave(level, o, rope.get(rope.size() - 1), now);
+        if (rope.size() >= 2) shoreLeave(level, ship, o, rope.get(rope.size() - 1), now);
         Optional<Vec3> winch = AeroShips.worldPos(level, ship, ship.winch);
         boolean done = rope.size() < 2 || winch.isEmpty() || ++o.timer > 400
                 || length(rope) >= winch.get().distanceTo(Vec3.atCenterOf(o.post)) + SLACK;
@@ -616,7 +616,7 @@ public final class ShipRope {
             if (b == null) { it.remove(); o.ashore.remove(c.id); continue; }
             if (tickClimber(level, ship, o, c, b, rope, len)) it.remove();
         }
-        shoreLeave(level, o, rope.get(rope.size() - 1), now);
+        shoreLeave(level, ship, o, rope.get(rope.size() - 1), now);
         if (!o.climbing.isEmpty()) {
             Climber c = o.climbing.get(0);
             o.status = name(c.id) + (c.down ? " descendo pela corda" : (c.step == Step.WALK_TO_ROPE ? " voltando para a corda" : c.step == Step.JUMP ? " pulando para o convés" : " subindo pela corda"));
@@ -632,7 +632,7 @@ public final class ShipRope {
      * Em terra: cada um passeia perto da corda (a nave não sai sem eles); quando chamados, esperam a vez no pé
      * da corda.
      */
-    private static void shoreLeave(ServerLevel level, Op o, Vec3 foot, long now) {
+    private static void shoreLeave(ServerLevel level, AeroShip ship, Op o, Vec3 foot, long now) {
         int waiting = 0;
         for (UUID id : o.ashore) {
             boolean busy = false;
@@ -644,6 +644,11 @@ public final class ShipRope {
                 double a = waiting++ * 1.3;
                 Vec3 spot = new Vec3(foot.x + 2.5 * Math.cos(a), groundY(level, foot), foot.z + 2.5 * Math.sin(a));
                 b.setDuty(spot, foot);
+                continue;
+            }
+            // Reabastecendo: em vez de passear, trabalha (minério, árvore, pedra) — ver ShipShoreWork.
+            if (ShipShoreWork.ashoreWork(level, ship, id, b, now)) {
+                o.stroll.put(id, now);
                 continue;
             }
             if (now >= o.stroll.getOrDefault(id, 0L)) {
