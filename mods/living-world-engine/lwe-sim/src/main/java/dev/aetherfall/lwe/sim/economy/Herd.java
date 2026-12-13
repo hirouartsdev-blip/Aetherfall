@@ -47,8 +47,8 @@ public final class Herd {
     public boolean full() { return total() >= capacity; }
 
     public void enlarge(int more) { capacity += more; }
-    void addAdult() { adults++; }
-    void removeAdult() { adults--; }
+    public void addAdult() { adults++; }
+    public void removeAdult() { adults--; }
     void born(long now) { young.add(now); }
 
     /** Filhotes que já cresceram viram adultos. */

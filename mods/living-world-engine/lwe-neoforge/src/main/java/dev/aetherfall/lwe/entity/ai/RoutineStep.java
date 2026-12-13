@@ -105,6 +105,8 @@ public class RoutineStep extends ExtendedBehaviour<CivilianBody> {
             }
             case WORK -> {
                 WorkKind kind = body.profession().map(ProfessionDef::work).orElse(WorkKind.HAUL);
+                if (kind == WorkKind.HERD && home.isPresent()
+                        && dev.aetherfall.lwe.gather.Herder.step(body, level, sim, home.get(), gameTime)) return;
                 if (kind == WorkKind.PATROL) walk(body, level, random(body, anchor, radius), 0.6f);
                 else goTo(body, level, spot(p.id(), anchor, radius * 0.6, 2), 0.7f);
             }

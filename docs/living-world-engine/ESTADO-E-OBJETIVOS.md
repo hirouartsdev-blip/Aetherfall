@@ -56,6 +56,7 @@ Um mundo vivo no Aetherfall. Civilizações existem sem o jogador: crescem, cons
 | Preparo do terreno (aplainar, fundação, nada flutuando) | Pronto; testado dentro do jogo | [11](11-construcoes.md#preparo-do-terreno-2026-12-13) |
 | Mineração em grupo (2-3 + escolta, de noite também, monstros, blocos reais perto de jogador) | Pronto; testado na simulação e dentro do jogo | [15](15-mineracao-e-vila.md) |
 | Evolução da vila, guardas por nível, moradores novos, reserva de suprimentos | Pronto na simulação | [15](15-mineracao-e-vila.md) |
+| Criador leva animal selvagem na guia até o estábulo; estábulo segue o rebanho | Pronto; testado dentro do jogo | [15](15-mineracao-e-vila.md) |
 
 ## O que falta (em ordem)
 
@@ -75,7 +76,7 @@ Outras etapas (esta IA). Pedidos do dono em 2026-12-13, que entram na ordem abai
 2. ~~Preparo do terreno e fundação~~: feito ([11](11-construcoes.md#preparo-do-terreno-2026-12-13)). Falta: terra cavada e usada passar pelo estoque; teste no terreno real do pack.
 3. ~~Mineração em grupo~~: feito ([15](15-mineracao-e-vila.md)).
 4. ~~Evolução da vila e reserva de suprimentos~~: feito ([15](15-mineracao-e-vila.md)). Falta: fabricar flechas; reserva com a madeira da região.
-5. **Captura de animais:** NPC leva o animal na guia até um cercado que existe de verdade no mundo.
+5. ~~Captura de animais com guia até o estábulo~~: feito ([15](15-mineracao-e-vila.md#animais-levados-na-guia-até-o-estábulo)). Falta: roubo de animal da vila gerar memória.
 6. **Trabalhadores no canteiro de obra** e madeira da região nas construções (abeto numa floresta de abeto).
 7. **E6d — depósito:** bloco com o estoque da sociedade; roubar ou doar gera memória nos NPCs.
 8. Ruas entre as casas.

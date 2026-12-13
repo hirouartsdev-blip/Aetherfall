@@ -238,7 +238,8 @@ public final class RegionSurveyor {
         BlockPos c = DimensionKeys.blockPos(s.center());
         AABB area = new AABB(c).inflate(s.radius(), 32, s.radius());
         // Só criaturas já carregadas; animais dentro de cercados de jogadores (com nome) não contam.
-        for (Animal a : j.level.getEntitiesOfClass(Animal.class, area, a -> !a.hasCustomName() && !a.isLeashed())) {
+        for (Animal a : j.level.getEntitiesOfClass(Animal.class, area, a -> !a.hasCustomName() && !a.isLeashed()
+                && !dev.aetherfall.lwe.gather.Herder.isVillageAnimal(a))) {
             animals.merge(ItemCatalogs.key(EntityType.getKey(a.getType())), 1, Integer::sum);
         }
         // Fora do assentamento (não se cava dentro da vila), os melhores primeiro.

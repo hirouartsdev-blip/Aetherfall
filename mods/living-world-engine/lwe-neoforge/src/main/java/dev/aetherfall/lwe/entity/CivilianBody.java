@@ -164,6 +164,26 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
 
     public long choppingSince() { return choppingSince; }
 
+    /** Animal que o criador está levando na guia para o estábulo (não é salvo). */
+    @javax.annotation.Nullable private net.minecraft.world.entity.animal.Animal captureTarget;
+    private long captureSince;
+
+    public void assignCapture(net.minecraft.world.entity.animal.Animal a, long now) {
+        captureTarget = a;
+        captureSince = now;
+    }
+
+    @javax.annotation.Nullable public net.minecraft.world.entity.animal.Animal captureTarget() { return captureTarget; }
+    public long captureSince() { return captureSince; }
+    public void clearCapture() { captureTarget = null; }
+
+    /** Anda até um ponto exato (sem mudar a altura para a superfície), se o chunk estiver carregado. */
+    public void walkExactlyTo(net.minecraft.world.phys.Vec3 target, float speed) {
+        if (!level().hasChunk(net.minecraft.core.SectionPos.blockToSectionCoord(target.x), net.minecraft.core.SectionPos.blockToSectionCoord(target.z))) return;
+        net.tslat.smartbrainlib.util.BrainUtils.setMemory(this, net.minecraft.world.entity.ai.memory.MemoryModuleType.WALK_TARGET,
+                new net.minecraft.world.entity.ai.memory.WalkTarget(target, speed, 1));
+    }
+
     /** Bloco que o minerador está cavando (não é salvo). Usa o mesmo relógio do machado. */
     @javax.annotation.Nullable private net.minecraft.core.BlockPos mineTarget;
 

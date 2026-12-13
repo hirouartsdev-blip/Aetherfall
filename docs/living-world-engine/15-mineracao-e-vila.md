@@ -79,3 +79,34 @@ Comandos: `/lwe mine list`, `/lwe mine send` (o assentamento onde você está ma
   (fica junto com a "madeira da região nas construções").
 - Flechas ainda não são fabricadas (não há receita no livro de materiais): a reserva de flechas só enche por
   saque, troca ou administrador. Fica para as unidades novas da Fase 5.
+
+## Animais levados na guia até o estábulo
+
+- Perto de um jogador, o **criador** (profissão de rebanho) de uma vila com **estábulo pronto** procura um animal
+  selvagem de uma espécie que a vila ainda não tem casal (vaca, porco, ovelha, galinha) a até 32 blocos, vai até
+  ele, **põe a guia** e leva devagar até o estábulo. Lá solta o animal, que entra andando no estábulo e passa a ser
+  da vila (marca salva no próprio animal) e a contar no rebanho.
+- Nunca pega animal com nome, preso em guia de alguém, com dono (lobos, gatos) ou de outra vila. Desiste se o
+  animal morrer, sumir, ficar a mais de 48 blocos ou se demorar mais de 2 minutos.
+- **O estábulo segue a conta do rebanho:** com um jogador a até 64 blocos, se a vila abateu um animal na conta, um
+  animal marcado some do estábulo (a carne já entrou no estoque); se nasceu, aparece um. No máximo 4 de cada espécie
+  aparecem de verdade; o resto do rebanho fica só na conta, para não encher o mundo de bichos.
+- Se alguém matar um animal da vila, ele sai do rebanho.
+- Longe dos jogadores, a captura continua em números como antes.
+- O levantamento da região não conta animais da vila como selvagens.
+- Teste dentro do jogo: `HerdGameTests` — um criador Villager põe a guia numa vaca e leva até o estábulo; ela vira
+  da vila e entra no rebanho. Os testes de mineração e de estábulo rodam em lotes próprios (sem outros testes ao
+  lado). 20 de 20 testes do jogo passando.
+- **Limite:** se um jogador levar embora na guia um animal da vila, o estábulo vai repor um na conta (o rebanho não
+  sabe do roubo). Roubo gerar memória fica junto com o depósito (E6d).
+
+## Teste no servidor com o pack completo (2026-12-13)
+
+- Os 50 assentamentos do mundo de teste começaram a minerar sozinhos ao ligar o servidor.
+- Achado e corrigido: o servidor confere os grupos a cada 200 ticks e cada conferência contava uma hora inteira de
+  perigo e de trabalho (130 lutas com monstros em 51 viagens). Agora a chance e o trabalho são proporcionais ao
+  pedaço de hora; há um teste que compara conferir a cada hora e a cada 200 ticks.
+- Vila nova num morro (windswept hills, -1936 -528): o levantamento achou **12 lugares para minerar**, além de
+  carvão, ferro e cobre na região. O grupo (3 + 1 escolta) foi até uma encosta de pedra a 110 blocos (conferido no
+  mundo: pedra exposta ao lado do ponto) e voltou em ~6 minutos reais com 70 pedras e 8 carvões.
+- A área foi mantida carregada com `/forceload` só neste mundo de teste; o mod nunca força carregamento.

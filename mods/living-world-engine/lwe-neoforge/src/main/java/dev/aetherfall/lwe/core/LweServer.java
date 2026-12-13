@@ -49,6 +49,7 @@ public final class LweServer {
     private final RegionSurveyor surveyor;
     private final dev.aetherfall.lwe.build.BuildPlacer placer;
     private final dev.aetherfall.lwe.gather.WoodCutter woodCutter;
+    private final dev.aetherfall.lwe.gather.Herder herder;
     private long lastTickNanos;
     private long maxTickNanos;
     private long ticks;
@@ -62,6 +63,7 @@ public final class LweServer {
         this.surveyor = sim == null ? null : new RegionSurveyor(server, sim, scheduler);
         this.placer = sim == null ? null : new dev.aetherfall.lwe.build.BuildPlacer(server, sim, scheduler);
         this.woodCutter = sim == null ? null : new dev.aetherfall.lwe.gather.WoodCutter(server, sim, scheduler);
+        this.herder = sim == null ? null : new dev.aetherfall.lwe.gather.Herder(server, sim, scheduler);
         if (sim != null) {
             sim.setCatalog(ItemCatalogs.fromRegistry());
             sim.setLifeConfig(LweConfig.lifeConfig());
@@ -245,6 +247,7 @@ public final class LweServer {
     public Optional<WorldSim> sim() { return Optional.ofNullable(sim); }
     public Optional<EmbodimentManager> embodiment() { return Optional.ofNullable(embodiment); }
     public Optional<dev.aetherfall.lwe.gather.WoodCutter> woodCutter() { return Optional.ofNullable(woodCutter); }
+    public Optional<dev.aetherfall.lwe.gather.Herder> herder() { return Optional.ofNullable(herder); }
     public Optional<RegionSurveyor> surveyor() { return Optional.ofNullable(surveyor); }
     public LweSavedData saved() { return saved; }
     public BudgetScheduler scheduler() { return scheduler; }

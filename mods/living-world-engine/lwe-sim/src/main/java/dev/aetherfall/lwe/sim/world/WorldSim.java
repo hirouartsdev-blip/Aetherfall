@@ -569,6 +569,18 @@ public final class WorldSim {
     // ------------------------------------------------------------------ economia de comida
 
     public FoodBook foodBook() { return foodBook; }
+
+    /** Um criador trouxe de verdade um animal selvagem para o cercado (corpo com guia, perto de um jogador). */
+    public void herdCaptured(Settlement s, Key animal, long now) {
+        s.farm().herdOrCreate(animal).addAdult();
+        bus.publish(new SimEvents.AnimalCaptured(now, s.id(), animal));
+    }
+
+    /** Um animal do cercado morreu no mundo (alguém matou, caiu, queimou): sai do rebanho. */
+    public void herdLost(Settlement s, Key animal, long now) {
+        var h = s.farm().herdOrCreate(animal);
+        if (h.adults() > 0) h.removeAdult();
+    }
     public void setFoodBook(FoodBook book) { this.foodBook = book; economies.clear(); }
     public List<GatherDef> gatherables() { return gatherables; }
     public dev.aetherfall.lwe.sim.build.Blueprints blueprints() { return blueprints; }

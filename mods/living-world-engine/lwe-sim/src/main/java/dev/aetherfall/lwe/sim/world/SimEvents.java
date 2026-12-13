@@ -59,4 +59,7 @@ public final class SimEvents {
 
     /** Chegou um morador novo. */
     public record ResidentArrived(long tick, UUID settlement, UUID persona) implements DomainEvent {}
+
+    /** Um animal selvagem foi levado na guia para o cercado. */
+    public record AnimalCaptured(long tick, UUID settlement, dev.aetherfall.lwe.sim.id.Key animal) implements DomainEvent {}
 }

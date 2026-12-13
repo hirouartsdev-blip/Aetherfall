@@ -44,8 +44,8 @@ public final class MiningGameTests {
         return LweServer.get().flatMap(LweServer::embodiment).orElseThrow();
     }
 
-    // Folga de tempo: os outros testes rodam ao mesmo tempo ao lado, e um zumbi de lá pode assustar os mineiros.
-    @GameTest(template = "empty", timeoutTicks = 1600)
+    // Lote próprio: sem outros testes ao lado (a vila de outro teste cobriria a mina, e um zumbi de lá assustaria os mineiros).
+    @GameTest(template = "empty", timeoutTicks = 1600, batch = "mining")
     public static void minersDigRealStoneAndOreNextToTheSite(GameTestHelper h) {
         h.getLevel().setDayTime(18000); // meia-noite: mineram mesmo assim
         WorldSim sim = sim();
