@@ -263,3 +263,15 @@ Correções:
   uma lavoura (trigo para o feno), a fazenda planta isso primeiro, mesmo com a comida em dia, só até
   cobrir o que falta. Teste novo: `ConstructionTest.theFarmPlantsWheatWhenABuildingAsksForHay` (falhava
   antes da correção: o celeiro parava em 52/60 sem nenhuma lavoura).
+
+## Nono vilarejo, primeira tentativa: mineiros parados olhando um zumbi (2026-12-13)
+
+- Parou no dia 12 ainda como Acampamento: casa do pescador esperando 2 tochas, casa pequena esperando pedra.
+- Causa: o grupo de mineração (2 coletores, sem escolta) ficou dias parado na saída da vila. O
+  `/lwe mine list` mostrava "alvo zombie · atividade idle · navegação parada". Quando um aliado é atacado,
+  a IA avisa todos os aliados e põe o atacante como alvo de cada um, até de quem não luta. Quem não luta
+  não ataca, mas a rotina de mineração esperava "sem alvo" para andar, e ninguém limpava o alvo.
+- Correção: a cada meio segundo, um corpo esquece o alvo se ele morreu, está a mais de 24 blocos ou se o
+  próprio NPC não luta (quem não luta foge do perigo). Teste dentro do jogo
+  `TargetGameTests.aWorkerDoesNotKeepAFightTarget` (falha sem a correção).
+- Provavelmente é a mesma causa do grupo preso dos vilarejos 4 e 5.
