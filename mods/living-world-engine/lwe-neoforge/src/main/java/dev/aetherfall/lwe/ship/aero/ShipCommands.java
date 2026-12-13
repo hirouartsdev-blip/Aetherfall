@@ -33,6 +33,11 @@ public final class ShipCommands {
                                         .executes(c -> spawn(c, 0))
                                         .then(Commands.argument("rotation", IntegerArgumentType.integer(0, 3)).executes(c -> spawn(c, IntegerArgumentType.getInteger(c, "rotation"))))))
                         .then(Commands.literal("list").executes(ShipCommands::list))
+                        .then(Commands.literal("towns").executes(c -> {
+                            String t = ShipDirector.towns(c.getSource().getLevel());
+                            c.getSource().sendSuccess(() -> Component.literal(t), false);
+                            return 1;
+                        }))
                         .then(Commands.argument("id", IntegerArgumentType.integer(1))
                                 .then(Commands.literal("info").executes(ShipCommands::info))
                                 .then(Commands.literal("rope")
@@ -103,6 +108,18 @@ public final class ShipCommands {
                                 .then(Commands.literal("fire")
                                         .then(Commands.argument("pos", net.minecraft.commands.arguments.coordinates.Vec3Argument.vec3()).executes(ShipCommands::fire)))
                                 .then(Commands.literal("supply").executes(ShipCommands::supply))
+                                .then(Commands.literal("auto")
+                                        .then(Commands.literal("on").executes(c -> { AeroShip s = ship(c); s.auto = true; AeroShips.dirty(); c.getSource().sendSuccess(() -> Component.literal("Nave " + s.id + ": o diretor escolhe as viagens"), true); return 1; }))
+                                        .then(Commands.literal("off").executes(c -> { AeroShip s = ship(c); s.auto = false; AeroShips.dirty(); c.getSource().sendSuccess(() -> Component.literal("Nave " + s.id + ": só com ordens"), true); return 1; })))
+                                .then(Commands.literal("assist").executes(c -> { AeroShip s = ship(c); s.turnAssist = !s.turnAssist; AeroShips.dirty(); c.getSource().sendSuccess(() -> Component.literal("Nave " + s.id + ": leme assistido " + (s.turnAssist ? "ligado" : "desligado")), true); return 1; }))
+                                .then(Commands.literal("walkmap").executes(c -> {
+                                    AeroShip s = ship(c);
+                                    ShipWalk.Grid g = ShipWalk.grid(c.getSource().getLevel(), s, c.getSource().getLevel().getGameTime());
+                                    String m = g == null ? "sem mapa" : ShipWalk.draw(c.getSource().getLevel(), s, g);
+                                    dev.aetherfall.lwe.LivingWorld.LOG.info("Living World: nave {}: mapa do convés{}", s.id, m);
+                                    c.getSource().sendSuccess(() -> Component.literal("Mapa da nave " + s.id + " no log do servidor"), false);
+                                    return 1;
+                                }))
                                 .then(Commands.literal("coal")
                                         .then(Commands.argument("count", IntegerArgumentType.integer(0, 4096)).executes(ShipCommands::coal)))
                                 .then(Commands.literal("fuel")
@@ -173,6 +190,12 @@ public final class ShipCommands {
             c.getSource().sendSuccess(() -> Component.literal("Combate: " + s.combat + (left > 0 ? " · alarme por mais " + left + " s" : " · sem alarme")
                     + String.format(Locale.ROOT, " · manobra: %s · força %.1f × %.1f · integridade %.0f%%", s.tactic.label, s.myPower, s.foePower,
                     100 * ShipTactics.integrity(s))), false);
+        }
+        if (!s.fallen.isEmpty()) {
+            StringBuilder fb = new StringBuilder("Caíram e estão em terra: ");
+            for (java.util.UUID u : s.fallen)
+                fb.append(dev.aetherfall.lwe.core.LweServer.get().flatMap(x -> x.sim()).flatMap(sm -> sm.personas().get(u)).map(pp -> pp.name()).orElse(u.toString().substring(0, 8))).append(" ");
+            c.getSource().sendSuccess(() -> Component.literal(fb.toString()), false);
         }
         if (!s.damaged.isEmpty()) {
             StringBuilder sb = new StringBuilder("Faltando: ");
@@ -247,6 +270,8 @@ public final class ShipCommands {
             }
             if (p.isEmpty()) break;
             s.crew.add(p.get().id());
+            // Fixa já: senão o laço geral de corpos cria o tripulante no chão embaixo da nave antes de ele embarcar.
+            lwe.embodiment().ifPresent(e -> e.pin(p.get().id()));
             made++;
         }
         if (made == 0) throw fail("Limite de Personas atingido: ninguém embarcou");
@@ -296,6 +321,8 @@ public final class ShipCommands {
         }
         // Começa indo para o primeiro ponto (de onde sai a carga ou os passageiros).
         m.leg = 0;
+        String rope = ShipRope.cancel(c.getSource().getLevel(), s);
+        if (!rope.equals("corda recolhida")) dev.aetherfall.lwe.LivingWorld.LOG.info("Living World: nave {}: missão nova; corda: {}", s.id, rope);
         s.mission = m;
         s.target = m.stops.get(0);
         s.resume = null;
@@ -322,8 +349,9 @@ public final class ShipCommands {
         AeroShip s = ship(c);
         s.mission = null;
         s.target = null;
+        String rope = ShipRope.cancel(c.getSource().getLevel(), s);
         AeroShips.dirty();
-        c.getSource().sendSuccess(() -> Component.literal("Nave " + s.id + " fora de serviço"), true);
+        c.getSource().sendSuccess(() -> Component.literal("Nave " + s.id + " fora de serviço (" + rope + ")"), true);
         return 1;
     }
 

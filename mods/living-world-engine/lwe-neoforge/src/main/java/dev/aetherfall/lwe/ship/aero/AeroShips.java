@@ -171,6 +171,7 @@ public final class AeroShips {
             if (f != null) ship.cannons.add(new AeroShip.Cannon(toPlot(pose, w), f));
             else LivingWorld.LOG.warn("Living World: canhão da nave {} não apareceu no plot em {}", ship.id, toPlot(pose, w));
         }
+        ship.restoreUntil = level.getGameTime() + 200;
         // Todos os motores portáteis do modelo recebem carvão juntos (o Akis tem três, o Starter dois).
         for (BlockPos p : engines) ship.extraEngines.add(toPlot(pose, p));
         if (hc != null) {
@@ -182,6 +183,8 @@ public final class AeroShips {
             ship.turnAssist = hc.turnAssist();
             ship.maxCrew = hc.maxCrew();
         }
+        // Modelo cujo timão não vira a nave sozinho (o leme é fraco para o tamanho dela): ajuda do mod.
+        if (layout.turnAssist()) ship.turnAssist = true;
         if (layout.lookout() != null)
             ship.lookout = toPlot(pose, StructureTemplate.calculateRelativePosition(settings, layout.lookout()).offset(at));
         ship.bowRot = rotation.ordinal();
@@ -313,7 +316,9 @@ public final class AeroShips {
 
     static int lever(ServerLevel level, @Nullable BlockPos at) {
         if (at == null || !(level.getBlockEntity(at) instanceof ThrottleLeverBlockEntity t)) return -1;
-        return inverted(level.getBlockState(at)) ? 15 - t.getState() : t.getState();
+        // setSignal já desfaz a inversão por dentro: com o 15 − sinal que {@link #lever(ServerLevel, BlockPos, int)}
+        // manda, o estado guardado é o próprio sinal. Ler invertido de novo dava o contrário (mandava 15, lia 0).
+        return t.getState();
     }
 
     private static boolean inverted(BlockState s) {
@@ -342,6 +347,20 @@ public final class AeroShips {
         if (!(s.getBlock() instanceof LeverBlock lever)) return false;
         if (s.getValue(LeverBlock.POWERED) != on) lever.pull(s, level, ship.engineLever, null);
         return true;
+    }
+
+    /** A nave sabe dar ré? (Tem alavanca que inverte a hélice e a força vem da alavanca de aceleração.) */
+    public static boolean canReverse(AeroShip ship) {
+        return ship.reverse != null && ship.engineLever == null && ship.thrust != null;
+    }
+
+    /** Hélice para trás, com força total: a alavanca de ré no contrário do "para a frente". */
+    public static boolean engineBack(ServerLevel level, AeroShip ship) {
+        if (!canReverse(ship)) return false;
+        BlockState r = level.getBlockState(ship.reverse);
+        if (r.getBlock() instanceof LeverBlock lv && r.getValue(LeverBlock.POWERED) == ship.reverseForward)
+            lv.pull(r, level, ship.reverse, null);
+        return lever(level, ship.thrust, 0);
     }
 
     @Nullable
@@ -374,6 +393,16 @@ public final class AeroShips {
     }
 
     /** Tripulação e comandos de teste (o timão precisa ser "segurado" de novo a cada poucos ticks). */
+    static {
+        // Quem está a bordo (não caiu nem desceu pela corda) só ganha corpo no convés, pelo ShipCrew.
+        dev.aetherfall.lwe.embodiment.EmbodimentManager.placedElsewhere(id -> {
+            if (data == null) return false;
+            for (AeroShip s : data.ships)
+                if (s.crew.contains(id)) return s.state == AeroShip.State.CREWED && !s.fallen.contains(id) && !ShipRope.busy(s, id);
+            return false;
+        });
+    }
+
     public static void tick(net.minecraft.server.MinecraftServer server) {
         ShipCamera.tick(server);
         if (data == null || data.ships.isEmpty()) return;
@@ -381,6 +410,7 @@ public final class AeroShips {
         long now = level.getGameTime();
         for (AeroShip s : data.ships) {
             if (!level.isLoaded(s.helm)) {
+                s.restoreUntil = 0; // ao carregar de novo, confere os blocos que o Sable perde
                 ShipCrew.unloaded(s);
                 continue;
             }
@@ -390,10 +420,25 @@ public final class AeroShips {
             }
             if (s.state == AeroShip.State.WRECKED) continue;
             if (!s.linksTuned) s.linksTuned = tuneLinks(level, s);
+            if (s.restoreUntil == 0) s.restoreUntil = now + 200;
+            if (now < s.restoreUntil && (now + s.id) % 10 == 0) {
+                // Ao montar e ao carregar, o Sable perde alguns blocos (barris, alçapões, tronco, conector de corda: na
+                // Starter, o chão do convés); põe de volta só esses, para não desfazer estrago de batalha.
+                for (int i = 0; i < s.designPos.size(); i++) {
+                    BlockPos p = s.designPos.get(i);
+                    String kind = path(s.designState.get(i));
+                    boolean lost = kind.equals("barrel") || kind.endsWith("_trapdoor") || kind.startsWith("stripped_") || kind.equals("rope_connector");
+                    if (lost && level.getBlockState(p).isAir()) {
+                        level.setBlock(p, s.designState.get(i), Block.UPDATE_ALL);
+                        LivingWorld.LOG.info("Living World: nave {}: bloco {} sumiu na montagem e voltou", s.id, path(s.designState.get(i)));
+                    }
+                }
+            }
             if (s.turnAssist && !Float.isNaN(s.helmCmd)) turnAssist(level, s);
             if (s.state == AeroShip.State.CREWED) ShipRope.tick(level, s, now);
             if (s.state == AeroShip.State.CREWED && (now + s.id) % 20 == 0) {
                 ShipMission.tick(level, s, now);
+                ShipDirector.tick(level, s, now);
                 ShipContract.tick(level, s, now);
             }
             if (!Float.isNaN(s.manualHelm)) helm(level, s, s.manualHelm);

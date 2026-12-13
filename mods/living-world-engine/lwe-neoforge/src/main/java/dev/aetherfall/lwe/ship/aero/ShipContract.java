@@ -135,6 +135,7 @@ public final class ShipContract {
             case CARGO -> String.format(Locale.ROOT, "Levamos carga até %.0f %.0f", to.x, to.z);
             case TRANSPORT -> String.format(Locale.ROOT, "Levamos passageiros até %.0f %.0f", to.x, to.z);
             case TRADE -> String.format(Locale.ROOT, "Levo mercadoria até a próxima vila, em %.0f %.0f", to.x, to.z);
+            case RAID -> String.format(Locale.ROOT, "Vamos atacar a vila em %.0f %.0f", to.x, to.z);
         };
         MutableComponent accept = Component.literal("[Aceitar contrato]").withStyle(s -> s.withColor(ChatFormatting.GREEN).withBold(true)
                 .withClickEvent(new ClickEvent(ClickEvent.Action.RUN_COMMAND, "/contrato aceitar"))

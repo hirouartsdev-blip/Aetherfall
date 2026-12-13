@@ -26,16 +26,18 @@ import java.util.UUID;
  * capitão guarda a rota em {@code resume} e volta a ela depois).
  */
 public final class ShipMission {
-    public enum Kind { PATROL, CARGO, TRANSPORT, TRADE }
+    public enum Kind { PATROL, CARGO, TRANSPORT, TRADE, RAID }
 
     /** Quanto tempo a nave fica parada num ponto de carga antes de chamar a tripulação de volta (ticks). */
-    static final int DOCK_TICKS = 20 * 30;
+    static final int DOCK_TICKS = 20 * 120;
     /** O mercador fica mais tempo em cada vila (ticks), baixo, para quem quiser comprar. */
     static final int TRADE_TICKS = 20 * 90;
     /** Altura em que o mercador paira sobre o chão da vila. */
     static final int TRADE_HOVER = 10;
     /** Distância a que a escolta voa da nave que acompanha. */
     static final double ESCORT_GAP = 14;
+    /** Quanto tempo a nave atacante fica rondando a vila inimiga (ticks). */
+    static final int RAID_TICKS = 20 * 120;
 
     public Kind kind;
     public final List<Vec3> stops = new ArrayList<>();
@@ -64,6 +66,7 @@ public final class ShipMission {
     boolean finalStop(int i) {
         return switch (kind) {
             case PATROL -> i == 0;
+            case RAID -> i == 1;
             case TRADE -> true; // cada vila é uma chegada
             default -> i == stops.size() - 1 || i == 0;
         };
@@ -98,6 +101,7 @@ public final class ShipMission {
             case CARGO -> "cargueiro, " + cargo + " caixas";
             case TRANSPORT -> "transporte, " + passengers.size() + " passageiros";
             case TRADE -> "mercador, " + cargo + " caixas de mercadoria";
+            case RAID -> leg == 1 ? "ataque" : "voltando do ataque";
         };
         return String.format(Locale.ROOT, "%s → ponto %d/%d (%.0f %.0f)%s%s", what, leg + 1, stops.size(), t.x, t.z,
                 dockUntil >= 0 ? " · parada no ponto" : "", trips > 0 ? " · " + trips + " viagens" : "");
@@ -106,7 +110,12 @@ public final class ShipMission {
     // ------------------------------------------------------------------ tick
 
     /** Uma vez por segundo, para cada nave tripulada e carregada. */
+    /** Lugar escolhido para parar no ponto {@link #plannedLeg} (transitório: refeito depois de reiniciar). */
+    transient int plannedLeg = -1;
+    transient Vec3 spot;
+
     static void tick(ServerLevel level, AeroShip ship, long now) {
+        if (ship.supply.active) return; // reabastecendo (ShipSupply): a missão espera e volta à rota depois
         if (ship.escortOf >= 0) escort(level, ship);
         ShipMission m = ship.mission;
         if (m == null || m.stops.isEmpty()) return;
@@ -119,15 +128,53 @@ public final class ShipMission {
         double dist = Math.hypot(stop.x - pos.x, stop.z - pos.z);
 
         if (m.dockUntil >= 0) {
+            if (m.kind == Kind.RAID) { // rondando a vila inimiga: o vigia aponta os alvos, o capitão briga
+                if (now < m.dockUntil) {
+                    // Roda devagar em volta do centro, para a luneta ver a vila toda.
+                    double a = (now % 1200) / 1200.0 * Math.PI * 2;
+                    Vec3 c = m.stops.get(1);
+                    Vec3 want = new Vec3(c.x + Math.cos(a) * 28, c.y, c.z + Math.sin(a) * 28);
+                    if (ship.target == null || ship.target.distanceToSqr(want) > 100) { ship.target = want; AeroShips.dirty(); }
+                    return;
+                }
+                LivingWorld.LOG.info("Living World: nave {} termina o ataque e volta para casa", ship.id);
+                m.dockUntil = -1;
+                advance(ship, m);
+                AeroShips.dirty();
+                return;
+            }
             dock(level, ship, m, now);
             return;
+        }
+        if (ShipRope.phase(ship) != ShipRope.Phase.STOWED) {
+            // Corda ainda de uma ordem anterior: ninguém sai daqui com gente pendurada ou em terra.
+            if (ship.target != null) { ship.target = null; AeroShips.dirty(); }
+            return;
+        }
+        // Parada com pouso (carga, passageiros, mercador): perto dela o capitão escolhe um lugar com o casco livre
+        // embaixo e vai descendo em rampa até lá (ShipApproach).
+        Vec3 aim = stop;
+        if (m.kind != Kind.PATROL && m.kind != Kind.RAID) {
+            if (m.plannedLeg != m.leg && dist < ShipApproach.PLAN_RANGE) {
+                Vec3 sp = ShipApproach.landingSpot(level, ship, body, stop.x, stop.z, 32);
+                if (sp != null) {
+                    m.spot = sp;
+                    m.plannedLeg = m.leg;
+                    LivingWorld.LOG.info("Living World: nave {} vai parar em {} {} {} (ponto {})", ship.id, (int) sp.x, (int) sp.y, (int) sp.z, m.leg + 1);
+                }
+            }
+            if (m.plannedLeg == m.leg && m.spot != null) {
+                aim = m.spot;
+                ship.landTarget = aim;
+                dist = Math.hypot(aim.x - pos.x, aim.z - pos.z);
+            }
         }
         if (dist <= ShipCrew.ARRIVE + 4) {
             arrive(level, ship, m, now);
             return;
         }
-        if (ship.target == null || ship.target.distanceToSqr(stop) > 1) {
-            ship.target = stop;
+        if (ship.target == null || ship.target.distanceToSqr(aim) > 1) {
+            ship.target = aim;
             ship.manualHelm = Float.NaN;
             AeroShips.dirty();
         }
@@ -142,6 +189,27 @@ public final class ShipMission {
         }
         boolean stopsHere = m.kind != Kind.PATROL;
         boolean rope = ship.winch != null && ship.hook != null;
+        if (m.kind == Kind.RAID) {
+            if (here == 1) {
+                LivingWorld.LOG.info("Living World: nave {} chegou na vila inimiga e começa o ataque", ship.id);
+                m.dockUntil = now + RAID_TICKS;
+            } else {
+                // De volta em casa: acabou essa ordem; o diretor escolhe a próxima (o abastecimento completa o que faltar).
+                LivingWorld.LOG.info("Living World: nave {} voltou do ataque", ship.id);
+                ship.mission = null;
+                ship.target = null;
+            }
+            AeroShips.dirty();
+            return;
+        }
+        // Vila inimiga: ninguém desce para descarregar, comerciar ou abastecer lá (só se vai para atacar).
+        dev.aetherfall.lwe.sim.settlement.Settlement foe = ShipDirector.hostileAt(level, ship, m.stops.get(here));
+        if (foe != null) {
+            LivingWorld.LOG.info("Living World: nave {}: {} é vila inimiga; não desce lá, segue viagem", ship.id, foe.name());
+            advance(ship, m);
+            AeroShips.dirty();
+            return;
+        }
         if (m.kind == Kind.TRADE && rope) {
             // Mercador com corda: a nave desce devagar e amarra, o mercador desce para vender em terra.
             m.dockUntil = now + TRADE_TICKS;
@@ -210,12 +278,15 @@ public final class ShipMission {
             return;
         }
         ShipRope.Phase ph = ShipRope.phase(ship);
-        if (now < m.dockUntil) {
-            // A corda ainda está descendo: espera ela amarrar para contar o tempo da parada.
-            if (ph != ShipRope.Phase.MOORED && ph != ShipRope.Phase.STOWED) m.dockUntil = Math.max(m.dockUntil, now + 20 * 10);
+        // A corda ainda está descendo (ou ainda tem gente descendo por ela): a estadia inteira só conta depois que
+        // todos chegaram em terra, mesmo que o prazo já tenha passado enquanto a nave ancorava.
+        int stayTicks = m.kind == Kind.TRADE ? TRADE_TICKS : DOCK_TICKS;
+        if (!ShipRope.recalling(ship) && (ph != ShipRope.Phase.MOORED && ph != ShipRope.Phase.STOWED || ShipRope.descending(ship))) {
+            m.dockUntil = Math.max(m.dockUntil, now + stayTicks);
             return;
         }
-        if (ph == ShipRope.Phase.MOORED) {
+        if (now < m.dockUntil) return;
+        if (ph == ShipRope.Phase.MOORED && !ShipRope.recalling(ship)) {
             // Passageiros que desceram no destino ficam; os outros (e a tripulação) voltam.
             Set<UUID> stay = new HashSet<>();
             if (m.kind == Kind.TRANSPORT && destination)

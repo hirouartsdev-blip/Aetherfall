@@ -58,6 +58,13 @@ public final class EmbodimentManager {
     private final Map<String, Long> lastHurtRumor = new HashMap<>();
     /** Corpos que ficam mesmo sem jogador por perto (tripulação de nave carregada no mundo). */
     private final java.util.Set<UUID> pinned = new java.util.HashSet<>();
+    /**
+     * Personas cujo corpo outro sistema põe no lugar (tripulação a bordo de nave): o laço geral não as cria no chão.
+     * Mesmo sem fixar: quando a nave sai do mundo carregado, a tripulação é solta, e ao voltar aparecia embaixo dela.
+     */
+    private static java.util.function.Predicate<UUID> placedElsewhere = id -> false;
+
+    public static void placedElsewhere(java.util.function.Predicate<UUID> test) { placedElsewhere = test; }
     private long spawned, despawned, unloaded, skippedUnloadedChunk;
 
     public EmbodimentManager(MinecraftServer server, WorldSim sim, BudgetScheduler scheduler) {
@@ -110,6 +117,9 @@ public final class EmbodimentManager {
                 for (Persona p : sim.personas().near(DimensionKeys.location(level, player.position()), radius)) {
                     if (made >= perPlayer || bodies.size() >= maxBodies) break;
                     if (bodies.containsKey(p.id())) continue;
+                    // Fixado (tripulação de nave): quem fixou põe o corpo no lugar certo. Antes este laço criava o
+                    // corpo no chão embaixo da nave, e o tripulante recém-criado já contava como "caiu da nave".
+                    if (pinned.contains(p.id()) || placedElsewhere.test(p.id())) continue;
                     if (embody(level, p).isPresent()) made++;
                 }
             }

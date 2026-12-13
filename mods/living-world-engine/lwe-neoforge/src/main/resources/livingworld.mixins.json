@@ -1,0 +1,12 @@
+{
+  "required": false,
+  "minVersion": "0.8",
+  "package": "dev.aetherfall.lwe.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "RopeTrackingGuardMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 0
+  }
+}

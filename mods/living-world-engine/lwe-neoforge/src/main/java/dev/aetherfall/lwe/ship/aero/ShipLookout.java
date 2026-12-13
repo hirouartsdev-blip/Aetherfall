@@ -70,7 +70,13 @@ final class ShipLookout {
                 if (t.distanceToSqr(eye) <= r * r) ship.alarmUntil = Math.max(ship.alarmUntil, now + 100);
             }
         }
-        lookout.setDuty(stand, look);
+        // Sem alarme o vigia não fica plantado: baixa a luneta, anda até a amurada do outro lado, olha de lá e volta.
+        java.util.UUID lid = lookout.personaId().orElse(lookout.getUUID());
+        if (now >= ship.alarmUntil) {
+            if (ShipLife.lookoutWander(level, ship, lookout, lid, now)) return;
+        } else {
+        }
+        if (ShipLife.station(level, ship, lookout, ship.lookout, look)) lookout.setDuty(stand, look);
     }
 
     /** Sem vigia: o primeiro artilheiro percebe ameaças perto, a olho nu. */
@@ -94,7 +100,10 @@ final class ShipLookout {
             if (e.distanceToSqr(eye) > (double) range * range) continue;
             found.add(e);
         }
-        found.sort(java.util.Comparator.comparingDouble(e -> e.distanceToSqr(eye)));
+        // Primeiro quem está no ar (em outra nave); quem caiu e está no chão só se não houver nave inimiga à vista.
+        // Antes a nave gastava as balas num tripulante inimigo caído no mato, com a nave dele ali do lado.
+        found.sort(java.util.Comparator.<LivingEntity>comparingInt(e -> onGroundBelow(level, e) ? 1 : 0)
+                .thenComparingDouble(e -> e.distanceToSqr(eye)));
         for (int i = 0; i < Math.min(6, found.size()); i++) {
             LivingEntity e = found.get(i);
             // A linha de visão começa 2,5 blocos à frente do olho, para a amurada da própria nave não tampar a vista.
@@ -104,5 +113,11 @@ final class ShipLookout {
                 return e;
         }
         return null;
+    }
+
+    /** De pé no terreno do mundo (não no convés de uma nave, cujos blocos ficam no plot do Sable). */
+    static boolean onGroundBelow(ServerLevel level, LivingEntity e) {
+        net.minecraft.core.BlockPos below = net.minecraft.core.BlockPos.containing(e.getX(), e.getY() - 0.2, e.getZ());
+        return e.onGround() && !level.getBlockState(below).getCollisionShape(level, below).isEmpty();
     }
 }

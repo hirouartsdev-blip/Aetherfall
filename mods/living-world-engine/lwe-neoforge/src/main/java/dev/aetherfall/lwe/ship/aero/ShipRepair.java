@@ -54,6 +54,12 @@ final class ShipRepair {
             if (ship.scanAt >= n) ship.scanAt = 0;
             BlockPos p = ship.designPos.get(i);
             if (!level.isLoaded(p)) continue;
+            // A corda instalada troca blocos de propósito (carretel, manivela, eixos, portinhola): não é estrago.
+            // Antes a cerca trocada pela manivela ficava "faltando" para sempre e prendia alguém no conserto.
+            if (p.equals(ship.winch) || p.equals(ship.crank) || p.equals(ship.crankPost) || p.equals(ship.board) || ship.ropeParts.contains(p)) {
+                ship.damaged.remove(i);
+                continue;
+            }
             if (level.getBlockState(p).getBlock() != ship.designState.get(i).getBlock()) ship.damaged.add(i);
             else ship.damaged.remove(i);
         }
@@ -186,6 +192,9 @@ final class ShipRepair {
 
     /** Teste do administrador: arranca {@code n} blocos ao acaso (nunca o timão nem o canhão). */
     static int damage(ServerLevel level, AeroShip ship, int n) {
+        // Avariada de propósito: não "restaura o que o Sable perdeu" por cima do estrago. Pôr de volta o conector da
+        // corda de uma nave destruída deixava um suporte sem corda, e o Simulated derrubava o servidor.
+        ship.restoreUntil = 1;
         java.util.List<Integer> present = new java.util.ArrayList<>();
         for (int i = 0; i < ship.designPos.size(); i++) {
             BlockPos p = ship.designPos.get(i);

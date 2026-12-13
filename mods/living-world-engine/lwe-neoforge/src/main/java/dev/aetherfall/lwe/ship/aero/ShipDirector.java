@@ -1,0 +1,163 @@
+package dev.aetherfall.lwe.ship.aero;
+
+import dev.aetherfall.lwe.LivingWorld;
+import dev.aetherfall.lwe.core.LweServer;
+import dev.aetherfall.lwe.sim.id.Key;
+import dev.aetherfall.lwe.sim.world.WorldSim;
+import dev.aetherfall.lwe.sim.civ.FactionDef;
+import dev.aetherfall.lwe.sim.persona.Persona;
+import dev.aetherfall.lwe.sim.settlement.Settlement;
+import dev.aetherfall.lwe.world.DimensionKeys;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.phys.Vec3;
+import org.jetbrains.annotations.Nullable;
+
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.List;
+import java.util.Locale;
+import java.util.Optional;
+import java.util.UUID;
+
+/**
+ * Quem manda a nave para onde, quando ninguém deu ordem (pedido do dono, 2026-12-13): cada facção usa as naves do seu
+ * jeito, e cada uma desce no lugar certo.
+ * <ul>
+ *   <li>Abastecer, descarregar e comerciar: só em vila da própria facção (ou de quem não é inimigo).</li>
+ *   <li>Vila inimiga: só se vai até ela para atacar (facções guerreiras, com canhão e munição).</li>
+ *   <li>Sem inimigo por perto: leva carga entre a vila de casa e outra vila amiga.</li>
+ * </ul>
+ */
+final class ShipDirector {
+    private ShipDirector() {}
+
+    /** De quantos em quantos ticks o diretor olha uma nave sem ordem. */
+    private static final int EVERY = 600;
+    /** Até onde da vila de casa a nave vai atacar ou levar carga. */
+    static final double RANGE = 900;
+    /** Altura de cruzeiro sobre o chão no ataque (fora do alcance de flecha, dentro do da luneta). */
+    static final int RAID_HEIGHT = 24;
+
+    static void tick(ServerLevel level, AeroShip ship, long now) {
+        if (!ship.auto || ship.mission != null || ship.escortOf >= 0 || ship.supply.active || ship.resume != null) return;
+        if ((now + ship.id * 37L) % EVERY != 0) return;
+        if (ShipRope.phase(ship) != ShipRope.Phase.STOWED || ship.crew.size() < 2) return;
+        WorldSim sim = LweServer.get().flatMap(LweServer::sim).orElse(null);
+        if (sim == null) return;
+        Optional<Key> f = faction(sim, ship);
+        if (f.isEmpty()) return;
+        Vec3 pos = AeroShips.body(level, ship).map(b -> { var p = b.logicalPose().position(); return new Vec3(p.x(), p.y(), p.z()); }).orElse(null);
+        if (pos == null) return;
+        Key dim = DimensionKeys.dimension(level);
+        Settlement home = ShipSupply.nearestFriendly(sim, f.get(), dim, pos.x, pos.z, 4000);
+        if (home == null) return;
+        List<Settlement> enemies = new ArrayList<>(), friends = new ArrayList<>();
+        for (Settlement s : sim.communities().settlements()) {
+            if (s == home || s.abandoned() || !s.center().dimension().equals(dim) || s.faction().isEmpty()) continue;
+            if (flat(home, s) > RANGE) continue;
+            if (hostile(sim, f.get(), s.faction().get())) enemies.add(s);
+            else friends.add(s);
+        }
+        enemies.sort(Comparator.comparingDouble(s -> flat(home, s)));
+        friends.sort(Comparator.comparingDouble(s -> flat(home, s)));
+        float militarism = sim.definitions().faction(f.get()).map(d -> d.values().militarism()).orElse(0.5f);
+        boolean armed = !ship.cannons.isEmpty() && ship.ammo > 0;
+        boolean rope = ship.winch != null && ship.hook != null;
+        ShipMission m = null;
+        if (armed && !enemies.isEmpty() && level.random.nextFloat() < militarism) {
+            Settlement t = enemies.get(0);
+            m = new ShipMission(ShipMission.Kind.RAID);
+            m.stops.add(over(level, home, 30));
+            m.stops.add(over(level, t, RAID_HEIGHT));
+            m.leg = 1;
+            LivingWorld.LOG.info("Living World: nave {} ({}) sai de {} para atacar {} ({})", ship.id, f.get(), home.name(), t.name(),
+                    t.faction().map(Key::toString).orElse("?"));
+        } else if (rope && !friends.isEmpty()) {
+            Settlement t = friends.get(level.random.nextInt(Math.min(3, friends.size())));
+            m = new ShipMission(ShipMission.Kind.CARGO);
+            m.stops.add(over(level, home, 0));
+            m.stops.add(over(level, t, 0));
+            m.cargo = 12;
+            m.leg = 1;
+            LivingWorld.LOG.info("Living World: nave {} ({}) leva carga de {} para {}", ship.id, f.get(), home.name(), t.name());
+        }
+        if (m == null) return;
+        ship.mission = m;
+        ship.target = m.stops.get(m.leg);
+        ship.manualHelm = Float.NaN;
+        AeroShips.dirty();
+    }
+
+    /** Ponto sobre o centro da vila, {@code above} blocos acima do chão. */
+    private static Vec3 over(ServerLevel level, Settlement s, int above) {
+        int x = (int) Math.floor(s.center().x()), z = (int) Math.floor(s.center().z());
+        int y = level.isLoaded(new net.minecraft.core.BlockPos(x, 64, z)) ? level.getHeight(Heightmap.Types.MOTION_BLOCKING, x, z) : (int) s.center().y();
+        return new Vec3(s.center().x(), y + above, s.center().z());
+    }
+
+    /** A facção da nave: a do capitão (ou do primeiro tripulante que tem uma). */
+    static Optional<Key> faction(WorldSim sim, AeroShip ship) {
+        for (UUID id : ship.crew) {
+            Optional<Key> f = sim.personas().get(id).flatMap(Persona::faction);
+            if (f.isPresent()) return f;
+        }
+        return Optional.empty();
+    }
+
+    /** As civilizações das duas facções estão hostis ou em guerra. */
+    static boolean hostile(WorldSim sim, Key a, Key b) {
+        if (a.equals(b)) return false;
+        var defs = sim.definitions();
+        Optional<Key> ca = defs.faction(a).flatMap(FactionDef::civilization), cb = defs.faction(b).flatMap(FactionDef::civilization);
+        if (ca.isEmpty() || cb.isEmpty() || ca.get().equals(cb.get())) return false;
+        return sim.diplomacy().get(ca.get(), cb.get(), defs).status().isHostile();
+    }
+
+    /** A vila em que fica o ponto (dentro do raio dela, com folga), se houver. */
+    @Nullable
+    static Settlement settlementAt(WorldSim sim, Key dim, double x, double z) {
+        Settlement best = null;
+        double bd = Double.MAX_VALUE;
+        for (Settlement s : sim.communities().settlements()) {
+            if (s.abandoned() || !s.center().dimension().equals(dim)) continue;
+            double dx = s.center().x() - x, dz = s.center().z() - z, d = Math.sqrt(dx * dx + dz * dz);
+            if (d <= s.radius() + 24 && d < bd) { bd = d; best = s; }
+        }
+        return best;
+    }
+
+    /** O ponto fica numa vila inimiga da nave? (Aí ela não desce para descarregar, comerciar nem abastecer.) */
+    @Nullable
+    static Settlement hostileAt(ServerLevel level, AeroShip ship, Vec3 p) {
+        WorldSim sim = LweServer.get().flatMap(LweServer::sim).orElse(null);
+        if (sim == null) return null;
+        Optional<Key> f = faction(sim, ship);
+        if (f.isEmpty()) return null;
+        Settlement s = settlementAt(sim, DimensionKeys.dimension(level), p.x, p.z);
+        return s != null && s.faction().isPresent() && hostile(sim, f.get(), s.faction().get()) ? s : null;
+    }
+
+    /** Lista das vilas: facção, civilização, posição e com quem está em guerra (para montar testes). */
+    static String towns(ServerLevel level) {
+        WorldSim sim = LweServer.get().flatMap(LweServer::sim).orElse(null);
+        if (sim == null) return "sem simulação";
+        Key dim = DimensionKeys.dimension(level);
+        StringBuilder sb = new StringBuilder();
+        List<Settlement> all = sim.communities().settlements().stream().filter(s -> s.center().dimension().equals(dim) && !s.abandoned()).toList();
+        for (Settlement s : all) {
+            sb.append(String.format(Locale.ROOT, "%s [%s] em %.0f %.0f %.0f, %d moradores; inimigos:", s.name(),
+                    s.faction().map(Key::toString).orElse("sem facção"), s.center().x(), s.center().y(), s.center().z(), s.residents().size()));
+            for (Settlement o : all)
+                if (o != s && s.faction().isPresent() && o.faction().isPresent() && hostile(sim, s.faction().get(), o.faction().get()))
+                    sb.append(String.format(Locale.ROOT, " %s (%.0f blocos)", o.name(), flat(s, o)));
+            sb.append('\n');
+        }
+        return sb.toString();
+    }
+
+    private static double flat(Settlement a, Settlement b) {
+        double dx = a.center().x() - b.center().x(), dz = a.center().z() - b.center().z();
+        return Math.sqrt(dx * dx + dz * dz);
+    }
+}

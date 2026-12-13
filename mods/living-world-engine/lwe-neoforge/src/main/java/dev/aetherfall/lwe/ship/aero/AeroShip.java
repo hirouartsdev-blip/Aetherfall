@@ -62,6 +62,18 @@ public final class AeroShip {
     public double holdY = Double.NaN;
     /** Altitude de cruzeiro guardada enquanto a corda está ancorada (salva: o servidor pode reiniciar no meio). */
     public double ropeCruiseY = Double.NaN;
+    /** Poste em terra onde a corda está amarrada (sobrevive a reinício do servidor). */
+    public BlockPos moorPost;
+    /** Logo depois de montar, alguns blocos somem do plot (barris, alçapões): até este tick, são recolocados. */
+    public transient long restoreUntil;
+    /** Destino em que a nave vai pousar (ver {@link ShipApproach}): o capitão desce em rampa e olha o caminho. */
+    public transient Vec3 landTarget;
+    /** Ajuste fino para ancorar: andar uns blocos só para a frente ou para trás, sem virar (null = nenhum). */
+    @Nullable transient Vec3 nudge;
+    transient Vec3 routeFor;
+    transient double routeY = Double.NaN;
+    /** Raio do casco e quanto ele desce abaixo do centro (calculados uma vez por carga). */
+    transient double hullR = Double.NaN, hullBelow = Double.NaN;
     /** Carvão a bordo para o motor. */
     public int coal;
     public State state = State.CREWED;
@@ -94,7 +106,7 @@ public final class AeroShip {
     String combat = "";
     @Nullable UUID alarmTarget;
     /** Lugar de folga de cada tripulante fora do posto (troca de tempos em tempos). */
-    final java.util.Map<UUID, Integer> idleSpot = new java.util.HashMap<>();
+    final java.util.Map<UUID, BlockPos> idleSpot = new java.util.HashMap<>();
     long idleShuffle;
 
     /**
@@ -123,6 +135,8 @@ public final class AeroShip {
      * Sable): quem segura o timão faz a curva pela física, numa velocidade de giro proporcional ao timão.
      */
     public boolean turnAssist;
+    /** Sem ordem, o diretor manda a nave conforme a facção (ShipDirector). */
+    public boolean auto = true;
     /** Quantos tripulantes cabem no convés (0: sem limite). Num convés pequeno e sem amurada, gente demais cai. */
     public int maxCrew;
     /** Último ângulo pedido ao timão (NaN: ninguém segurando). */
@@ -174,6 +188,14 @@ public final class AeroShip {
     /** Altura extra que o capitão pede quando a nave fica presa (transitória). */
     double climb = 0;
     long stuckSince = -1;
+    /** Caíram da nave e estão em terra: só voltam subindo pela corda quando a nave ancorar (ou morrem lá). */
+    public final java.util.Set<UUID> fallen = new java.util.HashSet<>();
+    /** Mapa andável da nave e o que cada tripulante de folga está fazendo (ShipWalk, ShipLife). */
+    transient ShipWalk.Grid walkGrid;
+    final transient java.util.Map<UUID, ShipLife.Life> life = new java.util.HashMap<>();
+    /** Dando ré até este tick (bateu de frente ou ia bater); e se a hélice está invertida agora. */
+    transient long backUntil;
+    transient boolean backing;
     double fallPeak;
     @Nullable UUID lastCaptain;
     String status = "";
@@ -244,6 +266,7 @@ public final class AeroShip {
         for (UUID u : crew) {
             CompoundTag e = new CompoundTag();
             e.putUUID("id", u);
+            if (fallen.contains(u)) e.putBoolean("fallen", true);
             c.add(e);
         }
         t.put("crew", c);
@@ -274,12 +297,14 @@ public final class AeroShip {
         if (bowRot != 0) t.putInt("bow_rot", bowRot);
         if (bowBase != net.minecraft.core.Direction.EAST) t.putString("bow_base", bowBase.getName());
         if (turnAssist) t.putBoolean("turn_assist", true);
+        if (!auto) t.putBoolean("manual", true);
         if (maxCrew > 0) t.putInt("max_crew", maxCrew);
         put(t, "lookout", lookout);
         put(t, "winch", winch);
         put(t, "crank", crank);
         put(t, "crank_post", crankPost);
         put(t, "hook", hook);
+        put(t, "moor_post", moorPost);
         putList(t, "rope_parts", ropeParts);
         put(t, "board", board);
         if (!designPos.isEmpty()) {
@@ -330,7 +355,10 @@ public final class AeroShip {
         for (Tag x : t.getList("deck", Tag.TAG_LONG)) deck.add(BlockPos.of(((LongTag) x).getAsLong()));
         AeroShip s = new AeroShip(t.getInt("id"), t.getString("template"), BlockPos.of(t.getLong("helm")), BlockPos.of(t.getLong("post")),
                 get(t, "throttle"), get(t, "engine_lever"), get(t, "engine"), get(t, "burner"), deck);
-        for (Tag x : t.getList("crew", Tag.TAG_COMPOUND)) s.crew.add(((CompoundTag) x).getUUID("id"));
+        for (Tag x : t.getList("crew", Tag.TAG_COMPOUND)) {
+            s.crew.add(((CompoundTag) x).getUUID("id"));
+            if (((CompoundTag) x).getBoolean("fallen")) s.fallen.add(((CompoundTag) x).getUUID("id"));
+        }
         if (t.contains("tx")) s.target = new Vec3(t.getDouble("tx"), t.getDouble("ty"), t.getDouble("tz"));
         if (t.contains("hold_y")) s.holdY = t.getDouble("hold_y");
         if (t.contains("rope_cruise_y")) s.ropeCruiseY = t.getDouble("rope_cruise_y");
@@ -355,12 +383,14 @@ public final class AeroShip {
             if (b != null && b.getAxis().isHorizontal()) s.bowBase = b;
         }
         s.turnAssist = t.getBoolean("turn_assist");
+        s.auto = !t.getBoolean("manual");
         s.maxCrew = t.getInt("max_crew");
         s.lookout = get(t, "lookout");
         s.winch = get(t, "winch");
         s.crank = get(t, "crank");
         s.crankPost = get(t, "crank_post");
         s.hook = get(t, "hook");
+        s.moorPost = get(t, "moor_post");
         getList(t, "rope_parts", s.ropeParts);
         s.board = get(t, "board");
         if (t.contains("design")) {

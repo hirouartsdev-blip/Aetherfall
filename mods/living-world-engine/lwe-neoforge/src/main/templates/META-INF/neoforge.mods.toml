@@ -39,3 +39,7 @@ type="required"
 versionRange="[${sbl_version},)"
 ordering="AFTER"
 side="BOTH"
+
+# Proteções para erros de outros mods (só se aplicam se o mod estiver instalado).
+[[mixins]]
+config="livingworld.mixins.json"

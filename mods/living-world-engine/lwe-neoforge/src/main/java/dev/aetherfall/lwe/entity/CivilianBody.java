@@ -69,6 +69,8 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
     public static final byte HANDS_FISH = 4;
     /** Vigia puxando o arco / carregando a besta (ver {@link LookoutArcher}). */
     public static final byte HANDS_BOW = 5, HANDS_CROSSBOW = 6;
+    /** Mãos à vontade segurando o que tem (vigia com a luneta baixada, andando). */
+    public static final byte HANDS_REST = 7;
     /** Vigia: luneta e arma de longe. */
     public final LookoutArcher.State archer = new LookoutArcher.State();
     /** Mago em luta (ver {@link dev.aetherfall.lwe.magic.MageCombat}). */
@@ -746,8 +748,23 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
         if (post == null || dutyPost == null || post.distanceToSqr(dutyPost) > 2.25) endSqueeze();
         this.dutyPost = post;
         this.dutyLook = look;
+        this.dutyWalk = false;
         if (post != null) setActivity(Activity.WORK);
     }
+
+    /**
+     * Posto em terra firme (trabalho fora da nave): vai até lá andando pelo caminho, como na rotina da aldeia,
+     * em vez da linha reta do convés, que se espremia e atravessava o morro quando o caminho reto batia no terreno.
+     */
+    public void setDutyWalk(net.minecraft.world.phys.Vec3 post, @javax.annotation.Nullable net.minecraft.world.phys.Vec3 look) {
+        boolean same = dutyWalk && dutyPost != null && post.distanceToSqr(dutyPost) < 0.25;
+        setDuty(post, look);
+        dutyWalk = true;
+        if (!same) dutyPathAt = -1000;
+    }
+
+    private boolean dutyWalk;
+    private int dutyPathAt;
 
     public boolean onDuty() {
         return dutyPost != null;
@@ -769,8 +786,13 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
      * Tripulante de convés (o {@link dev.aetherfall.lwe.ship.aero.ShipCrew} renova isto enquanto cuida dele): se
      * escorregar da nave, se agarra e sobe de volta ao posto, em vez de cair até o chão.
      */
-    private int keepAboardUntil, catchStart;
+    private int keepAboardUntil, catchStart, lastCatchEnd = -1000;
     private boolean catching;
+    /**
+     * Voltou ao posto e escorregou de novo logo em seguida (o posto não tem chão firme: portinhola aberta, beirada
+     * que o Sable perdeu): em vez de cair em laço, fica segurando na amurada, no posto, até sair de lá.
+     */
+    private boolean clinging;
     /** Subida de quem escorregou: mais rápida que a da corda, para alcançar a nave andando. */
     private static final double CATCH_SPEED = 0.45;
 
@@ -794,6 +816,7 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
     public void setClimb(@javax.annotation.Nullable net.minecraft.world.phys.Vec3 target) {
         if (target == null && climbTarget != null) softLanding = true;
         catching = false; // a corda (ou quem chamou) assume a escalada
+        clinging = false;
         this.climbTarget = target;
         if (target == null) setOnRope(null);
         if (target == null && isNoGravity()) {
@@ -827,6 +850,11 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
         return catching;
     }
 
+    /** Segurando na amurada no posto (sem chão firme embaixo): está no lugar, só não solta. */
+    public boolean clinging() {
+        return clinging;
+    }
+
     public boolean climbing() {
         return climbTarget != null;
     }
@@ -837,21 +865,38 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
     }
 
     private void tickDuty() {
-        getNavigation().stop();
-        if (!catching && climbTarget == null && dutyPost != null && tickCount < keepAboardUntil && fallDistance > 2.5f && !onRope()) {
-            catching = true;
-            catchStart = tickCount;
-            dev.aetherfall.lwe.LivingWorld.LOG.info("Living World: {} escorregou da nave e se agarrou (em {} -> posto {})", getName().getString(), position(), dutyPost);
+        // Perto (até 2 blocos) ou quando a navegação acha que já chegou: o último trecho é reto, até o ponto exato.
+        double dWalk = dutyPost == null ? 0 : distanceToPostSqr();
+        if (dutyWalk && climbTarget == null && !catching && dutyPost != null && dWalk > 1.0
+                && !(dWalk < 4.0 && getNavigation().isDone() && tickCount - dutyPathAt > 5)) {
+            // Longe do posto em terra: caminho de verdade (recalculado a cada 2 s), nunca atravessando blocos.
+            endSqueeze();
+            if (tickCount - dutyPathAt > 40 || getNavigation().isDone()) {
+                dutyPathAt = tickCount;
+                getNavigation().moveTo(dutyPost.x, dutyPost.y, dutyPost.z, 0.7);
+            }
+            if (dutyLook != null && getNavigation().isDone()) getLookControl().setLookAt(dutyLook.x, dutyLook.y, dutyLook.z);
+            return;
         }
+        getNavigation().stop();
+        // Sem rede de segurança (pedido do dono, 2026-12-13): quem escorrega da nave cai de verdade e fica em terra.
         if (catching) {
-            if (dutyPost == null || tickCount - catchStart > 600) {
+            if (dutyPost == null || tickCount - catchStart > 600 || clinging && tickCount >= keepAboardUntil) {
                 catching = false;
                 setClimb(null);
+                lastCatchEnd = tickCount;
             } else {
                 climbTarget = dutyPost;
                 if (position().distanceToSqr(dutyPost) < 0.09) {
-                    catching = false;
-                    setClimb(null);
+                    if (clinging || tickCount - lastCatchEnd < 80) {
+                        if (!clinging) dev.aetherfall.lwe.LivingWorld.LOG.info("Living World: {} escorregou de novo; fica segurando na amurada", getName().getString());
+                        clinging = true;
+                        catchStart = tickCount;
+                    } else {
+                        catching = false;
+                        setClimb(null);
+                        lastCatchEnd = tickCount;
+                    }
                 }
             }
         }
@@ -881,15 +926,17 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
         }
         double d2 = distanceToPostSqr();
         // Bem embaixo (ou em cima) do posto não é "chegou": ficou para trás no chão, embaixo da nave.
-        if (Math.abs(getY() - dutyPost.y) > 2.5) d2 = Math.max(d2, 1.0);
-        if (d2 > 0.09) {
+        if (Math.abs(getY() - dutyPost.y) > 2.5) d2 = Math.max(d2, 4.0);
+        // Até 1,5 bloco do posto não "anda" até ele: o andar normal vira o corpo para o alvo a cada passo, e numa nave
+        // virando o posto escorrega uns centímetros em volta de quem está nele — o capitão ficava girando sem parar.
+        if (d2 > 2.25 || d2 > 0.09 && dutySqueeze) {
             // Num convés apertado o caminho reto pode estar tampado (barril, motor, canhão). Se não chega mais
             // perto em 2 s, se espreme e passa de uma vez para o posto.
             if (d2 < dutyBest - 0.05) {
                 dutyBest = d2;
                 dutyStuck = 0;
-            } else if (++dutyStuck > 40) {
-                dutySqueeze = true;
+            } else {
+                ++dutyStuck; // preso: fica parado (sem atravessar blocos); quem mandou escolhe outro caminho
             }
             if (dutySqueeze) {
                 // Se espreme até o posto andando devagar, atravessando o que tampa o caminho (sem sumir e
@@ -914,19 +961,24 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
             }
         } else {
             endSqueeze();
-            // Ajuste fino: o andar normal para a até 0,3 bloco do posto, e atrás de um timão isso já é o corpo dentro
-            // do volante. Chega no ponto exato devagar, respeitando colisão.
+            setZza(0);
+            setXxa(0);
+            // Ajuste fino: chega no ponto exato de lado, sem virar o corpo, respeitando colisão (rápido o bastante
+            // para acompanhar a nave virando).
             if (d2 > 0.0025) {
-                double len = Math.sqrt(d2), k = Math.min(0.04, len) / len;
+                double len = Math.sqrt(d2), k = Math.min(len < 0.5 ? 0.12 : 0.4, len) / len;
                 move(net.minecraft.world.entity.MoverType.SELF,
                         new net.minecraft.world.phys.Vec3((dutyPost.x - getX()) * k, 0, (dutyPost.z - getZ()) * k));
             }
+            // Para o andar normal DEPOIS do ajuste: o controle de andar guarda o último alvo e, com o corpo já deslocado,
+            // virava ele até 90° por tick na direção de onde estava (o capitão girando no timão).
+            getMoveControl().setWantedPosition(getX(), getY(), getZ(), 0);
             // No posto, o corpo inteiro vira (devagar) para onde ele trabalha: no timão, de frente para o volante.
             if (dutyLook != null) {
                 double fx = dutyLook.x - getX(), fz = dutyLook.z - getZ();
                 if (fx * fx + fz * fz > 1e-4) {
                     float want = (float) Math.toDegrees(Math.atan2(-fx, fz));
-                    float yaw = net.minecraft.util.Mth.approachDegrees(yBodyRot, want, 8f);
+                    float yaw = net.minecraft.util.Mth.wrapDegrees(net.minecraft.util.Mth.approachDegrees(yBodyRot, want, 8f));
                     setYRot(yaw);
                     yBodyRot = yaw;
                 }
