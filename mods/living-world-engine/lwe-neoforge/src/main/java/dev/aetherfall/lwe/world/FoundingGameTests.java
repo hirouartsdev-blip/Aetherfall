@@ -55,4 +55,28 @@ public final class FoundingGameTests {
         h.assertTrue(steep.isPresent() && steep.get().contains("íngreme"), "morro no meio: " + steep.orElse("serviu"));
         h.succeed();
     }
+
+    /** Uma ruína carregada e sem jogador perto é ocupada por um grupo novo: a mesma vila, nenhuma vila a mais. */
+    @GameTest(template = "empty", batch = "founding")
+    public static void aNewGroupMovesIntoTheRuins(GameTestHelper h) {
+        var server = dev.aetherfall.lwe.core.LweServer.get().orElseThrow();
+        var sim = server.sim().orElseThrow();
+        var at = DimensionKeys.location(h.getLevel(), net.minecraft.world.phys.Vec3.atBottomCenterOf(h.absolutePos(new BlockPos(4, 2, 4))));
+        var ruin = new dev.aetherfall.lwe.sim.settlement.Settlement(java.util.UUID.randomUUID(), "Ruínas de teste", java.util.Optional.empty(),
+                at, 32, java.util.List.of(), java.util.Optional.empty());
+        ruin.setEmptySince(0);
+        sim.communities().addSettlement(ruin);
+        int before = sim.communities().settlements().size();
+        try {
+            var got = server.founder().orElseThrow().resettleRuin(dev.aetherfall.lwe.core.LweServer.foundingDefinitions(), Founder.RUIN_MIN_AGE + 1);
+            h.assertTrue(got.isPresent() && got.get() == ruin, "ninguém ocupou a ruína (bioma " + h.getLevel().getBiome(h.absolutePos(new BlockPos(4, 2, 4))).unwrapKey() + ")");
+            h.assertTrue(!ruin.abandoned() && ruin.faction().isPresent(), "a ruína não mudou de dono");
+            h.assertTrue(!ruin.residentList().isEmpty(), "ninguém mora lá");
+            h.assertTrue(sim.communities().settlements().size() == before, "apareceu vila a mais");
+            h.succeed();
+        } finally {
+            for (var id : java.util.List.copyOf(ruin.residentList())) sim.personas().get(id).ifPresent(p -> { sim.killPersona(p, 0); sim.personas().remove(p.id()); });
+            sim.abandonSettlement(ruin);
+        }
+    }
 }

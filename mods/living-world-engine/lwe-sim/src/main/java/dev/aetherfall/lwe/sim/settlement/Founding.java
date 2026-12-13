@@ -1,5 +1,7 @@
 package dev.aetherfall.lwe.sim.settlement;
 
+import dev.aetherfall.lwe.sim.id.Key;
+
 import dev.aetherfall.lwe.sim.persona.Persona;
 import dev.aetherfall.lwe.sim.space.Location;
 import dev.aetherfall.lwe.sim.world.WorldSim;
@@ -70,6 +72,40 @@ public final class Founding {
         if (sim.personas().size() + def.size() / 2 > sim.config().maxPersonas()) return Optional.empty();
         Settlement s = new Settlement(UUID.randomUUID(), name, Optional.of(def.faction()), at, radius, List.of(), Optional.empty());
         sim.communities().addSettlement(s);
+        if (populate(sim, def, s, at, now) == 0) {
+            sim.communities().removeSettlement(s.id());
+            return Optional.empty();
+        }
+        sim.foundingKit(s, def.provision(), def.provisionDays(), now);
+        return Optional.of(s);
+    }
+
+    /**
+     * Um grupo novo ocupa uma ruína (vila que ficou sem ninguém vivo): as casas, as estradas e o que sobrou no
+     * estoque ficam; a vila passa a ser da facção do grupo. Assim o mundo não se enche de vilas vazias: só se
+     * funda vila nova quando não há ruína para ocupar.
+     */
+    public static Optional<Settlement> resettle(WorldSim sim, FoundingDef def, Settlement ruin, long now) {
+        if (!ruin.abandoned() || sim.definitions().faction(def.faction()).isEmpty()) return Optional.empty();
+        if (sim.personas().size() + def.size() / 2 > sim.config().maxPersonas()) return Optional.empty();
+        Optional<Key> oldFaction = ruin.faction();
+        ruin.setFaction(Optional.of(def.faction()));
+        ruin.setLeader(Optional.empty());
+        if (populate(sim, def, ruin, ruin.center(), now) == 0) {
+            ruin.setFaction(oldFaction);
+            return Optional.empty();
+        }
+        ruin.setEmptySince(-1);
+        sim.foundingKit(ruin, def.provision(), def.provisionDays(), now);
+        return Optional.of(ruin);
+    }
+
+    /** Há quanto tempo (em ticks) a vila está vazia; -1 se não está. */
+    public static long ruinAge(Settlement s, long now) {
+        return s.abandoned() ? now - s.emptySince() : -1;
+    }
+
+    private static int populate(WorldSim sim, FoundingDef def, Settlement s, Location at, long now) {
         int made = 0;
         for (FoundingDef.Member m : def.members()) {
             for (int i = 0; i < m.count(); i++) {
@@ -86,12 +122,7 @@ public final class Founding {
                 made++;
             }
         }
-        if (made == 0) {
-            sim.communities().removeSettlement(s.id());
-            return Optional.empty();
-        }
-        sim.foundingKit(s, def.provision(), def.provisionDays(), now);
-        return Optional.of(s);
+        return made;
     }
 
     private static String cap(String s) {

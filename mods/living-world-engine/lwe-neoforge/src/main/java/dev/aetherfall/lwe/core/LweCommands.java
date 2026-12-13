@@ -403,7 +403,8 @@ public final class LweCommands {
                     .ifPresent(p -> jobs.merge(p.profession().map(Key::path).orElse("sem profissão"), 1, Integer::sum));
         }
         src.sendSystemMessage(Component.literal("§6" + s.name() + "§r · " + s.faction().map(Key::toString).orElse("sem facção")
-                + " · raio " + s.radius() + " · " + s.residents().size() + " moradores " + jobs));
+                + " · raio " + s.radius() + " · " + s.residents().size() + " moradores " + jobs
+                + (s.abandoned() ? " · §cruína há " + (now(c) - s.emptySince()) / 24000 + " dias§r (um grupo novo pode ocupar)" : "")));
         Inventory stock = s.stockpile();
         src.sendSystemMessage(Component.literal(String.format(Locale.ROOT, "Estoque: %d/%d pilhas · %s",
                 stock.usedSlots(), stock.slots(), stock.isEmpty() ? "vazio" : stock.asMap())));

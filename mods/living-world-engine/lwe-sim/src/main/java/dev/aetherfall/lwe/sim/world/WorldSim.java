@@ -733,12 +733,15 @@ public final class WorldSim {
                     : helpsBuild(prof) ? helpShift(p, s, now, prof.work()) : prof.work();
             labor.merge(k, 1, Integer::sum);
         }
+        // Sem ninguém vivo a vila vira ruína (casas e estoque ficam para um grupo novo ocupar); com gente, deixa de ser.
+        if (alive == 0 && !s.abandoned()) s.setEmptySince(now);
+        else if (alive > 0 && s.abandoned()) s.setEmptySince(-1);
         SettlementEconomy econ = economies.computeIfAbsent(s.id(), k -> new SettlementEconomy(foodBook, gatherables, blueprints, catalog, economyConfig));
         SplittableRandom random = new SplittableRandom(data.seed ^ s.id().getMostSignificantBits() ^ now);
         SettlementEconomy.Report r = econ.hour(s.farm(), s.buildings(), stockOf(s, now), s.survey(), demandOf(s), labor, alive,
                 dailyFoodPoints(), now, random);
         applyBuildings(s);
-        if (now / SimTime.TICKS_PER_DAY != (now - 1000) / SimTime.TICKS_PER_DAY) {
+        if (!s.abandoned() && now / SimTime.TICKS_PER_DAY != (now - 1000) / SimTime.TICKS_PER_DAY) {
             villages.day(s, now, random);
             parkStalled(s, now);
             planBuilding(s, now, random);

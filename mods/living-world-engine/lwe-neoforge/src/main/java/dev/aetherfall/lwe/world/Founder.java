@@ -69,9 +69,13 @@ public final class Founder {
 
     /** Uma rodada: escolhe um jogador e tenta achar lugar perto dele. */
     public Optional<Settlement> attempt(long now) {
-        if (sim.communities().settlements().size() >= LweConfig.FOUNDING_MAX_SETTLEMENTS.get()) return Optional.empty();
         List<FoundingDef> defs = LweServer.foundingDefinitions();
         if (defs.isEmpty()) return Optional.empty();
+        // Primeiro, ruínas: um grupo novo ocupa uma vila vazia (as ruínas contam no limite de vilas, e o mundo não
+        // se enche de vilas abandonadas).
+        Optional<Settlement> resettled = resettleRuin(defs, now);
+        if (resettled.isPresent()) return resettled;
+        if (sim.communities().settlements().size() >= LweConfig.FOUNDING_MAX_SETTLEMENTS.get()) return Optional.empty();
         List<ServerPlayer> players = new ArrayList<>(server.overworld().players().stream().filter(p -> !p.isSpectator()).toList());
         if (players.isEmpty()) return Optional.empty();
         ServerPlayer who = players.get(random.nextInt(players.size()));
@@ -84,6 +88,42 @@ public final class Founder {
             if (s.isPresent()) return s;
         }
         return Optional.empty();
+    }
+
+    /** Tempo mínimo vazia antes de alguém ocupar (3 dias de jogo): a vila não "renasce" logo depois de morrer. */
+    static final long RUIN_MIN_AGE = 3L * 24000L;
+
+    /**
+     * Um grupo novo ocupa a ruína mais antiga que esteja carregada e fora da vista dos jogadores. O tipo de grupo
+     * sai do bioma da ruína.
+     */
+    public Optional<Settlement> resettleRuin(List<FoundingDef> defs, long now) {
+        ServerLevel level = server.overworld();
+        Settlement best = null;
+        for (Settlement s : sim.communities().settlements()) {
+            if (Founding.ruinAge(s, now) < RUIN_MIN_AGE) continue;
+            if (!DimensionKeys.levelKey(s.center().dimension()).equals(level.dimension())) continue;
+            BlockPos c = BlockPos.containing(s.center().x(), s.center().y(), s.center().z());
+            if (!level.hasChunk(c.getX() >> 4, c.getZ() >> 4)) continue;
+            boolean seen = false;
+            for (ServerPlayer p : level.players()) {
+                double dx = p.getX() - c.getX(), dz = p.getZ() - c.getZ();
+                if (!p.isSpectator() && dx * dx + dz * dz < sq(LweConfig.FOUNDING_PLAYER_MIN.get())) seen = true;
+            }
+            if (seen) continue;
+            if (best == null || s.emptySince() < best.emptySince()) best = s;
+        }
+        if (best == null) return Optional.empty();
+        BlockPos c = BlockPos.containing(best.center().x(), best.center().y(), best.center().z());
+        Optional<FoundingDef> def = Founding.pick(defs, matches(level.getBiome(c)), random);
+        if (def.isEmpty()) return Optional.empty();
+        Optional<Settlement> s = Founding.resettle(sim, def.get(), best, now);
+        s.ifPresent(r -> {
+            LivingWorld.LOG.info("Living World: {} ocuparam as ruínas de {} em {}", def.get().faction(), r.name(), r.center());
+            LweServer.get().flatMap(LweServer::surveyor).ifPresent(sv -> sv.requestNow(r));
+            LweServer.get().ifPresent(LweServer::markDirty);
+        });
+        return s;
     }
 
     public record Result(Settlement settlement, FoundingDef def) {}

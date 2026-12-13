@@ -47,4 +47,28 @@ class FoundingTest {
         assertTrue(Founding.farFromSettlements(w.communities(), new Location(Location.OVERWORLD, 900, 70, 500), 300));
         assertEquals("Toca do Musgo 2", Founding.name(GOBLINS, w.communities(), new SplittableRandom(2)), "nome repetido ganha número");
     }
+
+    @Test
+    void anEmptyVillageBecomesARuinAndANewGroupMovesIn() {
+        WorldSim w = world(62, hut(2));
+        Location at = new Location(Location.OVERWORLD, 500, 70, 500);
+        Settlement s = Founding.found(w, GOBLINS, at, 64, "Toca do Musgo", 0).orElseThrow();
+        assertTrue(Founding.resettle(w, DESERT, s, 10).isEmpty(), "vila com gente não é ruína");
+        for (var id : List.copyOf(s.residentList())) w.personas().get(id).ifPresent(p -> w.killPersona(p, 100));
+        w.economyHour(s, 1000);
+        assertTrue(s.abandoned(), "sem ninguém vivo vira ruína");
+        assertEquals(1000, Founding.ruinAge(s, 2000));
+        int before = w.communities().settlements().size();
+        int bread = s.stockpile().count(new Key("minecraft", "bread"));
+        Settlement again = Founding.resettle(w, DESERT, s, 3000).orElseThrow();
+        assertSame(s, again, "a mesma vila, não uma nova");
+        assertEquals(before, w.communities().settlements().size(), "nenhuma vila a mais no mundo");
+        assertFalse(s.abandoned());
+        assertEquals(MOSSFANG_CLAN, s.faction().orElseThrow());
+        assertTrue(s.stockpile().count(new Key("minecraft", "bread")) >= bread, "o que sobrou no estoque fica");
+        long alive = s.residentList().stream().filter(id -> w.personas().get(id).filter(p -> p.alive()).isPresent()).count();
+        assertEquals(1, alive, "o grupo novo mora lá");
+        w.economyHour(s, 4000);
+        assertFalse(s.abandoned(), "com gente deixa de ser ruína");
+    }
 }
