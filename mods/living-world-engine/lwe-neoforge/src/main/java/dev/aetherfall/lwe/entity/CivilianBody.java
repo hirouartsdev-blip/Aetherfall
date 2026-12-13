@@ -152,6 +152,17 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
         return profession().map(ProfessionDef::armed).orElse(false);
     }
 
+    /** Alvo que não vale manter: morto, longe, ou o NPC não luta (quem não luta foge, ver FleeDanger). */
+    boolean staleTarget(LivingEntity t) {
+        return !t.isAlive() || distanceToSqr(t) > 24 * 24 || !isFighter();
+    }
+
+    /** Esquece o alvo de luta (no corpo e na memória do cérebro). */
+    public void dropTarget() {
+        setTarget(null);
+        getBrain().eraseMemory(net.minecraft.world.entity.ai.memory.MemoryModuleType.ATTACK_TARGET);
+    }
+
     /** Árvore que o coletor foi mandado cortar (não é salva: some se o corpo sair do mundo). */
     @javax.annotation.Nullable private net.minecraft.core.BlockPos treeTarget;
     private long choppingSince = -1;
@@ -376,6 +387,9 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
     @Override
     protected void customServerAiStep() {
         if (tickCount % 40 == 0) refreshArms();
+        // Alvo velho ou de quem não luta: o aviso de um aliado ("estão me atacando") punha um alvo em todos, até em
+        // quem não luta; ele ficava parado olhando o zumbi para sempre (vilarejo de teste 9: mineiros parados dias).
+        if (tickCount % 10 == 0 && getTarget() != null && staleTarget(getTarget())) dropTarget();
         // Fora de luta, sara meio coração a cada 10 segundos (o mob comum não sara sozinho).
         if (tickCount % 200 == 0 && getHealth() < getMaxHealth() && getLastHurtByMobTimestamp() + 200 < tickCount
                 && getTarget() == null) heal(1f);
