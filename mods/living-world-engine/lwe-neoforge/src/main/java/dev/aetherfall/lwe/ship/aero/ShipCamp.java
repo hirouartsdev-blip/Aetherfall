@@ -48,30 +48,32 @@ final class ShipCamp {
     static final double ORE_PER_HOUR = 1.5, LOGS_PER_HOUR = 6, STONE_PER_HOUR = 10;
 
     /** Recursos achados em volta do acampamento (refeito quando acaba). Transitório. */
-    private static final class Found {
+    static final class Found {
         final Deque<BlockPos> coal = new ArrayDeque<>(), logs = new ArrayDeque<>(), stone = new ArrayDeque<>();
         long scannedAt;
-    }
 
-    private static final Map<Integer, Found> FOUND = new HashMap<>();
+        boolean empty() {
+            return coal.isEmpty() && logs.isEmpty() && stone.isEmpty();
+        }
+    }
 
     private ShipCamp() {}
 
     /** Para ali mesmo e baixa a tripulação. Falso se não deu (sem corda, tripulação pequena, nada em volta). */
     static boolean begin(ServerLevel level, AeroShip ship, ShipSupply.State st, SubLevelAccess body, long now, String low) {
         var p = body.logicalPose().position();
-        Found f = scan(level, BlockPos.containing(p.x(), p.y(), p.z()), now);
-        if (f.coal.isEmpty() && f.logs.isEmpty() && f.stone.isEmpty()) {
+        Found f = scan(level, BlockPos.containing(p.x(), p.y(), p.z()), now, true);
+        if (f.empty()) {
             st.last = "falta " + low + ", e não há minério, árvore nem pedra por perto";
             return false;
         }
         Vec back = new Vec(ship.target);
-        String rope = ShipRope.disembark(level, ship, ship.crew.size());
+        String rope = ShipSupply.lowerCrew(level, ship);
         if (ShipRope.op(ship).phase == ShipRope.Phase.STOWED) {
             st.last = "falta " + low + ", mas ninguém pode descer (" + rope + ")";
             return false;
         }
-        FOUND.put(ship.id, f);
+        ShipShoreWork.open(ship, f, null);
         st.active = st.camp = st.parked = true;
         st.loading = st.recalling = false;
         st.port = null;
@@ -96,7 +98,6 @@ final class ShipCamp {
                 st.last = "acampamento levantado depois de " + h + " h (" + (ShipSupply.full(ship) ? "carga completa" : "falta " + ShipSupply.needs(ship)) + ")";
                 if (st.back != null) ship.target = st.back;
                 st.back = null;
-                FOUND.remove(ship.id);
                 LivingWorld.LOG.info("Living World: nave {}: {}", ship.id, st.last);
                 AeroShips.dirty();
             } else {
@@ -105,24 +106,20 @@ final class ShipCamp {
             return;
         }
         var p = body.logicalPose().position();
-        if (rope.phase == ShipRope.Phase.MOORED && now - st.lastWork >= ShipSupply.HOUR) {
-            double hours = (now - st.lastWork) / (double) ShipSupply.HOUR;
+        // O trabalho é feito pelos tripulantes em terra (ShipShoreWork, chamado pela corda). Aqui só se acabou o que
+        // havia na lista: procura de novo em volta (uma vez por hora no máximo).
+        Found cur = ShipShoreWork.found(ship);
+        if (rope.phase == ShipRope.Phase.MOORED && (cur == null || cur.empty()) && now - st.lastWork >= ShipSupply.HOUR) {
             st.lastWork = now;
-            Found f = FOUND.get(ship.id);
-            if (f == null || (f.coal.isEmpty() && f.logs.isEmpty() && f.stone.isEmpty() && now - f.scannedAt > ShipSupply.HOUR)) {
-                f = scan(level, BlockPos.containing(p.x(), p.y(), p.z()), now);
-                FOUND.put(ship.id, f);
-            }
-            work(level, ship, st, f, rope.ashore.size(), hours);
-        } else if (rope.phase != ShipRope.Phase.MOORED) {
-            st.lastWork = now;
+            ShipShoreWork.open(ship, scan(level, BlockPos.containing(p.x(), p.y(), p.z()), now, true), null);
         }
-        Found f = FOUND.get(ship.id);
+        Found f = ShipShoreWork.found(ship);
         // "Nada" = nada do que ainda falta: só faltando balas e sem pedra por perto, não adianta ficar cortando árvore.
         boolean nothing = f != null && !useful(ship, f);
         boolean done = ShipSupply.full(ship) || ShipSupply.lacking(ship).isEmpty() && nothing;
         if (done || nothing || now - st.parkedSince > CAMP_MAX) {
             if (rope.phase == ShipRope.Phase.MOORED) {
+                ShipShoreWork.close(level, ship);
                 ShipRope.embark(level, ship);
                 st.recalling = true;
                 st.last = (ShipSupply.full(ship) ? "carga completa" : nothing ? "acabou o que dava para pegar aqui" : "um dia acampados")
@@ -133,6 +130,7 @@ final class ShipCamp {
             return;
         }
         st.last = "acampada há " + (now - st.parkedSince) / ShipSupply.HOUR + " h, " + rope.ashore.size() + " em terra ("
+ + ShipShoreWork.blocks(ship) + " blocos tirados, "
                 + (f == null ? "" : describe(f)) + "), falta " + ShipSupply.needs(ship) + " (" + rope.status + ")";
     }
 
@@ -146,79 +144,15 @@ final class ShipCamp {
         return coal || balls || wood;
     }
 
-    /** Frações de trabalho ainda não convertidas em blocos (por nave). Transitório. */
-    private static final Map<Integer, double[]> ACC = new HashMap<>();
-
-    private static void work(ServerLevel level, AeroShip ship, ShipSupply.State st, Found f, int workers, double hours) {
-        if (workers <= 0) return;
-        double[] acc = ACC.computeIfAbsent(ship.id, k -> new double[4]); // minério, toras p/ carvão, pedra, toras p/ reparo
-        int coalNeed = Math.max(0, ShipSupply.COAL_CAP - ship.coal);
-        int ballNeed = ship.cannons.isEmpty() ? 0 : Math.max(0, ShipSupply.AMMO_CAP - ship.ammo);
-        int repairNeed = Math.max(0, ShipSupply.REPAIR_CAP - ship.repairStock);
-        // Horas de trabalho que cada coisa ainda pede (carvão: minério se houver, senão carvão vegetal).
-        boolean ore = !f.coal.isEmpty();
-        double coalH = coalNeed == 0 ? 0 : ore ? coalNeed / ORE_PER_HOUR : f.logs.isEmpty() ? 0 : coalNeed * (1 + 1 / 1.5) / LOGS_PER_HOUR;
-        double ballH = ballNeed == 0 || f.stone.isEmpty() ? 0 : ballNeed * 2 / STONE_PER_HOUR;
-        double repH = repairNeed == 0 || f.logs.isEmpty() ? 0 : Math.ceil(repairNeed / 4.0) / LOGS_PER_HOUR;
-        double total = coalH + ballH + repH;
-        if (total <= 0) return;
-        double man = workers * hours;
-        if (ore) acc[0] += man * coalH / total * ORE_PER_HOUR;
-        else acc[1] += man * coalH / total * LOGS_PER_HOUR;
-        acc[2] += man * ballH / total * STONE_PER_HOUR;
-        acc[3] += man * repH / total * LOGS_PER_HOUR;
-        // Minério: cada bloco dá 1 carvão.
-        int n = take(level, f.coal, (int) acc[0]);
-        acc[0] -= (int) acc[0];
-        ship.coal += n;
-        // Carvão vegetal: a cada 5 toras cortadas, 3 viram carvão e 2 são a lenha da fogueira (1,5 por tora).
-        int logs = take(level, f.logs, (int) acc[1]);
-        acc[1] -= (int) acc[1];
-        st.coalAcc += logs * 0.6;
-        int charcoal = (int) st.coalAcc;
-        st.coalAcc -= charcoal;
-        ship.coal += charcoal;
-        // Pedra para as balas.
-        int stone = take(level, f.stone, (int) acc[2]) + st.cobbleChange;
-        acc[2] -= (int) acc[2];
-        ship.ammo += stone / 2;
-        st.cobbleChange = stone % 2;
-        // Madeira para o reparo.
-        int wood = take(level, f.logs, (int) acc[3]);
-        acc[3] -= (int) acc[3];
-        ship.repairStock += wood * 4;
-        ship.coal = Math.min(ship.coal, ShipSupply.COAL_CAP);
-        ship.ammo = Math.min(ship.ammo, ShipSupply.AMMO_CAP);
-        ship.repairStock = Math.min(ship.repairStock, ShipSupply.REPAIR_CAP);
-        if (n + logs + stone + wood > 0) {
-            LivingWorld.LOG.info("Living World: nave {} acampada: {} minério, {} toras ({} de carvão vegetal), {} pedra",
-                    ship.id, n, logs + wood, charcoal, stone);
-            AeroShips.dirty();
-        }
-    }
-
-    /** Tira até {@code n} blocos da lista (quebrados de verdade, sem soltar item: o que rendem já foi contado). */
-    private static int take(ServerLevel level, Deque<BlockPos> from, int n) {
-        int got = 0;
-        while (got < n && !from.isEmpty()) {
-            BlockPos b = from.poll();
-            if (!level.isLoaded(b)) continue;
-            BlockState s = level.getBlockState(b);
-            if (s.isAir()) continue; // alguém já tirou
-            level.destroyBlock(b, false);
-            got++;
-        }
-        return got;
-    }
-
     // ------------------------------------------------------------------ procura
 
-    private static Found scan(ServerLevel level, BlockPos center, long now) {
+    /** Procura minério, árvores e pedra em volta; {@code skipTowns}: não mexe dentro de assentamentos. */
+    static Found scan(ServerLevel level, BlockPos center, long now, boolean skipTowns) {
         Found f = new Found();
         f.scannedAt = now;
         int gx = center.getX(), gz = center.getZ();
         int ground = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, gx, gz);
-        List<Settlement> towns = towns(level);
+        List<Settlement> towns = skipTowns ? towns(level) : List.of();
         List<BlockPos> coal = new ArrayList<>(), logs = new ArrayList<>(), stone = new ArrayList<>();
         BlockPos.MutableBlockPos m = new BlockPos.MutableBlockPos();
         for (int dx = -RADIUS; dx <= RADIUS; dx++) {

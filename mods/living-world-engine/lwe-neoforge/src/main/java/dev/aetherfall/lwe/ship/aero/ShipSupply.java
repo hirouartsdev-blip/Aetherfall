@@ -236,7 +236,7 @@ public final class ShipSupply {
      * para ajudar a juntar o que falta. Sem corda (ou tripulação pequena demais para descer), vai embora com o que tem.
      */
     private static void startParking(ServerLevel level, AeroShip ship, State st, Settlement port, long now) {
-        String rope = ShipRope.disembark(level, ship, ship.crew.size());
+        String rope = lowerCrew(level, ship);
         if (ShipRope.op(ship).phase == ShipRope.Phase.STOWED) {
             st.nextTry = now + RETRY_TICKS;
             finish(ship, port.name() + " sem estoque (" + lacking(ship) + "); ninguém pode descer (" + rope + ")");
@@ -245,6 +245,9 @@ public final class ShipSupply {
         st.parked = true;
         st.recalling = false;
         st.parkedSince = st.lastWork = now;
+        // Frente de trabalho em volta da vila (o que juntam vai para o estoque dela).
+        ShipShoreWork.open(ship, ShipCamp.scan(level, net.minecraft.core.BlockPos.containing(port.center().x(), port.center().y(), port.center().z()),
+                now, false), port.id());
         st.last = "estacionada em " + port.name() + " esperando " + needs(ship) + "; a tripulação desce para ajudar";
         LivingWorld.LOG.info("Living World: nave {} estacionada em {} ({}): {}", ship.id, port.name(), needs(ship), rope);
         AeroShips.dirty();
@@ -264,13 +267,13 @@ public final class ShipSupply {
             }
             return;
         }
-        // Trabalho em terra, contado por hora como o das vilas.
-        if (rope.phase == ShipRope.Phase.MOORED && now - st.lastWork >= HOUR) {
-            double hours = (now - st.lastWork) / (double) HOUR;
+        // O trabalho em terra é feito pelos tripulantes (ShipShoreWork, chamado pela corda). Acabou o que havia por
+        // perto: procura de novo (uma vez por hora no máximo).
+        ShipCamp.Found f = ShipShoreWork.found(ship);
+        if (rope.phase == ShipRope.Phase.MOORED && (f == null || f.empty()) && now - st.lastWork >= HOUR) {
             st.lastWork = now;
-            work(sim, port, ship, st, rope.ashore.size(), hours, now);
-        } else if (rope.phase != ShipRope.Phase.MOORED) {
-            st.lastWork = now; // ainda descendo: o relógio do trabalho só corre com gente em terra
+            ShipShoreWork.open(ship, ShipCamp.scan(level, net.minecraft.core.BlockPos.containing(port.center().x(), port.center().y(), port.center().z()),
+                    now, false), port.id());
         }
         if (now - st.lastBatch >= BATCH_TICKS) {
             st.lastBatch = now;
@@ -279,6 +282,7 @@ public final class ShipSupply {
         boolean done = full(ship), late = now - st.parkedSince > PARK_MAX;
         if (done || late) {
             if (rope.phase == ShipRope.Phase.MOORED) {
+                ShipShoreWork.close(level, ship);
                 String r = ShipRope.embark(level, ship);
                 st.recalling = true;
                 st.last = (done ? "carga completa" : "3 dias esperando") + " em " + port.name() + ": chamando a tripulação de volta";
@@ -289,37 +293,17 @@ public final class ShipSupply {
             return; // ainda descendo: chama de volta quando ancorar
         }
         st.last = "estacionada em " + port.name() + " há " + (now - st.parkedSince) / HOUR + " h, " + rope.ashore.size()
-                + " em terra juntando " + needs(ship) + " (" + rope.status + ")";
+                + " em terra juntando " + needs(ship) + " (" + ShipShoreWork.blocks(ship) + " blocos tirados; " + rope.status + ")";
     }
 
     /**
-     * Uma ou mais horas de trabalho de {@code workers} tripulantes em terra: cada um vai para o que mais falta (carvão,
-     * pedra para as balas, madeira para o reparo) e o que produzem entra no estoque da vila (coleta de verdade, como a
-     * dos moradores); de lá a carga segue para a nave.
+     * Baixa a tripulação pela corda. Sem corda instalada, a tripulação instala uma antes: a nave sempre tem como
+     * descer gente.
      */
-    private static void work(WorldSim sim, Settlement port, AeroShip ship, State st, int workers, double hours, long now) {
-        if (workers <= 0) return;
-        var inv = port.stockpile();
-        double coalNeed = Math.max(0, COAL_CAP - ship.coal - inv.count(COAL) - inv.count(CHARCOAL)) / COAL_PER_HOUR;
-        double cobbleNeed = ship.cannons.isEmpty() ? 0 : Math.max(0, (AMMO_CAP - ship.ammo) * 2 - st.cobbleChange - inv.count(COBBLE)) / COBBLE_PER_HOUR;
-        Key logKey = inv.first(k -> k.path().endsWith("_log"));
-        int logsHave = logKey == null ? 0 : inv.count(logKey);
-        double logNeed = Math.max(0, (REPAIR_CAP - ship.repairStock + 3) / 4 - logsHave) / LOGS_PER_HOUR;
-        double total = coalNeed + cobbleNeed + logNeed;
-        if (total <= 0) return;
-        // Divide a turma proporcionalmente às horas de trabalho que cada coisa ainda pede.
-        double man = workers * hours;
-        st.coalAcc += man * coalNeed / total * COAL_PER_HOUR;
-        st.cobbleAcc += man * cobbleNeed / total * COBBLE_PER_HOUR;
-        st.logAcc += man * logNeed / total * LOGS_PER_HOUR;
-        int coal = (int) st.coalAcc, cobble = (int) st.cobbleAcc, logs = (int) st.logAcc;
-        st.coalAcc -= coal;
-        st.cobbleAcc -= cobble;
-        st.logAcc -= logs;
-        if (coal > 0) sim.stockIn(port, COAL, coal, StockReason.GATHERED, now);
-        if (cobble > 0) sim.stockIn(port, COBBLE, cobble, StockReason.GATHERED, now);
-        if (logs > 0) sim.stockIn(port, logKey != null ? logKey : new Key("minecraft", "oak_log"), logs, StockReason.GATHERED, now);
-        if (coal + cobble + logs > 0) LweServer.get().ifPresent(LweServer::markDirty);
+    static String lowerCrew(ServerLevel level, AeroShip ship) {
+        String installed = "";
+        if (ship.winch == null || ship.hook == null) installed = ShipRope.install(level, ship) + "; ";
+        return installed + ShipRope.disembark(level, ship, ship.crew.size());
     }
 
     /** O que ainda falta para completar a carga (para as mensagens). */
