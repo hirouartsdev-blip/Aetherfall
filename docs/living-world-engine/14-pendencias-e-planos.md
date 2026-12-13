@@ -4,6 +4,14 @@ Atualizado em 2026-12-13. Complementa o [13-naves.md](13-naves.md).
 
 ## Feito nesta etapa
 
+- **Trabalho dos outros chats juntado** (2026-12-13): `captain-helm-anim` (timão animado, reabastecimento nas vilas
+  da facção, acampamento de abastecimento, tripulação trabalhando em terra), `lwe-guardas-bombados` e
+  `living-world-engine-phase-1` (vilas, guardas, mineração, construções, estradas, vigia).
+  - Integração das naves: a missão espera enquanto a nave reabastece e depois volta à rota; o reabastecimento não
+    começa com a corda em uso por uma missão (descarga, passageiros).
+  - Com a regra nova da corda, quando a nave para para reabastecer ou acampar desce todo mundo, inclusive o capitão
+    e quem gira a manivela.
+
 - **Chão da Starter:** o Sable perdia os barris (o chão do convés), alçapões e outros blocos ao montar e ao
   carregar a nave; agora a nave os recoloca logo depois. Era isso que derrubava a tripulação.
 
@@ -65,11 +73,6 @@ Atualizado em 2026-12-13. Complementa o [13-naves.md](13-naves.md).
   com espadas.
 - **Tática sem munição:** falta decidir entre recuar ou abordar no corpo a corpo. A decisão é sua.
 - **Estudo do terreno pelo capitão:** escolher a rota e a altitude olhando mais adiante.
-- **Integrar o outro chat** (branch `claude/captain-helm-anim`): animação do capitão no timão e mudanças no
-  `shoreLeave` do `ShipRope`.
-  - Vai dar conflito com o código da corda desta branch.
-  - Ele planeja um sistema de carga e moeda (`ShipCargo`) que se sobrepõe às missões de carga e ao mercador daqui.
-  - Combinar antes de juntar.
 - **Facções usando os modelos novos:** hoje a Starter e a Akis só aparecem pelo comando.
 - **Carvão, munição e carga** vindos do estoque da facção, em vez dos comandos provisórios.
 - **Teste de 1 hora** com várias naves em missão, **vídeo da batalha** e a **documentação final**.

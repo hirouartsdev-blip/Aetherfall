@@ -205,6 +205,8 @@ public final class ShipSupply {
             return;
         }
         if (combat || now < st.nextTry) return;
+        // Corda em uso por outra coisa (missão descarregando, passageiros descendo): não começa reabastecimento agora.
+        if (ShipRope.op(ship).phase != ShipRope.Phase.STOWED) return;
         String low = lacking(ship);
         Key dim = DimensionKeys.dimension(level);
         if (!low.isEmpty()) {

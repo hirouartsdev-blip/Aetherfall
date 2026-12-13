@@ -107,6 +107,7 @@ public final class ShipMission {
 
     /** Uma vez por segundo, para cada nave tripulada e carregada. */
     static void tick(ServerLevel level, AeroShip ship, long now) {
+        if (ship.supply.active) return; // reabastecendo (ShipSupply): a missão espera e volta à rota depois
         if (ship.escortOf >= 0) escort(level, ship);
         ShipMission m = ship.mission;
         if (m == null || m.stops.isEmpty()) return;
