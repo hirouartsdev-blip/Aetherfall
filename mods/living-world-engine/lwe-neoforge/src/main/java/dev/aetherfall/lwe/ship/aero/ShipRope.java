@@ -1,0 +1,946 @@
+package dev.aetherfall.lwe.ship.aero;
+
+import dev.aetherfall.lwe.LivingWorld;
+import dev.aetherfall.lwe.entity.CivilianBody;
+import dev.aetherfall.lwe.core.LweServer;
+import dev.simulated_team.simulated.content.blocks.rope.RopeStrandHolderBehavior;
+import dev.simulated_team.simulated.content.blocks.rope.strand.server.ServerRopeStrand;
+import com.simibubi.create.content.kinetics.base.IRotate;
+import com.simibubi.create.content.kinetics.crank.HandCrankBlockEntity;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.DirectionalBlock;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.phys.Vec3;
+import org.jetbrains.annotations.Nullable;
+import org.joml.Vector3d;
+
+import java.util.ArrayDeque;
+import java.util.ArrayList;
+import java.util.Deque;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+import java.util.Set;
+import java.util.UUID;
+
+/**
+ * Embarque e desembarque pela corda.
+ *
+ * <p>A nave tem um carretel no costado, uma manivela no eixo dele e, na ponta da corda, um gancho solto
+ * ({@link FreeRope}). Para descer: um tripulante sobe no gancho, outro gira a manivela e os dois descem juntos;
+ * no chão, quem desceu finca um poste com um conector e amarra a corda (a nave fica ancorada). Os outros descem
+ * pela corda, um de cada vez, e vão cuidar da vida em terra. Para subir: cada um volta ao pé da corda, sobe por
+ * ela e, lá em cima, dá um pulo para o convés. O último solta a corda do poste, recolhe o poste e sobe no gancho
+ * enquanto a manivela enrola a corda.
+ *
+ * <p>Ninguém que está na corda, em terra ou na manivela recebe ordens do {@link ShipCrew} até terminar.
+ */
+public final class ShipRope {
+    private ShipRope() {}
+
+    public enum Phase { STOWED, SETTLING, RIDER_TO_HOOK, LOWERING, TYING, SLACKING, MOORED, UNTYING, RAISING }
+
+    /** Folga da corda depois de amarrar (blocos além da distância reta): a nave flutua reta, sem ser puxada. */
+    private static final double SLACK = 1.5;
+
+    /** Escalada pela corda: blocos por tick. */
+    private static final double SLIDE = 0.11, CLIMB = 0.085;
+    /** Os pés ficam este tanto abaixo do ponto da corda em que a mão está. */
+    private static final Vec3 HANG = new Vec3(0, -1.15, 0);
+    /** Em pé em cima do gancho. */
+    private static final Vec3 ON_HOOK = new Vec3(0, 0.3, 0);
+    /** Quanto o corpo fica para fora da corda (o peito encostado nela). */
+    private static final double GRIP = 0.32;
+
+    private enum Step { TO_EDGE, TO_ROPE, ON_ROPE, JUMP, WALK_TO_ROPE }
+
+    private static final class Climber {
+        final UUID id;
+        final boolean down;
+        Step step;
+        double s; // distância ao longo da corda, a partir do carretel
+        @Nullable Vec3 apex; // ponto mais alto do pulo para o convés (fixo, para o alvo não ficar mudando)
+        boolean pastApex;
+
+        Climber(UUID id, boolean down) {
+            this.id = id;
+            this.down = down;
+            this.step = down ? Step.TO_EDGE : Step.WALK_TO_ROPE;
+        }
+    }
+
+    static final class Op {
+        Phase phase = Phase.STOWED;
+        UUID cranker, rider;
+        final Deque<UUID> down = new ArrayDeque<>(), up = new ArrayDeque<>();
+        final List<Climber> climbing = new ArrayList<>();
+        final Set<UUID> ashore = new HashSet<>();
+        BlockPos post; // conector do poste em terra
+        int timer, stall;
+        boolean recall, riderAtEdge;
+        @Nullable Vec3 apex;
+        final Map<UUID, Long> stroll = new HashMap<>();
+        double lastHookY = Double.NaN;
+        /** Altitude de cruzeiro (para voltar depois) e altitude de ancorar (o convés a MOOR_HEIGHT do chão). */
+        double cruiseY = Double.NaN, moorY = Double.NaN;
+        int settle;
+        String status = "corda recolhida";
+    }
+
+    private static final Map<Integer, Op> OPS = new HashMap<>();
+
+    /** Fase da corda agora (STOWED se nunca foi usada). */
+    public static Phase phase(AeroShip ship) {
+        Op o = OPS.get(ship.id);
+        return o == null ? Phase.STOWED : o.phase;
+    }
+
+    /** Quem desceu e está em terra. */
+    static Set<UUID> ashore(AeroShip ship) {
+        Op o = OPS.get(ship.id);
+        return o == null ? Set.of() : Set.copyOf(o.ashore);
+    }
+
+    static Op op(AeroShip ship) {
+        return OPS.computeIfAbsent(ship.id, k -> new Op());
+    }
+
+    /** Este tripulante está por conta da corda (não recebe posto do {@link ShipCrew})? */
+    static boolean busy(AeroShip ship, UUID id) {
+        Op o = OPS.get(ship.id);
+        if (o == null || o.phase == Phase.STOWED) return false;
+        // O capitão que vai no gancho ainda pilota a descida da nave até ela parar.
+        if (id.equals(o.rider) && o.phase == Phase.SETTLING && !ship.crew.isEmpty() && id.equals(ship.crew.get(0))) return false;
+        if (id.equals(o.rider) || o.ashore.contains(id)) return true;
+        if (id.equals(o.cranker) && (o.phase == Phase.LOWERING || o.phase == Phase.RAISING || o.phase == Phase.RIDER_TO_HOOK || o.phase == Phase.SLACKING)) return true;
+        for (Climber c : o.climbing) if (c.id.equals(id)) return true;
+        return false;
+    }
+
+    public static String status(ServerLevel level, AeroShip ship) {
+        Op o = OPS.get(ship.id);
+        if (ship.winch == null) return "sem corda";
+        String where = AeroShips.worldPos(level, ship, ship.winch)
+                .map(v -> String.format(java.util.Locale.ROOT, " · carretel em %.1f %.1f %.1f", v.x, v.y, v.z)).orElse("");
+        return (o == null ? "corda recolhida" : o.status + (o.ashore.isEmpty() ? "" : " · " + o.ashore.size() + " em terra")) + where;
+    }
+
+    // ------------------------------------------------------------------ instalação
+
+    private static BlockState block(String id) {
+        return BuiltInRegistries.BLOCK.get(ResourceLocation.parse(id)).defaultBlockState();
+    }
+
+    /** Põe carretel, manivela e gancho num lado do convés com queda livre embaixo. */
+    public static String install(ServerLevel level, AeroShip ship) {
+        if (ship.winch != null) return "a nave já tem corda";
+        String b = installUnderBalloon(level, ship);
+        if (b != null) return b;
+        BlockState base = block("simulated:rope_winch");
+        if (base.hasProperty(DirectionalBlock.FACING)) base = base.setValue(DirectionalBlock.FACING, Direction.DOWN);
+        java.util.Set<BlockPos> deck = new java.util.HashSet<>(ship.deck);
+        BlockPos best = null, bestCrank = null, bestStand = null;
+        Direction bestDir = null;
+        double bestScore = -1;
+        // Carretel do lado de fora da amurada, com a queda livre embaixo; o eixo dele aponta para dentro do barco,
+        // a manivela fica no convés, encostada nele, e quem gira fica de pé no convés, atrás da manivela.
+        for (BlockPos d : ship.deck) {
+            for (Direction dir : Direction.Plane.HORIZONTAL) {
+                BlockPos w = d.relative(dir);
+                // Cerca, lanterna, alçapão da amurada: sai para dar lugar ao carretel (vira a portinhola).
+                if (!decor(level.getBlockState(w))) continue;
+                boolean clear = true;
+                for (int k = 1; k <= 10 && clear; k++) clear = level.getBlockState(w.below(k)).isAir();
+                if (!clear) continue;
+                BlockPos stand = d.relative(dir.getOpposite());
+                boolean standOk = deck.contains(stand) || (level.getBlockState(stand).isAir() && level.getBlockState(stand.above()).isAir()
+                        && !level.getBlockState(stand.below()).isAir());
+                if (!standOk || stand.equals(ship.post) || stand.equals(ship.helm)) continue;
+                double score = d.distSqr(ship.helm); // longe do timão, para não atrapalhar o capitão
+                if (score > bestScore) {
+                    bestScore = score;
+                    best = w;
+                    bestCrank = d;
+                    bestStand = stand;
+                    bestDir = dir;
+                }
+            }
+        }
+        if (best == null) {
+            // Casco mais largo que o convés (a gôndola do Akis tem cabine embaixo): o carretel fica dois blocos para
+            // fora, a manivela no lugar da amurada, e quem gira fica de pé no convés.
+            for (BlockPos d : ship.deck) {
+                for (Direction dir : Direction.Plane.HORIZONTAL) {
+                    BlockPos c = d.relative(dir), w = c.relative(dir);
+                    if (!decor(level.getBlockState(c)) || !level.getBlockState(c.above()).isAir() || !decor(level.getBlockState(w))) continue;
+                    boolean clear = true;
+                    for (int k = 1; k <= 10 && clear; k++) clear = level.getBlockState(w.below(k)).isAir();
+                    if (!clear || d.equals(ship.post) || d.equals(ship.helm)) continue;
+                    double score = d.distSqr(ship.helm);
+                    if (score > bestScore) {
+                        bestScore = score;
+                        best = w;
+                        bestCrank = c;
+                        bestStand = d;
+                        bestDir = dir;
+                    }
+                }
+            }
+        }
+        if (best == null) {
+            StringBuilder why = new StringBuilder();
+            for (BlockPos d : ship.deck) why.append(' ').append(d.getX() - ship.helm.getX()).append(',').append(d.getY() - ship.helm.getY())
+                    .append(',').append(d.getZ() - ship.helm.getZ());
+            return "não achei lugar no costado com queda livre embaixo e convés atrás (convés, contando do timão:" + why + ")";
+        }
+        BlockState ws = null;
+        for (BlockState cand : base.getBlock().getStateDefinition().getPossibleStates()) {
+            if (cand.hasProperty(DirectionalBlock.FACING) && cand.getValue(DirectionalBlock.FACING) != Direction.DOWN) continue;
+            if (((IRotate) cand.getBlock()).getRotationAxis(cand) == bestDir.getAxis()) { ws = cand; break; }
+        }
+        if (ws == null) return "o carretel não gira nesse eixo";
+        level.setBlock(best, ws, Block.UPDATE_ALL);
+        // A manivela aponta para longe do bloco em que está presa (o carretel, do lado de fora).
+        level.setBlock(bestCrank, block("create:hand_crank").setValue(DirectionalBlock.FACING, bestDir.getOpposite()), Block.UPDATE_ALL);
+        ship.winch = best;
+        ship.crank = bestCrank;
+        ship.crankPost = bestStand;
+        ship.board = bestStand;
+        AeroShips.dirty();
+        Vec3 below = FreeRope.worldPos(level, best.below(2));
+        ship.hook = FreeRope.spawnHook(level, best, BlockPos.containing(below));
+        AeroShips.dirty();
+        return (ship.hook == null ? "carretel posto, mas o gancho não foi criado" : "carretel, manivela e gancho instalados na amurada")
+                + " (embaixo do balão não coube: " + lastWhy + ")";
+    }
+
+    /**
+     * Carretel pendurado embaixo da borda do balão, por fora da amurada: a corda passa rente ao convés e quem sobe
+     * só dá um passo para dentro. Como o carretel fica lá em cima, a manivela fica no convés e o giro sobe por um eixo
+     * vertical até uma caixa de engrenagens ao lado do carretel. Nulo se o balão não sobra por fora do casco.
+     */
+    /** Enfeite que pode sair para abrir passagem (portinhola na amurada): cerca, corrente, lanterna, alçapão, grade. */
+    private static boolean decor(BlockState st) {
+        if (st.isAir()) return true;
+        String id = BuiltInRegistries.BLOCK.getKey(st.getBlock()).getPath();
+        return id.endsWith("fence") || id.endsWith("chain") || id.endsWith("lantern") || id.endsWith("trapdoor")
+                || id.endsWith("pane") || id.equals("iron_bars") || id.endsWith("button") || id.endsWith("_wall") || id.endsWith("banner");
+    }
+
+    /** Primeiro bloco de verdade (não enfeite) acima de {@code p}, até {@code max}; -1 se não há. */
+    private static int roof(ServerLevel level, BlockPos p, int max) {
+        for (int k = 1; k <= max; k++) if (!decor(level.getBlockState(p.above(k)))) return k;
+        return -1;
+    }
+
+    /**
+     * Carretel pendurado embaixo do balão, em cima de uma portinhola aberta na amurada: a corda desce rente ao
+     * casco e quem sobe entra pela portinhola, na altura do convés. Como o carretel fica lá em cima, a manivela fica
+     * no convés e o giro sobe por um eixo vertical até uma caixa de engrenagens ao lado do carretel.
+     * Nulo se não há balão em cima da amurada.
+     */
+    @Nullable
+    private static String installUnderBalloon(ServerLevel level, AeroShip ship) {
+        Map<String, Integer> why = new java.util.TreeMap<>();
+        BlockState base = block("simulated:rope_winch");
+        java.util.Set<BlockPos> deck = new java.util.HashSet<>(ship.deck);
+        BlockPos bestD = null;
+        Direction bestDir = null, bestSide = null;
+        int bestTop = 0;
+        double bestScore = -1;
+        for (BlockPos d : ship.deck) {
+            if (d.equals(ship.post) || d.equals(ship.helm)) continue;
+            for (Direction dir : Direction.Plane.HORIZONTAL) {
+                BlockPos floor = d.below(), out = d.relative(dir);
+                int hd = roof(level, floor, 7), ho = roof(level, out.below(), 8); // contado a partir do piso
+                if (hd < 0 || ho < 0) { why.merge("sem balão em cima", 1, Integer::sum); continue; }
+                int top = Math.min(hd, ho) - 1; // nível (acima do piso) das caixas de engrenagens e do carretel
+                if (top < 3) { why.merge("balão baixo", 1, Integer::sum); continue; }
+                // A beirada (onde se embarca) fica livre até a caixa de engrenagens lá em cima.
+                boolean ok = level.getBlockState(d).isAir() && level.getBlockState(d.above()).isAir();
+                for (int k = 1; k <= top && ok; k++) ok = decor(level.getBlockState(floor.above(k)));
+                if (!ok) { why.merge("beirada ocupada", 1, Integer::sum); continue; }
+                // Queda livre por fora: só ar ou enfeite (a portinhola) até 10 blocos embaixo do convés.
+                for (int k = -10; k <= top && ok; k++) ok = decor(level.getBlockState(out.below().above(k)));
+                if (!ok || level.getBlockState(out.below()).isFaceSturdy(level, out.below(), Direction.UP)) { why.merge("casco no caminho", 1, Integer::sum); continue; }
+                // A manivela fica ao lado da beirada, ao longo da amurada, com quem gira de pé atrás dela.
+                Direction side = null;
+                for (Direction sd : new Direction[]{dir.getClockWise(), dir.getCounterClockWise()}) {
+                    BlockPos sf = floor.relative(sd);
+                    if (level.getBlockState(sf).isAir() || roof(level, sf, 7) <= top) continue;
+                    boolean col = true;
+                    for (int k = 1; k <= top && col; k++) col = decor(level.getBlockState(sf.above(k)));
+                    if (!col) continue;
+                    BlockPos stand = sf.above().relative(dir.getOpposite());
+                    boolean standOk = deck.contains(stand) || (level.getBlockState(stand).isAir() && level.getBlockState(stand.above()).isAir()
+                            && !level.getBlockState(stand.below()).isAir());
+                    if (!standOk || stand.equals(ship.post) || stand.equals(ship.helm)) continue;
+                    side = sd;
+                    break;
+                }
+                if (side == null) { why.merge("sem lugar para a manivela", 1, Integer::sum); continue; }
+                double score = d.distSqr(ship.helm);
+                if (score > bestScore) { bestScore = score; bestD = d; bestDir = dir; bestTop = top; bestSide = side; }
+            }
+        }
+        lastWhy = why.toString();
+        if (bestD == null) return null;
+        BlockState ws = null;
+        for (BlockState cand : base.getBlock().getStateDefinition().getPossibleStates()) {
+            if (cand.hasProperty(DirectionalBlock.FACING) && cand.getValue(DirectionalBlock.FACING) != Direction.DOWN) continue;
+            if (((IRotate) cand.getBlock()).getRotationAxis(cand) == bestDir.getAxis()) { ws = cand; break; }
+        }
+        if (ws == null) return null;
+        var AXIS = net.minecraft.world.level.block.state.properties.BlockStateProperties.AXIS;
+        BlockPos floor = bestD.below();
+        BlockPos outFloor = floor.relative(bestDir);
+        BlockPos sideFloor = floor.relative(bestSide);
+        // Abre a portinhola: tira os enfeites da coluna por onde a corda passa (e da coluna da manivela).
+        for (int k = -10; k < bestTop; k++) {
+            BlockPos p = outFloor.above(k);
+            if (!level.getBlockState(p).isAir()) level.setBlock(p, Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);
+        }
+        for (int k = 1; k <= bestTop; k++) {
+            if (!level.getBlockState(sideFloor.above(k)).isAir()) level.setBlock(sideFloor.above(k), Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);
+            if (!level.getBlockState(floor.above(k)).isAir()) level.setBlock(floor.above(k), Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);
+        }
+        // Manivela (no convés, ao lado da beirada) → eixo vertical → caixa de engrenagens → caixa de engrenagens em
+        // cima da beirada → carretel por fora da amurada.
+        BlockPos winch = outFloor.above(bestTop);
+        BlockPos gear = floor.above(bestTop);        // em cima da beirada: liga o carretel e a outra caixa
+        BlockPos gear2 = sideFloor.above(bestTop);   // em cima da manivela: desce o giro pelo eixo
+        level.setBlock(winch, ws, Block.UPDATE_ALL);
+        level.setBlock(gear, block("create:gearbox").setValue(AXIS, Direction.Axis.Y), Block.UPDATE_ALL);
+        level.setBlock(gear2, block("create:gearbox").setValue(AXIS, bestDir.getAxis()), Block.UPDATE_ALL);
+        ship.ropeParts.clear();
+        ship.ropeParts.add(gear);
+        ship.ropeParts.add(gear2);
+        for (int k = 2; k < bestTop; k++) {
+            level.setBlock(sideFloor.above(k), block("create:shaft").setValue(AXIS, Direction.Axis.Y), Block.UPDATE_ALL);
+            ship.ropeParts.add(sideFloor.above(k));
+        }
+        BlockPos crank = sideFloor.above(1);
+        level.setBlock(crank, block("create:hand_crank").setValue(DirectionalBlock.FACING, Direction.DOWN), Block.UPDATE_ALL);
+        ship.winch = winch;
+        ship.crank = crank;
+        ship.crankPost = crank.relative(bestDir.getOpposite());
+        ship.board = bestD;
+        AeroShips.dirty();
+        // O gancho fica na portinhola, na altura do convés.
+        ship.hook = FreeRope.spawnHook(level, winch, BlockPos.containing(FreeRope.worldPos(level, bestD.relative(bestDir))));
+        AeroShips.dirty();
+        return ship.hook == null ? "carretel posto embaixo do balão, mas o gancho não foi criado"
+                : "carretel embaixo do balão, portinhola aberta na amurada, manivela ao lado, gancho pronto";
+    }
+
+    /** Por que a última instalação não coube embaixo do balão (para depurar modelos de nave). */
+    static String lastWhy = "";
+
+    /** Tira carretel, manivela e gancho (a corda some com eles). */
+    public static String remove(ServerLevel level, AeroShip ship) {
+        if (ship.winch == null) return "a nave não tem corda";
+        Op o = OPS.get(ship.id);
+        if (o != null && o.phase != Phase.STOWED) return "a corda está em uso";
+        if (ship.hook != null) level.setBlock(ship.hook, Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);
+        level.setBlock(ship.winch, Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);
+        if (ship.crank != null) level.setBlock(ship.crank, Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);
+        for (BlockPos p : ship.ropeParts) level.setBlock(p, Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);
+        ship.ropeParts.clear();
+        ship.winch = ship.crank = ship.crankPost = ship.hook = ship.board = null;
+        AeroShips.dirty();
+        return "carretel, manivela e gancho retirados";
+    }
+
+    // ------------------------------------------------------------------ ordens
+
+    public static String disembark(ServerLevel level, AeroShip ship, int count) {
+        return disembark(level, ship, count, List.of());
+    }
+
+    /**
+     * Desce pela corda: {@code first} (passageiros, quando há) descem antes de todos, depois da tripulação até somar
+     * {@code count}. Passageiro nunca gira a manivela nem desce no gancho: isso é serviço da tripulação.
+     */
+    public static String disembark(ServerLevel level, AeroShip ship, int count, List<UUID> first) {
+        Op o = op(ship);
+        if (ship.winch == null || ship.hook == null) return "a nave não tem corda com gancho";
+        if (o.phase != Phase.STOWED) return "a corda já está em uso (" + o.status + ")";
+        List<UUID> crew = new ArrayList<>();
+        for (UUID id : ship.crew) if (body(id) != null && !first.contains(id)) crew.add(id);
+        if (crew.size() < 2) return "tripulação pequena demais: precisa de alguém na manivela e de quem desça";
+        // Todos podem descer, até o capitão; só quem gira a manivela (o último) fica no convés para puxar a corda.
+        // Quem desce no gancho é o penúltimo; numa nave de dois, é o próprio capitão (ele pilota a descida antes).
+        o.cranker = crew.get(crew.size() - 1);
+        o.rider = crew.get(crew.size() - 2);
+        o.down.clear();
+        for (UUID id : first) if (body(id) != null) o.down.add(id);
+        // Depois dos passageiros, o resto da tripulação; o capitão por último (só se pedirem todos).
+        for (int i = crew.size() - 3; i >= 0 && o.down.size() < count - 1; i--) o.down.add(crew.get(i));
+        // Todos descem: por último, quem girou a manivela (baixa a corda, trava a manivela e desce também).
+        // Na volta ele sobe primeiro, para puxar o gancho.
+        if (o.down.size() < count - 1) o.down.add(o.cranker);
+        o.ashore.clear();
+        o.climbing.clear();
+        o.recall = false;
+        o.riderAtEdge = false;
+        o.phase = Phase.SETTLING;
+        o.moorY = Double.NaN;
+        o.settle = 0;
+        o.timer = 0;
+        o.stall = 0;
+        o.lastHookY = Double.NaN;
+        ship.target = null; // nave parada, segurando a altitude
+        return "descendo: " + name(o.rider) + " vai no gancho, " + name(o.cranker) + " gira a manivela, mais " + o.down.size() + " descem depois";
+    }
+
+    public static String embark(ServerLevel level, AeroShip ship) {
+        return embark(level, ship, Set.of());
+    }
+
+    /**
+     * Chama de volta quem está em terra, menos {@code stay} (passageiros que chegaram ao destino): esses saem da
+     * tripulação e ficam por conta da simulação, onde desceram.
+     */
+    public static String embark(ServerLevel level, AeroShip ship, Set<UUID> stay) {
+        Op o = OPS.get(ship.id);
+        if (o == null || o.phase != Phase.MOORED) return "a nave não está ancorada pela corda";
+        for (UUID id : stay) {
+            if (!o.ashore.remove(id)) continue;
+            ship.crew.remove(id);
+            LweServer.get().flatMap(LweServer::embodiment).ifPresent(e -> e.unpin(id));
+        }
+        o.up.clear();
+        for (UUID id : o.ashore) if (!id.equals(o.rider)) o.up.add(id);
+        if (o.up.remove(o.cranker)) o.up.addFirst(o.cranker); // quem gira a manivela sobe na frente
+        o.down.clear();
+        o.recall = true;
+        o.status = "chamando a tripulação de volta";
+        return "subindo: " + o.up.size() + " pela corda, depois " + name(o.rider) + " solta a corda e sobe no gancho";
+    }
+
+    // ------------------------------------------------------------------ tick
+
+    public static void tick(ServerLevel level, AeroShip ship, long now) {
+        Op o = OPS.get(ship.id);
+        if (o == null && !Double.isNaN(ship.ropeCruiseY)) {
+            // O servidor reiniciou com a nave ancorada: a operação se perdeu. Volta à altitude de cruzeiro; quem
+            // ficou em terra sobe de volta sozinho (ShipCrew).
+            ship.holdY = ship.ropeCruiseY;
+            ship.ropeCruiseY = Double.NaN;
+            AeroShips.dirty();
+        }
+        if (o == null || o.phase == Phase.STOWED || ship.winch == null) return;
+        Optional<Vec3> winch = AeroShips.worldPos(level, ship, ship.winch);
+        if (winch.isEmpty()) return;
+        switch (o.phase) {
+            case SETTLING -> settling(level, ship, o);
+            case RIDER_TO_HOOK -> riderToHook(level, ship, o);
+            case LOWERING -> lowering(level, ship, o);
+            case TYING -> tying(level, ship, o);
+            case SLACKING -> slacking(level, ship, o, now);
+            case MOORED -> moored(level, ship, o, now);
+            case UNTYING -> untying(level, ship, o);
+            case RAISING -> raising(level, ship, o);
+            default -> { }
+        }
+    }
+
+    /** Altura boa para ancorar: o convés (os pés de quem está nele) a tantos blocos do chão. */
+    private static final double MOOR_HEIGHT = 7;
+
+    /**
+     * Antes de soltar o gancho, o capitão desce a nave devagar até a altura de ancorar e espera ela parar.
+     * Enquanto isso quem vai no gancho anda até a portinhola.
+     */
+    private static void settling(ServerLevel level, AeroShip ship, Op o) {
+        crankerStandBy(level, ship, o);
+        CivilianBody r = body(o.rider);
+        Optional<Vec3> hook = FreeRope.hookPos(level, ship.hook);
+        var body = AeroShips.body(level, ship);
+        double deck = deckY(level, ship);
+        if (r == null || hook.isEmpty()) { abort(level, ship, o, "o gancho ou quem ia descer sumiu"); return; }
+        if (body.isEmpty() || Double.isNaN(deck)) return;
+        if (!o.riderAtEdge && atEdge(level, ship, r, hook.get())) o.riderAtEdge = true;
+        double py = body.get().logicalPose().position().y();
+        if (Double.isNaN(o.moorY)) {
+            o.cruiseY = Double.isNaN(ship.holdY) ? py : ship.holdY;
+            ship.ropeCruiseY = o.cruiseY;
+            o.moorY = py + (groundY(level, hook.get()) + MOOR_HEIGHT - deck);
+            ship.holdY = o.moorY;
+            ship.target = null;
+            ship.resume = null; // parada para ancorar: não retoma rota antiga no meio da descida
+            AeroShips.dirty();
+        }
+        double err = py - o.moorY, vy = AeroShips.velocity(body.get()).y;
+        o.status = String.format(java.util.Locale.ROOT, "nave descendo devagar para ancorar (faltam %.0f blocos)", err);
+        if (Math.abs(err) < 1.0 && Math.abs(vy) < 0.2) o.settle++;
+        else if (err > 0 && err < 20 && AeroShips.throttle(level, ship) == 0 && Math.abs(vy) < 0.05) o.settle++; // queimador no mínimo e parou (subindo ainda não conta): fica nessa altura
+        else o.settle = 0;
+        // Parada na altura (ou no mais baixo que consegue) por 2 s seguidos, ou 1 minuto tentando: solta o gancho.
+        boolean riderIsCaptain = !ship.crew.isEmpty() && ship.crew.get(0).equals(o.rider);
+        if ((o.settle > 40 || ++o.timer > 1200) && (o.riderAtEdge || riderIsCaptain)) {
+            o.phase = Phase.RIDER_TO_HOOK;
+            o.timer = 0;
+            say(ship, "nave parada a " + (int) MOOR_HEIGHT + " blocos do chão; " + name(o.rider) + " vai no gancho");
+        }
+    }
+
+    /** A nave volta para a altitude em que estava antes de ancorar. */
+    private static void restoreCruise(AeroShip ship, Op o) {
+        if (!Double.isNaN(o.cruiseY)) {
+            ship.holdY = o.cruiseY;
+            AeroShips.dirty();
+        }
+        o.cruiseY = o.moorY = Double.NaN;
+        ship.ropeCruiseY = Double.NaN;
+    }
+
+    private static void riderToHook(ServerLevel level, AeroShip ship, Op o) {
+        CivilianBody r = body(o.rider);
+        Optional<Vec3> hook = FreeRope.hookPos(level, ship.hook);
+        if (r == null || hook.isEmpty()) { abort(level, ship, o, "o gancho ou quem ia descer sumiu"); return; }
+        crankerStandBy(level, ship, o);
+        if (!o.riderAtEdge) {
+            // Primeiro anda pelo convés até a beirada da portinhola, com os pés no chão.
+            o.status = name(o.rider) + " indo até a portinhola";
+            if (!atEdge(level, ship, r, hook.get())) return;
+            o.riderAtEdge = true;
+        }
+        // Da beirada, um passo para o gancho (que está ali, na portinhola), agarrado na corda acima dele.
+        Vec3 stand = hook.get().add(ON_HOOK).add(outward(level, ship, hook.get()).scale(GRIP));
+        r.setDuty(r.position(), hook.get());
+        grip(level, ship, r, hook.get().add(0, 1.4, 0), hook.get().add(ON_HOOK));
+        o.status = name(o.rider) + " subindo no gancho";
+        if (r.position().distanceToSqr(stand) < 0.09) {
+            o.phase = Phase.LOWERING;
+            o.status = name(o.cranker) + " girando a manivela";
+            say(ship, name(o.rider) + " no gancho; " + name(o.cranker) + " solta a corda");
+        }
+    }
+
+    private static void lowering(ServerLevel level, AeroShip ship, Op o) {
+        CivilianBody r = body(o.rider);
+        Optional<Vec3> hook = FreeRope.hookPos(level, ship.hook);
+        if (r == null || hook.isEmpty()) { abort(level, ship, o, "o gancho ou quem descia sumiu"); return; }
+        Vec3 h = hook.get();
+        grip(level, ship, r, h.add(0, 1.4, 0), h.add(ON_HOOK));
+        double ground = groundY(level, h);
+        // No chão só quando o gancho chegou e quem vai nele está agarrado nele (não ficou para trás, no ar).
+        boolean near = h.y - ground < 1.3, down = near && r.distanceToClimbSqr() < 0.36;
+        if (!near) crank(level, ship, o, false);
+        else crankerStandBy(level, ship, o);
+        // Corda no fim (alcance máximo) ou o gancho não desce mais: desiste e sobe.
+        if (!Double.isNaN(o.lastHookY) && o.lastHookY - h.y < 0.005 && !near) {
+            if (++o.stall > 200) { o.phase = Phase.RAISING; o.status = "a corda não alcança o chão: recolhendo"; return; }
+        } else o.stall = 0;
+        o.lastHookY = h.y;
+        o.status = String.format(java.util.Locale.ROOT, "%s descendo no gancho (%.0f blocos do chão)", name(o.rider), h.y - ground);
+        if (down) {
+            r.setClimb(null);
+            BlockPos spot = postSpot(level, h);
+            r.setDuty(Vec3.atBottomCenterOf(spot).add(-0.9, 0, 0), Vec3.atCenterOf(spot));
+            o.post = spot.above();
+            o.timer = 30;
+            o.phase = Phase.TYING;
+            o.status = name(o.rider) + " fincando o poste";
+        }
+    }
+
+    private static void tying(ServerLevel level, AeroShip ship, Op o) {
+        CivilianBody r = body(o.rider);
+        crankerStandBy(level, ship, o);
+        if (r == null) { abort(level, ship, o, "quem desceu sumiu"); return; }
+        if (--o.timer > 0) return;
+        BlockPos fence = o.post.below();
+        if (level.getBlockState(fence).canBeReplaced()) level.setBlock(fence, Blocks.SPRUCE_FENCE.defaultBlockState(), Block.UPDATE_ALL);
+        BlockState cs = block("simulated:rope_connector");
+        if (cs.hasProperty(DirectionalBlock.FACING)) cs = cs.setValue(DirectionalBlock.FACING, Direction.UP);
+        level.setBlock(o.post, cs, Block.UPDATE_ALL);
+        if (!FreeRope.tie(level, ship.hook, o.post)) {
+            level.setBlock(o.post, Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);
+            level.setBlock(fence, Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);
+            abort(level, ship, o, "não consegui amarrar a corda");
+            return;
+        }
+        ship.hook = null;
+        AeroShips.dirty();
+        r.setDuty(r.position(), null); // em terra: passeia perto da corda (shoreLeave)
+        o.ashore.add(o.rider);
+        o.phase = Phase.SLACKING;
+        o.timer = 0;
+        o.status = name(o.cranker) + " dando folga na corda";
+        say(ship, name(o.rider) + " amarrou a corda; " + name(o.cranker) + " dá folga");
+    }
+
+    /** Solta mais corda depois de amarrar: amarrada esticada, a corda puxa o costado e a nave tomba. */
+    private static void slacking(ServerLevel level, AeroShip ship, Op o, long now) {
+        List<Vec3> rope = ropePoints(level, ship);
+        if (rope.size() >= 2) shoreLeave(level, ship, o, rope.get(rope.size() - 1), now);
+        Optional<Vec3> winch = AeroShips.worldPos(level, ship, ship.winch);
+        boolean done = rope.size() < 2 || winch.isEmpty() || ++o.timer > 400
+                || length(rope) >= winch.get().distanceTo(Vec3.atCenterOf(o.post)) + SLACK;
+        if (!done) { crank(level, ship, o, false); return; }
+        crankerStandBy(level, ship, o);
+        o.phase = Phase.MOORED;
+        o.status = "nave ancorada";
+        say(ship, "nave ancorada com folga na corda");
+    }
+
+    private static void moored(ServerLevel level, AeroShip ship, Op o, long now) {
+        List<Vec3> rope = ropePoints(level, ship);
+        if (rope.size() < 2) return;
+        // Só a parte da corda que está no ar conta: a sobra que fica no chão ninguém usa (desce até o pé tocar
+        // o chão; sobe agarrando a corda onde ela já está na altura da mão de quem está em pé).
+        double len = footS(level, rope);
+        // Desce o próximo quando quem está na frente já se afastou do topo.
+        boolean topFree = o.climbing.stream().noneMatch(c -> (c.down && (c.step == Step.TO_EDGE || c.step == Step.TO_ROPE || c.s < 3)) || (!c.down && c.step == Step.ON_ROPE && c.s < 3) || c.step == Step.JUMP);
+        if (!o.down.isEmpty() && topFree) o.climbing.add(new Climber(o.down.poll(), true));
+        boolean bottomFree = o.climbing.stream().noneMatch(c -> c.step == Step.ON_ROPE && (c.down ? c.s > len - 3 : true));
+        if (!o.up.isEmpty() && bottomFree && o.climbing.stream().noneMatch(c -> !c.down)) {
+            UUID id = o.up.poll();
+            o.climbing.add(new Climber(id, false));
+        }
+        for (var it = o.climbing.iterator(); it.hasNext(); ) {
+            Climber c = it.next();
+            CivilianBody b = body(c.id);
+            if (b == null) { it.remove(); o.ashore.remove(c.id); continue; }
+            if (tickClimber(level, ship, o, c, b, rope, len)) it.remove();
+        }
+        shoreLeave(level, ship, o, rope.get(rope.size() - 1), now);
+        if (!o.climbing.isEmpty()) {
+            Climber c = o.climbing.get(0);
+            o.status = name(c.id) + (c.down ? " descendo pela corda" : (c.step == Step.WALK_TO_ROPE ? " voltando para a corda" : c.step == Step.JUMP ? " pulando para o convés" : " subindo pela corda"));
+        } else if (o.recall && o.up.isEmpty()) {
+            o.phase = Phase.UNTYING;
+            o.status = name(o.rider) + " soltando a corda";
+        } else if (o.down.isEmpty()) {
+            o.status = o.recall ? "chamando a tripulação de volta" : "nave ancorada";
+        }
+    }
+
+    /**
+     * Em terra: cada um passeia perto da corda (a nave não sai sem eles); quando chamados, esperam a vez no pé
+     * da corda.
+     */
+    private static void shoreLeave(ServerLevel level, AeroShip ship, Op o, Vec3 foot, long now) {
+        int waiting = 0;
+        for (UUID id : o.ashore) {
+            boolean busy = false;
+            for (Climber c : o.climbing) busy |= c.id.equals(id);
+            if (busy) continue;
+            CivilianBody b = body(id);
+            if (b == null) continue;
+            if (o.recall) {
+                double a = waiting++ * 1.3;
+                Vec3 spot = new Vec3(foot.x + 2.5 * Math.cos(a), groundY(level, foot), foot.z + 2.5 * Math.sin(a));
+                b.setDuty(spot, foot);
+                continue;
+            }
+            // Reabastecendo: em vez de passear, trabalha (minério, árvore, pedra) — ver ShipShoreWork.
+            if (ShipShoreWork.ashoreWork(level, ship, id, b, now)) {
+                o.stroll.put(id, now);
+                continue;
+            }
+            if (now >= o.stroll.getOrDefault(id, 0L)) {
+                double x = foot.x + (level.random.nextDouble() * 2 - 1) * 9, z = foot.z + (level.random.nextDouble() * 2 - 1) * 9;
+                Vec3 to = new Vec3(x, groundY(level, new Vec3(x, 0, z)), z);
+                b.setDuty(to, null);
+                o.stroll.put(id, now + 80 + level.random.nextInt(160));
+            }
+        }
+    }
+
+    /** Para fora do barco, no plano: da beirada da portinhola para o ponto {@code p} da corda. */
+    private static Vec3 outward(ServerLevel level, AeroShip ship, Vec3 p) {
+        Vec3 edge = ShipCrew.at(level, ship, board(ship));
+        if (edge == null) return Vec3.ZERO;
+        Vec3 o = new Vec3(p.x - edge.x, 0, p.z - edge.z);
+        return o.lengthSqr() < 1e-4 ? Vec3.ZERO : o.normalize();
+    }
+
+    /** Agarra a corda no ponto {@code p}: o corpo fica encostado nela, por fora, virado para ela. */
+    private static void grip(ServerLevel level, AeroShip ship, CivilianBody b, Vec3 p, Vec3 feet) {
+        b.setClimb(feet.add(outward(level, ship, p).scale(GRIP)));
+        b.setOnRope(p);
+    }
+
+    /** A beirada da portinhola (no plot): onde se passa do convés para a corda. */
+    private static BlockPos board(AeroShip ship) {
+        return ship.board != null ? ship.board : ship.crankPost != null ? ship.crankPost : ship.post;
+    }
+
+    /** Anda (com física, pelo convés) até a beirada da portinhola. Verdadeiro quando chegou. */
+    private static boolean atEdge(ServerLevel level, AeroShip ship, CivilianBody b, Vec3 look) {
+        Vec3 edge = ShipCrew.at(level, ship, board(ship));
+        if (edge == null) return false;
+        b.setClimb(null);
+        b.setDuty(edge, look);
+        return b.distanceToPostSqr() < 0.1 && Math.abs(b.getY() - edge.y) < 0.7;
+    }
+
+    /** Altura dos pés de quem está no convés, no lugar de quem gira a manivela. */
+    private static double deckY(ServerLevel level, AeroShip ship) {
+        Vec3 at = ShipCrew.at(level, ship, board(ship));
+        return at == null ? Double.NaN : at.y;
+    }
+
+    /** Ponto da corda (distância a partir do carretel) em que a mão de quem está na corda deixa os pés no convés. */
+    private static double boardS(List<Vec3> rope, double deckY) {
+        if (Double.isNaN(deckY)) return 0.6;
+        double len = length(rope);
+        for (double s = 0; s < len; s += 0.1) if (pointAt(rope, s).y + HANG.y <= deckY + 0.05) return Math.max(0.6, s);
+        return 0.6;
+    }
+
+    /** Um passo de quem sobe ou desce. Devolve verdadeiro quando terminou. */
+    private static boolean tickClimber(ServerLevel level, AeroShip ship, Op o, Climber c, CivilianBody b, List<Vec3> rope, double len) {
+        Vec3 top = rope.get(0);
+        // Ia descer mas já está no chão, fora da nave (escorregou da beirada com a nave baixa): conta como em terra.
+        double dy = deckY(level, ship);
+        if (c.down && c.step != Step.ON_ROPE && b.onGround() && !Double.isNaN(dy) && b.getY() < dy - 1.5) {
+            b.setClimb(null);
+            b.setDuty(b.position(), null);
+            o.ashore.add(c.id);
+            return true;
+        }
+        switch (c.step) {
+            case TO_EDGE -> { // anda pelo convés até a beirada da portinhola
+                if (atEdge(level, ship, b, top)) c.step = Step.TO_ROPE;
+            }
+            case TO_ROPE -> { // da beirada, um passo para a corda, na altura do convés
+                double s0 = boardS(rope, deckY(level, ship));
+                Vec3 grab = pointAt(rope, s0);
+                Vec3 start = grab.add(HANG).add(outward(level, ship, grab).scale(GRIP));
+                b.setDuty(b.position(), top);
+                grip(level, ship, b, grab, grab.add(HANG));
+                if (b.position().distanceToSqr(start) < 0.04) { c.step = Step.ON_ROPE; c.s = s0; }
+            }
+            case ON_ROPE -> {
+                c.s += c.down ? SLIDE : -CLIMB;
+                Vec3 p = pointAt(rope, Math.max(0, Math.min(len, c.s)));
+                grip(level, ship, b, p, p.add(HANG));
+                if (c.down && c.s >= len) {
+                    // Pé no chão: larga a corda e vai para a terra.
+                    b.setClimb(null);
+                    b.setDuty(b.position(), null);
+                    o.ashore.add(c.id);
+                    return true;
+                }
+                if (!c.down && c.s <= boardS(rope, deckY(level, ship))) c.step = Step.JUMP;
+            }
+            case JUMP -> { // o pulo do topo da corda para o convés
+                Vec3 deck = ShipCrew.at(level, ship, board(ship)); // pula para a beirada da portinhola
+                if (deck == null) return false;
+                if (c.apex == null) {
+                    c.apex = b.position().add(deck).scale(0.5).add(0, 0.8, 0);
+                    b.setOnRope(null); // larga a corda e pula para dentro
+                }
+                if (!c.pastApex) {
+                    b.setClimb(c.apex);
+                    if (b.position().distanceToSqr(c.apex) < 0.04) c.pastApex = true;
+                    return false;
+                }
+                b.setClimb(deck);
+                if (b.position().distanceToSqr(deck) < 0.05) {
+                    b.setClimb(null);
+                    o.ashore.remove(c.id);
+                    return true;
+                }
+            }
+            case WALK_TO_ROPE -> { // em terra: vai até onde a corda está na altura da mão
+                b.setOnRope(null);
+                Vec3 grab = pointAt(rope, len);
+                Vec3 feet = grab.add(HANG).add(outward(level, ship, grab).scale(GRIP));
+                Vec3 foot = new Vec3(feet.x, groundY(level, feet), feet.z);
+                b.setDuty(foot, grab);
+                if (b.distanceToPostSqr() < 0.5) {
+                    c.step = Step.ON_ROPE;
+                    c.s = len;
+                    o.ashore.remove(c.id);
+                }
+            }
+        }
+        return false;
+    }
+
+    private static void untying(ServerLevel level, AeroShip ship, Op o) {
+        CivilianBody r = body(o.rider);
+        if (r == null || o.post == null) { abort(level, ship, o, "quem ia soltar a corda sumiu"); return; }
+        crankerStandBy(level, ship, o);
+        Vec3 post = Vec3.atCenterOf(o.post);
+        r.setDuty(new Vec3(post.x - 0.9, o.post.getY() - 1, post.z), post);
+        if (r.distanceToPostSqr() > 0.4) return;
+        BlockPos hook = FreeRope.release(level, o.post, post.add(0, 1.2, 0));
+        if (hook == null) { abort(level, ship, o, "não consegui soltar a corda do poste"); return; }
+        ship.hook = hook;
+        AeroShips.dirty();
+        level.destroyBlock(o.post, false);
+        level.destroyBlock(o.post.below(), false);
+        o.post = null;
+        o.ashore.remove(o.rider);
+        o.phase = Phase.RAISING;
+        o.timer = 0;
+        o.apex = null;
+        o.status = name(o.cranker) + " enrolando a corda";
+        say(ship, name(o.rider) + " soltou a corda; " + name(o.cranker) + " enrola");
+    }
+
+    private static void raising(ServerLevel level, AeroShip ship, Op o) {
+        CivilianBody r = body(o.rider);
+        Optional<Vec3> hook = FreeRope.hookPos(level, ship.hook);
+        Optional<Vec3> winch = AeroShips.worldPos(level, ship, ship.winch);
+        if (hook.isEmpty() || winch.isEmpty()) { abort(level, ship, o, "o gancho sumiu"); return; }
+        Vec3 h = hook.get();
+        if (r != null) {
+            if (o.timer == 0) {
+                // Primeiro sobe no gancho; só então a manivela começa.
+                Vec3 stand = h.add(ON_HOOK).add(outward(level, ship, h).scale(GRIP));
+                r.setDuty(r.position(), winch.get());
+                grip(level, ship, r, h.add(0, 1.4, 0), h.add(ON_HOOK));
+                if (r.position().distanceToSqr(stand) > 0.09) { crankerStandBy(level, ship, o); return; }
+                o.timer = 1;
+            }
+            if (o.apex == null) grip(level, ship, r, h.add(0, 1.4, 0), h.add(ON_HOOK));
+        }
+        double dy = deckY(level, ship);
+        boolean up = winch.get().y - h.y < 3.2 || (!ship.ropeParts.isEmpty() && !Double.isNaN(dy) && h.y + ON_HOOK.y >= dy - 0.1);
+        if (!up) { crank(level, ship, o, true); return; }
+        // Lá em cima: o do gancho pula para o convés e acabou.
+        crankerStandBy(level, ship, o);
+        if (r != null) {
+            Vec3 deck = ShipCrew.at(level, ship, board(ship)); // do gancho para a beirada da portinhola
+            if (deck != null) {
+                if (o.apex == null) {
+                    o.apex = r.position().add(deck).scale(0.5).add(0, 0.8, 0);
+                    r.setOnRope(null);
+                }
+                Vec3 aim = o.timer == 1 ? o.apex : deck;
+                r.setClimb(aim);
+                if (o.timer == 1 && r.position().distanceToSqr(o.apex) < 0.04) o.timer = 2;
+                if (o.timer == 2 && r.position().distanceToSqr(deck) > 0.05) return;
+            }
+            r.setClimb(null);
+        }
+        o.apex = null;
+        say(ship, "corda recolhida, todos a bordo");
+        restoreCruise(ship, o);
+        o.phase = Phase.STOWED;
+        o.status = "corda recolhida";
+        o.ashore.clear();
+        o.climbing.clear();
+    }
+
+    // ------------------------------------------------------------------ peças
+
+    private static void crank(ServerLevel level, AeroShip ship, Op o, boolean back) {
+        CivilianBody k = body(o.cranker);
+        if (k == null || ship.crank == null) return;
+        Vec3 at = ShipCrew.at(level, ship, ship.crankPost), handle = ShipCrew.center(level, ship, ship.crank);
+        if (at == null) return;
+        k.setClimb(null);
+        k.setDuty(at, handle);
+        if (k.distanceToPostSqr() > 0.6) return;
+        if (level.getBlockEntity(ship.crank) instanceof HandCrankBlockEntity hc) {
+            hc.turn(back);
+            // Só faz o gesto se a manivela gira mesmo (travada ou sem força, fica parado).
+            if (Math.abs(hc.getSpeed()) > 0.01f) k.busyHands(CivilianBody.HANDS_CRANK, 3);
+        }
+    }
+
+    private static void crankerStandBy(ServerLevel level, AeroShip ship, Op o) {
+        CivilianBody k = body(o.cranker);
+        if (k == null || ship.crankPost == null) return;
+        Vec3 at = ShipCrew.at(level, ship, ship.crankPost);
+        if (at != null) k.setDuty(at, ShipCrew.center(level, ship, ship.crank));
+        if (at != null) k.keepAboard(); // na manivela, na beirada do convés: escorregou, se agarra e volta
+    }
+
+    private static void abort(ServerLevel level, AeroShip ship, Op o, String why) {
+        LivingWorld.LOG.warn("Living World: nave {}: corda: {}", ship.id, why);
+        for (UUID id : new ArrayList<>(List.of(o.rider == null ? UUID.randomUUID() : o.rider))) {
+            CivilianBody b = body(id);
+            if (b != null) b.setClimb(null);
+        }
+        o.status = "parou: " + why;
+        o.phase = o.ashore.isEmpty() ? Phase.STOWED : Phase.MOORED;
+        if (o.phase == Phase.STOWED) restoreCruise(ship, o);
+    }
+
+    /** Onde fincar o poste: chão firme, livre, perto de onde o gancho tocou. */
+    private static BlockPos postSpot(ServerLevel level, Vec3 hook) {
+        BlockPos base = BlockPos.containing(hook.x, groundY(level, hook), hook.z);
+        for (BlockPos p : BlockPos.withinManhattan(base.east(), 2, 1, 2)) {
+            if (level.getBlockState(p).canBeReplaced() && level.getBlockState(p.above()).isAir()
+                    && level.getBlockState(p.below()).isFaceSturdy(level, p.below(), Direction.UP)) return p.immutable();
+        }
+        return base.east();
+    }
+
+    private static double groundY(ServerLevel level, Vec3 at) {
+        return level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, (int) Math.floor(at.x), (int) Math.floor(at.z));
+    }
+
+    /** Os pontos da corda (no mundo), do carretel até a outra ponta. */
+    private static List<Vec3> ropePoints(ServerLevel level, AeroShip ship) {
+        RopeStrandHolderBehavior w = FreeRope.behavior(level, ship.winch);
+        ServerRopeStrand s = w == null ? null : w.getOwnedStrand();
+        List<Vec3> out = new ArrayList<>();
+        if (s == null) return out;
+        for (Vector3d p : s.getPoints()) out.add(new Vec3(p.x, p.y, p.z));
+        return out;
+    }
+
+    /**
+     * Até onde a corda serve (distância a partir do carretel): o primeiro ponto em que, agarrado nele, os pés
+     * de quem está na corda tocam o chão. Dali para baixo é sobra deitada no chão.
+     */
+    private static double footS(ServerLevel level, List<Vec3> rope) {
+        double len = length(rope);
+        for (double s = 0; s < len; s += 0.1) {
+            Vec3 p = pointAt(rope, s);
+            if (p.y + HANG.y <= groundY(level, p) + 0.02) return s;
+        }
+        return len;
+    }
+
+    private static double length(List<Vec3> pts) {
+        double l = 0;
+        for (int i = 1; i < pts.size(); i++) l += pts.get(i).distanceTo(pts.get(i - 1));
+        return l;
+    }
+
+    private static Vec3 pointAt(List<Vec3> pts, double s) {
+        for (int i = 1; i < pts.size(); i++) {
+            double seg = pts.get(i).distanceTo(pts.get(i - 1));
+            if (s <= seg) return pts.get(i - 1).lerp(pts.get(i), seg < 1e-6 ? 0 : s / seg);
+            s -= seg;
+        }
+        return pts.get(pts.size() - 1);
+    }
+
+    @Nullable
+    private static CivilianBody body(@Nullable UUID id) {
+        if (id == null) return null;
+        return LweServer.get().flatMap(LweServer::embodiment).flatMap(e -> e.body(id))
+                .filter(b -> b instanceof CivilianBody && b.isAlive()).map(b -> (CivilianBody) b).orElse(null);
+    }
+
+    private static String name(@Nullable UUID id) {
+        CivilianBody b = body(id);
+        return b == null ? "?" : b.getName().getString();
+    }
+
+    private static void say(AeroShip ship, String what) {
+        LivingWorld.LOG.info("Living World: nave {}: {}", ship.id, what);
+    }
+}

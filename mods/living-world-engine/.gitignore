@@ -1,0 +1,12 @@
+.gradle/
+/build/
+/*/build/
+run/
+runs/
+out/
+*.iml
+.idea/
+.jqwik-database
+run-client*/
+# o .gitignore da raiz ignora build/; os pacotes de código chamados build precisam entrar
+!**/src/**/build/

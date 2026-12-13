@@ -1,0 +1,32 @@
+{
+  "lifespan_days": 600,
+  "inclinations": {
+    "sociability": {
+      "mean": 0.75,
+      "spread": 0.1
+    },
+    "aggression": {
+      "mean": 0.2,
+      "spread": 0.1
+    },
+    "courage": {
+      "mean": 0.4,
+      "spread": 0.2
+    }
+  },
+  "professions": [
+    "livingworld:farmer",
+    "livingworld:gatherer",
+    "livingworld:trader",
+    "livingworld:guard",
+    "livingworld:champion",
+    "livingworld:mage",
+    "livingworld:smith",
+    "livingworld:herder",
+    "livingworld:cook",
+    "livingworld:builder",
+    "livingworld:fisher"
+  ],
+  "body": "livingworld:villager",
+  "combat": 0.8
+}
