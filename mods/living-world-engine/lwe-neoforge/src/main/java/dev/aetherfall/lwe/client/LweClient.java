@@ -106,11 +106,11 @@ public final class LweClient {
         float c = -e.helmTurn(partial) * e.helmGrip(partial); // positivo = horário para o capitão (virar à direita)
         if (Math.abs(c) < 1e-4f) return;
         // Valores em graus no mesmo sentido dos arquivos de animação (X negativo = braço para a frente/para cima).
-        addRot(model, "arm_r", 30 * c, -11 * c, 0);
-        addRot(model, "forearm_r", -6 * c, 0, 0);
-        addRot(model, "arm_l", -24 * c, -14 * c, 0);
-        addRot(model, "forearm_l", 6 * c, 0, 0);
-        addRot(model, "torso", 0, -5 * c, 0);
+        addRot(model, "arm_r", 20 * c, -8 * c, 0);
+        addRot(model, "forearm_r", 6 * c, 0, 0);
+        addRot(model, "arm_l", -18 * c, -8 * c, 0);
+        addRot(model, "forearm_l", -6 * c, 0, 0);
+        addRot(model, "torso", 0, -4 * c, 0);
     }
 
     /** Soma uma rotação (graus, convenção do arquivo .animation.json: o GeckoLib inverte X e Y ao carregar). */

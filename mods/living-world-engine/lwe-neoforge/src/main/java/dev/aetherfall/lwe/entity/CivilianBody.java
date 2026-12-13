@@ -420,6 +420,23 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
             }
         } else {
             endSqueeze();
+            // Ajuste fino: o andar normal para a até 0,3 bloco do posto, e atrás de um timão isso já é o corpo dentro
+            // do volante. Chega no ponto exato devagar, respeitando colisão.
+            if (d2 > 0.0025) {
+                double len = Math.sqrt(d2), k = Math.min(0.04, len) / len;
+                move(net.minecraft.world.entity.MoverType.SELF,
+                        new net.minecraft.world.phys.Vec3((dutyPost.x - getX()) * k, 0, (dutyPost.z - getZ()) * k));
+            }
+            // No posto, o corpo inteiro vira (devagar) para onde ele trabalha: no timão, de frente para o volante.
+            if (dutyLook != null) {
+                double fx = dutyLook.x - getX(), fz = dutyLook.z - getZ();
+                if (fx * fx + fz * fz > 1e-4) {
+                    float want = (float) Math.toDegrees(Math.atan2(-fx, fz));
+                    float yaw = net.minecraft.util.Mth.approachDegrees(yBodyRot, want, 8f);
+                    setYRot(yaw);
+                    yBodyRot = yaw;
+                }
+            }
         }
         if (dutyLook != null) getLookControl().setLookAt(dutyLook.x, dutyLook.y, dutyLook.z);
     }
