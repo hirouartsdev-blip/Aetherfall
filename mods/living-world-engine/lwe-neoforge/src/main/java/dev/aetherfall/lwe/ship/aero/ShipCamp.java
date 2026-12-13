@@ -118,7 +118,8 @@ final class ShipCamp {
             st.lastWork = now;
         }
         Found f = FOUND.get(ship.id);
-        boolean nothing = f != null && f.coal.isEmpty() && f.logs.isEmpty() && f.stone.isEmpty();
+        // "Nada" = nada do que ainda falta: só faltando balas e sem pedra por perto, não adianta ficar cortando árvore.
+        boolean nothing = f != null && !useful(ship, f);
         boolean done = ShipSupply.full(ship) || ShipSupply.lacking(ship).isEmpty() && nothing;
         if (done || nothing || now - st.parkedSince > CAMP_MAX) {
             if (rope.phase == ShipRope.Phase.MOORED) {
@@ -136,6 +137,14 @@ final class ShipCamp {
     }
 
     // ------------------------------------------------------------------ trabalho
+
+    /** Há em volta algo que ainda serve (carvão: minério ou árvore; balas: pedra; reparo: árvore)? */
+    private static boolean useful(AeroShip ship, Found f) {
+        boolean coal = ship.coal < ShipSupply.COAL_CAP && (!f.coal.isEmpty() || !f.logs.isEmpty());
+        boolean balls = !ship.cannons.isEmpty() && ship.ammo < ShipSupply.AMMO_CAP && !f.stone.isEmpty();
+        boolean wood = ship.repairStock < ShipSupply.REPAIR_CAP && !f.logs.isEmpty();
+        return coal || balls || wood;
+    }
 
     /** Frações de trabalho ainda não convertidas em blocos (por nave). Transitório. */
     private static final Map<Integer, double[]> ACC = new HashMap<>();
