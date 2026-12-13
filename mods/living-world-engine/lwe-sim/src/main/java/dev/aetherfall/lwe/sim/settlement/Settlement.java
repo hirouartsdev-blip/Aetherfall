@@ -41,8 +41,12 @@ public final class Settlement {
             Farm.CODEC.optionalFieldOf("farm").forGetter(s -> Optional.of(s.farm)),
             Survey.CODEC.optionalFieldOf("survey", Survey.NONE).forGetter(Settlement::survey),
             Building.CODEC.listOf().optionalFieldOf("buildings", List.of()).forGetter(s -> List.copyOf(s.buildings)),
-            SettlementTier.CODEC.optionalFieldOf("tier", SettlementTier.CAMP).forGetter(Settlement::tier)
-    ).apply(i, (id, name, faction, center, radius, residents, leader, stock, ledger, farm, survey, buildings, tier) -> {
+            SettlementTier.CODEC.optionalFieldOf("tier", SettlementTier.CAMP).forGetter(Settlement::tier),
+            Codec.LONG.listOf().optionalFieldOf("roads", List.of()).forGetter(s -> List.copyOf(s.roads)),
+            Codecs.UUID_CODEC.listOf().optionalFieldOf("roaded", List.of()).forGetter(s -> List.copyOf(s.roaded)),
+            Codec.LONG.optionalFieldOf("empty_since", -1L).forGetter(Settlement::emptySince)
+    ).apply(i, (id, name, faction, center, radius, residents, leader, stock, ledger, farm, survey, buildings, tier,
+                roads, roaded, emptySince) -> {
         Inventory inv = stock.orElseGet(() -> new Inventory(DEFAULT_STOCKPILE_SLOTS));
         // Saves sem livro-caixa: o estoque que já existia vira saldo de abertura.
         Settlement st = new Settlement(id, name, faction, center, radius, residents, leader, inv,
@@ -51,6 +55,9 @@ public final class Settlement {
         st.survey = survey;
         st.buildings.addAll(buildings);
         st.tier = tier;
+        st.roads.addAll(roads);
+        st.roaded.addAll(roaded);
+        st.emptySince = emptySince;
         return st;
     }));
 
@@ -67,6 +74,12 @@ public final class Settlement {
     private Farm farm = Farm.camp();
     private Survey survey = Survey.NONE;
     private final List<Building> buildings = new ArrayList<>();
+    /** Blocos de estrada já feitos (posição empacotada do mundo; quem empacota é a camada do jogo). */
+    private final Set<Long> roads = new LinkedHashSet<>();
+    /** Construções cuja porta já está ligada à estrada. */
+    private final Set<UUID> roaded = new LinkedHashSet<>();
+    /** Desde quando (tick) não mora ninguém aqui; -1 enquanto tem gente. */
+    private long emptySince = -1;
 
     public Settlement(UUID id, String name, Optional<Key> faction, Location center, int radius,
                       List<UUID> residents, Optional<UUID> leader) {
@@ -141,6 +154,16 @@ public final class Settlement {
         if (leader.filter(persona::equals).isPresent()) leader = Optional.empty();
         return residents.remove(persona);
     }
+
+    /** Estrada da vila: posições (empacotadas) dos blocos de caminho já feitos. */
+    public Set<Long> roads() { return roads; }
+    /** Construções que já têm caminho da porta até a estrada (ou que não precisam). */
+    public Set<UUID> roaded() { return roaded; }
+
+    public long emptySince() { return emptySince; }
+    public void setEmptySince(long tick) { this.emptySince = tick; }
+    /** Ruína: ninguém mora aqui. As construções e o que sobrou do estoque ficam para quem vier ocupar. */
+    public boolean abandoned() { return emptySince >= 0; }
 
     public List<UUID> residentList() {
         return new ArrayList<>(residents);

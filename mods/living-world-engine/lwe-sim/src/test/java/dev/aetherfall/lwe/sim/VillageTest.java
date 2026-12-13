@@ -275,6 +275,24 @@ class VillageTest {
     }
 
     @Test
+    void aWellOnlyOtherSpeciesBuildDoesNotStopTheQueue() {
+        // Goblins e Pillagers: o planejador pedia um poço (só os Villagers têm planta de poço) e nunca mais fazia casa.
+        WorldSim w = world(12);
+        BuildingPlan well = new BuildingPlan(new BuildingDef(Key.lwe("well"), BuildingFunction.WELL, new Key("minecraft", "village/well"),
+                List.of(VILLAGER), 0), 3, 3, 3, 10, Map.of(), Set.of(), 0, 10, Set.of());
+        w.setBlueprints(new dev.aetherfall.lwe.sim.build.Blueprints(List.of(HOUSE, FARM, WORKSHOP, well), List.of()));
+        Settlement s = village(w, 7, 0);
+        built(s, HOUSE, 3);
+        built(s, FARM, 1);
+        built(s, WORKSHOP, 1);
+        Key goblin = Key.lwe("goblin");
+        var need = dev.aetherfall.lwe.sim.build.SettlementPlanner.need(s, w.blueprints(), 7, goblin);
+        assertTrue(need.isEmpty() || need.get().function() != BuildingFunction.WELL, "não pede poço que o Goblin não sabe fazer: " + need);
+        var villagers = dev.aetherfall.lwe.sim.build.SettlementPlanner.need(s, w.blueprints(), 7, VILLAGER);
+        assertEquals(BuildingFunction.WELL, villagers.map(n -> n.function()).orElse(null), "o Villager faz o poço: " + villagers);
+    }
+
+    @Test
     void tierSurvivesSaveAndLoad() {
         WorldSim w = world(10);
         Settlement s = village(w, 3, 1);

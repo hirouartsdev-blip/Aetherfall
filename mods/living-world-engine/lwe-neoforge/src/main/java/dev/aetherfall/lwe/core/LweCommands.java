@@ -102,6 +102,7 @@ public final class LweCommands {
                                                 dev.aetherfall.lwe.sim.settlement.SettlementTier.values()).map(t -> t.name().toLowerCase(Locale.ROOT)), b))
                                         .executes(LweCommands::settlementTier)))
                         .then(Commands.literal("arrive").executes(LweCommands::settlementArrive))
+                        .then(Commands.literal("trader").executes(LweCommands::settlementTrader))
                         .then(Commands.literal("populate")
                                 .then(Commands.argument("species", ResourceLocationArgument.id())
                                         .suggests((c, b) -> SharedSuggestionProvider.suggestResource(
@@ -393,6 +394,19 @@ public final class LweCommands {
         return p.isPresent() ? 1 : 0;
     }
 
+    /** Faz o comerciante passar agora (teste e administração): só vem se houver vila de comerciante perto e em paz. */
+    private static int settlementTrader(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
+        WorldSim sim = sim();
+        Settlement s = settlementHere(c, sim);
+        var v = sim.traderVisit(s, now(c));
+        if (v.isEmpty()) throw new SimpleCommandExceptionType(Component.literal("Nenhum comerciante veio: a vila precisa ser Aldeia ou mais, "
+                + "com uma vila de comerciante perto e sem guerra")).create();
+        String from = sim.communities().settlement(v.get().from()).map(Settlement::name).orElse("?");
+        c.getSource().sendSuccess(() -> Component.literal("Comerciante de " + from + ": vendeu " + v.get().bought() + ", levou " + v.get().paid()), true);
+        LweServer.get().ifPresent(LweServer::markDirty);
+        return 1;
+    }
+
     private static int settlementInfo(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
         WorldSim sim = sim();
         Settlement s = settlementHere(c, sim);
@@ -403,7 +417,8 @@ public final class LweCommands {
                     .ifPresent(p -> jobs.merge(p.profession().map(Key::path).orElse("sem profissão"), 1, Integer::sum));
         }
         src.sendSystemMessage(Component.literal("§6" + s.name() + "§r · " + s.faction().map(Key::toString).orElse("sem facção")
-                + " · raio " + s.radius() + " · " + s.residents().size() + " moradores " + jobs));
+                + " · raio " + s.radius() + " · " + s.residents().size() + " moradores " + jobs
+                + (s.abandoned() ? " · §cruína há " + (now(c) - s.emptySince()) / 24000 + " dias§r (um grupo novo pode ocupar)" : "")));
         Inventory stock = s.stockpile();
         src.sendSystemMessage(Component.literal(String.format(Locale.ROOT, "Estoque: %d/%d pilhas · %s",
                 stock.usedSlots(), stock.slots(), stock.isEmpty() ? "vazio" : stock.asMap())));
@@ -443,6 +458,24 @@ public final class LweCommands {
         var supplies = sim.villages().suppliesMissing(s);
         if (!tier.supplies().isEmpty()) src.sendSystemMessage(Component.literal("Reserva do nível " + new java.util.TreeMap<>(sim.villages().suppliesFor(s))
                 + (supplies.isEmpty() ? " · §acompleta§r" : " · falta " + new java.util.TreeMap<>(supplies))));
+        LweServer.get().flatMap(LweServer::lookout).ifPresent(l -> {
+            var who = l.lookoutOf(s).flatMap(id -> sim.personas().get(id)).map(x -> x.name()).orElse(null);
+            var seen = l.alertOf(s, now(c));
+            if (who != null || seen.isPresent())
+                src.sendSystemMessage(Component.literal("Vigia: " + (who == null ? "ninguém na torre" : who + " na torre")
+                        + seen.map(v -> String.format(Locale.ROOT, " · §cALERTA§r: ameaça vista em %.0f %.0f %.0f", v.x, v.y, v.z)).orElse("")));
+        });
+        long roadDone = s.buildings().stream().filter(b -> s.roaded().contains(b.id())).count();
+        src.sendSystemMessage(Component.literal("Estradas: " + s.roads().size() + " blocos de caminho · " + roadDone + " construções já ligadas"));
+        {
+            var visit = sim.lastTrade(s);
+            var from = sim.tradeSources(s);
+            String line = visit.map(v -> "último há " + Math.max(0, (now(c) - v.tick()) / 24000) + " dias, trouxe " + v.bought()
+                    + " e levou " + v.paid()).orElse("nunca veio");
+            String origin = from.isEmpty() ? " · nenhuma vila de comerciante perto e em paz" : " · vem de " + from.get(0).name();
+            src.sendSystemMessage(Component.literal("Comerciante: " + line + origin
+                    + (s.tier().ordinal() < dev.aetherfall.lwe.sim.settlement.SettlementTier.HAMLET.ordinal() ? " (só visita a partir de Aldeia)" : "")));
+        }
         for (var b : s.buildings()) {
             src.sendSystemMessage(Component.literal(String.format(Locale.ROOT, "Obra %s · %s · %d/%d no papel · %d no mundo · lote %d, %s, %d%s",
                     b.plan().path(), b.stage().name().toLowerCase(Locale.ROOT), b.done(), b.steps(), b.placed(), b.x(),

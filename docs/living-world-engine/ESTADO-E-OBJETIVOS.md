@@ -1,6 +1,6 @@
 # Living World Engine — estado atual e objetivos (para continuar em outra conta ou sessão)
 
-Atualizado em 2026-12-13. Leia este arquivo primeiro. Depois, [README.md](README.md) (decisões) e [aprovacoes.md](aprovacoes.md) (tudo o que o dono do pack aprovou ou rejeitou).
+Atualizado em 2026-12-13 (fim do dia). Leia este arquivo primeiro. Depois, [README.md](README.md) (decisões) e [aprovacoes.md](aprovacoes.md) (tudo o que o dono do pack aprovou ou rejeitou).
 
 ## Onde está
 
@@ -12,7 +12,12 @@ Atualizado em 2026-12-13. Leia este arquivo primeiro. Depois, [README.md](README
 - **Branches de trabalho (duas IAs em paralelo):**
   - `claude/living-world-engine-phase-1-kpfpn4`: núcleo, economia, construções, facções e guerra em terra. Também contém tudo do outro branch (juntado em 2026-12-13).
   - `claude/great-ramanujan-j45teh`: naves (IA tática de combate, corda da tripulação, animações).
-- **Divisão do trabalho combinada com o dono:** uma IA cuida das **naves**; a outra cuida das **outras etapas** e não mexe em `ship/aero/`.
+  - `claude/lwe-guardas-bombados`: guardas Villager, Campeão (bombado), armaduras nos modelos, Better Combat opcional, pose de luneta do vigia, arco/besta nas costas do vigia, pescador ([17](17-guardas-e-campeao.md)).
+- **Divisão do trabalho combinada com o dono (três IAs):**
+  - naves: só a IA das naves mexe em `ship/aero/`;
+  - guardas, bombados e animações: a IA do branch `claude/lwe-guardas-bombados`;
+  - vilas, construção, economia, facções e guerra em terra: esta IA (`claude/living-world-engine-phase-1-kpfpn4`).
+- **Combinado entre as IAs:** o vigia da torre é reconhecido pela luneta na mão principal; a troca de armas da IA dos guardas não pode tirar a luneta dele.
 - **Antes de começar:** faça `git fetch` e junte o outro branch (`git merge`) para não perder o trabalho de ninguém.
 
 ### Atenção: classes de construção
@@ -69,39 +74,56 @@ Um mundo vivo no Aetherfall. Civilizações existem sem o jogador: crescem, cons
 | Fazenda planta o que as obras pedem (trigo para o feno); moradores chegam mais rápido com várias camas vazias | Pronto; teste na simulação | [15](15-mineracao-e-vila.md) |
 | Guia para o teste num servidor separado (instalação, mundo novo, configuração, comandos) | Pronto | [16](16-servidor-de-teste.md) |
 | Todos fogem de creeper a 12 blocos (o guarda não luta com ele); Enderman só é ameaça quando está bravo | Pronto | [15](15-mineracao-e-vila.md) |
+| Estradas: construtores abrem caminho de terra da porta de cada casa até a vila, aplainam e põem escada de pedra (paga do estoque) onde a subida é alta; desviam de construções de jogador | Pronto; testado dentro do jogo | [15](15-mineracao-e-vila.md#estradas-e-ruínas-2026-12-13) |
+| Vila sem ninguém vira ruína (3 dias); um grupo novo ocupa a ruína antes de alguém fundar outra vila; ruínas contam no limite do servidor | Pronto; testado na simulação e dentro do jogo | [15](15-mineracao-e-vila.md#estradas-e-ruínas-2026-12-13) |
+| Vigia da torre: guarda sobe a torre pronta, fica lá em cima com a luneta, vê inimigos até 150 blocos (inclusive voando), toca o sino; guardas lutam e os outros correm para casa | Pronto; testado dentro do jogo | [15](15-mineracao-e-vila.md#vigia-da-torre-2026-12-13) |
+| Construções próprias de Goblins e Ogros (cabana, oficina, depósito, torre de vigia, casa comprida), geradas por `art/goblin_structs.py` | Feito; falta foto no jogo para o dono aprovar | [15](15-mineracao-e-vila.md#construções-dos-goblins-e-ogros-2026-12-13) |
+| Fila de obras não trava mais quando a aldeia pede algo que só outra espécie sabe construir (poço, mercado); depósito e torre de vigia para qualquer espécie com 6 moradores; Pillagers fazem lavoura | Pronto; teste na simulação | [15](15-mineracao-e-vila.md#construções-dos-goblins-e-ogros-2026-12-13) |
 | Povoados surgem sozinhos (Villager, Goblin/Ogro, Pillager) pelo bioma, perto de jogadores mas fora da vista, só em área carregada, natural e plana | Pronto; testado na simulação e o terreno dentro do jogo; falta teste no pack | [15](15-mineracao-e-vila.md#povoados-que-surgem-sozinhos) |
+
+## Metas
+
+1. **Meta 1 — vilas jogáveis (agora):** vilas de Villagers, Goblins/Ogros e Pillagers surgem sozinhas, crescem, constroem, mineram, se defendem e viram ruína quando morrem. Falta só o teste de crescimento no pack e as fotos.
+2. **Meta 2 — naves com objetivos (IA das naves):** patrulha, caça, batalha tática, recuo, queda e destroços, gastando o estoque da facção.
+3. **Meta 3 — guerra completa:** cercos, destruição de construções, paz, trégua, patrulhas, emboscadas e caravanas atacadas.
+4. **Meta 4 — unidades novas (Fase 5):** Campeão (com a IA dos guardas), Pillager bombado, mecânico, estudioso, mago (Iron's Spells) e Golem.
+5. **Meta 5 — servidor:** teste com jogadores reais no pack completo, medida de desempenho, guia de instalação.
 
 ## O que falta (em ordem)
 
-Naves (com a outra IA):
-- Gravar a batalha com IA tática: naves em alturas e distâncias diferentes, uma vê a outra de longe, aproxima, quem está em desvantagem recua e a outra persegue.
-- Testar no pack completo: explosão sem tripulação, conserto que devolve os ajustes do bloco.
-- Ligar os controles por alavanca da `pillager_airship` (ela não tem timão; o mapeamento está em [13](13-naves.md)).
-- Munição, carvão e material de conserto saindo do estoque da facção.
+Esta IA (vilas, construção, economia, guerra em terra):
+1. **Teste de crescimento no pack** num mundo novo (`lwe-civ`): aldeia Goblin e acampamento Pillager crescendo por alguns dias de jogo. Ainda não rodou (o teste no mundo antigo esbarrou em estruturas e água em todo lugar).
+2. **Fotos das construções Goblin/Ogro** dentro do jogo, para o dono aprovar ou pedir mudanças.
+3. **Pescador na economia** (pedido da IA dos guardas): pesca render peixe longe dos jogadores, vila escolher pescadores sozinha, pescador ajudar na obra em aldeia pequena.
+4. **E6d — depósito:** bloco com o estoque da sociedade; roubar ou doar gera memória nos NPCs.
+5. **Guerra:** destruir construções, cercos, paz e trégua, patrulhas, emboscadas.
+6. **Caravanas** entre vilas da mesma facção e com aliados.
+7. Fabricar flechas; terra cavada passando pelo estoque; roubo de animal gerar memória.
+8. Estruturas dos mods que ainda não dá para construir (tendas Illager do Dungeons Arise, torres de mago do Terralith, postos do Kings and Monsters): ver se dá para trocar só os blocos que faltam.
+9. Teste multiplayer com cliente real e medição de desempenho.
 
-Outras etapas (esta IA). Pedidos do dono em 2026-12-13, que entram na ordem abaixo:
-- **Evolução da vila:** acampamento → aldeia → vila → cidade, com exigências (população, comida, construções, segurança) e o que cada nível libera.
-- **Mineração:** grupos de 2 ou 3 procuram uma caverna, mineram um pouco e voltam para a base. Não voltam só porque anoiteceu. Se houver um guarda no grupo, ele luta e defende os mineiros dentro da caverna; depois todos voltam.
-- **Vila prepara suprimentos:** guardar munição, comida e materiais prontos para quem vai chegar (tropas, naves, viajantes).
-- **Planejamento e preparo do terreno:** antes de construir, aplainar o lote e fazer fundação até o chão, para nenhuma construção ficar flutuando nem enterrada. Planejar onde vai cada prédio, os guardas e o crescimento.
+IA das naves: veja [14-pendencias-e-planos](14-pendencias-e-planos.md) (batalha tática gravada, controles por alavanca da `pillager_airship`, munição e carvão do estoque da facção, naves com objetivos).
 
-1. ~~G1 — guerra em terra~~: feito ([14](14-guerra.md)). Falta: destruir construções, cercos, paz e trégua, patrulhas e emboscadas.
-2. ~~Preparo do terreno e fundação~~: feito ([11](11-construcoes.md#preparo-do-terreno-2026-12-13)). Falta: terra cavada e usada passar pelo estoque; teste no terreno real do pack.
-3. ~~Mineração em grupo~~: feito ([15](15-mineracao-e-vila.md)).
-4. ~~Evolução da vila e reserva de suprimentos~~: feito ([15](15-mineracao-e-vila.md)). Falta: fabricar flechas; reserva com a madeira da região.
-5. ~~Captura de animais com guia até o estábulo~~: feito ([15](15-mineracao-e-vila.md#animais-levados-na-guia-até-o-estábulo)). Falta: roubo de animal da vila gerar memória.
-6. ~~Trabalhadores no canteiro de obra e madeira da região~~: feito. Falta: fotos do vilarejo crescendo (em andamento) e teste das construções do Moog's/Arise no pack.
-7. **E6d — depósito:** bloco com o estoque da sociedade; roubar ou doar gera memória nos NPCs.
-8. Ruas entre as casas.
-- **Prioridade agora (pedido do dono, 2026-12-13): vilas jogáveis.** Vilas surgindo sozinhas (feito), vila crescendo sem travar até virar Aldeia (fornalha, vidro, tochas, abrigo de noite; rodando o teste), construções dos Goblins e Ogros (rascunho), mundo de teste separado. As naves com objetivos ficam com a outra IA (texto de passagem em [14-pendencias-e-planos](14-pendencias-e-planos.md)).
-9. **Fase 5 — unidades novas:** Villager bombado (Campeão), Pillager bombado (Bruto), Pillager mecânico, Pillager estudioso, Pillager mago (Iron's Spells, opcional), Golem dos Pillagers. Modelos e texturas próprios, mostrados ao dono antes.
-10. Teste multiplayer com cliente real no pack completo (ainda não foi feito).
-11. Aeronautics Horizons (mod separado que renderiza naves de longe): aprovado como ideia, para depois. Veja [07](07-aeronautics-horizons.md).
+IA dos guardas: veja [17](17-guardas-e-campeao.md) (Campeão, armaduras, Better Combat, luneta, arco nas costas, pescador).
+
+Para depois: Aeronautics Horizons (mod separado que renderiza naves de longe), aprovado como ideia. Veja [07](07-aeronautics-horizons.md).
+
+### Já feito (histórico)
+
+G1 guerra em terra ([14](14-guerra.md)); preparo do terreno ([11](11-construcoes.md)); mineração em grupo, evolução da vila, reserva de suprimentos, captura de animais, estradas, ruínas e vigia ([15](15-mineracao-e-vila.md)); trabalhadores no canteiro e madeira da região ([11](11-construcoes.md)).
+
+## Limitações conhecidas
+
+- O teste do pescador e do criador às vezes falha por acaso (teste instável; o código funciona).
+- Os testes dentro do jogo usam jogadores falsos; ainda não houve teste com jogador real.
+- FA+ Player e Fresh Moves servem só de referência visual (licença não permite copiar).
+- Longe dos jogadores tudo é calculado em números; as construções só aparecem bloco a bloco quando há jogador perto.
 
 ## Decisões em aberto
 
 - **D3:** os Ogros próprios substituem os do Kings and Monsters? O dono gostou das texturas, mas não respondeu formalmente.
 - Oficina/hangar das naves: a `engineering_house` foi rejeitada; falta escolher outra.
+- Construções Goblin/Ogro próprias: aguardam aprovação do dono pelas fotos.
 
 ## Como testar
 

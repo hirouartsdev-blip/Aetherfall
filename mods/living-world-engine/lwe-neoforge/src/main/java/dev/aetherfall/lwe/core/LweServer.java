@@ -54,6 +54,8 @@ public final class LweServer {
     private final RegionSurveyor surveyor;
     private final dev.aetherfall.lwe.world.Founder founder;
     private final dev.aetherfall.lwe.build.BuildPlacer placer;
+    private final dev.aetherfall.lwe.build.RoadBuilder roads;
+    private final dev.aetherfall.lwe.build.Lookout lookout;
     private final dev.aetherfall.lwe.gather.WoodCutter woodCutter;
     private final dev.aetherfall.lwe.gather.Herder herder;
     private long lastTickNanos;
@@ -68,6 +70,8 @@ public final class LweServer {
         this.embodiment = sim == null ? null : new EmbodimentManager(server, sim, scheduler);
         this.surveyor = sim == null ? null : new RegionSurveyor(server, sim, scheduler);
         this.placer = sim == null ? null : new dev.aetherfall.lwe.build.BuildPlacer(server, sim, scheduler);
+        this.roads = sim == null ? null : new dev.aetherfall.lwe.build.RoadBuilder(server, sim, scheduler);
+        this.lookout = sim == null ? null : new dev.aetherfall.lwe.build.Lookout(server, sim, scheduler);
         this.woodCutter = sim == null ? null : new dev.aetherfall.lwe.gather.WoodCutter(server, sim, scheduler);
         this.herder = sim == null ? null : new dev.aetherfall.lwe.gather.Herder(server, sim, scheduler);
         this.founder = sim == null ? null : new dev.aetherfall.lwe.world.Founder(server, sim, scheduler);
@@ -87,6 +91,13 @@ public final class LweServer {
     /** Lavouras e animais lidos do datapack. O livro de comida é remontado quando as receitas também estiverem prontas. */
     public static void setBuildingDefinitions(List<BuildingDef> defs) {
         buildingDefs = List.copyOf(defs);
+    }
+
+    private static volatile List<dev.aetherfall.lwe.sim.economy.TradeDef> tradeDefs = List.of();
+
+    /** Comerciantes das facções (osso, corantes e outros materiais que a vila não tira da região). */
+    public static void setTradeDefinitions(List<dev.aetherfall.lwe.sim.economy.TradeDef> defs) {
+        tradeDefs = List.copyOf(defs);
     }
 
     public static void setFoodDefinitions(List<CropDef> c, List<AnimalDef> a, List<GatherDef> g) {
@@ -176,6 +187,16 @@ public final class LweServer {
     private void rebuildBlueprints(dev.aetherfall.lwe.sim.economy.FoodBook food, List<GatherDef> okGather) {
         java.util.Set<Key> base = new java.util.HashSet<>();
         okGather.forEach(g -> base.add(g.item()));
+        // O que os comerciantes vendem também é material de partida (chega pronto, por comércio).
+        java.util.List<dev.aetherfall.lwe.sim.economy.TradeDef> okTrade = new java.util.ArrayList<>();
+        for (var d : tradeDefs) {
+            var sells = d.sells().stream().filter(o -> ItemCatalogs.exists(o.item())).toList();
+            var buys = d.buys().stream().filter(o -> ItemCatalogs.exists(o.item())).toList();
+            if (sells.isEmpty() || buys.isEmpty()) { LivingWorld.LOG.info("Living World: comerciante {} ignorado — itens não existem", d.id()); continue; }
+            okTrade.add(new dev.aetherfall.lwe.sim.economy.TradeDef(d.id(), d.faction(), sells, buys, d.everyDays(), d.range()));
+            sells.forEach(o -> base.add(o.item()));
+        }
+        sim.setTradeDefinitions(okTrade);
         food.crops().forEach(c -> { base.add(c.seed()); base.add(c.product()); });
         food.animals().forEach(a -> { a.meat().forEach(d -> base.add(d.item())); a.product().ifPresent(d -> base.add(d.item())); });
         blueprintBlocks.clear();
@@ -305,6 +326,10 @@ public final class LweServer {
     }
 
     /** Marca para salvar no próximo salvamento automático do mundo. */
+    public java.util.Optional<dev.aetherfall.lwe.build.Lookout> lookout() { return java.util.Optional.ofNullable(lookout); }
+
+    public java.util.Optional<dev.aetherfall.lwe.build.RoadBuilder> roads() { return java.util.Optional.ofNullable(roads); }
+
     public void markDirty() {
         if (sim != null) saved.setDirty();
     }

@@ -1,0 +1,40 @@
+{
+ "_comentario": "Nave azul nas cores da Guilda dos Mercadores (Villagers), pedido do dono do pack: azul-claro vira branco, azul-escuro continua azul, ciano vira azul-claro. Mesmo arquivo de blocos do airship.",
+ "base": "airship",
+ "recolor": {
+  "aeronautics:light_blue_envelope": "aeronautics:white_envelope",
+  "aeronautics:light_blue_envelope_encased_shaft": "aeronautics:white_envelope_encased_shaft",
+  "aeronautics:cyan_envelope": "aeronautics:light_blue_envelope",
+  "minecraft:light_blue_wool": "minecraft:white_wool"
+ },
+ "remove": [
+  [
+   17,
+   4,
+   5
+  ]
+ ],
+ "cannons": [
+  {
+   "pos": [
+    12,
+    4,
+    2
+   ],
+   "facing": "north"
+  },
+  {
+   "pos": [
+    12,
+    4,
+    8
+   ],
+   "facing": "south"
+  }
+ ],
+ "lookout": [
+  21,
+  4,
+  5
+ ]
+}

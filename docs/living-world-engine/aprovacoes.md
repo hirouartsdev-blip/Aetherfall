@@ -175,6 +175,15 @@ ideia é sentir q tudo é interligado" — "Pode usar tudo".
   Kings and Monsters e outros), a estrutura é usada como está, sem trocar madeira nem acrescentar blocos.
 - Goblins e Ogros: além do que existe no pack, o Living World cria estruturas próprias no estilo deles.
 
+## Pedidos de 2026-12-13
+
+- **Estradas na vila:** os NPCs abrem caminhos entre as casas, aplainando o desnível, "passando a pá"
+  (caminho de terra) e pondo escada onde não dá para subir ou para chegar na porta de uma casa.
+- **Reaproveitar vilas:** o servidor vai durar muito; não pode ser poluído por vilas. Vilas vazias devem
+  ser reaproveitadas.
+- **Torre de vigia:** com um vigia lá em cima, a vila enxerga inimigos até 150 blocos, inclusive
+  inimigos voando (naves, monstros voadores).
+
 ## Guardas, Campeão, Pillager e Villagers com corpo de jogador (2026-12-13)
 
 Resposta do dono depois das fotos: "Aprovado".

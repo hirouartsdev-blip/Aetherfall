@@ -51,21 +51,25 @@ public final class SettlementPlanner {
             for (BuildingFunction f : next.buildings()) {
                 // Sem planta que a espécie saiba construir (ex.: torre de Villager só vem de mods do pack), não
                 // trava a fila: o nível também não pede (ver VillageService.check).
-                if (!has[f.ordinal()] && bp.canBuild(f, species)) return Optional.of(new Need(f, "para virar " + next.label()));
+                if (!has[f.ordinal()] && bp.canBuild(f, species, s.tier())) return Optional.of(new Need(f, "para virar " + next.label()));
             }
         }
-        if (residents >= 6 && !has[BuildingFunction.FARM.ordinal()] && bp.canBuild(BuildingFunction.FARM, species)) return Optional.of(new Need(BuildingFunction.FARM, "lavoura construída"));
+        if (residents >= 6 && !has[BuildingFunction.FARM.ordinal()] && bp.canBuild(BuildingFunction.FARM, species, s.tier())) return Optional.of(new Need(BuildingFunction.FARM, "lavoura construída"));
         boolean animals = s.farm().herds().stream().anyMatch(h -> h.adults() > 0);
-        if (animals && !has[BuildingFunction.PEN.ordinal()] && bp.canBuild(BuildingFunction.PEN, species)) return Optional.of(new Need(BuildingFunction.PEN, "estábulo para os animais"));
-        if (residents >= 8 && !has[BuildingFunction.WORKSHOP.ordinal()] && bp.canBuild(BuildingFunction.WORKSHOP, species)) return Optional.of(new Need(BuildingFunction.WORKSHOP, "oficina"));
-        if (species.path().equals("illager") && !has[BuildingFunction.WATCHTOWER.ordinal()] && bp.canBuild(BuildingFunction.WATCHTOWER, species))
+        if (animals && !has[BuildingFunction.PEN.ordinal()] && bp.canBuild(BuildingFunction.PEN, species, s.tier())) return Optional.of(new Need(BuildingFunction.PEN, "estábulo para os animais"));
+        if (residents >= 8 && !has[BuildingFunction.WORKSHOP.ordinal()] && bp.canBuild(BuildingFunction.WORKSHOP, species, s.tier())) return Optional.of(new Need(BuildingFunction.WORKSHOP, "oficina"));
+        if (residents >= 6 && !has[BuildingFunction.STORAGE.ordinal()] && bp.canBuild(BuildingFunction.STORAGE, species, s.tier()))
+            return Optional.of(new Need(BuildingFunction.STORAGE, "depósito"));
+        if (residents >= 6 && !has[BuildingFunction.WATCHTOWER.ordinal()] && bp.canBuild(BuildingFunction.WATCHTOWER, species, s.tier()))
             return Optional.of(new Need(BuildingFunction.WATCHTOWER, "torre de vigia"));
-        if (residents >= 6 && !has[BuildingFunction.WELL.ordinal()] && bp.plans().stream().anyMatch(p -> p.def().function() == BuildingFunction.WELL))
+        // Poço e mercado só se a espécie sabe construir: senão a fila parava num pedido que ninguém atende (Goblins e
+        // Pillagers não tinham poço e nunca mais faziam casa).
+        if (residents >= 6 && !has[BuildingFunction.WELL.ordinal()] && bp.canBuild(BuildingFunction.WELL, species, s.tier()))
             return Optional.of(new Need(BuildingFunction.WELL, "poço"));
-        if (residents >= 12 && !has[BuildingFunction.MARKET.ordinal()] && bp.plans().stream().anyMatch(p -> p.def().function() == BuildingFunction.MARKET))
+        if (residents >= 12 && !has[BuildingFunction.MARKET.ordinal()] && bp.canBuild(BuildingFunction.MARKET, species, s.tier()))
             return Optional.of(new Need(BuildingFunction.MARKET, "banca de mercado"));
-        if (residents >= 20 && !has[BuildingFunction.LIBRARY.ordinal()] && bp.canBuild(BuildingFunction.LIBRARY, species)) return Optional.of(new Need(BuildingFunction.LIBRARY, "biblioteca"));
-        if (residents >= 20 && !has[BuildingFunction.TEMPLE.ordinal()] && bp.canBuild(BuildingFunction.TEMPLE, species)) return Optional.of(new Need(BuildingFunction.TEMPLE, "templo"));
+        if (residents >= 20 && !has[BuildingFunction.LIBRARY.ordinal()] && bp.canBuild(BuildingFunction.LIBRARY, species, s.tier())) return Optional.of(new Need(BuildingFunction.LIBRARY, "biblioteca"));
+        if (residents >= 20 && !has[BuildingFunction.TEMPLE.ordinal()] && bp.canBuild(BuildingFunction.TEMPLE, species, s.tier())) return Optional.of(new Need(BuildingFunction.TEMPLE, "templo"));
         // Camas sobrando chamam moradores novos (até o teto do nível).
         if (beds < Math.min(residents + 2, s.tier().maxResidents()))
             return Optional.of(new Need(BuildingFunction.HOUSING, "camas para quem vai chegar"));
@@ -94,7 +98,7 @@ public final class SettlementPlanner {
         BuildingFunction f = need.get().function();
         List<BuildingPlan> options = new ArrayList<>();
         for (BuildingPlan p : bp.plans()) {
-            if (p.def().function() != f || !p.buildable() || !p.def().builtBy(species)) continue;
+            if (p.def().function() != f || !p.buildable() || !p.def().builtBy(species) || !p.def().allowedAt(s.tier())) continue;
             if (f == BuildingFunction.HOUSING && p.beds() == 0) continue; // moradia sem cama não abriga ninguém
             BuildingPlan local = bp.withWood(p, wood);
             if (feasible.test(local)) options.add(local);
@@ -166,6 +170,7 @@ public final class SettlementPlanner {
 
     /** Primeiro lote livre (sem contar {@code ignore}) que passa em {@code check}: {x, z, rotação}. */
     private static Optional<int[]> spot(Settlement s, BuildingPlan p, SplittableRandom random, Building ignore, LotCheck check) {
+        if (p.def().site() == BuildingSite.HILLSIDE) return hillside(s, p, random, ignore, check);
         int rotation = random.nextInt(4);
         boolean turned = (rotation & 1) == 1;
         int w = turned ? p.sizeZ() : p.sizeX(), d = turned ? p.sizeX() : p.sizeZ();
@@ -179,6 +184,49 @@ public final class SettlementPlanner {
                 int mz = cz + (int) Math.round(Math.sin(a) * (ring + d / 2.0));
                 int ox = mx - w / 2, oz = mz - d / 2;
                 if (!inside(s, ox, oz, w, d, cx, cz)) continue;
+                boolean free = s.buildings().stream().noneMatch(b -> b != ignore && b.overlaps(ox, oz, w, d, GAP));
+                if (free && check.ok(ox, oz, w, d, rotation)) return Optional.of(new int[] {ox, oz, rotation});
+            }
+        }
+        return Optional.empty();
+    }
+
+    /** Até onde, além do raio da vila, uma toca escavada pode ficar. */
+    static final int HILLSIDE_REACH = 24;
+    private static final int[] DEPTH_X = {0, -1, 0, 1}, DEPTH_Z = {1, 0, -1, 0};
+
+    /**
+     * Toca escavada: nos lugares de pedra exposta do levantamento (encosta, paredão, entrada de caverna)
+     * perto da vila, do mais perto para o mais longe, tentando as quatro direções da porta.
+     */
+    private static Optional<int[]> hillside(Settlement s, BuildingPlan p, SplittableRandom random, Building ignore, LotCheck check) {
+        double cx = s.center().x(), cz = s.center().z();
+        double reach = s.radius() + HILLSIDE_REACH;
+        List<dev.aetherfall.lwe.sim.economy.MineSite> sites = new ArrayList<>();
+        for (var m : s.survey().mines()) {
+            if (!m.at().dimension().equals(s.center().dimension())) continue;
+            double dx = m.at().x() - cx, dz = m.at().z() - cz;
+            if (dx * dx + dz * dz <= reach * reach) sites.add(m);
+        }
+        sites.sort(java.util.Comparator.comparingDouble(m -> {
+            double dx = m.at().x() - cx, dz = m.at().z() - cz;
+            return dx * dx + dz * dz;
+        }));
+        int first = random.nextInt(4);
+        for (var m : sites) {
+            for (int k = 0; k < 4; k++) {
+                int rotation = (first + k) & 3;
+                boolean turned = (rotation & 1) == 1;
+                int w = turned ? p.sizeZ() : p.sizeX(), d = turned ? p.sizeX() : p.sizeZ();
+                // A porta fica no ponto de pedra exposta e a toca entra na pedra, para o lado de trás da
+                // estrutura girada (local +z: 0 → +z, 1 → −x, 2 → −z, 3 → +x).
+                int depth = p.sizeZ() / 2 + 1;
+                int mx = (int) Math.floor(m.at().x()) + DEPTH_X[rotation] * depth;
+                int mz = (int) Math.floor(m.at().z()) + DEPTH_Z[rotation] * depth;
+                int ox = mx - w / 2, oz = mz - d / 2;
+                // Fora da praça: a toca não ocupa o meio da vila.
+                int icx = (int) Math.floor(cx), icz = (int) Math.floor(cz);
+                if (ox < icx + PLAZA && icx - PLAZA < ox + w && oz < icz + PLAZA && icz - PLAZA < oz + d) continue;
                 boolean free = s.buildings().stream().noneMatch(b -> b != ignore && b.overlaps(ox, oz, w, d, GAP));
                 if (free && check.ok(ox, oz, w, d, rotation)) return Optional.of(new int[] {ox, oz, rotation});
             }

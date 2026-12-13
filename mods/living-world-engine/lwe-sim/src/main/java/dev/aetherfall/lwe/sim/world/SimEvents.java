@@ -62,4 +62,7 @@ public final class SimEvents {
 
     /** Um animal selvagem foi levado na guia para o cercado. */
     public record AnimalCaptured(long tick, UUID settlement, dev.aetherfall.lwe.sim.id.Key animal) implements DomainEvent {}
+    /** Um comerciante de outra vila passou, vendeu e levou sobras como pagamento. */
+    public record TraderVisited(long tick, UUID settlement, UUID from, java.util.Map<dev.aetherfall.lwe.sim.id.Key, Integer> bought,
+                                java.util.Map<dev.aetherfall.lwe.sim.id.Key, Integer> paid) implements DomainEvent {}
 }

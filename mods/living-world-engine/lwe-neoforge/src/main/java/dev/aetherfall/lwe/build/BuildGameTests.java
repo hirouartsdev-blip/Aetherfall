@@ -219,4 +219,50 @@ public final class BuildGameTests {
         h.assertTrue(BuildPlacer.beds(h.getLevel(), b, bp).isEmpty(), "cama quebrada não conta");
         h.succeed();
     }
+
+    /** Toca 5×4×5: piso, paredes e teto de pedregulho; vão de dentro e a passagem da porta no meio da frente (z = 0). */
+    static Blueprint dugout() {
+        List<Blueprint.Block> all = new ArrayList<>();
+        List<BlockPos> clear = new ArrayList<>();
+        for (int y = 0; y < 4; y++) for (int x = 0; x < 5; x++) for (int z = 0; z < 5; z++) {
+            BlockPos p = new BlockPos(x, y, z);
+            boolean inside = y >= 1 && y <= 2 && x >= 1 && x <= 3 && z >= 1 && z <= 3;
+            boolean door = y >= 1 && y <= 2 && x == 2 && z == 0;
+            if (inside || door) clear.add(p);
+            else all.add(new Blueprint.Block(p, Blocks.COBBLESTONE.defaultBlockState(), null));
+        }
+        clear.sort(java.util.Comparator.<BlockPos>comparingInt(BlockPos::getY).reversed());
+        return new Blueprint(new Vec3i(5, 4, 5), all, clear);
+    }
+
+    @GameTest(template = "empty")
+    public static void caveHomeIsDugIntoARockFaceNotIntoAField(GameTestHelper h) {
+        meadow(h);
+        Blueprint bp = dugout();
+        BlockPos o = h.absolutePos(new BlockPos(2, 0, 2));
+        var flat = BuildPlacer.evaluateDugout(h.getLevel(), bp, o.getX(), o.getZ(), 0);
+        h.assertFalse(flat.ok(), "campo aberto não é encosta");
+        // Encosta de pedra de z = 2 para trás; na frente (z = 0 e 1) o campo continua.
+        for (int x = 0; x < 9; x++) for (int z = 2; z < 9; z++) for (int y = FLOOR - 1; y <= FLOOR + 4; y++)
+            h.setBlock(new BlockPos(x, y, z), Blocks.STONE);
+        var site = BuildPlacer.evaluateDugout(h.getLevel(), bp, o.getX(), o.getZ(), 0);
+        h.assertTrue(site.ok(), "porta para o campo e o resto na pedra serve: " + site.why());
+        h.assertTrue(site.y() == h.absolutePos(new BlockPos(0, FLOOR - 1, 0)).getY(), "piso no nível do chão da frente: " + site.y());
+        var backwards = BuildPlacer.evaluateDugout(h.getLevel(), bp, o.getX(), o.getZ(), 2);
+        h.assertFalse(backwards.ok(), "porta virada para dentro da pedra não serve");
+        Building b = new Building(UUID.randomUUID(), Key.lwe("test_dugout"), o.getX(), Building.UNSITED, o.getZ(), 0, 5, 5,
+                bp.blocks().size(), bp.blocks().size(), Map.of(), Map.of(), Building.Stage.BUILDING, 0, 0, "");
+        b.site(site.y());
+        int carved = BuildPlacer.carve(h.getLevel(), bp, b, 10_000);
+        h.assertTrue(carved == bp.clear().size(), "cavou o vão e a passagem da porta: " + carved);
+        BuildPlacer.place(h.getLevel(), b, bp, 10_000, Budget.unlimited());
+        h.assertTrue(b.placed() == bp.blocks().size(), "terminou: " + b.placed());
+        h.assertBlockPresent(Blocks.AIR, new BlockPos(4, FLOOR, 4));
+        h.assertBlockPresent(Blocks.AIR, new BlockPos(4, FLOOR + 1, 2)); // passagem da porta
+        h.assertBlockPresent(Blocks.COBBLESTONE, new BlockPos(2, FLOOR, 4)); // parede
+        h.assertBlockPresent(Blocks.COBBLESTONE, new BlockPos(4, FLOOR + 2, 4)); // teto
+        h.assertBlockPresent(Blocks.STONE, new BlockPos(4, FLOOR + 3, 4)); // a rocha por cima ficou
+        h.assertBlockPresent(Blocks.GRASS_BLOCK, new BlockPos(4, FLOOR - 1, 1)); // a frente não foi mexida
+        h.succeed();
+    }
 }
