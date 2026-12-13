@@ -127,11 +127,11 @@ final class ShipShoreWork {
             j = assign(level, ship, s, b, now);
             if (j == null) {
                 tools(b, null);
-                if (now % 200 == 0) LivingWorld.LOG.info("Living World: nave {}: {} sem trabalho (fila: {} minério, {} troncos, {} pedra)",
+                if (now % 200 == 0) LivingWorld.LOG.debug("Living World: nave {}: {} sem trabalho (fila: {} minério, {} troncos, {} pedra)",
                         ship.id, b.getName().getString(), s.found.coal.size(), s.found.logs.size(), s.found.stone.size());
                 return false;
             }
-            LivingWorld.LOG.info("Living World: nave {}: {} vai {} em {} (de pé em {})", ship.id, b.getName().getString(),
+            LivingWorld.LOG.debug("Living World: nave {}: {} vai {} em {} (de pé em {})", ship.id, b.getName().getString(),
                     j.kind, j.block.toShortString(), String.format(java.util.Locale.ROOT, "%.1f %.1f %.1f", j.stand.x, j.stand.y, j.stand.z));
             s.jobs.put(id, j);
             s.claimed.add(j.block);
@@ -221,7 +221,7 @@ final class ShipShoreWork {
             seen++;
             Vec3 stand = stand(level, p, kind);
             if (stand == null) {
-                LivingWorld.LOG.info("Living World: nave {}: sem lugar para ficar de pé junto de {} ({})", ship.id, p.toShortString(), level.getBlockState(p).getBlock());
+                LivingWorld.LOG.debug("Living World: nave {}: sem lugar para ficar de pé junto de {} ({})", ship.id, p.toShortString(), level.getBlockState(p).getBlock());
                 it.remove(); // inalcançável: tira da fila
                 continue;
             }
