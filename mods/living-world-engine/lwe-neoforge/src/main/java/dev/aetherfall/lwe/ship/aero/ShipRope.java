@@ -80,6 +80,8 @@ public final class ShipRope {
         double s; // distância ao longo da corda, a partir do carretel
         @Nullable Vec3 apex; // ponto mais alto do pulo para o convés (fixo, para o alvo não ficar mudando)
         boolean pastApex;
+        int walkStuck; // ticks andando até a corda sem chegar mais perto
+        double walkBest = Double.MAX_VALUE;
 
         Climber(UUID id, boolean down) {
             this.id = id;
@@ -434,7 +436,7 @@ public final class ShipRope {
         if (ship.winch == null || ship.hook == null) return "a nave não tem corda com gancho";
         if (o.phase != Phase.STOWED) return "a corda já está em uso (" + o.status + ")";
         List<UUID> crew = new ArrayList<>();
-        for (UUID id : ship.crew) if (body(id) != null && !first.contains(id)) crew.add(id);
+        for (UUID id : ship.crew) if (body(id) != null && !first.contains(id) && !ship.fallen.contains(id)) crew.add(id); // quem caiu está em terra
         if (crew.size() < 2) return "tripulação pequena demais: precisa de alguém na manivela e de quem desça";
         // Todos podem descer, até o capitão; só quem gira a manivela (o último) fica no convés para puxar a corda.
         // Quem desce no gancho é o penúltimo; numa nave de dois, é o próprio capitão (ele pilota a descida antes).
@@ -841,6 +843,7 @@ public final class ShipRope {
     private static boolean atEdge(ServerLevel level, AeroShip ship, CivilianBody b, Vec3 look) {
         Vec3 edge = ShipCrew.at(level, ship, board(ship));
         if (edge == null) return false;
+        if (!ShipLife.station(level, ship, b, board(ship), look)) return false; // ainda andando até a portinhola
         b.setDuty(edge, look);
         if (b.catching()) return b.clinging() && b.distanceToPostSqr() < 0.1; // escorregou: sobe de volta antes; segurando na beirada já serve
         b.setClimb(null);
@@ -925,7 +928,11 @@ public final class ShipRope {
                 Vec3 feet = grab.add(HANG).add(outward(level, ship, grab).scale(GRIP));
                 Vec3 foot = new Vec3(feet.x, groundY(level, feet), feet.z);
                 b.setDutyWalk(foot, grab);
-                if (b.distanceToPostSqr() < 0.5) {
+                // O pé da corda às vezes cai num bloco que não dá para pisar (o poste, uma cerca): quem já está a menos
+                // de 2 blocos e parou de chegar mais perto estica o braço e pega a corda dali mesmo.
+                double d = b.distanceToPostSqr();
+                if (d < c.walkBest - 0.05) { c.walkBest = d; c.walkStuck = 0; } else c.walkStuck++;
+                if (d < 0.5 || d < 4.5 && c.walkStuck > 60 && Math.abs(b.getY() - foot.y) < 1.5) {
                     c.step = Step.ON_ROPE;
                     c.s = len;
                     o.ashore.remove(c.id);
@@ -1010,6 +1017,7 @@ public final class ShipRope {
         if (k == null || ship.crank == null) return;
         Vec3 at = ShipCrew.at(level, ship, ship.crankPost), handle = ShipCrew.center(level, ship, ship.crank);
         if (at == null) return;
+        if (!ShipLife.station(level, ship, k, ship.crankPost, handle)) return; // ainda andando até a manivela
         k.setDuty(at, handle);
         k.keepAboard();
         if (k.catching() && !k.clinging()) return; // escorregou da manivela: primeiro volta para o posto
@@ -1026,7 +1034,8 @@ public final class ShipRope {
         CivilianBody k = body(o.cranker);
         if (k == null || ship.crankPost == null) return;
         Vec3 at = ShipCrew.at(level, ship, ship.crankPost);
-        if (at != null) k.setDuty(at, ShipCrew.center(level, ship, ship.crank));
+        if (at != null && ShipLife.station(level, ship, k, ship.crankPost, ShipCrew.center(level, ship, ship.crank)))
+            k.setDuty(at, ShipCrew.center(level, ship, ship.crank));
         if (at != null) k.keepAboard(); // na manivela, na beirada do convés: escorregou, se agarra e volta
     }
 

@@ -101,7 +101,7 @@ final class ShipCrew {
             if (captain == null) {
                 captain = b;
                 // De pé um pouco atrás do timão, para não entrar no manche.
-                b.setDuty(behindHelm(level, ship), overHelm(level, ship));
+                if (ShipLife.station(level, ship, b, ship.post, overHelm(level, ship))) b.setDuty(behindHelm(level, ship), overHelm(level, ship));
                 hold(b, null);
             } else if (lookout == null && ship.lookout != null) {
                 lookout = b;
@@ -136,7 +136,7 @@ final class ShipCrew {
                 // Alarme: volta correndo para o canhão (larga o conserto) e atira quando puder.
                 ship.jobs.remove(gunnerIds.get(i));
                 g.setClimb(null);
-                g.setDuty(at(level, ship, c.post()), center(level, ship, c.pos));
+                if (ShipLife.station(level, ship, g, c.post(), center(level, ship, c.pos))) g.setDuty(at(level, ship, c.post()), center(level, ship, c.pos));
                 ShipGunnery.tick(level, ship, body.get(), c, g, now);
             } else {
                 // Sem inimigo à vista: pode sair do canhão, ajudar no conserto ou dar uma volta no convés.

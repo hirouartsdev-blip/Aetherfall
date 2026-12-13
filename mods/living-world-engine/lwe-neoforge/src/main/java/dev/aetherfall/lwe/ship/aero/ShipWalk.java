@@ -60,11 +60,13 @@ final class ShipWalk {
             if (walkable(level, p)) g.cells.add(p.immutable());
         // Beirada sem amurada (do lado, o vazio até lá embaixo): ninguém anda ali, senão cai de verdade.
         Set<BlockPos> all = new HashSet<>(g.cells);
-        g.cells.removeIf(c -> dropBeside(level, all, c));
+        g.cells.removeIf(c -> !nearPost(ship, c) && dropBeside(level, all, c));
         // Fica só a parte ligada ao convés do timão. A maior parte plana da Akis é o topo do balão: escolhendo a maior,
         // a tripulação ia passear lá em cima, saindo pela beirada do convés (e caindo).
         if (ship.post != null) g.cells.removeIf(c -> c.getY() > ship.post.getY() + 2); // o balão fica bem acima do timão
-        Set<BlockPos> main = largest(level, g.cells);
+        // A parte ligada ao timão (se ele está no mapa); senão a maior.
+        Set<BlockPos> main = ship.post != null && g.cells.stream().anyMatch(c -> nearPost(ship, c))
+                ? reachable(level, g.cells, ship.post) : largest(level, g.cells);
         g.cells.retainAll(main);
         for (BlockPos c : g.cells) {
             for (Direction d : H) {
@@ -116,11 +118,21 @@ final class ShipWalk {
      */
     private static boolean dropBeside(ServerLevel level, Set<BlockPos> all, BlockPos c) {
         for (Direction d : H) {
-            BlockPos n = c.relative(d);
-            if (all.contains(n) || all.contains(n.below())) continue;
-            if (!passable(level, n) || !passable(level, n.above())) continue;
-            if (level.getBlockState(n.below()).getCollisionShape(level, n.below()).isEmpty()) return true;
+            // Anda para fora: batendo em amurada/parede é seguro; se o chão some antes (sem ser escada), é beirada.
+            for (int k = 1; k <= 4; k++) {
+                BlockPos n = c.relative(d, k);
+                if (!passable(level, n) || !passable(level, n.above())) break;
+                if (all.contains(n.below())) break; // escada descendo
+                if (level.getBlockState(n.below()).getCollisionShape(level, n.below()).isEmpty()) return true;
+            }
         }
+        return false;
+    }
+
+    /** Perto do timão, da portinhola ou da manivela: a tripulação precisa chegar lá, fica sempre no mapa. */
+    private static boolean nearPost(AeroShip ship, BlockPos c) {
+        for (BlockPos p : new BlockPos[] {ship.post, ship.board, ship.crankPost})
+            if (p != null && c.getY() == p.getY() && Math.abs(c.getX() - p.getX()) <= 2 && Math.abs(c.getZ() - p.getZ()) <= 2) return true;
         return false;
     }
 
@@ -211,6 +223,7 @@ final class ShipWalk {
         int x0 = Integer.MAX_VALUE, z0 = x0, x1 = Integer.MIN_VALUE, z1 = x1;
         java.util.TreeSet<Integer> ys = new java.util.TreeSet<>();
         for (BlockPos c : g.cells) { x0 = Math.min(x0, c.getX()); x1 = Math.max(x1, c.getX()); z0 = Math.min(z0, c.getZ()); z1 = Math.max(z1, c.getZ()); ys.add(c.getY()); }
+        for (BlockPos c : new BlockPos[] {ship.board, ship.crankPost}) if (c != null) { x0 = Math.min(x0, c.getX()); x1 = Math.max(x1, c.getX()); z0 = Math.min(z0, c.getZ()); z1 = Math.max(z1, c.getZ()); ys.add(c.getY()); }
         Set<BlockPos> rails = new HashSet<>();
         for (Rail r : g.rails) rails.add(r.cell());
         StringBuilder sb = new StringBuilder();
@@ -220,7 +233,9 @@ final class ShipWalk {
                 for (int x = x0 - 1; x <= x1 + 1; x++) {
                     BlockPos p = new BlockPos(x, y, z);
                     char ch = ' ';
-                    if (p.equals(ship.post)) ch = 'H';
+                    if (p.equals(ship.board)) ch = 'B';
+                    else if (p.equals(ship.crankPost)) ch = 'K';
+                    else if (p.equals(ship.post)) ch = 'H';
                     else if (rails.contains(p)) ch = 'R';
                     else if (g.cells.contains(p)) ch = '.';
                     else if (!level.getBlockState(p).getCollisionShape(level, p).isEmpty()) ch = '#';
@@ -231,6 +246,19 @@ final class ShipWalk {
             }
         }
         return sb.toString();
+    }
+
+    /** O lugar andável mais perto de um posto no mesmo andar (um bloco acima ou abaixo vale); senão, o mais perto. */
+    @Nullable
+    static BlockPos nearestSameFloor(Grid g, BlockPos post) {
+        BlockPos best = null;
+        double bd = 16;
+        for (BlockPos c : g.cells) {
+            if (Math.abs(c.getY() - post.getY()) > 1) continue;
+            double dx = c.getX() - post.getX(), dz = c.getZ() - post.getZ(), d = dx * dx + dz * dz;
+            if (d < bd) { bd = d; best = c; }
+        }
+        return best != null ? best : nearest(g, net.minecraft.world.phys.Vec3.atBottomCenterOf(post));
     }
 
     /** Abre uma porta (ou portão) no caminho; quem chama fecha depois. */

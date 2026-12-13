@@ -75,9 +75,8 @@ final class ShipLookout {
         if (now >= ship.alarmUntil) {
             if (ShipLife.lookoutWander(level, ship, lookout, lid, now)) return;
         } else {
-            ShipLife.forget(ship, lid);
         }
-        lookout.setDuty(stand, look);
+        if (ShipLife.station(level, ship, lookout, ship.lookout, look)) lookout.setDuty(stand, look);
     }
 
     /** Sem vigia: o primeiro artilheiro percebe ameaças perto, a olho nu. */

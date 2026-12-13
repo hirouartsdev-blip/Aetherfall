@@ -470,6 +470,39 @@ final class ShipLife {
         return null;
     }
 
+    /**
+     * Vai até um posto da nave (portinhola, manivela, canhão) pelo caminho do convés e, perto, fica nele. Devolve
+     * verdadeiro quando já está no posto (o {@code setDuty} final é de quem chama, que sabe para onde olhar).
+     * Antes ia em linha reta e, travando, atravessava blocos; sem isso, travava para sempre num canto.
+     */
+    static boolean station(ServerLevel level, AeroShip ship, CivilianBody b, BlockPos post, @Nullable Vec3 look) {
+        Vec3 at = ShipCrew.at(level, ship, post);
+        if (at == null) return false;
+        double dx = b.getX() - at.x, dz = b.getZ() - at.z;
+        UUID id = b.personaId().orElse(b.getUUID());
+        if (dx * dx + dz * dz < 2.25 && Math.abs(b.getY() - at.y) < 1.2) {
+            ship.life.remove(id);
+            b.setDuty(at, look);
+            return true;
+        }
+        long now = level.getGameTime();
+        ShipWalk.Grid g = ShipWalk.grid(level, ship, now);
+        Life l = ship.life.get(id);
+        BlockPos goal = g == null ? null : (g.cells.contains(post) ? post : ShipWalk.nearestSameFloor(g, post));
+        if (goal == null) { b.setDuty(at, look); return false; }
+        if (l == null || l.act != Act.POST || !goal.equals(l.goal) || l.arrived) {
+            l = new Life();
+            l.act = Act.POST;
+            l.goal = goal;
+            if (!plan(level, ship, g, b, l, now)) { b.setDuty(at, look); return false; }
+            l.until = Long.MAX_VALUE;
+            ship.life.put(id, l);
+        }
+        follow(level, ship, g, b, l, now);
+        if (l.arrived) { ship.life.remove(id); b.setDuty(at, look); } // pertinho: o último passo é reto
+        return false;
+    }
+
     /** Para o log: o que estava fazendo e onde no caminho. */
     static String describe(AeroShip ship, UUID id) {
         Life l = ship.life.get(id);

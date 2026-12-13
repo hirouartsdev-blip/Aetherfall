@@ -238,14 +238,14 @@ public final class ShipMission {
             return;
         }
         ShipRope.Phase ph = ShipRope.phase(ship);
-        if (now < m.dockUntil) {
-            // A corda ainda está descendo (ou ainda tem gente descendo por ela): a estadia inteira só conta depois
-            // que todos chegaram em terra. Antes sobravam uns 10 s e a nave já chamava todo mundo de volta.
-            int stay = m.kind == Kind.TRADE ? TRADE_TICKS : DOCK_TICKS;
-            if (ph != ShipRope.Phase.MOORED && ph != ShipRope.Phase.STOWED || ShipRope.descending(ship))
-                m.dockUntil = Math.max(m.dockUntil, now + stay);
+        // A corda ainda está descendo (ou ainda tem gente descendo por ela): a estadia inteira só conta depois que
+        // todos chegaram em terra, mesmo que o prazo já tenha passado enquanto a nave ancorava.
+        int stayTicks = m.kind == Kind.TRADE ? TRADE_TICKS : DOCK_TICKS;
+        if (!ShipRope.recalling(ship) && (ph != ShipRope.Phase.MOORED && ph != ShipRope.Phase.STOWED || ShipRope.descending(ship))) {
+            m.dockUntil = Math.max(m.dockUntil, now + stayTicks);
             return;
         }
+        if (now < m.dockUntil) return;
         if (ph == ShipRope.Phase.MOORED && !ShipRope.recalling(ship)) {
             // Passageiros que desceram no destino ficam; os outros (e a tripulação) voltam.
             Set<UUID> stay = new HashSet<>();
