@@ -363,14 +363,17 @@ final class ShipCrew {
     }
 
     /**
-     * Onde o capitão fica: 1,3 bloco do centro do timão, do lado do volante. O volante sai do bloco (o plano dele fica a
+     * Onde o capitão fica: HELM_BACK blocos do centro do timão, do lado do volante. O volante sai do bloco (o plano dele fica a
      * ~0,8 bloco do centro); assim o corpo fica a uns 0,3 bloco do aro, sem atravessar o manche, e as mãos alcançam o
      * volante.
      */
     @Nullable
+    /** Quanto o capitão fica atrás do centro do timão: de braços esticados, como um jogador pilotando. */
+    static final double HELM_BACK = 1.5;
+
     static Vec3 behindHelm(ServerLevel level, AeroShip ship) {
         net.minecraft.core.Direction d = helmSide(level, ship);
-        Vec3 plot = new Vec3(ship.helm.getX() + 0.5 + d.getStepX() * 1.3, ship.helm.getY() + 0.05, ship.helm.getZ() + 0.5 + d.getStepZ() * 1.3);
+        Vec3 plot = new Vec3(ship.helm.getX() + 0.5 + d.getStepX() * HELM_BACK, ship.helm.getY() + 0.05, ship.helm.getZ() + 0.5 + d.getStepZ() * HELM_BACK);
         return AeroShips.body(level, ship).map(b -> b.logicalPose().transformPosition(plot)).orElse(null);
     }
 
