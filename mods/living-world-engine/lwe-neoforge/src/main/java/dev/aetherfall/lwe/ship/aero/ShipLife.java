@@ -121,19 +121,20 @@ final class ShipLife {
             }
             l.act = Act.STROLL;
         }
-        return plan(level, ship, g, b, l, now) ? l : null;
+        boolean ok = plan(level, ship, g, b, l, now);
+        dev.aetherfall.lwe.LivingWorld.LOG.info("Living World: nave {}: {} {} ({} passos até {})", ship.id, b.getName().getString(),
+                switch (l.act) { case RAIL -> "vai olhar pela amurada"; case CHEST -> "vai mexer num baú"; case CHAT -> "vai conversar";
+                    default -> "dá uma volta"; }, ok ? l.path.size() : -1, l.goal.toShortString());
+        return ok ? l : null;
     }
 
     /** Calcula o caminho até o lugar escolhido. */
     private static boolean plan(ServerLevel level, AeroShip ship, ShipWalk.Grid g, CivilianBody b, Life l, long now) {
         BlockPos from = here(level, ship, g, b);
-        if (from == null) {
-            // Fora do mapa (num degrau, em cima de algo): vai em linha reta até o lugar e lá segue normal.
-            l.path = new ArrayList<>(List.of(l.goal));
-        } else {
-            l.path = ShipWalk.path(level, g, from, l.goal);
-            if (l.path == null) return false;
-        }
+        // Fora do mapa: não sai andando em linha reta (passava da beirada e caía); fica no lugar fixo antigo.
+        if (from == null) return false;
+        l.path = ShipWalk.path(level, g, from, l.goal);
+        if (l.path == null) return false;
         l.step = 0;
         l.arrived = false;
         l.stuckAt = now;
@@ -467,6 +468,16 @@ final class ShipLife {
             if (g.cells.contains(n) && !taken.contains(n)) return n;
         }
         return null;
+    }
+
+    /** Para o log: o que estava fazendo e onde no caminho. */
+    static String describe(AeroShip ship, UUID id) {
+        Life l = ship.life.get(id);
+        if (l == null) return "nada";
+        BlockPos at = l.path != null && l.step < l.path.size() ? l.path.get(l.step) : l.goal;
+        BlockPos prev = l.path != null && l.step > 0 && l.step <= l.path.size() ? l.path.get(l.step - 1) : null;
+        return l.act + " passo " + l.step + "/" + (l.path == null ? 0 : l.path.size()) + " indo de " + (prev == null ? "?" : prev.toShortString())
+                + " para " + (at == null ? "?" : at.toShortString()) + (l.arrived ? " (já chegou)" : "");
     }
 
     static void forget(AeroShip ship, UUID id) {

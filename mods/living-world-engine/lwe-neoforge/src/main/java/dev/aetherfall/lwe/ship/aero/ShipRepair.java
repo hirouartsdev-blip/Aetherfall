@@ -54,6 +54,12 @@ final class ShipRepair {
             if (ship.scanAt >= n) ship.scanAt = 0;
             BlockPos p = ship.designPos.get(i);
             if (!level.isLoaded(p)) continue;
+            // A corda instalada troca blocos de propósito (carretel, manivela, eixos, portinhola): não é estrago.
+            // Antes a cerca trocada pela manivela ficava "faltando" para sempre e prendia alguém no conserto.
+            if (p.equals(ship.winch) || p.equals(ship.crank) || p.equals(ship.crankPost) || p.equals(ship.board) || ship.ropeParts.contains(p)) {
+                ship.damaged.remove(i);
+                continue;
+            }
             if (level.getBlockState(p).getBlock() != ship.designState.get(i).getBlock()) ship.damaged.add(i);
             else ship.damaged.remove(i);
         }

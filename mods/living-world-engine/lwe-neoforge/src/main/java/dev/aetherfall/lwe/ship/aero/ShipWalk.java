@@ -58,7 +58,12 @@ final class ShipWalk {
         g.builtAt = now;
         for (BlockPos p : BlockPos.betweenClosed(x0 - 1, y0, z0 - 1, x1 + 1, y1 + 1, z1 + 1))
             if (walkable(level, p)) g.cells.add(p.immutable());
-        // Fica só a maior parte ligada (um bloco solto em cima do balão não é convés).
+        // Beirada sem amurada (do lado, o vazio até lá embaixo): ninguém anda ali, senão cai de verdade.
+        Set<BlockPos> all = new HashSet<>(g.cells);
+        g.cells.removeIf(c -> dropBeside(level, all, c));
+        // Fica só a parte ligada ao convés do timão. A maior parte plana da Akis é o topo do balão: escolhendo a maior,
+        // a tripulação ia passear lá em cima, saindo pela beirada do convés (e caindo).
+        if (ship.post != null) g.cells.removeIf(c -> c.getY() > ship.post.getY() + 2); // o balão fica bem acima do timão
         Set<BlockPos> main = largest(level, g.cells);
         g.cells.retainAll(main);
         for (BlockPos c : g.cells) {
@@ -76,6 +81,12 @@ final class ShipWalk {
                 boolean open = level.getBlockState(beyond).isAir() && level.getBlockState(beyond.below()).isAir();
                 if (rail && open) g.rails.add(new Rail(c, d));
             }
+        }
+        if (ship.walkGrid == null) {
+            java.util.TreeMap<Integer, Integer> floors = new java.util.TreeMap<>();
+            for (BlockPos c : g.cells) floors.merge(c.getY() - (ship.post == null ? 0 : ship.post.getY()), 1, Integer::sum);
+            dev.aetherfall.lwe.LivingWorld.LOG.info("Living World: nave {}: mapa do convés com {} lugares (andar relativo ao timão → lugares: {}), {} na amurada, {} baús",
+                    ship.id, g.cells.size(), floors, g.rails.size(), g.chests.size());
         }
         ship.walkGrid = g;
         return g;
@@ -96,6 +107,39 @@ final class ShipWalk {
         BlockState s = level.getBlockState(p);
         if (s.getBlock() instanceof DoorBlock || s.getBlock() instanceof FenceGateBlock) return true;
         return s.getCollisionShape(level, p).isEmpty() && s.getFluidState().isEmpty();
+    }
+
+    /**
+     * Beirada perigosa: ao lado, dá para passar e o chão some (pisar ali é descer), sem que lá embaixo seja um degrau
+     * ou escada do próprio convés. Antes contava só "3 blocos de vazio": em cima da parede do casco da Akis o casco se
+     * alarga logo abaixo, a checagem achava seguro, e quem pisava ali escorregava pelo lado de fora e caía.
+     */
+    private static boolean dropBeside(ServerLevel level, Set<BlockPos> all, BlockPos c) {
+        for (Direction d : H) {
+            BlockPos n = c.relative(d);
+            if (all.contains(n) || all.contains(n.below())) continue;
+            if (!passable(level, n) || !passable(level, n.above())) continue;
+            if (level.getBlockState(n.below()).getCollisionShape(level, n.below()).isEmpty()) return true;
+        }
+        return false;
+    }
+
+    /** As células ligadas (andando) à que fica mais perto do posto do capitão. */
+    private static Set<BlockPos> reachable(ServerLevel level, Set<BlockPos> cells, @Nullable BlockPos post) {
+        if (post == null) return largest(level, cells);
+        BlockPos start = null;
+        double bd = 16;
+        for (BlockPos c : cells) {
+            double d = c.distSqr(post);
+            if (d < bd) { bd = d; start = c; }
+        }
+        if (start == null) return new HashSet<>();
+        Set<BlockPos> part = new HashSet<>();
+        ArrayDeque<BlockPos> q = new ArrayDeque<>();
+        q.add(start);
+        part.add(start);
+        while (!q.isEmpty()) for (BlockPos n : neighbours(level, cells, q.poll())) if (part.add(n)) q.add(n);
+        return part;
     }
 
     private static Set<BlockPos> largest(ServerLevel level, Set<BlockPos> cells) {
@@ -159,6 +203,34 @@ final class ShipWalk {
             if (d < bd) { bd = d; best = c; }
         }
         return best;
+    }
+
+    /** Desenho do mapa por andar (para depurar): . andável, R amurada, C baú, H posto do capitão, # bloco sólido. */
+    static String draw(ServerLevel level, AeroShip ship, Grid g) {
+        if (g.cells.isEmpty()) return "mapa vazio";
+        int x0 = Integer.MAX_VALUE, z0 = x0, x1 = Integer.MIN_VALUE, z1 = x1;
+        java.util.TreeSet<Integer> ys = new java.util.TreeSet<>();
+        for (BlockPos c : g.cells) { x0 = Math.min(x0, c.getX()); x1 = Math.max(x1, c.getX()); z0 = Math.min(z0, c.getZ()); z1 = Math.max(z1, c.getZ()); ys.add(c.getY()); }
+        Set<BlockPos> rails = new HashSet<>();
+        for (Rail r : g.rails) rails.add(r.cell());
+        StringBuilder sb = new StringBuilder();
+        for (int y : ys.descendingSet()) {
+            sb.append("\nandar ").append(ship.post == null ? y : y - ship.post.getY()).append(" (x ").append(x0).append("..").append(x1).append(")\n");
+            for (int z = z0 - 1; z <= z1 + 1; z++) {
+                for (int x = x0 - 1; x <= x1 + 1; x++) {
+                    BlockPos p = new BlockPos(x, y, z);
+                    char ch = ' ';
+                    if (p.equals(ship.post)) ch = 'H';
+                    else if (rails.contains(p)) ch = 'R';
+                    else if (g.cells.contains(p)) ch = '.';
+                    else if (!level.getBlockState(p).getCollisionShape(level, p).isEmpty()) ch = '#';
+                    else if (!level.getBlockState(p.below()).getCollisionShape(level, p.below()).isEmpty()) ch = '_';
+                    sb.append(ch);
+                }
+                sb.append('\n');
+            }
+        }
+        return sb.toString();
     }
 
     /** Abre uma porta (ou portão) no caminho; quem chama fecha depois. */

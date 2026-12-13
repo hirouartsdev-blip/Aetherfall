@@ -58,15 +58,25 @@ final class ShipCrew {
         List<CivilianBody> others = new ArrayList<>();
         List<UUID> otherIds = new ArrayList<>();
         List<BlockPos> free = freeDeck(level, ship);
+        List<UUID> dead = new ArrayList<>();
         for (UUID id : ship.crew) {
             Optional<Persona> p = sim.personas().get(id).filter(Persona::alive);
             if (p.isEmpty()) {
                 emb.unpin(id);
+                dead.add(id);
                 continue;
             }
             alive++;
             if (ShipRope.busy(ship, id)) continue; // na corda, em terra ou na manivela
-            if (ship.fallen.contains(id)) continue; // caiu: está em terra, só volta pela corda (ShipRope)
+            if (ship.fallen.contains(id)) {
+                // Caiu: está em terra e só volta pela corda (ShipRope). Se na verdade está de pé na nave, desmarca.
+                var fb = emb.body(id).filter(x -> x instanceof CivilianBody && x.isAlive()).map(x -> (CivilianBody) x).orElse(null);
+                Vec3 d0 = at(level, ship, ship.post);
+                if (fb == null || d0 == null || !fb.onGround() || onTerrain(level, fb) || fb.position().distanceToSqr(d0) > 30 * 30
+                        || fb.getY() < d0.y - 8 || fb.getY() > d0.y + 4) continue;
+                ship.fallen.remove(id);
+                AeroShips.dirty();
+            }
             BlockPos where;
             if (captain == null) where = ship.post;
             else if (lookout == null && ship.lookout != null) where = ship.lookout;
@@ -79,12 +89,13 @@ final class ShipCrew {
             // Física de verdade: quem cai da nave cai (com dano) e fica em terra. Não sobe voando de volta; só volta
             // pela corda, quando a nave ancorar e chamar todo mundo (pedido do dono, 2026-12-13).
             Vec3 deckAt = at(level, ship, ship.post);
-            if (deckAt != null && !b.onRope() && !b.climbing() && (b.onGround() && b.getY() < deckAt.y - 3
+            if (deckAt != null && !b.onRope() && !b.climbing() && (b.onGround() && onTerrain(level, b)
                     || b.position().distanceToSqr(deckAt) > 40 * 40)) {
                 ship.fallen.add(id);
                 b.setDuty(null, null);
                 AeroShips.dirty();
-                LivingWorld.LOG.info("Living World: nave {}: {} caiu da nave e ficou em terra (em {})", ship.id, b.getName().getString(), b.blockPosition().toShortString());
+                LivingWorld.LOG.info("Living World: nave {}: {} caiu da nave e ficou em terra (em {}; fazendo {})", ship.id, b.getName().getString(),
+                        b.blockPosition().toShortString(), ShipLife.describe(ship, id));
                 continue;
             }
             if (captain == null) {
@@ -103,6 +114,14 @@ final class ShipCrew {
                 otherIds.add(id);
                 hold(b, null);
             }
+        }
+        if (!dead.isEmpty()) {
+            // Morto não volta: sai da tripulação (e libera a vaga).
+            ship.crew.removeAll(dead);
+            ship.fallen.removeAll(dead);
+            ship.life.keySet().removeAll(dead);
+            AeroShips.dirty();
+            LivingWorld.LOG.info("Living World: nave {}: {} morto(s) saem da tripulação", ship.id, dead.size());
         }
         ship.aliveCrew = alive;
         ShipRepair.scan(level, ship);
@@ -409,6 +428,16 @@ final class ShipCrew {
             b = emb.embodyAt(level, p, where);
         }
         return b.filter(x -> x instanceof CivilianBody && x.isAlive()).map(x -> (CivilianBody) x).orElse(null);
+    }
+
+    /**
+     * Pisando no terreno do mundo (caiu da nave)? Os blocos da nave ficam no plot do Sable: embaixo de quem está no
+     * convés, no mundo, não há nada. Antes a regra era "3 blocos abaixo do timão", e o convés de baixo da Akis contava
+     * como queda.
+     */
+    static boolean onTerrain(ServerLevel level, CivilianBody b) {
+        BlockPos below = BlockPos.containing(b.getX(), b.getY() - 0.2, b.getZ());
+        return !level.getBlockState(below).getCollisionShape(level, below).isEmpty();
     }
 
     /** Fora do posto: conserta o que faltar; se não há nada, fica num lugar de folga do convés. */
