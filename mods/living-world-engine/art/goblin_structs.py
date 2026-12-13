@@ -144,11 +144,13 @@ s.box(0, 1, 0, 12, 1, 8, 'minecraft:cobblestone_wall', hollow=True)
 s.box(0, 2, 0, 12, 4, 8, 'minecraft:spruce_log[axis=y]', hollow=True)
 s.air(1, 1, 1, 11, 4, 7)
 s.box(1, 0, 1, 11, 0, 7, 'minecraft:coarse_dirt')
-for x in (3, 6, 9): s.set(x, 3, 0, 'minecraft:air'); s.set(x, 3, 8, 'minecraft:air')
+for x in (2, 10): s.set(x, 3, 0, 'minecraft:air')
+for x in (3, 6, 9): s.set(x, 3, 8, 'minecraft:air')
 s.air(5, 1, 0, 7, 3, 0)
-s.set(6, 1, 0, 'minecraft:spruce_door[facing=north,half=lower,hinge=left,open=false]'); s.set(6, 2, 0, 'minecraft:spruce_door[facing=north,half=upper,hinge=left,open=false]')
-s.box(5, 1, 0, 5, 3, 0, 'minecraft:stripped_spruce_log[axis=y]'); s.box(7, 1, 0, 7, 3, 0, 'minecraft:stripped_spruce_log[axis=y]')
-s.set(6, 3, 0, 'minecraft:stripped_spruce_log[axis=x]')
+# Porta dupla e vão de 3 de altura: o Ogro tem 1,3 de largura e 2,7 de altura.
+s.air(4, 1, 0, 8, 3, 0)
+s.set(5, 1, 0, 'minecraft:spruce_door[facing=north,half=lower,hinge=left,open=false]'); s.set(5, 2, 0, 'minecraft:spruce_door[facing=north,half=upper,hinge=left,open=false]'); s.set(6, 1, 0, 'minecraft:spruce_door[facing=north,half=lower,hinge=right,open=false]'); s.set(6, 2, 0, 'minecraft:spruce_door[facing=north,half=upper,hinge=right,open=false]')
+s.box(4, 1, 0, 4, 3, 0, 'minecraft:stripped_spruce_log[axis=y]'); s.box(7, 1, 0, 7, 3, 0, 'minecraft:stripped_spruce_log[axis=y]')
 for x in (2, 6, 10):
     s.set(x, 1, 7, 'minecraft:white_bed[facing=north,part=head]'); s.set(x, 1, 6, 'minecraft:white_bed[facing=north,part=foot]')
 s.set(6, 1, 4, 'minecraft:campfire[facing=north,lit=true]')
@@ -211,7 +213,9 @@ for x in range(1, 12):
         else:
             s.set(x, h, z, HIDE)                                  # telhado
             if z in (1, 7): s.set(x, 1, z, STRIPE if x % 3 == 0 else HIDE)
-s.set(1, 1, 4, 'minecraft:spruce_door[facing=west,half=lower,hinge=left,open=false]'); s.set(1, 2, 4, 'minecraft:spruce_door[facing=west,half=upper,hinge=left,open=false]')
+# Porta dupla com vão de 3 de altura para o Ogro passar.
+s.set(1, 1, 4, 'minecraft:spruce_door[facing=west,half=lower,hinge=left,open=false]'); s.set(1, 2, 4, 'minecraft:spruce_door[facing=west,half=upper,hinge=left,open=false]'); s.set(1, 1, 3, 'minecraft:spruce_door[facing=west,half=lower,hinge=right,open=false]'); s.set(1, 2, 3, 'minecraft:spruce_door[facing=west,half=upper,hinge=right,open=false]')
+s.set(1, 3, 3, 'minecraft:air'); s.set(1, 3, 4, 'minecraft:air')
 # Varas de abeto no cume, saindo pelas pontas.
 for x in (0, 12): s.set(x, 5, 4, 'minecraft:spruce_fence'); s.set(x, 6, 4, 'minecraft:spruce_fence')
 s.set(6, 6, 4, 'minecraft:spruce_fence')
@@ -298,10 +302,11 @@ s.box(1, 1, 1, 9, 3, 7, 'minecraft:cobblestone', hollow=True)
 for x in (1, 5, 9):
     for z in (1, 7): s.box(x, 1, z, x, 3, z, 'minecraft:spruce_log[axis=y]')
 s.air(2, 1, 2, 8, 3, 6)
-s.set(5, 1, 1, 'minecraft:air'); s.set(5, 2, 1, 'minecraft:air')
-s.box(4, 1, 1, 4, 2, 1, 'minecraft:spruce_log[axis=y]'); s.box(6, 1, 1, 6, 2, 1, 'minecraft:spruce_log[axis=y]')
-s.set(5, 1, 1, 'minecraft:spruce_door[facing=north,half=lower,hinge=left,open=false]'); s.set(5, 2, 1, 'minecraft:spruce_door[facing=north,half=upper,hinge=left,open=false]')
-for x in (3, 7): s.set(x, 2, 1, 'minecraft:spruce_trapdoor[facing=north,half=bottom,open=true]')
+# Porta dupla com vão de 3 de altura para o Ogro passar.
+s.air(5, 1, 1, 6, 3, 1)
+s.box(4, 1, 1, 4, 3, 1, 'minecraft:spruce_log[axis=y]'); s.box(7, 1, 1, 7, 3, 1, 'minecraft:spruce_log[axis=y]')
+s.set(5, 1, 1, 'minecraft:spruce_door[facing=north,half=lower,hinge=left,open=false]'); s.set(5, 2, 1, 'minecraft:spruce_door[facing=north,half=upper,hinge=left,open=false]'); s.set(6, 1, 1, 'minecraft:spruce_door[facing=north,half=lower,hinge=right,open=false]'); s.set(6, 2, 1, 'minecraft:spruce_door[facing=north,half=upper,hinge=right,open=false]')
+for x in (2, 8): s.set(x, 2, 1, 'minecraft:spruce_trapdoor[facing=north,half=bottom,open=true]')
 for x in range(0, 11): s.set(x, 4, 0, 'minecraft:spruce_log[axis=x]'); s.set(x, 4, 8, 'minecraft:spruce_log[axis=x]')
 s.box(0, 4, 1, 10, 4, 7, LEAF); s.box(1, 5, 2, 9, 5, 6, LEAF); s.box(2, 6, 3, 8, 6, 5, LEAF)
 for x in (2, 5, 8):
