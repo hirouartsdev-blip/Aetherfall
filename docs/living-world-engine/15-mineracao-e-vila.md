@@ -166,3 +166,21 @@ parou esperando terra e tronco que ninguém mais buscava. Mudanças:
   tronco, areia), metade das horas ele mesmo vai buscar. O ofício não muda.
 - **Fundação:** plantas de outros mods (lavanda alta do Biomes O' Plenty e outras flores altas) contam
   como mato; plantação de trigo, batata etc. conta como de alguém e impede a fundação por perto.
+
+## Terceiro vilarejo de teste: virou Aldeia no dia 8 (2026-12-13)
+
+Mesmo lugar e mesmos 8 Villagers dos testes anteriores, com as correções acima (guarda armado, fuga da
+mina, construtor buscando material e minerando, guardas do próximo nível). Fotos em
+`img/vilarejo-3-dia-a-dia.jpg`.
+
+| | Vilarejo 2 (antes) | Vilarejo 3 (com as correções) |
+|---|---|---|
+| Mortes em 21 dias | 5 de 8 (2 zumbis na 1ª noite, 2 mineiros, 1 creeper/outro) | **nenhuma** |
+| Casas prontas | 2 (dia 10) | 4 (dia 8) + horta |
+| Nível | Acampamento | **Aldeia no dia 8** |
+| Mineração | grupo inteiro morto no dia 2 | 7 idas, fugiu 4 vezes sem perder ninguém |
+
+Problema que sobrou: do dia 8 ao 21 a horta grande ficou parada esperando 38 sementes de trigo (a vila
+planta cenoura). Corrigido depois do teste: a plantação desenhada na planta não cobra semente e nasce como
+broto; a lavoura da vila já desconta a semente quando planta. Sem a horta pronta, o planejador não chegou a
+pedir casas com camas sobrando, então ninguém novo chegou (8 camas, 8 moradores).
