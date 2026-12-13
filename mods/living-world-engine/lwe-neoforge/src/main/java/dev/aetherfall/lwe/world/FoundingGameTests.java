@@ -57,7 +57,7 @@ public final class FoundingGameTests {
     }
 
     /** Uma ruína carregada e sem jogador perto é ocupada por um grupo novo: a mesma vila, nenhuma vila a mais. */
-    @GameTest(template = "empty", batch = "founding")
+    @GameTest(template = "empty", batch = "ruins")
     public static void aNewGroupMovesIntoTheRuins(GameTestHelper h) {
         var server = dev.aetherfall.lwe.core.LweServer.get().orElseThrow();
         var sim = server.sim().orElseThrow();
@@ -68,8 +68,11 @@ public final class FoundingGameTests {
         sim.communities().addSettlement(ruin);
         int before = sim.communities().settlements().size();
         try {
-            var got = server.founder().orElseThrow().resettleRuin(dev.aetherfall.lwe.core.LweServer.foundingDefinitions(), Founder.RUIN_MIN_AGE + 1);
-            h.assertTrue(got.isPresent() && got.get() == ruin, "ninguém ocupou a ruína (bioma " + h.getLevel().getBiome(h.absolutePos(new BlockPos(4, 2, 4))).unwrapKey() + ")");
+            var founder = server.founder().orElseThrow();
+            long now = Founder.RUIN_MIN_AGE + 1;
+            h.assertTrue(founder.ruins(now).contains(ruin), "a ruína não entrou na lista: " + founder.whyNotRuin(ruin, now).orElse("?"));
+            var got = founder.occupy(h.getLevel(), ruin, dev.aetherfall.lwe.core.LweServer.foundingDefinitions(), now);
+            h.assertTrue(got.isPresent() && got.get() == ruin, "ninguém ocupou a ruína: " + founder.lastReason());
             h.assertTrue(!ruin.abandoned() && ruin.faction().isPresent(), "a ruína não mudou de dono");
             h.assertTrue(!ruin.residentList().isEmpty(), "ninguém mora lá");
             h.assertTrue(sim.communities().settlements().size() == before, "apareceu vila a mais");

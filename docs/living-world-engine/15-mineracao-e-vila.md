@@ -318,3 +318,17 @@ Testes: `FoundingTest.anEmptyVillageBecomesARuinAndANewGroupMovesIn` e `aNewGrou
 
 Limitações: blocos quebrados das casas da ruína ainda não são consertados pelo grupo novo; ruína em área que nunca
 mais é carregada fica para sempre (mas conta no limite).
+
+## Vigia da torre (2026-12-13)
+
+Com uma torre de vigia pronta (função WATCHTOWER) e um guarda com corpo (jogador por perto), um guarda vira vigia:
+anda até o pé da torre, escala por fora (pose de escalada) até o alto e fica lá com a **luneta na mão** (a arma fica
+guardada e volta quando ele sai). De cima ele vê ameaças até **150 blocos**, inclusive no alto (monstros voadores,
+tripulação inimiga de nave). Ao avistar: toca o sino, a vila entra em alerta por 30 s (renovado enquanto ele vê);
+guardas no chão vão para cima do que chegar a menos de raio + 48 blocos da vila (o que voa alto, só o alarme); quem
+não luta corre para a cama. Se o vigia é atacado lá embaixo, larga a subida, luta e depois volta.
+`/lwe settlement info` mostra quem está na torre e o alerta.
+Teste no jogo: `theGuardClimbsTheTowerAndSpotsAFlyer` (sobe uma torre de 6 blocos, segura a luneta, vê um phantom a 39 blocos).
+
+Limitações: só com corpo (perto de jogador); não olha linha de visão; a pose de luneta no modelo fica com o chat das
+animações (gatilho combinado: luneta na mão principal).

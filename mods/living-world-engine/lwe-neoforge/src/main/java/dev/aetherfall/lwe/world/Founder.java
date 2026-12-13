@@ -98,31 +98,48 @@ public final class Founder {
      * sai do bioma da ruína.
      */
     public Optional<Settlement> resettleRuin(List<FoundingDef> defs, long now) {
-        ServerLevel level = server.overworld();
-        Settlement best = null;
-        for (Settlement s : sim.communities().settlements()) {
-            if (Founding.ruinAge(s, now) < RUIN_MIN_AGE) continue;
-            if (!DimensionKeys.levelKey(s.center().dimension()).equals(level.dimension())) continue;
-            BlockPos c = BlockPos.containing(s.center().x(), s.center().y(), s.center().z());
-            if (!level.hasChunk(c.getX() >> 4, c.getZ() >> 4)) continue;
-            boolean seen = false;
-            for (ServerPlayer p : level.players()) {
-                double dx = p.getX() - c.getX(), dz = p.getZ() - c.getZ();
-                if (!p.isSpectator() && dx * dx + dz * dz < sq(LweConfig.FOUNDING_PLAYER_MIN.get())) seen = true;
-            }
-            if (seen) continue;
-            if (best == null || s.emptySince() < best.emptySince()) best = s;
+        List<Settlement> ruins = ruins(now);
+        return ruins.isEmpty() ? Optional.empty() : occupy(server.overworld(), ruins.get(0), defs, now);
+    }
+
+    /** Ruínas que um grupo pode ocupar agora (carregadas, fora da vista), da mais antiga para a mais nova. */
+    public List<Settlement> ruins(long now) {
+        List<Settlement> out = new ArrayList<>();
+        for (Settlement s : sim.communities().settlements()) if (whyNotRuin(s, now).isEmpty()) out.add(s);
+        out.sort(java.util.Comparator.comparingLong(Settlement::emptySince));
+        return out;
+    }
+
+    /** Por que um grupo não pode ocupar {@code s} agora; vazio: pode. */
+    public Optional<String> whyNotRuin(Settlement s, long now) {
+        if (!s.abandoned()) return Optional.of("não está vazia");
+        if (Founding.ruinAge(s, now) < RUIN_MIN_AGE) return Optional.of("vazia há pouco tempo");
+        ServerLevel level = server.getLevel(DimensionKeys.levelKey(s.center().dimension()));
+        if (level == null || level != server.overworld()) return Optional.of("fora do mundo normal");
+        BlockPos c = BlockPos.containing(s.center().x(), s.center().y(), s.center().z());
+        if (!level.hasChunk(c.getX() >> 4, c.getZ() >> 4)) return Optional.of("área não carregada");
+        for (ServerPlayer p : level.players()) {
+            double dx = p.getX() - c.getX(), dz = p.getZ() - c.getZ();
+            if (!p.isSpectator() && dx * dx + dz * dz < sq(LweConfig.FOUNDING_PLAYER_MIN.get())) return Optional.of("jogador perto");
         }
-        if (best == null) return Optional.empty();
-        BlockPos c = BlockPos.containing(best.center().x(), best.center().y(), best.center().z());
+        return Optional.empty();
+    }
+
+    /** Um grupo do bioma da ruína ocupa a ruína. */
+    public Optional<Settlement> occupy(ServerLevel level, Settlement ruin, List<FoundingDef> defs, long now) {
+        BlockPos c = BlockPos.containing(ruin.center().x(), ruin.center().y(), ruin.center().z());
         Optional<FoundingDef> def = Founding.pick(defs, matches(level.getBiome(c)), random);
-        if (def.isEmpty()) return Optional.empty();
-        Optional<Settlement> s = Founding.resettle(sim, def.get(), best, now);
+        if (def.isEmpty()) {
+            lastReason = "nenhum tipo de povoado combina com o bioma da ruína " + ruin.name();
+            return Optional.empty();
+        }
+        Optional<Settlement> s = Founding.resettle(sim, def.get(), ruin, now);
         s.ifPresent(r -> {
             LivingWorld.LOG.info("Living World: {} ocuparam as ruínas de {} em {}", def.get().faction(), r.name(), r.center());
             LweServer.get().flatMap(LweServer::surveyor).ifPresent(sv -> sv.requestNow(r));
             LweServer.get().ifPresent(LweServer::markDirty);
         });
+        if (s.isEmpty()) lastReason = "limite de NPCs ou facção ausente ao ocupar " + ruin.name();
         return s;
     }
 

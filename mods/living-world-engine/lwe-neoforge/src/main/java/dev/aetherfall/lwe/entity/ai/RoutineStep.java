@@ -82,9 +82,17 @@ public class RoutineStep extends ExtendedBehaviour<CivilianBody> {
             return;
         }
         Activity activity = sim.activityOf(p, gameTime);
+        Optional<Settlement> home = sim.homeOf(p);
+        // Alerta do vigia com a ameaça perto da vila: quem não luta corre para casa (para a cama, como de noite).
+        if (activity != Activity.SLEEP && !body.isFighter() && home.isPresent()) {
+            Settlement h = home.get();
+            double near = h.radius() + 48;
+            if (dev.aetherfall.lwe.build.Lookout.alerted(h, gameTime)
+                    .filter(t -> t.distanceToSqr(h.center().x(), h.center().y(), h.center().z()) < near * near).isPresent())
+                activity = Activity.SLEEP;
+        }
         body.setActivity(activity);
 
-        Optional<Settlement> home = sim.homeOf(p);
         Vec3 anchor = home.map(s -> new Vec3(s.center().x(), s.center().y(), s.center().z())).orElse(body.position());
         double radius = home.map(Settlement::radius).orElse(12);
         if (activity == Activity.WORK && body.treeTarget() != null) {
