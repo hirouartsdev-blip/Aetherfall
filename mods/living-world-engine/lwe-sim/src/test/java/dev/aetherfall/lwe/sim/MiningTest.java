@@ -259,4 +259,38 @@ class MiningTest {
         assertTrue(e.get().workers().stream().noneMatch(id -> f.guards().stream().anyMatch(g -> g.id().equals(id))),
                 "o guarda fica na vila");
     }
+
+    @Test
+    void anUnescortedPartyRunsFromMonstersAndUsuallyComesHome() {
+        // Sem guarda junto, quem cava corre da mina: perde metade da carga, sai ferido, mas quase sempre volta.
+        int sent = 0, died = 0, ambushed = 0;
+        for (int seed = 0; seed < 60; seed++) {
+            Fixture f = village(300 + seed, 2, 0, site(30, 30, Map.of()));
+            f.w().mining().setConfig(new MiningConfig(true, 3, 6f, 150, 160, 0.5f, 64));
+            Expedition e = f.w().mining().plan(f.home(), 0).orElseThrow();
+            int[] hits = new int[1];
+            f.w().bus().subscribe(dev.aetherfall.lwe.sim.world.SimEvents.ExpeditionAmbushed.class, ev -> {
+                hits[0]++;
+                assertFalse(ev.held(), "sem escolta ninguém fica para lutar");
+            });
+            List<java.util.UUID> workers = e.workers();
+            runUntilDone(f.w(), e, 0);
+            ambushed += hits[0];
+            for (java.util.UUID id : workers) {
+                sent++;
+                if (!f.w().personas().get(id).orElseThrow().alive()) died++;
+            }
+        }
+        assertTrue(ambushed > 20, "o teste precisa de emboscadas: " + ambushed);
+        assertTrue(died <= sent / 20, "morreram " + died + " de " + sent + " fugindo da mina");
+    }
+
+    @Test
+    void aWoundedResidentHealsAtHomeWithFood() {
+        Fixture f = village(7, 2, 0);
+        Persona p = f.gatherers().get(0);
+        p.setHealth(0.3f);
+        for (long t = 0; t <= 48_000; t += 1000) f.w().live(p, t);
+        assertTrue(p.health() > 0.9f, "depois de dois dias em casa com comida: " + p.health());
+    }
 }

@@ -165,4 +165,27 @@ class ConstructionTest {
         assertFalse(w.relocate(s, b, (ox, oz, wd, d, r) -> true, "teste"));
         assertEquals(xb, b.x());
     }
+
+    @Test
+    void buildersFetchWoodThemselvesWhenTheGatherersAreGone() {
+        // Como no vilarejo de teste: os coletores morreram e sobraram 2 construtores e 2 lavradores.
+        WorldSim w = world(23, hut(2));
+        Settlement s = settlement(w, "Sem Coletor", MOSSFANG_CLAN, 0, 0);
+        s.setSurvey(FOREST_BEACH);
+        Key[] jobs = {BUILDER, BUILDER, FARMER, FARMER};
+        for (int i = 0; i < jobs.length; i++) assertTrue(w.assignProfession(resident(w, s, "b" + i, GOBLIN), jobs[i]));
+        w.foundingKit(s, BREAD, 12, 0);
+        run(w, 0, SimTime.TICKS_PER_DAY);
+        for (int d = 1; d < 4 && s.buildings().isEmpty(); d++)
+            run(w, (long) d * SimTime.TICKS_PER_DAY + 1, (long) (d + 1) * SimTime.TICKS_PER_DAY);
+        assertFalse(s.buildings().isEmpty(), "planejaram a primeira casa");
+        Building b = s.buildings().get(0);
+        Persona builder = s.residentList().stream().map(id -> w.personas().get(id).orElseThrow())
+                .filter(p -> p.profession().filter(BUILDER::equals).isPresent()).findFirst().orElseThrow();
+        for (int day = 1; day < 8 && b.delivered().getOrDefault(PLANKS, 0) < 60; day++)
+            run(w, (long) day * SimTime.TICKS_PER_DAY + 1, (long) (day + 1) * SimTime.TICKS_PER_DAY);
+        assertEquals(60, b.delivered().getOrDefault(PLANKS, 0), "a madeira da casa chegou sem coletor: entregue " + b.delivered()
+                + " estoque " + s.stockpile().asMap());
+        assertEquals(builder.profession(), w.personas().get(builder.id()).orElseThrow().profession(), "o construtor segue construtor");
+    }
 }

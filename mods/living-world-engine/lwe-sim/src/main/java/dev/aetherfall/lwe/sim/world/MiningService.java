@@ -40,7 +40,8 @@ import java.util.UUID;
  * mineram blocos de verdade (o lado do jogo chama {@link #addHaul}) e os monstros são os de verdade.
  */
 public final class MiningService {
-    static final float MILITIA = 0.35f;
+    /** Ferimento de quem foge da mina sem escolta (fração da vida). */
+    static final float FLEE_HIT_MIN = 0.1f, FLEE_HIT_MAX = 0.35f;
     private final WorldSim sim;
     private final ExpeditionBook book;
     private MiningConfig config = MiningConfig.DEFAULT;
@@ -286,18 +287,36 @@ public final class MiningService {
 
     /** Luta contra 1 a 3 monstros. Devolve se o grupo ficou com o campo. */
     private boolean skirmish(Expedition e, List<Persona> alive, Random random, long now) {
-        List<Battle.Fighter> party = new ArrayList<>();
-        for (Persona p : alive) {
-            Battle.Fighter f = sim.war().fighter(p);
-            float power = e.escorts().contains(p.id()) ? f.power() : Math.min(f.power(), f.toughness() * MILITIA);
-            party.add(new Battle.Fighter(p.id(), power, f.toughness(), p.health()));
+        // Quem cava não enfrenta monstro: corre para fora da mina enquanto a escolta (se houver) segura
+        // os monstros. Se a escolta vence, ninguém mais se fere; se cai (ou não havia escolta), os
+        // trabalhadores levam um ou dois golpes na fuga, e só morre quem já estava muito ferido.
+        List<Persona> escorts = alive.stream().filter(p -> e.escorts().contains(p.id())).toList();
+        boolean held = false;
+        if (!escorts.isEmpty()) {
+            List<Battle.Fighter> party = new ArrayList<>();
+            for (Persona p : escorts) {
+                Battle.Fighter f = sim.war().fighter(p);
+                party.add(new Battle.Fighter(p.id(), f.power(), f.toughness(), p.health()));
+            }
+            List<Battle.Fighter> monsters = new ArrayList<>();
+            int n = 1 + random.nextInt(3);
+            for (int i = 0; i < n; i++) monsters.add(new Battle.Fighter(UUID.randomUUID(), 1f, 1f, 1f));
+            Battle.Result r = Battle.resolve(monsters, party, 0.3f, random);
+            for (Persona p : escorts) {
+                float hp = r.health().getOrDefault(p.id(), p.health());
+                if (hp <= 0f) {
+                    sim.killPersona(p, now);
+                    book.dropMember(e, p.id());
+                } else {
+                    p.setHealth(hp);
+                }
+            }
+            held = r.winner() == Battle.Winner.DEFENDERS;
         }
-        List<Battle.Fighter> monsters = new ArrayList<>();
-        int n = 1 + random.nextInt(3);
-        for (int i = 0; i < n; i++) monsters.add(new Battle.Fighter(UUID.randomUUID(), 1f, 1f, 1f));
-        Battle.Result r = Battle.resolve(monsters, party, 0.3f, random);
+        if (held) return true;
         for (Persona p : alive) {
-            float hp = r.health().getOrDefault(p.id(), p.health());
+            if (e.escorts().contains(p.id()) || !p.alive()) continue;
+            float hp = p.health() - (FLEE_HIT_MIN + random.nextFloat() * (FLEE_HIT_MAX - FLEE_HIT_MIN));
             if (hp <= 0f) {
                 sim.killPersona(p, now);
                 book.dropMember(e, p.id());
@@ -305,7 +324,7 @@ public final class MiningService {
                 p.setHealth(hp);
             }
         }
-        return r.winner() == Battle.Winner.DEFENDERS;
+        return false;
     }
 
     private void move(Expedition e, List<Persona> alive, Location dest, boolean bodies, long now) {

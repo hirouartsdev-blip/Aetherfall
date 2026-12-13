@@ -364,6 +364,9 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
     @Override
     protected void customServerAiStep() {
         if (tickCount % 40 == 0) refreshArms();
+        // Fora de luta, sara meio coração a cada 10 segundos (o mob comum não sara sozinho).
+        if (tickCount % 200 == 0 && getHealth() < getMaxHealth() && getLastHurtByMobTimestamp() + 200 < tickCount
+                && getTarget() == null) heal(1f);
         if (dutyPost != null) {
             tickDuty();
             return;

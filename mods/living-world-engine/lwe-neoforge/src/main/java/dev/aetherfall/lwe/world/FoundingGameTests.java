@@ -30,6 +30,20 @@ public final class FoundingGameTests {
         BlockPos mid = meadow(h);
         var ok = Founder.terrainWhyNot(h.getLevel(), mid);
         h.assertTrue(ok.isEmpty(), "campo de grama serve: " + ok.orElse(""));
+        // Flor alta (como a lavanda do Biomes O' Plenty) é mato, não construção.
+        h.getLevel().setBlock(mid.offset(6, 0, 6), Blocks.PEONY.defaultBlockState()
+                .setValue(net.minecraft.world.level.block.DoublePlantBlock.HALF, net.minecraft.world.level.block.state.properties.DoubleBlockHalf.LOWER), 2);
+        h.getLevel().setBlock(mid.offset(6, 1, 6), Blocks.PEONY.defaultBlockState()
+                .setValue(net.minecraft.world.level.block.DoublePlantBlock.HALF, net.minecraft.world.level.block.state.properties.DoubleBlockHalf.UPPER), 2);
+        var flower = Founder.terrainWhyNot(h.getLevel(), mid);
+        h.assertTrue(flower.isEmpty(), "flor alta no campo: " + flower.orElse(""));
+        // Plantação de trigo é de alguém.
+        h.getLevel().setBlockAndUpdate(mid.offset(-10, -1, 0), Blocks.FARMLAND.defaultBlockState());
+        h.getLevel().setBlockAndUpdate(mid.offset(-10, 0, 0), Blocks.WHEAT.defaultBlockState());
+        var crop = Founder.terrainWhyNot(h.getLevel(), mid);
+        h.assertTrue(crop.isPresent() && crop.get().startsWith("construção"), "plantação perto: " + crop.orElse("serviu"));
+        h.getLevel().setBlockAndUpdate(mid.offset(-10, 0, 0), Blocks.AIR.defaultBlockState());
+        h.getLevel().setBlockAndUpdate(mid.offset(-10, -1, 0), Blocks.GRASS_BLOCK.defaultBlockState());
         // Uma cerca de jogador a 10 blocos: não funda ali.
         h.getLevel().setBlockAndUpdate(mid.offset(10, 0, 0), Blocks.OAK_FENCE.defaultBlockState());
         var fence = Founder.terrainWhyNot(h.getLevel(), mid);

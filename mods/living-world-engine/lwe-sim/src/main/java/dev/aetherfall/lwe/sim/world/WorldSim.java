@@ -56,6 +56,9 @@ import java.util.UUID;
  * <p>Não é thread-safe: tudo roda na thread do servidor, dentro do orçamento do agendador.
  */
 public final class WorldSim {
+    /** Quanto da vida volta por hora a quem está alimentado (fora do corpo). */
+    public static final float HEAL_PER_HOUR = 0.015f;
+
     private volatile Definitions defs;
     private SimConfig config;
     private final WorldData data;
@@ -511,8 +514,10 @@ public final class WorldSim {
         if (prof.isEmpty()) return Optional.empty();
         WorkKind k = prof.get().work();
         Settlement s = homeOf(p).orElse(null);
-        if (s == null || !helpsBuild(prof.get()) || !small(s)) return Optional.of(k);
+        if (s == null || !small(s)) return Optional.of(k);
         if (reserveDays(s) < economyConfig.reserveDays() / 2f) return Optional.of(k);
+        if (k == WorkKind.BUILD) return Optional.of(builderShift(p, s, now));
+        if (!helpsBuild(prof.get())) return Optional.of(k);
         return Optional.of(helpShift(p, s, now, k));
     }
 
@@ -531,6 +536,30 @@ public final class WorldSim {
     private static boolean helpsBuild(ProfessionDef prof) {
         WorkKind k = prof.work();
         return !(prof.armed() || k == WorkKind.GATHER || k == WorkKind.BUILD || k == WorkKind.PATROL);
+    }
+
+    /**
+     * Construtor de vila pequena com a obra parada por falta de material bruto (terra, tronco, areia...):
+     * metade das horas ele mesmo vai buscar, em vez de esperar um coletor que talvez nem exista.
+     */
+    private WorkKind builderShift(Persona p, Settlement s, long now) {
+        if (!rawMissing(s)) return WorkKind.BUILD;
+        long hour = now / 1000;
+        return ((hour + (p.id().getLeastSignificantBits() & 1)) & 1) == 0 ? WorkKind.BUILD : WorkKind.GATHER;
+    }
+
+    /** A obra pede algo que se colhe na região e o estoque não tem. */
+    private boolean rawMissing(Settlement s) {
+        var active = s.activeBuilding().orElse(null);
+        if (active == null) return false;
+        SettlementEconomy econ = economyOf(s);
+        Map<Key, Integer> demand = blueprints.expand(new LinkedHashMap<>(active.remaining()), k -> s.stockpile().count(k), econ::isRaw);
+        for (var e : demand.entrySet()) {
+            if (!econ.isRaw(e.getKey())) continue;
+            if (gatherables.stream().noneMatch(g -> !g.mined() && g.item().equals(e.getKey()))) continue;
+            if (e.getValue() > 0) return true;   // expand já desconta o que está guardado
+        }
+        return false;
     }
 
     /** Metade das horas no ofício; na outra metade, obra (com uma em andamento) ou coleta, alternando. */
@@ -598,6 +627,10 @@ public final class WorldSim {
         if (act == Activity.SLEEP) needs.setFatigue(needs.fatigue() - lifeConfig.restPerSleepHour() * hours);
         else needs.setFatigue(needs.fatigue() + lifeConfig.fatiguePerAwakeHour() * hours);
         if (!embodied.test(p.id()) && (act == Activity.EAT || needs.hunger() >= Needs.HUNGRY)) eat(p, now);
+        if (!embodied.test(p.id()) && !needs.starving() && needs.hunger() < Needs.HUNGRY && p.health() < 1f) {
+            // Ferida sara devagar com comida (o dobro dormindo): uns dois dias para quem quase morreu.
+            p.setHealth(p.health() + HEAL_PER_HOUR * hours * (act == Activity.SLEEP ? 2f : 1f));
+        }
         if (needs.starving()) {
             p.setHealth(p.health() - lifeConfig.starvationPerHour() * hours);
             if (p.health() <= 0f) {
@@ -683,7 +716,9 @@ public final class WorldSim {
             if (activityOf(p, now) != Activity.WORK || isAway(p.id())) continue;
             ProfessionDef prof = professionOf(p).orElse(null);
             if (prof == null) continue;
-            WorkKind k = helping && helpsBuild(prof) ? helpShift(p, s, now, prof.work()) : prof.work();
+            WorkKind k = !helping ? prof.work()
+                    : prof.work() == WorkKind.BUILD ? builderShift(p, s, now)
+                    : helpsBuild(prof) ? helpShift(p, s, now, prof.work()) : prof.work();
             labor.merge(k, 1, Integer::sum);
         }
         SettlementEconomy econ = economies.computeIfAbsent(s.id(), k -> new SettlementEconomy(foodBook, gatherables, blueprints, catalog, economyConfig));

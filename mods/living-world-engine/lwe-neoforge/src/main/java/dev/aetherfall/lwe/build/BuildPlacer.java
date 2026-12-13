@@ -409,7 +409,16 @@ public final class BuildPlacer {
         if (st.isAir()) return true;
         if (!st.getFluidState().isEmpty()) return false;
         if (tree(st)) return false;
+        // Plantação e caule de abóbora/melancia são de alguém: nunca contam como natural.
+        if (st.getBlock() instanceof net.minecraft.world.level.block.CropBlock
+                || st.getBlock() instanceof net.minecraft.world.level.block.StemBlock
+                || st.getBlock() instanceof net.minecraft.world.level.block.AttachedStemBlock) return false;
         if (st.canBeReplaced()) return true; // grama baixa, flores, neve fina
+        // Plantas do mato, inclusive as de outros mods (lavanda do Biomes O' Plenty, flores altas, cogumelos).
+        if (st.getBlock() instanceof net.minecraft.world.level.block.BushBlock
+                || st.getBlock() instanceof net.minecraft.world.level.block.VineBlock) return true;
+        if (st.is(BlockTags.FLOWERS) || st.is(BlockTags.REPLACEABLE_BY_TREES) || st.is(BlockTags.ICE)
+                || st.is(Blocks.POWDER_SNOW) || st.is(Blocks.MUD)) return true;
         return st.is(BlockTags.DIRT) || st.is(BlockTags.SAND) || st.is(BlockTags.BASE_STONE_OVERWORLD)
                 || st.is(Blocks.GRAVEL) || st.is(Blocks.CLAY) || st.is(Blocks.SNOW_BLOCK) || st.is(BlockTags.TERRACOTTA)
                 || st.is(BlockTags.SMALL_FLOWERS) || st.is(Blocks.SWEET_BERRY_BUSH) || st.is(Blocks.SUGAR_CANE)
