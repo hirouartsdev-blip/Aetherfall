@@ -67,3 +67,32 @@ recorta a área do save e o renderizador da Fase 1 desenha):
 
 ![Casa na floresta](img/e7c-casa-na-floresta.png)
 ![Close da casa](img/e7c-casa-close.png)
+
+## Preparo do terreno (2026-12-13)
+
+Pedido do dono: nenhuma construção flutuando nem enterrada. Antes do primeiro bloco da casa, a obra prepara o terreno **aos poucos**, usando metade do ritmo de blocos da obra (`Terrain.java`).
+
+1. **Escolha do lote.** O piso fica na altura da maioria do chão (a mediana). O lote é recusado se:
+   - o terreno sobe ou desce mais de 4 blocos dentro dele;
+   - alguma coluna não tem chão firme a até 6 blocos embaixo do piso (buraco, caverna, beira de penhasco);
+   - ou pelas regras de antes: árvore, água, lava ou construção de alguém.
+2. **Dentro do lote:**
+   - O vão embaixo do piso é enchido de baixo para cima com terra. Na borda, quando a fundação passa de 1 bloco, vira pedregulho e aparece como alicerce.
+   - O topo do chão recebe a "pele" do terreno em volta: grama, areia, neve ou pedra.
+   - Terra, pedra natural e mato acima do piso são cavados até 2 blocos acima do telhado, onde a casa não põe bloco.
+3. **Em volta (2 blocos):** o terreno desce ou sobe em rampa, da altura do piso até a altura do chão logo depois da faixa. A casa não fica no fundo de um buraco nem em cima de um degrau.
+   - Árvore ou obra de alguém em volta conta como nível do piso.
+   - Embaixo de areia vai arenito, porque areia solta cairia.
+
+**Regras que continuam valendo:**
+- Só blocos naturais são trocados; obra de jogador e árvores ficam.
+- Só em chunks carregados.
+- O plano do terreno é refeito a partir do mundo a cada passada e só lista o que falta. Por isso não precisa ir para o save e continua de onde parou depois de reiniciar.
+
+**Testes no jogo:** lote com um barranco de 2 blocos em 3 das 5 colunas. O piso fica na altura do barranco, o lado baixo é enchido (nenhum vão embaixo do piso), não sobra terra dentro da casa, e depois disso o plano fica vazio.
+
+**Ainda não testado:**
+- **Terreno real no servidor com o pack completo.** O teste usa uma área pequena e plana com um barranco feito à mão.
+- **Lote sobre caverna funda.** Não dá para montar esse caso no modelo de teste, que tem só 5 blocos de altura.
+
+**Limitação:** a terra para encher e o que é cavado ainda não passam pelo estoque da vila. A terra cavada não vira recurso e a terra usada não é cobrada.

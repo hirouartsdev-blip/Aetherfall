@@ -69,7 +69,7 @@ Outras etapas (esta IA). Pedidos do dono em 2026-12-13, que entram na ordem abai
 - **Planejamento e preparo do terreno:** antes de construir, aplainar o lote e fazer fundação até o chão, para nenhuma construção ficar flutuando nem enterrada. Planejar onde vai cada prédio, os guardas e o crescimento.
 
 1. ~~G1 — guerra em terra~~: feito ([14](14-guerra.md)). Falta: destruir construções, cercos, paz e trégua, patrulhas e emboscadas.
-2. **Preparo do terreno e fundação** das construções (pedido do dono: nada flutuando).
+2. ~~Preparo do terreno e fundação~~: feito ([11](11-construcoes.md#preparo-do-terreno-2026-12-13)). Falta: terra cavada e usada passar pelo estoque; teste no terreno real do pack.
 3. **Mineração em grupo** com guarda de escolta.
 4. **Evolução da vila** e estoque de suprimentos para quem chega.
 5. **Captura de animais:** NPC leva o animal na guia até um cercado que existe de verdade no mundo.

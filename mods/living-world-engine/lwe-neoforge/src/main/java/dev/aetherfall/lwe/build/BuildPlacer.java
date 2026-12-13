@@ -51,8 +51,6 @@ import java.util.Optional;
 public final class BuildPlacer {
     /** Diferença máxima de altura do terreno dentro do lote. */
     static final int MAX_SLOPE = 4;
-    /** Até quantos blocos abaixo do piso a obra completa com terra (o que ela tirou ao nivelar). */
-    static final int MAX_FILL = 6;
     private static final TagKey<Block> DT_BRANCHES =
             TagKey.create(Registries.BLOCK, ResourceLocation.fromNamespaceAndPath("dynamictrees", "branches"));
     private static final TagKey<Block> DT_LEAVES =
@@ -63,6 +61,8 @@ public final class BuildPlacer {
     private final MinecraftServer server;
     private final WorldSim sim;
     private int cursor;
+    /** Obras com o terreno já preparado (não precisa ir para o save: o plano é refeito a partir do mundo). */
+    private final java.util.Set<java.util.UUID> terrainReady = new java.util.HashSet<>();
 
     public BuildPlacer(MinecraftServer server, WorldSim sim, BudgetScheduler scheduler) {
         this.server = server;
@@ -104,10 +104,16 @@ public final class BuildPlacer {
                 return 0;
             }
             b.site(site.y());
-            prepare(level, bp.get(), b);
+            terrainReady.remove(b.id());
             LweServer.get().ifPresent(LweServer::markDirty);
         }
         if (playerInside(level, b, bp.get().size())) return 0;
+        // Primeiro o terreno: aplainar, encher o vão embaixo do piso e fazer a rampa em volta.
+        if (!terrainReady.contains(b.id())) {
+            int done = Terrain.apply(level, Terrain.plan(level, bp.get(), b, Math.max(4, quota / 2)));
+            if (done > 0) return done;
+            terrainReady.add(b.id());
+        }
         int placedNow = place(level, b, bp.get(), quota, budget);
         if (placedNow > 0) LweServer.get().ifPresent(LweServer::markDirty);
         return placedNow;
@@ -191,6 +197,10 @@ public final class BuildPlacer {
         if (sorted[sorted.length - 1] - sorted[0] > MAX_SLOPE) return Site.bad("terreno inclinado demais");
         int ground = sorted[sorted.length / 2]; // primeiro bloco livre acima do chão (mediana)
         int y0 = ground - 1;
+        for (int dx = 0; dx < w; dx++) for (int dz = 0; dz < d; dz++) {
+            LevelChunk c = level.getChunkSource().getChunkNow((ox + dx) >> 4, (oz + dz) >> 4);
+            if (!grounded(c, ox + dx, oz + dz, y0)) return Site.bad("buraco ou caverna embaixo do lote");
+        }
         BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
         for (int dx = -1; dx <= w; dx++) for (int dz = -1; dz <= d; dz++) {
             boolean margin = dx < 0 || dz < 0 || dx == w || dz == d;
@@ -225,24 +235,17 @@ public final class BuildPlacer {
         return p.getY() + 1;
     }
 
-    /** Limpa o mato e a terra de dentro da estrutura e completa com terra o vão embaixo do piso. */
+    /** Há chão firme a até {@link Terrain#MAX_FILL} blocos embaixo do piso nesta coluna. */
+    static boolean grounded(LevelChunk c, int x, int z, int y0) {
+        BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
+        for (int y = y0; y >= y0 - Terrain.MAX_FILL; y--) if (!Terrain.open(c.getBlockState(p.set(x, y, z)))) return true;
+        return false;
+    }
+
+    /** Prepara todo o terreno de uma vez (testes e comando de administrador); no jogo é aos poucos, em {@link #work}. */
     static void prepare(ServerLevel level, Blueprint bp, Building b) {
-        Placement pl = new Placement(bp.size(), b);
-        for (BlockPos local : bp.clear()) {
-            BlockPos at = pl.world(local);
-            BlockState here = level.getBlockState(at);
-            if (!here.isAir() && natural(here)) level.setBlock(at, Blocks.AIR.defaultBlockState(), Block.UPDATE_CLIENTS);
-        }
-        for (Blueprint.Block blk : bp.blocks()) {
-            if (blk.pos().getY() != 0 || !blk.state().isSolid()) continue;
-            BlockPos at = pl.world(blk.pos());
-            for (int k = 1; k <= MAX_FILL; k++) {
-                BlockPos below = at.below(k);
-                BlockState st = level.getBlockState(below);
-                if (!st.isAir() && !st.canBeReplaced()) break;
-                if (!natural(st)) break;
-                level.setBlock(below, Blocks.DIRT.defaultBlockState(), Block.UPDATE_CLIENTS);
-            }
+        for (int pass = 0; pass < 8; pass++) {
+            if (Terrain.apply(level, Terrain.plan(level, bp, b, Integer.MAX_VALUE)) == 0) return;
         }
     }
 

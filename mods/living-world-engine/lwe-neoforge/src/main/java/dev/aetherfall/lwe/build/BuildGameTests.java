@@ -111,4 +111,35 @@ public final class BuildGameTests {
         h.assertTrue(!b.blocked().isEmpty() && b.placed() < b.done(), "obra parada com o motivo: " + b.blocked());
         h.succeed();
     }
+
+    /**
+     * Terreno desnivelado: um barranco de 2 blocos em 3 das 5 colunas do lote. A obra põe o piso na
+     * altura do barranco, enche o vão embaixo do piso no lado baixo (nada flutuando) e cava o barranco
+     * de dentro da casa. Depois disso o plano do terreno fica vazio (não fica mexendo para sempre).
+     */
+    @GameTest(template = "empty")
+    public static void terrainIsLeveledSoNothingFloats(GameTestHelper h) {
+        Blueprint bp = hut();
+        Building b = building(h, bp, 0, bp.blocks().size(), 0);
+        for (int x = 2; x <= 4; x++) for (int z = 0; z < 9; z++) {
+            h.setBlock(new BlockPos(x, FLOOR, z), Blocks.DIRT);
+            h.setBlock(new BlockPos(x, FLOOR + 1, z), Blocks.GRASS_BLOCK);
+        }
+        var site = BuildPlacer.evaluate(h.getLevel(), bp, b.x(), b.z(), 0);
+        h.assertTrue(site.ok(), "barranco de 2 blocos serve: " + site.why());
+        int floorY = h.absolutePos(new BlockPos(0, FLOOR + 1, 0)).getY();
+        h.assertTrue(site.y() == floorY, "o piso fica na altura da maioria do chão (o barranco): " + site.y() + " ≠ " + floorY);
+        b.site(site.y());
+        BuildPlacer.prepare(h.getLevel(), bp, b);
+        h.assertTrue(Terrain.plan(h.getLevel(), bp, b, 1000).isEmpty(), "terreno pronto: nada mais a mexer");
+        BuildPlacer.place(h.getLevel(), b, bp, 10_000, Budget.unlimited());
+        for (int x = 2; x <= 6; x++) for (int z = 2; z <= 6; z++) {
+            h.assertBlockPresent(Blocks.COBBLESTONE, new BlockPos(x, FLOOR + 1, z));
+            BlockState under = h.getLevel().getBlockState(h.absolutePos(new BlockPos(x, FLOOR, z)));
+            h.assertTrue(!under.isAir() && !Terrain.open(under), "vão embaixo do piso em " + x + "," + z + ": " + under);
+        }
+        // Dentro da casa não sobra terra do barranco.
+        h.assertBlockPresent(Blocks.AIR, new BlockPos(3, FLOOR + 2, 3));
+        h.succeed();
+    }
 }
