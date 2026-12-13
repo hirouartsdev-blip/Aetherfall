@@ -106,10 +106,9 @@ public final class LweClient {
         float c = -e.helmTurn(partial) * e.helmGrip(partial); // positivo = horário para o capitão (virar à direita)
         if (Math.abs(c) < 1e-4f) return;
         // Valores em graus no mesmo sentido dos arquivos de animação (X negativo = braço para a frente/para cima).
-        addRot(model, "arm_r", 20 * c, -8 * c, 0);
-        addRot(model, "forearm_r", 6 * c, 0, 0);
-        addRot(model, "arm_l", -18 * c, -8 * c, 0);
-        addRot(model, "forearm_l", -6 * c, 0, 0);
+        // Braços retos, como os do jogador: giram inteiros, sem dobrar o cotovelo.
+        addRot(model, "arm_r", 16 * c, -8 * c, 0);
+        addRot(model, "arm_l", -16 * c, -8 * c, 0);
         addRot(model, "torso", 0, -4 * c, 0);
     }
 
