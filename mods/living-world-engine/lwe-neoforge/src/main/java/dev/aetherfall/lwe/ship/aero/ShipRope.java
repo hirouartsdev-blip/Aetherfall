@@ -71,7 +71,7 @@ public final class ShipRope {
     /** Quanto o corpo fica para fora da corda (o peito encostado nela). */
     private static final double GRIP = 0.32;
 
-    private enum Step { TO_EDGE, TO_ROPE, ON_ROPE, JUMP, WALK_TO_ROPE }
+    private enum Step { TO_EDGE, TO_ROPE, ON_ROPE, JUMP, LAND, WALK_TO_ROPE }
 
     private static final class Climber {
         final UUID id;
@@ -80,6 +80,7 @@ public final class ShipRope {
         double s; // distância ao longo da corda, a partir do carretel
         @Nullable Vec3 apex; // ponto mais alto do pulo para o convés (fixo, para o alvo não ficar mudando)
         boolean pastApex;
+        @Nullable Vec3 hop; // pulo extra para dentro do convés (ficou enroscado na borda)
         int walkStuck; // ticks andando até a corda sem chegar mais perto
         double walkBest = Double.MAX_VALUE;
 
@@ -104,6 +105,8 @@ public final class ShipRope {
         double lastHookY = Double.NaN;
         /** Altitude de cruzeiro (para voltar depois) e altitude de ancorar (o convés a MOOR_HEIGHT do chão). */
         double cruiseY = Double.NaN, moorY = Double.NaN;
+        @Nullable Vec3 lastHop; // pulo extra para dentro do convés
+        int hops;
         @Nullable Vec3 nudgeAt; // para onde a nave anda para o gancho cair em chão livre
         int nudges;
         int settle;
@@ -987,7 +990,7 @@ public final class ShipRope {
                 if (!c.down && c.s <= boardS(rope, deckY(level, ship))) c.step = Step.JUMP;
             }
             case JUMP -> { // o pulo do topo da corda para o convés
-                Vec3 deck = ShipCrew.at(level, ship, board(ship)); // pula para a beirada da portinhola
+                Vec3 deck = c.hop != null ? c.hop : ShipCrew.at(level, ship, board(ship)); // pula para a beirada da portinhola
                 if (deck == null) return false;
                 if (c.apex == null) {
                     c.apex = b.position().add(deck).scale(0.5).add(0, 0.8, 0);
@@ -1001,8 +1004,25 @@ public final class ShipRope {
                 b.setClimb(deck);
                 if (b.position().distanceToSqr(deck) < 0.05) {
                     b.setClimb(null);
+                    c.step = Step.LAND;
+                    c.walkStuck = 0;
+                }
+            }
+            case LAND -> { // só conta como a bordo de pé no convés (não enroscado do lado de fora da borda)
+                if (ShipLife.onDeck(level, ship, b)) {
                     o.ashore.remove(c.id);
                     return true;
+                }
+                if (++c.walkStuck > 30) {
+                    Vec3 in = ShipLife.insideNear(level, ship, board(ship));
+                    if (in == null) { o.ashore.remove(c.id); return true; }
+                    LivingWorld.LOG.info("Living World: nave {}: {} ficou enroscado na borda; sobe de novo para o convés", ship.id, name(c.id));
+                    c.apex = null;
+                    c.pastApex = true;
+                    c.step = Step.JUMP;
+                    c.walkStuck = 0;
+                    c.hop = in;
+                    b.setClimb(in);
                 }
             }
             case WALK_TO_ROPE -> { // em terra: vai até onde a corda está na altura da mão
@@ -1087,13 +1107,42 @@ public final class ShipRope {
                     o.apex = r.position().add(deck).scale(0.5).add(0, 0.8, 0);
                     r.setOnRope(null);
                 }
-                Vec3 aim = o.timer == 1 ? o.apex : deck;
-                r.setClimb(aim);
-                if (o.timer == 1 && r.position().distanceToSqr(o.apex) < 0.04) o.timer = 2;
-                if (o.timer == 2 && r.position().distanceToSqr(deck) > 0.05) return;
-            }
-            r.setClimb(null);
+                if (o.timer == 1) { // pulo: primeiro o ponto alto, por cima da borda
+                    r.setClimb(o.apex);
+                    if (r.position().distanceToSqr(o.apex) < 0.04) o.timer = 2;
+                    return;
+                }
+                if (o.timer == 2) { // desce na beirada da portinhola
+                    r.setClimb(deck);
+                    if (r.position().distanceToSqr(deck) > 0.05) return;
+                    r.setClimb(null);
+                    o.timer = 3;
+                    o.stall = 0;
+                    return;
+                }
+                if (o.timer == 4) { // ficou preso na borda: outro pulo, para dentro do convés
+                    if (o.lastHop == null) { o.timer = 3; return; }
+                    r.setClimb(o.lastHop);
+                    if (r.position().distanceToSqr(o.lastHop) > 0.05 && ++o.stall < 200) return;
+                    r.setClimb(null);
+                    o.timer = 3;
+                    o.stall = 0;
+                    return;
+                }
+                // A nave só parte quando ele está de pé no convés de verdade (não enroscado do lado de fora).
+                if (!ShipLife.onDeck(level, ship, r)) {
+                    if (++o.stall < 30) return;
+                    o.lastHop = ShipLife.insideNear(level, ship, board(ship));
+                    o.stall = 0;
+                    o.timer = 4;
+                    if (o.hops++ < 6) say(ship, name(o.rider) + " ficou enroscado na borda; sobe de novo para o convés");
+                    else { o.timer = 3; return; }
+                    return;
+                }
+            } else r.setClimb(null);
         }
+        o.lastHop = null;
+        o.hops = 0;
         o.apex = null;
         say(ship, "corda recolhida, todos a bordo");
         restoreCruise(ship, o);

@@ -445,6 +445,25 @@ final class ShipLife {
         return ShipWalk.nearest(g, plot);
     }
 
+    /** De pé no convés: no chão e em cima de um lugar andável do mapa da nave. */
+    static boolean onDeck(ServerLevel level, AeroShip ship, CivilianBody b) {
+        ShipWalk.Grid g = ShipWalk.grid(level, ship, level.getGameTime());
+        var body = AeroShips.body(level, ship);
+        if (g == null || body.isEmpty() || !b.onGround()) return false;
+        Vec3 plot = body.get().logicalPose().transformPositionInverse(b.position());
+        BlockPos c = BlockPos.containing(plot.x, plot.y + 0.3, plot.z);
+        return g.cells.contains(c) || g.cells.contains(c.below());
+    }
+
+    /** O centro (no mundo) de um lugar do convés perto de {@code post}, para onde pular. */
+    @Nullable
+    static Vec3 insideNear(ServerLevel level, AeroShip ship, BlockPos post) {
+        ShipWalk.Grid g = ShipWalk.grid(level, ship, level.getGameTime());
+        if (g == null) return null;
+        BlockPos c = g.cells.contains(post) ? post : ShipWalk.nearestSameFloor(g, post);
+        return c == null ? null : ShipCrew.at(level, ship, c);
+    }
+
     /** Lugares já escolhidos pelos outros (para não amontoar). */
     private static List<BlockPos> taken(AeroShip ship, UUID id) {
         List<BlockPos> out = new ArrayList<>();
