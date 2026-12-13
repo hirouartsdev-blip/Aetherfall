@@ -350,6 +350,10 @@ final class ShipLife {
         // Inimigo longe (fora do alcance da besta) ou acabou de levar um tiro: se protege. Agachado atrás do casco, do
         // lado oposto ao inimigo, e troca de lugar correndo quando a bala cai perto. Antes ficava parado na amurada
         // esperando o inimigo chegar a 40 blocos, de pé, levando tiro de canhão.
+        if (dev.aetherfall.lwe.magic.MageCombat.isMage(b)) {
+            mage(level, ship, g, b, id, l, enemy, now);
+            return;
+        }
         boolean far = enemy.distanceToSqr(b) > 40 * 40;
         boolean hit = b.hurtTime > 0;
         if (far || hit || l != null && l.act == Act.COVER && now < l.until) {
@@ -390,6 +394,35 @@ final class ShipLife {
         shoot(level, b, enemy);
         l.charge = 0;
         l.cooldown = 30 + level.random.nextInt(50); // às vezes, não sem parar
+    }
+
+    /**
+     * Mago na luta: vai para a amurada do lado do inimigo e mira um tripulante da outra nave (o MageCombat lança a
+     * magia; a bordo, de até 40 blocos, e nunca através da própria nave). Longe demais, espera agachado no lugar.
+     */
+    private static void mage(ServerLevel level, AeroShip ship, ShipWalk.Grid g, CivilianBody b, UUID id, @Nullable Life l, LivingEntity enemy, long now) {
+        if (l == null || l.act != Act.FIGHT || now >= l.until) {
+            if (l != null) finish(level, l);
+            l = new Life();
+            l.act = Act.FIGHT;
+            l.until = now + 300; // troca de lado de tempos em tempos, conforme a nave vira
+            ShipWalk.Rail rail = pickRail(level, ship, g, taken(ship, id), enemy.position());
+            if (rail == null) return;
+            l.goal = rail.cell();
+            l.out = rail.out();
+            if (!plan(level, ship, g, b, l, now)) return;
+            ship.life.put(id, l);
+        }
+        if (!l.arrived) {
+            b.setTarget(null);
+            follow(level, ship, g, b, l, now);
+            return;
+        }
+        Vec3 at = ShipCrew.at(level, ship, l.goal);
+        if (at == null) return;
+        b.setDuty(at, enemy.getEyePosition());
+        b.setShiftKeyDown(false);
+        b.setTarget(enemy.distanceToSqr(b) < 40 * 40 ? enemy : null);
     }
 
     /** Abrigo durante o combate: um lugar do convés do lado oposto ao inimigo, longe dos colegas; agachado. */
@@ -438,6 +471,7 @@ final class ShipLife {
     /** Fim do alerta: guarda a besta. */
     static void calm(AeroShip ship, CivilianBody b, UUID id) {
         Life l = ship.life.get(id);
+        if (dev.aetherfall.lwe.magic.MageCombat.isMage(b) && b.getTarget() != null) b.setTarget(null);
         b.setShiftKeyDown(false);
         if (l != null && (l.act == Act.FIGHT || l.act == Act.COVER || l.act == Act.POST && l.goal != null && l.goal.equals(ship.crankPost))) {
             disarm(b, l);

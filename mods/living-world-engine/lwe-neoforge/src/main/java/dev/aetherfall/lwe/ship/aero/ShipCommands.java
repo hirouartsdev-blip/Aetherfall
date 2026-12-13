@@ -63,6 +63,7 @@ public final class ShipCommands {
                                         .then(Commands.argument("species", net.minecraft.commands.arguments.ResourceLocationArgument.id())
                                                 .then(Commands.argument("faction", net.minecraft.commands.arguments.ResourceLocationArgument.id())
                                                         .then(Commands.argument("count", IntegerArgumentType.integer(1, 16)).executes(ShipCommands::crew)))))
+                                .then(Commands.literal("mage").executes(ShipCommands::mage))
                                 .then(Commands.literal("goto")
                                         .then(Commands.argument("pos", net.minecraft.commands.arguments.coordinates.Vec3Argument.vec3()).executes(ShipCommands::goTo)))
                                 .then(Commands.literal("hold").executes(ShipCommands::hold))
@@ -281,6 +282,35 @@ public final class ShipCommands {
         int m = made;
         c.getSource().sendSuccess(() -> Component.literal(m + " tripulantes embarcaram na nave " + s.id + " (o primeiro é o capitão)"), true);
         return m;
+    }
+
+    /**
+     * Embarca um mago da mesma espécie e facção da tripulação (evocador, se for illager), já com estudo de alguns
+     * anos (grau médio). Na luta ele vai para a amurada do lado do inimigo e lança magia na outra nave.
+     */
+    private static int mage(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
+        AeroShip s = ship(c);
+        var lwe = dev.aetherfall.lwe.core.LweServer.get().orElseThrow(() -> fail("Living World não está ativo"));
+        var sim = lwe.sim().orElseThrow(() -> fail("Living World não está ativo"));
+        ServerLevel level = c.getSource().getLevel();
+        var model = s.crew.stream().map(id -> sim.personas().get(id)).flatMap(java.util.Optional::stream)
+                .filter(dev.aetherfall.lwe.sim.persona.Persona::alive).findFirst()
+                .orElseThrow(() -> fail("A nave " + s.id + " não tem tripulação para dizer de que povo é o mago"));
+        Vec3 at = AeroShips.worldPos(level, s, s.post).orElseThrow(() -> fail("Nave " + s.id + " não está no mundo carregado"));
+        boolean illager = model.species().path().equals("illager");
+        var prof = dev.aetherfall.lwe.sim.id.Key.lwe(illager ? "evoker" : "mage");
+        String name = (illager ? "Evocador " : "Mago ") + (sim.personas().size() + 1);
+        var p = sim.createPersona(name, model.species(), model.faction(), dev.aetherfall.lwe.world.DimensionKeys.location(level, at), level.getGameTime())
+                .orElseThrow(() -> fail("Limite de Personas atingido"));
+        p.setProfession(java.util.Optional.of(prof));
+        p.grimoire().addArcana(400);
+        for (int i = 0; i < 6; i++) sim.magic().study(p, new java.util.SplittableRandom(level.random.nextLong()));
+        s.crew.add(p.id());
+        lwe.embodiment().ifPresent(e -> e.pin(p.id()));
+        AeroShips.dirty();
+        lwe.markDirty();
+        c.getSource().sendSuccess(() -> Component.literal(name + " embarcou na nave " + s.id + " (" + sim.magic().circle(p) + ")"), true);
+        return 1;
     }
 
     private static dev.aetherfall.lwe.sim.id.Key key(net.minecraft.resources.ResourceLocation id) {

@@ -76,7 +76,8 @@ public final class MageCombat {
         position(b, target, d, ship != null);
         b.getLookControl().setLookAt(target, 30f, 30f);
         long now = level.getGameTime();
-        if (now < st.next || d > FAR + 6 || !b.hasLineOfSight(target)) return;
+        // A bordo de nave a luta é de longe (de amurada a amurada): até 40 blocos.
+        if (now < st.next || d > (ship != null ? 40 : FAR + 6) || !b.hasLineOfSight(target)) return;
 
         MagicService magic = sim.magic();
         Circle circle = magic.circle(p);

@@ -132,7 +132,7 @@ final class ShipTactics {
 
         if (ship.tactic == Tactic.CRUISE || now >= ship.nextAssess) {
             ship.nextAssess = now + ASSESS;
-            decide(ship, foe, enemy, dist, now, courage, captain);
+            decide(level, ship, foe, enemy, dist, now, courage, captain);
         }
         // Distância decide entre aproximar e rodear (sem precisar reavaliar forças).
         if (ship.tactic == Tactic.APPROACH && dist < STANDOFF) switchTo(ship, Tactic.BROADSIDE, now, null);
@@ -209,9 +209,11 @@ final class ShipTactics {
     }
 
     /** Compara as forças e escolhe a manobra. */
-    private static void decide(AeroShip ship, @Nullable AeroShip foe, Entity enemy, double dist, long now, float courage, String captain) {
-        double mine = power(ship);
-        double theirs = foe != null ? power(foe) : power(enemy);
+    private static void decide(ServerLevel level, AeroShip ship, @Nullable AeroShip foe, Entity enemy, double dist, long now, float courage, String captain) {
+        // Luta em grupo: soma as naves do mesmo lado por perto (a até 150 blocos), dos dois lados.
+        double mine = power(ship) + groupPower(level, ship, ship, true);
+        double theirs = (foe != null ? power(foe) + groupPower(level, foe, ship, false) : power(enemy));
+        boolean escorted = escorted(ship);
         ship.myPower = mine;
         ship.foePower = theirs;
         double ratio = mine / Math.max(0.1, theirs);
@@ -223,7 +225,11 @@ final class ShipTactics {
         String forces = String.format(Locale.ROOT, "força %.1f contra %.1f", mine, theirs);
         switch (ship.tactic) {
             case CRUISE -> {
-                if (ratio >= engageAt) {
+                if (escorted && foe != null) {
+                    // Comboio: a nave escoltada (comércio) desvia e se afasta atirando de popa; a escolta briga.
+                    say(ship, captain + ": a escolta segura o inimigo, o comboio desvia!");
+                    switchTo(ship, Tactic.EVADE, now, null);
+                } else if (ratio >= engageAt) {
                     say(ship, captain + " avalia " + forces + ": vai atacar");
                     switchTo(ship, dist < STANDOFF ? Tactic.BROADSIDE : Tactic.APPROACH, now, null);
                 } else {
@@ -263,6 +269,7 @@ final class ShipTactics {
             }
             case RETREAT, EVADE -> {
                 // O inimigo ficou fraco (sem munição, tripulação morta): volta para a luta.
+                if (escorted) break;
                 if (dwelt && ratio >= engageAt + 0.35 && ship.ammo > 0) {
                     say(ship, captain + " vê o inimigo enfraquecido (" + forces + "): dá meia-volta e ataca");
                     switchTo(ship, dist < STANDOFF ? Tactic.BROADSIDE : Tactic.APPROACH, now, null);
@@ -279,6 +286,41 @@ final class ShipTactics {
             if (bow ? dot > 0.7 : dot < -0.7) return true;
         }
         return false;
+    }
+
+    /** Alguém escolta esta nave (e ainda está tripulado)? */
+    static boolean escorted(AeroShip ship) {
+        for (AeroShip s : AeroShips.all())
+            if (s != ship && s.escortOf == ship.id && s.state == AeroShip.State.CREWED && s.aliveCrew > 0) return true;
+        return false;
+    }
+
+    /**
+     * Força das outras naves do lado de {@code center}, a até 150 blocos dela: com {@code allies}, as da mesma facção
+     * de {@code me}; senão, as inimigas de {@code me}. Pesa 80% (não estão todas na mesma posição).
+     */
+    private static double groupPower(ServerLevel level, AeroShip center, AeroShip me, boolean allies) {
+        var sim = dev.aetherfall.lwe.core.LweServer.get().flatMap(dev.aetherfall.lwe.core.LweServer::sim).orElse(null);
+        if (sim == null) return 0;
+        var mine = ShipDirector.faction(sim, me).orElse(null);
+        var cb = AeroShips.body(level, center).orElse(null);
+        if (mine == null || cb == null) return 0;
+        var cp = cb.logicalPose().position();
+        double sum = 0;
+        for (AeroShip s : AeroShips.all()) {
+            if (s == center || s == me || s.state != AeroShip.State.CREWED) continue;
+            var f = ShipDirector.faction(sim, s).orElse(null);
+            if (f == null) continue;
+            boolean same = f.equals(mine);
+            if (allies ? !same : !ShipDirector.hostile(sim, f, mine)) continue;
+            var b = AeroShips.body(level, s).orElse(null);
+            if (b == null) continue;
+            var p = b.logicalPose().position();
+            double dx = p.x() - cp.x(), dz = p.z() - cp.z();
+            if (dx * dx + dz * dz > 150 * 150) continue;
+            sum += 0.8 * power(s);
+        }
+        return sum;
     }
 
     /** Rumo para onde o inimigo vai estar quando a nave chegar (no máximo 30 s à frente). */

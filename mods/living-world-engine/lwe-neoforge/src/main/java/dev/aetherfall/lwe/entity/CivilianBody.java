@@ -749,6 +749,8 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
         this.dutyPost = post;
         this.dutyLook = look;
         this.dutyWalk = false;
+        // Posto no convés: fica preso à nave e acompanha ela a cada tick (ver ShipFrame).
+        this.dutyFrame = post == null ? null : dev.aetherfall.lwe.ship.aero.ShipFrame.capture(this, post);
         if (post != null) setActivity(Activity.WORK);
     }
 
@@ -760,11 +762,14 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
         boolean same = dutyWalk && dutyPost != null && post.distanceToSqr(dutyPost) < 0.25;
         setDuty(post, look);
         dutyWalk = true;
+        dutyFrame = null; // em terra firme
         if (!same) dutyPathAt = -1000;
     }
 
     private boolean dutyWalk;
     private int dutyPathAt;
+    /** O posto preso à nave (ShipFrame), ou nulo. */
+    @javax.annotation.Nullable private Object dutyFrame;
 
     public boolean onDuty() {
         return dutyPost != null;
@@ -865,6 +870,10 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
     }
 
     private void tickDuty() {
+        if (dutyFrame != null && dutyPost != null) {
+            net.minecraft.world.phys.Vec3 now = dev.aetherfall.lwe.ship.aero.ShipFrame.world(dutyFrame);
+            if (now != null) dutyPost = now;
+        }
         // Perto (até 2 blocos) ou quando a navegação acha que já chegou: o último trecho é reto, até o ponto exato.
         double dWalk = dutyPost == null ? 0 : distanceToPostSqr();
         if (dutyWalk && climbTarget == null && !catching && dutyPost != null && dWalk > 1.0

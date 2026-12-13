@@ -321,6 +321,13 @@ public final class ShipMission {
         }
         SubLevelAccess lb = AeroShips.body(level, lead).orElse(null);
         if (lb == null) return;
+        // A líder avistou um inimigo: a escolta entra na luta também (mesmo que o vigia dela ainda não tenha visto).
+        long now = level.getGameTime();
+        if (lead.alarmTarget != null && now < lead.alarmUntil && (now >= ship.alarmUntil || ship.alarmTarget == null)) {
+            ship.alarmTarget = lead.alarmTarget;
+            ship.alarmUntil = lead.alarmUntil;
+            ship.combat = "a nave " + lead.id + " está sendo atacada: a escolta vai defender";
+        }
         var p = lb.logicalPose().position();
         double yaw = Math.toRadians(AeroShips.yaw(lb, lead));
         // Para a frente da líder: (-sen yaw, cos yaw). Ao lado: perpendicular; um lado para cada escolta.
