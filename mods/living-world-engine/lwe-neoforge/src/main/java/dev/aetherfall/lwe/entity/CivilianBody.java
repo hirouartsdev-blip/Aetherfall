@@ -316,6 +316,44 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
             setItemSlot(net.minecraft.world.entity.EquipmentSlot.MAINHAND, net.minecraft.world.item.ItemStack.EMPTY);
     }
 
+    private static final net.minecraft.resources.ResourceLocation ARMS =
+            net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(dev.aetherfall.lwe.LivingWorld.MOD_ID, "armed");
+
+    /**
+     * Quem é armado (guarda, soldado, guerreiro) anda com espada e proteção: mais vida, armadura e dano. Sem isso o
+     * guarda tinha a força de um zumbi e morria para dois de uma vez. Quem deixa de ser armado perde tudo.
+     */
+    void refreshArms() {
+        boolean armed = isFighter();
+        var hp = getAttribute(Attributes.MAX_HEALTH);
+        boolean has = hp != null && hp.hasModifier(ARMS);
+        if (armed && !has) {
+            add(Attributes.MAX_HEALTH, 12);
+            add(Attributes.ARMOR, 6);
+            add(Attributes.ATTACK_DAMAGE, 4);
+            setHealth(getMaxHealth());
+            if (getMainHandItem().isEmpty() || workItemTicks > 0) {
+                workItemTicks = 0;
+                setItemSlot(net.minecraft.world.entity.EquipmentSlot.MAINHAND, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.IRON_SWORD));
+                setDropChance(net.minecraft.world.entity.EquipmentSlot.MAINHAND, 0f);
+            }
+        } else if (!armed && has) {
+            for (var a : List.of(Attributes.MAX_HEALTH, Attributes.ARMOR, Attributes.ATTACK_DAMAGE)) {
+                var inst = getAttribute(a);
+                if (inst != null) inst.removeModifier(ARMS);
+            }
+            if (getHealth() > getMaxHealth()) setHealth(getMaxHealth());
+            if (getMainHandItem().is(net.minecraft.world.item.Items.IRON_SWORD))
+                setItemSlot(net.minecraft.world.entity.EquipmentSlot.MAINHAND, net.minecraft.world.item.ItemStack.EMPTY);
+        }
+    }
+
+    private void add(net.minecraft.core.Holder<net.minecraft.world.entity.ai.attributes.Attribute> a, double v) {
+        var inst = getAttribute(a);
+        if (inst != null && !inst.hasModifier(ARMS)) inst.addPermanentModifier(new net.minecraft.world.entity.ai.attributes.AttributeModifier(
+                ARMS, v, net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_VALUE));
+    }
+
     // ------------------------------------------------------------------ SmartBrainLib
 
     @Override
@@ -325,6 +363,7 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
 
     @Override
     protected void customServerAiStep() {
+        if (tickCount % 40 == 0) refreshArms();
         if (dutyPost != null) {
             tickDuty();
             return;
