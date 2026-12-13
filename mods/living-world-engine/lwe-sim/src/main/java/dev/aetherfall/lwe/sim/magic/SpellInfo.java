@@ -19,7 +19,7 @@ public record SpellInfo(String id, String school, int rarity, int maxLevel, Role
         DEFENSE,
         /** Invoca ajudantes. */
         SUMMON,
-        /** Move o mago (teletransporte, investida): só fora de navios. */
+        /** Move o mago (teletransporte, investida): o mago NPC ainda não usa, então não aprende. */
         MOVE,
         /** Não serve em luta (luz, visão, utilidades): o mago não aprende. */
         UTILITY

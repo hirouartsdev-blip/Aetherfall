@@ -142,7 +142,8 @@ public class RoutineStep extends ExtendedBehaviour<CivilianBody> {
                     if (home.isPresent()) patrol(body, level, sim, home.get(), p, gameTime);
                     else walk(body, level, random(body, anchor, radius), 0.6f);
                 }
-                else goTo(body, level, spot(p.id(), anchor, radius * 0.6, 2), 0.7f);
+                // Sem tarefa agora: não fica em pé parado num ponto (bug 18-1); anda em volta do seu canto da vila.
+                else potter(body, level, spot(p.id(), anchor, radius * 0.6, 2));
             }
             case LEISURE -> {
                 if (body.getRandom().nextBoolean()) walk(body, level, random(body, anchor, radius * 0.5), 0.5f);
@@ -292,11 +293,21 @@ public class RoutineStep extends ExtendedBehaviour<CivilianBody> {
         else body.getNavigation().stop();
     }
 
+    /** Anda devagar em volta de {@code spot} (até 4 blocos), como um villager comum, em vez de ficar parado. */
+    private static void potter(CivilianBody body, ServerLevel level, Vec3 spot) {
+        if (spot.distanceToSqr(body.position()) > 25) walk(body, level, spot, 0.7f);
+        else if (!body.getNavigation().isInProgress() && body.getRandom().nextInt(3) == 0)
+            walk(body, level, random(body, spot, 4), 0.5f);
+    }
+
     private static void walk(CivilianBody body, ServerLevel level, Vec3 target, float speed) {
         BlockPos column = BlockPos.containing(target);
         // Nunca consultar a altura de um chunk descarregado: isso o carregaria (regra 16).
         if (!level.hasChunk(column.getX() >> 4, column.getZ() >> 4)) return;
         int y = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, column.getX(), column.getZ());
+        // Destino em cima d'água (lago, rio): não vai. Era assim que moradores entravam na água e ficavam boiando
+        // (bug 18-2). O pescador não passa por aqui: ele escolhe a beira da água sozinho (Fisher).
+        if (!level.getFluidState(new BlockPos(column.getX(), y - 1, column.getZ())).isEmpty()) return;
         BrainUtils.setMemory(body, MemoryModuleType.WALK_TARGET, new WalkTarget(new Vec3(target.x, y, target.z), speed, 1));
     }
 

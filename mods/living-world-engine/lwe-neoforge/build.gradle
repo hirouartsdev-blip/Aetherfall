@@ -32,6 +32,12 @@ neoForge {
             type = 'gameTestServer'
             systemProperty 'neoforge.enabledGameTestNamespaces', mod_id
         }
+        // Os mesmos GameTests com o Iron's Spells instalado (magos): ./gradlew :lwe-neoforge:runGameTestServerMagic
+        gameTestServerMagic {
+            type = 'gameTestServer'
+            gameDirectory = project.file('run-magic')
+            systemProperty 'neoforge.enabledGameTestNamespaces', mod_id
+        }
         configureEach {
             systemProperty 'forge.logging.markers', 'REGISTRIES'
             logLevel = org.slf4j.event.Level.INFO
@@ -63,7 +69,25 @@ dependencies {
     // Player Animator 2.0.4 (MIT), as versões do Aetherfall. Só a API pública deles, e só se estiverem instalados.
     compatJars 'maven.modrinth:ZMyutZkx:ZsFN2Hxu'
     compatJars 'maven.modrinth:gedNE4y2:HJZB6bmA'
+    // Magos: Iron's Spells 'n Spellbooks 3.16.3 (All Rights Reserved: só chamamos a API dele em tempo de jogo, nada é
+    // copiado), Iron's Lib 2.4.0 e Curios 9.6.1, as versões do Aetherfall.
+    compatJars 'maven.modrinth:irons-spells-n-spellbooks:slKLosTb'
+    compatJars 'maven.modrinth:irons-lib:26w23ufT'
+    compatJars 'maven.modrinth:curios:8lywiRts'
 }
+// Mods do teste dos magos (só na pasta run-magic, nunca no jar do mod).
+configurations { magicMods { transitive = false } }
+dependencies {
+    magicMods 'maven.modrinth:irons-spells-n-spellbooks:slKLosTb'
+    magicMods 'maven.modrinth:irons-lib:26w23ufT'
+    magicMods 'maven.modrinth:curios:8lywiRts'
+    magicMods 'maven.modrinth:gedNE4y2:HJZB6bmA'
+}
+var syncMagicMods = tasks.register('syncMagicMods', Sync) {
+    from(configurations.magicMods)
+    into project.file('run-magic/mods')
+}
+tasks.matching { it.name == 'runGameTestServerMagic' }.configureEach { dependsOn syncMagicMods }
 // Aeronautics, Simulated e o "companion" do Sable vêm dentro de outros jars (jar-in-jar): tira para fora.
 var extractCompatJars = tasks.register('extractCompatJars', Sync) {
     from(configurations.compatJars)
