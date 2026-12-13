@@ -61,7 +61,15 @@ public final class DefinitionsLoader extends SimpleJsonResourceReloadListener {
             r.error().ifPresent(err -> problems.add(e.getKey() + ": " + err.message()));
             r.result().ifPresent(buildings::add);
         });
+        List<dev.aetherfall.lwe.sim.settlement.FoundingDef> founding = new ArrayList<>();
+        files.entrySet().stream().sorted(Map.Entry.comparingByKey()).filter(e -> e.getKey().getPath().startsWith("founding/")).forEach(e -> {
+            JsonElement json = withId(e.getValue(), e.getKey());
+            var r = dev.aetherfall.lwe.sim.settlement.FoundingDef.CODEC.parse(JsonOps.INSTANCE, json);
+            r.error().ifPresent(err -> problems.add(e.getKey() + ": " + err.message()));
+            r.result().ifPresent(founding::add);
+        });
         for (String p : problems) LivingWorld.LOG.warn("Definições: {}", p);
+        LweServer.setFoundingDefinitions(founding);
         LweServer.setFoodDefinitions(crops, animals, gatherables);
         LweServer.setBuildingDefinitions(buildings);
     }
@@ -119,7 +127,7 @@ public final class DefinitionsLoader extends SimpleJsonResourceReloadListener {
                 case "factions" -> decode(FactionDef.CODEC, json, file, b, b::faction);
                 case "civilizations" -> decode(CivilizationDef.CODEC, json, file, b, b::civilization);
                 case "professions" -> decode(ProfessionDef.CODEC, json, file, b, b::profession);
-                case "crops", "animals", "gatherables", "buildings" -> { } // lidos à parte
+                case "crops", "animals", "gatherables", "buildings", "founding" -> { } // lidos à parte
                 default -> b.problem("Tipo desconhecido '" + type + "' em " + file);
             }
         });

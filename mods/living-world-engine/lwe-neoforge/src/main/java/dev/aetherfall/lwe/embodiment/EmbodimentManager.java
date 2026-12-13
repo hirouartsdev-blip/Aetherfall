@@ -150,7 +150,15 @@ public final class EmbodimentManager {
         }
         PersonaBody body = createBody(level, p);
         if (body == null) return Optional.empty();
-        body.moveTo(p.location().x(), p.location().y(), p.location().z(), level.random.nextFloat() * 360f, 0f);
+        double y = p.location().y();
+        // A posição de quem marchava em números é aproximada: o corpo aparece no chão daquele ponto.
+        if (sim.war().bandOf(p.id()).isPresent() || sim.mining().of(p.id()).isPresent()) {
+            y = level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING, pos.getX(), pos.getZ());
+        }
+        body.moveTo(p.location().x(), y, p.location().z(), level.random.nextFloat() * 360f, 0f);
+        // Nunca nascer dentro de um bloco (copa de árvore, parede que a obra pôs depois): sobe até achar espaço.
+        for (int up = 0; up < 12 && insideBlock(level, body); up++) body.moveTo(body.getX(), Math.floor(body.getY()) + 1, body.getZ());
+        if (insideBlock(level, body)) return Optional.empty();
         body.bind(p.id());
         body.setCustomName(Component.literal(p.name()));
         body.setHealth(Math.max(1f, p.health() * body.getMaxHealth()));
@@ -160,13 +168,25 @@ public final class EmbodimentManager {
         return Optional.of(body);
     }
 
+    /** Algum bloco que sufoca na coluna do corpo, dos pés à cabeça. */
+    public static boolean insideBlock(net.minecraft.world.level.Level level, net.minecraft.world.entity.Entity e) {
+        // Folga de 0,05: um corpo em pé no chão (y = 64,0 ou 63,9999) não está "dentro" do bloco de baixo.
+        int top = (int) Math.ceil(e.getY() + e.getBbHeight() - 0.05);
+        for (int y = (int) Math.floor(e.getY() + 0.05); y < top; y++) {
+            BlockPos at = BlockPos.containing(e.getX(), y, e.getZ());
+            if (level.getBlockState(at).isSuffocating(level, at)) return true;
+        }
+        return false;
+    }
+
     /**
      * Entidade da espécie ({@code body} no JSON da espécie). Sem definição, ou se a entidade não
      * for um corpo de Persona, usa o corpo genérico.
      */
     private PersonaBody createBody(ServerLevel level, Persona p) {
-        Optional<EntityType<?>> type = sim.definitions().species(p.species())
-                .flatMap(SpeciesDef::body)
+        // Profissão com corpo próprio (Campeão Villager) vem antes do corpo da espécie.
+        Optional<EntityType<?>> type = sim.professionOf(p).flatMap(dev.aetherfall.lwe.sim.life.ProfessionDef::body)
+                .or(() -> sim.definitions().species(p.species()).flatMap(SpeciesDef::body))
                 .flatMap(k -> BuiltInRegistries.ENTITY_TYPE.getOptional(ResourceLocation.fromNamespaceAndPath(k.namespace(), k.path())));
         if (type.isPresent() && type.get().create(level) instanceof PersonaBody body) return body;
         return LweEntities.PERSONA_BODY.get().create(level);

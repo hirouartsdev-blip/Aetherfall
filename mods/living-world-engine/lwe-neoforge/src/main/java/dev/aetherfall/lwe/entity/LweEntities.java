@@ -54,6 +54,17 @@ public final class LweEntities {
                     .clientTrackingRange(10)
                     .build(LivingWorld.MOD_ID + ":pillager"));
 
+    /**
+     * Campeão Villager (Fase 5): um Villager treinado para a guerra, maior e musculoso, feito para enfrentar os
+     * Pillagers de frente. Corpo da profissão {@code livingworld:champion}.
+     */
+    public static final DeferredHolder<EntityType<?>, EntityType<CivilianBody>> VILLAGER_CHAMPION = ENTITIES.register("villager_champion",
+            () -> EntityType.Builder.of(CivilianBody::new, MobCategory.MISC)
+                    .sized(0.85f, 2.35f)
+                    .eyeHeight(1.95f)
+                    .clientTrackingRange(10)
+                    .build(LivingWorld.MOD_ID + ":villager_champion"));
+
     /** Bala de canhão. */
     public static final DeferredHolder<EntityType<?>, EntityType<Cannonball>> CANNONBALL = ENTITIES.register("cannonball",
             () -> EntityType.Builder.<Cannonball>of(Cannonball::new, MobCategory.MISC)
@@ -75,5 +86,6 @@ public final class LweEntities {
         event.put(OGRE.get(), CivilianBody.ogreAttributes().build());
         event.put(VILLAGER.get(), CivilianBody.villagerAttributes().build());
         event.put(PILLAGER.get(), CivilianBody.pillagerAttributes().build());
+        event.put(VILLAGER_CHAMPION.get(), CivilianBody.championAttributes().build());
     }
 }

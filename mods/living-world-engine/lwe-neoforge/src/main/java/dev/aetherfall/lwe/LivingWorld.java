@@ -43,6 +43,10 @@ public final class LivingWorld {
         IEventBus bus = NeoForge.EVENT_BUS;
         bus.addListener((AddReloadListenerEvent e) -> e.addListener(new DefinitionsLoader()));
         bus.addListener((RegisterCommandsEvent e) -> LweCommands.register(e.getDispatcher()));
+        bus.addListener((net.neoforged.neoforge.event.entity.living.LivingDeathEvent e) -> {
+            if (!e.getEntity().level().isClientSide())
+                dev.aetherfall.lwe.core.LweServer.get().flatMap(dev.aetherfall.lwe.core.LweServer::herder).ifPresent(h -> h.onDeath(e));
+        });
         // Naves: módulo opcional, só com Create Aeronautics + Simulated + Sable instalados.
         if (dev.aetherfall.lwe.compat.AeronauticsCompat.present()) {
             LOG.info("Living World: Create Aeronautics encontrado, naves ativas");

@@ -141,6 +141,7 @@ final class ShipCrew {
             return;
         }
         float courage = sim.personas().get(capId).map(p -> p.personality().get(dev.aetherfall.lwe.sim.civ.Trait.COURAGE)).orElse(0.5f);
+        ShipSupply.tick(level, ship, body.get(), sim, sim.personas().get(capId).flatMap(Persona::faction), now);
         pilot(level, ship, body.get(), now, captain, courage);
     }
 

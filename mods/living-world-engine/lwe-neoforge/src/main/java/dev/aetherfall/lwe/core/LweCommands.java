@@ -23,6 +23,7 @@ import dev.aetherfall.lwe.sim.time.BudgetScheduler;
 import dev.aetherfall.lwe.sim.world.WorldSim;
 import dev.aetherfall.lwe.world.DimensionKeys;
 import net.minecraft.commands.CommandSourceStack;
+import net.minecraft.core.BlockPos;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.SharedSuggestionProvider;
 import net.minecraft.commands.arguments.ResourceLocationArgument;
@@ -72,6 +73,21 @@ public final class LweCommands {
                                                 java.util.Arrays.stream(Deed.values()).map(x -> x.name().toLowerCase(Locale.ROOT)), b))
                                         .then(Commands.argument("radius", com.mojang.brigadier.arguments.IntegerArgumentType.integer(1, 256))
                                                 .executes(LweCommands::debugWitness)))))
+                .then(Commands.literal("war")
+                        .then(Commands.literal("list").executes(LweCommands::warList))
+                        .then(Commands.literal("council").executes(LweCommands::warCouncil))
+                        .then(Commands.literal("raid")
+                                .then(Commands.argument("target", StringArgumentType.greedyString())
+                                        .suggests((c, b) -> SharedSuggestionProvider.suggest(
+                                                LweServer.get().flatMap(LweServer::sim).map(w -> w.communities().settlements().stream()
+                                                        .map(Settlement::name).toList()).orElse(java.util.List.of()), b))
+                                        .executes(LweCommands::warRaid))))
+                .then(Commands.literal("mine")
+                        .then(Commands.literal("list").executes(LweCommands::mineList))
+                        .then(Commands.literal("send").executes(LweCommands::mineSend)))
+                .then(Commands.literal("found")
+                        .then(Commands.literal("here").executes(LweCommands::foundHere))
+                        .then(Commands.literal("now").executes(LweCommands::foundNow)))
                 .then(Commands.literal("settlement")
                         .then(Commands.literal("create")
                                 .then(Commands.argument("name", StringArgumentType.string())
@@ -80,6 +96,12 @@ public final class LweCommands {
                                                         LweServer.definitions().allFactions().stream().map(f -> DimensionKeys.rl(f.id())), b))
                                                 .executes(LweCommands::createSettlement))))
                         .then(Commands.literal("info").executes(LweCommands::settlementInfo))
+                        .then(Commands.literal("tier")
+                                .then(Commands.argument("tier", StringArgumentType.word())
+                                        .suggests((c, b) -> SharedSuggestionProvider.suggest(java.util.Arrays.stream(
+                                                dev.aetherfall.lwe.sim.settlement.SettlementTier.values()).map(t -> t.name().toLowerCase(Locale.ROOT)), b))
+                                        .executes(LweCommands::settlementTier)))
+                        .then(Commands.literal("arrive").executes(LweCommands::settlementArrive))
                         .then(Commands.literal("populate")
                                 .then(Commands.argument("species", ResourceLocationArgument.id())
                                         .suggests((c, b) -> SharedSuggestionProvider.suggestResource(
@@ -263,6 +285,114 @@ public final class LweCommands {
                 .orElseThrow(NO_SETTLEMENT::create);
     }
 
+    // ------------------------------------------------------------------ guerra
+
+    private static int warList(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
+        WorldSim sim = sim();
+        var bands = sim.war().book().bands();
+        c.getSource().sendSystemMessage(Component.literal("§6Tropas em campo: " + bands.size()));
+        for (var b : bands) {
+            String home = sim.communities().settlement(b.home()).map(Settlement::name).orElse("?");
+            String target = sim.communities().settlement(b.target()).map(Settlement::name).orElse("?");
+            long bodies = b.members().stream().filter(sim::isEmbodied).count();
+            c.getSource().sendSystemMessage(Component.literal(String.format(Locale.ROOT,
+                    "%s → %s · %s · %d membros (%d com corpo) · em %.0f %.0f %.0f · saque %s",
+                    home, target, b.phase(), b.members().size(), bodies,
+                    b.position().x(), b.position().y(), b.position().z(), b.loot())));
+        }
+        return bands.size();
+    }
+
+    /** O assentamento onde você está pensa em atacar agora (ignora o "uma vez por dia"). */
+    private static int warCouncil(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
+        WorldSim sim = sim();
+        Settlement s = settlementHere(c, sim);
+        var band = sim.war().council(s, now(c));
+        c.getSource().sendSystemMessage(Component.literal(band.isPresent()
+                ? "§c⚔§r " + s.name() + " decidiu atacar " + sim.communities().settlement(band.get().target()).map(Settlement::name).orElse("?")
+                : s.name() + " não vai atacar agora (sem alvo hostil por perto, pouca vantagem, pouca comida, poucos lutadores ou já tem tropa fora)"));
+        return band.isPresent() ? 1 : 0;
+    }
+
+    /** Manda os lutadores do assentamento onde você está atacar o assentamento pelo nome. */
+    private static int warRaid(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
+        WorldSim sim = sim();
+        Settlement home = settlementHere(c, sim);
+        String name = StringArgumentType.getString(c, "target");
+        Settlement target = sim.communities().settlements().stream().filter(x -> x.name().equalsIgnoreCase(name)).findFirst()
+                .orElseThrow(NO_SETTLEMENT::create);
+        var band = sim.war().launch(home, target, now(c));
+        c.getSource().sendSystemMessage(Component.literal(band.isPresent()
+                ? "§c⚔§r " + band.get().members().size() + " lutadores de " + home.name() + " partiram para " + target.name()
+                : home.name() + " não tem lutadores livres (ou já tem uma tropa fora)"));
+        return band.isPresent() ? 1 : 0;
+    }
+
+    private static int mineList(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
+        WorldSim sim = sim();
+        var all = sim.mining().book().all();
+        c.getSource().sendSystemMessage(Component.literal("§6Grupos minerando: " + all.size()));
+        for (var e : all) {
+            String home = sim.communities().settlement(e.home()).map(Settlement::name).orElse("?");
+            long bodies = e.members().stream().filter(sim::isEmbodied).count();
+            c.getSource().sendSystemMessage(Component.literal(String.format(Locale.ROOT,
+                    "%s · %s · %d trabalhadores + %d escolta (%d com corpo) · mina em %.0f %.0f %.0f · %.1f h cavadas · carga %s",
+                    home, e.phase(), e.workers().size(), e.escorts().size(), bodies,
+                    e.site().x(), e.site().y(), e.site().z(), e.worked(), e.haul())));
+            var emb = LweServer.get().flatMap(LweServer::embodiment);
+            long now = c.getSource().getLevel().getGameTime();
+            for (var id : e.members()) {
+                var body = emb.flatMap(m -> m.body(id)).orElse(null);
+                if (!(body instanceof dev.aetherfall.lwe.entity.CivilianBody cb)) continue;
+                var dest = sim.mining().objective(e).orElse(e.site());
+                c.getSource().sendSystemMessage(Component.literal(String.format(Locale.ROOT,
+                        "  corpo em %.0f %.0f %.0f · falta %.0f · %s · alvo %s · atividade %s · navegação %s · andar até %s",
+                        cb.getX(), cb.getY(), cb.getZ(), Math.sqrt(Math.pow(dest.x() - cb.getX(), 2) + Math.pow(dest.z() - cb.getZ(), 2)),
+                        cb.tripDebug(now), cb.getTarget() == null ? "-" : cb.getTarget().getType().toShortString(),
+                        cb.getBrain().getActiveNonCoreActivity().map(Object::toString).orElse("-"),
+                        cb.getNavigation().isDone() ? "parada" : "andando",
+                        cb.getBrain().getMemory(net.minecraft.world.entity.ai.memory.MemoryModuleType.WALK_TARGET)
+                                .map(w -> w.getTarget().currentPosition().toString()).orElse("-"))));
+            }
+        }
+        return all.size();
+    }
+
+    /** O assentamento onde você está manda um grupo minerar agora (ignora o "uma vez por dia" e a falta). */
+    private static int mineSend(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
+        WorldSim sim = sim();
+        Settlement s = settlementHere(c, sim);
+        var site = sim.mining().bestSite(s);
+        var e = site.flatMap(m -> sim.mining().send(s, m, now(c)));
+        c.getSource().sendSystemMessage(Component.literal(e.isPresent()
+                ? String.format(Locale.ROOT, "⛏ %d de %s foram minerar em %.0f %.0f %.0f", e.get().members().size(), s.name(),
+                        e.get().site().x(), e.get().site().y(), e.get().site().z())
+                : s.name() + " não tem 2 trabalhadores livres (coletores ou carregadores), ou já tem um grupo fora"));
+        return e.isPresent() ? 1 : 0;
+    }
+
+    /** Muda o nível do assentamento onde você está (teste e ajuste de administrador). */
+    private static int settlementTier(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
+        WorldSim sim = sim();
+        Settlement s = settlementHere(c, sim);
+        var t = dev.aetherfall.lwe.sim.settlement.SettlementTier.valueOf(StringArgumentType.getString(c, "tier").toUpperCase(Locale.ROOT));
+        s.setTier(t);
+        sim.villages().keepGuards(s);
+        c.getSource().sendSystemMessage(Component.literal(s.name() + " agora é " + t.label() + " (raio " + s.radius() + ")"));
+        LweServer.get().ifPresent(LweServer::markDirty);
+        return 1;
+    }
+
+    /** Chama um morador novo agora, se houver cama sobrando e comida. */
+    private static int settlementArrive(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
+        WorldSim sim = sim();
+        Settlement s = settlementHere(c, sim);
+        var p = sim.villages().arrive(s, now(c), new java.util.SplittableRandom(now(c)));
+        c.getSource().sendSystemMessage(Component.literal(p.isPresent() ? p.get().name() + " chegou em " + s.name()
+                : "Ninguém chega: " + String.join(", ", sim.villages().arrivalBlockers(s))));
+        return p.isPresent() ? 1 : 0;
+    }
+
     private static int settlementInfo(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
         WorldSim sim = sim();
         Settlement s = settlementHere(c, sim);
@@ -289,7 +419,7 @@ public final class LweCommands {
                 farm.stations().stream().map(Key::path).toList())));
         var sv = s.survey();
         src.sendSystemMessage(Component.literal(sv.done()
-                ? "Região (" + sv.chunks() + " chunks): recursos " + new java.util.TreeMap<>(sv.resources()) + (sv.far().isEmpty() ? "" : " · fora do assentamento " + new java.util.TreeMap<>(sv.far())) + " · animais " + new java.util.TreeMap<>(sv.animals())
+                ? "Região (" + sv.chunks() + " chunks): recursos " + new java.util.TreeMap<>(sv.resources()) + (sv.far().isEmpty() ? "" : " · fora do assentamento " + new java.util.TreeMap<>(sv.far())) + " · animais " + new java.util.TreeMap<>(sv.animals()) + " · lugares para minerar " + sv.mines().size()
                 : "Região: ainda sem levantamento (feito quando alguém estiver por perto)"));
         long day = Math.floorDiv(now(c), dev.aetherfall.lwe.sim.time.SimTime.TICKS_PER_DAY);
         String quotas = sim.gatherables().stream().filter(g -> g.dailyQuota(sv) != Integer.MAX_VALUE && g.dailyQuota(sv) > 0)
@@ -301,10 +431,25 @@ public final class LweCommands {
             src.sendSystemMessage(Component.literal("Árvores: a derrubar no mundo " + new java.util.TreeMap<>(farm.fellDebt())
                     + " · mudas crescendo " + farm.saplings().size() + (st.isEmpty() ? "" : " · " + st)));
         }
+        src.sendSystemMessage(Component.literal("Madeira das construções: " + sim.regionalWood(s).map(Key::toString).orElse("carvalho (a das plantas)")));
+        var tier = s.tier();
+        var nextCheck = sim.villages().check(s, tier.next());
+        src.sendSystemMessage(Component.literal("Nível: §6" + tier.label() + "§r (até " + tier.maxResidents() + " moradores, "
+                + tier.guards() + " guardas)" + (tier.next() == tier ? "" : nextCheck.ok() ? " · pronta para virar " + tier.next().label()
+                : " · para virar " + tier.next().label() + " falta: " + String.join(", ", nextCheck.missing()))));
+        var blockers = sim.villages().arrivalBlockers(s);
+        src.sendSystemMessage(Component.literal("Moradores novos: " + sim.villages().beds(s) + " camas · "
+                + (blockers.isEmpty() ? "§apode chegar gente§r (" + Math.round(sim.villages().arrivalChance(s) * 100) + "% por dia)" : "ninguém chega: " + String.join(", ", blockers))));
+        var supplies = sim.villages().suppliesMissing(s);
+        if (!tier.supplies().isEmpty()) src.sendSystemMessage(Component.literal("Reserva do nível " + new java.util.TreeMap<>(sim.villages().suppliesFor(s))
+                + (supplies.isEmpty() ? " · §acompleta§r" : " · falta " + new java.util.TreeMap<>(supplies))));
         for (var b : s.buildings()) {
             src.sendSystemMessage(Component.literal(String.format(Locale.ROOT, "Obra %s · %s · %d/%d no papel · %d no mundo · lote %d, %s, %d%s",
                     b.plan().path(), b.stage().name().toLowerCase(Locale.ROOT), b.done(), b.steps(), b.placed(), b.x(),
-                    b.sited() ? String.valueOf(b.y()) : "?", b.z(), b.blocked().isEmpty() ? "" : " · §cparada: " + b.blocked() + "§r")));
+                    b.sited() ? String.valueOf(b.y()) : "?", b.z(), (b.wood().map(w -> " · de " + w.path()).orElse(""))
+                            + (b.blocked().isEmpty() ? "" : " · §cparada: " + b.blocked() + "§r")
+                            + (b.stage() == dev.aetherfall.lwe.sim.build.Building.Stage.DONE || b.remaining().isEmpty() ? ""
+                                : " · falta material " + new java.util.TreeMap<>(b.remaining())))));
         }
         List<String> problems = s.ledger().reconcile(stock);
         src.sendSystemMessage(Component.literal(problems.isEmpty() ? "Livro-caixa: §aem dia§r" : "Livro-caixa: §cdivergente§r " + problems));
@@ -462,6 +607,30 @@ public final class LweCommands {
         LweServer.get().ifPresent(LweServer::markDirty);
         int n = moved;
         c.getSource().sendSuccess(() -> Component.literal("Assentamento " + name + " criado com " + n + " moradores"), true);
+        return 1;
+    }
+
+    /** Tenta fundar um povoado exatamente aqui, com as mesmas regras do surgimento natural (menos a distância do jogador). */
+    private static int foundHere(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
+        var founder = LweServer.get().flatMap(LweServer::founder).orElseThrow(() -> new SimpleCommandExceptionType(Component.literal("Simulação desligada")).create());
+        BlockPos at = BlockPos.containing(c.getSource().getPosition());
+        var why = dev.aetherfall.lwe.world.Founder.terrainWhyNot(c.getSource().getLevel(), at);
+        if (why.isPresent()) throw new SimpleCommandExceptionType(Component.literal("Não dá para fundar aqui: " + why.get())).create();
+        var r = founder.tryAt(c.getSource().getLevel(), at, LweServer.foundingDefinitions(), now(c))
+                .orElseThrow(() -> new SimpleCommandExceptionType(Component.literal("Não fundou: " + founder.lastReason())).create());
+        c.getSource().sendSuccess(() -> Component.literal("Surgiu " + r.settlement().name() + " · " + dev.aetherfall.lwe.sim.settlement.Founding.describe(r.def())), true);
+        return 1;
+    }
+
+    /** Uma rodada do surgimento natural agora, perto de um jogador qualquer. */
+    private static int foundNow(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
+        var founder = LweServer.get().flatMap(LweServer::founder).orElseThrow(() -> new SimpleCommandExceptionType(Component.literal("Simulação desligada")).create());
+        var s = founder.attempt(now(c));
+        if (s.isEmpty()) {
+            c.getSource().sendSuccess(() -> Component.literal("Nenhum lugar bom achado nesta rodada (ou limite de assentamentos atingido)"), false);
+            return 0;
+        }
+        c.getSource().sendSuccess(() -> Component.literal("Surgiu " + s.get().name() + " em " + s.get().center()), true);
         return 1;
     }
 }

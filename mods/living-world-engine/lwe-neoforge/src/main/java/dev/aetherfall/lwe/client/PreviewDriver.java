@@ -20,13 +20,14 @@ import java.util.Deque;
  * {@code -Dlivingworld.preview=<arquivo>}; sem isso não faz nada.
  *
  * <p>Roteiro, uma instrução por linha: {@code wait <ticks>}, {@code cmd <comando sem barra>},
- * {@code shot <nome>}, {@code hud on|off}, {@code quit}.
+ * {@code shot <nome>}, {@code hud on|off}, {@code sprintwait} (espera o {@code /tick sprint} do mundo local acabar), {@code quit}.
  */
 @EventBusSubscriber(modid = LivingWorld.MOD_ID, value = Dist.CLIENT)
 public final class PreviewDriver {
     private static final String SCRIPT = System.getProperty("livingworld.preview");
     private static Deque<String> steps;
     private static int waitTicks = 100;
+    private static boolean sprintWait;
 
     private PreviewDriver() {}
 
@@ -44,6 +45,13 @@ public final class PreviewDriver {
             }
         }
         if (waitTicks-- > 0) return;
+        if (sprintWait) {
+            var srv = mc.getSingleplayerServer();
+            if (srv != null && srv.tickRateManager().isSprinting()) return;
+            sprintWait = false;
+            waitTicks = 60;
+            return;
+        }
         while (!steps.isEmpty()) {
             String line = steps.poll().trim();
             if (line.isEmpty() || line.startsWith("#")) continue;
@@ -54,6 +62,11 @@ public final class PreviewDriver {
                     return;
                 }
                 case "cmd" -> mc.player.connection.sendCommand(arg);
+                case "sprintwait" -> {
+                    sprintWait = true;
+                    waitTicks = 20;
+                    return;
+                }
                 case "hud" -> mc.options.hideGui = arg.equals("off");
                 case "shot" -> {
                     Screenshot.grab(mc.gameDirectory, arg + ".png", mc.getMainRenderTarget(),

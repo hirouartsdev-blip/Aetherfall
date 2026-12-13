@@ -67,3 +67,57 @@ recorta a área do save e o renderizador da Fase 1 desenha):
 
 ![Casa na floresta](img/e7c-casa-na-floresta.png)
 ![Close da casa](img/e7c-casa-close.png)
+
+## Preparo do terreno (2026-12-13)
+
+Pedido do dono: nenhuma construção flutuando nem enterrada. Antes do primeiro bloco da casa, a obra prepara o terreno **aos poucos**, usando metade do ritmo de blocos da obra (`Terrain.java`).
+
+1. **Escolha do lote.** O piso fica na altura da maioria do chão (a mediana). O lote é recusado se:
+   - o terreno sobe ou desce mais de 4 blocos dentro dele;
+   - alguma coluna não tem chão firme a até 6 blocos embaixo do piso (buraco, caverna, beira de penhasco);
+   - ou pelas regras de antes: árvore, água, lava ou construção de alguém.
+2. **Dentro do lote:**
+   - O vão embaixo do piso é enchido de baixo para cima com terra. Na borda, quando a fundação passa de 1 bloco, vira pedregulho e aparece como alicerce.
+   - O topo do chão recebe a "pele" do terreno em volta: grama, areia, neve ou pedra.
+   - Terra, pedra natural e mato acima do piso são cavados até 2 blocos acima do telhado, onde a casa não põe bloco.
+3. **Em volta (2 blocos):** o terreno desce ou sobe em rampa, da altura do piso até a altura do chão logo depois da faixa. A casa não fica no fundo de um buraco nem em cima de um degrau.
+   - Árvore ou obra de alguém em volta conta como nível do piso.
+   - Embaixo de areia vai arenito, porque areia solta cairia.
+
+**Regras que continuam valendo:**
+- Só blocos naturais são trocados; obra de jogador e árvores ficam.
+- Só em chunks carregados.
+- O plano do terreno é refeito a partir do mundo a cada passada e só lista o que falta. Por isso não precisa ir para o save e continua de onde parou depois de reiniciar.
+
+**Testes no jogo:** lote com um barranco de 2 blocos em 3 das 5 colunas. O piso fica na altura do barranco, o lado baixo é enchido (nenhum vão embaixo do piso), não sobra terra dentro da casa, e depois disso o plano fica vazio.
+
+**Ainda não testado:**
+- **Terreno real no servidor com o pack completo.** O teste usa uma área pequena e plana com um barranco feito à mão.
+- **Lote sobre caverna funda.** Não dá para montar esse caso no modelo de teste, que tem só 5 blocos de altura.
+
+**Limitação:** a terra para encher e o que é cavado ainda não passam pelo estoque da vila. A terra cavada não vira recurso e a terra usada não é cobrada.
+
+## Madeira da região, construtores no canteiro e aldeia pequena (2026-12-13)
+
+- **Madeira da região:** a aldeia usa a madeira que mais tem por perto (tronco que ela coleta e que existe no
+  levantamento). As tábuas, portas, escadas e cercas de carvalho da planta viram as da madeira da região
+  (`WoodPalettes`). Se a madeira da região não tiver alguma peça, aquela peça continua de carvalho.
+- **Construtores no canteiro:** com um jogador a até 48 blocos da obra, só sobe bloco se houver construtor a
+  até 9,5 blocos dele; cada construtor põe um bloco por vez, olha para o bloco, mexe o braço e o som toca.
+  Sem jogador perto, a obra continua nos números e os blocos aparecem quando alguém chega.
+- **Aldeia pequena (menos de 12 moradores, até o nível Aldeia):** o foco é crescer. Quem tem ofício que não é
+  de armas (cozinheiro, criador, agricultor...) trabalha metade do tempo no ofício e metade ajudando na obra ou
+  na coleta, enquanto houver comida para pelo menos metade da reserva. Na troca de ofícios por fome, ficam sempre
+  pelo menos 2 coletores e 1 construtor.
+- **Casa do pescador:** a estrutura do jogo não tem cama; o mod acrescenta uma no canto ao lado do baú
+  (`extra_blocks` no JSON da construção).
+- **Construções do Moog's Voyager Structures (LGPL-3.0) e do Create Structures Arise (MIT):** aprovadas pelo
+  dono. O mod só aponta para a estrutura do mod instalado (`mvs:1_21_0/...`, `create_structures_arise:...`);
+  nenhum arquivo é copiado nem distribuído. Sem o mod, a construção é ignorada no carregamento. Usadas: casa,
+  casa de deepslate, celeiro (estábulo), banca vermelha (mercado), poço de carvalho, torre de diorito (vigia),
+  torre do cartógrafo (biblioteca). O planejador pede poço com 6 moradores e mercado com 12, e prefere a
+  planta que a aldeia tem menos vezes, para não repetir a mesma casa em fila.
+
+**Regra de estilo (dono do pack, 2026-12-13): nada de casa moderna; tudo medieval.** As 3 casas do Create
+Structures Arise (com máquinas do Create dentro) foram retiradas por isso. Toda construção nova precisa ser
+medieval ou medieval-fantástica.

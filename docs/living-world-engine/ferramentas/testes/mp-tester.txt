@@ -1,0 +1,49 @@
+wait 200
+cmd gamemode creative
+cmd time set 1000
+cmd lwe spawn livingworld:goblin livingworld:mossfang_clan
+cmd lwe spawn livingworld:goblin livingworld:mossfang_clan
+cmd lwe spawn livingworld:goblin livingworld:mossfang_clan
+cmd lwe spawn livingworld:goblin livingworld:mossfang_clan
+cmd lwe spawn livingworld:goblin livingworld:mossfang_clan
+cmd lwe spawn livingworld:goblin livingworld:mossfang_clan
+cmd lwe spawn livingworld:goblin livingworld:mossfang_clan
+cmd lwe spawn livingworld:goblin livingworld:mossfang_clan
+cmd lwe spawn livingworld:goblin livingworld:mossfang_clan
+cmd lwe spawn livingworld:goblin livingworld:mossfang_clan
+cmd lwe spawn livingworld:ogre livingworld:mossfang_clan
+cmd lwe spawn livingworld:ogre livingworld:mossfang_clan
+cmd lwe spawn livingworld:ogre livingworld:mossfang_clan
+cmd lwe settlement create "Brejo" livingworld:mossfang_clan
+cmd lwe settlement stock minecraft:bread 300
+wait 100
+cmd execute at @s run tp @s ~ ~6 ~11 facing ~ ~1 ~
+hud off
+wait 100
+shot mp-tester-a
+wait 400
+shot mp-tester-00
+wait 400
+shot mp-tester-01
+wait 400
+shot mp-tester-02
+wait 400
+shot mp-tester-03
+wait 400
+shot mp-tester-04
+wait 400
+shot mp-tester-05
+wait 400
+shot mp-tester-06
+wait 400
+shot mp-tester-07
+wait 400
+shot mp-tester-08
+wait 400
+shot mp-tester-09
+wait 400
+shot mp-tester-10
+wait 400
+shot mp-tester-11
+hud on
+quit

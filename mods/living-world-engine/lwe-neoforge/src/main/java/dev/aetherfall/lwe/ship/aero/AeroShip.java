@@ -138,6 +138,8 @@ public final class AeroShip {
 
     /** Material de reparo a bordo (1 por bloco consertado). */
     public int repairStock;
+    /** Reabastecimento na vila amiga (ver {@link ShipSupply}). */
+    public final ShipSupply.State supply = new ShipSupply.State();
 
     // Reparo (transitório: refeito pela varredura depois de reiniciar)
     final java.util.LinkedHashSet<Integer> damaged = new java.util.LinkedHashSet<>();
@@ -270,6 +272,7 @@ public final class AeroShip {
         }
         t.put("cannons", cs);
         t.putInt("repair_stock", repairStock);
+        supply.save(t);
         if (bowRot != 0) t.putInt("bow_rot", bowRot);
         if (bowBase != net.minecraft.core.Direction.EAST) t.putString("bow_base", bowBase.getName());
         if (turnAssist) t.putBoolean("turn_assist", true);
@@ -347,6 +350,7 @@ public final class AeroShip {
         s.coal = t.getInt("coal");
         s.ammo = t.getInt("ammo");
         s.repairStock = t.getInt("repair_stock");
+        s.supply.load(t);
         s.bowRot = t.getInt("bow_rot");
         if (t.contains("bow_base")) {
             net.minecraft.core.Direction b = net.minecraft.core.Direction.byName(t.getString("bow_base"));

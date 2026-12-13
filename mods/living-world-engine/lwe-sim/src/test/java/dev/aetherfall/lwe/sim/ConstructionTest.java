@@ -114,6 +114,28 @@ class ConstructionTest {
     }
 
     @Test
+    void theFarmPlantsWheatWhenABuildingAsksForHay() {
+        Key hay = mc("hay_block");
+        BuildingDef def = new BuildingDef(Key.lwe("barn"), BuildingFunction.HOUSING, mc("village/barn"), List.of(), 0);
+        BuildingPlan barn = new BuildingPlan(def, 7, 5, 7, 60, Map.of(PLANKS, 20, hay, 3), Set.of(TABLE), 2, 27, Set.of());
+        WorldSim w = world(33, barn);
+        w.setBlueprints(new Blueprints(List.of(barn), new java.util.ArrayList<>(RECIPES) {{
+            add(new CookRecipe(Key.lwe("hay"), List.of(new CookRecipe.Ingredient(List.of(FoodEconomyTest.WHEAT), 9)), hay, 1, TABLE));
+        }}));
+        Settlement s = village(w, FOREST_BEACH);
+        s.stockpile().remove(FoodEconomyTest.WHEAT, s.stockpile().count(FoodEconomyTest.WHEAT));
+        // Comida de sobra (como no vilarejo do jogo): a fazenda não precisa plantar para comer.
+        s.stockpile().add(CARROT, 600);
+        for (int day = 0; day < 30 && !s.buildings().stream().anyMatch(b -> b.stage() == Building.Stage.DONE); day++)
+            run(w, (long) day * SimTime.TICKS_PER_DAY + (day == 0 ? 0 : 1), (long) (day + 1) * SimTime.TICKS_PER_DAY);
+        Building b = s.buildings().get(0);
+        assertEquals(Building.Stage.DONE, b.stage(), "o celeiro esperou o feno: " + b.done() + "/" + b.steps()
+                + " entregue " + b.delivered() + " estoque " + s.stockpile().asMap() + " lavouras " + s.farm().fields().stream()
+                .map(f -> f.crop().path() + "x" + f.plots()).toList());
+        assertEquals(3, b.delivered().get(hay), "o feno veio do trigo plantado");
+    }
+
+    @Test
     void noWoodNoWoodenHouse() {
         WorldSim w = world(22, hut(2));
         Settlement s = village(w, new Survey(0, Map.of(Key.lwe("sand"), 200), Map.of(), 25)); // deserto
@@ -164,5 +186,93 @@ class ConstructionTest {
         int xb = b.x();
         assertFalse(w.relocate(s, b, (ox, oz, wd, d, r) -> true, "teste"));
         assertEquals(xb, b.x());
+    }
+
+    @Test
+    void buildersFetchWoodThemselvesWhenTheGatherersAreGone() {
+        // Como no vilarejo de teste: os coletores morreram e sobraram 2 construtores e 2 lavradores.
+        WorldSim w = world(23, hut(2));
+        Settlement s = settlement(w, "Sem Coletor", MOSSFANG_CLAN, 0, 0);
+        s.setSurvey(FOREST_BEACH);
+        Key[] jobs = {BUILDER, BUILDER, FARMER, FARMER};
+        for (int i = 0; i < jobs.length; i++) assertTrue(w.assignProfession(resident(w, s, "b" + i, GOBLIN), jobs[i]));
+        w.foundingKit(s, BREAD, 12, 0);
+        run(w, 0, SimTime.TICKS_PER_DAY);
+        for (int d = 1; d < 4 && s.buildings().isEmpty(); d++)
+            run(w, (long) d * SimTime.TICKS_PER_DAY + 1, (long) (d + 1) * SimTime.TICKS_PER_DAY);
+        assertFalse(s.buildings().isEmpty(), "planejaram a primeira casa");
+        Building b = s.buildings().get(0);
+        Persona builder = s.residentList().stream().map(id -> w.personas().get(id).orElseThrow())
+                .filter(p -> p.profession().filter(BUILDER::equals).isPresent()).findFirst().orElseThrow();
+        for (int day = 1; day < 8 && b.delivered().getOrDefault(PLANKS, 0) < 60; day++)
+            run(w, (long) day * SimTime.TICKS_PER_DAY + 1, (long) (day + 1) * SimTime.TICKS_PER_DAY);
+        assertEquals(60, b.delivered().getOrDefault(PLANKS, 0), "a madeira da casa chegou sem coletor: entregue " + b.delivered()
+                + " estoque " + s.stockpile().asMap());
+        assertEquals(builder.profession(), w.personas().get(builder.id()).orElseThrow().profession(), "o construtor segue construtor");
+    }
+
+    @Test
+    void buildersGoMiningWhenTheHouseWaitsForStone() {
+        // Vilarejo de teste 2: sem coletor, a casa esperava pedra para sempre. Aqui só há construtores,
+        // então o grupo de mineração só sai se eles próprios forem.
+        WorldSim w = world(31, hut(2));
+        List<dev.aetherfall.lwe.sim.economy.GatherDef> g = new java.util.ArrayList<>(w.gatherables());
+        g.removeIf(d -> d.item().equals(COBBLE));
+        g.add(new dev.aetherfall.lwe.sim.economy.GatherDef(Key.lwe("stone"), COBBLE, 10, 1, true, false, List.of(), 0, 0f, 0, true)); // só a obra pede pedra
+        w.setGatherables(g);
+        // Cada um traz pouco (5 pedras), para a obra precisar de várias idas; sem monstros na mina.
+        w.mining().setConfig(new dev.aetherfall.lwe.sim.work.MiningConfig(true, 3, 6f, 150, 160, 0f, 5));
+        Settlement s = settlement(w, "Sem Pedra", MOSSFANG_CLAN, 0, 0);
+        s.setSurvey(FOREST_BEACH);
+        Key[] jobs = {BUILDER, BUILDER};
+        for (int i = 0; i < jobs.length; i++) assertTrue(w.assignProfession(resident(w, s, "m" + i, GOBLIN), jobs[i]));
+        w.foundingKit(s, BREAD, 12, 0);
+        java.util.List<java.util.UUID> miners = new java.util.ArrayList<>();
+        w.bus().subscribe(dev.aetherfall.lwe.sim.world.SimEvents.ExpeditionLeft.class, ev ->
+                w.mining().book().get(ev.expedition()).ifPresent(e -> miners.addAll(e.workers())));
+        long t = 0, hour = SimTime.TICKS_PER_DAY / 24;
+        for (; t < 4 * SimTime.TICKS_PER_DAY && s.buildings().isEmpty(); t += hour) run(w, t, t + hour - 1);
+        assertFalse(s.buildings().isEmpty(), "planejaram a primeira casa");
+        // A reserva do acampamento já pode ter mandado um grupo antes da obra: espera ele voltar.
+        for (; t < 6 * SimTime.TICKS_PER_DAY && w.mining().book().from(s.id()).isPresent(); t += hour) run(w, t, t + hour - 1);
+        assertTrue(w.mining().buildingWaitsForMined(s), "a casa pede pedra e não há no estoque: demanda " + w.demandOf(s));
+        miners.clear();
+        Building b = s.buildings().get(0);
+        for (; t < 30 * SimTime.TICKS_PER_DAY && b.stage() != Building.Stage.DONE; t += hour) run(w, t, t + hour - 1);
+        assertEquals(Building.Stage.DONE, b.stage(), "a casa ficou pronta só com pedra minerada: entregue " + b.delivered());
+        assertFalse(miners.isEmpty(), "com a obra esperando pedra, os construtores foram minerar");
+        assertFalse(w.mining().buildingWaitsForMined(s), "sem obra, ninguém espera pedra");
+    }
+
+    @Test
+    void aUsableBuildingStuckOnMaterialGoesToTheBackOfTheQueue() {
+        // Vilarejo de teste 6: o armeiro, já de pé, esperou 2 barras de ferro e a Vila parou de crescer.
+        BuildingPlan h = hut(2);
+        WorldSim w = world(41, new BuildingPlan(h.def(), 7, 5, 7, 120, h.materials(), h.stations(), 2, 27, Set.of(), 90));
+        Settlement s = settlement(w, "Fila", MOSSFANG_CLAN, 0, 0);
+        Building stuck = new Building(java.util.UUID.randomUUID(), Key.lwe("hut"), 0, 64, 0, 0, 7, 7, 120, 100,
+                Map.of(COBBLE, 40), Map.of(), Building.Stage.BUILDING, 0);
+        s.buildings().add(stuck);
+        w.parkStalled(s, 0);
+        assertFalse(stuck.parked(), "acabou de parar");
+        w.parkStalled(s, WorldSim.PARK_AFTER_DAYS * SimTime.TICKS_PER_DAY);
+        assertTrue(stuck.parked(), "usável e parada há 2 dias: fim da fila");
+        assertEquals(Optional.of(stuck), s.activeBuilding(), "sem outra obra, continua sendo a da vez");
+
+        Building next = new Building(java.util.UUID.randomUUID(), Key.lwe("hut"), 20, 64, 0, 0, 7, 7, 120, 0,
+                Map.of(PLANKS, 60), Map.of(), Building.Stage.PLANNED, 0);
+        s.buildings().add(next);
+        assertEquals(Optional.of(next), s.activeBuilding(), "a obra nova passa na frente");
+
+        w.stockIn(s, COBBLE, 40, StockReason.ADMIN, 0);
+        w.parkStalled(s, (WorldSim.PARK_AFTER_DAYS + 1) * SimTime.TICKS_PER_DAY);
+        assertFalse(stuck.parked(), "o material chegou: volta para a frente");
+
+        Building fresh = new Building(java.util.UUID.randomUUID(), Key.lwe("hut"), 40, 64, 0, 0, 7, 7, 120, 10,
+                Map.of(COBBLE, 40), Map.of(), Building.Stage.BUILDING, 0);
+        s.buildings().add(fresh);
+        w.parkStalled(s, 0);
+        w.parkStalled(s, 10 * SimTime.TICKS_PER_DAY);
+        assertFalse(fresh.parked(), "obra que ainda não dá para usar nunca vai para o fim da fila");
     }
 }

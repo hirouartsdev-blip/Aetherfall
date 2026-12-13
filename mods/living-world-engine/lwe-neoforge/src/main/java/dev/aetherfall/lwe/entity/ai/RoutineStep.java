@@ -2,6 +2,7 @@ package dev.aetherfall.lwe.entity.ai;
 
 import com.mojang.datafixers.util.Pair;
 import dev.aetherfall.lwe.entity.CivilianBody;
+import dev.aetherfall.lwe.sim.guard.GuardDuty;
 import dev.aetherfall.lwe.sim.life.Activity;
 import dev.aetherfall.lwe.sim.life.ProfessionDef;
 import dev.aetherfall.lwe.sim.life.WorkKind;
@@ -54,6 +55,33 @@ public class RoutineStep extends ExtendedBehaviour<CivilianBody> {
         WorldSim sim = body.sim().orElse(null);
         Persona p = body.persona().orElse(null);
         if (sim == null || p == null) return;
+        // Numa tropa de guerra, a rotina é marchar até o alvo (ou voltar para casa); quem luta é o alvo da IA.
+        var band = sim.war().bandOf(p.id());
+        if (band.isPresent()) {
+            body.setActivity(Activity.WORK);
+            if (body.getTarget() != null) return;
+            sim.war().objective(band.get()).ifPresent(dest -> {
+                Vec3 to = new Vec3(dest.x(), dest.y(), dest.z());
+                if (band.get().phase() == dev.aetherfall.lwe.sim.war.Warband.Phase.BATTLE) {
+                    walk(body, level, random(body, to, 10), 0.9f); // espalha-se pela vila procurando inimigos
+                } else {
+                    // Anda em etapas de até 24 blocos para o caminho caber no alcance do pathfinding.
+                    Vec3 d = to.subtract(body.position());
+                    double len = Math.sqrt(d.x * d.x + d.z * d.z);
+                    Vec3 step = len <= 24 ? to : body.position().add(d.x / len * 24, 0, d.z / len * 24);
+                    walk(body, level, step, 0.85f);
+                }
+            });
+            return;
+        }
+        // Num grupo de mineração: ir até a mina, cavar (de dia ou de noite) e voltar. A escolta ronda o lugar.
+        var expedition = sim.mining().of(p.id());
+        if (expedition.isPresent()) {
+            body.setActivity(Activity.WORK);
+            if (body.getTarget() != null) return;
+            expedition(body, level, sim, expedition.get(), gameTime);
+            return;
+        }
         Activity activity = sim.activityOf(p, gameTime);
         body.setActivity(activity);
 
@@ -69,7 +97,18 @@ public class RoutineStep extends ExtendedBehaviour<CivilianBody> {
             return;
         }
         switch (activity) {
-            case SLEEP -> goTo(body, level, spot(p.id(), anchor, radius * 0.35, 1), 0.6f);
+            case SLEEP -> {
+                // De noite, para dentro de casa: cada um vai para uma cama das construções da vila. Sem cama
+                // pronta, dormem juntos perto do centro (onde o guarda ronda).
+                var bed = home.flatMap(h -> dev.aetherfall.lwe.build.BuildPlacer.bedFor(level, h, p.id()));
+                if (bed.isPresent()) {
+                    // Altura exata da cama: a altura do terreno ali é a do telhado.
+                    if (bed.get().distanceToSqr(body.position()) > 2.25)
+                        BrainUtils.setMemory(body, MemoryModuleType.WALK_TARGET, new WalkTarget(bed.get(), 0.8f, 1));
+                    else body.getNavigation().stop();
+                }
+                else goTo(body, level, spot(p.id(), anchor, radius * 0.2, 1), 0.6f);
+            }
             case EAT -> {
                 if (!body.isEating() && p.needs().hunger() > 0.1f && sim.eat(p, gameTime) > 0) {
                     body.getNavigation().stop();
@@ -77,14 +116,115 @@ public class RoutineStep extends ExtendedBehaviour<CivilianBody> {
                 }
             }
             case WORK -> {
-                WorkKind kind = body.profession().map(ProfessionDef::work).orElse(WorkKind.HAUL);
-                if (kind == WorkKind.PATROL) walk(body, level, random(body, anchor, radius), 0.6f);
+                WorkKind kind = sim.workNow(p, gameTime).orElse(WorkKind.HAUL); // numa vila pequena, todos ajudam na obra
+                if (kind == WorkKind.HERD && home.isPresent()
+                        && dev.aetherfall.lwe.gather.Herder.step(body, level, sim, home.get(), gameTime)) return;
+                if (kind == WorkKind.BUILD && home.isPresent()) {
+                    // No canteiro: fica na beira do lote, do lado do próximo bloco (quem põe é o BuildPlacer).
+                    var site = dev.aetherfall.lwe.build.BuildPlacer.crewSpot(level, home.get());
+                    if (site.isPresent()) {
+                        goTo(body, level, site.get(), 0.7f);
+                        return;
+                    }
+                }
+                if (kind == WorkKind.PATROL) {
+                    if (home.isPresent()) patrol(body, level, sim, home.get(), p, gameTime);
+                    else walk(body, level, random(body, anchor, radius), 0.6f);
+                }
                 else goTo(body, level, spot(p.id(), anchor, radius * 0.6, 2), 0.7f);
             }
             case LEISURE -> {
                 if (body.getRandom().nextBoolean()) walk(body, level, random(body, anchor, radius * 0.5), 0.5f);
             }
         }
+    }
+
+    private static void expedition(CivilianBody body, ServerLevel level, WorldSim sim,
+                                   dev.aetherfall.lwe.sim.work.Expedition e, long now) {
+        var dest = sim.mining().objective(e).orElse(null);
+        if (dest == null) return;
+        Vec3 to = new Vec3(dest.x(), dest.y(), dest.z());
+        boolean atSite = e.phase() == dev.aetherfall.lwe.sim.work.Expedition.Phase.WORK
+                && to.distanceToSqr(body.position()) <= 20 * 20;
+        if (!atSite) {
+            body.clearMineTarget();
+            Vec3 d = to.subtract(body.position());
+            double len = Math.sqrt(d.x * d.x + d.z * d.z);
+            long stalled = body.tripStalled(len, now);
+            if (stalled >= TRIP_STALL_TICKS && len > 24) {
+                body.resetTrip();
+                if (level.getNearestPlayer(body, 32) == null) {
+                    // Ninguém vendo: o grupo achou outro caminho. Pula 24 blocos na direção da mina, no chão.
+                    hop(body, level, body.position().add(d.x / len * 24, 0, d.z / len * 24));
+                } else {
+                    // Alguém vendo: desvia para um lado (rio, penhasco) antes de tentar de novo.
+                    double side = body.getRandom().nextBoolean() ? 1 : -1;
+                    walk(body, level, body.position().add((d.x / len * 8) - d.z / len * 16 * side, 0,
+                            (d.z / len * 8) + d.x / len * 16 * side), 0.8f);
+                }
+                return;
+            }
+            Vec3 step = len <= 24 ? to : body.position().add(d.x / len * 24, 0, d.z / len * 24);
+            walk(body, level, step, 0.8f);
+            return;
+        }
+        body.resetTrip();
+        BlockPos site = BlockPos.containing(to);
+        if (e.escorts().contains(body.persona().map(dev.aetherfall.lwe.sim.persona.Persona::id).orElse(null))) {
+            if (body.getNavigation().isDone()) walkExact(body, random(body, to, 6), 0.6f);
+            return;
+        }
+        BlockPos t = body.mineTarget();
+        if (t == null) {
+            var pick = dev.aetherfall.lwe.gather.Miner.pick(level, sim, site, body.blockPosition());
+            if (pick.isEmpty()) {
+                if (body.getNavigation().isDone()) walkExact(body, random(body, to, 4), 0.6f);
+                return;
+            }
+            body.assignMine(pick.get());
+            t = pick.get();
+        }
+        if (Vec3.atCenterOf(t).distanceToSqr(body.getEyePosition()) > 4.5 * 4.5) {
+            walkExact(body, Vec3.atBottomCenterOf(t), 0.75f);
+            if (body.choppingSince() < 0) body.startChopping(now); // conta como tentativa: desiste se não chegar
+            else if (now - body.choppingSince() > 400) body.clearMineTarget();
+            return;
+        }
+        body.getNavigation().stop();
+        body.getLookControl().setLookAt(Vec3.atCenterOf(t));
+        body.triggerAnim("action", "attack");
+        if (body.choppingSince() < 0 || now - body.choppingSince() > 400) {
+            body.startChopping(now);
+            return;
+        }
+        if (now - body.choppingSince() >= dev.aetherfall.lwe.gather.Miner.MINE_TICKS) {
+            dev.aetherfall.lwe.gather.Miner.mineBy(body, sim, e, t);
+        }
+    }
+
+    /** Ticks sem chegar 2 blocos mais perto da mina antes de desviar (30 s). */
+    static final long TRIP_STALL_TICKS = 600;
+
+    /** Põe o corpo no chão de outro ponto, só se aquele chunk já estiver carregado e for seco. */
+    private static void hop(CivilianBody body, ServerLevel level, Vec3 target) {
+        BlockPos column = BlockPos.containing(target);
+        if (!level.hasChunk(column.getX() >> 4, column.getZ() >> 4)) return;
+        // Altura com folhas: sem elas o corpo podia aparecer dentro de uma copa e sufocar (vilarejo de teste 7).
+        int y = level.getHeight(Heightmap.Types.MOTION_BLOCKING, column.getX(), column.getZ());
+        BlockPos ground = new BlockPos(column.getX(), y - 1, column.getZ());
+        if (!level.getFluidState(ground).isEmpty()) return;
+        if (level.getBlockState(ground).is(net.minecraft.tags.BlockTags.LEAVES)) return; // em cima de árvore, não
+        double ox = body.getX(), oy = body.getY(), oz = body.getZ();
+        body.getNavigation().stop();
+        body.teleportTo(target.x, y, target.z);
+        if (dev.aetherfall.lwe.embodiment.EmbodimentManager.insideBlock(level, body)) body.teleportTo(ox, oy, oz);
+    }
+
+    /** Anda até um ponto exato (dentro de caverna o ponto não está na superfície). */
+    private static void walkExact(CivilianBody body, Vec3 target, float speed) {
+        BlockPos column = BlockPos.containing(target);
+        if (!body.level().hasChunk(column.getX() >> 4, column.getZ() >> 4)) return;
+        BrainUtils.setMemory(body, MemoryModuleType.WALK_TARGET, new WalkTarget(target, speed, 1));
     }
 
     /** Segundos de machado antes de a árvore cair (2 passos de rotina, no mínimo). */
@@ -109,6 +249,30 @@ public class RoutineStep extends ExtendedBehaviour<CivilianBody> {
             dev.aetherfall.lwe.core.LweServer.get().flatMap(dev.aetherfall.lwe.core.LweServer::woodCutter)
                     .ifPresentOrElse(w -> w.fellBy(body, t), body::clearTreeTarget);
         }
+    }
+
+    /**
+     * Ronda: cada guarda segue o anel de pontos em volta da vila ({@link GuardDuty}), espaçado dos outros. Chegando ao
+     * ponto, olha em volta por perto dele até a hora de seguir para o próximo.
+     */
+    private static void patrol(CivilianBody body, ServerLevel level, WorldSim sim, Settlement home, Persona p, long now) {
+        List<UUID> guards = new java.util.ArrayList<>();
+        for (UUID id : home.residentList()) {
+            sim.personas().get(id).filter(Persona::alive)
+                    .filter(g -> sim.professionOf(g).map(ProfessionDef::armed).orElse(false))
+                    .filter(g -> !sim.isAway(g.id()))
+                    .ifPresent(g -> guards.add(g.id()));
+        }
+        int index = GuardDuty.indexOf(p.id(), guards);
+        if (index < 0) {
+            walk(body, level, random(body, new Vec3(home.center().x(), home.center().y(), home.center().z()), home.radius()), 0.6f);
+            return;
+        }
+        int point = GuardDuty.patrolPoint(index, guards.size(), now);
+        double[] xz = GuardDuty.pointXZ(home.center().x(), home.center().z(), home.radius(), point);
+        Vec3 at = new Vec3(xz[0], home.center().y(), xz[1]);
+        if (at.distanceToSqr(body.position().x, at.y, body.position().z) > 9) walk(body, level, at, 0.6f);
+        else if (body.getRandom().nextInt(3) == 0) walk(body, level, random(body, at, 3), 0.45f); // vigia em volta do ponto
     }
 
     /** Vai até o ponto, se ainda não estiver perto dele. */

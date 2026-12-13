@@ -38,8 +38,29 @@ public final class LweConfig {
     public static final ModConfigSpec.BooleanValue SHIP_EXPLODES;
     public static final ModConfigSpec.IntValue SHIP_EXPLODE_DELAY;
     public static final ModConfigSpec.IntValue REPAIR_SECONDS;
+    public static final ModConfigSpec.BooleanValue WAR_ENABLED;
+    public static final ModConfigSpec.IntValue WAR_SCOUT_RANGE;
+    public static final ModConfigSpec.IntValue WAR_MIN_FIGHTERS;
+    public static final ModConfigSpec.DoubleValue WAR_GARRISON;
+    public static final ModConfigSpec.DoubleValue WAR_ATTACK_RATIO;
+    public static final ModConfigSpec.DoubleValue WAR_RETREAT_RATIO;
+    public static final ModConfigSpec.IntValue WAR_MARCH_PER_HOUR;
+    public static final ModConfigSpec.IntValue WAR_COOLDOWN_DAYS;
+    public static final ModConfigSpec.IntValue WAR_MAX_BANDS;
+    public static final ModConfigSpec.BooleanValue MINING_ENABLED;
+    public static final ModConfigSpec.IntValue MINING_WORKERS;
+    public static final ModConfigSpec.DoubleValue MINING_HOURS;
+    public static final ModConfigSpec.IntValue MINING_DISTANCE;
+    public static final ModConfigSpec.DoubleValue MINING_DANGER;
+    public static final ModConfigSpec.IntValue MINING_CARRY;
     public static final ModConfigSpec.IntValue LOOKOUT_RANGE;
     public static final ModConfigSpec.BooleanValue ENGAGE;
+    public static final ModConfigSpec.BooleanValue FOUNDING_ENABLED;
+    public static final ModConfigSpec.IntValue FOUNDING_INTERVAL_MINUTES;
+    public static final ModConfigSpec.IntValue FOUNDING_MAX_SETTLEMENTS;
+    public static final ModConfigSpec.IntValue FOUNDING_MIN_DISTANCE;
+    public static final ModConfigSpec.IntValue FOUNDING_PLAYER_MIN;
+    public static final ModConfigSpec.IntValue FOUNDING_PLAYER_MAX;
     public static final ModConfigSpec.IntValue ENGAGE_LEASH;
 
     static {
@@ -52,6 +73,48 @@ public final class LweConfig {
                 .defineInRange("tickBudgetMicros", 2000, 100, 20000);
         MAX_PERSONAS = b.comment("Limite de NPCs (Personas) vivos no servidor inteiro.")
                 .defineInRange("maxPersonas", 2000, 0, 100000);
+        b.pop();
+
+        b.comment("Povoados que surgem sozinhos no mundo (tipos em data/<ns>/livingworld/founding/)").push("founding");
+        FOUNDING_ENABLED = b.comment("Liga o surgimento de povoados novos.").define("enabled", true);
+        FOUNDING_INTERVAL_MINUTES = b.comment("Minutos reais entre uma tentativa e outra.")
+                .defineInRange("intervalMinutes", 15, 1, 1440);
+        FOUNDING_MAX_SETTLEMENTS = b.comment("Máximo de assentamentos no servidor inteiro (os criados por comando contam).")
+                .defineInRange("maxSettlements", 24, 0, 1000);
+        FOUNDING_MIN_DISTANCE = b.comment("Distância mínima, em blocos, entre dois assentamentos.")
+                .defineInRange("minDistance", 400, 64, 10000);
+        FOUNDING_PLAYER_MIN = b.comment("Um povoado novo surge a pelo menos esta distância de qualquer jogador (ninguém o vê aparecer).")
+                .defineInRange("playerMinDistance", 96, 32, 1000);
+        FOUNDING_PLAYER_MAX = b.comment("E no máximo a esta distância de algum jogador: só em área já carregada, sem forçar chunks.")
+                .defineInRange("playerMaxDistance", 160, 48, 2000);
+        b.pop();
+
+        b.comment("Guerra em terra entre assentamentos").push("war");
+        WAR_ENABLED = b.comment("Assentamentos de civilizações hostis atacam uns aos outros.").define("enabled", true);
+        WAR_SCOUT_RANGE = b.comment("Até onde (blocos) um assentamento conhece vizinhos para atacar.")
+                .defineInRange("scoutRange", 640, 64, 4096);
+        WAR_MIN_FIGHTERS = b.comment("Tropa mínima de um ataque.").defineInRange("minFighters", 3, 1, 64);
+        WAR_GARRISON = b.comment("Parte dos lutadores que sempre fica defendendo a casa.").defineInRange("garrisonShare", 0.34, 0.0, 0.9);
+        WAR_ATTACK_RATIO = b.comment("Vantagem mínima estimada (força da tropa ÷ defesa) para atacar um vizinho próximo.",
+                "Quanto mais longe o alvo, maior a vantagem exigida.").defineInRange("attackRatio", 1.5, 1.0, 10.0);
+        WAR_RETREAT_RATIO = b.comment("Um lado foge quando sobra menos que esta parte da força com que começou.")
+                .defineInRange("retreatRatio", 0.45, 0.05, 0.95);
+        WAR_MARCH_PER_HOUR = b.comment("Blocos que uma tropa anda por hora de jogo quando nenhum jogador está perto.")
+                .defineInRange("marchPerHour", 120, 10, 2000);
+        WAR_COOLDOWN_DAYS = b.comment("Dias de descanso de um assentamento depois de um ataque.").defineInRange("raidCooldownDays", 3, 0, 100);
+        WAR_MAX_BANDS = b.comment("Tropas em marcha ao mesmo tempo no mundo inteiro.").defineInRange("maxBands", 6, 0, 100);
+        b.pop();
+
+        b.comment("Mineração em grupo (pedra, carvão, ferro e cobre só vêm daqui)").push("mining");
+        MINING_ENABLED = b.comment("As vilas mandam grupos minerar em encostas e entradas de caverna.").define("enabled", true);
+        MINING_WORKERS = b.comment("Trabalhadores por grupo (mais 1 guarda de escolta, se a vila tiver 2 ou mais).")
+                .defineInRange("workers", 3, 2, 8);
+        MINING_HOURS = b.comment("Horas de jogo cavando antes de voltar (de dia ou de noite).").defineInRange("workHours", 6.0, 1.0, 24.0);
+        MINING_DISTANCE = b.comment("Até onde (blocos do centro da vila) vão procurar um lugar para minerar.")
+                .defineInRange("maxDistance", 160, 16, 512);
+        MINING_DANGER = b.comment("Chance por hora de topar com monstros na mina, longe dos jogadores (perto deles, os monstros são os de verdade).")
+                .defineInRange("dangerPerHour", 0.05, 0.0, 1.0);
+        MINING_CARRY = b.comment("Quanto cada trabalhador carrega de volta.").defineInRange("carryPerWorker", 64, 1, 1024);
         b.pop();
 
         b.comment("Memória e boatos").push("memory");
@@ -128,6 +191,21 @@ public final class LweConfig {
 
     public static dev.aetherfall.lwe.sim.life.LifeConfig lifeConfig() {
         return dev.aetherfall.lwe.sim.life.LifeConfig.of(HOURS_UNTIL_HUNGRY.get(), DAYS_TO_STARVE.get());
+    }
+
+    public static dev.aetherfall.lwe.sim.war.WarConfig warConfig() {
+        var d = dev.aetherfall.lwe.sim.war.WarConfig.DEFAULT;
+        return new dev.aetherfall.lwe.sim.war.WarConfig(WAR_ENABLED.get(), WAR_SCOUT_RANGE.get(), WAR_MIN_FIGHTERS.get(),
+                WAR_GARRISON.get().floatValue(), WAR_ATTACK_RATIO.get().floatValue(), WAR_RETREAT_RATIO.get().floatValue(),
+                d.minReserveDays(), WAR_MARCH_PER_HOUR.get(), WAR_COOLDOWN_DAYS.get(), WAR_MAX_BANDS.get(),
+                d.battleTimeoutTicks(), d.carryPerFighter());
+    }
+
+    public static dev.aetherfall.lwe.sim.work.MiningConfig miningConfig() {
+        var d = dev.aetherfall.lwe.sim.work.MiningConfig.DEFAULT;
+        return new dev.aetherfall.lwe.sim.work.MiningConfig(MINING_ENABLED.get(), MINING_WORKERS.get(),
+                MINING_HOURS.get().floatValue(), d.walkPerHour(), MINING_DISTANCE.get(), MINING_DANGER.get().floatValue(),
+                MINING_CARRY.get());
     }
 
     public static SimConfig simConfig() {

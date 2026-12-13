@@ -22,9 +22,10 @@ import java.util.List;
  *                      então a coleta abstrata nunca desmata a região.
  * @param reach         até onde (blocos do centro) os coletores vão buscar; 0 = só dentro do assentamento.
  *                      O que fica fora do assentamento rende {@link Survey#FAR_YIELD} por causa da caminhada.
+ * @param mined         só sai de mineração (expedição a uma encosta ou caverna), nunca da coleta comum
  */
 public record GatherDef(Key id, Key item, float perWorkerHour, int saturation, boolean everywhere, boolean food,
-                        List<String> blocks, int stockTarget, float regrowthPerDay, int reach) {
+                        List<String> blocks, int stockTarget, float regrowthPerDay, int reach, boolean mined) {
     public static final Codec<GatherDef> CODEC = RecordCodecBuilder.create(i -> i.group(
             Key.CODEC.fieldOf("id").forGetter(GatherDef::id),
             Key.CODEC.fieldOf("item").forGetter(GatherDef::item),
@@ -35,8 +36,14 @@ public record GatherDef(Key id, Key item, float perWorkerHour, int saturation, b
             Codec.STRING.listOf().optionalFieldOf("blocks", List.of()).forGetter(GatherDef::blocks),
             Codec.intRange(0, 100_000).optionalFieldOf("stock_target", 0).forGetter(GatherDef::stockTarget),
             Codec.floatRange(0, 1).optionalFieldOf("regrowth_per_day", 0f).forGetter(GatherDef::regrowthPerDay),
-            Codec.intRange(0, 512).optionalFieldOf("reach", 0).forGetter(GatherDef::reach)
+            Codec.intRange(0, 512).optionalFieldOf("reach", 0).forGetter(GatherDef::reach),
+            Codec.BOOL.optionalFieldOf("mined", false).forGetter(GatherDef::mined)
     ).apply(i, GatherDef::new));
+
+    public GatherDef(Key id, Key item, float perWorkerHour, int saturation, boolean everywhere, boolean food,
+                     List<String> blocks, int stockTarget, float regrowthPerDay, int reach) {
+        this(id, item, perWorkerHour, saturation, everywhere, food, blocks, stockTarget, regrowthPerDay, reach, false);
+    }
 
     /** Sem limite de reposição (pedra, areia, argila...). */
     public GatherDef(Key id, Key item, float perWorkerHour, int saturation, boolean everywhere, boolean food,
@@ -51,14 +58,14 @@ public record GatherDef(Key id, Key item, float perWorkerHour, int saturation, b
 
     /** O mesmo recurso com outro alcance e outra reposição (ajustes do administrador para madeira). */
     public GatherDef withRange(int newReach, float newRegrowth) {
-        return new GatherDef(id, item, perWorkerHour, saturation, everywhere, food, blocks, stockTarget, newRegrowth, newReach);
+        return new GatherDef(id, item, perWorkerHour, saturation, everywhere, food, blocks, stockTarget, newRegrowth, newReach, mined);
     }
 
     /** O mesmo recurso, contando também estes blocos no levantamento (ex.: galhos do Dynamic Trees). */
     public GatherDef withBlocks(List<String> more) {
         List<String> all = new java.util.ArrayList<>(blocks);
         for (String b : more) if (!all.contains(b)) all.add(b);
-        return new GatherDef(id, item, perWorkerHour, saturation, everywhere, food, List.copyOf(all), stockTarget, regrowthPerDay, reach);
+        return new GatherDef(id, item, perWorkerHour, saturation, everywhere, food, List.copyOf(all), stockTarget, regrowthPerDay, reach, mined);
     }
 
     /**

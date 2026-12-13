@@ -23,7 +23,7 @@ neoForge {
             }
             // Prévias automáticas (ferramenta de desenvolvimento): -PlwePreview=<roteiro>
             if (project.hasProperty('lwePreview')) {
-                if (!project.hasProperty('lweJoin')) programArguments.addAll '--quickPlaySingleplayer', 'preview'
+                if (!project.hasProperty('lweJoin')) programArguments.addAll '--quickPlaySingleplayer', (project.findProperty('lwePreviewWorld') ?: 'preview')
                 systemProperty 'livingworld.preview', project.property('lwePreview')
             }
             systemProperty 'neoforge.enabledGameTestNamespaces', mod_id

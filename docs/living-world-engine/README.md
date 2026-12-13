@@ -1,5 +1,7 @@
 # Living World Engine — Relatório da Fase 1 (Pesquisa e Planejamento)
 
+> **Para continuar o projeto, leia primeiro [ESTADO-E-OBJETIVOS.md](ESTADO-E-OBJETIVOS.md)** (estado atual, objetivos, o que falta e como testar). Este README é o relatório original da Fase 1.
+
 Status: **Fase 1 concluída, aguardando suas decisões.** Nenhuma linha de código do mod foi escrita e nenhum asset externo foi integrado.
 
 ## Resumo em 10 pontos
@@ -35,6 +37,9 @@ Status: **Fase 1 concluída, aguardando suas decisões.** Nenhuma linha de códi
 | [11-construcoes.md](11-construcoes.md) | Construções: catálogo, obra na simulação e blocos aparecendo no mundo |
 | [12-corte-de-arvores.md](12-corte-de-arvores.md) | Corte de árvores no mundo com replantio obrigatório |
 | [13-naves.md](13-naves.md) | Naves do Create Aeronautics com tripulação NPC |
+| [14-guerra.md](14-guerra.md) | Guerra em terra entre assentamentos |
+| [15-mineracao-e-vila.md](15-mineracao-e-vila.md) | Mineração em grupo e evolução da vila |
+| [16-servidor-de-teste.md](16-servidor-de-teste.md) | Como testar num servidor separado com jogadores |
 | [14-pendencias-e-planos.md](14-pendencias-e-planos.md) | Naves: estado atual, pendências e planos futuros |
 | [aprovacoes.md](aprovacoes.md) | Registro de tudo o que você já aprovou ou descartou |
 

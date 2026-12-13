@@ -27,10 +27,14 @@ public final class WorldData {
             Communities.CODEC.optionalFieldOf("communities").forGetter(w -> java.util.Optional.of(w.communities)),
             RumorBook.CODEC.optionalFieldOf("rumors").forGetter(w -> java.util.Optional.of(w.rumors)),
             Decree.CODEC.listOf().optionalFieldOf("decrees", List.of()).forGetter(w -> List.copyOf(w.decrees)),
-            DiplomacyTable.CODEC.optionalFieldOf("diplomacy").forGetter(w -> java.util.Optional.of(w.diplomacy))
-    ).apply(i, (seed, personas, comm, rumors, decrees, dipl) -> {
+            DiplomacyTable.CODEC.optionalFieldOf("diplomacy").forGetter(w -> java.util.Optional.of(w.diplomacy)),
+            dev.aetherfall.lwe.sim.war.WarBook.CODEC.optionalFieldOf("war").forGetter(w -> java.util.Optional.of(w.war)),
+            dev.aetherfall.lwe.sim.work.ExpeditionBook.CODEC.optionalFieldOf("expeditions").forGetter(w -> java.util.Optional.of(w.expeditions))
+    ).apply(i, (seed, personas, comm, rumors, decrees, dipl, war, exp) -> {
         WorldData w = new WorldData(seed, comm.orElseGet(Communities::new), rumors.orElseGet(RumorBook::new),
-                new ArrayList<>(decrees), dipl.orElseGet(DiplomacyTable::new));
+                new ArrayList<>(decrees), dipl.orElseGet(DiplomacyTable::new),
+                war.orElseGet(dev.aetherfall.lwe.sim.war.WarBook::new),
+                exp.orElseGet(dev.aetherfall.lwe.sim.work.ExpeditionBook::new));
         for (Persona p : personas) w.personas.restore(p);
         return w;
     }));
@@ -43,8 +47,13 @@ public final class WorldData {
     final RumorBook rumors;
     final List<Decree> decrees;
     final DiplomacyTable diplomacy;
+    final dev.aetherfall.lwe.sim.war.WarBook war;
+    final dev.aetherfall.lwe.sim.work.ExpeditionBook expeditions;
 
-    private WorldData(long seed, Communities communities, RumorBook rumors, List<Decree> decrees, DiplomacyTable diplomacy) {
+    private WorldData(long seed, Communities communities, RumorBook rumors, List<Decree> decrees, DiplomacyTable diplomacy,
+                      dev.aetherfall.lwe.sim.war.WarBook war, dev.aetherfall.lwe.sim.work.ExpeditionBook expeditions) {
+        this.war = war;
+        this.expeditions = expeditions;
         this.seed = seed;
         this.communities = communities;
         this.rumors = rumors;
@@ -53,7 +62,8 @@ public final class WorldData {
     }
 
     public static WorldData fresh(long seed) {
-        return new WorldData(seed, new Communities(), new RumorBook(), new ArrayList<>(), new DiplomacyTable());
+        return new WorldData(seed, new Communities(), new RumorBook(), new ArrayList<>(), new DiplomacyTable(),
+                new dev.aetherfall.lwe.sim.war.WarBook(), new dev.aetherfall.lwe.sim.work.ExpeditionBook());
     }
 
     public long seed() {

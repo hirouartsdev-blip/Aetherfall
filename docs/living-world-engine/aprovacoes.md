@@ -152,3 +152,25 @@ Regras registradas:
 Pedido: "Consegue tirar o banquinho?" → o `create:red_seat` ao lado do timão do `airship` é retirado na
 montagem da nave (o capitão pilota de pé). O arquivo `.nbt` aprovado não foi alterado; a remoção é feita
 pelo mod ao montar. A licença MIT permite a modificação.
+
+## Estilo das construções (2026-12-13)
+
+Pedido do dono: "Só não coloque casas modernas, todas têm que ser medieval". As casas do Create Structures
+Arise (`create_arise_house`, `smart_house`, `createhousegp`) saíram das aldeias. Ficam as do Minecraft e as do
+Moog's Voyager Structures.
+
+## Estruturas dos mods do pack (2026-12-13)
+
+Pedido do dono: "Vc pode procurar mais estruturas medievais, e combinar com as do Ice and fire, pode procurar
+estruturas para os goblins e orcs tbm e criar coisas no estilo deles, os pillagers pode usar lá eles já tem
+(menos a mansão não quero eles construindo a mansão pillager) e criar estruturas iguais a dos villagers, vc pode
+usar as dos q eu tenho no meu modpack" — "Não só mods de estruturas, mas as estruturas que nem no modpack, a
+ideia é sentir q tudo é interligado" — "Pode usar tudo".
+
+- Aprovado: usar as estruturas de qualquer mod do pack como construções das civilizações.
+- Proibido: mansão da floresta (Pillagers). Estilo: só medieval / medieval-fantástico.
+- Forma de uso: o Living World só aponta para a estrutura do mod instalado (o jogo carrega o arquivo do próprio
+  mod). Nada é copiado nem redistribuído. Sem o mod, a construção some da lista. Para mods com licença
+  "todos os direitos reservados" ou "sem derivados" (CTOV, Towns and Towers, Dungeons Arise, Iron's Spells,
+  Kings and Monsters e outros), a estrutura é usada como está, sem trocar madeira nem acrescentar blocos.
+- Goblins e Ogros: além do que existe no pack, o Living World cria estruturas próprias no estilo deles.

@@ -9,6 +9,7 @@ import net.minecraft.world.entity.ai.memory.MemoryStatus;
 import net.minecraft.world.entity.ai.memory.NearestVisibleLivingEntities;
 import net.minecraft.world.entity.ai.memory.WalkTarget;
 import net.minecraft.world.entity.ai.util.DefaultRandomPos;
+import net.minecraft.world.entity.monster.Creeper;
 import net.minecraft.world.phys.Vec3;
 import net.tslat.smartbrainlib.api.core.behaviour.ExtendedBehaviour;
 import net.tslat.smartbrainlib.util.BrainUtils;
@@ -25,6 +26,7 @@ public class FleeDanger extends ExtendedBehaviour<CivilianBody> {
             Pair.of(MemoryModuleType.NEAREST_VISIBLE_LIVING_ENTITIES, MemoryStatus.REGISTERED),
             Pair.of(MemoryModuleType.HURT_BY_ENTITY, MemoryStatus.REGISTERED));
     private static final double DANGER_RADIUS_SQR = 8 * 8;
+    private static final double CREEPER_RADIUS_SQR = 12 * 12;
 
     private LivingEntity danger;
 
@@ -39,10 +41,15 @@ public class FleeDanger extends ExtendedBehaviour<CivilianBody> {
 
     @Override
     protected boolean checkExtraStartConditions(ServerLevel level, CivilianBody body) {
+        NearestVisibleLivingEntities seen = BrainUtils.getMemory(body, MemoryModuleType.NEAREST_VISIBLE_LIVING_ENTITIES);
+        // Creeper: todo mundo foge, até o guarda (lutar de perto com ele matava os moradores), e de mais longe.
+        if (seen != null) {
+            danger = seen.findClosest(e -> e instanceof Creeper c && c.isAlive() && e.distanceToSqr(body) < CREEPER_RADIUS_SQR).orElse(null);
+            if (danger != null) return true;
+        }
         if (body.isFighter()) return false;
         danger = BrainUtils.getMemory(body, MemoryModuleType.HURT_BY_ENTITY);
         if (danger != null && danger.isAlive()) return true;
-        NearestVisibleLivingEntities seen = BrainUtils.getMemory(body, MemoryModuleType.NEAREST_VISIBLE_LIVING_ENTITIES);
         if (seen == null) return false;
         danger = seen.findClosest(e -> body.isThreat(e) && e.distanceToSqr(body) < DANGER_RADIUS_SQR).orElse(null);
         return danger != null;
@@ -59,7 +66,7 @@ public class FleeDanger extends ExtendedBehaviour<CivilianBody> {
     }
 
     private void flee(CivilianBody body) {
-        Vec3 away = DefaultRandomPos.getPosAway(body, 12, 6, danger.position());
+        Vec3 away = DefaultRandomPos.getPosAway(body, danger instanceof Creeper ? 16 : 12, 6, danger.position());
         if (away == null) {
             // Sem ponto aleatório válido (área pequena ou cercada): corre em linha reta para longe.
             Vec3 dir = body.position().subtract(danger.position()).multiply(1, 0, 1);
@@ -71,7 +78,8 @@ public class FleeDanger extends ExtendedBehaviour<CivilianBody> {
 
     @Override
     protected boolean shouldKeepRunning(CivilianBody body) {
-        return danger != null && danger.isAlive() && danger.distanceToSqr(body) < DANGER_RADIUS_SQR * 2;
+        double r = danger instanceof Creeper ? CREEPER_RADIUS_SQR : DANGER_RADIUS_SQR;
+        return danger != null && danger.isAlive() && danger.distanceToSqr(body) < r * 2;
     }
 
     @Override

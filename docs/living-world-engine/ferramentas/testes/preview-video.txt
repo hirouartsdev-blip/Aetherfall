@@ -1,0 +1,47 @@
+hud off
+cmd gamerule doDaylightCycle false
+cmd gamerule doWeatherCycle false
+cmd gamerule doMobSpawning false
+cmd time set 5000
+cmd weather clear
+cmd gamemode spectator
+cmd tp @s 2900 -40 0
+wait 60
+cmd execute positioned 2900 -50 0 run lwe ship spawn airship
+wait 40
+cmd tp @s 2900 -40 60
+wait 60
+cmd execute positioned 2900 -50 60 run lwe ship spawn airship_pillager
+wait 40
+cmd lwe ship list
+cmd lwe ship 16 throttle 9
+cmd lwe ship 16 coal 32
+cmd lwe ship 16 ammo 40
+cmd lwe ship 16 materials 20
+cmd lwe ship 17 throttle 9
+cmd lwe ship 17 coal 32
+cmd lwe ship 17 ammo 40
+cmd lwe ship 17 materials 20
+cmd lwe ship 16 watch 17 1
+wait 60
+shot rec-start
+cmd lwe ship 16 crew livingworld:villager livingworld:merchant_guild 5
+cmd lwe ship 17 crew livingworld:illager livingworld:pillager_legion 5
+wait 1500
+cmd lwe ship 16 info
+cmd lwe ship 17 info
+wait 1500
+cmd lwe ship 16 info
+cmd lwe ship 17 info
+wait 1500
+cmd lwe ship 16 info
+cmd lwe ship 17 info
+wait 1500
+cmd lwe ship 16 info
+cmd lwe ship 17 info
+wait 1500
+cmd lwe ship 16 info
+cmd lwe ship 17 info
+shot rec-end
+wait 40
+quit
