@@ -12,139 +12,147 @@ import java.util.UUID;
 import java.util.function.Predicate;
 
 /**
- * Escolhe a próxima obra de um assentamento pela necessidade e reserva um lote em anel em volta da
- * praça, sem encostar nas outras construções.
+ * Decide a próxima construção de um assentamento e reserva o lote.
  *
- * <p>Ordem: camas para todos; lavoura; estábulo; oficina; torre de vigia (Illagers); biblioteca e
- * templo em aldeias grandes. Só entra construção que a espécie sabe fazer, que tem caminho para todos
- * os materiais e cujos materiais brutos existem na região.
+ * <p>Ordem das necessidades: moradia (camas para todos), lavoura construída, estábulo quando há
+ * animais, oficina, torre de vigia (Illagers), biblioteca e templo nas aldeias grandes. Entre as
+ * construções da função escolhida, só entram as que a espécie constrói, que têm caminho para todos os
+ * materiais e cujos materiais brutos existem na região. Uma obra de cada vez.
+ *
+ * <p>O lote fica num anel em volta do centro (a praça fica livre), com 3 blocos de folga entre prédios
+ * para os caminhos. A altura do lote só é decidida pelo lado do jogo, olhando o terreno.
  */
 public final class SettlementPlanner {
-    /** Raio da praça, sempre livre. */
-    public static final int PLAZA = 6;
-    /** Folga entre construções. */
-    public static final int GAP = 2;
-    /** Lotes examinados ao procurar um lugar. */
-    public static final int LOTS = 24;
-
-    /** O lado do jogo aprova (ou não) o terreno de um lote: canto, largura (x), fundo (z) e giro. */
-    @FunctionalInterface
-    public interface LotCheck {
-        boolean ok(int x, int z, int width, int depth, int rotation);
-
-        LotCheck ANY = (x, z, w, d, r) -> true;
-    }
+    static final int PLAZA = 5;
+    static final int GAP = 3;
 
     private SettlementPlanner() {}
 
-    public static Optional<Building> next(Settlement s, Blueprints bp, int alive, Key species,
+    public record Need(BuildingFunction function, String why) {}
+
+    /** A necessidade mais urgente, se houver. */
+    public static Optional<Need> need(Settlement s, Blueprints bp, int residents, Key species) {
+        int beds = 0;
+        boolean has[] = new boolean[BuildingFunction.values().length];
+        for (Building b : s.buildings()) {
+            BuildingPlan p = bp.plan(b.plan()).orElse(null);
+            if (p == null) continue;
+            has[p.def().function().ordinal()] = true;
+            if (b.stage() == Building.Stage.DONE && p.def().function() == BuildingFunction.HOUSING) beds += p.beds();
+        }
+        if (beds < residents) return Optional.of(new Need(BuildingFunction.HOUSING, beds + " camas para " + residents + " moradores"));
+        if (residents >= 6 && !has[BuildingFunction.FARM.ordinal()]) return Optional.of(new Need(BuildingFunction.FARM, "lavoura construída"));
+        boolean animals = s.farm().herds().stream().anyMatch(h -> h.adults() > 0);
+        if (animals && !has[BuildingFunction.PEN.ordinal()]) return Optional.of(new Need(BuildingFunction.PEN, "estábulo para os animais"));
+        if (residents >= 8 && !has[BuildingFunction.WORKSHOP.ordinal()]) return Optional.of(new Need(BuildingFunction.WORKSHOP, "oficina"));
+        if (species.path().equals("illager") && !has[BuildingFunction.WATCHTOWER.ordinal()])
+            return Optional.of(new Need(BuildingFunction.WATCHTOWER, "torre de vigia"));
+        if (residents >= 20 && !has[BuildingFunction.LIBRARY.ordinal()]) return Optional.of(new Need(BuildingFunction.LIBRARY, "biblioteca"));
+        if (residents >= 20 && !has[BuildingFunction.TEMPLE.ordinal()]) return Optional.of(new Need(BuildingFunction.TEMPLE, "templo"));
+        return Optional.empty();
+    }
+
+    /**
+     * Planeja a próxima obra (se não houver uma em andamento) e devolve o prédio já com o lote reservado.
+     *
+     * @param feasible  a construção cabe na região (materiais brutos disponíveis)
+     */
+    public static Optional<Building> next(Settlement s, Blueprints bp, int residents, Key species,
                                           Predicate<BuildingPlan> feasible, SplittableRandom random, long now) {
-        if (s.activeBuilding().isPresent() || alive <= 0) return Optional.empty();
-        for (BuildingFunction f : wanted(s, bp, alive, species)) {
-            List<BuildingPlan> options = new ArrayList<>();
-            for (BuildingPlan p : bp.plans())
-                if (p.def().function() == f && p.buildable() && p.def().builtBy(species) && feasible.test(p)) options.add(p);
-            options.sort(Comparator.comparingInt((BuildingPlan p) -> p.def().priority()).thenComparingInt(BuildingPlan::totalItems));
-            for (BuildingPlan p : options) {
-                Optional<Building> b = place(s, p, random, now, LotCheck.ANY);
-                if (b.isPresent()) return b;
+        if (s.activeBuilding().isPresent()) return Optional.empty();
+        Optional<Need> need = need(s, bp, residents, species);
+        if (need.isEmpty()) return Optional.empty();
+        BuildingFunction f = need.get().function();
+        List<BuildingPlan> options = new ArrayList<>();
+        for (BuildingPlan p : bp.plans()) {
+            if (p.def().function() == f && p.buildable() && p.def().builtBy(species) && feasible.test(p)) options.add(p);
+        }
+        if (options.isEmpty()) return Optional.empty();
+        // Aldeia pequena começa pelo mais simples; aldeia grande prefere os prédios maiores.
+        Comparator<BuildingPlan> cost = Comparator.comparingInt(p -> p.materials().values().stream().mapToInt(Integer::intValue).sum());
+        Comparator<BuildingPlan> byPriority = Comparator.comparingInt(p -> p.def().priority());
+        options.sort(residents < 10 ? byPriority.thenComparing(cost) : byPriority.reversed().thenComparing(cost));
+        for (BuildingPlan p : options) {
+            Optional<Building> placed = place(s, p, random, now);
+            if (placed.isPresent()) {
+                s.buildings().add(placed.get());
+                return placed;
             }
         }
         return Optional.empty();
     }
 
-    /** Administrador/teste: reserva o lote desta construção, se não há obra em andamento. */
-    public static Optional<Building> force(Settlement s, BuildingPlan p, SplittableRandom random, long now) {
-        if (s.activeBuilding().isPresent()) return Optional.empty();
-        return place(s, p, random, now, LotCheck.ANY);
+    /** Confere um lote no mundo de verdade (terreno, árvores, água, blocos de jogadores). */
+    @FunctionalInterface
+    public interface LotCheck {
+        boolean ok(int ox, int oz, int w, int d, int rotation);
     }
 
-    /** Funções que o assentamento quer agora, da mais urgente para a menos. */
-    static List<BuildingFunction> wanted(Settlement s, Blueprints bp, int alive, Key species) {
-        List<BuildingFunction> out = new ArrayList<>();
-        if (beds(s, bp) < alive) out.add(BuildingFunction.HOUSING);
-        if (count(s, bp, BuildingFunction.FARM) == 0) out.add(BuildingFunction.FARM);
-        if (count(s, bp, BuildingFunction.PEN) == 0) out.add(BuildingFunction.PEN);
-        if (count(s, bp, BuildingFunction.WORKSHOP) == 0) out.add(BuildingFunction.WORKSHOP);
-        if (species.path().equals("illager") && count(s, bp, BuildingFunction.WATCHTOWER) == 0) out.add(BuildingFunction.WATCHTOWER);
-        if (alive >= 12 && count(s, bp, BuildingFunction.LIBRARY) == 0) out.add(BuildingFunction.LIBRARY);
-        if (alive >= 20 && count(s, bp, BuildingFunction.TEMPLE) == 0) out.add(BuildingFunction.TEMPLE);
-        return out;
-    }
-
-    static int beds(Settlement s, Blueprints bp) {
-        int beds = 0;
-        for (Building b : s.buildings()) {
-            if (b.stage() != Building.Stage.DONE) continue;
-            BuildingPlan p = bp.plan(b.plan()).orElse(null);
-            if (p != null && p.def().function() == BuildingFunction.HOUSING) beds += p.beds();
-        }
-        return beds;
-    }
-
-    static int count(Settlement s, Blueprints bp, BuildingFunction f) {
-        int n = 0;
-        for (Building b : s.buildings()) {
-            BuildingPlan p = bp.plan(b.plan()).orElse(null);
-            if (p != null && p.def().function() == f) n++;
-        }
-        return n;
-    }
-
-    private static Optional<Building> place(Settlement s, BuildingPlan p, SplittableRandom random, long now, LotCheck check) {
-        for (Lot lot : lots(s, p, random, null)) {
-            if (!check.ok(lot.x, lot.z, lot.w, lot.d, lot.rot)) continue;
-            Building b = Building.of(p, new UUID(random.nextLong(), random.nextLong()), lot.x, lot.z, lot.rot, now);
-            s.buildings().add(b);
-            return Optional.of(b);
-        }
-        return Optional.empty();
-    }
+    /** Quantos lotes, no máximo, são examinados numa mudança de lugar (cada exame lê blocos do mundo). */
+    static final int MAX_RELOCATION_CHECKS = 24;
 
     /**
-     * O terreno do lote não serve: procura outro lote livre que o lado do jogo aprove. Depois do primeiro
-     * bloco no mundo a obra não muda mais de lugar.
+     * O terreno do lote não serve: procura outro lote livre que o lado do jogo aprove. A obra mantém o
+     * que já foi entregue e feito no papel; só muda o lugar.
      */
     public static boolean relocate(Settlement s, Building b, BuildingPlan p, SplittableRandom random, LotCheck check) {
         if (b.placed() > 0) return false;
-        for (Lot lot : lots(s, p, random, b)) {
-            if (lot.x == b.x() && lot.z == b.z()) continue;
-            if (!check.ok(lot.x, lot.z, lot.w, lot.d, lot.rot)) continue;
-            b.moveTo(lot.x, lot.z, lot.rot, lot.w, lot.d);
-            return true;
-        }
-        return false;
+        int[] tries = {0};
+        Optional<int[]> spot = spot(s, p, random, b, (ox, oz, w, d, r) -> {
+            if (ox == b.x() && oz == b.z()) return false;
+            if (tries[0]++ >= MAX_RELOCATION_CHECKS) return false;
+            return check.ok(ox, oz, w, d, r);
+        });
+        if (spot.isEmpty()) return false;
+        int[] v = spot.get();
+        return b.moveTo(v[0], v[1], v[2], p.sizeX(), p.sizeZ());
     }
 
-    private record Lot(int x, int z, int w, int d, int rot) {}
+    /** Comando de administrador: reserva um lote para esta construção, sem olhar a necessidade da aldeia. */
+    public static Optional<Building> force(Settlement s, BuildingPlan p, SplittableRandom random, long now) {
+        if (s.activeBuilding().isPresent()) return Optional.empty();
+        Optional<Building> b = place(s, p, random, now);
+        b.ifPresent(s.buildings()::add);
+        return b;
+    }
 
-    /**
-     * Até {@link #LOTS} lotes livres em anéis em volta da praça, espalhados em ângulo, do anel de dentro
-     * para fora, dentro do raio do assentamento.
-     */
-    private static List<Lot> lots(Settlement s, BuildingPlan p, SplittableRandom random, Building ignore) {
-        int cx = (int) Math.floor(s.center().x()), cz = (int) Math.floor(s.center().z());
-        int rot = random.nextInt(4);
-        boolean turned = (rot & 1) == 1;
+    /** Acha um lote livre no anel em volta do centro, dentro do raio. */
+    static Optional<Building> place(Settlement s, BuildingPlan p, SplittableRandom random, long now) {
+        return spot(s, p, random, null, (ox, oz, w, d, r) -> true)
+                .map(v -> Building.planned(new UUID(random.nextLong(), random.nextLong()), p, v[0], v[1], v[2], now));
+    }
+
+    /** Primeiro lote livre (sem contar {@code ignore}) que passa em {@code check}: {x, z, rotação}. */
+    private static Optional<int[]> spot(Settlement s, BuildingPlan p, SplittableRandom random, Building ignore, LotCheck check) {
+        int rotation = random.nextInt(4);
+        boolean turned = (rotation & 1) == 1;
         int w = turned ? p.sizeZ() : p.sizeX(), d = turned ? p.sizeX() : p.sizeZ();
-        double half = Math.hypot(w, d) / 2.0;
-        double start = random.nextDouble() * Math.PI * 2;
-        List<Lot> out = new ArrayList<>();
-        for (double ring = PLAZA + GAP + half + 1; ring + half <= Math.max(s.radius(), PLAZA + 2 * half + 4) && out.size() < LOTS;
-             ring += half * 2 + GAP) {
-            int slots = Math.max(6, (int) (2 * Math.PI * ring / (half * 2 + GAP)));
-            for (int i = 0; i < slots && out.size() < LOTS; i++) {
-                double a = start + i * 2 * Math.PI / slots;
-                int x = cx + (int) Math.round(Math.cos(a) * ring - w / 2.0);
-                int z = cz + (int) Math.round(Math.sin(a) * ring - d / 2.0);
-                if (free(s, x, z, w, d, ignore)) out.add(new Lot(x, z, w, d, rot));
+        int cx = (int) Math.floor(s.center().x()), cz = (int) Math.floor(s.center().z());
+        double phase = random.nextDouble() * Math.PI * 2;
+        for (int ring = PLAZA + 2; ring + Math.max(w, d) <= s.radius(); ring += 2) {
+            int slots = Math.max(8, ring);
+            for (int k = 0; k < slots; k++) {
+                double a = phase + k * (Math.PI * 2 / slots);
+                int mx = cx + (int) Math.round(Math.cos(a) * (ring + w / 2.0));
+                int mz = cz + (int) Math.round(Math.sin(a) * (ring + d / 2.0));
+                int ox = mx - w / 2, oz = mz - d / 2;
+                if (!inside(s, ox, oz, w, d, cx, cz)) continue;
+                boolean free = s.buildings().stream().noneMatch(b -> b != ignore && b.overlaps(ox, oz, w, d, GAP));
+                if (free && check.ok(ox, oz, w, d, rotation)) return Optional.of(new int[] {ox, oz, rotation});
             }
         }
-        return out;
+        return Optional.empty();
     }
 
-    private static boolean free(Settlement s, int x, int z, int w, int d, Building ignore) {
-        for (Building o : s.buildings()) if (o != ignore && o.overlaps(x, z, w, d, GAP)) return false;
+    private static boolean inside(Settlement s, int ox, int oz, int w, int d, int cx, int cz) {
+        // fora da praça
+        if (ox < cx + PLAZA && cx - PLAZA < ox + w && oz < cz + PLAZA && cz - PLAZA < oz + d) return false;
+        // todos os cantos dentro do raio
+        int[][] corners = {{ox, oz}, {ox + w, oz}, {ox, oz + d}, {ox + w, oz + d}};
+        for (int[] c : corners) {
+            double dx = c[0] - s.center().x(), dz = c[1] - s.center().z();
+            if (dx * dx + dz * dz > (double) s.radius() * s.radius()) return false;
+        }
         return true;
     }
 }

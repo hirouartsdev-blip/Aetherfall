@@ -2,16 +2,10 @@ package dev.aetherfall.lwe.sim.build;
 
 import dev.aetherfall.lwe.sim.id.Key;
 
-/** Porta de entrada da economia para mexer numa obra (entregar material e avançar). */
+/** Porta de entrada para a economia mexer no andamento de uma obra (entregas e passos). */
 public final class BuildingAccess {
     private BuildingAccess() {}
 
-    public static void deliver(Building b, Key item, int n) {
-        b.deliver(item, n);
-    }
-
-    /** Avança até {@code steps} passos, limitado pelo material entregue; devolve quantos avançou. */
-    public static int advance(Building b, int steps) {
-        return b.advance(steps);
-    }
+    public static void deliver(Building b, Key item, int amount) { b.deliver(item, amount); }
+    public static int advance(Building b, int steps) { return b.advance(steps); }
 }

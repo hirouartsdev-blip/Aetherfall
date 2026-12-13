@@ -1,5 +1,7 @@
 # Living World Engine — Relatório da Fase 1 (Pesquisa e Planejamento)
 
+> **Para continuar o projeto, leia primeiro [ESTADO-E-OBJETIVOS.md](ESTADO-E-OBJETIVOS.md)** (estado atual, objetivos, o que falta e como testar). Este README é o relatório original da Fase 1.
+
 Status: **Fase 1 concluída, aguardando suas decisões.** Nenhuma linha de código do mod foi escrita e nenhum asset externo foi integrado.
 
 ## Resumo em 10 pontos

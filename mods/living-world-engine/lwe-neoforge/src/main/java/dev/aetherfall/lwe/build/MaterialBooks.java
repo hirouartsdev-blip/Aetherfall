@@ -1,15 +1,14 @@
 package dev.aetherfall.lwe.build;
 
-import dev.aetherfall.lwe.life.ItemCatalogs;
 import dev.aetherfall.lwe.life.RecipeReader;
 import dev.aetherfall.lwe.sim.economy.CookRecipe;
 import dev.aetherfall.lwe.sim.id.Key;
 import net.minecraft.core.HolderLookup;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.RecipeManager;
 
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.Comparator;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -19,109 +18,107 @@ import java.util.Map;
 import java.util.Set;
 
 /**
- * Acha, nas receitas reais do jogo, um caminho do que a aldeia obtém sem receita (coleta, lavoura,
- * criação) até cada material de construção. As estações que essas receitas usam (fornalha...) também
- * precisam de caminho. Troncos descascados saem do tronco com o machado, sem estação.
+ * Descobre como obter cada material de construção a partir do que a aldeia coleta ou produz:
+ * tábua ← tronco; escada ← tábua; vidro ← areia (fornalha); lanterna ← pepitas ← ferro ← minério...
+ *
+ * <p>Busca para trás, a partir de cada material pedido, nas receitas do jogo (bancada, fornalha e
+ * cortador de pedra), até no máximo {@link #MAX_DEPTH} passos. Escolhe uma receita por item: a que
+ * usa menos passos, preferindo bancada e cortador. O que não tem caminho fica como "faltando".
  */
 public final class MaterialBooks {
+    static final int MAX_DEPTH = 6;
+    static final Set<String> MATERIAL_STATIONS = Set.of("crafting_table", "stonecutter", "furnace");
+    /** "Estação" de quem só precisa de uma ferramenta na mão (descascar tronco com machado). */
     public static final Key HAND = Key.lwe("hand");
-    private static final int MAX_DEPTH = 6;
 
     public record Result(Map<Key, CookRecipe> recipes, Set<Key> unobtainable) {}
 
-    private MaterialBooks() {}
+    private final Map<Key, List<CookRecipe>> byOutput = new HashMap<>();
+    private final Set<Key> base;
+    private final Map<Key, Integer> cost = new HashMap<>();   // passos até o item (memo); MAX = impossível
+    private final Map<Key, CookRecipe> chosen = new LinkedHashMap<>();
+    private final Set<Key> visiting = new HashSet<>();
 
-    public static Result resolve(Set<Key> needed, Set<Key> base, RecipeManager manager, HolderLookup.Provider registries) {
-        Map<Key, List<CookRecipe>> byOutput = new HashMap<>();
-        for (RecipeHolder<?> h : manager.getRecipes()) {
-            CookRecipe r = RecipeReader.convert(h, registries);
-            if (r == null || r.station().path().equals("campfire") || r.station().namespace().equals("farmersdelight")) continue;
+    MaterialBooks(Collection<CookRecipe> recipes, Set<Key> base) {
+        for (CookRecipe r : recipes) {
+            boolean ok = r.station().equals(HAND) || (MATERIAL_STATIONS.contains(r.station().path()) && r.station().namespace().equals("minecraft"));
+            if (!ok) continue;
             byOutput.computeIfAbsent(r.output(), k -> new ArrayList<>()).add(r);
         }
-        addStripping(byOutput);
-        Resolver res = new Resolver(byOutput, base);
-        Set<Key> unobtainable = new HashSet<>();
-        for (Key k : needed) if (!res.obtainable(k, 0)) unobtainable.add(k);
-        // Estações das receitas escolhidas também precisam existir (a bancada a aldeia já tem).
-        int before = -1;
-        while (before != res.chosen.size()) {
-            before = res.chosen.size();
-            for (CookRecipe r : List.copyOf(res.chosen.values())) {
-                Key st = r.station();
-                if (!st.equals(HAND) && !st.path().equals("crafting_table")) res.obtainable(st, 0);
-            }
-        }
-        return new Result(new LinkedHashMap<>(res.chosen), unobtainable);
+        this.base = Set.copyOf(base);
     }
 
-    private static void addStripping(Map<Key, List<CookRecipe>> byOutput) {
-        for (var id : BuiltInRegistries.ITEM.keySet()) {
-            String p = id.getPath();
-            if (!p.startsWith("stripped_")) continue;
-            var src = id.withPath(p.substring("stripped_".length()));
-            if (!BuiltInRegistries.ITEM.containsKey(src)) continue;
-            Key out = ItemCatalogs.key(id), in = ItemCatalogs.key(src);
-            byOutput.computeIfAbsent(out, k -> new ArrayList<>())
-                    .add(0, new CookRecipe(Key.lwe("strip/" + p), List.of(new CookRecipe.Ingredient(List.of(in), 1)), out, 1, HAND));
+    /**
+     * @param needed  materiais pedidos pelas construções
+     * @param base    o que a aldeia obtém sem receita (coleta, lavoura, animais)
+     */
+    public static Result resolve(Set<Key> needed, Set<Key> base, RecipeManager recipes, HolderLookup.Provider registries) {
+        List<CookRecipe> all = new ArrayList<>();
+        for (RecipeHolder<?> h : recipes.getRecipes()) {
+            CookRecipe r = RecipeReader.convert(h, registries);
+            if (r != null) all.add(r);
         }
+        all.addAll(strippingRecipes());
+        return resolve(needed, base, all);
     }
 
-    private static final class Resolver {
-        final Map<Key, List<CookRecipe>> byOutput;
-        final Set<Key> base;
-        final Map<Key, CookRecipe> chosen = new LinkedHashMap<>();
-        final Set<Key> failed = new HashSet<>();
-        final Set<Key> visiting = new HashSet<>();
-
-        Resolver(Map<Key, List<CookRecipe>> byOutput, Set<Key> base) {
-            this.byOutput = byOutput;
-            this.base = base;
+    /** Tronco descascado: não tem receita, sai do tronco com um machado (mapa do próprio jogo e do NeoForge). */
+    static List<CookRecipe> strippingRecipes() {
+        List<CookRecipe> out = new ArrayList<>();
+        for (var block : net.minecraft.core.registries.BuiltInRegistries.BLOCK) {
+            var stripped = net.minecraft.world.item.AxeItem.getAxeStrippingState(block.defaultBlockState());
+            if (stripped == null) continue;
+            var from = block.asItem();
+            var to = stripped.getBlock().asItem();
+            if (from == net.minecraft.world.item.Items.AIR || to == net.minecraft.world.item.Items.AIR) continue;
+            Key in = dev.aetherfall.lwe.life.ItemCatalogs.key(net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(from));
+            Key outKey = dev.aetherfall.lwe.life.ItemCatalogs.key(net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(to));
+            out.add(new CookRecipe(Key.lwe("strip/" + in.path()), List.of(new CookRecipe.Ingredient(List.of(in), 1)), outKey, 1, HAND));
         }
+        return out;
+    }
 
-        boolean obtainable(Key k, int depth) {
-            if (base.contains(k) || chosen.containsKey(k)) return true;
-            if (failed.contains(k) || depth > MAX_DEPTH || !visiting.add(k)) return false;
-            try {
-                List<CookRecipe> options = new ArrayList<>(byOutput.getOrDefault(k, List.of()));
-                options.sort(Comparator.comparingInt((CookRecipe r) -> stationCost(r.station()))
-                        .thenComparingInt(r -> r.inputs().stream().mapToInt(CookRecipe.Ingredient::count).sum()));
-                for (CookRecipe r : options) {
-                    List<Key> inputs = new ArrayList<>();
-                    boolean ok = true;
-                    for (CookRecipe.Ingredient in : r.inputs()) {
-                        Key pick = null;
-                        for (Key o : in.options()) if (base.contains(o)) { pick = o; break; }
-                        if (pick == null) for (Key o : in.options()) if (obtainable(o, depth + 1)) { pick = o; break; }
-                        if (pick == null) { ok = false; break; }
-                        inputs.add(pick);
-                    }
-                    if (!ok) continue;
-                    // A opção escolhida vai primeiro na lista do ingrediente: é a que a aldeia procura.
-                    List<CookRecipe.Ingredient> ins = new ArrayList<>();
-                    for (int i = 0; i < r.inputs().size(); i++) {
-                        List<Key> opts = new ArrayList<>(r.inputs().get(i).options());
-                        opts.remove(inputs.get(i));
-                        opts.add(0, inputs.get(i));
-                        ins.add(new CookRecipe.Ingredient(opts, r.inputs().get(i).count()));
-                    }
-                    chosen.put(k, new CookRecipe(r.id(), ins, r.output(), r.count(), r.station()));
-                    return true;
-                }
-                failed.add(k);
-                return false;
-            } finally {
-                visiting.remove(k);
+    static Result resolve(Set<Key> needed, Set<Key> base, Collection<CookRecipe> recipes) {
+        MaterialBooks m = new MaterialBooks(recipes, base);
+        Set<Key> missing = new HashSet<>();
+        for (Key k : needed) if (m.steps(k, 0) >= Integer.MAX_VALUE / 2) missing.add(k);
+        return new Result(m.chosen, missing);
+    }
+
+    /** Passos de receita até obter {@code item}; enorme se não houver caminho. */
+    private int steps(Key item, int depth) {
+        if (base.contains(item)) return 0;
+        Integer memo = cost.get(item);
+        if (memo != null) return memo;
+        if (depth >= MAX_DEPTH || !visiting.add(item)) return Integer.MAX_VALUE / 2;
+        int best = Integer.MAX_VALUE / 2;
+        CookRecipe bestRecipe = null;
+        List<CookRecipe> options = new ArrayList<>(byOutput.getOrDefault(item, List.of()));
+        options.sort(Comparator.comparingInt((CookRecipe r) -> r.station().path().equals("furnace") ? 1 : 0)
+                .thenComparing(r -> r.id().toString()));
+        for (CookRecipe r : options) {
+            int total = 1;
+            for (CookRecipe.Ingredient in : r.inputs()) {
+                int cheapest = Integer.MAX_VALUE / 2;
+                for (Key opt : in.options()) cheapest = Math.min(cheapest, steps(opt, depth + 1));
+                total = Math.max(total, cheapest + 1);
+                if (total >= best) break;
+            }
+            if (total < best) {
+                best = total;
+                bestRecipe = r;
             }
         }
-
-        static int stationCost(Key st) {
-            return switch (st.path()) {
-                case "hand" -> 0;
-                case "crafting_table" -> 1;
-                case "stonecutter" -> 2;
-                case "furnace" -> 3;
-                default -> 5;
-            };
+        visiting.remove(item);
+        // Só memoriza resultado definitivo: "impossível" achado no meio de um ciclo pode mudar por outro caminho.
+        if (bestRecipe != null || depth == 0) cost.put(item, best);
+        if (bestRecipe != null) {
+            chosen.put(item, bestRecipe);
+            // garante que os ingredientes escolhidos também tenham receita registrada
+            for (CookRecipe.Ingredient in : bestRecipe.inputs()) {
+                in.options().stream().min(Comparator.comparingInt(o -> steps(o, depth + 1))).ifPresent(o -> steps(o, depth + 1));
+            }
         }
+        return best;
     }
 }

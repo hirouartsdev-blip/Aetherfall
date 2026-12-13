@@ -7,11 +7,14 @@ import dev.aetherfall.lwe.sim.id.Key;
 import java.util.List;
 
 /**
- * Uma construção do catálogo, lida do datapack ({@code data/<ns>/livingworld/buildings/*.json}).
+ * Uma construção que as sociedades sabem erguer, lida dos datapacks
+ * ({@code data/<ns>/livingworld/buildings/<nome>.json}).
  *
- * @param template estrutura do jogo usada como planta
- * @param builders espécies que sabem erguê-la (vazio: todas)
- * @param priority ordem de preferência entre construções da mesma função (menor primeiro)
+ * @param id        identificador
+ * @param function  para que serve
+ * @param template  estrutura em blocos ({@code minecraft:village/plains/houses/plains_small_house_1})
+ * @param builders  espécies que constroem este prédio (vazio = qualquer uma)
+ * @param priority  desempate entre prédios da mesma função (maior = preferido)
  */
 public record BuildingDef(Key id, BuildingFunction function, Key template, List<Key> builders, int priority) {
     public static final Codec<BuildingDef> CODEC = RecordCodecBuilder.create(i -> i.group(
@@ -21,10 +24,6 @@ public record BuildingDef(Key id, BuildingFunction function, Key template, List<
             Key.CODEC.listOf().optionalFieldOf("builders", List.of()).forGetter(BuildingDef::builders),
             Codec.INT.optionalFieldOf("priority", 0).forGetter(BuildingDef::priority)
     ).apply(i, BuildingDef::new));
-
-    public BuildingDef {
-        builders = List.copyOf(builders);
-    }
 
     public boolean builtBy(Key species) {
         return builders.isEmpty() || builders.contains(species);

@@ -3,7 +3,6 @@ package dev.aetherfall.lwe.build;
 import dev.aetherfall.lwe.LivingWorld;
 import dev.aetherfall.lwe.core.LweConfig;
 import dev.aetherfall.lwe.core.LweServer;
-import dev.aetherfall.lwe.gather.Trees;
 import dev.aetherfall.lwe.sim.build.Building;
 import dev.aetherfall.lwe.sim.settlement.Settlement;
 import dev.aetherfall.lwe.sim.time.Budget;
@@ -11,42 +10,55 @@ import dev.aetherfall.lwe.sim.time.BudgetScheduler;
 import dev.aetherfall.lwe.sim.world.WorldSim;
 import dev.aetherfall.lwe.world.DimensionKeys;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Vec3i;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.TagKey;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.Mirror;
 import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
 import net.minecraft.world.phys.AABB;
 
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Optional;
 
 /**
- * Põe no mundo, bloco por bloco, o que a obra já fez no papel.
+ * Põe no mundo, bloco por bloco, o que a obra já fez no papel ({@link Building#done()}).
  *
+ * <p>Regras:
  * <ul>
- *   <li>Só com os chunks do lote carregados; nunca carrega chunk.</li>
- *   <li>Limite global de {@code [building] blocksPerSecond}, dentro do orçamento da simulação.</li>
- *   <li>Antes do primeiro bloco, o lote é conferido: piso na mediana do chão, inclinação máxima de
- *       {@link #MAX_SLOPE}, sem árvore, sem água/lava, sem nada que não seja natural. Lote ruim: a obra
- *       muda de lote ou fica parada com o motivo.</li>
- *   <li>Só troca blocos naturais; bloco de jogador no caminho para a obra sem destruir nada.</li>
- *   <li>Jogador dentro da área: espera ele sair. Baús vão vazios.</li>
+ *   <li>Só trabalha quando todos os chunks do lote já estão carregados; nunca carrega nada.</li>
+ *   <li>No máximo {@code building.blocksPerSecond} blocos por segundo no servidor inteiro.</li>
+ *   <li>Só troca blocos "naturais" (ar, mato, terra, areia, pedra, cascalho, neve). Nunca destrói o que
+ *       um jogador construiu: se aparece um bloco assim no caminho, a obra para e diz o motivo.</li>
+ *   <li>O lote é conferido antes do primeiro bloco: com árvore (tronco, folha ou galho do Dynamic
+ *       Trees), água, lava, obra de jogador ou terreno inclinado demais, a obra muda de lote.</li>
+ *   <li>Baús e barris vão vazios (o conteúdo de saque das estruturas vanilla não é copiado).</li>
+ *   <li>Com um jogador dentro da área da obra, ela espera ele sair (ninguém fica preso em parede).</li>
  * </ul>
  */
 public final class BuildPlacer {
-    public static final int MAX_SLOPE = 4;
-    public static final int MAX_FILL = 6;
-    static final TagKey<Block> DT_BRANCHES = TagKey.create(Registries.BLOCK, ResourceLocation.fromNamespaceAndPath("dynamictrees", "branches"));
-    static final TagKey<Block> DT_LEAVES = TagKey.create(Registries.BLOCK, ResourceLocation.fromNamespaceAndPath("dynamictrees", "leaves"));
-    static final TagKey<Block> DT_ROOTY = TagKey.create(Registries.BLOCK, ResourceLocation.fromNamespaceAndPath("dynamictrees", "rooty_soil"));
+    /** Diferença máxima de altura do terreno dentro do lote. */
+    static final int MAX_SLOPE = 4;
+    /** Até quantos blocos abaixo do piso a obra completa com terra (o que ela tirou ao nivelar). */
+    static final int MAX_FILL = 6;
+    private static final TagKey<Block> DT_BRANCHES =
+            TagKey.create(Registries.BLOCK, ResourceLocation.fromNamespaceAndPath("dynamictrees", "branches"));
+    private static final TagKey<Block> DT_LEAVES =
+            TagKey.create(Registries.BLOCK, ResourceLocation.fromNamespaceAndPath("dynamictrees", "leaves"));
+    private static final TagKey<Block> DT_ROOTY_SOIL =
+            TagKey.create(Registries.BLOCK, ResourceLocation.fromNamespaceAndPath("dynamictrees", "rooty_soil"));
 
     private final MinecraftServer server;
     private final WorldSim sim;
@@ -58,152 +70,212 @@ public final class BuildPlacer {
         scheduler.register("livingworld:build", 20, 7, this::pass);
     }
 
-    /** Bloco que a obra pode trocar (ar, mato, terra, areia, pedra, cascalho, argila, neve). */
-    public static boolean natural(BlockState s) {
-        return s.isAir() || s.is(BlockTags.REPLACEABLE) || s.is(BlockTags.DIRT) || s.is(BlockTags.SAND)
-                || s.is(BlockTags.BASE_STONE_OVERWORLD) || s.is(Blocks.GRAVEL) || s.is(Blocks.CLAY) || s.is(Blocks.SNOW)
-                || s.is(Blocks.SNOW_BLOCK) || s.is(Blocks.GRASS_BLOCK) || s.is(Blocks.FARMLAND) || s.is(Blocks.DIRT_PATH)
-                || s.is(BlockTags.FLOWERS) || s.is(BlockTags.SMALL_FLOWERS);
-    }
-
     private boolean pass(long tick, Budget budget) {
         if (!LweConfig.BUILDING_ENABLED.get()) return true;
-        int allowance = LweConfig.BLOCKS_PER_SECOND.get();
+        int quota = LweConfig.BLOCKS_PER_SECOND.get();
         List<Settlement> all = new ArrayList<>(sim.communities().settlements());
-        for (int n = 0; n < all.size() && allowance > 0; n++) {
+        for (int n = 0; n < all.size() && quota > 0; n++) {
             if (!budget.hasTime()) return false;
             Settlement s = all.get((cursor + n) % all.size());
             for (Building b : s.buildings()) {
-                if (allowance <= 0) break;
-                if (b.placed() >= b.done()) continue;
-                allowance -= work(s, b, allowance);
+                if (quota <= 0 || !budget.hasTime()) break;
+                if (b.toPlace() <= 0) continue;
+                quota -= work(s, b, quota, budget);
             }
         }
         if (!all.isEmpty()) cursor = (cursor + 1) % all.size();
         return true;
     }
 
-    /** Põe até {@code max} blocos desta obra; devolve quantos pôs. */
-    int work(Settlement s, Building b, int max) {
+    /** Avança uma obra; devolve quantos blocos colocou. */
+    int work(Settlement s, Building b, int quota, Budget budget) {
         ServerLevel level = server.getLevel(DimensionKeys.levelKey(s.center().dimension()));
-        Blueprint bp = LweServer.get().flatMap(x -> x.blueprintBlocks(b.plan())).orElse(null);
-        if (level == null || bp == null) return 0;
+        if (level == null) return 0;
+        Optional<Blueprint> bp = LweServer.get().flatMap(x -> x.blueprintBlocks(b.plan()));
+        if (bp.isEmpty()) return 0;
         if (!loaded(level, b.x(), b.z(), b.sizeX(), b.sizeZ())) return 0;
         if (!b.sited()) {
-            Lot lot = survey(level, b.x(), b.z(), b.sizeX(), b.sizeZ());
-            if (!lot.ok()) {
-                boolean moved = sim.relocate(s, b, (x, z, w, d, r) -> loaded(level, x, z, w, d) && survey(level, x, z, w, d).ok(), lot.why());
-                LweServer.get().ifPresent(LweServer::markDirty);
-                if (moved) LivingWorld.LOG.debug("Living World: obra {} de {} mudou de lote ({})", b.plan(), s.name(), lot.why());
+            Site site = evaluate(level, bp.get(), b.x(), b.z(), b.rotation());
+            if (!site.ok()) {
+                boolean moved = sim.relocate(s, b,
+                        (ox, oz, w, d, r) -> loaded(level, ox, oz, w, d) && evaluate(level, bp.get(), ox, oz, r).ok(), site.why());
+                LivingWorld.LOG.info("Living World: obra {} em {} — lote ruim ({}), {}", b.plan(), s.name(), site.why(),
+                        moved ? "mudou para " + b.x() + ", " + b.z() : "parada");
                 return 0;
             }
-            b.site(lot.floor());
-            b.block("");
-            prepare(level, b, bp);
-        }
-        AABB area = new AABB(b.x(), b.y() - 1, b.z(), b.x() + b.sizeX(), b.y() + bp.sizeY() + 1, b.z() + b.sizeZ());
-        if (!level.getEntitiesOfClass(net.minecraft.world.entity.player.Player.class, area).isEmpty()) {
-            b.block("esperando o jogador sair da área da obra");
-            return 0;
-        }
-        int target = Math.min(b.done(), bp.blocks().size());
-        int put = 0;
-        while (b.placed() < target && put < max) {
-            Blueprint.Entry e = bp.blocks().get(b.placed());
-            BlockPos at = world(b, bp, e.pos());
-            BlockState want = e.state().rotate(level, at, rotation(b));
-            BlockState have = level.getBlockState(at);
-            if (have != want && !natural(have) && !have.is(want.getBlock())) {
-                b.block("bloco que não é natural em " + at.toShortString() + " (" + have.getBlock().getName().getString() + ")");
-                return put;
-            }
-            level.setBlock(at, want, Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE);
-            b.markPlaced(b.placed() + 1);
-            put++;
-        }
-        if (put > 0) {
-            b.block("");
+            b.site(site.y());
+            prepare(level, bp.get(), b);
             LweServer.get().ifPresent(LweServer::markDirty);
         }
-        if (b.placed() >= bp.blocks().size() && b.done() >= b.steps()) b.markPlaced(b.steps());
-        return put;
+        if (playerInside(level, b, bp.get().size())) return 0;
+        int placedNow = place(level, b, bp.get(), quota, budget);
+        if (placedNow > 0) LweServer.get().ifPresent(LweServer::markDirty);
+        return placedNow;
     }
 
-    /** Limpa o mato de dentro e completa com terra o vão embaixo do piso (até {@link #MAX_FILL} blocos). */
-    private void prepare(ServerLevel level, Building b, Blueprint bp) {
-        for (BlockPos rel : bp.air()) {
-            BlockPos at = world(b, bp, rel);
-            BlockState s = level.getBlockState(at);
-            if (!s.isAir() && (s.is(BlockTags.REPLACEABLE) || s.is(BlockTags.FLOWERS) || s.is(Blocks.SNOW)))
-                level.setBlock(at, Blocks.AIR.defaultBlockState(), Block.UPDATE_CLIENTS);
-        }
-        for (int dx = 0; dx < b.sizeX(); dx++)
-            for (int dz = 0; dz < b.sizeZ(); dz++)
-                for (int dy = 1; dy <= MAX_FILL; dy++) {
-                    BlockPos at = new BlockPos(b.x() + dx, b.y() - dy, b.z() + dz);
-                    BlockState s = level.getBlockState(at);
-                    if (!(s.isAir() || s.is(BlockTags.REPLACEABLE) || !s.getFluidState().isEmpty() && s.is(Blocks.WATER))) break;
-                    level.setBlock(at, Blocks.DIRT.defaultBlockState(), Block.UPDATE_CLIENTS);
+    /** Põe até {@code quota} blocos que a obra já fez no papel. O lote precisa estar definido ({@link Building#sited()}). */
+    static int place(ServerLevel level, Building b, Blueprint bp, int quota, Budget budget) {
+        Placement pl = new Placement(bp.size(), b);
+        int placedNow = 0;
+        List<Blueprint.Block> blocks = bp.blocks();
+        while (placedNow < quota && b.toPlace() > 0 && budget.hasTime()) {
+            Blueprint.Block blk = blocks.get(b.placed());
+            BlockPos at = pl.world(blk.pos());
+            BlockState want = blk.state().rotate(pl.rotation);
+            BlockState here = level.getBlockState(at);
+            if (!here.is(want.getBlock())) {
+                if (!natural(here)) {
+                    b.block("bloco " + net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(here.getBlock())
+                            + " em " + at.toShortString() + " no caminho (não é natural; a obra não destrói construções)");
+                    return placedNow;
                 }
+                level.setBlock(at, want, Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE);
+            }
+            b.markPlaced(1);
+            placedNow++;
+        }
+        return placedNow;
     }
 
-    record Lot(boolean ok, int floor, String why) {
-        static Lot bad(String why) { return new Lot(false, 0, why); }
+    // ------------------------------------------------------------------ posição e rotação
+
+    /** Converte a posição da estrutura para o mundo, com a rotação e o canto do lote. */
+    static final class Placement {
+        final Rotation rotation;
+        final int baseX, baseY, baseZ, minX, minZ;
+
+        Placement(Vec3i size, Building b) {
+            this(size, b.x(), b.y(), b.z(), b.rotation());
+        }
+
+        Placement(Vec3i size, int x, int y, int z, int rot) {
+            rotation = Rotation.values()[rot & 3];
+            BlockPos a = StructureTemplate.transform(BlockPos.ZERO, Mirror.NONE, rotation, BlockPos.ZERO);
+            BlockPos c = StructureTemplate.transform(new BlockPos(size.getX() - 1, 0, size.getZ() - 1), Mirror.NONE, rotation, BlockPos.ZERO);
+            minX = Math.min(a.getX(), c.getX());
+            minZ = Math.min(a.getZ(), c.getZ());
+            baseX = x;
+            baseY = y;
+            baseZ = z;
+        }
+
+        BlockPos world(BlockPos local) {
+            BlockPos r = StructureTemplate.transform(local, Mirror.NONE, rotation, BlockPos.ZERO);
+            return new BlockPos(baseX + r.getX() - minX, baseY + r.getY(), baseZ + r.getZ() - minZ);
+        }
     }
 
-    /** Confere o terreno do lote (canto x/z, tamanho já girado). */
-    static Lot survey(ServerLevel level, int x, int z, int w, int d) {
+    // ------------------------------------------------------------------ terreno
+
+    record Site(boolean ok, int y, String why) {
+        static Site bad(String why) { return new Site(false, Building.UNSITED, why); }
+    }
+
+    /**
+     * Confere o lote: altura do piso (a camada de baixo da estrutura fica no nível do chão, como nas
+     * vilas do jogo), inclinação, e se tudo o que a estrutura ocupa é natural, sem árvores nem água.
+     */
+    static Site evaluate(ServerLevel level, Blueprint bp, int ox, int oz, int rot) {
+        Vec3i size = bp.size();
+        boolean turned = (rot & 1) == 1;
+        int w = turned ? size.getZ() : size.getX(), d = turned ? size.getX() : size.getZ();
         int[] heights = new int[w * d];
         int i = 0;
+        for (int dx = 0; dx < w; dx++) for (int dz = 0; dz < d; dz++) {
+            LevelChunk c = level.getChunkSource().getChunkNow((ox + dx) >> 4, (oz + dz) >> 4);
+            if (c == null) return Site.bad("chunk não carregado");
+            heights[i++] = surface(c, ox + dx, oz + dz);
+        }
+        int[] sorted = heights.clone();
+        Arrays.sort(sorted);
+        if (sorted[sorted.length - 1] - sorted[0] > MAX_SLOPE) return Site.bad("terreno inclinado demais");
+        int ground = sorted[sorted.length / 2]; // primeiro bloco livre acima do chão (mediana)
+        int y0 = ground - 1;
         BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
-        for (int dx = -1; dx <= w; dx++)
-            for (int dz = -1; dz <= d; dz++) {
-                boolean border = dx < 0 || dz < 0 || dx == w || dz == d;
-                int top = level.getHeight(Heightmap.Types.MOTION_BLOCKING, x + dx, z + dz) - 1;
-                for (int y = top; y > top - 48; y--) {
-                    BlockState s = level.getBlockState(p.set(x + dx, y, z + dz));
-                    if (Trees.isWood(s) || s.is(BlockTags.LEAVES) || s.is(DT_LEAVES) || s.is(DT_BRANCHES) || s.is(DT_ROOTY))
-                        return Lot.bad("árvore no lote");
-                    if (!s.getFluidState().isEmpty() && !border) return Lot.bad("água ou lava no lote");
-                    if (s.isAir() || s.is(BlockTags.REPLACEABLE) || s.is(BlockTags.FLOWERS) || s.is(Blocks.SNOW)) continue;
-                    if (!natural(s) && !border) return Lot.bad("construção no lote (" + s.getBlock().getName().getString() + ")");
-                    if (!border) heights[i++] = y;
-                    break;
-                }
+        for (int dx = -1; dx <= w; dx++) for (int dz = -1; dz <= d; dz++) {
+            boolean margin = dx < 0 || dz < 0 || dx == w || dz == d;
+            LevelChunk c = level.getChunkSource().getChunkNow((ox + dx) >> 4, (oz + dz) >> 4);
+            if (c == null) return Site.bad("chunk não carregado");
+            for (int y = y0 - 1; y < y0 + size.getY() + (margin ? 0 : 3); y++) {
+                BlockState st = c.getBlockState(p.set(ox + dx, y, oz + dz));
+                if (tree(st)) return Site.bad("árvore no lote (" + name(st) + ")");
+                if (margin) continue;
+                if (!st.getFluidState().isEmpty()) return Site.bad("água ou lava no lote");
+                // embaixo do piso a obra não troca nada (só completa vão com terra) e acima do telhado só
+                // se olha copa de árvore: nesses dois lugares basta não ser árvore nem água
+                if (y >= y0 && y < y0 + size.getY() && !natural(st)) return Site.bad("construção no lote (" + name(st) + " em " + p.toShortString() + ")");
             }
-        if (i == 0) return Lot.bad("sem chão no lote");
-        int[] hs = Arrays.copyOf(heights, i);
-        Arrays.sort(hs);
-        if (hs[hs.length - 1] - hs[0] > MAX_SLOPE) return Lot.bad("terreno inclinado demais no lote");
-        return new Lot(true, hs[hs.length / 2], "");
+        }
+        return new Site(true, y0, "");
     }
 
-    static boolean loaded(ServerLevel level, int x, int z, int w, int d) {
-        for (int cx = x >> 4; cx <= (x + w) >> 4; cx++)
-            for (int cz = z >> 4; cz <= (z + d) >> 4; cz++)
+    /**
+     * Primeiro bloco livre acima do chão de verdade: parte do mapa de altura do jogo e desce por ar,
+     * mato, neve fina e barreiras (o mapa de altura para em qualquer bloco que impeça passagem).
+     */
+    static int surface(LevelChunk c, int x, int z) {
+        int top = c.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x & 15, z & 15);
+        BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos(x, top - 1, z);
+        int floor = Math.max(c.getMinBuildHeight(), top - 64);
+        while (p.getY() > floor) {
+            BlockState st = c.getBlockState(p);
+            if (!(st.isAir() || st.is(Blocks.BARRIER) || (st.canBeReplaced() && st.getFluidState().isEmpty()))) break;
+            p.move(0, -1, 0);
+        }
+        return p.getY() + 1;
+    }
+
+    /** Limpa o mato e a terra de dentro da estrutura e completa com terra o vão embaixo do piso. */
+    static void prepare(ServerLevel level, Blueprint bp, Building b) {
+        Placement pl = new Placement(bp.size(), b);
+        for (BlockPos local : bp.clear()) {
+            BlockPos at = pl.world(local);
+            BlockState here = level.getBlockState(at);
+            if (!here.isAir() && natural(here)) level.setBlock(at, Blocks.AIR.defaultBlockState(), Block.UPDATE_CLIENTS);
+        }
+        for (Blueprint.Block blk : bp.blocks()) {
+            if (blk.pos().getY() != 0 || !blk.state().isSolid()) continue;
+            BlockPos at = pl.world(blk.pos());
+            for (int k = 1; k <= MAX_FILL; k++) {
+                BlockPos below = at.below(k);
+                BlockState st = level.getBlockState(below);
+                if (!st.isAir() && !st.canBeReplaced()) break;
+                if (!natural(st)) break;
+                level.setBlock(below, Blocks.DIRT.defaultBlockState(), Block.UPDATE_CLIENTS);
+            }
+        }
+    }
+
+    static String name(BlockState st) {
+        return net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(st.getBlock()).toString();
+    }
+
+    /** Ar, mato, terra, areia, pedra, cascalho, argila, neve: o que a obra pode trocar sem apagar trabalho de ninguém. */
+    public static boolean natural(BlockState st) {
+        if (st.isAir()) return true;
+        if (!st.getFluidState().isEmpty()) return false;
+        if (tree(st)) return false;
+        if (st.canBeReplaced()) return true; // grama baixa, flores, neve fina
+        return st.is(BlockTags.DIRT) || st.is(BlockTags.SAND) || st.is(BlockTags.BASE_STONE_OVERWORLD)
+                || st.is(Blocks.GRAVEL) || st.is(Blocks.CLAY) || st.is(Blocks.SNOW_BLOCK) || st.is(BlockTags.TERRACOTTA)
+                || st.is(BlockTags.SMALL_FLOWERS) || st.is(Blocks.SWEET_BERRY_BUSH) || st.is(Blocks.SUGAR_CANE)
+                || st.is(BlockTags.CORAL_PLANTS) || st.is(Blocks.MOSS_BLOCK) || st.is(Blocks.MOSS_CARPET);
+    }
+
+    /** Tronco, folha, ou partes de árvore do Dynamic Trees: a obra nunca derruba árvore. */
+    static boolean tree(BlockState st) {
+        return st.is(BlockTags.LOGS) || st.is(BlockTags.LEAVES) || st.is(DT_BRANCHES) || st.is(DT_LEAVES) || st.is(DT_ROOTY_SOIL);
+    }
+
+    static boolean loaded(ServerLevel level, int ox, int oz, int w, int d) {
+        for (int cx = (ox - 1) >> 4; cx <= (ox + w) >> 4; cx++)
+            for (int cz = (oz - 1) >> 4; cz <= (oz + d) >> 4; cz++)
                 if (level.getChunkSource().getChunkNow(cx, cz) == null) return false;
         return true;
     }
 
-    static Rotation rotation(Building b) {
-        return switch (b.rotation()) {
-            case 1 -> Rotation.CLOCKWISE_90;
-            case 2 -> Rotation.CLOCKWISE_180;
-            case 3 -> Rotation.COUNTERCLOCKWISE_90;
-            default -> Rotation.NONE;
-        };
-    }
-
-    /** Posição no mundo de um bloco da planta, com o giro da obra (o lote começa no canto x/z). */
-    static BlockPos world(Building b, Blueprint bp, BlockPos rel) {
-        int sx = bp.sizeX(), sz = bp.sizeZ();
-        int rx, rz;
-        switch (b.rotation()) {
-            case 1 -> { rx = sz - 1 - rel.getZ(); rz = rel.getX(); }
-            case 2 -> { rx = sx - 1 - rel.getX(); rz = sz - 1 - rel.getZ(); }
-            case 3 -> { rx = rel.getZ(); rz = sx - 1 - rel.getX(); }
-            default -> { rx = rel.getX(); rz = rel.getZ(); }
-        }
-        return new BlockPos(b.x() + rx, b.y() + rel.getY(), b.z() + rz);
+    private static boolean playerInside(ServerLevel level, Building b, Vec3i size) {
+        AABB box = new AABB(b.x(), b.y(), b.z(), b.x() + b.sizeX(), b.y() + size.getY() + 1, b.z() + b.sizeZ());
+        return !level.getEntitiesOfClass(Player.class, box, p -> !p.isSpectator()).isEmpty();
     }
 }
