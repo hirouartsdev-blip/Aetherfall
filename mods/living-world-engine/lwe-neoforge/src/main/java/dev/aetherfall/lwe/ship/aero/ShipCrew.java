@@ -109,7 +109,12 @@ final class ShipCrew {
             if (captain == null) {
                 captain = b;
                 // De pé um pouco atrás do timão, para não entrar no manche.
-                if (ShipLife.station(level, ship, b, ship.post, overHelm(level, ship))) b.setDuty(behindHelm(level, ship), overHelm(level, ship));
+                // Já perto do volante: fica nele direto. Antes ele alternava entre "ir para o posto" e "ficar atrás do
+                // timão" (1,5 bloco de distância) e, com a nave virando, trocava de alvo e girava sem parar.
+                Vec3 bh = behindHelm(level, ship);
+                boolean near = bh != null && Math.pow(b.getX() - bh.x, 2) + Math.pow(b.getZ() - bh.z, 2) < 2.5 * 2.5 && Math.abs(b.getY() - bh.y) < 1.2;
+                if (near) ship.life.remove(id);
+                if (near || ShipLife.station(level, ship, b, ship.post, overHelm(level, ship))) b.setDuty(bh, overHelm(level, ship));
                 hold(b, null);
             } else if (lookout == null && ship.lookout != null) {
                 lookout = b;

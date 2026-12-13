@@ -861,8 +861,10 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
         }
         double d2 = distanceToPostSqr();
         // Bem embaixo (ou em cima) do posto não é "chegou": ficou para trás no chão, embaixo da nave.
-        if (Math.abs(getY() - dutyPost.y) > 2.5) d2 = Math.max(d2, 1.0);
-        if (d2 > 0.09) {
+        if (Math.abs(getY() - dutyPost.y) > 2.5) d2 = Math.max(d2, 4.0);
+        // Até 1,5 bloco do posto não "anda" até ele: o andar normal vira o corpo para o alvo a cada passo, e numa nave
+        // virando o posto escorrega uns centímetros em volta de quem está nele — o capitão ficava girando sem parar.
+        if (d2 > 2.25 || d2 > 0.09 && dutySqueeze) {
             // Num convés apertado o caminho reto pode estar tampado (barril, motor, canhão). Se não chega mais
             // perto em 2 s, se espreme e passa de uma vez para o posto.
             if (d2 < dutyBest - 0.05) {
@@ -894,19 +896,24 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
             }
         } else {
             endSqueeze();
-            // Ajuste fino: o andar normal para a até 0,3 bloco do posto, e atrás de um timão isso já é o corpo dentro
-            // do volante. Chega no ponto exato devagar, respeitando colisão.
+            setZza(0);
+            setXxa(0);
+            // Ajuste fino: chega no ponto exato de lado, sem virar o corpo, respeitando colisão (rápido o bastante
+            // para acompanhar a nave virando).
             if (d2 > 0.0025) {
-                double len = Math.sqrt(d2), k = Math.min(0.04, len) / len;
+                double len = Math.sqrt(d2), k = Math.min(len < 0.5 ? 0.12 : 0.4, len) / len;
                 move(net.minecraft.world.entity.MoverType.SELF,
                         new net.minecraft.world.phys.Vec3((dutyPost.x - getX()) * k, 0, (dutyPost.z - getZ()) * k));
             }
+            // Para o andar normal DEPOIS do ajuste: o controle de andar guarda o último alvo e, com o corpo já deslocado,
+            // virava ele até 90° por tick na direção de onde estava (o capitão girando no timão).
+            getMoveControl().setWantedPosition(getX(), getY(), getZ(), 0);
             // No posto, o corpo inteiro vira (devagar) para onde ele trabalha: no timão, de frente para o volante.
             if (dutyLook != null) {
                 double fx = dutyLook.x - getX(), fz = dutyLook.z - getZ();
                 if (fx * fx + fz * fz > 1e-4) {
                     float want = (float) Math.toDegrees(Math.atan2(-fx, fz));
-                    float yaw = net.minecraft.util.Mth.approachDegrees(yBodyRot, want, 8f);
+                    float yaw = net.minecraft.util.Mth.wrapDegrees(net.minecraft.util.Mth.approachDegrees(yBodyRot, want, 8f));
                     setYRot(yaw);
                     yBodyRot = yaw;
                 }
