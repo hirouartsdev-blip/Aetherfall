@@ -26,10 +26,14 @@ import java.util.UUID;
  * capitão guarda a rota em {@code resume} e volta a ela depois).
  */
 public final class ShipMission {
-    public enum Kind { PATROL, CARGO, TRANSPORT }
+    public enum Kind { PATROL, CARGO, TRANSPORT, TRADE }
 
     /** Quanto tempo a nave fica parada num ponto de carga antes de chamar a tripulação de volta (ticks). */
     static final int DOCK_TICKS = 20 * 30;
+    /** O mercador fica mais tempo em cada vila (ticks), baixo, para quem quiser comprar. */
+    static final int TRADE_TICKS = 20 * 90;
+    /** Altura em que o mercador paira sobre o chão da vila. */
+    static final int TRADE_HOVER = 10;
     /** Distância a que a escolta voa da nave que acompanha. */
     static final double ESCORT_GAP = 14;
 
@@ -54,7 +58,11 @@ public final class ShipMission {
 
     /** O último ponto da ida (cargueiro e transporte vão e voltam; a patrulha roda). */
     boolean finalStop(int i) {
-        return kind == Kind.PATROL ? i == 0 : i == stops.size() - 1 || i == 0;
+        return switch (kind) {
+            case PATROL -> i == 0;
+            case TRADE -> true; // cada vila é uma chegada
+            default -> i == stops.size() - 1 || i == 0;
+        };
     }
 
     double legLength(int from, int to) {
@@ -85,6 +93,7 @@ public final class ShipMission {
             case PATROL -> "patrulha";
             case CARGO -> "cargueiro, " + cargo + " caixas";
             case TRANSPORT -> "transporte, " + passengers.size() + " passageiros";
+            case TRADE -> "mercador, " + cargo + " caixas de mercadoria";
         };
         return String.format(Locale.ROOT, "%s → ponto %d/%d (%.0f %.0f)%s%s", what, leg + 1, stops.size(), t.x, t.z,
                 dockUntil >= 0 ? " · parada no ponto" : "", trips > 0 ? " · " + trips + " viagens" : "");
@@ -128,7 +137,19 @@ public final class ShipMission {
             ShipContract.arrived(level, ship, here);
         }
         boolean stopsHere = m.kind != Kind.PATROL;
-        if (stopsHere) {
+        if (m.kind == Kind.TRADE) {
+            // Mercador: desce até pairar baixo sobre a vila, abre a venda e espera os fregueses.
+            m.dockUntil = now + TRADE_TICKS;
+            m.unloading = true;
+            if (here == 0) m.cargo = ShipTrade.STOCK; // reabastece na base
+            ship.target = null;
+            AeroShips.body(level, ship).ifPresent(b -> {
+                var p = b.logicalPose().position();
+                int ground = level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, (int) Math.floor(p.x()), (int) Math.floor(p.z()));
+                ship.holdY = ground + TRADE_HOVER;
+            });
+            ShipTrade.arrived(level, ship);
+        } else if (stopsHere) {
             // Carga e passageiros: a nave para, desce gente pela corda e espera um pouco.
             m.dockUntil = now + DOCK_TICKS;
             m.unloading = false;
@@ -140,6 +161,14 @@ public final class ShipMission {
     }
 
     private static void dock(ServerLevel level, AeroShip ship, ShipMission m, long now) {
+        if (m.kind == Kind.TRADE) {
+            if (now < m.dockUntil) return;
+            m.dockUntil = -1;
+            ShipTrade.leaving(level, ship);
+            advance(ship, m);
+            AeroShips.dirty();
+            return;
+        }
         boolean hasRope = ship.winch != null && ship.hook != null;
         boolean destination = m.leg != 0;
         if (!m.unloading) {

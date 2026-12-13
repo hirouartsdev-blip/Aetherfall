@@ -50,7 +50,10 @@ public final class LivingWorld {
             bus.addListener((ServerTickEvent.Post e) -> { dev.aetherfall.lwe.ship.aero.AeroShips.tick(e.getServer()); dev.aetherfall.lwe.ship.aero.RopeLab.tick(e.getServer()); dev.aetherfall.lwe.ship.aero.FreeRope.tick(e.getServer()); });
             bus.addListener(dev.aetherfall.lwe.ship.aero.FreeRope::onRightClick);
             // Contrato de escolta: o jogador a bordo de uma nave em serviço ("/contrato aceitar") e os abates dele.
-            bus.addListener((RegisterCommandsEvent e) -> dev.aetherfall.lwe.ship.aero.ShipContract.register(e.getDispatcher()));
+            bus.addListener((RegisterCommandsEvent e) -> {
+                dev.aetherfall.lwe.ship.aero.ShipContract.register(e.getDispatcher());
+                dev.aetherfall.lwe.ship.aero.ShipTrade.register(e.getDispatcher()); // "/mercador": comprar e vender na nave do mercador
+            });
             bus.addListener(dev.aetherfall.lwe.ship.aero.ShipContract::onDeath);
             bus.addListener((net.neoforged.neoforge.event.server.ServerStartedEvent e) -> dev.aetherfall.lwe.ship.aero.AeroShips.start(e.getServer()));
             bus.addListener((ServerStoppedEvent e) -> dev.aetherfall.lwe.ship.aero.AeroShips.clear());

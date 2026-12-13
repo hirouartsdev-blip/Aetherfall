@@ -70,6 +70,9 @@ public final class ShipCommands {
                                         .then(Commands.literal("transport").then(Commands.argument("a", net.minecraft.commands.arguments.coordinates.Vec3Argument.vec3()).then(Commands.argument("b", net.minecraft.commands.arguments.coordinates.Vec3Argument.vec3())
                                                 .then(Commands.argument("passengers", IntegerArgumentType.integer(1, 8))
                                                         .executes(c -> mission(c, ShipMission.Kind.TRANSPORT, IntegerArgumentType.getInteger(c, "passengers")))))))
+                                        .then(Commands.literal("trade").then(Commands.argument("a", net.minecraft.commands.arguments.coordinates.Vec3Argument.vec3()).then(Commands.argument("b", net.minecraft.commands.arguments.coordinates.Vec3Argument.vec3())
+                                                .executes(c -> mission(c, ShipMission.Kind.TRADE, 0))
+                                                .then(Commands.argument("c", net.minecraft.commands.arguments.coordinates.Vec3Argument.vec3()).executes(c -> mission(c, ShipMission.Kind.TRADE, 0))))))
                                         .then(Commands.literal("stop").executes(ShipCommands::missionStop)))
                                 .then(Commands.literal("escort")
                                         .then(Commands.argument("lead", IntegerArgumentType.integer(1)).executes(ShipCommands::escort))
@@ -270,7 +273,8 @@ public final class ShipCommands {
             }
         }
         StringBuilder note = new StringBuilder();
-        if (kind != ShipMission.Kind.PATROL && (s.winch == null || s.hook == null)) {
+        if (kind == ShipMission.Kind.TRADE) m.cargo = ShipTrade.STOCK;
+        if ((kind == ShipMission.Kind.CARGO || kind == ShipMission.Kind.TRANSPORT) && (s.winch == null || s.hook == null)) {
             // Carga e passageiros descem pela corda: instala uma se a nave não tem.
             note.append(" · corda: ").append(ShipRope.install(level, s));
         }
