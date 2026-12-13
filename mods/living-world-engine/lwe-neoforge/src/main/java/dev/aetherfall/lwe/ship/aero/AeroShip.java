@@ -184,6 +184,11 @@ public final class AeroShip {
     /** Altura extra que o capitão pede quando a nave fica presa (transitória). */
     double climb = 0;
     long stuckSince = -1;
+    /** Caíram da nave e estão em terra: só voltam subindo pela corda quando a nave ancorar (ou morrem lá). */
+    public final java.util.Set<UUID> fallen = new java.util.HashSet<>();
+    /** Mapa andável da nave e o que cada tripulante de folga está fazendo (ShipWalk, ShipLife). */
+    transient ShipWalk.Grid walkGrid;
+    final transient java.util.Map<UUID, ShipLife.Life> life = new java.util.HashMap<>();
     /** Dando ré até este tick (bateu de frente ou ia bater); e se a hélice está invertida agora. */
     transient long backUntil;
     transient boolean backing;
@@ -257,6 +262,7 @@ public final class AeroShip {
         for (UUID u : crew) {
             CompoundTag e = new CompoundTag();
             e.putUUID("id", u);
+            if (fallen.contains(u)) e.putBoolean("fallen", true);
             c.add(e);
         }
         t.put("crew", c);
@@ -344,7 +350,10 @@ public final class AeroShip {
         for (Tag x : t.getList("deck", Tag.TAG_LONG)) deck.add(BlockPos.of(((LongTag) x).getAsLong()));
         AeroShip s = new AeroShip(t.getInt("id"), t.getString("template"), BlockPos.of(t.getLong("helm")), BlockPos.of(t.getLong("post")),
                 get(t, "throttle"), get(t, "engine_lever"), get(t, "engine"), get(t, "burner"), deck);
-        for (Tag x : t.getList("crew", Tag.TAG_COMPOUND)) s.crew.add(((CompoundTag) x).getUUID("id"));
+        for (Tag x : t.getList("crew", Tag.TAG_COMPOUND)) {
+            s.crew.add(((CompoundTag) x).getUUID("id"));
+            if (((CompoundTag) x).getBoolean("fallen")) s.fallen.add(((CompoundTag) x).getUUID("id"));
+        }
         if (t.contains("tx")) s.target = new Vec3(t.getDouble("tx"), t.getDouble("ty"), t.getDouble("tz"));
         if (t.contains("hold_y")) s.holdY = t.getDouble("hold_y");
         if (t.contains("rope_cruise_y")) s.ropeCruiseY = t.getDouble("rope_cruise_y");

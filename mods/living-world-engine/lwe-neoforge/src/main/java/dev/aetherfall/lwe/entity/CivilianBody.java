@@ -69,6 +69,8 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
     public static final byte HANDS_FISH = 4;
     /** Vigia puxando o arco / carregando a besta (ver {@link LookoutArcher}). */
     public static final byte HANDS_BOW = 5, HANDS_CROSSBOW = 6;
+    /** Mãos à vontade segurando o que tem (vigia com a luneta baixada, andando). */
+    public static final byte HANDS_REST = 7;
     /** Vigia: luneta e arma de longe. */
     public final LookoutArcher.State archer = new LookoutArcher.State();
 
@@ -809,11 +811,7 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
             return;
         }
         getNavigation().stop();
-        if (!catching && climbTarget == null && dutyPost != null && tickCount < keepAboardUntil && fallDistance > 2.5f && !onRope()) {
-            catching = true;
-            catchStart = tickCount;
-            dev.aetherfall.lwe.LivingWorld.LOG.info("Living World: {} escorregou da nave e se agarrou (em {} -> posto {})", getName().getString(), position(), dutyPost);
-        }
+        // Sem rede de segurança (pedido do dono, 2026-12-13): quem escorrega da nave cai de verdade e fica em terra.
         if (catching) {
             if (dutyPost == null || tickCount - catchStart > 600 || clinging && tickCount >= keepAboardUntil) {
                 catching = false;
@@ -867,8 +865,8 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
             if (d2 < dutyBest - 0.05) {
                 dutyBest = d2;
                 dutyStuck = 0;
-            } else if (++dutyStuck > 40) {
-                dutySqueeze = true;
+            } else {
+                ++dutyStuck; // preso: fica parado (sem atravessar blocos); quem mandou escolhe outro caminho
             }
             if (dutySqueeze) {
                 // Se espreme até o posto andando devagar, atravessando o que tampa o caminho (sem sumir e

@@ -70,6 +70,13 @@ final class ShipLookout {
                 if (t.distanceToSqr(eye) <= r * r) ship.alarmUntil = Math.max(ship.alarmUntil, now + 100);
             }
         }
+        // Sem alarme o vigia não fica plantado: baixa a luneta, anda até a amurada do outro lado, olha de lá e volta.
+        java.util.UUID lid = lookout.personaId().orElse(lookout.getUUID());
+        if (now >= ship.alarmUntil) {
+            if (ShipLife.lookoutWander(level, ship, lookout, lid, now)) return;
+        } else {
+            ShipLife.forget(ship, lid);
+        }
         lookout.setDuty(stand, look);
     }
 

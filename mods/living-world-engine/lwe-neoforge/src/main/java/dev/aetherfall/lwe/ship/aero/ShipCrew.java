@@ -66,6 +66,7 @@ final class ShipCrew {
             }
             alive++;
             if (ShipRope.busy(ship, id)) continue; // na corda, em terra ou na manivela
+            if (ship.fallen.contains(id)) continue; // caiu: está em terra, só volta pela corda (ShipRope)
             BlockPos where;
             if (captain == null) where = ship.post;
             else if (lookout == null && ship.lookout != null) where = ship.lookout;
@@ -75,10 +76,17 @@ final class ShipCrew {
             if (b == null) continue;
             // Banco do Create prende quem pisa nele (a tag create:ignore_seat evita; isto solta quem já sentou).
             if (b.getVehicle() instanceof com.simibubi.create.content.contraptions.actors.seat.SeatEntity) b.stopRiding();
-            b.keepAboard(); // escorregou do convés: se agarra e volta, em vez de cair
+            // Física de verdade: quem cai da nave cai (com dano) e fica em terra. Não sobe voando de volta; só volta
+            // pela corda, quando a nave ancorar e chamar todo mundo (pedido do dono, 2026-12-13).
             Vec3 deckAt = at(level, ship, ship.post);
-            if (deckAt != null && b.onGround() && b.getY() < deckAt.y - 3
-                    && b.position().subtract(deckAt).horizontalDistanceSqr() < 16 * 16) b.climbBack();
+            if (deckAt != null && !b.onRope() && !b.climbing() && (b.onGround() && b.getY() < deckAt.y - 3
+                    || b.position().distanceToSqr(deckAt) > 40 * 40)) {
+                ship.fallen.add(id);
+                b.setDuty(null, null);
+                AeroShips.dirty();
+                LivingWorld.LOG.info("Living World: nave {}: {} caiu da nave e ficou em terra (em {})", ship.id, b.getName().getString(), b.blockPosition().toShortString());
+                continue;
+            }
             if (captain == null) {
                 captain = b;
                 // De pé um pouco atrás do timão, para não entrar no manche.
@@ -116,7 +124,17 @@ final class ShipCrew {
                 idle(level, ship, g, gunnerIds.get(i), free);
             }
         }
-        for (int i = 0; i < others.size(); i++) idle(level, ship, others.get(i), otherIds.get(i), free);
+        // Alerta: um vai para a manivela, os outros para a amurada do lado do inimigo, de besta.
+        net.minecraft.world.entity.Entity foe = alarm && ship.alarmTarget != null ? level.getEntity(ship.alarmTarget) : null;
+        for (int i = 0; i < others.size(); i++) {
+            if (foe instanceof net.minecraft.world.entity.LivingEntity le && le.isAlive()) {
+                ship.jobs.remove(otherIds.get(i));
+                ShipLife.battle(level, ship, others.get(i), otherIds.get(i), le, i, now);
+            } else {
+                ShipLife.calm(ship, others.get(i), otherIds.get(i));
+                idle(level, ship, others.get(i), otherIds.get(i), free);
+            }
+        }
         if (alive == 0) {
             if (!ship.crew.isEmpty()) lost(level, ship); // nave recém-montada, ainda sem ninguém, não está "perdida"
             else ship.status = "sem tripulação";
@@ -385,6 +403,7 @@ final class ShipCrew {
         emb.pin(p.id());
         Optional<PersonaBody> b = emb.body(p.id());
         if (b.isEmpty()) {
+            if (ship.fallen.contains(p.id())) return null; // está em terra: não aparece no convés
             Vec3 where = at(level, ship, spot);
             if (where == null) return null;
             b = emb.embodyAt(level, p, where);
@@ -395,7 +414,9 @@ final class ShipCrew {
     /** Fora do posto: conserta o que faltar; se não há nada, fica num lugar de folga do convés. */
     private static void idle(ServerLevel level, AeroShip ship, CivilianBody b, UUID id, List<BlockPos> free) {
         BlockPos spot = free.isEmpty() ? ship.post : idleSpot(level, ship, id, free);
-        if (!ShipRepair.work(level, ship, b, id, spot)) b.setDuty(at(level, ship, spot), null);
+        if (ShipRepair.work(level, ship, b, id, spot)) { ShipLife.forget(ship, id); return; }
+        // Folga: anda pelo barco e faz alguma coisa (ShipLife); sem mapa da nave, fica num lugar do convés.
+        if (!ShipLife.idle(level, ship, b, id, level.getGameTime())) b.setDuty(at(level, ship, spot), null);
     }
 
     /**

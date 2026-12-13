@@ -727,6 +727,16 @@ public final class ShipRope {
     private static void moored(ServerLevel level, AeroShip ship, Op o, long now) {
         List<Vec3> rope = ropePoints(level, ship);
         if (rope.size() < 2) return;
+        // Quem caiu da nave antes e está por perto (vivo) junta-se ao pessoal em terra: volta pela corda com eles.
+        Vec3 bottom = rope.get(rope.size() - 1);
+        for (UUID id : ship.fallen) {
+            if (o.ashore.contains(id)) continue;
+            CivilianBody b = body(id);
+            if (b == null || b.position().distanceToSqr(bottom) > 48 * 48) continue;
+            o.ashore.add(id);
+            if (o.recall && !o.up.contains(id)) o.up.add(id);
+            LivingWorld.LOG.info("Living World: nave {}: {} (tinha caído) vem para a corda", ship.id, name(id));
+        }
         // Só a parte da corda que está no ar conta: a sobra que fica no chão ninguém usa (desce até o pé tocar
         // o chão; sobe agarrando a corda onde ela já está na altura da mão de quem está em pé).
         double len = footS(level, rope);
@@ -747,6 +757,7 @@ public final class ShipRope {
             CivilianBody b = body(c.id);
             if (b == null) { LivingWorld.LOG.info("Living World: nave {}: {} sumiu da corda", ship.id, name(c.id)); it.remove(); o.ashore.remove(c.id); continue; }
             if (tickClimber(level, ship, o, c, b, rope, len)) {
+                if (!c.down && ship.fallen.remove(c.id)) AeroShips.dirty(); // quem tinha caído voltou a bordo
                 LivingWorld.LOG.info("Living World: nave {}: {} terminou de {}", ship.id, name(c.id), c.down ? "descer" : "subir");
                 it.remove();
             }

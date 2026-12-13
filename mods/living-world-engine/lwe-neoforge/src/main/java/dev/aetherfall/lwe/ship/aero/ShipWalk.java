@@ -1,0 +1,177 @@
+package dev.aetherfall.lwe.ship.aero;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.Container;
+import net.minecraft.world.level.block.DoorBlock;
+import net.minecraft.world.level.block.FenceGateBlock;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.phys.shapes.VoxelShape;
+
+import javax.annotation.Nullable;
+import java.util.ArrayDeque;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+
+/**
+ * Onde se anda dentro da nave (no plot, que não se mexe): todos os andares, escadas, cabines e portas, e o caminho de
+ * um lugar a outro por esses blocos. Antes a tripulação só conhecia uns 12 pontos no andar do timão e ia em linha
+ * reta até eles; agora anda pelo barco como um Villager anda pela vila.
+ */
+final class ShipWalk {
+    private ShipWalk() {}
+
+    /** Mapa da nave, refeito de tempos em tempos (o convés muda: corda instalada, estrago, conserto). */
+    static final class Grid {
+        final Set<BlockPos> cells = new HashSet<>();
+        /** Lugar na amurada e o lado de fora (para onde se olha). */
+        final List<Rail> rails = new ArrayList<>();
+        /** Baú ou barril e onde ficar de pé para mexer nele. */
+        final List<Chest> chests = new ArrayList<>();
+        long builtAt;
+    }
+
+    record Rail(BlockPos cell, Direction out) {}
+
+    record Chest(BlockPos cell, BlockPos box) {}
+
+    private static final int REBUILD = 400;
+    private static final Direction[] H = {Direction.NORTH, Direction.SOUTH, Direction.EAST, Direction.WEST};
+
+    @Nullable
+    static Grid grid(ServerLevel level, AeroShip ship, long now) {
+        if (ship.walkGrid != null && now - ship.walkGrid.builtAt < REBUILD) return ship.walkGrid;
+        if (ship.designPos.isEmpty()) return null;
+        int x0 = Integer.MAX_VALUE, y0 = x0, z0 = x0, x1 = Integer.MIN_VALUE, y1 = x1, z1 = x1;
+        for (BlockPos p : ship.designPos) {
+            x0 = Math.min(x0, p.getX()); y0 = Math.min(y0, p.getY()); z0 = Math.min(z0, p.getZ());
+            x1 = Math.max(x1, p.getX()); y1 = Math.max(y1, p.getY()); z1 = Math.max(z1, p.getZ());
+        }
+        if (!level.isLoaded(new BlockPos(x0, y0, z0))) return ship.walkGrid;
+        Grid g = new Grid();
+        g.builtAt = now;
+        for (BlockPos p : BlockPos.betweenClosed(x0 - 1, y0, z0 - 1, x1 + 1, y1 + 1, z1 + 1))
+            if (walkable(level, p)) g.cells.add(p.immutable());
+        // Fica só a maior parte ligada (um bloco solto em cima do balão não é convés).
+        Set<BlockPos> main = largest(level, g.cells);
+        g.cells.retainAll(main);
+        for (BlockPos c : g.cells) {
+            for (Direction d : H) {
+                BlockPos n = c.relative(d);
+                if (g.cells.contains(n)) continue;
+                BlockState s = level.getBlockState(n);
+                if (s.getBlock() instanceof Container || level.getBlockEntity(n) instanceof Container) {
+                    if (!g.cells.contains(n.above())) g.chests.add(new Chest(c, n.immutable())); // barril de piso não conta
+                    continue;
+                }
+                // Amurada: um bloco baixo (cerca, muro, tábua) e depois dele o vazio.
+                BlockPos beyond = n.relative(d);
+                boolean rail = !s.getCollisionShape(level, n).isEmpty() && level.getBlockState(n.above()).getCollisionShape(level, n.above()).isEmpty();
+                boolean open = level.getBlockState(beyond).isAir() && level.getBlockState(beyond.below()).isAir();
+                if (rail && open) g.rails.add(new Rail(c, d));
+            }
+        }
+        ship.walkGrid = g;
+        return g;
+    }
+
+    static boolean walkable(ServerLevel level, BlockPos p) {
+        if (!passable(level, p) || !passable(level, p.above())) return false;
+        BlockPos b = p.below();
+        BlockState s = level.getBlockState(b);
+        if (s.getBlock() instanceof DoorBlock) return false;
+        VoxelShape sh = s.getCollisionShape(level, b);
+        if (sh.isEmpty()) return false;
+        double top = sh.max(Direction.Axis.Y);
+        return top >= 0.45 && top <= 1.0;
+    }
+
+    static boolean passable(ServerLevel level, BlockPos p) {
+        BlockState s = level.getBlockState(p);
+        if (s.getBlock() instanceof DoorBlock || s.getBlock() instanceof FenceGateBlock) return true;
+        return s.getCollisionShape(level, p).isEmpty() && s.getFluidState().isEmpty();
+    }
+
+    private static Set<BlockPos> largest(ServerLevel level, Set<BlockPos> cells) {
+        Set<BlockPos> seen = new HashSet<>(), best = new HashSet<>();
+        for (BlockPos start : cells) {
+            if (seen.contains(start)) continue;
+            Set<BlockPos> part = new HashSet<>();
+            ArrayDeque<BlockPos> q = new ArrayDeque<>();
+            q.add(start);
+            seen.add(start);
+            while (!q.isEmpty()) {
+                BlockPos c = q.poll();
+                part.add(c);
+                for (BlockPos n : neighbours(level, cells, c)) if (seen.add(n)) q.add(n);
+            }
+            if (part.size() > best.size()) best = part;
+        }
+        return best;
+    }
+
+    /** Vizinhos andáveis: dos lados, um degrau acima (com espaço para a cabeça) ou abaixo. */
+    static List<BlockPos> neighbours(ServerLevel level, Set<BlockPos> cells, BlockPos c) {
+        List<BlockPos> out = new ArrayList<>(4);
+        for (Direction d : H) {
+            BlockPos n = c.relative(d);
+            if (cells.contains(n)) out.add(n);
+            else if (cells.contains(n.above()) && passable(level, c.above(2))) out.add(n.above());
+            else if (cells.contains(n.below()) && passable(level, n.above())) out.add(n.below());
+        }
+        return out;
+    }
+
+    /** Caminho (sem o ponto de partida) de {@code from} até {@code to}, ou nulo. */
+    @Nullable
+    static List<BlockPos> path(ServerLevel level, Grid g, BlockPos from, BlockPos to) {
+        if (!g.cells.contains(from) || !g.cells.contains(to)) return null;
+        if (from.equals(to)) return new ArrayList<>();
+        Map<BlockPos, BlockPos> prev = new HashMap<>();
+        ArrayDeque<BlockPos> q = new ArrayDeque<>();
+        q.add(from);
+        prev.put(from, from);
+        int budget = 6000;
+        while (!q.isEmpty() && budget-- > 0) {
+            BlockPos c = q.poll();
+            if (c.equals(to)) break;
+            for (BlockPos n : neighbours(level, g.cells, c)) if (!prev.containsKey(n)) { prev.put(n, c); q.add(n); }
+        }
+        if (!prev.containsKey(to)) return null;
+        List<BlockPos> out = new ArrayList<>();
+        for (BlockPos c = to; !c.equals(from); c = prev.get(c)) out.add(0, c);
+        return out;
+    }
+
+    /** O bloco andável mais perto de um ponto do plot (onde a pessoa está agora). */
+    @Nullable
+    static BlockPos nearest(Grid g, net.minecraft.world.phys.Vec3 plot) {
+        BlockPos best = null;
+        double bd = 9;
+        for (BlockPos c : g.cells) {
+            double d = c.distToCenterSqr(plot.x, plot.y + 0.5, plot.z);
+            if (d < bd) { bd = d; best = c; }
+        }
+        return best;
+    }
+
+    /** Abre uma porta (ou portão) no caminho; quem chama fecha depois. */
+    static boolean open(ServerLevel level, BlockPos p, boolean open) {
+        BlockState s = level.getBlockState(p);
+        if (s.getBlock() instanceof DoorBlock door) {
+            if (door.isOpen(s) != open) door.setOpen(null, level, s, p, open);
+            return true;
+        }
+        if (s.getBlock() instanceof FenceGateBlock && s.getValue(BlockStateProperties.OPEN) != open) {
+            level.setBlock(p, s.setValue(BlockStateProperties.OPEN, open), 10);
+            return true;
+        }
+        return false;
+    }
+}
