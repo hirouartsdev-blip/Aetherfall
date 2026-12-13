@@ -100,6 +100,15 @@ public final class MiningService {
         return out;
     }
 
+    /** A obra em andamento pede pedra ou minério que o estoque não tem. */
+    boolean buildingWaitsForMined(Settlement s) {
+        if (s.activeBuilding().isEmpty()) return false;
+        Map<Key, Integer> demand = sim.demandOf(s);
+        for (GatherDef g : sim.gatherables())
+            if (g.mined() && demand.getOrDefault(g.item(), 0) > s.stockpile().count(g.item())) return true;
+        return false;
+    }
+
     /** A vila decide se manda um grupo minerar hoje. Devolve o grupo, se saiu um. */
     public Optional<Expedition> plan(Settlement home, long now) {
         if (!config.enabled() || book.from(home.id()).isPresent()) return Optional.empty();
@@ -123,8 +132,10 @@ public final class MiningService {
                 if (!sim.war().isFighter(p) && work(p) == kind && !workers.contains(p)) workers.add(p);
             }
         }
-        // Vila pequena: todo mundo ajuda a erguê-la, então quem tem outro ofício também vai minerar
-        // (o construtor fica, se há obra; ninguém vai se a vila está passando fome).
+        // Vila pequena: todo mundo ajuda a erguê-la, então quem tem outro ofício também vai minerar.
+        // O construtor fica se há obra, a não ser que a obra esteja esperando justamente pedra ou minério:
+        // aí ele vai também (sem ele o grupo nem sai e a obra fica parada para sempre).
+        // Ninguém vai se a vila está passando fome.
         if (workers.size() < 2 && sim.small(home) && sim.reserveDays(home) >= 1f) {
             boolean building = home.activeBuilding().isPresent();
             for (Persona p : free) {
@@ -132,6 +143,13 @@ public final class MiningService {
                 if (sim.war().isFighter(p) || workers.contains(p)) continue;
                 if (building && work(p) == WorkKind.BUILD) continue;
                 workers.add(p);
+            }
+            if (workers.size() < 2 && building && buildingWaitsForMined(home)) {
+                for (Persona p : free) {
+                    if (workers.size() >= 2) break;
+                    if (sim.war().isFighter(p) || workers.contains(p)) continue;
+                    workers.add(p);
+                }
             }
         }
         if (workers.size() < 2) return Optional.empty();
