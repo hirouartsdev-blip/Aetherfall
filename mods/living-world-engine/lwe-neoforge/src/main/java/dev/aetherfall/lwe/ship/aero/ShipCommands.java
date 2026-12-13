@@ -33,6 +33,14 @@ public final class ShipCommands {
                                         .executes(c -> spawn(c, 0))
                                         .then(Commands.argument("rotation", IntegerArgumentType.integer(0, 3)).executes(c -> spawn(c, IntegerArgumentType.getInteger(c, "rotation"))))))
                         .then(Commands.literal("list").executes(ShipCommands::list))
+                        .then(Commands.literal("thrust")
+                                .then(Commands.argument("gain", com.mojang.brigadier.arguments.DoubleArgumentType.doubleArg(0, 1))
+                                        .then(Commands.argument("max", com.mojang.brigadier.arguments.DoubleArgumentType.doubleArg(0, 2)).executes(c -> {
+                                            AeroShips.THRUST_GAIN = com.mojang.brigadier.arguments.DoubleArgumentType.getDouble(c, "gain");
+                                            AeroShips.THRUST_MAX = com.mojang.brigadier.arguments.DoubleArgumentType.getDouble(c, "max");
+                                            c.getSource().sendSuccess(() -> Component.literal("Hélice assistida: ganho " + AeroShips.THRUST_GAIN + ", máximo " + AeroShips.THRUST_MAX), false);
+                                            return 1;
+                                        }))))
                         .then(Commands.literal("towns").executes(c -> {
                             String t = ShipDirector.towns(c.getSource().getLevel());
                             c.getSource().sendSuccess(() -> Component.literal(t), false);

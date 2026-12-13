@@ -87,12 +87,12 @@ final class ShipCrew {
             else if (gunners.size() < ship.cannons.size()) where = gun(ship, gunners.size()).post();
             else {
                 // Os outros nascem espalhados pelo convés (antes nasciam todos juntos na cabine do capitão).
-                where = free.isEmpty() ? ship.post : free.get(others.size() % free.size());
-                ShipWalk.Grid g = ShipWalk.grid(level, ship, level.getGameTime());
-                if (g != null && !g.cells.isEmpty()) {
-                    List<BlockPos> cells = new ArrayList<>(g.cells);
-                    where = cells.get(Math.floorMod(id.hashCode(), cells.size()));
-                }
+                // Só no convés principal (a altura do posto do capitão) e num lugar livre: antes sorteava qualquer casa
+                // do mapa, até a do andar de cima na beirada, e às vezes o tripulante nascia caindo.
+                List<BlockPos> main = new ArrayList<>();
+                for (BlockPos f : free) if (f.getY() == ship.post.getY()) main.add(f);
+                if (main.isEmpty()) main = free;
+                where = main.isEmpty() ? ship.post : main.get(Math.floorMod(id.hashCode(), main.size()));
             }
             CivilianBody b = crewBody(level, ship, emb, p.get(), where);
             if (b == null) continue;
@@ -101,8 +101,21 @@ final class ShipCrew {
             // Física de verdade: quem cai da nave cai (com dano) e fica em terra. Não sobe voando de volta; só volta
             // pela corda, quando a nave ancorar e chamar todo mundo (pedido do dono, 2026-12-13).
             Vec3 deckAt = at(level, ship, ship.post);
-            if (deckAt != null && !b.onRope() && !b.climbing() && (b.onGround() && onTerrain(level, b)
-                    || b.position().distanceToSqr(deckAt) > 40 * 40)) {
+            boolean off = deckAt != null && !b.onRope() && !b.climbing() && (b.onGround() && onTerrain(level, b)
+                    || b.position().distanceToSqr(deckAt) > 40 * 40 || b.getY() < deckAt.y - 6);
+            if (off && b.tickCount < 80 && !free.isEmpty()) {
+                // Corpo recém-criado (nave montada agora, servidor reiniciado) que escorregou na hora: a física da
+                // nave ainda estava assentando. Volta para o convés em vez de contar como queda.
+                Vec3 back = at(level, ship, free.get(Math.floorMod(id.hashCode(), free.size())));
+                if (back != null) {
+                    b.teleportTo(back.x, back.y, back.z);
+                    b.setDeltaMovement(Vec3.ZERO);
+                    b.fallDistance = 0;
+                    LivingWorld.LOG.info("Living World: nave {}: {} escorregou ao aparecer; volta para o convés", ship.id, b.getName().getString());
+                    continue;
+                }
+            }
+            if (off && (b.onGround() && onTerrain(level, b) || b.position().distanceToSqr(deckAt) > 40 * 40)) {
                 ship.fallen.add(id);
                 b.setDuty(null, null);
                 AeroShips.dirty();
@@ -162,7 +175,14 @@ final class ShipCrew {
         }
         // Alerta: um vai para a manivela, os outros para a amurada do lado do inimigo, de besta.
         net.minecraft.world.entity.Entity foe = alarm && ship.alarmTarget != null ? level.getEntity(ship.alarmTarget) : null;
+        // Peça de comando arrancada (timão, acelerador, motor, queimador): mesmo em combate, um vai consertar já.
+        int fixer = ShipRepair.controlDown(level, ship) && !others.isEmpty() && ship.repairStock > 0 ? others.size() - 1 : -1;
         for (int i = 0; i < others.size(); i++) {
+            if (i == fixer) {
+                ShipLife.calm(ship, others.get(i), otherIds.get(i));
+                idle(level, ship, others.get(i), otherIds.get(i), free);
+                continue;
+            }
             if (foe instanceof net.minecraft.world.entity.LivingEntity le && le.isAlive()) {
                 ship.jobs.remove(otherIds.get(i));
                 ShipLife.battle(level, ship, others.get(i), otherIds.get(i), le, i, now);
@@ -199,7 +219,13 @@ final class ShipCrew {
             ship.lastCaptain = capId;
         }
         refuel(level, ship);
-        if (captain.distanceToPostSqr() > AT_POST * AT_POST) {
+        // Peça de comando arrancada e ninguém sobrando para consertar (todos nos canhões e na vigia): o próprio
+        // capitão larga o timão quebrado e conserta; enquanto isso o balão segura a altura.
+        String fixing = null;
+        if (fixer < 0 && capId != null && ShipRepair.controlDown(level, ship) && ship.repairStock > 0
+                && ShipRepair.work(level, ship, captain, capId, ship.post)) fixing = ship.status;
+        else if (captain.climbing()) captain.setClimb(null); // terminou o conserto: desce e volta para trás do timão
+        if (fixing != null || captain.distanceToPostSqr() > AT_POST * AT_POST) {
             // Regra 2: ninguém no timão = nave sem comando. A hélice para: sem ela a nave não sai voando sozinha.
             AeroShips.releaseHelm(level, ship);
             if (Boolean.TRUE.equals(AeroShips.engineLever(level, ship))) AeroShips.engineLever(level, ship, false);
@@ -209,7 +235,8 @@ final class ShipCrew {
             if (Double.isNaN(ship.orphanY)) ship.orphanY = p0.y();
             ship.thrustWant = 0;
             altitude(level, ship, AeroShips.velocity(body.get()), p0.y(), ship.orphanY, now);
-            ship.status = captain.getName().getString() + " indo para o timão (a " + String.format("%.1f", Math.sqrt(captain.distanceToPostSqr())) + " bloco)";
+            ship.status = fixing != null ? fixing + " (o capitão)"
+                    : captain.getName().getString() + " indo para o timão (a " + String.format("%.1f", Math.sqrt(captain.distanceToPostSqr())) + " bloco)";
             return;
         }
         ship.orphanY = Double.NaN;
@@ -366,7 +393,7 @@ final class ShipCrew {
         //  - e alterna os dois pontos vizinhos na proporção certa (5 e 6, por exemplo, meio a meio).
         // Quer subir ou descer devagar: no máximo 1 bloco/s, cada vez mais devagar perto da altura certa.
         altitude(level, ship, v, pos.y(), targetY, now);
-        ship.status = captain.getName().getString() + " no timão, " + doing;
+        ship.status = captain.getName().getString() + (level.getBlockState(ship.helm).isAir() ? " no posto, timão destruído (sem virar), " : " no timão, ") + doing;
     }
 
     /** Altura: o queimador, com o atraso do ar quente (ver os comentários em pilot). Também sem ninguém no timão. */

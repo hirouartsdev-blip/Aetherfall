@@ -164,6 +164,13 @@ final class ShipRepair {
         return best;
     }
 
+    /** Alguma peça de comando (timão, acelerador, motor, queimador, alavanca da hélice) foi arrancada. */
+    static boolean controlDown(ServerLevel level, AeroShip ship) {
+        for (BlockPos p : new BlockPos[] {ship.helm, ship.throttle, ship.engine, ship.burner, ship.engineLever})
+            if (p != null && level.getBlockState(p).isAir()) return true;
+        return false;
+    }
+
     /** 0: controles, motor, queimador, hélices e canhões; 1: balão; 2: o resto. */
     private static int priority(AeroShip ship, int i) {
         BlockPos p = ship.designPos.get(i);

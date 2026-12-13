@@ -286,7 +286,10 @@ public final class AeroShips {
 
     /** Gira o timão até {@code degrees} (limitado ao curso do próprio timão) e o segura. */
     public static boolean helm(ServerLevel level, AeroShip ship, float degrees) {
-        if (!(level.getBlockEntity(ship.helm) instanceof SteeringWheelBlockEntity w)) return false;
+        if (!(level.getBlockEntity(ship.helm) instanceof SteeringWheelBlockEntity w)) {
+            ship.helmCmd = Float.NaN; // timão arrancado: sem comando de leme (o leme assistido também para)
+            return false;
+        }
         float limit = w.angleInput.getValue();
         w.targetAngleToUpdate = Math.max(-limit, Math.min(limit, degrees));
         ship.helmCmd = degrees;
@@ -471,6 +474,9 @@ public final class AeroShips {
      * à velocidade que o capitão pede. Motor atingido ou sem fogo: o empurrão some e a nave fica à deriva.
      * A deriva de lado também é amortecida um pouco, para a curva "pegar".
      */
+    /** Ganho e empurrão máximo por tick (blocos/s) da hélice assistida; ajustáveis em teste (lwe ship thrust). */
+    static double THRUST_GAIN = 0.1, THRUST_MAX = 0.15;
+
     private static void thrustAssist(ServerLevel level, AeroShip ship) {
         var sub = body(level, ship).orElse(null);
         if (!(sub instanceof ServerSubLevel ss)) return;
@@ -485,7 +491,7 @@ public final class AeroShips {
         Vec3 v = velocity(sub);
         double fwd = v.x * fx + v.z * fz;
         double side = -v.x * fz + v.z * fx;
-        double push = Mth.clamp((ship.thrustWant - fwd) * 0.06, -0.08, 0.08);
+        double push = Mth.clamp((ship.thrustWant - fwd) * THRUST_GAIN, -THRUST_MAX, THRUST_MAX);
         if (ship.thrustWant > 0 && push < 0) push = 0; // não freia: só não deixa passar do que a hélice já dá
         double damp = -side * 0.03;
         rb.addLinearAndAngularVelocity(new org.joml.Vector3d(fx * push - fz * damp, 0, fz * push + fx * damp), new org.joml.Vector3d());

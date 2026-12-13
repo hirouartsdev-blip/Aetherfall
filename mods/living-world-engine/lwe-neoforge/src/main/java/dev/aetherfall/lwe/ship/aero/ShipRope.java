@@ -115,6 +115,46 @@ public final class ShipRope {
 
     private static final Map<Integer, Op> OPS = new HashMap<>();
 
+    /**
+     * O que da corda precisa sobreviver a um reinício do servidor: nave atracada, o poste e quem está em terra.
+     * Antes isso ficava só na memória: ao reiniciar, a nave achava que todos estavam a bordo e o pessoal que estava
+     * na vila reaparecia no convés. Fases de manobra (descendo, subindo) não são guardadas: ao voltar, quem estava na
+     * corda fica a bordo e a corda solta é recolhida (reelHanging).
+     */
+    @Nullable
+    static net.minecraft.nbt.CompoundTag save(AeroShip ship) {
+        Op o = OPS.get(ship.id);
+        if (o == null || o.post == null || !(o.phase == Phase.MOORED || o.phase == Phase.TYING || o.phase == Phase.SLACKING)) return null;
+        net.minecraft.nbt.CompoundTag t = new net.minecraft.nbt.CompoundTag();
+        t.putLong("post", o.post.asLong());
+        net.minecraft.nbt.ListTag l = new net.minecraft.nbt.ListTag();
+        java.util.Set<UUID> ashore = new java.util.LinkedHashSet<>(o.ashore);
+        for (Climber c : o.climbing) ashore.add(c.id);
+        if (o.rider != null) ashore.add(o.rider);
+        for (UUID u : ashore) l.add(net.minecraft.nbt.NbtUtils.createUUID(u));
+        t.put("ashore", l);
+        if (o.rider != null) t.putUUID("rider", o.rider);
+        if (o.cranker != null) t.putUUID("cranker", o.cranker);
+        if (!Double.isNaN(o.cruiseY)) t.putDouble("cruise_y", o.cruiseY);
+        if (!Double.isNaN(o.moorY)) t.putDouble("moor_y", o.moorY);
+        t.putBoolean("recall", o.recall || o.recallWhenMoored);
+        return t;
+    }
+
+    static void restore(AeroShip ship, net.minecraft.nbt.CompoundTag t) {
+        Op o = new Op();
+        o.phase = Phase.MOORED;
+        o.post = BlockPos.of(t.getLong("post"));
+        for (net.minecraft.nbt.Tag x : t.getList("ashore", net.minecraft.nbt.Tag.TAG_INT_ARRAY)) o.ashore.add(net.minecraft.nbt.NbtUtils.loadUUID(x));
+        if (t.hasUUID("rider")) o.rider = t.getUUID("rider");
+        if (t.hasUUID("cranker")) o.cranker = t.getUUID("cranker");
+        if (t.contains("cruise_y")) o.cruiseY = t.getDouble("cruise_y");
+        if (t.contains("moor_y")) o.moorY = t.getDouble("moor_y");
+        o.recallWhenMoored = t.getBoolean("recall");
+        o.status = "nave atracada (depois de reiniciar)";
+        OPS.put(ship.id, o);
+    }
+
     /** Fase da corda agora (STOWED se nunca foi usada). */
     /** Ainda tem gente para descer ou descendo pela corda? */
     public static boolean descending(AeroShip ship) {
@@ -808,12 +848,24 @@ public final class ShipRope {
     private static void moored(ServerLevel level, AeroShip ship, Op o, long now) {
         List<Vec3> rope = ropePoints(level, ship);
         if (rope.size() < 2) return;
+        if (o.recallWhenMoored && !o.recall) { // vinha chamando todos de volta quando o servidor reiniciou
+            o.recallWhenMoored = false;
+            say(ship, embark(level, ship));
+        }
         // Quem caiu da nave antes e está por perto (vivo) junta-se ao pessoal em terra: volta pela corda com eles.
         Vec3 bottom = rope.get(rope.size() - 1);
         for (UUID id : ship.fallen) {
             if (o.ashore.contains(id)) continue;
             CivilianBody b = body(id);
-            if (b == null || b.position().distanceToSqr(bottom) > 48 * 48) continue;
+            if (b == null) continue;
+            double d2 = b.position().distanceToSqr(bottom);
+            if (d2 > 160 * 160) continue;
+            if (d2 > 48 * 48) {
+                // Caiu longe daqui, mas a nave atracou ao alcance: ele vem andando até a corda.
+                b.setDutyWalk(bottom, null);
+                continue;
+            }
+            b.setDuty(null, null);
             o.ashore.add(id);
             if (o.recall && !o.up.contains(id)) o.up.add(id);
             LivingWorld.LOG.info("Living World: nave {}: {} (tinha caído) vem para a corda", ship.id, name(id));

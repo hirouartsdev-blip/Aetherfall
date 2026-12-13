@@ -295,6 +295,8 @@ public final class AeroShip {
             t.putDouble("ry", resume.y);
             t.putDouble("rz", resume.z);
         }
+        var ropeOp = ShipRope.save(this);
+        if (ropeOp != null) t.put("rope_op", ropeOp);
         t.putInt("coal", coal);
         t.putInt("ammo", ammo);
         ListTag cs = new ListTag();
@@ -438,6 +440,7 @@ public final class AeroShip {
         s.escortOf = t.contains("escort_of") ? t.getInt("escort_of") : -1;
         for (net.minecraft.nbt.Tag e : t.getList("contracts", net.minecraft.nbt.Tag.TAG_COMPOUND))
             s.contracts.add(ShipContract.Contract.load((CompoundTag) e));
+        if (t.contains("rope_op")) ShipRope.restore(s, t.getCompound("rope_op"));
         return s;
     }
 
