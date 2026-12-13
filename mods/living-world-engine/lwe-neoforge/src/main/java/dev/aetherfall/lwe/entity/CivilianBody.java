@@ -179,6 +179,8 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
         return now - tripSince;
     }
     public void resetTrip() { tripBest = Double.MAX_VALUE; tripSince = -1; }
+    /** Para o diagnóstico: melhor distância até a mina e desde quando. */
+    public String tripDebug(long now) { return tripSince < 0 ? "-" : String.format(java.util.Locale.ROOT, "melhor %.0f há %d ticks", tripBest, now - tripSince); }
 
     /** Animal que o criador está levando na guia para o estábulo (não é salvo). */
     @javax.annotation.Nullable private net.minecraft.world.entity.animal.Animal captureTarget;

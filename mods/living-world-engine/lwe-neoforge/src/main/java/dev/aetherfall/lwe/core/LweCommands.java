@@ -339,6 +339,21 @@ public final class LweCommands {
                     "%s · %s · %d trabalhadores + %d escolta (%d com corpo) · mina em %.0f %.0f %.0f · %.1f h cavadas · carga %s",
                     home, e.phase(), e.workers().size(), e.escorts().size(), bodies,
                     e.site().x(), e.site().y(), e.site().z(), e.worked(), e.haul())));
+            var emb = LweServer.get().flatMap(LweServer::embodiment);
+            long now = c.getSource().getLevel().getGameTime();
+            for (var id : e.members()) {
+                var body = emb.flatMap(m -> m.body(id)).orElse(null);
+                if (!(body instanceof dev.aetherfall.lwe.entity.CivilianBody cb)) continue;
+                var dest = sim.mining().objective(e).orElse(e.site());
+                c.getSource().sendSystemMessage(Component.literal(String.format(Locale.ROOT,
+                        "  corpo em %.0f %.0f %.0f · falta %.0f · %s · alvo %s · atividade %s · navegação %s · andar até %s",
+                        cb.getX(), cb.getY(), cb.getZ(), Math.sqrt(Math.pow(dest.x() - cb.getX(), 2) + Math.pow(dest.z() - cb.getZ(), 2)),
+                        cb.tripDebug(now), cb.getTarget() == null ? "-" : cb.getTarget().getType().toShortString(),
+                        cb.getBrain().getActiveNonCoreActivity().map(Object::toString).orElse("-"),
+                        cb.getNavigation().isDone() ? "parada" : "andando",
+                        cb.getBrain().getMemory(net.minecraft.world.entity.ai.memory.MemoryModuleType.WALK_TARGET)
+                                .map(w -> w.getTarget().currentPosition().toString()).orElse("-"))));
+            }
         }
         return all.size();
     }
