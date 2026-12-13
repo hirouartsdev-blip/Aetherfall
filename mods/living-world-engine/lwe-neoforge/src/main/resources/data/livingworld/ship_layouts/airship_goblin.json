@@ -1,0 +1,41 @@
+{
+ "_comentario": "Nave azul nas cores dos Goblins e Ogros, pedido do dono do pack: azul-claro vira verde, azul-escuro vira marrom, ciano vira verde-limão. Mesmo arquivo de blocos do airship.",
+ "base": "airship",
+ "recolor": {
+  "aeronautics:light_blue_envelope": "aeronautics:green_envelope",
+  "aeronautics:light_blue_envelope_encased_shaft": "aeronautics:green_envelope_encased_shaft",
+  "aeronautics:blue_envelope": "aeronautics:brown_envelope",
+  "aeronautics:cyan_envelope": "aeronautics:lime_envelope",
+  "minecraft:light_blue_wool": "minecraft:green_wool"
+ },
+ "remove": [
+  [
+   17,
+   4,
+   5
+  ]
+ ],
+ "cannons": [
+  {
+   "pos": [
+    12,
+    4,
+    2
+   ],
+   "facing": "north"
+  },
+  {
+   "pos": [
+    12,
+    4,
+    8
+   ],
+   "facing": "south"
+  }
+ ],
+ "lookout": [
+  21,
+  4,
+  5
+ ]
+}

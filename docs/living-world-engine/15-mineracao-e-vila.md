@@ -352,3 +352,31 @@ Só usam blocos que os NPCs conseguem obter (madeira escura, pedregulho, muro de
 **Teste:** `VillageTest.aWellOnlyOtherSpeciesBuildDoesNotStopTheQueue` (127 testes da simulação passaram).
 
 **Falta:** fotos dentro do jogo para o dono aprovar; teste de crescimento no pack.
+
+## Tendas de osso e couro e cores dos balões (2026-12-13)
+
+Pedido do dono: cabanas de Goblin e Ogro como tendas de osso e couro (pode usar lã), e balões com as cores de cada povo.
+
+**Tendas** (rascunho, aguardando aprovação; arquivos em `structure/goblin/`, geradas por `art/goblin_structs.py`):
+- `goblin_tent`: oca cônica de lã marrom com faixas verdes, feixe de varas na ponta, presas de osso na entrada, 2 camas.
+- `ogre_tent`: tenda comprida de duas águas, arcos de osso na frente e no fundo, 3 camas, fogueira.
+- `goblin_totem`: totem de ossos na entrada do acampamento.
+
+![Tendas](img/tendas-goblin-ogro.png)
+
+As cabanas de madeira feitas antes: ![Construções atuais](img/goblin-construcoes-atuais.png)
+
+**Limitação de material (ainda não ligadas como construção):** a economia hoje não tem de onde tirar:
+- osso (bloco de osso): nenhum animal da economia solta osso;
+- lã marrom: corante marrom só vem de cacau (selva);
+- lã verde: corante verde só vem de cacto (deserto).
+Por isso as tendas ainda não entram no catálogo; dependem da decisão do dono sobre a origem desses materiais.
+
+**Balões por facção** (dados prontos em `ship_layouts/`; a escolha da nave pela facção é código das naves):
+- `airship_villager`: branco e azul.
+- `airship_pillager`: cinza e preto (já existia).
+- `airship_goblin`: verde e marrom.
+
+![Balões](img/baloes-por-faccao.png)
+
+**Também neste dia:** fundar povoado não é mais recusado por enfeites naturais de outros mods (pedrinhas, chapéu de cogumelo gigante, pedregulho solto). Sinais de gente (plantação, tábua, cerca, porta, vidro, baú, tocha) continuam impedindo. Até 4 blocos estranhos na volta são tolerados; no meio do lote, nenhum. Teste: `FoundingGameTests` (28 testes no jogo passaram).

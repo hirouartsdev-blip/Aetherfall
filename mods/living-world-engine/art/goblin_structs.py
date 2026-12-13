@@ -158,3 +158,83 @@ roof(s, 0, 12, 0, 8, 5, 'minecraft:dark_oak')
 gable(s, (0, 12), 0, 8, 5, 'minecraft:stripped_spruce_log[axis=y]')
 
 s.save('ogre_longhouse')
+
+# ---------------------------------------------------------------------------------------------
+# Tendas de osso e couro (pedido do dono, 2026-12-13): cobertura de lã marrom (o "couro") com faixas
+# verdes, varas de abeto e ossos (bloco de osso) nas pontas e na entrada, como presas.
+
+HIDE, STRIPE, BONE = 'minecraft:brown_wool', 'minecraft:green_wool', 'minecraft:bone_block[axis=y]'
+
+def cone(s, cx, cz, top):
+    """Tenda cônica (como uma oca): base redonda de 2 de altura, depois anéis que fecham até a ponta."""
+    rings = [(3, 1, 2, True), (2, 3, 2, False), (1, 5, 2, False)]
+    for rr, y0, h, round_ in rings:
+        for yy in range(y0, y0 + h):
+            for x in range(cx - rr, cx + rr + 1):
+                for z in range(cz - rr, cz + rr + 1):
+                    if max(abs(x - cx), abs(z - cz)) != rr: continue
+                    if round_ and abs(x - cx) == rr and abs(z - cz) == rr: continue
+                    s.set(x, yy, z, STRIPE if yy == 2 and (x + z) % 3 == 0 else HIDE)
+    s.set(cx, 7, cz, HIDE)
+    # Feixe de varas saindo da ponta.
+    for dx, dz in [(0, 0), (1, 0), (0, 1), (-1, 0), (0, -1)]:
+        for yy in range(8 if (dx, dz) != (0, 0) else 8, top + (1 if (dx, dz) == (0, 0) else 0)):
+            s.set(cx + dx, yy, cz + dz, 'minecraft:spruce_fence')
+
+# 6) Tenda goblin: pequena, cônica, 2 camas
+s = S(9, 11, 9)
+s.box(0, 0, 0, 8, 0, 8, 'minecraft:coarse_dirt')
+s.box(2, 0, 2, 6, 0, 6, 'minecraft:packed_mud')
+cone(s, 4, 4, 10)
+s.air(2, 1, 2, 6, 2, 6); s.air(3, 3, 3, 5, 4, 5); s.air(4, 5, 4, 4, 6, 4)
+for x, z in [(1, 1), (7, 1), (1, 7), (7, 7)]: s.set(x, 1, z, 'minecraft:spruce_fence'); s.set(x, 2, z, 'minecraft:spruce_fence')
+s.set(4, 1, 1, 'minecraft:spruce_door[facing=north,half=lower,hinge=left,open=false]'); s.set(4, 2, 1, 'minecraft:spruce_door[facing=north,half=upper,hinge=left,open=false]')
+# Presas de osso dos dois lados da entrada.
+s.set(3, 1, 0, BONE); s.set(5, 1, 0, BONE); s.set(3, 2, 0, BONE); s.set(5, 2, 0, BONE)
+s.set(3, 3, 0, 'minecraft:bone_block[axis=z]'); s.set(5, 3, 0, 'minecraft:bone_block[axis=z]')
+s.set(2, 1, 5, 'minecraft:brown_bed[facing=north,part=head]'); s.set(2, 1, 4, 'minecraft:brown_bed[facing=north,part=foot]')
+s.set(6, 1, 5, 'minecraft:green_bed[facing=north,part=head]'); s.set(6, 1, 4, 'minecraft:green_bed[facing=north,part=foot]')
+s.set(4, 1, 6, 'minecraft:barrel[facing=up]'); s.set(4, 4, 4, 'minecraft:lantern[hanging=true]')
+s.set(4, 1, 4, 'minecraft:brown_carpet'); s.set(3, 1, 3, 'minecraft:brown_carpet'); s.set(5, 1, 3, 'minecraft:brown_carpet')
+s.set(8, 1, 4, 'minecraft:campfire[facing=north,lit=false]')
+s.save('goblin_tent')
+
+# 7) Tenda grande dos Ogros: comprida, de duas águas, com arcos de osso na entrada e no fundo, 3 camas
+s = S(13, 9, 9)
+s.box(0, 0, 0, 12, 0, 8, 'minecraft:coarse_dirt')
+s.box(1, 0, 1, 11, 0, 7, 'minecraft:packed_mud')
+H = {1: 2, 2: 3, 3: 4, 4: 5, 5: 4, 6: 3, 7: 2}   # altura da lona em cada linha
+for x in range(1, 12):
+    for z, h in H.items():
+        if x in (1, 11):
+            for y in range(1, h + 1): s.set(x, y, z, HIDE)       # pontas fechadas
+        else:
+            s.set(x, h, z, HIDE)                                  # telhado
+            if z in (1, 7): s.set(x, 1, z, STRIPE if x % 3 == 0 else HIDE)
+s.set(1, 1, 4, 'minecraft:spruce_door[facing=west,half=lower,hinge=left,open=false]'); s.set(1, 2, 4, 'minecraft:spruce_door[facing=west,half=upper,hinge=left,open=false]')
+# Varas de abeto no cume, saindo pelas pontas.
+for x in (0, 12): s.set(x, 5, 4, 'minecraft:spruce_fence'); s.set(x, 6, 4, 'minecraft:spruce_fence')
+s.set(6, 6, 4, 'minecraft:spruce_fence')
+# Arcos de osso (costelas) na frente e no fundo: sobem de lado e se encontram no alto.
+for x in (0, 12):
+    for z, h in H.items():
+        if z == 4: continue
+        if z in (3, 5): s.set(x, h, z, BONE)
+    s.set(x, 1, 2, BONE); s.set(x, 2, 2, BONE); s.set(x, 3, 2, BONE)
+    s.set(x, 1, 6, BONE); s.set(x, 2, 6, BONE); s.set(x, 3, 6, BONE)
+    s.set(x, 4, 3, BONE); s.set(x, 4, 5, BONE); s.set(x, 5, 4, 'minecraft:bone_block[axis=z]')
+for x in (3, 6, 9):
+    s.set(x, 1, 6, 'minecraft:brown_bed[facing=south,part=head]'); s.set(x, 1, 5, 'minecraft:brown_bed[facing=south,part=foot]')
+s.set(6, 1, 2, 'minecraft:campfire[facing=north,lit=true]')
+s.set(10, 1, 2, 'minecraft:barrel[facing=up]'); s.set(10, 1, 3, 'minecraft:smoker[facing=west,lit=false]'); s.set(2, 1, 2, 'minecraft:chest[facing=south,type=single]')
+s.set(4, 3, 4, 'minecraft:lantern[hanging=true]'); s.set(8, 3, 4, 'minecraft:lantern[hanging=true]')
+s.save('ogre_tent')
+
+# 8) Totem de ossos: marco da entrada do acampamento
+s = S(3, 7, 3)
+s.box(0, 0, 0, 2, 0, 2, 'minecraft:coarse_dirt')
+s.box(1, 1, 1, 1, 4, 1, BONE)
+s.set(0, 4, 1, 'minecraft:bone_block[axis=x]'); s.set(2, 4, 1, 'minecraft:bone_block[axis=x]')
+s.set(1, 5, 1, 'minecraft:carved_pumpkin[facing=north]'); s.set(1, 6, 1, 'minecraft:spruce_fence')
+s.set(0, 1, 0, 'minecraft:brown_carpet'); s.set(2, 1, 2, 'minecraft:green_carpet')
+s.save('goblin_totem')
