@@ -403,7 +403,8 @@ public final class LweCommands {
                     .ifPresent(p -> jobs.merge(p.profession().map(Key::path).orElse("sem profissão"), 1, Integer::sum));
         }
         src.sendSystemMessage(Component.literal("§6" + s.name() + "§r · " + s.faction().map(Key::toString).orElse("sem facção")
-                + " · raio " + s.radius() + " · " + s.residents().size() + " moradores " + jobs));
+                + " · raio " + s.radius() + " · " + s.residents().size() + " moradores " + jobs
+                + (s.abandoned() ? " · §cruína há " + (now(c) - s.emptySince()) / 24000 + " dias§r (um grupo novo pode ocupar)" : "")));
         Inventory stock = s.stockpile();
         src.sendSystemMessage(Component.literal(String.format(Locale.ROOT, "Estoque: %d/%d pilhas · %s",
                 stock.usedSlots(), stock.slots(), stock.isEmpty() ? "vazio" : stock.asMap())));
@@ -443,6 +444,15 @@ public final class LweCommands {
         var supplies = sim.villages().suppliesMissing(s);
         if (!tier.supplies().isEmpty()) src.sendSystemMessage(Component.literal("Reserva do nível " + new java.util.TreeMap<>(sim.villages().suppliesFor(s))
                 + (supplies.isEmpty() ? " · §acompleta§r" : " · falta " + new java.util.TreeMap<>(supplies))));
+        LweServer.get().flatMap(LweServer::lookout).ifPresent(l -> {
+            var who = l.lookoutOf(s).flatMap(id -> sim.personas().get(id)).map(x -> x.name()).orElse(null);
+            var seen = l.alertOf(s, now(c));
+            if (who != null || seen.isPresent())
+                src.sendSystemMessage(Component.literal("Vigia: " + (who == null ? "ninguém na torre" : who + " na torre")
+                        + seen.map(v -> String.format(Locale.ROOT, " · §cALERTA§r: ameaça vista em %.0f %.0f %.0f", v.x, v.y, v.z)).orElse("")));
+        });
+        long roadDone = s.buildings().stream().filter(b -> s.roaded().contains(b.id())).count();
+        src.sendSystemMessage(Component.literal("Estradas: " + s.roads().size() + " blocos de caminho · " + roadDone + " construções já ligadas"));
         for (var b : s.buildings()) {
             src.sendSystemMessage(Component.literal(String.format(Locale.ROOT, "Obra %s · %s · %d/%d no papel · %d no mundo · lote %d, %s, %d%s",
                     b.plan().path(), b.stage().name().toLowerCase(Locale.ROOT), b.done(), b.steps(), b.placed(), b.x(),

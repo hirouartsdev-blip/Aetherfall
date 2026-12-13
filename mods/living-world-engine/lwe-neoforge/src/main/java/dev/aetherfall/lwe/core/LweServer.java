@@ -54,6 +54,8 @@ public final class LweServer {
     private final RegionSurveyor surveyor;
     private final dev.aetherfall.lwe.world.Founder founder;
     private final dev.aetherfall.lwe.build.BuildPlacer placer;
+    private final dev.aetherfall.lwe.build.RoadBuilder roads;
+    private final dev.aetherfall.lwe.build.Lookout lookout;
     private final dev.aetherfall.lwe.gather.WoodCutter woodCutter;
     private final dev.aetherfall.lwe.gather.Herder herder;
     private long lastTickNanos;
@@ -68,6 +70,8 @@ public final class LweServer {
         this.embodiment = sim == null ? null : new EmbodimentManager(server, sim, scheduler);
         this.surveyor = sim == null ? null : new RegionSurveyor(server, sim, scheduler);
         this.placer = sim == null ? null : new dev.aetherfall.lwe.build.BuildPlacer(server, sim, scheduler);
+        this.roads = sim == null ? null : new dev.aetherfall.lwe.build.RoadBuilder(server, sim, scheduler);
+        this.lookout = sim == null ? null : new dev.aetherfall.lwe.build.Lookout(server, sim, scheduler);
         this.woodCutter = sim == null ? null : new dev.aetherfall.lwe.gather.WoodCutter(server, sim, scheduler);
         this.herder = sim == null ? null : new dev.aetherfall.lwe.gather.Herder(server, sim, scheduler);
         this.founder = sim == null ? null : new dev.aetherfall.lwe.world.Founder(server, sim, scheduler);
@@ -305,6 +309,10 @@ public final class LweServer {
     }
 
     /** Marca para salvar no próximo salvamento automático do mundo. */
+    public java.util.Optional<dev.aetherfall.lwe.build.Lookout> lookout() { return java.util.Optional.ofNullable(lookout); }
+
+    public java.util.Optional<dev.aetherfall.lwe.build.RoadBuilder> roads() { return java.util.Optional.ofNullable(roads); }
+
     public void markDirty() {
         if (sim != null) saved.setDirty();
     }

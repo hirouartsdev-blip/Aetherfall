@@ -298,3 +298,37 @@ Correções:
   nenhuma planta da espécie não é pedido pelo planejador nem cobrado pelo nível. Teste:
   `VillageTest.aBuildingNobodyCanBuildDoesNotBlockTheVillage`. No servidor com o pack, a torre existe e
   continua sendo pedida.
+
+## Estradas e ruínas (2026-12-13)
+
+**Estradas.** Quando uma construção com porta fica pronta e a área está carregada, os construtores abrem um caminho
+da porta até a estrada mais perto (ou o centro da vila). O caminho só passa por chão natural, desvia de construções
+(da vila e de jogador), sobe no máximo um bloco por passo, corta ou aterra até 2 blocos para ficar suave, tira o mato,
+vira a terra em caminho de terra e põe escada de pedregulho nos degraus e na frente de porta mais alta. Cada escada
+gasta um pedregulho do estoque; sem pedra, o degrau fica sem escada. 3 blocos de estrada a cada 2 segundos.
+`/lwe settlement info` mostra quantos blocos de estrada e quantas construções já estão ligadas.
+Teste no jogo: `aRoadClimbsWithStairsFromTheDoorToTheVillage` (chão subindo 2 blocos, uma tábua de jogador no meio).
+
+**Ruínas.** Vila sem ninguém vivo vira ruína: casas, estradas e estoque ficam, e ela continua contando no limite de
+vilas do servidor. Depois de 3 dias de jogo vazia, quando a área está carregada e nenhum jogador está a menos de
+`playerMinDistance`, o surgimento automático de vilas ocupa a ruína mais antiga antes de procurar lugar para uma vila
+nova. O grupo novo sai do bioma da ruína (pode ser de outra facção) e traz o kit de fundação. Resultado: o número de
+vilas no mundo nunca passa do limite, e vilas mortas são reaproveitadas em vez de ficarem espalhadas.
+Testes: `FoundingTest.anEmptyVillageBecomesARuinAndANewGroupMovesIn` e `aNewGroupMovesIntoTheRuins` (no jogo).
+
+Limitações: blocos quebrados das casas da ruína ainda não são consertados pelo grupo novo; ruína em área que nunca
+mais é carregada fica para sempre (mas conta no limite).
+
+## Vigia da torre (2026-12-13)
+
+Com uma torre de vigia pronta (função WATCHTOWER) e um guarda com corpo (jogador por perto), um guarda vira vigia:
+anda até o pé da torre, escala por fora (pose de escalada) até o alto e fica lá com a **luneta na mão** (a arma fica
+guardada e volta quando ele sai). De cima ele vê ameaças até **150 blocos**, inclusive no alto (monstros voadores,
+tripulação inimiga de nave). Ao avistar: toca o sino, a vila entra em alerta por 30 s (renovado enquanto ele vê);
+guardas no chão vão para cima do que chegar a menos de raio + 48 blocos da vila (o que voa alto, só o alarme); quem
+não luta corre para a cama. Se o vigia é atacado lá embaixo, larga a subida, luta e depois volta.
+`/lwe settlement info` mostra quem está na torre e o alerta.
+Teste no jogo: `theGuardClimbsTheTowerAndSpotsAFlyer` (sobe uma torre de 6 blocos, segura a luneta, vê um phantom a 39 blocos).
+
+Limitações: só com corpo (perto de jogador); não olha linha de visão; a pose de luneta no modelo fica com o chat das
+animações (gatilho combinado: luneta na mão principal).
