@@ -39,6 +39,7 @@ Status: **Fase 1 concluída, aguardando suas decisões.** Nenhuma linha de códi
 | [13-naves.md](13-naves.md) | Naves do Create Aeronautics com tripulação NPC |
 | [14-guerra.md](14-guerra.md) | Guerra em terra entre assentamentos |
 | [15-mineracao-e-vila.md](15-mineracao-e-vila.md) | Mineração em grupo e evolução da vila |
+| [16-servidor-de-teste.md](16-servidor-de-teste.md) | Como testar num servidor separado com jogadores |
 | [14-pendencias-e-planos.md](14-pendencias-e-planos.md) | Naves: estado atual, pendências e planos futuros |
 | [aprovacoes.md](aprovacoes.md) | Registro de tudo o que você já aprovou ou descartou |
 

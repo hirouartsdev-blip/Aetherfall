@@ -66,6 +66,8 @@ Um mundo vivo no Aetherfall. Civilizações existem sem o jogador: crescem, cons
 | Casa conta como moradia quando paredes, piso, telhado, porta e cama estão prontos (enfeites depois) | Pronto e testado | [11](11-construcoes.md) |
 | Vila pequena manda qualquer morador minerar (não só coletores) | Pronto; teste na simulação | [15](15-mineracao-e-vila.md) |
 | De noite cada morador vai para uma cama das casas da vila | Pronto; testado dentro do jogo | [15](15-mineracao-e-vila.md) |
+| Fazenda planta o que as obras pedem (trigo para o feno); moradores chegam mais rápido com várias camas vazias | Pronto; teste na simulação | [15](15-mineracao-e-vila.md) |
+| Guia para o teste num servidor separado (instalação, mundo novo, configuração, comandos) | Pronto | [16](16-servidor-de-teste.md) |
 | Todos fogem de creeper a 12 blocos (o guarda não luta com ele); Enderman só é ameaça quando está bravo | Pronto | [15](15-mineracao-e-vila.md) |
 | Povoados surgem sozinhos (Villager, Goblin/Ogro, Pillager) pelo bioma, perto de jogadores mas fora da vista, só em área carregada, natural e plana | Pronto; testado na simulação e o terreno dentro do jogo; falta teste no pack | [15](15-mineracao-e-vila.md#povoados-que-surgem-sozinhos) |
 
