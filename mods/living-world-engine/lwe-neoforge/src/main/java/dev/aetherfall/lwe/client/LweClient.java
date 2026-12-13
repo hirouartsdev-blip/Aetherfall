@@ -55,6 +55,12 @@ public final class LweClient {
                 public ResourceLocation getTextureResource(CivilianBody e) {
                     return texture != null ? texture : super.getTextureResource(e);
                 }
+
+                @Override
+                public void setCustomAnimations(CivilianBody e, long id, software.bernie.geckolib.animation.AnimationState<CivilianBody> state) {
+                    super.setCustomAnimations(e, id, state);
+                    if (e.hands() == CivilianBody.HANDS_HELM) steerArms(this, e, state.getPartialTick());
+                }
             });
             this.shadowRadius = shadow;
             if (overlay != null) {
@@ -88,6 +94,33 @@ public final class LweClient {
                 }
             });
         }
+    }
+
+    /**
+     * Capitão no timão: por cima da pose "helm" (mãos no aro, respirando), os braços giram com o volante. Visto pelo
+     * capitão, o timão positivo gira o aro no sentido anti-horário: a mão esquerda desce e a direita sobe, e as duas
+     * escorregam juntas para a esquerda pelo aro; o tronco e o olhar acompanham um pouco. O ângulo chega já suavizado
+     * (ver {@link CivilianBody#helmTurn}), então o giro começa e termina devagar.
+     */
+    static void steerArms(software.bernie.geckolib.model.GeoModel<CivilianBody> model, CivilianBody e, float partial) {
+        float c = -e.helmTurn(partial) * e.helmGrip(partial); // positivo = horário para o capitão (virar à direita)
+        if (Math.abs(c) < 1e-4f) return;
+        // Valores em graus no mesmo sentido dos arquivos de animação (X negativo = braço para a frente/para cima).
+        addRot(model, "arm_r", 30 * c, -11 * c, 0);
+        addRot(model, "forearm_r", -6 * c, 0, 0);
+        addRot(model, "arm_l", -24 * c, -14 * c, 0);
+        addRot(model, "forearm_l", 6 * c, 0, 0);
+        addRot(model, "torso", 0, -5 * c, 0);
+    }
+
+    /** Soma uma rotação (graus, convenção do arquivo .animation.json: o GeckoLib inverte X e Y ao carregar). */
+    private static void addRot(software.bernie.geckolib.model.GeoModel<CivilianBody> model, String name, float x, float y, float z) {
+        software.bernie.geckolib.cache.object.GeoBone b = model.getAnimationProcessor().getBone(name);
+        if (b == null) return;
+        float d = net.minecraft.util.Mth.DEG_TO_RAD;
+        b.setRotX(b.getRotX() - x * d);
+        b.setRotY(b.getRotY() - y * d);
+        b.setRotZ(b.getRotZ() + z * d);
     }
 
     static final class PersonaBodyRenderer extends HumanoidMobRenderer<PersonaBody, HumanoidModel<PersonaBody>> {
