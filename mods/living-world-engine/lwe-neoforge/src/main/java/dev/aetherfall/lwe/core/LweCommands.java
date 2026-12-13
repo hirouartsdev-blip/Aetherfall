@@ -602,7 +602,7 @@ public final class LweCommands {
         var why = dev.aetherfall.lwe.world.Founder.terrainWhyNot(c.getSource().getLevel(), at);
         if (why.isPresent()) throw new SimpleCommandExceptionType(Component.literal("Não dá para fundar aqui: " + why.get())).create();
         var r = founder.tryAt(c.getSource().getLevel(), at, LweServer.foundingDefinitions(), now(c))
-                .orElseThrow(() -> new SimpleCommandExceptionType(Component.literal("Nenhum tipo de povoado serve para este bioma, ou o limite de NPCs foi atingido")).create());
+                .orElseThrow(() -> new SimpleCommandExceptionType(Component.literal("Não fundou: " + founder.lastReason())).create());
         c.getSource().sendSuccess(() -> Component.literal("Surgiu " + r.settlement().name() + " · " + dev.aetherfall.lwe.sim.settlement.Founding.describe(r.def())), true);
         return 1;
     }

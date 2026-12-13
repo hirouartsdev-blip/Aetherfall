@@ -91,7 +91,7 @@ public final class Founder {
     /** Tenta fundar exatamente aqui (comando de administrador também usa). */
     public Optional<Result> tryAt(ServerLevel level, BlockPos column, List<FoundingDef> defs, long now) {
         Optional<String> why = whyNot(level, column);
-        if (why.isPresent()) return Optional.empty();
+        if (why.isPresent()) { lastReason = why.get(); return Optional.empty(); }
         // O chão de verdade: desce por tronco e ar até a terra (numa floresta, a altura do mapa é a copa).
         BlockPos ground = new BlockPos(column.getX(), level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, column.getX(), column.getZ()) - 1, column.getZ());
         while (ground.getY() > level.getMinBuildHeight() && (level.getBlockState(ground).isAir() || BuildPlacer.tree(level.getBlockState(ground))))
@@ -100,14 +100,25 @@ public final class Founder {
         Location loc = DimensionKeys.location(level, net.minecraft.world.phys.Vec3.atBottomCenterOf(center));
         Holder<Biome> biome = level.getBiome(center);
         Optional<FoundingDef> def = Founding.pick(defs, matches(biome), random);
-        if (def.isEmpty()) return Optional.empty();
+        if (def.isEmpty()) {
+            lastReason = "nenhum tipo de povoado combina com o bioma " + biome.unwrapKey().map(k -> k.location().toString()).orElse("?");
+            return Optional.empty();
+        }
         String name = Founding.name(def.get(), sim.communities(), random);
         Optional<Settlement> s = Founding.found(sim, def.get(), loc, RADIUS, name, now);
-        if (s.isEmpty()) return Optional.empty();
+        if (s.isEmpty()) {
+            lastReason = "limite de NPCs ou facção ausente (" + sim.personas().size() + " de " + sim.config().maxPersonas() + " NPCs)";
+            return Optional.empty();
+        }
         LweServer.get().flatMap(LweServer::surveyor).ifPresent(sv -> sv.requestNow(s.get()));
         LweServer.get().ifPresent(LweServer::markDirty);
         return Optional.of(new Result(s.get(), def.get()));
     }
+
+    private String lastReason = "";
+
+    /** Por que a última tentativa de {@link #tryAt} não fundou nada. */
+    public String lastReason() { return lastReason; }
 
     /** Por que não dá para fundar aqui; vazio: dá. */
     public Optional<String> whyNot(ServerLevel level, BlockPos column) {
