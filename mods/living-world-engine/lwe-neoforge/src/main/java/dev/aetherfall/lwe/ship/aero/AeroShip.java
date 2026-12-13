@@ -68,6 +68,8 @@ public final class AeroShip {
     public transient long restoreUntil;
     /** Destino em que a nave vai pousar (ver {@link ShipApproach}): o capitão desce em rampa e olha o caminho. */
     public transient Vec3 landTarget;
+    /** Ajuste fino para ancorar: andar uns blocos só para a frente ou para trás, sem virar (null = nenhum). */
+    @Nullable transient Vec3 nudge;
     transient Vec3 routeFor;
     transient double routeY = Double.NaN;
     /** Raio do casco e quanto ele desce abaixo do centro (calculados uma vez por carga). */

@@ -158,6 +158,20 @@ final class ShipLife {
             Vec3 look = after != null ? ShipCrew.at(level, ship, after) : null;
             b.setDuty(at, look == null ? null : look.add(0, 1.5, 0));
             double dx = b.getX() - at.x, dz = b.getZ() - at.z;
+            // Alguém parado no caminho (escada e corredor de um bloco): quem está à toa sai da frente de quem vai
+            // para um posto (ou de quem já está andando, se ele mesmo já chegou onde queria).
+            if (now - l.stuckAt > 20) {
+                CivilianBody block = blocker(level, ship, b, at);
+                if (block != null) {
+                    Life bl = ship.life.get(block.personaId().orElse(block.getUUID()));
+                    if (bl != null && bl != l && bl.act != Act.POST && bl.act != Act.FIGHT && (l.act == Act.POST || l.act == Act.FIGHT || bl.arrived)) {
+                        bl.arrived = true;
+                        bl.until = now; // escolhe outra coisa já (e sai andando dali)
+                    }
+                }
+                // Degrau de um bloco inteiro: dá um pulinho.
+                if (at.y - b.getY() > 0.6 && dx * dx + dz * dz < 1.6 && b.onGround()) b.getJumpControl().jump();
+            }
             if (dx * dx + dz * dz < 0.36 && Math.abs(b.getY() - at.y) < 1.2) {
                 l.step++;
                 l.stuckAt = now;
@@ -183,6 +197,14 @@ final class ShipLife {
         }
         b.setDuty(at, l.gaze);
         if (l.act == Act.CHEST && (now / 5) % 6 == 0) b.swing(InteractionHand.MAIN_HAND); // mexendo nas coisas
+    }
+
+    /** Outro tripulante de pé no próximo passo do caminho (ou colado nele). */
+    @Nullable
+    private static CivilianBody blocker(ServerLevel level, AeroShip ship, CivilianBody b, Vec3 at) {
+        for (CivilianBody o : level.getEntitiesOfClass(CivilianBody.class, new AABB(at, at).inflate(0.9, 1.2, 0.9), x -> x != b && x.isAlive()))
+            if (o.personaId().map(ship.crew::contains).orElse(false)) return o;
+        return null;
     }
 
     /** Para onde olhar parado: mar e chão pela amurada, o baú, o colega, ou em volta. */
@@ -494,7 +516,12 @@ final class ShipLife {
             l = new Life();
             l.act = Act.POST;
             l.goal = goal;
-            if (!plan(level, ship, g, b, l, now)) { b.setDuty(at, look); return false; }
+            if (!plan(level, ship, g, b, l, now)) {
+                if (now % 200 == 0) dev.aetherfall.lwe.LivingWorld.LOG.info("Living World: nave {}: {} sem caminho de {} até {} (posto {})",
+                        ship.id, b.getName().getString(), String.valueOf(here(level, ship, g, b)), goal.toShortString(), post.toShortString());
+                b.setDuty(at, look);
+                return false;
+            }
             l.until = Long.MAX_VALUE;
             ship.life.put(id, l);
         }

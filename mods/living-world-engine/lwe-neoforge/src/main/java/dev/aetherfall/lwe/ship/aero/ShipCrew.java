@@ -81,7 +81,15 @@ final class ShipCrew {
             if (captain == null) where = ship.post;
             else if (lookout == null && ship.lookout != null) where = ship.lookout;
             else if (gunners.size() < ship.cannons.size()) where = ship.cannons.get(gunners.size()).post();
-            else where = free.isEmpty() ? ship.post : free.get(others.size() % free.size());
+            else {
+                // Os outros nascem espalhados pelo convés (antes nasciam todos juntos na cabine do capitão).
+                where = free.isEmpty() ? ship.post : free.get(others.size() % free.size());
+                ShipWalk.Grid g = ShipWalk.grid(level, ship, level.getGameTime());
+                if (g != null && !g.cells.isEmpty()) {
+                    List<BlockPos> cells = new ArrayList<>(g.cells);
+                    where = cells.get(Math.floorMod(id.hashCode(), cells.size()));
+                }
+            }
             CivilianBody b = crewBody(level, ship, emb, p.get(), where);
             if (b == null) continue;
             // Banco do Create prende quem pisa nele (a tag create:ignore_seat evita; isto solta quem já sentou).
@@ -301,6 +309,18 @@ final class ShipCrew {
             }
             targetY = ship.holdY;
             doing = "parada";
+            if (ship.nudge != null) {
+                // Ajuste fino para ancorar: sem virar a proa, uns blocos para a frente (hélice) ou para trás (ré),
+                // desligando antes de chegar para a nave parar no lugar pelo arrasto.
+                double rad = Math.toRadians(AeroShips.yaw(body, ship));
+                double fx = -Math.sin(rad), fz = Math.cos(rad);
+                double along = (ship.nudge.x - pos.x()) * fx + (ship.nudge.z - pos.z()) * fz;
+                double ahead = fx * v.x + fz * v.z;
+                double brake = Math.abs(ahead) * 2.5 + 1.0;
+                if (along > brake && ahead < 0.8) engineOn = true;
+                else if (along < -brake && ahead > -0.8 && AeroShips.canReverse(ship)) back = true;
+                doing = String.format(java.util.Locale.ROOT, "ajustando a posição para ancorar (%.1f blocos %s)", Math.abs(along), along >= 0 ? "à frente" : "atrás");
+            }
         }
         AeroShips.helm(level, ship, helm);
         captain.holdHelm(helm); // mãos no volante, braços girando com ele

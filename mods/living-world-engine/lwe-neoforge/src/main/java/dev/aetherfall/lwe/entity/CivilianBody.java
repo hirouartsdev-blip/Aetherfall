@@ -800,7 +800,10 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
     }
 
     private void tickDuty() {
-        if (dutyWalk && climbTarget == null && !catching && dutyPost != null && distanceToPostSqr() > 1.0) {
+        // Perto (até 2 blocos) ou quando a navegação acha que já chegou: o último trecho é reto, até o ponto exato.
+        double dWalk = dutyPost == null ? 0 : distanceToPostSqr();
+        if (dutyWalk && climbTarget == null && !catching && dutyPost != null && dWalk > 1.0
+                && !(dWalk < 4.0 && getNavigation().isDone() && tickCount - dutyPathAt > 5)) {
             // Longe do posto em terra: caminho de verdade (recalculado a cada 2 s), nunca atravessando blocos.
             endSqueeze();
             if (tickCount - dutyPathAt > 40 || getNavigation().isDone()) {
