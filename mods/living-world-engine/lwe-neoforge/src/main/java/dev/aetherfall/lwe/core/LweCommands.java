@@ -92,6 +92,12 @@ public final class LweCommands {
                                                         LweServer.definitions().allFactions().stream().map(f -> DimensionKeys.rl(f.id())), b))
                                                 .executes(LweCommands::createSettlement))))
                         .then(Commands.literal("info").executes(LweCommands::settlementInfo))
+                        .then(Commands.literal("tier")
+                                .then(Commands.argument("tier", StringArgumentType.word())
+                                        .suggests((c, b) -> SharedSuggestionProvider.suggest(java.util.Arrays.stream(
+                                                dev.aetherfall.lwe.sim.settlement.SettlementTier.values()).map(t -> t.name().toLowerCase(Locale.ROOT)), b))
+                                        .executes(LweCommands::settlementTier)))
+                        .then(Commands.literal("arrive").executes(LweCommands::settlementArrive))
                         .then(Commands.literal("populate")
                                 .then(Commands.argument("species", ResourceLocationArgument.id())
                                         .suggests((c, b) -> SharedSuggestionProvider.suggestResource(
@@ -346,6 +352,28 @@ public final class LweCommands {
         return e.isPresent() ? 1 : 0;
     }
 
+    /** Muda o nível do assentamento onde você está (teste e ajuste de administrador). */
+    private static int settlementTier(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
+        WorldSim sim = sim();
+        Settlement s = settlementHere(c, sim);
+        var t = dev.aetherfall.lwe.sim.settlement.SettlementTier.valueOf(StringArgumentType.getString(c, "tier").toUpperCase(Locale.ROOT));
+        s.setTier(t);
+        sim.villages().keepGuards(s);
+        c.getSource().sendSystemMessage(Component.literal(s.name() + " agora é " + t.label() + " (raio " + s.radius() + ")"));
+        LweServer.get().ifPresent(LweServer::markDirty);
+        return 1;
+    }
+
+    /** Chama um morador novo agora, se houver cama sobrando e comida. */
+    private static int settlementArrive(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
+        WorldSim sim = sim();
+        Settlement s = settlementHere(c, sim);
+        var p = sim.villages().arrive(s, now(c), new java.util.SplittableRandom(now(c)));
+        c.getSource().sendSystemMessage(Component.literal(p.isPresent() ? p.get().name() + " chegou em " + s.name()
+                : "Ninguém chega: " + String.join(", ", sim.villages().arrivalBlockers(s))));
+        return p.isPresent() ? 1 : 0;
+    }
+
     private static int settlementInfo(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
         WorldSim sim = sim();
         Settlement s = settlementHere(c, sim);
@@ -384,6 +412,17 @@ public final class LweCommands {
             src.sendSystemMessage(Component.literal("Árvores: a derrubar no mundo " + new java.util.TreeMap<>(farm.fellDebt())
                     + " · mudas crescendo " + farm.saplings().size() + (st.isEmpty() ? "" : " · " + st)));
         }
+        var tier = s.tier();
+        var nextCheck = sim.villages().check(s, tier.next());
+        src.sendSystemMessage(Component.literal("Nível: §6" + tier.label() + "§r (até " + tier.maxResidents() + " moradores, "
+                + tier.guards() + " guardas)" + (tier.next() == tier ? "" : nextCheck.ok() ? " · pronta para virar " + tier.next().label()
+                : " · para virar " + tier.next().label() + " falta: " + String.join(", ", nextCheck.missing()))));
+        var blockers = sim.villages().arrivalBlockers(s);
+        src.sendSystemMessage(Component.literal("Moradores novos: " + sim.villages().beds(s) + " camas · "
+                + (blockers.isEmpty() ? "§apode chegar gente§r" : "ninguém chega: " + String.join(", ", blockers))));
+        var supplies = sim.villages().suppliesMissing(s);
+        if (!tier.supplies().isEmpty()) src.sendSystemMessage(Component.literal("Reserva do nível " + new java.util.TreeMap<>(tier.supplies())
+                + (supplies.isEmpty() ? " · §acompleta§r" : " · falta " + new java.util.TreeMap<>(supplies))));
         for (var b : s.buildings()) {
             src.sendSystemMessage(Component.literal(String.format(Locale.ROOT, "Obra %s · %s · %d/%d no papel · %d no mundo · lote %d, %s, %d%s",
                     b.plan().path(), b.stage().name().toLowerCase(Locale.ROOT), b.done(), b.steps(), b.placed(), b.x(),

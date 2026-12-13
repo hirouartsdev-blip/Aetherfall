@@ -40,8 +40,9 @@ public final class Settlement {
             Ledger.CODEC.optionalFieldOf("ledger").forGetter(s -> Optional.of(s.ledger)),
             Farm.CODEC.optionalFieldOf("farm").forGetter(s -> Optional.of(s.farm)),
             Survey.CODEC.optionalFieldOf("survey", Survey.NONE).forGetter(Settlement::survey),
-            Building.CODEC.listOf().optionalFieldOf("buildings", List.of()).forGetter(s -> List.copyOf(s.buildings))
-    ).apply(i, (id, name, faction, center, radius, residents, leader, stock, ledger, farm, survey, buildings) -> {
+            Building.CODEC.listOf().optionalFieldOf("buildings", List.of()).forGetter(s -> List.copyOf(s.buildings)),
+            SettlementTier.CODEC.optionalFieldOf("tier", SettlementTier.CAMP).forGetter(Settlement::tier)
+    ).apply(i, (id, name, faction, center, radius, residents, leader, stock, ledger, farm, survey, buildings, tier) -> {
         Inventory inv = stock.orElseGet(() -> new Inventory(DEFAULT_STOCKPILE_SLOTS));
         // Saves sem livro-caixa: o estoque que já existia vira saldo de abertura.
         Settlement st = new Settlement(id, name, faction, center, radius, residents, leader, inv,
@@ -49,6 +50,7 @@ public final class Settlement {
         farm.ifPresent(f -> st.farm = f);
         st.survey = survey;
         st.buildings.addAll(buildings);
+        st.tier = tier;
         return st;
     }));
 
@@ -56,7 +58,8 @@ public final class Settlement {
     private final String name;
     private Optional<Key> faction;
     private final Location center;
-    private final int radius;
+    private int radius;
+    private SettlementTier tier = SettlementTier.CAMP;
     private final Set<UUID> residents;
     private Optional<UUID> leader;
     private final Inventory stockpile;
@@ -118,6 +121,15 @@ public final class Settlement {
     /** Último levantamento de recursos e animais da região. */
     public Survey survey() { return survey; }
     public void setSurvey(Survey survey) { this.survey = survey; }
+
+    /** Nível do assentamento (acampamento, aldeia, vila, cidade, capital). */
+    public SettlementTier tier() { return tier; }
+
+    /** Muda o nível; o raio só cresce (uma vila que cai de nível não encolhe as construções que tem). */
+    public void setTier(SettlementTier tier) {
+        this.tier = tier;
+        this.radius = Math.max(radius, tier.radius());
+    }
 
     public void setFaction(Optional<Key> faction) { this.faction = faction; }
     public void setLeader(Optional<UUID> leader) { this.leader = leader; }

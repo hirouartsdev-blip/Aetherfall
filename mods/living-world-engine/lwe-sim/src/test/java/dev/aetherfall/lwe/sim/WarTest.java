@@ -211,6 +211,8 @@ class WarTest {
     void survivorsRememberTheAttackingFaction() {
         Fixture f = raid(7, 9, 1, 300);
         Warband b = councilUntilRaid(f);
+        // Mais gente chega na vila depois que a tropa saiu: sempre sobra alguém que viu (a batalha tem sorte).
+        people(f.w(), f.village(), VILLAGER, FARMER, 8);
         f.w().war().advance(b.since() + 3000);
         Persona survivor = f.village().residentList().stream().map(id -> f.w().personas().get(id).orElseThrow())
                 .filter(Persona::alive).findFirst().orElseThrow();

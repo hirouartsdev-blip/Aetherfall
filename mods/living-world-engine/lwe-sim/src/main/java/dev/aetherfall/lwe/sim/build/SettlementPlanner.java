@@ -41,6 +41,13 @@ public final class SettlementPlanner {
             if (b.stage() == Building.Stage.DONE && p.def().function() == BuildingFunction.HOUSING) beds += p.beds();
         }
         if (beds < residents) return Optional.of(new Need(BuildingFunction.HOUSING, beds + " camas para " + residents + " moradores"));
+        // Os prédios que o próximo nível pede vêm antes dos extras.
+        var next = s.tier().next();
+        if (next != s.tier()) {
+            for (BuildingFunction f : next.buildings()) {
+                if (!has[f.ordinal()]) return Optional.of(new Need(f, "para virar " + next.label()));
+            }
+        }
         if (residents >= 6 && !has[BuildingFunction.FARM.ordinal()]) return Optional.of(new Need(BuildingFunction.FARM, "lavoura construída"));
         boolean animals = s.farm().herds().stream().anyMatch(h -> h.adults() > 0);
         if (animals && !has[BuildingFunction.PEN.ordinal()]) return Optional.of(new Need(BuildingFunction.PEN, "estábulo para os animais"));
@@ -49,6 +56,9 @@ public final class SettlementPlanner {
             return Optional.of(new Need(BuildingFunction.WATCHTOWER, "torre de vigia"));
         if (residents >= 20 && !has[BuildingFunction.LIBRARY.ordinal()]) return Optional.of(new Need(BuildingFunction.LIBRARY, "biblioteca"));
         if (residents >= 20 && !has[BuildingFunction.TEMPLE.ordinal()]) return Optional.of(new Need(BuildingFunction.TEMPLE, "templo"));
+        // Camas sobrando chamam moradores novos (até o teto do nível).
+        if (beds < Math.min(residents + 2, s.tier().maxResidents()))
+            return Optional.of(new Need(BuildingFunction.HOUSING, "camas para quem vai chegar"));
         return Optional.empty();
     }
 

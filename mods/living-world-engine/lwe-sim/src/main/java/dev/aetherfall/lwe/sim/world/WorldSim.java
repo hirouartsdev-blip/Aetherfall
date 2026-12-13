@@ -90,6 +90,7 @@ public final class WorldSim {
     private int economyCursor;
     private final WarService war;
     private final MiningService mining;
+    private final VillageService villages = new VillageService(this);
 
     public WorldSim(Definitions defs, SimConfig config, WorldData data, BudgetScheduler scheduler) {
         this.defs = defs;
@@ -134,6 +135,7 @@ public final class WorldSim {
     public BudgetScheduler scheduler() { return scheduler; }
     public WarService war() { return war; }
     public MiningService mining() { return mining; }
+    public VillageService villages() { return villages; }
     /** Se a Persona está fora de casa (numa tropa ou num grupo de mineração). */
     public boolean isAway(UUID persona) {
         return war.bandOf(persona).isPresent() || mining.of(persona).isPresent();
@@ -633,6 +635,7 @@ public final class WorldSim {
                 dailyFoodPoints(), now, random);
         applyBuildings(s);
         if (now / SimTime.TICKS_PER_DAY != (now - 1000) / SimTime.TICKS_PER_DAY) {
+            villages.day(s, now, random);
             planBuilding(s, now, random);
             rebalanceJobs(s);
         }
@@ -719,8 +722,9 @@ public final class WorldSim {
 
     /** Materiais que a aldeia precisa além do estoque normal (obras em andamento). */
     public Map<Key, Integer> demandOf(Settlement s) {
+        Map<Key, Integer> supplies = villages.suppliesMissing(s);
         var active = s.activeBuilding().orElse(null);
-        if (active == null) return Map.of();
+        if (active == null) return supplies;
         SettlementEconomy econ = economyOf(s);
         Map<Key, Integer> need = new LinkedHashMap<>(active.remaining());
         Map<Key, Integer> out = new LinkedHashMap<>(blueprints.expand(need, k -> s.stockpile().count(k), econ::isRaw));
@@ -734,6 +738,8 @@ public final class WorldSim {
         }
         if (!stations.isEmpty()) blueprints.expand(stations, k -> s.stockpile().count(k), econ::isRaw)
                 .forEach((k, v) -> out.merge(k, v, Integer::sum));
+        // A reserva do nível (flechas, pedra, madeira, ferro) também é pedido.
+        supplies.forEach((k, v) -> out.merge(k, v, Integer::sum));
         return out;
     }
 

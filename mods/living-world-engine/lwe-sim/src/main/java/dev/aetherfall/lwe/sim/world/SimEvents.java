@@ -52,4 +52,11 @@ public final class SimEvents {
 
     /** O grupo de mineração terminou (voltou para casa ou ninguém sobrou). */
     public record ExpeditionEnded(long tick, UUID expedition, UUID home, String why) implements DomainEvent {}
+
+    /** O assentamento subiu ou caiu de nível. */
+    public record SettlementTierChanged(long tick, UUID settlement, dev.aetherfall.lwe.sim.settlement.SettlementTier from,
+                                        dev.aetherfall.lwe.sim.settlement.SettlementTier to) implements DomainEvent {}
+
+    /** Chegou um morador novo. */
+    public record ResidentArrived(long tick, UUID settlement, UUID persona) implements DomainEvent {}
 }
