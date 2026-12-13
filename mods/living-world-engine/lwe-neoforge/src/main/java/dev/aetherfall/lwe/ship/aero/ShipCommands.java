@@ -234,6 +234,8 @@ public final class ShipCommands {
         AeroShip s = ship(c);
         Vec3 t = net.minecraft.commands.arguments.coordinates.Vec3Argument.getVec3(c, "pos");
         s.target = t;
+        s.resume = null; // ordem nova: esquece a rota guardada de antes de um combate
+        s.engagedFrom = null;
         s.manualHelm = Float.NaN;
         AeroShips.dirty();
         c.getSource().sendSuccess(() -> Component.literal("Nave " + s.id + ": destino " + fmt(t.x, t.y, t.z) + " (o capitão é quem pilota)"), true);
@@ -280,6 +282,8 @@ public final class ShipCommands {
     private static int hold(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
         AeroShip s = ship(c);
         s.target = null;
+        s.resume = null; // ordem nova: esquece a rota guardada de antes de um combate
+        s.engagedFrom = null;
         s.holdY = Double.NaN;
         AeroShips.dirty();
         c.getSource().sendSuccess(() -> Component.literal("Nave " + s.id + ": parar e manter a altitude"), true);
