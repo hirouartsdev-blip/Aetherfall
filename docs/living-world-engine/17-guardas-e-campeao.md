@@ -48,7 +48,7 @@ Atualizado em 2026-12-13. Branch: `claude/lwe-guardas-bombados`.
   - nada do Whimscape (licença "todos os direitos reservados", conferida no Modrinth) nem do Minecraft é copiado para o mod;
   - trocar de pacote (F3+T) refaz a folha.
 - **Materiais:** o rosto fica idêntico ao do Villager; a armadura muda de material como a do jogador. Couro tingido usa a cor do item; armadura de outro mod com textura no formato do Minecraft também aparece.
-- **Escudo:** fica em pé, do lado de fora da perna esquerda (antes atravessava o corpo, depois ia parar no meio das pernas). A posição foi escolhida comparando fotos de teste.
+- **Escudo:** só segurando, fica do lado de fora, apontando para a frente, como o do jogador (posição escolhida pelo dono na foto de teste). Levantar o escudo na frente do corpo ao defender: em andamento.
 - **Capacete no Whimscape:** o elmo de ferro dele cobre o rosto, como no jogador; o rosto por baixo continua o do Villager.
 - **Limitações:**
   - Pacote em alta resolução é reduzido para 16 pixels por bloco na folha.

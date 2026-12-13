@@ -130,9 +130,8 @@ public final class LweClient {
                     // Escudo na mão esquerda: a pose de mão esquerda do próprio Minecraft já o deixa em pé, do lado de fora
                     // do braço (conferido nas fotos de teste de 2026-12-13; os ajustes extras o punham entre as pernas).
                     if (!left && stack.getItem() instanceof net.minecraft.world.item.ShieldItem) pose.translate(0, 0.125, -0.25);
-                    // ...mas deitado; um quarto de volta o deixa em pé ao lado da perna, como o do jogador (fotos de teste).
-                    if (left && stack.getItem() instanceof net.minecraft.world.item.ShieldItem)
-                        pose.mulPose(com.mojang.math.Axis.XP.rotationDegrees(90));
+                    // Só segurando, o escudo fica de lado, apontando para a frente, como o do jogador (o dono escolheu esta
+                    // posição na foto de 2026-12-13). Levantado para defender: ver shieldArm.
                     net.minecraft.client.Minecraft.getInstance().getItemRenderer().renderStatic(e, stack,
                             getTransformTypeForStack(bone, stack, e), left, pose, buf, e.level(), light, overlay, e.getId());
                 }
