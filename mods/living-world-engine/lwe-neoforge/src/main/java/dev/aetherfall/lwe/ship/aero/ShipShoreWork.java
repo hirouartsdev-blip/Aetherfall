@@ -220,7 +220,11 @@ final class ShipShoreWork {
             }
             seen++;
             Vec3 stand = stand(level, p, kind);
-            if (stand == null) continue;
+            if (stand == null) {
+                LivingWorld.LOG.info("Living World: nave {}: sem lugar para ficar de pé junto de {} ({})", ship.id, p.toShortString(), level.getBlockState(p).getBlock());
+                it.remove(); // inalcançável: tira da fila
+                continue;
+            }
             double d = stand.distanceToSqr(b.position());
             if (d < bestD) {
                 bestD = d;
@@ -241,19 +245,30 @@ final class ShipShoreWork {
     private static Vec3 stand(ServerLevel level, BlockPos p, Kind kind) {
         BlockPos base = p;
         if (kind.wood()) {
-            while (level.getBlockState(base.below()).is(net.minecraft.tags.BlockTags.LOGS) && p.getY() - base.getY() < 12) base = base.below();
+            while (level.getBlockState(base.below()).is(net.minecraft.tags.BlockTags.LOGS) && p.getY() - base.getY() < 16) base = base.below();
         }
-        for (Direction d : Direction.Plane.HORIZONTAL) {
-            BlockPos n = base.relative(d);
-            for (int dy = 0; dy >= -2; dy--) {
-                BlockPos feet = n.above(dy);
-                if (level.getBlockState(feet).isAir() && level.getBlockState(feet.above()).isAir()
-                        && level.getBlockState(feet.below()).isFaceSturdy(level, feet.below(), Direction.UP)) {
-                    return new Vec3(feet.getX() + 0.5 - d.getStepX() * 0.2, feet.getY(), feet.getZ() + 0.5 - d.getStepZ() * 0.2);
+        // O ponto livre mais perto da base (até 3 blocos para o lado e 3 para baixo/cima), com chão firme embaixo.
+        Vec3 best = null;
+        double bestD = Double.MAX_VALUE;
+        BlockPos.MutableBlockPos m = new BlockPos.MutableBlockPos();
+        for (int dx = -3; dx <= 3; dx++) {
+            for (int dz = -3; dz <= 3; dz++) {
+                if (dx == 0 && dz == 0) continue;
+                for (int dy = -3; dy <= 2; dy++) {
+                    m.set(base.getX() + dx, base.getY() + dy, base.getZ() + dz);
+                    if (!level.getBlockState(m).getCollisionShape(level, m).isEmpty()) continue;
+                    if (!level.getBlockState(m.above()).getCollisionShape(level, m.above()).isEmpty()) continue;
+                    BlockPos below = m.below();
+                    if (!level.getBlockState(below).isFaceSturdy(level, below, Direction.UP)) continue;
+                    double d = dx * dx + dz * dz + dy * dy * 2;
+                    if (d < bestD) {
+                        bestD = d;
+                        best = new Vec3(m.getX() + 0.5, m.getY(), m.getZ() + 0.5);
+                    }
                 }
             }
         }
-        return null;
+        return best;
     }
 
     // ------------------------------------------------------------------ o que rende
