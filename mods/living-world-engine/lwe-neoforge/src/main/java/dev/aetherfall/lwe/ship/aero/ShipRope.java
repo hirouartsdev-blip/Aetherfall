@@ -109,6 +109,12 @@ public final class ShipRope {
     private static final Map<Integer, Op> OPS = new HashMap<>();
 
     /** Fase da corda agora (STOWED se nunca foi usada). */
+    /** Ainda tem gente para descer ou descendo pela corda? */
+    public static boolean descending(AeroShip ship) {
+        Op o = OPS.get(ship.id);
+        return o != null && (!o.down.isEmpty() || o.climbing.stream().anyMatch(c -> c.down));
+    }
+
     /** Já chamou a tripulação de volta (esperando todos subirem)? */
     public static boolean recalling(AeroShip ship) {
         Op o = OPS.get(ship.id);

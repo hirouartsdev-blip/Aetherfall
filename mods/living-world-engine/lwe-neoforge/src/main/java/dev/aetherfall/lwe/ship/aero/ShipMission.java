@@ -29,7 +29,7 @@ public final class ShipMission {
     public enum Kind { PATROL, CARGO, TRANSPORT, TRADE }
 
     /** Quanto tempo a nave fica parada num ponto de carga antes de chamar a tripulação de volta (ticks). */
-    static final int DOCK_TICKS = 20 * 30;
+    static final int DOCK_TICKS = 20 * 120;
     /** O mercador fica mais tempo em cada vila (ticks), baixo, para quem quiser comprar. */
     static final int TRADE_TICKS = 20 * 90;
     /** Altura em que o mercador paira sobre o chão da vila. */
@@ -239,8 +239,11 @@ public final class ShipMission {
         }
         ShipRope.Phase ph = ShipRope.phase(ship);
         if (now < m.dockUntil) {
-            // A corda ainda está descendo: espera ela amarrar para contar o tempo da parada.
-            if (ph != ShipRope.Phase.MOORED && ph != ShipRope.Phase.STOWED) m.dockUntil = Math.max(m.dockUntil, now + 20 * 10);
+            // A corda ainda está descendo (ou ainda tem gente descendo por ela): a estadia inteira só conta depois
+            // que todos chegaram em terra. Antes sobravam uns 10 s e a nave já chamava todo mundo de volta.
+            int stay = m.kind == Kind.TRADE ? TRADE_TICKS : DOCK_TICKS;
+            if (ph != ShipRope.Phase.MOORED && ph != ShipRope.Phase.STOWED || ShipRope.descending(ship))
+                m.dockUntil = Math.max(m.dockUntil, now + stay);
             return;
         }
         if (ph == ShipRope.Phase.MOORED && !ShipRope.recalling(ship)) {
