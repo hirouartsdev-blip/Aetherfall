@@ -115,6 +115,9 @@ Pedido do dono: nenhuma construção flutuando nem enterrada. Antes do primeiro 
   dono. O mod só aponta para a estrutura do mod instalado (`mvs:1_21_0/...`, `create_structures_arise:...`);
   nenhum arquivo é copiado nem distribuído. Sem o mod, a construção é ignorada no carregamento. Usadas: casa,
   casa de deepslate, celeiro (estábulo), banca vermelha (mercado), poço de carvalho, torre de diorito (vigia),
-  torre do cartógrafo (biblioteca), 3 casas do Arise (precisam de peças do Create; só entram se a aldeia
-  conseguir fabricar os materiais). O planejador pede poço com 6 moradores e mercado com 12, e prefere a
+  torre do cartógrafo (biblioteca). O planejador pede poço com 6 moradores e mercado com 12, e prefere a
   planta que a aldeia tem menos vezes, para não repetir a mesma casa em fila.
+
+**Regra de estilo (dono do pack, 2026-12-13): nada de casa moderna; tudo medieval.** As 3 casas do Create
+Structures Arise (com máquinas do Create dentro) foram retiradas por isso. Toda construção nova precisa ser
+medieval ou medieval-fantástica.
