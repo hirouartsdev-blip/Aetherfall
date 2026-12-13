@@ -332,3 +332,23 @@ Teste no jogo: `theGuardClimbsTheTowerAndSpotsAFlyer` (sobe uma torre de 6 bloco
 
 Limitações: só com corpo (perto de jogador); não olha linha de visão; a pose de luneta no modelo fica com o chat das
 animações (gatilho combinado: luneta na mão principal).
+
+## Construções dos Goblins e Ogros (2026-12-13)
+
+Construções próprias do Living World, feitas para o mod (não vêm de outro mod). O arquivo `mods/living-world-engine/art/goblin_structs.py` gera as plantas em `structure/goblin/`.
+
+| Construção | Tipo | Quem constrói |
+|---|---|---|
+| Cabana Goblin (`lwe_goblin_hut`) | moradia, prioridade 1 | Goblin, Ogro |
+| Casa comprida dos Ogros (`lwe_ogre_longhouse`) | moradia, 3 camas | Goblin, Ogro |
+| Oficina Goblin (`lwe_goblin_workshop`) | oficina | Goblin, Ogro |
+| Depósito Goblin (`lwe_goblin_storehouse`) | depósito | Goblin, Ogro |
+| Torre de vigia Goblin (`lwe_goblin_lookout`) | torre de vigia | Goblin, Ogro |
+
+Só usam blocos que os NPCs conseguem obter (madeira escura, pedregulho, muro de pedregulho, terra). A pedra musgosa foi trocada por muro de pedregulho, porque não há receita para ela.
+
+**Correção na fila de obras:** antes, uma aldeia Goblin ou Pillager pedia um poço (que só os Villagers sabem construir) e a fila parava para sempre. Agora o poço e o mercado só entram na fila se a espécie souber construí-los. Com 6 moradores, qualquer espécie que tenha depósito ou torre de vigia no catálogo pede essas construções. Os Pillagers também podem fazer a lavoura grande.
+
+**Teste:** `VillageTest.aWellOnlyOtherSpeciesBuildDoesNotStopTheQueue` (127 testes da simulação passaram).
+
+**Falta:** fotos dentro do jogo para o dono aprovar; teste de crescimento no pack.

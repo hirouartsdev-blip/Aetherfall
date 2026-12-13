@@ -58,11 +58,15 @@ public final class SettlementPlanner {
         boolean animals = s.farm().herds().stream().anyMatch(h -> h.adults() > 0);
         if (animals && !has[BuildingFunction.PEN.ordinal()] && bp.canBuild(BuildingFunction.PEN, species)) return Optional.of(new Need(BuildingFunction.PEN, "estábulo para os animais"));
         if (residents >= 8 && !has[BuildingFunction.WORKSHOP.ordinal()] && bp.canBuild(BuildingFunction.WORKSHOP, species)) return Optional.of(new Need(BuildingFunction.WORKSHOP, "oficina"));
-        if (species.path().equals("illager") && !has[BuildingFunction.WATCHTOWER.ordinal()] && bp.canBuild(BuildingFunction.WATCHTOWER, species))
+        if (residents >= 6 && !has[BuildingFunction.STORAGE.ordinal()] && bp.canBuild(BuildingFunction.STORAGE, species))
+            return Optional.of(new Need(BuildingFunction.STORAGE, "depósito"));
+        if (residents >= 6 && !has[BuildingFunction.WATCHTOWER.ordinal()] && bp.canBuild(BuildingFunction.WATCHTOWER, species))
             return Optional.of(new Need(BuildingFunction.WATCHTOWER, "torre de vigia"));
-        if (residents >= 6 && !has[BuildingFunction.WELL.ordinal()] && bp.plans().stream().anyMatch(p -> p.def().function() == BuildingFunction.WELL))
+        // Poço e mercado só se a espécie sabe construir: senão a fila parava num pedido que ninguém atende (Goblins e
+        // Pillagers não tinham poço e nunca mais faziam casa).
+        if (residents >= 6 && !has[BuildingFunction.WELL.ordinal()] && bp.canBuild(BuildingFunction.WELL, species))
             return Optional.of(new Need(BuildingFunction.WELL, "poço"));
-        if (residents >= 12 && !has[BuildingFunction.MARKET.ordinal()] && bp.plans().stream().anyMatch(p -> p.def().function() == BuildingFunction.MARKET))
+        if (residents >= 12 && !has[BuildingFunction.MARKET.ordinal()] && bp.canBuild(BuildingFunction.MARKET, species))
             return Optional.of(new Need(BuildingFunction.MARKET, "banca de mercado"));
         if (residents >= 20 && !has[BuildingFunction.LIBRARY.ordinal()] && bp.canBuild(BuildingFunction.LIBRARY, species)) return Optional.of(new Need(BuildingFunction.LIBRARY, "biblioteca"));
         if (residents >= 20 && !has[BuildingFunction.TEMPLE.ordinal()] && bp.canBuild(BuildingFunction.TEMPLE, species)) return Optional.of(new Need(BuildingFunction.TEMPLE, "templo"));
