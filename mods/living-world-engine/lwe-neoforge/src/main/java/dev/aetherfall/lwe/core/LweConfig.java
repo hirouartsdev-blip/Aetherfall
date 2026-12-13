@@ -38,6 +38,15 @@ public final class LweConfig {
     public static final ModConfigSpec.BooleanValue SHIP_EXPLODES;
     public static final ModConfigSpec.IntValue SHIP_EXPLODE_DELAY;
     public static final ModConfigSpec.IntValue REPAIR_SECONDS;
+    public static final ModConfigSpec.BooleanValue WAR_ENABLED;
+    public static final ModConfigSpec.IntValue WAR_SCOUT_RANGE;
+    public static final ModConfigSpec.IntValue WAR_MIN_FIGHTERS;
+    public static final ModConfigSpec.DoubleValue WAR_GARRISON;
+    public static final ModConfigSpec.DoubleValue WAR_ATTACK_RATIO;
+    public static final ModConfigSpec.DoubleValue WAR_RETREAT_RATIO;
+    public static final ModConfigSpec.IntValue WAR_MARCH_PER_HOUR;
+    public static final ModConfigSpec.IntValue WAR_COOLDOWN_DAYS;
+    public static final ModConfigSpec.IntValue WAR_MAX_BANDS;
     public static final ModConfigSpec.IntValue LOOKOUT_RANGE;
     public static final ModConfigSpec.BooleanValue ENGAGE;
     public static final ModConfigSpec.IntValue ENGAGE_LEASH;
@@ -52,6 +61,22 @@ public final class LweConfig {
                 .defineInRange("tickBudgetMicros", 2000, 100, 20000);
         MAX_PERSONAS = b.comment("Limite de NPCs (Personas) vivos no servidor inteiro.")
                 .defineInRange("maxPersonas", 2000, 0, 100000);
+        b.pop();
+
+        b.comment("Guerra em terra entre assentamentos").push("war");
+        WAR_ENABLED = b.comment("Assentamentos de civilizações hostis atacam uns aos outros.").define("enabled", true);
+        WAR_SCOUT_RANGE = b.comment("Até onde (blocos) um assentamento conhece vizinhos para atacar.")
+                .defineInRange("scoutRange", 640, 64, 4096);
+        WAR_MIN_FIGHTERS = b.comment("Tropa mínima de um ataque.").defineInRange("minFighters", 3, 1, 64);
+        WAR_GARRISON = b.comment("Parte dos lutadores que sempre fica defendendo a casa.").defineInRange("garrisonShare", 0.34, 0.0, 0.9);
+        WAR_ATTACK_RATIO = b.comment("Vantagem mínima estimada (força da tropa ÷ defesa) para atacar um vizinho próximo.",
+                "Quanto mais longe o alvo, maior a vantagem exigida.").defineInRange("attackRatio", 1.5, 1.0, 10.0);
+        WAR_RETREAT_RATIO = b.comment("Um lado foge quando sobra menos que esta parte da força com que começou.")
+                .defineInRange("retreatRatio", 0.45, 0.05, 0.95);
+        WAR_MARCH_PER_HOUR = b.comment("Blocos que uma tropa anda por hora de jogo quando nenhum jogador está perto.")
+                .defineInRange("marchPerHour", 120, 10, 2000);
+        WAR_COOLDOWN_DAYS = b.comment("Dias de descanso de um assentamento depois de um ataque.").defineInRange("raidCooldownDays", 3, 0, 100);
+        WAR_MAX_BANDS = b.comment("Tropas em marcha ao mesmo tempo no mundo inteiro.").defineInRange("maxBands", 6, 0, 100);
         b.pop();
 
         b.comment("Memória e boatos").push("memory");
@@ -128,6 +153,14 @@ public final class LweConfig {
 
     public static dev.aetherfall.lwe.sim.life.LifeConfig lifeConfig() {
         return dev.aetherfall.lwe.sim.life.LifeConfig.of(HOURS_UNTIL_HUNGRY.get(), DAYS_TO_STARVE.get());
+    }
+
+    public static dev.aetherfall.lwe.sim.war.WarConfig warConfig() {
+        var d = dev.aetherfall.lwe.sim.war.WarConfig.DEFAULT;
+        return new dev.aetherfall.lwe.sim.war.WarConfig(WAR_ENABLED.get(), WAR_SCOUT_RANGE.get(), WAR_MIN_FIGHTERS.get(),
+                WAR_GARRISON.get().floatValue(), WAR_ATTACK_RATIO.get().floatValue(), WAR_RETREAT_RATIO.get().floatValue(),
+                d.minReserveDays(), WAR_MARCH_PER_HOUR.get(), WAR_COOLDOWN_DAYS.get(), WAR_MAX_BANDS.get(),
+                d.battleTimeoutTicks(), d.carryPerFighter());
     }
 
     public static SimConfig simConfig() {

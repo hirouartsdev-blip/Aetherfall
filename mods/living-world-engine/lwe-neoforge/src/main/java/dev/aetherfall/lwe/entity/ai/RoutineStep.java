@@ -54,6 +54,25 @@ public class RoutineStep extends ExtendedBehaviour<CivilianBody> {
         WorldSim sim = body.sim().orElse(null);
         Persona p = body.persona().orElse(null);
         if (sim == null || p == null) return;
+        // Numa tropa de guerra, a rotina é marchar até o alvo (ou voltar para casa); quem luta é o alvo da IA.
+        var band = sim.war().bandOf(p.id());
+        if (band.isPresent()) {
+            body.setActivity(Activity.WORK);
+            if (body.getTarget() != null) return;
+            sim.war().objective(band.get()).ifPresent(dest -> {
+                Vec3 to = new Vec3(dest.x(), dest.y(), dest.z());
+                if (band.get().phase() == dev.aetherfall.lwe.sim.war.Warband.Phase.BATTLE) {
+                    walk(body, level, random(body, to, 10), 0.9f); // espalha-se pela vila procurando inimigos
+                } else {
+                    // Anda em etapas de até 24 blocos para o caminho caber no alcance do pathfinding.
+                    Vec3 d = to.subtract(body.position());
+                    double len = Math.sqrt(d.x * d.x + d.z * d.z);
+                    Vec3 step = len <= 24 ? to : body.position().add(d.x / len * 24, 0, d.z / len * 24);
+                    walk(body, level, step, 0.85f);
+                }
+            });
+            return;
+        }
         Activity activity = sim.activityOf(p, gameTime);
         body.setActivity(activity);
 

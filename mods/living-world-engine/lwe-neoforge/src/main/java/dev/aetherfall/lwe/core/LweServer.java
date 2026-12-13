@@ -68,6 +68,8 @@ public final class LweServer {
             // As rotinas seguem o relógio do Overworld (dormir pula a noite, /time set muda a hora).
             sim.setDayTime(tick -> server.overworld().getDayTime());
             sim.setEmbodied(id -> embodiment.body(id).isPresent());
+            sim.war().setConfig(LweConfig.warConfig());
+            dev.aetherfall.lwe.war.WarLog.attach(server, sim);
             rebuildFoodBook();
         }
     }

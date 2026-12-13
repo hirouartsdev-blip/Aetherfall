@@ -88,6 +88,7 @@ public final class WorldSim {
     private final Object2LongOpenHashMap<UUID> lastEconomy = new Object2LongOpenHashMap<>();
     private List<Settlement> economyRound = List.of();
     private int economyCursor;
+    private final WarService war;
 
     public WorldSim(Definitions defs, SimConfig config, WorldData data, BudgetScheduler scheduler) {
         this.defs = defs;
@@ -105,6 +106,9 @@ public final class WorldSim {
         scheduler.register("livingworld:forgiveness", 1200, 13, this::forgivenessSlice);
         scheduler.register("livingworld:life", 1000, 3, this::lifeSlice);
         scheduler.register("livingworld:economy", 1000, 5, this::economySlice);
+        this.war = new WarService(this, data.war);
+        scheduler.register("livingworld:war-bands", 200, 11, war::bandsSlice);
+        scheduler.register("livingworld:war-council", 1000, 17, war::councilSlice);
         scheduler.register("livingworld:rumor-gc", SimTime.TICKS_PER_DAY, 101, (tick, budget) -> {
             data.rumors.collectGarbage();
             return true;
@@ -124,6 +128,9 @@ public final class WorldSim {
     public ReputationService reputation() { return reputation; }
     public EventBus bus() { return bus; }
     public BudgetScheduler scheduler() { return scheduler; }
+    public WarService war() { return war; }
+    /** Se a Persona tem corpo no mundo agora. */
+    public boolean isEmbodied(UUID persona) { return embodied.test(persona); }
 
     /** Troca as definições (recarga de datapack). Caches de reputação são descartados. */
     public void setDefinitions(Definitions defs) {

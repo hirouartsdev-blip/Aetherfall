@@ -72,6 +72,15 @@ public final class LweCommands {
                                                 java.util.Arrays.stream(Deed.values()).map(x -> x.name().toLowerCase(Locale.ROOT)), b))
                                         .then(Commands.argument("radius", com.mojang.brigadier.arguments.IntegerArgumentType.integer(1, 256))
                                                 .executes(LweCommands::debugWitness)))))
+                .then(Commands.literal("war")
+                        .then(Commands.literal("list").executes(LweCommands::warList))
+                        .then(Commands.literal("council").executes(LweCommands::warCouncil))
+                        .then(Commands.literal("raid")
+                                .then(Commands.argument("target", StringArgumentType.greedyString())
+                                        .suggests((c, b) -> SharedSuggestionProvider.suggest(
+                                                LweServer.get().flatMap(LweServer::sim).map(w -> w.communities().settlements().stream()
+                                                        .map(Settlement::name).toList()).orElse(java.util.List.of()), b))
+                                        .executes(LweCommands::warRaid))))
                 .then(Commands.literal("settlement")
                         .then(Commands.literal("create")
                                 .then(Commands.argument("name", StringArgumentType.string())
@@ -261,6 +270,49 @@ public final class LweCommands {
                 .filter(s -> s.center().horizontalDistance(where) <= s.radius())
                 .min(Comparator.comparingDouble(s -> s.center().horizontalDistance(where)))
                 .orElseThrow(NO_SETTLEMENT::create);
+    }
+
+    // ------------------------------------------------------------------ guerra
+
+    private static int warList(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
+        WorldSim sim = sim();
+        var bands = sim.war().book().bands();
+        c.getSource().sendSystemMessage(Component.literal("§6Tropas em campo: " + bands.size()));
+        for (var b : bands) {
+            String home = sim.communities().settlement(b.home()).map(Settlement::name).orElse("?");
+            String target = sim.communities().settlement(b.target()).map(Settlement::name).orElse("?");
+            long bodies = b.members().stream().filter(sim::isEmbodied).count();
+            c.getSource().sendSystemMessage(Component.literal(String.format(Locale.ROOT,
+                    "%s → %s · %s · %d membros (%d com corpo) · em %.0f %.0f %.0f · saque %s",
+                    home, target, b.phase(), b.members().size(), bodies,
+                    b.position().x(), b.position().y(), b.position().z(), b.loot())));
+        }
+        return bands.size();
+    }
+
+    /** O assentamento onde você está pensa em atacar agora (ignora o "uma vez por dia"). */
+    private static int warCouncil(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
+        WorldSim sim = sim();
+        Settlement s = settlementHere(c, sim);
+        var band = sim.war().council(s, now(c));
+        c.getSource().sendSystemMessage(Component.literal(band.isPresent()
+                ? "§c⚔§r " + s.name() + " decidiu atacar " + sim.communities().settlement(band.get().target()).map(Settlement::name).orElse("?")
+                : s.name() + " não vai atacar agora (sem alvo hostil por perto, pouca vantagem, pouca comida, poucos lutadores ou já tem tropa fora)"));
+        return band.isPresent() ? 1 : 0;
+    }
+
+    /** Manda os lutadores do assentamento onde você está atacar o assentamento pelo nome. */
+    private static int warRaid(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
+        WorldSim sim = sim();
+        Settlement home = settlementHere(c, sim);
+        String name = StringArgumentType.getString(c, "target");
+        Settlement target = sim.communities().settlements().stream().filter(x -> x.name().equalsIgnoreCase(name)).findFirst()
+                .orElseThrow(NO_SETTLEMENT::create);
+        var band = sim.war().launch(home, target, now(c));
+        c.getSource().sendSystemMessage(Component.literal(band.isPresent()
+                ? "§c⚔§r " + band.get().members().size() + " lutadores de " + home.name() + " partiram para " + target.name()
+                : home.name() + " não tem lutadores livres (ou já tem uma tropa fora)"));
+        return band.isPresent() ? 1 : 0;
     }
 
     private static int settlementInfo(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {

@@ -52,6 +52,7 @@ Um mundo vivo no Aetherfall. Civilizações existem sem o jogador: crescem, cons
 | Corte de árvores com replantio da mesma espécie | Pronto e testado no pack | [12](12-corte-de-arvores.md) |
 | Naves: montagem, capitão no timão, vigia, canhões, conserto, queda, explosão, destroços | Funciona no cliente de teste | [13](13-naves.md) |
 | Naves: IA tática, corda da tripulação | Feito no branch das naves | [13](13-naves.md) |
+| Guerra em terra: decisão, marcha, batalha (com corpos ou em números), saque, memória | Pronto; testado na simulação e dentro do jogo | [14](14-guerra.md) |
 
 ## O que falta (em ordem)
 
@@ -61,15 +62,23 @@ Naves (com a outra IA):
 - Ligar os controles por alavanca da `pillager_airship` (ela não tem timão; o mapeamento está em [13](13-naves.md)).
 - Munição, carvão e material de conserto saindo do estoque da facção.
 
-Outras etapas (esta IA):
-1. **G1 — guerra em terra:** facções hostis lutam no mundo (patrulhas, ataques a assentamentos), decidindo pela força, distância e recursos; longe dos jogadores a batalha é resolvida em números.
-2. **Captura de animais:** NPC leva o animal na guia até um cercado que existe de verdade no mundo.
-3. **Trabalhadores no canteiro de obra** e madeira da região nas construções (abeto numa floresta de abeto).
-4. **E6d — depósito:** bloco com o estoque da sociedade; roubar ou doar gera memória nos NPCs.
-5. Ruas entre as casas.
-6. **Fase 5 — unidades novas:** Villager bombado (Campeão), Pillager bombado (Bruto), Pillager mecânico, Pillager estudioso, Pillager mago (Iron's Spells, opcional), Golem dos Pillagers. Modelos e texturas próprios, mostrados ao dono antes.
-7. Teste multiplayer com cliente real no pack completo (ainda não foi feito).
-8. Aeronautics Horizons (mod separado que renderiza naves de longe): aprovado como ideia, para depois. Veja [07](07-aeronautics-horizons.md).
+Outras etapas (esta IA). Pedidos do dono em 2026-12-13, que entram na ordem abaixo:
+- **Evolução da vila:** acampamento → aldeia → vila → cidade, com exigências (população, comida, construções, segurança) e o que cada nível libera.
+- **Mineração:** grupos de 2 ou 3 procuram uma caverna, mineram um pouco e voltam para a base. Não voltam só porque anoiteceu. Se houver um guarda no grupo, ele luta e defende os mineiros dentro da caverna; depois todos voltam.
+- **Vila prepara suprimentos:** guardar munição, comida e materiais prontos para quem vai chegar (tropas, naves, viajantes).
+- **Planejamento e preparo do terreno:** antes de construir, aplainar o lote e fazer fundação até o chão, para nenhuma construção ficar flutuando nem enterrada. Planejar onde vai cada prédio, os guardas e o crescimento.
+
+1. ~~G1 — guerra em terra~~: feito ([14](14-guerra.md)). Falta: destruir construções, cercos, paz e trégua, patrulhas e emboscadas.
+2. **Preparo do terreno e fundação** das construções (pedido do dono: nada flutuando).
+3. **Mineração em grupo** com guarda de escolta.
+4. **Evolução da vila** e estoque de suprimentos para quem chega.
+5. **Captura de animais:** NPC leva o animal na guia até um cercado que existe de verdade no mundo.
+6. **Trabalhadores no canteiro de obra** e madeira da região nas construções (abeto numa floresta de abeto).
+7. **E6d — depósito:** bloco com o estoque da sociedade; roubar ou doar gera memória nos NPCs.
+8. Ruas entre as casas.
+9. **Fase 5 — unidades novas:** Villager bombado (Campeão), Pillager bombado (Bruto), Pillager mecânico, Pillager estudioso, Pillager mago (Iron's Spells, opcional), Golem dos Pillagers. Modelos e texturas próprios, mostrados ao dono antes.
+10. Teste multiplayer com cliente real no pack completo (ainda não foi feito).
+11. Aeronautics Horizons (mod separado que renderiza naves de longe): aprovado como ideia, para depois. Veja [07](07-aeronautics-horizons.md).
 
 ## Decisões em aberto
 

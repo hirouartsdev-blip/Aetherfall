@@ -32,6 +32,10 @@ public enum StockReason {
     BUILT,
     /** Queimado como combustível de fornalha. */
     FUEL,
+    /** Levado por uma tropa inimiga que venceu um ataque. */
+    PLUNDERED,
+    /** Saque trazido para casa por uma tropa que venceu. */
+    LOOT,
     ADMIN;
 
     public static final Codec<StockReason> CODEC = Codecs.enumCodec(StockReason.class);

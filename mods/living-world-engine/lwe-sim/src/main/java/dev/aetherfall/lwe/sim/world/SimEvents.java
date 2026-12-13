@@ -27,4 +27,20 @@ public final class SimEvents {
     public record CourierLost(long tick, UUID courier) implements DomainEvent {}
 
     public record Forgave(long tick, UUID persona, Subject subject, float amount) implements DomainEvent {}
+
+    /** Um assentamento mandou uma tropa atacar outro. */
+    public record RaidLaunched(long tick, UUID band, UUID home, UUID target, int members) implements DomainEvent {}
+
+    /** Duas civilizações entraram em guerra. */
+    public record WarDeclared(long tick, dev.aetherfall.lwe.sim.id.Key a, dev.aetherfall.lwe.sim.id.Key b) implements DomainEvent {}
+
+    /** Começou uma batalha com corpos no mundo (perto de jogadores). */
+    public record BattleStarted(long tick, UUID band, UUID target, boolean physical) implements DomainEvent {}
+
+    /** Uma batalha terminou. {@code loot} = itens levados pelos atacantes. */
+    public record BattleFought(long tick, UUID band, UUID home, UUID target, boolean attackersWon, int attackersDead,
+                               int defendersDead, boolean physical, int loot) implements DomainEvent {}
+
+    /** A tropa deixou de existir (voltou para casa ou morreu toda). */
+    public record RaidEnded(long tick, UUID band, UUID home, UUID target, String why) implements DomainEvent {}
 }
