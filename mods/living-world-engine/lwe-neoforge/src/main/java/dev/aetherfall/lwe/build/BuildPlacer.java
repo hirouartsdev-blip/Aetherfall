@@ -147,6 +147,8 @@ public final class BuildPlacer {
     /** O bloco já com a rotação e a madeira da obra. */
     static BlockState wanted(Blueprint.Block blk, Placement pl, Building b, WoodPalettes woods) {
         BlockState want = blk.state().rotate(pl.rotation);
+        // Plantação nova nasce como broto (a planta traz pés já crescidos, de uma vila pronta).
+        if (want.getBlock() instanceof net.minecraft.world.level.block.CropBlock crop) want = crop.getStateForAge(0);
         return woods != null ? woods.swap(want, b.wood()) : want;
     }
 

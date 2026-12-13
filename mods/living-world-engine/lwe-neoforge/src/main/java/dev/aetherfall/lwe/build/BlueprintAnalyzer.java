@@ -68,6 +68,10 @@ public final class BlueprintAnalyzer {
     public static Optional<Key> itemFor(BlockState st) {
         Block block = st.getBlock();
         if (block instanceof LiquidBlock) return Optional.empty();            // água e lava: a obra não cobra
+        // Plantação da planta (trigo, cenoura, batata, beterraba): a obra só prepara o canteiro; a muda sai da
+        // própria lavoura da vila, que já desconta a semente quando planta (ver Farm). Sem isso a obra travava
+        // esperando 38 sementes de trigo numa vila que planta cenoura.
+        if (block instanceof net.minecraft.world.level.block.CropBlock) return Optional.empty();
         if (st.hasProperty(BlockStateProperties.BED_PART) && st.getValue(BlockStateProperties.BED_PART) == BedPart.HEAD)
             return Optional.empty();
         if (st.hasProperty(BlockStateProperties.DOUBLE_BLOCK_HALF)
