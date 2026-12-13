@@ -121,9 +121,21 @@ public final class VillageService {
                 .filter(k -> sim.definitions().profession(k).map(ProfessionDef::armed).orElse(false)).findFirst());
     }
 
+    /**
+     * Guardas que a vila quer: os do nível atual; e, quando só faltam guardas para o próximo nível, os do
+     * próximo. Sem isso a vila travaria: um acampamento (que não pede guarda) nunca chegaria a Aldeia, que
+     * pede um, e o mesmo em cada degrau.
+     */
+    int guardsWanted(Settlement s) {
+        SettlementTier cur = s.tier(), next = cur.next();
+        if (next == cur || next.guards() <= cur.guards()) return cur.guards();
+        boolean onlyGuardsMissing = check(s, next).missing().stream().allMatch(m -> m.endsWith("guardas"));
+        return onlyGuardsMissing ? next.guards() : cur.guards();
+    }
+
     /** Completa os guardas do nível. Devolve quantos viraram guarda. */
     public int keepGuards(Settlement s) {
-        int want = s.tier().guards();
+        int want = guardsWanted(s);
         int have = guards(s).size();
         if (have >= want) return 0;
         // Nunca deixa a vila sem quem produz: no máximo 1 guarda para cada 3 moradores.
@@ -188,7 +200,7 @@ public final class VillageService {
         Persona p = created.get();
         sim.moveIn(s, p);
         // Profissão: guarda se faltar guarda; senão a primeira profissão não armada da espécie (coletor, lavrador...).
-        boolean guard = guards(s).size() < s.tier().guards();
+        boolean guard = guards(s).size() < Math.min(guardsWanted(s), Math.max(1, (alive(s).size() + 1) / 3));
         Optional<Key> job = guard ? armedJob(p) : sim.definitions().species(sp).flatMap(d -> d.professions().stream()
                 .filter(k -> sim.definitions().profession(k).map(x -> !x.armed()).orElse(false)).findFirst());
         job.ifPresent(k -> sim.assignProfession(p, k));

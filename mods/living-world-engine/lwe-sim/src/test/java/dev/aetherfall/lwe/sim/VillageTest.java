@@ -227,4 +227,18 @@ class VillageTest {
         assertTrue(s.residents().size() <= 12, "no máximo as camas: " + s.residents().size());
         assertEquals(SettlementTier.HAMLET, s.tier(), "virou aldeia");
     }
+
+    @Test
+    void aCampThatLostItsGuardStillGetsOneWhenThatIsAllItLacks() {
+        // Acampamento não pede guarda, Aldeia pede 1: com tudo o mais pronto, um coletor vira guarda.
+        WorldSim w = world(8);
+        Settlement s = village(w, 6, 0);
+        built(s, HOUSE, 2);
+        built(s, FARM, 1);
+        assertEquals(SettlementTier.CAMP, s.tier());
+        assertEquals(List.of("0/1 guardas"), w.villages().check(s, SettlementTier.HAMLET).missing());
+        assertEquals(1, w.villages().keepGuards(s));
+        assertTrue(w.villages().evolve(s, 0));
+        assertEquals(SettlementTier.HAMLET, s.tier());
+    }
 }

@@ -543,13 +543,25 @@ public final class WorldSim {
      * metade das horas ele mesmo vai buscar, em vez de esperar um coletor que talvez nem exista.
      */
     private WorkKind builderShift(Persona p, Settlement s, long now) {
-        if (!rawMissing(s)) return WorkKind.BUILD;
+        if (!rawMissing(s, now)) return WorkKind.BUILD;
         long hour = now / 1000;
         return ((hour + (p.id().getLeastSignificantBits() & 1)) & 1) == 0 ? WorkKind.BUILD : WorkKind.GATHER;
     }
 
-    /** A obra pede algo que se colhe na região e o estoque não tem. */
-    private boolean rawMissing(Settlement s) {
+    /** Resposta de {@link #rawMissing} por vila, guardada por uma hora (o cálculo abre a lista de materiais). */
+    private final Map<UUID, long[]> rawMissingCache = new HashMap<>();
+
+    /** A obra pede algo que se colhe na região e o estoque não tem (no máximo um cálculo por vila por hora). */
+    private boolean rawMissing(Settlement s, long now) {
+        long hour = Math.floorDiv(now, 1000);
+        long[] c = rawMissingCache.get(s.id());
+        if (c != null && c[0] == hour) return c[1] != 0;
+        boolean v = computeRawMissing(s);
+        rawMissingCache.put(s.id(), new long[] {hour, v ? 1 : 0});
+        return v;
+    }
+
+    private boolean computeRawMissing(Settlement s) {
         var active = s.activeBuilding().orElse(null);
         if (active == null) return false;
         SettlementEconomy econ = economyOf(s);
