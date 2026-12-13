@@ -174,7 +174,33 @@ public final class ShipRope {
                 }
             }
         }
-        if (best == null) return "não achei lugar no costado com queda livre embaixo e convés atrás";
+        if (best == null) {
+            // Casco mais largo que o convés (a gôndola do Akis tem cabine embaixo): o carretel fica dois blocos para
+            // fora, a manivela no lugar da amurada, e quem gira fica de pé no convés.
+            for (BlockPos d : ship.deck) {
+                for (Direction dir : Direction.Plane.HORIZONTAL) {
+                    BlockPos c = d.relative(dir), w = c.relative(dir);
+                    if (!decor(level.getBlockState(c)) || !level.getBlockState(c.above()).isAir() || !decor(level.getBlockState(w))) continue;
+                    boolean clear = true;
+                    for (int k = 1; k <= 10 && clear; k++) clear = level.getBlockState(w.below(k)).isAir();
+                    if (!clear || d.equals(ship.post) || d.equals(ship.helm)) continue;
+                    double score = d.distSqr(ship.helm);
+                    if (score > bestScore) {
+                        bestScore = score;
+                        best = w;
+                        bestCrank = c;
+                        bestStand = d;
+                        bestDir = dir;
+                    }
+                }
+            }
+        }
+        if (best == null) {
+            StringBuilder why = new StringBuilder();
+            for (BlockPos d : ship.deck) why.append(' ').append(d.getX() - ship.helm.getX()).append(',').append(d.getY() - ship.helm.getY())
+                    .append(',').append(d.getZ() - ship.helm.getZ());
+            return "não achei lugar no costado com queda livre embaixo e convés atrás (convés, contando do timão:" + why + ")";
+        }
         BlockState ws = null;
         for (BlockState cand : base.getBlock().getStateDefinition().getPossibleStates()) {
             if (cand.hasProperty(DirectionalBlock.FACING) && cand.getValue(DirectionalBlock.FACING) != Direction.DOWN) continue;

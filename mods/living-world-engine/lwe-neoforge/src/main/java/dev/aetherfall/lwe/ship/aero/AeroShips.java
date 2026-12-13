@@ -209,6 +209,14 @@ public final class AeroShips {
             // O lugar do capitão e o que fica entre ele e o timão são só dele.
             if (captain != null && Math.abs(p.getX() - captain.getX()) + Math.abs(p.getZ() - captain.getZ()) <= 1) continue;
             if (p.getX() == helm.getX() && p.getZ() == helm.getZ()) continue;
+            // Poleiro isolado (um degrau do lado de fora da amurada): sem nenhum vizinho onde se ficar de pé, é beirada.
+            int around = 0;
+            for (net.minecraft.core.Direction d : net.minecraft.core.Direction.Plane.HORIZONTAL) {
+                BlockPos q = p.relative(d);
+                if (level.getBlockState(q).isAir() && level.getBlockState(q.above()).isAir()
+                        && level.getBlockState(q.below()).isFaceSturdy(level, q.below(), net.minecraft.core.Direction.UP)) around++;
+            }
+            if (around == 0) continue;
             spots.add(p.immutable());
         }
         spots.sort(java.util.Comparator.comparingDouble(p -> p.distSqr(helm)));
