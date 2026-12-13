@@ -229,7 +229,7 @@ public final class LweServer {
                 missing.clear();
             }
             plans.add(new BuildingPlan(p.def(), p.sizeX(), p.sizeY(), p.sizeZ(), p.steps(), materials, p.stations(),
-                    p.beds(), p.storage(), missing));
+                    p.beds(), p.storage(), missing, p.livable()));
             if (!decor.isEmpty()) LivingWorld.LOG.info("Living World: {} com enfeites sem custo: {}", p.id(), decor);
             if (!missing.isEmpty()) LivingWorld.LOG.info("Living World: {} ainda não construível — faltam {}", p.id(), missing);
         }

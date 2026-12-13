@@ -74,9 +74,8 @@ public final class VillageService {
         int houses = 0;
         Set<BuildingFunction> done = EnumSet.noneOf(BuildingFunction.class);
         for (Building b : s.buildings()) {
-            if (b.stage() != Building.Stage.DONE) continue;
             BuildingPlan p = sim.blueprints().plan(b.plan()).orElse(null);
-            if (p == null) continue;
+            if (p == null || !p.usable(b)) continue;
             done.add(p.def().function());
             if (p.def().function() == BuildingFunction.HOUSING) houses++;
         }
@@ -152,9 +151,8 @@ public final class VillageService {
     public int beds(Settlement s) {
         int beds = 0;
         for (Building b : s.buildings()) {
-            if (b.stage() != Building.Stage.DONE) continue;
             BuildingPlan p = sim.blueprints().plan(b.plan()).orElse(null);
-            if (p != null && p.def().function() == BuildingFunction.HOUSING) beds += p.beds();
+            if (p != null && p.usable(b) && p.def().function() == BuildingFunction.HOUSING) beds += p.beds();
         }
         return beds;
     }

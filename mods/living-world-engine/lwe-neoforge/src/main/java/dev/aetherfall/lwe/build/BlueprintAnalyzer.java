@@ -46,10 +46,11 @@ public final class BlueprintAnalyzer {
     public static BuildingPlan analyze(BuildingDef def, Blueprint bp) {
         Map<Key, Integer> materials = new HashMap<>();
         Set<Key> stations = new HashSet<>();
-        int beds = 0, storage = 0, steps = 0;
+        int beds = 0, storage = 0, steps = 0, livable = 0;
         for (Blueprint.Block b : bp.blocks()) {
             BlockState st = b.state();
             steps++;
+            if (BlueprintReader.group(st) < 2) livable = steps; // os enfeites vêm depois (ordem da obra)
             Key blockId = ItemCatalogs.key(BuiltInRegistries.BLOCK.getKey(st.getBlock()));
             if (STATION_BLOCKS.contains(blockId)) stations.add(blockId);
             if (st.getBlock() instanceof ChestBlock || st.getBlock() instanceof BarrelBlock) storage += 27;
@@ -60,7 +61,7 @@ public final class BlueprintAnalyzer {
             itemFor(st).ifPresent(item -> materials.merge(item, amountFor(st), Integer::sum));
         }
         return new BuildingPlan(def, bp.size().getX(), bp.size().getY(), bp.size().getZ(), steps, materials, stations,
-                beds, storage, Set.of());
+                beds, storage, Set.of(), livable);
     }
 
     /** O item que se gasta para pôr este bloco (vazio = o bloco vem de graça, como água, ou é a outra metade). */

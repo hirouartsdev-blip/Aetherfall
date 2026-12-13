@@ -38,7 +38,7 @@ public final class SettlementPlanner {
             BuildingPlan p = bp.plan(b.plan()).orElse(null);
             if (p == null) continue;
             has[p.def().function().ordinal()] = true;
-            if (b.stage() == Building.Stage.DONE && p.def().function() == BuildingFunction.HOUSING) beds += p.beds();
+            if (p.usable(b) && p.def().function() == BuildingFunction.HOUSING) beds += p.beds();
         }
         if (beds < residents) return Optional.of(new Need(BuildingFunction.HOUSING, beds + " camas para " + residents + " moradores"));
         // Os prédios que o próximo nível pede vêm antes dos extras.

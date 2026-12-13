@@ -105,7 +105,7 @@ public final class Blueprints {
         if (pal.isEmpty()) return p;
         Map<Key, Integer> mats = new LinkedHashMap<>();
         p.materials().forEach((k, n) -> mats.merge(pal.getOrDefault(k, k), n, Integer::sum));
-        return new BuildingPlan(p.def(), p.sizeX(), p.sizeY(), p.sizeZ(), p.steps(), mats, p.stations(), p.beds(), p.storage(), p.missing());
+        return new BuildingPlan(p.def(), p.sizeX(), p.sizeY(), p.sizeZ(), p.steps(), mats, p.stations(), p.beds(), p.storage(), p.missing(), p.livable());
     }
 
     /** A madeira que a obra desta planta vai usar: a fixa da construção, senão a da região (vazio = carvalho). */

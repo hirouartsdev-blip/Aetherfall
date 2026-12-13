@@ -49,7 +49,7 @@ public final class BlueprintReader {
         List<BlockState> palette = new ArrayList<>();
         for (int i = 0; i < paletteTag.size(); i++) palette.add(NbtUtils.readBlockState(lookup, paletteTag.getCompound(i)));
 
-        List<Blueprint.Block> solid = new ArrayList<>(), attached = new ArrayList<>();
+        List<Blueprint.Block> solid = new ArrayList<>();
         List<BlockPos> clear = new ArrayList<>();
         ListTag list = tag.getList("blocks", Tag.TAG_COMPOUND);
         for (int i = 0; i < list.size(); i++) {
@@ -69,19 +69,49 @@ public final class BlueprintReader {
                 clear.add(pos);
                 continue;
             }
-            // Blocos que precisam de apoio entram depois dos blocos inteiros.
-            boolean needsSupport = !state.isCollisionShapeFullBlock(net.minecraft.world.level.EmptyBlockGetter.INSTANCE, BlockPos.ZERO)
-                    || !state.getFluidState().isEmpty();
-            (needsSupport ? attached : solid).add(new Blueprint.Block(pos, state, nbt));
+            solid.add(new Blueprint.Block(pos, state, nbt));
+        }
+        List<Blueprint.Block> all = ordered(solid);
+        clear.sort(Comparator.<BlockPos>comparingInt(BlockPos::getY).reversed());
+        return new Blueprint(size, all, clear);
+    }
+
+    /**
+     * Ordem da obra: blocos inteiros (paredes, piso), depois o resto da casa (telhado de escadas e lajes, portas,
+     * camas, janelas, cercas) e só no fim os enfeites (lanternas, flores, tapetes, água...). Assim a casa fica
+     * habitável antes dos enfeites. Dentro de cada grupo, de baixo para cima.
+     */
+    static List<Blueprint.Block> ordered(List<Blueprint.Block> blocks) {
+        List<Blueprint.Block> solid = new ArrayList<>(), shell = new ArrayList<>(), decor = new ArrayList<>();
+        for (Blueprint.Block b : blocks) {
+            switch (group(b.state())) {
+                case 0 -> solid.add(b);
+                case 1 -> shell.add(b);
+                default -> decor.add(b);
+            }
         }
         Comparator<Blueprint.Block> order = Comparator.<Blueprint.Block>comparingInt(b -> b.pos().getY())
                 .thenComparingInt(b -> b.pos().getX()).thenComparingInt(b -> b.pos().getZ());
         solid.sort(order);
-        attached.sort(order);
+        shell.sort(order);
+        decor.sort(order);
         List<Blueprint.Block> all = new ArrayList<>(solid);
-        all.addAll(attached);
-        clear.sort(Comparator.<BlockPos>comparingInt(BlockPos::getY).reversed());
-        return new Blueprint(size, all, clear);
+        all.addAll(shell);
+        all.addAll(decor);
+        return all;
+    }
+
+    /** 0 = bloco inteiro, 1 = parte da casa (telhado, porta, cama, janela, cerca), 2 = enfeite. */
+    public static int group(BlockState st) {
+        if (!st.getFluidState().isEmpty() && st.getBlock() instanceof net.minecraft.world.level.block.LiquidBlock) return 2;
+        if (st.isCollisionShapeFullBlock(net.minecraft.world.level.EmptyBlockGetter.INSTANCE, BlockPos.ZERO)) return 0;
+        Block b = st.getBlock();
+        if (b instanceof net.minecraft.world.level.block.StairBlock || b instanceof net.minecraft.world.level.block.SlabBlock
+                || b instanceof net.minecraft.world.level.block.DoorBlock || b instanceof net.minecraft.world.level.block.BedBlock
+                || b instanceof net.minecraft.world.level.block.TrapDoorBlock || b instanceof net.minecraft.world.level.block.IronBarsBlock
+                || b instanceof net.minecraft.world.level.block.FenceBlock || b instanceof net.minecraft.world.level.block.FenceGateBlock
+                || b instanceof net.minecraft.world.level.block.WallBlock || b instanceof net.minecraft.world.level.block.LadderBlock) return 1;
+        return 2;
     }
 
     /**
@@ -104,19 +134,7 @@ public final class BlueprintReader {
                 dev.aetherfall.lwe.LivingWorld.LOG.warn("Living World: bloco extra inválido {} — {}", e.state(), ex.getMessage());
             }
         }
-        List<Blueprint.Block> solid = new ArrayList<>(), attached = new ArrayList<>();
-        for (Blueprint.Block b : byPos.values()) {
-            boolean needsSupport = !b.state().isCollisionShapeFullBlock(net.minecraft.world.level.EmptyBlockGetter.INSTANCE, BlockPos.ZERO)
-                    || !b.state().getFluidState().isEmpty();
-            (needsSupport ? attached : solid).add(b);
-        }
-        Comparator<Blueprint.Block> order = Comparator.<Blueprint.Block>comparingInt(b -> b.pos().getY())
-                .thenComparingInt(b -> b.pos().getX()).thenComparingInt(b -> b.pos().getZ());
-        solid.sort(order);
-        attached.sort(order);
-        List<Blueprint.Block> all = new ArrayList<>(solid);
-        all.addAll(attached);
-        return new Blueprint(bp.size(), all, clear);
+        return new Blueprint(bp.size(), ordered(new ArrayList<>(byPos.values())), clear);
     }
 
     private static BlockState finalState(CompoundTag nbt, HolderLookup.RegistryLookup<Block> lookup) {
