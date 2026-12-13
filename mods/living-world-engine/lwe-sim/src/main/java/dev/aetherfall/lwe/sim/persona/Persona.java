@@ -36,10 +36,17 @@ public final class Persona {
             Codec.floatRange(0f, 1f).optionalFieldOf("health", 1f).forGetter(Persona::health),
             Codec.BOOL.optionalFieldOf("alive", true).forGetter(Persona::alive),
             Inventory.CODEC.optionalFieldOf("inventory").forGetter(p -> Optional.of(p.inventory)),
-            Needs.CODEC.optionalFieldOf("needs").forGetter(p -> Optional.of(p.needs))
-    ).apply(i, (id, name, species, faction, profession, home, personality, mind, location, born, health, alive, inv, needs) ->
-            new Persona(id, name, species, faction, profession, home, personality, mind, location, born, health, alive,
-                    inv.orElseGet(() -> new Inventory(DEFAULT_CARRY_SLOTS)), needs.orElseGet(Needs::fresh))));
+            Needs.CODEC.optionalFieldOf("needs").forGetter(p -> Optional.of(p.needs)),
+            Codec.INT.optionalFieldOf("veterancy", 0).forGetter(Persona::veterancy),
+            dev.aetherfall.lwe.sim.magic.Grimoire.CODEC.optionalFieldOf("grimoire")
+                    .forGetter(p -> p.grimoire.empty() ? Optional.empty() : Optional.of(p.grimoire))
+    ).apply(i, (id, name, species, faction, profession, home, personality, mind, location, born, health, alive, inv, needs, vet, gr) -> {
+        Persona p = new Persona(id, name, species, faction, profession, home, personality, mind, location, born, health, alive,
+                inv.orElseGet(() -> new Inventory(DEFAULT_CARRY_SLOTS)), needs.orElseGet(Needs::fresh));
+        p.veterancy = vet;
+        gr.ifPresent(g -> p.grimoire = g);
+        return p;
+    }));
 
     private final UUID id;
     private String name;
@@ -55,6 +62,10 @@ public final class Persona {
     private boolean alive;
     private final Inventory inventory;
     private final Needs needs;
+    /** Experiência de luta (inimigos derrotados, batalhas vencidas): sobe a patente e o equipamento de quem luta. */
+    private int veterancy;
+    /** O que sabe de magia (arcana e magias aprendidas). Vazio para quem nunca estudou. */
+    private dev.aetherfall.lwe.sim.magic.Grimoire grimoire = new dev.aetherfall.lwe.sim.magic.Grimoire();
 
     public Persona(UUID id, String name, Key species, Optional<Key> faction, Optional<Key> profession,
                    Optional<UUID> home, Personality personality, Mind mind, Location location,
@@ -94,6 +105,10 @@ public final class Persona {
     public Subject asSubject() {
         return Subject.persona(id);
     }
+
+    public int veterancy() { return veterancy; }
+    public dev.aetherfall.lwe.sim.magic.Grimoire grimoire() { return grimoire; }
+    public void addVeterancy(int points) { this.veterancy = Math.max(0, this.veterancy + points); }
 
     public void rename(String name) { this.name = name; }
     public void setFaction(Optional<Key> faction) { this.faction = faction; }

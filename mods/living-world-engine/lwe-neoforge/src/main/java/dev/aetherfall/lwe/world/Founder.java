@@ -20,6 +20,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.biome.Biome;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.Heightmap;
 
@@ -40,6 +41,8 @@ public final class Founder {
     /** Raio olhado em volta do lugar: plano e sem nada de jogador. */
     static final int CHECK_RADIUS = 14;
     static final int MAX_SLOPE = 5;
+    /** Quantos blocos estranhos (enfeites de mods) a volta tolera antes de achar que é construção. */
+    static final int ODD_LIMIT = 10;
     static final int RADIUS = 64;
 
     private final MinecraftServer server;
@@ -197,18 +200,26 @@ public final class Founder {
         int cx = column.getX(), cz = column.getZ();
         for (int dx = -CHECK_RADIUS; dx <= CHECK_RADIUS + 15; dx += 16) for (int dz = -CHECK_RADIUS; dz <= CHECK_RADIUS + 15; dz += 16)
             if (!level.hasChunk((cx + Math.min(dx, CHECK_RADIUS)) >> 4, (cz + Math.min(dz, CHECK_RADIUS)) >> 4)) return Optional.of("área não carregada");
-        int lo = Integer.MAX_VALUE, hi = Integer.MIN_VALUE;
+        int lo = Integer.MAX_VALUE, hi = Integer.MIN_VALUE, odd = 0;
+        String oddName = "";
         for (int dx = -CHECK_RADIUS; dx <= CHECK_RADIUS; dx += 2) for (int dz = -CHECK_RADIUS; dz <= CHECK_RADIUS; dz += 2) {
             int x = cx + dx, z = cz + dz;
             int top = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z);
             BlockPos ground = new BlockPos(x, top - 1, z);
             BlockState g = level.getBlockState(ground);
             boolean tree = BuildPlacer.tree(g), wet = !g.getFluidState().isEmpty();
-            // Na volta, só coisa natural (árvores e água contam): nenhum bloco posto por jogador.
-            if (!tree && !wet && !BuildPlacer.natural(g)) return Optional.of("construção em volta: " + g.getBlock());
+            // Na volta, só coisa natural (árvores e água contam). Sinal de gente (plantação, tábua, cerca,
+            // porta, baú...) recusa na hora. Bloco estranho de mod (pedrinha, chapéu de cogumelo gigante,
+            // pedregulho solto) só recusa quando há vários: é enfeite do mundo, não construção.
             BlockState above = level.getBlockState(ground.above());
-            if (!above.isAir() && !BuildPlacer.natural(above) && !BuildPlacer.tree(above) && above.getFluidState().isEmpty())
-                return Optional.of("construção em volta: " + above.getBlock());
+            for (BlockState st : new BlockState[]{g, above}) {
+                if (st == g && (tree || wet)) continue;
+                if (st.isAir() || BuildPlacer.natural(st) || BuildPlacer.tree(st) || !st.getFluidState().isEmpty()) continue;
+                if (manMade(st)) return Optional.of("construção em volta: " + st.getBlock());
+                odd++;
+                oddName = st.getBlock().toString();
+            }
+            if (odd > ODD_LIMIT) return Optional.of("construção em volta: " + oddName);
             if (Math.abs(dx) <= 6 && Math.abs(dz) <= 6) {
                 if (wet) return Optional.of("água ou lava no meio");
                 if (tree) continue; // o tronco não conta para a inclinação: a obra limpa o lote depois
@@ -220,6 +231,21 @@ public final class Founder {
         if (lo == Integer.MAX_VALUE) return Optional.of("só árvore no meio");
         if (hi - lo > MAX_SLOPE) return Optional.of("muito íngreme");
         return Optional.empty();
+    }
+
+    /** Bloco que só existe porque alguém o pôs: plantação, madeira trabalhada, porta, vidro, luz, baú e afins. */
+    static boolean manMade(BlockState st) {
+        var b = st.getBlock();
+        if (b instanceof net.minecraft.world.level.block.CropBlock || b instanceof net.minecraft.world.level.block.StemBlock
+                || b instanceof net.minecraft.world.level.block.AttachedStemBlock || b instanceof net.minecraft.world.level.block.FarmBlock
+                || b instanceof net.minecraft.world.level.block.TorchBlock || b instanceof net.minecraft.world.level.block.LanternBlock)
+            return true;
+        if (st.hasBlockEntity()) return true;
+        return st.is(BlockTags.PLANKS) || st.is(BlockTags.FENCES) || st.is(BlockTags.FENCE_GATES) || st.is(BlockTags.DOORS)
+                || st.is(BlockTags.TRAPDOORS) || st.is(BlockTags.BEDS) || st.is(BlockTags.WOOL) || st.is(BlockTags.WOOL_CARPETS)
+                || st.is(BlockTags.STAIRS) || st.is(BlockTags.SLABS) || st.is(BlockTags.WALLS) || st.is(BlockTags.RAILS)
+                || st.is(BlockTags.CANDLES) || st.is(BlockTags.BANNERS) || st.is(net.neoforged.neoforge.common.Tags.Blocks.GLASS_BLOCKS)
+                || st.is(net.neoforged.neoforge.common.Tags.Blocks.GLASS_PANES) || st.is(net.minecraft.world.level.block.Blocks.BRICKS);
     }
 
     private static Predicate<String> matches(Holder<Biome> biome) {

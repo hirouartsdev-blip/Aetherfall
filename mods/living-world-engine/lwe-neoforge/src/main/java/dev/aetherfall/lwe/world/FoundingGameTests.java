@@ -37,6 +37,13 @@ public final class FoundingGameTests {
                 .setValue(net.minecraft.world.level.block.DoublePlantBlock.HALF, net.minecraft.world.level.block.state.properties.DoubleBlockHalf.UPPER), 2);
         var flower = Founder.terrainWhyNot(h.getLevel(), mid);
         h.assertTrue(flower.isEmpty(), "flor alta no campo: " + flower.orElse(""));
+        // Enfeites soltos do mundo (pedrinha, pedregulho musgoso de mod) não são construção.
+        h.getLevel().setBlockAndUpdate(mid.offset(9, 0, -9), Blocks.MOSSY_COBBLESTONE.defaultBlockState());
+        h.getLevel().setBlockAndUpdate(mid.offset(-9, 0, 9), Blocks.COBBLESTONE.defaultBlockState());
+        var rocks = Founder.terrainWhyNot(h.getLevel(), mid);
+        h.assertTrue(rocks.isEmpty(), "pedras soltas no campo: " + rocks.orElse(""));
+        h.getLevel().setBlockAndUpdate(mid.offset(9, 0, -9), Blocks.AIR.defaultBlockState());
+        h.getLevel().setBlockAndUpdate(mid.offset(-9, 0, 9), Blocks.AIR.defaultBlockState());
         // Plantação de trigo é de alguém.
         h.getLevel().setBlockAndUpdate(mid.offset(-10, -1, 0), Blocks.FARMLAND.defaultBlockState());
         h.getLevel().setBlockAndUpdate(mid.offset(-10, 0, 0), Blocks.WHEAT.defaultBlockState());

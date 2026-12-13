@@ -11,6 +11,8 @@ public enum WorkKind {
     FARM,
     /** Captura, cria, procria e abate animais dos cercados. */
     HERD,
+    /** Pesca na beira da água (lago, rio, mar) com vara de pescar. */
+    FISH,
     /** Prepara comida (fogueira, defumador, panela...). */
     COOK,
     /** Transporta carga entre depósitos e obras. */
@@ -21,6 +23,8 @@ public enum WorkKind {
     CRAFT,
     /** Negocia com outros assentamentos e com jogadores. */
     TRADE,
+    /** Estuda magia na biblioteca (magos). */
+    STUDY,
     /** Patrulha o assentamento e enfrenta ameaças. */
     PATROL,
     /** Comanda: decide prioridades do assentamento. */

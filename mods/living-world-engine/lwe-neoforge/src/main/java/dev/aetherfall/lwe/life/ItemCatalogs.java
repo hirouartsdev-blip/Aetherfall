@@ -33,6 +33,11 @@ public final class ItemCatalogs {
         return ItemCatalog.of(nutrition);
     }
 
+    /** O item existe no jogo (mod instalado). */
+    public static boolean exists(Key key) {
+        return net.minecraft.core.registries.BuiltInRegistries.ITEM.containsKey(id(key));
+    }
+
     public static Key key(ResourceLocation id) {
         return new Key(id.getNamespace(), id.getPath());
     }

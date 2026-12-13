@@ -1,13 +1,15 @@
-"""Campeão Villager do Aetherfall: modelo, textura e animações originais.
+"""Campeão Villager do Aetherfall: ANIMAÇÕES (a forma e a textura agora saem de armored_villagers.py).
+
+Histórico: a primeira versão deste script também gerava o modelo e a textura próprios do Campeão.
 
 Um cavaleiro do povo Villager, seguindo as imagens de referência do dono (2026-12-13): nariz grande, olhos verdes e
 braços cruzados de Villager; capacete de ferro escuro com friso dourado e uma esmeralda na testa, capa vermelha, cota
 de malha sobre túnica vermelha, ombreiras escuras com borda dourada, cinto de couro com fivela dourada, joelheiras
 douradas e botas escuras. As imagens são só referência de estilo: modelo e pixels são feitos aqui, do zero.
 
-Parado, fica de braços cruzados (osso arms_crossed) com o machado e o escudo nas costas (ossos back_item e
-back_shield); lutando, os braços separados (arm_r, arm_l) aparecem e a arma vai para a mão. Quem troca é o
-renderer (LweClient), olhando se o NPC está em luta.
+As peças de metal (capacete, crista, ombreiras, manoplas, joelheiras) ficam numa segunda textura em tons de cinza
+(villager_champion_armor.png), que o renderer pinta com a cor do material que o Campeão está vestindo: ferro, ouro,
+diamante, netherite... Quando ele troca de armadura, os detalhes mudam de cor junto.
 
 Uso: python3 champion.py <pasta de saída>  (gera geo/, textures/ e animations/ em <saída>).
 As poses de escalar, manivela e timão (climb, crank, helm) são as do nosso Villager (mesmos nomes de ossos).
@@ -67,17 +69,20 @@ def gold_trim(px, x0, y0, w, h, f, rng):
     """Borda dourada embaixo (ombreira, capacete, manopla)."""
     if f in ("north", "south", "east", "west"):
         c = Canvas(px, x0, y0, w, h)
-        c.hline(0, w - 1, h - 1, GOLD)
-        for x in range(0, w, 3): c.put(x, h - 1, GOLD_HI)
+        c.hline(0, w - 1, h - 1, TRIM)
+        for x in range(0, w, 3): c.put(x, h - 1, TRIM_HI)
 
 
 skin = Material(SKIN, noise=0.03, pattern=skin_pattern, light=0.12, ao=0.22)
 mail = Material("#8d9096", noise=0.04, pattern=mail_pattern, light=0.18, ao=0.30)
 red = Material(RED, noise=0.05, pattern=cloth_pattern, ao=0.25)
 cape_m = Material(RED, noise=0.04, pattern=cloth_pattern, light=0.10, ao=0.35)
-plate = Material(STEEL_DK, noise=0.06, pattern=plate_pattern, light=0.30, ao=0.25)
-plate_trim = Material(STEEL_DK, noise=0.06, pattern=lambda *a: (plate_pattern(*a), gold_trim(*a)), light=0.30, ao=0.25)
-gold = Material(GOLD, noise=0.06, light=0.35, ao=0.25)
+# Metal em tons de cinza: o renderer multiplica pela cor do material (ferro, ouro, diamante...).
+METAL, TRIM, TRIM_HI, TRIM_DK = rgb("#9a9a9a"), rgb("#e6e6e6"), rgb("#ffffff"), rgb("#6e6e6e")
+plate = Material(METAL, noise=0.06, pattern=plate_pattern, light=0.30, ao=0.25)
+plate_trim = Material(METAL, noise=0.06, pattern=lambda *a: (plate_pattern(*a), gold_trim(*a)), light=0.30, ao=0.25)
+gold = Material(TRIM, noise=0.05, light=0.25, ao=0.25)
+gem = Material(EMERALD, noise=0.08, light=0.40, ao=0.10)
 leather = Material("#4a3020", noise=0.05, pattern=leather_pattern, light=0.14, ao=0.22)
 boot = Material("#2e2420", noise=0.05, pattern=leather_pattern, light=0.12, ao=0.25)
 brow = Material(BROW, noise=0.10)
@@ -113,32 +118,29 @@ def nose_front(c, rng):
 
 @painter
 def helm_front(c, rng):
-    c.hline(0, c.w - 1, c.h - 1, GOLD)                 # friso dourado na aba
-    c.hline(0, c.w - 1, c.h - 2, GOLD_DK)
-    for x in range(0, c.w, 2): c.put(x, c.h - 1, GOLD_HI)
+    c.hline(0, c.w - 1, c.h - 1, TRIM)                 # friso dourado na aba
+    c.hline(0, c.w - 1, c.h - 2, TRIM_DK)
+    for x in range(0, c.w, 2): c.put(x, c.h - 1, TRIM_HI)
     for x in (1, c.w - 2):                             # rebites
         c.put(x, 1, rgb("#b9bcc2"))
 
 
 @painter
 def helm_side(c, rng):
-    c.hline(0, c.w - 1, c.h - 1, GOLD)
-    c.hline(0, c.w - 1, c.h - 2, GOLD_DK)
+    c.hline(0, c.w - 1, c.h - 1, TRIM)
+    c.hline(0, c.w - 1, c.h - 2, TRIM_DK)
     c.put(c.w // 2, 2, rgb("#b9bcc2"))
 
 
 @painter
 def crest_front(c, rng):
     for y in range(c.h):                               # tira dourada do topo até a testa
-        c.put(0, y, GOLD_HI if y % 3 == 0 else GOLD)
-    c.put(0, c.h - 3, EMERALD)                         # a esmeralda da Liga
-    c.put(0, c.h - 2, EMERALD)
-    c.put(0, c.h - 4, EMERALD_HI)
+        c.put(0, y, TRIM_HI if y % 3 == 0 else TRIM)
 
 
 @painter
 def cheek_guard(c, rng):
-    c.hline(0, c.w - 1, c.h - 1, GOLD)
+    c.hline(0, c.w - 1, c.h - 1, TRIM)
 
 
 # ---------------------------------------------------------------- tronco
@@ -204,7 +206,7 @@ def cape_in(c, rng):
 
 @painter
 def gauntlet(c, rng):
-    c.hline(0, c.w - 1, 0, GOLD)                       # punho dourado
+    c.hline(0, c.w - 1, 0, TRIM)                       # punho dourado
     for x in range(1, c.w, 2): c.put(x, c.h - 1, rgb("#6b6870"))
 
 
@@ -218,9 +220,9 @@ def hands_front(c, rng):
 
 @painter
 def knee(c, rng):
-    c.rect(0, 0, c.w - 1, c.h - 1, GOLD)
-    c.hline(0, c.w - 1, 0, GOLD_HI)
-    c.put(c.w // 2, c.h // 2, GOLD_DK)
+    c.rect(0, 0, c.w - 1, c.h - 1, TRIM)
+    c.hline(0, c.w - 1, 0, TRIM_HI)
+    c.put(c.w // 2, c.h // 2, TRIM_DK)
 
 
 @painter
@@ -247,8 +249,9 @@ for side in (1, -1):                                                            
     ox = 4 if side > 0 else -9
     torso.cube((ox, 21.5, -4.2), (5, 4.5, 8.4), plate_trim)
 
-cape = m.bone("cape", (0, 25, 4), "torso", rotation=(-6, 0, 0))
-cape.cube((-5.5, 5, 4), (11, 20, 0.01), cape_m, faces=("north", "south"), decals={"south": cape_out, "north": cape_in})
+# Capa: para trás das costas (rotação positiva afasta a barra do corpo).
+cape = m.bone("cape", (0, 25, 4.4), "torso", rotation=(8, 0, 0))
+cape.cube((-5.5, 5, 4.4), (11, 20, 0.01), cape_m, faces=("north", "south"), decals={"south": cape_out, "north": cape_in})
 
 head = m.bone("head", (0, 25, 0), "torso")
 head.cube((-4, 25, -4), (8, 10, 8), skin, decals={"north": face, "east": head_side, "west": head_side})
@@ -256,18 +259,9 @@ head.cube((-1, 24, -6), (2, 4, 2), skin, decals={"north": nose_front})          
 head.cube((-4.5, 30, -4.5), (9, 5.5, 9), plate, decals={"north": helm_front, "east": helm_side, "west": helm_side, "south": helm_side})
 head.cube((-0.75, 30.5, -4.8), (1.5, 5.5, 0.5), gold, decals={"north": crest_front})
 head.cube((-0.75, 35.5, -4.5), (1.5, 0.6, 9), gold)                              # crista sobre o capacete
+head.cube((-0.5, 32, -5.1), (1, 1.5, 0.4), gem)                                   # a esmeralda da Liga, na testa
 for side in (1, -1):                                                              # protetores das bochechas
     head.cube((4 if side > 0 else -4.6, 26.5, -4.4), (0.6, 4, 4), plate, decals={f: cheek_guard for f in ("east", "west", "north")})
-
-# Braços cruzados de Villager (parado): girado para a frente, como o do Minecraft.
-crossed = m.bone("arms_crossed", (0, 21, -1), "torso", rotation=(43, 0, 0))
-crossed.cube((-9, 15, -3.5), (5, 8, 5), plate_trim)
-crossed.cube((4, 15, -3.5), (5, 8, 5), plate_trim)
-crossed.cube((-4, 15, -3.5), (8, 4, 5), leather, decals={"north": hands_front})
-
-# Lugar das armas nas costas (ossos sem cubo: o renderer desenha o item aqui quando ele não está lutando).
-m.bone("back_item", (0, 18, 4.6), "torso", rotation=(0, 0, 40))
-m.bone("back_shield", (0, 17, 4.4), "torso")
 
 for side in (1, -1):
     n = "l" if side > 0 else "r"
@@ -286,10 +280,21 @@ for side in (1, -1):
 
 used = m.pack()
 img = m.paint()
+
+# Segunda textura: só o metal (o resto transparente), para o renderer tingir com a cor do material vestido.
+METALS = (plate, plate_trim, gold)
+CLEAR = Material((0, 0, 0), clear=True)
+saved = []
+for b in m.bones:
+    for c in b.cubes:
+        saved.append((c, c.material, c.decals))
+        if c.material not in METALS:
+            c.material, c.decals = CLEAR, {}
+armor_img = m.paint()
+for c, mat, dec in saved:
+    c.material, c.decals = mat, dec
 for d in ("geo", "animations", "textures"):
     os.makedirs(f"{OUT}/{d}/entity", exist_ok=True)
-write(f"{OUT}/geo/entity/villager_champion.geo.json", m.geo_json(visible=(3, 3.5, 1.5)))
-img.save(f"{OUT}/textures/entity/villager_champion.png")
 
 S, R = math.sin, math.radians
 
@@ -377,7 +382,10 @@ anims["attack"] = {"loop": False, "animation_length": 0.7, "bones": {
 # Escalar, manivela e timão: as mesmas poses do nosso Villager (os ossos têm os mesmos nomes).
 with open(VILLAGER_ANIMS) as fp:
     villager = json.load(fp)["animations"]
-for name in ("climb", "crank", "helm"):
+for name in ("climb", "crank", "helm", "fish"):
     anims[name] = villager[name]
+# A capa balança com o passo.
+anims["walk"]["bones"]["cape"] = {"rotation": cyc(lambda t: [6 + 5 * abs(S(R(deg(t, 1.2)))), 0, 0], 1.2)}
+anims["run"]["bones"]["cape"] = {"rotation": cyc(lambda t: [22 + 6 * abs(S(R(deg(t, 0.75)))), 0, 0], 0.75)}
 write(f"{OUT}/animations/entity/villager_champion.animation.json", anim_file(anims))
 print("villager_champion: textura usada", used, "linhas de", m.th)

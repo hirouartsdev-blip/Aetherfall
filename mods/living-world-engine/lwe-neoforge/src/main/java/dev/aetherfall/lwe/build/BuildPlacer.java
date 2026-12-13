@@ -4,6 +4,7 @@ import dev.aetherfall.lwe.LivingWorld;
 import dev.aetherfall.lwe.core.LweConfig;
 import dev.aetherfall.lwe.core.LweServer;
 import dev.aetherfall.lwe.sim.build.Building;
+import dev.aetherfall.lwe.sim.build.BuildingSite;
 import dev.aetherfall.lwe.sim.settlement.Settlement;
 import dev.aetherfall.lwe.sim.time.Budget;
 import dev.aetherfall.lwe.sim.time.BudgetScheduler;
@@ -95,11 +96,12 @@ public final class BuildPlacer {
         Optional<Blueprint> bp = LweServer.get().flatMap(x -> x.blueprintBlocks(b.plan()));
         if (bp.isEmpty()) return 0;
         if (!loaded(level, b.x(), b.z(), b.sizeX(), b.sizeZ())) return 0;
+        boolean dug = dugout(b);
         if (!b.sited()) {
-            Site site = evaluate(level, bp.get(), b.x(), b.z(), b.rotation());
+            Site site = dug ? evaluateDugout(level, bp.get(), b.x(), b.z(), b.rotation()) : evaluate(level, bp.get(), b.x(), b.z(), b.rotation());
             if (!site.ok()) {
-                boolean moved = sim.relocate(s, b,
-                        (ox, oz, w, d, r) -> loaded(level, ox, oz, w, d) && evaluate(level, bp.get(), ox, oz, r).ok(), site.why());
+                boolean moved = sim.relocate(s, b, (ox, oz, w, d, r) -> loaded(level, ox, oz, w, d)
+                        && (dug ? evaluateDugout(level, bp.get(), ox, oz, r) : evaluate(level, bp.get(), ox, oz, r)).ok(), site.why());
                 LivingWorld.LOG.info("Living World: obra {} em {} — lote ruim ({}), {}", b.plan(), s.name(), site.why(),
                         moved ? "mudou para " + b.x() + ", " + b.z() : "parada");
                 return 0;
@@ -115,7 +117,16 @@ public final class BuildPlacer {
         List<dev.aetherfall.lwe.entity.CivilianBody> crew = watched ? crew(level, s, b) : List.of();
         if (watched) quota = crew.isEmpty() ? 1 : Math.min(quota, 2 * crew.size());
         // Primeiro o terreno: aplainar, encher o vão embaixo do piso e fazer a rampa em volta.
-        if (!terrainReady.contains(b.id())) {
+        // A toca na encosta não mexe no terreno em volta: primeiro cava o vão de dentro, bloco a bloco.
+        if (dug && !terrainReady.contains(b.id())) {
+            int done = carve(level, bp.get(), b, watched ? quota : Math.max(4, quota / 2));
+            if (done > 0) {
+                for (var body : crew) body.swing(net.minecraft.world.InteractionHand.MAIN_HAND);
+                return done;
+            }
+            terrainReady.add(b.id());
+        }
+        if (!dug && !terrainReady.contains(b.id())) {
             int done = Terrain.apply(level, Terrain.plan(level, bp.get(), b, watched ? quota : Math.max(4, quota / 2)));
             if (done > 0) {
                 for (var body : crew) body.swing(net.minecraft.world.InteractionHand.MAIN_HAND);
@@ -372,6 +383,85 @@ public final class BuildPlacer {
         return new Site(true, y0, "");
     }
 
+    /** A construção é uma toca cavada na encosta (definição com {@code "site": "hillside"}). */
+    private boolean dugout(Building b) {
+        return sim.blueprints().plan(b.plan()).map(p -> p.def().site() == BuildingSite.HILLSIDE).orElse(false);
+    }
+
+    /** Quanto descer, a partir do topo da coluna da porta, procurando o chão de uma toca (entrada de caverna embaixo de saliência). */
+    static final int DUG_SEARCH = 20;
+
+    /**
+     * Confere um lote de toca: a porta (meio da frente, local z = 0) dá para fora, com chão firme e dois
+     * blocos livres na frente; o lote fica dentro da encosta (bastante rocha no volume e por cima do teto);
+     * o piso tem apoio; nada de árvore, água ou coisa de jogador. Tenta do topo da coluna da porta para
+     * baixo, para achar também a boca de uma caverna embaixo de uma saliência.
+     */
+    static Site evaluateDugout(ServerLevel level, Blueprint bp, int ox, int oz, int rot) {
+        Vec3i size = bp.size();
+        boolean turned = (rot & 1) == 1;
+        int w = turned ? size.getZ() : size.getX(), d = turned ? size.getX() : size.getZ();
+        if (!loaded(level, ox - 1, oz - 1, w + 2, d + 2)) return Site.bad("chunk não carregado");
+        int doorX = size.getX() / 2, h = size.getY();
+        BlockPos out0 = new Placement(size, ox, 0, oz, rot).world(new BlockPos(doorX, 0, -1));
+        int top = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, out0.getX(), out0.getZ());
+        String why = "sem encosta de pedra aqui";
+        for (int y0 = top - 1; y0 >= top - 1 - DUG_SEARCH && y0 > level.getMinBuildHeight() + 1; y0--) {
+            Placement pl = new Placement(size, ox, y0, oz, rot);
+            BlockPos out = pl.world(new BlockPos(doorX, 0, -1));
+            if (!firm(level.getBlockState(out)) || !passable(level.getBlockState(out.above()))
+                    || !passable(level.getBlockState(out.above(2)))) continue;
+            int cols = 0, floored = 0, roofed = 0, rock = 0, volume = 0;
+            String bad = null;
+            for (int lx = 0; lx < size.getX() && bad == null; lx++) for (int lz = 0; lz < size.getZ() && bad == null; lz++) {
+                cols++;
+                if (firm(level.getBlockState(pl.world(new BlockPos(lx, 0, lz))))) floored++;
+                for (int ly = 1; ly < h; ly++) {
+                    BlockState st = level.getBlockState(pl.world(new BlockPos(lx, ly, lz)));
+                    if (tree(st)) { bad = "árvore no lote (" + name(st) + ")"; break; }
+                    if (!st.getFluidState().isEmpty()) { bad = "água ou lava no lote"; break; }
+                    if (!natural(st)) { bad = "construção no lote (" + name(st) + ")"; break; }
+                    volume++;
+                    if (firm(st)) rock++;
+                }
+                if (bad == null && (firm(level.getBlockState(pl.world(new BlockPos(lx, h, lz))))
+                        || firm(level.getBlockState(pl.world(new BlockPos(lx, h + 1, lz)))))) roofed++;
+            }
+            if (bad != null) { why = bad; continue; }
+            if (floored * 10 < cols * 7) { why = "piso sem apoio"; continue; }
+            if (roofed * 10 < cols * 6) { why = "pouca rocha por cima (não é encosta)"; continue; }
+            if (rock * 2 < volume) { why = "pouca rocha para cavar"; continue; }
+            return new Site(true, y0, "");
+        }
+        return Site.bad(why);
+    }
+
+    /** Cava (vira ar) até {@code limit} blocos naturais do vão de dentro da toca, de cima para baixo. */
+    static int carve(ServerLevel level, Blueprint bp, Building b, int limit) {
+        Placement pl = new Placement(bp.size(), b);
+        int n = 0;
+        for (BlockPos local : bp.clear()) {
+            if (n >= limit) break;
+            BlockPos at = pl.world(local);
+            BlockState st = level.getBlockState(at);
+            if (st.isAir() || !st.getFluidState().isEmpty() || tree(st) || !natural(st)) continue;
+            level.setBlock(at, Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);
+            n++;
+        }
+        return n;
+    }
+
+    /** Bloco natural firme: chão ou rocha (não ar, mato, água nem árvore). */
+    private static boolean firm(BlockState st) {
+        return !st.isAir() && st.getFluidState().isEmpty() && !st.canBeReplaced() && !tree(st) && natural(st)
+                && st.isCollisionShapeFullBlock(net.minecraft.world.level.EmptyBlockGetter.INSTANCE, BlockPos.ZERO);
+    }
+
+    /** Dá para passar: ar, mato baixo, neve fina. */
+    private static boolean passable(BlockState st) {
+        return st.getFluidState().isEmpty() && (st.isAir() || st.canBeReplaced());
+    }
+
     /**
      * Primeiro bloco livre acima do chão de verdade: parte do mapa de altura do jogo e desce por ar,
      * mato, neve fina e barreiras (o mapa de altura para em qualquer bloco que impeça passagem).
@@ -429,7 +519,12 @@ public final class BuildPlacer {
 
     /** Tronco, folha, ou partes de árvore do Dynamic Trees: a obra nunca derruba árvore. */
     public static boolean tree(BlockState st) {
-        return st.is(BlockTags.LOGS) || st.is(BlockTags.LEAVES) || st.is(DT_BRANCHES) || st.is(DT_LEAVES) || st.is(DT_ROOTY_SOIL);
+        if (st.is(BlockTags.LOGS) || st.is(BlockTags.LEAVES) || st.is(DT_BRANCHES) || st.is(DT_LEAVES) || st.is(DT_ROOTY_SOIL))
+            return true;
+        // Cogumelo gigante e as peças do Dynamic Trees sem tag (casca do tronco grosso, chapéu e talo de cogumelo).
+        if (st.getBlock() instanceof net.minecraft.world.level.block.HugeMushroomBlock || st.is(Blocks.MUSHROOM_STEM)) return true;
+        String ns = net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(st.getBlock()).getNamespace();
+        return ns.equals("dynamictrees") || ns.equals("dynamictreesplus");
     }
 
     static boolean loaded(ServerLevel level, int ox, int oz, int w, int d) {

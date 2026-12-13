@@ -116,8 +116,13 @@ public final class Blueprints {
 
     /** Existe alguma planta desta função que a espécie sabe construir (moradia precisa ter cama). */
     public boolean canBuild(BuildingFunction f, Key species) {
+        return canBuild(f, species, dev.aetherfall.lwe.sim.settlement.SettlementTier.CAPITAL);
+    }
+
+    /** Como {@link #canBuild(BuildingFunction, Key)}, só com as plantas que este nível de vila já permite. */
+    public boolean canBuild(BuildingFunction f, Key species, dev.aetherfall.lwe.sim.settlement.SettlementTier tier) {
         for (BuildingPlan p : plans.values()) {
-            if (p.def().function() != f || !p.buildable() || !p.def().builtBy(species)) continue;
+            if (p.def().function() != f || !p.buildable() || !p.def().builtBy(species) || !p.def().allowedAt(tier)) continue;
             if (f == BuildingFunction.HOUSING && p.beds() == 0) continue;
             return true;
         }

@@ -94,6 +94,8 @@ public final class WorldSim {
     private final WarService war;
     private final MiningService mining;
     private final VillageService villages = new VillageService(this);
+    private final dev.aetherfall.lwe.sim.magic.MagicService magic = new dev.aetherfall.lwe.sim.magic.MagicService(this);
+    private final TradeService trade = new TradeService(this);
 
     public WorldSim(Definitions defs, SimConfig config, WorldData data, BudgetScheduler scheduler) {
         this.defs = defs;
@@ -139,6 +141,7 @@ public final class WorldSim {
     public WarService war() { return war; }
     public MiningService mining() { return mining; }
     public VillageService villages() { return villages; }
+    public dev.aetherfall.lwe.sim.magic.MagicService magic() { return magic; }
     /** Se a Persona está fora de casa (numa tropa ou num grupo de mineração). */
     public boolean isAway(UUID persona) {
         return war.bandOf(persona).isPresent() || mining.of(persona).isPresent();
@@ -736,13 +739,14 @@ public final class WorldSim {
         // Sem ninguém vivo a vila vira ruína (casas e estoque ficam para um grupo novo ocupar); com gente, deixa de ser.
         if (alive == 0 && !s.abandoned()) s.setEmptySince(now);
         else if (alive > 0 && s.abandoned()) s.setEmptySince(-1);
-        SettlementEconomy econ = economies.computeIfAbsent(s.id(), k -> new SettlementEconomy(foodBook, gatherables, blueprints, catalog, economyConfig));
+        SettlementEconomy econ = economyOf(s);
         SplittableRandom random = new SplittableRandom(data.seed ^ s.id().getMostSignificantBits() ^ now);
         SettlementEconomy.Report r = econ.hour(s.farm(), s.buildings(), stockOf(s, now), s.survey(), demandOf(s), labor, alive,
                 dailyFoodPoints(), now, random);
         applyBuildings(s);
         if (!s.abandoned() && now / SimTime.TICKS_PER_DAY != (now - 1000) / SimTime.TICKS_PER_DAY) {
             villages.day(s, now, random);
+            trade.day(s, now);
             parkStalled(s, now);
             planBuilding(s, now, random);
             rebalanceJobs(s);
@@ -750,8 +754,34 @@ public final class WorldSim {
         return r;
     }
 
+    /** Comerciantes das facções (datapacks). */
+    public void setTradeDefinitions(List<dev.aetherfall.lwe.sim.economy.TradeDef> defs) {
+        trade.setDefinitions(defs);
+        economies.values().forEach(e -> e.addTraded(trade.tradedItems()));
+    }
+    public List<dev.aetherfall.lwe.sim.economy.TradeDef> tradeDefinitions() { return trade.definitions(); }
+    /** A última visita de comerciante a esta vila. */
+    public Optional<dev.aetherfall.lwe.sim.economy.TradeBook.Visit> lastTrade(Settlement s) { return data.trade.last(s.id()); }
+    /** De onde viria o próximo comerciante (a vila mais perto de cada facção que comercia), para o comando de info. */
+    public List<Settlement> tradeSources(Settlement s) {
+        List<Settlement> out = new ArrayList<>();
+        for (var d : trade.definitions()) trade.source(s, d).ifPresent(out::add);
+        return out;
+    }
+    /** Para testes e administradores: faz o comerciante passar hoje, se houver de onde ele vir. */
+    public Optional<dev.aetherfall.lwe.sim.economy.TradeBook.Visit> traderVisit(Settlement s, long now) {
+        data.trade.forget(s.id());
+        return trade.day(s, now);
+    }
+
+    SettlementEconomy economyFor(Settlement s) { return economyOf(s); }
+
     private SettlementEconomy economyOf(Settlement s) {
-        return economies.computeIfAbsent(s.id(), k -> new SettlementEconomy(foodBook, gatherables, blueprints, catalog, economyConfig));
+        return economies.computeIfAbsent(s.id(), k -> {
+            SettlementEconomy e = new SettlementEconomy(foodBook, gatherables, blueprints, catalog, economyConfig);
+            e.addTraded(trade.tradedItems());
+            return e;
+        });
     }
 
     /** Espécie mais comum entre os moradores vivos (quem decide o estilo das construções). */
@@ -842,6 +872,11 @@ public final class WorldSim {
         for (Key k : all.keySet()) {
             if (!econ.isRaw(k)) {
                 if (blueprints.recipeFor(k).isEmpty()) return false;
+                continue;
+            }
+            // Material que só chega por comércio (osso, corante): só com o suficiente já guardado.
+            if (trade.traded(k) && gatherables.stream().noneMatch(x -> x.item().equals(k))) {
+                if (s.stockpile().count(k) < all.get(k)) return false;
                 continue;
             }
             if (s.stockpile().count(k) > 0) continue;

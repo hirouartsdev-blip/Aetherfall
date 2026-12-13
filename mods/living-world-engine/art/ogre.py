@@ -379,7 +379,7 @@ def topknot(c, rng):
             if (x + y) % 2: c.tint(x, y, 1.25)
 
 
-m = Model("ogre", 128, 128, seed=3)
+m = Model("ogre", 128, 160, seed=3)
 root = m.bone("root", (0, 0, 0))
 hips = m.bone("hips", (0, 15, 0), "root")
 hips.cube((-8, 13, -5), (16, 6, 10), cloth, decals={f: hip_wrap for f in ("north", "south", "east", "west")})
@@ -434,12 +434,45 @@ for side in (1, -1):
     l.cube((lx, 3, -3.5), (7, 3, 7), cloth, inflate=0.25)                         # faixa
     l.cube((lx - 0.5, 0, -6), (8, 3, 10), skin, decals={"north": foot_front, "up": foot_up})                                    # pé
 
-used = m.pack()
+L1, L2 = (0, 128), (64, 128)
+
+# ---------------------------------------------------------------- armadura do jogo, sob medida (2026-12-13)
+# Peças com UV fixo nas camadas da armadura vestida, que o jogo monta abaixo desta textura (VillagerArmorAtlas):
+# camada 1 (capacete, peito, braços, botas) em L1 e camada 2 (calça) em L2. Sem a peça, a parte fica transparente.
+def _bone(name):
+    return next(b for b in m.bones if b.name == name)
+
+
+def _l1(u, v, w, h, d, rows=None):
+    return box_faces(L1[0] + u, L1[1] + v, w, h, d, rows)
+
+
+def _l2(u, v, w, h, d, rows=None):
+    return box_faces(L2[0] + u, L2[1] + v, w, h, d, rows)
+
+
+ARMOR = Material((0, 0, 0))
+
+_bone("head").cube((-5.5, 31.5, -13), (11, 8.5, 10), ARMOR, fixed=_l1(0, 0, 8, 8, 8))                    # capacete
+_bone("torso").cube((-10, 18.5, -7), (20, 15, 14), ARMOR, fixed=_l1(16, 16, 8, 12, 4))                     # peitoral
+_bone("torso").cube((-8, 15.5, -10.4), (16, 11, 1.5), ARMOR, fixed={"north": _l1(16, 16, 8, 12, 4)["north"]})  # placa da pança
+_bone("hips").cube((-8.7, 12.2, -5.7), (17.4, 7.2, 11.4), ARMOR, fixed=_l2(16, 16, 8, 12, 4, rows=(0, 6)))
+for side in (1, -1):
+    n = "l" if side > 0 else "r"
+    ax = 8.5 if side > 0 else -14.5
+    _bone("arm_" + n).cube((ax - 0.7, 23.5, -3.7), (7.4, 8.2, 7.4), ARMOR, fixed=_l1(40, 16, 4, 12, 4, rows=(0, 6)))  # ombreira
+    fx = 8 if side > 0 else -15
+    _bone("forearm_" + n).cube((fx - 0.4, 12.4, -3.9), (7.8, 6.2, 7.8), ARMOR, fixed=_l1(40, 16, 4, 12, 4, rows=(6, 12)))
+    lx = 1 if side > 0 else -8
+    _bone("leg_" + n).cube((lx - 0.5, 2.5, -4), (8, 9.2, 8), ARMOR, fixed=_l2(0, 16, 4, 12, 4))
+    _bone("leg_" + n).cube((lx - 1, -0.3, -6.6), (9, 4, 11.2), ARMOR, fixed=_l1(0, 16, 4, 12, 4, rows=(7, 12)))   # bota
+
+used = m.pack(region=(0, 0, 128, 128))
 img = m.paint()
 for d in ("geo", "animations", "textures"):
     os.makedirs(f"{OUT}/{d}/entity", exist_ok=True)
 write(f"{OUT}/geo/entity/ogre.geo.json", m.geo_json(visible=(4, 4, 1.5)))
-img.save(f"{OUT}/textures/entity/ogre.png")
+img.crop((0, 0, 128, 128)).save(f"{OUT}/textures/entity/ogre.png")
 
 S, R = math.sin, math.radians
 

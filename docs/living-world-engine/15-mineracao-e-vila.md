@@ -332,3 +332,113 @@ Teste no jogo: `theGuardClimbsTheTowerAndSpotsAFlyer` (sobe uma torre de 6 bloco
 
 Limitações: só com corpo (perto de jogador); não olha linha de visão; a pose de luneta no modelo fica com o chat das
 animações (gatilho combinado: luneta na mão principal).
+
+## Construções dos Goblins e Ogros (2026-12-13)
+
+Construções próprias do Living World, feitas para o mod (não vêm de outro mod). O arquivo `mods/living-world-engine/art/goblin_structs.py` gera as plantas em `structure/goblin/`.
+
+| Construção | Tipo | Quem constrói |
+|---|---|---|
+| Cabana Goblin (`lwe_goblin_hut`) | moradia, prioridade 1 | Goblin, Ogro |
+| Casa comprida dos Ogros (`lwe_ogre_longhouse`) | moradia, 3 camas | Goblin, Ogro |
+| Oficina Goblin (`lwe_goblin_workshop`) | oficina | Goblin, Ogro |
+| Depósito Goblin (`lwe_goblin_storehouse`) | depósito | Goblin, Ogro |
+| Torre de vigia Goblin (`lwe_goblin_lookout`) | torre de vigia | Goblin, Ogro |
+
+Só usam blocos que os NPCs conseguem obter (madeira escura, pedregulho, muro de pedregulho, terra). A pedra musgosa foi trocada por muro de pedregulho, porque não há receita para ela.
+
+**Correção na fila de obras:** antes, uma aldeia Goblin ou Pillager pedia um poço (que só os Villagers sabem construir) e a fila parava para sempre. Agora o poço e o mercado só entram na fila se a espécie souber construí-los. Com 6 moradores, qualquer espécie que tenha depósito ou torre de vigia no catálogo pede essas construções. Os Pillagers também podem fazer a lavoura grande.
+
+**Teste:** `VillageTest.aWellOnlyOtherSpeciesBuildDoesNotStopTheQueue` (127 testes da simulação passaram).
+
+**Falta:** fotos dentro do jogo para o dono aprovar; teste de crescimento no pack.
+
+## Tendas de osso e couro e cores dos balões (2026-12-13)
+
+Pedido do dono: cabanas de Goblin e Ogro como tendas de osso e couro (pode usar lã), e balões com as cores de cada povo.
+
+**Tendas** (rascunho, aguardando aprovação; arquivos em `structure/goblin/`, geradas por `art/goblin_structs.py`):
+- `goblin_tent`: oca cônica de lã marrom com faixas verdes, feixe de varas na ponta, presas de osso na entrada, 2 camas.
+- `ogre_tent`: tenda comprida de duas águas, arcos de osso na frente e no fundo, 3 camas, fogueira.
+- `goblin_totem`: totem de ossos na entrada do acampamento.
+
+![Tendas](img/tendas-goblin-ogro.png)
+
+As cabanas de madeira feitas antes: ![Construções atuais](img/goblin-construcoes-atuais.png)
+
+**Limitação de material (ainda não ligadas como construção):** a economia hoje não tem de onde tirar:
+- osso (bloco de osso): nenhum animal da economia solta osso;
+- lã marrom: corante marrom só vem de cacau (selva);
+- lã verde: corante verde só vem de cacto (deserto).
+Por isso as tendas ainda não entram no catálogo; dependem da decisão do dono sobre a origem desses materiais.
+
+**Balões por facção** (dados prontos em `ship_layouts/`; a escolha da nave pela facção é código das naves):
+- `airship_villager`: branco e azul.
+- `airship_pillager`: cinza e preto (já existia).
+- `airship_goblin`: verde e marrom.
+
+![Balões](img/baloes-por-faccao.png)
+
+**Também neste dia:** fundar povoado não é mais recusado por enfeites naturais de outros mods (pedrinhas, chapéu de cogumelo gigante, pedregulho solto). Sinais de gente (plantação, tábua, cerca, porta, vidro, baú, tocha) continuam impedindo. Até 4 blocos estranhos na volta são tolerados; no meio do lote, nenhum. Teste: `FoundingGameTests` (28 testes no jogo passaram).
+
+## Materiais por nível e comerciante (2026-12-13)
+
+Pedido do dono: no começo os Goblins e Ogros usam o que tem em volta (madeira, folhas, pedra, barro, argila). Com o tempo, a vila cresce e passa a usar outros materiais, que um comerciante vem vender.
+
+**Construções do começo** (desde o acampamento):
+
+| Construção | Material | Camas |
+|---|---|---|
+| Cabana de galhos (`lwe_goblin_branch_hut`) | troncos e folhas | 2 |
+| Cabana de barro (`lwe_goblin_mud_hut`) | barro socado, tijolo de barro, terracota (argila cozida) | 2 |
+| Cabana de terracota (`lwe_goblin_badlands_hut`) | terracota vermelha e laranja do chão das terras vermelhas; só é escolhida se o levantamento achar esse chão perto | 2 |
+| Toca de pedra dos Ogros (`lwe_ogre_stone_den`) | pedra bruta, troncos, folhas | 3 |
+
+![Começo](img/goblin-comeco.png)
+
+**Tendas de lã e osso** (`lwe_goblin_tent`, `lwe_ogre_tent`): só numa **Vila** (campo novo `min_tier` nas construções) e só quando o estoque já tem o osso e o corante.
+
+**Comerciante** (`data/livingworld/livingworld/trade/merchant_guild.json`):
+- sai de uma vila de verdade da Guilda dos Mercadores (Villagers), a até 1500 blocos, que não esteja em guerra com a vila visitada;
+- visita vilas a partir de Aldeia, a cada 4 dias;
+- vende o que falta para a construção mais barata que a vila já pode fazer e não tira da região: osso, corante marrom, verde e preto, cacau e cacto;
+- leva sobras como pagamento (couro, ferro, cobre, carvão, lã, trigo, troncos, pedregulho), sempre deixando 32 de cada item e o que as obras pedem; o pagamento vai para o estoque da vila dele;
+- sem vila de comerciante por perto, ninguém aparece: o material não surge do nada.
+- `/lwe settlement info` mostra a última visita e de onde ele viria; `/lwe settlement trader` chama o comerciante na hora (teste).
+
+**Terracota colorida:** coletável onde o chão já é de terracota (terras vermelhas): vermelha, laranja, marrom, amarela, branca, cinza-claro e a comum.
+
+**Sobre tingir:** argila cozida (terracota), concreto e lã só mudam de cor com corante. Por isso o comerciante vende corante. A terracota comum já é marrom-alaranjada sem corante, e a das terras vermelhas já nasce colorida.
+
+**Testes:** `TradeTest` (5 testes: comerciante traz o material e leva sobras; não vem de longe nem em guerra; a vila só compra o que pode pagar; a tenda espera o nível e o material; a visita fica no save). 132 testes da simulação e 28 dentro do jogo passaram. No mod de teste, as 30 construções ficaram construíveis.
+
+**Falta:**
+- comerciante com corpo andando até a vila quando há jogador perto (hoje a visita é só na simulação);
+- casas improvisadas em cavernas (Goblins e Ogros morando em cavernas): planejado, ainda não feito.
+
+## Toca na caverna e floresta escura (2026-12-13)
+
+Pedido: "Os goblins e ogros, eles podem também morar em cavernas. Eles fazem casas ali improvisadas nas cavernas e moram lá."
+
+![Toca na encosta](img/goblin-toca-caverna.png)
+
+- **Toca na caverna** (`lwe_goblin_cave_home`, 7×5×7, 2 camas): paredes e teto de pedregulho com vigas de
+  tronco, frente de tábua com porta e duas janelinhas. Construção original, gerada por `art/goblin_structs.py`.
+- A definição tem `"site": "hillside"`. Uma construção assim não vai para o anel em volta da praça: o
+  planejador usa os lugares de pedra exposta que o levantamento achou (encosta, paredão, boca de caverna),
+  a até 24 blocos além do raio da vila, do mais perto para o mais longe, e tenta as 4 direções da porta.
+- No mundo, o lote só serve se: a porta dá para fora (chão firme e 2 blocos livres na frente); pelo
+  menos 60% das colunas têm rocha por cima do teto; pelo menos metade do volume é rocha; o piso tem apoio
+  em 70% das colunas; e não há árvore, água nem bloco de jogador. A procura desce até 20 blocos a partir
+  do topo da coluna da porta, então também acha a boca de uma caverna embaixo de uma saliência.
+- A obra não aplaina nada em volta: primeiro cava o vão de dentro, bloco a bloco, depois põe paredes,
+  teto e móveis como qualquer outra casa.
+- **Floresta escura:** a fundação recusava quase todo lugar por causa do tronco grosso do Dynamic Trees
+  (`trunk_shell`), dos cogumelos gigantes e das pedrinhas de mods. Agora tronco grosso, chapéu e talo de
+  cogumelo contam como árvore, e blocos estranhos de mod só recusam quando passam de 10 na amostra
+  (antes, 4, e qualquer um no meio já recusava). Plantação, tábua, cerca, porta, vidro, baú e afins
+  continuam recusando na hora.
+- Testes: `CaveHomeTest` (3, simulação) e o GameTest `caveHomeIsDugIntoARockFaceNotIntoAField`
+  (campo aberto não serve; encosta serve com a porta para fora; porta virada para a pedra não serve;
+  cava o vão, constrói, deixa a rocha por cima e não mexe na frente). Total: 135 testes da simulação e
+  29 GameTests passando.

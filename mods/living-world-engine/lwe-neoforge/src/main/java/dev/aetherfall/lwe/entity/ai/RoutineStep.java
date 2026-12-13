@@ -125,6 +125,9 @@ public class RoutineStep extends ExtendedBehaviour<CivilianBody> {
             }
             case WORK -> {
                 WorkKind kind = sim.workNow(p, gameTime).orElse(WorkKind.HAUL); // numa vila pequena, todos ajudam na obra
+                if (kind != WorkKind.FISH && body.fishing != null) dev.aetherfall.lwe.gather.Fisher.stop(body);
+                if (kind == WorkKind.FISH && home.isPresent()
+                        && dev.aetherfall.lwe.gather.Fisher.step(body, level, sim, home.get(), gameTime)) return;
                 if (kind == WorkKind.HERD && home.isPresent()
                         && dev.aetherfall.lwe.gather.Herder.step(body, level, sim, home.get(), gameTime)) return;
                 if (kind == WorkKind.BUILD && home.isPresent()) {

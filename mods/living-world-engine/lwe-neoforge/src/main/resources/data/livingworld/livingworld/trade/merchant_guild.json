@@ -1,0 +1,27 @@
+{
+  "_comentario": "Comerciante da Guilda dos Mercadores (Villagers). Sai de uma vila de verdade da Guilda e visita vilas a até 1500 blocos que não estão em guerra com ela, a cada 4 dias, a partir do nível Aldeia. Traz material que muitas regiões não têm e leva sobras como pagamento. Preço em pontos por item.",
+  "faction": "livingworld:merchant_guild",
+  "every_days": 4,
+  "range": 1500,
+  "sells": [
+    {"item": "minecraft:bone", "price": 1, "per_visit": 64},
+    {"item": "minecraft:brown_dye", "price": 2, "per_visit": 32},
+    {"item": "minecraft:green_dye", "price": 2, "per_visit": 32},
+    {"item": "minecraft:black_dye", "price": 2, "per_visit": 16},
+    {"item": "minecraft:cocoa_beans", "price": 2, "per_visit": 16},
+    {"item": "minecraft:cactus", "price": 1, "per_visit": 16}
+  ],
+  "buys": [
+    {"item": "minecraft:leather", "price": 3, "per_visit": 32},
+    {"item": "minecraft:raw_iron", "price": 4, "per_visit": 16},
+    {"item": "minecraft:raw_copper", "price": 2, "per_visit": 32},
+    {"item": "minecraft:coal", "price": 1, "per_visit": 64},
+    {"item": "minecraft:white_wool", "price": 1, "per_visit": 64},
+    {"item": "minecraft:wheat", "price": 0.5, "per_visit": 128},
+    {"item": "minecraft:oak_log", "price": 0.5, "per_visit": 128},
+    {"item": "minecraft:spruce_log", "price": 0.5, "per_visit": 128},
+    {"item": "minecraft:birch_log", "price": 0.5, "per_visit": 128},
+    {"item": "minecraft:dark_oak_log", "price": 0.5, "per_visit": 128},
+    {"item": "minecraft:cobblestone", "price": 0.1, "per_visit": 256}
+  ]
+}
