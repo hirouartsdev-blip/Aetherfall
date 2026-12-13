@@ -347,6 +347,20 @@ public final class AeroShips {
         return true;
     }
 
+    /** A nave sabe dar ré? (Tem alavanca que inverte a hélice e a força vem da alavanca de aceleração.) */
+    public static boolean canReverse(AeroShip ship) {
+        return ship.reverse != null && ship.engineLever == null && ship.thrust != null;
+    }
+
+    /** Hélice para trás, com força total: a alavanca de ré no contrário do "para a frente". */
+    public static boolean engineBack(ServerLevel level, AeroShip ship) {
+        if (!canReverse(ship)) return false;
+        BlockState r = level.getBlockState(ship.reverse);
+        if (r.getBlock() instanceof LeverBlock lv && r.getValue(LeverBlock.POWERED) == ship.reverseForward)
+            lv.pull(r, level, ship.reverse, null);
+        return lever(level, ship.thrust, 0);
+    }
+
     @Nullable
     public static Boolean engineLever(ServerLevel level, AeroShip ship) {
         if (ship.engineLever == null) {

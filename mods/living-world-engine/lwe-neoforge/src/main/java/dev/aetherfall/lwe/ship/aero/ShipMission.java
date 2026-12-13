@@ -127,6 +127,11 @@ public final class ShipMission {
             dock(level, ship, m, now);
             return;
         }
+        if (ShipRope.phase(ship) != ShipRope.Phase.STOWED) {
+            // Corda ainda de uma ordem anterior: ninguém sai daqui com gente pendurada ou em terra.
+            if (ship.target != null) { ship.target = null; AeroShips.dirty(); }
+            return;
+        }
         // Parada com pouso (carga, passageiros, mercador): perto dela o capitão escolhe um lugar com o casco livre
         // embaixo e vai descendo em rampa até lá (ShipApproach).
         Vec3 aim = stop;
@@ -238,7 +243,7 @@ public final class ShipMission {
             if (ph != ShipRope.Phase.MOORED && ph != ShipRope.Phase.STOWED) m.dockUntil = Math.max(m.dockUntil, now + 20 * 10);
             return;
         }
-        if (ph == ShipRope.Phase.MOORED) {
+        if (ph == ShipRope.Phase.MOORED && !ShipRope.recalling(ship)) {
             // Passageiros que desceram no destino ficam; os outros (e a tripulação) voltam.
             Set<UUID> stay = new HashSet<>();
             if (m.kind == Kind.TRANSPORT && destination)

@@ -53,6 +53,15 @@ public final class ShipRope {
     /** Folga da corda depois de amarrar (blocos além da distância reta): a nave flutua reta, sem ser puxada. */
     private static final double SLACK = 1.5;
 
+    /**
+     * Folga que a corda amarrada deve ter: quanto mais alta a nave, mais ela balança e anda com o vento e o queimador,
+     * então mais corda sobrando (um quarto da altura, no mínimo 3 blocos). Sem isso a corda fica esticada e puxa a
+     * nave para o poste.
+     */
+    static double slackFor(double drop) {
+        return Math.max(3, SLACK + 0.25 * Math.max(0, drop));
+    }
+
     /** Escalada pela corda: blocos por tick. */
     private static final double SLIDE = 0.11, CLIMB = 0.085;
     /** Os pés ficam este tanto abaixo do ponto da corda em que a mão está. */
@@ -87,7 +96,7 @@ public final class ShipRope {
         final Set<UUID> ashore = new HashSet<>();
         BlockPos post; // conector do poste em terra
         int timer, stall;
-        boolean recall, riderAtEdge;
+        boolean recall, riderAtEdge, paying, recallWhenMoored;
         @Nullable Vec3 apex;
         final Map<UUID, Long> stroll = new HashMap<>();
         double lastHookY = Double.NaN;
@@ -100,6 +109,12 @@ public final class ShipRope {
     private static final Map<Integer, Op> OPS = new HashMap<>();
 
     /** Fase da corda agora (STOWED se nunca foi usada). */
+    /** Já chamou a tripulação de volta (esperando todos subirem)? */
+    public static boolean recalling(AeroShip ship) {
+        Op o = OPS.get(ship.id);
+        return o != null && o.recall;
+    }
+
     public static Phase phase(AeroShip ship) {
         Op o = OPS.get(ship.id);
         return o == null ? Phase.STOWED : o.phase;
@@ -440,6 +455,28 @@ public final class ShipRope {
         return "descendo: " + name(o.rider) + " vai no gancho, " + name(o.cranker) + " gira a manivela, mais " + o.down.size() + " descem depois";
     }
 
+    /**
+     * A nave recebeu outra ordem (missão parada ou trocada): desfaz a descida que ainda não pôs ninguém para fora
+     * e chama de volta quem já está em terra. Se a corda está no meio da descida, termina de amarrar e já chama de
+     * volta. Sem isso a operação velha continuava e alguém montava no gancho com a nave indo para outro lugar.
+     */
+    public static String cancel(ServerLevel level, AeroShip ship) {
+        Op o = OPS.get(ship.id);
+        if (o == null || o.phase == Phase.STOWED) return "corda recolhida";
+        switch (o.phase) {
+            case SETTLING, RIDER_TO_HOOK -> {
+                abort(level, ship, o, "a nave recebeu outra ordem");
+                return "descida cancelada";
+            }
+            case MOORED -> { return embark(level, ship); }
+            case UNTYING, RAISING -> { return "a corda já está subindo"; }
+            default -> {
+                o.recallWhenMoored = true;
+                return "termina de amarrar e chama todos de volta";
+            }
+        }
+    }
+
     public static String embark(ServerLevel level, AeroShip ship) {
         return embark(level, ship, Set.of());
     }
@@ -489,7 +526,15 @@ public final class ShipRope {
             // Reinício com a corda amarrada no poste: solta a ponta (vira gancho de novo) e desmonta o poste,
             // senão a nave fica presa ao chão e a corda não serve mais para nada.
             BlockPos mp = ship.moorPost;
-            BlockPos hook = FreeRope.release(level, mp, Vec3.atCenterOf(mp).add(0, 1.2, 0));
+            // Gancho novo junto da portinhola: a corda volta curta, como recolhida. Soltar a ponta lá no poste deixava
+            // a corda do comprimento de amarrada, pendurada, e quem montava no gancho era jogado longe pela nave.
+            BlockPos hook = null;
+            if (ship.board != null && ship.crank != null && ship.crankPost != null) {
+                Direction out = Direction.getNearest(ship.crank.getX() - ship.crankPost.getX(), 0, ship.crank.getZ() - ship.crankPost.getZ());
+                BlockPos at = BlockPos.containing(FreeRope.worldPos(level, ship.board.relative(out)));
+                if (level.getBlockState(at).isAir()) hook = FreeRope.spawnHook(level, ship.winch, at);
+            }
+            if (hook == null) hook = FreeRope.release(level, mp, Vec3.atCenterOf(mp).add(0, 1.2, 0));
             if (hook != null) {
                 ship.hook = hook;
                 level.destroyBlock(mp, false);
@@ -663,13 +708,14 @@ public final class ShipRope {
         List<Vec3> rope = ropePoints(level, ship);
         if (rope.size() >= 2) shoreLeave(level, ship, o, rope.get(rope.size() - 1), now);
         Optional<Vec3> winch = AeroShips.worldPos(level, ship, ship.winch);
-        boolean done = rope.size() < 2 || winch.isEmpty() || ++o.timer > 400
-                || length(rope) >= winch.get().distanceTo(Vec3.atCenterOf(o.post)) + SLACK;
+        boolean done = rope.size() < 2 || winch.isEmpty() || ++o.timer > 1200
+                || length(rope) >= winch.get().distanceTo(Vec3.atCenterOf(o.post)) + slackFor(winch.get().y - o.post.getY());
         if (!done) { crank(level, ship, o, false); return; }
         crankerStandBy(level, ship, o);
         o.phase = Phase.MOORED;
         o.status = "nave ancorada";
         say(ship, "nave ancorada com folga na corda");
+        if (o.recallWhenMoored) { o.down.clear(); say(ship, embark(level, ship)); }
     }
 
     private static void moored(ServerLevel level, AeroShip ship, Op o, long now) {
@@ -700,6 +746,18 @@ public final class ShipRope {
             }
         }
         shoreLeave(level, ship, o, rope.get(rope.size() - 1), now);
+        // A nave anda um pouco ancorada (vento, queimador): se a corda começa a esticar e o manivelista ainda está a
+        // bordo e livre, ele solta mais até voltar a ter folga.
+        Optional<Vec3> w = AeroShips.worldPos(level, ship, ship.winch);
+        if (w.isPresent() && o.post != null && o.cranker != null && !o.ashore.contains(o.cranker)
+                && o.climbing.stream().noneMatch(c -> c.id.equals(o.cranker))) {
+            double need = w.get().distanceTo(Vec3.atCenterOf(o.post));
+            double slack = slackFor(w.get().y - o.post.getY());
+            double have = length(rope);
+            if (have < need + slack * 0.5) o.paying = true;
+            else if (have >= need + slack) o.paying = false;
+            if (o.paying) { crank(level, ship, o, false); o.status = name(o.cranker) + " soltando mais corda (estava esticando)"; }
+        } else o.paying = false;
         if (!o.climbing.isEmpty()) {
             Climber c = o.climbing.get(0);
             o.status = name(c.id) + (c.down ? " descendo pela corda" : (c.step == Step.WALK_TO_ROPE ? " voltando para a corda" : c.step == Step.JUMP ? " pulando para o convés" : " subindo pela corda"));
@@ -767,7 +825,7 @@ public final class ShipRope {
         Vec3 edge = ShipCrew.at(level, ship, board(ship));
         if (edge == null) return false;
         b.setDuty(edge, look);
-        if (b.catching()) return false; // escorregou: deixa ele subir de volta (até a beirada) antes de seguir
+        if (b.catching()) return b.clinging() && b.distanceToPostSqr() < 0.1; // escorregou: sobe de volta antes; segurando na beirada já serve
         b.setClimb(null);
         return b.distanceToPostSqr() < 0.1 && Math.abs(b.getY() - edge.y) < 0.7;
     }
@@ -937,8 +995,8 @@ public final class ShipRope {
         if (at == null) return;
         k.setDuty(at, handle);
         k.keepAboard();
-        if (k.catching()) return; // escorregou da manivela: primeiro volta para o posto
-        k.setClimb(null);
+        if (k.catching() && !k.clinging()) return; // escorregou da manivela: primeiro volta para o posto
+        if (!k.catching()) k.setClimb(null); // segurando na amurada, gira assim mesmo
         if (k.distanceToPostSqr() > 0.6) return;
         if (level.getBlockEntity(ship.crank) instanceof HandCrankBlockEntity hc) {
             hc.turn(back);

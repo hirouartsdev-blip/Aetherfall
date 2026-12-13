@@ -296,6 +296,8 @@ public final class ShipCommands {
         }
         // Começa indo para o primeiro ponto (de onde sai a carga ou os passageiros).
         m.leg = 0;
+        String rope = ShipRope.cancel(c.getSource().getLevel(), s);
+        if (!rope.equals("corda recolhida")) dev.aetherfall.lwe.LivingWorld.LOG.info("Living World: nave {}: missão nova; corda: {}", s.id, rope);
         s.mission = m;
         s.target = m.stops.get(0);
         s.resume = null;
@@ -322,8 +324,9 @@ public final class ShipCommands {
         AeroShip s = ship(c);
         s.mission = null;
         s.target = null;
+        String rope = ShipRope.cancel(c.getSource().getLevel(), s);
         AeroShips.dirty();
-        c.getSource().sendSuccess(() -> Component.literal("Nave " + s.id + " fora de serviço"), true);
+        c.getSource().sendSuccess(() -> Component.literal("Nave " + s.id + " fora de serviço (" + rope + ")"), true);
         return 1;
     }
 

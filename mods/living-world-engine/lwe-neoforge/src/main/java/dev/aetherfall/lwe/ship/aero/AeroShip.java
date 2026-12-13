@@ -104,7 +104,7 @@ public final class AeroShip {
     String combat = "";
     @Nullable UUID alarmTarget;
     /** Lugar de folga de cada tripulante fora do posto (troca de tempos em tempos). */
-    final java.util.Map<UUID, Integer> idleSpot = new java.util.HashMap<>();
+    final java.util.Map<UUID, BlockPos> idleSpot = new java.util.HashMap<>();
     long idleShuffle;
 
     /**
@@ -184,6 +184,9 @@ public final class AeroShip {
     /** Altura extra que o capitão pede quando a nave fica presa (transitória). */
     double climb = 0;
     long stuckSince = -1;
+    /** Dando ré até este tick (bateu de frente ou ia bater); e se a hélice está invertida agora. */
+    transient long backUntil;
+    transient boolean backing;
     double fallPeak;
     @Nullable UUID lastCaptain;
     String status = "";

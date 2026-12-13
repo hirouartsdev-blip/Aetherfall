@@ -163,7 +163,7 @@ final class ShipCrew {
         Vec3 v = AeroShips.velocity(body);
         double targetY;
         float helm = 0;
-        boolean engineOn = false;
+        boolean engineOn = false, back = false;
         String doing;
         net.minecraft.world.entity.Entity enemy = engageTarget(level, ship, now);
         if (enemy != null) {
@@ -215,6 +215,13 @@ final class ShipCrew {
                     if (safe > pos.y() + 4) {
                         engineOn = false;
                         landNote = " · ia bater: sobe antes de seguir";
+                        // Ainda embalada para a frente: só desligar não basta, dá ré para frear (se a nave tem ré).
+                        double rad = Math.toRadians(AeroShips.yaw(body, ship));
+                        double ahead = -Math.sin(rad) * v.x + Math.cos(rad) * v.z;
+                        if (AeroShips.canReverse(ship) && ahead > 0.4) {
+                            back = true;
+                            landNote = " · ia bater: dá ré e sobe antes de seguir";
+                        }
                     }
                 } else if (wantY < ship.routeY - 1) {
                     landNote = " · descendo em rampa para pousar";
@@ -226,11 +233,14 @@ final class ShipCrew {
                 else if (now - ship.stuckSince > 200 && ship.climb < 40) {
                     ship.climb += 8;
                     ship.stuckSince = now;
-                    LivingWorld.LOG.info("Living World: nave {} presa, o capitão sobe mais {} blocos", ship.id, 8);
+                    if (AeroShips.canReverse(ship)) ship.backUntil = now + 100; // bateu de frente: recua um pouco enquanto sobe
+                    LivingWorld.LOG.info("Living World: nave {} presa, o capitão sobe mais {} blocos{}", ship.id, 8,
+                            AeroShips.canReverse(ship) ? " e dá ré" : "");
                 }
             } else if (hs > 0.4) {
                 ship.stuckSince = -1;
             }
+            if (now < ship.backUntil) { back = true; landNote += " · bateu de frente: dando ré"; }
             doing = String.format(java.util.Locale.ROOT, "rumo a %.0f %.0f %.0f (%.0f blocos, desvio %.0f°)", ship.target.x, ship.target.y, ship.target.z, dist, err) + landNote;
             if (dist <= ARRIVE) {
                 ship.holdY = targetY;
@@ -258,7 +268,14 @@ final class ShipCrew {
         AeroShips.helm(level, ship, helm);
         captain.holdHelm(helm); // mãos no volante, braços girando com ele
         Boolean lever = AeroShips.engineLever(level, ship);
-        if (lever != null && lever != engineOn) AeroShips.engineLever(level, ship, engineOn);
+        if (back) {
+            if (!ship.backing) LivingWorld.LOG.info("Living World: nave {}: {} inverte a hélice e dá ré", ship.id, captain.getName().getString());
+            AeroShips.engineBack(level, ship);
+            ship.backing = true;
+        } else if (ship.backing || lever != null && lever != engineOn) {
+            AeroShips.engineLever(level, ship, engineOn); // também volta a alavanca de ré para "a frente"
+            ship.backing = false;
+        }
         // Altitude: o ar quente demora uns segundos a responder e um ponto da alavanca é grosso demais (num a
         // nave desce, no seguinte já sobe rápido). Se o capitão mexesse só olhando a velocidade de agora, a nave
         // ficava subindo e descendo sem parar. Então ele:
@@ -377,15 +394,43 @@ final class ShipCrew {
 
     /** Fora do posto: conserta o que faltar; se não há nada, fica num lugar de folga do convés. */
     private static void idle(ServerLevel level, AeroShip ship, CivilianBody b, UUID id, List<BlockPos> free) {
-        BlockPos spot = free.isEmpty() ? ship.post : free.get(Math.floorMod(ship.idleSpot.computeIfAbsent(id, k -> level.random.nextInt(1000)), free.size()));
+        BlockPos spot = free.isEmpty() ? ship.post : idleSpot(level, ship, id, free);
         if (!ShipRepair.work(level, ship, b, id, spot)) b.setDuty(at(level, ship, spot), null);
     }
 
-    /** De tempos em tempos (30 s) cada um troca de lugar de folga: andam pelo convés em vez de ficarem parados. */
+    /**
+     * Lugar de folga: um ponto livre do convés longe dos colegas (pelo menos 3 blocos, se der), sorteado entre os
+     * que servem. Antes era "número sorteado módulo tamanho da lista", e a lista segue a ordem dos blocos: quem
+     * sorteava números perto ficava no bloco vizinho, e todo mundo se amontoava num canto.
+     */
+    private static BlockPos idleSpot(ServerLevel level, AeroShip ship, UUID id, List<BlockPos> free) {
+        BlockPos have = ship.idleSpot.get(id);
+        if (have != null && free.contains(have)) return have;
+        List<BlockPos> others = new ArrayList<>();
+        for (var e : ship.idleSpot.entrySet()) if (!e.getKey().equals(id) && ship.crew.contains(e.getKey())) others.add(e.getValue());
+        BlockPos pick = null;
+        for (double minD : new double[] {9, 4, 2.25, 0}) { // 3 blocos, 2, 1,5, qualquer um
+            List<BlockPos> ok = new ArrayList<>();
+            for (BlockPos f : free) {
+                boolean far = true;
+                for (BlockPos o : others) if (o.distSqr(f) < minD || o.equals(f)) { far = false; break; }
+                if (far) ok.add(f);
+            }
+            if (!ok.isEmpty()) { pick = ok.get(level.random.nextInt(ok.size())); break; }
+        }
+        if (pick == null) pick = free.get(level.random.nextInt(free.size()));
+        ship.idleSpot.put(id, pick);
+        return pick;
+    }
+
+    /** De tempos em tempos (30 s) um da folga troca de lugar: andam pelo convés em vez de ficarem parados. */
     private static void reshuffleIdle(AeroShip ship, long now) {
         if (now - ship.idleShuffle < 600) return;
         ship.idleShuffle = now;
-        ship.idleSpot.replaceAll((k, v) -> v + 1 + (int) (Math.random() * 3));
+        ship.idleSpot.keySet().removeIf(k -> !ship.crew.contains(k));
+        if (ship.idleSpot.isEmpty()) return;
+        List<UUID> ids = new ArrayList<>(ship.idleSpot.keySet());
+        ship.idleSpot.remove(ids.get((int) (Math.random() * ids.size()))); // escolhe outro lugar longe dos colegas
     }
 
     /** Tira a luneta de quem não é mais vigia. */

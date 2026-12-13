@@ -704,8 +704,13 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
      * Tripulante de convés (o {@link dev.aetherfall.lwe.ship.aero.ShipCrew} renova isto enquanto cuida dele): se
      * escorregar da nave, se agarra e sobe de volta ao posto, em vez de cair até o chão.
      */
-    private int keepAboardUntil, catchStart;
+    private int keepAboardUntil, catchStart, lastCatchEnd = -1000;
     private boolean catching;
+    /**
+     * Voltou ao posto e escorregou de novo logo em seguida (o posto não tem chão firme: portinhola aberta, beirada
+     * que o Sable perdeu): em vez de cair em laço, fica segurando na amurada, no posto, até sair de lá.
+     */
+    private boolean clinging;
     /** Subida de quem escorregou: mais rápida que a da corda, para alcançar a nave andando. */
     private static final double CATCH_SPEED = 0.45;
 
@@ -729,6 +734,7 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
     public void setClimb(@javax.annotation.Nullable net.minecraft.world.phys.Vec3 target) {
         if (target == null && climbTarget != null) softLanding = true;
         catching = false; // a corda (ou quem chamou) assume a escalada
+        clinging = false;
         this.climbTarget = target;
         if (target == null) setOnRope(null);
         if (target == null && isNoGravity()) {
@@ -762,6 +768,11 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
         return catching;
     }
 
+    /** Segurando na amurada no posto (sem chão firme embaixo): está no lugar, só não solta. */
+    public boolean clinging() {
+        return clinging;
+    }
+
     public boolean climbing() {
         return climbTarget != null;
     }
@@ -779,14 +790,22 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
             dev.aetherfall.lwe.LivingWorld.LOG.info("Living World: {} escorregou da nave e se agarrou (em {} -> posto {})", getName().getString(), position(), dutyPost);
         }
         if (catching) {
-            if (dutyPost == null || tickCount - catchStart > 600) {
+            if (dutyPost == null || tickCount - catchStart > 600 || clinging && tickCount >= keepAboardUntil) {
                 catching = false;
                 setClimb(null);
+                lastCatchEnd = tickCount;
             } else {
                 climbTarget = dutyPost;
                 if (position().distanceToSqr(dutyPost) < 0.09) {
-                    catching = false;
-                    setClimb(null);
+                    if (clinging || tickCount - lastCatchEnd < 80) {
+                        if (!clinging) dev.aetherfall.lwe.LivingWorld.LOG.info("Living World: {} escorregou de novo; fica segurando na amurada", getName().getString());
+                        clinging = true;
+                        catchStart = tickCount;
+                    } else {
+                        catching = false;
+                        setClimb(null);
+                        lastCatchEnd = tickCount;
+                    }
                 }
             }
         }
