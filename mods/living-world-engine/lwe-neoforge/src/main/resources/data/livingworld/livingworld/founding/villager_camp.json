@@ -1,0 +1,17 @@
+{
+  "faction": "livingworld:merchant_guild",
+  "biomes": ["#minecraft:has_structure/village_plains", "#minecraft:has_structure/village_savanna",
+             "#minecraft:has_structure/village_taiga", "#minecraft:has_structure/village_snowy",
+             "#minecraft:has_structure/village_desert", "minecraft:meadow", "minecraft:forest", "minecraft:birch_forest"],
+  "weight": 10,
+  "members": [
+    {"species": "livingworld:villager", "profession": "livingworld:builder", "count": 2},
+    {"species": "livingworld:villager", "profession": "livingworld:gatherer", "count": 2},
+    {"species": "livingworld:villager", "profession": "livingworld:farmer", "count": 2},
+    {"species": "livingworld:villager", "profession": "livingworld:guard", "count": 1},
+    {"species": "livingworld:villager", "profession": "livingworld:herder", "count": 1}
+  ],
+  "names": ["Vila do Vale", "Campina Alta", "Pouso do Rio", "Ponte Velha", "Trigal", "Vau das Pedras", "Colina Verde", "Recanto"],
+  "provision": "minecraft:bread",
+  "provision_days": 12
+}

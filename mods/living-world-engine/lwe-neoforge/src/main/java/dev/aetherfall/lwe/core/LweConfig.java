@@ -55,6 +55,12 @@ public final class LweConfig {
     public static final ModConfigSpec.IntValue MINING_CARRY;
     public static final ModConfigSpec.IntValue LOOKOUT_RANGE;
     public static final ModConfigSpec.BooleanValue ENGAGE;
+    public static final ModConfigSpec.BooleanValue FOUNDING_ENABLED;
+    public static final ModConfigSpec.IntValue FOUNDING_INTERVAL_MINUTES;
+    public static final ModConfigSpec.IntValue FOUNDING_MAX_SETTLEMENTS;
+    public static final ModConfigSpec.IntValue FOUNDING_MIN_DISTANCE;
+    public static final ModConfigSpec.IntValue FOUNDING_PLAYER_MIN;
+    public static final ModConfigSpec.IntValue FOUNDING_PLAYER_MAX;
     public static final ModConfigSpec.IntValue ENGAGE_LEASH;
 
     static {
@@ -67,6 +73,20 @@ public final class LweConfig {
                 .defineInRange("tickBudgetMicros", 2000, 100, 20000);
         MAX_PERSONAS = b.comment("Limite de NPCs (Personas) vivos no servidor inteiro.")
                 .defineInRange("maxPersonas", 2000, 0, 100000);
+        b.pop();
+
+        b.comment("Povoados que surgem sozinhos no mundo (tipos em data/<ns>/livingworld/founding/)").push("founding");
+        FOUNDING_ENABLED = b.comment("Liga o surgimento de povoados novos.").define("enabled", true);
+        FOUNDING_INTERVAL_MINUTES = b.comment("Minutos reais entre uma tentativa e outra.")
+                .defineInRange("intervalMinutes", 15, 1, 1440);
+        FOUNDING_MAX_SETTLEMENTS = b.comment("Máximo de assentamentos no servidor inteiro (os criados por comando contam).")
+                .defineInRange("maxSettlements", 24, 0, 1000);
+        FOUNDING_MIN_DISTANCE = b.comment("Distância mínima, em blocos, entre dois assentamentos.")
+                .defineInRange("minDistance", 400, 64, 10000);
+        FOUNDING_PLAYER_MIN = b.comment("Um povoado novo surge a pelo menos esta distância de qualquer jogador (ninguém o vê aparecer).")
+                .defineInRange("playerMinDistance", 96, 32, 1000);
+        FOUNDING_PLAYER_MAX = b.comment("E no máximo a esta distância de algum jogador: só em área já carregada, sem forçar chunks.")
+                .defineInRange("playerMaxDistance", 160, 48, 2000);
         b.pop();
 
         b.comment("Guerra em terra entre assentamentos").push("war");

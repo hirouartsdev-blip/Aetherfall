@@ -23,6 +23,7 @@ import dev.aetherfall.lwe.sim.time.BudgetScheduler;
 import dev.aetherfall.lwe.sim.world.WorldSim;
 import dev.aetherfall.lwe.world.DimensionKeys;
 import net.minecraft.commands.CommandSourceStack;
+import net.minecraft.core.BlockPos;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.SharedSuggestionProvider;
 import net.minecraft.commands.arguments.ResourceLocationArgument;
@@ -84,6 +85,9 @@ public final class LweCommands {
                 .then(Commands.literal("mine")
                         .then(Commands.literal("list").executes(LweCommands::mineList))
                         .then(Commands.literal("send").executes(LweCommands::mineSend)))
+                .then(Commands.literal("found")
+                        .then(Commands.literal("here").executes(LweCommands::foundHere))
+                        .then(Commands.literal("now").executes(LweCommands::foundNow)))
                 .then(Commands.literal("settlement")
                         .then(Commands.literal("create")
                                 .then(Commands.argument("name", StringArgumentType.string())
@@ -588,6 +592,30 @@ public final class LweCommands {
         LweServer.get().ifPresent(LweServer::markDirty);
         int n = moved;
         c.getSource().sendSuccess(() -> Component.literal("Assentamento " + name + " criado com " + n + " moradores"), true);
+        return 1;
+    }
+
+    /** Tenta fundar um povoado exatamente aqui, com as mesmas regras do surgimento natural (menos a distância do jogador). */
+    private static int foundHere(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
+        var founder = LweServer.get().flatMap(LweServer::founder).orElseThrow(() -> new SimpleCommandExceptionType(Component.literal("Simulação desligada")).create());
+        BlockPos at = BlockPos.containing(c.getSource().getPosition());
+        var why = dev.aetherfall.lwe.world.Founder.terrainWhyNot(c.getSource().getLevel(), at);
+        if (why.isPresent()) throw new SimpleCommandExceptionType(Component.literal("Não dá para fundar aqui: " + why.get())).create();
+        var r = founder.tryAt(c.getSource().getLevel(), at, LweServer.foundingDefinitions(), now(c))
+                .orElseThrow(() -> new SimpleCommandExceptionType(Component.literal("Nenhum tipo de povoado serve para este bioma, ou o limite de NPCs foi atingido")).create());
+        c.getSource().sendSuccess(() -> Component.literal("Surgiu " + r.settlement().name() + " · " + dev.aetherfall.lwe.sim.settlement.Founding.describe(r.def())), true);
+        return 1;
+    }
+
+    /** Uma rodada do surgimento natural agora, perto de um jogador qualquer. */
+    private static int foundNow(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
+        var founder = LweServer.get().flatMap(LweServer::founder).orElseThrow(() -> new SimpleCommandExceptionType(Component.literal("Simulação desligada")).create());
+        var s = founder.attempt(now(c));
+        if (s.isEmpty()) {
+            c.getSource().sendSuccess(() -> Component.literal("Nenhum lugar bom achado nesta rodada (ou limite de assentamentos atingido)"), false);
+            return 0;
+        }
+        c.getSource().sendSuccess(() -> Component.literal("Surgiu " + s.get().name() + " em " + s.get().center()), true);
         return 1;
     }
 }

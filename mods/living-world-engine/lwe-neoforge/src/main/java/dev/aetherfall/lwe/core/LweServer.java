@@ -38,6 +38,10 @@ public final class LweServer {
     private static volatile List<AnimalDef> animals = List.of();
     private static volatile List<GatherDef> gatherables = List.of();
     private static volatile List<BuildingDef> buildingDefs = List.of();
+    private static volatile List<dev.aetherfall.lwe.sim.settlement.FoundingDef> foundingDefs = List.of();
+
+    public static void setFoundingDefinitions(List<dev.aetherfall.lwe.sim.settlement.FoundingDef> defs) { foundingDefs = List.copyOf(defs); }
+    public static List<dev.aetherfall.lwe.sim.settlement.FoundingDef> foundingDefinitions() { return foundingDefs; }
     /** Blocos de cada construção, na ordem de obra (só do lado do jogo; a simulação vê o BuildingPlan). */
     private final java.util.Map<Key, Blueprint> blueprintBlocks = new java.util.HashMap<>();
     private dev.aetherfall.lwe.build.WoodPalettes woodPalettes = new dev.aetherfall.lwe.build.WoodPalettes(java.util.Map.of());
@@ -48,6 +52,7 @@ public final class LweServer {
     private final EmbodimentManager embodiment;
     private final BudgetScheduler scheduler;
     private final RegionSurveyor surveyor;
+    private final dev.aetherfall.lwe.world.Founder founder;
     private final dev.aetherfall.lwe.build.BuildPlacer placer;
     private final dev.aetherfall.lwe.gather.WoodCutter woodCutter;
     private final dev.aetherfall.lwe.gather.Herder herder;
@@ -65,6 +70,7 @@ public final class LweServer {
         this.placer = sim == null ? null : new dev.aetherfall.lwe.build.BuildPlacer(server, sim, scheduler);
         this.woodCutter = sim == null ? null : new dev.aetherfall.lwe.gather.WoodCutter(server, sim, scheduler);
         this.herder = sim == null ? null : new dev.aetherfall.lwe.gather.Herder(server, sim, scheduler);
+        this.founder = sim == null ? null : new dev.aetherfall.lwe.world.Founder(server, sim, scheduler);
         if (sim != null) {
             sim.setCatalog(ItemCatalogs.fromRegistry());
             sim.setLifeConfig(LweConfig.lifeConfig());
@@ -309,6 +315,7 @@ public final class LweServer {
     public Optional<dev.aetherfall.lwe.gather.WoodCutter> woodCutter() { return Optional.ofNullable(woodCutter); }
     public Optional<dev.aetherfall.lwe.gather.Herder> herder() { return Optional.ofNullable(herder); }
     public Optional<RegionSurveyor> surveyor() { return Optional.ofNullable(surveyor); }
+    public Optional<dev.aetherfall.lwe.world.Founder> founder() { return Optional.ofNullable(founder); }
     public LweSavedData saved() { return saved; }
     public BudgetScheduler scheduler() { return scheduler; }
     public long lastTickNanos() { return lastTickNanos; }

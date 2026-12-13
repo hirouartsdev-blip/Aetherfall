@@ -417,7 +417,7 @@ public final class BuildPlacer {
     }
 
     /** Tronco, folha, ou partes de árvore do Dynamic Trees: a obra nunca derruba árvore. */
-    static boolean tree(BlockState st) {
+    public static boolean tree(BlockState st) {
         return st.is(BlockTags.LOGS) || st.is(BlockTags.LEAVES) || st.is(DT_BRANCHES) || st.is(DT_LEAVES) || st.is(DT_ROOTY_SOIL);
     }
 

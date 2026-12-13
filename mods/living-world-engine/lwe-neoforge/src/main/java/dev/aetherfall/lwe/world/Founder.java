@@ -1,0 +1,169 @@
+package dev.aetherfall.lwe.world;
+
+import dev.aetherfall.lwe.LivingWorld;
+import dev.aetherfall.lwe.build.BuildPlacer;
+import dev.aetherfall.lwe.core.LweConfig;
+import dev.aetherfall.lwe.core.LweServer;
+import dev.aetherfall.lwe.sim.settlement.Founding;
+import dev.aetherfall.lwe.sim.settlement.FoundingDef;
+import dev.aetherfall.lwe.sim.settlement.Settlement;
+import dev.aetherfall.lwe.sim.space.Location;
+import dev.aetherfall.lwe.sim.time.Budget;
+import dev.aetherfall.lwe.sim.time.BudgetScheduler;
+import dev.aetherfall.lwe.sim.world.WorldSim;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Holder;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.level.biome.Biome;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.levelgen.Heightmap;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Optional;
+import java.util.SplittableRandom;
+import java.util.function.Predicate;
+
+/**
+ * Povoados que surgem sozinhos. De tempos em tempos, perto de um jogador (mas fora da vista dele), procura um
+ * lugar já carregado: chão firme e seco, quase plano, sem nenhuma construção de jogador em volta e longe das
+ * outras vilas. O tipo de povoado sai do bioma (arquivos em {@code founding/}). Nunca carrega chunk (regra 16).
+ */
+public final class Founder {
+    /** Tentativas de lugar por rodada; cada uma olha umas 80 colunas. */
+    static final int TRIES = 8;
+    /** Raio olhado em volta do lugar: plano e sem nada de jogador. */
+    static final int CHECK_RADIUS = 14;
+    static final int MAX_SLOPE = 5;
+    static final int RADIUS = 64;
+
+    private final MinecraftServer server;
+    private final WorldSim sim;
+    private final SplittableRandom random = new SplittableRandom();
+    private long nextTry = -1;
+
+    public Founder(MinecraftServer server, WorldSim sim, BudgetScheduler scheduler) {
+        this.server = server;
+        this.sim = sim;
+        scheduler.register("livingworld:founding", 20 * 30, 17, this::slice);
+    }
+
+    private boolean slice(long now, Budget budget) {
+        if (!LweConfig.FOUNDING_ENABLED.get()) return true;
+        if (nextTry < 0) nextTry = now + interval();
+        if (now < nextTry) return true;
+        nextTry = now + interval();
+        attempt(now).ifPresent(s -> LivingWorld.LOG.info("Living World: surgiu o povoado {} ({}) em {}", s.name(),
+                s.faction().map(Object::toString).orElse("-"), s.center()));
+        return true;
+    }
+
+    private static long interval() {
+        return LweConfig.FOUNDING_INTERVAL_MINUTES.get() * 60L * 20L;
+    }
+
+    /** Uma rodada: escolhe um jogador e tenta achar lugar perto dele. */
+    public Optional<Settlement> attempt(long now) {
+        if (sim.communities().settlements().size() >= LweConfig.FOUNDING_MAX_SETTLEMENTS.get()) return Optional.empty();
+        List<FoundingDef> defs = LweServer.foundingDefinitions();
+        if (defs.isEmpty()) return Optional.empty();
+        List<ServerPlayer> players = new ArrayList<>(server.overworld().players().stream().filter(p -> !p.isSpectator()).toList());
+        if (players.isEmpty()) return Optional.empty();
+        ServerPlayer who = players.get(random.nextInt(players.size()));
+        for (int i = 0; i < TRIES; i++) {
+            double a = random.nextDouble() * Math.PI * 2;
+            int min = LweConfig.FOUNDING_PLAYER_MIN.get(), max = Math.max(min + 1, LweConfig.FOUNDING_PLAYER_MAX.get());
+            double d = min + random.nextDouble() * (max - min);
+            BlockPos at = BlockPos.containing(who.getX() + Math.cos(a) * d, 0, who.getZ() + Math.sin(a) * d);
+            Optional<Settlement> s = tryAt(server.overworld(), at, defs, now).map(Result::settlement);
+            if (s.isPresent()) return s;
+        }
+        return Optional.empty();
+    }
+
+    public record Result(Settlement settlement, FoundingDef def) {}
+
+    /** Tenta fundar exatamente aqui (comando de administrador também usa). */
+    public Optional<Result> tryAt(ServerLevel level, BlockPos column, List<FoundingDef> defs, long now) {
+        Optional<String> why = whyNot(level, column);
+        if (why.isPresent()) return Optional.empty();
+        // O chão de verdade: desce por tronco e ar até a terra (numa floresta, a altura do mapa é a copa).
+        BlockPos ground = new BlockPos(column.getX(), level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, column.getX(), column.getZ()) - 1, column.getZ());
+        while (ground.getY() > level.getMinBuildHeight() && (level.getBlockState(ground).isAir() || BuildPlacer.tree(level.getBlockState(ground))))
+            ground = ground.below();
+        BlockPos center = ground.above();
+        Location loc = DimensionKeys.location(level, net.minecraft.world.phys.Vec3.atBottomCenterOf(center));
+        Holder<Biome> biome = level.getBiome(center);
+        Optional<FoundingDef> def = Founding.pick(defs, matches(biome), random);
+        if (def.isEmpty()) return Optional.empty();
+        String name = Founding.name(def.get(), sim.communities(), random);
+        Optional<Settlement> s = Founding.found(sim, def.get(), loc, RADIUS, name, now);
+        if (s.isEmpty()) return Optional.empty();
+        LweServer.get().flatMap(LweServer::surveyor).ifPresent(sv -> sv.requestNow(s.get()));
+        LweServer.get().ifPresent(LweServer::markDirty);
+        return Optional.of(new Result(s.get(), def.get()));
+    }
+
+    /** Por que não dá para fundar aqui; vazio: dá. */
+    public Optional<String> whyNot(ServerLevel level, BlockPos column) {
+        int cx = column.getX(), cz = column.getZ();
+        // Antes de olhar o terreno: só área carregada (nunca consultar chunk descarregado, isso o carregaria).
+        if (!level.hasChunk(cx >> 4, cz >> 4)) return Optional.of("área não carregada");
+        Location here = DimensionKeys.location(level, net.minecraft.world.phys.Vec3.atBottomCenterOf(column));
+        if (!Founding.farFromSettlements(sim.communities(), here, LweConfig.FOUNDING_MIN_DISTANCE.get()))
+            return Optional.of("outra vila perto");
+        for (ServerPlayer p : level.players()) {
+            double dx = p.getX() - cx, dz = p.getZ() - cz;
+            if (dx * dx + dz * dz < sq(LweConfig.FOUNDING_PLAYER_MIN.get()) && !p.isSpectator()) return Optional.of("jogador perto");
+        }
+        return terrainWhyNot(level, column);
+    }
+
+    /** Só o terreno: carregado, natural em volta, chão firme e quase plano no meio. Vazio: serve. */
+    public static Optional<String> terrainWhyNot(ServerLevel level, BlockPos column) {
+        int cx = column.getX(), cz = column.getZ();
+        for (int dx = -CHECK_RADIUS; dx <= CHECK_RADIUS + 15; dx += 16) for (int dz = -CHECK_RADIUS; dz <= CHECK_RADIUS + 15; dz += 16)
+            if (!level.hasChunk((cx + Math.min(dx, CHECK_RADIUS)) >> 4, (cz + Math.min(dz, CHECK_RADIUS)) >> 4)) return Optional.of("área não carregada");
+        int lo = Integer.MAX_VALUE, hi = Integer.MIN_VALUE;
+        for (int dx = -CHECK_RADIUS; dx <= CHECK_RADIUS; dx += 2) for (int dz = -CHECK_RADIUS; dz <= CHECK_RADIUS; dz += 2) {
+            int x = cx + dx, z = cz + dz;
+            int top = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z);
+            BlockPos ground = new BlockPos(x, top - 1, z);
+            BlockState g = level.getBlockState(ground);
+            boolean tree = BuildPlacer.tree(g), wet = !g.getFluidState().isEmpty();
+            // Na volta, só coisa natural (árvores e água contam): nenhum bloco posto por jogador.
+            if (!tree && !wet && !BuildPlacer.natural(g)) return Optional.of("construção em volta: " + g.getBlock());
+            BlockState above = level.getBlockState(ground.above());
+            if (!above.isAir() && !BuildPlacer.natural(above) && !BuildPlacer.tree(above) && above.getFluidState().isEmpty())
+                return Optional.of("construção em volta: " + above.getBlock());
+            if (Math.abs(dx) <= 6 && Math.abs(dz) <= 6) {
+                if (wet) return Optional.of("água ou lava no meio");
+                if (tree) continue; // o tronco não conta para a inclinação: a obra limpa o lote depois
+                if (!g.isSolid()) return Optional.of("chão mole");
+                lo = Math.min(lo, top);
+                hi = Math.max(hi, top);
+            }
+        }
+        if (lo == Integer.MAX_VALUE) return Optional.of("só árvore no meio");
+        if (hi - lo > MAX_SLOPE) return Optional.of("muito íngreme");
+        return Optional.empty();
+    }
+
+    private static Predicate<String> matches(Holder<Biome> biome) {
+        return s -> {
+            if (s.startsWith("#")) {
+                ResourceLocation rl = ResourceLocation.tryParse(s.substring(1));
+                return rl != null && biome.is(TagKey.create(Registries.BIOME, rl));
+            }
+            ResourceLocation rl = ResourceLocation.tryParse(s);
+            return rl != null && biome.is(rl);
+        };
+    }
+
+    private static double sq(double v) { return v * v; }
+}

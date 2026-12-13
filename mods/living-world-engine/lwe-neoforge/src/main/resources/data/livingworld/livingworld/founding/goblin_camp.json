@@ -1,0 +1,17 @@
+{
+  "faction": "livingworld:mossfang_clan",
+  "biomes": ["#minecraft:is_forest", "#minecraft:is_taiga", "#minecraft:is_jungle", "minecraft:swamp", "minecraft:mangrove_swamp"],
+  "weight": 10,
+  "members": [
+    {"species": "livingworld:goblin", "profession": "livingworld:builder", "count": 1},
+    {"species": "livingworld:goblin", "profession": "livingworld:gatherer", "count": 2},
+    {"species": "livingworld:goblin", "profession": "livingworld:farmer", "count": 1},
+    {"species": "livingworld:goblin", "profession": "livingworld:engineer", "count": 1},
+    {"species": "livingworld:ogre", "profession": "livingworld:builder", "count": 1},
+    {"species": "livingworld:ogre", "profession": "livingworld:hauler", "count": 1},
+    {"species": "livingworld:ogre", "profession": "livingworld:guard", "count": 1}
+  ],
+  "names": ["Toca do Musgo", "Brejo das Presas", "Covil Torto", "Raiz Funda", "Ninho de Lama", "Clareira Roída"],
+  "provision": "minecraft:bread",
+  "provision_days": 12
+}

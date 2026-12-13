@@ -1,0 +1,15 @@
+{
+  "faction": "livingworld:pillager_legion",
+  "biomes": ["#minecraft:has_structure/pillager_outpost", "minecraft:dark_forest", "#minecraft:is_taiga"],
+  "weight": 6,
+  "members": [
+    {"species": "livingworld:illager", "profession": "livingworld:soldier", "count": 2},
+    {"species": "livingworld:illager", "profession": "livingworld:gatherer", "count": 2},
+    {"species": "livingworld:illager", "profession": "livingworld:builder", "count": 1},
+    {"species": "livingworld:illager", "profession": "livingworld:cook", "count": 1},
+    {"species": "livingworld:goblin", "profession": "livingworld:farmer", "count": 1}
+  ],
+  "names": ["Posto Cinzento", "Acampamento do Corvo", "Forte Negro", "Paliçada Rubra", "Torre da Legião"],
+  "provision": "minecraft:bread",
+  "provision_days": 16
+}
