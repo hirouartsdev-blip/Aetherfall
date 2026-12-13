@@ -96,7 +96,18 @@ public class RoutineStep extends ExtendedBehaviour<CivilianBody> {
             return;
         }
         switch (activity) {
-            case SLEEP -> goTo(body, level, spot(p.id(), anchor, radius * 0.35, 1), 0.6f);
+            case SLEEP -> {
+                // De noite, para dentro de casa: cada um vai para uma cama das construções da vila. Sem cama
+                // pronta, dormem juntos perto do centro (onde o guarda ronda).
+                var bed = home.flatMap(h -> dev.aetherfall.lwe.build.BuildPlacer.bedFor(level, h, p.id()));
+                if (bed.isPresent()) {
+                    // Altura exata da cama: a altura do terreno ali é a do telhado.
+                    if (bed.get().distanceToSqr(body.position()) > 2.25)
+                        BrainUtils.setMemory(body, MemoryModuleType.WALK_TARGET, new WalkTarget(bed.get(), 0.8f, 1));
+                    else body.getNavigation().stop();
+                }
+                else goTo(body, level, spot(p.id(), anchor, radius * 0.2, 1), 0.6f);
+            }
             case EAT -> {
                 if (!body.isEating() && p.needs().hunger() > 0.1f && sim.eat(p, gameTime) > 0) {
                     body.getNavigation().stop();

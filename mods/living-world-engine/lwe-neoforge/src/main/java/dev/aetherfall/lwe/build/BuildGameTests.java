@@ -193,4 +193,30 @@ public final class BuildGameTests {
         h.assertTrue(m == 0 && b.placed() == before, "longe do bloco, não põe nada: " + m);
         h.succeed();
     }
+
+    /** De noite cada um vai para uma cama: a cama só conta depois de estar no mundo (e na rotação certa). */
+    @GameTest(template = "empty")
+    public static void bedsCountOnlyOnceTheyAreInTheWorld(GameTestHelper h) {
+        Blueprint base = hut();
+        List<Blueprint.Block> blocks = new ArrayList<>(base.blocks());
+        BlockState bed = Blocks.RED_BED.defaultBlockState().setValue(net.minecraft.world.level.block.BedBlock.FACING, Direction.SOUTH);
+        blocks.add(new Blueprint.Block(new BlockPos(1, 1, 3), bed.setValue(net.minecraft.world.level.block.BedBlock.PART, net.minecraft.world.level.block.state.properties.BedPart.HEAD), null));
+        blocks.add(new Blueprint.Block(new BlockPos(1, 1, 2), bed.setValue(net.minecraft.world.level.block.BedBlock.PART, net.minecraft.world.level.block.state.properties.BedPart.FOOT), null));
+        Blueprint bp = new Blueprint(base.size(), blocks, base.clear());
+        int steps = bp.blocks().size();
+        Building b = building(h, bp, 2, steps - 2, 0);
+        b.site(BuildPlacer.evaluate(h.getLevel(), bp, b.x(), b.z(), b.rotation()).y());
+        BuildPlacer.prepare(h.getLevel(), bp, b);
+        BuildPlacer.place(h.getLevel(), b, bp, 10_000, Budget.unlimited());
+        h.assertTrue(BuildPlacer.beds(h.getLevel(), b, bp).isEmpty(), "cama ainda não colocada não conta");
+        b = new Building(b.id(), b.plan(), b.x(), b.y(), b.z(), b.rotation(), 5, 5, steps, steps, Map.of(), Map.of(),
+                Building.Stage.DONE, 0, b.placed(), "");
+        BuildPlacer.place(h.getLevel(), b, bp, 10_000, Budget.unlimited());
+        List<BlockPos> beds = BuildPlacer.beds(h.getLevel(), b, bp);
+        h.assertTrue(beds.size() == 1, "uma cama na casa: " + beds);
+        h.assertTrue(h.getLevel().getBlockState(beds.get(0)).getBlock() instanceof net.minecraft.world.level.block.BedBlock, "aponta para a cama de verdade");
+        h.getLevel().removeBlock(beds.get(0), false);
+        h.assertTrue(BuildPlacer.beds(h.getLevel(), b, bp).isEmpty(), "cama quebrada não conta");
+        h.succeed();
+    }
 }

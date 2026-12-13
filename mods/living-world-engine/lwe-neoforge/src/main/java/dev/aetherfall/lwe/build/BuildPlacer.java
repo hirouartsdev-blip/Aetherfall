@@ -263,6 +263,37 @@ public final class BuildPlacer {
         return java.util.Optional.empty();
     }
 
+    /**
+     * Onde a Persona dorme: uma das camas já colocadas nas construções da vila (cada um fica com a sua; se há
+     * mais gente que cama, dividem). Só conta cama que está de fato no mundo. Vazio: a vila ainda não tem cama
+     * pronta (dormem perto da fogueira, no meio da vila).
+     */
+    public static java.util.Optional<Vec3> bedFor(ServerLevel level, Settlement s, java.util.UUID persona) {
+        List<BlockPos> beds = new java.util.ArrayList<>();
+        for (Building b : s.buildings()) {
+            if (!b.sited() || b.placed() <= 0) continue;
+            LweServer.get().flatMap(x -> x.blueprintBlocks(b.plan())).ifPresent(bp -> beds.addAll(beds(level, b, bp)));
+        }
+        if (beds.isEmpty()) return java.util.Optional.empty();
+        int i = Math.floorMod(persona.hashCode(), beds.size());
+        return java.util.Optional.of(Vec3.atBottomCenterOf(beds.get(i)));
+    }
+
+    /** Camas (a cabeceira) desta construção que já estão no mundo. */
+    static List<BlockPos> beds(ServerLevel level, Building b, Blueprint bp) {
+        List<BlockPos> out = new java.util.ArrayList<>();
+        Placement pl = new Placement(bp.size(), b);
+        int n = Math.min(b.placed(), bp.blocks().size());
+        for (int i = 0; i < n; i++) {
+            var blk = bp.blocks().get(i);
+            if (!(blk.state().getBlock() instanceof net.minecraft.world.level.block.BedBlock)
+                    || blk.state().getValue(net.minecraft.world.level.block.BedBlock.PART) != net.minecraft.world.level.block.state.properties.BedPart.HEAD) continue;
+            BlockPos at = pl.world(blk.pos());
+            if (level.isLoaded(at) && level.getBlockState(at).getBlock() instanceof net.minecraft.world.level.block.BedBlock) out.add(at);
+        }
+        return out;
+    }
+
     // ------------------------------------------------------------------ posição e rotação
 
     /** Converte a posição da estrutura para o mundo, com a rotação e o canto do lote. */

@@ -246,4 +246,17 @@ class MiningTest {
         f.w().mining().advance(1000);
         assertTrue(f.w().mining().book().get(e.id()).isEmpty());
     }
+
+    @Test
+    void aSmallVillageWithOneGathererStillSendsMiners() {
+        // Acampamento com 1 coletor, 1 lavrador e 1 guarda: antes ninguém ia minerar (precisava de 2 coletores).
+        Fixture f = village(91, 1, 1, site(30, 12, Map.of(COAL_G, 4)));
+        Persona farmer = resident(f.w(), f.home(), "Lavrador", VILLAGER);
+        f.w().assignProfession(farmer, WarTest.FARMER);
+        var e = f.w().mining().plan(f.home(), 0);
+        assertTrue(e.isPresent(), "a vila pequena mandou um grupo minerar");
+        assertEquals(2, e.get().workers().size(), "o coletor e o lavrador foram juntos");
+        assertTrue(e.get().workers().stream().noneMatch(id -> f.guards().stream().anyMatch(g -> g.id().equals(id))),
+                "o guarda fica na vila");
+    }
 }
