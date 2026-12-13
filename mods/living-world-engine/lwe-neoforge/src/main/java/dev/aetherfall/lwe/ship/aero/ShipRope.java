@@ -790,7 +790,7 @@ public final class ShipRope {
             if (o.recall) {
                 double a = waiting++ * 1.3;
                 Vec3 spot = new Vec3(foot.x + 2.5 * Math.cos(a), groundY(level, foot), foot.z + 2.5 * Math.sin(a));
-                b.setDuty(spot, foot);
+                b.setDutyWalk(spot, foot);
                 continue;
             }
             // Reabastecendo: em vez de passear, trabalha (minério, árvore, pedra) — ver ShipShoreWork.
@@ -801,7 +801,7 @@ public final class ShipRope {
             if (now >= o.stroll.getOrDefault(id, 0L)) {
                 double x = foot.x + (level.random.nextDouble() * 2 - 1) * 9, z = foot.z + (level.random.nextDouble() * 2 - 1) * 9;
                 Vec3 to = new Vec3(x, groundY(level, new Vec3(x, 0, z)), z);
-                b.setDuty(to, null);
+                b.setDutyWalk(to, null);
                 o.stroll.put(id, now + 80 + level.random.nextInt(160));
             }
         }
@@ -913,7 +913,7 @@ public final class ShipRope {
                 Vec3 grab = pointAt(rope, len);
                 Vec3 feet = grab.add(HANG).add(outward(level, ship, grab).scale(GRIP));
                 Vec3 foot = new Vec3(feet.x, groundY(level, feet), feet.z);
-                b.setDuty(foot, grab);
+                b.setDutyWalk(foot, grab);
                 if (b.distanceToPostSqr() < 0.5) {
                     c.step = Step.ON_ROPE;
                     c.s = len;

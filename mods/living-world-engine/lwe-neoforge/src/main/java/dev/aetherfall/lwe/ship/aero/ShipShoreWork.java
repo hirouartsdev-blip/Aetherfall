@@ -137,7 +137,7 @@ final class ShipShoreWork {
             s.claimed.add(j.block);
         }
         Vec3 look = Vec3.atCenterOf(j.block);
-        b.setDuty(j.stand, look);
+        b.setDutyWalk(j.stand, look); // em terra: anda pelo caminho, não atravessa o morro
         tools(b, j.kind);
         double dx = b.getX() - j.stand.x, dz = b.getZ() - j.stand.z;
         boolean there = dx * dx + dz * dz < 1.0 && Math.abs(b.getY() - j.stand.y) < 1.5;

@@ -681,8 +681,23 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
         if (post == null || dutyPost == null || post.distanceToSqr(dutyPost) > 2.25) endSqueeze();
         this.dutyPost = post;
         this.dutyLook = look;
+        this.dutyWalk = false;
         if (post != null) setActivity(Activity.WORK);
     }
+
+    /**
+     * Posto em terra firme (trabalho fora da nave): vai até lá andando pelo caminho, como na rotina da aldeia,
+     * em vez da linha reta do convés, que se espremia e atravessava o morro quando o caminho reto batia no terreno.
+     */
+    public void setDutyWalk(net.minecraft.world.phys.Vec3 post, @javax.annotation.Nullable net.minecraft.world.phys.Vec3 look) {
+        boolean same = dutyWalk && dutyPost != null && post.distanceToSqr(dutyPost) < 0.25;
+        setDuty(post, look);
+        dutyWalk = true;
+        if (!same) dutyPathAt = -1000;
+    }
+
+    private boolean dutyWalk;
+    private int dutyPathAt;
 
     public boolean onDuty() {
         return dutyPost != null;
@@ -783,6 +798,16 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
     }
 
     private void tickDuty() {
+        if (dutyWalk && climbTarget == null && !catching && dutyPost != null && distanceToPostSqr() > 1.0) {
+            // Longe do posto em terra: caminho de verdade (recalculado a cada 2 s), nunca atravessando blocos.
+            endSqueeze();
+            if (tickCount - dutyPathAt > 40 || getNavigation().isDone()) {
+                dutyPathAt = tickCount;
+                getNavigation().moveTo(dutyPost.x, dutyPost.y, dutyPost.z, 0.7);
+            }
+            if (dutyLook != null && getNavigation().isDone()) getLookControl().setLookAt(dutyLook.x, dutyLook.y, dutyLook.z);
+            return;
+        }
         getNavigation().stop();
         if (!catching && climbTarget == null && dutyPost != null && tickCount < keepAboardUntil && fallDistance > 2.5f && !onRope()) {
             catching = true;
