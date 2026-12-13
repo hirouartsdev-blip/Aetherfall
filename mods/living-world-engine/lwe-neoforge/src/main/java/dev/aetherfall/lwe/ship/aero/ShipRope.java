@@ -401,13 +401,15 @@ public final class ShipRope {
             o.moorY = py + (groundY(level, hook.get()) + MOOR_HEIGHT - deck);
             ship.holdY = o.moorY;
             ship.target = null;
+            ship.resume = null; // parada para ancorar: não retoma rota antiga no meio da descida
             AeroShips.dirty();
         }
         double err = py - o.moorY, vy = AeroShips.velocity(body.get()).y;
         o.status = String.format(java.util.Locale.ROOT, "nave descendo devagar para ancorar (faltam %.0f blocos)", err);
         if (Math.abs(err) < 1.0 && Math.abs(vy) < 0.2) o.settle++;
+        else if (err > 0 && AeroShips.throttle(level, ship) == 0 && vy > -0.05) o.settle++; // queimador no mínimo e não desce mais: fica nessa altura
         else o.settle = 0;
-        // Parada na altura (2 s seguidos), ou 1 minuto tentando: solta o gancho.
+        // Parada na altura (ou no mais baixo que consegue) por 2 s seguidos, ou 1 minuto tentando: solta o gancho.
         if ((o.settle > 40 || ++o.timer > 1200) && o.riderAtEdge) {
             o.phase = Phase.RIDER_TO_HOOK;
             o.timer = 0;

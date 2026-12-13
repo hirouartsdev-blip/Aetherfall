@@ -61,6 +61,10 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
     /** Mãos ocupadas de verdade: 0 nada, 2 girando uma manivela. */
     private static final EntityDataAccessor<Byte> HANDS = SynchedEntityData.defineId(CivilianBody.class, EntityDataSerializers.BYTE);
     public static final byte HANDS_CRANK = 2;
+    /** Segurando o timão da nave (capitão): pose de mãos no volante, braços acompanhando o giro. */
+    public static final byte HANDS_HELM = 3;
+    /** Ângulo do timão em graus (o mesmo que o capitão manda para o volante), para os braços girarem junto. */
+    private static final EntityDataAccessor<Float> HELM_ANGLE = SynchedEntityData.defineId(CivilianBody.class, EntityDataSerializers.FLOAT);
 
     static final RawAnimation IDLE = RawAnimation.begin().thenLoop("idle");
     static final RawAnimation WALK = RawAnimation.begin().thenLoop("walk");
@@ -70,6 +74,7 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
     static final RawAnimation ATTACK = RawAnimation.begin().thenPlay("attack");
     static final RawAnimation CLIMB = RawAnimation.begin().thenLoop("climb");
     static final RawAnimation CRANK = RawAnimation.begin().thenLoop("crank");
+    static final RawAnimation HELM = RawAnimation.begin().thenLoop("helm");
 
     private final AnimatableInstanceCache geoCache = GeckoLibUtil.createInstanceCache(this);
     private int eatingTicks;
@@ -120,6 +125,7 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
         builder.define(EATING, false);
         builder.define(ON_ROPE, false);
         builder.define(HANDS, (byte) 0);
+        builder.define(HELM_ANGLE, 0f);
     }
 
     @Override
@@ -224,6 +230,46 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
         return entityData.get(HANDS);
     }
 
+    /** Curso máximo do timão (graus) que vira giro máximo dos braços. */
+    public static final float HELM_MAX = 45f;
+
+    /**
+     * O capitão está no timão girando-o até {@code degrees} (o controle da nave chama de novo a cada poucos ticks).
+     * Parando de chamar, as mãos soltam o volante sozinhas.
+     */
+    public void holdHelm(float degrees) {
+        busyHands(HANDS_HELM, 20);
+        float d = net.minecraft.util.Mth.clamp(degrees, -HELM_MAX, HELM_MAX);
+        // Só manda ao cliente quando muda de verdade (o capitão corrige um pouquinho o tempo todo).
+        if (Math.abs(entityData.get(HELM_ANGLE) - d) > 0.5f) entityData.set(HELM_ANGLE, d);
+    }
+
+    /*
+     * No cliente, o giro dos braços segue o ângulo do timão em duas etapas de suavização (começa e termina devagar,
+     * sem trancos), e "helmGrip" sobe e desce quando o capitão pega ou larga o volante.
+     */
+    private float helmA, helmB, helmBPrev, helmGrip, helmGripPrev;
+
+    private void tickHelmSmoothing() {
+        boolean holding = hands() == HANDS_HELM;
+        float target = holding ? entityData.get(HELM_ANGLE) / HELM_MAX : 0f;
+        helmBPrev = helmB;
+        helmGripPrev = helmGrip;
+        helmA += (target - helmA) * 0.12f;
+        helmB += (helmA - helmB) * 0.12f;
+        helmGrip += ((holding ? 1f : 0f) - helmGrip) * 0.15f;
+    }
+
+    /** Giro dos braços no timão de -1 a 1 (positivo = timão positivo), já suavizado, no instante do quadro. */
+    public float helmTurn(float partial) {
+        return net.minecraft.util.Mth.lerp(partial, helmBPrev, helmB);
+    }
+
+    /** Quanto o capitão está "com as mãos no volante" (0 a 1), para entrar e sair do giro sem pulo. */
+    public float helmGrip(float partial) {
+        return net.minecraft.util.Mth.lerp(partial, helmGripPrev, helmGrip);
+    }
+
     public boolean isEating() {
         return entityData.get(EATING);
     }
@@ -252,6 +298,7 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
     public void aiStep() {
         super.aiStep();
         if (softLanding && onGround()) softLanding = false;
+        if (level().isClientSide) tickHelmSmoothing();
         if (!level().isClientSide && eatingTicks > 0 && --eatingTicks == 0) entityData.set(EATING, false);
         if (!level().isClientSide && handsTicks > 0 && --handsTicks == 0) entityData.set(HANDS, (byte) 0);
     }
@@ -408,6 +455,23 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
             }
         } else {
             endSqueeze();
+            // Ajuste fino: o andar normal para a até 0,3 bloco do posto, e atrás de um timão isso já é o corpo dentro
+            // do volante. Chega no ponto exato devagar, respeitando colisão.
+            if (d2 > 0.0025) {
+                double len = Math.sqrt(d2), k = Math.min(0.04, len) / len;
+                move(net.minecraft.world.entity.MoverType.SELF,
+                        new net.minecraft.world.phys.Vec3((dutyPost.x - getX()) * k, 0, (dutyPost.z - getZ()) * k));
+            }
+            // No posto, o corpo inteiro vira (devagar) para onde ele trabalha: no timão, de frente para o volante.
+            if (dutyLook != null) {
+                double fx = dutyLook.x - getX(), fz = dutyLook.z - getZ();
+                if (fx * fx + fz * fz > 1e-4) {
+                    float want = (float) Math.toDegrees(Math.atan2(-fx, fz));
+                    float yaw = net.minecraft.util.Mth.approachDegrees(yBodyRot, want, 8f);
+                    setYRot(yaw);
+                    yBodyRot = yaw;
+                }
+            }
         }
         if (dutyLook != null) getLookControl().setLookAt(dutyLook.x, dutyLook.y, dutyLook.z);
     }
@@ -505,6 +569,8 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
         controllers.add(new AnimationController<>(this, "main", 5, state -> {
             if (onRope()) return state.setAndContinue(CLIMB);
             if (isEating()) return state.setAndContinue(EAT);
+            // No timão a nave carrega o capitão (o corpo "anda" com ela): a pose de segurar vem antes da de andar.
+            if (hands() == HANDS_HELM) return state.setAndContinue(HELM);
             Activity a = activity().orElse(null);
             if (state.isMoving()) {
                 return state.setAndContinue(getDeltaMovement().horizontalDistanceSqr() > 0.012 ? RUN : WALK);

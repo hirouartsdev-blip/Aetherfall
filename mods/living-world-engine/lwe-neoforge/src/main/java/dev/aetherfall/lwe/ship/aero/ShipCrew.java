@@ -76,7 +76,7 @@ final class ShipCrew {
             if (captain == null) {
                 captain = b;
                 // De pé um pouco atrás do timão, para não entrar no manche.
-                b.setDuty(behindHelm(level, ship), center(level, ship, ship.helm));
+                b.setDuty(behindHelm(level, ship), overHelm(level, ship));
                 hold(b, null);
             } else if (lookout == null && ship.lookout != null) {
                 lookout = b;
@@ -134,6 +134,7 @@ final class ShipCrew {
             return;
         }
         float courage = sim.personas().get(capId).map(p -> p.personality().get(dev.aetherfall.lwe.sim.civ.Trait.COURAGE)).orElse(0.5f);
+        ShipSupply.tick(level, ship, body.get(), sim, sim.personas().get(capId).flatMap(Persona::faction), now);
         pilot(level, ship, body.get(), now, captain, courage);
     }
 
@@ -208,6 +209,7 @@ final class ShipCrew {
             doing = "parada";
         }
         AeroShips.helm(level, ship, helm);
+        captain.holdHelm(helm); // mãos no volante, braços girando com ele
         Boolean lever = AeroShips.engineLever(level, ship);
         if (lever != null && lever != engineOn) AeroShips.engineLever(level, ship, engineOn);
         // Altitude: o ar quente demora uns segundos a responder e um ponto da alavanca é grosso demais (num a
@@ -344,11 +346,42 @@ final class ShipCrew {
             b.setItemSlot(net.minecraft.world.entity.EquipmentSlot.MAINHAND, want.copy());
     }
 
-    /** Onde o capitão fica: um bloco atrás do timão, quase no fim do posto (longe o bastante para não encostar no manche). */
+    /**
+     * Lado do timão onde fica o volante (e o capitão), no plot: o FACING do próprio bloco. O {@code ship.post} não
+     * serve para isso: o volante do Simulated tem a sua propriedade FACING (não a do HorizontalDirectionalBlock), então
+     * a montagem deixava o posto em cima do próprio timão e a direção dava zero.
+     */
+    private static net.minecraft.core.Direction helmSide(ServerLevel level, AeroShip ship) {
+        net.minecraft.world.level.block.state.BlockState st = level.getBlockState(ship.helm);
+        for (net.minecraft.world.level.block.state.properties.Property<?> p : st.getProperties()) {
+            if (p.getName().equals("facing") && st.getValue(p) instanceof net.minecraft.core.Direction d && d.getAxis().isHorizontal())
+                return d;
+        }
+        int dx = ship.post.getX() - ship.helm.getX(), dz = ship.post.getZ() - ship.helm.getZ();
+        net.minecraft.core.Direction d = net.minecraft.core.Direction.fromDelta(Integer.signum(dx), 0, Integer.signum(dz));
+        return d != null && d.getAxis().isHorizontal() ? d : net.minecraft.core.Direction.NORTH;
+    }
+
+    /**
+     * Onde o capitão fica: HELM_BACK blocos do centro do timão, do lado do volante. O volante sai do bloco (o plano dele fica a
+     * ~0,8 bloco do centro); assim o corpo fica a uns 0,3 bloco do aro, sem atravessar o manche, e as mãos alcançam o
+     * volante.
+     */
     @Nullable
+    /** Quanto o capitão fica atrás do centro do timão: de braços esticados, como um jogador pilotando. */
+    static final double HELM_BACK = 1.5;
+
     static Vec3 behindHelm(ServerLevel level, AeroShip ship) {
-        double dx = ship.post.getX() - ship.helm.getX(), dz = ship.post.getZ() - ship.helm.getZ();
-        Vec3 plot = new Vec3(ship.post.getX() + 0.5 + dx * 0.85, ship.post.getY() + 0.05, ship.post.getZ() + 0.5 + dz * 0.85);
+        net.minecraft.core.Direction d = helmSide(level, ship);
+        Vec3 plot = new Vec3(ship.helm.getX() + 0.5 + d.getStepX() * HELM_BACK, ship.helm.getY() + 0.05, ship.helm.getZ() + 0.5 + d.getStepZ() * HELM_BACK);
+        return AeroShips.body(level, ship).map(b -> b.logicalPose().transformPosition(plot)).orElse(null);
+    }
+
+    /** Para onde o capitão olha: por cima do volante, para a frente (olhar o centro do timão de perto entortava o pescoço). */
+    @Nullable
+    static Vec3 overHelm(ServerLevel level, AeroShip ship) {
+        net.minecraft.core.Direction d = helmSide(level, ship);
+        Vec3 plot = new Vec3(ship.helm.getX() + 0.5 - d.getStepX() * 3, ship.helm.getY() + 1.2, ship.helm.getZ() + 0.5 - d.getStepZ() * 3);
         return AeroShips.body(level, ship).map(b -> b.logicalPose().transformPosition(plot)).orElse(null);
     }
 
