@@ -443,6 +443,8 @@ public final class LweCommands {
         var supplies = sim.villages().suppliesMissing(s);
         if (!tier.supplies().isEmpty()) src.sendSystemMessage(Component.literal("Reserva do nível " + new java.util.TreeMap<>(sim.villages().suppliesFor(s))
                 + (supplies.isEmpty() ? " · §acompleta§r" : " · falta " + new java.util.TreeMap<>(supplies))));
+        long roadDone = s.buildings().stream().filter(b -> s.roaded().contains(b.id())).count();
+        src.sendSystemMessage(Component.literal("Estradas: " + s.roads().size() + " blocos de caminho · " + roadDone + " construções já ligadas"));
         for (var b : s.buildings()) {
             src.sendSystemMessage(Component.literal(String.format(Locale.ROOT, "Obra %s · %s · %d/%d no papel · %d no mundo · lote %d, %s, %d%s",
                     b.plan().path(), b.stage().name().toLowerCase(Locale.ROOT), b.done(), b.steps(), b.placed(), b.x(),
