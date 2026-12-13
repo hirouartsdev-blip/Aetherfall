@@ -79,6 +79,33 @@ final class VillagerArmorAtlas {
         return loc;
     }
 
+    /**
+     * Goblin e Ogro: a textura aprovada deles ({@code livingworld:textures/entity/<nome>.png}, 128 de largura e
+     * {@code height} de altura) com as camadas da armadura vestida logo abaixo (camada 1 em (0, height), camada 2 em
+     * (64, height)), no arranjo que {@code art/goblin.py} e {@code art/ogre.py} usam nas peças de armadura.
+     */
+    static ResourceLocation creature(String model, int height, CivilianBody e) {
+        ItemStack head = e.getItemBySlot(EquipmentSlot.HEAD), chest = e.getItemBySlot(EquipmentSlot.CHEST),
+                legs = e.getItemBySlot(EquipmentSlot.LEGS), feet = e.getItemBySlot(EquipmentSlot.FEET);
+        String key = model + "|" + id(head) + "|" + id(chest) + "|" + id(legs) + "|" + id(feet);
+        ResourceLocation done = MADE.get(key);
+        if (done != null) return done;
+        ResourceLocation loc = ResourceLocation.fromNamespaceAndPath(LivingWorld.MOD_ID, "dynamic/" + model + "_" + (next++));
+        try (NativeImage sheet = new NativeImage(128, height + 32, true)) {
+            sheet.fillRect(0, 0, 128, height + 32, 0);
+            paste(sheet, ResourceLocation.fromNamespaceAndPath(LivingWorld.MOD_ID, "textures/entity/" + model + ".png"), 0, 0, 0, 0, 128, height, -1, false);
+            armor(sheet, head, false, 0, 0, 32, 16, 0, height);
+            armor(sheet, chest, false, 16, 16, 40, 16, 16, height + 16);
+            armor(sheet, feet, false, 0, 16, 16, 16, 0, height + 16);
+            armor(sheet, legs, true, 0, 0, 64, 32, 64, height);
+            NativeImage copy = new NativeImage(128, height + 32, true);
+            copy.copyFrom(sheet);
+            Minecraft.getInstance().getTextureManager().register(loc, new DynamicTexture(copy));
+        }
+        MADE.put(key, loc);
+        return loc;
+    }
+
     private static String id(ItemStack s) {
         if (s.isEmpty() || !(s.getItem() instanceof ArmorItem)) return "-";
         return s.getItem().toString() + "#" + DyedItemColor.getOrDefault(s, 0);

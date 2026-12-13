@@ -474,8 +474,12 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
             var map = new java.util.EnumMap<net.minecraft.world.entity.EquipmentSlot, net.minecraft.world.item.Item>(net.minecraft.world.entity.EquipmentSlot.class);
             var t = b.getType();
             if (t == LweEntities.OGRE.get()) {
+                // Ogro: machado e armadura feita sob medida no modelo (aparece na cor do material).
                 map.put(net.minecraft.world.entity.EquipmentSlot.MAINHAND, axe(m));
-                return new Kit(map, true);
+                for (var slot : List.of(net.minecraft.world.entity.EquipmentSlot.HEAD, net.minecraft.world.entity.EquipmentSlot.CHEST,
+                        net.minecraft.world.entity.EquipmentSlot.LEGS, net.minecraft.world.entity.EquipmentSlot.FEET))
+                    map.put(slot, armor(m, slot));
+                return new Kit(map, false);
             }
             if (t == LweEntities.VILLAGER_GUARD.get()) {
                 // Guarda Villager: a armadura é desenhada pelo modelo (cor do material); as peças vestidas protegem.

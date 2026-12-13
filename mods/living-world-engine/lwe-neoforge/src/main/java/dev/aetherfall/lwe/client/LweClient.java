@@ -25,6 +25,10 @@ import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 public final class LweClient {
     private static final ResourceLocation PLACEHOLDER = ResourceLocation.withDefaultNamespace("textures/entity/player/wide/steve.png");
 
+    /** Better Mob Combat e Player Animator instalados (golpes do Better Combat nos modelos GeckoLib). */
+    static final boolean COMBAT_ANIM = net.neoforged.fml.ModList.get().isLoaded("better_mob_combat_reimagined")
+            && net.neoforged.fml.ModList.get().isLoaded("playeranimator");
+
     private LweClient() {}
 
     @SubscribeEvent
@@ -84,6 +88,9 @@ public final class LweClient {
                 public ResourceLocation getTextureResource(CivilianBody e) {
                     // Guarda e Campeão: textura montada com o Villager e a armadura vestida (VillagerArmorAtlas).
                     if (name.equals("villager_guard") || name.equals("villager_champion")) return VillagerArmorAtlas.texture(name, e);
+                    // Goblin e Ogro: a textura aprovada com a armadura vestida embaixo (peças sob medida no modelo).
+                    if (name.equals("goblin")) return VillagerArmorAtlas.creature(name, 64, e);
+                    if (name.equals("ogre")) return VillagerArmorAtlas.creature(name, 128, e);
                     return texture != null ? texture : super.getTextureResource(e);
                 }
 
@@ -93,6 +100,8 @@ public final class LweClient {
                     if (e.hands() == CivilianBody.HANDS_HELM) steerArms(this, e, state.getPartialTick());
                     if (e.isBlocking() || (e.isUsingItem() && e.getUseItem().is(net.minecraft.world.item.Items.SHIELD))) shieldArm(this);
                     lookoutArms(this, e);
+                    // Com o Better Mob Combat no pack: o golpe do Better Combat nos ossos do Goblin e do Ogro.
+                    if (COMBAT_ANIM) CombatAnimCompat.apply(this, e, state.getPartialTick());
                 }
             });
             this.shadowRadius = shadow;

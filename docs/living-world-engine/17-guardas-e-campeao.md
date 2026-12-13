@@ -117,6 +117,23 @@ O Pillager usa a cabeça, o nariz e a pele do Pillager do pacote ativo (os braç
 ![Pillagers](img/guardas/pillagers-corpo-de-jogador.jpg)
 ![Luta do Pillager com os golpes do Better Combat](img/guardas/luta-pillager-better-combat.jpg)
 
+## Goblin e Ogro no mesmo nível (2026-12-13, pedido do dono)
+
+"Faz lá, der pra fazer com um nível de qualidade equivalente." O corpo deles é diferente demais do jogador para usar o modelo do jogador, então continuam GeckoLib, com duas novidades:
+
+- **Armadura do jogo sob medida.** `art/goblin.py` e `art/ogre.py` ganharam peças de armadura com o formato do corpo de cada um: capacete, peitoral (no Ogro, também a placa da pança), ombreiras, braçadeiras, calça e botas. A textura delas são as camadas da armadura vestida, lidas do pacote ativo (Whimscape) e montadas no jogo logo abaixo da pintura aprovada (`VillagerArmorAtlas.creature`). A pintura aprovada não mudou: conferido pixel a pixel. O Ogro guerreiro agora veste armadura de verdade (antes ficava protegido "por dentro").
+- **Golpes do Better Combat.** O Better Mob Combat (MIT, no pack) toca em cada mob a animação do golpe, numa pilha do Player Animator (MIT). `client/CombatAnimCompat.java` lê essa pilha pela API pública dos dois mods e copia cabeça, tronco, braços (com a dobra do cotovelo) e pernas para os ossos do Goblin e do Ogro. Só roda quando os dois mods estão instalados; sem eles, nenhuma classe deles é tocada. A compilação usa os jars do Modrinth só como referência (não vão no mod).
+- **Testado:** um Ogro guerreiro contra um zumbi, com o golpe do Better Combat aplicado (registro e fotos).
+- **Goblin:** a espécie Goblin não tem profissão de luta (os Goblins fogem do perigo); por isso a luta do Goblin não foi testada. Se um Goblin ganhar arma, o golpe funciona do mesmo jeito.
+- **Limitações:**
+  - A animação do Better Combat foi feita para o corpo do jogador. No Ogro, os braços longos e o tronco inclinado deixam o golpe um pouco diferente.
+  - A nossa animação de ataque também toca junto; o golpe do Better Combat manda nas partes que ele mexe.
+
+![Goblins por material](img/guardas/goblins-armadura.jpg)
+![Ogros por material](img/guardas/ogros-armadura.jpg)
+![Ogro de perto](img/guardas/ogro-perto.jpg)
+![Luta do Ogro com os golpes do Better Combat](img/guardas/luta-ogro-better-combat.jpg)
+
 ## Pescador (pedido do dono, 2026-12-13)
 
 "Quando ele for pescar, ele realmente pescar [...] joga a linha da vara e pesca no lago e fica pescando. Que nem os players fazem."
@@ -154,7 +171,7 @@ Decidido pelo dono em 2026-12-13 com o teste do corpo de jogador (ver "Villagers
 
 - Better Combat 2.4.0+1.21.1: "todos os direitos reservados". Usado só como mod instalado.
 - Player Animator 2.0.4 (MIT) e Better Mob Combat Reimagined 1.1.17 (MIT): também no pack.
-- O Better Mob Combat assume o golpe de qualquer mob com arma conhecida pelo Better Combat (lado do servidor) e anima modelos comuns do Minecraft no cliente (não os GeckoLib). Por isso, Goblin e Ogro, que são GeckoLib, recebem o tempo e o arco do golpe do Better Combat, mas não a animação. Villager, guarda, Campeão e Pillager, com o corpo de jogador, recebem a animação também. Isso foi deduzido do código e do registro; falta ver no jogo com o pack completo.
+- O Better Mob Combat assume o golpe de qualquer mob com arma conhecida pelo Better Combat (lado do servidor) e anima modelos comuns do Minecraft no cliente (não os GeckoLib). Villager, guarda, Campeão e Pillager, com o corpo de jogador, recebem a animação direto. Goblin e Ogro, que são GeckoLib, recebem a animação pela cópia para os ossos (ver "Goblin e Ogro no mesmo nível"). Isso foi deduzido do código e do registro; falta ver no jogo com o pack completo.
 
 ## Testes
 
