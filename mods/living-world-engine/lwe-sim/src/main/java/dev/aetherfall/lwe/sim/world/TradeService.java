@@ -95,7 +95,7 @@ final class TradeService {
         for (BuildingPlan p : bp.plans()) {
             if (!p.buildable() || !p.def().builtBy(species.get()) || !p.def().allowedAt(s.tier())) continue;
             if (built.contains(p.id())) continue; // primeiro o que a vila ainda não tem
-            Map<Key, Integer> all = bp.expand(p.materials(), k -> s.stockpile().count(k), econ::isRaw);
+            Map<Key, Integer> all = bp.expand(p.materials(), k -> s.stockpile().count(k), econ::isRaw, sim.here(s));
             Map<Key, Integer> want = new LinkedHashMap<>();
             int n = 0;
             boolean other = false;

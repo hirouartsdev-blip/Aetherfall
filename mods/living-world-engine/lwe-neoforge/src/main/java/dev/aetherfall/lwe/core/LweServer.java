@@ -83,6 +83,10 @@ public final class LweServer {
             sim.setEmbodied(id -> embodiment.body(id).isPresent());
             sim.war().setConfig(LweConfig.warConfig());
             sim.mining().setConfig(LweConfig.miningConfig());
+            // Magias que existem neste servidor (Iron's Spells e addons), para os magos aprenderem.
+            var spells = dev.aetherfall.lwe.magic.Spellcaster.get().catalog();
+            sim.magic().setCatalog(spells);
+            LivingWorld.LOG.info("Living World: {} magias para os magos aprenderem", spells.size());
             dev.aetherfall.lwe.war.WarLog.attach(server, sim);
             rebuildFoodBook();
         }

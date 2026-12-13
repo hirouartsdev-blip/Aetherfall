@@ -197,3 +197,55 @@ Decidido pelo dono em 2026-12-13 com o teste do corpo de jogador (ver "Villagers
 - `lwe-sim/.../life/ProfessionDef.java`: campos opcionais `combat` (padrão 1) e `body`; arquivos antigos continuam valendo.
 - `lwe-sim/.../life/WorkKind.java`: trabalho novo `FISH`.
 - `lwe-sim/.../persona/Persona.java`: campo `veterancy` (experiência de luta), opcional no save (saves antigos começam do zero).
+
+## Magos (2026-12-13)
+
+Pedido do dono: magos em cada facção, que aprendem todas as magias do modpack conforme a biblioteca e o nível da vila
+melhoram, e ficam mais fortes com o tempo.
+
+**Aprendizado (lwe-sim, `sim/magic`)**
+- Cada Persona tem um grimório: arcana (experiência em magia) e as magias aprendidas. Vai no save só para quem estudou.
+- Grau pela arcana: Aprendiz (0), Iniciado (15), Mago (45), Mestre (100), Arquimago (200). O grau diz quantas magias
+  o mago guarda (2 a 10), a raridade máxima e o nível com que lança.
+- A vila ensina: sem biblioteca, só magias comuns. Com biblioteca: incomum na Vila, rara na Cidade, e uma raridade a mais
+  por biblioteca extra (Capital com 2 bibliotecas: lendária).
+- Estudo: 1 vez por dia. +1 de arcana (+3 com biblioteca) e uma magia nova se cabe no grau, primeiro das escolas
+  preferidas da espécie (`schools` em `professions/mage.json` e `evoker.json`). A primeira é sempre de ataque. Cada magia
+  lançada em luta dá +1 de arcana.
+- A vila forma magos: um por biblioteca pronta, mais um por nível acima de Vila, no máximo 1 para cada 6 moradores.
+  Mago não conta como guarda.
+- Guerra em números: o mago vale 1,5 e mais 25% por grau.
+
+**Luta (lwe-neoforge, `magic/`)**
+- Com o Iron's Spells instalado: o mago lança as magias do Iron's e dos addons (111 no teste). O Iron's é "All Rights
+  Reserved": só chamamos a API dele em tempo de jogo. Magia que dá erro num NPC é desligada até reiniciar (fica no log).
+- Sem o Iron's: o mago joga poções como a bruxa (contra morto-vivo, a de cura, que fere eles).
+- Fica a 6–14 blocos, cura/protege com vida baixa, invoca de vez em quando e ataca o resto do tempo.
+- Aliados não se ferem (`isAlliedTo` da mesma facção, que o Iron's respeita).
+- A bordo de uma nave: não invoca e só lança se a linha até o alvo não passa pela própria nave.
+- Roupa: com o Iron's, corpo de jogador veste a roupa de mago andarilho (Aprendiz, Iniciado) ou a da escola dele (a partir
+  de Mago). Cajado na mão. Goblin e Ogro só com o cajado.
+
+**Testes**: `MagicTest` (5 testes no lwe-sim, 151 no total passam). GameTest `aMageFightsFromAfar` passa sem o Iron's
+(38 de 38) e com o Iron's (`./gradlew :lwe-neoforge:runGameTestServerMagic`; o mago aprendeu e lançou eldritch blast).
+Nessa rodada com o Iron's, os testes de outros que usam jogador de teste falham porque o Iron's manda a configuração para
+o jogador de teste, que não tem conexão de verdade; isso é do ambiente de teste, não do jogo.
+
+**Ainda falta**: roupa própria (capuz e manto) para Goblin e Ogro magos; animação de magia do jogador nos NPCs; magos
+embarcados na tripulação das naves (sessão das naves); nenhuma foto no jogo ainda.
+
+**Bugs da vila 18-1 e 18-2 (parte deste lado)**: sem tarefa, o morador anda devagar em volta do canto dele em vez de
+ficar parado; destino em cima d'água é recusado; quem fica mais de 3 s na água sem motivo vai para o chão seco mais perto.
+
+## Armas dos mods (2026-12-13)
+
+Os NPCs que lutam usam as armas de corpo a corpo dos outros mods do pack (`entity/WeaponPool.java`):
+- Goblin: arma pequena (adaga, sai, faca...). Ogro e Campeão: arma grande (claymore, martelão, alabarda, foice...).
+  Os outros: média (espada, katana, rapieira...); veteranos (10+ de experiência) passam para as grandes.
+- O material da arma acompanha a patente e a vila (recruta: madeira/pedra/cobre; ferro; diamante; netherite). Arma sem
+  material no nome entra pelo dano.
+- Ficam de fora: armas raras e épicas, as únicas do Simply Swords (com nome próprio e poderes), as rúnicas e as de
+  arremesso. Um em cada três fica com a arma do Minecraft. Arma grande é de duas mãos: sem escudo.
+- No Ogro a arma é desenhada 60% maior, do tamanho da mão dele.
+- Teste com Iron's + Simply Swords + Medieval Armory: 60 armas escolhidas, cada uma no tamanho certo
+  (`weaponsFromModsFitTheBody`). Sem mods de armas: as do Minecraft (39 GameTests passam).

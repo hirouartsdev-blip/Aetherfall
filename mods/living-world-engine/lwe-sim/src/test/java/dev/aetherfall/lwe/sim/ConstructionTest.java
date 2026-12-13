@@ -275,4 +275,25 @@ class ConstructionTest {
         w.parkStalled(s, 10 * SimTime.TICKS_PER_DAY);
         assertFalse(fresh.parked(), "obra que ainda não dá para usar nunca vai para o fim da fila");
     }
+
+    /**
+     * Pack real: a tábua de abeto aceita qualquer tronco da tag, e outro mod (Dense Trees) põe o tronco dele
+     * na frente. A vila escolhe o tronco que existe na região, senão nunca começava casa nenhuma.
+     */
+    @Test
+    void theRecipePicksTheLogThatGrowsHere() {
+        Key dense = Key.of("densetrees", "dense_oak_log");
+        List<CookRecipe> recipes = new java.util.ArrayList<>(RECIPES);
+        recipes.set(0, new CookRecipe(Key.lwe("planks"), List.of(new CookRecipe.Ingredient(List.of(dense, LOG), 1)), PLANKS, 4, TABLE));
+        WorldSim w = world(22, hut(2));
+        w.setBlueprints(new Blueprints(List.of(hut(2)), recipes));
+        List<dev.aetherfall.lwe.sim.economy.GatherDef> g = new java.util.ArrayList<>(w.gatherables());
+        g.add(new dev.aetherfall.lwe.sim.economy.GatherDef(Key.lwe("dense_wood"), dense, 6, 64, false, false, List.of(), 0));
+        w.setGatherables(g);
+        Settlement s = village(w, FOREST_BEACH);
+        var out = w.blueprints().expand(Map.of(PLANKS, 8), k -> 0, k -> k.equals(dense) || k.equals(LOG), k -> k.equals(LOG));
+        assertEquals(2, out.get(LOG), "tábua do tronco que existe: " + out);
+        assertNull(out.get(dense));
+        assertTrue(w.planBuilding(s, 0, new java.util.SplittableRandom(1)).isPresent(), "planeja a casa: " + w.nextBuildingStatus(s));
+    }
 }

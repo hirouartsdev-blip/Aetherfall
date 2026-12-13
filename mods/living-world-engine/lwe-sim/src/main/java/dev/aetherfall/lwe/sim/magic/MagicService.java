@@ -127,7 +127,7 @@ public final class MagicService {
         boolean hasAttack = usable(p).stream().anyMatch(s -> s.role() == SpellInfo.Role.ATTACK);
         List<SpellInfo> options = new ArrayList<>();
         for (SpellInfo s : catalog.values()) {
-            if (s.rarity() > cap || s.role() == SpellInfo.Role.UTILITY || p.grimoire().knows(s.id())) continue;
+            if (s.rarity() > cap || s.role() == SpellInfo.Role.UTILITY || s.role() == SpellInfo.Role.MOVE || p.grimoire().knows(s.id())) continue;
             if (!hasAttack && s.role() != SpellInfo.Role.ATTACK) continue;
             options.add(s);
         }

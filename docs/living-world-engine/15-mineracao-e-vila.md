@@ -442,3 +442,29 @@ Pedido: "Os goblins e ogros, eles podem também morar em cavernas. Eles fazem ca
   (campo aberto não serve; encosta serve com a porta para fora; porta virada para a pedra não serve;
   cava o vão, constrói, deixa a rocha por cima e não mexe na frente). Total: 135 testes da simulação e
   29 GameTests passando.
+
+## Porta dupla para os Ogros (2026-12-13)
+
+Pedido: "Tem a fazer uma entrada de 2 portas para os ogros". O Ogro tem 1,3 bloco de largura e 2,7 de
+altura, então não passava numa porta comum de 1×2. A casa comprida, a tenda grande e a toca de pedra
+agora têm porta dupla (2 de largura) com um bloco livre em cima (vão de 3 de altura).
+
+![Porta dupla dos Ogros](img/ogros-porta-dupla.png)
+
+## Teste de crescimento no pack (mundo `lwe-civ`, 2026-12-13)
+
+Dois acampamentos Goblin (taiga e taiga antiga), 6 dias de jogo acelerados.
+
+Problemas achados e corrigidos:
+1. **Nenhuma casa começava.** A tábua de abeto ou de carvalho vinha da receita do mod Dense Trees (só
+   aceita o tronco "denso" dele), que ganhava o desempate por ordem alfabética. Agora a receita do
+   próprio jogo ganha o desempate, e, quando uma receita aceita vários troncos, a vila usa o que existe
+   na região.
+2. **Moita rasteira do Dynamic Trees (`*_undergrowth_leaves`) travava o lote** numa floresta fechada.
+   Agora ela conta como mato (a obra limpa); tronco, galho e copa continuam intocáveis.
+3. Novo no `/lwe settlement info`: a linha **"Próxima obra"** mostra o que a vila quer construir e, se
+   não começa, o motivo de cada planta (material que não há na região, nível, falta bloco no pack).
+
+Resultado: "Covil Torto" terminou a 1ª casa (cabana de galhos, 2 camas) e começou a 2ª. "Ninho de
+Lama" está erguendo a 1ª. **Ainda lento:** a 2ª casa do Covil Torto ficou 2 dias parada esperando
+terra grossa e tronco de selva (só 1 coletor). O ritmo da coleta para obra é o próximo ajuste.

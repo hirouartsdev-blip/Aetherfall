@@ -51,6 +51,9 @@ public final class GuardGameTests {
             sim().communities().addSettlement(s);
             Scene sc = new Scene(h, s, new ArrayList<>(), new ArrayList<>());
             // Sem jogador por perto o mod tira o corpo do mundo: um jogador de teste fica olhando.
+            // Com o Iron's Spells (teste dos magos), o jogador de teste não pode entrar: o Iron's manda a configuração
+            // para ele, que não tem conexão de verdade, e dá erro. Aí os corpos ficam presos no mundo (pin).
+            if (net.neoforged.fml.ModList.get().isLoaded("irons_spellbooks")) return sc;
             @SuppressWarnings("removal")
             net.minecraft.server.level.ServerPlayer watcher = h.makeMockServerPlayerInLevel();
             Vec3 w = Vec3.atBottomCenterOf(h.absolutePos(new BlockPos(10, 2, 10)));
@@ -66,6 +69,7 @@ public final class GuardGameTests {
             if (!sim().assignProfession(p, Key.lwe(job))) throw new AssertionError("profissão recusada: " + job);
             sim().moveIn(home, p);
             people.add(p);
+            bodies().pin(p.id());
             return (CivilianBody) bodies().embody(h.getLevel(), p).orElseThrow();
         }
 
@@ -78,6 +82,7 @@ public final class GuardGameTests {
 
         void cleanup() {
             for (Persona p : people) {
+                bodies().unpin(p.id());
                 bodies().body(p.id()).ifPresent(net.minecraft.world.entity.Entity::discard);
                 sim().killPersona(p, 0);
                 sim().personas().remove(p.id());
@@ -243,5 +248,68 @@ public final class GuardGameTests {
             h.assertTrue(guard.getTarget() == null, "o guarda ferido continua na luta");
             sc.cleanup();
         }));
+    }
+
+    /**
+     * O mago luta de longe: um zumbi parado a 8 blocos leva dano de magia (Iron's, se instalado; poção, se não) sem o
+     * mago encostar nele, e o mago ganha experiência em magia. Com o Iron's, ele aprende primeiro uma magia de ataque.
+     */
+    @GameTest(template = "empty", timeoutTicks = 400, batch = "guards_amagefightsfromafar")
+    public static void aMageFightsFromAfar(GameTestHelper h) {
+        Scene sc = Scene.of(h);
+        CivilianBody mage = sc.body("mage", new BlockPos(1, 2, 4));
+        Persona p = sc.people().get(0);
+        var magic = sim().magic();
+        if (!magic.catalog().isEmpty()) {
+            var learned = magic.study(p, new java.util.SplittableRandom(7)).orElseThrow();
+            LivingWorld.LOG.info("Living World (teste): o mago aprendeu {} ({}), catálogo com {} magias",
+                    learned.id(), learned.role(), magic.catalog().size());
+            h.assertTrue(learned.role() == dev.aetherfall.lwe.sim.magic.SpellInfo.Role.ATTACK, "a primeira magia não é de ataque");
+        }
+        Zombie z = sc.zombie(new BlockPos(7, 2, 4));
+        z.setInvulnerable(false);
+        int arcana = p.grimoire().arcana();
+        h.startSequence()
+                .thenExecute(() -> mage.setTarget(z))
+                .thenWaitUntil(() -> {
+                    if (mage.getTarget() == null) mage.setTarget(z);
+                    h.assertTrue(z.getHealth() < z.getMaxHealth(), "o zumbi não levou dano de magia");
+                })
+                .thenExecute(() -> {
+                    h.assertTrue(mage.distanceTo(z) > 3, "o mago foi bater de perto");
+                    h.assertTrue(p.grimoire().arcana() > arcana, "o mago não ganhou experiência lutando");
+                })
+                .thenWaitUntil(() -> h.assertTrue(!mage.getMainHandItem().isEmpty(), "o mago está sem cajado"))
+                .thenExecute(sc::cleanup)
+                .thenSucceed();
+    }
+
+    /**
+     * Armas dos mods: o Goblin pega arma pequena, o Ogro grande, o recruta média, e o dano acompanha o material. Sem
+     * mods de armas instalados, todos ficam com as do Minecraft.
+     */
+    @GameTest(template = "empty", timeoutTicks = 20, batch = "guards_weaponsfrommodsfitthebody")
+    public static void weaponsFromModsFitTheBody(GameTestHelper h) {
+        var pool = WeaponPool.pool();
+        java.util.Map<WeaponPool.Size, Long> bySize = new java.util.EnumMap<>(WeaponPool.Size.class);
+        for (var w : pool) bySize.merge(w.size(), 1L, Long::sum);
+        LivingWorld.LOG.info("Living World (teste): armas de mods por tamanho {}", bySize);
+        for (var size : WeaponPool.Size.values())
+            for (var m : dev.aetherfall.lwe.sim.guard.GearTier.Material.values()) {
+                java.util.Set<String> picks = new java.util.TreeSet<>();
+                for (int i = 0; i < 30; i++) {
+                    var it = WeaponPool.pick(new UUID(i * 7919L, i * 104729L), size, m, Items.WOODEN_SWORD);
+                    picks.add(net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(it).toString());
+                }
+                if (!pool.isEmpty()) LivingWorld.LOG.info("Living World (teste): {} {} -> {}", size, m, picks);
+                for (String id : picks) {
+                    if (id.equals("minecraft:wooden_sword")) continue;
+                    var w = pool.stream().filter(x -> net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(x.item()).toString().equals(id)).findFirst().orElseThrow();
+                    h.assertTrue(w.size() == size, "arma do tamanho errado: " + id);
+                }
+            }
+        if (pool.isEmpty()) h.assertTrue(WeaponPool.pick(UUID.randomUUID(), WeaponPool.Size.LARGE,
+                dev.aetherfall.lwe.sim.guard.GearTier.Material.IRON, Items.IRON_AXE) == Items.IRON_AXE, "sem mods, devia ficar a do Minecraft");
+        h.succeed();
     }
 }

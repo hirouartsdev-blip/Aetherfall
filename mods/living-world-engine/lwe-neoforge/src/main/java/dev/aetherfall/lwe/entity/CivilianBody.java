@@ -73,6 +73,15 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
     public static final byte HANDS_REST = 7;
     /** Vigia: luneta e arma de longe. */
     public final LookoutArcher.State archer = new LookoutArcher.State();
+    /** Mago em luta (ver {@link dev.aetherfall.lwe.magic.MageCombat}). */
+    private final dev.aetherfall.lwe.magic.MageCombat.State mage = new dev.aetherfall.lwe.magic.MageCombat.State();
+    /** Magia que está lançando agora (id do Iron's), para o cliente tocar a animação. Vazio = nenhuma. */
+    private static final EntityDataAccessor<String> CASTING = SynchedEntityData.defineId(CivilianBody.class, EntityDataSerializers.STRING);
+
+    public dev.aetherfall.lwe.magic.MageCombat.State mageState() { return mage; }
+    public String castingSpell() { return entityData.get(CASTING); }
+    public boolean isCastingSpell() { return !castingSpell().isEmpty(); }
+    public void setCastingSpell(String id) { if (!castingSpell().equals(id)) entityData.set(CASTING, id); }
 
     public boolean isLookout() {
         return LookoutArcher.isLookout(this);
@@ -157,6 +166,7 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
         builder.define(EATING, false);
         builder.define(ON_ROPE, false);
         builder.define(HANDS, (byte) 0);
+        builder.define(CASTING, "");
         builder.define(HELM_ANGLE, 0f);
     }
 
@@ -475,9 +485,10 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
         static Kit of(CivilianBody b, GearTier.Material m) {
             var map = new java.util.EnumMap<net.minecraft.world.entity.EquipmentSlot, net.minecraft.world.item.Item>(net.minecraft.world.entity.EquipmentSlot.class);
             var t = b.getType();
+            if (dev.aetherfall.lwe.magic.MageCombat.isMage(b)) return dev.aetherfall.lwe.magic.MageKit.of(b, map);
             if (t == LweEntities.OGRE.get()) {
                 // Ogro: machado e armadura feita sob medida no modelo (aparece na cor do material).
-                map.put(net.minecraft.world.entity.EquipmentSlot.MAINHAND, axe(m));
+                map.put(net.minecraft.world.entity.EquipmentSlot.MAINHAND, weapon(b, m, axe(m)));
                 for (var slot : List.of(net.minecraft.world.entity.EquipmentSlot.HEAD, net.minecraft.world.entity.EquipmentSlot.CHEST,
                         net.minecraft.world.entity.EquipmentSlot.LEGS, net.minecraft.world.entity.EquipmentSlot.FEET))
                     map.put(slot, armor(m, slot));
@@ -485,21 +496,23 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
             }
             if (t == LweEntities.VILLAGER_GUARD.get()) {
                 // Guarda Villager: a armadura é desenhada pelo modelo (cor do material); as peças vestidas protegem.
-                map.put(net.minecraft.world.entity.EquipmentSlot.MAINHAND, sword(m));
-                map.put(net.minecraft.world.entity.EquipmentSlot.OFFHAND, net.minecraft.world.item.Items.SHIELD);
+                map.put(net.minecraft.world.entity.EquipmentSlot.MAINHAND, weapon(b, m, sword(m)));
+                // Arma grande é de duas mãos: sem escudo.
+                if (!WeaponPool.large(map.get(net.minecraft.world.entity.EquipmentSlot.MAINHAND)))
+                    map.put(net.minecraft.world.entity.EquipmentSlot.OFFHAND, net.minecraft.world.item.Items.SHIELD);
                 for (var slot : List.of(net.minecraft.world.entity.EquipmentSlot.HEAD, net.minecraft.world.entity.EquipmentSlot.CHEST,
                         net.minecraft.world.entity.EquipmentSlot.LEGS, net.minecraft.world.entity.EquipmentSlot.FEET))
                     map.put(slot, armor(m, slot));
                 return new Kit(map, false);
             }
             if (t == LweEntities.VILLAGER_CHAMPION.get()) {
-                map.put(net.minecraft.world.entity.EquipmentSlot.MAINHAND, axe(m));
+                map.put(net.minecraft.world.entity.EquipmentSlot.MAINHAND, weapon(b, m, axe(m)));
                 for (var slot : List.of(net.minecraft.world.entity.EquipmentSlot.HEAD, net.minecraft.world.entity.EquipmentSlot.CHEST,
                         net.minecraft.world.entity.EquipmentSlot.LEGS, net.minecraft.world.entity.EquipmentSlot.FEET))
                     map.put(slot, armor(m, slot));
                 return new Kit(map, false);
             }
-            map.put(net.minecraft.world.entity.EquipmentSlot.MAINHAND, sword(m));
+            map.put(net.minecraft.world.entity.EquipmentSlot.MAINHAND, weapon(b, m, sword(m)));
             map.put(net.minecraft.world.entity.EquipmentSlot.HEAD, armor(m, net.minecraft.world.entity.EquipmentSlot.HEAD));
             map.put(net.minecraft.world.entity.EquipmentSlot.CHEST, armor(m, net.minecraft.world.entity.EquipmentSlot.CHEST));
             if (m.ordinal() >= GearTier.Material.IRON.ordinal())
@@ -507,9 +520,17 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
             if (m.ordinal() >= GearTier.Material.DIAMOND.ordinal())
                 map.put(net.minecraft.world.entity.EquipmentSlot.LEGS, armor(m, net.minecraft.world.entity.EquipmentSlot.LEGS));
             // Guarda Villager (e quem tem corpo de gente, menos o Pillager e o Goblin): escudo na outra mão.
-            if (t != LweEntities.GOBLIN.get() && t != LweEntities.PILLAGER.get())
+            if (t != LweEntities.GOBLIN.get() && t != LweEntities.PILLAGER.get()
+                    && !WeaponPool.large(map.get(net.minecraft.world.entity.EquipmentSlot.MAINHAND)))
                 map.put(net.minecraft.world.entity.EquipmentSlot.OFFHAND, net.minecraft.world.item.Items.SHIELD);
             return new Kit(map, false);
+        }
+
+        /** Arma de outro mod, do tamanho do corpo e da patente (ver {@link WeaponPool}); sem nenhuma, {@code vanilla}. */
+        static net.minecraft.world.item.Item weapon(CivilianBody b, GearTier.Material m, net.minecraft.world.item.Item vanilla) {
+            int vet = b.persona().map(dev.aetherfall.lwe.sim.persona.Persona::veterancy).orElse(0);
+            java.util.UUID who = b.personaId().orElse(b.getUUID());
+            return WeaponPool.pick(who, WeaponPool.sizeFor(b, vet), m, vanilla);
         }
 
         static net.minecraft.world.item.Item sword(GearTier.Material m) {
@@ -602,6 +623,47 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
         if (to != null) walkExactlyTo(to, 1.2f);
     }
 
+    /** Ticks seguidos dentro d'água sem motivo (ver {@link #tickLeaveWater}). */
+    private int wetTicks;
+
+    /**
+     * Ninguém fica boiando (bug 18-2): quem está na água há mais de 3 segundos sem estar pescando, numa corda ou montado
+     * vai para o chão seco mais perto (até 8 blocos). Roda uma vez por segundo.
+     */
+    private void tickLeaveWater() {
+        if (!isInWater() || fishing != null || onRope() || getVehicle() != null) {
+            wetTicks = 0;
+            return;
+        }
+        if ((wetTicks += 20) < 60 || getNavigation().isInProgress() && wetTicks < 200) return;
+        net.minecraft.core.BlockPos here = blockPosition(), best = null;
+        double bestD = Double.MAX_VALUE;
+        for (net.minecraft.core.BlockPos q : net.minecraft.core.BlockPos.betweenClosed(here.offset(-8, -3, -8), here.offset(8, 3, 8))) {
+            if (!level().hasChunkAt(q) || !level().getFluidState(q).isEmpty() || !level().getFluidState(q.above()).isEmpty()) continue;
+            if (!level().getBlockState(q).getCollisionShape(level(), q).isEmpty()
+                    || !level().getBlockState(q.above()).getCollisionShape(level(), q.above()).isEmpty()) continue;
+            net.minecraft.core.BlockPos below = q.below();
+            if (!level().getBlockState(below).isFaceSturdy(level(), below, net.minecraft.core.Direction.UP)) continue;
+            double d = q.distSqr(here);
+            if (d < bestD) {
+                bestD = d;
+                best = q.immutable();
+            }
+        }
+        if (best != null) getNavigation().moveTo(best.getX() + 0.5, best.getY(), best.getZ() + 0.5, 1.1);
+        if (wetTicks >= 200) wetTicks = 60;
+    }
+
+    /**
+     * Aliado para o jogo: o Iron's Spells (e outros mods) não ferem aliados com magia de área. Quem é da mesma
+     * facção é aliado.
+     */
+    @Override
+    public boolean isAlliedTo(net.minecraft.world.entity.Entity other) {
+        if (other instanceof CivilianBody c && c != this && !level().isClientSide && isAlly(c)) return true;
+        return super.isAlliedTo(other);
+    }
+
     @Override
     public boolean hurt(net.minecraft.world.damagesource.DamageSource source, float amount) {
         // Fogo amigo: flecha ou golpe de alguém da mesma facção não machuca.
@@ -655,7 +717,10 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
         if (tickCount % 40 == 0) refreshArms();
         if (tickCount % 10 == 0) tickRetreat();
         tickShield();
+        if (tickCount % 20 == 0) tickLeaveWater();
         if (level() instanceof net.minecraft.server.level.ServerLevel sl) LookoutArcher.tick(this, sl);
+        if (level() instanceof net.minecraft.server.level.ServerLevel sl && dev.aetherfall.lwe.magic.MageCombat.isMage(this))
+            sim().ifPresent(w -> dev.aetherfall.lwe.magic.MageCombat.tick(this, sl, w));
         if (fishing != null && tickCount % 5 == 0 && level() instanceof net.minecraft.server.level.ServerLevel sl)
             dev.aetherfall.lwe.gather.Fisher.tick(this, sl, sl.getGameTime());
         // Alvo velho ou de quem não luta: o aviso de um aliado ("estão me atacando") punha um alvo em todos, até em
@@ -974,8 +1039,10 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
     public BrainActivityGroup<? extends CivilianBody> getFightTasks() {
         return BrainActivityGroup.fightTasks(
                 new InvalidateAttackTarget<CivilianBody>().invalidateIf((self, target) -> !target.isAlive() || self.distanceToSqr(target) > 24 * 24),
-                new SetWalkTargetToAttackTarget<CivilianBody>().speedMod((self, target) -> 1.15f),
-                new AnimatableMeleeAttack<CivilianBody>(6).whenStarting(e -> {
+                // O mago não corre para bater: fica a meia distância e lança magia (MageCombat).
+                new SetWalkTargetToAttackTarget<CivilianBody>().speedMod((self, target) -> 1.15f)
+                        .startCondition(b -> !dev.aetherfall.lwe.magic.MageCombat.isMage(b)),
+                new AnimatableMeleeAttack<CivilianBody>(6).startCondition(b -> !dev.aetherfall.lwe.magic.MageCombat.isMage(b)).whenStarting(e -> {
                     e.triggerAnim("action", "attack");
                     e.swing(net.minecraft.world.InteractionHand.MAIN_HAND); // golpe do braço no corpo de jogador
                 }));
