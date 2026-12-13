@@ -74,6 +74,11 @@ public final class ShipSupply {
         /** Rota para retomar depois de carregar (nulo: ficar parado onde estava). */
         @Nullable Vec3 back;
         boolean active, loading;
+        /** Já escolheu onde parar na vila (lugar com o casco livre embaixo). Refeito depois de reiniciar. */
+        transient boolean planned;
+        /** Tentativas de baixar a tripulação nesta parada (a corda pode falhar: alguém caiu, o gancho não alcançou). */
+        transient int lowerTries;
+        transient long lastLower;
         long lastBatch, nextTry;
         /** Pedra que sobrou de uma bala (2 pedregulhos por bala). */
         int cobbleChange;
@@ -178,12 +183,26 @@ public final class ShipSupply {
                 return;
             }
             double d = flat(p.x(), p.z(), port);
+            if (!st.loading && !st.planned && d < ShipApproach.PLAN_RANGE) {
+                // Perto da vila: escolhe um lugar ao lado das casas com o casco livre embaixo e vai descendo até lá.
+                Vec3 spot = ShipApproach.landingSpot(level, ship, body, port.center().x(), port.center().z(), 40);
+                if (spot != null) {
+                    st.goal = spot;
+                    ship.target = spot;
+                    ship.landTarget = spot;
+                    st.planned = true;
+                    LivingWorld.LOG.info("Living World: nave {} vai parar em {} {} {}, ao lado de {}", ship.id,
+                            (int) spot.x, (int) spot.y, (int) spot.z, port.name());
+                    AeroShips.dirty();
+                }
+            }
+            if (st.planned && st.goal != null) d = Math.hypot(p.x() - st.goal.x, p.z() - st.goal.z);
             if (!st.loading) {
                 if (d <= DOCK) {
                     st.loading = true;
                     st.lastBatch = now;
                     ship.target = null; // fica parada em cima da vila enquanto carrega
-                    ship.holdY = Math.max(p.y(), port.center().y() + HOVER);
+                    ship.holdY = st.planned ? st.goal.y : Math.max(p.y(), port.center().y() + HOVER);
                     st.last = "carregando em " + port.name();
                     LivingWorld.LOG.info("Living World: nave {} carregando em {}", ship.id, port.name());
                     AeroShips.dirty();
@@ -247,6 +266,8 @@ public final class ShipSupply {
         st.parked = true;
         st.recalling = false;
         st.parkedSince = st.lastWork = now;
+        st.lowerTries = 0;
+        st.lastLower = now;
         // Frente de trabalho em volta da vila (o que juntam vai para o estoque dela).
         ShipShoreWork.open(ship, ShipCamp.scan(level, net.minecraft.core.BlockPos.containing(port.center().x(), port.center().y(), port.center().z()),
                 now, false), port.id());
@@ -282,6 +303,18 @@ public final class ShipSupply {
             batch(sim, port, ship, st, now);
         }
         boolean done = full(ship), late = now - st.parkedSince > PARK_MAX;
+        if (!done && !late && rope.phase == ShipRope.Phase.STOWED && now - st.lastLower >= 600) {
+            // A descida não deu certo (ou ainda não começou): tenta de novo, no máximo 3 vezes; depois parte.
+            st.lastLower = now;
+            if (++st.lowerTries > 3) {
+                st.recalling = true;
+                st.last = "não conseguiu descer a tripulação em " + port.name() + ": partindo";
+                LivingWorld.LOG.info("Living World: nave {}: {}", ship.id, st.last);
+                return;
+            }
+            LivingWorld.LOG.info("Living World: nave {}: tentando de novo descer a tripulação ({})", ship.id, lowerCrew(level, ship));
+            return;
+        }
         if (done || late) {
             if (rope.phase == ShipRope.Phase.MOORED) {
                 ShipShoreWork.close(level, ship);
@@ -320,6 +353,7 @@ public final class ShipSupply {
     private static void start(AeroShip ship, State st, Settlement port, double x, double y, double z, boolean keepRoute) {
         st.active = true;
         st.loading = false;
+        st.planned = false;
         st.port = port.id();
         st.goal = new Vec3(port.center().x(), Math.max(y, port.center().y() + HOVER), port.center().z());
         // Sem rota: depois de carregar, fica parada em cima da vila (é onde estava, ou perto).

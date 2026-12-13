@@ -314,7 +314,9 @@ public final class AeroShips {
 
     static int lever(ServerLevel level, @Nullable BlockPos at) {
         if (at == null || !(level.getBlockEntity(at) instanceof ThrottleLeverBlockEntity t)) return -1;
-        return inverted(level.getBlockState(at)) ? 15 - t.getState() : t.getState();
+        // setSignal já desfaz a inversão por dentro: com o 15 − sinal que {@link #lever(ServerLevel, BlockPos, int)}
+        // manda, o estado guardado é o próprio sinal. Ler invertido de novo dava o contrário (mandava 15, lia 0).
+        return t.getState();
     }
 
     private static boolean inverted(BlockState s) {

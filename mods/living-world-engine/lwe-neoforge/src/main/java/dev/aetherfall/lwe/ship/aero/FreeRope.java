@@ -149,6 +149,16 @@ public final class FreeRope {
         return a == null ? null : a.blockAttachment();
     }
 
+    /** Onde chega a outra ponta da corda do carretel (gancho ou poste), ou nulo se o carretel não tem corda. */
+    @Nullable
+    public static BlockPos otherEnd(ServerLevel level, BlockPos winch) {
+        RopeStrandHolderBehavior w = behavior(level, winch);
+        ServerRopeStrand s = w == null ? null : w.getAttachedStrand();
+        if (s == null) return null;
+        RopeAttachment a = s.getAttachment(RopeAttachmentPoint.END);
+        return a == null ? null : a.blockAttachment();
+    }
+
     /**
      * Cria um gancho no bloco {@code at} (do mundo, precisa estar livre) preso à corda do carretel {@code winch}.
      * Devolve a posição do gancho no plot, ou nulo se não deu.

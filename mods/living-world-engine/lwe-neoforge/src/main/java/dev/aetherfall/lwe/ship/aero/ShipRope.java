@@ -132,7 +132,10 @@ public final class ShipRope {
         if (ship.winch == null) return "sem corda";
         String where = AeroShips.worldPos(level, ship, ship.winch)
                 .map(v -> String.format(java.util.Locale.ROOT, " · carretel em %.1f %.1f %.1f", v.x, v.y, v.z)).orElse("");
-        return (o == null ? "corda recolhida" : o.status + (o.ashore.isEmpty() ? "" : " · " + o.ashore.size() + " em terra")) + where;
+        BlockPos end = FreeRope.otherEnd(level, ship.winch);
+        String ends = " · gancho " + (ship.hook == null ? "nenhum" : ship.hook.toShortString() + (FreeRope.isHook(level, ship.hook) ? "" : " (morto)"))
+                + " · ponta da corda " + (end == null ? "nenhuma" : end.toShortString());
+        return (o == null ? "corda recolhida" : o.status + (o.ashore.isEmpty() ? "" : " · " + o.ashore.size() + " em terra")) + where + ends;
     }
 
     // ------------------------------------------------------------------ instalação
@@ -473,6 +476,29 @@ public final class ShipRope {
             ship.ropeCruiseY = Double.NaN;
             AeroShips.dirty();
         }
+        boolean idle = o == null || o.phase == Phase.STOWED;
+        if (idle && ship.moorPost == null && ship.winch != null && (now % 100) == 7
+                && (ship.hook == null || !FreeRope.isHook(level, ship.hook))) {
+            // Save antigo (sem moor_post): descobre o poste pela própria corda do carretel.
+            BlockPos end = FreeRope.otherEnd(level, ship.winch);
+            if (end != null && dev.ryanhcode.sable.companion.SableCompanion.INSTANCE.getContaining(level, end) == null) ship.moorPost = end;
+            LivingWorld.LOG.info("Living World: nave {}: corda sem gancho; outra ponta em {}", ship.id, end);
+        }
+        if (idle && ship.moorPost != null && ship.winch != null
+                && (ship.hook == null || !FreeRope.isHook(level, ship.hook)) && level.isLoaded(ship.moorPost)) {
+            // Reinício com a corda amarrada no poste: solta a ponta (vira gancho de novo) e desmonta o poste,
+            // senão a nave fica presa ao chão e a corda não serve mais para nada.
+            BlockPos mp = ship.moorPost;
+            BlockPos hook = FreeRope.release(level, mp, Vec3.atCenterOf(mp).add(0, 1.2, 0));
+            if (hook != null) {
+                ship.hook = hook;
+                level.destroyBlock(mp, false);
+                level.destroyBlock(mp.below(), false);
+                LivingWorld.LOG.info("nave {}: a corda tinha ficado amarrada no poste {} depois do reinício; soltei", ship.id, mp);
+            }
+            ship.moorPost = null;
+            AeroShips.dirty();
+        }
         if (o == null || o.phase == Phase.STOWED || ship.winch == null) return;
         Optional<Vec3> winch = AeroShips.worldPos(level, ship, ship.winch);
         if (winch.isEmpty()) return;
@@ -507,11 +533,19 @@ public final class ShipRope {
         // O capitão que vai no gancho fica no timão pilotando a descida; só depois anda até a portinhola.
         boolean riderIsCaptain = !ship.crew.isEmpty() && ship.crew.get(0).equals(o.rider);
         if (!riderIsCaptain && !o.riderAtEdge && atEdge(level, ship, r, hook.get())) o.riderAtEdge = true;
+        if (!riderIsCaptain) r.keepAboard(); // andando pelo convés até a portinhola: se escorregar, se agarra
         double py = body.get().logicalPose().position().y();
         if (Double.isNaN(o.moorY)) {
             o.cruiseY = Double.isNaN(ship.holdY) ? py : ship.holdY;
             ship.ropeCruiseY = o.cruiseY;
             o.moorY = py + (groundY(level, hook.get()) + MOOR_HEIGHT - deck);
+            // O casco inteiro tem de caber livre embaixo (casa, árvore): não desce mais do que isso; a corda é mais longa.
+            var pp = body.get().logicalPose().position();
+            double hullSafe = ShipApproach.safeY(level, ship, body.get(), pp.x(), pp.z()) - 1;
+            if (hullSafe > o.moorY) {
+                LivingWorld.LOG.info("Living World: nave {}: embaixo do casco tem algo alto; ancora {} blocos mais alto", ship.id, (int) Math.ceil(hullSafe - o.moorY));
+                o.moorY = hullSafe;
+            }
             ship.holdY = o.moorY;
             ship.target = null;
             ship.resume = null; // parada para ancorar: não retoma rota antiga no meio da descida
@@ -553,6 +587,7 @@ public final class ShipRope {
         if (!o.riderAtEdge) {
             // Primeiro anda pelo convés até a beirada da portinhola, com os pés no chão.
             o.status = name(o.rider) + " indo até a portinhola";
+            r.keepAboard();
             if (!atEdge(level, ship, r, hook.get())) return;
             o.riderAtEdge = true;
         }
@@ -613,6 +648,7 @@ public final class ShipRope {
             return;
         }
         ship.hook = null;
+        ship.moorPost = o.post;
         AeroShips.dirty();
         r.setDuty(r.position(), null); // em terra: passeia perto da corda (shoreLeave)
         o.ashore.add(o.rider);
@@ -730,8 +766,9 @@ public final class ShipRope {
     private static boolean atEdge(ServerLevel level, AeroShip ship, CivilianBody b, Vec3 look) {
         Vec3 edge = ShipCrew.at(level, ship, board(ship));
         if (edge == null) return false;
-        b.setClimb(null);
         b.setDuty(edge, look);
+        if (b.catching()) return false; // escorregou: deixa ele subir de volta (até a beirada) antes de seguir
+        b.setClimb(null);
         return b.distanceToPostSqr() < 0.1 && Math.abs(b.getY() - edge.y) < 0.7;
     }
 
@@ -764,6 +801,7 @@ public final class ShipRope {
         }
         switch (c.step) {
             case TO_EDGE -> { // anda pelo convés até a beirada da portinhola
+                b.keepAboard();
                 if (atEdge(level, ship, b, top)) c.step = Step.TO_ROPE;
             }
             case TO_ROPE -> { // da beirada, um passo para a corda, na altura do convés
@@ -832,6 +870,7 @@ public final class ShipRope {
         BlockPos hook = FreeRope.release(level, o.post, post.add(0, 1.2, 0));
         if (hook == null) { abort(level, ship, o, "não consegui soltar a corda do poste"); return; }
         ship.hook = hook;
+        ship.moorPost = null;
         AeroShips.dirty();
         level.destroyBlock(o.post, false);
         level.destroyBlock(o.post.below(), false);
@@ -896,8 +935,10 @@ public final class ShipRope {
         if (k == null || ship.crank == null) return;
         Vec3 at = ShipCrew.at(level, ship, ship.crankPost), handle = ShipCrew.center(level, ship, ship.crank);
         if (at == null) return;
-        k.setClimb(null);
         k.setDuty(at, handle);
+        k.keepAboard();
+        if (k.catching()) return; // escorregou da manivela: primeiro volta para o posto
+        k.setClimb(null);
         if (k.distanceToPostSqr() > 0.6) return;
         if (level.getBlockEntity(ship.crank) instanceof HandCrankBlockEntity hc) {
             hc.turn(back);

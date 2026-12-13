@@ -62,8 +62,16 @@ public final class AeroShip {
     public double holdY = Double.NaN;
     /** Altitude de cruzeiro guardada enquanto a corda está ancorada (salva: o servidor pode reiniciar no meio). */
     public double ropeCruiseY = Double.NaN;
+    /** Poste em terra onde a corda está amarrada (sobrevive a reinício do servidor). */
+    public BlockPos moorPost;
     /** Logo depois de montar, alguns blocos somem do plot (barris, alçapões): até este tick, são recolocados. */
     public transient long restoreUntil;
+    /** Destino em que a nave vai pousar (ver {@link ShipApproach}): o capitão desce em rampa e olha o caminho. */
+    public transient Vec3 landTarget;
+    transient Vec3 routeFor;
+    transient double routeY = Double.NaN;
+    /** Raio do casco e quanto ele desce abaixo do centro (calculados uma vez por carga). */
+    transient double hullR = Double.NaN, hullBelow = Double.NaN;
     /** Carvão a bordo para o motor. */
     public int coal;
     public State state = State.CREWED;
@@ -282,6 +290,7 @@ public final class AeroShip {
         put(t, "crank", crank);
         put(t, "crank_post", crankPost);
         put(t, "hook", hook);
+        put(t, "moor_post", moorPost);
         putList(t, "rope_parts", ropeParts);
         put(t, "board", board);
         if (!designPos.isEmpty()) {
@@ -363,6 +372,7 @@ public final class AeroShip {
         s.crank = get(t, "crank");
         s.crankPost = get(t, "crank_post");
         s.hook = get(t, "hook");
+        s.moorPost = get(t, "moor_post");
         getList(t, "rope_parts", s.ropeParts);
         s.board = get(t, "board");
         if (t.contains("design")) {

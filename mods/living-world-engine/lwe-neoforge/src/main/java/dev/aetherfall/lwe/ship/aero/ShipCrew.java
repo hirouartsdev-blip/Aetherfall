@@ -123,6 +123,18 @@ final class ShipCrew {
             return;
         }
         if (captain == null) {
+            if (ShipRope.op(ship).phase != ShipRope.Phase.STOWED) {
+                // Todos em terra pela corda (até o capitão): a nave fica amarrada e o serviço em terra continua
+                // (reabastecimento, acampamento), para saber a hora de chamar todo mundo de volta.
+                ship.status = "toda a tripulação em terra; nave amarrada";
+                Optional<dev.aetherfall.lwe.sim.id.Key> faction = Optional.empty();
+                for (UUID id : ship.crew) {
+                    var pp = sim.personas().get(id).filter(Persona::alive);
+                    if (pp.isPresent()) { faction = pp.get().faction(); break; }
+                }
+                ShipSupply.tick(level, ship, body.get(), sim, faction, now);
+                return;
+            }
             ship.status = "tripulação fora do mundo carregado";
             return;
         }
@@ -182,6 +194,32 @@ final class ShipCrew {
             // Não bater no terreno: o capitão olha o chão embaixo e à frente (só onde já está carregado)
             // e sobe se for preciso. Se mesmo assim ficar preso, pede mais altura.
             targetY = Math.max(ship.target.y, clearance(level, pos.x(), pos.z(), want)) + ship.climb;
+            String landNote = "";
+            if (ship.landTarget != null && ship.target.distanceToSqr(ship.landTarget) < 1) {
+                // Pouso: desce em rampa enquanto anda, olhando o caminho com a largura do casco (ShipApproach).
+                if (ship.routeFor == null || !ship.routeFor.equals(ship.target)) {
+                    ship.routeFor = ship.target;
+                    ship.routeY = pos.y();
+                }
+                // A rampa segue o quanto a nave consegue descer (~0,8 bloco/s) para a velocidade em que anda.
+                double fwd = Math.max(1.5, Math.sqrt(v.x * v.x + v.z * v.z));
+                double slope = Mth.clamp(0.8 / fwd, 0.08, ShipApproach.GLIDE);
+                double glide = ship.target.y + Math.max(0, dist - ARRIVE) * slope;
+                double wantY = Math.max(ship.target.y, Math.min(ship.routeY, glide));
+                double safe = ShipApproach.pathSafe(level, ship, body, pos.x(), pos.z(), AeroShips.yaw(body, ship), ship.target);
+                if (dist > 80) safe = Math.max(safe, clearance(level, pos.x(), pos.z(), want)); // longe: a folga de cruzeiro
+                targetY = Math.max(wantY, safe) + ship.climb;
+                if (safe > wantY + 1.5) {
+                    landNote = String.format(java.util.Locale.ROOT, " · algo embaixo do caminho: segura %.0f blocos acima da rampa e desce depois", safe - wantY);
+                    // Vai bater logo à frente: para de avançar até subir o bastante, depois segue.
+                    if (safe > pos.y() + 4) {
+                        engineOn = false;
+                        landNote = " · ia bater: sobe antes de seguir";
+                    }
+                } else if (wantY < ship.routeY - 1) {
+                    landNote = " · descendo em rampa para pousar";
+                }
+            }
             double hs = Math.sqrt(v.x * v.x + v.z * v.z);
             if (hs < 0.15 && dist > ARRIVE) {
                 if (ship.stuckSince < 0) ship.stuckSince = now;
@@ -193,7 +231,7 @@ final class ShipCrew {
             } else if (hs > 0.4) {
                 ship.stuckSince = -1;
             }
-            doing = String.format(java.util.Locale.ROOT, "rumo a %.0f %.0f %.0f (%.0f blocos, desvio %.0f°)", ship.target.x, ship.target.y, ship.target.z, dist, err);
+            doing = String.format(java.util.Locale.ROOT, "rumo a %.0f %.0f %.0f (%.0f blocos, desvio %.0f°)", ship.target.x, ship.target.y, ship.target.z, dist, err) + landNote;
             if (dist <= ARRIVE) {
                 ship.holdY = targetY;
                 ship.climb = 0;
@@ -236,6 +274,10 @@ final class ShipCrew {
                 ship.lastVy = v.y;
                 ship.lastVyAt = now;
                 double err = targetY - pos.y();
+                if (Double.isNaN(err) || Double.isNaN(ship.burnerWant) && t < 0) {
+                    LivingWorld.LOG.warn("Living World: nave {}: altura desejada inválida ({}), segura onde está", ship.id, targetY);
+                    err = 0;
+                }
                 double want = Mth.clamp(err / 6.0, -1.0, 1.0);
                 double soon = v.y + Mth.clamp(accel, -1, 1) * LAG;
                 if (Double.isNaN(ship.burnerWant)) ship.burnerWant = t;

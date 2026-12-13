@@ -106,6 +106,10 @@ public final class ShipMission {
     // ------------------------------------------------------------------ tick
 
     /** Uma vez por segundo, para cada nave tripulada e carregada. */
+    /** Lugar escolhido para parar no ponto {@link #plannedLeg} (transitório: refeito depois de reiniciar). */
+    transient int plannedLeg = -1;
+    transient Vec3 spot;
+
     static void tick(ServerLevel level, AeroShip ship, long now) {
         if (ship.supply.active) return; // reabastecendo (ShipSupply): a missão espera e volta à rota depois
         if (ship.escortOf >= 0) escort(level, ship);
@@ -123,12 +127,30 @@ public final class ShipMission {
             dock(level, ship, m, now);
             return;
         }
+        // Parada com pouso (carga, passageiros, mercador): perto dela o capitão escolhe um lugar com o casco livre
+        // embaixo e vai descendo em rampa até lá (ShipApproach).
+        Vec3 aim = stop;
+        if (m.kind != Kind.PATROL) {
+            if (m.plannedLeg != m.leg && dist < ShipApproach.PLAN_RANGE) {
+                Vec3 sp = ShipApproach.landingSpot(level, ship, body, stop.x, stop.z, 32);
+                if (sp != null) {
+                    m.spot = sp;
+                    m.plannedLeg = m.leg;
+                    LivingWorld.LOG.info("Living World: nave {} vai parar em {} {} {} (ponto {})", ship.id, (int) sp.x, (int) sp.y, (int) sp.z, m.leg + 1);
+                }
+            }
+            if (m.plannedLeg == m.leg && m.spot != null) {
+                aim = m.spot;
+                ship.landTarget = aim;
+                dist = Math.hypot(aim.x - pos.x, aim.z - pos.z);
+            }
+        }
         if (dist <= ShipCrew.ARRIVE + 4) {
             arrive(level, ship, m, now);
             return;
         }
-        if (ship.target == null || ship.target.distanceToSqr(stop) > 1) {
-            ship.target = stop;
+        if (ship.target == null || ship.target.distanceToSqr(aim) > 1) {
+            ship.target = aim;
             ship.manualHelm = Float.NaN;
             AeroShips.dirty();
         }
