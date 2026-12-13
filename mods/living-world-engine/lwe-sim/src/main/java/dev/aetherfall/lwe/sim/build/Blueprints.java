@@ -98,12 +98,20 @@ public final class Blueprints {
      * paleta para ela, devolve a planta como está.
      */
     public BuildingPlan withWood(BuildingPlan p, java.util.Optional<Key> wood) {
+        if (p.def().asIs()) return p;                      // estrutura usada como o mod dela fez
+        if (p.def().wood().isPresent()) wood = p.def().wood(); // madeira fixa da construção (ex.: Pillagers)
         if (wood.isEmpty()) return p;
         Map<Key, Key> pal = palette(wood.get());
         if (pal.isEmpty()) return p;
         Map<Key, Integer> mats = new LinkedHashMap<>();
         p.materials().forEach((k, n) -> mats.merge(pal.getOrDefault(k, k), n, Integer::sum));
         return new BuildingPlan(p.def(), p.sizeX(), p.sizeY(), p.sizeZ(), p.steps(), mats, p.stations(), p.beds(), p.storage(), p.missing());
+    }
+
+    /** A madeira que a obra desta planta vai usar: a fixa da construção, senão a da região (vazio = carvalho). */
+    public static java.util.Optional<Key> woodFor(BuildingPlan p, java.util.Optional<Key> regional) {
+        if (p.def().asIs()) return java.util.Optional.empty();
+        return p.def().wood().isPresent() ? p.def().wood() : regional;
     }
 
     public Collection<BuildingPlan> plans() { return Collections.unmodifiableCollection(plans.values()); }

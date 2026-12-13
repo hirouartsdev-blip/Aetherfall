@@ -104,7 +104,7 @@ public final class SettlementPlanner {
         Comparator<BuildingPlan> fresh = Comparator.comparingInt(p -> built.getOrDefault(p.id(), 0));
         options.sort(fresh.thenComparing(residents < 10 ? byPriority.thenComparing(cost) : byPriority.reversed().thenComparing(cost)));
         for (BuildingPlan p : options) {
-            Optional<Key> used = bp.plan(p.id()).filter(orig -> orig != p).isPresent() ? wood : Optional.empty();
+            Optional<Key> used = bp.plan(p.id()).filter(orig -> orig != p).isPresent() ? Blueprints.woodFor(p, wood) : Optional.empty();
             Optional<Building> placed = place(s, p, random, now, used);
             if (placed.isPresent()) {
                 s.buildings().add(placed.get());

@@ -178,7 +178,9 @@ public final class LweServer {
                 LivingWorld.LOG.warn("Living World: construção {} ignorada — estrutura {} não existe", def.id(), def.template());
                 continue;
             }
-            Blueprint full = BlueprintReader.withExtras(bp.get(), def.extraBlocks(),
+            if (def.asIs() && !def.extraBlocks().isEmpty())
+                LivingWorld.LOG.warn("Living World: construção {} é usada como está (as_is); blocos extras ignorados", def.id());
+            Blueprint full = def.asIs() ? bp.get() : BlueprintReader.withExtras(bp.get(), def.extraBlocks(),
                     server.registryAccess().lookupOrThrow(net.minecraft.core.registries.Registries.BLOCK));
             blueprintBlocks.put(def.id(), full);
             BuildingPlan plan = BlueprintAnalyzer.analyze(def, full);
@@ -189,6 +191,7 @@ public final class LweServer {
         // tábua dessa madeira...). Os materiais novos entram na busca de receitas junto com os da planta.
         java.util.Set<Key> logs = new java.util.LinkedHashSet<>();
         okGather.stream().filter(g -> g.regrowthPerDay() > 0f).forEach(g -> logs.add(g.item()));
+        buildingDefs.forEach(d -> d.wood().ifPresent(logs::add)); // madeira fixa de alguma construção
         var woodCandidates = dev.aetherfall.lwe.build.WoodPalettes.itemCandidates(needed, logs);
         java.util.Set<Key> allNeeded = new java.util.HashSet<>(needed);
         woodCandidates.values().forEach(m -> allNeeded.addAll(m.values()));
