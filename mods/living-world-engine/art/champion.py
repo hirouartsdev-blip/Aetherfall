@@ -1,4 +1,6 @@
-"""Campeão Villager do Aetherfall: modelo, textura e animações originais.
+"""Campeão Villager do Aetherfall: ANIMAÇÕES (a forma e a textura agora saem de armored_villagers.py).
+
+Histórico: a primeira versão deste script também gerava o modelo e a textura próprios do Campeão.
 
 Um cavaleiro do povo Villager, seguindo as imagens de referência do dono (2026-12-13): nariz grande, olhos verdes e
 braços cruzados de Villager; capacete de ferro escuro com friso dourado e uma esmeralda na testa, capa vermelha, cota
@@ -293,9 +295,6 @@ for c, mat, dec in saved:
     c.material, c.decals = mat, dec
 for d in ("geo", "animations", "textures"):
     os.makedirs(f"{OUT}/{d}/entity", exist_ok=True)
-write(f"{OUT}/geo/entity/villager_champion.geo.json", m.geo_json(visible=(3, 3.5, 1.5)))
-img.save(f"{OUT}/textures/entity/villager_champion.png")
-armor_img.save(f"{OUT}/textures/entity/villager_champion_armor.png")
 
 S, R = math.sin, math.radians
 

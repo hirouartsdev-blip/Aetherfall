@@ -39,7 +39,26 @@ Atualizado em 2026-12-13. Branch: `claude/lwe-guardas-bombados`.
 | Ogro guerreiro | machado | — | nenhuma visível (protegido "por dentro", como antes) |
 | Campeão Villager | machado | — | conjunto inteiro, desenhado pelo próprio modelo na cor do material |
 
-**Guarda Villager com modelo próprio** (`art/guard.py`, entidade `villager_guard`). A armadura comum do Minecraft não encaixava no corpo do Villager: o peito ia parar no pé, os braços ficavam tortos e o escudo atravessava o corpo (o dono viu nas fotos). Agora a armadura é desenhada no próprio modelo, numa textura de metal em tons de cinza pintada com a cor do material vestido, como no Campeão. Só o guarda da espécie Villager usa esse corpo (campo `bodies` da profissão); o guarda Ogro continua com o corpo de Ogro. Quem vira guarda (ou deixa de ser) troca de corpo sozinho, fora de luta. O escudo fica do lado de fora do braço.
+**Guarda e Campeão vestem as texturas do jogo** (pedido do dono, 2026-12-13: armadura "com cara de Minecraft", no estilo do pacote Whimscape que ele usa, e "não altera o rosto dos villagers [...] a única coisa que você pode alterar é o braço e as roupas").
+
+- **Forma:** `art/armored_villagers.py` gera o corpo do Villager com os braços separados (para segurar arma e escudo), o saiote de armadura e os enfeites (tabardo, cinto; no Campeão, capa vermelha, crista dourada e esmeralda). O Campeão tem ombros e braços mais largos; a cabeça é a mesma.
+- **Textura montada no jogo** (`client/VillagerArmorAtlas.java`):
+  - junta numa folha o Villager do jogo (rosto, nariz, braços, manto) e as camadas da armadura que o NPC veste (capacete, peitoral, calça e botas, cada uma do seu material), mais os nossos enfeites;
+  - lê tudo do pacote de texturas ativo: com o Whimscape ligado, a armadura e o Villager ficam no estilo do Whimscape; sem ele, no do Minecraft;
+  - nada do Whimscape (licença "todos os direitos reservados", conferida no Modrinth) nem do Minecraft é copiado para o mod;
+  - trocar de pacote (F3+T) refaz a folha.
+- **Materiais:** o rosto fica idêntico ao do Villager; a armadura muda de material como a do jogador. Couro tingido usa a cor do item; armadura de outro mod com textura no formato do Minecraft também aparece.
+- **Escudo:** fica em pé, do lado de fora da perna esquerda (antes atravessava o corpo, depois ia parar no meio das pernas). A posição foi escolhida comparando fotos de teste.
+- **Capacete no Whimscape:** o elmo de ferro dele cobre o rosto, como no jogador; o rosto por baixo continua o do Villager.
+- **Limitações:**
+  - Pacote em alta resolução é reduzido para 16 pixels por bloco na folha.
+  - Modelos 3D próprios de armaduras de outros mods não aparecem nesses dois corpos, só a textura.
+  - Só o guarda da espécie Villager usa esse corpo (campo `bodies` da profissão); o guarda Ogro continua com o corpo de Ogro.
+  - Quem vira guarda (ou deixa de ser) troca de corpo sozinho, fora de luta.
+
+![Guardas, texturas do Minecraft](img/guardas/guardas-minecraft.jpg)
+![Guardas, Whimscape](img/guardas/guardas-whimscape.jpg)
+![Escudo](img/guardas/escudo-tres-quartos.jpg)
 
 **Vigia com luneta e besta ou arco** (pedido do dono: "um vigia pode ter uma besta e uma luneta, ou um arco e uma luneta"):
 - Quem põe a luneta na mão do vigia é o posto de vigia (torre da vila e nave, feitos por outros chats). NPC com luneta na mão principal é vigia.
@@ -58,8 +77,8 @@ A guarda da noite já existia: o guarda trabalha das 20h às 4h.
 
 Unidade nova da Fase 5, pedida pelo dono: "um villager mais bombado, mais forte, pra bater de frente com os pillagers".
 
-- **Modelo, textura e animações próprios**, gerados por `mods/living-world-engine/art/champion.py`. As imagens de referência do dono (2026-12-13) servem só de estilo; nenhum pixel foi copiado. É um cavaleiro Villager: nariz grande e olhos verdes, capacete com crista e a esmeralda da Liga na testa, capa vermelha, cota de malha sobre túnica vermelha, ombreiras, manoplas, joelheiras e botas. Sem braços cruzados (o dono disse que os braços cruzados das imagens foram um acidente).
-- **Cor da armadura:** o metal (capacete, crista, ombreiras, manoplas, joelheiras) fica numa segunda textura em tons de cinza (`villager_champion_armor.png`), que o jogo pinta com a cor do material vestido: ferro, ouro, diamante, netherite... Trocou a armadura, os detalhes mudam de cor junto.
+- **Forma** em `art/armored_villagers.py` e **animações** em `art/champion.py`; a textura é montada no jogo (ver acima). Histórico: a primeira versão tinha modelo e textura totalmente próprios, gerados por `art/champion.py`. As imagens de referência do dono (2026-12-13) servem só de estilo; nenhum pixel foi copiado. É um cavaleiro Villager: nariz grande e olhos verdes, capacete com crista e a esmeralda da Liga na testa, capa vermelha, cota de malha sobre túnica vermelha, ombreiras, manoplas, joelheiras e botas. Sem braços cruzados (o dono disse que os braços cruzados das imagens foram um acidente).
+- **Armadura:** a do jogo, do material vestido (ver "Guarda e Campeão vestem as texturas do jogo"); capa vermelha, tabardo vermelho, crista dourada e esmeralda são enfeites nossos.
 - **Altura:** 2,3 blocos.
 - **Força** (pedido do dono: "tem que ser forte e rápido o suficiente para enfrentar os ogros"): a mesma vida do Ogro (60, ou 72 com o bônus de quem luta), dano parecido (8 base, 12 com o bônus, mais o machado), mais rápido (0,31 contra 0,23 do Ogro) e tão difícil de empurrar quanto ele (0,6). O Ogro ainda empurra mais longe com o golpe.
 - **Na guerra em números:** força 3, igual à do Ogro (força do Villager 0,8 × 3,75).
@@ -137,7 +156,6 @@ Nos três casos, sem o Better Combat tudo continua com as nossas animações, e 
   - pescador lança a boia no lago e o peixe entra no estoque.
 - **Fotos:** cliente de teste (`runClient` com roteiro), em `img/guardas/`. Para o cliente de teste abrir direto no mundo, o `run-client/options.txt` precisa de `onboardAccessibility:false`; sem isso ele para na tela de boas-vindas.
 
-![Guardas por material](img/guardas/guardas-por-material.jpg)
 ![Campeão e Ogro](img/guardas/campeao-e-ogro.jpg)
 ![Pescador](img/guardas/pescador.jpg)
 

@@ -27,6 +27,12 @@ public final class LweClient {
 
     private LweClient() {}
 
+    /** Troca de pacote de texturas: as texturas montadas do guarda e do Campeão são refeitas. */
+    @SubscribeEvent
+    public static void reloadListeners(net.neoforged.neoforge.client.event.RegisterClientReloadListenersEvent event) {
+        event.registerReloadListener((net.minecraft.server.packs.resources.ResourceManagerReloadListener) rm -> VillagerArmorAtlas.clear());
+    }
+
     @SubscribeEvent
     public static void renderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerEntityRenderer(LweEntities.PERSONA_BODY.get(), PersonaBodyRenderer::new);
@@ -39,9 +45,9 @@ public final class LweClient {
                 ResourceLocation.withDefaultNamespace("textures/entity/villager/type/plains.png")));
         event.registerEntityRenderer(LweEntities.PILLAGER.get(), ctx -> new CivilianRenderer(ctx, "pillager", 0.5f,
                 ResourceLocation.withDefaultNamespace("textures/entity/illager/pillager.png"), null));
-        // Campeão Villager: modelo e textura próprios (arte original, gerada por art/champion.py).
+        // Campeão Villager: mesmo rosto do Villager, corpo mais largo, armadura do jogo e capa (art/armored_villagers.py).
         event.registerEntityRenderer(LweEntities.VILLAGER_CHAMPION.get(), ctx -> new CivilianRenderer(ctx, "villager_champion", 0.7f));
-        // Guarda Villager: modelo próprio com a armadura desenhada (art/guard.py).
+        // Guarda Villager: corpo de Villager com a armadura do jogo vestida (art/armored_villagers.py).
         event.registerEntityRenderer(LweEntities.VILLAGER_GUARD.get(), ctx -> new CivilianRenderer(ctx, "villager_guard", 0.5f));
         event.registerEntityRenderer(LweEntities.NPC_BOBBER.get(), NpcBobberRenderer::new);
         event.registerEntityRenderer(LweEntities.CANNONBALL.get(), ctx -> new net.minecraft.client.renderer.entity.ThrownItemRenderer<>(ctx, 1.4f, false));
@@ -60,6 +66,8 @@ public final class LweClient {
             super(ctx, new DefaultedEntityGeoModel<CivilianBody>(ResourceLocation.fromNamespaceAndPath(LivingWorld.MOD_ID, name), true) {
                 @Override
                 public ResourceLocation getTextureResource(CivilianBody e) {
+                    // Guarda e Campeão: textura montada com o Villager e a armadura vestida (VillagerArmorAtlas).
+                    if (name.equals("villager_guard") || name.equals("villager_champion")) return VillagerArmorAtlas.texture(name, e);
                     return texture != null ? texture : super.getTextureResource(e);
                 }
 
@@ -76,7 +84,7 @@ public final class LweClient {
             this.grip = switch (name) {
                 case "ogre" -> 0.95f;
                 case "goblin" -> 0.24f;
-                case "villager_champion" -> 0.38f;
+                case "villager_champion" -> 0.31f;
                 case "villager_guard" -> 0.33f;
                 case "pillager" -> 0.30f;
                 default -> 0.33f;
@@ -89,20 +97,6 @@ public final class LweClient {
                                        com.mojang.blaze3d.vertex.VertexConsumer vc, float partial, int light, int overlayTex) {
                         var rt = net.minecraft.client.renderer.RenderType.entityCutoutNoCull(overlay);
                         getRenderer().reRender(model, pose, buf, e, rt, buf.getBuffer(rt), partial, light, overlayTex, -1);
-                    }
-                });
-            }
-            // Campeão: a armadura faz parte do modelo; a segunda textura (só o metal) é pintada com a cor do material
-            // que ele veste. Trocou de ferro para diamante, os detalhes mudam de cor junto.
-            if ("villager_champion".equals(name) || "villager_guard".equals(name)) {
-                ResourceLocation metal = ResourceLocation.fromNamespaceAndPath(LivingWorld.MOD_ID, "textures/entity/" + name + "_armor.png");
-                addRenderLayer(new software.bernie.geckolib.renderer.layer.GeoRenderLayer<>(this) {
-                    @Override
-                    public void render(com.mojang.blaze3d.vertex.PoseStack pose, CivilianBody e, software.bernie.geckolib.cache.object.BakedGeoModel model,
-                                       net.minecraft.client.renderer.RenderType type, net.minecraft.client.renderer.MultiBufferSource buf,
-                                       com.mojang.blaze3d.vertex.VertexConsumer vc, float partial, int light, int overlayTex) {
-                        var rt = net.minecraft.client.renderer.RenderType.entityCutoutNoCull(metal);
-                        getRenderer().reRender(model, pose, buf, e, rt, buf.getBuffer(rt), partial, light, overlayTex, metalColor(e));
                     }
                 });
             }
@@ -128,21 +122,17 @@ public final class LweClient {
                     boolean left = "forearm_l".equals(bone.getName());
                     // Do cotovelo até a mão (cada modelo tem o antebraço de um tamanho), depois a pose de item na mão do
                     // Minecraft. O escudo tem um encaixe próprio; na mão esquerda o item é desenhado espelhado.
-                    // Escudo do lado de fora do braço (antes atravessava o corpo).
-                    if (left && stack.getItem() instanceof net.minecraft.world.item.ShieldItem) pose.translate(0.14, 0, 0);
                     pose.translate(0, -grip, -0.05);
                     // Pescando, os antebraços sobem até o peito: a vara inclina de volta para a frente, apontando a água.
                     if (stack.is(net.minecraft.world.item.Items.FISHING_ROD) && e.hands() == CivilianBody.HANDS_FISH)
                         pose.mulPose(com.mojang.math.Axis.XP.rotationDegrees(-60));
                     pose.mulPose(com.mojang.math.Axis.XP.rotationDegrees(-90));
-                    if (stack.getItem() instanceof net.minecraft.world.item.ShieldItem) {
-                        if (left) {
-                            pose.translate(0, 0.125, 0.25);
-                            pose.mulPose(com.mojang.math.Axis.YP.rotationDegrees(180));
-                        } else {
-                            pose.translate(0, 0.125, -0.25);
-                        }
-                    }
+                    // Escudo na mão esquerda: a pose de mão esquerda do próprio Minecraft já o deixa em pé, do lado de fora
+                    // do braço (conferido nas fotos de teste de 2026-12-13; os ajustes extras o punham entre as pernas).
+                    if (!left && stack.getItem() instanceof net.minecraft.world.item.ShieldItem) pose.translate(0, 0.125, -0.25);
+                    // ...mas deitado; um quarto de volta o deixa em pé ao lado da perna, como o do jogador (fotos de teste).
+                    if (left && stack.getItem() instanceof net.minecraft.world.item.ShieldItem)
+                        pose.mulPose(com.mojang.math.Axis.XP.rotationDegrees(90));
                     net.minecraft.client.Minecraft.getInstance().getItemRenderer().renderStatic(e, stack,
                             getTransformTypeForStack(bone, stack, e), left, pose, buf, e.level(), light, overlay, e.getId());
                 }
@@ -164,24 +154,6 @@ public final class LweClient {
         addRot(model, "arm_r", 16 * c, -8 * c, 0);
         addRot(model, "arm_l", -16 * c, -8 * c, 0);
         addRot(model, "torso", 0, -4 * c, 0);
-    }
-
-    /**
-     * Cor do metal da armadura do Campeão, pelo peitoral que ele veste (ou o capacete). Material de outro mod ou nenhuma
-     * peça: ferro. A textura do metal é cinza; esta cor multiplica.
-     */
-    static int metalColor(CivilianBody e) {
-        var stack = e.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.CHEST);
-        if (stack.isEmpty()) stack = e.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.HEAD);
-        if (stack.getItem() instanceof net.minecraft.world.item.ArmorItem ai) {
-            var m = ai.getMaterial();
-            if (m.is(net.minecraft.world.item.ArmorMaterials.LEATHER)) return 0xFFA9764A;
-            if (m.is(net.minecraft.world.item.ArmorMaterials.CHAIN)) return 0xFFA4A8AE;
-            if (m.is(net.minecraft.world.item.ArmorMaterials.GOLD)) return 0xFFF7CF45;
-            if (m.is(net.minecraft.world.item.ArmorMaterials.DIAMOND)) return 0xFF5EE4DA;
-            if (m.is(net.minecraft.world.item.ArmorMaterials.NETHERITE)) return 0xFF5A4E55;
-        }
-        return 0xFFE2E2E2; // ferro
     }
 
     /**
