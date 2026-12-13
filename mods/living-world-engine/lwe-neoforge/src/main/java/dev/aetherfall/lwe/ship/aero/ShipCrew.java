@@ -73,6 +73,8 @@ final class ShipCrew {
             else where = free.isEmpty() ? ship.post : free.get(others.size() % free.size());
             CivilianBody b = crewBody(level, ship, emb, p.get(), where);
             if (b == null) continue;
+            // Banco do Create prende quem pisa nele (a tag create:ignore_seat evita; isto solta quem já sentou).
+            if (b.getVehicle() instanceof com.simibubi.create.content.contraptions.actors.seat.SeatEntity) b.stopRiding();
             if (captain == null) {
                 captain = b;
                 // De pé um pouco atrás do timão, para não entrar no manche.
@@ -128,9 +130,10 @@ final class ShipCrew {
         }
         refuel(level, ship);
         if (captain.distanceToPostSqr() > AT_POST * AT_POST) {
-            // Regra 2: ninguém no timão = nave sem comando.
+            // Regra 2: ninguém no timão = nave sem comando. A hélice para: sem ela a nave não sai voando sozinha.
             AeroShips.releaseHelm(level, ship);
-            ship.status = captain.getName().getString() + " indo para o timão";
+            if (Boolean.TRUE.equals(AeroShips.engineLever(level, ship))) AeroShips.engineLever(level, ship, false);
+            ship.status = captain.getName().getString() + " indo para o timão (a " + String.format("%.1f", Math.sqrt(captain.distanceToPostSqr())) + " bloco)";
             return;
         }
         float courage = sim.personas().get(capId).map(p -> p.personality().get(dev.aetherfall.lwe.sim.civ.Trait.COURAGE)).orElse(0.5f);
@@ -168,7 +171,9 @@ final class ShipCrew {
             // Timão positivo vira a proa para o lado de yaw menor (medido no pack).
             helm = (float) Mth.clamp(-err * 1.5, -45, 45);
             // A hélice gira junto com o leme: sem empurrão a nave não vira. Fica ligada até chegar.
-            engineOn = dist > ARRIVE;
+            // Com leme assistido a nave vira parada: muito fora do rumo, desliga e gira no lugar (rápida, ela
+            // ficaria rodando em volta do destino sem nunca chegar).
+            engineOn = dist > ARRIVE && (!ship.turnAssist || Math.abs(err) < 60);
             // Não bater no terreno: o capitão olha o chão embaixo e à frente (só onde já está carregado)
             // e sobe se for preciso. Se mesmo assim ficar preso, pede mais altura.
             targetY = Math.max(ship.target.y, clearance(level, pos.x(), pos.z(), want)) + ship.climb;
@@ -364,16 +369,36 @@ final class ShipCrew {
     /**
      * Onde o capitão fica: HELM_BACK blocos do centro do timão, do lado do volante. O volante sai do bloco (o plano dele fica a
      * ~0,8 bloco do centro); assim o corpo fica a uns 0,3 bloco do aro, sem atravessar o manche, e as mãos alcançam o
-     * volante.
+     * volante. Num modelo com posto do capitão marcado ({@code captain} no ship_layouts), fica de pé ali.
      */
-    @Nullable
     /** Quanto o capitão fica atrás do centro do timão: de braços esticados, como um jogador pilotando. */
     static final double HELM_BACK = 1.5;
 
+    @Nullable
     static Vec3 behindHelm(ServerLevel level, AeroShip ship) {
         net.minecraft.core.Direction d = helmSide(level, ship);
-        Vec3 plot = new Vec3(ship.helm.getX() + 0.5 + d.getStepX() * HELM_BACK, ship.helm.getY() + 0.05, ship.helm.getZ() + 0.5 + d.getStepZ() * HELM_BACK);
+        double px = ship.captainSpot != null ? ship.captainSpot.getX() + 0.5 : ship.helm.getX() + 0.5 + d.getStepX() * HELM_BACK;
+        double pz = ship.captainSpot != null ? ship.captainSpot.getZ() + 0.5 : ship.helm.getZ() + 0.5 + d.getStepZ() * HELM_BACK;
+        int y0 = ship.captainSpot != null ? ship.captainSpot.getY() : ship.helm.getY();
+        // De pé no chão: num timão preso na parede (ou no teto) o bloco do timão fica acima do piso.
+        Vec3 plot = new Vec3(px, floorY(level, px, pz, y0) + 0.02, pz);
         return AeroShips.body(level, ship).map(b -> b.logicalPose().transformPosition(plot)).orElse(null);
+    }
+
+    /**
+     * Altura dos pés de quem fica de pé em (x, z) do plot, procurando o piso de {@code y0} + 1 até 4 blocos abaixo
+     * (laje e escada contam pela altura de verdade do bloco).
+     */
+    static double floorY(ServerLevel level, double x, double z, int y0) {
+        int bx = Mth.floor(x), bz = Mth.floor(z);
+        for (int y = y0 + 1; y >= y0 - 4; y--) {
+            BlockPos at = new BlockPos(bx, y, bz);
+            var below = level.getBlockState(at.below()).getCollisionShape(level, at.below());
+            boolean free = level.getBlockState(at).getCollisionShape(level, at).isEmpty()
+                    && level.getBlockState(at.above()).getCollisionShape(level, at.above()).isEmpty();
+            if (free && !below.isEmpty()) return y - 1 + below.max(net.minecraft.core.Direction.Axis.Y);
+        }
+        return y0;
     }
 
     /** Para onde o capitão olha: por cima do volante, para a frente (olhar o centro do timão de perto entortava o pescoço). */
@@ -392,7 +417,7 @@ final class ShipCrew {
             // Nunca em cima de um controle (timão, alavancas, motor) nem de um canhão.
             boolean taken = d.equals(ship.post) || d.equals(ship.helm) || d.equals(ship.lookout)
                     || below.equals(ship.helm) || below.equals(ship.throttle) || below.equals(ship.engineLever)
-                    || below.equals(ship.engine) || below.equals(ship.burnerWant)
+                    || below.equals(ship.engine) || below.equals(ship.burner)
                     || d.equals(ship.crank) || d.equals(ship.crankPost) || d.equals(ship.board); // manivela, quem gira e a portinhola
             for (AeroShip.Cannon c : ship.cannons) taken |= d.equals(c.pos) || d.equals(c.post()) || below.equals(c.pos);
             if (!taken) out.add(d);

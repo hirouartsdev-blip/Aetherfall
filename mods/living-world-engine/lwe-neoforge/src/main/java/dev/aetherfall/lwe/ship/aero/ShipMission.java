@@ -1,0 +1,258 @@
+package dev.aetherfall.lwe.ship.aero;
+
+import dev.aetherfall.lwe.LivingWorld;
+import dev.ryanhcode.sable.companion.SubLevelAccess;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.nbt.NbtUtils;
+import net.minecraft.nbt.Tag;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.phys.Vec3;
+import org.jetbrains.annotations.Nullable;
+
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Locale;
+import java.util.Set;
+import java.util.UUID;
+
+/**
+ * O serviço de uma nave: patrulha (roda entre os pontos sem parar), cargueiro (leva carga de uma base a outra, descarrega
+ * pela corda e volta) ou transporte (leva passageiros de uma cidade a outra; eles descem pela corda e ficam lá). Escolta
+ * é à parte: a nave acompanha outra ({@link AeroShip#escortOf}).
+ *
+ * <p>O capitão continua pilotando sozinho: a missão só escolhe o próximo destino. Em combate a missão espera (o
+ * capitão guarda a rota em {@code resume} e volta a ela depois).
+ */
+public final class ShipMission {
+    public enum Kind { PATROL, CARGO, TRANSPORT }
+
+    /** Quanto tempo a nave fica parada num ponto de carga antes de chamar a tripulação de volta (ticks). */
+    static final int DOCK_TICKS = 20 * 30;
+    /** Distância a que a escolta voa da nave que acompanha. */
+    static final double ESCORT_GAP = 14;
+
+    public Kind kind;
+    public final List<Vec3> stops = new ArrayList<>();
+    /** Índice do ponto para onde a nave está indo. */
+    public int leg;
+    /** Caixas de carga a bordo (cargueiro). */
+    public int cargo;
+    /** Passageiros a bordo (transporte); estão também na tripulação, para ter corpo no convés. */
+    public final List<UUID> passengers = new ArrayList<>();
+    /** Viagens completadas (chegadas a um ponto final, ou voltas da patrulha). */
+    public int trips;
+    /** Parada no ponto: até quando (tick do jogo); -1 voando. */
+    long dockUntil = -1;
+    /** Já mandou descer pela corda nesta parada. */
+    boolean unloading;
+
+    ShipMission(Kind kind) {
+        this.kind = kind;
+    }
+
+    /** O último ponto da ida (cargueiro e transporte vão e voltam; a patrulha roda). */
+    boolean finalStop(int i) {
+        return kind == Kind.PATROL ? i == 0 : i == stops.size() - 1 || i == 0;
+    }
+
+    double legLength(int from, int to) {
+        Vec3 a = stops.get(Math.floorMod(from, stops.size())), b = stops.get(Math.floorMod(to, stops.size()));
+        return Math.hypot(a.x - b.x, a.z - b.z);
+    }
+
+    /** Distância que falta voar até a próxima chegada que conta (o fim da ida, ou a volta inteira da patrulha). */
+    double tripLength() {
+        if (stops.size() < 2) return 0;
+        if (kind == Kind.PATROL) {
+            double d = 0;
+            for (int i = 0; i < stops.size(); i++) d += legLength(i, i + 1);
+            return d;
+        }
+        return dockUntil >= 0 ? legLength(leg, leg + 1) : legLength(leg - 1, leg);
+    }
+
+    /** Para onde vai a próxima viagem (parada num ponto, é o seguinte). */
+    Vec3 nextStop() {
+        return stops.get(dockUntil >= 0 ? (leg + 1) % stops.size() : leg);
+    }
+
+    String describe() {
+        if (stops.isEmpty()) return kind.name().toLowerCase(Locale.ROOT);
+        Vec3 t = stops.get(leg);
+        String what = switch (kind) {
+            case PATROL -> "patrulha";
+            case CARGO -> "cargueiro, " + cargo + " caixas";
+            case TRANSPORT -> "transporte, " + passengers.size() + " passageiros";
+        };
+        return String.format(Locale.ROOT, "%s → ponto %d/%d (%.0f %.0f)%s%s", what, leg + 1, stops.size(), t.x, t.z,
+                dockUntil >= 0 ? " · parada no ponto" : "", trips > 0 ? " · " + trips + " viagens" : "");
+    }
+
+    // ------------------------------------------------------------------ tick
+
+    /** Uma vez por segundo, para cada nave tripulada e carregada. */
+    static void tick(ServerLevel level, AeroShip ship, long now) {
+        if (ship.escortOf >= 0) escort(level, ship);
+        ShipMission m = ship.mission;
+        if (m == null || m.stops.isEmpty()) return;
+        if (ship.resume != null) return; // em combate: o capitão volta à rota quando acabar
+        SubLevelAccess body = AeroShips.body(level, ship).orElse(null);
+        if (body == null) return;
+        var p = body.logicalPose().position();
+        Vec3 pos = new Vec3(p.x(), p.y(), p.z());
+        Vec3 stop = m.stops.get(m.leg);
+        double dist = Math.hypot(stop.x - pos.x, stop.z - pos.z);
+
+        if (m.dockUntil >= 0) {
+            dock(level, ship, m, now);
+            return;
+        }
+        if (dist <= ShipCrew.ARRIVE + 4) {
+            arrive(level, ship, m, now);
+            return;
+        }
+        if (ship.target == null || ship.target.distanceToSqr(stop) > 1) {
+            ship.target = stop;
+            ship.manualHelm = Float.NaN;
+            AeroShips.dirty();
+        }
+    }
+
+    private static void arrive(ServerLevel level, AeroShip ship, ShipMission m, long now) {
+        int here = m.leg;
+        LivingWorld.LOG.info("Living World: nave {} chegou ao ponto {} ({})", ship.id, here + 1, m.kind);
+        if (m.finalStop(here)) {
+            m.trips++;
+            ShipContract.arrived(level, ship, here);
+        }
+        boolean stopsHere = m.kind != Kind.PATROL;
+        if (stopsHere) {
+            // Carga e passageiros: a nave para, desce gente pela corda e espera um pouco.
+            m.dockUntil = now + DOCK_TICKS;
+            m.unloading = false;
+            ship.target = null;
+        } else {
+            advance(ship, m);
+        }
+        AeroShips.dirty();
+    }
+
+    private static void dock(ServerLevel level, AeroShip ship, ShipMission m, long now) {
+        boolean hasRope = ship.winch != null && ship.hook != null;
+        boolean destination = m.leg != 0;
+        if (!m.unloading) {
+            m.unloading = true;
+            if (m.kind == Kind.CARGO) {
+                if (destination) {
+                    LivingWorld.LOG.info("Living World: nave {} entregou {} caixas", ship.id, m.cargo);
+                    m.cargo = 0;
+                } else {
+                    m.cargo = 12;
+                }
+            }
+            if (hasRope) {
+                List<UUID> first = m.kind == Kind.TRANSPORT && destination ? List.copyOf(m.passengers) : List.of();
+                String r = ShipRope.disembark(level, ship, Math.max(2, first.size() + 2), first);
+                LivingWorld.LOG.info("Living World: nave {} no ponto: {}", ship.id, r);
+            }
+            AeroShips.dirty();
+            return;
+        }
+        ShipRope.Phase ph = ShipRope.phase(ship);
+        if (now < m.dockUntil) {
+            // A corda ainda está descendo: espera ela amarrar para contar o tempo da parada.
+            if (ph != ShipRope.Phase.MOORED && ph != ShipRope.Phase.STOWED) m.dockUntil = Math.max(m.dockUntil, now + 20 * 10);
+            return;
+        }
+        if (ph == ShipRope.Phase.MOORED) {
+            // Passageiros que desceram no destino ficam; os outros (e a tripulação) voltam.
+            Set<UUID> stay = new HashSet<>();
+            if (m.kind == Kind.TRANSPORT && destination)
+                for (UUID id : m.passengers) if (ShipRope.ashore(ship).contains(id)) stay.add(id);
+            LivingWorld.LOG.info("Living World: nave {} chama a tripulação de volta ({} ficam): {}", ship.id, stay.size(),
+                    ShipRope.embark(level, ship, stay));
+            m.passengers.removeAll(stay);
+            AeroShips.dirty();
+            return;
+        }
+        if (ph != ShipRope.Phase.STOWED) return; // subindo ainda
+        m.dockUntil = -1;
+        advance(ship, m);
+        AeroShips.dirty();
+    }
+
+    private static void advance(AeroShip ship, ShipMission m) {
+        m.leg = (m.leg + 1) % m.stops.size();
+        ship.target = m.stops.get(m.leg);
+        ship.manualHelm = Float.NaN;
+        ShipContract.newLeg(ship);
+    }
+
+    /** Escolta: voa ao lado e um pouco atrás da nave que acompanha. Em combate, o capitão briga por conta própria. */
+    private static void escort(ServerLevel level, AeroShip ship) {
+        if (ship.resume != null) return;
+        AeroShip lead = AeroShips.get(ship.escortOf).orElse(null);
+        if (lead == null || lead == ship) {
+            ship.escortOf = -1;
+            return;
+        }
+        SubLevelAccess lb = AeroShips.body(level, lead).orElse(null);
+        if (lb == null) return;
+        var p = lb.logicalPose().position();
+        double yaw = Math.toRadians(AeroShips.yaw(lb, lead));
+        // Para a frente da líder: (-sen yaw, cos yaw). Ao lado: perpendicular; um lado para cada escolta.
+        double fx = -Math.sin(yaw), fz = Math.cos(yaw);
+        double side = (ship.id % 2 == 0 ? 1 : -1) * ESCORT_GAP;
+        Vec3 want = new Vec3(p.x() - fx * ESCORT_GAP * 0.5 + fz * side, p.y(), p.z() - fz * ESCORT_GAP * 0.5 - fx * side);
+        if (ship.target == null || ship.target.distanceToSqr(want) > 9) {
+            ship.target = want;
+            ship.manualHelm = Float.NaN;
+        }
+    }
+
+    // ------------------------------------------------------------------ gravar
+
+    CompoundTag save() {
+        CompoundTag t = new CompoundTag();
+        t.putString("kind", kind.name());
+        ListTag l = new ListTag();
+        for (Vec3 v : stops) {
+            CompoundTag s = new CompoundTag();
+            s.putDouble("x", v.x);
+            s.putDouble("y", v.y);
+            s.putDouble("z", v.z);
+            l.add(s);
+        }
+        t.put("stops", l);
+        t.putInt("leg", leg);
+        t.putInt("cargo", cargo);
+        t.putInt("trips", trips);
+        ListTag ps = new ListTag();
+        for (UUID id : passengers) ps.add(NbtUtils.createUUID(id));
+        t.put("passengers", ps);
+        return t;
+    }
+
+    @Nullable
+    static ShipMission load(CompoundTag t) {
+        Kind k;
+        try {
+            k = Kind.valueOf(t.getString("kind"));
+        } catch (IllegalArgumentException e) {
+            return null;
+        }
+        ShipMission m = new ShipMission(k);
+        for (Tag e : t.getList("stops", Tag.TAG_COMPOUND)) {
+            CompoundTag s = (CompoundTag) e;
+            m.stops.add(new Vec3(s.getDouble("x"), s.getDouble("y"), s.getDouble("z")));
+        }
+        m.leg = m.stops.isEmpty() ? 0 : Math.floorMod(t.getInt("leg"), m.stops.size());
+        m.cargo = t.getInt("cargo");
+        m.trips = t.getInt("trips");
+        for (Tag e : t.getList("passengers", Tag.TAG_INT_ARRAY)) m.passengers.add(NbtUtils.loadUUID(e));
+        // Parada interrompida pelo salvamento: recomeça o trecho (a corda não é salva).
+        return m;
+    }
+}

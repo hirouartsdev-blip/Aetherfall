@@ -20,8 +20,22 @@ import java.util.List;
  */
 public record ShipLayout(@javax.annotation.Nullable String base, java.util.Map<ResourceLocation, ResourceLocation> recolor,
                          List<BlockPos> remove, List<Mount> cannons, @javax.annotation.Nullable BlockPos lookout,
-                         @javax.annotation.Nullable Controls controls) {
+                         @javax.annotation.Nullable Controls controls, @javax.annotation.Nullable HelmControls helmControls) {
     public record Mount(BlockPos pos, Direction facing) {}
+
+    /**
+     * Nave com timão cujos comandos não são os de sempre ("helm_controls"): qual alavanca de aceleração alimenta o
+     * queimador ({@code burner}), qual dá força à hélice ({@code thrust}, por uma transmissão analógica), qual alavanca
+     * comum inverte a hélice ({@code reverse}, com o estado "para a frente" em {@code reverseForward}) e onde o
+     * capitão fica ({@code captain}), para onde fica a proa no modelo ({@code bow}: "north", "south"...; sem ele, +X) e se
+     * o timão precisa de ajuda para virar a nave ({@code turn_assist}), e quantos cabem a bordo ({@code max_crew}; 0 sem
+     * limite). Tudo em posições do modelo antes de girar;
+     * qualquer um pode faltar.
+     */
+    public record HelmControls(@javax.annotation.Nullable BlockPos burner, @javax.annotation.Nullable BlockPos thrust,
+                               @javax.annotation.Nullable BlockPos reverse, boolean reverseForward,
+                               @javax.annotation.Nullable BlockPos captain, @javax.annotation.Nullable Direction bow,
+                               boolean turnAssist, int maxCrew) {}
 
     /**
      * Controles de uma nave sem timão (ex.: a nave Pillager): o capitão fica em {@code post} diante da alavanca
@@ -33,7 +47,7 @@ public record ShipLayout(@javax.annotation.Nullable String base, java.util.Map<R
                            @javax.annotation.Nullable BlockPos thrust, List<BlockPos> engines, @javax.annotation.Nullable BlockPos burner,
                            int turnSign) {}
 
-    static final ShipLayout NONE = new ShipLayout(null, java.util.Map.of(), List.of(), List.of(), null, null);
+    static final ShipLayout NONE = new ShipLayout(null, java.util.Map.of(), List.of(), List.of(), null, null, null);
 
     static ShipLayout load(MinecraftServer server, String template) {
         ResourceLocation id = ResourceLocation.fromNamespaceAndPath(LivingWorld.MOD_ID, "ship_layouts/" + template + ".json");
@@ -62,12 +76,24 @@ public record ShipLayout(@javax.annotation.Nullable String base, java.util.Map<R
                         c.has("thrust") ? pos(c.getAsJsonArray("thrust")) : null, List.copyOf(engines),
                         c.has("burner") ? pos(c.getAsJsonArray("burner")) : null, c.has("turn_sign") ? c.get("turn_sign").getAsInt() : 1);
             }
+            HelmControls helmControls = null;
+            if (o.has("helm_controls")) {
+                JsonObject c = o.getAsJsonObject("helm_controls");
+                helmControls = new HelmControls(c.has("burner") ? pos(c.getAsJsonArray("burner")) : null,
+                        c.has("thrust") ? pos(c.getAsJsonArray("thrust")) : null,
+                        c.has("reverse") ? pos(c.getAsJsonArray("reverse")) : null,
+                        !c.has("reverse_forward") || c.get("reverse_forward").getAsBoolean(),
+                        c.has("captain") ? pos(c.getAsJsonArray("captain")) : null,
+                        c.has("bow") ? Direction.byName(c.get("bow").getAsString()) : null,
+                        c.has("turn_assist") && c.get("turn_assist").getAsBoolean(),
+                        c.has("max_crew") ? c.get("max_crew").getAsInt() : 0);
+            }
             // Variante de outro modelo: mesmo arquivo de blocos ("base"), com cores trocadas ("recolor": bloco → bloco).
             String base = o.has("base") ? o.get("base").getAsString() : null;
             java.util.Map<ResourceLocation, ResourceLocation> recolor = new java.util.HashMap<>();
             if (o.has("recolor")) for (var e : o.getAsJsonObject("recolor").entrySet())
                 recolor.put(ResourceLocation.parse(e.getKey()), ResourceLocation.parse(e.getValue().getAsString()));
-            return new ShipLayout(base, java.util.Map.copyOf(recolor), List.copyOf(remove), List.copyOf(cannons), lookout, controls);
+            return new ShipLayout(base, java.util.Map.copyOf(recolor), List.copyOf(remove), List.copyOf(cannons), lookout, controls, helmControls);
         } catch (Exception e) {
             LivingWorld.LOG.error("Living World: ajuste de nave {} com erro, montando sem ajustes", id, e);
             return NONE;

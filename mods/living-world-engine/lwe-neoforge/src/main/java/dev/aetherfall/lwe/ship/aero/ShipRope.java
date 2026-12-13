@@ -99,6 +99,18 @@ public final class ShipRope {
 
     private static final Map<Integer, Op> OPS = new HashMap<>();
 
+    /** Fase da corda agora (STOWED se nunca foi usada). */
+    public static Phase phase(AeroShip ship) {
+        Op o = OPS.get(ship.id);
+        return o == null ? Phase.STOWED : o.phase;
+    }
+
+    /** Quem desceu e está em terra. */
+    static Set<UUID> ashore(AeroShip ship) {
+        Op o = OPS.get(ship.id);
+        return o == null ? Set.of() : Set.copyOf(o.ashore);
+    }
+
     static Op op(AeroShip ship) {
         return OPS.computeIfAbsent(ship.id, k -> new Op());
     }
@@ -143,7 +155,8 @@ public final class ShipRope {
         for (BlockPos d : ship.deck) {
             for (Direction dir : Direction.Plane.HORIZONTAL) {
                 BlockPos w = d.relative(dir);
-                if (!level.getBlockState(w).isAir()) continue;
+                // Cerca, lanterna, alçapão da amurada: sai para dar lugar ao carretel (vira a portinhola).
+                if (!decor(level.getBlockState(w))) continue;
                 boolean clear = true;
                 for (int k = 1; k <= 10 && clear; k++) clear = level.getBlockState(w.below(k)).isAir();
                 if (!clear) continue;
@@ -323,16 +336,25 @@ public final class ShipRope {
     // ------------------------------------------------------------------ ordens
 
     public static String disembark(ServerLevel level, AeroShip ship, int count) {
+        return disembark(level, ship, count, List.of());
+    }
+
+    /**
+     * Desce pela corda: {@code first} (passageiros, quando há) descem antes de todos, depois da tripulação até somar
+     * {@code count}. Passageiro nunca gira a manivela nem desce no gancho: isso é serviço da tripulação.
+     */
+    public static String disembark(ServerLevel level, AeroShip ship, int count, List<UUID> first) {
         Op o = op(ship);
         if (ship.winch == null || ship.hook == null) return "a nave não tem corda com gancho";
         if (o.phase != Phase.STOWED) return "a corda já está em uso (" + o.status + ")";
         List<UUID> crew = new ArrayList<>();
-        for (UUID id : ship.crew) if (body(id) != null) crew.add(id);
+        for (UUID id : ship.crew) if (body(id) != null && !first.contains(id)) crew.add(id);
         if (crew.size() < 3) return "tripulação pequena demais: precisa de capitão, alguém na manivela e quem desça";
         // O capitão (primeiro) fica no timão; o último gira a manivela; o penúltimo desce no gancho.
         o.cranker = crew.get(crew.size() - 1);
         o.rider = crew.get(crew.size() - 2);
         o.down.clear();
+        for (UUID id : first) if (body(id) != null) o.down.add(id);
         for (int i = crew.size() - 3; i >= 1 && o.down.size() < count - 1; i--) o.down.add(crew.get(i));
         o.ashore.clear();
         o.climbing.clear();
@@ -349,8 +371,21 @@ public final class ShipRope {
     }
 
     public static String embark(ServerLevel level, AeroShip ship) {
+        return embark(level, ship, Set.of());
+    }
+
+    /**
+     * Chama de volta quem está em terra, menos {@code stay} (passageiros que chegaram ao destino): esses saem da
+     * tripulação e ficam por conta da simulação, onde desceram.
+     */
+    public static String embark(ServerLevel level, AeroShip ship, Set<UUID> stay) {
         Op o = OPS.get(ship.id);
         if (o == null || o.phase != Phase.MOORED) return "a nave não está ancorada pela corda";
+        for (UUID id : stay) {
+            if (!o.ashore.remove(id)) continue;
+            ship.crew.remove(id);
+            LweServer.get().flatMap(LweServer::embodiment).ifPresent(e -> e.unpin(id));
+        }
         o.up.clear();
         for (UUID id : o.ashore) if (!id.equals(o.rider)) o.up.add(id);
         o.down.clear();
