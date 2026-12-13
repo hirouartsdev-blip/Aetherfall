@@ -506,6 +506,7 @@ public final class BuildPlacer {
                 || st.getBlock() instanceof net.minecraft.world.level.block.StemBlock
                 || st.getBlock() instanceof net.minecraft.world.level.block.AttachedStemBlock) return false;
         if (st.canBeReplaced()) return true; // grama baixa, flores, neve fina
+        if (undergrowth(st)) return true; // moita rasteira do Dynamic Trees: a obra limpa como mato
         // Plantas do mato, inclusive as de outros mods (lavanda do Biomes O' Plenty, flores altas, cogumelos).
         if (st.getBlock() instanceof net.minecraft.world.level.block.BushBlock
                 || st.getBlock() instanceof net.minecraft.world.level.block.VineBlock) return true;
@@ -519,12 +520,18 @@ public final class BuildPlacer {
 
     /** Tronco, folha, ou partes de árvore do Dynamic Trees: a obra nunca derruba árvore. */
     public static boolean tree(BlockState st) {
+        if (undergrowth(st)) return false;
         if (st.is(BlockTags.LOGS) || st.is(BlockTags.LEAVES) || st.is(DT_BRANCHES) || st.is(DT_LEAVES) || st.is(DT_ROOTY_SOIL))
             return true;
         // Cogumelo gigante e as peças do Dynamic Trees sem tag (casca do tronco grosso, chapéu e talo de cogumelo).
         if (st.getBlock() instanceof net.minecraft.world.level.block.HugeMushroomBlock || st.is(Blocks.MUSHROOM_STEM)) return true;
         String ns = net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(st.getBlock()).getNamespace();
         return ns.equals("dynamictrees") || ns.equals("dynamictreesplus");
+    }
+
+    /** Moita rasteira (folhas de arbusto do Dynamic Trees, sem tronco): é mato, não árvore. */
+    static boolean undergrowth(BlockState st) {
+        return net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(st.getBlock()).getPath().contains("undergrowth");
     }
 
     static boolean loaded(ServerLevel level, int ox, int oz, int w, int d) {

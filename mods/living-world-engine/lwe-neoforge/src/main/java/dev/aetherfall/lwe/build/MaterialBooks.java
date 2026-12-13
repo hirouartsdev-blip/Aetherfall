@@ -94,7 +94,10 @@ public final class MaterialBooks {
         int best = Integer.MAX_VALUE / 2;
         CookRecipe bestRecipe = null;
         List<CookRecipe> options = new ArrayList<>(byOutput.getOrDefault(item, List.of()));
+        // Empate: a receita do próprio jogo antes da de outro mod (a tábua do Dense Trees sai só do tronco "denso"
+        // dele, que quase nunca existe perto da vila; em ordem alfabética ela vinha primeiro e travava toda casa).
         options.sort(Comparator.comparingInt((CookRecipe r) -> r.station().path().equals("furnace") ? 1 : 0)
+                .thenComparingInt(r -> r.id().namespace().equals("minecraft") ? 0 : 1)
                 .thenComparing(r -> r.id().toString()));
         for (CookRecipe r : options) {
             int total = 1;

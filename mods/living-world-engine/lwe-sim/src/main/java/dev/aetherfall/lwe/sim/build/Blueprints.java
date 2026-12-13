@@ -56,22 +56,38 @@ public final class Blueprints {
      */
     public Map<Key, Integer> expand(Map<Key, Integer> need, java.util.function.ToIntFunction<Key> have,
                                     java.util.function.Predicate<Key> raw) {
+        return expand(need, have, raw, raw);
+    }
+
+    /**
+     * Como {@link #expand(Map, java.util.function.ToIntFunction, java.util.function.Predicate)}, preferindo, entre as
+     * opções de um ingrediente (tábua de abeto sai de qualquer tronco de abeto), a que existe na região.
+     */
+    public Map<Key, Integer> expand(Map<Key, Integer> need, java.util.function.ToIntFunction<Key> have,
+                                    java.util.function.Predicate<Key> raw, java.util.function.Predicate<Key> available) {
         Map<Key, Integer> out = new LinkedHashMap<>();
         Map<Key, Integer> used = new java.util.HashMap<>();
-        for (var e : need.entrySet()) expand(e.getKey(), e.getValue(), have, raw, used, out, 0);
+        for (var e : need.entrySet()) expand(e.getKey(), e.getValue(), have, raw, available, used, out, 0);
         return out;
     }
 
     /** Qual opção de um ingrediente usar: a que há no estoque, senão a que se coleta, senão a que tem receita. */
     public Key pick(CookRecipe.Ingredient in, java.util.function.ToIntFunction<Key> have, java.util.function.Predicate<Key> raw) {
+        return pick(in, have, raw, raw);
+    }
+
+    /** Como o outro, mas entre as que se coletam prefere a que existe na região ({@code available}). */
+    public Key pick(CookRecipe.Ingredient in, java.util.function.ToIntFunction<Key> have, java.util.function.Predicate<Key> raw,
+                    java.util.function.Predicate<Key> available) {
         for (Key o : in.options()) if (have.applyAsInt(o) >= in.count()) return o;
+        for (Key o : in.options()) if (raw.test(o) && available.test(o)) return o;
         for (Key o : in.options()) if (raw.test(o)) return o;
         for (Key o : in.options()) if (byOutput.containsKey(o)) return o;
         return in.options().get(0);
     }
 
     private void expand(Key item, int amount, java.util.function.ToIntFunction<Key> have, java.util.function.Predicate<Key> raw,
-                        Map<Key, Integer> used, Map<Key, Integer> out, int depth) {
+                        java.util.function.Predicate<Key> available, Map<Key, Integer> used, Map<Key, Integer> out, int depth) {
         if (amount <= 0) return;
         int free = Math.max(0, have.applyAsInt(item) - used.getOrDefault(item, 0));
         int fromStock = Math.min(free, amount);
@@ -83,7 +99,7 @@ public final class Blueprints {
         if (r == null || depth >= 8) return;
         int batches = (missing + r.count() - 1) / r.count();
         for (CookRecipe.Ingredient in : r.inputs()) {
-            expand(pick(in, have, raw), batches * in.count(), have, raw, used, out, depth + 1);
+            expand(pick(in, have, raw, available), batches * in.count(), have, raw, available, used, out, depth + 1);
         }
     }
 

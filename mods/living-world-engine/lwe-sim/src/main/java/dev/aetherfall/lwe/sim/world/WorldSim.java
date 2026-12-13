@@ -566,7 +566,7 @@ public final class WorldSim {
         var active = s.activeBuilding().orElse(null);
         if (active == null) return false;
         SettlementEconomy econ = economyOf(s);
-        Map<Key, Integer> demand = blueprints.expand(new LinkedHashMap<>(active.remaining()), k -> s.stockpile().count(k), econ::isRaw);
+        Map<Key, Integer> demand = blueprints.expand(new LinkedHashMap<>(active.remaining()), k -> s.stockpile().count(k), econ::isRaw, here(s));
         for (var e : demand.entrySet()) {
             if (!econ.isRaw(e.getKey())) continue;
             if (gatherables.stream().noneMatch(g -> !g.mined() && g.item().equals(e.getKey()))) continue;
@@ -808,7 +808,7 @@ public final class WorldSim {
             if (last == null || last[0] != sig) { buildingProgress.put(b.id(), new long[] {sig, now}); last = buildingProgress.get(b.id()); }
             if (b.parked()) {
                 SettlementEconomy econ = economyOf(s);
-                boolean ready = blueprints.expand(new LinkedHashMap<>(b.remaining()), k -> s.stockpile().count(k), econ::isRaw)
+                boolean ready = blueprints.expand(new LinkedHashMap<>(b.remaining()), k -> s.stockpile().count(k), econ::isRaw, here(s))
                         .entrySet().stream().noneMatch(e -> econ.isRaw(e.getKey()) && e.getValue() > 0);
                 if (ready) b.parked(false);
                 continue;
@@ -866,22 +866,67 @@ public final class WorldSim {
 
     /** Os materiais brutos da construção existem na região (ou já estão guardados)? */
     boolean feasible(Settlement s, dev.aetherfall.lwe.sim.build.BuildingPlan plan, SettlementEconomy econ) {
-        Map<Key, Integer> all = blueprints.expand(plan.materials(), k -> s.stockpile().count(k), econ::isRaw);
+        return missing(s, plan, econ).isEmpty();
+    }
+
+    /** Matéria-prima que dá para coletar na região deste assentamento (pelo levantamento). */
+    java.util.function.Predicate<Key> here(Settlement s) {
+        return k -> gatherables.stream().anyMatch(g -> g.item().equals(k) && g.availability(s.survey()) > 0f);
+    }
+
+    /** O primeiro material que impede a obra (e por quê), ou vazio se ela cabe na região. */
+    Optional<String> missing(Settlement s, dev.aetherfall.lwe.sim.build.BuildingPlan plan, SettlementEconomy econ) {
+        Map<Key, Integer> all = blueprints.expand(plan.materials(), k -> s.stockpile().count(k), econ::isRaw, here(s));
         for (Key k : all.keySet()) {
             if (!econ.isRaw(k)) {
-                if (blueprints.recipeFor(k).isEmpty()) return false;
+                if (blueprints.recipeFor(k).isEmpty()) return Optional.of(k + " (sem receita)");
                 continue;
             }
             // Material que só chega por comércio (osso, corante): só com o suficiente já guardado.
             if (trade.traded(k) && gatherables.stream().noneMatch(x -> x.item().equals(k))) {
-                if (s.stockpile().count(k) < all.get(k)) return false;
+                if (s.stockpile().count(k) < all.get(k)) return Optional.of(k + " (espera o comerciante)");
                 continue;
             }
             if (s.stockpile().count(k) > 0) continue;
             GatherDef g = gatherables.stream().filter(x -> x.item().equals(k)).findFirst().orElse(null);
-            if (g != null && g.availability(s.survey()) <= 0f) return false;
+            if (g != null && g.availability(s.survey()) <= 0f) return Optional.of(k + " (não há na região)");
         }
-        return true;
+        return Optional.empty();
+    }
+
+    /**
+     * Para o comando de informação: o que a vila quer construir agora e, se não começa, por quê.
+     */
+    public String nextBuildingStatus(Settlement s) {
+        var active = s.activeBuilding().filter(b -> !b.parked());
+        if (active.isPresent()) return "em obra: " + active.get().plan();
+        Optional<Key> species = dominantSpecies(s);
+        if (species.isEmpty()) return "ninguém vivo";
+        int alive = (int) s.residentList().stream().filter(id -> data.personas.get(id).filter(Persona::alive).isPresent()).count();
+        var need = dev.aetherfall.lwe.sim.build.SettlementPlanner.need(s, blueprints, alive, species.get());
+        if (need.isEmpty()) return "nada a construir";
+        var f = need.get().function();
+        SettlementEconomy econ = economyOf(s);
+        List<String> why = new ArrayList<>();
+        int ok = 0;
+        for (var p : blueprints.plans()) {
+            if (p.def().function() != f || !p.def().builtBy(species.get())) continue;
+            String r;
+            if (!p.buildable()) r = "falta bloco no pack";
+            else if (!p.def().allowedAt(s.tier())) r = "nível";
+            else if (f == dev.aetherfall.lwe.sim.build.BuildingFunction.HOUSING && p.beds() == 0) r = "sem cama";
+            else {
+                var local = blueprints.withWood(p, regionalWood(s));
+                Optional<String> m = missing(s, local, econ);
+                if (m.isPresent() && local != p) m = missing(s, p, econ);
+                if (m.isEmpty()) { ok++; continue; }
+                r = m.get();
+            }
+            why.add(p.id().path() + ": " + r);
+        }
+        return f.name().toLowerCase(java.util.Locale.ROOT) + " (" + need.get().why() + ") · " + ok + " opções possíveis"
+                + (ok > 0 ? " (se não começa, é o lote: veja o log 'lote ruim')" : "")
+                + (why.isEmpty() ? "" : " · " + String.join("; ", why));
     }
 
     /** Efeitos das construções prontas: estações de trabalho e espaço de armazenamento. */
@@ -915,7 +960,7 @@ public final class WorldSim {
         if (active == null) return supplies;
         SettlementEconomy econ = economyOf(s);
         Map<Key, Integer> need = new LinkedHashMap<>(active.remaining());
-        Map<Key, Integer> out = new LinkedHashMap<>(blueprints.expand(need, k -> s.stockpile().count(k), econ::isRaw));
+        Map<Key, Integer> out = new LinkedHashMap<>(blueprints.expand(need, k -> s.stockpile().count(k), econ::isRaw, here(s)));
         // Estações que faltam para alguma receita da cadeia (ex.: fornalha para o vidro) também viram pedido.
         Map<Key, Integer> stations = new LinkedHashMap<>();
         for (Key k : out.keySet()) {
@@ -924,7 +969,7 @@ public final class WorldSim {
                     .filter(st -> blueprints.recipeFor(st).isPresent())
                     .ifPresent(st -> stations.put(st, 1));
         }
-        if (!stations.isEmpty()) blueprints.expand(stations, k -> s.stockpile().count(k), econ::isRaw)
+        if (!stations.isEmpty()) blueprints.expand(stations, k -> s.stockpile().count(k), econ::isRaw, here(s))
                 .forEach((k, v) -> out.merge(k, v, Integer::sum));
         // A reserva do nível (flechas, pedra, madeira, ferro) também é pedido.
         supplies.forEach((k, v) -> out.merge(k, v, Integer::sum));
