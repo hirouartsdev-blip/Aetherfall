@@ -237,3 +237,14 @@ Correções:
   `ConstructionTest.aUsableBuildingStuckOnMaterialGoesToTheBackOfTheQueue`.
 - **Camas**: a contagem de camas para a chegada de moradores agora vale para casa que já dá para
   morar, como o planejador e o nível já contavam (antes só casa 100% pronta).
+
+## Sétimo vilarejo de teste: a fila de obras destravou (2026-12-13)
+
+- Aldeia no dia 10; 5 moradores novos; no dia 21, 11 moradores (falta 1 para a Vila, mais o 2º guarda).
+- A fila funcionou: o armeiro (esperando 2 barras de ferro) e o estábulo (5 fardos de feno) foram para
+  o fim da fila e a vila seguiu com casas e o poço. No dia 21: 8 obras prontas e 3 esperando material.
+- O gargalo agora é **ferro**: armeiro (barras), poço (corrente, caldeirão). O ferro vinha a ~1 por
+  ida à mina. `gatherables/iron.json`: 0,5 → 1,5 por trabalhador-hora (sem minério à vista, ~3 por ida
+  de 2 mineiros; com minério à vista, bem mais).
+- 1 morador morreu sufocado ao ganhar corpo dentro de uma copa de árvore → corrigido (ver commit
+  "corpos nunca nascem nem pulam para dentro de um bloco").
