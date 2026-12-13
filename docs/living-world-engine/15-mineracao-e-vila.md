@@ -148,3 +148,21 @@ O teste de 21 dias no cliente mostrou três problemas:
   - Os Pillagers não têm lavrador próprio; o Goblin lavrador e a comida de 16 dias seguram o começo.
   - Os humanos ainda não fundam povoados.
   - Falta teste no servidor com o pack completo.
+
+## Mineiros fogem, feridos saram e construtor busca material (2026-12-13)
+
+O vilarejo de teste perdeu os dois coletores numa ida à mina (luta em números, sem escolta) e a casa
+parou esperando terra e tronco que ninguém mais buscava. Mudanças:
+
+- **Mina sem escolta:** quem só sabe cavar não luta. Ao topar com monstros, o grupo corre para fora,
+  larga metade da carga e cada um leva um ou dois golpes (10% a 35% da vida). Só morre quem já estava
+  muito ferido. Teste: em 60 grupos de 2 sem escolta, no máximo 1 em 20 morre.
+- **Mina com escolta:** a escolta luta enquanto os trabalhadores recuam. Se ela vence, ninguém mais se
+  fere; se cai, os trabalhadores fogem como acima.
+- **Feridos saram:** longe dos jogadores, quem está alimentado recupera 1,5% da vida por hora (o dobro
+  dormindo), uns dois dias para quem quase morreu. Com corpo, o NPC sara meio coração a cada 10 segundos
+  fora de luta.
+- **Construtor de vila pequena:** com a obra parada por falta de algo que se colhe na região (terra,
+  tronco, areia), metade das horas ele mesmo vai buscar. O ofício não muda.
+- **Fundação:** plantas de outros mods (lavanda alta do Biomes O' Plenty e outras flores altas) contam
+  como mato; plantação de trigo, batata etc. conta como de alguém e impede a fundação por perto.
