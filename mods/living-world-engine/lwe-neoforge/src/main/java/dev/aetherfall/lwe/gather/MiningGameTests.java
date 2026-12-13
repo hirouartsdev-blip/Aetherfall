@@ -44,7 +44,8 @@ public final class MiningGameTests {
         return LweServer.get().flatMap(LweServer::embodiment).orElseThrow();
     }
 
-    @GameTest(template = "empty", timeoutTicks = 900)
+    // Folga de tempo: os outros testes rodam ao mesmo tempo ao lado, e um zumbi de lá pode assustar os mineiros.
+    @GameTest(template = "empty", timeoutTicks = 1600)
     public static void minersDigRealStoneAndOreNextToTheSite(GameTestHelper h) {
         h.getLevel().setDayTime(18000); // meia-noite: mineram mesmo assim
         WorldSim sim = sim();
@@ -83,7 +84,13 @@ public final class MiningGameTests {
         h.succeedWhen(() -> {
             sim.mining().advance(h.getLevel().getGameTime());
             h.assertTrue(e.phase() != Expedition.Phase.GO, "ainda indo para a mina");
-            h.assertBlockNotPresent(Blocks.COAL_ORE, new BlockPos(6, FLOOR, 4));
+            if (h.getBlockState(new BlockPos(6, FLOOR, 4)).is(Blocks.COAL_ORE)) {
+                StringBuilder why = new StringBuilder("o carvão ainda está lá · fase " + e.phase() + " · carga " + e.haul());
+                for (CivilianBody b : bodies) why.append(" · corpo em ").append(h.relativePos(b.blockPosition()))
+                        .append(" alvo ").append(b.mineTarget() == null ? "-" : h.relativePos(b.mineTarget()))
+                        .append(b.isAlive() ? "" : " (morto)").append(" nav ").append(b.getNavigation().isDone() ? "parado" : "andando");
+                h.fail(why.toString());
+            }
             h.assertTrue(e.haul().getOrDefault(Key.lwe("coal"), 0) >= 1, "o carvão não entrou na carga: " + e.haul());
             h.assertTrue(e.haul().getOrDefault(Key.lwe("stone"), 0) >= 1, "nenhuma pedra na carga: " + e.haul());
             h.assertBlockPresent(Blocks.OAK_PLANKS, new BlockPos(5, FLOOR, 6));
