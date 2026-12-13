@@ -13,5 +13,5 @@ package dev.aetherfall.lwe.sim.work;
  */
 public record MiningConfig(boolean enabled, int maxWorkers, float workHours, int walkPerHour, int maxDistance,
                            float dangerPerHour, int carryPerWorker) {
-    public static final MiningConfig DEFAULT = new MiningConfig(true, 3, 6f, 150, 160, 0.12f, 64);
+    public static final MiningConfig DEFAULT = new MiningConfig(true, 3, 6f, 150, 160, 0.05f, 64);
 }

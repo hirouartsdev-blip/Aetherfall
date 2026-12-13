@@ -170,6 +170,16 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
 
     public long choppingSince() { return choppingSince; }
 
+    // Progresso na caminhada até a mina: se não chega mais perto, desvia ou (sem ninguém vendo) pula o obstáculo.
+    private double tripBest = Double.MAX_VALUE;
+    private long tripSince = -1;
+    /** Registra a distância atual até o destino e devolve há quantos ticks ela não melhora 2 blocos. */
+    public long tripStalled(double dist, long now) {
+        if (tripSince < 0 || dist < tripBest - 2) { tripBest = dist; tripSince = now; return 0; }
+        return now - tripSince;
+    }
+    public void resetTrip() { tripBest = Double.MAX_VALUE; tripSince = -1; }
+
     /** Animal que o criador está levando na guia para o estábulo (não é salvo). */
     @javax.annotation.Nullable private net.minecraft.world.entity.animal.Animal captureTarget;
     private long captureSince;

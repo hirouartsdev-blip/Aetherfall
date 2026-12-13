@@ -146,10 +146,25 @@ public class RoutineStep extends ExtendedBehaviour<CivilianBody> {
             body.clearMineTarget();
             Vec3 d = to.subtract(body.position());
             double len = Math.sqrt(d.x * d.x + d.z * d.z);
+            long stalled = body.tripStalled(len, now);
+            if (stalled >= TRIP_STALL_TICKS && len > 24) {
+                body.resetTrip();
+                if (level.getNearestPlayer(body, 32) == null) {
+                    // Ninguém vendo: o grupo achou outro caminho. Pula 24 blocos na direção da mina, no chão.
+                    hop(body, level, body.position().add(d.x / len * 24, 0, d.z / len * 24));
+                } else {
+                    // Alguém vendo: desvia para um lado (rio, penhasco) antes de tentar de novo.
+                    double side = body.getRandom().nextBoolean() ? 1 : -1;
+                    walk(body, level, body.position().add((d.x / len * 8) - d.z / len * 16 * side, 0,
+                            (d.z / len * 8) + d.x / len * 16 * side), 0.8f);
+                }
+                return;
+            }
             Vec3 step = len <= 24 ? to : body.position().add(d.x / len * 24, 0, d.z / len * 24);
             walk(body, level, step, 0.8f);
             return;
         }
+        body.resetTrip();
         BlockPos site = BlockPos.containing(to);
         if (e.escorts().contains(body.persona().map(dev.aetherfall.lwe.sim.persona.Persona::id).orElse(null))) {
             if (body.getNavigation().isDone()) walkExact(body, random(body, to, 6), 0.6f);
@@ -181,6 +196,20 @@ public class RoutineStep extends ExtendedBehaviour<CivilianBody> {
         if (now - body.choppingSince() >= dev.aetherfall.lwe.gather.Miner.MINE_TICKS) {
             dev.aetherfall.lwe.gather.Miner.mineBy(body, sim, e, t);
         }
+    }
+
+    /** Ticks sem chegar 2 blocos mais perto da mina antes de desviar (30 s). */
+    static final long TRIP_STALL_TICKS = 600;
+
+    /** Põe o corpo no chão de outro ponto, só se aquele chunk já estiver carregado e for seco. */
+    private static void hop(CivilianBody body, ServerLevel level, Vec3 target) {
+        BlockPos column = BlockPos.containing(target);
+        if (!level.hasChunk(column.getX() >> 4, column.getZ() >> 4)) return;
+        int y = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, column.getX(), column.getZ());
+        BlockPos ground = new BlockPos(column.getX(), y - 1, column.getZ());
+        if (!level.getFluidState(ground).isEmpty()) return;
+        body.getNavigation().stop();
+        body.teleportTo(target.x, y, target.z);
     }
 
     /** Anda até um ponto exato (dentro de caverna o ponto não está na superfície). */

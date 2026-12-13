@@ -113,7 +113,7 @@ public final class LweConfig {
         MINING_DISTANCE = b.comment("Até onde (blocos do centro da vila) vão procurar um lugar para minerar.")
                 .defineInRange("maxDistance", 160, 16, 512);
         MINING_DANGER = b.comment("Chance por hora de topar com monstros na mina, longe dos jogadores (perto deles, os monstros são os de verdade).")
-                .defineInRange("dangerPerHour", 0.12, 0.0, 1.0);
+                .defineInRange("dangerPerHour", 0.05, 0.0, 1.0);
         MINING_CARRY = b.comment("Quanto cada trabalhador carrega de volta.").defineInRange("carryPerWorker", 64, 1, 1024);
         b.pop();
 
