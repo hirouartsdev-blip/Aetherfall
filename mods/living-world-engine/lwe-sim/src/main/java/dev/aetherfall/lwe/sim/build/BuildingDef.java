@@ -23,10 +23,17 @@ import java.util.List;
  *                  no lugar da madeira da região
  * @param minTier   nível mínimo da vila para erguer esta construção (vazio = desde o acampamento). Ex.: as tendas
  *                  de lã e osso dos Goblins só numa Vila, depois que o comerciante trouxer o material
+ * @param site      onde fica: lote aplainado da vila ou escavada numa encosta/caverna perto dela
  */
 public record BuildingDef(Key id, BuildingFunction function, Key template, List<Key> builders, int priority,
                           List<ExtraBlock> extraBlocks, boolean asIs, java.util.Optional<Key> wood,
-                          java.util.Optional<dev.aetherfall.lwe.sim.settlement.SettlementTier> minTier) {
+                          java.util.Optional<dev.aetherfall.lwe.sim.settlement.SettlementTier> minTier, BuildingSite site) {
+    public BuildingDef(Key id, BuildingFunction function, Key template, List<Key> builders, int priority,
+                       List<ExtraBlock> extraBlocks, boolean asIs, java.util.Optional<Key> wood,
+                       java.util.Optional<dev.aetherfall.lwe.sim.settlement.SettlementTier> minTier) {
+        this(id, function, template, builders, priority, extraBlocks, asIs, wood, minTier, BuildingSite.SURFACE);
+    }
+
     /** Um bloco a mais: posição na estrutura e o estado no formato de comando ({@code minecraft:red_bed[facing=east,part=foot]}). */
     public record ExtraBlock(List<Integer> pos, String state) {
         public static final Codec<ExtraBlock> CODEC = RecordCodecBuilder.create(i -> i.group(
@@ -58,7 +65,8 @@ public record BuildingDef(Key id, BuildingFunction function, Key template, List<
             ExtraBlock.CODEC.listOf().optionalFieldOf("extra_blocks", List.of()).forGetter(BuildingDef::extraBlocks),
             Codec.BOOL.optionalFieldOf("as_is", false).forGetter(BuildingDef::asIs),
             Key.CODEC.optionalFieldOf("wood").forGetter(BuildingDef::wood),
-            dev.aetherfall.lwe.sim.settlement.SettlementTier.CODEC.optionalFieldOf("min_tier").forGetter(BuildingDef::minTier)
+            dev.aetherfall.lwe.sim.settlement.SettlementTier.CODEC.optionalFieldOf("min_tier").forGetter(BuildingDef::minTier),
+            BuildingSite.CODEC.optionalFieldOf("site", BuildingSite.SURFACE).forGetter(BuildingDef::site)
     ).apply(i, BuildingDef::new));
 
     public boolean builtBy(Key species) {

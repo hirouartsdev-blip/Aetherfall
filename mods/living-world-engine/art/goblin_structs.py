@@ -310,3 +310,29 @@ s.set(5, 1, 3, 'minecraft:campfire[facing=north,lit=true]')
 s.set(8, 1, 2, 'minecraft:barrel[facing=up]'); s.set(2, 1, 2, 'minecraft:chest[facing=south,type=single]')
 s.set(3, 3, 4, 'minecraft:lantern[hanging=true]'); s.set(7, 3, 4, 'minecraft:lantern[hanging=true]')
 s.save('ogre_stone_den')
+
+# 12) Toca na caverna: cavada numa encosta de pedra. Porta para fora no meio da frente (z = 0),
+#     o resto entra na rocha. Paredes e teto de pedregulho com vigas de tronco, piso de terra batida.
+s = S(7, 5, 7)
+s.box(0, 0, 0, 6, 0, 6, 'minecraft:coarse_dirt')
+s.box(0, 1, 0, 6, 3, 6, 'minecraft:cobblestone', hollow=True)
+for x, z in [(1, 6), (5, 6), (0, 3), (6, 3)]: s.set(x, 2, z, 'minecraft:mossy_cobblestone')
+s.box(0, 4, 0, 6, 4, 6, 'minecraft:cobblestone')
+for x in (2, 4): s.box(x, 4, 0, x, 4, 6, 'minecraft:spruce_log[axis=z]')
+s.air(1, 1, 1, 5, 3, 5)
+# Frente de madeira: esteios nos cantos, tábuas, porta no meio e duas janelinhas de alçapão.
+for x in (0, 6): s.box(x, 1, 0, x, 3, 0, 'minecraft:spruce_log[axis=y]')
+for x in (1, 2, 4, 5): s.box(x, 1, 0, x, 3, 0, 'minecraft:spruce_planks')
+s.set(3, 3, 0, 'minecraft:spruce_log[axis=x]')
+s.set(3, 1, 0, 'minecraft:spruce_door[facing=north,half=lower,hinge=left,open=false]')
+s.set(3, 2, 0, 'minecraft:spruce_door[facing=north,half=upper,hinge=left,open=false]')
+for x in (1, 5): s.set(x, 2, 0, 'minecraft:spruce_trapdoor[facing=north,half=bottom,open=true]')
+# Esteios de dentro segurando o teto.
+for x, z in [(1, 3), (5, 3)]: s.box(x, 1, z, x, 3, z, 'minecraft:spruce_fence')
+# Duas camas no fundo, barril, baú, mesa e lanterna.
+for x in (1, 5):
+    s.set(x, 1, 5, 'minecraft:brown_bed[facing=south,part=head]'); s.set(x, 1, 4, 'minecraft:brown_bed[facing=south,part=foot]')
+s.set(3, 1, 5, 'minecraft:barrel[facing=up]')
+s.set(1, 1, 1, 'minecraft:chest[facing=east,type=single]'); s.set(5, 1, 1, 'minecraft:crafting_table')
+s.set(3, 3, 3, 'minecraft:lantern[hanging=true]')
+s.save('goblin_cave_home')

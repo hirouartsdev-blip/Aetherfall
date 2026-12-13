@@ -415,3 +415,30 @@ Pedido do dono: no começo os Goblins e Ogros usam o que tem em volta (madeira, 
 **Falta:**
 - comerciante com corpo andando até a vila quando há jogador perto (hoje a visita é só na simulação);
 - casas improvisadas em cavernas (Goblins e Ogros morando em cavernas): planejado, ainda não feito.
+
+## Toca na caverna e floresta escura (2026-12-13)
+
+Pedido: "Os goblins e ogros, eles podem também morar em cavernas. Eles fazem casas ali improvisadas nas cavernas e moram lá."
+
+![Toca na encosta](img/goblin-toca-caverna.png)
+
+- **Toca na caverna** (`lwe_goblin_cave_home`, 7×5×7, 2 camas): paredes e teto de pedregulho com vigas de
+  tronco, frente de tábua com porta e duas janelinhas. Construção original, gerada por `art/goblin_structs.py`.
+- A definição tem `"site": "hillside"`. Uma construção assim não vai para o anel em volta da praça: o
+  planejador usa os lugares de pedra exposta que o levantamento achou (encosta, paredão, boca de caverna),
+  a até 24 blocos além do raio da vila, do mais perto para o mais longe, e tenta as 4 direções da porta.
+- No mundo, o lote só serve se: a porta dá para fora (chão firme e 2 blocos livres na frente); pelo
+  menos 60% das colunas têm rocha por cima do teto; pelo menos metade do volume é rocha; o piso tem apoio
+  em 70% das colunas; e não há árvore, água nem bloco de jogador. A procura desce até 20 blocos a partir
+  do topo da coluna da porta, então também acha a boca de uma caverna embaixo de uma saliência.
+- A obra não aplaina nada em volta: primeiro cava o vão de dentro, bloco a bloco, depois põe paredes,
+  teto e móveis como qualquer outra casa.
+- **Floresta escura:** a fundação recusava quase todo lugar por causa do tronco grosso do Dynamic Trees
+  (`trunk_shell`), dos cogumelos gigantes e das pedrinhas de mods. Agora tronco grosso, chapéu e talo de
+  cogumelo contam como árvore, e blocos estranhos de mod só recusam quando passam de 10 na amostra
+  (antes, 4, e qualquer um no meio já recusava). Plantação, tábua, cerca, porta, vidro, baú e afins
+  continuam recusando na hora.
+- Testes: `CaveHomeTest` (3, simulação) e o GameTest `caveHomeIsDugIntoARockFaceNotIntoAField`
+  (campo aberto não serve; encosta serve com a porta para fora; porta virada para a pedra não serve;
+  cava o vão, constrói, deixa a rocha por cima e não mexe na frente). Total: 135 testes da simulação e
+  29 GameTests passando.

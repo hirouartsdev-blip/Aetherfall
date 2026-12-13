@@ -42,7 +42,7 @@ public final class Founder {
     static final int CHECK_RADIUS = 14;
     static final int MAX_SLOPE = 5;
     /** Quantos blocos estranhos (enfeites de mods) a volta tolera antes de achar que é construção. */
-    static final int ODD_LIMIT = 4;
+    static final int ODD_LIMIT = 10;
     static final int RADIUS = 64;
 
     private final MinecraftServer server;
@@ -212,11 +212,10 @@ public final class Founder {
             // porta, baú...) recusa na hora. Bloco estranho de mod (pedrinha, chapéu de cogumelo gigante,
             // pedregulho solto) só recusa quando há vários: é enfeite do mundo, não construção.
             BlockState above = level.getBlockState(ground.above());
-            boolean center = Math.abs(dx) <= 6 && Math.abs(dz) <= 6;
             for (BlockState st : new BlockState[]{g, above}) {
                 if (st == g && (tree || wet)) continue;
                 if (st.isAir() || BuildPlacer.natural(st) || BuildPlacer.tree(st) || !st.getFluidState().isEmpty()) continue;
-                if (manMade(st) || center) return Optional.of("construção em volta: " + st.getBlock());
+                if (manMade(st)) return Optional.of("construção em volta: " + st.getBlock());
                 odd++;
                 oddName = st.getBlock().toString();
             }

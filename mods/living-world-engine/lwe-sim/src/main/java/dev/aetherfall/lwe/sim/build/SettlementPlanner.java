@@ -170,6 +170,7 @@ public final class SettlementPlanner {
 
     /** Primeiro lote livre (sem contar {@code ignore}) que passa em {@code check}: {x, z, rotação}. */
     private static Optional<int[]> spot(Settlement s, BuildingPlan p, SplittableRandom random, Building ignore, LotCheck check) {
+        if (p.def().site() == BuildingSite.HILLSIDE) return hillside(s, p, random, ignore, check);
         int rotation = random.nextInt(4);
         boolean turned = (rotation & 1) == 1;
         int w = turned ? p.sizeZ() : p.sizeX(), d = turned ? p.sizeX() : p.sizeZ();
@@ -183,6 +184,49 @@ public final class SettlementPlanner {
                 int mz = cz + (int) Math.round(Math.sin(a) * (ring + d / 2.0));
                 int ox = mx - w / 2, oz = mz - d / 2;
                 if (!inside(s, ox, oz, w, d, cx, cz)) continue;
+                boolean free = s.buildings().stream().noneMatch(b -> b != ignore && b.overlaps(ox, oz, w, d, GAP));
+                if (free && check.ok(ox, oz, w, d, rotation)) return Optional.of(new int[] {ox, oz, rotation});
+            }
+        }
+        return Optional.empty();
+    }
+
+    /** Até onde, além do raio da vila, uma toca escavada pode ficar. */
+    static final int HILLSIDE_REACH = 24;
+    private static final int[] DEPTH_X = {0, -1, 0, 1}, DEPTH_Z = {1, 0, -1, 0};
+
+    /**
+     * Toca escavada: nos lugares de pedra exposta do levantamento (encosta, paredão, entrada de caverna)
+     * perto da vila, do mais perto para o mais longe, tentando as quatro direções da porta.
+     */
+    private static Optional<int[]> hillside(Settlement s, BuildingPlan p, SplittableRandom random, Building ignore, LotCheck check) {
+        double cx = s.center().x(), cz = s.center().z();
+        double reach = s.radius() + HILLSIDE_REACH;
+        List<dev.aetherfall.lwe.sim.economy.MineSite> sites = new ArrayList<>();
+        for (var m : s.survey().mines()) {
+            if (!m.at().dimension().equals(s.center().dimension())) continue;
+            double dx = m.at().x() - cx, dz = m.at().z() - cz;
+            if (dx * dx + dz * dz <= reach * reach) sites.add(m);
+        }
+        sites.sort(java.util.Comparator.comparingDouble(m -> {
+            double dx = m.at().x() - cx, dz = m.at().z() - cz;
+            return dx * dx + dz * dz;
+        }));
+        int first = random.nextInt(4);
+        for (var m : sites) {
+            for (int k = 0; k < 4; k++) {
+                int rotation = (first + k) & 3;
+                boolean turned = (rotation & 1) == 1;
+                int w = turned ? p.sizeZ() : p.sizeX(), d = turned ? p.sizeX() : p.sizeZ();
+                // A porta fica no ponto de pedra exposta e a toca entra na pedra, para o lado de trás da
+                // estrutura girada (local +z: 0 → +z, 1 → −x, 2 → −z, 3 → +x).
+                int depth = p.sizeZ() / 2 + 1;
+                int mx = (int) Math.floor(m.at().x()) + DEPTH_X[rotation] * depth;
+                int mz = (int) Math.floor(m.at().z()) + DEPTH_Z[rotation] * depth;
+                int ox = mx - w / 2, oz = mz - d / 2;
+                // Fora da praça: a toca não ocupa o meio da vila.
+                int icx = (int) Math.floor(cx), icz = (int) Math.floor(cz);
+                if (ox < icx + PLAZA && icx - PLAZA < ox + w && oz < icz + PLAZA && icz - PLAZA < oz + d) continue;
                 boolean free = s.buildings().stream().noneMatch(b -> b != ignore && b.overlaps(ox, oz, w, d, GAP));
                 if (free && check.ok(ox, oz, w, d, rotation)) return Optional.of(new int[] {ox, oz, rotation});
             }
