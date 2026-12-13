@@ -60,6 +60,8 @@ public final class AeroShip {
     @Nullable public Vec3 target;
     /** Altitude a manter quando parada. */
     public double holdY = Double.NaN;
+    /** Altitude de cruzeiro guardada enquanto a corda está ancorada (salva: o servidor pode reiniciar no meio). */
+    public double ropeCruiseY = Double.NaN;
     /** Carvão a bordo para o motor. */
     public int coal;
     public State state = State.CREWED;
@@ -249,6 +251,7 @@ public final class AeroShip {
             t.putDouble("tz", target.z);
         }
         if (!Double.isNaN(holdY)) t.putDouble("hold_y", holdY);
+        if (!Double.isNaN(ropeCruiseY)) t.putDouble("rope_cruise_y", ropeCruiseY);
         if (resume != null) {
             t.putDouble("rx", resume.x);
             t.putDouble("ry", resume.y);
@@ -327,6 +330,7 @@ public final class AeroShip {
         for (Tag x : t.getList("crew", Tag.TAG_COMPOUND)) s.crew.add(((CompoundTag) x).getUUID("id"));
         if (t.contains("tx")) s.target = new Vec3(t.getDouble("tx"), t.getDouble("ty"), t.getDouble("tz"));
         if (t.contains("hold_y")) s.holdY = t.getDouble("hold_y");
+        if (t.contains("rope_cruise_y")) s.ropeCruiseY = t.getDouble("rope_cruise_y");
         s.exploded = t.getBoolean("exploded");
         s.turnLeft = get(t, "turn_l");
         s.turnRight = get(t, "turn_r");

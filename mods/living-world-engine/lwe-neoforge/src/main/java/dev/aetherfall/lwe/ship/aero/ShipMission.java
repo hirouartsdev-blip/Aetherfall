@@ -49,6 +49,10 @@ public final class ShipMission {
     public int trips;
     /** Parada no ponto: até quando (tick do jogo); -1 voando. */
     long dockUntil = -1;
+    /** Altura em que o mercador paira na vila (NaN fora da parada). */
+    double lowY = Double.NaN;
+    /** Quanto o alvo de altura do mercador desce por segundo, chegando na vila. */
+    static final double TRADE_SINK = 1.0;
     /** Já mandou descer pela corda nesta parada. */
     boolean unloading;
 
@@ -137,8 +141,16 @@ public final class ShipMission {
             ShipContract.arrived(level, ship, here);
         }
         boolean stopsHere = m.kind != Kind.PATROL;
-        if (m.kind == Kind.TRADE) {
-            // Mercador: desce até pairar baixo sobre a vila, abre a venda e espera os fregueses.
+        boolean rope = ship.winch != null && ship.hook != null;
+        if (m.kind == Kind.TRADE && rope) {
+            // Mercador com corda: a nave desce devagar e amarra, o mercador desce para vender em terra.
+            m.dockUntil = now + TRADE_TICKS;
+            m.unloading = false;
+            if (here == 0) m.cargo = ShipTrade.STOCK;
+            ship.target = null;
+            ShipTrade.arrived(level, ship);
+        } else if (m.kind == Kind.TRADE) {
+            // Mercador sem corda: desce até pairar baixo sobre a vila, abre a venda e espera os fregueses.
             m.dockUntil = now + TRADE_TICKS;
             m.unloading = true;
             if (here == 0) m.cargo = ShipTrade.STOCK; // reabastece na base
@@ -146,7 +158,7 @@ public final class ShipMission {
             AeroShips.body(level, ship).ifPresent(b -> {
                 var p = b.logicalPose().position();
                 int ground = level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, (int) Math.floor(p.x()), (int) Math.floor(p.z()));
-                ship.holdY = ground + TRADE_HOVER;
+                m.lowY = ground + TRADE_HOVER;
             });
             ShipTrade.arrived(level, ship);
         } else if (stopsHere) {
@@ -161,8 +173,14 @@ public final class ShipMission {
     }
 
     private static void dock(ServerLevel level, AeroShip ship, ShipMission m, long now) {
-        if (m.kind == Kind.TRADE) {
+        if (m.kind == Kind.TRADE && !(ship.winch != null && ship.hook != null)) {
+            // Desce devagar até pairar baixo: num mergulho rápido, quem está no convés perde o pé e cai.
+            if (!Double.isNaN(m.lowY)) AeroShips.body(level, ship).ifPresent(b -> {
+                double y = b.logicalPose().position().y();
+                ship.holdY = Math.max(m.lowY, Math.min(Double.isNaN(ship.holdY) ? y : ship.holdY, y - TRADE_SINK));
+            });
             if (now < m.dockUntil) return;
+            m.lowY = Double.NaN;
             m.dockUntil = -1;
             ShipTrade.leaving(level, ship);
             advance(ship, m);
@@ -183,7 +201,9 @@ public final class ShipMission {
             }
             if (hasRope) {
                 List<UUID> first = m.kind == Kind.TRANSPORT && destination ? List.copyOf(m.passengers) : List.of();
-                String r = ShipRope.disembark(level, ship, Math.max(2, first.size() + 2), first);
+                // Mercador: só ele desce (no gancho); carga e passageiros: mais dois para ajudar em terra.
+                int count = m.kind == Kind.TRADE ? 1 : Math.max(2, first.size() + 2);
+                String r = ShipRope.disembark(level, ship, count, first);
                 LivingWorld.LOG.info("Living World: nave {} no ponto: {}", ship.id, r);
             }
             AeroShips.dirty();
@@ -208,6 +228,7 @@ public final class ShipMission {
         }
         if (ph != ShipRope.Phase.STOWED) return; // subindo ainda
         m.dockUntil = -1;
+        if (m.kind == Kind.TRADE) ShipTrade.leaving(level, ship);
         advance(ship, m);
         AeroShips.dirty();
     }

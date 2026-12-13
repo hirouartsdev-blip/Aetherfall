@@ -315,6 +315,19 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
     /** Velocidade de escalada em blocos por tick. */
     private static final double CLIMB_SPEED = 0.12;
 
+    /**
+     * Tripulante de convés (o {@link dev.aetherfall.lwe.ship.aero.ShipCrew} renova isto enquanto cuida dele): se
+     * escorregar da nave, se agarra e sobe de volta ao posto, em vez de cair até o chão.
+     */
+    private int keepAboardUntil, catchStart;
+    private boolean catching;
+    /** Subida de quem escorregou: mais rápida que a da corda, para alcançar a nave andando. */
+    private static final double CATCH_SPEED = 0.45;
+
+    public void keepAboard() {
+        keepAboardUntil = tickCount + 20;
+    }
+
     /** Acabou de largar a corda (ou a nave): o primeiro pouso não machuca, mesmo se a nave balançou. */
     private boolean softLanding;
 
@@ -330,6 +343,7 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
     /** Liga a escalada até {@code target} (posição dos pés no mundo); nulo volta a andar normalmente. */
     public void setClimb(@javax.annotation.Nullable net.minecraft.world.phys.Vec3 target) {
         if (target == null && climbTarget != null) softLanding = true;
+        catching = false; // a corda (ou quem chamou) assume a escalada
         this.climbTarget = target;
         if (target == null) setOnRope(null);
         if (target == null && isNoGravity()) {
@@ -350,6 +364,19 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
 
     @javax.annotation.Nullable private net.minecraft.world.phys.Vec3 ropeFacing;
 
+    /** Ficou em terra embaixo da nave sem corda (o servidor reiniciou no meio da ancoragem): sobe de volta ao posto. */
+    public void climbBack() {
+        if (catching || climbTarget != null) return;
+        catching = true;
+        catchStart = tickCount;
+        dev.aetherfall.lwe.LivingWorld.LOG.info("Living World: {} ficou em terra e subiu de volta para a nave", getName().getString());
+    }
+
+    /** Escorregou e está subindo de volta ao posto (a rede de segurança): ninguém mais mexe na escalada. */
+    public boolean catching() {
+        return catching;
+    }
+
     public boolean climbing() {
         return climbTarget != null;
     }
@@ -361,6 +388,23 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
 
     private void tickDuty() {
         getNavigation().stop();
+        if (!catching && climbTarget == null && dutyPost != null && tickCount < keepAboardUntil && fallDistance > 2.5f && !onRope()) {
+            catching = true;
+            catchStart = tickCount;
+            dev.aetherfall.lwe.LivingWorld.LOG.info("Living World: {} escorregou da nave e se agarrou (em {} -> posto {})", getName().getString(), position(), dutyPost);
+        }
+        if (catching) {
+            if (dutyPost == null || tickCount - catchStart > 600) {
+                catching = false;
+                setClimb(null);
+            } else {
+                climbTarget = dutyPost;
+                if (position().distanceToSqr(dutyPost) < 0.09) {
+                    catching = false;
+                    setClimb(null);
+                }
+            }
+        }
         if (climbTarget != null) {
             setNoGravity(true);
             noPhysics = true;
@@ -369,7 +413,7 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
             net.minecraft.world.phys.Vec3 d = climbTarget.subtract(position());
             double len = d.length();
             if (len > 0.02) {
-                net.minecraft.world.phys.Vec3 step = d.scale(Math.min(CLIMB_SPEED, len) / len);
+                net.minecraft.world.phys.Vec3 step = d.scale(Math.min(catching ? CATCH_SPEED : CLIMB_SPEED, len) / len);
                 setPos(getX() + step.x, getY() + step.y, getZ() + step.z);
             }
             if (ropeFacing != null) {

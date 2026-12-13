@@ -75,6 +75,10 @@ final class ShipCrew {
             if (b == null) continue;
             // Banco do Create prende quem pisa nele (a tag create:ignore_seat evita; isto solta quem já sentou).
             if (b.getVehicle() instanceof com.simibubi.create.content.contraptions.actors.seat.SeatEntity) b.stopRiding();
+            b.keepAboard(); // escorregou do convés: se agarra e volta, em vez de cair
+            Vec3 deckAt = at(level, ship, ship.post);
+            if (deckAt != null && b.onGround() && b.getY() < deckAt.y - 3
+                    && b.position().subtract(deckAt).horizontalDistanceSqr() < 16 * 16) b.climbBack();
             if (captain == null) {
                 captain = b;
                 // De pé um pouco atrás do timão, para não entrar no manche.

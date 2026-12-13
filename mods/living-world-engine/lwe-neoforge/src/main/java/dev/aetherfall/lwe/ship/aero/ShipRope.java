@@ -119,6 +119,8 @@ public final class ShipRope {
     static boolean busy(AeroShip ship, UUID id) {
         Op o = OPS.get(ship.id);
         if (o == null || o.phase == Phase.STOWED) return false;
+        // O capitão que vai no gancho ainda pilota a descida da nave até ela parar.
+        if (id.equals(o.rider) && o.phase == Phase.SETTLING && !ship.crew.isEmpty() && id.equals(ship.crew.get(0))) return false;
         if (id.equals(o.rider) || o.ashore.contains(id)) return true;
         if (id.equals(o.cranker) && (o.phase == Phase.LOWERING || o.phase == Phase.RAISING || o.phase == Phase.RIDER_TO_HOOK || o.phase == Phase.SLACKING)) return true;
         for (Climber c : o.climbing) if (c.id.equals(id)) return true;
@@ -375,13 +377,18 @@ public final class ShipRope {
         if (o.phase != Phase.STOWED) return "a corda já está em uso (" + o.status + ")";
         List<UUID> crew = new ArrayList<>();
         for (UUID id : ship.crew) if (body(id) != null && !first.contains(id)) crew.add(id);
-        if (crew.size() < 3) return "tripulação pequena demais: precisa de capitão, alguém na manivela e quem desça";
-        // O capitão (primeiro) fica no timão; o último gira a manivela; o penúltimo desce no gancho.
+        if (crew.size() < 2) return "tripulação pequena demais: precisa de alguém na manivela e de quem desça";
+        // Todos podem descer, até o capitão; só quem gira a manivela (o último) fica no convés para puxar a corda.
+        // Quem desce no gancho é o penúltimo; numa nave de dois, é o próprio capitão (ele pilota a descida antes).
         o.cranker = crew.get(crew.size() - 1);
         o.rider = crew.get(crew.size() - 2);
         o.down.clear();
         for (UUID id : first) if (body(id) != null) o.down.add(id);
-        for (int i = crew.size() - 3; i >= 1 && o.down.size() < count - 1; i--) o.down.add(crew.get(i));
+        // Depois dos passageiros, o resto da tripulação; o capitão por último (só se pedirem todos).
+        for (int i = crew.size() - 3; i >= 0 && o.down.size() < count - 1; i--) o.down.add(crew.get(i));
+        // Todos descem: por último, quem girou a manivela (baixa a corda, trava a manivela e desce também).
+        // Na volta ele sobe primeiro, para puxar o gancho.
+        if (o.down.size() < count - 1) o.down.add(o.cranker);
         o.ashore.clear();
         o.climbing.clear();
         o.recall = false;
@@ -414,6 +421,7 @@ public final class ShipRope {
         }
         o.up.clear();
         for (UUID id : o.ashore) if (!id.equals(o.rider)) o.up.add(id);
+        if (o.up.remove(o.cranker)) o.up.addFirst(o.cranker); // quem gira a manivela sobe na frente
         o.down.clear();
         o.recall = true;
         o.status = "chamando a tripulação de volta";
@@ -424,6 +432,13 @@ public final class ShipRope {
 
     public static void tick(ServerLevel level, AeroShip ship, long now) {
         Op o = OPS.get(ship.id);
+        if (o == null && !Double.isNaN(ship.ropeCruiseY)) {
+            // O servidor reiniciou com a nave ancorada: a operação se perdeu. Volta à altitude de cruzeiro; quem
+            // ficou em terra sobe de volta sozinho (ShipCrew).
+            ship.holdY = ship.ropeCruiseY;
+            ship.ropeCruiseY = Double.NaN;
+            AeroShips.dirty();
+        }
         if (o == null || o.phase == Phase.STOWED || ship.winch == null) return;
         Optional<Vec3> winch = AeroShips.worldPos(level, ship, ship.winch);
         if (winch.isEmpty()) return;
@@ -459,6 +474,7 @@ public final class ShipRope {
         double py = body.get().logicalPose().position().y();
         if (Double.isNaN(o.moorY)) {
             o.cruiseY = Double.isNaN(ship.holdY) ? py : ship.holdY;
+            ship.ropeCruiseY = o.cruiseY;
             o.moorY = py + (groundY(level, hook.get()) + MOOR_HEIGHT - deck);
             ship.holdY = o.moorY;
             ship.target = null;
@@ -468,10 +484,11 @@ public final class ShipRope {
         double err = py - o.moorY, vy = AeroShips.velocity(body.get()).y;
         o.status = String.format(java.util.Locale.ROOT, "nave descendo devagar para ancorar (faltam %.0f blocos)", err);
         if (Math.abs(err) < 1.0 && Math.abs(vy) < 0.2) o.settle++;
-        else if (err > 0 && AeroShips.throttle(level, ship) == 0 && vy > -0.05) o.settle++; // queimador no mínimo e não desce mais: fica nessa altura
+        else if (err > 0 && err < 20 && AeroShips.throttle(level, ship) == 0 && Math.abs(vy) < 0.05) o.settle++; // queimador no mínimo e parou (subindo ainda não conta): fica nessa altura
         else o.settle = 0;
         // Parada na altura (ou no mais baixo que consegue) por 2 s seguidos, ou 1 minuto tentando: solta o gancho.
-        if ((o.settle > 40 || ++o.timer > 1200) && o.riderAtEdge) {
+        boolean riderIsCaptain = !ship.crew.isEmpty() && ship.crew.get(0).equals(o.rider);
+        if ((o.settle > 40 || ++o.timer > 1200) && (o.riderAtEdge || riderIsCaptain)) {
             o.phase = Phase.RIDER_TO_HOOK;
             o.timer = 0;
             say(ship, "nave parada a " + (int) MOOR_HEIGHT + " blocos do chão; " + name(o.rider) + " vai no gancho");
@@ -485,6 +502,7 @@ public final class ShipRope {
             AeroShips.dirty();
         }
         o.cruiseY = o.moorY = Double.NaN;
+        ship.ropeCruiseY = Double.NaN;
     }
 
     private static void riderToHook(ServerLevel level, AeroShip ship, Op o) {
@@ -682,6 +700,14 @@ public final class ShipRope {
     /** Um passo de quem sobe ou desce. Devolve verdadeiro quando terminou. */
     private static boolean tickClimber(ServerLevel level, AeroShip ship, Op o, Climber c, CivilianBody b, List<Vec3> rope, double len) {
         Vec3 top = rope.get(0);
+        // Ia descer mas já está no chão, fora da nave (escorregou da beirada com a nave baixa): conta como em terra.
+        double dy = deckY(level, ship);
+        if (c.down && c.step != Step.ON_ROPE && b.onGround() && !Double.isNaN(dy) && b.getY() < dy - 1.5) {
+            b.setClimb(null);
+            b.setDuty(b.position(), null);
+            o.ashore.add(c.id);
+            return true;
+        }
         switch (c.step) {
             case TO_EDGE -> { // anda pelo convés até a beirada da portinhola
                 if (atEdge(level, ship, b, top)) c.step = Step.TO_ROPE;
@@ -831,6 +857,7 @@ public final class ShipRope {
         if (k == null || ship.crankPost == null) return;
         Vec3 at = ShipCrew.at(level, ship, ship.crankPost);
         if (at != null) k.setDuty(at, ShipCrew.center(level, ship, ship.crank));
+        if (at != null) k.keepAboard(); // na manivela, na beirada do convés: escorregou, se agarra e volta
     }
 
     private static void abort(ServerLevel level, AeroShip ship, Op o, String why) {

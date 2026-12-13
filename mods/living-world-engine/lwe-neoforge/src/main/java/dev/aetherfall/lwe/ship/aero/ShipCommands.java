@@ -274,7 +274,7 @@ public final class ShipCommands {
         }
         StringBuilder note = new StringBuilder();
         if (kind == ShipMission.Kind.TRADE) m.cargo = ShipTrade.STOCK;
-        if ((kind == ShipMission.Kind.CARGO || kind == ShipMission.Kind.TRANSPORT) && (s.winch == null || s.hook == null)) {
+        if (kind != ShipMission.Kind.PATROL && (s.winch == null || s.hook == null)) {
             // Carga e passageiros descem pela corda: instala uma se a nave não tem.
             note.append(" · corda: ").append(ShipRope.install(level, s));
         }
