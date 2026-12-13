@@ -48,10 +48,10 @@ import java.util.UUID;
 public final class ShipRope {
     private ShipRope() {}
 
-    public enum Phase { STOWED, RIDER_TO_HOOK, LOWERING, TYING, SLACKING, MOORED, UNTYING, RAISING }
+    public enum Phase { STOWED, SETTLING, RIDER_TO_HOOK, LOWERING, TYING, SLACKING, MOORED, UNTYING, RAISING }
 
     /** Folga da corda depois de amarrar (blocos além da distância reta): a nave flutua reta, sem ser puxada. */
-    private static final double SLACK = 4.0;
+    private static final double SLACK = 1.5;
 
     /** Escalada pela corda: blocos por tick. */
     private static final double SLIDE = 0.11, CLIMB = 0.085;
@@ -91,6 +91,9 @@ public final class ShipRope {
         @Nullable Vec3 apex;
         final Map<UUID, Long> stroll = new HashMap<>();
         double lastHookY = Double.NaN;
+        /** Altitude de cruzeiro (para voltar depois) e altitude de ancorar (o convés a MOOR_HEIGHT do chão). */
+        double cruiseY = Double.NaN, moorY = Double.NaN;
+        int settle;
         String status = "corda recolhida";
     }
 
@@ -335,7 +338,10 @@ public final class ShipRope {
         o.climbing.clear();
         o.recall = false;
         o.riderAtEdge = false;
-        o.phase = Phase.RIDER_TO_HOOK;
+        o.phase = Phase.SETTLING;
+        o.moorY = Double.NaN;
+        o.settle = 0;
+        o.timer = 0;
         o.stall = 0;
         o.lastHookY = Double.NaN;
         ship.target = null; // nave parada, segurando a altitude
@@ -361,6 +367,7 @@ public final class ShipRope {
         Optional<Vec3> winch = AeroShips.worldPos(level, ship, ship.winch);
         if (winch.isEmpty()) return;
         switch (o.phase) {
+            case SETTLING -> settling(level, ship, o);
             case RIDER_TO_HOOK -> riderToHook(level, ship, o);
             case LOWERING -> lowering(level, ship, o);
             case TYING -> tying(level, ship, o);
@@ -370,6 +377,51 @@ public final class ShipRope {
             case RAISING -> raising(level, ship, o);
             default -> { }
         }
+    }
+
+    /** Altura boa para ancorar: o convés (os pés de quem está nele) a tantos blocos do chão. */
+    private static final double MOOR_HEIGHT = 7;
+
+    /**
+     * Antes de soltar o gancho, o capitão desce a nave devagar até a altura de ancorar e espera ela parar.
+     * Enquanto isso quem vai no gancho anda até a portinhola.
+     */
+    private static void settling(ServerLevel level, AeroShip ship, Op o) {
+        crankerStandBy(level, ship, o);
+        CivilianBody r = body(o.rider);
+        Optional<Vec3> hook = FreeRope.hookPos(level, ship.hook);
+        var body = AeroShips.body(level, ship);
+        double deck = deckY(level, ship);
+        if (r == null || hook.isEmpty()) { abort(level, ship, o, "o gancho ou quem ia descer sumiu"); return; }
+        if (body.isEmpty() || Double.isNaN(deck)) return;
+        if (!o.riderAtEdge && atEdge(level, ship, r, hook.get())) o.riderAtEdge = true;
+        double py = body.get().logicalPose().position().y();
+        if (Double.isNaN(o.moorY)) {
+            o.cruiseY = Double.isNaN(ship.holdY) ? py : ship.holdY;
+            o.moorY = py + (groundY(level, hook.get()) + MOOR_HEIGHT - deck);
+            ship.holdY = o.moorY;
+            ship.target = null;
+            AeroShips.dirty();
+        }
+        double err = py - o.moorY, vy = AeroShips.velocity(body.get()).y;
+        o.status = String.format(java.util.Locale.ROOT, "nave descendo devagar para ancorar (faltam %.0f blocos)", err);
+        if (Math.abs(err) < 1.0 && Math.abs(vy) < 0.2) o.settle++;
+        else o.settle = 0;
+        // Parada na altura (2 s seguidos), ou 1 minuto tentando: solta o gancho.
+        if ((o.settle > 40 || ++o.timer > 1200) && o.riderAtEdge) {
+            o.phase = Phase.RIDER_TO_HOOK;
+            o.timer = 0;
+            say(ship, "nave parada a " + (int) MOOR_HEIGHT + " blocos do chão; " + name(o.rider) + " vai no gancho");
+        }
+    }
+
+    /** A nave volta para a altitude em que estava antes de ancorar. */
+    private static void restoreCruise(AeroShip ship, Op o) {
+        if (!Double.isNaN(o.cruiseY)) {
+            ship.holdY = o.cruiseY;
+            AeroShips.dirty();
+        }
+        o.cruiseY = o.moorY = Double.NaN;
     }
 
     private static void riderToHook(ServerLevel level, AeroShip ship, Op o) {
@@ -466,7 +518,9 @@ public final class ShipRope {
     private static void moored(ServerLevel level, AeroShip ship, Op o, long now) {
         List<Vec3> rope = ropePoints(level, ship);
         if (rope.size() < 2) return;
-        double len = length(rope);
+        // Só a parte da corda que está no ar conta: a sobra que fica no chão ninguém usa (desce até o pé tocar
+        // o chão; sobe agarrando a corda onde ela já está na altura da mão de quem está em pé).
+        double len = footS(level, rope);
         // Desce o próximo quando quem está na frente já se afastou do topo.
         boolean topFree = o.climbing.stream().noneMatch(c -> (c.down && (c.step == Step.TO_EDGE || c.step == Step.TO_ROPE || c.s < 3)) || (!c.down && c.step == Step.ON_ROPE && c.s < 3) || c.step == Step.JUMP);
         if (!o.down.isEmpty() && topFree) o.climbing.add(new Climber(o.down.poll(), true));
@@ -564,7 +618,7 @@ public final class ShipRope {
 
     /** Um passo de quem sobe ou desce. Devolve verdadeiro quando terminou. */
     private static boolean tickClimber(ServerLevel level, AeroShip ship, Op o, Climber c, CivilianBody b, List<Vec3> rope, double len) {
-        Vec3 top = rope.get(0), bottom = rope.get(rope.size() - 1);
+        Vec3 top = rope.get(0);
         switch (c.step) {
             case TO_EDGE -> { // anda pelo convés até a beirada da portinhola
                 if (atEdge(level, ship, b, top)) c.step = Step.TO_ROPE;
@@ -581,7 +635,7 @@ public final class ShipRope {
                 c.s += c.down ? SLIDE : -CLIMB;
                 Vec3 p = pointAt(rope, Math.max(0, Math.min(len, c.s)));
                 grip(level, ship, b, p, p.add(HANG));
-                if (c.down && c.s >= len - 0.2) {
+                if (c.down && c.s >= len) {
                     // Pé no chão: larga a corda e vai para a terra.
                     b.setClimb(null);
                     b.setDuty(b.position(), null);
@@ -609,13 +663,15 @@ public final class ShipRope {
                     return true;
                 }
             }
-            case WALK_TO_ROPE -> { // em terra: vai até o pé da corda
+            case WALK_TO_ROPE -> { // em terra: vai até onde a corda está na altura da mão
                 b.setOnRope(null);
-                Vec3 foot = new Vec3(bottom.x - 0.8, groundY(level, bottom), bottom.z);
-                b.setDuty(foot, bottom);
+                Vec3 grab = pointAt(rope, len);
+                Vec3 feet = grab.add(HANG).add(outward(level, ship, grab).scale(GRIP));
+                Vec3 foot = new Vec3(feet.x, groundY(level, feet), feet.z);
+                b.setDuty(foot, grab);
                 if (b.distanceToPostSqr() < 0.5) {
                     c.step = Step.ON_ROPE;
-                    c.s = len - 0.2;
+                    c.s = len;
                     o.ashore.remove(c.id);
                 }
             }
@@ -683,6 +739,7 @@ public final class ShipRope {
         }
         o.apex = null;
         say(ship, "corda recolhida, todos a bordo");
+        restoreCruise(ship, o);
         o.phase = Phase.STOWED;
         o.status = "corda recolhida";
         o.ashore.clear();
@@ -721,6 +778,7 @@ public final class ShipRope {
         }
         o.status = "parou: " + why;
         o.phase = o.ashore.isEmpty() ? Phase.STOWED : Phase.MOORED;
+        if (o.phase == Phase.STOWED) restoreCruise(ship, o);
     }
 
     /** Onde fincar o poste: chão firme, livre, perto de onde o gancho tocou. */
@@ -745,6 +803,19 @@ public final class ShipRope {
         if (s == null) return out;
         for (Vector3d p : s.getPoints()) out.add(new Vec3(p.x, p.y, p.z));
         return out;
+    }
+
+    /**
+     * Até onde a corda serve (distância a partir do carretel): o primeiro ponto em que, agarrado nele, os pés
+     * de quem está na corda tocam o chão. Dali para baixo é sobra deitada no chão.
+     */
+    private static double footS(ServerLevel level, List<Vec3> rope) {
+        double len = length(rope);
+        for (double s = 0; s < len; s += 0.1) {
+            Vec3 p = pointAt(rope, s);
+            if (p.y + HANG.y <= groundY(level, p) + 0.02) return s;
+        }
+        return len;
     }
 
     private static double length(List<Vec3> pts) {

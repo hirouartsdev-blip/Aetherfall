@@ -210,16 +210,30 @@ final class ShipCrew {
         AeroShips.helm(level, ship, helm);
         Boolean lever = AeroShips.engineLever(level, ship);
         if (lever != null && lever != engineOn) AeroShips.engineLever(level, ship, engineOn);
-        // Altitude: o queimador acha o próprio equilíbrio; o capitão quer subir ou descer devagar (no máximo
-        // 1,5 bloco/s, mais devagar perto da altura certa) e mexe um ponto da alavanca por vez, a cada 2 s,
-        // conforme a nave está mais rápida ou mais lenta do que ele quer. O ar quente demora a responder.
-        if (now - ship.lastThrottleChange >= 40) {
+        // Altitude: o ar quente demora uns segundos a responder e um ponto da alavanca é grosso demais (num a
+        // nave desce, no seguinte já sobe rápido). Se o capitão mexesse só olhando a velocidade de agora, a nave
+        // ficava subindo e descendo sem parar. Então ele:
+        //  - olha a velocidade de daqui a pouco (a de agora mais a aceleração), não só a de agora;
+        //  - guarda na cabeça uma alavanca "entre pontos" que vai corrigindo aos poucos;
+        //  - e alterna os dois pontos vizinhos na proporção certa (5 e 6, por exemplo, meio a meio).
+        // Quer subir ou descer devagar: no máximo 1 bloco/s, cada vez mais devagar perto da altura certa.
+        if (now - ship.lastVyAt >= 20) {
             int t = AeroShips.throttle(level, ship);
             if (t >= 0) {
-                double want = Mth.clamp((targetY - pos.y()) / 8.0, -1.5, 1.5);
-                int next = t;
-                if (v.y < want - 0.35) next = Math.min(15, t + 1);
-                else if (v.y > want + 0.35) next = Math.max(0, t - 1);
+                double dt = Double.isNaN(ship.lastVy) ? 1 : (now - ship.lastVyAt) / 20.0;
+                double accel = Double.isNaN(ship.lastVy) ? 0 : (v.y - ship.lastVy) / dt;
+                ship.lastVy = v.y;
+                ship.lastVyAt = now;
+                double err = targetY - pos.y();
+                double want = Mth.clamp(err / 6.0, -1.0, 1.0);
+                double soon = v.y + Mth.clamp(accel, -1, 1) * LAG;
+                if (Double.isNaN(ship.burnerWant)) ship.burnerWant = t;
+                ship.burnerWant = Mth.clamp(ship.burnerWant + BURNER_I * (want - v.y) * dt, 0, 15);
+                double u = Mth.clamp(ship.burnerWant + BURNER_P * (want - soon), 0, 15);
+                int base = (int) Math.floor(u);
+                ship.dither += u - base;
+                int next = base;
+                if (ship.dither >= 1) { ship.dither -= 1; next = Math.min(15, base + 1); }
                 if (next != t) {
                     AeroShips.throttle(level, ship, next);
                     ship.lastThrottleChange = now;
@@ -245,6 +259,11 @@ final class ShipCrew {
         }
         return e;
     }
+
+    /** Quantos segundos o ar quente do balão demora a responder à alavanca (o capitão olha esse tanto à frente). */
+    private static final double LAG = 3.0;
+    /** Quanto o capitão corrige a alavanca por (bloco/s) de diferença: de uma vez, e aos poucos (por segundo). */
+    private static final double BURNER_P = 0.8, BURNER_I = 0.25;
 
     /** Distância mínima do chão: a quilha fica uns 5 blocos abaixo do timão; o capitão quer mais 10 de folga. */
     static final double HULL = 5, CLEAR = 10;
@@ -341,7 +360,7 @@ final class ShipCrew {
             // Nunca em cima de um controle (timão, alavancas, motor) nem de um canhão.
             boolean taken = d.equals(ship.post) || d.equals(ship.helm) || d.equals(ship.lookout)
                     || below.equals(ship.helm) || below.equals(ship.throttle) || below.equals(ship.engineLever)
-                    || below.equals(ship.engine) || below.equals(ship.burner)
+                    || below.equals(ship.engine) || below.equals(ship.burnerWant)
                     || d.equals(ship.crank) || d.equals(ship.crankPost) || d.equals(ship.board); // manivela, quem gira e a portinhola
             for (AeroShip.Cannon c : ship.cannons) taken |= d.equals(c.pos) || d.equals(c.post()) || below.equals(c.pos);
             if (!taken) out.add(d);

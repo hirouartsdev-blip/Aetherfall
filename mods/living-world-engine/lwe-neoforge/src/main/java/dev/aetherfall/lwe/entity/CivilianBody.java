@@ -351,11 +351,23 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
                 dutySqueeze = true;
             }
             if (dutySqueeze) {
-                // Passa de uma vez para o posto (fica com física: a nave continua carregando ele).
-                teleportTo(dutyPost.x, dutyPost.y, dutyPost.z);
-                setDeltaMovement(net.minecraft.world.phys.Vec3.ZERO);
+                // Se espreme até o posto andando devagar, atravessando o que tampa o caminho (sem sumir e
+                // aparecer em outro lugar). Chegando, volta a ter física e a nave continua carregando ele.
+                noPhysics = true;
+                setNoGravity(true);
                 fallDistance = 0;
-                endSqueeze();
+                setDeltaMovement(net.minecraft.world.phys.Vec3.ZERO);
+                net.minecraft.world.phys.Vec3 d = dutyPost.subtract(position());
+                double len = d.length();
+                if (len > 0.02) {
+                    net.minecraft.world.phys.Vec3 step = d.scale(Math.min(0.1, len) / len);
+                    setPos(getX() + step.x, getY() + step.y, getZ() + step.z);
+                    if (step.x * step.x + step.z * step.z > 1e-6) {
+                        float yaw = (float) Math.toDegrees(Math.atan2(-step.x, step.z));
+                        setYRot(yaw);
+                        yBodyRot = yaw;
+                    }
+                }
             } else {
                 getMoveControl().setWantedPosition(dutyPost.x, dutyPost.y, dutyPost.z, 0.7);
             }
@@ -370,6 +382,10 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
     private boolean dutySqueeze;
 
     private void endSqueeze() {
+        if (dutySqueeze && climbTarget == null) {
+            noPhysics = false;
+            setNoGravity(false);
+        }
         dutyBest = Double.MAX_VALUE;
         dutyStuck = 0;
         dutySqueeze = false;

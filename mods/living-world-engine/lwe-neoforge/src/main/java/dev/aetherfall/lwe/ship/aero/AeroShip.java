@@ -139,6 +139,11 @@ public final class AeroShip {
     // Transitório (não salvo)
     float manualHelm = Float.NaN;
     long lastThrottleChange;
+    /** Para o capitão prever a subida/descida: a última velocidade vertical medida e quando. */
+    double lastVy = Double.NaN;
+    long lastVyAt;
+    /** Alavanca do queimador "contínua" que o capitão quer (NaN: começa da atual) e o resto para alternar pontos. */
+    double burnerWant = Double.NaN, dither;
     long lostAt = -1;
     /** Altura extra que o capitão pede quando a nave fica presa (transitória). */
     double climb = 0;
