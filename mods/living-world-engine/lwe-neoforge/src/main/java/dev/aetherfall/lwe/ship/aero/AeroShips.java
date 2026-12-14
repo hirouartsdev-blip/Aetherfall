@@ -55,6 +55,11 @@ public final class AeroShips {
         data = null;
     }
 
+    @Nullable
+    static ShipsData data() {
+        return data;
+    }
+
     static void dirty() {
         if (data != null) data.setDirty();
     }
@@ -71,6 +76,11 @@ public final class AeroShips {
 
     /** Coloca o modelo, monta como nave do Sable e guarda onde ficaram os controles. */
     public static AeroShip spawn(ServerLevel level, String template, BlockPos at, Rotation rotation) throws ShipException {
+        return spawn(level, template, at, rotation, -1);
+    }
+
+    /** {@code id} ≥ 0: a nave volta do papel com o mesmo número (o registro antigo sai da lista). */
+    static AeroShip spawn(ServerLevel level, String template, BlockPos at, Rotation rotation, int reuse) throws ShipException {
         // Ajustes do modelo (data/livingworld/ship_layouts/<modelo>.json): variante de outro modelo, cores trocadas,
         // blocos retirados e canhões postos. O arquivo do modelo nunca é alterado.
         ShipLayout layout = ShipLayout.load(level.getServer(), template);
@@ -144,7 +154,7 @@ public final class AeroShips {
             postWorld = helm.relative(helmState.getValue(net.minecraft.world.level.block.HorizontalDirectionalBlock.FACING));
         List<BlockPos> deck = new ArrayList<>();
         for (BlockPos d : deckSpots) deck.add(toPlot(pose, d));
-        AeroShip ship = new AeroShip(data.nextId++, template, toPlot(pose, helm), toPlot(pose, postWorld), toPlot(pose, throttle),
+        AeroShip ship = new AeroShip(reuse >= 0 ? reuse : data.nextId++, template, toPlot(pose, helm), toPlot(pose, postWorld), toPlot(pose, throttle),
                 toPlot(pose, lever), toPlot(pose, engine), toPlot(pose, burner), deck);
         int x0 = Integer.MAX_VALUE, y0 = Integer.MAX_VALUE, z0 = Integer.MAX_VALUE, x1 = Integer.MIN_VALUE, y1 = Integer.MIN_VALUE, z1 = Integer.MIN_VALUE;
         for (BlockPos b : blocks) {
@@ -197,6 +207,7 @@ public final class AeroShips {
         sub.setName("LWE nave " + ship.id + " (" + template + ")");
         if (!(level.getBlockEntity(ship.helm) instanceof SteeringWheelBlockEntity))
             throw new ShipException("montou, mas o timão não apareceu onde o Sable diz (" + ship.helm.toShortString() + ")");
+        if (reuse >= 0) data.ships.removeIf(o -> o.id == reuse);
         data.ships.add(ship);
         data.setDirty();
         LivingWorld.LOG.info("Living World: nave {} ({}) montada; timão no plot em {}", ship.id, template, ship.helm);
@@ -415,7 +426,9 @@ public final class AeroShips {
         if (data == null || data.ships.isEmpty()) return;
         ServerLevel level = server.overworld();
         long now = level.getGameTime();
-        for (AeroShip s : data.ships) {
+        PaperShips.tick(level, data, now);
+        for (AeroShip s : new ArrayList<>(data.ships)) {
+            if (s.paper) continue;
             if (!level.isLoaded(s.helm)) {
                 s.restoreUntil = 0; // ao carregar de novo, confere os blocos que o Sable perde
                 ShipCrew.unloaded(s);

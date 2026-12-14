@@ -1,0 +1,377 @@
+package dev.aetherfall.lwe.ship.aero;
+
+import dev.aetherfall.lwe.LivingWorld;
+import dev.aetherfall.lwe.core.LweServer;
+import dev.aetherfall.lwe.sim.id.Key;
+import dev.aetherfall.lwe.sim.magic.MagicService;
+import dev.aetherfall.lwe.sim.persona.Persona;
+import dev.aetherfall.lwe.sim.settlement.Settlement;
+import dev.aetherfall.lwe.sim.economy.StockReason;
+import dev.aetherfall.lwe.sim.world.WorldSim;
+import dev.aetherfall.lwe.world.DimensionKeys;
+import dev.ryanhcode.sable.api.sublevel.SubLevelContainer;
+import dev.ryanhcode.sable.sublevel.ServerSubLevel;
+import dev.ryanhcode.sable.sublevel.storage.SubLevelRemovalReason;
+import net.minecraft.core.BlockPos;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.Rotation;
+import net.minecraft.world.phys.Vec3;
+
+import javax.annotation.Nullable;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Optional;
+import java.util.UUID;
+
+/**
+ * Naves longe dos jogadores, em qualidade baixa (como o Distant Horizons faz com o terreno): a nave sai do Sable e
+ * vira só um registro, que voa em linha reta a velocidade de cruzeiro, gasta carvão, cumpre a missão do diretor e
+ * troca tiros com outro registro inimigo por sorteio. Quando um jogador chega perto, a nave é montada de novo no
+ * lugar onde o registro está, com a mesma tripulação, carga e estragos, e volta a ser física.
+ *
+ * <p>Também é aqui o estaleiro: vila grande da facção, com madeira e carvão no estoque, constrói uma nave e escolhe
+ * a tripulação entre os moradores (um mago, se houver).
+ */
+final class PaperShips {
+    /** Jogador a menos disto (na horizontal): o registro vira nave. Mais longe que {@link #FAR}: a nave vira registro. */
+    static final double NEAR = 96, FAR = 128;
+    /** Velocidade de cruzeiro no papel (blocos/s, a das naves de verdade) e distância de chegada. */
+    static final double SPEED = 5, ARRIVE = 16;
+    /** Duas naves inimigas no papel a menos disto se enfrentam. */
+    static final double FIGHT = 64;
+    /** Estaleiro: a cada quantos ticks as vilas pensam em construir. */
+    static final int YARD_EVERY = 20 * 300;
+    /** Custo em madeira (tábuas; tronco vale 4) e carvão para a primeira viagem. */
+    static final int YARD_WOOD = 96, YARD_COAL = 6;
+    /** Descanso em casa entre uma missão e outra (ticks: meio dia de jogo). */
+    static final int REST = 12000;
+
+    private PaperShips() {}
+
+    static void tick(ServerLevel level, ShipsData data, long now) {
+        WorldSim sim = LweServer.get().flatMap(LweServer::sim).orElse(null);
+        for (AeroShip s : new ArrayList<>(data.ships)) {
+            if ((now + s.id) % 20 != 0) continue;
+            if (s.paper) fly(level, data, sim, s, now);
+            else if (s.auto && s.state == AeroShip.State.CREWED) stow(level, s, now, false);
+        }
+        if (sim != null && now % YARD_EVERY == 0) yard(level, data, sim, now);
+    }
+
+    // ------------------------------------------------------------------ nave → registro
+
+    static boolean stow(ServerLevel level, AeroShip s, long now, boolean force) {
+        var body = AeroShips.body(level, s).orElse(null);
+        if (!(body instanceof ServerSubLevel sub)) return false;
+        var p = body.logicalPose().position();
+        Vec3 pos = new Vec3(p.x(), p.y(), p.z());
+        if ((!force && playerNear(level, pos, FAR)) || ShipRope.phase(s) != ShipRope.Phase.STOWED || !s.contracts.isEmpty()
+                || s.alarmUntil > now || s.supply.active || s.resume != null) return false;
+        s.paperPos = pos;
+        s.paperYaw = (float) AeroShips.yaw(body, s);
+        s.paperBroken.clear();
+        for (int i = 0; i < s.designPos.size(); i++)
+            if (level.getBlockState(s.designPos.get(i)).getBlock() != s.designState.get(i).getBlock()) s.paperBroken.add(i);
+        s.paperGuns = s.cannons.size();
+        s.paperRope = s.winch != null && s.hook != null;
+        var emb = LweServer.get().flatMap(LweServer::embodiment).orElse(null);
+        for (UUID id : new ArrayList<>(s.crew)) {
+            if (s.fallen.contains(id)) { s.crew.remove(id); continue; } // ficou em terra: volta a ser morador comum
+            if (emb == null) continue;
+            emb.unpin(id);
+            emb.body(id).ifPresent(b -> b.discard());
+        }
+        s.fallen.clear();
+        s.jobs.clear();
+        s.damaged.clear();
+        SubLevelContainer.getContainer(level).removeSubLevel(sub, SubLevelRemovalReason.REMOVED);
+        s.paper = true;
+        AeroShips.dirty();
+        LivingWorld.LOG.info("Living World: nave {} longe dos jogadores: segue no papel em {} {} {} ({} blocos quebrados)",
+                s.id, (int) pos.x, (int) pos.y, (int) pos.z, s.paperBroken.size());
+        return true;
+    }
+
+    // ------------------------------------------------------------------ registro → nave
+
+    static boolean unstow(ServerLevel level, AeroShip s) {
+        // O giro de montagem cuja proa fica mais perto do rumo do registro.
+        Rotation best = Rotation.NONE;
+        double bd = 999;
+        for (Rotation r : Rotation.values()) {
+            var d = r.rotate(s.bowBase);
+            double yaw = Math.toDegrees(Math.atan2(-d.getStepX(), d.getStepZ()));
+            double diff = Math.abs(net.minecraft.util.Mth.wrapDegrees(yaw - s.paperYaw));
+            if (diff < bd) { bd = diff; best = r; }
+        }
+        BlockPos at = BlockPos.containing(s.paperPos).offset(-8, -4, -8);
+        AeroShip n = null;
+        for (int dy = 0; dy <= 36 && n == null; dy += 12) {
+            try {
+                n = AeroShips.spawn(level, s.template, at.above(dy), best, s.id);
+            } catch (AeroShips.ShipException e) {
+                LivingWorld.LOG.debug("Living World: nave {} não volta em {}: {}", s.id, at.above(dy), e.getMessage());
+            }
+        }
+        if (n == null) return false;
+        n.crew.addAll(s.crew);
+        n.target = s.target;
+        n.holdY = s.holdY;
+        n.coal = s.coal;
+        n.ammo = s.ammo;
+        n.repairStock = s.repairStock;
+        n.auto = s.auto;
+        n.escortOf = s.escortOf;
+        n.mission = s.mission;
+        n.home = s.home;
+        if (n.mission != null) { n.mission.dockUntil = -1; n.mission.unloading = false; }
+        for (int i : s.paperBroken)
+            if (i >= 0 && i < n.designPos.size() && !n.designPos.get(i).equals(n.helm))
+                level.setBlock(n.designPos.get(i), Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);
+        AeroShips.dirty();
+        LivingWorld.LOG.info("Living World: nave {} ({}) volta ao mundo perto de um jogador em {} {} {}, {} tripulantes",
+                n.id, n.template, (int) s.paperPos.x, (int) s.paperPos.y, (int) s.paperPos.z, n.crew.size());
+        return true;
+    }
+
+    // ------------------------------------------------------------------ voo no papel (1 vez por segundo)
+
+    private static void fly(ServerLevel level, ShipsData data, @Nullable WorldSim sim, AeroShip s, long now) {
+        if (sim != null) s.crew.removeIf(id -> sim.personas().get(id).map(p -> !p.alive()).orElse(true));
+        if (s.state != AeroShip.State.CREWED || s.crew.isEmpty()) {
+            data.ships.remove(s);
+            AeroShips.dirty();
+            LivingWorld.LOG.info("Living World: nave {} sem tripulação no papel: perdida", s.id);
+            return;
+        }
+        if (playerNear(level, s.paperPos, NEAR) && level.isLoaded(BlockPos.containing(s.paperPos)) && unstow(level, s)) return;
+        if (sim == null) return;
+        Key dim = DimensionKeys.dimension(level);
+        Optional<Key> faction = ShipDirector.faction(sim, s);
+
+        // Combate: outro registro inimigo perto. Cada um atira uma vez por segundo enquanto tiver bala.
+        for (AeroShip o : data.ships) {
+            if (o == s || !o.paper || faction.isEmpty() || o.paperPos.distanceTo(s.paperPos) > FIGHT) continue;
+            Optional<Key> of = ShipDirector.faction(sim, o);
+            if (of.isEmpty() || !ShipDirector.hostile(sim, faction.get(), of.get())) continue;
+            if (s.ammo > 0 && s.paperGuns > 0) {
+                s.ammo--;
+                if (level.random.nextFloat() < 0.15f * Math.min(4, s.paperGuns)) hit(level, data, sim, o, now);
+            }
+            return; // parada, trocando tiros
+        }
+        if (!s.paperBroken.isEmpty() && s.repairStock > 0 && level.random.nextInt(5) == 0) {
+            s.paperBroken.remove(s.paperBroken.size() - 1);
+            s.repairStock--;
+        }
+
+        if (now >= s.paperRest) ShipDirector.tick(level, s, now);
+        Settlement port = null;
+        boolean low = s.coal < ShipSupply.COAL_LOW || (s.paperGuns > 0 && s.ammo < ShipSupply.AMMO_LOW);
+        if (low && faction.isPresent() && (s.mission == null || s.mission.kind != ShipMission.Kind.RAID || s.mission.leg == 0)) {
+            port = ShipSupply.nearestFriendly(sim, faction.get(), dim, s.paperPos.x, s.paperPos.z, ShipSupply.SEARCH);
+            if (port != null && s.mission == null) s.target = ShipDirector.over(level, port, 30);
+        }
+
+        Vec3 goal = s.target;
+        if (s.escortOf >= 0) {
+            AeroShip lead = AeroShips.get(s.escortOf).orElse(null);
+            Vec3 lp = lead == null ? null : lead.paper ? lead.paperPos : AeroShips.body(level, lead).map(b -> { var q = b.logicalPose().position(); return new Vec3(q.x(), q.y(), q.z()); }).orElse(null);
+            if (lead == null || lead.state != AeroShip.State.CREWED) s.escortOf = -1;
+            else if (lp != null) goal = lp.add(ShipMission.ESCORT_GAP, 0, 0);
+        }
+        if (goal == null) return;
+        double dx = goal.x - s.paperPos.x, dz = goal.z - s.paperPos.z, d = Math.hypot(dx, dz);
+        double cruise = goal.y + (s.mission != null && s.mission.kind == ShipMission.Kind.RAID ? 0 : 24);
+        if (d > ARRIVE) {
+            if (s.coal <= 0) return; // sem carvão a hélice para: fica pairando
+            double step = Math.min(d, SPEED);
+            double dy = Math.max(-1, Math.min(1, cruise - s.paperPos.y));
+            s.paperPos = s.paperPos.add(dx / d * step, dy, dz / d * step);
+            s.paperYaw = (float) Math.toDegrees(Math.atan2(-dx, dz));
+            if (level.random.nextInt(60) == 0) s.coal--;
+            if ((now / 20) % 10 == 0) movePeople(level, sim, s);
+            AeroShips.dirty();
+            return;
+        }
+        if (s.escortOf >= 0) return;
+        if (port != null && ShipDirector.settlementAt(sim, dim, s.paperPos.x, s.paperPos.z) == port) {
+            for (int i = 0; i < 40 && ShipSupply.batch(sim, port, s, s.supply, now) > 0; i++) {}
+            if (s.mission == null) s.target = null;
+            return;
+        }
+        arrive(level, sim, s, dim, now);
+    }
+
+    /** Chegou ao ponto da missão: o que a nave de verdade faria lá, resumido. */
+    private static void arrive(ServerLevel level, WorldSim sim, AeroShip s, Key dim, long now) {
+        ShipMission m = s.mission;
+        if (m == null || m.stops.isEmpty()) { s.target = null; return; }
+        Settlement here = ShipDirector.settlementAt(sim, dim, s.paperPos.x, s.paperPos.z);
+        Settlement h0 = s.home == null ? null : sim.communities().settlements().stream().filter(x -> x.id().equals(s.home)).findFirst().orElse(null);
+        final Settlement home = h0 != null ? h0 : ShipDirector.faction(sim, s).map(f -> ShipSupply.nearestFriendly(sim, f, dim, m.stops.get(0).x, m.stops.get(0).z, 200)).orElse(null);
+        boolean done = false;
+        switch (m.kind) {
+            case RAID -> {
+                if (m.leg == 1 && here != null) {
+                    int took = 0;
+                    for (int k = 0; k < 4; k++) {
+                        Key item = here.stockpile().first(x -> here.stockpile().count(x) >= 4);
+                        if (item == null) break;
+                        int n = sim.stockOut(here, item, 8, StockReason.PLUNDERED, now);
+                        if (home != null) sim.stockIn(home, item, n, StockReason.LOOT, now);
+                        took += n;
+                    }
+                    List<UUID> res = new ArrayList<>(here.residents());
+                    here.leader().ifPresent(res::remove);
+                    int killed = 0;
+                    if (res.size() > 3 && s.ammo > 0)
+                        for (int k = 0; k < 1; k++)
+                            if (level.random.nextFloat() < 0.25f) {
+                                UUID v = res.remove(level.random.nextInt(res.size()));
+                                sim.personas().get(v).ifPresent(p -> sim.killPersona(p, now));
+                                killed++;
+                            }
+                    s.ammo = Math.max(0, s.ammo - 6);
+                    for (int k = level.random.nextInt(4); k > 0; k--) s.paperBroken.add(level.random.nextInt(Math.max(1, s.designPos.size() > 0 ? s.designPos.size() : 300)));
+                    LivingWorld.LOG.info("Living World: nave {} (no papel) ataca {}: {} itens saqueados, {} mortos", s.id, here.name(), took, killed);
+                    m.leg = 0;
+                } else done = true;
+            }
+            case CARGO -> {
+                if (m.leg == 1 && here != null && home != null && here != home) {
+                    Key item = home.stockpile().first(x -> home.stockpile().count(x) >= 32);
+                    int n = item == null ? 0 : sim.stockOut(home, item, Math.max(1, m.cargo), StockReason.TRADED, now);
+                    if (n > 0) sim.stockIn(here, item, n, StockReason.TRADED, now);
+                    LivingWorld.LOG.info("Living World: nave {} (no papel) entrega {} {} em {}", s.id, n, item == null ? "-" : item.path(), here.name());
+                    m.leg = 0;
+                } else done = true;
+            }
+            case TRANSPORT -> {
+                if (m.leg == m.stops.size() - 1) {
+                    Vec3 ground = m.stops.get(m.leg);
+                    for (UUID id : m.passengers) {
+                        s.crew.remove(id);
+                        sim.personas().get(id).ifPresent(p -> sim.movePersona(p, DimensionKeys.location(level, ground)));
+                    }
+                    m.passengers.clear();
+                    done = true;
+                } else m.leg++;
+            }
+            default -> { // patrulha e mercador: só seguem a rota
+                m.leg = (m.leg + 1) % m.stops.size();
+                if (m.leg == 0) m.trips++;
+            }
+        }
+        if (done) {
+            s.paperRest = now + REST;
+            s.mission = null;
+            s.target = null;
+        } else s.target = m.stops.get(m.leg);
+        AeroShips.dirty();
+    }
+
+    /** Um tiro acertou o registro {@code o}: bloco quebrado, às vezes um tripulante morto; estrago demais derruba. */
+    private static void hit(ServerLevel level, ShipsData data, WorldSim sim, AeroShip o, long now) {
+        int size = o.designPos.isEmpty() ? 300 : o.designPos.size();
+        o.paperBroken.add(level.random.nextInt(size));
+        if (level.random.nextFloat() < 0.08f && !o.crew.isEmpty())
+            sim.personas().get(o.crew.get(level.random.nextInt(o.crew.size()))).ifPresent(p -> sim.killPersona(p, now));
+        if (o.paperBroken.size() > Math.max(12, size * 0.15)) {
+            for (UUID id : o.crew)
+                sim.personas().get(id).ifPresent(p -> {
+                    if (level.random.nextBoolean()) sim.killPersona(p, now);
+                    else sim.movePersona(p, DimensionKeys.location(level, new Vec3(o.paperPos.x, p.location().y(), o.paperPos.z)));
+                });
+            data.ships.remove(o);
+            LivingWorld.LOG.info("Living World: nave {} derrubada em combate no papel perto de {} {}", o.id, (int) o.paperPos.x, (int) o.paperPos.z);
+        }
+        AeroShips.dirty();
+    }
+
+    private static void movePeople(ServerLevel level, WorldSim sim, AeroShip s) {
+        var loc = DimensionKeys.location(level, s.paperPos);
+        for (UUID id : s.crew) sim.personas().get(id).filter(Persona::alive).ifPresent(p -> sim.movePersona(p, loc));
+    }
+
+    private static boolean playerNear(ServerLevel level, Vec3 p, double r) {
+        for (ServerPlayer pl : level.players())
+            if (!pl.isSpectator() && Math.hypot(pl.getX() - p.x, pl.getZ() - p.z) < r) return true;
+        return false;
+    }
+
+    // ------------------------------------------------------------------ estaleiro
+
+    @Nullable
+    static String templateFor(Key faction) {
+        return switch (faction.path()) {
+            case "merchant_guild" -> "airship_villager";
+            case "pillager_legion" -> "airship_pillager";
+            case "mossfang_clan" -> "airship_goblin";
+            default -> null;
+        };
+    }
+
+    /** Cada vila que pode (tamanho, madeira, carvão, gente) constrói uma nave; no máximo uma por passada. */
+    static boolean yard(ServerLevel level, ShipsData data, WorldSim sim, long now) {
+        Key dim = DimensionKeys.dimension(level);
+        for (Settlement v : sim.communities().settlements()) {
+            if (v.abandoned() || v.faction().isEmpty() || !v.center().dimension().equals(dim)) continue;
+            int cap = switch (v.tier()) {
+                case HAMLET, VILLAGE -> 1;
+                case TOWN -> 2;
+                case CAPITAL -> 3;
+                default -> 0;
+            };
+            String template = templateFor(v.faction().get());
+            if (cap == 0 || template == null) continue;
+            long have = data.ships.stream().filter(x -> v.id().equals(x.home) && x.state == AeroShip.State.CREWED).count();
+            if (have >= cap) continue;
+            var inv = v.stockpile();
+            Key log = inv.first(k -> k.path().endsWith("_log") && inv.count(k) * 4 >= YARD_WOOD);
+            Key planks = inv.first(k -> k.path().endsWith("_planks") && inv.count(k) >= YARD_WOOD);
+            int coal = inv.count(ShipSupply.COAL) + inv.count(ShipSupply.CHARCOAL);
+            if ((log == null && planks == null) || coal < YARD_COAL) continue;
+            List<Persona> crew = pickCrew(sim, data, v);
+            if (crew.size() < 3) continue;
+            if (log != null) sim.stockOut(v, log, YARD_WOOD / 4, StockReason.BUILT, now);
+            else sim.stockOut(v, planks, YARD_WOOD, StockReason.BUILT, now);
+            AeroShip s = new AeroShip(data.nextId++, template, BlockPos.ZERO, BlockPos.ZERO, null, null, null, null, new ArrayList<>());
+            s.paper = true;
+            s.home = v.id();
+            s.paperPos = new Vec3(v.center().x(), v.center().y() + 40, v.center().z());
+            s.paperGuns = ShipLayout.load(level.getServer(), template).cannons().size();
+            for (Persona p : crew) s.crew.add(p.id());
+            for (int i = 0; i < 40 && ShipSupply.batch(sim, v, s, s.supply, now) > 0; i++) {}
+            data.ships.add(s);
+            data.setDirty();
+            movePeople(level, sim, s);
+            LweServer.get().ifPresent(LweServer::markDirty);
+            LivingWorld.LOG.info("Living World: {} construiu a nave {} ({}); tripulação: {}", v.name(), s.id, template,
+                    String.join(", ", crew.stream().map(Persona::name).toList()));
+            return true;
+        }
+        return false;
+    }
+
+    /** Até 4 moradores (ficam pelo menos 5 em casa) da facção da vila, que não sejam o líder nem já estejam numa nave; o mago entra por último. */
+    private static List<Persona> pickCrew(WorldSim sim, ShipsData data, Settlement v) {
+        List<UUID> taken = new ArrayList<>();
+        for (AeroShip x : data.ships) taken.addAll(x.crew);
+        List<Persona> plain = new ArrayList<>(), mages = new ArrayList<>();
+        for (UUID id : v.residentList()) {
+            if (taken.contains(id) || v.leader().map(id::equals).orElse(false)) continue;
+            Persona p = sim.personas().get(id).orElse(null);
+            if (p == null || !p.alive() || !p.faction().equals(v.faction())) continue;
+            boolean mage = MagicService.isMage(p.profession().flatMap(sim.definitions()::profession));
+            (mage ? mages : plain).add(p);
+        }
+        int room = Math.min(4, v.residentList().size() - 5); // a vila não fica vazia
+        List<Persona> out = new ArrayList<>(plain.subList(0, Math.max(0, Math.min(plain.size(), room - (mages.isEmpty() ? 0 : 1)))));
+        if (!mages.isEmpty() && out.size() < room) out.add(mages.get(0));
+        return out;
+    }
+}

@@ -120,3 +120,39 @@ Tudo abaixo foi testado no servidor de teste (batalha 3×3, duelo de magos, tim�
 | `/lwe ship <id> escort <líder>` | escolta |
 | `/lwe ship <id> auto on\|off` | diretor de missões |
 | `/lwe ship thrust <ganho> <máximo>` | ajusta a hélice assistida (padrão 0,1 e 0,15; volta ao padrão ao reiniciar) |
+
+## Naves das vilas e simulação no papel (dez/2026)
+
+**Estaleiro.** A cada 5 minutos, cada vila de facção pensa em construir uma nave
+(`PaperShips.yard`). Precisa de:
+
+- tamanho: Aldeia ou Vila → 1 nave, Cidade → 2, Capital → 3;
+- estoque: 96 tábuas (ou 24 troncos) e 6 carvões;
+- gente: pelo menos 8 moradores. Saem até 4 tripulantes (nunca o líder; um mago, se houver) e ficam 5 em casa.
+
+Modelo por facção: Guilda Mercante → `airship_villager`, Legião Pillager → `airship_pillager`,
+Clã Mossfang → `airship_goblin`. Carvão, balas e material de reparo saem do estoque da vila. A nave nasce
+"no papel" sobre a vila, com `auto` ligado, e o diretor escolhe as missões dela como de qualquer outra.
+
+**No papel (qualidade baixa, como o LOD do Distant Horizons).** Nave automática sem jogador a menos de
+128 blocos, sem combate, corda recolhida e sem contrato sai do Sable e vira só um registro: posição,
+rumo, tripulação, carvão, balas, reparo e a lista de blocos quebrados. Uma vez por segundo, o registro:
+
+- voa em linha reta a 5 blocos/s, gastando carvão; sem carvão, fica parado;
+- cumpre a missão de forma resumida:
+  - ataque: saqueia o estoque e às vezes mata um morador;
+  - carga: leva itens de uma vila para a outra;
+  - transporte: deixa os passageiros;
+- troca tiros por sorteio com outro registro inimigo a menos de 64 blocos. Estrago demais derruba a nave;
+- reabastece instantaneamente numa vila amiga e descansa meio dia entre missões.
+
+Com um jogador a menos de 96 blocos, a nave é montada de novo onde o registro está (sobe até 36 blocos se o
+lugar estiver ocupado), com o mesmo número, tripulação, carga, missão e os mesmos blocos quebrados.
+
+Comandos de teste: `/lwe ship yard` (constrói agora), `/lwe ship <id> paper` e `/lwe ship <id> unpaper`.
+
+Limitações:
+
+- O Distant Horizons desenha só terreno: a nave no papel não aparece de longe. Mostrá-la seria um próximo passo,
+  com caixas pela API de render do DH no cliente.
+- Uma nave cujo chunk descarregou antes de virar registro fica congelada até alguém voltar perto.

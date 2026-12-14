@@ -41,6 +41,12 @@ public final class ShipCommands {
                                             c.getSource().sendSuccess(() -> Component.literal("Hélice assistida: ganho " + AeroShips.THRUST_GAIN + ", máximo " + AeroShips.THRUST_MAX), false);
                                             return 1;
                                         }))))
+                        .then(Commands.literal("yard").executes(c -> {
+                            var sim = dev.aetherfall.lwe.core.LweServer.get().flatMap(dev.aetherfall.lwe.core.LweServer::sim).orElse(null);
+                            boolean ok = sim != null && AeroShips.data() != null && PaperShips.yard(c.getSource().getLevel(), AeroShips.data(), sim, c.getSource().getLevel().getGameTime());
+                            c.getSource().sendSuccess(() -> Component.literal(ok ? "Uma vila construiu uma nave (ver log)" : "Nenhuma vila pode construir agora"), false);
+                            return 1;
+                        }))
                         .then(Commands.literal("towns").executes(c -> {
                             String t = ShipDirector.towns(c.getSource().getLevel());
                             c.getSource().sendSuccess(() -> Component.literal(t), false);
@@ -117,6 +123,18 @@ public final class ShipCommands {
                                 .then(Commands.literal("fire")
                                         .then(Commands.argument("pos", net.minecraft.commands.arguments.coordinates.Vec3Argument.vec3()).executes(ShipCommands::fire)))
                                 .then(Commands.literal("supply").executes(ShipCommands::supply))
+                                .then(Commands.literal("unpaper").executes(c -> {
+                                    AeroShip s = ship(c);
+                                    boolean ok = s.paper && PaperShips.unstow(c.getSource().getLevel(), s);
+                                    c.getSource().sendSuccess(() -> Component.literal(ok ? "Nave " + s.id + " voltou ao mundo" : "Nave " + s.id + " não voltou (não é registro, ou área descarregada/ocupada)"), false);
+                                    return 1;
+                                }))
+                                .then(Commands.literal("paper").executes(c -> {
+                                    AeroShip s = ship(c);
+                                    boolean ok = PaperShips.stow(c.getSource().getLevel(), s, c.getSource().getLevel().getGameTime(), true);
+                                    c.getSource().sendSuccess(() -> Component.literal(ok ? "Nave " + s.id + " virou registro" : "Nave " + s.id + " não pode virar registro agora (corda, combate ou abastecendo)"), false);
+                                    return 1;
+                                }))
                                 .then(Commands.literal("auto")
                                         .then(Commands.literal("on").executes(c -> { AeroShip s = ship(c); s.auto = true; AeroShips.dirty(); c.getSource().sendSuccess(() -> Component.literal("Nave " + s.id + ": o diretor escolhe as viagens"), true); return 1; }))
                                         .then(Commands.literal("off").executes(c -> { AeroShip s = ship(c); s.auto = false; AeroShips.dirty(); c.getSource().sendSuccess(() -> Component.literal("Nave " + s.id + ": só com ordens"), true); return 1; })))
@@ -172,7 +190,7 @@ public final class ShipCommands {
         ServerLevel level = c.getSource().getLevel();
         if (AeroShips.all().isEmpty()) c.getSource().sendSuccess(() -> Component.literal("Nenhuma nave"), false);
         for (AeroShip s : AeroShips.all()) {
-            String where = AeroShips.body(level, s).map(b -> fmt(b.logicalPose().position().x(), b.logicalPose().position().y(), b.logicalPose().position().z())).orElse("fora do mundo carregado");
+            String where = s.paper ? "no papel em " + fmt(s.paperPos.x, s.paperPos.y, s.paperPos.z) : AeroShips.body(level, s).map(b -> fmt(b.logicalPose().position().x(), b.logicalPose().position().y(), b.logicalPose().position().z())).orElse("fora do mundo carregado");
             c.getSource().sendSuccess(() -> Component.literal("Nave " + s.id + " (" + s.template + "): " + where), false);
         }
         return AeroShips.all().size();
@@ -181,6 +199,13 @@ public final class ShipCommands {
     private static int info(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
         AeroShip s = ship(c);
         ServerLevel level = c.getSource().getLevel();
+        if (s.paper) {
+            c.getSource().sendSuccess(() -> Component.literal(String.format(Locale.ROOT,
+                    "Nave %d [no papel, %s]: posição %.0f %.0f %.0f · rumo %.0f° · %d carvões · %d balas (%d canhões) · %d blocos quebrados · tripulação %d · serviço: %s%s",
+                    s.id, s.template, s.paperPos.x, s.paperPos.y, s.paperPos.z, s.paperYaw, s.coal, s.ammo, s.paperGuns, s.paperBroken.size(),
+                    s.crew.size(), s.mission != null ? s.mission.describe() : "nenhum", s.escortOf >= 0 ? " · escoltando " + s.escortOf : "")), false);
+            return 1;
+        }
         var body = AeroShips.body(level, s).orElseThrow(() -> fail("Nave " + s.id + " não está no mundo carregado"));
         var p = body.logicalPose().position();
         Vec3 v = AeroShips.velocity(body);

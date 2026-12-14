@@ -49,7 +49,7 @@ final class ShipDirector {
         if (sim == null) return;
         Optional<Key> f = faction(sim, ship);
         if (f.isEmpty()) return;
-        Vec3 pos = AeroShips.body(level, ship).map(b -> { var p = b.logicalPose().position(); return new Vec3(p.x(), p.y(), p.z()); }).orElse(null);
+        Vec3 pos = ship.paper ? ship.paperPos : AeroShips.body(level, ship).map(b -> { var p = b.logicalPose().position(); return new Vec3(p.x(), p.y(), p.z()); }).orElse(null);
         if (pos == null) return;
         Key dim = DimensionKeys.dimension(level);
         Settlement home = ShipSupply.nearestFriendly(sim, f.get(), dim, pos.x, pos.z, 4000);
@@ -64,8 +64,8 @@ final class ShipDirector {
         enemies.sort(Comparator.comparingDouble(s -> flat(home, s)));
         friends.sort(Comparator.comparingDouble(s -> flat(home, s)));
         float militarism = sim.definitions().faction(f.get()).map(d -> d.values().militarism()).orElse(0.5f);
-        boolean armed = !ship.cannons.isEmpty() && ship.ammo > 0;
-        boolean rope = ship.winch != null && ship.hook != null;
+        boolean armed = (ship.paper ? ship.paperGuns > 0 : !ship.cannons.isEmpty()) && ship.ammo > 0;
+        boolean rope = ship.paper ? ship.paperRope : ship.winch != null && ship.hook != null;
         ShipMission m = null;
         if (armed && !enemies.isEmpty() && level.random.nextFloat() < militarism) {
             Settlement t = enemies.get(0);
@@ -92,7 +92,7 @@ final class ShipDirector {
     }
 
     /** Ponto sobre o centro da vila, {@code above} blocos acima do chão. */
-    private static Vec3 over(ServerLevel level, Settlement s, int above) {
+    static Vec3 over(ServerLevel level, Settlement s, int above) {
         int x = (int) Math.floor(s.center().x()), z = (int) Math.floor(s.center().z());
         int y = level.isLoaded(new net.minecraft.core.BlockPos(x, 64, z)) ? level.getHeight(Heightmap.Types.MOTION_BLOCKING, x, z) : (int) s.center().y();
         return new Vec3(s.center().x(), y + above, s.center().z());

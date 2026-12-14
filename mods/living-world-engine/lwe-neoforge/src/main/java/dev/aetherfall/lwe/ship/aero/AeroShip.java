@@ -161,6 +161,24 @@ public final class AeroShip {
         return new net.minecraft.world.phys.Vec3(d.getStepX(), 0, d.getStepZ());
     }
 
+    /**
+     * Nave "no papel" (ver {@link PaperShips}): longe de qualquer jogador ela não existe no Sable, só como este
+     * registro, que voa em linha reta, gasta carvão, cumpre a missão e luta por conta. Volta a ser nave de verdade
+     * quando um jogador chega perto.
+     */
+    public boolean paper;
+    public Vec3 paperPos = Vec3.ZERO;
+    public float paperYaw;
+    /** Blocos do projeto que estavam quebrados (índices de {@link #designPos}; vale para o mesmo modelo e giro). */
+    public final List<Integer> paperBroken = new ArrayList<>();
+    /** Canhões e corda que a nave tem (para o diretor decidir a missão sem a nave montada). */
+    public int paperGuns;
+    public boolean paperRope;
+    /** Vila que construiu a nave (estaleiro); nula para naves postas por comando. */
+    @Nullable public UUID home;
+    /** No papel: descansa na vila até este tick depois de uma missão (não é salvo). */
+    transient long paperRest;
+
     /** Material de reparo a bordo (1 por bloco consertado). */
     public int repairStock;
     /** Reabastecimento na vila amiga (ver {@link ShipSupply}). */
@@ -310,6 +328,15 @@ public final class AeroShip {
         }
         t.put("cannons", cs);
         t.putInt("repair_stock", repairStock);
+        if (paper) {
+            t.putBoolean("paper", true);
+            t.putDouble("px", paperPos.x); t.putDouble("py", paperPos.y); t.putDouble("pz", paperPos.z);
+            t.putFloat("pyaw", paperYaw);
+            t.putIntArray("pbroken", paperBroken.stream().mapToInt(Integer::intValue).toArray());
+        }
+        t.putInt("pguns", paperGuns);
+        if (paperRope) t.putBoolean("prope", true);
+        if (home != null) t.putUUID("home", home);
         supply.save(t);
         if (bowRot != 0) t.putInt("bow_rot", bowRot);
         if (bowBase != net.minecraft.core.Direction.EAST) t.putString("bow_base", bowBase.getName());
@@ -393,6 +420,15 @@ public final class AeroShip {
         s.coal = t.getInt("coal");
         s.ammo = t.getInt("ammo");
         s.repairStock = t.getInt("repair_stock");
+        s.paper = t.getBoolean("paper");
+        if (s.paper) {
+            s.paperPos = new Vec3(t.getDouble("px"), t.getDouble("py"), t.getDouble("pz"));
+            s.paperYaw = t.getFloat("pyaw");
+            for (int i : t.getIntArray("pbroken")) s.paperBroken.add(i);
+        }
+        s.paperGuns = t.getInt("pguns");
+        s.paperRope = t.getBoolean("prope");
+        if (t.hasUUID("home")) s.home = t.getUUID("home");
         s.supply.load(t);
         s.bowRot = t.getInt("bow_rot");
         if (t.contains("bow_base")) {
