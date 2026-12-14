@@ -31,6 +31,10 @@ public final class DiplomacyEvents {
     /** Viraram aliados. */
     public record AllianceMade(long tick, Key a, Key b) implements DomainEvent {}
 
+    /** Uma vila foi conquistada: mudou de dono. {@code stayed} ficaram (com rancor); {@code fled} foram embora a pé. */
+    public record Conquered(long tick, java.util.UUID settlement, java.util.Optional<Key> from, Key to, int stayed, int fled)
+            implements DomainEvent {}
+
     /** A aliança acabou (tensão alta entre os dois). */
     public record AllianceBroken(long tick, Key a, Key b) implements DomainEvent {}
 }

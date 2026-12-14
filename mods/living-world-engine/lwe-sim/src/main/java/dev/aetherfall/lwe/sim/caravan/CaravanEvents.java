@@ -37,6 +37,12 @@ public final class CaravanEvents {
     /** O emissário chegou à capital do outro povo e entregou a proposta. */
     public record EnvoyArrived(long tick, UUID envoy, UUID home, UUID dest, String purpose) implements DomainEvent {}
 
+    /** Refugiados de uma vila conquistada partiram para uma vila do próprio povo. */
+    public record RefugeesLeft(long tick, UUID group, UUID from, UUID to, int people) implements DomainEvent {}
+
+    /** Os refugiados chegaram e passaram a morar na vila nova. */
+    public record RefugeesArrived(long tick, UUID group, UUID settlement, int people) implements DomainEvent {}
+
     /** O grupo saiu da estrada (voltou ou ninguém sobrou). */
     public record Ended(long tick, UUID caravan, UUID home, boolean patrol, String why) implements DomainEvent {}
 }

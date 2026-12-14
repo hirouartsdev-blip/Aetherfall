@@ -125,10 +125,10 @@ O dono não quer guerra toda hora. Regras para todo o sistema:
 |---|---|
 | 4.1 | ✅ **Feito 2026-12-14** ([20](20-economia-caravanas-diplomacia.md)): motivo obrigatório, custo, cansaço, `war.intensity`, dias mínimos de paz. **Ciclo diplomático completo:** neutro → tensão → guerra → trégua → negociação → paz/aliança. Hoje existe o estado e a guerra começa num ataque; falta trégua, paz e aliança acontecerem sozinhas. |
 | 4.2 | ✅ **Feito 2026-12-14** ([20](20-economia-caravanas-diplomacia.md)): emissário anda até a capital; paz e aliança só quando ele chega; matá-lo = procurado. **Mensageiros e emissários** físicos (já existe `Courier` para boatos): emissário vai à capital do outro propor trégua, comércio ou aliança. Matar o emissário é crime grave. |
-| 4.3 | **Território:** cada povoado reivindica uma área; sobreposição gera tensão. Mapa por comando. |
+| 4.3 | ✅ **Feito 2026-12-14** ([20](20-economia-caravanas-diplomacia.md)): tensão por sobreposição e `/lwe territory`. **Território:** cada povoado reivindica uma área; sobreposição gera tensão. Mapa por comando. |
 | 4.4 | **Cerco:** tropa acampa perto, corta suprimentos (caravanas não passam), a vila come a reserva; termina em rendição, assalto ou retirada. |
 | 4.5 | **Destruição e reconstrução:** construções danificadas (por números longe; por blocos perto, limitado e configurável) e a vila reconstrói depois. Nunca destruir construção do jogador sem config explícita. |
-| 4.6 | **Conquista:** vila vencida pode mudar de facção (moradores ficam com ressentimento) em vez de sumir. |
+| 4.6 | ✅ **Feito 2026-12-14** ([20](20-economia-caravanas-diplomacia.md)): muda de dono; quem não pode ficar vai a pé para outra vila. **Conquista:** vila vencida pode mudar de facção (moradores ficam com ressentimento) em vez de sumir. |
 | 4.7 | **Patrulhas e emboscadas** nas estradas; bandidos (facção sem terra) atacando caravanas. |
 | 4.8 | **Jogador na política:** ajudar uma facção na guerra muda a reputação nas duas; pode virar mercenário contratado (contrato já existe para naves). |
 

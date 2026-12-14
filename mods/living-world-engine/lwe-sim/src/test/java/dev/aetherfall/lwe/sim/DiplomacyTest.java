@@ -142,6 +142,43 @@ class DiplomacyTest {
     }
 
     @Test
+    void aConqueredVillageChangesHandsAndThoseWhoCannotStayWalkToARefuge() {
+        WorldSim w = WarTest.world(10);
+        // Como no jogo: a Legião aceita Illagers, Goblins e Ogros, não Villagers.
+        w.setDefinitions(WarTest.defsBuilder().faction(new dev.aetherfall.lwe.sim.civ.FactionDef(PILLAGER_LEGION, "Legião Pillager",
+                java.util.Optional.of(ILLAGER_EMPIRE), List.of(ILLAGER, GOBLIN, OGRE), List.of(),
+                dev.aetherfall.lwe.sim.civ.FactionValues.DEFAULT)).build());
+        Settlement village = settlement(w, "Vila Tomada", MERCHANT_GUILD, 300, 0);
+        Settlement refuge = settlement(w, "Refúgio", MERCHANT_GUILD, 800, 0);
+        people(w, refuge, VILLAGER, FARMER, 2);
+        var villagers = people(w, village, VILLAGER, FARMER, 3);
+        var goblins = people(w, village, GOBLIN, FARMER, 2);
+        // A Legião aceita Goblins, não Villagers.
+        assertTrue(w.diplomacyService().conquer(village, PILLAGER_LEGION, 0));
+        assertEquals(java.util.Optional.of(PILLAGER_LEGION), village.faction(), "a vila mudou de dono");
+        for (var g : goblins) {
+            assertEquals(java.util.Optional.of(PILLAGER_LEGION), g.faction(), "os Goblins ficaram, agora da Legião");
+            assertTrue(village.residentList().contains(g.id()));
+        }
+        for (var v : villagers) {
+            assertFalse(village.residentList().contains(v.id()), "Villager não pode ser da Legião: foi embora");
+            assertTrue(w.isAway(v.id()), "está andando para o refúgio");
+        }
+        for (long t = 200; t < 12_000; t += 200) w.caravans().advance(t);
+        for (var v : villagers) assertEquals(java.util.Optional.of(refuge.id()), v.home(), "mora no refúgio agora");
+    }
+
+    @Test
+    void aVillageWithArmedDefendersIsNotConquered() {
+        WorldSim w = WarTest.world(11);
+        Settlement village = settlement(w, "Vila", MERCHANT_GUILD, 300, 0);
+        people(w, village, VILLAGER, GUARD, 1);
+        people(w, village, VILLAGER, FARMER, 2);
+        assertFalse(w.diplomacyService().conquer(village, PILLAGER_LEGION, 0));
+        assertEquals(java.util.Optional.of(MERCHANT_GUILD), village.faction());
+    }
+
+    @Test
     void tradeAndPeaceBecomeAnAlliance() {
         WorldSim w = WarTest.world(6);
         Settlement a = settlement(w, "Vila", MERCHANT_GUILD, 0, 0);

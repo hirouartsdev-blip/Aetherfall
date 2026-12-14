@@ -146,6 +146,16 @@ Na paz, as queixas da guerra ficam para trás (a disputa de terra continua, se h
 lutar contra o mesmo inimigo também) mandam um emissário propor **aliança**; quando ele chega, viram aliados.
 Tensão alta quebra a aliança.
 
+**Conquista (4.6).** Na guerra, se a tropa vence e a vila não tem mais **nenhum defensor armado** de pé, a vila
+**muda de dono** em vez de sumir. Quem pode pertencer à facção vencedora fica (agora dela, mas lembrando do ataque:
+rancor). Quem não pode (ex.: Villagers numa vila tomada pelos Pillagers, que só aceitam Illager, Goblin e Ogro) vai
+embora **a pé**, como refugiado, até a vila mais perto do próprio povo, e passa a morar lá. Sem refúgio, fica sem
+casa. O povo que perdeu a vila cansa muito (pede trégua mais cedo). Configurável: `war.conquest`.
+
+**Território (4.3).** Cada vila reivindica um círculo (o raio dela, que cresce com o nível). Terras de povos
+diferentes que se encostam geram tensão todo dia (mais quanto mais se sobrepõem). Comando `/lwe territory`: lista
+cada vila, o centro, o raio e onde há disputa.
+
 **Configuração** (`world/serverconfig/livingworld-economy-server.toml`):
 
 | Chave | Padrão | O que é |
@@ -154,6 +164,7 @@ Tensão alta quebra a aliança.
 | `war.minPeaceDays` | 10 | dias mínimos de paz entre duas guerras dos mesmos povos |
 | `war.maxWarDays` | 12 | guerra não passa disto sem trégua |
 | `war.truceDays` / `war.talkDays` | 3 / 2 | duração da trégua e da negociação |
+| `war.conquest` | true | vila vencida sem defensores muda de dono |
 | `caravans.enabled` | true | liga as caravanas |
 | `caravans.range` | 900 | distância máxima entre as vilas |
 | `caravans.everyDays` | 2 | dias entre caravanas da mesma vila |
@@ -173,7 +184,7 @@ entram em trégua no primeiro dia.
 
 ## Testes
 
-- Simulação (JUnit, `./gradlew :lwe-sim:test`): `DepotTest` (5), `CaravanTest` (6), `DiplomacyTest` (9), `ArrowTest` (1), `FishingEconomyTest` (2) e o
+- Simulação (JUnit, `./gradlew :lwe-sim:test`): `DepotTest` (5), `CaravanTest` (6), `DiplomacyTest` (11), `ArrowTest` (1), `FishingEconomyTest` (2) e o
   `WarTest` ajustado (guerra declarada antes do ataque). Todos passam.
 - Dentro do jogo (GameTest, `./gradlew :lwe-neoforge:runGameTestServer`): `EconomyGameTests` — depósito com doação,
   aviso e ataque do guarda; caravana com corpo andando e burro de carga na guia.
@@ -183,7 +194,6 @@ entram em trégua no primeiro dia.
 - 3.4: comerciante da vila vender ao jogador com o preço da falta (tela de troca).
 - 3.8 Farmer's Delight;
   3.9 Create.
-- 4.3 território com mapa por comando;
-  4.4 cerco; 4.5 destruição e reconstrução; 4.6 conquista; 4.7 bandidos como facção sem terra; 4.8 jogador
+- 4.4 cerco; 4.5 destruição e reconstrução; 4.7 bandidos como facção sem terra; 4.8 jogador
   mercenário.
 - Rodada no servidor de teste com o pack (ver [16](16-servidor-de-teste.md)) para ver caravanas reais no mapa.

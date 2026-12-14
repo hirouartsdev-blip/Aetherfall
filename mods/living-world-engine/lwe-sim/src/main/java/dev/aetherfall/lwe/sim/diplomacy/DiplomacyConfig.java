@@ -11,10 +11,16 @@ package dev.aetherfall.lwe.sim.diplomacy;
  * @param truceDays       dias de trégua antes de negociar
  * @param talkDays        dias de negociação até a paz
  * @param allianceScore   relação (0–100) para dois povos em paz virarem aliados
+ * @param conquest        vila vencida sem defensores muda de dono (em vez de só ser saqueada)
  */
 public record DiplomacyConfig(int intensity, int minPeaceDays, float warTension, float truceWeariness, int maxWarDays,
-                              int truceDays, int talkDays, float allianceScore) {
-    public static final DiplomacyConfig DEFAULT = new DiplomacyConfig(1, 10, 60f, 60f, 12, 3, 2, 60f);
+                              int truceDays, int talkDays, float allianceScore, boolean conquest) {
+    public static final DiplomacyConfig DEFAULT = new DiplomacyConfig(1, 10, 60f, 60f, 12, 3, 2, 60f, true);
+
+    public DiplomacyConfig(int intensity, int minPeaceDays, float warTension, float truceWeariness, int maxWarDays,
+                           int truceDays, int talkDays, float allianceScore) {
+        this(intensity, minPeaceDays, warTension, truceWeariness, maxWarDays, truceDays, talkDays, allianceScore, true);
+    }
 
     /** Multiplicador da vontade de guerrear: 0, 1, 2 ou 3. */
     public float factor() {

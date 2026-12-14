@@ -17,6 +17,7 @@ public final class EconomyConfigFile {
     public static final ModConfigSpec.IntValue WAR_MAX_DAYS;
     public static final ModConfigSpec.IntValue TRUCE_DAYS;
     public static final ModConfigSpec.IntValue TALK_DAYS;
+    public static final ModConfigSpec.BooleanValue CONQUEST;
     public static final ModConfigSpec.BooleanValue CARAVANS_ENABLED;
     public static final ModConfigSpec.IntValue CARAVAN_RANGE;
     public static final ModConfigSpec.IntValue CARAVAN_EVERY_DAYS;
@@ -38,6 +39,8 @@ public final class EconomyConfigFile {
         WAR_MAX_DAYS = b.comment("Uma guerra não passa disto sem trégua (dias de jogo).").defineInRange("maxWarDays", 12, 1, 365);
         TRUCE_DAYS = b.comment("Dias de trégua antes dos emissários negociarem.").defineInRange("truceDays", 3, 0, 60);
         TALK_DAYS = b.comment("Dias de negociação até a paz.").defineInRange("talkDays", 2, 0, 60);
+        CONQUEST = b.comment("Vila vencida na guerra, sem defensores armados, muda de dono (quem não pode ficar vai embora a pé).",
+                "Desligado: só é saqueada.").define("conquest", true);
         b.pop();
 
         b.comment("Caravanas terrestres entre vilas amigas (sobra de uma, falta da outra)").push("caravans");
@@ -65,7 +68,7 @@ public final class EconomyConfigFile {
     public static DiplomacyConfig diplomacy() {
         var d = DiplomacyConfig.DEFAULT;
         return new DiplomacyConfig(WAR_INTENSITY.get(), WAR_MIN_PEACE_DAYS.get(), d.warTension(), d.truceWeariness(),
-                WAR_MAX_DAYS.get(), TRUCE_DAYS.get(), TALK_DAYS.get(), d.allianceScore());
+                WAR_MAX_DAYS.get(), TRUCE_DAYS.get(), TALK_DAYS.get(), d.allianceScore(), CONQUEST.get());
     }
 
     public static CaravanConfig caravans() {

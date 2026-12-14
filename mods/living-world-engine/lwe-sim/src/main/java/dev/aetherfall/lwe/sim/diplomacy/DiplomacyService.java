@@ -131,10 +131,61 @@ public final class DiplomacyService {
             RelationsBook.Bond b = book.bond(attacker.get(), defender.get());
             b.tire(attacker.get(), 2 + 4 * e.attackersDead());
             b.tire(defender.get(), 2 + 4 * e.defendersDead() + (e.attackersWon() ? 3 : 0));
+            if (e.attackersWon() && config.conquest()) {
+                Settlement home = sim.communities().settlement(e.home()).orElse(null);
+                Settlement target = sim.communities().settlement(e.target()).orElse(null);
+                if (home != null && target != null && home.faction().isPresent()) {
+                    if (conquer(target, home.faction().get(), e.tick())) b.tire(defender.get(), 25);
+                }
+            }
             return;
         }
         // Ataque fora da guerra (saque por fome): a vítima guarda a queixa.
         grieve(defender.get(), attacker.get(), Motive.RAID, 30 + 6 * e.defendersDead(), e.tick());
+    }
+
+    // ------------------------------------------------------------------ conquista (4.6)
+
+    /**
+     * A vila vencida, sem nenhum defensor armado de pé, passa para a facção vencedora em vez de sumir. Quem pode
+     * pertencer à facção nova fica (e lembra do ataque: rancor); quem não pode (Villagers numa vila tomada pelos
+     * Pillagers) vai embora a pé, como refugiado, para a vila mais perto do próprio povo. Sem refúgio, fica sem casa.
+     * Devolve se conquistou.
+     */
+    public boolean conquer(Settlement target, Key winner, long now) {
+        if (target.faction().filter(winner::equals).isPresent()) return false;
+        List<Persona> alive = new ArrayList<>();
+        for (UUID id : target.residentList()) sim.personas().get(id).filter(Persona::alive).ifPresent(alive::add);
+        for (Persona p : sim.war().defenders(target)) if (sim.war().isFighter(p)) return false; // ainda há quem lute
+        if (alive.isEmpty()) return false;
+        Optional<Key> old = target.faction();
+        Optional<FactionDef> def = sim.definitions().faction(winner);
+        List<Persona> refugees = new ArrayList<>();
+        for (Persona p : alive) {
+            if (def.map(d -> d.accepts(p.species())).orElse(true)) p.setFaction(Optional.of(winner));
+            else refugees.add(p);
+        }
+        target.setFaction(Optional.of(winner));
+        target.setLeader(Optional.empty());
+        if (!refugees.isEmpty()) {
+            for (Persona p : refugees) {
+                sim.communities().moveOut(target, p.id());
+                p.setHome(Optional.empty());
+            }
+            Settlement refuge = null;
+            double best = Double.MAX_VALUE;
+            Optional<Key> oldCiv = old.flatMap(sim.definitions()::faction).flatMap(FactionDef::civilization);
+            for (Settlement s : sim.communities().settlements()) {
+                if (s == target || s.abandoned() || !s.center().dimension().equals(target.center().dimension())) continue;
+                Optional<Key> civ = civOf(s);
+                if (!(s.faction().equals(old) || oldCiv.isPresent() && civ.equals(oldCiv))) continue;
+                double d = s.center().horizontalDistance(target.center());
+                if (d < best) { best = d; refuge = s; }
+            }
+            if (refuge != null) sim.caravans().sendMigrants(target, refuge, refugees, now);
+        }
+        sim.bus().publish(new DiplomacyEvents.Conquered(now, target.id(), old, winner, alive.size() - refugees.size(), refugees.size()));
+        return true;
     }
 
     // ------------------------------------------------------------------ mudanças de estado

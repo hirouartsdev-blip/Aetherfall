@@ -311,6 +311,15 @@ public final class CaravanService {
         return Optional.of(c);
     }
 
+    /** Refugiados (já sem casa) andam até {@code to}, onde vão morar. */
+    public Caravan sendMigrants(Settlement from, Settlement to, List<Persona> people, long now) {
+        Caravan c = new Caravan(UUID.randomUUID(), Caravan.Kind.MIGRANTS, to.faction(), from.id(), Optional.of(to.id()), to.center(),
+                people.stream().map(Persona::id).toList(), Optional.empty(), Map.of(), from.center(), now);
+        book.add(c);
+        sim.bus().publish(new CaravanEvents.RefugeesLeft(now, c.id(), from.id(), to.id(), people.size()));
+        return c;
+    }
+
     // ------------------------------------------------------------------ patrulha (3.3)
 
     /** Carga perdida que a vila já sabe que existe, perto de casa, de monstros ou bandidos: manda guardas buscar. */
@@ -372,32 +381,43 @@ public final class CaravanService {
             lostAll(c, now);
             return;
         }
-        if (home.isEmpty()) {
+        if (home.isEmpty() && c.kind() != Caravan.Kind.MIGRANTS) {
             finish(c, now, "a vila de origem não existe mais");
             return;
         }
         Optional<Settlement> dest = c.dest().flatMap(sim.communities()::settlement);
+        if (c.kind() == Caravan.Kind.MIGRANTS && (dest.isEmpty() || dest.get().abandoned())) {
+            finish(c, now, "o lugar para onde iam não existe mais");
+            return;
+        }
         if (c.kind() == Caravan.Kind.ENVOY && c.phase() == Caravan.Phase.OUTBOUND && (dest.isEmpty() || dest.get().abandoned()))
             c.setPhase(Caravan.Phase.RETURN);
         if (c.kind() == Caravan.Kind.TRADE && c.phase() == Caravan.Phase.OUTBOUND
                 && (dest.isEmpty() || dest.get().abandoned() || !friendly(home.get(), dest.get()))) {
             c.setPhase(Caravan.Phase.RETURN); // destino sumiu ou virou inimigo: volta com a carga
         }
-        Location to = objective(c).orElse(home.get().center());
+        Location to = objective(c).orElse(c.goal());
         boolean bodies = false;
         for (Persona p : alive) bodies |= sim.isEmbodied(p.id());
         float hours = move(c, alive, to, bodies, now);
         if (!bodies && hours > 0 && danger(c, alive, hours, now)) return;
         // Chegou: perto do centro (16 blocos numa vila de verdade; menos numa vila pequena).
-        double arrive = c.phase() == Caravan.Phase.RETURN ? reach(home.get()) : dest.map(CaravanService::reach).orElse(16.0);
+        double arrive = c.phase() == Caravan.Phase.RETURN ? home.map(CaravanService::reach).orElse(16.0) : dest.map(CaravanService::reach).orElse(16.0);
         if (c.position().horizontalDistance(to) > arrive) return;
         if (c.phase() == Caravan.Phase.OUTBOUND) {
             if (c.kind() == Caravan.Kind.TRADE) arrive(c, home.get(), dest.get(), now);
-            else if (c.kind() == Caravan.Kind.ENVOY) {
+            else if (c.kind() == Caravan.Kind.MIGRANTS) {
+                if (dest.isPresent() && !dest.get().abandoned()) {
+                    for (Persona p : alive) sim.moveIn(dest.get(), p);
+                    sim.bus().publish(new CaravanEvents.RefugeesArrived(now, c.id(), dest.get().id(), alive.size()));
+                }
+                finish(c, now, "os refugiados chegaram");
+                return;
+            } else if (c.kind() == Caravan.Kind.ENVOY) {
                 if (dest.isPresent()) sim.bus().publish(new CaravanEvents.EnvoyArrived(now, c.id(), home.get().id(), dest.get().id(), c.foe()));
             } else search(c, alive, now);
             c.setPhase(Caravan.Phase.RETURN);
-        } else {
+        } else if (home.isPresent()) {
             Settlement h = home.get();
             for (var e : c.unloadCargo().entrySet()) sim.stockIn(h, e.getKey(), e.getValue(), StockReason.RETURNED, now);
             for (var e : c.unloadPayment().entrySet()) sim.stockIn(h, e.getKey(), e.getValue(), StockReason.TRADED, now);

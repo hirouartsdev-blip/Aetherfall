@@ -24,7 +24,9 @@ public final class Caravan {
         /** Guardas que vão até o lugar de uma emboscada, enfrentam quem atacou e recolhem o que sobrou da carga. */
         PATROL,
         /** Emissário (com um guarda) levando uma proposta à capital de outro povo: paz ou aliança (item 4.2). */
-        ENVOY;
+        ENVOY,
+        /** Refugiados de uma vila conquistada indo morar numa vila do próprio povo (item 4.6). */
+        MIGRANTS;
 
         public static final Codec<Kind> CODEC = Codecs.enumCodec(Kind.class);
     }

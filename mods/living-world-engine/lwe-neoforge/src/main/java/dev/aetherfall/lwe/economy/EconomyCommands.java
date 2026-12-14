@@ -28,6 +28,7 @@ import java.util.Map;
  *   <li>{@code /lwe caravan list} — caravanas e patrulhas na estrada e carga perdida;</li>
  *   <li>{@code /lwe caravan send <vila>} — a vila onde você está manda uma caravana agora;</li>
  *   <li>{@code /lwe caravan council} — a vila onde você está pensa em mandar caravana (ignora o "uma por dia");</li>
+ *   <li>{@code /lwe territory} — terra de cada vila (centro e raio) e onde terras de povos diferentes se encostam;</li>
  *   <li>{@code /lwe prices} — preços na vila onde você está (o que falta fica caro);</li>
  *   <li>{@code /lwe diplomacy} — estado entre os povos, tensão, cansaço, motivo da guerra;</li>
  *   <li>{@code /lwe diplomacy declare|truce|peace <povo> <povo>} — força uma mudança;</li>
@@ -48,6 +49,7 @@ public final class EconomyCommands {
                         .then(Commands.literal("send").then(Commands.argument("to", StringArgumentType.greedyString())
                                 .executes(EconomyCommands::send))))
                 .then(Commands.literal("prices").executes(EconomyCommands::prices))
+                .then(Commands.literal("territory").executes(EconomyCommands::territory))
                 .then(Commands.literal("diplomacy").executes(EconomyCommands::diplomacy)
                         .then(Commands.literal("day").executes(c -> {
                             sim().diplomacyService().day(now(c));
@@ -131,6 +133,32 @@ public final class EconomyCommands {
                 ? "Caravana de " + from.name() + " para " + to.name() + ": " + k.get().cargo()
                 : "Nada sobrando em " + from.name() + " que falte em " + to.name() + " (ou já tem caravana fora)"));
         return k.isPresent() ? 1 : 0;
+    }
+
+    private static int territory(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
+        WorldSim sim = sim();
+        var all = new java.util.ArrayList<>(sim.communities().settlements());
+        all.removeIf(Settlement::abandoned);
+        all.sort(Comparator.comparing(Settlement::name));
+        StringBuilder out = new StringBuilder("§6Território§r (centro, raio; ⚠ = terras de povos diferentes se encostam)");
+        int disputes = 0;
+        for (Settlement s : all) {
+            String civ = sim.diplomacyService().civOf(s).map(Key::path).orElse("sem povo");
+            out.append(String.format(Locale.ROOT, "\n %s [%s] em %.0f %.0f, raio %d", s.name(), civ, s.center().x(), s.center().z(), s.radius()));
+            for (Settlement o : all) {
+                if (o == s || !o.center().dimension().equals(s.center().dimension())) continue;
+                var a = sim.diplomacyService().civOf(s);
+                var b = sim.diplomacyService().civOf(o);
+                if (a.isEmpty() || b.isEmpty() || a.equals(b)) continue;
+                double d = s.center().horizontalDistance(o.center());
+                if (d < s.radius() + o.radius() + 16) {
+                    out.append(String.format(Locale.ROOT, "  ⚠ %s a %.0f blocos", o.name(), d));
+                    disputes++;
+                }
+            }
+        }
+        c.getSource().sendSystemMessage(Component.literal(out.toString()));
+        return disputes;
     }
 
     private static int prices(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
