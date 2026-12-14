@@ -105,6 +105,12 @@ class RegionalWoodTest {
         assertEquals(Optional.of(SPRUCE_LOG), b.wood());
         assertEquals(60, b.remaining().get(SPRUCE_PLANKS), "o que falta agora é de abeto: " + b.remaining());
         assertNull(b.remaining().get(PLANKS));
-        assertFalse(w.rewoodIfStuck(s, b, plan), "não troca de novo");
+        assertFalse(w.rewoodIfStuck(s, b, plan), "com abeto em volta, não troca de novo");
+        // O abeto acabou e sobrou carvalho no estoque: o resto volta ao carvalho guardado.
+        s.setSurvey(new Survey(0, Map.of(), Map.of(COW, 6, HEN, 6), 25));
+        w.stockIn(s, LOG, 40, dev.aetherfall.lwe.sim.economy.StockReason.ADMIN, 0);
+        assertTrue(w.rewoodIfStuck(s, b, plan), "usa o carvalho que tem");
+        assertEquals(Optional.empty(), b.wood());
+        assertEquals(60, b.remaining().get(PLANKS), "falta tábua de carvalho: " + b.remaining());
     }
 }

@@ -852,20 +852,56 @@ public final class WorldSim {
     }
 
     /**
-     * Obra de carvalho parada esperando material que não existe na região (o carvalho do estoque acabou): o resto
-     * da obra passa para a madeira da região. Teste no pack, 2026-12-14: a casa do Ninho de Lama ficou dias
-     * esperando 5 troncos de carvalho descascado numa taiga sem carvalho.
+     * Obra parada esperando tronco que não existe na região nem no estoque (a madeira dela acabou): o resto da obra
+     * passa para a madeira que a vila tiver, guardada ou em volta. Pode acontecer mais de uma vez: a casa sai com as
+     * madeiras que houver (pedido do dono, 2026-12-14: "eles podem usar o que tiver"). Teste no pack: a casa do
+     * Ninho de Lama ficou dias esperando 5 troncos de carvalho descascado numa taiga sem carvalho.
      */
     public boolean rewoodIfStuck(Settlement s, dev.aetherfall.lwe.sim.build.Building b, dev.aetherfall.lwe.sim.build.BuildingPlan plan) {
-        if (b.wood().isPresent() || plan.def().asIs() || plan.def().wood().isPresent()) return false;
-        Optional<Key> regional = regionalWood(s);
-        if (regional.isEmpty()) return false;
+        if (plan.def().asIs() || plan.def().wood().isPresent()) return false;
+        Key cur = b.wood().orElse(OAK_LOG);
         SettlementEconomy econ = economyOf(s);
         var need = blueprints.expand(new LinkedHashMap<>(b.remaining()), k -> s.stockpile().count(k), econ::isRaw, here(s));
-        boolean stuck = need.entrySet().stream().anyMatch(e -> e.getValue() > 0 && econ.isRaw(e.getKey()) && !here(s).test(e.getKey()));
+        boolean stuck = need.getOrDefault(cur, 0) > 0 && s.stockpile().count(cur) < need.get(cur) && !here(s).test(cur);
         if (!stuck) return false;
-        b.rewood(regional.get(), blueprints.palette(regional.get()));
+        Key target = null;
+        int best = 0;
+        for (Key w : woodChoices()) {
+            if (w.equals(cur)) continue;
+            int n = woodAmount(s, w);
+            if (n > best) { best = n; target = w; }
+        }
+        if (target == null) return false;
+        // Do que a obra usa agora para carvalho, e do carvalho para a madeira nova.
+        Map<Key, Key> map = new HashMap<>();
+        Map<Key, Key> back = new HashMap<>();
+        if (!cur.equals(OAK_LOG)) blueprints.palette(cur).forEach((oak, w) -> back.put(w, oak));
+        Map<Key, Key> fwd = target.equals(OAK_LOG) ? Map.of() : blueprints.palette(target);
+        for (Key k : b.remaining().keySet()) {
+            Key oak = back.getOrDefault(k, k);
+            Key to = fwd.getOrDefault(oak, oak);
+            if (!to.equals(k)) map.put(k, to);
+        }
+        b.rewood(target.equals(OAK_LOG) ? Optional.empty() : Optional.of(target), map);
         return true;
+    }
+
+    static final Key OAK_LOG = Key.of("minecraft", "oak_log");
+
+    /** Troncos que as plantas sabem usar: o carvalho delas e os da paleta. */
+    private List<Key> woodChoices() {
+        List<Key> out = new ArrayList<>();
+        out.add(OAK_LOG);
+        out.addAll(blueprints.woods());
+        return out;
+    }
+
+    /** Quanto desta madeira a vila tem: guardada no estoque mais a que cresce em volta (perto e longe). */
+    private int woodAmount(Settlement s, Key log) {
+        int n = s.stockpile().count(log);
+        for (GatherDef g : gatherables)
+            if (g.item().equals(log) && g.regrowthPerDay() > 0f) n += s.survey().resource(g.id()) + s.survey().far(g.id());
+        return n;
     }
 
     /** Uma vez por dia: se não há obra, escolhe a próxima pela necessidade da aldeia. */
@@ -881,7 +917,7 @@ public final class WorldSim {
     }
 
     /**
-     * A madeira mais farta da região (pelo levantamento, perto e longe), se não for carvalho e se as
+     * A madeira mais farta da vila (levantamento perto e longe, mais a guardada no estoque), se não for carvalho e se as
      * construções souberem usá-la. Vazio: carvalho, como nas plantas.
      */
     public Optional<Key> regionalWood(Settlement s) {
@@ -889,7 +925,8 @@ public final class WorldSim {
         int bestN = 0;
         for (GatherDef g : gatherables) {
             if (g.regrowthPerDay() <= 0f) continue; // só madeira tem reposição limitada
-            int n = s.survey().resource(g.id()) + s.survey().far(g.id());
+            // A que cresce em volta e a que já está guardada: a vila usa o que tiver.
+            int n = s.survey().resource(g.id()) + s.survey().far(g.id()) + s.stockpile().count(g.item());
             if (n > bestN || (n == bestN && n > 0 && best != null && g.item().toString().compareTo(best.toString()) < 0)) {
                 best = g.item();
                 bestN = n;

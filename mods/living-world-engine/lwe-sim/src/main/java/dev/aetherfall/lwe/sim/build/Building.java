@@ -169,18 +169,18 @@ public final class Building {
     }
 
     /**
-     * A obra de carvalho parou porque a região não tem carvalho: o que ainda falta entregar passa para a
-     * madeira {@code newWood} (o que já chegou e já está no mundo fica como está). {@code palette}: carvalho → nova.
+     * A madeira da obra acabou: o que ainda falta entregar passa para a madeira {@code newWood} (vazio: carvalho);
+     * o que já chegou e já está no mundo fica como está. {@code map}: material de agora → material novo.
      */
-    public void rewood(Key newWood, Map<Key, Key> palette) {
+    public void rewood(Optional<Key> newWood, Map<Key, Key> map) {
         Map<Key, Integer> n = new HashMap<>();
         needed.forEach((k, v) -> {
             int got = Math.min(v, delivered.getOrDefault(k, 0));
             if (got > 0) n.merge(k, got, Integer::sum);
-            if (v - got > 0) n.merge(palette.getOrDefault(k, k), v - got, Integer::sum);
+            if (v - got > 0) n.merge(map.getOrDefault(k, k), v - got, Integer::sum);
         });
         needed = Map.copyOf(n);
-        wood = Optional.of(newWood);
+        wood = newWood;
     }
 
     public void block(String why) { blocked = why == null ? "" : why; }
