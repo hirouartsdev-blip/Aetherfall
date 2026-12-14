@@ -31,6 +31,12 @@ public final class CaravanEvents {
     /** A patrulha chegou ao lugar: venceu (ou não achou ninguém) e recolheu {@code recovered}. */
     public record PatrolDone(long tick, UUID patrol, UUID home, boolean held, Map<Key, Integer> recovered) implements DomainEvent {}
 
+    /** Um emissário saiu levando uma proposta ({@code purpose}: "paz" ou "aliança"). */
+    public record EnvoySent(long tick, UUID envoy, UUID home, UUID dest, String purpose, UUID persona) implements DomainEvent {}
+
+    /** O emissário chegou à capital do outro povo e entregou a proposta. */
+    public record EnvoyArrived(long tick, UUID envoy, UUID home, UUID dest, String purpose) implements DomainEvent {}
+
     /** O grupo saiu da estrada (voltou ou ninguém sobrou). */
     public record Ended(long tick, UUID caravan, UUID home, boolean patrol, String why) implements DomainEvent {}
 }

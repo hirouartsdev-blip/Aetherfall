@@ -151,7 +151,7 @@ public final class CaravanService {
     /** A vila pensa hoje: primeiro manda patrulha atrás de carga perdida perto; senão, caravana. */
     public Optional<Caravan> council(Settlement s, long now) {
         if (!config.enabled() || s.abandoned() || book.size() >= config.maxCaravans()) return Optional.empty();
-        if (!book.from(s.id()).isEmpty()) return Optional.empty();
+        if (book.from(s.id()).stream().anyMatch(k -> k.kind() != Caravan.Kind.ENVOY)) return Optional.empty();
         rot(now);
         Optional<Caravan> patrol = patrol(s, now);
         if (patrol.isPresent()) return patrol;
@@ -182,7 +182,7 @@ public final class CaravanService {
 
     /** Manda uma caravana agora (comando de administrador ou teste), se houver o que levar e quem levar. */
     public Optional<Caravan> send(Settlement from, Settlement to, long now) {
-        if (from.id().equals(to.id()) || !book.from(from.id()).isEmpty()) return Optional.empty();
+        if (from.id().equals(to.id()) || book.from(from.id()).stream().anyMatch(k -> k.kind() != Caravan.Kind.ENVOY)) return Optional.empty();
         Map<Key, Integer> load = load(from, to);
         if (load.isEmpty()) return Optional.empty();
         return depart(from, to, load, now);
@@ -284,6 +284,33 @@ public final class CaravanService {
         return new ArrayList<>(fighters.subList(0, n));
     }
 
+    // ------------------------------------------------------------------ emissários (4.2)
+
+    /**
+     * Manda um emissário (morador que não luta) e um guarda, se houver, levar uma proposta ({@code purpose}: "paz" ou
+     * "aliança") até {@code to}. Vazio se não há quem mandar.
+     */
+    public Optional<Caravan> sendEnvoy(Settlement from, Settlement to, String purpose, long now) {
+        List<Persona> people = new ArrayList<>();
+        for (UUID id : from.residentList()) {
+            sim.personas().get(id).filter(Persona::alive).filter(p -> !sim.isAway(p.id())).ifPresent(people::add);
+        }
+        // O emissário é o líder, se não luta; senão, quem não luta.
+        Persona envoy = from.leader().flatMap(sim.personas()::get).filter(people::contains)
+                .filter(p -> !sim.war().isFighter(p)).orElse(null);
+        if (envoy == null) envoy = people.stream().filter(p -> !sim.war().isFighter(p)).findFirst().orElse(null);
+        if (envoy == null) return Optional.empty();
+        List<UUID> members = new ArrayList<>();
+        members.add(envoy.id());
+        spareFighters(from, people, 1).forEach(g -> members.add(g.id()));
+        Caravan c = new Caravan(UUID.randomUUID(), Caravan.Kind.ENVOY, from.faction(), from.id(), Optional.of(to.id()), to.center(),
+                members, Optional.of(envoy.id()), Map.of(), from.center(), now);
+        c.setFoe(purpose);
+        book.add(c);
+        sim.bus().publish(new CaravanEvents.EnvoySent(now, c.id(), from.id(), to.id(), purpose, envoy.id()));
+        return Optional.of(c);
+    }
+
     // ------------------------------------------------------------------ patrulha (3.3)
 
     /** Carga perdida que a vila já sabe que existe, perto de casa, de monstros ou bandidos: manda guardas buscar. */
@@ -350,6 +377,8 @@ public final class CaravanService {
             return;
         }
         Optional<Settlement> dest = c.dest().flatMap(sim.communities()::settlement);
+        if (c.kind() == Caravan.Kind.ENVOY && c.phase() == Caravan.Phase.OUTBOUND && (dest.isEmpty() || dest.get().abandoned()))
+            c.setPhase(Caravan.Phase.RETURN);
         if (c.kind() == Caravan.Kind.TRADE && c.phase() == Caravan.Phase.OUTBOUND
                 && (dest.isEmpty() || dest.get().abandoned() || !friendly(home.get(), dest.get()))) {
             c.setPhase(Caravan.Phase.RETURN); // destino sumiu ou virou inimigo: volta com a carga
@@ -364,13 +393,19 @@ public final class CaravanService {
         if (c.position().horizontalDistance(to) > arrive) return;
         if (c.phase() == Caravan.Phase.OUTBOUND) {
             if (c.kind() == Caravan.Kind.TRADE) arrive(c, home.get(), dest.get(), now);
-            else search(c, alive, now);
+            else if (c.kind() == Caravan.Kind.ENVOY) {
+                if (dest.isPresent()) sim.bus().publish(new CaravanEvents.EnvoyArrived(now, c.id(), home.get().id(), dest.get().id(), c.foe()));
+            } else search(c, alive, now);
             c.setPhase(Caravan.Phase.RETURN);
         } else {
             Settlement h = home.get();
             for (var e : c.unloadCargo().entrySet()) sim.stockIn(h, e.getKey(), e.getValue(), StockReason.RETURNED, now);
             for (var e : c.unloadPayment().entrySet()) sim.stockIn(h, e.getKey(), e.getValue(), StockReason.TRADED, now);
-            finish(c, now, c.kind() == Caravan.Kind.PATROL ? "a patrulha voltou" : "a caravana voltou");
+            finish(c, now, switch (c.kind()) {
+                case PATROL -> "a patrulha voltou";
+                case ENVOY -> "o emissário voltou";
+                default -> "a caravana voltou";
+            });
         }
     }
 
@@ -433,7 +468,7 @@ public final class CaravanService {
         List<Settlement> enemies = hostileNear(c, home);
         float raid = config.hostileRisk() * enemies.size();
         // Patrulha armada assusta bandido: só monstros arriscam.
-        if (c.kind() == Caravan.Kind.PATROL) raid = 0;
+        if (c.kind() != Caravan.Kind.TRADE) raid = 0;
         double p = 1 - Math.pow(1 - Math.min(0.9, wild + raid), hours);
         Random random = random(c.id(), now);
         if (random.nextDouble() >= p) return false;
@@ -610,7 +645,7 @@ public final class CaravanService {
     private void finish(Caravan c, long now, String why) {
         book.remove(c);
         news.remove(c.id());
-        sim.bus().publish(new CaravanEvents.Ended(now, c.id(), c.home(), c.kind() == Caravan.Kind.PATROL, why));
+        sim.bus().publish(new CaravanEvents.Ended(now, c.id(), c.home(), c.kind() != Caravan.Kind.TRADE, why));
     }
 
     private Random random(UUID salt, long now) {

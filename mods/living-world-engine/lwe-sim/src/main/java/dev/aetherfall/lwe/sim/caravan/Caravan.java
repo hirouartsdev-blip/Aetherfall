@@ -22,7 +22,9 @@ public final class Caravan {
         /** Leva sobras para outra vila e traz o que falta em casa. */
         TRADE,
         /** Guardas que vão até o lugar de uma emboscada, enfrentam quem atacou e recolhem o que sobrou da carga. */
-        PATROL;
+        PATROL,
+        /** Emissário (com um guarda) levando uma proposta à capital de outro povo: paz ou aliança (item 4.2). */
+        ENVOY;
 
         public static final Codec<Kind> CODEC = Codecs.enumCodec(Kind.class);
     }
@@ -84,7 +86,7 @@ public final class Caravan {
     private long moved;
     private final long since;
     private int ambushes;
-    /** Quem a patrulha caça, ou quem atacou a caravana ("monstros", "bandidos" ou o id da facção). */
+    /** Quem a patrulha caça, quem atacou a caravana ("monstros", "bandidos" ou "faction:id"), ou a proposta do emissário. */
     private String foe = "";
 
     public Caravan(UUID id, Kind kind, Optional<Key> faction, UUID home, Optional<UUID> dest, Location goal, List<UUID> members,

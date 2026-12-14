@@ -113,11 +113,19 @@ Os dois lados **cansam** (1,5 por dia; mais com mortos e derrotas). Quem chega a
 de guerra, pede **trégua**.
 
 **Trégua → negociação → paz.** Na trégua ninguém ataca (tropas, naves e guardas param de se ver como inimigos). Depois
-de 3 dias, emissários negociam por 2 dias. Se a mágoa baixou (tensão abaixo de 50), **paz**; senão, mais trégua.
+de 3 dias, o povo mais cansado manda um **emissário de verdade** (4.2): o líder da vila mais populosa (ou outro
+morador que não luta) e um guarda saem andando até a capital do outro povo. Perto de um jogador, eles têm corpo e
+andam pela estrada; longe, em números (e podem morrer para monstros: aí sai outro). **A negociação só começa quando o
+emissário chega.** Se ninguém pode ir, ou depois de 3 dias sem conseguir, negociam por carta. A negociação leva 2
+dias. Se a mágoa baixou (tensão abaixo de 50), **paz**; senão, mais trégua.
+
+**Matar o emissário é crime grave.** Se um jogador mata o emissário, quem estava perto (o guarda dele e moradores a
+até 32 blocos) lembra com intensidade máxima, e a facção do emissário declara o jogador **procurado**.
 Na paz, as queixas da guerra ficam para trás (a disputa de terra continua, se houver).
 
 **Aliança.** Povos em paz, sem tensão, com relação 60 ou mais (comércio de caravanas entre eles sobe a relação;
-lutar contra o mesmo inimigo também) viram **aliados**. Tensão alta quebra a aliança.
+lutar contra o mesmo inimigo também) mandam um emissário propor **aliança**; quando ele chega, viram aliados.
+Tensão alta quebra a aliança.
 
 **Configuração** (`world/serverconfig/livingworld-economy-server.toml`):
 
@@ -146,7 +154,7 @@ entram em trégua no primeiro dia.
 
 ## Testes
 
-- Simulação (JUnit, `./gradlew :lwe-sim:test`): `DepotTest` (5), `CaravanTest` (6), `DiplomacyTest` (8) e o
+- Simulação (JUnit, `./gradlew :lwe-sim:test`): `DepotTest` (5), `CaravanTest` (6), `DiplomacyTest` (9) e o
   `WarTest` ajustado (guerra declarada antes do ataque). Todos passam.
 - Dentro do jogo (GameTest, `./gradlew :lwe-neoforge:runGameTestServer`): `EconomyGameTests` — depósito com doação,
   aviso e ataque do guarda; caravana com corpo andando e burro de carga na guia.
@@ -156,7 +164,7 @@ entram em trégua no primeiro dia.
 - 3.4: comerciante da vila vender ao jogador com o preço da falta (tela de troca).
 - 3.6 pescador na economia em números; 3.7 flechas e munição de canhão no estoque; 3.8 Farmer's Delight;
   3.9 Create.
-- 4.2 emissários físicos (hoje a negociação é só em números); 4.3 território com mapa por comando;
+- 4.3 território com mapa por comando;
   4.4 cerco; 4.5 destruição e reconstrução; 4.6 conquista; 4.7 bandidos como facção sem terra; 4.8 jogador
   mercenário.
 - Rodada no servidor de teste com o pack (ver [16](16-servidor-de-teste.md)) para ver caravanas reais no mapa.

@@ -29,6 +29,7 @@ public final class EconomyHooks {
         bus.addListener((ServerStoppedEvent e) -> CaravanWagon.clear());
         bus.addListener(PlayerInteractEvent.RightClickBlock.class, Depot::onRightClick);
         bus.addListener(EntityJoinLevelEvent.class, CaravanWagon::onJoin);
+        bus.addListener(net.neoforged.neoforge.event.entity.living.LivingDeathEvent.class, Envoys::onDeath);
         bus.addListener((ServerTickEvent.Post e) -> CaravanWagon.tick(e.getServer()));
         bus.addListener((RegisterCommandsEvent e) -> EconomyCommands.register(e.getDispatcher()));
     }

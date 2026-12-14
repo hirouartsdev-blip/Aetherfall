@@ -123,6 +123,25 @@ class DiplomacyTest {
     }
 
     @Test
+    void afterTheTruceAnEnvoyWalksToTheOtherCapitalToTalkPeace() {
+        Two t = neighbours(9);
+        WorldSim w = t.w();
+        w.diplomacyService().declare(ILLAGER_EMPIRE, VILLAGER_LEAGUE, Motive.ADMIN, 0);
+        w.diplomacyService().truce(VILLAGER_LEAGUE, ILLAGER_EMPIRE, "teste", 0);
+        List<dev.aetherfall.lwe.sim.caravan.CaravanEvents.EnvoySent> sent = new ArrayList<>();
+        w.bus().subscribe(dev.aetherfall.lwe.sim.caravan.CaravanEvents.EnvoySent.class, sent::add);
+        int day = 1;
+        for (; day <= 3; day++) w.diplomacyService().day(day * DAY);
+        assertEquals(1, sent.size(), "saiu um emissário depois de 3 dias de trégua");
+        assertEquals("paz", sent.get(0).purpose());
+        assertEquals(DiplomaticStatus.TRUCE, status(w), "a negociação só começa quando ele chega");
+        assertTrue(w.diplomacyService().envoyOut(ILLAGER_EMPIRE, VILLAGER_LEAGUE));
+        // 300 blocos a 90 por hora: chega em umas 4 horas.
+        for (long tick = 3 * DAY; tick < 3 * DAY + 6000; tick += 200) w.caravans().advance(tick);
+        assertEquals(DiplomaticStatus.NEGOTIATING, status(w), "o emissário chegou e começou a conversa");
+    }
+
+    @Test
     void tradeAndPeaceBecomeAnAlliance() {
         WorldSim w = WarTest.world(6);
         Settlement a = settlement(w, "Vila", MERCHANT_GUILD, 0, 0);
@@ -130,7 +149,13 @@ class DiplomacyTest {
         people(w, a, VILLAGER, FARMER, 2);
         people(w, b, GOBLIN, FARMER, 2);
         w.diplomacy().set(VILLAGER_LEAGUE, GOBLINOID, DiplomaticStatus.NEUTRAL, 70, 0);
-        for (int day = 1; day < 10; day++) w.diplomacyService().day(day * DAY);
+        List<Object> sent = new ArrayList<>();
+        w.bus().subscribe(dev.aetherfall.lwe.sim.caravan.CaravanEvents.EnvoySent.class, sent::add);
+        for (int day = 1; day < 12; day++) {
+            w.diplomacyService().day(day * DAY);
+            for (long t = day * DAY; t < (day + 1) * DAY; t += 1000) w.caravans().advance(t);
+        }
+        assertFalse(sent.isEmpty(), "um emissário levou a proposta de aliança");
         assertEquals(DiplomaticStatus.ALLIED, w.diplomacy().get(VILLAGER_LEAGUE, GOBLINOID, w.definitions()).status());
     }
 

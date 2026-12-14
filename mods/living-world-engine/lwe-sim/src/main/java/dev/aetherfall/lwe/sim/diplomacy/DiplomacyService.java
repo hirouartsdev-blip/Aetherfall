@@ -53,12 +53,20 @@ public final class DiplomacyService {
     private final RelationsBook book;
     private DiplomacyConfig config = DiplomacyConfig.DEFAULT;
     private long lastDay = Long.MIN_VALUE;
+    /** Emissário na estrada para cada par de povos (não vai para o save: se o servidor reiniciar, sai outro). */
+    private final Map<String, UUID> envoys = new java.util.HashMap<>();
+    private final Map<UUID, String> envoyPair = new java.util.HashMap<>();
 
     public DiplomacyService(WorldSim sim, RelationsBook book) {
         this.sim = sim;
         this.book = book;
         sim.bus().subscribe(CaravanEvents.Ambushed.class, this::onAmbush);
         sim.bus().subscribe(SimEvents.BattleFought.class, this::onBattle);
+        sim.bus().subscribe(CaravanEvents.EnvoyArrived.class, this::onEnvoy);
+        sim.bus().subscribe(CaravanEvents.Ended.class, e -> {
+            String pair = envoyPair.remove(e.caravan());
+            if (pair != null) envoys.remove(pair, e.caravan());
+        });
     }
 
     public DiplomacyConfig config() { return config; }
@@ -250,8 +258,13 @@ public final class DiplomacyService {
             case TRUCE -> {
                 bond.tension = Math.max(0, bond.tension - 2);
                 if (days >= config.truceDays()) {
-                    set(a, b, DiplomaticStatus.NEGOTIATING, now);
-                    sim.bus().publish(new DiplomacyEvents.TalksStarted(now, a, b));
+                    // O mais cansado manda um emissário à capital do outro propor a paz; a negociação começa quando ele
+                    // chega. Sem ninguém para mandar (ou depois de 3 dias sem conseguir), negociam assim mesmo.
+                    Key asker = bond.wearyA >= bond.wearyB ? a : b;
+                    // Se o povo cansado não tem quem mandar (só guerreiros), o outro manda.
+                    if (!envoys.containsKey(pair(a, b)) && !sendEnvoy(asker, bond.other(asker), "paz", byCiv, now)
+                            && !sendEnvoy(bond.other(asker), asker, "paz", byCiv, now)
+                            || days >= config.truceDays() + 3) talks(a, b, now);
                 }
             }
             case NEGOTIATING -> {
@@ -296,8 +309,8 @@ public final class DiplomacyService {
             return;
         }
         if (st == DiplomaticStatus.NEUTRAL && bond.tension < 5 && r.score() >= config.allianceScore() && days >= 5) {
-            set(a, b, DiplomaticStatus.ALLIED, now);
-            sim.bus().publish(new DiplomacyEvents.AllianceMade(now, a, b));
+            // Um emissário leva a proposta de aliança; sem ninguém para mandar, ela é feita por carta (na hora).
+            if (!envoys.containsKey(pair(a, b)) && !sendEnvoy(a, b, "aliança", byCiv, now)) ally(a, b, now);
             return;
         }
         // Guerra: só com motivo, tensão alta, tempo de paz cumprido e, mesmo assim, raramente.
@@ -315,6 +328,62 @@ public final class DiplomacyService {
             declare(by, bond.other(by), g.get().motive(), now);
             return;
         }
+    }
+
+    // ------------------------------------------------------------------ emissários (4.2)
+
+    private static String pair(Key a, Key b) {
+        return a.compareTo(b) <= 0 ? a + "|" + b : b + "|" + a;
+    }
+
+    /** A vila com mais gente do povo (a "capital"). */
+    private Optional<Settlement> capital(Key civ, Map<Key, List<Settlement>> byCiv) {
+        Settlement best = null;
+        int bestN = -1;
+        for (Settlement s : byCiv.getOrDefault(civ, List.of())) {
+            int n = 0;
+            for (UUID id : s.residentList()) if (sim.personas().get(id).filter(Persona::alive).isPresent()) n++;
+            if (n > bestN) { bestN = n; best = s; }
+        }
+        return Optional.ofNullable(best);
+    }
+
+    private boolean sendEnvoy(Key from, Key to, String purpose, Map<Key, List<Settlement>> byCiv, long now) {
+        Optional<Settlement> a = capital(from, byCiv), b = capital(to, byCiv);
+        if (a.isEmpty() || b.isEmpty() || !a.get().center().dimension().equals(b.get().center().dimension())) return false;
+        var c = sim.caravans().sendEnvoy(a.get(), b.get(), purpose, now);
+        if (c.isEmpty()) return false;
+        envoys.put(pair(from, to), c.get().id());
+        envoyPair.put(c.get().id(), pair(from, to));
+        return true;
+    }
+
+    /** O emissário chegou: a proposta é ouvida. */
+    private void onEnvoy(CaravanEvents.EnvoyArrived e) {
+        String pair = envoyPair.get(e.envoy());
+        if (pair == null) return;
+        Optional<Key> a = sim.communities().settlement(e.home()).flatMap(this::civOf);
+        Optional<Key> b = sim.communities().settlement(e.dest()).flatMap(this::civOf);
+        if (a.isEmpty() || b.isEmpty() || a.equals(b)) return;
+        DiplomaticStatus st = status(a.get(), b.get());
+        if (e.purpose().equals("paz") && st == DiplomaticStatus.TRUCE) talks(a.get(), b.get(), e.tick());
+        else if (e.purpose().equals("aliança") && st == DiplomaticStatus.NEUTRAL && book.bond(a.get(), b.get()).tension < 10)
+            ally(a.get(), b.get(), e.tick());
+    }
+
+    private void talks(Key a, Key b, long now) {
+        set(a, b, DiplomaticStatus.NEGOTIATING, now);
+        sim.bus().publish(new DiplomacyEvents.TalksStarted(now, a, b));
+    }
+
+    private void ally(Key a, Key b, long now) {
+        set(a, b, DiplomaticStatus.ALLIED, now);
+        sim.bus().publish(new DiplomacyEvents.AllianceMade(now, a, b));
+    }
+
+    /** Há um emissário deste par na estrada? */
+    public boolean envoyOut(Key a, Key b) {
+        return envoys.containsKey(pair(a, b));
     }
 
     private DiplomaticStatus stance(Key civ) {
