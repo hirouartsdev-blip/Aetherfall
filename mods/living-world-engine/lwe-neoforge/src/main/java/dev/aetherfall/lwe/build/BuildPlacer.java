@@ -529,8 +529,12 @@ public final class BuildPlacer {
         // Cogumelo gigante e as peças do Dynamic Trees sem tag (casca do tronco grosso, chapéu e talo de cogumelo).
         if (st.getBlock() instanceof net.minecraft.world.level.block.HugeMushroomBlock || st.is(Blocks.MUSHROOM_STEM)) return true;
         String ns = net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(st.getBlock()).getNamespace();
-        return ns.equals("dynamictrees") || ns.equals("dynamictreesplus");
+        return DT_NAMESPACES.contains(ns);
     }
+
+    /** O Dynamic Trees e os addons dele no Aetherfall (raízes, galhos e cascas sem tag ficam nesses nomes). */
+    private static final java.util.Set<String> DT_NAMESPACES = java.util.Set.of("dynamictrees", "dynamictreesplus", "dense_dynamictrees",
+            "dtbop", "dtterralith", "dtquark", "dtru", "dtnatures_spirit");
 
     /** Moita rasteira (folhas de arbusto do Dynamic Trees, sem tronco): é mato, não árvore. */
     static boolean undergrowth(BlockState st) {
