@@ -1,0 +1,35 @@
+Hiro/Nina - Ice and Fire CE 1.21.1 NeoForge first port patch
+
+O que foi mexido nesta versão:
+- Port inicial do sistema social das fadas para a base 1.21.1/CE.
+- Debug command /iaf_pixie_debug registrado no lado NeoForge.
+- Relação da fada: afinidade, convivência, medo e respeito.
+- Presentes agora não domesticam instantaneamente; aumentam vínculo.
+- Missão debug de dragão com suporte de buff e conclusão mostrando cabeça de dragão sem consumir item.
+- Brincadeiras e cenas: pega-pega, círculo, volta no jogador, pixconde, reunião em tronco deitado, refletir na água, admirar flor e dança.
+- Animações simples no ModelPixie para estados sociais.
+- Partículas reduzidas nos estados sociais/sentado/ombro-próximo para não poluir a visão.
+- Fadas selvagens tentam se manter em torno de casas de fada num raio aproximado de 30 blocos.
+- Ajuste inicial de worldgen dos dragões: chance padrão de estruturas vivas aumentada e chance padrão de esqueletos reduzida.
+- Ajuste inicial em cave dragons: marca home position e persistência como nos roost dragons.
+
+Comandos principais:
+/iaf_pixie_debug help
+/iaf_pixie_debug status
+/iaf_pixie_debug bond 60 40 0 30
+/iaf_pixie_debug tag
+/iaf_pixie_debug circle
+/iaf_pixie_debug player_orbit
+/iaf_pixie_debug hide
+/iaf_pixie_debug log_rest
+/iaf_pixie_debug pond_reflect
+/iaf_pixie_debug flower_admire
+/iaf_pixie_debug dance
+/iaf_pixie_debug dragon_quest fire
+/iaf_pixie_debug dragon_quest ice
+/iaf_pixie_debug dragon_quest lightning
+/iaf_pixie_debug complete_quest
+/iaf_pixie_debug stop
+
+Observação importante:
+Não consegui compilar dentro do sandbox porque o Gradle wrapper tentou baixar o Gradle 8.14 e a rede do ambiente está bloqueada. Então esta é uma adaptação estática cuidadosa, mas ainda precisa do seu teste no IntelliJ/Gradle local para encontrar erros de API/mapping da 1.21.1.

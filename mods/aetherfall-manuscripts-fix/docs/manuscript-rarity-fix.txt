@@ -1,0 +1,50 @@
+Correção dos manuscritos: Iron's Restrictions 1.21.1-5.2.0
+
+Problema confirmado no JAR instalado:
+Manuscript.use lê ClientRarityData.getCurrentRarity(), um campo estático.
+PlayerJoinHandler.onPlayerLogin e SyncedRarityData.setRarity atualizam esse
+campo no servidor. Com vários jogadores, a pesquisa pode usar a raridade
+do último jogador que entrou ou recebeu uma melhoria, em vez da raridade
+do jogador que está usando o manuscrito.
+
+Correção:
+Somente a leitura dentro de Manuscript.use passa a consultar o attachment
+DataAttachmentRegistry.RARITY_DATA do jogador que está estudando.
+O redirect captura os três argumentos de use: Level, Player e
+InteractionHand. O alvo é uma única chamada estática sem argumentos,
+retornando ConfigurableRarity. require=1 e expect=1 fixam esse contrato.
+Não cria tela, mensagem, canal de rede ou estado persistido novo.
+Pode ser instalado somente no servidor; não exige addon no cliente.
+Também funciona no servidor integrado quando instalado no cliente.
+
+Comportamentos preservados:
+Escola do manuscrito, limite de raridade, magias já aprendidas, consumo de
+manuscrito, recarga, seleção da pesquisa e restrições de conjuração.
+
+Limite da conclusão:
+A mensagem da foto, 'Você não consegue entender este feitiço...', pertence
+à chave ui.irons_spellbooks.cast_error_unlearned. Ela é emitida ao tentar
+conjurar uma magia ainda não aprendida. Não foi comprovado que o erro da
+foto é causado pelo cache de raridade. Se o item usado for um pergaminho
+de conjuração em vez de um manuscrito de pesquisa, a exigência de estudar
+a magia continua válida após esta correção.
+
+Origem auditada:
+C:/Users/Alan/curseforge/minecraft/Instances/Minezinho/mods/
+irons_restrictions-1.21.1-5.2.0.jar
+O ZIP Irons-Restrictions-master.zip é fonte antiga MC 1.20.1 / Forge 47,
+portanto não foi usado para substituir o mod instalado.
+
+Validação sem abrir Minecraft:
+- javap -c -s do JAR instalado confirmou exatamente uma chamada estática
+  a ClientRarityData.getCurrentRarity() e o descriptor completo de use.
+- SHA-256 do JAR auditado:
+  FDBEB7CA63C4F5648046D5B9079D5C2AE40CB42BCFDA47DDFDBE35D63BD1708E.
+- javap -v do addon compilado confirmou alvo, handler privado com Level,
+  Player e InteractionHand, remap=false em todos os níveis, require=1 e
+  expect=1. O bytecode carrega o Player em aload_2, chama getData e depois
+  getConfigurableRarity; não chama o cache estático no handler.
+- RedirectInjector do Mixin 0.8.7 local confirma suporte à captura dos
+  argumentos do método alvo para redirects de chamada estática.
+Essa validação confirma o contrato de bytecode, não substitui um teste
+de aplicação do mixin em um servidor Minecraft real.

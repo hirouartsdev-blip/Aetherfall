@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": ["EPE", "PCP", "EPE"],
+  "key": {
+    "E": {"item": "irons_spellbooks:arcane_essence"},
+    "P": {"item": "minecraft:ender_pearl"},
+    "C": {"item": "arcane_ward:arcane_crystal"}
+  },
+  "result": {"id": "arcane_ward:defense_crystal", "count": 1}
+}

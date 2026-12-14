@@ -1,0 +1,14 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="All Rights Reserved"
+[[mods]]
+modId="aetherfall_fairy_clientcheck"
+version="1.0.0-test-only"
+displayName="Aetherfall Fairy Client Check (test only)"
+description="Isolated startup acceptance; excluded from production JARs."
+[[dependencies.aetherfall_fairy_clientcheck]]
+modId="aetherfall_fairy_remaster"
+type="required"
+versionRange="[1.21.1-0.1.3]"
+ordering="AFTER"
+side="CLIENT"

@@ -1,0 +1,75 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev' version '2.0.150'
+}
+
+version = mod_version
+group = mod_group_id
+base { archivesName = "${mod_id}-${minecraft_version}" }
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+repositories {
+    maven { url = 'https://code.redspace.io/releases' }          // Iron's Spells
+    exclusiveContent {                                            // Sable e afins via Modrinth
+        forRepository { maven { url = 'https://api.modrinth.com/maven' } }
+        filter { includeGroup 'maven.modrinth' }
+    }
+}
+
+neoForge {
+    version = project.neo_version
+    parchment {
+        mappingsVersion = project.parchment_mappings_version
+        minecraftVersion = project.parchment_minecraft_version
+    }
+    mods {
+        "${mod_id}" { sourceSet(sourceSets.main) }
+    }
+    // Runs de teste local (os mods de dependência ficam em run/mods, fora do git).
+    runs {
+        client {
+            client()
+            gameDirectory = project.file('run')
+            systemProperty 'aethergolems.autotest', System.getenv('AG_AUTOTEST') ?: 'false'
+            programArguments.addAll(System.getenv('AG_ARGS')?.split(' ')?.findAll { it } ?: [])
+        }
+        server {
+            server()
+            gameDirectory = project.file('run-server')
+            programArgument '--nogui'
+        }
+    }
+}
+
+// O roteiro de teste automático só existe no ambiente de desenvolvimento.
+tasks.named('jar') { exclude 'dev/aetherfall/golems/dev/**' }
+
+// O Sable traz a API "Sable Companion" dentro dele (jar-in-jar). Extraímos para compilar.
+def sableJar = configurations.detachedConfiguration(
+        dependencies.create("maven.modrinth:sable:${sable_modrinth_version}") { transitive = false })
+def extractCompanion = tasks.register('extractSableCompanion', Copy) {
+    from({ zipTree(sableJar.singleFile).matching { include 'META-INF/jarjar/sable-companion-*.jar' } })
+    into layout.buildDirectory.dir('sable-companion')
+    eachFile { path = name }
+    includeEmptyDirs = false
+}
+
+dependencies {
+    compileOnly("io.redspace:irons_spellbooks:${irons_version}") { transitive = false }
+    compileOnly("maven.modrinth:sable:${sable_modrinth_version}") { transitive = false }
+    compileOnly files(layout.buildDirectory.dir('sable-companion').map { it.asFileTree.matching { include '*.jar' } }) {
+        builtBy extractCompanion
+    }
+}
+
+tasks.named('compileJava') { dependsOn extractCompanion }
+
+tasks.withType(ProcessResources).configureEach {
+    def props = [mod_id: mod_id, mod_name: mod_name, mod_version: mod_version,
+                 minecraft_version: minecraft_version, neo_version: neo_version]
+    inputs.properties props
+    filesMatching('META-INF/neoforge.mods.toml') { expand props }
+}
+
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }

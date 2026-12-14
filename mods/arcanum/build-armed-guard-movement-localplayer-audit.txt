@@ -1,0 +1,3320 @@
+Compiled from "LocalPlayer.java"
+public class net.minecraft.client.player.LocalPlayer extends net.minecraft.client.player.AbstractClientPlayer {
+  public static final org.slf4j.Logger LOGGER;
+
+  private static final int POSITION_REMINDER_INTERVAL;
+
+  private static final int WATER_VISION_MAX_TIME;
+
+  private static final int WATER_VISION_QUICK_TIME;
+
+  private static final float WATER_VISION_QUICK_PERCENT;
+
+  private static final double SUFFOCATING_COLLISION_CHECK_SCALE;
+
+  private static final double MINOR_COLLISION_ANGLE_THRESHOLD_RADIAN;
+
+  public final net.minecraft.client.multiplayer.ClientPacketListener connection;
+
+  private final net.minecraft.stats.StatsCounter stats;
+
+  private final net.minecraft.client.ClientRecipeBook recipeBook;
+
+  private final java.util.List<net.minecraft.client.resources.sounds.AmbientSoundHandler> ambientSoundHandlers;
+
+  private int permissionLevel;
+
+  private double xLast;
+
+  private double yLast1;
+
+  private double zLast;
+
+  private float yRotLast;
+
+  private float xRotLast;
+
+  private boolean lastOnGround;
+
+  private boolean crouching;
+
+  private boolean wasShiftKeyDown;
+
+  private boolean wasSprinting;
+
+  private int positionReminder;
+
+  private boolean flashOnSetHealth;
+
+  public net.minecraft.client.player.Input input;
+
+  protected final net.minecraft.client.Minecraft minecraft;
+
+  protected int sprintTriggerTime;
+
+  public float yBob;
+
+  public float xBob;
+
+  public float yBobO;
+
+  public float xBobO;
+
+  private int jumpRidingTicks;
+
+  private float jumpRidingScale;
+
+  public float spinningEffectIntensity;
+
+  public float oSpinningEffectIntensity;
+
+  private boolean startedUsingItem;
+
+  private net.minecraft.world.InteractionHand usingItemHand;
+
+  private boolean handsBusy;
+
+  private boolean autoJumpEnabled;
+
+  private int autoJumpTime;
+
+  private boolean wasFallFlying;
+
+  private int waterVisionTime;
+
+  private boolean showDeathScreen;
+
+  private boolean doLimitedCrafting;
+
+  public net.minecraft.client.player.LocalPlayer(net.minecraft.client.Minecraft, net.minecraft.client.multiplayer.ClientLevel, net.minecraft.client.multiplayer.ClientPacketListener, net.minecraft.stats.StatsCounter, net.minecraft.client.ClientRecipeBook, boolean, boolean);
+    Code:
+       0: aload_0
+       1: aload_2
+       2: aload_3
+       3: invokevirtual #133                // Method net/minecraft/client/multiplayer/ClientPacketListener.getLocalGameProfile:()Lcom/mojang/authlib/GameProfile;
+       6: invokespecial #136                // Method net/minecraft/client/player/AbstractClientPlayer."<init>":(Lnet/minecraft/client/multiplayer/ClientLevel;Lcom/mojang/authlib/GameProfile;)V
+       9: aload_0
+      10: invokestatic  #142                // Method com/google/common/collect/Lists.newArrayList:()Ljava/util/ArrayList;
+      13: putfield      #144                // Field ambientSoundHandlers:Ljava/util/List;
+      16: aload_0
+      17: iconst_0
+      18: putfield      #146                // Field permissionLevel:I
+      21: aload_0
+      22: iconst_1
+      23: putfield      #148                // Field autoJumpEnabled:Z
+      26: aload_0
+      27: iconst_1
+      28: putfield      #150                // Field showDeathScreen:Z
+      31: aload_0
+      32: iconst_0
+      33: putfield      #152                // Field doLimitedCrafting:Z
+      36: aload_0
+      37: aload_1
+      38: putfield      #154                // Field minecraft:Lnet/minecraft/client/Minecraft;
+      41: aload_0
+      42: aload_3
+      43: putfield      #156                // Field connection:Lnet/minecraft/client/multiplayer/ClientPacketListener;
+      46: aload_0
+      47: aload         4
+      49: putfield      #158                // Field stats:Lnet/minecraft/stats/StatsCounter;
+      52: aload_0
+      53: aload         5
+      55: putfield      #160                // Field recipeBook:Lnet/minecraft/client/ClientRecipeBook;
+      58: aload_0
+      59: iload         6
+      61: putfield      #162                // Field wasShiftKeyDown:Z
+      64: aload_0
+      65: iload         7
+      67: putfield      #164                // Field wasSprinting:Z
+      70: aload_0
+      71: getfield      #144                // Field ambientSoundHandlers:Ljava/util/List;
+      74: new           #166                // class net/minecraft/client/resources/sounds/UnderwaterAmbientSoundHandler
+      77: dup
+      78: aload_0
+      79: aload_1
+      80: invokevirtual #172                // Method net/minecraft/client/Minecraft.getSoundManager:()Lnet/minecraft/client/sounds/SoundManager;
+      83: invokespecial #175                // Method net/minecraft/client/resources/sounds/UnderwaterAmbientSoundHandler."<init>":(Lnet/minecraft/client/player/LocalPlayer;Lnet/minecraft/client/sounds/SoundManager;)V
+      86: invokeinterface #181,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+      91: pop
+      92: aload_0
+      93: getfield      #144                // Field ambientSoundHandlers:Ljava/util/List;
+      96: new           #183                // class net/minecraft/client/resources/sounds/BubbleColumnAmbientSoundHandler
+      99: dup
+     100: aload_0
+     101: invokespecial #186                // Method net/minecraft/client/resources/sounds/BubbleColumnAmbientSoundHandler."<init>":(Lnet/minecraft/client/player/LocalPlayer;)V
+     104: invokeinterface #181,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+     109: pop
+     110: aload_0
+     111: getfield      #144                // Field ambientSoundHandlers:Ljava/util/List;
+     114: new           #188                // class net/minecraft/client/resources/sounds/BiomeAmbientSoundsHandler
+     117: dup
+     118: aload_0
+     119: aload_1
+     120: invokevirtual #172                // Method net/minecraft/client/Minecraft.getSoundManager:()Lnet/minecraft/client/sounds/SoundManager;
+     123: aload_2
+     124: invokevirtual #194                // Method net/minecraft/client/multiplayer/ClientLevel.getBiomeManager:()Lnet/minecraft/world/level/biome/BiomeManager;
+     127: invokespecial #197                // Method net/minecraft/client/resources/sounds/BiomeAmbientSoundsHandler."<init>":(Lnet/minecraft/client/player/LocalPlayer;Lnet/minecraft/client/sounds/SoundManager;Lnet/minecraft/world/level/biome/BiomeManager;)V
+     130: invokeinterface #181,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+     135: pop
+     136: return
+
+  public boolean hurt(net.minecraft.world.damagesource.DamageSource, float);
+    Code:
+       0: iconst_0
+       1: ireturn
+
+  public void heal(float);
+    Code:
+       0: return
+
+  public boolean startRiding(net.minecraft.world.entity.Entity, boolean);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: iload_2
+       3: invokespecial #219                // Method net/minecraft/client/player/AbstractClientPlayer.startRiding:(Lnet/minecraft/world/entity/Entity;Z)Z
+       6: ifne          11
+       9: iconst_0
+      10: ireturn
+      11: aload_1
+      12: instanceof    #221                // class net/minecraft/world/entity/vehicle/AbstractMinecart
+      15: ifeq          64
+      18: aload_0
+      19: getfield      #154                // Field minecraft:Lnet/minecraft/client/Minecraft;
+      22: invokevirtual #172                // Method net/minecraft/client/Minecraft.getSoundManager:()Lnet/minecraft/client/sounds/SoundManager;
+      25: new           #223                // class net/minecraft/client/resources/sounds/RidingMinecartSoundInstance
+      28: dup
+      29: aload_0
+      30: aload_1
+      31: checkcast     #221                // class net/minecraft/world/entity/vehicle/AbstractMinecart
+      34: iconst_1
+      35: invokespecial #226                // Method net/minecraft/client/resources/sounds/RidingMinecartSoundInstance."<init>":(Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/entity/vehicle/AbstractMinecart;Z)V
+      38: invokevirtual #232                // Method net/minecraft/client/sounds/SoundManager.play:(Lnet/minecraft/client/resources/sounds/SoundInstance;)V
+      41: aload_0
+      42: getfield      #154                // Field minecraft:Lnet/minecraft/client/Minecraft;
+      45: invokevirtual #172                // Method net/minecraft/client/Minecraft.getSoundManager:()Lnet/minecraft/client/sounds/SoundManager;
+      48: new           #223                // class net/minecraft/client/resources/sounds/RidingMinecartSoundInstance
+      51: dup
+      52: aload_0
+      53: aload_1
+      54: checkcast     #221                // class net/minecraft/world/entity/vehicle/AbstractMinecart
+      57: iconst_0
+      58: invokespecial #226                // Method net/minecraft/client/resources/sounds/RidingMinecartSoundInstance."<init>":(Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/entity/vehicle/AbstractMinecart;Z)V
+      61: invokevirtual #232                // Method net/minecraft/client/sounds/SoundManager.play:(Lnet/minecraft/client/resources/sounds/SoundInstance;)V
+      64: iconst_1
+      65: ireturn
+
+  public void removeVehicle();
+    Code:
+       0: aload_0
+       1: invokespecial #239                // Method net/minecraft/client/player/AbstractClientPlayer.removeVehicle:()V
+       4: aload_0
+       5: iconst_0
+       6: putfield      #241                // Field handsBusy:Z
+       9: return
+
+  public float getViewXRot(float);
+    Code:
+       0: aload_0
+       1: invokevirtual #247                // Method getXRot:()F
+       4: freturn
+
+  public float getViewYRot(float);
+    Code:
+       0: aload_0
+       1: invokevirtual #253                // Method isPassenger:()Z
+       4: ifeq          13
+       7: aload_0
+       8: fload_1
+       9: invokespecial #255                // Method net/minecraft/client/player/AbstractClientPlayer.getViewYRot:(F)F
+      12: freturn
+      13: aload_0
+      14: invokevirtual #258                // Method getYRot:()F
+      17: freturn
+
+  public void tick();
+    Code:
+       0: aload_0
+       1: invokevirtual #264                // Method level:()Lnet/minecraft/world/level/Level;
+       4: aload_0
+       5: invokevirtual #268                // Method getBlockX:()I
+       8: aload_0
+       9: invokevirtual #271                // Method getBlockZ:()I
+      12: invokevirtual #277                // Method net/minecraft/world/level/Level.hasChunkAt:(II)Z
+      15: ifne          19
+      18: return
+      19: aload_0
+      20: invokespecial #279                // Method net/minecraft/client/player/AbstractClientPlayer.tick:()V
+      23: aload_0
+      24: invokevirtual #253                // Method isPassenger:()Z
+      27: ifeq          131
+      30: aload_0
+      31: getfield      #156                // Field connection:Lnet/minecraft/client/multiplayer/ClientPacketListener;
+      34: new           #7                  // class net/minecraft/network/protocol/game/ServerboundMovePlayerPacket$Rot
+      37: dup
+      38: aload_0
+      39: invokevirtual #258                // Method getYRot:()F
+      42: aload_0
+      43: invokevirtual #247                // Method getXRot:()F
+      46: aload_0
+      47: invokevirtual #282                // Method onGround:()Z
+      50: invokespecial #285                // Method net/minecraft/network/protocol/game/ServerboundMovePlayerPacket$Rot."<init>":(FFZ)V
+      53: invokevirtual #289                // Method net/minecraft/client/multiplayer/ClientPacketListener.send:(Lnet/minecraft/network/protocol/Packet;)V
+      56: aload_0
+      57: getfield      #156                // Field connection:Lnet/minecraft/client/multiplayer/ClientPacketListener;
+      60: new           #291                // class net/minecraft/network/protocol/game/ServerboundPlayerInputPacket
+      63: dup
+      64: aload_0
+      65: getfield      #294                // Field xxa:F
+      68: aload_0
+      69: getfield      #297                // Field zza:F
+      72: aload_0
+      73: getfield      #299                // Field input:Lnet/minecraft/client/player/Input;
+      76: getfield      #304                // Field net/minecraft/client/player/Input.jumping:Z
+      79: aload_0
+      80: getfield      #299                // Field input:Lnet/minecraft/client/player/Input;
+      83: getfield      #307                // Field net/minecraft/client/player/Input.shiftKeyDown:Z
+      86: invokespecial #310                // Method net/minecraft/network/protocol/game/ServerboundPlayerInputPacket."<init>":(FFZZ)V
+      89: invokevirtual #289                // Method net/minecraft/client/multiplayer/ClientPacketListener.send:(Lnet/minecraft/network/protocol/Packet;)V
+      92: aload_0
+      93: invokevirtual #314                // Method getRootVehicle:()Lnet/minecraft/world/entity/Entity;
+      96: astore_1
+      97: aload_1
+      98: aload_0
+      99: if_acmpeq     128
+     102: aload_1
+     103: invokevirtual #317                // Method net/minecraft/world/entity/Entity.isControlledByLocalInstance:()Z
+     106: ifeq          128
+     109: aload_0
+     110: getfield      #156                // Field connection:Lnet/minecraft/client/multiplayer/ClientPacketListener;
+     113: new           #319                // class net/minecraft/network/protocol/game/ServerboundMoveVehiclePacket
+     116: dup
+     117: aload_1
+     118: invokespecial #322                // Method net/minecraft/network/protocol/game/ServerboundMoveVehiclePacket."<init>":(Lnet/minecraft/world/entity/Entity;)V
+     121: invokevirtual #289                // Method net/minecraft/client/multiplayer/ClientPacketListener.send:(Lnet/minecraft/network/protocol/Packet;)V
+     124: aload_0
+     125: invokevirtual #325                // Method sendIsSprintingIfNeeded:()V
+     128: goto          135
+     131: aload_0
+     132: invokevirtual #328                // Method sendPosition:()V
+     135: aload_0
+     136: getfield      #144                // Field ambientSoundHandlers:Ljava/util/List;
+     139: invokeinterface #332,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+     144: astore_1
+     145: aload_1
+     146: invokeinterface #337,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+     151: ifeq          173
+     154: aload_1
+     155: invokeinterface #341,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+     160: checkcast     #343                // class net/minecraft/client/resources/sounds/AmbientSoundHandler
+     163: astore_2
+     164: aload_2
+     165: invokeinterface #344,  1          // InterfaceMethod net/minecraft/client/resources/sounds/AmbientSoundHandler.tick:()V
+     170: goto          145
+     173: return
+
+  public float getCurrentMood();
+    Code:
+       0: aload_0
+       1: getfield      #144                // Field ambientSoundHandlers:Ljava/util/List;
+       4: invokeinterface #332,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+       9: astore_1
+      10: aload_1
+      11: invokeinterface #337,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+      16: ifeq          47
+      19: aload_1
+      20: invokeinterface #341,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      25: checkcast     #343                // class net/minecraft/client/resources/sounds/AmbientSoundHandler
+      28: astore_2
+      29: aload_2
+      30: instanceof    #188                // class net/minecraft/client/resources/sounds/BiomeAmbientSoundsHandler
+      33: ifeq          44
+      36: aload_2
+      37: checkcast     #188                // class net/minecraft/client/resources/sounds/BiomeAmbientSoundsHandler
+      40: invokevirtual #351                // Method net/minecraft/client/resources/sounds/BiomeAmbientSoundsHandler.getMoodiness:()F
+      43: freturn
+      44: goto          10
+      47: fconst_0
+      48: freturn
+
+  private void sendPosition();
+    Code:
+       0: aload_0
+       1: invokevirtual #325                // Method sendIsSprintingIfNeeded:()V
+       4: aload_0
+       5: invokevirtual #354                // Method isShiftKeyDown:()Z
+       8: istore_1
+       9: iload_1
+      10: aload_0
+      11: getfield      #162                // Field wasShiftKeyDown:Z
+      14: if_icmpeq     52
+      17: iload_1
+      18: ifeq          27
+      21: getstatic     #358                // Field net/minecraft/network/protocol/game/ServerboundPlayerCommandPacket$Action.PRESS_SHIFT_KEY:Lnet/minecraft/network/protocol/game/ServerboundPlayerCommandPacket$Action;
+      24: goto          30
+      27: getstatic     #361                // Field net/minecraft/network/protocol/game/ServerboundPlayerCommandPacket$Action.RELEASE_SHIFT_KEY:Lnet/minecraft/network/protocol/game/ServerboundPlayerCommandPacket$Action;
+      30: astore_2
+      31: aload_0
+      32: getfield      #156                // Field connection:Lnet/minecraft/client/multiplayer/ClientPacketListener;
+      35: new           #14                 // class net/minecraft/network/protocol/game/ServerboundPlayerCommandPacket
+      38: dup
+      39: aload_0
+      40: aload_2
+      41: invokespecial #364                // Method net/minecraft/network/protocol/game/ServerboundPlayerCommandPacket."<init>":(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/network/protocol/game/ServerboundPlayerCommandPacket$Action;)V
+      44: invokevirtual #289                // Method net/minecraft/client/multiplayer/ClientPacketListener.send:(Lnet/minecraft/network/protocol/Packet;)V
+      47: aload_0
+      48: iload_1
+      49: putfield      #162                // Field wasShiftKeyDown:Z
+      52: aload_0
+      53: invokevirtual #367                // Method isControlledCamera:()Z
+      56: ifeq          476
+      59: aload_0
+      60: invokevirtual #371                // Method getX:()D
+      63: aload_0
+      64: getfield      #373                // Field xLast:D
+      67: dsub
+      68: dstore_2
+      69: aload_0
+      70: invokevirtual #376                // Method getY:()D
+      73: aload_0
+      74: getfield      #378                // Field yLast1:D
+      77: dsub
+      78: dstore        4
+      80: aload_0
+      81: invokevirtual #381                // Method getZ:()D
+      84: aload_0
+      85: getfield      #383                // Field zLast:D
+      88: dsub
+      89: dstore        6
+      91: aload_0
+      92: invokevirtual #258                // Method getYRot:()F
+      95: aload_0
+      96: getfield      #385                // Field yRotLast:F
+      99: fsub
+     100: f2d
+     101: dstore        8
+     103: aload_0
+     104: invokevirtual #247                // Method getXRot:()F
+     107: aload_0
+     108: getfield      #387                // Field xRotLast:F
+     111: fsub
+     112: f2d
+     113: dstore        10
+     115: aload_0
+     116: dup
+     117: getfield      #389                // Field positionReminder:I
+     120: iconst_1
+     121: iadd
+     122: putfield      #389                // Field positionReminder:I
+     125: dload_2
+     126: dload         4
+     128: dload         6
+     130: invokestatic  #395                // Method net/minecraft/util/Mth.lengthSquared:(DDD)D
+     133: ldc2_w        #396                // double 2.0E-4d
+     136: invokestatic  #401                // Method net/minecraft/util/Mth.square:(D)D
+     139: dcmpl
+     140: ifgt          152
+     143: aload_0
+     144: getfield      #389                // Field positionReminder:I
+     147: bipush        20
+     149: if_icmplt     156
+     152: iconst_1
+     153: goto          157
+     156: iconst_0
+     157: istore        12
+     159: dload         8
+     161: dconst_0
+     162: dcmpl
+     163: ifne          173
+     166: dload         10
+     168: dconst_0
+     169: dcmpl
+     170: ifeq          177
+     173: iconst_1
+     174: goto          178
+     177: iconst_0
+     178: istore        13
+     180: aload_0
+     181: invokevirtual #253                // Method isPassenger:()Z
+     184: ifeq          238
+     187: aload_0
+     188: invokevirtual #405                // Method getDeltaMovement:()Lnet/minecraft/world/phys/Vec3;
+     191: astore        14
+     193: aload_0
+     194: getfield      #156                // Field connection:Lnet/minecraft/client/multiplayer/ClientPacketListener;
+     197: new           #17                 // class net/minecraft/network/protocol/game/ServerboundMovePlayerPacket$PosRot
+     200: dup
+     201: aload         14
+     203: getfield      #410                // Field net/minecraft/world/phys/Vec3.x:D
+     206: ldc2_w        #411                // double -999.0d
+     209: aload         14
+     211: getfield      #415                // Field net/minecraft/world/phys/Vec3.z:D
+     214: aload_0
+     215: invokevirtual #258                // Method getYRot:()F
+     218: aload_0
+     219: invokevirtual #247                // Method getXRot:()F
+     222: aload_0
+     223: invokevirtual #282                // Method onGround:()Z
+     226: invokespecial #418                // Method net/minecraft/network/protocol/game/ServerboundMovePlayerPacket$PosRot."<init>":(DDDFFZ)V
+     229: invokevirtual #289                // Method net/minecraft/client/multiplayer/ClientPacketListener.send:(Lnet/minecraft/network/protocol/Packet;)V
+     232: iconst_0
+     233: istore        12
+     235: goto          390
+     238: iload         12
+     240: ifeq          289
+     243: iload         13
+     245: ifeq          289
+     248: aload_0
+     249: getfield      #156                // Field connection:Lnet/minecraft/client/multiplayer/ClientPacketListener;
+     252: new           #17                 // class net/minecraft/network/protocol/game/ServerboundMovePlayerPacket$PosRot
+     255: dup
+     256: aload_0
+     257: invokevirtual #371                // Method getX:()D
+     260: aload_0
+     261: invokevirtual #376                // Method getY:()D
+     264: aload_0
+     265: invokevirtual #381                // Method getZ:()D
+     268: aload_0
+     269: invokevirtual #258                // Method getYRot:()F
+     272: aload_0
+     273: invokevirtual #247                // Method getXRot:()F
+     276: aload_0
+     277: invokevirtual #282                // Method onGround:()Z
+     280: invokespecial #418                // Method net/minecraft/network/protocol/game/ServerboundMovePlayerPacket$PosRot."<init>":(DDDFFZ)V
+     283: invokevirtual #289                // Method net/minecraft/client/multiplayer/ClientPacketListener.send:(Lnet/minecraft/network/protocol/Packet;)V
+     286: goto          390
+     289: iload         12
+     291: ifeq          327
+     294: aload_0
+     295: getfield      #156                // Field connection:Lnet/minecraft/client/multiplayer/ClientPacketListener;
+     298: new           #20                 // class net/minecraft/network/protocol/game/ServerboundMovePlayerPacket$Pos
+     301: dup
+     302: aload_0
+     303: invokevirtual #371                // Method getX:()D
+     306: aload_0
+     307: invokevirtual #376                // Method getY:()D
+     310: aload_0
+     311: invokevirtual #381                // Method getZ:()D
+     314: aload_0
+     315: invokevirtual #282                // Method onGround:()Z
+     318: invokespecial #421                // Method net/minecraft/network/protocol/game/ServerboundMovePlayerPacket$Pos."<init>":(DDDZ)V
+     321: invokevirtual #289                // Method net/minecraft/client/multiplayer/ClientPacketListener.send:(Lnet/minecraft/network/protocol/Packet;)V
+     324: goto          390
+     327: iload         13
+     329: ifeq          361
+     332: aload_0
+     333: getfield      #156                // Field connection:Lnet/minecraft/client/multiplayer/ClientPacketListener;
+     336: new           #7                  // class net/minecraft/network/protocol/game/ServerboundMovePlayerPacket$Rot
+     339: dup
+     340: aload_0
+     341: invokevirtual #258                // Method getYRot:()F
+     344: aload_0
+     345: invokevirtual #247                // Method getXRot:()F
+     348: aload_0
+     349: invokevirtual #282                // Method onGround:()Z
+     352: invokespecial #285                // Method net/minecraft/network/protocol/game/ServerboundMovePlayerPacket$Rot."<init>":(FFZ)V
+     355: invokevirtual #289                // Method net/minecraft/client/multiplayer/ClientPacketListener.send:(Lnet/minecraft/network/protocol/Packet;)V
+     358: goto          390
+     361: aload_0
+     362: getfield      #423                // Field lastOnGround:Z
+     365: aload_0
+     366: invokevirtual #282                // Method onGround:()Z
+     369: if_icmpeq     390
+     372: aload_0
+     373: getfield      #156                // Field connection:Lnet/minecraft/client/multiplayer/ClientPacketListener;
+     376: new           #23                 // class net/minecraft/network/protocol/game/ServerboundMovePlayerPacket$StatusOnly
+     379: dup
+     380: aload_0
+     381: invokevirtual #282                // Method onGround:()Z
+     384: invokespecial #426                // Method net/minecraft/network/protocol/game/ServerboundMovePlayerPacket$StatusOnly."<init>":(Z)V
+     387: invokevirtual #289                // Method net/minecraft/client/multiplayer/ClientPacketListener.send:(Lnet/minecraft/network/protocol/Packet;)V
+     390: iload         12
+     392: ifeq          424
+     395: aload_0
+     396: aload_0
+     397: invokevirtual #371                // Method getX:()D
+     400: putfield      #373                // Field xLast:D
+     403: aload_0
+     404: aload_0
+     405: invokevirtual #376                // Method getY:()D
+     408: putfield      #378                // Field yLast1:D
+     411: aload_0
+     412: aload_0
+     413: invokevirtual #381                // Method getZ:()D
+     416: putfield      #383                // Field zLast:D
+     419: aload_0
+     420: iconst_0
+     421: putfield      #389                // Field positionReminder:I
+     424: iload         13
+     426: ifeq          445
+     429: aload_0
+     430: aload_0
+     431: invokevirtual #258                // Method getYRot:()F
+     434: putfield      #385                // Field yRotLast:F
+     437: aload_0
+     438: aload_0
+     439: invokevirtual #247                // Method getXRot:()F
+     442: putfield      #387                // Field xRotLast:F
+     445: aload_0
+     446: aload_0
+     447: invokevirtual #282                // Method onGround:()Z
+     450: putfield      #423                // Field lastOnGround:Z
+     453: aload_0
+     454: aload_0
+     455: getfield      #154                // Field minecraft:Lnet/minecraft/client/Minecraft;
+     458: getfield      #430                // Field net/minecraft/client/Minecraft.options:Lnet/minecraft/client/Options;
+     461: invokevirtual #436                // Method net/minecraft/client/Options.autoJump:()Lnet/minecraft/client/OptionInstance;
+     464: invokevirtual #441                // Method net/minecraft/client/OptionInstance.get:()Ljava/lang/Object;
+     467: checkcast     #443                // class java/lang/Boolean
+     470: invokevirtual #446                // Method java/lang/Boolean.booleanValue:()Z
+     473: putfield      #148                // Field autoJumpEnabled:Z
+     476: return
+
+  private void sendIsSprintingIfNeeded();
+    Code:
+       0: aload_0
+       1: invokevirtual #458                // Method isSprinting:()Z
+       4: istore_1
+       5: iload_1
+       6: aload_0
+       7: getfield      #164                // Field wasSprinting:Z
+      10: if_icmpeq     48
+      13: iload_1
+      14: ifeq          23
+      17: getstatic     #461                // Field net/minecraft/network/protocol/game/ServerboundPlayerCommandPacket$Action.START_SPRINTING:Lnet/minecraft/network/protocol/game/ServerboundPlayerCommandPacket$Action;
+      20: goto          26
+      23: getstatic     #464                // Field net/minecraft/network/protocol/game/ServerboundPlayerCommandPacket$Action.STOP_SPRINTING:Lnet/minecraft/network/protocol/game/ServerboundPlayerCommandPacket$Action;
+      26: astore_2
+      27: aload_0
+      28: getfield      #156                // Field connection:Lnet/minecraft/client/multiplayer/ClientPacketListener;
+      31: new           #14                 // class net/minecraft/network/protocol/game/ServerboundPlayerCommandPacket
+      34: dup
+      35: aload_0
+      36: aload_2
+      37: invokespecial #364                // Method net/minecraft/network/protocol/game/ServerboundPlayerCommandPacket."<init>":(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/network/protocol/game/ServerboundPlayerCommandPacket$Action;)V
+      40: invokevirtual #289                // Method net/minecraft/client/multiplayer/ClientPacketListener.send:(Lnet/minecraft/network/protocol/Packet;)V
+      43: aload_0
+      44: iload_1
+      45: putfield      #164                // Field wasSprinting:Z
+      48: return
+
+  public boolean drop(boolean);
+    Code:
+       0: iload_1
+       1: ifeq          10
+       4: getstatic     #470                // Field net/minecraft/network/protocol/game/ServerboundPlayerActionPacket$Action.DROP_ALL_ITEMS:Lnet/minecraft/network/protocol/game/ServerboundPlayerActionPacket$Action;
+       7: goto          13
+      10: getstatic     #473                // Field net/minecraft/network/protocol/game/ServerboundPlayerActionPacket$Action.DROP_ITEM:Lnet/minecraft/network/protocol/game/ServerboundPlayerActionPacket$Action;
+      13: astore_2
+      14: aload_0
+      15: invokevirtual #477                // Method getInventory:()Lnet/minecraft/world/entity/player/Inventory;
+      18: iload_1
+      19: invokevirtual #483                // Method net/minecraft/world/entity/player/Inventory.removeFromSelected:(Z)Lnet/minecraft/world/item/ItemStack;
+      22: astore_3
+      23: aload_0
+      24: getfield      #156                // Field connection:Lnet/minecraft/client/multiplayer/ClientPacketListener;
+      27: new           #28                 // class net/minecraft/network/protocol/game/ServerboundPlayerActionPacket
+      30: dup
+      31: aload_2
+      32: getstatic     #489                // Field net/minecraft/core/BlockPos.ZERO:Lnet/minecraft/core/BlockPos;
+      35: getstatic     #493                // Field net/minecraft/core/Direction.DOWN:Lnet/minecraft/core/Direction;
+      38: invokespecial #496                // Method net/minecraft/network/protocol/game/ServerboundPlayerActionPacket."<init>":(Lnet/minecraft/network/protocol/game/ServerboundPlayerActionPacket$Action;Lnet/minecraft/core/BlockPos;Lnet/minecraft/core/Direction;)V
+      41: invokevirtual #289                // Method net/minecraft/client/multiplayer/ClientPacketListener.send:(Lnet/minecraft/network/protocol/Packet;)V
+      44: aload_3
+      45: invokevirtual #501                // Method net/minecraft/world/item/ItemStack.isEmpty:()Z
+      48: ifne          55
+      51: iconst_1
+      52: goto          56
+      55: iconst_0
+      56: ireturn
+
+  public void swing(net.minecraft.world.InteractionHand);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: invokespecial #507                // Method net/minecraft/client/player/AbstractClientPlayer.swing:(Lnet/minecraft/world/InteractionHand;)V
+       5: aload_0
+       6: getfield      #156                // Field connection:Lnet/minecraft/client/multiplayer/ClientPacketListener;
+       9: new           #509                // class net/minecraft/network/protocol/game/ServerboundSwingPacket
+      12: dup
+      13: aload_1
+      14: invokespecial #511                // Method net/minecraft/network/protocol/game/ServerboundSwingPacket."<init>":(Lnet/minecraft/world/InteractionHand;)V
+      17: invokevirtual #289                // Method net/minecraft/client/multiplayer/ClientPacketListener.send:(Lnet/minecraft/network/protocol/Packet;)V
+      20: return
+
+  public void respawn();
+    Code:
+       0: aload_0
+       1: getfield      #156                // Field connection:Lnet/minecraft/client/multiplayer/ClientPacketListener;
+       4: new           #32                 // class net/minecraft/network/protocol/game/ServerboundClientCommandPacket
+       7: dup
+       8: getstatic     #517                // Field net/minecraft/network/protocol/game/ServerboundClientCommandPacket$Action.PERFORM_RESPAWN:Lnet/minecraft/network/protocol/game/ServerboundClientCommandPacket$Action;
+      11: invokespecial #520                // Method net/minecraft/network/protocol/game/ServerboundClientCommandPacket."<init>":(Lnet/minecraft/network/protocol/game/ServerboundClientCommandPacket$Action;)V
+      14: invokevirtual #289                // Method net/minecraft/client/multiplayer/ClientPacketListener.send:(Lnet/minecraft/network/protocol/Packet;)V
+      17: invokestatic  #525                // Method net/minecraft/client/KeyMapping.resetToggleKeys:()V
+      20: return
+
+  protected void actuallyHurt(net.minecraft.world.damagesource.DamageSource, float);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: invokevirtual #531                // Method isInvulnerableTo:(Lnet/minecraft/world/damagesource/DamageSource;)Z
+       5: ifeq          9
+       8: return
+       9: aload_0
+      10: aload_0
+      11: invokevirtual #534                // Method getHealth:()F
+      14: fload_2
+      15: fsub
+      16: invokevirtual #537                // Method setHealth:(F)V
+      19: return
+
+  public void closeContainer();
+    Code:
+       0: aload_0
+       1: getfield      #156                // Field connection:Lnet/minecraft/client/multiplayer/ClientPacketListener;
+       4: new           #542                // class net/minecraft/network/protocol/game/ServerboundContainerClosePacket
+       7: dup
+       8: aload_0
+       9: getfield      #546                // Field containerMenu:Lnet/minecraft/world/inventory/AbstractContainerMenu;
+      12: getfield      #551                // Field net/minecraft/world/inventory/AbstractContainerMenu.containerId:I
+      15: invokespecial #554                // Method net/minecraft/network/protocol/game/ServerboundContainerClosePacket."<init>":(I)V
+      18: invokevirtual #289                // Method net/minecraft/client/multiplayer/ClientPacketListener.send:(Lnet/minecraft/network/protocol/Packet;)V
+      21: aload_0
+      22: invokevirtual #557                // Method clientSideCloseContainer:()V
+      25: return
+
+  public void clientSideCloseContainer();
+    Code:
+       0: aload_0
+       1: invokespecial #559                // Method net/minecraft/client/player/AbstractClientPlayer.closeContainer:()V
+       4: aload_0
+       5: getfield      #154                // Field minecraft:Lnet/minecraft/client/Minecraft;
+       8: aconst_null
+       9: invokevirtual #563                // Method net/minecraft/client/Minecraft.setScreen:(Lnet/minecraft/client/gui/screens/Screen;)V
+      12: return
+
+  public void hurtTo(float);
+    Code:
+       0: aload_0
+       1: getfield      #566                // Field flashOnSetHealth:Z
+       4: ifeq          73
+       7: aload_0
+       8: invokevirtual #534                // Method getHealth:()F
+      11: fload_1
+      12: fsub
+      13: fstore_2
+      14: fload_2
+      15: fconst_0
+      16: fcmpg
+      17: ifgt          40
+      20: aload_0
+      21: fload_1
+      22: invokevirtual #537                // Method setHealth:(F)V
+      25: fload_2
+      26: fconst_0
+      27: fcmpg
+      28: ifge          70
+      31: aload_0
+      32: bipush        10
+      34: putfield      #569                // Field invulnerableTime:I
+      37: goto          70
+      40: aload_0
+      41: fload_2
+      42: putfield      #572                // Field lastHurt:F
+      45: aload_0
+      46: bipush        20
+      48: putfield      #569                // Field invulnerableTime:I
+      51: aload_0
+      52: fload_1
+      53: invokevirtual #537                // Method setHealth:(F)V
+      56: aload_0
+      57: bipush        10
+      59: putfield      #575                // Field hurtDuration:I
+      62: aload_0
+      63: aload_0
+      64: getfield      #575                // Field hurtDuration:I
+      67: putfield      #578                // Field hurtTime:I
+      70: goto          83
+      73: aload_0
+      74: fload_1
+      75: invokevirtual #537                // Method setHealth:(F)V
+      78: aload_0
+      79: iconst_1
+      80: putfield      #566                // Field flashOnSetHealth:Z
+      83: return
+
+  public void onUpdateAbilities();
+    Code:
+       0: aload_0
+       1: getfield      #156                // Field connection:Lnet/minecraft/client/multiplayer/ClientPacketListener;
+       4: new           #582                // class net/minecraft/network/protocol/game/ServerboundPlayerAbilitiesPacket
+       7: dup
+       8: aload_0
+       9: invokevirtual #586                // Method getAbilities:()Lnet/minecraft/world/entity/player/Abilities;
+      12: invokespecial #589                // Method net/minecraft/network/protocol/game/ServerboundPlayerAbilitiesPacket."<init>":(Lnet/minecraft/world/entity/player/Abilities;)V
+      15: invokevirtual #289                // Method net/minecraft/client/multiplayer/ClientPacketListener.send:(Lnet/minecraft/network/protocol/Packet;)V
+      18: return
+
+  public boolean isLocalPlayer();
+    Code:
+       0: iconst_1
+       1: ireturn
+
+  public boolean isSuppressingSlidingDownLadder();
+    Code:
+       0: aload_0
+       1: invokevirtual #586                // Method getAbilities:()Lnet/minecraft/world/entity/player/Abilities;
+       4: getfield      #596                // Field net/minecraft/world/entity/player/Abilities.flying:Z
+       7: ifne          21
+      10: aload_0
+      11: invokespecial #598                // Method net/minecraft/client/player/AbstractClientPlayer.isSuppressingSlidingDownLadder:()Z
+      14: ifeq          21
+      17: iconst_1
+      18: goto          22
+      21: iconst_0
+      22: ireturn
+
+  public boolean canSpawnSprintParticle();
+    Code:
+       0: aload_0
+       1: invokevirtual #586                // Method getAbilities:()Lnet/minecraft/world/entity/player/Abilities;
+       4: getfield      #596                // Field net/minecraft/world/entity/player/Abilities.flying:Z
+       7: ifne          21
+      10: aload_0
+      11: invokespecial #601                // Method net/minecraft/client/player/AbstractClientPlayer.canSpawnSprintParticle:()Z
+      14: ifeq          21
+      17: iconst_1
+      18: goto          22
+      21: iconst_0
+      22: ireturn
+
+  protected void sendRidingJump();
+    Code:
+       0: aload_0
+       1: getfield      #156                // Field connection:Lnet/minecraft/client/multiplayer/ClientPacketListener;
+       4: new           #14                 // class net/minecraft/network/protocol/game/ServerboundPlayerCommandPacket
+       7: dup
+       8: aload_0
+       9: getstatic     #605                // Field net/minecraft/network/protocol/game/ServerboundPlayerCommandPacket$Action.START_RIDING_JUMP:Lnet/minecraft/network/protocol/game/ServerboundPlayerCommandPacket$Action;
+      12: aload_0
+      13: invokevirtual #608                // Method getJumpRidingScale:()F
+      16: ldc_w         #609                // float 100.0f
+      19: fmul
+      20: invokestatic  #613                // Method net/minecraft/util/Mth.floor:(F)I
+      23: invokespecial #616                // Method net/minecraft/network/protocol/game/ServerboundPlayerCommandPacket."<init>":(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/network/protocol/game/ServerboundPlayerCommandPacket$Action;I)V
+      26: invokevirtual #289                // Method net/minecraft/client/multiplayer/ClientPacketListener.send:(Lnet/minecraft/network/protocol/Packet;)V
+      29: return
+
+  public void sendOpenInventory();
+    Code:
+       0: aload_0
+       1: getfield      #156                // Field connection:Lnet/minecraft/client/multiplayer/ClientPacketListener;
+       4: new           #14                 // class net/minecraft/network/protocol/game/ServerboundPlayerCommandPacket
+       7: dup
+       8: aload_0
+       9: getstatic     #620                // Field net/minecraft/network/protocol/game/ServerboundPlayerCommandPacket$Action.OPEN_INVENTORY:Lnet/minecraft/network/protocol/game/ServerboundPlayerCommandPacket$Action;
+      12: invokespecial #364                // Method net/minecraft/network/protocol/game/ServerboundPlayerCommandPacket."<init>":(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/network/protocol/game/ServerboundPlayerCommandPacket$Action;)V
+      15: invokevirtual #289                // Method net/minecraft/client/multiplayer/ClientPacketListener.send:(Lnet/minecraft/network/protocol/Packet;)V
+      18: return
+
+  public net.minecraft.stats.StatsCounter getStats();
+    Code:
+       0: aload_0
+       1: getfield      #158                // Field stats:Lnet/minecraft/stats/StatsCounter;
+       4: areturn
+
+  public net.minecraft.client.ClientRecipeBook getRecipeBook();
+    Code:
+       0: aload_0
+       1: getfield      #160                // Field recipeBook:Lnet/minecraft/client/ClientRecipeBook;
+       4: areturn
+
+  public void removeRecipeHighlight(net.minecraft.world.item.crafting.RecipeHolder<?>);
+    Code:
+       0: aload_0
+       1: getfield      #160                // Field recipeBook:Lnet/minecraft/client/ClientRecipeBook;
+       4: aload_1
+       5: invokevirtual #633                // Method net/minecraft/client/ClientRecipeBook.willHighlight:(Lnet/minecraft/world/item/crafting/RecipeHolder;)Z
+       8: ifeq          34
+      11: aload_0
+      12: getfield      #160                // Field recipeBook:Lnet/minecraft/client/ClientRecipeBook;
+      15: aload_1
+      16: invokevirtual #636                // Method net/minecraft/client/ClientRecipeBook.removeHighlight:(Lnet/minecraft/world/item/crafting/RecipeHolder;)V
+      19: aload_0
+      20: getfield      #156                // Field connection:Lnet/minecraft/client/multiplayer/ClientPacketListener;
+      23: new           #638                // class net/minecraft/network/protocol/game/ServerboundRecipeBookSeenRecipePacket
+      26: dup
+      27: aload_1
+      28: invokespecial #640                // Method net/minecraft/network/protocol/game/ServerboundRecipeBookSeenRecipePacket."<init>":(Lnet/minecraft/world/item/crafting/RecipeHolder;)V
+      31: invokevirtual #289                // Method net/minecraft/client/multiplayer/ClientPacketListener.send:(Lnet/minecraft/network/protocol/Packet;)V
+      34: return
+
+  protected int getPermissionLevel();
+    Code:
+       0: aload_0
+       1: getfield      #146                // Field permissionLevel:I
+       4: ireturn
+
+  public void setPermissionLevel(int);
+    Code:
+       0: aload_0
+       1: iload_1
+       2: putfield      #146                // Field permissionLevel:I
+       5: return
+
+  public void displayClientMessage(net.minecraft.network.chat.Component, boolean);
+    Code:
+       0: aload_0
+       1: getfield      #154                // Field minecraft:Lnet/minecraft/client/Minecraft;
+       4: invokevirtual #652                // Method net/minecraft/client/Minecraft.getChatListener:()Lnet/minecraft/client/multiplayer/chat/ChatListener;
+       7: aload_1
+       8: iload_2
+       9: invokevirtual #657                // Method net/minecraft/client/multiplayer/chat/ChatListener.handleSystemMessage:(Lnet/minecraft/network/chat/Component;Z)V
+      12: return
+
+  private void moveTowardsClosestSpace(double, double);
+    Code:
+       0: dload_1
+       1: aload_0
+       2: invokevirtual #376                // Method getY:()D
+       5: dload_3
+       6: invokestatic  #666                // Method net/minecraft/core/BlockPos.containing:(DDD)Lnet/minecraft/core/BlockPos;
+       9: astore        5
+      11: aload_0
+      12: aload         5
+      14: invokevirtual #670                // Method suffocatesAt:(Lnet/minecraft/core/BlockPos;)Z
+      17: ifne          21
+      20: return
+      21: dload_1
+      22: aload         5
+      24: invokevirtual #672                // Method net/minecraft/core/BlockPos.getX:()I
+      27: i2d
+      28: dsub
+      29: dstore        6
+      31: dload_3
+      32: aload         5
+      34: invokevirtual #674                // Method net/minecraft/core/BlockPos.getZ:()I
+      37: i2d
+      38: dsub
+      39: dstore        8
+      41: aconst_null
+      42: astore        10
+      44: ldc2_w        #675                // double 1.7976931348623157E308d
+      47: dstore        11
+      49: iconst_4
+      50: anewarray     #36                 // class net/minecraft/core/Direction
+      53: dup
+      54: iconst_0
+      55: getstatic     #679                // Field net/minecraft/core/Direction.WEST:Lnet/minecraft/core/Direction;
+      58: aastore
+      59: dup
+      60: iconst_1
+      61: getstatic     #682                // Field net/minecraft/core/Direction.EAST:Lnet/minecraft/core/Direction;
+      64: aastore
+      65: dup
+      66: iconst_2
+      67: getstatic     #685                // Field net/minecraft/core/Direction.NORTH:Lnet/minecraft/core/Direction;
+      70: aastore
+      71: dup
+      72: iconst_3
+      73: getstatic     #688                // Field net/minecraft/core/Direction.SOUTH:Lnet/minecraft/core/Direction;
+      76: aastore
+      77: astore        13
+      79: aload         13
+      81: astore        14
+      83: aload         14
+      85: arraylength
+      86: istore        15
+      88: iconst_0
+      89: istore        16
+      91: iload         16
+      93: iload         15
+      95: if_icmpge     178
+      98: aload         14
+     100: iload         16
+     102: aaload
+     103: astore        17
+     105: aload         17
+     107: invokevirtual #694                // Method net/minecraft/core/Direction.getAxis:()Lnet/minecraft/core/Direction$Axis;
+     110: dload         6
+     112: dconst_0
+     113: dload         8
+     115: invokevirtual #697                // Method net/minecraft/core/Direction$Axis.choose:(DDD)D
+     118: dstore        18
+     120: aload         17
+     122: invokevirtual #701                // Method net/minecraft/core/Direction.getAxisDirection:()Lnet/minecraft/core/Direction$AxisDirection;
+     125: getstatic     #705                // Field net/minecraft/core/Direction$AxisDirection.POSITIVE:Lnet/minecraft/core/Direction$AxisDirection;
+     128: if_acmpne     138
+     131: dconst_1
+     132: dload         18
+     134: dsub
+     135: goto          140
+     138: dload         18
+     140: dstore        20
+     142: dload         20
+     144: dload         11
+     146: dcmpg
+     147: ifge          172
+     150: aload_0
+     151: aload         5
+     153: aload         17
+     155: invokevirtual #709                // Method net/minecraft/core/BlockPos.relative:(Lnet/minecraft/core/Direction;)Lnet/minecraft/core/BlockPos;
+     158: invokevirtual #670                // Method suffocatesAt:(Lnet/minecraft/core/BlockPos;)Z
+     161: ifne          172
+     164: dload         20
+     166: dstore        11
+     168: aload         17
+     170: astore        10
+     172: iinc          16, 1
+     175: goto          91
+     178: aload         10
+     180: ifnull        251
+     183: aload_0
+     184: invokevirtual #405                // Method getDeltaMovement:()Lnet/minecraft/world/phys/Vec3;
+     187: astore        14
+     189: aload         10
+     191: invokevirtual #694                // Method net/minecraft/core/Direction.getAxis:()Lnet/minecraft/core/Direction$Axis;
+     194: getstatic     #713                // Field net/minecraft/core/Direction$Axis.X:Lnet/minecraft/core/Direction$Axis;
+     197: if_acmpne     227
+     200: aload_0
+     201: ldc2_w        #714                // double 0.1d
+     204: aload         10
+     206: invokevirtual #718                // Method net/minecraft/core/Direction.getStepX:()I
+     209: i2d
+     210: dmul
+     211: aload         14
+     213: getfield      #721                // Field net/minecraft/world/phys/Vec3.y:D
+     216: aload         14
+     218: getfield      #415                // Field net/minecraft/world/phys/Vec3.z:D
+     221: invokevirtual #725                // Method setDeltaMovement:(DDD)V
+     224: goto          251
+     227: aload_0
+     228: aload         14
+     230: getfield      #410                // Field net/minecraft/world/phys/Vec3.x:D
+     233: aload         14
+     235: getfield      #721                // Field net/minecraft/world/phys/Vec3.y:D
+     238: ldc2_w        #714                // double 0.1d
+     241: aload         10
+     243: invokevirtual #728                // Method net/minecraft/core/Direction.getStepZ:()I
+     246: i2d
+     247: dmul
+     248: invokevirtual #725                // Method setDeltaMovement:(DDD)V
+     251: return
+
+  private boolean suffocatesAt(net.minecraft.core.BlockPos);
+    Code:
+       0: aload_0
+       1: invokevirtual #736                // Method getBoundingBox:()Lnet/minecraft/world/phys/AABB;
+       4: astore_2
+       5: new           #738                // class net/minecraft/world/phys/AABB
+       8: dup
+       9: aload_1
+      10: invokevirtual #672                // Method net/minecraft/core/BlockPos.getX:()I
+      13: i2d
+      14: aload_2
+      15: getfield      #741                // Field net/minecraft/world/phys/AABB.minY:D
+      18: aload_1
+      19: invokevirtual #674                // Method net/minecraft/core/BlockPos.getZ:()I
+      22: i2d
+      23: aload_1
+      24: invokevirtual #672                // Method net/minecraft/core/BlockPos.getX:()I
+      27: i2d
+      28: dconst_1
+      29: dadd
+      30: aload_2
+      31: getfield      #744                // Field net/minecraft/world/phys/AABB.maxY:D
+      34: aload_1
+      35: invokevirtual #674                // Method net/minecraft/core/BlockPos.getZ:()I
+      38: i2d
+      39: dconst_1
+      40: dadd
+      41: invokespecial #747                // Method net/minecraft/world/phys/AABB."<init>":(DDDDDD)V
+      44: ldc2_w        #748                // double 1.0E-7d
+      47: invokevirtual #753                // Method net/minecraft/world/phys/AABB.deflate:(D)Lnet/minecraft/world/phys/AABB;
+      50: astore_3
+      51: aload_0
+      52: invokevirtual #264                // Method level:()Lnet/minecraft/world/level/Level;
+      55: aload_0
+      56: aload_3
+      57: invokevirtual #757                // Method net/minecraft/world/level/Level.collidesWithSuffocatingBlock:(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/phys/AABB;)Z
+      60: ireturn
+
+  public void setExperienceValues(float, int, int);
+    Code:
+       0: aload_0
+       1: fload_1
+       2: putfield      #764                // Field experienceProgress:F
+       5: aload_0
+       6: iload_2
+       7: putfield      #767                // Field totalExperience:I
+      10: aload_0
+      11: iload_3
+      12: putfield      #770                // Field experienceLevel:I
+      15: return
+
+  public void sendSystemMessage(net.minecraft.network.chat.Component);
+    Code:
+       0: aload_0
+       1: getfield      #154                // Field minecraft:Lnet/minecraft/client/Minecraft;
+       4: getfield      #779                // Field net/minecraft/client/Minecraft.gui:Lnet/minecraft/client/gui/Gui;
+       7: invokevirtual #785                // Method net/minecraft/client/gui/Gui.getChat:()Lnet/minecraft/client/gui/components/ChatComponent;
+      10: aload_1
+      11: invokevirtual #790                // Method net/minecraft/client/gui/components/ChatComponent.addMessage:(Lnet/minecraft/network/chat/Component;)V
+      14: return
+
+  public void handleEntityEvent(byte);
+    Code:
+       0: iload_1
+       1: bipush        24
+       3: if_icmplt     23
+       6: iload_1
+       7: bipush        28
+       9: if_icmpgt     23
+      12: aload_0
+      13: iload_1
+      14: bipush        24
+      16: isub
+      17: invokevirtual #795                // Method setPermissionLevel:(I)V
+      20: goto          28
+      23: aload_0
+      24: iload_1
+      25: invokespecial #797                // Method net/minecraft/client/player/AbstractClientPlayer.handleEntityEvent:(B)V
+      28: return
+
+  public void setShowDeathScreen(boolean);
+    Code:
+       0: aload_0
+       1: iload_1
+       2: putfield      #150                // Field showDeathScreen:Z
+       5: return
+
+  public boolean shouldShowDeathScreen();
+    Code:
+       0: aload_0
+       1: getfield      #150                // Field showDeathScreen:Z
+       4: ireturn
+
+  public void setDoLimitedCrafting(boolean);
+    Code:
+       0: aload_0
+       1: iload_1
+       2: putfield      #152                // Field doLimitedCrafting:Z
+       5: return
+
+  public boolean getDoLimitedCrafting();
+    Code:
+       0: aload_0
+       1: getfield      #152                // Field doLimitedCrafting:Z
+       4: ireturn
+
+  public void playSound(net.minecraft.sounds.SoundEvent, float, float);
+    Code:
+       0: aload_0
+       1: invokevirtual #264                // Method level:()Lnet/minecraft/world/level/Level;
+       4: aload_0
+       5: invokevirtual #371                // Method getX:()D
+       8: aload_0
+       9: invokevirtual #376                // Method getY:()D
+      12: aload_0
+      13: invokevirtual #381                // Method getZ:()D
+      16: aload_1
+      17: aload_0
+      18: invokevirtual #811                // Method getSoundSource:()Lnet/minecraft/sounds/SoundSource;
+      21: fload_2
+      22: fload_3
+      23: iconst_0
+      24: invokevirtual #815                // Method net/minecraft/world/level/Level.playLocalSound:(DDDLnet/minecraft/sounds/SoundEvent;Lnet/minecraft/sounds/SoundSource;FFZ)V
+      27: return
+
+  public void playNotifySound(net.minecraft.sounds.SoundEvent, net.minecraft.sounds.SoundSource, float, float);
+    Code:
+       0: aload_0
+       1: invokevirtual #264                // Method level:()Lnet/minecraft/world/level/Level;
+       4: aload_0
+       5: invokevirtual #371                // Method getX:()D
+       8: aload_0
+       9: invokevirtual #376                // Method getY:()D
+      12: aload_0
+      13: invokevirtual #381                // Method getZ:()D
+      16: aload_1
+      17: aload_2
+      18: fload_3
+      19: fload         4
+      21: iconst_0
+      22: invokevirtual #815                // Method net/minecraft/world/level/Level.playLocalSound:(DDDLnet/minecraft/sounds/SoundEvent;Lnet/minecraft/sounds/SoundSource;FFZ)V
+      25: return
+
+  public boolean isEffectiveAi();
+    Code:
+       0: iconst_1
+       1: ireturn
+
+  public void startUsingItem(net.minecraft.world.InteractionHand);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: invokevirtual #832                // Method getItemInHand:(Lnet/minecraft/world/InteractionHand;)Lnet/minecraft/world/item/ItemStack;
+       5: astore_2
+       6: aload_2
+       7: invokevirtual #501                // Method net/minecraft/world/item/ItemStack.isEmpty:()Z
+      10: ifne          20
+      13: aload_0
+      14: invokevirtual #835                // Method isUsingItem:()Z
+      17: ifeq          21
+      20: return
+      21: aload_0
+      22: aload_1
+      23: invokespecial #839                // Method net/minecraft/client/player/AbstractClientPlayer.startUsingItem:(Lnet/minecraft/world/InteractionHand;)V
+      26: aload_0
+      27: iconst_1
+      28: putfield      #841                // Field startedUsingItem:Z
+      31: aload_0
+      32: aload_1
+      33: putfield      #843                // Field usingItemHand:Lnet/minecraft/world/InteractionHand;
+      36: return
+
+  public boolean isUsingItem();
+    Code:
+       0: aload_0
+       1: getfield      #841                // Field startedUsingItem:Z
+       4: ireturn
+
+  public void stopUsingItem();
+    Code:
+       0: aload_0
+       1: invokespecial #847                // Method net/minecraft/client/player/AbstractClientPlayer.stopUsingItem:()V
+       4: aload_0
+       5: iconst_0
+       6: putfield      #841                // Field startedUsingItem:Z
+       9: return
+
+  public net.minecraft.world.InteractionHand getUsedItemHand();
+    Code:
+       0: aload_0
+       1: getfield      #843                // Field usingItemHand:Lnet/minecraft/world/InteractionHand;
+       4: getstatic     #852                // Field net/minecraft/world/InteractionHand.MAIN_HAND:Lnet/minecraft/world/InteractionHand;
+       7: invokestatic  #858                // Method java/util/Objects.requireNonNullElse:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+      10: checkcast     #837                // class net/minecraft/world/InteractionHand
+      13: areturn
+
+  public void onSyncedDataUpdated(net.minecraft.network.syncher.EntityDataAccessor<?>);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: invokespecial #863                // Method net/minecraft/client/player/AbstractClientPlayer.onSyncedDataUpdated:(Lnet/minecraft/network/syncher/EntityDataAccessor;)V
+       5: getstatic     #867                // Field DATA_LIVING_ENTITY_FLAGS:Lnet/minecraft/network/syncher/EntityDataAccessor;
+       8: aload_1
+       9: invokevirtual #872                // Method net/minecraft/network/syncher/EntityDataAccessor.equals:(Ljava/lang/Object;)Z
+      12: ifeq          107
+      15: aload_0
+      16: getfield      #876                // Field entityData:Lnet/minecraft/network/syncher/SynchedEntityData;
+      19: getstatic     #867                // Field DATA_LIVING_ENTITY_FLAGS:Lnet/minecraft/network/syncher/EntityDataAccessor;
+      22: invokevirtual #881                // Method net/minecraft/network/syncher/SynchedEntityData.get:(Lnet/minecraft/network/syncher/EntityDataAccessor;)Ljava/lang/Object;
+      25: checkcast     #883                // class java/lang/Byte
+      28: invokevirtual #887                // Method java/lang/Byte.byteValue:()B
+      31: iconst_1
+      32: iand
+      33: ifle          40
+      36: iconst_1
+      37: goto          41
+      40: iconst_0
+      41: istore_2
+      42: aload_0
+      43: getfield      #876                // Field entityData:Lnet/minecraft/network/syncher/SynchedEntityData;
+      46: getstatic     #867                // Field DATA_LIVING_ENTITY_FLAGS:Lnet/minecraft/network/syncher/EntityDataAccessor;
+      49: invokevirtual #881                // Method net/minecraft/network/syncher/SynchedEntityData.get:(Lnet/minecraft/network/syncher/EntityDataAccessor;)Ljava/lang/Object;
+      52: checkcast     #883                // class java/lang/Byte
+      55: invokevirtual #887                // Method java/lang/Byte.byteValue:()B
+      58: iconst_2
+      59: iand
+      60: ifle          69
+      63: getstatic     #890                // Field net/minecraft/world/InteractionHand.OFF_HAND:Lnet/minecraft/world/InteractionHand;
+      66: goto          72
+      69: getstatic     #852                // Field net/minecraft/world/InteractionHand.MAIN_HAND:Lnet/minecraft/world/InteractionHand;
+      72: astore_3
+      73: iload_2
+      74: ifeq          92
+      77: aload_0
+      78: getfield      #841                // Field startedUsingItem:Z
+      81: ifne          92
+      84: aload_0
+      85: aload_3
+      86: invokevirtual #891                // Method startUsingItem:(Lnet/minecraft/world/InteractionHand;)V
+      89: goto          107
+      92: iload_2
+      93: ifne          107
+      96: aload_0
+      97: getfield      #841                // Field startedUsingItem:Z
+     100: ifeq          107
+     103: aload_0
+     104: invokevirtual #892                // Method stopUsingItem:()V
+     107: getstatic     #895                // Field DATA_SHARED_FLAGS_ID:Lnet/minecraft/network/syncher/EntityDataAccessor;
+     110: aload_1
+     111: invokevirtual #872                // Method net/minecraft/network/syncher/EntityDataAccessor.equals:(Ljava/lang/Object;)Z
+     114: ifeq          149
+     117: aload_0
+     118: invokevirtual #898                // Method isFallFlying:()Z
+     121: ifeq          149
+     124: aload_0
+     125: getfield      #900                // Field wasFallFlying:Z
+     128: ifne          149
+     131: aload_0
+     132: getfield      #154                // Field minecraft:Lnet/minecraft/client/Minecraft;
+     135: invokevirtual #172                // Method net/minecraft/client/Minecraft.getSoundManager:()Lnet/minecraft/client/sounds/SoundManager;
+     138: new           #902                // class net/minecraft/client/resources/sounds/ElytraOnPlayerSoundInstance
+     141: dup
+     142: aload_0
+     143: invokespecial #903                // Method net/minecraft/client/resources/sounds/ElytraOnPlayerSoundInstance."<init>":(Lnet/minecraft/client/player/LocalPlayer;)V
+     146: invokevirtual #232                // Method net/minecraft/client/sounds/SoundManager.play:(Lnet/minecraft/client/resources/sounds/SoundInstance;)V
+     149: return
+
+  public net.minecraft.world.entity.PlayerRideableJumping jumpableVehicle();
+    Code:
+       0: aload_0
+       1: invokevirtual #910                // Method getControlledVehicle:()Lnet/minecraft/world/entity/Entity;
+       4: astore_2
+       5: aload_2
+       6: instanceof    #912                // class net/minecraft/world/entity/PlayerRideableJumping
+       9: ifeq          30
+      12: aload_2
+      13: checkcast     #912                // class net/minecraft/world/entity/PlayerRideableJumping
+      16: astore_1
+      17: aload_1
+      18: invokeinterface #915,  1          // InterfaceMethod net/minecraft/world/entity/PlayerRideableJumping.canJump:()Z
+      23: ifeq          30
+      26: aload_1
+      27: goto          31
+      30: aconst_null
+      31: areturn
+
+  public float getJumpRidingScale();
+    Code:
+       0: aload_0
+       1: getfield      #918                // Field jumpRidingScale:F
+       4: freturn
+
+  public boolean isTextFilteringEnabled();
+    Code:
+       0: aload_0
+       1: getfield      #154                // Field minecraft:Lnet/minecraft/client/Minecraft;
+       4: invokevirtual #921                // Method net/minecraft/client/Minecraft.isTextFilteringEnabled:()Z
+       7: ireturn
+
+  public void openTextEdit(net.minecraft.world.level.block.entity.SignBlockEntity, boolean);
+    Code:
+       0: aload_1
+       1: instanceof    #925                // class net/minecraft/world/level/block/entity/HangingSignBlockEntity
+       4: ifeq          38
+       7: aload_1
+       8: checkcast     #925                // class net/minecraft/world/level/block/entity/HangingSignBlockEntity
+      11: astore_3
+      12: aload_0
+      13: getfield      #154                // Field minecraft:Lnet/minecraft/client/Minecraft;
+      16: new           #927                // class net/minecraft/client/gui/screens/inventory/HangingSignEditScreen
+      19: dup
+      20: aload_3
+      21: iload_2
+      22: aload_0
+      23: getfield      #154                // Field minecraft:Lnet/minecraft/client/Minecraft;
+      26: invokevirtual #921                // Method net/minecraft/client/Minecraft.isTextFilteringEnabled:()Z
+      29: invokespecial #930                // Method net/minecraft/client/gui/screens/inventory/HangingSignEditScreen."<init>":(Lnet/minecraft/world/level/block/entity/SignBlockEntity;ZZ)V
+      32: invokevirtual #563                // Method net/minecraft/client/Minecraft.setScreen:(Lnet/minecraft/client/gui/screens/Screen;)V
+      35: goto          61
+      38: aload_0
+      39: getfield      #154                // Field minecraft:Lnet/minecraft/client/Minecraft;
+      42: new           #932                // class net/minecraft/client/gui/screens/inventory/SignEditScreen
+      45: dup
+      46: aload_1
+      47: iload_2
+      48: aload_0
+      49: getfield      #154                // Field minecraft:Lnet/minecraft/client/Minecraft;
+      52: invokevirtual #921                // Method net/minecraft/client/Minecraft.isTextFilteringEnabled:()Z
+      55: invokespecial #933                // Method net/minecraft/client/gui/screens/inventory/SignEditScreen."<init>":(Lnet/minecraft/world/level/block/entity/SignBlockEntity;ZZ)V
+      58: invokevirtual #563                // Method net/minecraft/client/Minecraft.setScreen:(Lnet/minecraft/client/gui/screens/Screen;)V
+      61: return
+
+  public void openMinecartCommandBlock(net.minecraft.world.level.BaseCommandBlock);
+    Code:
+       0: aload_0
+       1: getfield      #154                // Field minecraft:Lnet/minecraft/client/Minecraft;
+       4: new           #941                // class net/minecraft/client/gui/screens/inventory/MinecartCommandBlockEditScreen
+       7: dup
+       8: aload_1
+       9: invokespecial #943                // Method net/minecraft/client/gui/screens/inventory/MinecartCommandBlockEditScreen."<init>":(Lnet/minecraft/world/level/BaseCommandBlock;)V
+      12: invokevirtual #563                // Method net/minecraft/client/Minecraft.setScreen:(Lnet/minecraft/client/gui/screens/Screen;)V
+      15: return
+
+  public void openCommandBlock(net.minecraft.world.level.block.entity.CommandBlockEntity);
+    Code:
+       0: aload_0
+       1: getfield      #154                // Field minecraft:Lnet/minecraft/client/Minecraft;
+       4: new           #949                // class net/minecraft/client/gui/screens/inventory/CommandBlockEditScreen
+       7: dup
+       8: aload_1
+       9: invokespecial #951                // Method net/minecraft/client/gui/screens/inventory/CommandBlockEditScreen."<init>":(Lnet/minecraft/world/level/block/entity/CommandBlockEntity;)V
+      12: invokevirtual #563                // Method net/minecraft/client/Minecraft.setScreen:(Lnet/minecraft/client/gui/screens/Screen;)V
+      15: return
+
+  public void openStructureBlock(net.minecraft.world.level.block.entity.StructureBlockEntity);
+    Code:
+       0: aload_0
+       1: getfield      #154                // Field minecraft:Lnet/minecraft/client/Minecraft;
+       4: new           #957                // class net/minecraft/client/gui/screens/inventory/StructureBlockEditScreen
+       7: dup
+       8: aload_1
+       9: invokespecial #959                // Method net/minecraft/client/gui/screens/inventory/StructureBlockEditScreen."<init>":(Lnet/minecraft/world/level/block/entity/StructureBlockEntity;)V
+      12: invokevirtual #563                // Method net/minecraft/client/Minecraft.setScreen:(Lnet/minecraft/client/gui/screens/Screen;)V
+      15: return
+
+  public void openJigsawBlock(net.minecraft.world.level.block.entity.JigsawBlockEntity);
+    Code:
+       0: aload_0
+       1: getfield      #154                // Field minecraft:Lnet/minecraft/client/Minecraft;
+       4: new           #965                // class net/minecraft/client/gui/screens/inventory/JigsawBlockEditScreen
+       7: dup
+       8: aload_1
+       9: invokespecial #967                // Method net/minecraft/client/gui/screens/inventory/JigsawBlockEditScreen."<init>":(Lnet/minecraft/world/level/block/entity/JigsawBlockEntity;)V
+      12: invokevirtual #563                // Method net/minecraft/client/Minecraft.setScreen:(Lnet/minecraft/client/gui/screens/Screen;)V
+      15: return
+
+  public void openItemGui(net.minecraft.world.item.ItemStack, net.minecraft.world.InteractionHand);
+    Code:
+       0: aload_1
+       1: getstatic     #977                // Field net/minecraft/world/item/Items.WRITABLE_BOOK:Lnet/minecraft/world/item/Item;
+       4: invokevirtual #981                // Method net/minecraft/world/item/ItemStack.is:(Lnet/minecraft/world/item/Item;)Z
+       7: ifeq          27
+      10: aload_0
+      11: getfield      #154                // Field minecraft:Lnet/minecraft/client/Minecraft;
+      14: new           #983                // class net/minecraft/client/gui/screens/inventory/BookEditScreen
+      17: dup
+      18: aload_0
+      19: aload_1
+      20: aload_2
+      21: invokespecial #986                // Method net/minecraft/client/gui/screens/inventory/BookEditScreen."<init>":(Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/InteractionHand;)V
+      24: invokevirtual #563                // Method net/minecraft/client/Minecraft.setScreen:(Lnet/minecraft/client/gui/screens/Screen;)V
+      27: return
+
+  public void crit(net.minecraft.world.entity.Entity);
+    Code:
+       0: aload_0
+       1: getfield      #154                // Field minecraft:Lnet/minecraft/client/Minecraft;
+       4: getfield      #993                // Field net/minecraft/client/Minecraft.particleEngine:Lnet/minecraft/client/particle/ParticleEngine;
+       7: aload_1
+       8: getstatic     #999                // Field net/minecraft/core/particles/ParticleTypes.CRIT:Lnet/minecraft/core/particles/SimpleParticleType;
+      11: invokevirtual #1005               // Method net/minecraft/client/particle/ParticleEngine.createTrackingEmitter:(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/core/particles/ParticleOptions;)V
+      14: return
+
+  public void magicCrit(net.minecraft.world.entity.Entity);
+    Code:
+       0: aload_0
+       1: getfield      #154                // Field minecraft:Lnet/minecraft/client/Minecraft;
+       4: getfield      #993                // Field net/minecraft/client/Minecraft.particleEngine:Lnet/minecraft/client/particle/ParticleEngine;
+       7: aload_1
+       8: getstatic     #1010               // Field net/minecraft/core/particles/ParticleTypes.ENCHANTED_HIT:Lnet/minecraft/core/particles/SimpleParticleType;
+      11: invokevirtual #1005               // Method net/minecraft/client/particle/ParticleEngine.createTrackingEmitter:(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/core/particles/ParticleOptions;)V
+      14: return
+
+  public boolean isShiftKeyDown();
+    Code:
+       0: aload_0
+       1: getfield      #299                // Field input:Lnet/minecraft/client/player/Input;
+       4: ifnull        21
+       7: aload_0
+       8: getfield      #299                // Field input:Lnet/minecraft/client/player/Input;
+      11: getfield      #307                // Field net/minecraft/client/player/Input.shiftKeyDown:Z
+      14: ifeq          21
+      17: iconst_1
+      18: goto          22
+      21: iconst_0
+      22: ireturn
+
+  public boolean isCrouching();
+    Code:
+       0: aload_0
+       1: getfield      #1014               // Field crouching:Z
+       4: ireturn
+
+  public boolean isMovingSlowly();
+    Code:
+       0: aload_0
+       1: invokevirtual #1017               // Method isCrouching:()Z
+       4: ifne          14
+       7: aload_0
+       8: invokevirtual #1020               // Method isVisuallyCrawling:()Z
+      11: ifeq          18
+      14: iconst_1
+      15: goto          19
+      18: iconst_0
+      19: ireturn
+
+  public void serverAiStep();
+    Code:
+       0: aload_0
+       1: invokespecial #1023               // Method net/minecraft/client/player/AbstractClientPlayer.serverAiStep:()V
+       4: aload_0
+       5: invokevirtual #367                // Method isControlledCamera:()Z
+       8: ifeq          104
+      11: aload_0
+      12: aload_0
+      13: getfield      #299                // Field input:Lnet/minecraft/client/player/Input;
+      16: getfield      #1026               // Field net/minecraft/client/player/Input.leftImpulse:F
+      19: putfield      #294                // Field xxa:F
+      22: aload_0
+      23: aload_0
+      24: getfield      #299                // Field input:Lnet/minecraft/client/player/Input;
+      27: getfield      #1029               // Field net/minecraft/client/player/Input.forwardImpulse:F
+      30: putfield      #297                // Field zza:F
+      33: aload_0
+      34: aload_0
+      35: getfield      #299                // Field input:Lnet/minecraft/client/player/Input;
+      38: getfield      #304                // Field net/minecraft/client/player/Input.jumping:Z
+      41: putfield      #1030               // Field jumping:Z
+      44: aload_0
+      45: aload_0
+      46: getfield      #1032               // Field yBob:F
+      49: putfield      #1034               // Field yBobO:F
+      52: aload_0
+      53: aload_0
+      54: getfield      #1036               // Field xBob:F
+      57: putfield      #1038               // Field xBobO:F
+      60: aload_0
+      61: dup
+      62: getfield      #1036               // Field xBob:F
+      65: aload_0
+      66: invokevirtual #247                // Method getXRot:()F
+      69: aload_0
+      70: getfield      #1036               // Field xBob:F
+      73: fsub
+      74: ldc_w         #1039               // float 0.5f
+      77: fmul
+      78: fadd
+      79: putfield      #1036               // Field xBob:F
+      82: aload_0
+      83: dup
+      84: getfield      #1032               // Field yBob:F
+      87: aload_0
+      88: invokevirtual #258                // Method getYRot:()F
+      91: aload_0
+      92: getfield      #1032               // Field yBob:F
+      95: fsub
+      96: ldc_w         #1039               // float 0.5f
+      99: fmul
+     100: fadd
+     101: putfield      #1032               // Field yBob:F
+     104: return
+
+  protected boolean isControlledCamera();
+    Code:
+       0: aload_0
+       1: getfield      #154                // Field minecraft:Lnet/minecraft/client/Minecraft;
+       4: invokevirtual #1042               // Method net/minecraft/client/Minecraft.getCameraEntity:()Lnet/minecraft/world/entity/Entity;
+       7: aload_0
+       8: if_acmpne     15
+      11: iconst_1
+      12: goto          16
+      15: iconst_0
+      16: ireturn
+
+  public void resetPos();
+    Code:
+       0: aload_0
+       1: getstatic     #1049               // Field net/minecraft/world/entity/Pose.STANDING:Lnet/minecraft/world/entity/Pose;
+       4: invokevirtual #1053               // Method setPose:(Lnet/minecraft/world/entity/Pose;)V
+       7: aload_0
+       8: invokevirtual #264                // Method level:()Lnet/minecraft/world/level/Level;
+      11: ifnull        91
+      14: aload_0
+      15: invokevirtual #376                // Method getY:()D
+      18: dstore_1
+      19: dload_1
+      20: aload_0
+      21: invokevirtual #264                // Method level:()Lnet/minecraft/world/level/Level;
+      24: invokevirtual #1056               // Method net/minecraft/world/level/Level.getMinBuildHeight:()I
+      27: i2d
+      28: dcmpl
+      29: ifle          79
+      32: dload_1
+      33: aload_0
+      34: invokevirtual #264                // Method level:()Lnet/minecraft/world/level/Level;
+      37: invokevirtual #1059               // Method net/minecraft/world/level/Level.getMaxBuildHeight:()I
+      40: i2d
+      41: dcmpg
+      42: ifge          79
+      45: aload_0
+      46: aload_0
+      47: invokevirtual #371                // Method getX:()D
+      50: dload_1
+      51: aload_0
+      52: invokevirtual #381                // Method getZ:()D
+      55: invokevirtual #1062               // Method setPos:(DDD)V
+      58: aload_0
+      59: invokevirtual #264                // Method level:()Lnet/minecraft/world/level/Level;
+      62: aload_0
+      63: invokevirtual #1066               // Method net/minecraft/world/level/Level.noCollision:(Lnet/minecraft/world/entity/Entity;)Z
+      66: ifeq          72
+      69: goto          79
+      72: dload_1
+      73: dconst_1
+      74: dadd
+      75: dstore_1
+      76: goto          19
+      79: aload_0
+      80: getstatic     #1068               // Field net/minecraft/world/phys/Vec3.ZERO:Lnet/minecraft/world/phys/Vec3;
+      83: invokevirtual #1071               // Method setDeltaMovement:(Lnet/minecraft/world/phys/Vec3;)V
+      86: aload_0
+      87: fconst_0
+      88: invokevirtual #1074               // Method setXRot:(F)V
+      91: aload_0
+      92: aload_0
+      93: invokevirtual #1077               // Method getMaxHealth:()F
+      96: invokevirtual #537                // Method setHealth:(F)V
+      99: aload_0
+     100: iconst_0
+     101: putfield      #1080               // Field deathTime:I
+     104: return
+
+  public void aiStep();
+    Code:
+       0: aload_0
+       1: getfield      #1083               // Field sprintTriggerTime:I
+       4: ifle          17
+       7: aload_0
+       8: dup
+       9: getfield      #1083               // Field sprintTriggerTime:I
+      12: iconst_1
+      13: isub
+      14: putfield      #1083               // Field sprintTriggerTime:I
+      17: aload_0
+      18: getfield      #154                // Field minecraft:Lnet/minecraft/client/Minecraft;
+      21: getfield      #1087               // Field net/minecraft/client/Minecraft.screen:Lnet/minecraft/client/gui/screens/Screen;
+      24: instanceof    #1089               // class net/minecraft/client/gui/screens/ReceivingLevelScreen
+      27: ifne          53
+      30: aload_0
+      31: aload_0
+      32: invokevirtual #1093               // Method getActivePortalLocalTransition:()Lnet/minecraft/world/level/block/Portal$Transition;
+      35: getstatic     #1097               // Field net/minecraft/world/level/block/Portal$Transition.CONFUSION:Lnet/minecraft/world/level/block/Portal$Transition;
+      38: if_acmpne     45
+      41: iconst_1
+      42: goto          46
+      45: iconst_0
+      46: invokevirtual #1100               // Method handleConfusionTransitionEffect:(Z)V
+      49: aload_0
+      50: invokevirtual #1103               // Method processPortalCooldown:()V
+      53: aload_0
+      54: getfield      #299                // Field input:Lnet/minecraft/client/player/Input;
+      57: getfield      #304                // Field net/minecraft/client/player/Input.jumping:Z
+      60: istore_1
+      61: aload_0
+      62: getfield      #299                // Field input:Lnet/minecraft/client/player/Input;
+      65: getfield      #307                // Field net/minecraft/client/player/Input.shiftKeyDown:Z
+      68: istore_2
+      69: aload_0
+      70: invokevirtual #1106               // Method hasEnoughImpulseToStartSprinting:()Z
+      73: istore_3
+      74: aload_0
+      75: invokevirtual #586                // Method getAbilities:()Lnet/minecraft/world/entity/player/Abilities;
+      78: astore        4
+      80: aload_0
+      81: aload         4
+      83: getfield      #596                // Field net/minecraft/world/entity/player/Abilities.flying:Z
+      86: ifne          141
+      89: aload_0
+      90: invokevirtual #1109               // Method isSwimming:()Z
+      93: ifne          141
+      96: aload_0
+      97: invokevirtual #253                // Method isPassenger:()Z
+     100: ifne          141
+     103: aload_0
+     104: getstatic     #1112               // Field net/minecraft/world/entity/Pose.CROUCHING:Lnet/minecraft/world/entity/Pose;
+     107: invokevirtual #1116               // Method canPlayerFitWithinBlocksAndEntitiesWhen:(Lnet/minecraft/world/entity/Pose;)Z
+     110: ifeq          141
+     113: aload_0
+     114: invokevirtual #354                // Method isShiftKeyDown:()Z
+     117: ifne          137
+     120: aload_0
+     121: invokevirtual #1119               // Method isSleeping:()Z
+     124: ifne          141
+     127: aload_0
+     128: getstatic     #1049               // Field net/minecraft/world/entity/Pose.STANDING:Lnet/minecraft/world/entity/Pose;
+     131: invokevirtual #1116               // Method canPlayerFitWithinBlocksAndEntitiesWhen:(Lnet/minecraft/world/entity/Pose;)Z
+     134: ifne          141
+     137: iconst_1
+     138: goto          142
+     141: iconst_0
+     142: putfield      #1014               // Field crouching:Z
+     145: aload_0
+     146: getstatic     #1125               // Field net/minecraft/world/entity/ai/attributes/Attributes.SNEAKING_SPEED:Lnet/minecraft/core/Holder;
+     149: invokevirtual #1129               // Method getAttributeValue:(Lnet/minecraft/core/Holder;)D
+     152: d2f
+     153: fstore        5
+     155: aload_0
+     156: getfield      #299                // Field input:Lnet/minecraft/client/player/Input;
+     159: aload_0
+     160: invokevirtual #1131               // Method isMovingSlowly:()Z
+     163: fload         5
+     165: invokevirtual #1134               // Method net/minecraft/client/player/Input.tick:(ZF)V
+     168: aload_0
+     169: getfield      #154                // Field minecraft:Lnet/minecraft/client/Minecraft;
+     172: invokevirtual #1138               // Method net/minecraft/client/Minecraft.getTutorial:()Lnet/minecraft/client/tutorial/Tutorial;
+     175: aload_0
+     176: getfield      #299                // Field input:Lnet/minecraft/client/player/Input;
+     179: invokevirtual #1144               // Method net/minecraft/client/tutorial/Tutorial.onInput:(Lnet/minecraft/client/player/Input;)V
+     182: aload_0
+     183: invokevirtual #835                // Method isUsingItem:()Z
+     186: ifeq          231
+     189: aload_0
+     190: invokevirtual #253                // Method isPassenger:()Z
+     193: ifne          231
+     196: aload_0
+     197: getfield      #299                // Field input:Lnet/minecraft/client/player/Input;
+     200: dup
+     201: getfield      #1026               // Field net/minecraft/client/player/Input.leftImpulse:F
+     204: ldc_w         #1145               // float 0.2f
+     207: fmul
+     208: putfield      #1026               // Field net/minecraft/client/player/Input.leftImpulse:F
+     211: aload_0
+     212: getfield      #299                // Field input:Lnet/minecraft/client/player/Input;
+     215: dup
+     216: getfield      #1029               // Field net/minecraft/client/player/Input.forwardImpulse:F
+     219: ldc_w         #1145               // float 0.2f
+     222: fmul
+     223: putfield      #1029               // Field net/minecraft/client/player/Input.forwardImpulse:F
+     226: aload_0
+     227: iconst_0
+     228: putfield      #1083               // Field sprintTriggerTime:I
+     231: iconst_0
+     232: istore        6
+     234: aload_0
+     235: getfield      #1147               // Field autoJumpTime:I
+     238: ifle          262
+     241: aload_0
+     242: dup
+     243: getfield      #1147               // Field autoJumpTime:I
+     246: iconst_1
+     247: isub
+     248: putfield      #1147               // Field autoJumpTime:I
+     251: iconst_1
+     252: istore        6
+     254: aload_0
+     255: getfield      #299                // Field input:Lnet/minecraft/client/player/Input;
+     258: iconst_1
+     259: putfield      #304                // Field net/minecraft/client/player/Input.jumping:Z
+     262: aload_0
+     263: getfield      #1150               // Field noPhysics:Z
+     266: ifne          397
+     269: aload_0
+     270: aload_0
+     271: invokevirtual #371                // Method getX:()D
+     274: aload_0
+     275: invokevirtual #1153               // Method getBbWidth:()F
+     278: f2d
+     279: ldc2_w        #75                 // double 0.35d
+     282: dmul
+     283: dsub
+     284: aload_0
+     285: invokevirtual #381                // Method getZ:()D
+     288: aload_0
+     289: invokevirtual #1153               // Method getBbWidth:()F
+     292: f2d
+     293: ldc2_w        #75                 // double 0.35d
+     296: dmul
+     297: dadd
+     298: invokevirtual #1155               // Method moveTowardsClosestSpace:(DD)V
+     301: aload_0
+     302: aload_0
+     303: invokevirtual #371                // Method getX:()D
+     306: aload_0
+     307: invokevirtual #1153               // Method getBbWidth:()F
+     310: f2d
+     311: ldc2_w        #75                 // double 0.35d
+     314: dmul
+     315: dsub
+     316: aload_0
+     317: invokevirtual #381                // Method getZ:()D
+     320: aload_0
+     321: invokevirtual #1153               // Method getBbWidth:()F
+     324: f2d
+     325: ldc2_w        #75                 // double 0.35d
+     328: dmul
+     329: dsub
+     330: invokevirtual #1155               // Method moveTowardsClosestSpace:(DD)V
+     333: aload_0
+     334: aload_0
+     335: invokevirtual #371                // Method getX:()D
+     338: aload_0
+     339: invokevirtual #1153               // Method getBbWidth:()F
+     342: f2d
+     343: ldc2_w        #75                 // double 0.35d
+     346: dmul
+     347: dadd
+     348: aload_0
+     349: invokevirtual #381                // Method getZ:()D
+     352: aload_0
+     353: invokevirtual #1153               // Method getBbWidth:()F
+     356: f2d
+     357: ldc2_w        #75                 // double 0.35d
+     360: dmul
+     361: dsub
+     362: invokevirtual #1155               // Method moveTowardsClosestSpace:(DD)V
+     365: aload_0
+     366: aload_0
+     367: invokevirtual #371                // Method getX:()D
+     370: aload_0
+     371: invokevirtual #1153               // Method getBbWidth:()F
+     374: f2d
+     375: ldc2_w        #75                 // double 0.35d
+     378: dmul
+     379: dadd
+     380: aload_0
+     381: invokevirtual #381                // Method getZ:()D
+     384: aload_0
+     385: invokevirtual #1153               // Method getBbWidth:()F
+     388: f2d
+     389: ldc2_w        #75                 // double 0.35d
+     392: dmul
+     393: dadd
+     394: invokevirtual #1155               // Method moveTowardsClosestSpace:(DD)V
+     397: iload_2
+     398: ifeq          406
+     401: aload_0
+     402: iconst_0
+     403: putfield      #1083               // Field sprintTriggerTime:I
+     406: aload_0
+     407: invokevirtual #1158               // Method canStartSprinting:()Z
+     410: istore        7
+     412: aload_0
+     413: invokevirtual #253                // Method isPassenger:()Z
+     416: ifeq          429
+     419: aload_0
+     420: invokevirtual #1161               // Method getVehicle:()Lnet/minecraft/world/entity/Entity;
+     423: invokevirtual #1162               // Method net/minecraft/world/entity/Entity.onGround:()Z
+     426: goto          433
+     429: aload_0
+     430: invokevirtual #282                // Method onGround:()Z
+     433: istore        8
+     435: iload_2
+     436: ifne          447
+     439: iload_3
+     440: ifne          447
+     443: iconst_1
+     444: goto          448
+     447: iconst_0
+     448: istore        9
+     450: iload         8
+     452: ifne          462
+     455: aload_0
+     456: invokevirtual #1165               // Method isUnderWater:()Z
+     459: ifeq          509
+     462: iload         9
+     464: ifeq          509
+     467: iload         7
+     469: ifeq          509
+     472: aload_0
+     473: getfield      #1083               // Field sprintTriggerTime:I
+     476: ifgt          495
+     479: aload_0
+     480: getfield      #154                // Field minecraft:Lnet/minecraft/client/Minecraft;
+     483: getfield      #430                // Field net/minecraft/client/Minecraft.options:Lnet/minecraft/client/Options;
+     486: getfield      #1169               // Field net/minecraft/client/Options.keySprint:Lnet/minecraft/client/KeyMapping;
+     489: invokevirtual #1172               // Method net/minecraft/client/KeyMapping.isDown:()Z
+     492: ifeq          503
+     495: aload_0
+     496: iconst_1
+     497: invokevirtual #1175               // Method setSprinting:(Z)V
+     500: goto          509
+     503: aload_0
+     504: bipush        7
+     506: putfield      #1083               // Field sprintTriggerTime:I
+     509: aload_0
+     510: invokevirtual #1178               // Method isInWater:()Z
+     513: ifeq          523
+     516: aload_0
+     517: invokevirtual #1165               // Method isUnderWater:()Z
+     520: ifeq          549
+     523: iload         7
+     525: ifeq          549
+     528: aload_0
+     529: getfield      #154                // Field minecraft:Lnet/minecraft/client/Minecraft;
+     532: getfield      #430                // Field net/minecraft/client/Minecraft.options:Lnet/minecraft/client/Options;
+     535: getfield      #1169               // Field net/minecraft/client/Options.keySprint:Lnet/minecraft/client/KeyMapping;
+     538: invokevirtual #1172               // Method net/minecraft/client/KeyMapping.isDown:()Z
+     541: ifeq          549
+     544: aload_0
+     545: iconst_1
+     546: invokevirtual #1175               // Method setSprinting:(Z)V
+     549: aload_0
+     550: invokevirtual #458                // Method isSprinting:()Z
+     553: ifeq          674
+     556: aload_0
+     557: getfield      #299                // Field input:Lnet/minecraft/client/player/Input;
+     560: invokevirtual #1181               // Method net/minecraft/client/player/Input.hasForwardImpulse:()Z
+     563: ifeq          573
+     566: aload_0
+     567: invokevirtual #1184               // Method hasEnoughFoodToStartSprinting:()Z
+     570: ifne          577
+     573: iconst_1
+     574: goto          578
+     577: iconst_0
+     578: istore        10
+     580: iload         10
+     582: ifne          613
+     585: aload_0
+     586: getfield      #1187               // Field horizontalCollision:Z
+     589: ifeq          599
+     592: aload_0
+     593: getfield      #1190               // Field minorHorizontalCollision:Z
+     596: ifeq          613
+     599: aload_0
+     600: invokevirtual #1178               // Method isInWater:()Z
+     603: ifeq          617
+     606: aload_0
+     607: invokevirtual #1165               // Method isUnderWater:()Z
+     610: ifne          617
+     613: iconst_1
+     614: goto          618
+     617: iconst_0
+     618: istore        11
+     620: aload_0
+     621: invokevirtual #1109               // Method isSwimming:()Z
+     624: ifeq          664
+     627: aload_0
+     628: invokevirtual #282                // Method onGround:()Z
+     631: ifne          649
+     634: aload_0
+     635: getfield      #299                // Field input:Lnet/minecraft/client/player/Input;
+     638: getfield      #307                // Field net/minecraft/client/player/Input.shiftKeyDown:Z
+     641: ifne          649
+     644: iload         10
+     646: ifne          656
+     649: aload_0
+     650: invokevirtual #1178               // Method isInWater:()Z
+     653: ifne          674
+     656: aload_0
+     657: iconst_0
+     658: invokevirtual #1175               // Method setSprinting:(Z)V
+     661: goto          674
+     664: iload         11
+     666: ifeq          674
+     669: aload_0
+     670: iconst_0
+     671: invokevirtual #1175               // Method setSprinting:(Z)V
+     674: iconst_0
+     675: istore        10
+     677: aload         4
+     679: getfield      #1193               // Field net/minecraft/world/entity/player/Abilities.mayfly:Z
+     682: ifeq          813
+     685: aload_0
+     686: getfield      #154                // Field minecraft:Lnet/minecraft/client/Minecraft;
+     689: getfield      #1197               // Field net/minecraft/client/Minecraft.gameMode:Lnet/minecraft/client/multiplayer/MultiPlayerGameMode;
+     692: invokevirtual #1202               // Method net/minecraft/client/multiplayer/MultiPlayerGameMode.isAlwaysFlying:()Z
+     695: ifeq          722
+     698: aload         4
+     700: getfield      #596                // Field net/minecraft/world/entity/player/Abilities.flying:Z
+     703: ifne          813
+     706: aload         4
+     708: iconst_1
+     709: putfield      #596                // Field net/minecraft/world/entity/player/Abilities.flying:Z
+     712: iconst_1
+     713: istore        10
+     715: aload_0
+     716: invokevirtual #1204               // Method onUpdateAbilities:()V
+     719: goto          813
+     722: iload_1
+     723: ifne          813
+     726: aload_0
+     727: getfield      #299                // Field input:Lnet/minecraft/client/player/Input;
+     730: getfield      #304                // Field net/minecraft/client/player/Input.jumping:Z
+     733: ifeq          813
+     736: iload         6
+     738: ifne          813
+     741: aload_0
+     742: getfield      #1207               // Field jumpTriggerTime:I
+     745: ifne          757
+     748: aload_0
+     749: bipush        7
+     751: putfield      #1207               // Field jumpTriggerTime:I
+     754: goto          813
+     757: aload_0
+     758: invokevirtual #1109               // Method isSwimming:()Z
+     761: ifne          813
+     764: aload         4
+     766: aload         4
+     768: getfield      #596                // Field net/minecraft/world/entity/player/Abilities.flying:Z
+     771: ifne          778
+     774: iconst_1
+     775: goto          779
+     778: iconst_0
+     779: putfield      #596                // Field net/minecraft/world/entity/player/Abilities.flying:Z
+     782: aload         4
+     784: getfield      #596                // Field net/minecraft/world/entity/player/Abilities.flying:Z
+     787: ifeq          801
+     790: aload_0
+     791: invokevirtual #282                // Method onGround:()Z
+     794: ifeq          801
+     797: aload_0
+     798: invokevirtual #1210               // Method jumpFromGround:()V
+     801: iconst_1
+     802: istore        10
+     804: aload_0
+     805: invokevirtual #1204               // Method onUpdateAbilities:()V
+     808: aload_0
+     809: iconst_0
+     810: putfield      #1207               // Field jumpTriggerTime:I
+     813: aload_0
+     814: getfield      #299                // Field input:Lnet/minecraft/client/player/Input;
+     817: getfield      #304                // Field net/minecraft/client/player/Input.jumping:Z
+     820: ifeq          907
+     823: iload         10
+     825: ifne          907
+     828: iload_1
+     829: ifne          907
+     832: aload         4
+     834: getfield      #596                // Field net/minecraft/world/entity/player/Abilities.flying:Z
+     837: ifne          907
+     840: aload_0
+     841: invokevirtual #253                // Method isPassenger:()Z
+     844: ifne          907
+     847: aload_0
+     848: invokevirtual #1213               // Method onClimbable:()Z
+     851: ifne          907
+     854: aload_0
+     855: getstatic     #1219               // Field net/minecraft/world/entity/EquipmentSlot.CHEST:Lnet/minecraft/world/entity/EquipmentSlot;
+     858: invokevirtual #1223               // Method getItemBySlot:(Lnet/minecraft/world/entity/EquipmentSlot;)Lnet/minecraft/world/item/ItemStack;
+     861: astore        11
+     863: aload         11
+     865: getstatic     #1226               // Field net/minecraft/world/item/Items.ELYTRA:Lnet/minecraft/world/item/Item;
+     868: invokevirtual #981                // Method net/minecraft/world/item/ItemStack.is:(Lnet/minecraft/world/item/Item;)Z
+     871: ifeq          907
+     874: aload         11
+     876: invokestatic  #1232               // Method net/minecraft/world/item/ElytraItem.isFlyEnabled:(Lnet/minecraft/world/item/ItemStack;)Z
+     879: ifeq          907
+     882: aload_0
+     883: invokevirtual #1235               // Method tryToStartFallFlying:()Z
+     886: ifeq          907
+     889: aload_0
+     890: getfield      #156                // Field connection:Lnet/minecraft/client/multiplayer/ClientPacketListener;
+     893: new           #14                 // class net/minecraft/network/protocol/game/ServerboundPlayerCommandPacket
+     896: dup
+     897: aload_0
+     898: getstatic     #1238               // Field net/minecraft/network/protocol/game/ServerboundPlayerCommandPacket$Action.START_FALL_FLYING:Lnet/minecraft/network/protocol/game/ServerboundPlayerCommandPacket$Action;
+     901: invokespecial #364                // Method net/minecraft/network/protocol/game/ServerboundPlayerCommandPacket."<init>":(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/network/protocol/game/ServerboundPlayerCommandPacket$Action;)V
+     904: invokevirtual #289                // Method net/minecraft/client/multiplayer/ClientPacketListener.send:(Lnet/minecraft/network/protocol/Packet;)V
+     907: aload_0
+     908: aload_0
+     909: invokevirtual #898                // Method isFallFlying:()Z
+     912: putfield      #900                // Field wasFallFlying:Z
+     915: aload_0
+     916: invokevirtual #1178               // Method isInWater:()Z
+     919: ifeq          943
+     922: aload_0
+     923: getfield      #299                // Field input:Lnet/minecraft/client/player/Input;
+     926: getfield      #307                // Field net/minecraft/client/player/Input.shiftKeyDown:Z
+     929: ifeq          943
+     932: aload_0
+     933: invokevirtual #1241               // Method isAffectedByFluids:()Z
+     936: ifeq          943
+     939: aload_0
+     940: invokevirtual #1244               // Method goDownInWater:()V
+     943: aload_0
+     944: getstatic     #1250               // Field net/minecraft/tags/FluidTags.WATER:Lnet/minecraft/tags/TagKey;
+     947: invokevirtual #1254               // Method isEyeInFluid:(Lnet/minecraft/tags/TagKey;)Z
+     950: ifeq          989
+     953: aload_0
+     954: invokevirtual #1257               // Method isSpectator:()Z
+     957: ifeq          965
+     960: bipush        10
+     962: goto          966
+     965: iconst_1
+     966: istore        11
+     968: aload_0
+     969: aload_0
+     970: getfield      #1259               // Field waterVisionTime:I
+     973: iload         11
+     975: iadd
+     976: iconst_0
+     977: sipush        600
+     980: invokestatic  #1263               // Method net/minecraft/util/Mth.clamp:(III)I
+     983: putfield      #1259               // Field waterVisionTime:I
+     986: goto          1022
+     989: aload_0
+     990: getfield      #1259               // Field waterVisionTime:I
+     993: ifle          1022
+     996: aload_0
+     997: getstatic     #1250               // Field net/minecraft/tags/FluidTags.WATER:Lnet/minecraft/tags/TagKey;
+    1000: invokevirtual #1254               // Method isEyeInFluid:(Lnet/minecraft/tags/TagKey;)Z
+    1003: pop
+    1004: aload_0
+    1005: aload_0
+    1006: getfield      #1259               // Field waterVisionTime:I
+    1009: bipush        10
+    1011: isub
+    1012: iconst_0
+    1013: sipush        600
+    1016: invokestatic  #1263               // Method net/minecraft/util/Mth.clamp:(III)I
+    1019: putfield      #1259               // Field waterVisionTime:I
+    1022: aload         4
+    1024: getfield      #596                // Field net/minecraft/world/entity/player/Abilities.flying:Z
+    1027: ifeq          1098
+    1030: aload_0
+    1031: invokevirtual #367                // Method isControlledCamera:()Z
+    1034: ifeq          1098
+    1037: iconst_0
+    1038: istore        11
+    1040: aload_0
+    1041: getfield      #299                // Field input:Lnet/minecraft/client/player/Input;
+    1044: getfield      #307                // Field net/minecraft/client/player/Input.shiftKeyDown:Z
+    1047: ifeq          1053
+    1050: iinc          11, -1
+    1053: aload_0
+    1054: getfield      #299                // Field input:Lnet/minecraft/client/player/Input;
+    1057: getfield      #304                // Field net/minecraft/client/player/Input.jumping:Z
+    1060: ifeq          1066
+    1063: iinc          11, 1
+    1066: iload         11
+    1068: ifeq          1098
+    1071: aload_0
+    1072: aload_0
+    1073: invokevirtual #405                // Method getDeltaMovement:()Lnet/minecraft/world/phys/Vec3;
+    1076: dconst_0
+    1077: iload         11
+    1079: i2f
+    1080: aload         4
+    1082: invokevirtual #1266               // Method net/minecraft/world/entity/player/Abilities.getFlyingSpeed:()F
+    1085: fmul
+    1086: ldc_w         #1267               // float 3.0f
+    1089: fmul
+    1090: f2d
+    1091: dconst_0
+    1092: invokevirtual #1270               // Method net/minecraft/world/phys/Vec3.add:(DDD)Lnet/minecraft/world/phys/Vec3;
+    1095: invokevirtual #1071               // Method setDeltaMovement:(Lnet/minecraft/world/phys/Vec3;)V
+    1098: aload_0
+    1099: invokevirtual #1272               // Method jumpableVehicle:()Lnet/minecraft/world/entity/PlayerRideableJumping;
+    1102: astore        11
+    1104: aload         11
+    1106: ifnull        1284
+    1109: aload         11
+    1111: invokeinterface #1275,  1         // InterfaceMethod net/minecraft/world/entity/PlayerRideableJumping.getJumpCooldown:()I
+    1116: ifne          1284
+    1119: aload_0
+    1120: getfield      #1277               // Field jumpRidingTicks:I
+    1123: ifge          1148
+    1126: aload_0
+    1127: dup
+    1128: getfield      #1277               // Field jumpRidingTicks:I
+    1131: iconst_1
+    1132: iadd
+    1133: putfield      #1277               // Field jumpRidingTicks:I
+    1136: aload_0
+    1137: getfield      #1277               // Field jumpRidingTicks:I
+    1140: ifne          1148
+    1143: aload_0
+    1144: fconst_0
+    1145: putfield      #918                // Field jumpRidingScale:F
+    1148: iload_1
+    1149: ifeq          1193
+    1152: aload_0
+    1153: getfield      #299                // Field input:Lnet/minecraft/client/player/Input;
+    1156: getfield      #304                // Field net/minecraft/client/player/Input.jumping:Z
+    1159: ifne          1193
+    1162: aload_0
+    1163: bipush        -10
+    1165: putfield      #1277               // Field jumpRidingTicks:I
+    1168: aload         11
+    1170: aload_0
+    1171: invokevirtual #608                // Method getJumpRidingScale:()F
+    1174: ldc_w         #609                // float 100.0f
+    1177: fmul
+    1178: invokestatic  #613                // Method net/minecraft/util/Mth.floor:(F)I
+    1181: invokeinterface #1280,  2         // InterfaceMethod net/minecraft/world/entity/PlayerRideableJumping.onPlayerJump:(I)V
+    1186: aload_0
+    1187: invokevirtual #1282               // Method sendRidingJump:()V
+    1190: goto          1289
+    1193: iload_1
+    1194: ifne          1220
+    1197: aload_0
+    1198: getfield      #299                // Field input:Lnet/minecraft/client/player/Input;
+    1201: getfield      #304                // Field net/minecraft/client/player/Input.jumping:Z
+    1204: ifeq          1220
+    1207: aload_0
+    1208: iconst_0
+    1209: putfield      #1277               // Field jumpRidingTicks:I
+    1212: aload_0
+    1213: fconst_0
+    1214: putfield      #918                // Field jumpRidingScale:F
+    1217: goto          1289
+    1220: iload_1
+    1221: ifeq          1289
+    1224: aload_0
+    1225: dup
+    1226: getfield      #1277               // Field jumpRidingTicks:I
+    1229: iconst_1
+    1230: iadd
+    1231: putfield      #1277               // Field jumpRidingTicks:I
+    1234: aload_0
+    1235: getfield      #1277               // Field jumpRidingTicks:I
+    1238: bipush        10
+    1240: if_icmpge     1259
+    1243: aload_0
+    1244: aload_0
+    1245: getfield      #1277               // Field jumpRidingTicks:I
+    1248: i2f
+    1249: ldc_w         #1283               // float 0.1f
+    1252: fmul
+    1253: putfield      #918                // Field jumpRidingScale:F
+    1256: goto          1289
+    1259: aload_0
+    1260: ldc_w         #1284               // float 0.8f
+    1263: fconst_2
+    1264: aload_0
+    1265: getfield      #1277               // Field jumpRidingTicks:I
+    1268: bipush        9
+    1270: isub
+    1271: i2f
+    1272: fdiv
+    1273: ldc_w         #1283               // float 0.1f
+    1276: fmul
+    1277: fadd
+    1278: putfield      #918                // Field jumpRidingScale:F
+    1281: goto          1289
+    1284: aload_0
+    1285: fconst_0
+    1286: putfield      #918                // Field jumpRidingScale:F
+    1289: aload_0
+    1290: invokespecial #1286               // Method net/minecraft/client/player/AbstractClientPlayer.aiStep:()V
+    1293: aload_0
+    1294: invokevirtual #282                // Method onGround:()Z
+    1297: ifeq          1331
+    1300: aload         4
+    1302: getfield      #596                // Field net/minecraft/world/entity/player/Abilities.flying:Z
+    1305: ifeq          1331
+    1308: aload_0
+    1309: getfield      #154                // Field minecraft:Lnet/minecraft/client/Minecraft;
+    1312: getfield      #1197               // Field net/minecraft/client/Minecraft.gameMode:Lnet/minecraft/client/multiplayer/MultiPlayerGameMode;
+    1315: invokevirtual #1202               // Method net/minecraft/client/multiplayer/MultiPlayerGameMode.isAlwaysFlying:()Z
+    1318: ifne          1331
+    1321: aload         4
+    1323: iconst_0
+    1324: putfield      #596                // Field net/minecraft/world/entity/player/Abilities.flying:Z
+    1327: aload_0
+    1328: invokevirtual #1204               // Method onUpdateAbilities:()V
+    1331: return
+
+  public net.minecraft.world.level.block.Portal$Transition getActivePortalLocalTransition();
+    Code:
+       0: aload_0
+       1: getfield      #1295               // Field portalProcess:Lnet/minecraft/world/entity/PortalProcessor;
+       4: ifnonnull     13
+       7: getstatic     #1298               // Field net/minecraft/world/level/block/Portal$Transition.NONE:Lnet/minecraft/world/level/block/Portal$Transition;
+      10: goto          20
+      13: aload_0
+      14: getfield      #1295               // Field portalProcess:Lnet/minecraft/world/entity/PortalProcessor;
+      17: invokevirtual #1303               // Method net/minecraft/world/entity/PortalProcessor.getPortalLocalTransition:()Lnet/minecraft/world/level/block/Portal$Transition;
+      20: areturn
+
+  protected void tickDeath();
+    Code:
+       0: aload_0
+       1: dup
+       2: getfield      #1080               // Field deathTime:I
+       5: iconst_1
+       6: iadd
+       7: putfield      #1080               // Field deathTime:I
+      10: aload_0
+      11: getfield      #1080               // Field deathTime:I
+      14: bipush        20
+      16: if_icmpne     26
+      19: aload_0
+      20: getstatic     #1308               // Field net/minecraft/world/entity/Entity$RemovalReason.KILLED:Lnet/minecraft/world/entity/Entity$RemovalReason;
+      23: invokevirtual #1312               // Method remove:(Lnet/minecraft/world/entity/Entity$RemovalReason;)V
+      26: return
+
+  private void handleConfusionTransitionEffect(boolean);
+    Code:
+       0: aload_0
+       1: aload_0
+       2: getfield      #1314               // Field spinningEffectIntensity:F
+       5: putfield      #1316               // Field oSpinningEffectIntensity:F
+       8: fconst_0
+       9: fstore_2
+      10: iload_1
+      11: ifeq          165
+      14: aload_0
+      15: getfield      #1295               // Field portalProcess:Lnet/minecraft/world/entity/PortalProcessor;
+      18: ifnull        165
+      21: aload_0
+      22: getfield      #1295               // Field portalProcess:Lnet/minecraft/world/entity/PortalProcessor;
+      25: invokevirtual #1319               // Method net/minecraft/world/entity/PortalProcessor.isInsidePortalThisTick:()Z
+      28: ifeq          165
+      31: aload_0
+      32: getfield      #154                // Field minecraft:Lnet/minecraft/client/Minecraft;
+      35: getfield      #1087               // Field net/minecraft/client/Minecraft.screen:Lnet/minecraft/client/gui/screens/Screen;
+      38: ifnull        105
+      41: aload_0
+      42: getfield      #154                // Field minecraft:Lnet/minecraft/client/Minecraft;
+      45: getfield      #1087               // Field net/minecraft/client/Minecraft.screen:Lnet/minecraft/client/gui/screens/Screen;
+      48: invokevirtual #1324               // Method net/minecraft/client/gui/screens/Screen.isPauseScreen:()Z
+      51: ifne          105
+      54: aload_0
+      55: getfield      #154                // Field minecraft:Lnet/minecraft/client/Minecraft;
+      58: getfield      #1087               // Field net/minecraft/client/Minecraft.screen:Lnet/minecraft/client/gui/screens/Screen;
+      61: instanceof    #1326               // class net/minecraft/client/gui/screens/DeathScreen
+      64: ifne          105
+      67: aload_0
+      68: getfield      #154                // Field minecraft:Lnet/minecraft/client/Minecraft;
+      71: getfield      #1087               // Field net/minecraft/client/Minecraft.screen:Lnet/minecraft/client/gui/screens/Screen;
+      74: instanceof    #1328               // class net/minecraft/client/gui/screens/WinScreen
+      77: ifne          105
+      80: aload_0
+      81: getfield      #154                // Field minecraft:Lnet/minecraft/client/Minecraft;
+      84: getfield      #1087               // Field net/minecraft/client/Minecraft.screen:Lnet/minecraft/client/gui/screens/Screen;
+      87: instanceof    #1330               // class net/minecraft/client/gui/screens/inventory/AbstractContainerScreen
+      90: ifeq          97
+      93: aload_0
+      94: invokevirtual #1331               // Method closeContainer:()V
+      97: aload_0
+      98: getfield      #154                // Field minecraft:Lnet/minecraft/client/Minecraft;
+     101: aconst_null
+     102: invokevirtual #563                // Method net/minecraft/client/Minecraft.setScreen:(Lnet/minecraft/client/gui/screens/Screen;)V
+     105: aload_0
+     106: getfield      #1314               // Field spinningEffectIntensity:F
+     109: fconst_0
+     110: fcmpl
+     111: ifne          150
+     114: aload_0
+     115: getfield      #154                // Field minecraft:Lnet/minecraft/client/Minecraft;
+     118: invokevirtual #172                // Method net/minecraft/client/Minecraft.getSoundManager:()Lnet/minecraft/client/sounds/SoundManager;
+     121: getstatic     #1336               // Field net/minecraft/sounds/SoundEvents.PORTAL_TRIGGER:Lnet/minecraft/sounds/SoundEvent;
+     124: aload_0
+     125: getfield      #1340               // Field random:Lnet/minecraft/util/RandomSource;
+     128: invokeinterface #1345,  1         // InterfaceMethod net/minecraft/util/RandomSource.nextFloat:()F
+     133: ldc_w         #1346               // float 0.4f
+     136: fmul
+     137: ldc_w         #1284               // float 0.8f
+     140: fadd
+     141: ldc_w         #1347               // float 0.25f
+     144: invokestatic  #1353               // Method net/minecraft/client/resources/sounds/SimpleSoundInstance.forLocalAmbience:(Lnet/minecraft/sounds/SoundEvent;FF)Lnet/minecraft/client/resources/sounds/SimpleSoundInstance;
+     147: invokevirtual #232                // Method net/minecraft/client/sounds/SoundManager.play:(Lnet/minecraft/client/resources/sounds/SoundInstance;)V
+     150: ldc_w         #1354               // float 0.0125f
+     153: fstore_2
+     154: aload_0
+     155: getfield      #1295               // Field portalProcess:Lnet/minecraft/world/entity/PortalProcessor;
+     158: iconst_0
+     159: invokevirtual #1357               // Method net/minecraft/world/entity/PortalProcessor.setAsInsidePortalThisTick:(Z)V
+     162: goto          210
+     165: aload_0
+     166: getstatic     #1361               // Field net/minecraft/world/effect/MobEffects.CONFUSION:Lnet/minecraft/core/Holder;
+     169: invokevirtual #1365               // Method hasEffect:(Lnet/minecraft/core/Holder;)Z
+     172: ifeq          197
+     175: aload_0
+     176: getstatic     #1361               // Field net/minecraft/world/effect/MobEffects.CONFUSION:Lnet/minecraft/core/Holder;
+     179: invokevirtual #1369               // Method getEffect:(Lnet/minecraft/core/Holder;)Lnet/minecraft/world/effect/MobEffectInstance;
+     182: bipush        60
+     184: invokevirtual #1375               // Method net/minecraft/world/effect/MobEffectInstance.endsWithin:(I)Z
+     187: ifne          197
+     190: ldc_w         #1376               // float 0.006666667f
+     193: fstore_2
+     194: goto          210
+     197: aload_0
+     198: getfield      #1314               // Field spinningEffectIntensity:F
+     201: fconst_0
+     202: fcmpl
+     203: ifle          210
+     206: ldc_w         #1377               // float -0.05f
+     209: fstore_2
+     210: aload_0
+     211: aload_0
+     212: getfield      #1314               // Field spinningEffectIntensity:F
+     215: fload_2
+     216: fadd
+     217: fconst_0
+     218: fconst_1
+     219: invokestatic  #1380               // Method net/minecraft/util/Mth.clamp:(FFF)F
+     222: putfield      #1314               // Field spinningEffectIntensity:F
+     225: return
+
+  public void rideTick();
+    Code:
+       0: aload_0
+       1: invokespecial #1384               // Method net/minecraft/client/player/AbstractClientPlayer.rideTick:()V
+       4: aload_0
+       5: iconst_0
+       6: putfield      #241                // Field handsBusy:Z
+       9: aload_0
+      10: invokevirtual #910                // Method getControlledVehicle:()Lnet/minecraft/world/entity/Entity;
+      13: astore_2
+      14: aload_2
+      15: instanceof    #1386               // class net/minecraft/world/entity/vehicle/Boat
+      18: ifeq          112
+      21: aload_2
+      22: checkcast     #1386               // class net/minecraft/world/entity/vehicle/Boat
+      25: astore_1
+      26: aload_1
+      27: aload_0
+      28: getfield      #299                // Field input:Lnet/minecraft/client/player/Input;
+      31: getfield      #1389               // Field net/minecraft/client/player/Input.left:Z
+      34: aload_0
+      35: getfield      #299                // Field input:Lnet/minecraft/client/player/Input;
+      38: getfield      #1392               // Field net/minecraft/client/player/Input.right:Z
+      41: aload_0
+      42: getfield      #299                // Field input:Lnet/minecraft/client/player/Input;
+      45: getfield      #1395               // Field net/minecraft/client/player/Input.up:Z
+      48: aload_0
+      49: getfield      #299                // Field input:Lnet/minecraft/client/player/Input;
+      52: getfield      #1398               // Field net/minecraft/client/player/Input.down:Z
+      55: invokevirtual #1402               // Method net/minecraft/world/entity/vehicle/Boat.setInput:(ZZZZ)V
+      58: aload_0
+      59: dup
+      60: getfield      #241                // Field handsBusy:Z
+      63: aload_0
+      64: getfield      #299                // Field input:Lnet/minecraft/client/player/Input;
+      67: getfield      #1389               // Field net/minecraft/client/player/Input.left:Z
+      70: ifne          103
+      73: aload_0
+      74: getfield      #299                // Field input:Lnet/minecraft/client/player/Input;
+      77: getfield      #1392               // Field net/minecraft/client/player/Input.right:Z
+      80: ifne          103
+      83: aload_0
+      84: getfield      #299                // Field input:Lnet/minecraft/client/player/Input;
+      87: getfield      #1395               // Field net/minecraft/client/player/Input.up:Z
+      90: ifne          103
+      93: aload_0
+      94: getfield      #299                // Field input:Lnet/minecraft/client/player/Input;
+      97: getfield      #1398               // Field net/minecraft/client/player/Input.down:Z
+     100: ifeq          107
+     103: iconst_1
+     104: goto          108
+     107: iconst_0
+     108: ior
+     109: putfield      #241                // Field handsBusy:Z
+     112: return
+
+  public boolean isHandsBusy();
+    Code:
+       0: aload_0
+       1: getfield      #241                // Field handsBusy:Z
+       4: ireturn
+
+  public net.minecraft.world.effect.MobEffectInstance removeEffectNoUpdate(net.minecraft.core.Holder<net.minecraft.world.effect.MobEffect>);
+    Code:
+       0: aload_1
+       1: getstatic     #1361               // Field net/minecraft/world/effect/MobEffects.CONFUSION:Lnet/minecraft/core/Holder;
+       4: invokeinterface #1410,  2         // InterfaceMethod net/minecraft/core/Holder.is:(Lnet/minecraft/core/Holder;)Z
+       9: ifeq          22
+      12: aload_0
+      13: fconst_0
+      14: putfield      #1316               // Field oSpinningEffectIntensity:F
+      17: aload_0
+      18: fconst_0
+      19: putfield      #1314               // Field spinningEffectIntensity:F
+      22: aload_0
+      23: aload_1
+      24: invokespecial #1412               // Method net/minecraft/client/player/AbstractClientPlayer.removeEffectNoUpdate:(Lnet/minecraft/core/Holder;)Lnet/minecraft/world/effect/MobEffectInstance;
+      27: areturn
+
+  public void move(net.minecraft.world.entity.MoverType, net.minecraft.world.phys.Vec3);
+    Code:
+       0: aload_0
+       1: invokevirtual #371                // Method getX:()D
+       4: dstore_3
+       5: aload_0
+       6: invokevirtual #381                // Method getZ:()D
+       9: dstore        5
+      11: aload_0
+      12: aload_1
+      13: aload_2
+      14: invokespecial #1418               // Method net/minecraft/client/player/AbstractClientPlayer.move:(Lnet/minecraft/world/entity/MoverType;Lnet/minecraft/world/phys/Vec3;)V
+      17: aload_0
+      18: aload_0
+      19: invokevirtual #371                // Method getX:()D
+      22: dload_3
+      23: dsub
+      24: d2f
+      25: aload_0
+      26: invokevirtual #381                // Method getZ:()D
+      29: dload         5
+      31: dsub
+      32: d2f
+      33: invokevirtual #1422               // Method updateAutoJump:(FF)V
+      36: return
+
+  public boolean isAutoJumpEnabled();
+    Code:
+       0: aload_0
+       1: getfield      #148                // Field autoJumpEnabled:Z
+       4: ireturn
+
+  protected void updateAutoJump(float, float);
+    Code:
+       0: aload_0
+       1: invokevirtual #1429               // Method canAutoJump:()Z
+       4: ifne          8
+       7: return
+       8: aload_0
+       9: invokevirtual #1432               // Method position:()Lnet/minecraft/world/phys/Vec3;
+      12: astore_3
+      13: aload_3
+      14: fload_1
+      15: f2d
+      16: dconst_0
+      17: fload_2
+      18: f2d
+      19: invokevirtual #1270               // Method net/minecraft/world/phys/Vec3.add:(DDD)Lnet/minecraft/world/phys/Vec3;
+      22: astore        4
+      24: new           #407                // class net/minecraft/world/phys/Vec3
+      27: dup
+      28: fload_1
+      29: f2d
+      30: dconst_0
+      31: fload_2
+      32: f2d
+      33: invokespecial #1434               // Method net/minecraft/world/phys/Vec3."<init>":(DDD)V
+      36: astore        5
+      38: aload_0
+      39: invokevirtual #1437               // Method getSpeed:()F
+      42: fstore        6
+      44: aload         5
+      46: invokevirtual #1440               // Method net/minecraft/world/phys/Vec3.lengthSqr:()D
+      49: d2f
+      50: fstore        7
+      52: fload         7
+      54: ldc_w         #1441               // float 0.001f
+      57: fcmpg
+      58: ifgt          172
+      61: aload_0
+      62: getfield      #299                // Field input:Lnet/minecraft/client/player/Input;
+      65: invokevirtual #1445               // Method net/minecraft/client/player/Input.getMoveVector:()Lnet/minecraft/world/phys/Vec2;
+      68: astore        8
+      70: fload         6
+      72: aload         8
+      74: getfield      #1449               // Field net/minecraft/world/phys/Vec2.x:F
+      77: fmul
+      78: fstore        9
+      80: fload         6
+      82: aload         8
+      84: getfield      #1451               // Field net/minecraft/world/phys/Vec2.y:F
+      87: fmul
+      88: fstore        10
+      90: aload_0
+      91: invokevirtual #258                // Method getYRot:()F
+      94: ldc_w         #1452               // float 0.017453292f
+      97: fmul
+      98: invokestatic  #1455               // Method net/minecraft/util/Mth.sin:(F)F
+     101: fstore        11
+     103: aload_0
+     104: invokevirtual #258                // Method getYRot:()F
+     107: ldc_w         #1452               // float 0.017453292f
+     110: fmul
+     111: invokestatic  #1458               // Method net/minecraft/util/Mth.cos:(F)F
+     114: fstore        12
+     116: new           #407                // class net/minecraft/world/phys/Vec3
+     119: dup
+     120: fload         9
+     122: fload         12
+     124: fmul
+     125: fload         10
+     127: fload         11
+     129: fmul
+     130: fsub
+     131: f2d
+     132: aload         5
+     134: getfield      #721                // Field net/minecraft/world/phys/Vec3.y:D
+     137: fload         10
+     139: fload         12
+     141: fmul
+     142: fload         9
+     144: fload         11
+     146: fmul
+     147: fadd
+     148: f2d
+     149: invokespecial #1434               // Method net/minecraft/world/phys/Vec3."<init>":(DDD)V
+     152: astore        5
+     154: aload         5
+     156: invokevirtual #1440               // Method net/minecraft/world/phys/Vec3.lengthSqr:()D
+     159: d2f
+     160: fstore        7
+     162: fload         7
+     164: ldc_w         #1441               // float 0.001f
+     167: fcmpg
+     168: ifgt          172
+     171: return
+     172: fload         7
+     174: invokestatic  #1461               // Method net/minecraft/util/Mth.invSqrt:(F)F
+     177: fstore        8
+     179: aload         5
+     181: fload         8
+     183: f2d
+     184: invokevirtual #1465               // Method net/minecraft/world/phys/Vec3.scale:(D)Lnet/minecraft/world/phys/Vec3;
+     187: astore        9
+     189: aload_0
+     190: invokevirtual #1468               // Method getForward:()Lnet/minecraft/world/phys/Vec3;
+     193: astore        10
+     195: aload         10
+     197: getfield      #410                // Field net/minecraft/world/phys/Vec3.x:D
+     200: aload         9
+     202: getfield      #410                // Field net/minecraft/world/phys/Vec3.x:D
+     205: dmul
+     206: aload         10
+     208: getfield      #415                // Field net/minecraft/world/phys/Vec3.z:D
+     211: aload         9
+     213: getfield      #415                // Field net/minecraft/world/phys/Vec3.z:D
+     216: dmul
+     217: dadd
+     218: d2f
+     219: fstore        11
+     221: fload         11
+     223: ldc_w         #1469               // float -0.15f
+     226: fcmpg
+     227: ifge          231
+     230: return
+     231: aload_0
+     232: invokestatic  #1475               // InterfaceMethod net/minecraft/world/phys/shapes/CollisionContext.of:(Lnet/minecraft/world/entity/Entity;)Lnet/minecraft/world/phys/shapes/CollisionContext;
+     235: astore        12
+     237: aload_0
+     238: invokevirtual #371                // Method getX:()D
+     241: aload_0
+     242: invokevirtual #736                // Method getBoundingBox:()Lnet/minecraft/world/phys/AABB;
+     245: getfield      #744                // Field net/minecraft/world/phys/AABB.maxY:D
+     248: aload_0
+     249: invokevirtual #381                // Method getZ:()D
+     252: invokestatic  #666                // Method net/minecraft/core/BlockPos.containing:(DDD)Lnet/minecraft/core/BlockPos;
+     255: astore        13
+     257: aload_0
+     258: invokevirtual #264                // Method level:()Lnet/minecraft/world/level/Level;
+     261: aload         13
+     263: invokevirtual #1479               // Method net/minecraft/world/level/Level.getBlockState:(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/block/state/BlockState;
+     266: astore        14
+     268: aload         14
+     270: aload_0
+     271: invokevirtual #264                // Method level:()Lnet/minecraft/world/level/Level;
+     274: aload         13
+     276: aload         12
+     278: invokevirtual #1485               // Method net/minecraft/world/level/block/state/BlockState.getCollisionShape:(Lnet/minecraft/world/level/BlockGetter;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/phys/shapes/CollisionContext;)Lnet/minecraft/world/phys/shapes/VoxelShape;
+     281: invokevirtual #1488               // Method net/minecraft/world/phys/shapes/VoxelShape.isEmpty:()Z
+     284: ifne          288
+     287: return
+     288: aload         13
+     290: invokevirtual #1492               // Method net/minecraft/core/BlockPos.above:()Lnet/minecraft/core/BlockPos;
+     293: astore        13
+     295: aload_0
+     296: invokevirtual #264                // Method level:()Lnet/minecraft/world/level/Level;
+     299: aload         13
+     301: invokevirtual #1479               // Method net/minecraft/world/level/Level.getBlockState:(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/block/state/BlockState;
+     304: astore        15
+     306: aload         15
+     308: aload_0
+     309: invokevirtual #264                // Method level:()Lnet/minecraft/world/level/Level;
+     312: aload         13
+     314: aload         12
+     316: invokevirtual #1485               // Method net/minecraft/world/level/block/state/BlockState.getCollisionShape:(Lnet/minecraft/world/level/BlockGetter;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/phys/shapes/CollisionContext;)Lnet/minecraft/world/phys/shapes/VoxelShape;
+     319: invokevirtual #1488               // Method net/minecraft/world/phys/shapes/VoxelShape.isEmpty:()Z
+     322: ifne          326
+     325: return
+     326: ldc_w         #1493               // float 7.0f
+     329: fstore        16
+     331: ldc_w         #1494               // float 1.2f
+     334: fstore        17
+     336: aload_0
+     337: getstatic     #1497               // Field net/minecraft/world/effect/MobEffects.JUMP:Lnet/minecraft/core/Holder;
+     340: invokevirtual #1365               // Method hasEffect:(Lnet/minecraft/core/Holder;)Z
+     343: ifeq          368
+     346: fload         17
+     348: aload_0
+     349: getstatic     #1497               // Field net/minecraft/world/effect/MobEffects.JUMP:Lnet/minecraft/core/Holder;
+     352: invokevirtual #1369               // Method getEffect:(Lnet/minecraft/core/Holder;)Lnet/minecraft/world/effect/MobEffectInstance;
+     355: invokevirtual #1500               // Method net/minecraft/world/effect/MobEffectInstance.getAmplifier:()I
+     358: iconst_1
+     359: iadd
+     360: i2f
+     361: ldc_w         #1501               // float 0.75f
+     364: fmul
+     365: fadd
+     366: fstore        17
+     368: fload         6
+     370: ldc_w         #1493               // float 7.0f
+     373: fmul
+     374: fconst_1
+     375: fload         8
+     377: fdiv
+     378: invokestatic  #1507               // Method java/lang/Math.max:(FF)F
+     381: fstore        18
+     383: aload_3
+     384: astore        19
+     386: aload         4
+     388: aload         9
+     390: fload         18
+     392: f2d
+     393: invokevirtual #1465               // Method net/minecraft/world/phys/Vec3.scale:(D)Lnet/minecraft/world/phys/Vec3;
+     396: invokevirtual #1510               // Method net/minecraft/world/phys/Vec3.add:(Lnet/minecraft/world/phys/Vec3;)Lnet/minecraft/world/phys/Vec3;
+     399: astore        20
+     401: aload_0
+     402: invokevirtual #1153               // Method getBbWidth:()F
+     405: fstore        21
+     407: aload_0
+     408: invokevirtual #1513               // Method getBbHeight:()F
+     411: fstore        22
+     413: new           #738                // class net/minecraft/world/phys/AABB
+     416: dup
+     417: aload         19
+     419: aload         20
+     421: dconst_0
+     422: fload         22
+     424: f2d
+     425: dconst_0
+     426: invokevirtual #1270               // Method net/minecraft/world/phys/Vec3.add:(DDD)Lnet/minecraft/world/phys/Vec3;
+     429: invokespecial #1516               // Method net/minecraft/world/phys/AABB."<init>":(Lnet/minecraft/world/phys/Vec3;Lnet/minecraft/world/phys/Vec3;)V
+     432: fload         21
+     434: f2d
+     435: dconst_0
+     436: fload         21
+     438: f2d
+     439: invokevirtual #1520               // Method net/minecraft/world/phys/AABB.inflate:(DDD)Lnet/minecraft/world/phys/AABB;
+     442: astore        23
+     444: aload         19
+     446: dconst_0
+     447: ldc2_w        #1521               // double 0.5099999904632568d
+     450: dconst_0
+     451: invokevirtual #1270               // Method net/minecraft/world/phys/Vec3.add:(DDD)Lnet/minecraft/world/phys/Vec3;
+     454: astore        19
+     456: aload         20
+     458: dconst_0
+     459: ldc2_w        #1521               // double 0.5099999904632568d
+     462: dconst_0
+     463: invokevirtual #1270               // Method net/minecraft/world/phys/Vec3.add:(DDD)Lnet/minecraft/world/phys/Vec3;
+     466: astore        20
+     468: aload         9
+     470: new           #407                // class net/minecraft/world/phys/Vec3
+     473: dup
+     474: dconst_0
+     475: dconst_1
+     476: dconst_0
+     477: invokespecial #1434               // Method net/minecraft/world/phys/Vec3."<init>":(DDD)V
+     480: invokevirtual #1525               // Method net/minecraft/world/phys/Vec3.cross:(Lnet/minecraft/world/phys/Vec3;)Lnet/minecraft/world/phys/Vec3;
+     483: astore        24
+     485: aload         24
+     487: fload         21
+     489: ldc_w         #1039               // float 0.5f
+     492: fmul
+     493: f2d
+     494: invokevirtual #1465               // Method net/minecraft/world/phys/Vec3.scale:(D)Lnet/minecraft/world/phys/Vec3;
+     497: astore        25
+     499: aload         19
+     501: aload         25
+     503: invokevirtual #1528               // Method net/minecraft/world/phys/Vec3.subtract:(Lnet/minecraft/world/phys/Vec3;)Lnet/minecraft/world/phys/Vec3;
+     506: astore        26
+     508: aload         20
+     510: aload         25
+     512: invokevirtual #1528               // Method net/minecraft/world/phys/Vec3.subtract:(Lnet/minecraft/world/phys/Vec3;)Lnet/minecraft/world/phys/Vec3;
+     515: astore        27
+     517: aload         19
+     519: aload         25
+     521: invokevirtual #1510               // Method net/minecraft/world/phys/Vec3.add:(Lnet/minecraft/world/phys/Vec3;)Lnet/minecraft/world/phys/Vec3;
+     524: astore        28
+     526: aload         20
+     528: aload         25
+     530: invokevirtual #1510               // Method net/minecraft/world/phys/Vec3.add:(Lnet/minecraft/world/phys/Vec3;)Lnet/minecraft/world/phys/Vec3;
+     533: astore        29
+     535: aload_0
+     536: invokevirtual #264                // Method level:()Lnet/minecraft/world/level/Level;
+     539: aload_0
+     540: aload         23
+     542: invokevirtual #1532               // Method net/minecraft/world/level/Level.getCollisions:(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/phys/AABB;)Ljava/lang/Iterable;
+     545: astore        30
+     547: aload         30
+     549: invokeinterface #1538,  1         // InterfaceMethod java/lang/Iterable.spliterator:()Ljava/util/Spliterator;
+     554: iconst_0
+     555: invokestatic  #1544               // Method java/util/stream/StreamSupport.stream:(Ljava/util/Spliterator;Z)Ljava/util/stream/Stream;
+     558: invokedynamic #1563,  0           // InvokeDynamic #0:apply:()Ljava/util/function/Function;
+     563: invokeinterface #1569,  2         // InterfaceMethod java/util/stream/Stream.flatMap:(Ljava/util/function/Function;)Ljava/util/stream/Stream;
+     568: invokeinterface #1570,  1         // InterfaceMethod java/util/stream/Stream.iterator:()Ljava/util/Iterator;
+     573: astore        31
+     575: ldc_w         #1571               // float 1.4E-45f
+     578: fstore        33
+     580: aload         31
+     582: invokeinterface #337,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+     587: ifeq          792
+     590: aload         31
+     592: invokeinterface #341,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+     597: checkcast     #738                // class net/minecraft/world/phys/AABB
+     600: astore        35
+     602: aload         35
+     604: aload         26
+     606: aload         27
+     608: invokevirtual #1575               // Method net/minecraft/world/phys/AABB.intersects:(Lnet/minecraft/world/phys/Vec3;Lnet/minecraft/world/phys/Vec3;)Z
+     611: ifne          629
+     614: aload         35
+     616: aload         28
+     618: aload         29
+     620: invokevirtual #1575               // Method net/minecraft/world/phys/AABB.intersects:(Lnet/minecraft/world/phys/Vec3;Lnet/minecraft/world/phys/Vec3;)Z
+     623: ifne          629
+     626: goto          580
+     629: aload         35
+     631: getfield      #744                // Field net/minecraft/world/phys/AABB.maxY:D
+     634: d2f
+     635: fstore        33
+     637: aload         35
+     639: invokevirtual #1578               // Method net/minecraft/world/phys/AABB.getCenter:()Lnet/minecraft/world/phys/Vec3;
+     642: astore        32
+     644: aload         32
+     646: invokestatic  #1581               // Method net/minecraft/core/BlockPos.containing:(Lnet/minecraft/core/Position;)Lnet/minecraft/core/BlockPos;
+     649: astore        36
+     651: iconst_1
+     652: istore        37
+     654: iload         37
+     656: i2f
+     657: fload         17
+     659: fcmpg
+     660: ifge          789
+     663: aload         36
+     665: iload         37
+     667: invokevirtual #1584               // Method net/minecraft/core/BlockPos.above:(I)Lnet/minecraft/core/BlockPos;
+     670: astore        38
+     672: aload_0
+     673: invokevirtual #264                // Method level:()Lnet/minecraft/world/level/Level;
+     676: aload         38
+     678: invokevirtual #1479               // Method net/minecraft/world/level/Level.getBlockState:(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/block/state/BlockState;
+     681: astore        39
+     683: aload         39
+     685: aload_0
+     686: invokevirtual #264                // Method level:()Lnet/minecraft/world/level/Level;
+     689: aload         38
+     691: aload         12
+     693: invokevirtual #1485               // Method net/minecraft/world/level/block/state/BlockState.getCollisionShape:(Lnet/minecraft/world/level/BlockGetter;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/phys/shapes/CollisionContext;)Lnet/minecraft/world/phys/shapes/VoxelShape;
+     696: dup
+     697: astore        34
+     699: invokevirtual #1488               // Method net/minecraft/world/phys/shapes/VoxelShape.isEmpty:()Z
+     702: ifne          739
+     705: aload         34
+     707: getstatic     #1587               // Field net/minecraft/core/Direction$Axis.Y:Lnet/minecraft/core/Direction$Axis;
+     710: invokevirtual #1590               // Method net/minecraft/world/phys/shapes/VoxelShape.max:(Lnet/minecraft/core/Direction$Axis;)D
+     713: d2f
+     714: aload         38
+     716: invokevirtual #1592               // Method net/minecraft/core/BlockPos.getY:()I
+     719: i2f
+     720: fadd
+     721: fstore        33
+     723: fload         33
+     725: f2d
+     726: aload_0
+     727: invokevirtual #376                // Method getY:()D
+     730: dsub
+     731: fload         17
+     733: f2d
+     734: dcmpl
+     735: ifle          739
+     738: return
+     739: iload         37
+     741: iconst_1
+     742: if_icmple     783
+     745: aload         13
+     747: invokevirtual #1492               // Method net/minecraft/core/BlockPos.above:()Lnet/minecraft/core/BlockPos;
+     750: astore        13
+     752: aload_0
+     753: invokevirtual #264                // Method level:()Lnet/minecraft/world/level/Level;
+     756: aload         13
+     758: invokevirtual #1479               // Method net/minecraft/world/level/Level.getBlockState:(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/block/state/BlockState;
+     761: astore        40
+     763: aload         40
+     765: aload_0
+     766: invokevirtual #264                // Method level:()Lnet/minecraft/world/level/Level;
+     769: aload         13
+     771: aload         12
+     773: invokevirtual #1485               // Method net/minecraft/world/level/block/state/BlockState.getCollisionShape:(Lnet/minecraft/world/level/BlockGetter;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/phys/shapes/CollisionContext;)Lnet/minecraft/world/phys/shapes/VoxelShape;
+     776: invokevirtual #1488               // Method net/minecraft/world/phys/shapes/VoxelShape.isEmpty:()Z
+     779: ifne          783
+     782: return
+     783: iinc          37, 1
+     786: goto          654
+     789: goto          792
+     792: fload         33
+     794: ldc_w         #1571               // float 1.4E-45f
+     797: fcmpl
+     798: ifne          802
+     801: return
+     802: fload         33
+     804: f2d
+     805: aload_0
+     806: invokevirtual #376                // Method getY:()D
+     809: dsub
+     810: d2f
+     811: fstore        35
+     813: fload         35
+     815: ldc_w         #1039               // float 0.5f
+     818: fcmpg
+     819: ifle          830
+     822: fload         35
+     824: fload         17
+     826: fcmpl
+     827: ifle          831
+     830: return
+     831: aload_0
+     832: iconst_1
+     833: putfield      #1147               // Field autoJumpTime:I
+     836: return
+
+  protected boolean isHorizontalCollisionMinor(net.minecraft.world.phys.Vec3);
+    Code:
+       0: aload_0
+       1: invokevirtual #258                // Method getYRot:()F
+       4: ldc_w         #1452               // float 0.017453292f
+       7: fmul
+       8: fstore_2
+       9: fload_2
+      10: invokestatic  #1455               // Method net/minecraft/util/Mth.sin:(F)F
+      13: f2d
+      14: dstore_3
+      15: fload_2
+      16: invokestatic  #1458               // Method net/minecraft/util/Mth.cos:(F)F
+      19: f2d
+      20: dstore        5
+      22: aload_0
+      23: getfield      #294                // Field xxa:F
+      26: f2d
+      27: dload         5
+      29: dmul
+      30: aload_0
+      31: getfield      #297                // Field zza:F
+      34: f2d
+      35: dload_3
+      36: dmul
+      37: dsub
+      38: dstore        7
+      40: aload_0
+      41: getfield      #297                // Field zza:F
+      44: f2d
+      45: dload         5
+      47: dmul
+      48: aload_0
+      49: getfield      #294                // Field xxa:F
+      52: f2d
+      53: dload_3
+      54: dmul
+      55: dadd
+      56: dstore        9
+      58: dload         7
+      60: invokestatic  #401                // Method net/minecraft/util/Mth.square:(D)D
+      63: dload         9
+      65: invokestatic  #401                // Method net/minecraft/util/Mth.square:(D)D
+      68: dadd
+      69: dstore        11
+      71: aload_1
+      72: getfield      #410                // Field net/minecraft/world/phys/Vec3.x:D
+      75: invokestatic  #401                // Method net/minecraft/util/Mth.square:(D)D
+      78: aload_1
+      79: getfield      #415                // Field net/minecraft/world/phys/Vec3.z:D
+      82: invokestatic  #401                // Method net/minecraft/util/Mth.square:(D)D
+      85: dadd
+      86: dstore        13
+      88: dload         11
+      90: ldc2_w        #1635               // double 9.999999747378752E-6d
+      93: dcmpg
+      94: iflt          106
+      97: dload         13
+      99: ldc2_w        #1635               // double 9.999999747378752E-6d
+     102: dcmpg
+     103: ifge          108
+     106: iconst_0
+     107: ireturn
+     108: dload         7
+     110: aload_1
+     111: getfield      #410                // Field net/minecraft/world/phys/Vec3.x:D
+     114: dmul
+     115: dload         9
+     117: aload_1
+     118: getfield      #415                // Field net/minecraft/world/phys/Vec3.z:D
+     121: dmul
+     122: dadd
+     123: dstore        15
+     125: dload         15
+     127: dload         11
+     129: dload         13
+     131: dmul
+     132: invokestatic  #1639               // Method java/lang/Math.sqrt:(D)D
+     135: ddiv
+     136: invokestatic  #1642               // Method java/lang/Math.acos:(D)D
+     139: dstore        17
+     141: dload         17
+     143: ldc2_w        #78                 // double 0.13962633907794952d
+     146: dcmpg
+     147: ifge          154
+     150: iconst_1
+     151: goto          155
+     154: iconst_0
+     155: ireturn
+
+  private boolean canAutoJump();
+    Code:
+       0: aload_0
+       1: invokevirtual #1645               // Method isAutoJumpEnabled:()Z
+       4: ifeq          56
+       7: aload_0
+       8: getfield      #1147               // Field autoJumpTime:I
+      11: ifgt          56
+      14: aload_0
+      15: invokevirtual #282                // Method onGround:()Z
+      18: ifeq          56
+      21: aload_0
+      22: invokevirtual #1648               // Method isStayingOnGroundSurface:()Z
+      25: ifne          56
+      28: aload_0
+      29: invokevirtual #253                // Method isPassenger:()Z
+      32: ifne          56
+      35: aload_0
+      36: invokevirtual #1651               // Method isMoving:()Z
+      39: ifeq          56
+      42: aload_0
+      43: invokevirtual #1654               // Method getBlockJumpFactor:()F
+      46: f2d
+      47: dconst_1
+      48: dcmpl
+      49: iflt          56
+      52: iconst_1
+      53: goto          57
+      56: iconst_0
+      57: ireturn
+
+  private boolean isMoving();
+    Code:
+       0: aload_0
+       1: getfield      #299                // Field input:Lnet/minecraft/client/player/Input;
+       4: invokevirtual #1445               // Method net/minecraft/client/player/Input.getMoveVector:()Lnet/minecraft/world/phys/Vec2;
+       7: astore_1
+       8: aload_1
+       9: getfield      #1449               // Field net/minecraft/world/phys/Vec2.x:F
+      12: fconst_0
+      13: fcmpl
+      14: ifne          26
+      17: aload_1
+      18: getfield      #1451               // Field net/minecraft/world/phys/Vec2.y:F
+      21: fconst_0
+      22: fcmpl
+      23: ifeq          30
+      26: iconst_1
+      27: goto          31
+      30: iconst_0
+      31: ireturn
+
+  private boolean canStartSprinting();
+    Code:
+       0: aload_0
+       1: invokevirtual #458                // Method isSprinting:()Z
+       4: ifne          67
+       7: aload_0
+       8: invokevirtual #1106               // Method hasEnoughImpulseToStartSprinting:()Z
+      11: ifeq          67
+      14: aload_0
+      15: invokevirtual #1184               // Method hasEnoughFoodToStartSprinting:()Z
+      18: ifeq          67
+      21: aload_0
+      22: invokevirtual #835                // Method isUsingItem:()Z
+      25: ifne          67
+      28: aload_0
+      29: getstatic     #1657               // Field net/minecraft/world/effect/MobEffects.BLINDNESS:Lnet/minecraft/core/Holder;
+      32: invokevirtual #1365               // Method hasEffect:(Lnet/minecraft/core/Holder;)Z
+      35: ifne          67
+      38: aload_0
+      39: invokevirtual #253                // Method isPassenger:()Z
+      42: ifeq          56
+      45: aload_0
+      46: aload_0
+      47: invokevirtual #1161               // Method getVehicle:()Lnet/minecraft/world/entity/Entity;
+      50: invokevirtual #1660               // Method vehicleCanSprint:(Lnet/minecraft/world/entity/Entity;)Z
+      53: ifeq          67
+      56: aload_0
+      57: invokevirtual #898                // Method isFallFlying:()Z
+      60: ifne          67
+      63: iconst_1
+      64: goto          68
+      67: iconst_0
+      68: ireturn
+
+  private boolean vehicleCanSprint(net.minecraft.world.entity.Entity);
+    Code:
+       0: aload_1
+       1: invokevirtual #1663               // Method net/minecraft/world/entity/Entity.canSprint:()Z
+       4: ifeq          18
+       7: aload_1
+       8: invokevirtual #317                // Method net/minecraft/world/entity/Entity.isControlledByLocalInstance:()Z
+      11: ifeq          18
+      14: iconst_1
+      15: goto          19
+      18: iconst_0
+      19: ireturn
+
+  private boolean hasEnoughImpulseToStartSprinting();
+    Code:
+       0: ldc2_w        #1665               // double 0.8d
+       3: dstore_1
+       4: aload_0
+       5: invokevirtual #1165               // Method isUnderWater:()Z
+       8: ifeq          21
+      11: aload_0
+      12: getfield      #299                // Field input:Lnet/minecraft/client/player/Input;
+      15: invokevirtual #1181               // Method net/minecraft/client/player/Input.hasForwardImpulse:()Z
+      18: goto          41
+      21: aload_0
+      22: getfield      #299                // Field input:Lnet/minecraft/client/player/Input;
+      25: getfield      #1029               // Field net/minecraft/client/player/Input.forwardImpulse:F
+      28: f2d
+      29: ldc2_w        #1665               // double 0.8d
+      32: dcmpl
+      33: iflt          40
+      36: iconst_1
+      37: goto          41
+      40: iconst_0
+      41: ireturn
+
+  private boolean hasEnoughFoodToStartSprinting();
+    Code:
+       0: aload_0
+       1: invokevirtual #253                // Method isPassenger:()Z
+       4: ifne          32
+       7: aload_0
+       8: invokevirtual #1670               // Method getFoodData:()Lnet/minecraft/world/food/FoodData;
+      11: invokevirtual #1675               // Method net/minecraft/world/food/FoodData.getFoodLevel:()I
+      14: i2f
+      15: ldc_w         #1676               // float 6.0f
+      18: fcmpl
+      19: ifgt          32
+      22: aload_0
+      23: invokevirtual #586                // Method getAbilities:()Lnet/minecraft/world/entity/player/Abilities;
+      26: getfield      #1193               // Field net/minecraft/world/entity/player/Abilities.mayfly:Z
+      29: ifeq          36
+      32: iconst_1
+      33: goto          37
+      36: iconst_0
+      37: ireturn
+
+  public float getWaterVision();
+    Code:
+       0: aload_0
+       1: getstatic     #1250               // Field net/minecraft/tags/FluidTags.WATER:Lnet/minecraft/tags/TagKey;
+       4: invokevirtual #1254               // Method isEyeInFluid:(Lnet/minecraft/tags/TagKey;)Z
+       7: ifne          12
+      10: fconst_0
+      11: freturn
+      12: ldc_w         #1678               // float 600.0f
+      15: fstore_1
+      16: ldc_w         #609                // float 100.0f
+      19: fstore_2
+      20: aload_0
+      21: getfield      #1259               // Field waterVisionTime:I
+      24: i2f
+      25: ldc_w         #1678               // float 600.0f
+      28: fcmpl
+      29: iflt          34
+      32: fconst_1
+      33: freturn
+      34: aload_0
+      35: getfield      #1259               // Field waterVisionTime:I
+      38: i2f
+      39: ldc_w         #609                // float 100.0f
+      42: fdiv
+      43: fconst_0
+      44: fconst_1
+      45: invokestatic  #1380               // Method net/minecraft/util/Mth.clamp:(FFF)F
+      48: fstore_3
+      49: aload_0
+      50: getfield      #1259               // Field waterVisionTime:I
+      53: i2f
+      54: ldc_w         #609                // float 100.0f
+      57: fcmpg
+      58: ifge          65
+      61: fconst_0
+      62: goto          83
+      65: aload_0
+      66: getfield      #1259               // Field waterVisionTime:I
+      69: i2f
+      70: ldc_w         #609                // float 100.0f
+      73: fsub
+      74: ldc_w         #1679               // float 500.0f
+      77: fdiv
+      78: fconst_0
+      79: fconst_1
+      80: invokestatic  #1380               // Method net/minecraft/util/Mth.clamp:(FFF)F
+      83: fstore        4
+      85: fload_3
+      86: ldc           #72                 // float 0.6f
+      88: fmul
+      89: fload         4
+      91: ldc_w         #1680               // float 0.39999998f
+      94: fmul
+      95: fadd
+      96: freturn
+
+  public void onGameModeChanged(net.minecraft.world.level.GameType);
+    Code:
+       0: aload_1
+       1: getstatic     #1688               // Field net/minecraft/world/level/GameType.SPECTATOR:Lnet/minecraft/world/level/GameType;
+       4: if_acmpne     22
+       7: aload_0
+       8: aload_0
+       9: invokevirtual #405                // Method getDeltaMovement:()Lnet/minecraft/world/phys/Vec3;
+      12: getstatic     #1587               // Field net/minecraft/core/Direction$Axis.Y:Lnet/minecraft/core/Direction$Axis;
+      15: dconst_0
+      16: invokevirtual #1692               // Method net/minecraft/world/phys/Vec3.with:(Lnet/minecraft/core/Direction$Axis;D)Lnet/minecraft/world/phys/Vec3;
+      19: invokevirtual #1071               // Method setDeltaMovement:(Lnet/minecraft/world/phys/Vec3;)V
+      22: return
+
+  public boolean isUnderWater();
+    Code:
+       0: aload_0
+       1: getfield      #1696               // Field wasUnderwater:Z
+       4: ireturn
+
+  protected boolean updateIsUnderwater();
+    Code:
+       0: aload_0
+       1: getfield      #1696               // Field wasUnderwater:Z
+       4: istore_1
+       5: aload_0
+       6: invokespecial #1699               // Method net/minecraft/client/player/AbstractClientPlayer.updateIsUnderwater:()Z
+       9: istore_2
+      10: aload_0
+      11: invokevirtual #1257               // Method isSpectator:()Z
+      14: ifeq          22
+      17: aload_0
+      18: getfield      #1696               // Field wasUnderwater:Z
+      21: ireturn
+      22: iload_1
+      23: ifne          76
+      26: iload_2
+      27: ifeq          76
+      30: aload_0
+      31: invokevirtual #264                // Method level:()Lnet/minecraft/world/level/Level;
+      34: aload_0
+      35: invokevirtual #371                // Method getX:()D
+      38: aload_0
+      39: invokevirtual #376                // Method getY:()D
+      42: aload_0
+      43: invokevirtual #381                // Method getZ:()D
+      46: getstatic     #1702               // Field net/minecraft/sounds/SoundEvents.AMBIENT_UNDERWATER_ENTER:Lnet/minecraft/sounds/SoundEvent;
+      49: getstatic     #1707               // Field net/minecraft/sounds/SoundSource.AMBIENT:Lnet/minecraft/sounds/SoundSource;
+      52: fconst_1
+      53: fconst_1
+      54: iconst_0
+      55: invokevirtual #815                // Method net/minecraft/world/level/Level.playLocalSound:(DDDLnet/minecraft/sounds/SoundEvent;Lnet/minecraft/sounds/SoundSource;FFZ)V
+      58: aload_0
+      59: getfield      #154                // Field minecraft:Lnet/minecraft/client/Minecraft;
+      62: invokevirtual #172                // Method net/minecraft/client/Minecraft.getSoundManager:()Lnet/minecraft/client/sounds/SoundManager;
+      65: new           #52                 // class net/minecraft/client/resources/sounds/UnderwaterAmbientSoundInstances$UnderwaterAmbientSoundInstance
+      68: dup
+      69: aload_0
+      70: invokespecial #1708               // Method net/minecraft/client/resources/sounds/UnderwaterAmbientSoundInstances$UnderwaterAmbientSoundInstance."<init>":(Lnet/minecraft/client/player/LocalPlayer;)V
+      73: invokevirtual #232                // Method net/minecraft/client/sounds/SoundManager.play:(Lnet/minecraft/client/resources/sounds/SoundInstance;)V
+      76: iload_1
+      77: ifeq          112
+      80: iload_2
+      81: ifne          112
+      84: aload_0
+      85: invokevirtual #264                // Method level:()Lnet/minecraft/world/level/Level;
+      88: aload_0
+      89: invokevirtual #371                // Method getX:()D
+      92: aload_0
+      93: invokevirtual #376                // Method getY:()D
+      96: aload_0
+      97: invokevirtual #381                // Method getZ:()D
+     100: getstatic     #1711               // Field net/minecraft/sounds/SoundEvents.AMBIENT_UNDERWATER_EXIT:Lnet/minecraft/sounds/SoundEvent;
+     103: getstatic     #1707               // Field net/minecraft/sounds/SoundSource.AMBIENT:Lnet/minecraft/sounds/SoundSource;
+     106: fconst_1
+     107: fconst_1
+     108: iconst_0
+     109: invokevirtual #815                // Method net/minecraft/world/level/Level.playLocalSound:(DDDLnet/minecraft/sounds/SoundEvent;Lnet/minecraft/sounds/SoundSource;FFZ)V
+     112: aload_0
+     113: getfield      #1696               // Field wasUnderwater:Z
+     116: ireturn
+
+  public net.minecraft.world.phys.Vec3 getRopeHoldPosition(float);
+    Code:
+       0: aload_0
+       1: getfield      #154                // Field minecraft:Lnet/minecraft/client/Minecraft;
+       4: getfield      #430                // Field net/minecraft/client/Minecraft.options:Lnet/minecraft/client/Options;
+       7: invokevirtual #1717               // Method net/minecraft/client/Options.getCameraType:()Lnet/minecraft/client/CameraType;
+      10: invokevirtual #1722               // Method net/minecraft/client/CameraType.isFirstPerson:()Z
+      13: ifeq          119
+      16: fload_1
+      17: ldc_w         #1039               // float 0.5f
+      20: fmul
+      21: aload_0
+      22: invokevirtual #258                // Method getYRot:()F
+      25: aload_0
+      26: getfield      #1725               // Field yRotO:F
+      29: invokestatic  #1728               // Method net/minecraft/util/Mth.lerp:(FFF)F
+      32: ldc_w         #1452               // float 0.017453292f
+      35: fmul
+      36: fstore_2
+      37: fload_1
+      38: ldc_w         #1039               // float 0.5f
+      41: fmul
+      42: aload_0
+      43: invokevirtual #247                // Method getXRot:()F
+      46: aload_0
+      47: getfield      #1731               // Field xRotO:F
+      50: invokestatic  #1728               // Method net/minecraft/util/Mth.lerp:(FFF)F
+      53: ldc_w         #1452               // float 0.017453292f
+      56: fmul
+      57: fstore_3
+      58: aload_0
+      59: invokevirtual #1735               // Method getMainArm:()Lnet/minecraft/world/entity/HumanoidArm;
+      62: getstatic     #1741               // Field net/minecraft/world/entity/HumanoidArm.RIGHT:Lnet/minecraft/world/entity/HumanoidArm;
+      65: if_acmpne     74
+      68: ldc2_w        #1742               // double -1.0d
+      71: goto          75
+      74: dconst_1
+      75: dstore        4
+      77: new           #407                // class net/minecraft/world/phys/Vec3
+      80: dup
+      81: ldc2_w        #1744               // double 0.39d
+      84: dload         4
+      86: dmul
+      87: ldc2_w        #1746               // double -0.6d
+      90: ldc2_w        #1748               // double 0.3d
+      93: invokespecial #1434               // Method net/minecraft/world/phys/Vec3."<init>":(DDD)V
+      96: astore        6
+      98: aload         6
+     100: fload_3
+     101: fneg
+     102: invokevirtual #1752               // Method net/minecraft/world/phys/Vec3.xRot:(F)Lnet/minecraft/world/phys/Vec3;
+     105: fload_2
+     106: fneg
+     107: invokevirtual #1755               // Method net/minecraft/world/phys/Vec3.yRot:(F)Lnet/minecraft/world/phys/Vec3;
+     110: aload_0
+     111: fload_1
+     112: invokevirtual #1758               // Method getEyePosition:(F)Lnet/minecraft/world/phys/Vec3;
+     115: invokevirtual #1510               // Method net/minecraft/world/phys/Vec3.add:(Lnet/minecraft/world/phys/Vec3;)Lnet/minecraft/world/phys/Vec3;
+     118: areturn
+     119: aload_0
+     120: fload_1
+     121: invokespecial #1760               // Method net/minecraft/client/player/AbstractClientPlayer.getRopeHoldPosition:(F)Lnet/minecraft/world/phys/Vec3;
+     124: areturn
+
+  public void updateTutorialInventoryAction(net.minecraft.world.item.ItemStack, net.minecraft.world.item.ItemStack, net.minecraft.world.inventory.ClickAction);
+    Code:
+       0: aload_0
+       1: getfield      #154                // Field minecraft:Lnet/minecraft/client/Minecraft;
+       4: invokevirtual #1138               // Method net/minecraft/client/Minecraft.getTutorial:()Lnet/minecraft/client/tutorial/Tutorial;
+       7: aload_1
+       8: aload_2
+       9: aload_3
+      10: invokevirtual #1766               // Method net/minecraft/client/tutorial/Tutorial.onInventoryAction:(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/inventory/ClickAction;)V
+      13: return
+
+  public float getVisualRotationYInDegrees();
+    Code:
+       0: aload_0
+       1: invokevirtual #258                // Method getYRot:()F
+       4: freturn
+
+  private static java.util.stream.Stream lambda$updateAutoJump$0(net.minecraft.world.phys.shapes.VoxelShape);
+    Code:
+       0: aload_0
+       1: invokevirtual #1775               // Method net/minecraft/world/phys/shapes/VoxelShape.toAabbs:()Ljava/util/List;
+       4: invokeinterface #1778,  1         // InterfaceMethod java/util/List.stream:()Ljava/util/stream/Stream;
+       9: areturn
+
+  static {};
+    Code:
+       0: invokestatic  #1786               // Method com/mojang/logging/LogUtils.getLogger:()Lorg/slf4j/Logger;
+       3: putstatic     #1788               // Field LOGGER:Lorg/slf4j/Logger;
+       6: return
+}

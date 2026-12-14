@@ -1,0 +1,70 @@
+{
+  "version": "0.4.3",
+  "minecraft": "1.21.1",
+  "neoforge": "21.1.257",
+  "modId": "arcanum",
+  "createdUtc": "2026-10-11T23:07:34.7759850Z",
+  "jar": "D:\\ALTERAÇÕES DE MODS\\mine magic\\arcanum-irons-next-integration\\build\\libs\\arcanum-1.21.1-0.4.3.jar",
+  "sha256": "9CA082A36B2893ECF734F2E80B83930F46F394541AA4BE10695C7C3E80090F8F",
+  "bytes": 296471,
+  "artifact": {
+    "name": "arcanum-1.21.1-0.4.3.jar",
+    "path": "D:\\ALTERAÇÕES DE MODS\\mine magic\\arcanum-irons-next-integration\\build\\libs\\arcanum-1.21.1-0.4.3.jar",
+    "bytes": 296471,
+    "sha256": "9CA082A36B2893ECF734F2E80B83930F46F394541AA4BE10695C7C3E80090F8F"
+  },
+  "build": {
+    "command": "assemble --offline",
+    "success": true,
+    "seconds": 18,
+    "gameExecuted": false
+  },
+  "packageCheck": {
+    "success": true,
+    "mixinConfigs": [
+      "arcanum.mixins.json",
+      "arcanum.manacolor.mixins.json",
+      "arcanum.native-fireball.mixins.json",
+      "arcanum.manacolor.targetarea.mixins.json"
+    ],
+    "javaSourceCount": 98,
+    "foreignAssets": 0,
+    "bundledMods": 0
+  },
+  "customSpellIds": [
+    "arcanum:fireball",
+    "arcanum:crush",
+    "arcanum:hurricane",
+    "arcanum:fire_hurricane"
+  ],
+  "nativeTuningSpellIds": [
+    "irons_spellbooks:fireball"
+  ],
+  "included": [
+    "Backend 1.3",
+    "Native BOOK Fireball size/speed/range physical bridge",
+    "Native book Shift-right-click common trigger",
+    "Fireball auto RGB BOOK and SCROLL",
+    "Legacy color recovery",
+    "TargetArea RGB: Cleanse/Fortify/Scorch/HealingCircle",
+    "Arcanum Fireball",
+    "Crush",
+    "Hurricane",
+    "Fire Hurricane",
+    "60 robes single creative insertion"
+  ],
+  "pending": [
+    "Minecraft startup of combined mixins",
+    "Visual and multiplayer validation",
+    "Shaders",
+    "Knowledge/catalog/PST integration",
+    "Legacy wind and shield migration",
+    "Sable/Aeronautics integration and loose blocks"
+  ],
+  "installed": false,
+  "profileBaseline": {
+    "name": "arcanum-1.21.1-0.4.2.jar",
+    "bytes": 272306,
+    "sha256": "9AEE92C4276A51F777A4DE5C73FD9DF370D1662BE924AC71D178A7BE71DA69F2"
+  }
+}

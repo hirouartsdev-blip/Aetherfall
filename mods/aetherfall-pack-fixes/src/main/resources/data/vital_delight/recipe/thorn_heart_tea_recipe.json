@@ -1,0 +1,34 @@
+{
+  "type": "farmersdelight:cooking",
+  "recipe_book_tab": "drinks",
+  "ingredients": [
+    {
+      "item": "vital_herbs:needle_heart"
+    },
+    {
+      "item": "vital_herbs:razor_leaf"
+    }
+  ],
+  "result": {
+    "id": "vital_herbs:thorn_heart_tea"
+  },
+  "container": {
+    "id": "minecraft:glass_bottle"
+  },
+  "experience": 0.5,
+  "cookingtime": 200,
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "vital_delight"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "vital_herbs"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "farmersdelight"
+    }
+  ]
+}

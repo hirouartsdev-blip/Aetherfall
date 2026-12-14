@@ -1,0 +1,44 @@
+{
+  "status": "PASS",
+  "artifactSha256": "BEC2A833246A051425CE9C00CEEC913A9AC5F342557ED7266CF698A1E73981A0",
+  "time": "2026-10-10T23:01:24.1810814-03:00",
+  "minecraft": "1.21.1",
+  "testedNeoForge": "21.1.257",
+  "stagedArtifact": "D:\\ALTERAÇÕES DE MODS\\mine magic\\arcanum-visual-bridge\\runs\\visual-smoke\\mods\\IceAndFireCE-neoforge-2.0-beta.16-hiro-opt.1.jar",
+  "environment": "Isolated worlds with the Minezinho mod set; no user saves modified.",
+  "fire": {
+    "report": "D:\\ALTERAÇÕES DE MODS\\mine magic\\arcanum-visual-bridge\\docs\\validation\\fire-bec-final-mature\\report.json",
+    "reportSha256": "CF66F6DCC9BC1264D184BA2E630FEA0DB8E4B6DDF9AFE929314F0FC92DD7165B",
+    "cases": 4,
+    "verified": [
+      "24-block breath bound",
+      "near-target damage",
+      "wall blocks breath",
+      "unforced flight AI attacks real prey",
+      "animated open-mouth anchor",
+      "visible mature flame particles"
+    ],
+    "screenshotReviewed": "D:\\ALTERAÇÕES DE MODS\\mine magic\\arcanum-visual-bridge\\docs\\validation\\fire-bec-final-mature\\screenshots\\dragon-fire-automatic_hover.png"
+  },
+  "ecology": {
+    "report": "D:\\ALTERAÇÕES DE MODS\\mine magic\\arcanum-visual-bridge\\docs\\validation\\ecology-bec-final-profile\\report.json",
+    "reportSha256": "977DD015717A6A777897BBB503E3816124B65C84C007CEF2A9AE2462C2D138E7",
+    "cases": 7,
+    "verified": [
+      "single wild hatch",
+      "egg identity after pickup",
+      "walking and jumping scent trail",
+      "teleport breaks trail",
+      "real treasure transported without duplication",
+      "no female egg loot for three species",
+      "12 AI dragons under load"
+    ],
+    "medianMspt": 12.6412,
+    "p95Mspt": 29.1878
+  },
+  "limits": [
+    "No baseline comparison or percentage optimization claim.",
+    "Long-term natural courtship and nest aesthetics need play testing.",
+    "Performance depends on world density and other installed mods."
+  ]
+}

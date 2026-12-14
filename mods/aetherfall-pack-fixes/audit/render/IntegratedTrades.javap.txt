@@ -1,0 +1,236 @@
+Compiled from "StructureMapTradesEvents.java"
+public final class com.craisinlord.integrated_api.misc.maptrades.StructureMapTradesEvents {
+  private com.craisinlord.integrated_api.misc.maptrades.StructureMapTradesEvents();
+    Code:
+       0: aload_0
+       1: invokespecial #34                 // Method java/lang/Object."<init>":()V
+       4: return
+
+  public static void addVillagerTrades(com.craisinlord.integrated_api.events.RegisterVillagerTradesEvent);
+    Code:
+       0: getstatic     #47                 // Field net/minecraft/core/registries/BuiltInRegistries.VILLAGER_PROFESSION:Lnet/minecraft/core/DefaultedRegistry;
+       3: aload_0
+       4: invokevirtual #53                 // Method com/craisinlord/integrated_api/events/RegisterVillagerTradesEvent.type:()Lnet/minecraft/world/entity/npc/VillagerProfession;
+       7: invokeinterface #59,  2           // InterfaceMethod net/minecraft/core/DefaultedRegistry.getKey:(Ljava/lang/Object;)Lnet/minecraft/resources/ResourceLocation;
+      12: astore_1
+      13: aload_1
+      14: ifnull        181
+      17: getstatic     #65                 // Field com/craisinlord/integrated_api/misc/maptrades/StructureMapManager.STRUCTURE_MAP_MANAGER:Lcom/craisinlord/integrated_api/misc/maptrades/StructureMapManager;
+      20: getfield      #69                 // Field com/craisinlord/integrated_api/misc/maptrades/StructureMapManager.VILLAGER_MAP_TRADES:Ljava/util/Map;
+      23: aload_1
+      24: invokevirtual #75                 // Method net/minecraft/resources/ResourceLocation.toString:()Ljava/lang/String;
+      27: invokeinterface #79,  2           // InterfaceMethod java/util/Map.containsKey:(Ljava/lang/Object;)Z
+      32: ifeq          181
+      35: getstatic     #65                 // Field com/craisinlord/integrated_api/misc/maptrades/StructureMapManager.STRUCTURE_MAP_MANAGER:Lcom/craisinlord/integrated_api/misc/maptrades/StructureMapManager;
+      38: getfield      #69                 // Field com/craisinlord/integrated_api/misc/maptrades/StructureMapManager.VILLAGER_MAP_TRADES:Ljava/util/Map;
+      41: aload_1
+      42: invokevirtual #75                 // Method net/minecraft/resources/ResourceLocation.toString:()Ljava/lang/String;
+      45: invokeinterface #83,  2           // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+      50: checkcast     #85                 // class java/util/List
+      53: invokeinterface #89,  1           // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+      58: astore_2
+      59: aload_2
+      60: invokeinterface #95,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+      65: ifeq          181
+      68: aload_2
+      69: invokeinterface #99,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      74: checkcast     #101                // class com/craisinlord/integrated_api/misc/maptrades/VillagerMapObj
+      77: astore_3
+      78: getstatic     #105                // Field net/minecraft/core/registries/BuiltInRegistries.MAP_DECORATION_TYPE:Lnet/minecraft/core/Registry;
+      81: getstatic     #110                // Field net/minecraft/core/registries/Registries.MAP_DECORATION_TYPE:Lnet/minecraft/resources/ResourceKey;
+      84: aload_3
+      85: getfield      #114                // Field com/craisinlord/integrated_api/misc/maptrades/VillagerMapObj.mapIcon:Ljava/lang/String;
+      88: invokestatic  #118                // Method net/minecraft/resources/ResourceLocation.tryParse:(Ljava/lang/String;)Lnet/minecraft/resources/ResourceLocation;
+      91: invokestatic  #124                // Method net/minecraft/resources/ResourceKey.create:(Lnet/minecraft/resources/ResourceKey;Lnet/minecraft/resources/ResourceLocation;)Lnet/minecraft/resources/ResourceKey;
+      94: invokeinterface #130,  2          // InterfaceMethod net/minecraft/core/Registry.getHolderOrThrow:(Lnet/minecraft/resources/ResourceKey;)Lnet/minecraft/core/Holder$Reference;
+      99: astore        4
+     101: goto          137
+     104: astore        5
+     106: getstatic     #136                // Field com/craisinlord/integrated_api/IntegratedAPI.LOGGER:Lorg/apache/logging/log4j/Logger;
+     109: aload         5
+     111: invokeinterface #142,  2          // InterfaceMethod org/apache/logging/log4j/Logger.error:(Ljava/lang/Object;)V
+     116: getstatic     #105                // Field net/minecraft/core/registries/BuiltInRegistries.MAP_DECORATION_TYPE:Lnet/minecraft/core/Registry;
+     119: invokeinterface #146,  1          // InterfaceMethod net/minecraft/core/Registry.holders:()Ljava/util/stream/Stream;
+     124: invokeinterface #152,  1          // InterfaceMethod java/util/stream/Stream.findFirst:()Ljava/util/Optional;
+     129: invokevirtual #156                // Method java/util/Optional.get:()Ljava/lang/Object;
+     132: checkcast     #7                  // class net/minecraft/core/Holder$Reference
+     135: astore        4
+     137: aload_0
+     138: aload_3
+     139: getfield      #160                // Field com/craisinlord/integrated_api/misc/maptrades/VillagerMapObj.tradeLevel:I
+     142: new           #12                 // class com/craisinlord/integrated_api/misc/maptrades/StructureSpecificMaps$TreasureMapForEmeralds
+     145: dup
+     146: aload_3
+     147: getfield      #163                // Field com/craisinlord/integrated_api/misc/maptrades/VillagerMapObj.emeraldsRequired:I
+     150: aload_3
+     151: getfield      #166                // Field com/craisinlord/integrated_api/misc/maptrades/VillagerMapObj.structure:Ljava/lang/String;
+     154: aload_3
+     155: getfield      #169                // Field com/craisinlord/integrated_api/misc/maptrades/VillagerMapObj.mapName:Ljava/lang/String;
+     158: aload         4
+     160: aload_3
+     161: getfield      #172                // Field com/craisinlord/integrated_api/misc/maptrades/VillagerMapObj.tradesAllowed:I
+     164: aload_3
+     165: getfield      #175                // Field com/craisinlord/integrated_api/misc/maptrades/VillagerMapObj.xpReward:I
+     168: aload_3
+     169: getfield      #178                // Field com/craisinlord/integrated_api/misc/maptrades/VillagerMapObj.spawnRegionSearchRadius:I
+     172: invokespecial #181                // Method com/craisinlord/integrated_api/misc/maptrades/StructureSpecificMaps$TreasureMapForEmeralds."<init>":(ILjava/lang/String;Ljava/lang/String;Lnet/minecraft/core/Holder$Reference;III)V
+     175: invokevirtual #185                // Method com/craisinlord/integrated_api/events/RegisterVillagerTradesEvent.addTrade:(ILnet/minecraft/world/entity/npc/VillagerTrades$ItemListing;)V
+     178: goto          59
+     181: return
+    Exception table:
+       from    to  target type
+          78   101   104   Class java/lang/Exception
+
+  public static void addWanderingTrades(com.craisinlord.integrated_api.events.RegisterWanderingTradesEvent);
+    Code:
+       0: getstatic     #65                 // Field com/craisinlord/integrated_api/misc/maptrades/StructureMapManager.STRUCTURE_MAP_MANAGER:Lcom/craisinlord/integrated_api/misc/maptrades/StructureMapManager;
+       3: getfield      #200                // Field com/craisinlord/integrated_api/misc/maptrades/StructureMapManager.WANDERING_TRADER_MAP_TRADES:Ljava/util/Map;
+       6: invokeinterface #204,  1          // InterfaceMethod java/util/Map.entrySet:()Ljava/util/Set;
+      11: invokeinterface #207,  1          // InterfaceMethod java/util/Set.iterator:()Ljava/util/Iterator;
+      16: astore_1
+      17: aload_1
+      18: invokeinterface #95,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+      23: ifeq          250
+      26: aload_1
+      27: invokeinterface #99,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      32: checkcast     #22                 // class java/util/Map$Entry
+      35: astore_2
+      36: aload_2
+      37: invokeinterface #210,  1          // InterfaceMethod java/util/Map$Entry.getValue:()Ljava/lang/Object;
+      42: checkcast     #85                 // class java/util/List
+      45: invokeinterface #89,  1           // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+      50: astore_3
+      51: aload_3
+      52: invokeinterface #95,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+      57: ifeq          247
+      60: aload_3
+      61: invokeinterface #99,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      66: checkcast     #29                 // class com/craisinlord/integrated_api/misc/maptrades/WanderingTraderMapObj
+      69: astore        4
+      71: getstatic     #105                // Field net/minecraft/core/registries/BuiltInRegistries.MAP_DECORATION_TYPE:Lnet/minecraft/core/Registry;
+      74: getstatic     #110                // Field net/minecraft/core/registries/Registries.MAP_DECORATION_TYPE:Lnet/minecraft/resources/ResourceKey;
+      77: aload         4
+      79: getfield      #211                // Field com/craisinlord/integrated_api/misc/maptrades/WanderingTraderMapObj.mapIcon:Ljava/lang/String;
+      82: invokestatic  #118                // Method net/minecraft/resources/ResourceLocation.tryParse:(Ljava/lang/String;)Lnet/minecraft/resources/ResourceLocation;
+      85: invokestatic  #124                // Method net/minecraft/resources/ResourceKey.create:(Lnet/minecraft/resources/ResourceKey;Lnet/minecraft/resources/ResourceLocation;)Lnet/minecraft/resources/ResourceKey;
+      88: invokeinterface #130,  2          // InterfaceMethod net/minecraft/core/Registry.getHolderOrThrow:(Lnet/minecraft/resources/ResourceKey;)Lnet/minecraft/core/Holder$Reference;
+      93: astore        5
+      95: goto          131
+      98: astore        6
+     100: getstatic     #136                // Field com/craisinlord/integrated_api/IntegratedAPI.LOGGER:Lorg/apache/logging/log4j/Logger;
+     103: aload         6
+     105: invokeinterface #142,  2          // InterfaceMethod org/apache/logging/log4j/Logger.error:(Ljava/lang/Object;)V
+     110: getstatic     #105                // Field net/minecraft/core/registries/BuiltInRegistries.MAP_DECORATION_TYPE:Lnet/minecraft/core/Registry;
+     113: invokeinterface #146,  1          // InterfaceMethod net/minecraft/core/Registry.holders:()Ljava/util/stream/Stream;
+     118: invokeinterface #152,  1          // InterfaceMethod java/util/stream/Stream.findFirst:()Ljava/util/Optional;
+     123: invokevirtual #156                // Method java/util/Optional.get:()Ljava/lang/Object;
+     126: checkcast     #7                  // class net/minecraft/core/Holder$Reference
+     129: astore        5
+     131: aload_2
+     132: invokeinterface #215,  1          // InterfaceMethod java/util/Map$Entry.getKey:()Ljava/lang/Object;
+     137: getstatic     #219                // Field com/craisinlord/integrated_api/misc/maptrades/WanderingTraderMapObj$TRADE_TYPE.RARE:Lcom/craisinlord/integrated_api/misc/maptrades/WanderingTraderMapObj$TRADE_TYPE;
+     140: if_acmpne     189
+     143: aload_0
+     144: new           #12                 // class com/craisinlord/integrated_api/misc/maptrades/StructureSpecificMaps$TreasureMapForEmeralds
+     147: dup
+     148: aload         4
+     150: getfield      #220                // Field com/craisinlord/integrated_api/misc/maptrades/WanderingTraderMapObj.emeraldsRequired:I
+     153: aload         4
+     155: getfield      #221                // Field com/craisinlord/integrated_api/misc/maptrades/WanderingTraderMapObj.structure:Ljava/lang/String;
+     158: aload         4
+     160: getfield      #222                // Field com/craisinlord/integrated_api/misc/maptrades/WanderingTraderMapObj.mapName:Ljava/lang/String;
+     163: aload         5
+     165: aload         4
+     167: getfield      #223                // Field com/craisinlord/integrated_api/misc/maptrades/WanderingTraderMapObj.tradesAllowed:I
+     170: aload         4
+     172: getfield      #224                // Field com/craisinlord/integrated_api/misc/maptrades/WanderingTraderMapObj.xpReward:I
+     175: aload         4
+     177: getfield      #225                // Field com/craisinlord/integrated_api/misc/maptrades/WanderingTraderMapObj.spawnRegionSearchRadius:I
+     180: invokespecial #181                // Method com/craisinlord/integrated_api/misc/maptrades/StructureSpecificMaps$TreasureMapForEmeralds."<init>":(ILjava/lang/String;Ljava/lang/String;Lnet/minecraft/core/Holder$Reference;III)V
+     183: invokevirtual #229                // Method com/craisinlord/integrated_api/events/RegisterWanderingTradesEvent.addRareTrade:(Lnet/minecraft/world/entity/npc/VillagerTrades$ItemListing;)V
+     186: goto          244
+     189: aload_2
+     190: invokeinterface #215,  1          // InterfaceMethod java/util/Map$Entry.getKey:()Ljava/lang/Object;
+     195: getstatic     #232                // Field com/craisinlord/integrated_api/misc/maptrades/WanderingTraderMapObj$TRADE_TYPE.COMMON:Lcom/craisinlord/integrated_api/misc/maptrades/WanderingTraderMapObj$TRADE_TYPE;
+     198: if_acmpne     244
+     201: aload_0
+     202: new           #12                 // class com/craisinlord/integrated_api/misc/maptrades/StructureSpecificMaps$TreasureMapForEmeralds
+     205: dup
+     206: aload         4
+     208: getfield      #220                // Field com/craisinlord/integrated_api/misc/maptrades/WanderingTraderMapObj.emeraldsRequired:I
+     211: aload         4
+     213: getfield      #221                // Field com/craisinlord/integrated_api/misc/maptrades/WanderingTraderMapObj.structure:Ljava/lang/String;
+     216: aload         4
+     218: getfield      #222                // Field com/craisinlord/integrated_api/misc/maptrades/WanderingTraderMapObj.mapName:Ljava/lang/String;
+     221: aload         5
+     223: aload         4
+     225: getfield      #223                // Field com/craisinlord/integrated_api/misc/maptrades/WanderingTraderMapObj.tradesAllowed:I
+     228: aload         4
+     230: getfield      #224                // Field com/craisinlord/integrated_api/misc/maptrades/WanderingTraderMapObj.xpReward:I
+     233: aload         4
+     235: getfield      #225                // Field com/craisinlord/integrated_api/misc/maptrades/WanderingTraderMapObj.spawnRegionSearchRadius:I
+     238: invokespecial #181                // Method com/craisinlord/integrated_api/misc/maptrades/StructureSpecificMaps$TreasureMapForEmeralds."<init>":(ILjava/lang/String;Ljava/lang/String;Lnet/minecraft/core/Holder$Reference;III)V
+     241: invokevirtual #229                // Method com/craisinlord/integrated_api/events/RegisterWanderingTradesEvent.addRareTrade:(Lnet/minecraft/world/entity/npc/VillagerTrades$ItemListing;)V
+     244: goto          51
+     247: goto          17
+     250: return
+    Exception table:
+       from    to  target type
+          71    95    98   Class java/lang/Exception
+}
+Compiled from "VillagerMapObj.java"
+public class com.craisinlord.integrated_api.misc.maptrades.VillagerMapObj {
+  public final java.lang.String structure;
+
+  public final java.lang.String mapIcon;
+
+  public final java.lang.String mapName;
+
+  public final int tradeLevel;
+
+  public final int emeraldsRequired;
+
+  public final int tradesAllowed;
+
+  public final int xpReward;
+
+  public final int spawnRegionSearchRadius;
+
+  public com.craisinlord.integrated_api.misc.maptrades.VillagerMapObj(java.lang.String, java.lang.String, java.lang.String, int, int, int, int, int);
+    Code:
+       0: aload_0
+       1: invokespecial #21                 // Method java/lang/Object."<init>":()V
+       4: aload_0
+       5: aload_1
+       6: putfield      #23                 // Field structure:Ljava/lang/String;
+       9: aload_0
+      10: aload_2
+      11: putfield      #25                 // Field mapIcon:Ljava/lang/String;
+      14: aload_0
+      15: aload_3
+      16: putfield      #27                 // Field mapName:Ljava/lang/String;
+      19: aload_0
+      20: iload         4
+      22: putfield      #29                 // Field tradeLevel:I
+      25: aload_0
+      26: iload         5
+      28: putfield      #31                 // Field emeraldsRequired:I
+      31: aload_0
+      32: iload         6
+      34: putfield      #33                 // Field tradesAllowed:I
+      37: aload_0
+      38: iload         7
+      40: putfield      #35                 // Field xpReward:I
+      43: aload_0
+      44: iload         8
+      46: putfield      #37                 // Field spawnRegionSearchRadius:I
+      49: return
+}
+Compiled from "StructureSpecificMaps.java"
+public class com.craisinlord.integrated_api.misc.maptrades.StructureSpecificMaps {
+  public com.craisinlord.integrated_api.misc.maptrades.StructureSpecificMaps();
+    Code:
+       0: aload_0
+       1: invokespecial #12                 // Method java/lang/Object."<init>":()V
+       4: return
+}

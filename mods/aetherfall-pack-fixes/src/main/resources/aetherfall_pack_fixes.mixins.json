@@ -1,0 +1,10 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "dev.aetherfall.packfixes.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "plugin": "dev.aetherfall.packfixes.compat.PackFixesMixinPlugin",
+  "mixins": ["csa.CsaPlacementMixin", "csa.CsaConfigRegistrationMixin", "csa.CsaConfigValueMutationMixin"],
+  "client": [],
+  "injectors": {"defaultRequire": 1}
+}

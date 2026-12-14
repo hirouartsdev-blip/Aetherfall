@@ -1,0 +1,2625 @@
+{
+  "Status": "INSTALLED",
+  "CheckedAtUtc": "2026-10-11T23:13:19.6408413Z",
+  "Profile": "C:\\Users\\Alan\\curseforge\\minecraft\\Instances\\Minezinho",
+  "Backup": "C:\\Users\\Alan\\curseforge\\minecraft\\Instances\\Minezinho\\arcanum-backups\\install-0.4.3-20261011-201319-624",
+  "NewJar": "arcanum-1.21.1-0.4.3.jar",
+  "NewHash": "9CA082A36B2893ECF734F2E80B83930F46F394541AA4BE10695C7C3E80090F8F",
+  "OriginalAddons": [
+    {
+      "Name": "arcanum-1.21.1-0.4.2.jar",
+      "OriginalPath": "C:\\Users\\Alan\\curseforge\\minecraft\\Instances\\Minezinho\\mods\\arcanum-1.21.1-0.4.2.jar",
+      "Sha256": "9AEE92C4276A51F777A4DE5C73FD9DF370D1662BE924AC71D178A7BE71DA69F2",
+      "Bytes": 272306,
+      "ModId": "arcanum",
+      "Version": "1.21.1-0.4.2"
+    }
+  ],
+  "ReleaseManifest": "D:\\ALTERAÇÕES DE MODS\\mine magic\\arcanum-irons-next-integration\\docs\\RELEASE_0_4_3.json",
+  "ReleaseManifestSha256": "F74FDF9F904E100302B252E5A417A9DE317298986D3732A0B0805C00D0FD8F15",
+  "NewBytes": 296471,
+  "ExpectedBaseline": {
+    "Name": "arcanum-1.21.1-0.4.2.jar",
+    "Version": "1.21.1-0.4.2",
+    "Sha256": "9AEE92C4276A51F777A4DE5C73FD9DF370D1662BE924AC71D178A7BE71DA69F2"
+  },
+  "Scope": "Only the verified Arcanum core JAR; the separate skill-tree addon, other mods, configurations, and worlds are preserved.",
+  "SaveSnapshot": {
+    "Status": "VERIFIED",
+    "Source": "C:\\Users\\Alan\\curseforge\\minecraft\\Instances\\Minezinho\\saves",
+    "Destination": "C:\\Users\\Alan\\curseforge\\minecraft\\Instances\\Minezinho\\arcanum-backups\\install-0.4.3-20261011-201319-624\\saves",
+    "FileCount": 517,
+    "Bytes": 213455386,
+    "Files": [
+      {
+        "RelativePath": "New World\\essential-world-settings.json",
+        "Bytes": 123,
+        "Sha256": "631A416945EC70301AB719333CF5166D5D723E87ED39277DD283A2F05552F324"
+      },
+      {
+        "RelativePath": "New World\\icon.png",
+        "Bytes": 10062,
+        "Sha256": "A80C7ABD5F555E306E819B0D1E6B7C690946CA7958DE627FEBC0C6AB89F55123"
+      },
+      {
+        "RelativePath": "New World\\level.dat",
+        "Bytes": 165686,
+        "Sha256": "CB5FEFE38C42400E5B46C2AB64002E3331E04EBA741259D0A95E5B2AAE98371C"
+      },
+      {
+        "RelativePath": "New World\\level.dat_old",
+        "Bytes": 165698,
+        "Sha256": "71FE2218CC978D0052F861C1993EC597DCB9C3FB7B82B7248AD6765CD6327DC8"
+      },
+      {
+        "RelativePath": "New World\\mfix_stronghold_cache_v2.nbt",
+        "Bytes": 717,
+        "Sha256": "D7EDD093B167579863E056A94FE7A9977F4EB60449232C372C8ADBC43E787B61"
+      },
+      {
+        "RelativePath": "New World\\session.lock",
+        "Bytes": 3,
+        "Sha256": "51643361C79ECAEF25A8DE802DE24F570BA25D9C2DF1D22D94FADE11B4F466CC"
+      },
+      {
+        "RelativePath": "New World\\xaeromap.txt",
+        "Bytes": 12,
+        "Sha256": "B271B16616DF7D0C156DAC2DE4886B631AC2C34B0621749A51A1B16A0FAEDACD"
+      },
+      {
+        "RelativePath": "New World\\advancements\\6b98e8fe-2b1b-4160-98b2-d1f313286ed3.json",
+        "Bytes": 1061154,
+        "Sha256": "F7D752F97EDA7C9B4956CECE929A17572ED88413470B6A1EDE89EEFBA8031013"
+      },
+      {
+        "RelativePath": "New World\\data\\aAtlasGlobalMarkers.dat",
+        "Bytes": 70,
+        "Sha256": "9E94081E29DC3BC9E7B655CC3872195462D9DB2196C157B8243F81E2D54E7CEA"
+      },
+      {
+        "RelativePath": "New World\\data\\aAtlasTiles.dat",
+        "Bytes": 65,
+        "Sha256": "15173ACBE985AB91ECB057FCEDFFFFA984697E78EBDEEE94BE00F13E2097D783"
+      },
+      {
+        "RelativePath": "New World\\data\\aeronautics_unloaded_balloons.dat",
+        "Bytes": 191,
+        "Sha256": "B459E8B34AAA8113A91796523A7D670A32DAF5A86CE3AF8AE0F04066D40DB1AF"
+      },
+      {
+        "RelativePath": "New World\\data\\alexsmobs_world_data.dat",
+        "Bytes": 89,
+        "Sha256": "F83C0DE05A463DFE2685DBDB729BC1FE896B9C21F7B5D71529537C5A92A2E339"
+      },
+      {
+        "RelativePath": "New World\\data\\an_redstone_signals.dat",
+        "Bytes": 63,
+        "Sha256": "EA29815FECCD253DA0E95342F955BBBD4CB156C39596533EB8911F40AEC43BDE"
+      },
+      {
+        "RelativePath": "New World\\data\\cataclysm_world_data.dat",
+        "Bytes": 84,
+        "Sha256": "C7C3277C76F50CFC64A898C6F6FEDDE93962F1666AAFE30B6B3B2B840BBA168F"
+      },
+      {
+        "RelativePath": "New World\\data\\citadel_world_data.dat",
+        "Bytes": 81,
+        "Sha256": "C168EE63F8B23C63873515628AA747CC159D90A3E5B572A91533AB3F54A543FD"
+      },
+      {
+        "RelativePath": "New World\\data\\goblintraders_goblin_trader_spawner.dat",
+        "Bytes": 81,
+        "Sha256": "B2EB6747D6B47136B71E553B62DB9D600173B150FA2A2DCEFA4A1A6CEA22770D"
+      },
+      {
+        "RelativePath": "New World\\data\\irons_lib_data.dat",
+        "Bytes": 12581,
+        "Sha256": "E73FBB57F00446400A0A4DF73A3245EC17B94F4A3BA85964E82FA8858DF61C8A"
+      },
+      {
+        "RelativePath": "New World\\data\\neoforge_data_attachments.dat",
+        "Bytes": 48,
+        "Sha256": "95486BD4CBD73D4D98F343E42A5792EF5315214015ACCA508842844D73247562"
+      },
+      {
+        "RelativePath": "New World\\data\\raids.dat",
+        "Bytes": 90,
+        "Sha256": "0F6B49C4853E2B750D29DB173C2C35214D25D45E917F58FA4B10FD953B9720B9"
+      },
+      {
+        "RelativePath": "New World\\data\\random_sequences.dat",
+        "Bytes": 2226,
+        "Sha256": "33807760B1A600B2D5238E0936249C2DE6A8179E2D26772EEB56F50CBBAC1F5B"
+      },
+      {
+        "RelativePath": "New World\\data\\sable_sub_level_force_load_tickets.dat",
+        "Bytes": 60,
+        "Sha256": "5105F1578AE279F091856DD93C5572CC919619B7C485F1FCB00466E5ABDBB287"
+      },
+      {
+        "RelativePath": "New World\\data\\sable_sub_level_occupancy.dat",
+        "Bytes": 436,
+        "Sha256": "E3C56A0E817CEF388EF1A90B191041B11BC2A66129CDFEC9D01BF1280C5E7AFA"
+      },
+      {
+        "RelativePath": "New World\\data\\sable_tracking_points.dat",
+        "Bytes": 248,
+        "Sha256": "A1067F08C6E927EF629931F2460C22D8BF208F3331D5F16F193F7E3E54838B97"
+      },
+      {
+        "RelativePath": "New World\\data\\scoreboard.dat",
+        "Bytes": 214,
+        "Sha256": "B457E68C75E0BF40AD7AF3D339B2B89F725D9317632B7619BECAABE8D911B567"
+      },
+      {
+        "RelativePath": "New World\\data\\sophisticatedbackpacks.dat",
+        "Bytes": 87,
+        "Sha256": "F0753914F83A9ED5ED12B765D802F21254848AB38C86A93B3F114425ECBC7EAD"
+      },
+      {
+        "RelativePath": "New World\\data\\waystones.dat",
+        "Bytes": 294,
+        "Sha256": "71CACEC25D96C0E9AE3B6D7B9CEA7C263367EE9FD27CC51F04068EBBE09A21C9"
+      },
+      {
+        "RelativePath": "New World\\data\\collective\\itemnametranslation.txt",
+        "Bytes": 12,
+        "Sha256": "76107CDE8FA84741012BA9F19FC823EEBBDFE7C568261D5D72072303AE314927"
+      },
+      {
+        "RelativePath": "New World\\DIM-1\\data\\aAtlasTiles.dat",
+        "Bytes": 65,
+        "Sha256": "15173ACBE985AB91ECB057FCEDFFFFA984697E78EBDEEE94BE00F13E2097D783"
+      },
+      {
+        "RelativePath": "New World\\DIM-1\\data\\aeronautics_unloaded_balloons.dat",
+        "Bytes": 82,
+        "Sha256": "B27D0E711C333E4A2B53A9FD7E43BCBEEF48D4A9A1AAB4851EA1C59C85DD7C70"
+      },
+      {
+        "RelativePath": "New World\\DIM-1\\data\\an_redstone_signals.dat",
+        "Bytes": 63,
+        "Sha256": "EA29815FECCD253DA0E95342F955BBBD4CB156C39596533EB8911F40AEC43BDE"
+      },
+      {
+        "RelativePath": "New World\\DIM-1\\data\\goblintraders_vein_goblin_trader_spawner.dat",
+        "Bytes": 81,
+        "Sha256": "B2EB6747D6B47136B71E553B62DB9D600173B150FA2A2DCEFA4A1A6CEA22770D"
+      },
+      {
+        "RelativePath": "New World\\DIM-1\\data\\neoforge_data_attachments.dat",
+        "Bytes": 48,
+        "Sha256": "95486BD4CBD73D4D98F343E42A5792EF5315214015ACCA508842844D73247562"
+      },
+      {
+        "RelativePath": "New World\\DIM-1\\data\\raids.dat",
+        "Bytes": 90,
+        "Sha256": "0F6B49C4853E2B750D29DB173C2C35214D25D45E917F58FA4B10FD953B9720B9"
+      },
+      {
+        "RelativePath": "New World\\DIM-1\\data\\sable_sub_level_force_load_tickets.dat",
+        "Bytes": 60,
+        "Sha256": "5105F1578AE279F091856DD93C5572CC919619B7C485F1FCB00466E5ABDBB287"
+      },
+      {
+        "RelativePath": "New World\\DIM1\\data\\aAtlasTiles.dat",
+        "Bytes": 65,
+        "Sha256": "15173ACBE985AB91ECB057FCEDFFFFA984697E78EBDEEE94BE00F13E2097D783"
+      },
+      {
+        "RelativePath": "New World\\DIM1\\data\\aeronautics_unloaded_balloons.dat",
+        "Bytes": 82,
+        "Sha256": "B27D0E711C333E4A2B53A9FD7E43BCBEEF48D4A9A1AAB4851EA1C59C85DD7C70"
+      },
+      {
+        "RelativePath": "New World\\DIM1\\data\\an_redstone_signals.dat",
+        "Bytes": 63,
+        "Sha256": "EA29815FECCD253DA0E95342F955BBBD4CB156C39596533EB8911F40AEC43BDE"
+      },
+      {
+        "RelativePath": "New World\\DIM1\\data\\neoforge_data_attachments.dat",
+        "Bytes": 48,
+        "Sha256": "95486BD4CBD73D4D98F343E42A5792EF5315214015ACCA508842844D73247562"
+      },
+      {
+        "RelativePath": "New World\\DIM1\\data\\raids_end.dat",
+        "Bytes": 90,
+        "Sha256": "0F6B49C4853E2B750D29DB173C2C35214D25D45E917F58FA4B10FD953B9720B9"
+      },
+      {
+        "RelativePath": "New World\\DIM1\\data\\sable_sub_level_force_load_tickets.dat",
+        "Bytes": 60,
+        "Sha256": "5105F1578AE279F091856DD93C5572CC919619B7C485F1FCB00466E5ABDBB287"
+      },
+      {
+        "RelativePath": "New World\\dimensions\\irons_spellbooks\\pocket_dimension\\data\\aAtlasTiles.dat",
+        "Bytes": 65,
+        "Sha256": "15173ACBE985AB91ECB057FCEDFFFFA984697E78EBDEEE94BE00F13E2097D783"
+      },
+      {
+        "RelativePath": "New World\\dimensions\\irons_spellbooks\\pocket_dimension\\data\\aeronautics_unloaded_balloons.dat",
+        "Bytes": 82,
+        "Sha256": "B27D0E711C333E4A2B53A9FD7E43BCBEEF48D4A9A1AAB4851EA1C59C85DD7C70"
+      },
+      {
+        "RelativePath": "New World\\dimensions\\irons_spellbooks\\pocket_dimension\\data\\an_redstone_signals.dat",
+        "Bytes": 63,
+        "Sha256": "EA29815FECCD253DA0E95342F955BBBD4CB156C39596533EB8911F40AEC43BDE"
+      },
+      {
+        "RelativePath": "New World\\dimensions\\irons_spellbooks\\pocket_dimension\\data\\neoforge_data_attachments.dat",
+        "Bytes": 48,
+        "Sha256": "95486BD4CBD73D4D98F343E42A5792EF5315214015ACCA508842844D73247562"
+      },
+      {
+        "RelativePath": "New World\\dimensions\\irons_spellbooks\\pocket_dimension\\data\\raids.dat",
+        "Bytes": 90,
+        "Sha256": "0F6B49C4853E2B750D29DB173C2C35214D25D45E917F58FA4B10FD953B9720B9"
+      },
+      {
+        "RelativePath": "New World\\dimensions\\irons_spellbooks\\pocket_dimension\\data\\sable_sub_level_force_load_tickets.dat",
+        "Bytes": 60,
+        "Sha256": "5105F1578AE279F091856DD93C5572CC919619B7C485F1FCB00466E5ABDBB287"
+      },
+      {
+        "RelativePath": "New World\\entities\\r.-1.-1.mca",
+        "Bytes": 36864,
+        "Sha256": "E4A3D47036F694E1167F1189F87C2638AF5D710B776242146D94C6238F217BEF"
+      },
+      {
+        "RelativePath": "New World\\entities\\r.-1.0.mca",
+        "Bytes": 393216,
+        "Sha256": "5AD52084DBA248A9C7A8CD45FBE37311F8AEA219C1CCD10933B8702748E1907A"
+      },
+      {
+        "RelativePath": "New World\\entities\\r.0.-1.mca",
+        "Bytes": 331776,
+        "Sha256": "0DF7FA88BBFB52D7628F4354A73592BA253225B842CBDB39DFB15C491FB329D1"
+      },
+      {
+        "RelativePath": "New World\\entities\\r.0.0.mca",
+        "Bytes": 512000,
+        "Sha256": "90A930C28AECD19250A0FB314D50B876B03DB18B680FB915FDAB086C661B09AF"
+      },
+      {
+        "RelativePath": "New World\\entities\\r.1.-1.mca",
+        "Bytes": 69632,
+        "Sha256": "E403EFEDEB4C8483494779B1F32286DA5CE517EFEEB87147C928ED5583834DBE"
+      },
+      {
+        "RelativePath": "New World\\entities\\r.1.0.mca",
+        "Bytes": 61440,
+        "Sha256": "9E0976DE25836D06A6A468A2D822034232AF00EE8AC84D6DCE323E132A57057D"
+      },
+      {
+        "RelativePath": "New World\\entities\\r.40001.40006.mca",
+        "Bytes": 0,
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "RelativePath": "New World\\entities\\r.40001.40010.mca",
+        "Bytes": 0,
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "RelativePath": "New World\\entities\\r.40002.40002.mca",
+        "Bytes": 16384,
+        "Sha256": "5960F585BD97CE7114FD2D418EDF2870BAAA6DA2B25EABF3A56864B3AF5D482F"
+      },
+      {
+        "RelativePath": "New World\\entities\\r.40002.40006.mca",
+        "Bytes": 16384,
+        "Sha256": "F8A3F9239E5CA24176C06C4FF92B3B0D0D05F05A4EEC806FC79F6445878AC5B9"
+      },
+      {
+        "RelativePath": "New World\\entities\\r.40002.40010.mca",
+        "Bytes": 16384,
+        "Sha256": "29A82A88142566184C5018E8202C91EA19F06B51AF5BB3A64F601B029E3E98A6"
+      },
+      {
+        "RelativePath": "New World\\entities\\r.40002.40014.mca",
+        "Bytes": 0,
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "RelativePath": "New World\\playerdata\\6b98e8fe-2b1b-4160-98b2-d1f313286ed3.dat",
+        "Bytes": 161649,
+        "Sha256": "3FDB61261A2F22696D0AECF073CAD9FFF70348696D1B818A13E0CC137C06AF73"
+      },
+      {
+        "RelativePath": "New World\\playerdata\\6b98e8fe-2b1b-4160-98b2-d1f313286ed3.dat_old",
+        "Bytes": 161660,
+        "Sha256": "20AD022C3B150DD03C3FBE4002929C3FDA996DBA50CF6D0AD08341F1705DB806"
+      },
+      {
+        "RelativePath": "New World\\poi\\r.-1.-1.mca",
+        "Bytes": 32768,
+        "Sha256": "CDC7EDFC5333AF825BBE6D0AA2BC19403202084FD860B91F8F0983E6A4CE3660"
+      },
+      {
+        "RelativePath": "New World\\poi\\r.-1.0.mca",
+        "Bytes": 69632,
+        "Sha256": "8B55F0BC3BB7CD85BEE5783B522DD39D223DA245D0E46E7A31F7CC47EEF9E29A"
+      },
+      {
+        "RelativePath": "New World\\poi\\r.-1.1.mca",
+        "Bytes": 0,
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "RelativePath": "New World\\poi\\r.0.-1.mca",
+        "Bytes": 20480,
+        "Sha256": "6A27E1A2209F4DBB96F1B13083DA9621F1F441CA2E0FB64F839CB1B81E7DA579"
+      },
+      {
+        "RelativePath": "New World\\poi\\r.0.0.mca",
+        "Bytes": 40960,
+        "Sha256": "69E48FAA076F403A54CCD4A74BDF08837F3340DBF70E3014B034987CAB0D814A"
+      },
+      {
+        "RelativePath": "New World\\poi\\r.0.1.mca",
+        "Bytes": 0,
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "RelativePath": "New World\\poi\\r.1.-1.mca",
+        "Bytes": 16384,
+        "Sha256": "98BF4D5C17A70911FDF4C3C3D378EED4A288AB5A0DA229F0248DC91193322FAA"
+      },
+      {
+        "RelativePath": "New World\\poi\\r.1.0.mca",
+        "Bytes": 49152,
+        "Sha256": "96233615E899AEB40C660060EAD9776D4415A2C04049432ACFD6736BBBBD0E0A"
+      },
+      {
+        "RelativePath": "New World\\region\\r.-1.-1.mca",
+        "Bytes": 4087808,
+        "Sha256": "D64C1BD850055FF42989ED17F5257685E20F9A4B9AFDFF0995C6E030F625209B"
+      },
+      {
+        "RelativePath": "New World\\region\\r.-1.-2.mca",
+        "Bytes": 0,
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "RelativePath": "New World\\region\\r.-1.0.mca",
+        "Bytes": 7020544,
+        "Sha256": "A65CD50B19BAFDBBC9088EB4DFBB4175A0CCF3F51A0BF5FDC0423F297B7A053F"
+      },
+      {
+        "RelativePath": "New World\\region\\r.-1.1.mca",
+        "Bytes": 516096,
+        "Sha256": "98693FEAAA2CC3327A35DB75B301D43421E8DE9050AFD71976769559955D8874"
+      },
+      {
+        "RelativePath": "New World\\region\\r.-2.-1.mca",
+        "Bytes": 0,
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "RelativePath": "New World\\region\\r.-2.-2.mca",
+        "Bytes": 0,
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "RelativePath": "New World\\region\\r.-2.0.mca",
+        "Bytes": 0,
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "RelativePath": "New World\\region\\r.-2.1.mca",
+        "Bytes": 0,
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "RelativePath": "New World\\region\\r.0.-1.mca",
+        "Bytes": 7544832,
+        "Sha256": "521E6B2D45923DB166C5E23A10A6DA348EF7148FAC65C949AADCEE6AEF395A67"
+      },
+      {
+        "RelativePath": "New World\\region\\r.0.-2.mca",
+        "Bytes": 0,
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "RelativePath": "New World\\region\\r.0.0.mca",
+        "Bytes": 8744960,
+        "Sha256": "A21E56116009D08155B753C9836D97860D34F3859163C7EB0F6B8E7E1B97EC06"
+      },
+      {
+        "RelativePath": "New World\\region\\r.0.1.mca",
+        "Bytes": 565248,
+        "Sha256": "ECA8ADD8A148D339240F56D5AECE17341DAE10F2E8E8717CE1F7A9B9FEE0421A"
+      },
+      {
+        "RelativePath": "New World\\region\\r.1.-1.mca",
+        "Bytes": 3801088,
+        "Sha256": "8651CAE973EBA37C1BA1CF53CCA55B1E45C2958B28DF741DA8B11A5B47F46D06"
+      },
+      {
+        "RelativePath": "New World\\region\\r.1.-2.mca",
+        "Bytes": 0,
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "RelativePath": "New World\\region\\r.1.0.mca",
+        "Bytes": 4472832,
+        "Sha256": "330FC8F1C9AFBECF8766A03DAF15324CD93520AC93F3F3F71EC5846648AE2E25"
+      },
+      {
+        "RelativePath": "New World\\region\\r.1.1.mca",
+        "Bytes": 0,
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "RelativePath": "New World\\region\\r.2.-1.mca",
+        "Bytes": 0,
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "RelativePath": "New World\\region\\r.2.-2.mca",
+        "Bytes": 0,
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "RelativePath": "New World\\region\\r.2.0.mca",
+        "Bytes": 0,
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "RelativePath": "New World\\region\\r.2.1.mca",
+        "Bytes": 0,
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "RelativePath": "New World\\serverconfig\\readme.txt",
+        "Bytes": 469,
+        "Sha256": "B1022AB932F8F0EA0CF78D9F312E95B85A4F96F59CA430E63F9A435E512D1186"
+      },
+      {
+        "RelativePath": "New World\\stats\\6b98e8fe-2b1b-4160-98b2-d1f313286ed3.json",
+        "Bytes": 1039,
+        "Sha256": "A6D52C5B1C2987FF668AA065354972BDA0416EC56CD2DD0B636B280A517B5CCC"
+      },
+      {
+        "RelativePath": "New World\\sublevels\\r.-1.-1.slvlr",
+        "Bytes": 4096,
+        "Sha256": "AD7FACB2586FC6E966C004D7D1D16B024F5805FF7CB47C7A85DABD8B48892CA7"
+      },
+      {
+        "RelativePath": "New World\\sublevels\\r.-1.0.0.slvls",
+        "Bytes": 4096,
+        "Sha256": "AD7FACB2586FC6E966C004D7D1D16B024F5805FF7CB47C7A85DABD8B48892CA7"
+      },
+      {
+        "RelativePath": "New World\\sublevels\\r.-1.0.slvlr",
+        "Bytes": 4096,
+        "Sha256": "AD7FACB2586FC6E966C004D7D1D16B024F5805FF7CB47C7A85DABD8B48892CA7"
+      },
+      {
+        "RelativePath": "New World\\sublevels\\r.0.-1.0.slvls",
+        "Bytes": 16384,
+        "Sha256": "96957F13901553B32C7C6616C092C3A96AD212CFE5E885B829A53E06818CFD99"
+      },
+      {
+        "RelativePath": "New World\\sublevels\\r.0.-1.slvlr",
+        "Bytes": 4352,
+        "Sha256": "76F493AAFEF0266A3BD4C83EEB690D9846B39573D023006030151C6248333881"
+      },
+      {
+        "RelativePath": "New World\\sublevels\\r.0.0.0.slvls",
+        "Bytes": 12288,
+        "Sha256": "ED76F1212027FA3F129F2CEC376D3662488FD1B03B118BE0690B994064842E63"
+      },
+      {
+        "RelativePath": "New World\\sublevels\\r.0.0.slvlr",
+        "Bytes": 4352,
+        "Sha256": "1BFB4E8F3DACC99881260E200FA2AF61BB30CCAEB74E407A43D35F046D4F34BB"
+      },
+      {
+        "RelativePath": "New World\\sublevels\\r.1.-1.slvlr",
+        "Bytes": 4096,
+        "Sha256": "AD7FACB2586FC6E966C004D7D1D16B024F5805FF7CB47C7A85DABD8B48892CA7"
+      },
+      {
+        "RelativePath": "New World\\sublevels\\r.1.0.slvlr",
+        "Bytes": 4096,
+        "Sha256": "AD7FACB2586FC6E966C004D7D1D16B024F5805FF7CB47C7A85DABD8B48892CA7"
+      },
+      {
+        "RelativePath": "Novo mundo\\essential-world-settings.json",
+        "Bytes": 123,
+        "Sha256": "631A416945EC70301AB719333CF5166D5D723E87ED39277DD283A2F05552F324"
+      },
+      {
+        "RelativePath": "Novo mundo\\icon.png",
+        "Bytes": 8838,
+        "Sha256": "4877D442DF572A468CF748E73D767E050895EBFF2EB5535E4C7A3DF06DCC41E9"
+      },
+      {
+        "RelativePath": "Novo mundo\\level.dat",
+        "Bytes": 174579,
+        "Sha256": "CB4990D5138F1AE54C1F0BA671C581ADDC66CE7AB1B55365A65E0CD89F762D67"
+      },
+      {
+        "RelativePath": "Novo mundo\\level.dat_old",
+        "Bytes": 174577,
+        "Sha256": "AE104205F3695533842B5F6A2CE71F338A9E184E03BF912794285AE035F1A51E"
+      },
+      {
+        "RelativePath": "Novo mundo\\mfix_stronghold_cache_v2.nbt",
+        "Bytes": 705,
+        "Sha256": "F04319069790C14835EAAC3A052FF2D118DFEA0495101EF9C3809827CE27FD38"
+      },
+      {
+        "RelativePath": "Novo mundo\\session.lock",
+        "Bytes": 3,
+        "Sha256": "51643361C79ECAEF25A8DE802DE24F570BA25D9C2DF1D22D94FADE11B4F466CC"
+      },
+      {
+        "RelativePath": "Novo mundo\\advancements\\6b98e8fe-2b1b-4160-98b2-d1f313286ed3.json",
+        "Bytes": 1107512,
+        "Sha256": "03C21C40C1CC869F345292DB9D07FDD5CA65034DE7307BE0265075EC5B57150B"
+      },
+      {
+        "RelativePath": "Novo mundo\\data\\aAtlasGlobalMarkers.dat",
+        "Bytes": 70,
+        "Sha256": "9E94081E29DC3BC9E7B655CC3872195462D9DB2196C157B8243F81E2D54E7CEA"
+      },
+      {
+        "RelativePath": "Novo mundo\\data\\aAtlasTiles.dat",
+        "Bytes": 154,
+        "Sha256": "FFB01D8364213E9479CEA63CFC3D1D63215468DA268EE7CC783B29543C6484BC"
+      },
+      {
+        "RelativePath": "Novo mundo\\data\\aeronautics_unloaded_balloons.dat",
+        "Bytes": 82,
+        "Sha256": "B27D0E711C333E4A2B53A9FD7E43BCBEEF48D4A9A1AAB4851EA1C59C85DD7C70"
+      },
+      {
+        "RelativePath": "Novo mundo\\data\\alexsmobs_world_data.dat",
+        "Bytes": 89,
+        "Sha256": "F83C0DE05A463DFE2685DBDB729BC1FE896B9C21F7B5D71529537C5A92A2E339"
+      },
+      {
+        "RelativePath": "Novo mundo\\data\\an_redstone_signals.dat",
+        "Bytes": 63,
+        "Sha256": "EA29815FECCD253DA0E95342F955BBBD4CB156C39596533EB8911F40AEC43BDE"
+      },
+      {
+        "RelativePath": "Novo mundo\\data\\arcanum_mana_origins.dat",
+        "Bytes": 169,
+        "Sha256": "9200306E56B4D753147334BF97C291BCB02CE252BFA1AFC116BB2101F2797151"
+      },
+      {
+        "RelativePath": "Novo mundo\\data\\citadel_world_data.dat",
+        "Bytes": 81,
+        "Sha256": "C168EE63F8B23C63873515628AA747CC159D90A3E5B572A91533AB3F54A543FD"
+      },
+      {
+        "RelativePath": "Novo mundo\\data\\DistantHorizons.sqlite",
+        "Bytes": 18849792,
+        "Sha256": "DB6FE9F74429BFCEB721FF33E66AC791F3C285B4E905530F99FAFA40B206E773"
+      },
+      {
+        "RelativePath": "Novo mundo\\data\\goblintraders_goblin_trader_spawner.dat",
+        "Bytes": 81,
+        "Sha256": "5DA1D11621873CD48A149C217D8138EE9919F0A490C4886436495BD02FD8A420"
+      },
+      {
+        "RelativePath": "Novo mundo\\data\\irons_lib_data.dat",
+        "Bytes": 12580,
+        "Sha256": "E203D5D2B7078489A04EAC8981E960BEFE98D1784A7F5FA78DE6380AB21D5AEA"
+      },
+      {
+        "RelativePath": "Novo mundo\\data\\neoforge_data_attachments.dat",
+        "Bytes": 48,
+        "Sha256": "95486BD4CBD73D4D98F343E42A5792EF5315214015ACCA508842844D73247562"
+      },
+      {
+        "RelativePath": "Novo mundo\\data\\raids.dat",
+        "Bytes": 90,
+        "Sha256": "C35EF4D08E8C703D62B3826667D4F962A26B7D9F8D00075DFB847ACE5309FEB5"
+      },
+      {
+        "RelativePath": "Novo mundo\\data\\random_sequences.dat",
+        "Bytes": 1056,
+        "Sha256": "F24D58D381BB97B4AE91C7F11E8D11A789B2982AA6050F73E1F466180B40D7CE"
+      },
+      {
+        "RelativePath": "Novo mundo\\data\\sable_sub_level_force_load_tickets.dat",
+        "Bytes": 60,
+        "Sha256": "5105F1578AE279F091856DD93C5572CC919619B7C485F1FCB00466E5ABDBB287"
+      },
+      {
+        "RelativePath": "Novo mundo\\data\\scoreboard.dat",
+        "Bytes": 214,
+        "Sha256": "B457E68C75E0BF40AD7AF3D339B2B89F725D9317632B7619BECAABE8D911B567"
+      },
+      {
+        "RelativePath": "Novo mundo\\data\\sophisticatedbackpacks.dat",
+        "Bytes": 87,
+        "Sha256": "F0753914F83A9ED5ED12B765D802F21254848AB38C86A93B3F114425ECBC7EAD"
+      },
+      {
+        "RelativePath": "Novo mundo\\data\\collective\\itemnametranslation.txt",
+        "Bytes": 12,
+        "Sha256": "76107CDE8FA84741012BA9F19FC823EEBBDFE7C568261D5D72072303AE314927"
+      },
+      {
+        "RelativePath": "Novo mundo\\DIM-1\\data\\aAtlasTiles.dat",
+        "Bytes": 65,
+        "Sha256": "15173ACBE985AB91ECB057FCEDFFFFA984697E78EBDEEE94BE00F13E2097D783"
+      },
+      {
+        "RelativePath": "Novo mundo\\DIM-1\\data\\aeronautics_unloaded_balloons.dat",
+        "Bytes": 82,
+        "Sha256": "B27D0E711C333E4A2B53A9FD7E43BCBEEF48D4A9A1AAB4851EA1C59C85DD7C70"
+      },
+      {
+        "RelativePath": "Novo mundo\\DIM-1\\data\\an_redstone_signals.dat",
+        "Bytes": 63,
+        "Sha256": "EA29815FECCD253DA0E95342F955BBBD4CB156C39596533EB8911F40AEC43BDE"
+      },
+      {
+        "RelativePath": "Novo mundo\\DIM-1\\data\\DistantHorizons.sqlite",
+        "Bytes": 61440,
+        "Sha256": "55DB1CD7490A4062CBE558930C7D0933AB154C68496477A2D3D2EBBF25EBAD6D"
+      },
+      {
+        "RelativePath": "Novo mundo\\DIM-1\\data\\goblintraders_vein_goblin_trader_spawner.dat",
+        "Bytes": 81,
+        "Sha256": "5DA1D11621873CD48A149C217D8138EE9919F0A490C4886436495BD02FD8A420"
+      },
+      {
+        "RelativePath": "Novo mundo\\DIM-1\\data\\neoforge_data_attachments.dat",
+        "Bytes": 48,
+        "Sha256": "95486BD4CBD73D4D98F343E42A5792EF5315214015ACCA508842844D73247562"
+      },
+      {
+        "RelativePath": "Novo mundo\\DIM-1\\data\\raids.dat",
+        "Bytes": 90,
+        "Sha256": "C35EF4D08E8C703D62B3826667D4F962A26B7D9F8D00075DFB847ACE5309FEB5"
+      },
+      {
+        "RelativePath": "Novo mundo\\DIM-1\\data\\sable_sub_level_force_load_tickets.dat",
+        "Bytes": 60,
+        "Sha256": "5105F1578AE279F091856DD93C5572CC919619B7C485F1FCB00466E5ABDBB287"
+      },
+      {
+        "RelativePath": "Novo mundo\\DIM1\\data\\aAtlasTiles.dat",
+        "Bytes": 65,
+        "Sha256": "15173ACBE985AB91ECB057FCEDFFFFA984697E78EBDEEE94BE00F13E2097D783"
+      },
+      {
+        "RelativePath": "Novo mundo\\DIM1\\data\\aeronautics_unloaded_balloons.dat",
+        "Bytes": 82,
+        "Sha256": "B27D0E711C333E4A2B53A9FD7E43BCBEEF48D4A9A1AAB4851EA1C59C85DD7C70"
+      },
+      {
+        "RelativePath": "Novo mundo\\DIM1\\data\\an_redstone_signals.dat",
+        "Bytes": 63,
+        "Sha256": "EA29815FECCD253DA0E95342F955BBBD4CB156C39596533EB8911F40AEC43BDE"
+      },
+      {
+        "RelativePath": "Novo mundo\\DIM1\\data\\DistantHorizons.sqlite",
+        "Bytes": 61440,
+        "Sha256": "9A67FEF4C30E2AF904E7C1AA7FCEE178CAEB9B322CB66F63D3C7B1E741FFFD47"
+      },
+      {
+        "RelativePath": "Novo mundo\\DIM1\\data\\neoforge_data_attachments.dat",
+        "Bytes": 48,
+        "Sha256": "95486BD4CBD73D4D98F343E42A5792EF5315214015ACCA508842844D73247562"
+      },
+      {
+        "RelativePath": "Novo mundo\\DIM1\\data\\raids_end.dat",
+        "Bytes": 90,
+        "Sha256": "C35EF4D08E8C703D62B3826667D4F962A26B7D9F8D00075DFB847ACE5309FEB5"
+      },
+      {
+        "RelativePath": "Novo mundo\\DIM1\\data\\sable_sub_level_force_load_tickets.dat",
+        "Bytes": 60,
+        "Sha256": "5105F1578AE279F091856DD93C5572CC919619B7C485F1FCB00466E5ABDBB287"
+      },
+      {
+        "RelativePath": "Novo mundo\\dimensions\\iceandfire\\dread_land\\data\\aAtlasTiles.dat",
+        "Bytes": 65,
+        "Sha256": "15173ACBE985AB91ECB057FCEDFFFFA984697E78EBDEEE94BE00F13E2097D783"
+      },
+      {
+        "RelativePath": "Novo mundo\\dimensions\\iceandfire\\dread_land\\data\\aeronautics_unloaded_balloons.dat",
+        "Bytes": 82,
+        "Sha256": "B27D0E711C333E4A2B53A9FD7E43BCBEEF48D4A9A1AAB4851EA1C59C85DD7C70"
+      },
+      {
+        "RelativePath": "Novo mundo\\dimensions\\iceandfire\\dread_land\\data\\an_redstone_signals.dat",
+        "Bytes": 63,
+        "Sha256": "EA29815FECCD253DA0E95342F955BBBD4CB156C39596533EB8911F40AEC43BDE"
+      },
+      {
+        "RelativePath": "Novo mundo\\dimensions\\iceandfire\\dread_land\\data\\DistantHorizons.sqlite",
+        "Bytes": 61440,
+        "Sha256": "9A67FEF4C30E2AF904E7C1AA7FCEE178CAEB9B322CB66F63D3C7B1E741FFFD47"
+      },
+      {
+        "RelativePath": "Novo mundo\\dimensions\\iceandfire\\dread_land\\data\\neoforge_data_attachments.dat",
+        "Bytes": 48,
+        "Sha256": "95486BD4CBD73D4D98F343E42A5792EF5315214015ACCA508842844D73247562"
+      },
+      {
+        "RelativePath": "Novo mundo\\dimensions\\iceandfire\\dread_land\\data\\raids.dat",
+        "Bytes": 90,
+        "Sha256": "C35EF4D08E8C703D62B3826667D4F962A26B7D9F8D00075DFB847ACE5309FEB5"
+      },
+      {
+        "RelativePath": "Novo mundo\\dimensions\\iceandfire\\dread_land\\data\\sable_sub_level_force_load_tickets.dat",
+        "Bytes": 60,
+        "Sha256": "5105F1578AE279F091856DD93C5572CC919619B7C485F1FCB00466E5ABDBB287"
+      },
+      {
+        "RelativePath": "Novo mundo\\dimensions\\irons_spellbooks\\pocket_dimension\\data\\aAtlasTiles.dat",
+        "Bytes": 65,
+        "Sha256": "15173ACBE985AB91ECB057FCEDFFFFA984697E78EBDEEE94BE00F13E2097D783"
+      },
+      {
+        "RelativePath": "Novo mundo\\dimensions\\irons_spellbooks\\pocket_dimension\\data\\aeronautics_unloaded_balloons.dat",
+        "Bytes": 82,
+        "Sha256": "B27D0E711C333E4A2B53A9FD7E43BCBEEF48D4A9A1AAB4851EA1C59C85DD7C70"
+      },
+      {
+        "RelativePath": "Novo mundo\\dimensions\\irons_spellbooks\\pocket_dimension\\data\\an_redstone_signals.dat",
+        "Bytes": 63,
+        "Sha256": "EA29815FECCD253DA0E95342F955BBBD4CB156C39596533EB8911F40AEC43BDE"
+      },
+      {
+        "RelativePath": "Novo mundo\\dimensions\\irons_spellbooks\\pocket_dimension\\data\\DistantHorizons.sqlite",
+        "Bytes": 61440,
+        "Sha256": "55DB1CD7490A4062CBE558930C7D0933AB154C68496477A2D3D2EBBF25EBAD6D"
+      },
+      {
+        "RelativePath": "Novo mundo\\dimensions\\irons_spellbooks\\pocket_dimension\\data\\neoforge_data_attachments.dat",
+        "Bytes": 48,
+        "Sha256": "95486BD4CBD73D4D98F343E42A5792EF5315214015ACCA508842844D73247562"
+      },
+      {
+        "RelativePath": "Novo mundo\\dimensions\\irons_spellbooks\\pocket_dimension\\data\\raids.dat",
+        "Bytes": 90,
+        "Sha256": "C35EF4D08E8C703D62B3826667D4F962A26B7D9F8D00075DFB847ACE5309FEB5"
+      },
+      {
+        "RelativePath": "Novo mundo\\dimensions\\irons_spellbooks\\pocket_dimension\\data\\sable_sub_level_force_load_tickets.dat",
+        "Bytes": 60,
+        "Sha256": "5105F1578AE279F091856DD93C5572CC919619B7C485F1FCB00466E5ABDBB287"
+      },
+      {
+        "RelativePath": "Novo mundo\\entities\\r.-1.-1.mca",
+        "Bytes": 282624,
+        "Sha256": "10C5C4D020E25ABEFD54C142BF17B11DF26AD65C6DFDD79BCC6D471C527B892D"
+      },
+      {
+        "RelativePath": "Novo mundo\\entities\\r.-1.0.mca",
+        "Bytes": 163840,
+        "Sha256": "F0A383BF29C827DCA2FA60A84BEA8D145CF134693C02FEA80EB84CEF04B63D1C"
+      },
+      {
+        "RelativePath": "Novo mundo\\entities\\r.-1.1.mca",
+        "Bytes": 16384,
+        "Sha256": "4A7E5C93BCB07F67FFB170B76FC0E2BC6D84F395CACFCDCE866F0B4096889EE1"
+      },
+      {
+        "RelativePath": "Novo mundo\\entities\\r.0.-1.mca",
+        "Bytes": 143360,
+        "Sha256": "72360FE7374125D9A53B5F296F3D99C8ADA60648AFC3589C4794D0D6DE9A4ADC"
+      },
+      {
+        "RelativePath": "Novo mundo\\entities\\r.0.0.mca",
+        "Bytes": 520192,
+        "Sha256": "3A6EA785282E6A8E069B404ECB3F98557C7CC02ACF287723D8AC0D36FA206916"
+      },
+      {
+        "RelativePath": "Novo mundo\\entities\\r.0.1.mca",
+        "Bytes": 73728,
+        "Sha256": "AB037086635B049B6186C5D3D08C809FA25DD24C183A1F174D8B5A670707932F"
+      },
+      {
+        "RelativePath": "Novo mundo\\playerdata\\6b98e8fe-2b1b-4160-98b2-d1f313286ed3.dat",
+        "Bytes": 170392,
+        "Sha256": "DE6244CAFBCA873E9BD4CF313DAD2D157650F450D01DE1BEA037DF7DBA4D21D7"
+      },
+      {
+        "RelativePath": "Novo mundo\\playerdata\\6b98e8fe-2b1b-4160-98b2-d1f313286ed3.dat_old",
+        "Bytes": 170389,
+        "Sha256": "0BDD88663245E64F9EAE5F982860F85358A41E4F1C64C59DF3C425705409BA94"
+      },
+      {
+        "RelativePath": "Novo mundo\\poi\\r.-1.-1.mca",
+        "Bytes": 40960,
+        "Sha256": "2B1474A15ED627ED47B68AA8BE76824AF8A7B19F18B552F28BDDB6CEA39F04FE"
+      },
+      {
+        "RelativePath": "Novo mundo\\poi\\r.-1.0.mca",
+        "Bytes": 36864,
+        "Sha256": "F8D195287101A64A6553362EC562DFAE74242D30D0F64B07CD38C58648A408CD"
+      },
+      {
+        "RelativePath": "Novo mundo\\poi\\r.-1.1.mca",
+        "Bytes": 0,
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "RelativePath": "Novo mundo\\poi\\r.0.-1.mca",
+        "Bytes": 20480,
+        "Sha256": "47D4A6B26DDACB5732F96818DC23BEFCC7C8016271FF5D5E009A67B41CC153A0"
+      },
+      {
+        "RelativePath": "Novo mundo\\poi\\r.0.0.mca",
+        "Bytes": 40960,
+        "Sha256": "2F3F7C5BCBEF0D49CEBA04D8595659BD160DB340EA12BFCF714831B2838E835D"
+      },
+      {
+        "RelativePath": "Novo mundo\\poi\\r.0.1.mca",
+        "Bytes": 16384,
+        "Sha256": "F48F73071152F819C5DDF6196CB844DDE051F28A8735726FC08C0D09C72E7E84"
+      },
+      {
+        "RelativePath": "Novo mundo\\poi\\r.1.-1.mca",
+        "Bytes": 0,
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "RelativePath": "Novo mundo\\poi\\r.1.0.mca",
+        "Bytes": 0,
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "RelativePath": "Novo mundo\\poi\\r.1.1.mca",
+        "Bytes": 0,
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "RelativePath": "Novo mundo\\region\\r.-1.-1.mca",
+        "Bytes": 6385664,
+        "Sha256": "1A1C6F8C71E84CBBE79E1E408EE2D0D85C223E450E59DDD8CF122D4C48ED3E10"
+      },
+      {
+        "RelativePath": "Novo mundo\\region\\r.-1.-2.mca",
+        "Bytes": 0,
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "RelativePath": "Novo mundo\\region\\r.-1.-3.mca",
+        "Bytes": 0,
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "RelativePath": "Novo mundo\\region\\r.-1.0.mca",
+        "Bytes": 6492160,
+        "Sha256": "6A71C7CF19C0FDEA8C4093D06B7C4E675D81E972D94E3870BABFF05CE39C3F47"
+      },
+      {
+        "RelativePath": "Novo mundo\\region\\r.-1.1.mca",
+        "Bytes": 1163264,
+        "Sha256": "E98E358B7D17BEBAADCC4D271838FB8C37733B633B714BD6B2013D9C224B0D4A"
+      },
+      {
+        "RelativePath": "Novo mundo\\region\\r.-1.2.mca",
+        "Bytes": 0,
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "RelativePath": "Novo mundo\\region\\r.-2.-1.mca",
+        "Bytes": 0,
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "RelativePath": "Novo mundo\\region\\r.-2.-2.mca",
+        "Bytes": 0,
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "RelativePath": "Novo mundo\\region\\r.-2.0.mca",
+        "Bytes": 0,
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "RelativePath": "Novo mundo\\region\\r.-2.1.mca",
+        "Bytes": 0,
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "RelativePath": "Novo mundo\\region\\r.-2.2.mca",
+        "Bytes": 0,
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "RelativePath": "Novo mundo\\region\\r.-3.-1.mca",
+        "Bytes": 0,
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "RelativePath": "Novo mundo\\region\\r.-3.0.mca",
+        "Bytes": 0,
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "RelativePath": "Novo mundo\\region\\r.-3.1.mca",
+        "Bytes": 0,
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "RelativePath": "Novo mundo\\region\\r.-3.2.mca",
+        "Bytes": 0,
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "RelativePath": "Novo mundo\\region\\r.0.-1.mca",
+        "Bytes": 4694016,
+        "Sha256": "22F9ABEBDC5D34D1B6F8083EF2BB6482CCAD85F8FE534BD6079800E79348BA0C"
+      },
+      {
+        "RelativePath": "Novo mundo\\region\\r.0.-2.mca",
+        "Bytes": 0,
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "RelativePath": "Novo mundo\\region\\r.0.0.mca",
+        "Bytes": 8060928,
+        "Sha256": "590FB2B17450E2A9A4932BB98623A1BF9E69984797A4B1C2E9A054DFE0A61474"
+      },
+      {
+        "RelativePath": "Novo mundo\\region\\r.0.1.mca",
+        "Bytes": 2699264,
+        "Sha256": "EB143308BEDCCDDBED5B7811B203DFFC58759EBB4DD541920AF87E197114AF6A"
+      },
+      {
+        "RelativePath": "Novo mundo\\region\\r.0.2.mca",
+        "Bytes": 0,
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "RelativePath": "Novo mundo\\region\\r.0.3.mca",
+        "Bytes": 0,
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "RelativePath": "Novo mundo\\region\\r.1.-1.mca",
+        "Bytes": 208896,
+        "Sha256": "24CDC203031D1524174FB88095E31C7D8FE89DEF5E24CABE7F79A994C9DB2EC2"
+      },
+      {
+        "RelativePath": "Novo mundo\\region\\r.1.-2.mca",
+        "Bytes": 0,
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "RelativePath": "Novo mundo\\region\\r.1.-3.mca",
+        "Bytes": 0,
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "RelativePath": "Novo mundo\\region\\r.1.-4.mca",
+        "Bytes": 0,
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "RelativePath": "Novo mundo\\region\\r.1.0.mca",
+        "Bytes": 667648,
+        "Sha256": "DF446EDA3AA03064814D9525727488070DB1144F1548C1CB019E76D3298B6561"
+      },
+      {
+        "RelativePath": "Novo mundo\\region\\r.1.1.mca",
+        "Bytes": 299008,
+        "Sha256": "84795D2C84BB3649333D1997BF180469042C28305D1A2A371D9DDE643C923413"
+      },
+      {
+        "RelativePath": "Novo mundo\\region\\r.1.2.mca",
+        "Bytes": 0,
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "RelativePath": "Novo mundo\\region\\r.1.3.mca",
+        "Bytes": 0,
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "RelativePath": "Novo mundo\\region\\r.2.-1.mca",
+        "Bytes": 0,
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "RelativePath": "Novo mundo\\region\\r.2.-2.mca",
+        "Bytes": 0,
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "RelativePath": "Novo mundo\\region\\r.2.-3.mca",
+        "Bytes": 0,
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "RelativePath": "Novo mundo\\region\\r.2.-4.mca",
+        "Bytes": 0,
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "RelativePath": "Novo mundo\\region\\r.2.2.mca",
+        "Bytes": 0,
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "RelativePath": "Novo mundo\\region\\r.2.3.mca",
+        "Bytes": 0,
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "RelativePath": "Novo mundo\\region\\r.3.2.mca",
+        "Bytes": 0,
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "RelativePath": "Novo mundo\\region\\r.3.3.mca",
+        "Bytes": 0,
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "RelativePath": "Novo mundo\\serverconfig\\readme.txt",
+        "Bytes": 469,
+        "Sha256": "B1022AB932F8F0EA0CF78D9F312E95B85A4F96F59CA430E63F9A435E512D1186"
+      },
+      {
+        "RelativePath": "Novo mundo\\stats\\6b98e8fe-2b1b-4160-98b2-d1f313286ed3.json",
+        "Bytes": 624,
+        "Sha256": "F435088A67E1EFAD0B0A7EF8F3439783BD2B25DAEEB97E6154C23BD8C8CE5742"
+      },
+      {
+        "RelativePath": "Novo mundo\\sublevels\\r.-1.-1.slvlr",
+        "Bytes": 4096,
+        "Sha256": "AD7FACB2586FC6E966C004D7D1D16B024F5805FF7CB47C7A85DABD8B48892CA7"
+      },
+      {
+        "RelativePath": "Novo mundo\\sublevels\\r.-1.0.slvlr",
+        "Bytes": 4096,
+        "Sha256": "AD7FACB2586FC6E966C004D7D1D16B024F5805FF7CB47C7A85DABD8B48892CA7"
+      },
+      {
+        "RelativePath": "Novo mundo\\sublevels\\r.-1.1.slvlr",
+        "Bytes": 4096,
+        "Sha256": "AD7FACB2586FC6E966C004D7D1D16B024F5805FF7CB47C7A85DABD8B48892CA7"
+      },
+      {
+        "RelativePath": "Novo mundo\\sublevels\\r.0.-1.slvlr",
+        "Bytes": 4096,
+        "Sha256": "AD7FACB2586FC6E966C004D7D1D16B024F5805FF7CB47C7A85DABD8B48892CA7"
+      },
+      {
+        "RelativePath": "Novo mundo\\sublevels\\r.0.0.slvlr",
+        "Bytes": 4096,
+        "Sha256": "AD7FACB2586FC6E966C004D7D1D16B024F5805FF7CB47C7A85DABD8B48892CA7"
+      },
+      {
+        "RelativePath": "Novo mundo\\sublevels\\r.0.1.slvlr",
+        "Bytes": 4096,
+        "Sha256": "AD7FACB2586FC6E966C004D7D1D16B024F5805FF7CB47C7A85DABD8B48892CA7"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\essential-world-settings.json",
+        "Bytes": 123,
+        "Sha256": "631A416945EC70301AB719333CF5166D5D723E87ED39277DD283A2F05552F324"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\icon.png",
+        "Bytes": 12501,
+        "Sha256": "B5355139BAED4C45647A2DB775DFB61240C2C243EAD244EC45D2839F21C769AC"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\level.dat",
+        "Bytes": 174741,
+        "Sha256": "E015DDAEB72CE0AD7D1F52B11A764B637F663155416BDBF9406D4DAB97095A5B"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\level.dat_old",
+        "Bytes": 174743,
+        "Sha256": "18A02115C2DE4FF2D2E9EDC9381788E9D548E149A1D9C6258F8D2B8015AC8908"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\mfix_stronghold_cache_v2.nbt",
+        "Bytes": 705,
+        "Sha256": "E506A41DE121F35E11321A7E1D26198246D023E577461392EB0F99261EDA1184"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\session.lock",
+        "Bytes": 3,
+        "Sha256": "51643361C79ECAEF25A8DE802DE24F570BA25D9C2DF1D22D94FADE11B4F466CC"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\advancements\\6b98e8fe-2b1b-4160-98b2-d1f313286ed3.json",
+        "Bytes": 1107430,
+        "Sha256": "0246C6021077A141945C8A2FF08367252870DF45F558626FB0AD94C4105E556E"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\data\\aaMarkers_1.dat",
+        "Bytes": 70,
+        "Sha256": "9E94081E29DC3BC9E7B655CC3872195462D9DB2196C157B8243F81E2D54E7CEA"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\data\\aAtlas_1.dat",
+        "Bytes": 1221,
+        "Sha256": "BF0769F2C2FB5D8CFD64041818FB48DCCF427CEE4FE74689A3E13D67B0C9020B"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\data\\aAtlasGlobalMarkers.dat",
+        "Bytes": 70,
+        "Sha256": "9E94081E29DC3BC9E7B655CC3872195462D9DB2196C157B8243F81E2D54E7CEA"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\data\\aAtlasTiles.dat",
+        "Bytes": 350,
+        "Sha256": "8285585BC2F7BB3329F99F274009586CF5A17FE6F84416C49FA8FB459DF28BDC"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\data\\aeronautics_unloaded_balloons.dat",
+        "Bytes": 82,
+        "Sha256": "B27D0E711C333E4A2B53A9FD7E43BCBEEF48D4A9A1AAB4851EA1C59C85DD7C70"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\data\\alexsmobs_world_data.dat",
+        "Bytes": 89,
+        "Sha256": "F83C0DE05A463DFE2685DBDB729BC1FE896B9C21F7B5D71529537C5A92A2E339"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\data\\an_redstone_signals.dat",
+        "Bytes": 63,
+        "Sha256": "EA29815FECCD253DA0E95342F955BBBD4CB156C39596533EB8911F40AEC43BDE"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\data\\antiqueatlas_global_atlas_data.dat",
+        "Bytes": 64,
+        "Sha256": "52458339CEB1F0498C92E4F37F2FE173369A51BC52F743AE5966A4F39C6A3B9A"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\data\\arcanum_hurricane_mastery.dat",
+        "Bytes": 154,
+        "Sha256": "71114F01643A86D88AC9ECE09495F259E206082BD049EC0AD221710DC9C8040B"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\data\\arcanum_mana_origins.dat",
+        "Bytes": 169,
+        "Sha256": "4A74B7BC4FC0A0FE8ADC6BB5F6A6EF75EBC83422791B33C9315C6D066E7778E4"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\data\\citadel_world_data.dat",
+        "Bytes": 81,
+        "Sha256": "C168EE63F8B23C63873515628AA747CC159D90A3E5B572A91533AB3F54A543FD"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\data\\DistantHorizons.sqlite",
+        "Bytes": 59695104,
+        "Sha256": "DE9BF91E1195D0913ACF96FE6DF03FBA8AF61B097F95AC29E1C4A7BDB8981C42"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\data\\goblintraders_goblin_trader_spawner.dat",
+        "Bytes": 81,
+        "Sha256": "F57ED6A83AA01908D297B35680349BECE07CE3D3BE068D5EAA01D69A63B51579"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\data\\irons_lib_data.dat",
+        "Bytes": 12625,
+        "Sha256": "E73D259153C2D3037281CCB6726E6BBB6087CE0864D13DEB0E977A4A315F1975"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\data\\neoforge_data_attachments.dat",
+        "Bytes": 48,
+        "Sha256": "95486BD4CBD73D4D98F343E42A5792EF5315214015ACCA508842844D73247562"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\data\\raids.dat",
+        "Bytes": 90,
+        "Sha256": "D0389933B9B81798620CB452C040CC3B0AD34142EAB0CAFE33A14B54C7651E48"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\data\\random_sequences.dat",
+        "Bytes": 1446,
+        "Sha256": "85F0C54F914596EEB1DB05F6C7B24680B0606426B223BAF806476D239A4F10E0"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\data\\sable_sub_level_force_load_tickets.dat",
+        "Bytes": 60,
+        "Sha256": "5105F1578AE279F091856DD93C5572CC919619B7C485F1FCB00466E5ABDBB287"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\data\\scoreboard.dat",
+        "Bytes": 214,
+        "Sha256": "B457E68C75E0BF40AD7AF3D339B2B89F725D9317632B7619BECAABE8D911B567"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\data\\sophisticatedbackpacks.dat",
+        "Bytes": 272,
+        "Sha256": "21F56164C801B45E4B71B79F4E06CE703E17B297B4C88F89B675A25C634CD34C"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\data\\waystones.dat",
+        "Bytes": 228,
+        "Sha256": "61FB5D8C7CA8CEBCE04A84AFCA04CB30CB54D40A4B283DBC7FBF5FD20F6CFA20"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\data\\collective\\itemnametranslation.txt",
+        "Bytes": 12,
+        "Sha256": "76107CDE8FA84741012BA9F19FC823EEBBDFE7C568261D5D72072303AE314927"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\DIM-1\\data\\aAtlasTiles.dat",
+        "Bytes": 65,
+        "Sha256": "15173ACBE985AB91ECB057FCEDFFFFA984697E78EBDEEE94BE00F13E2097D783"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\DIM-1\\data\\aeronautics_unloaded_balloons.dat",
+        "Bytes": 82,
+        "Sha256": "B27D0E711C333E4A2B53A9FD7E43BCBEEF48D4A9A1AAB4851EA1C59C85DD7C70"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\DIM-1\\data\\an_redstone_signals.dat",
+        "Bytes": 63,
+        "Sha256": "EA29815FECCD253DA0E95342F955BBBD4CB156C39596533EB8911F40AEC43BDE"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\DIM-1\\data\\DistantHorizons.sqlite",
+        "Bytes": 61440,
+        "Sha256": "427C4926F7BA7C116AD96024CFA1B4AEBF16AA76D178E5E6BAE81D6FC41D7277"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\DIM-1\\data\\goblintraders_vein_goblin_trader_spawner.dat",
+        "Bytes": 81,
+        "Sha256": "F57ED6A83AA01908D297B35680349BECE07CE3D3BE068D5EAA01D69A63B51579"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\DIM-1\\data\\neoforge_data_attachments.dat",
+        "Bytes": 48,
+        "Sha256": "95486BD4CBD73D4D98F343E42A5792EF5315214015ACCA508842844D73247562"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\DIM-1\\data\\raids.dat",
+        "Bytes": 90,
+        "Sha256": "D0389933B9B81798620CB452C040CC3B0AD34142EAB0CAFE33A14B54C7651E48"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\DIM-1\\data\\sable_sub_level_force_load_tickets.dat",
+        "Bytes": 60,
+        "Sha256": "5105F1578AE279F091856DD93C5572CC919619B7C485F1FCB00466E5ABDBB287"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\DIM1\\data\\aAtlasTiles.dat",
+        "Bytes": 65,
+        "Sha256": "15173ACBE985AB91ECB057FCEDFFFFA984697E78EBDEEE94BE00F13E2097D783"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\DIM1\\data\\aeronautics_unloaded_balloons.dat",
+        "Bytes": 82,
+        "Sha256": "B27D0E711C333E4A2B53A9FD7E43BCBEEF48D4A9A1AAB4851EA1C59C85DD7C70"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\DIM1\\data\\an_redstone_signals.dat",
+        "Bytes": 63,
+        "Sha256": "EA29815FECCD253DA0E95342F955BBBD4CB156C39596533EB8911F40AEC43BDE"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\DIM1\\data\\DistantHorizons.sqlite",
+        "Bytes": 61440,
+        "Sha256": "EE67DCCFF5CB623AEB40CE7FB70BACA43641ABDD365577217F6E5823B3B8D96A"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\DIM1\\data\\neoforge_data_attachments.dat",
+        "Bytes": 48,
+        "Sha256": "95486BD4CBD73D4D98F343E42A5792EF5315214015ACCA508842844D73247562"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\DIM1\\data\\raids_end.dat",
+        "Bytes": 90,
+        "Sha256": "D0389933B9B81798620CB452C040CC3B0AD34142EAB0CAFE33A14B54C7651E48"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\DIM1\\data\\sable_sub_level_force_load_tickets.dat",
+        "Bytes": 60,
+        "Sha256": "5105F1578AE279F091856DD93C5572CC919619B7C485F1FCB00466E5ABDBB287"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\dimensions\\iceandfire\\dread_land\\data\\aAtlasTiles.dat",
+        "Bytes": 65,
+        "Sha256": "15173ACBE985AB91ECB057FCEDFFFFA984697E78EBDEEE94BE00F13E2097D783"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\dimensions\\iceandfire\\dread_land\\data\\aeronautics_unloaded_balloons.dat",
+        "Bytes": 82,
+        "Sha256": "B27D0E711C333E4A2B53A9FD7E43BCBEEF48D4A9A1AAB4851EA1C59C85DD7C70"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\dimensions\\iceandfire\\dread_land\\data\\an_redstone_signals.dat",
+        "Bytes": 63,
+        "Sha256": "EA29815FECCD253DA0E95342F955BBBD4CB156C39596533EB8911F40AEC43BDE"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\dimensions\\iceandfire\\dread_land\\data\\DistantHorizons.sqlite",
+        "Bytes": 61440,
+        "Sha256": "427C4926F7BA7C116AD96024CFA1B4AEBF16AA76D178E5E6BAE81D6FC41D7277"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\dimensions\\iceandfire\\dread_land\\data\\neoforge_data_attachments.dat",
+        "Bytes": 48,
+        "Sha256": "95486BD4CBD73D4D98F343E42A5792EF5315214015ACCA508842844D73247562"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\dimensions\\iceandfire\\dread_land\\data\\raids.dat",
+        "Bytes": 90,
+        "Sha256": "D0389933B9B81798620CB452C040CC3B0AD34142EAB0CAFE33A14B54C7651E48"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\dimensions\\iceandfire\\dread_land\\data\\sable_sub_level_force_load_tickets.dat",
+        "Bytes": 60,
+        "Sha256": "5105F1578AE279F091856DD93C5572CC919619B7C485F1FCB00466E5ABDBB287"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\dimensions\\irons_spellbooks\\pocket_dimension\\data\\aAtlasTiles.dat",
+        "Bytes": 65,
+        "Sha256": "15173ACBE985AB91ECB057FCEDFFFFA984697E78EBDEEE94BE00F13E2097D783"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\dimensions\\irons_spellbooks\\pocket_dimension\\data\\aeronautics_unloaded_balloons.dat",
+        "Bytes": 82,
+        "Sha256": "B27D0E711C333E4A2B53A9FD7E43BCBEEF48D4A9A1AAB4851EA1C59C85DD7C70"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\dimensions\\irons_spellbooks\\pocket_dimension\\data\\an_redstone_signals.dat",
+        "Bytes": 63,
+        "Sha256": "EA29815FECCD253DA0E95342F955BBBD4CB156C39596533EB8911F40AEC43BDE"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\dimensions\\irons_spellbooks\\pocket_dimension\\data\\DistantHorizons.sqlite",
+        "Bytes": 61440,
+        "Sha256": "427C4926F7BA7C116AD96024CFA1B4AEBF16AA76D178E5E6BAE81D6FC41D7277"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\dimensions\\irons_spellbooks\\pocket_dimension\\data\\neoforge_data_attachments.dat",
+        "Bytes": 48,
+        "Sha256": "95486BD4CBD73D4D98F343E42A5792EF5315214015ACCA508842844D73247562"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\dimensions\\irons_spellbooks\\pocket_dimension\\data\\raids.dat",
+        "Bytes": 90,
+        "Sha256": "D0389933B9B81798620CB452C040CC3B0AD34142EAB0CAFE33A14B54C7651E48"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\dimensions\\irons_spellbooks\\pocket_dimension\\data\\sable_sub_level_force_load_tickets.dat",
+        "Bytes": 60,
+        "Sha256": "5105F1578AE279F091856DD93C5572CC919619B7C485F1FCB00466E5ABDBB287"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\entities\\r.-1.-1.mca",
+        "Bytes": 401408,
+        "Sha256": "6D4000E568A64BD83633C68C0E841D6F6D9397FB0EAE3F0BFE1194D554E3B2B9"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\entities\\r.-1.0.mca",
+        "Bytes": 643072,
+        "Sha256": "139AF30B5670C3E62E148F9139763F9CFB9C4613FCC919FEF7E8B0D896DA0CC6"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\entities\\r.0.-1.mca",
+        "Bytes": 49152,
+        "Sha256": "25D678A5CC943709471A590650CA49161AE06B4BAAEF1311508AC468B393B5F8"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\entities\\r.0.0.mca",
+        "Bytes": 81920,
+        "Sha256": "979AA1025949B4BB6EF9B1A0AF94594F11BEB2FFCC24E6A75F5D2C5EE6D394B7"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\playerdata\\6b98e8fe-2b1b-4160-98b2-d1f313286ed3.dat",
+        "Bytes": 170555,
+        "Sha256": "93E3BE24CF4B48964CA74124172D925C674D80F43A7687CC50A19B9B85482F23"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\playerdata\\6b98e8fe-2b1b-4160-98b2-d1f313286ed3.dat_old",
+        "Bytes": 170554,
+        "Sha256": "CFE8C33892F477221494650757788EAAC4F29E9F51E95CDF7E54FA9677B285DF"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\poi\\r.-1.-1.mca",
+        "Bytes": 45056,
+        "Sha256": "9E141835EE2DCB6A9E962BC5F5EF4656F8D2D4F5AC2E3D0ABABBAC7A381DEBE9"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\poi\\r.-1.0.mca",
+        "Bytes": 110592,
+        "Sha256": "49B2DE0077C4755B2B62C22B5926DD65103D70B4DB7F0F4E0C25196D58759CFF"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\poi\\r.-1.1.mca",
+        "Bytes": 0,
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\poi\\r.-2.-1.mca",
+        "Bytes": 0,
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\poi\\r.-2.0.mca",
+        "Bytes": 0,
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\poi\\r.-2.1.mca",
+        "Bytes": 0,
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\poi\\r.0.-1.mca",
+        "Bytes": 0,
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\poi\\r.0.0.mca",
+        "Bytes": 36864,
+        "Sha256": "8E4949E5BA7A4F6440BD898C6C587921C24A9FB59DC705A20B7C8B87ADFB0BCA"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\poi\\r.0.1.mca",
+        "Bytes": 0,
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\region\\r.-1.-1.mca",
+        "Bytes": 7024640,
+        "Sha256": "A431697BACD35AB253E4D2B3E7A97E3E51213E7331C47606D2C3951611E9BFB4"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\region\\r.-1.-2.mca",
+        "Bytes": 0,
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\region\\r.-1.-3.mca",
+        "Bytes": 0,
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\region\\r.-1.-4.mca",
+        "Bytes": 0,
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\region\\r.-1.-5.mca",
+        "Bytes": 0,
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\region\\r.-1.-6.mca",
+        "Bytes": 0,
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\region\\r.-1.0.mca",
+        "Bytes": 8015872,
+        "Sha256": "95F0031F17E544EA9C720F7B61931E95A778CE18BE9F8CDBEB7DDBAC758A9204"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\region\\r.-1.1.mca",
+        "Bytes": 651264,
+        "Sha256": "65E8EE4697FB4F772E4A8409A693FB374AFC83F5AE4F33FB9D91E21E6158BE3B"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\region\\r.-1.2.mca",
+        "Bytes": 0,
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\region\\r.-1.3.mca",
+        "Bytes": 0,
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\region\\r.-1.4.mca",
+        "Bytes": 0,
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\region\\r.-1.7.mca",
+        "Bytes": 0,
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\region\\r.-10.0.mca",
+        "Bytes": 0,
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\region\\r.-10.1.mca",
+        "Bytes": 0,
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\region\\r.-10.2.mca",
+        "Bytes": 0,
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\region\\r.-10.3.mca",
+        "Bytes": 0,
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\region\\r.-10.8.mca",
+        "Bytes": 0,
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\region\\r.-11.0.mca",
+        "Bytes": 0,
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\region\\r.-11.1.mca",
+        "Bytes": 0,
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\region\\r.-11.8.mca",
+        "Bytes": 0,
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\region\\r.-2.-1.mca",
+        "Bytes": 995328,
+        "Sha256": "4FF24CDDB17DFFA82A50DC92728480EE49D19BBDF4DB37A51F1B89BAC7C2192D"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\region\\r.-2.-2.mca",
+        "Bytes": 0,
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\region\\r.-2.-3.mca",
+        "Bytes": 0,
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\region\\r.-2.-4.mca",
+        "Bytes": 0,
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\region\\r.-2.-5.mca",
+        "Bytes": 0,
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\region\\r.-2.-6.mca",
+        "Bytes": 0,
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\region\\r.-2.-7.mca",
+        "Bytes": 0,
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\region\\r.-2.-8.mca",
+        "Bytes": 0,
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\region\\r.-2.0.mca",
+        "Bytes": 1015808,
+        "Sha256": "19C02FAB3F6FB5172AAC134F514D4B0875805CFF02E08B311815CC7339A36C38"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\region\\r.-2.1.mca",
+        "Bytes": 77824,
+        "Sha256": "F5E3AE276B00484D161E4DA11E29504E124CC3D440122955686C9516E6907895"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\region\\r.-2.2.mca",
+        "Bytes": 0,
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\region\\r.-2.4.mca",
+        "Bytes": 0,
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\region\\r.-2.5.mca",
+        "Bytes": 0,
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\region\\r.-3.-1.mca",
+        "Bytes": 0,
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\region\\r.-3.-2.mca",
+        "Bytes": 0,
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\region\\r.-3.-3.mca",
+        "Bytes": 0,
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\region\\r.-3.-4.mca",
+        "Bytes": 0,
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\region\\r.-3.-6.mca",
+        "Bytes": 0,
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\region\\r.-3.-7.mca",
+        "Bytes": 0,
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\region\\r.-3.-8.mca",
+        "Bytes": 0,
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\region\\r.-3.0.mca",
+        "Bytes": 0,
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\region\\r.-3.1.mca",
+        "Bytes": 0,
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\region\\r.-3.2.mca",
+        "Bytes": 0,
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\region\\r.-3.3.mca",
+        "Bytes": 0,
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\region\\r.-3.4.mca",
+        "Bytes": 0,
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\region\\r.-3.5.mca",
+        "Bytes": 0,
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\region\\r.-3.6.mca",
+        "Bytes": 0,
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\region\\r.-4.-1.mca",
+        "Bytes": 0,
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\region\\r.-4.-3.mca",
+        "Bytes": 0,
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\region\\r.-4.-4.mca",
+        "Bytes": 0,
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\region\\r.-4.-5.mca",
+        "Bytes": 0,
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\region\\r.-4.-6.mca",
+        "Bytes": 0,
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\region\\r.-4.-7.mca",
+        "Bytes": 0,
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\region\\r.-4.0.mca",
+        "Bytes": 0,
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\region\\r.-4.1.mca",
+        "Bytes": 0,
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\region\\r.-4.2.mca",
+        "Bytes": 0,
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\region\\r.-4.3.mca",
+        "Bytes": 0,
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\region\\r.-4.4.mca",
+        "Bytes": 0,
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\region\\r.-5.-3.mca",
+        "Bytes": 0,
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\region\\r.-5.-4.mca",
+        "Bytes": 0,
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\region\\r.-5.-5.mca",
+        "Bytes": 0,
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\region\\r.-5.-6.mca",
+        "Bytes": 0,
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\region\\r.-5.-7.mca",
+        "Bytes": 0,
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\region\\r.-5.-8.mca",
+        "Bytes": 0,
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\region\\r.-5.0.mca",
+        "Bytes": 0,
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\region\\r.-5.1.mca",
+        "Bytes": 0,
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\region\\r.-5.4.mca",
+        "Bytes": 0,
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\region\\r.-6.-3.mca",
+        "Bytes": 0,
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\region\\r.-6.-4.mca",
+        "Bytes": 0,
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\region\\r.-6.-5.mca",
+        "Bytes": 0,
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\region\\r.-6.-6.mca",
+        "Bytes": 0,
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\region\\r.-6.-7.mca",
+        "Bytes": 0,
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\region\\r.-6.-8.mca",
+        "Bytes": 0,
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\region\\r.-6.1.mca",
+        "Bytes": 0,
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\region\\r.-6.2.mca",
+        "Bytes": 0,
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\region\\r.-6.3.mca",
+        "Bytes": 0,
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\region\\r.-6.4.mca",
+        "Bytes": 0,
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\region\\r.-6.5.mca",
+        "Bytes": 0,
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\region\\r.-6.6.mca",
+        "Bytes": 0,
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\region\\r.-7.-4.mca",
+        "Bytes": 0,
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\region\\r.-7.-5.mca",
+        "Bytes": 0,
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\region\\r.-7.-6.mca",
+        "Bytes": 0,
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\region\\r.-7.-7.mca",
+        "Bytes": 0,
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\region\\r.-7.1.mca",
+        "Bytes": 0,
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\region\\r.-7.2.mca",
+        "Bytes": 0,
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\region\\r.-7.5.mca",
+        "Bytes": 0,
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\region\\r.-8.-4.mca",
+        "Bytes": 0,
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\region\\r.-8.-5.mca",
+        "Bytes": 0,
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\region\\r.-8.0.mca",
+        "Bytes": 0,
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\region\\r.-8.1.mca",
+        "Bytes": 0,
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\region\\r.-8.10.mca",
+        "Bytes": 0,
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\region\\r.-8.2.mca",
+        "Bytes": 0,
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\region\\r.-8.9.mca",
+        "Bytes": 0,
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\region\\r.-9.-4.mca",
+        "Bytes": 0,
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\region\\r.-9.-5.mca",
+        "Bytes": 0,
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\region\\r.-9.0.mca",
+        "Bytes": 0,
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\region\\r.-9.1.mca",
+        "Bytes": 0,
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\region\\r.-9.10.mca",
+        "Bytes": 0,
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\region\\r.-9.2.mca",
+        "Bytes": 0,
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\region\\r.-9.3.mca",
+        "Bytes": 0,
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\region\\r.-9.9.mca",
+        "Bytes": 0,
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\region\\r.0.-1.mca",
+        "Bytes": 2998272,
+        "Sha256": "0C4C0D75BDFA787689E6FEF85B2A66A820CC6D7223ED43D6F7F2982955419DA4"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\region\\r.0.-2.mca",
+        "Bytes": 0,
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\region\\r.0.-3.mca",
+        "Bytes": 0,
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\region\\r.0.-4.mca",
+        "Bytes": 0,
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\region\\r.0.-5.mca",
+        "Bytes": 0,
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\region\\r.0.-8.mca",
+        "Bytes": 0,
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\region\\r.0.-9.mca",
+        "Bytes": 0,
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\region\\r.0.0.mca",
+        "Bytes": 3948544,
+        "Sha256": "95EEB8E02FEB374918CA82AA39EB4430F28F16EB70465D9337D677F59FB05EA2"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\region\\r.0.1.mca",
+        "Bytes": 360448,
+        "Sha256": "DF71B4663DBDDEC3E16305FA25742C4D745BD9C60B3A3E85E59840AB2E425902"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\region\\r.0.2.mca",
+        "Bytes": 0,
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\region\\r.0.3.mca",
+        "Bytes": 0,
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\region\\r.0.4.mca",
+        "Bytes": 0,
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\region\\r.0.5.mca",
+        "Bytes": 0,
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\region\\r.0.7.mca",
+        "Bytes": 0,
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\region\\r.0.8.mca",
+        "Bytes": 0,
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\region\\r.1.-1.mca",
+        "Bytes": 0,
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\region\\r.1.-2.mca",
+        "Bytes": 0,
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\region\\r.1.-3.mca",
+        "Bytes": 0,
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\region\\r.1.-4.mca",
+        "Bytes": 0,
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\region\\r.1.-5.mca",
+        "Bytes": 0,
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\region\\r.1.-8.mca",
+        "Bytes": 0,
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\region\\r.1.-9.mca",
+        "Bytes": 0,
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\region\\r.1.0.mca",
+        "Bytes": 0,
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\region\\r.1.1.mca",
+        "Bytes": 0,
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\region\\r.1.2.mca",
+        "Bytes": 0,
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\region\\r.1.4.mca",
+        "Bytes": 0,
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\region\\r.1.7.mca",
+        "Bytes": 0,
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\region\\r.1.8.mca",
+        "Bytes": 0,
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\region\\r.2.-2.mca",
+        "Bytes": 0,
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\region\\r.2.-3.mca",
+        "Bytes": 0,
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\region\\r.2.-4.mca",
+        "Bytes": 0,
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\region\\r.2.-5.mca",
+        "Bytes": 0,
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\region\\r.2.-6.mca",
+        "Bytes": 0,
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\region\\r.2.-8.mca",
+        "Bytes": 0,
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\region\\r.2.-9.mca",
+        "Bytes": 0,
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\region\\r.2.0.mca",
+        "Bytes": 0,
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\region\\r.3.-2.mca",
+        "Bytes": 0,
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\region\\r.3.-3.mca",
+        "Bytes": 0,
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\region\\r.3.-4.mca",
+        "Bytes": 0,
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\region\\r.3.-5.mca",
+        "Bytes": 0,
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\region\\r.3.-8.mca",
+        "Bytes": 0,
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\region\\r.3.-9.mca",
+        "Bytes": 0,
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\region\\r.3.1.mca",
+        "Bytes": 0,
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\region\\r.3.2.mca",
+        "Bytes": 0,
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\region\\r.3.7.mca",
+        "Bytes": 0,
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\region\\r.3.9.mca",
+        "Bytes": 0,
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\region\\r.4.-2.mca",
+        "Bytes": 0,
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\region\\r.4.-3.mca",
+        "Bytes": 0,
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\region\\r.4.-5.mca",
+        "Bytes": 0,
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\region\\r.4.1.mca",
+        "Bytes": 0,
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\region\\r.4.10.mca",
+        "Bytes": 0,
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\region\\r.4.9.mca",
+        "Bytes": 0,
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\region\\r.7.-4.mca",
+        "Bytes": 0,
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\region\\r.8.-4.mca",
+        "Bytes": 0,
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\serverconfig\\readme.txt",
+        "Bytes": 469,
+        "Sha256": "B1022AB932F8F0EA0CF78D9F312E95B85A4F96F59CA430E63F9A435E512D1186"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\stats\\6b98e8fe-2b1b-4160-98b2-d1f313286ed3.json",
+        "Bytes": 601,
+        "Sha256": "042F072FBC3D7F4545AEA64B19C9F2EB7FDE33BB17988667DBBF6F22DAC41FC1"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\sublevels\\r.-1.-1.slvlr",
+        "Bytes": 4096,
+        "Sha256": "AD7FACB2586FC6E966C004D7D1D16B024F5805FF7CB47C7A85DABD8B48892CA7"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\sublevels\\r.-1.0.slvlr",
+        "Bytes": 4096,
+        "Sha256": "AD7FACB2586FC6E966C004D7D1D16B024F5805FF7CB47C7A85DABD8B48892CA7"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\sublevels\\r.0.-1.slvlr",
+        "Bytes": 4096,
+        "Sha256": "AD7FACB2586FC6E966C004D7D1D16B024F5805FF7CB47C7A85DABD8B48892CA7"
+      },
+      {
+        "RelativePath": "Novo mundo (1)\\sublevels\\r.0.0.slvlr",
+        "Bytes": 4096,
+        "Sha256": "AD7FACB2586FC6E966C004D7D1D16B024F5805FF7CB47C7A85DABD8B48892CA7"
+      },
+      {
+        "RelativePath": "Novo mundo (2)\\essential-world-settings.json",
+        "Bytes": 123,
+        "Sha256": "631A416945EC70301AB719333CF5166D5D723E87ED39277DD283A2F05552F324"
+      },
+      {
+        "RelativePath": "Novo mundo (2)\\icon.png",
+        "Bytes": 12028,
+        "Sha256": "08380431DD0A7F4D2967F62DC154EAF32805F6414368574D958355F6F2CE50AA"
+      },
+      {
+        "RelativePath": "Novo mundo (2)\\level.dat",
+        "Bytes": 165268,
+        "Sha256": "2494BBD904923AFE42E92FB16411AF4FE9BD46F64D7C65C23F448D6BCB85D606"
+      },
+      {
+        "RelativePath": "Novo mundo (2)\\level.dat_old",
+        "Bytes": 165270,
+        "Sha256": "1E4EBCA82DA09A6433274AF73736034DE30A23D5B24644FBA401A19B0D9A7AE0"
+      },
+      {
+        "RelativePath": "Novo mundo (2)\\mfix_stronghold_cache_v2.nbt",
+        "Bytes": 704,
+        "Sha256": "90619AC87515EE5B83E3A9D8909998204DE3FBF10C52E9981C1B16B4A9C92769"
+      },
+      {
+        "RelativePath": "Novo mundo (2)\\session.lock",
+        "Bytes": 3,
+        "Sha256": "51643361C79ECAEF25A8DE802DE24F570BA25D9C2DF1D22D94FADE11B4F466CC"
+      },
+      {
+        "RelativePath": "Novo mundo (2)\\advancements\\6b98e8fe-2b1b-4160-98b2-d1f313286ed3.json",
+        "Bytes": 1057018,
+        "Sha256": "6CD41252FB8F383F8DABB25933277D7E55A2861E597D81C693D64CCD664AC628"
+      },
+      {
+        "RelativePath": "Novo mundo (2)\\data\\aAtlasGlobalMarkers.dat",
+        "Bytes": 70,
+        "Sha256": "9E94081E29DC3BC9E7B655CC3872195462D9DB2196C157B8243F81E2D54E7CEA"
+      },
+      {
+        "RelativePath": "Novo mundo (2)\\data\\aAtlasTiles.dat",
+        "Bytes": 229,
+        "Sha256": "EE0BB9E566FEC68196F7E0A73ED987C4C4F13E767844DBB2782E13EFD6530CB9"
+      },
+      {
+        "RelativePath": "Novo mundo (2)\\data\\aeronautics_unloaded_balloons.dat",
+        "Bytes": 82,
+        "Sha256": "B27D0E711C333E4A2B53A9FD7E43BCBEEF48D4A9A1AAB4851EA1C59C85DD7C70"
+      },
+      {
+        "RelativePath": "Novo mundo (2)\\data\\alexsmobs_world_data.dat",
+        "Bytes": 89,
+        "Sha256": "F83C0DE05A463DFE2685DBDB729BC1FE896B9C21F7B5D71529537C5A92A2E339"
+      },
+      {
+        "RelativePath": "Novo mundo (2)\\data\\arcanum_mana_colors.dat",
+        "Bytes": 122,
+        "Sha256": "FFB68C22D8D7C4A153309A505423CE24CA3C846CA115FE4960C30A4DDFBC6C8D"
+      },
+      {
+        "RelativePath": "Novo mundo (2)\\data\\citadel_world_data.dat",
+        "Bytes": 81,
+        "Sha256": "C168EE63F8B23C63873515628AA747CC159D90A3E5B572A91533AB3F54A543FD"
+      },
+      {
+        "RelativePath": "Novo mundo (2)\\data\\DistantHorizons.sqlite",
+        "Bytes": 7147520,
+        "Sha256": "1C0A42ECEB92099521DD61F13968A6630B7E4FF0E092BE39FE88186BE8B480CB"
+      },
+      {
+        "RelativePath": "Novo mundo (2)\\data\\goblintraders_goblin_trader_spawner.dat",
+        "Bytes": 81,
+        "Sha256": "8C614B8C9E04AA333797158C461E837F876FFAA73A2CE2650F81587F9CCDD074"
+      },
+      {
+        "RelativePath": "Novo mundo (2)\\data\\irons_lib_data.dat",
+        "Bytes": 12626,
+        "Sha256": "B5C1F49189D3D73ADEEF5081022B315690CD0296A94B2D419EF5736AC14713E0"
+      },
+      {
+        "RelativePath": "Novo mundo (2)\\data\\neoforge_data_attachments.dat",
+        "Bytes": 48,
+        "Sha256": "95486BD4CBD73D4D98F343E42A5792EF5315214015ACCA508842844D73247562"
+      },
+      {
+        "RelativePath": "Novo mundo (2)\\data\\raids.dat",
+        "Bytes": 90,
+        "Sha256": "BC6149D0B4EEF802FF8FECC23DF1665A1CC7F7148FAFC240A8F643362B3CDD76"
+      },
+      {
+        "RelativePath": "Novo mundo (2)\\data\\random_sequences.dat",
+        "Bytes": 1165,
+        "Sha256": "749CF3F9D58A45946161AEBC3EC4A0F0C0647EC8059E70AA141883A897572CFB"
+      },
+      {
+        "RelativePath": "Novo mundo (2)\\data\\sable_sub_level_force_load_tickets.dat",
+        "Bytes": 60,
+        "Sha256": "5105F1578AE279F091856DD93C5572CC919619B7C485F1FCB00466E5ABDBB287"
+      },
+      {
+        "RelativePath": "Novo mundo (2)\\data\\scoreboard.dat",
+        "Bytes": 214,
+        "Sha256": "B457E68C75E0BF40AD7AF3D339B2B89F725D9317632B7619BECAABE8D911B567"
+      },
+      {
+        "RelativePath": "Novo mundo (2)\\data\\sophisticatedbackpacks.dat",
+        "Bytes": 87,
+        "Sha256": "F0753914F83A9ED5ED12B765D802F21254848AB38C86A93B3F114425ECBC7EAD"
+      },
+      {
+        "RelativePath": "Novo mundo (2)\\data\\waystones.dat",
+        "Bytes": 228,
+        "Sha256": "814A7EACC9EC6797AF0EE12851E7A94946FAE7219746D4BAAFCAD68B77538E92"
+      },
+      {
+        "RelativePath": "Novo mundo (2)\\data\\collective\\itemnametranslation.txt",
+        "Bytes": 12,
+        "Sha256": "76107CDE8FA84741012BA9F19FC823EEBBDFE7C568261D5D72072303AE314927"
+      },
+      {
+        "RelativePath": "Novo mundo (2)\\DIM-1\\data\\aAtlasTiles.dat",
+        "Bytes": 65,
+        "Sha256": "15173ACBE985AB91ECB057FCEDFFFFA984697E78EBDEEE94BE00F13E2097D783"
+      },
+      {
+        "RelativePath": "Novo mundo (2)\\DIM-1\\data\\aeronautics_unloaded_balloons.dat",
+        "Bytes": 82,
+        "Sha256": "B27D0E711C333E4A2B53A9FD7E43BCBEEF48D4A9A1AAB4851EA1C59C85DD7C70"
+      },
+      {
+        "RelativePath": "Novo mundo (2)\\DIM-1\\data\\DistantHorizons.sqlite",
+        "Bytes": 61440,
+        "Sha256": "66DE3654D0F3A46B5D46051EFBF21920AE21AB85799B65D2F777635C9EE7FC7F"
+      },
+      {
+        "RelativePath": "Novo mundo (2)\\DIM-1\\data\\goblintraders_vein_goblin_trader_spawner.dat",
+        "Bytes": 81,
+        "Sha256": "8C614B8C9E04AA333797158C461E837F876FFAA73A2CE2650F81587F9CCDD074"
+      },
+      {
+        "RelativePath": "Novo mundo (2)\\DIM-1\\data\\neoforge_data_attachments.dat",
+        "Bytes": 48,
+        "Sha256": "95486BD4CBD73D4D98F343E42A5792EF5315214015ACCA508842844D73247562"
+      },
+      {
+        "RelativePath": "Novo mundo (2)\\DIM-1\\data\\raids.dat",
+        "Bytes": 90,
+        "Sha256": "BC6149D0B4EEF802FF8FECC23DF1665A1CC7F7148FAFC240A8F643362B3CDD76"
+      },
+      {
+        "RelativePath": "Novo mundo (2)\\DIM-1\\data\\sable_sub_level_force_load_tickets.dat",
+        "Bytes": 60,
+        "Sha256": "5105F1578AE279F091856DD93C5572CC919619B7C485F1FCB00466E5ABDBB287"
+      },
+      {
+        "RelativePath": "Novo mundo (2)\\DIM1\\data\\aAtlasTiles.dat",
+        "Bytes": 65,
+        "Sha256": "15173ACBE985AB91ECB057FCEDFFFFA984697E78EBDEEE94BE00F13E2097D783"
+      },
+      {
+        "RelativePath": "Novo mundo (2)\\DIM1\\data\\aeronautics_unloaded_balloons.dat",
+        "Bytes": 82,
+        "Sha256": "B27D0E711C333E4A2B53A9FD7E43BCBEEF48D4A9A1AAB4851EA1C59C85DD7C70"
+      },
+      {
+        "RelativePath": "Novo mundo (2)\\DIM1\\data\\DistantHorizons.sqlite",
+        "Bytes": 61440,
+        "Sha256": "66DE3654D0F3A46B5D46051EFBF21920AE21AB85799B65D2F777635C9EE7FC7F"
+      },
+      {
+        "RelativePath": "Novo mundo (2)\\DIM1\\data\\neoforge_data_attachments.dat",
+        "Bytes": 48,
+        "Sha256": "95486BD4CBD73D4D98F343E42A5792EF5315214015ACCA508842844D73247562"
+      },
+      {
+        "RelativePath": "Novo mundo (2)\\DIM1\\data\\raids_end.dat",
+        "Bytes": 90,
+        "Sha256": "BC6149D0B4EEF802FF8FECC23DF1665A1CC7F7148FAFC240A8F643362B3CDD76"
+      },
+      {
+        "RelativePath": "Novo mundo (2)\\DIM1\\data\\sable_sub_level_force_load_tickets.dat",
+        "Bytes": 60,
+        "Sha256": "5105F1578AE279F091856DD93C5572CC919619B7C485F1FCB00466E5ABDBB287"
+      },
+      {
+        "RelativePath": "Novo mundo (2)\\dimensions\\iceandfire\\dread_land\\data\\aAtlasTiles.dat",
+        "Bytes": 65,
+        "Sha256": "15173ACBE985AB91ECB057FCEDFFFFA984697E78EBDEEE94BE00F13E2097D783"
+      },
+      {
+        "RelativePath": "Novo mundo (2)\\dimensions\\iceandfire\\dread_land\\data\\aeronautics_unloaded_balloons.dat",
+        "Bytes": 82,
+        "Sha256": "B27D0E711C333E4A2B53A9FD7E43BCBEEF48D4A9A1AAB4851EA1C59C85DD7C70"
+      },
+      {
+        "RelativePath": "Novo mundo (2)\\dimensions\\iceandfire\\dread_land\\data\\DistantHorizons.sqlite",
+        "Bytes": 61440,
+        "Sha256": "FE0FAF4DA6B3E49099252C78CC7F13CBD163049A7B710D07151BA89BA2700E99"
+      },
+      {
+        "RelativePath": "Novo mundo (2)\\dimensions\\iceandfire\\dread_land\\data\\neoforge_data_attachments.dat",
+        "Bytes": 48,
+        "Sha256": "95486BD4CBD73D4D98F343E42A5792EF5315214015ACCA508842844D73247562"
+      },
+      {
+        "RelativePath": "Novo mundo (2)\\dimensions\\iceandfire\\dread_land\\data\\raids.dat",
+        "Bytes": 90,
+        "Sha256": "BC6149D0B4EEF802FF8FECC23DF1665A1CC7F7148FAFC240A8F643362B3CDD76"
+      },
+      {
+        "RelativePath": "Novo mundo (2)\\dimensions\\iceandfire\\dread_land\\data\\sable_sub_level_force_load_tickets.dat",
+        "Bytes": 60,
+        "Sha256": "5105F1578AE279F091856DD93C5572CC919619B7C485F1FCB00466E5ABDBB287"
+      },
+      {
+        "RelativePath": "Novo mundo (2)\\dimensions\\irons_spellbooks\\pocket_dimension\\data\\aAtlasTiles.dat",
+        "Bytes": 65,
+        "Sha256": "15173ACBE985AB91ECB057FCEDFFFFA984697E78EBDEEE94BE00F13E2097D783"
+      },
+      {
+        "RelativePath": "Novo mundo (2)\\dimensions\\irons_spellbooks\\pocket_dimension\\data\\aeronautics_unloaded_balloons.dat",
+        "Bytes": 82,
+        "Sha256": "B27D0E711C333E4A2B53A9FD7E43BCBEEF48D4A9A1AAB4851EA1C59C85DD7C70"
+      },
+      {
+        "RelativePath": "Novo mundo (2)\\dimensions\\irons_spellbooks\\pocket_dimension\\data\\DistantHorizons.sqlite",
+        "Bytes": 61440,
+        "Sha256": "66DE3654D0F3A46B5D46051EFBF21920AE21AB85799B65D2F777635C9EE7FC7F"
+      },
+      {
+        "RelativePath": "Novo mundo (2)\\dimensions\\irons_spellbooks\\pocket_dimension\\data\\neoforge_data_attachments.dat",
+        "Bytes": 48,
+        "Sha256": "95486BD4CBD73D4D98F343E42A5792EF5315214015ACCA508842844D73247562"
+      },
+      {
+        "RelativePath": "Novo mundo (2)\\dimensions\\irons_spellbooks\\pocket_dimension\\data\\raids.dat",
+        "Bytes": 90,
+        "Sha256": "BC6149D0B4EEF802FF8FECC23DF1665A1CC7F7148FAFC240A8F643362B3CDD76"
+      },
+      {
+        "RelativePath": "Novo mundo (2)\\dimensions\\irons_spellbooks\\pocket_dimension\\data\\sable_sub_level_force_load_tickets.dat",
+        "Bytes": 60,
+        "Sha256": "5105F1578AE279F091856DD93C5572CC919619B7C485F1FCB00466E5ABDBB287"
+      },
+      {
+        "RelativePath": "Novo mundo (2)\\entities\\r.-1.-1.mca",
+        "Bytes": 241664,
+        "Sha256": "7580FD925781619CFFB7332864AA170D26D3999BDB4C0905FB5E20E882E65494"
+      },
+      {
+        "RelativePath": "Novo mundo (2)\\entities\\r.-1.0.mca",
+        "Bytes": 327680,
+        "Sha256": "FF14F56BC83DD12BCED94A27F2BBE86D985A9BA3470386D94C8EB3FE128510FA"
+      },
+      {
+        "RelativePath": "Novo mundo (2)\\entities\\r.0.-1.mca",
+        "Bytes": 274432,
+        "Sha256": "53EEB3087897BB0264F92C49A4CB2E324D82887B3E79FC455F5484728EB97DEF"
+      },
+      {
+        "RelativePath": "Novo mundo (2)\\entities\\r.0.0.mca",
+        "Bytes": 331776,
+        "Sha256": "97CF76DCC769D2BAEF79A457436C4A112261F6CE410CA50701BAB538217A18BB"
+      },
+      {
+        "RelativePath": "Novo mundo (2)\\playerdata\\6b98e8fe-2b1b-4160-98b2-d1f313286ed3.dat",
+        "Bytes": 161215,
+        "Sha256": "39727BE7DCC04A5365CD8C8AF09466E1DEE3B1562E02D76D1CFF2AD5BF5305BD"
+      },
+      {
+        "RelativePath": "Novo mundo (2)\\playerdata\\6b98e8fe-2b1b-4160-98b2-d1f313286ed3.dat_old",
+        "Bytes": 161215,
+        "Sha256": "241BC81AE073BF43690F31E4A5FF2DC9A126EB83A49351531103A26C5F38AAFE"
+      },
+      {
+        "RelativePath": "Novo mundo (2)\\poi\\r.-1.-1.mca",
+        "Bytes": 20480,
+        "Sha256": "F0E56DB37F2070E89A656F1D40EDB7D98ED0D5B177202E5D424C9A82D508E5A0"
+      },
+      {
+        "RelativePath": "Novo mundo (2)\\poi\\r.-1.0.mca",
+        "Bytes": 49152,
+        "Sha256": "814C132556D1974D00EEE89BF4DD9F949A95804D72AAE31FA61BCAAE374A9979"
+      },
+      {
+        "RelativePath": "Novo mundo (2)\\poi\\r.0.-1.mca",
+        "Bytes": 16384,
+        "Sha256": "3136147104A3C30C34ED5D42FCE4801974838BC8D3E01D0059D10D7AB27A65A1"
+      },
+      {
+        "RelativePath": "Novo mundo (2)\\poi\\r.0.0.mca",
+        "Bytes": 65536,
+        "Sha256": "A6DEDFC826CC9B114C08480FE1615054653D2DE31EC3D4ED6BDF6A916D0C76E2"
+      },
+      {
+        "RelativePath": "Novo mundo (2)\\region\\r.-1.-1.mca",
+        "Bytes": 4964352,
+        "Sha256": "B8CB0DB1FCAD6733D395EAE1F4952C397B617516D3F51C1362D6F8476206FF92"
+      },
+      {
+        "RelativePath": "Novo mundo (2)\\region\\r.-1.0.mca",
+        "Bytes": 5767168,
+        "Sha256": "733F56BC5B82B3EBF6B181970ACD637AE902C9637C330100CB3715B48713E10D"
+      },
+      {
+        "RelativePath": "Novo mundo (2)\\region\\r.0.-1.mca",
+        "Bytes": 5414912,
+        "Sha256": "1135E9F0AB33F8918B80428095AF57AD85CCE99E2870ACAE781084C3B6FAC446"
+      },
+      {
+        "RelativePath": "Novo mundo (2)\\region\\r.0.0.mca",
+        "Bytes": 5373952,
+        "Sha256": "DDE98401DA3CE9FEE52872875FF6D91373AC05A6665B6D1C8F12AE9C1123FF84"
+      },
+      {
+        "RelativePath": "Novo mundo (2)\\serverconfig\\readme.txt",
+        "Bytes": 469,
+        "Sha256": "B1022AB932F8F0EA0CF78D9F312E95B85A4F96F59CA430E63F9A435E512D1186"
+      },
+      {
+        "RelativePath": "Novo mundo (2)\\stats\\6b98e8fe-2b1b-4160-98b2-d1f313286ed3.json",
+        "Bytes": 308,
+        "Sha256": "3A9A994DC5AE1E4A27CC9545A236B56FA3716DCD7DD4EFD44996F18D6A035DC0"
+      },
+      {
+        "RelativePath": "Novo mundo (2)\\sublevels\\r.-1.-1.slvlr",
+        "Bytes": 4096,
+        "Sha256": "AD7FACB2586FC6E966C004D7D1D16B024F5805FF7CB47C7A85DABD8B48892CA7"
+      },
+      {
+        "RelativePath": "Novo mundo (2)\\sublevels\\r.-1.0.slvlr",
+        "Bytes": 4096,
+        "Sha256": "AD7FACB2586FC6E966C004D7D1D16B024F5805FF7CB47C7A85DABD8B48892CA7"
+      },
+      {
+        "RelativePath": "Novo mundo (2)\\sublevels\\r.0.-1.slvlr",
+        "Bytes": 4096,
+        "Sha256": "AD7FACB2586FC6E966C004D7D1D16B024F5805FF7CB47C7A85DABD8B48892CA7"
+      },
+      {
+        "RelativePath": "Novo mundo (2)\\sublevels\\r.0.0.slvlr",
+        "Bytes": 4096,
+        "Sha256": "AD7FACB2586FC6E966C004D7D1D16B024F5805FF7CB47C7A85DABD8B48892CA7"
+      }
+    ],
+    "VerifiedAtUtc": "2026-10-11T23:13:29.0998013Z"
+  },
+  "Rollback": "Close Minecraft. Move the new Arcanum JAR out of mods, then restore each original addon after checking its recorded SHA256. If a world was opened/saved under the new pilot, preserve its current folder elsewhere and restore its complete pre-migration copy from backup/saves. Restoring only the JAR cannot recover removed legacy items/entities. This installer never moves, deletes, or modifies source worlds.",
+  "CompletedAtUtc": "2026-10-11T23:13:29.3306536Z",
+  "InstalledJar": "C:\\Users\\Alan\\curseforge\\minecraft\\Instances\\Minezinho\\mods\\arcanum-1.21.1-0.4.3.jar"
+}

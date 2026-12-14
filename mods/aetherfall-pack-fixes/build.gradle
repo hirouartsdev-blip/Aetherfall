@@ -1,0 +1,66 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev' version '2.0.141'
+}
+group = 'dev.aetherfall'
+version = '1.21.1-0.1.0'
+base.archivesName = 'aetherfall-pack-fixes'
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+java.withSourcesJar()
+repositories { mavenCentral() }
+sourceSets {
+    smoke {
+        compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
+        runtimeClasspath += sourceSets.main.output + sourceSets.main.runtimeClasspath
+    }
+}
+neoForge {
+    version = '21.1.259'
+    mods {
+        aetherfall_pack_fixes { sourceSet sourceSets.main }
+        aetherfall_pack_fixes_smoke { sourceSet sourceSets.smoke }
+    }
+    runs {
+        server {
+            server()
+            gameDirectory = file('test-instance')
+            programArgument '--nogui'
+            jvmArgument '-Xmx4G'
+            systemProperty 'packfixes.expectMismatch', providers.gradleProperty('smokeMismatch').getOrElse('false')
+            systemProperty 'packfixes.resources', file('src/main/resources').absolutePath
+            systemProperty 'packfixes.drakvyrn', 'C:/Users/Alan/curseforge/minecraft/Instances/Aetherfall 2.0/mods/Choups Drakvyrn Mod (v3.0.4) for 1.21.1.jar'
+        }
+    }
+}
+dependencies {
+    compileOnly fileTree(dir: 'local-mods', include: ['*.jar'])
+    runtimeOnly fileTree(dir: 'smoke-mods', include: ['*.jar'])
+}
+sourceSets.test.compileClasspath += sourceSets.main.compileClasspath
+sourceSets.test.runtimeClasspath += sourceSets.main.compileClasspath
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
+tasks.named('processResources', ProcessResources) {
+    inputs.property('version', project.version)
+    filesMatching('META-INF/neoforge.mods.toml') { expand(version: project.version) }
+}
+tasks.register('csaAcceptance', JavaExec) {
+    dependsOn tasks.named('testClasses')
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'dev.aetherfall.packfixes.csa.CsaCacheAcceptance'
+}
+tasks.named('check') { dependsOn tasks.named('csaAcceptance') }
+tasks.register('generateContracts', JavaExec) {
+    dependsOn tasks.named('testClasses')
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'dev.aetherfall.packfixes.ContractTool'
+    args file('local-mods/csa.jar'),
+         'C:/Users/Alan/curseforge/minecraft/Install/libraries/net/neoforged/neoforge/21.1.259/neoforge-21.1.259-universal.jar',
+         file('build/moddev/artifacts/neoforge-21.1.259.jar'),
+         file('src/main/resources/aetherfall_pack_fixes.contracts.json')
+}
+tasks.register('mutateSmokeTarget', JavaExec) {
+    dependsOn tasks.named('testClasses')
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'dev.aetherfall.packfixes.ContractTool'
+    args 'mutate', file('local-mods/csa.jar'), file('smoke-mods/Create-Structures-Arise-1.21.1-NeoForge-176.49.49.jar')
+}

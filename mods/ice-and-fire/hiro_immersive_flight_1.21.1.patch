@@ -1,0 +1,130 @@
+--- /mnt/data/DragonBaseEntity_1.21.1.before.java	2026-06-19 17:21:42.256569500 +0000
++++ /mnt/data/iaf21_work/IceAndFire-CE-1.21.1_Hiro_ImmersiveAI_PORT/IceAndFire-CE-1.21.1-arch-old/common/src/main/java/com/iafenvoy/iceandfire/entity/DragonBaseEntity.java	2026-06-19 17:20:28.898893008 +0000
+@@ -2294,7 +2294,10 @@
+                 // Todo: diving animation here
+                 this.setTackling(this.isAttacking() && this.getPitch() > -5 && this.getVelocity().length() > 1.0d);
+ 
+-                this.gliding = this.allowMousePitchControl && rider.isSprinting();
++                this.gliding = this.allowMousePitchControl && rider.isSprinting() && rider.forwardSpeed > 0;
++                double diveFactor = 0.0D;
++                double climbFactor = 0.0D;
++                double flapAssist = 0.0D;
+                 if (!this.gliding) {
+                     // Mouse controlled yaw
+                     speed += this.glidingSpeedBonus;
+@@ -2311,35 +2314,54 @@
+                         this.isLogicalSideForUpdatingMovement();
+                     // this.setDeltaMovement(this.getDeltaMovement().multiply(1.0f, 0.8f, 1.0f));
+                 } else {
+-                    // Mouse controlled yaw and pitch
+-                    speed *= 1.5f;
+-                    strafing *= 0.1f;
+-                    // Diving is faster
+-                    // Todo: a new and better algorithm much like elytra flying
+-                    this.glidingSpeedBonus = (float) MathHelper.clamp(this.glidingSpeedBonus + this.getVelocity().y * -0.05d, -0.8d, 1.5d);
++                    // Hiro Immersive Flight: elytra-like dragon glide.
++                    // Looking down trades altitude for speed. Looking up spends that stored speed to climb.
++                    final float riderPitch = rider.getPitch();
++                    diveFactor = MathHelper.clamp(riderPitch / 55.0F, 0.0F, 1.0F);
++                    climbFactor = MathHelper.clamp(-riderPitch / 50.0F, 0.0F, 1.0F);
++                    final Vec3d currentVelocity = this.getVelocity();
++                    final double horizontalVelocity = Math.sqrt(currentVelocity.x * currentVelocity.x + currentVelocity.z * currentVelocity.z);
++
++                    // Build and spend momentum. Diving gives a larger return when the dragon is already falling;
++                    // steep climbing bleeds that reserve so repeated vertical climbing cannot become infinite flight.
++                    this.glidingSpeedBonus = (float) MathHelper.clamp(
++                            this.glidingSpeedBonus
++                                    + diveFactor * (0.045D + Math.max(0.0D, -currentVelocity.y) * 0.11D)
++                                    - climbFactor * (0.032D + horizontalVelocity * 0.018D),
++                            -0.65D,
++                            2.25D
++                    );
++
++                    speed *= (float) (1.18D + diveFactor * 0.32D - climbFactor * 0.08D);
+                     speed += this.glidingSpeedBonus;
+-                    // Try to match the moving vector to the rider's look vector
+-                    forward = MathHelper.abs(MathHelper.cos(this.getPitch() * ((float) Math.PI / 180F)));
+-                    vertical = MathHelper.abs(MathHelper.sin(this.getPitch() * ((float) Math.PI / 180F)));
+-                    // Pitch is still responsive to spacebar and x key
+-                    if (this.isGoingUp() && !this.isGoingDown())
+-                        vertical = Math.max(vertical, 0.5);
+-                    else if (this.isGoingDown() && !this.isGoingUp())
+-                        vertical = Math.min(vertical, -0.5);
+-                    else if (this.isGoingUp() && this.isGoingDown())
+-                        vertical = 0;
+-                        // X rotation takes minus on looking upward
+-                    else if (this.getPitch() < 0)
+-                        vertical *= 1;
+-                    else if (this.getPitch() > 0)
+-                        vertical *= -1;
+-                    else
+-                        this.isLogicalSideForUpdatingMovement();
+-                    // this.setDeltaMovement(this.getDeltaMovement().multiply(1.0f, 0.8f, 1.0f));
++                    strafing *= 0.12f;
++
++                    // Forward pressure follows the rider's pitch: steep dives/climbs keep control,
++                    // but straight forward remains the most stable cruising attitude.
++                    forward = MathHelper.clamp(MathHelper.abs(MathHelper.cos(riderPitch * ((float) Math.PI / 180F))), 0.25F, 1.0F);
++                    vertical = -diveFactor * 0.95D + climbFactor * 0.55D;
++
++                    if (this.isGoingDown() && !this.isGoingUp()) {
++                        vertical -= 0.35D;
++                        this.glidingSpeedBonus = (float) MathHelper.clamp(this.glidingSpeedBonus + 0.025D, -0.65D, 2.25D);
++                    }
+ 
++                    // Space acts like a wingbeat during a climb: it helps only a little, but it costs momentum.
++                    if (this.isGoingUp() && !this.isGoingDown()) {
++                        flapAssist = 0.22D + Math.max(0.0D, 0.35D - horizontalVelocity) * 0.35D;
++                        vertical += flapAssist;
++                        this.glidingSpeedBonus = (float) MathHelper.clamp(this.glidingSpeedBonus - 0.035D, -0.65D, 2.25D);
++                    }
++
++                    // If the rider pulls up too hard without enough airspeed, the dragon starts to mush/stall
++                    // instead of hovering vertically forever.
++                    if (climbFactor > 0.65D && horizontalVelocity < 0.28D && flapAssist <= 0.0D) {
++                        vertical -= 0.22D * climbFactor;
++                        forward *= 0.65D;
++                    }
+                 }
+-                // Speed bonus damping
+-                this.glidingSpeedBonus -= (float) (this.glidingSpeedBonus * 0.01d);
++                // Speed bonus damping: stored dive momentum slowly bleeds away while cruising.
++                this.glidingSpeedBonus -= (float) (this.glidingSpeedBonus * (this.gliding ? 0.018d : 0.03d));
+ 
+                 if (this.isLogicalSideForUpdatingMovement()) {
+                     // Vanilla friction on Y axis is smaller, which will influence terminal speed for climbing and diving
+@@ -2351,6 +2373,34 @@
+                     this.move(MovementType.SELF, this.getVelocity());
+                     this.setVelocity(this.getVelocity().multiply(new Vec3d(0.9, 0.9, 0.9)));
+ 
++                    if (this.gliding) {
++                        Vec3d glideVelocity = this.getVelocity();
++                        Vec3d lookDirection = rider.getRotationVec(1.0F);
++                        Vec3d horizontalLook = new Vec3d(lookDirection.x, 0.0D, lookDirection.z);
++                        double horizontalLookLength = Math.sqrt(horizontalLook.x * horizontalLook.x + horizontalLook.z * horizontalLook.z);
++                        if (horizontalLookLength > 1.0E-4D)
++                            horizontalLook = horizontalLook.multiply(1.0D / horizontalLookLength);
++
++                        // Convert the dive into forward drive, then convert forward drive into lift on the pull-up.
++                        if (diveFactor > 0.0D) {
++                            final double diveDrive = 0.018D + diveFactor * 0.045D + Math.max(0.0D, -glideVelocity.y) * 0.04D;
++                            glideVelocity = glideVelocity.add(horizontalLook.x * diveDrive, -0.018D * diveFactor, horizontalLook.z * diveDrive);
++                        }
++                        if (climbFactor > 0.0D) {
++                            final double horizontalGlideSpeed = Math.sqrt(glideVelocity.x * glideVelocity.x + glideVelocity.z * glideVelocity.z);
++                            final double liftFromSpeed = Math.min(0.08D * climbFactor, horizontalGlideSpeed * 0.09D);
++                            glideVelocity = glideVelocity.add(0.0D, liftFromSpeed, 0.0D).multiply(1.0D - 0.035D * climbFactor, 1.0D, 1.0D - 0.035D * climbFactor);
++                        }
++                        if (flapAssist > 0.0D) {
++                            final double wingBeatDrive = 0.035D + flapAssist * 0.08D;
++                            glideVelocity = glideVelocity.add(horizontalLook.x * wingBeatDrive, 0.045D + flapAssist * 0.04D, horizontalLook.z * wingBeatDrive);
++                        }
++                        final double horizontalGlideSpeed = Math.sqrt(glideVelocity.x * glideVelocity.x + glideVelocity.z * glideVelocity.z);
++                        if (climbFactor > 0.7D && horizontalGlideSpeed < 0.20D && flapAssist <= 0.0D)
++                            glideVelocity = glideVelocity.add(0.0D, -0.055D * climbFactor, 0.0D);
++                        this.setVelocity(glideVelocity);
++                    }
++
+                     Vec3d currentMotion = this.getVelocity();
+                     if (this.horizontalCollision)
+                         currentMotion = new Vec3d(currentMotion.x, 0.1D, currentMotion.z);

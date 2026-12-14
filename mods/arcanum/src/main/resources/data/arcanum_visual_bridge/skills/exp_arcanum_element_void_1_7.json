@@ -1,0 +1,38 @@
+{
+  "id": "arcanum_visual_bridge:exp_arcanum_element_void_1_7",
+  "bonuses": [
+    {
+      "type": "skilltree:attribute",
+      "id": "arcanum_visual_bridge:exp_arcanum_element_void_1_7",
+      "attribute": "irons_spellbooks:ender_spell_power",
+      "amount": 0.01,
+      "operation": 0
+    }
+  ],
+  "requirements": [
+    {
+      "logic": "AT_LEAST",
+      "required_value": 1,
+      "value_provider": {
+        "type": "skilltree:attribute_value",
+        "attribute": "arcanum_visual_bridge:mana_access"
+      },
+      "type": "skilltree:numeric_value"
+    }
+  ],
+  "tags": [
+    "arcanum_expanded_tree"
+  ],
+  "iconTexture": "arcanum:textures/skill_tree/icons/void.png",
+  "titleColor": "B994DD",
+  "isStartingPoint": false,
+  "isAlwaysStartingPoint": false,
+  "borderTexture": "skilltree:textures/tooltip/lesser.png",
+  "positionX": -45.76,
+  "positionY": -159.57,
+  "backgroundTexture": "skilltree:textures/icons/background/notable.png",
+  "buttonSize": 20,
+  "directConnections": [],
+  "longConnections": [],
+  "oneWayConnections": []
+}

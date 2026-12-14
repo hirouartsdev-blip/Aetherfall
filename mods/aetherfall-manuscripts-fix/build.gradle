@@ -1,0 +1,20 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev' version '2.0.141'
+}
+group = 'dev.aetherfall'
+version = '1.21.1-0.1.0'
+base.archivesName = 'aetherfall-manuscripts-fix'
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+java.withSourcesJar()
+repositories { mavenCentral() }
+dependencies { compileOnly fileTree(dir: 'local-mods', include: ['*.jar']) }
+neoForge {
+    version = '21.1.257'
+    mods { aetherfall_manuscripts_fix { sourceSet sourceSets.main } }
+}
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
+tasks.named('processResources', ProcessResources) {
+    inputs.property('version', project.version)
+    filesMatching('META-INF/neoforge.mods.toml') { expand(version: project.version) }
+}
