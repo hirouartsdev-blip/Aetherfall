@@ -96,6 +96,9 @@ public final class WorldSim {
     private final VillageService villages = new VillageService(this);
     private final dev.aetherfall.lwe.sim.magic.MagicService magic = new dev.aetherfall.lwe.sim.magic.MagicService(this);
     private final TradeService trade = new TradeService(this);
+    /** Caravanas, patrulhas e diplomacia (área C: economia e diplomacia). */
+    private final dev.aetherfall.lwe.sim.caravan.CaravanService caravans;
+    private final dev.aetherfall.lwe.sim.diplomacy.DiplomacyService diplomacyService;
 
     public WorldSim(Definitions defs, SimConfig config, WorldData data, BudgetScheduler scheduler) {
         this.defs = defs;
@@ -119,6 +122,11 @@ public final class WorldSim {
         this.mining = new MiningService(this, data.expeditions);
         scheduler.register("livingworld:mining-groups", 200, 19, mining::slice);
         scheduler.register("livingworld:mining-council", 1000, 23, mining::councilSlice);
+        this.caravans = new dev.aetherfall.lwe.sim.caravan.CaravanService(this, data.caravans);
+        scheduler.register("livingworld:caravan-road", 200, 29, caravans::roadSlice);
+        scheduler.register("livingworld:caravan-council", 1000, 31, caravans::councilSlice);
+        this.diplomacyService = new dev.aetherfall.lwe.sim.diplomacy.DiplomacyService(this, data.relations);
+        scheduler.register("livingworld:diplomacy", 1000, 37, diplomacyService::slice);
         scheduler.register("livingworld:rumor-gc", SimTime.TICKS_PER_DAY, 101, (tick, budget) -> {
             data.rumors.collectGarbage();
             return true;
@@ -142,9 +150,13 @@ public final class WorldSim {
     public MiningService mining() { return mining; }
     public VillageService villages() { return villages; }
     public dev.aetherfall.lwe.sim.magic.MagicService magic() { return magic; }
+    public dev.aetherfall.lwe.sim.caravan.CaravanService caravans() { return caravans; }
+    public dev.aetherfall.lwe.sim.diplomacy.DiplomacyService diplomacyService() { return diplomacyService; }
+    /** Hora do relógio do mundo (dayTime do Minecraft) num tick. */
+    public long dayTimeOf(long tick) { return dayTime.applyAsLong(tick); }
     /** Se a Persona está fora de casa (numa tropa ou num grupo de mineração). */
     public boolean isAway(UUID persona) {
-        return war.bandOf(persona).isPresent() || mining.of(persona).isPresent();
+        return war.bandOf(persona).isPresent() || mining.of(persona).isPresent() || caravans.of(persona).isPresent();
     }
     /** Se a Persona tem corpo no mundo agora. */
     public boolean isEmbodied(UUID persona) { return embodied.test(persona); }

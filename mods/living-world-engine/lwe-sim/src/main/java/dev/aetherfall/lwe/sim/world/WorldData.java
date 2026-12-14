@@ -30,13 +30,17 @@ public final class WorldData {
             DiplomacyTable.CODEC.optionalFieldOf("diplomacy").forGetter(w -> java.util.Optional.of(w.diplomacy)),
             dev.aetherfall.lwe.sim.war.WarBook.CODEC.optionalFieldOf("war").forGetter(w -> java.util.Optional.of(w.war)),
             dev.aetherfall.lwe.sim.work.ExpeditionBook.CODEC.optionalFieldOf("expeditions").forGetter(w -> java.util.Optional.of(w.expeditions)),
-            dev.aetherfall.lwe.sim.economy.TradeBook.CODEC.optionalFieldOf("trade").forGetter(w -> java.util.Optional.of(w.trade))
-    ).apply(i, (seed, personas, comm, rumors, decrees, dipl, war, exp, trade) -> {
+            dev.aetherfall.lwe.sim.economy.TradeBook.CODEC.optionalFieldOf("trade").forGetter(w -> java.util.Optional.of(w.trade)),
+            dev.aetherfall.lwe.sim.caravan.CaravanBook.CODEC.optionalFieldOf("caravans").forGetter(w -> java.util.Optional.of(w.caravans)),
+            dev.aetherfall.lwe.sim.diplomacy.RelationsBook.CODEC.optionalFieldOf("relations").forGetter(w -> java.util.Optional.of(w.relations))
+    ).apply(i, (seed, personas, comm, rumors, decrees, dipl, war, exp, trade, caravans, relations) -> {
         WorldData w = new WorldData(seed, comm.orElseGet(Communities::new), rumors.orElseGet(RumorBook::new),
                 new ArrayList<>(decrees), dipl.orElseGet(DiplomacyTable::new),
                 war.orElseGet(dev.aetherfall.lwe.sim.war.WarBook::new),
                 exp.orElseGet(dev.aetherfall.lwe.sim.work.ExpeditionBook::new));
         trade.ifPresent(t -> w.trade = t);
+        caravans.ifPresent(c -> w.caravans = c);
+        relations.ifPresent(r -> w.relations = r);
         for (Persona p : personas) w.personas.restore(p);
         return w;
     }));
@@ -52,6 +56,8 @@ public final class WorldData {
     final dev.aetherfall.lwe.sim.war.WarBook war;
     final dev.aetherfall.lwe.sim.work.ExpeditionBook expeditions;
     dev.aetherfall.lwe.sim.economy.TradeBook trade = new dev.aetherfall.lwe.sim.economy.TradeBook();
+    dev.aetherfall.lwe.sim.caravan.CaravanBook caravans = new dev.aetherfall.lwe.sim.caravan.CaravanBook();
+    dev.aetherfall.lwe.sim.diplomacy.RelationsBook relations = new dev.aetherfall.lwe.sim.diplomacy.RelationsBook();
 
     private WorldData(long seed, Communities communities, RumorBook rumors, List<Decree> decrees, DiplomacyTable diplomacy,
                       dev.aetherfall.lwe.sim.war.WarBook war, dev.aetherfall.lwe.sim.work.ExpeditionBook expeditions) {
