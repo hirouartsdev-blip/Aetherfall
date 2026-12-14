@@ -145,6 +145,7 @@ public final class BeastWorld {
     private static boolean hooked;
 
     static void start(MinecraftServer server) {
+        BeastConfig.applyManaRule();
         var sim = LweServer.get().flatMap(LweServer::sim).orElse(null);
         if (sim == null) return;
         if (!hooked) { // uma vez só: o Ice and Fire não tem como desligar o ouvinte
@@ -233,9 +234,10 @@ public final class BeastWorld {
         }
         // Alerta da vila (o mesmo do vigia da torre): quem não luta corre para casa; os guardas olham para ela.
         dev.aetherfall.lwe.build.Lookout.raise(s, seen.position(), now);
-        // Guardas e magos livres vão para cima da fera quando ela está ao alcance (no chão ou voando baixo).
+        // Guardas e magos livres vão para cima da fera quando ela está agressiva e ao alcance (no chão ou voando baixo).
+        // Dragão calmo passando: ninguém atira (seria dar motivo para ele atacar a vila).
         final LivingEntity beast = seen;
-        for (UUID id : s.residentList()) {
+        if (Beasts.hostile(seen)) for (UUID id : s.residentList()) {
             LweServer.get().flatMap(LweServer::embodiment).flatMap(b -> b.body(id)).ifPresent(b -> {
                 if (b instanceof CivilianBody cb && cb.isFighter() && cb.getTarget() == null && !cb.onDuty()
                         && cb.distanceToSqr(beast) < 40 * 40 && beast.getY() < cb.getY() + 12) cb.setTarget(beast);

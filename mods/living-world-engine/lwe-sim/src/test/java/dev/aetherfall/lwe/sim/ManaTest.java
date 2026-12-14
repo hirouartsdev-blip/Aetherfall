@@ -26,6 +26,21 @@ class ManaTest {
     }
 
     @Test
+    void scarceRuleMatchesThePlayerEconomy() {
+        ManaPool.setRule(ManaPool.Rule.SCARCE);
+        try {
+            ManaPool m = new ManaPool();
+            Circle c = Circle.APPRENTICE;
+            m.pay(c, 100);
+            m.tick(c, ManaPool.Rest.FIGHTING, 8 * 3600);
+            assertEquals(100f, m.mana(c), 0.01f, "reserva vazia enche em 8 horas reais, como a do jogador");
+            assertEquals(12.5f * 2 / 3600f, ManaPool.regen(c, ManaPool.Rest.SLEEPING), 1e-6f, "dormindo: 2×");
+        } finally {
+            ManaPool.setRule(ManaPool.Rule.FAST);
+        }
+    }
+
+    @Test
     void higherCirclesHaveMoreAndSleepIsFastest() {
         assertTrue(ManaPool.max(Circle.ARCHMAGE) > ManaPool.max(Circle.MAGE));
         for (Circle c : Circle.values()) {

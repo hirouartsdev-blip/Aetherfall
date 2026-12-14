@@ -16,6 +16,10 @@ public final class BeastConfig {
     public static final ModConfigSpec.DoubleValue MAX_DEAD_SHARE;
     public static final ModConfigSpec.BooleanValue REBUILD;
     public static final ModConfigSpec.IntValue ALARM_RANGE;
+    public static final ModConfigSpec.EnumValue<ManaRule> MAGE_MANA;
+
+    /** Como a mana dos magos NPC volta. AUTO: igual à do jogador se o Aetherfall Mana Economy estiver instalado. */
+    public enum ManaRule { AUTO, FAST, SCARCE }
 
     static {
         ModConfigSpec.Builder b = new ModConfigSpec.Builder();
@@ -36,6 +40,11 @@ public final class BeastConfig {
         ALARM_RANGE = b.comment("A quantos blocos além do raio da vila uma fera acordada faz tocar o sino.")
                 .defineInRange("alarmRange", 64, 8, 256);
         b.pop();
+        b.comment("Magos NPC (Iron's Spells).").push("mages");
+        MAGE_MANA = b.comment("Como a mana dos magos volta. AUTO = igual à do jogador quando o Aetherfall Mana Economy está",
+                        "instalado (8 horas para encher), senão rápida (FAST). SCARCE = sempre a do jogador. FAST = sempre rápida.")
+                .defineEnum("manaRegen", ManaRule.AUTO);
+        b.pop();
         SPEC = b.build();
     }
 
@@ -44,6 +53,17 @@ public final class BeastConfig {
     public static ThreatConfig threatConfig() {
         if (!SPEC.isLoaded()) return ThreatConfig.DEFAULT;
         return new ThreatConfig(ENABLED.get() ? FREQUENCY.get() : 0, VILLAGE_REST_DAYS.get(), LAIR_REST_DAYS.get(), MAX_DEAD_SHARE.get());
+    }
+
+    /** Aplica a regra de mana dos magos (no início do servidor e ao recarregar a configuração). */
+    public static void applyManaRule() {
+        ManaRule r = SPEC.isLoaded() ? MAGE_MANA.get() : ManaRule.AUTO;
+        boolean economy = net.neoforged.fml.ModList.get() != null && net.neoforged.fml.ModList.get().isLoaded("aetherfall_mana");
+        var rule = r == ManaRule.SCARCE || (r == ManaRule.AUTO && economy)
+                ? dev.aetherfall.lwe.sim.magic.ManaPool.Rule.SCARCE : dev.aetherfall.lwe.sim.magic.ManaPool.Rule.FAST;
+        dev.aetherfall.lwe.sim.magic.ManaPool.setRule(rule);
+        dev.aetherfall.lwe.LivingWorld.LOG.info("Living World: mana dos magos {}", rule == dev.aetherfall.lwe.sim.magic.ManaPool.Rule.SCARCE
+                ? "na regra do jogador (8 horas para encher)" : "rápida");
     }
 
     static boolean enabled() { return !SPEC.isLoaded() || ENABLED.get(); }

@@ -71,11 +71,42 @@ public final class Beasts {
     }
 
     /**
-     * Para {@code CivilianBody.isThreat}: dragões e serpentes não são "monstros" no Minecraft (são animais), então
-     * nada os tratava como perigo. Trolls, ciclopes, hidras, górgonas e o Dread já são monstros.
+     * Para {@code CivilianBody.isThreat} (quem os guardas atacam e de quem se foge de perto). Dragões e serpentes não
+     * são "monstros" no Minecraft (são animais), então nada os tratava como perigo.
+     *
+     * <p>Dragão só é inimigo quando está <b>agressivo</b>: com alvo, carregando presa (ovelha roubada) ou atacando um
+     * tesouro. Na versão do pack (Ice and Fire "hiro"), o dragão selvagem só briga com motivo; um dragão passando
+     * calmo faz o sino tocar e o povo se esconder, mas os guardas não o provocam (atirar nele daria o motivo).
      */
     public static boolean isThreat(LivingEntity e) {
-        return active(e);
+        return hostile(e);
+    }
+
+    /** Fera acordada e, se for dragão, agressiva agora (ver {@link #isThreat}). */
+    public static boolean hostile(LivingEntity e) {
+        if (!active(e)) return false;
+        if (!isDragon(e)) return true;
+        if (e instanceof net.minecraft.world.entity.Mob m && m.getTarget() != null && m.getTarget().isAlive()) return true;
+        if (invoke(e, "getHiroCarriedPrey") != null) return true;        // levando uma ovelha nas garras
+        Object mode = field(e, "hiroEcologyMode");                        // conferido no fonte do pack (HiroDragonEcologyManager)
+        return "young_raid".equals(mode) || "hoard_attack".equals(mode);
+    }
+
+    private static final Map<String, Optional<java.lang.reflect.Field>> FIELDS = new ConcurrentHashMap<>();
+
+    private static Object field(Object o, String name) {
+        Optional<java.lang.reflect.Field> f = FIELDS.computeIfAbsent(o.getClass().getName() + "." + name, k -> {
+            try {
+                return Optional.of(o.getClass().getField(name));
+            } catch (NoSuchFieldException ex) {
+                return Optional.empty(); // Ice and Fire sem as mudanças "hiro"
+            }
+        });
+        try {
+            return f.isPresent() ? f.get().get(o) : null;
+        } catch (ReflectiveOperationException | RuntimeException ex) {
+            return null;
+        }
     }
 
     /** Tamanho da fera em relação ao comum (dragão: estágio 1 a 5 ÷ 3). */

@@ -43,6 +43,13 @@ números); `/lwe beasts lair <família>` (registra um covil onde você está).
 
 **Save:** arquivo próprio `world/data/livingworld_beasts.dat`. Se der problema nele, o save principal não é afetado.
 
+**Dragões do pack ("hiro"):** o código do Ice and Fire modificado está no branch `claude/mods-codigo-fonte`
+(`mods/ice-and-fire`, LGPL-3.0). Lá o dragão selvagem só briga com motivo (ferido, ninho, ovo), rouba ovelhas
+(`young_raid`) e tesouro de baús (`hoard_attack`). Por isso: **o sino toca para qualquer dragão acordado, mas os
+guardas só atacam dragão agressivo** (com alvo, levando presa, ou nesses dois modos). Atirar num dragão calmo daria
+o motivo para ele queimar a vila. O dragão domado com `hiroTamedMode` > 0 e `hiroHomePatrolCenter` patrulha a casa e
+ataca hostis (`DragonAIDomesticPatrolGoal`): é o caminho para o dragão de facção (8.12), se o dono aprovar.
+
 **Como foi feito (para quem continuar):** pasta `beast/`, `compat/IceAndFireCompat.java` (eventos do Ice and Fire
 por reflexão, conferidos com `javap`; nunca cancela o fogo), `build/Rebuilder.java`, e na simulação
 `sim/threat/`. Ganchos pequenos em `CivilianBody.isThreat`, `FleeDanger`, `Lookout.raise` e `LivingWorld`.
@@ -69,7 +76,10 @@ Nenhum campo "hiro" do dragão é usado.
 - Cada magia custa o que o Iron's cobra do jogador; sem o Iron's, cada poção custa 20.
 - Sem mana para nenhuma magia que sabe, o mago **fica esgotado**: solta fumaça, respira pesado, larga a luta e
   recua. Só volta a lutar com metade da reserva.
-- A mana volta por segundo: em luta, 1 a 3; em paz, 4 a 8; dormindo, 8 a 16 (conforme o grau).
+- **Recuperação igual à do jogador** quando o Aetherfall Mana Economy (mod do dono, no pack) está instalado: a
+  reserva enche em 8 horas reais; 1,5× descansando, 2× dormindo. O custo das magias também é o dele (o mod troca o
+  preço na fonte, `getManaCost`, e o mago lê de lá). Sem esse mod: recuperação rápida (1 a 16 por segundo).
+- Configuração `[mages] manaRegen` em `livingworld-beasts-server.toml`: AUTO (padrão), SCARCE ou FAST.
 - Não vai para o save: depois de reiniciar, todos acordam descansados.
 - Testes: `ManaTest` (simulação) e `aMageRunsOutOfMana` (no jogo, com e sem o Iron's).
 - **Atenção:** na rodada com o Iron's (`runGameTestServerMagic`), 9 testes antigos falham porque usam jogador falso

@@ -67,7 +67,10 @@ public final class IafGameTests {
         h.getLevel().addFreshEntity(dragon);
         try {
             h.assertTrue(Beasts.isDragon(dragon) && Beasts.active(dragon), "dragão solto e acordado não foi reconhecido");
-            h.assertTrue(villager.isThreat(dragon), "o aldeão não tem medo do dragão");
+            h.assertTrue(!villager.isThreat(dragon), "dragão calmo passando não é inimigo (os guardas não o provocam)");
+            ((Mob) dragon).setTarget(villager);
+            h.assertTrue(villager.isThreat(dragon), "dragão atacando não é tratado como inimigo");
+            ((Mob) dragon).setTarget(null);
             h.assertTrue(Beasts.power(dragon) > 0, "força do dragão");
             long now = h.getLevel().getGameTime();
             world.look(h.getLevel(), s, now);

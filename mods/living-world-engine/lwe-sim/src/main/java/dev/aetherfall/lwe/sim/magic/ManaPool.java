@@ -3,7 +3,7 @@ package dev.aetherfall.lwe.sim.magic;
 /**
  * Mana de um mago com corpo. Cada magia gasta o custo dela (do Iron's Spells, ou o das poções sem ele); sem mana o mago
  * fica <b>esgotado</b>: para de lançar e recua, e só volta a lutar quando recupera metade da reserva. A mana volta
- * devagar em luta, mais rápido descansando e mais ainda dormindo.
+ * devagar em luta, mais rápido descansando e mais ainda dormindo, no ritmo da regra do servidor ({@link Rule}).
  *
  * <p>Não vai para o save: depois de reiniciar o servidor, todo mago acorda descansado.
  */
@@ -13,14 +13,37 @@ public final class ManaPool {
         return 100f + 50f * c.ordinal();
     }
 
+    /**
+     * Regra de recuperação.
+     * <ul>
+     *   <li>{@code FAST}: parecida com a do Iron's sozinho (alguns pontos por segundo).</li>
+     *   <li>{@code SCARCE}: a mesma do jogador com o Aetherfall Mana Economy do pack: a reserva enche em 8 horas reais
+     *       (máximo ÷ 28.800 por segundo), 1,5× descansando e 2× dormindo (o NPC come na vila: conta como
+     *       alimentado). O mago não recupera mais rápido que o jogador.</li>
+     * </ul>
+     */
+    public enum Rule { FAST, SCARCE }
+
+    private static volatile Rule rule = Rule.FAST;
+
+    public static Rule rule() { return rule; }
+    public static void setRule(Rule r) { rule = r; }
+
     /** Mana por segundo. */
     public static float regen(Circle c, Rest rest) {
-        float base = switch (rest) {
+        if (rule == Rule.SCARCE) {
+            float perSecond = max(c) / 28_800f;
+            return perSecond * switch (rest) {
+                case FIGHTING -> 1f;
+                case AWAKE -> 1.5f;
+                case SLEEPING -> 2f;
+            };
+        }
+        return switch (rest) {
             case FIGHTING -> 1f + 0.5f * c.ordinal();
             case AWAKE -> 4f + c.ordinal();
             case SLEEPING -> 8f + 2f * c.ordinal();
         };
-        return base;
     }
 
     public enum Rest { FIGHTING, AWAKE, SLEEPING }
