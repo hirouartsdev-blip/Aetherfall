@@ -45,15 +45,25 @@ public final class TalkModule {
         bus.addListener((RegisterCommandsEvent e) -> {
             Requests.register(e.getDispatcher());
             ChronicleBook.register(e.getDispatcher());
+            Justice.register(e.getDispatcher());
         });
         bus.addListener((LivingDeathEvent e) -> Requests.onDeath(e));
-        bus.addListener((ServerTickEvent.Post e) -> Requests.tick(e.getServer()));
+        // Falas dos NPCs (data/<mod>/livingworld_dialogue/*.json).
+        bus.addListener((net.neoforged.neoforge.event.AddReloadListenerEvent e) -> e.addListener(new Dialogue.Loader()));
+        bus.addListener((ServerTickEvent.Post e) -> {
+            Requests.tick(e.getServer());
+            Justice.tick(e.getServer());
+            Talk.tick(e.getServer().overworld().getGameTime());
+            HouseLooks.tick(e.getServer());
+        });
         // Casas dos jogadores (ponto de renascer: cama ou âncora) que os exploradores podem achar.
         bus.addListener((net.neoforged.neoforge.event.server.ServerStartedEvent e) -> landmarks(e.getServer()));
         bus.addListener((ServerStoppedEvent e) -> {
             Talk.clear();
             Requests.clear();
             ChronicleBook.clear();
+            Justice.clear();
+            Dialogue.clear();
         });
     }
 }

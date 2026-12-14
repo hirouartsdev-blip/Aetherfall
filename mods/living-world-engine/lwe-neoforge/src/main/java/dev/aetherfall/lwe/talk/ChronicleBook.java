@@ -32,10 +32,12 @@ import java.util.UUID;
 
 /**
  * O livro "Crônica de &lt;vila&gt;": a história da vila escrita pelo escriba (o líder, um nobre ou um
- * mago, enquanto a vila não tem escriba próprio). Amigo da vila ganha; estranho paga 1 esmeralda.
+ * mago, enquanto a vila não tem escriba próprio). Amigo da vila ganha; estranho paga 10 esmeraldas.
  * Também os comandos {@code /cronica} (jogador) e {@code /lwe cronica} (administrador).
  */
 public final class ChronicleBook {
+    /** Preço para quem não é amigo da vila (decisão do dono). */
+    static final int PRICE = 10;
     /** Um livro por jogador por dia de jogo. */
     private static final Map<UUID, Long> lastBook = new HashMap<>();
 
@@ -136,13 +138,12 @@ public final class ChronicleBook {
             return 0;
         }
         if (mood != Talk.Mood.FRIEND) {
-            int slot = player.getInventory().findSlotMatchingItem(new ItemStack(Items.EMERALD));
-            if (slot < 0) {
-                Talk.say(player, scribe, "Copiar a crônica dá trabalho. Custa 1 esmeralda. Amigos da vila ganham de graça.");
+            if (player.getInventory().countItem(Items.EMERALD) < PRICE) {
+                Talk.say(player, scribe, "Copiar a crônica dá muito trabalho. Custa " + PRICE + " esmeraldas. Amigos da vila ganham de graça.");
                 return 0;
             }
-            player.getInventory().getItem(slot).shrink(1);
-            sim.stockIn(home, Talk.EMERALD, 1, dev.aetherfall.lwe.sim.economy.StockReason.TRADED, now);
+            Justice.takeItems(player, Talk.EMERALD, PRICE);
+            sim.stockIn(home, Talk.EMERALD, PRICE, dev.aetherfall.lwe.sim.economy.StockReason.TRADED, now);
         }
         ItemStack book = book(sim, home, scribe.name(), now);
         if (!player.getInventory().add(book)) player.drop(book, false);

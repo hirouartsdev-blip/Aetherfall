@@ -10,9 +10,9 @@ Feito em 2026-12-14 no branch `claude/lwe-mundo-vivo` (itens 2.1, 2.3, 2.6 e se�
    - quem ajudou é chamado pelo nome: "Ah, Igor! Que bom te ver de novo.";
    - quem o NPC não conhece, mas os vizinhos falam bem: "Você é Igor, não é? Falam bem de você por aqui.";
    - quem tem rancor é mandado embora ("Não esqueci o que você fez. Saia.") e **não recebe pedido nem
-     notícia**; com rancor muito forte, o NPC grita "Guardas!" e um guarda da vila vem até o jogador avisar
-     (não ataca só por isso);
-   - quem tem medo do jogador gagueja e não conversa.
+     notícia**; o NPC grita "Guardas!" e um guarda vem **cobrar a multa** (ver "Multas" abaixo);
+   - quem tem medo do jogador gagueja e **foge** uns 12 blocos;
+   - quem mora na vila ouve "Bom dia, vizinho!".
 2. **Pedidos** (ver abaixo): o NPC oferece com um botão verde **[Aceitar]** no chat; depois, ao conversar
    de novo, o jogador entrega e recebe a recompensa.
 3. **Notícias**: o NPC conta 1 ou 2 coisas que **a vila dele já sabe** (os mais sociáveis contam 2). Ex.:
@@ -21,12 +21,44 @@ Feito em 2026-12-14 no branch `claude/lwe-mundo-vivo` (itens 2.1, 2.3, 2.6 e se�
 4. Se os exploradores da vila acharam a casa do jogador: "Nossos exploradores passaram pela sua casa, ao
    norte daqui. Só olharam de longe, juro!"
 5. O líder (ou um nobre/mago) oferece o livro **"Crônica de &lt;vila&gt;"** (botão **[Pedir a Crônica]**).
-   Amigo ganha; estranho paga 1 esmeralda (vai para o estoque da vila). Um livro por dia.
+   Amigo ganha; estranho paga **10 esmeraldas** (vão para o estoque da vila). Um livro por dia.
+6. Morador que gosta de você avisa: "Cuidado, Igor! Tem 3× Zumbi rondando por aqui." (no máximo a cada 3 minutos).
 
 ### Agachar + botão direito: "o que ele pensa de mim"
 Só para o jogador: sentimentos em palavras ("grato, confia em você"), as 3 lembranças mais fortes ("Lembra
 que você ajudou a vila (há 2 dias)", "ouviu dizer" quando foi boato), a opinião geral da vila e, se for o
 líder, o que ele quer para a vila.
+
+### Multas (`/multa`) — pedido do dono em 2026-12-14
+Quem fez mal à gente de uma vila (feriu, matou, roubou, quebrou) e volta a ela é parado por um guarda, que
+**anda até o jogador** e cobra: "Alto lá, Igor! Vale tem uma queixa contra ti: feriu 2 dos nossos. Pela lei de
+Ana, deves pagar multa de 6 esmeraldas." Aparecem quatro botões:
+- **[Pagar N esmeraldas]**: tira as esmeraldas do inventário (pode pagar só uma parte).
+- **[Pechinchar]**: uma vez por multa, o guarda pode baixar 25% (depende do coração dele: "Hm... está bem,
+  está bem" ou "A lei é a lei"). Depois mostra o que o jogador tem de valor (diamante, ouro, ferro,
+  netherite, maçã dourada, pérola do End..., e qualquer material que a vila esteja precisando), cada um com
+  botão **[Dar N× ...]**, pegando só o necessário. Bens valem 80% do preço.
+- **[Vou buscar]**: 1 dia de prazo para levar as esmeraldas até a vila.
+- **[Recusar]**: fora da lei nessa vila: os guardas atacam na hora e toda vez que o virem lá. Ainda dá para
+  pagar depois (o botão aparece quando os guardas gritam).
+
+Valor: 3 esmeraldas por morador ferido, 15 por morte, 5 por roubo, 4 por destruição (mínimo 3, máximo 64).
+Só conta o que aconteceu depois da última conta acertada. Pagou: todos da vila perdoam (lembram, mas não
+guardam rancor) e a crônica registra. Cobrança ignorada por 1 dia, ou promessa vencida, vira recusa.
+
+**Guardas na sua casa:** se a vila é de fora da lei para você e os exploradores dela conhecem a sua casa
+(ponto de renascer), o líder manda **dois guardas a pé** (a viagem leva o tempo da distância, até 3.000
+blocos; no máximo uma visita a cada 3 dias). Eles esperam perto da casa por até 1 dia. Se você estiver lá,
+eles andam até você e falam à moda antiga: "Salve, Igor. Viemos de Vale, por ordem de Ana. Recebemos denúncia
+de que feriu um dos nossos. Por isso, nosso senhor te impõe multa de 3 esmeraldas. Paga, e a paz voltará
+entre ti e nossa gente." Mesmos botões. Pagou, prometeu ou recusou: viram as costas e vão embora andando.
+Se você não estiver em casa, a crônica conta que "foram até a casa de Igor, mas não o encontraram".
+Na porta, recusar não vira luta (só "nosso senhor saberá da tua resposta").
+
+### Morar na vila (`/vila morar`) — 5.4
+Com a sua cama (ponto de renascer) dentro de uma vila, `/vila morar` faz de você morador: os NPCs te
+cumprimentam como vizinho e **qualquer** morador te oferece os pedidos da vila. Quem deve multa ou é malvisto
+não pode; fora da lei perde a casa. `/vila` mostra onde você mora; `/vila sair` deixa de morar.
 
 ### Pedidos (`/pedidos`)
 Nascem de necessidades reais:
@@ -43,6 +75,38 @@ Nascem de necessidades reais:
   leve, que se perdoa com o tempo). Desistir (`/pedidos desistir N`) decepciona menos.
 - Limites: 2 pedidos ativos por vila, 3 aceitos por jogador. Oferta sem ninguém aceitar some em 2 dias.
 - `/pedidos` mostra os seus e os abertos na vila onde você está.
+
+### Falas (pedido do dono: muitas, variadas, sem "jogador")
+- As falas ficam num arquivo próprio, fácil de aumentar sem mexer no código:
+  `lwe-neoforge/src/main/resources/data/livingworld/livingworld_dialogue/*.json` (qualquer datapack pode
+  acrescentar mais). Hoje são **183 falas em 19 assuntos**: cumprimento (estranho, conhecido, amigo, vizinho,
+  "ouvi falar de você"), rancor, medo, conversa do dia a dia, a casa do jogador, abertura das notícias, pedidos,
+  agradecimento, aviso de perigo, multas (na vila e na porta), pechincha e o líder.
+- Cada fala pode valer só para: um humor, uma espécie (Goblin fala "Grak...", Ogro fala "OGRO..."), um ofício
+  (guarda, cozinheiro, ferreiro...), a hora (manhã, dia, tarde, noite), o tempo (chuva, trovão), o tamanho da
+  vila, o rumo do líder, a personalidade de quem fala (corajoso, tímido, bondoso, frio, sociável, bravo...) e a
+  situação (fome, obra, guerra). O NPC prefere a fala que mais combina e **não repete** as últimas 60 que
+  aquela pessoa ouviu.
+- **Tratamento:** os NPCs chamam o jogador de **"o senhor"**. Cada um escolhe com `/vila tratamento senhor`,
+  `senhora` ou `nome`. Nenhuma fala diz "jogador" (um teste confere).
+- **A casa do jogador:** quando o jogador está perto da própria cama, o jogo olha a casa e guarda uma
+  descrição ("uma casa grande de pedra, com muitas janelas e uma horta"). Se os exploradores de uma vila
+  passaram por ela, os moradores comentam: "O senhor é quem mora a leste daqui, não é? Nossos exploradores
+  viram sua casa: uma casa grande de pedra, com muitas janelas e uma horta. Muito bonita!"
+
+### Interface (plano, esperando aprovação)
+Hoje tudo é no chat, com botões clicáveis. O plano é uma **tela de conversa** própria, em pergaminho, com o
+jogo visível atrás:
+- à esquerda, o rosto do NPC e o humor dele (♥ grato, ⚔ cobrança, ☹ magoado...);
+- nome, ofício, vila e quem lidera;
+- a fala, aparecendo letra por letra;
+- botões de escolha (teclas 1 a 6): "Quais as novidades?", "Precisam de ajuda?", "Conte da vila", "O que
+  pensa de mim?", "Quero morar aqui", "Até logo"; numa cobrança: Pagar, Pechinchar, Vou buscar, Recusar;
+- um cartão ao lado com o pedido ou a pechincha.
+
+Desenhos: [conversa](img/interface-conversa.png) e [multa na porta](img/interface-multa.png). O chat continua
+funcionando para quem preferir. Os desenhos são só de CSS (nenhum asset de fora); o rosto do NPC na tela de
+verdade seria o próprio modelo do NPC desenhado ao vivo, como no inventário.
 
 ## O que acontece longe do jogador
 
@@ -90,12 +154,16 @@ dev.aetherfall.lwe.chronicle.Chronicles.recordAt(NewsKind.SHIP_LOST, level, pos,
 | Comando | Quem | O quê |
 |---|---|---|
 | `/pedidos`, `/pedidos aceitar N`, `/pedidos desistir N` | todos | pedidos |
+| `/multa`, `/multa pagar N`, `/multa pechinchar N`, `/multa buscar N`, `/multa recusar N` | todos | multas (os botões do chat chamam estes) |
+| `/vila`, `/vila morar`, `/vila sair` | todos | morar na vila |
+| `/vila tratamento senhor\|senhora\|nome` | todos | como os NPCs chamam você |
 | `/cronica livro` | todos | pegar o livro com o líder perto (o botão no chat faz isso) |
 | `/lwe cronica [vila]` | admin | últimas 30 notícias (de tudo, ou de uma vila, com quantas ela conhece) |
 | `/lwe pedidos` | admin | todos os pedidos guardados |
 
 ## Save
-Campos novos e opcionais em `livingworld.dat`: `chronicle`, `requests`, `exploration`. Save antigo carrega
+Campos novos e opcionais em `livingworld.dat`: `chronicle`, `requests`, `exploration`, `justice` (multas,
+visitas, moradores), `players` (tratamento e casa). Save antigo carrega
 com tudo vazio (testado). Na primeira passada num mundo antigo a crônica só anota o estado das vilas, sem
 inventar notícias.
 
@@ -106,17 +174,19 @@ inventar notícias.
 - Dentro do jogo (`./gradlew :lwe-neoforge:runGameTestServer`, `TalkGameTests`, jogador falso): pedido de
   comida de ponta a ponta (oferta, notícia contada, entrega de pão, esmeraldas, NPC vira amigo); zumbis
   viram pedido, abates contam, quem tem rancor não mexe no pedido; livro da crônica com várias páginas.
-  Todos os 42 testes do mod passam.
+  `JusticeGameTests`: o guarda anda até quem feriu, cobra 6 esmeraldas, o jogador paga 2 e quita o resto
+  pechinchando com diamantes, e a vítima perdoa; recusar faz o guarda atacar; dois guardas vão até a casa do
+  jogador, andam até ele, falam e recebem na porta. `JusticeTest` (4) na simulação.
 
 ## O que NÃO foi testado / falta
 - Não rodei no servidor com o pack inteiro nem com jogador de verdade (só jogador falso). Falta ver o
   chat no cliente real (botões, cores) e o ritmo dos pedidos numa partida longa.
-- 5.1: desconto no comércio (o jogador ainda não compra das vilas; só do mercador da nave) e "avisar de
-  perigo" além do pedido de monstros.
-- 5.2: NPC com rancor ainda não foge; o guarda chamado só avisa.
+- 5.1: desconto no comércio: o jogador ainda não compra das vilas (só do mercador da nave). Fica para quando
+  a sessão da economia (C) fizer o comerciante da vila; a regra pronta para usar é `Talk.Mood` (amigo = desconto).
 - 5.3: escoltar caravana (depende das caravanas da sessão C) e resgatar mineiro (o tipo existe, não é
   oferecido ainda).
-- 5.4 (jogador como morador) não foi feito.
+- 5.4: a casa do jogador ainda não conta como cama da vila (isso mexe no planejador das vilas, sessão A) e não
+  há votação para líder.
 - 2.3: o rumo do líder ainda não muda a ordem das obras (mexeria no planejador de construções da sessão
   das vilas); só guerra e exploração.
 - 2.6: exploradores não acham estruturas reais de outros mods (só pontos sorteados); podia usar o

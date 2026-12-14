@@ -53,7 +53,8 @@ public final class Requests {
 
     // ------------------------------------------------------------------ conversa
 
-    static void handleTalk(WorldSim sim, ServerPlayer player, PersonaBody body, Persona p, Settlement home, Talk.Mood mood, long now) {
+    static void handleTalk(WorldSim sim, ServerPlayer player, PersonaBody body, Persona p, Settlement home, Talk.Mood mood,
+                           boolean neighbor, long now) {
         RequestService rs = sim.requests();
         String name = player.getGameProfile().getName();
         boolean talkedAboutMine = false;
@@ -81,13 +82,14 @@ public final class Requests {
             if (rs.ready(r)) {
                 Map<Key, Integer> paid = rs.complete(r, name, now);
                 give(player, paid);
-                MutableComponent msg = Component.literal("Muito obrigado, " + name + "! A vila não vai esquecer isso.");
+                MutableComponent msg = Component.literal(Talk.scene(sim, p, player, Optional.of(home))
+                        .mood(mood.name().toLowerCase(java.util.Locale.ROOT)).line("thanks", "Muito obrigado, {nome}! A vila não vai esquecer isso."));
                 if (!paid.isEmpty()) msg.append(" Tome: ").append(Talk.itemList(paid)).append(".");
                 Talk.say(player, p, msg);
             } else if (took > 0) {
                 Talk.say(player, p, "Obrigado! Ainda faltam " + r.remaining() + ".");
             } else {
-                MutableComponent msg = Component.literal("Lembra do pedido nº" + r.number() + "? Ainda falta ")
+                MutableComponent msg = Component.literal("Lembra do pedido nº" + r.number() + "? Ainda precisamos de ")
                         .append(Talk.describe(r).copy()).append(" (faltam " + r.remaining() + ").");
                 if (r.kind() == Request.Kind.FOOD) msg.append(" Segure a comida na mão e fale comigo.");
                 Talk.say(player, p, msg);
@@ -96,8 +98,9 @@ public final class Requests {
         if (talkedAboutMine) return;
         for (Request r : rs.book().activeIn(home.id())) {
             if (r.state() != Request.State.OPEN) continue;
-            if (r.giver().equals(p.id()) || r.kind() == Request.Kind.SLAY) {
-                offer(player, p, r, mood);
+            // Vizinho (jogador morador) ouve o pedido de qualquer um: é da vila.
+            if (r.giver().equals(p.id()) || r.kind() == Request.Kind.SLAY || neighbor) {
+                offer(sim, player, p, home, r, mood);
             } else {
                 String giver = sim.personas().get(r.giver()).map(Persona::name).orElse("Alguém");
                 Talk.say(player, p, giver + " está precisando de ajuda com uma coisa. Fale com " + giver + ".");
@@ -106,9 +109,10 @@ public final class Requests {
         }
     }
 
-    private static void offer(ServerPlayer player, Persona p, Request r, Talk.Mood mood) {
-        MutableComponent msg = Component.literal(mood == Talk.Mood.FRIEND ? "Posso te pedir mais um favor? Precisamos "
-                : "Será que você pode ajudar? Precisamos ");
+    private static void offer(WorldSim sim, ServerPlayer player, Persona p, Settlement home, Request r, Talk.Mood mood) {
+        String intro = Talk.scene(sim, p, player, Optional.of(home)).mood(mood.name().toLowerCase(java.util.Locale.ROOT))
+                .line("offer", "Será que {o_tratamento} pode ajudar? Precisamos de");
+        MutableComponent msg = Component.literal(intro + " ");
         msg.append(Talk.describe(r).copy()).append(". Em troca: ").append(Talk.reward(r)).append(". ");
         msg.append(Talk.button("Aceitar", "/pedidos aceitar " + r.number(), "Aceitar o pedido nº" + r.number()));
         Talk.say(player, p, msg);
@@ -181,6 +185,7 @@ public final class Requests {
             }
         }
         Integer before = seenBefore.put(s.id(), n);
+        if (top != null) warnFriends(sim, level, s, top, n, now);
         if (top == null || n < 2 || before == null || before < 2) return;
         Key type = DimensionKeys.key(BuiltInRegistries.ENTITY_TYPE.getKey(top));
         String what = top.getDescription().getString();
@@ -194,6 +199,31 @@ public final class Requests {
                     + ". Alguém pode dar um jeito? Em troca: ").append(Talk.reward(made.get())).append(". ")
                     .append(Talk.button("Aceitar", "/pedidos aceitar " + made.get().number(), "Aceitar o pedido nº" + made.get().number()));
             Talk.say(pl, giver, msg);
+        }
+    }
+
+    /** Última vez que cada jogador foi avisado de perigo nesta vila. */
+    private static final Map<String, Long> warned = new HashMap<>();
+
+    /** 5.1: um morador que gosta do jogador avisa dos monstros por perto. */
+    private static void warnFriends(WorldSim sim, ServerLevel level, Settlement s, EntityType<?> type, int n, long now) {
+        for (ServerPlayer pl : level.players()) {
+            if (pl.isSpectator() || settlementAt(sim, pl).filter(x -> x.id().equals(s.id())).isEmpty()) continue;
+            String key = s.id() + "|" + pl.getUUID();
+            Long last = warned.get(key);
+            if (last != null && now - last < 3 * 60 * 20) continue;
+            for (PersonaBody b : level.getEntitiesOfClass(PersonaBody.class, pl.getBoundingBox().inflate(16))) {
+                Persona p = b.personaId().flatMap(sim.personas()::get).filter(Persona::alive).orElse(null);
+                if (p == null || p.home().filter(s.id()::equals).isEmpty()) continue;
+                var o = p.mind().opinionOf(dev.aetherfall.lwe.sim.memory.Subject.player(pl.getUUID()), p.personality(), now);
+                if (Talk.Mood.of(o) != Talk.Mood.FRIEND) continue;
+                warned.put(key, now);
+                b.getLookControl().setLookAt(pl);
+                String monster = (n == 1 ? "um " : n + "× ") + type.getDescription().getString();
+                Talk.say(pl, p, Talk.scene(sim, p, pl, Optional.of(s)).mood("friend").var("monstro", monster)
+                        .line("warn", "Cuidado, {nome}! Tem {monstro} rondando por aqui."));
+                break;
+            }
         }
     }
 
@@ -306,5 +336,6 @@ public final class Requests {
 
     public static void clear() {
         seenBefore.clear();
+        warned.clear();
     }
 }

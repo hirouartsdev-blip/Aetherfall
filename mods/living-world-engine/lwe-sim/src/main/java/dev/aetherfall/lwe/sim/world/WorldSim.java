@@ -99,6 +99,7 @@ public final class WorldSim {
     private dev.aetherfall.lwe.sim.chronicle.ChronicleService chronicle;
     private dev.aetherfall.lwe.sim.request.RequestService requests;
     private dev.aetherfall.lwe.sim.explore.ExplorationService exploration;
+    private dev.aetherfall.lwe.sim.justice.JusticeService justice;
     private final dev.aetherfall.lwe.sim.leader.LeaderService leaders = new dev.aetherfall.lwe.sim.leader.LeaderService(this);
 
     public WorldSim(Definitions defs, SimConfig config, WorldData data, BudgetScheduler scheduler) {
@@ -130,6 +131,8 @@ public final class WorldSim {
         scheduler.register("livingworld:leaders", 1200, 37, leaders::slice);
         this.exploration = new dev.aetherfall.lwe.sim.explore.ExplorationService(this, data.exploration);
         scheduler.register("livingworld:exploration", 1200, 41, exploration::slice);
+        this.justice = new dev.aetherfall.lwe.sim.justice.JusticeService(this, data.justice);
+        scheduler.register("livingworld:justice", 200, 43, justice::slice);
         scheduler.register("livingworld:rumor-gc", SimTime.TICKS_PER_DAY, 101, (tick, budget) -> {
             data.rumors.collectGarbage();
             return true;
@@ -161,10 +164,13 @@ public final class WorldSim {
     public dev.aetherfall.lwe.sim.leader.LeaderService leaders() { return leaders; }
     /** Expedições de exploração. */
     public dev.aetherfall.lwe.sim.explore.ExplorationService exploration() { return exploration; }
+    /** Multas e cobranças. */
+    public dev.aetherfall.lwe.sim.justice.JusticeService justice() { return justice; }
     /** Se a Persona está fora de casa (numa tropa ou num grupo de mineração). */
     public boolean isAway(UUID persona) {
         return war.bandOf(persona).isPresent() || mining.of(persona).isPresent()
-                || exploration != null && exploration.away(persona);
+                || exploration != null && exploration.away(persona)
+                || justice != null && justice.away(persona);
     }
     /** Se a Persona tem corpo no mundo agora. */
     public boolean isEmbodied(UUID persona) { return embodied.test(persona); }

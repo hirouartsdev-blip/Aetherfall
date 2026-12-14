@@ -85,14 +85,25 @@ public final class Talk {
             }
         }
         Mood mood = Mood.of(o);
-        say(player, p, greeting(mood, player, home, heardOf));
+        boolean neighbor = home.isPresent() && sim.justice().book().citizen(home.get().id(), player.getUUID());
+        Dialogue.Scene scene = scene(sim, p, player, home);
+        if (heardOf) scene.flag("heard");
+        if (neighbor && mood != Mood.HOSTILE && mood != Mood.AFRAID) {
+            say(player, p, scene.mood("neighbor").line("greet", "Olá, {vizinho} {nome}!"));
+            if (mood != Mood.FRIEND) mood = Mood.KNOWN;
+        } else {
+            String m = mood.name().toLowerCase(java.util.Locale.ROOT);
+            String topic = mood == Mood.HOSTILE ? "hostile" : mood == Mood.AFRAID ? "afraid" : "greet";
+            say(player, p, scene.mood(m).line(topic, greeting(mood, player, home, heardOf)));
+        }
         meet(sim, p, who, player, now);
-        if (mood == Mood.HOSTILE && o.resentment() >= 0.7f) callGuards(sim, player, body, p, home);
+        if (mood == Mood.HOSTILE) callGuards(sim, player, body, p, home);
+        if (mood == Mood.AFRAID) flee(body, player, now);
         if (mood == Mood.HOSTILE || mood == Mood.AFRAID) return true;
 
         if (home.isPresent()) {
-            Requests.handleTalk(sim, player, body, p, home.get(), mood, now);
-            news(sim, player, p, home.get(), now);
+            Requests.handleTalk(sim, player, body, p, home.get(), mood, neighbor, now);
+            news(sim, player, p, home.get(), now, scene);
             ChronicleBook.offerIfScribe(sim, player, p, home.get());
         }
         return true;
@@ -177,22 +188,31 @@ public final class Talk {
         return "Lembra que você " + what + " (" + ChronicleService.ago(now - e.tick()) + (e.firsthand() ? "" : ", ouviu dizer") + ").";
     }
 
-    /**
-     * Rancor forte: o NPC chama os guardas. Eles vêm olhar e avisam; não atacam por isso (quem ataca
-     * é a IA de combate, quando o jogador agride de novo).
-     */
+    /** Quem está fugindo de quem, e até quando (5.2: NPC com medo foge). */
+    private static final Map<PersonaBody, Long> fleeing = new HashMap<>();
+
+    static void flee(PersonaBody body, ServerPlayer player, long now) {
+        if (!(body instanceof dev.aetherfall.lwe.entity.CivilianBody c) || c.isFighter()) return;
+        var away = body.position().subtract(player.position()).multiply(1, 0, 1);
+        if (away.lengthSqr() < 0.01) away = new net.minecraft.world.phys.Vec3(1, 0, 0);
+        c.setDutyWalk(body.position().add(away.normalize().scale(12)), null);
+        fleeing.put(body, now + 100);
+    }
+
+    /** Solta quem já fugiu o bastante (chamado a cada tick do servidor). */
+    public static void tick(long now) {
+        fleeing.entrySet().removeIf(e -> {
+            if (e.getKey().isRemoved()) return true;
+            if (now < e.getValue()) return false;
+            if (e.getKey() instanceof dev.aetherfall.lwe.entity.CivilianBody c) c.setDuty(null, null);
+            return true;
+        });
+    }
+
+    /** Rancor forte: o NPC chama os guardas, e um guarda vem cobrar a multa (ver {@link Justice}). */
     private static void callGuards(WorldSim sim, ServerPlayer player, PersonaBody body, Persona p, Optional<Settlement> home) {
         say(player, p, "Guardas! Guardas!");
-        if (home.isEmpty()) return;
-        for (PersonaBody b : body.level().getEntitiesOfClass(PersonaBody.class, body.getBoundingBox().inflate(24))) {
-            Persona g = b.personaId().flatMap(sim.personas()::get).orElse(null);
-            if (g == null || g.home().filter(home.get().id()::equals).isEmpty()) continue;
-            if (g.profession().filter(k -> k.path().equals("guard") || k.path().equals("soldier") || k.path().equals("champion")).isEmpty()) continue;
-            b.getLookControl().setLookAt(player);
-            b.getNavigation().moveTo(player, 1.0);
-            say(player, g, "Ei, você! Deixe nosso povo em paz, ou vai se ver comigo.");
-            return;
-        }
+        home.ifPresent(h -> Justice.summon(sim, player, h));
     }
 
     /** O que o NPC sente pelo jogador, simplificado para escolher as falas. */
@@ -222,7 +242,7 @@ public final class Talk {
                     : new String[]{"Ah, " + name + "! Que bom te ver de novo.", name + "! Amigo de " + place + ", seja bem-vindo.",
                     "Olha só quem voltou: " + name + "! Ainda lembro da sua ajuda."}[pick];
             case KNOWN -> new String[]{"Olá de novo, viajante.", "Ah, você outra vez. Bom dia.", "Olá. Já nos vimos antes, não?"}[pick];
-            case STRANGER -> new String[]{"Olá, forasteiro. Bem-vindo a " + place + ".", "Hm? Não conheço você. O que traz a " + place + "?",
+            case STRANGER -> new String[]{"Salve, viajante. Seja bem-vindo a " + place + ".", "Hm? Não conheço você. O que traz a " + place + "?",
                     "Bom dia, viajante."}[pick];
         };
     }
@@ -237,30 +257,51 @@ public final class Talk {
                 dev.aetherfall.lwe.world.DimensionKeys.location(player.level(), player.position()), 1f), now);
     }
 
-    private static void news(WorldSim sim, ServerPlayer player, Persona p, Settlement home, long now) {
+    /** A cena da conversa (para as falas do arquivo). */
+    static Dialogue.Scene scene(WorldSim sim, Persona p, ServerPlayer player, Optional<Settlement> home) {
+        return new Dialogue.Scene(sim, p, player, home);
+    }
+
+    private static void news(WorldSim sim, ServerPlayer player, Persona p, Settlement home, long now, Dialogue.Scene scene) {
         String key = p.id() + "|" + player.getUUID();
         Long last = lastNews.get(key);
         if (last != null && now - last < NEWS_GAP) return;
         lastNews.put(key, now);
         int max = 1 + (p.personality().get(dev.aetherfall.lwe.sim.civ.Trait.SOCIABILITY) > 0.5f ? 1 : 0);
+        // A casa do jogador: os exploradores viram (e o jogo sabe como ela é, se ele já esteve lá).
         for (var place : sim.exploration().book().placesOf(home.id())) {
             String seenKey = "casa|" + home.id() + "|" + player.getUUID();
             Long told0 = lastNews.get(seenKey);
-            if (place.owner().filter(player.getUUID()::equals).isPresent() && now - place.found() < 10 * SimTime.TICKS_PER_DAY
+            if (place.owner().filter(player.getUUID()::equals).isPresent() && now - place.found() < 30 * SimTime.TICKS_PER_DAY
                     && (told0 == null || now - told0 > SimTime.TICKS_PER_DAY)) {
                 lastNews.put(seenKey, now);
-                say(player, p, "Nossos exploradores passaram pela sua casa, ao "
-                        + dev.aetherfall.lwe.sim.explore.ExplorationService.direction(home.center(), place.at())
-                        + " daqui. Só olharam de longe, juro!");
+                String looks = sim.data().players().house(player.getUUID()).orElse("uma casa bem cuidada");
+                scene.var("direcao", dev.aetherfall.lwe.sim.explore.ExplorationService.direction(home.center(), place.at()))
+                        .var("casa", looks);
+                say(player, p, scene.line("house", "Nossos exploradores passaram pela sua casa, a {direcao} daqui: {casa}. Muito bonita!"));
                 break;
             }
         }
+        // O líder fala do rumo da vila (de vez em quando).
+        if (home.leader().filter(p.id()::equals).isPresent() && (now / 1000 + p.id().hashCode()) % 3 == 0) {
+            say(player, p, scene.line("leader", "Quero {rumo} para {vila}."));
+        }
         List<ChronicleService.Telling> told = sim.chronicle().tell(home.id(), player.getUUID(), now, max);
         if (told.isEmpty()) {
-            say(player, p, smallTalk(sim, home, now));
+            say(player, p, scene.line("smalltalk", smallTalk(sim, home, now)));
             return;
         }
-        for (ChronicleService.Telling t : told) say(player, p, phrase(t, home, now));
+        for (ChronicleService.Telling t : told) say(player, p, phrase(t, home, now, scene));
+    }
+
+    static String phrase(ChronicleService.Telling t, Settlement home, long now, Dialogue.Scene scene) {
+        String text = t.entry().text();
+        String happened = ChronicleService.ago(now - t.entry().tick());
+        if (t.local()) return scene.var("quando", happened).line("news_local", "Aqui em {vila}, {quando}:") + " " + text;
+        String heard = ChronicleService.ago(now - t.learned());
+        String s = scene.var("quando", heard).line("news_far", "Um viajante contou {quando}:") + " " + text;
+        if (!heard.equals(happened)) s += " (Isso foi " + happened + ".)";
+        return s;
     }
 
     static String phrase(ChronicleService.Telling t, Settlement home, long now) {
@@ -319,10 +360,10 @@ public final class Talk {
     static Component describe(Request r) {
         MutableComponent c = Component.empty();
         switch (r.kind()) {
-            case BRING -> c.append("trazer " + r.amount() + "× ").append(r.item().map(Talk::itemName).orElse(Component.literal("material")))
+            case BRING -> c.append(r.amount() + "× ").append(r.item().map(Talk::itemName).orElse(Component.literal("material")))
                     .append(" " + r.reason());
-            case FOOD -> c.append("trazer " + r.amount() + " de comida (qualquer uma)");
-            case SLAY -> c.append("acabar com " + r.amount() + "× " + r.what() + " perto do povoado");
+            case FOOD -> c.append(r.amount() + " porções de comida (qualquer uma)");
+            case SLAY -> c.append("alguém que acabe com " + r.amount() + "× " + r.what() + " perto do povoado");
             default -> c.append(r.what());
         }
         return c;
@@ -334,6 +375,7 @@ public final class Talk {
 
     /** Esquece o estado de conversas (servidor parando). */
     public static void clear() {
+        fleeing.clear();
         lastClick.clear();
         lastNews.clear();
         lastMet.clear();

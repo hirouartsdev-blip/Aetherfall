@@ -138,10 +138,10 @@ O dono não quer guerra toda hora. Regras para todo o sistema:
 
 | # | O que |
 |---|---|
-| 5.1 | ✅ em parte ([20](20-mundo-vivo.md): cumprimenta pelo nome; falta desconto e aviso de perigo). NPC que o jogador ajudou **reconhece e cumprimenta** (fala no chat ou balão), oferece desconto, avisa de perigo. |
-| 5.2 | ✅ em parte (recusa conversa e pedido, chama o guarda que avisa; perdão lento já existia; falta fugir). NPC com rancor **recusa negociar**, foge ou chama guarda. Perdão lento com ações boas repetidas. |
+| 5.1 | ✅ em parte ([20](20-mundo-vivo.md): cumprimenta pelo nome e avisa de perigo; falta desconto, que depende do comerciante da vila, seção 3). NPC que o jogador ajudou **reconhece e cumprimenta** (fala no chat ou balão), oferece desconto, avisa de perigo. |
+| 5.2 | ✅ FEITO ([20](20-mundo-vivo.md)): recusa conversa, foge com medo, guarda cobra multa (pagar/pechinchar/vou buscar/recusar), fora da lei é atacado, guardas vão cobrar na casa do jogador. NPC com rancor **recusa negociar**, foge ou chama guarda. Perdão lento com ações boas repetidas. |
 | 5.3 | ✅ FEITO para comida, material e monstros ([20](20-mundo-vivo.md)); falta escolta (caravanas) e resgate. **Pedidos do NPC ao jogador:** escoltar caravana, trazer material que falta na obra, matar monstro perto, resgatar mineiro preso. Recompensa e memória. É a forma mais direta de o jogador participar do desenvolvimento. |
-| 5.4 | **Jogador como morador:** casa do jogador dentro da vila conta como parte dela; ele pode votar/ajudar o líder. |
+| 5.4 | ✅ em parte (`/vila morar`: vizinho, pedidos de qualquer morador; falta cama contar na vila e votar). **Jogador como morador:** casa do jogador dentro da vila conta como parte dela; ele pode votar/ajudar o líder. |
 | 5.5 | ✅ FEITO (agachar + clicar mostra no chat). Interface simples (tela ou livro) mostrando o que aquele NPC pensa do jogador, só para ele. |
 
 ---

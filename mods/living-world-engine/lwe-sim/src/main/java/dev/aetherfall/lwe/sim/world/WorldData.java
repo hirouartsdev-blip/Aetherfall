@@ -33,8 +33,10 @@ public final class WorldData {
             dev.aetherfall.lwe.sim.economy.TradeBook.CODEC.optionalFieldOf("trade").forGetter(w -> java.util.Optional.of(w.trade)),
             dev.aetherfall.lwe.sim.chronicle.Chronicle.CODEC.optionalFieldOf("chronicle").forGetter(w -> java.util.Optional.of(w.chronicle)),
             dev.aetherfall.lwe.sim.request.RequestBook.CODEC.optionalFieldOf("requests").forGetter(w -> java.util.Optional.of(w.requests)),
-            dev.aetherfall.lwe.sim.explore.ExplorationBook.CODEC.optionalFieldOf("exploration").forGetter(w -> java.util.Optional.of(w.exploration))
-    ).apply(i, (seed, personas, comm, rumors, decrees, dipl, war, exp, trade, chron, req, explo) -> {
+            dev.aetherfall.lwe.sim.explore.ExplorationBook.CODEC.optionalFieldOf("exploration").forGetter(w -> java.util.Optional.of(w.exploration)),
+            dev.aetherfall.lwe.sim.justice.JusticeBook.CODEC.optionalFieldOf("justice").forGetter(w -> java.util.Optional.of(w.justice)),
+            dev.aetherfall.lwe.sim.talk.PlayerBook.CODEC.optionalFieldOf("players").forGetter(w -> java.util.Optional.of(w.players))
+    ).apply(i, (seed, personas, comm, rumors, decrees, dipl, war, exp, trade, chron, req, explo, just, pl) -> {
         WorldData w = new WorldData(seed, comm.orElseGet(Communities::new), rumors.orElseGet(RumorBook::new),
                 new ArrayList<>(decrees), dipl.orElseGet(DiplomacyTable::new),
                 war.orElseGet(dev.aetherfall.lwe.sim.war.WarBook::new),
@@ -43,6 +45,8 @@ public final class WorldData {
         chron.ifPresent(c -> w.chronicle = c);
         req.ifPresent(r -> w.requests = r);
         explo.ifPresent(x -> w.exploration = x);
+        just.ifPresent(x -> w.justice = x);
+        pl.ifPresent(x -> w.players = x);
         for (Persona p : personas) w.personas.restore(p);
         return w;
     }));
@@ -64,6 +68,12 @@ public final class WorldData {
     dev.aetherfall.lwe.sim.request.RequestBook requests = new dev.aetherfall.lwe.sim.request.RequestBook();
     /** Expedições de exploração e lugares conhecidos (campo novo e opcional no save). */
     dev.aetherfall.lwe.sim.explore.ExplorationBook exploration = new dev.aetherfall.lwe.sim.explore.ExplorationBook();
+    /** Multas e visitas de cobrança (campo novo e opcional no save). */
+    dev.aetherfall.lwe.sim.justice.JusticeBook justice = new dev.aetherfall.lwe.sim.justice.JusticeBook();
+    /** Como cada jogador quer ser tratado e como é a casa dele (campo novo e opcional no save). */
+    dev.aetherfall.lwe.sim.talk.PlayerBook players = new dev.aetherfall.lwe.sim.talk.PlayerBook();
+
+    public dev.aetherfall.lwe.sim.talk.PlayerBook players() { return players; }
 
     private WorldData(long seed, Communities communities, RumorBook rumors, List<Decree> decrees, DiplomacyTable diplomacy,
                       dev.aetherfall.lwe.sim.war.WarBook war, dev.aetherfall.lwe.sim.work.ExpeditionBook expeditions) {
