@@ -646,7 +646,7 @@ public final class ShipRope {
             var pp = body.get().logicalPose().position();
             double hullSafe = ShipApproach.safeY(level, ship, body.get(), pp.x(), pp.z()) - 1;
             if (hullSafe > o.moorY) {
-                LivingWorld.LOG.info("Living World: nave {}: embaixo do casco tem algo alto; ancora {} blocos mais alto", ship.id, (int) Math.ceil(hullSafe - o.moorY));
+                LivingWorld.LOG.info("Living World: nave {}: embaixo do casco tem algo alto; ancora {} blocos mais alto (topo {} em {} {}, casco desce {}, raio {}, convés {}, centro {})", ship.id, (int) Math.ceil(hullSafe - o.moorY), ShipApproach.footTop(level, pp.x(), pp.z(), ship.hullR + 1), ShipApproach.lastTopX, ShipApproach.lastTopZ, String.format(java.util.Locale.ROOT, "%.1f", ship.hullBelow), String.format(java.util.Locale.ROOT, "%.1f", ship.hullR), String.format(java.util.Locale.ROOT, "%.1f", deck), String.format(java.util.Locale.ROOT, "%.1f", py));
                 o.moorY = hullSafe;
             }
             ship.holdY = o.moorY;

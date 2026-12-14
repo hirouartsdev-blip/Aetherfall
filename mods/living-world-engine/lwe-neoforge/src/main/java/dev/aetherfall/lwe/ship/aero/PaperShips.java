@@ -156,11 +156,15 @@ final class PaperShips {
             net.minecraft.server.level.TicketType.create("lwe_ship", java.util.Comparator.comparingLong(net.minecraft.world.level.ChunkPos::toLong), 100);
 
     private static void keepLoaded(ServerLevel level, AeroShip s) {
-        AeroShips.body(level, s).ifPresent(b -> {
-            var p = b.logicalPose().position();
-            var cp = new net.minecraft.world.level.ChunkPos(BlockPos.containing(p.x(), p.y(), p.z()));
-            level.getChunkSource().addRegionTicket(KEEP, cp, 3, cp);
-        });
+        var body = AeroShips.body(level, s);
+        if (body.isPresent()) {
+            var p = body.get().logicalPose().position();
+            s.paperPos = new Vec3(p.x(), p.y(), p.z()); // última posição vista
+        } else if (s.paperPos.equals(Vec3.ZERO)) return;
+        // Sem corpo (o chunk descarregou ou o servidor reiniciou): carrega o chunk da última posição; o Sable traz a
+        // nave de volta e, sem jogador perto, ela vira papel no próximo segundo.
+        var cp = new net.minecraft.world.level.ChunkPos(BlockPos.containing(s.paperPos));
+        level.getChunkSource().addRegionTicket(KEEP, cp, 3, cp);
     }
 
     // ------------------------------------------------------------------ registro → nave
@@ -186,6 +190,10 @@ final class PaperShips {
         }
         if (n == null) return false;
         n.crew.addAll(s.crew);
+        // Perto do jogador a vila pode ter dado corpo a um tripulante no chão (onde a Persona estava): esse corpo some
+        // e ele aparece no convés. Antes o corpo do chão era reaproveitado e contava como "caiu da nave".
+        var emb = LweServer.get().flatMap(LweServer::embodiment).orElse(null);
+        if (emb != null) for (UUID id : n.crew) emb.body(id).ifPresent(b -> b.discard());
         n.target = s.target;
         n.holdY = s.holdY;
         n.coal = s.coal;

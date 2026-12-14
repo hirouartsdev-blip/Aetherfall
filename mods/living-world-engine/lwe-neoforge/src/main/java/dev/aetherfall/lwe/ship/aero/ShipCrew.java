@@ -269,7 +269,7 @@ final class ShipCrew {
                 LivingWorld.LOG.info("Living World: nave {} em combate com {}", ship.id, enemy.getName().getString());
             }
             ShipTactics.Steer st = ShipTactics.steer(level, ship, body, enemy, now, courage, captain.getName().getString());
-            double err = Mth.wrapDegrees(st.heading() - AeroShips.yaw(body, ship));
+            double err = commit(ship, Mth.wrapDegrees(st.heading() - AeroShips.yaw(body, ship)));
             helm = (float) Mth.clamp(-err * 1.5, -45, 45);
             engineOn = st.engine();
             // Combate no alto: pelo menos COMBAT_FLOOR blocos acima do chão (quem cai de lá não se levanta).
@@ -294,7 +294,7 @@ final class ShipCrew {
             double look = Mth.clamp(gap, 25, 80);
             double ax = sx + fx * look - pos.x(), az = sz + fz * look - pos.z();
             double want = Math.toDegrees(Math.atan2(-ax, az));
-            double err = Mth.wrapDegrees(want - AeroShips.yaw(body, ship));
+            double err = commit(ship, Mth.wrapDegrees(want - AeroShips.yaw(body, ship)));
             helm = (float) Mth.clamp(-err * 1.5, -45, 45);
             Vec3 lv = AeroShips.velocity(leadBody);
             double leadSpeed = Math.sqrt(lv.x * lv.x + lv.z * lv.z);
@@ -308,7 +308,7 @@ final class ShipCrew {
             double dx = ship.target.x - pos.x(), dz = ship.target.z - pos.z();
             double dist = Math.sqrt(dx * dx + dz * dz);
             double want = Math.toDegrees(Math.atan2(-dx, dz));
-            double err = Mth.wrapDegrees(want - AeroShips.yaw(body, ship));
+            double err = commit(ship, Mth.wrapDegrees(want - AeroShips.yaw(body, ship)));
             // Timão positivo vira a proa para o lado de yaw menor (medido no pack).
             helm = (float) Mth.clamp(-err * 1.5, -45, 45);
             // A hélice gira junto com o leme: sem empurrão a nave não vira. Fica ligada até chegar.
@@ -646,6 +646,16 @@ final class ShipCrew {
             b = emb.embodyAt(level, p, where);
         }
         return b.filter(x -> x instanceof CivilianBody && x.isAlive()).map(x -> (CivilianBody) x).orElse(null);
+    }
+
+    /**
+     * Desvio com lado firme: de popa para o alvo (perto de 180°), qualquer balanço trocava o sinal e o timão ia de
+     * um lado ao outro sem a nave nunca virar. Acima de 150° o capitão segue virando para o lado que escolheu.
+     */
+    static double commit(AeroShip ship, double err) {
+        if (Math.abs(err) > 150 && ship.turnDir != 0 && Math.signum(err) != ship.turnDir) err = ship.turnDir * (360 - Math.abs(err));
+        ship.turnDir = err >= 0 ? 1 : -1;
+        return err;
     }
 
     /**

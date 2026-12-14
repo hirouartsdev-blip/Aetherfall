@@ -96,6 +96,8 @@ public final class AeroShip {
     @Nullable public BlockPos lookout;
     /** Até quando dura o alarme do vigia (tick do jogo) e quem ele avistou. */
     long alarmUntil;
+    /** Lado em que o capitão está virando (+1/-1), para não hesitar com o alvo bem atrás. */
+    transient int turnDir;
     long lastWatch;
     /** Para onde voltar quando o combate acabar (destino anterior ou ponto onde estava parada). */
     @Nullable Vec3 resume;
@@ -330,9 +332,10 @@ public final class AeroShip {
         }
         t.put("cannons", cs);
         t.putInt("repair_stock", repairStock);
+        // Fora do papel guarda a última posição vista: depois de reiniciar, a nave em serviço recarrega o chunk dali.
+        t.putDouble("px", paperPos.x); t.putDouble("py", paperPos.y); t.putDouble("pz", paperPos.z);
         if (paper) {
             t.putBoolean("paper", true);
-            t.putDouble("px", paperPos.x); t.putDouble("py", paperPos.y); t.putDouble("pz", paperPos.z);
             t.putFloat("pyaw", paperYaw);
             t.putIntArray("pbroken", paperBroken.stream().mapToInt(Integer::intValue).toArray());
         }
@@ -424,8 +427,8 @@ public final class AeroShip {
         s.ammo = t.getInt("ammo");
         s.repairStock = t.getInt("repair_stock");
         s.paper = t.getBoolean("paper");
+        s.paperPos = new Vec3(t.getDouble("px"), t.getDouble("py"), t.getDouble("pz"));
         if (s.paper) {
-            s.paperPos = new Vec3(t.getDouble("px"), t.getDouble("py"), t.getDouble("pz"));
             s.paperYaw = t.getFloat("pyaw");
             for (int i : t.getIntArray("pbroken")) s.paperBroken.add(i);
         }

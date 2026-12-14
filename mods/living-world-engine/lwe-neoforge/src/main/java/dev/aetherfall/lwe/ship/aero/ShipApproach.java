@@ -52,6 +52,8 @@ final class ShipApproach {
     }
 
     /** O ponto mais alto (árvore, casa, morro) embaixo de um disco de raio {@code r}. */
+    static int lastTopX, lastTopZ;
+
     static double footTop(ServerLevel level, double x, double z, double r) {
         double top = Double.NEGATIVE_INFINITY;
         int ri = (int) Math.ceil(r);
@@ -60,7 +62,17 @@ final class ShipApproach {
                 if (dx * dx + dz * dz > r * r) continue;
                 int bx = (int) Math.floor(x + dx), bz = (int) Math.floor(z + dz);
                 if (!level.hasChunk(bx >> 4, bz >> 4)) continue;
-                top = Math.max(top, level.getHeight(Heightmap.Types.MOTION_BLOCKING, bx, bz));
+                int y = level.getHeight(Heightmap.Types.MOTION_BLOCKING, bx, bz);
+                // O mapa de alturas pode ficar velho (a nave é montada no mundo e sai para o plot do Sable): só vale
+                // bloco que existe de verdade.
+                int floor = Math.max(level.getMinBuildHeight(), y - 160);
+                while (y > floor) {
+                    BlockPos q = new BlockPos(bx, y - 1, bz);
+                    var st = level.getBlockState(q);
+                    if (!st.getFluidState().isEmpty() || !st.getCollisionShape(level, q).isEmpty()) break;
+                    y--;
+                }
+                if (y > top) { top = y; lastTopX = bx; lastTopZ = bz; }
             }
         }
         return top;
