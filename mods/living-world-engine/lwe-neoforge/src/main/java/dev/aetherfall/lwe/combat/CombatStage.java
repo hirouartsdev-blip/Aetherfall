@@ -81,6 +81,7 @@ public final class CombatStage {
         people.add(p);
         bodies().pin(p.id());
         CivilianBody b = (CivilianBody) bodies().embodyAt(level, p, at).orElseThrow();
+        b.equipNow(); // já nasce armado
         return b;
     }
 
@@ -172,7 +173,7 @@ public final class CombatStage {
             for (int i = 0; i < 5; i++)
                 out.add(fighter(level, home, species, shooter, ground(level, center.x + dir * 18.5, center.z + (i - 2) * 2.5), 0, true));
         }
-        engageAll(vs, ps);
+        hold(level, vs, ps, 60);
         return List.of(new Side(v, vs), new Side(p, ps));
     }
 
@@ -216,6 +217,38 @@ public final class CombatStage {
             }
     }
 
+    private static List<CivilianBody> holdA = List.of(), holdB = List.of();
+    private static long startAt = -1;
+
+    /**
+     * Antes de começar: todos parados no lugar, virados para o inimigo, por {@code ticks}. Depois a batalha começa
+     * (ver {@link #tick}). Assim ninguém sai correndo enquanto o outro lado ainda está aparecendo.
+     */
+    static void hold(ServerLevel level, List<CivilianBody> a, List<CivilianBody> b, int ticks) {
+        holdA = a;
+        holdB = b;
+        startAt = level.getGameTime() + ticks;
+        for (var side : List.of(a, b)) {
+            float yaw = side == a ? -90f : 90f; // oeste olha para o leste (+X), leste para o oeste
+            for (CivilianBody c : side) {
+                c.setNoAi(true);
+                c.setYRot(yaw);
+                c.setYHeadRot(yaw);
+                c.setYBodyRot(yaw);
+            }
+        }
+    }
+
+    /** A cada tick do mundo: chegou a hora, a batalha começa. */
+    public static void tick(ServerLevel level) {
+        if (startAt < 0 || level.getGameTime() < startAt) return;
+        startAt = -1;
+        for (CivilianBody c : holdA) c.setNoAi(false);
+        for (CivilianBody c : holdB) c.setNoAi(false);
+        engageAll(holdA, holdB);
+        holdA = holdB = List.of();
+    }
+
     static void engageAll(List<CivilianBody> a, List<CivilianBody> b) {
         for (CivilianBody x : a) b.stream().min(java.util.Comparator.comparingDouble(x::distanceToSqr)).ifPresent(x::engage);
         for (CivilianBody x : b) a.stream().min(java.util.Comparator.comparingDouble(x::distanceToSqr)).ifPresent(x::engage);
@@ -232,6 +265,8 @@ public final class CombatStage {
         }
         people.clear();
         named = 0;
+        startAt = -1;
+        holdA = holdB = List.of();
         LweServer.get().map(l -> l.server().overworld()).ifPresent(level -> {
             for (var pos : placed) level.setBlockAndUpdate(pos, net.minecraft.world.level.block.Blocks.AIR.defaultBlockState());
         });

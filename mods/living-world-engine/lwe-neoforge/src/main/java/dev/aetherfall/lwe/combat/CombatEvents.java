@@ -26,7 +26,10 @@ public final class CombatEvents {
         bus.addListener(CombatEvents::onDamaged);
         bus.addListener(CombatEvents::onLeave);
         bus.addListener((LevelTickEvent.Post e) -> {
-            if (e.getLevel() instanceof ServerLevel sl) SquadManager.tick(sl);
+            if (e.getLevel() instanceof ServerLevel sl) {
+                SquadManager.tick(sl);
+                CombatStage.tick(sl);
+            }
         });
         bus.addListener((net.neoforged.neoforge.event.RegisterCommandsEvent e) -> CombatCommands.register(e.getDispatcher()));
     }
