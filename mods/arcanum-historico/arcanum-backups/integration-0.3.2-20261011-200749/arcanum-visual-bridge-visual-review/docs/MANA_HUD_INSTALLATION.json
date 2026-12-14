@@ -1,0 +1,15 @@
+{
+  "status": "CONFIGURED",
+  "time": "2026-10-11T00:17:19.4324779-03:00",
+  "profile": "C:/Users/Alan/curseforge/minecraft/Instances/Minezinho",
+  "config": "C:\\Users\\Alan\\curseforge\\minecraft\\Instances\\Minezinho\\config\\irons_spellbooks-client.toml",
+  "setting": "UI.ManaBar.manaBarDisplay",
+  "previous": "Contextual",
+  "current": "Never",
+  "backup": "C:\\Users\\Alan\\curseforge\\minecraft\\Instances\\Minezinho\\arcanum-backups\\hud-20261011-001719-399\\irons_spellbooks-client.toml",
+  "beforeSha256": "6BEB668C942A607FD602E65EBEC4281939EB0122C4FFF02F01336BB47D257963",
+  "afterSha256": "8CFC49E1817D272CFF281178FADF822FCFBF5CCB126481F1D5BDDC831EFC189F",
+  "validation": "Exact native enum supported by installed client config; ManaBarOverlay.shouldShowManaBar returns false for Never; only the manaBarDisplay setting changed. No new in-game HUD capture.",
+  "retainedManaHud": "Ars Nouveau",
+  "otherSettingsPreserved": true
+}

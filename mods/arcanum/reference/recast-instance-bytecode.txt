@@ -1,0 +1,342 @@
+Compiled from "RecastInstance.java"
+public class io.redspace.ironsspellbooks.capabilities.magic.RecastInstance implements io.redspace.ironsspellbooks.api.network.ISerializable, net.neoforged.neoforge.common.util.INBTSerializable<net.minecraft.nbt.CompoundTag> {
+  protected java.lang.String spellId;
+
+  protected int spellLevel;
+
+  protected int remainingRecasts;
+
+  protected int totalRecasts;
+
+  protected io.redspace.ironsspellbooks.api.spells.ICastDataSerializable castData;
+
+  protected int ticksToLive;
+
+  protected int remainingTicks;
+
+  protected io.redspace.ironsspellbooks.api.spells.CastSource castSource;
+
+  public io.redspace.ironsspellbooks.capabilities.magic.RecastInstance();
+    Code:
+       0: aload_0
+       1: invokespecial #1                  // Method java/lang/Object."<init>":()V
+       4: return
+
+  public io.redspace.ironsspellbooks.capabilities.magic.RecastInstance(java.lang.String, int, int, int, io.redspace.ironsspellbooks.api.spells.CastSource, io.redspace.ironsspellbooks.api.spells.ICastDataSerializable);
+    Code:
+       0: aload_0
+       1: invokespecial #1                  // Method java/lang/Object."<init>":()V
+       4: aload_0
+       5: aload_1
+       6: putfield      #7                  // Field spellId:Ljava/lang/String;
+       9: aload_0
+      10: iload_2
+      11: putfield      #13                 // Field spellLevel:I
+      14: aload_0
+      15: iload_3
+      16: iconst_1
+      17: isub
+      18: putfield      #17                 // Field remainingRecasts:I
+      21: aload_0
+      22: iload_3
+      23: putfield      #20                 // Field totalRecasts:I
+      26: aload_0
+      27: iload         4
+      29: putfield      #23                 // Field ticksToLive:I
+      32: aload_0
+      33: iload         4
+      35: putfield      #26                 // Field remainingTicks:I
+      38: aload_0
+      39: aload         5
+      41: putfield      #29                 // Field castSource:Lio/redspace/ironsspellbooks/api/spells/CastSource;
+      44: aload_0
+      45: aload         6
+      47: putfield      #33                 // Field castData:Lio/redspace/ironsspellbooks/api/spells/ICastDataSerializable;
+      50: return
+
+  public java.lang.String getSpellId();
+    Code:
+       0: aload_0
+       1: getfield      #7                  // Field spellId:Ljava/lang/String;
+       4: areturn
+
+  public int getSpellLevel();
+    Code:
+       0: aload_0
+       1: getfield      #13                 // Field spellLevel:I
+       4: ireturn
+
+  public int getRemainingRecasts();
+    Code:
+       0: aload_0
+       1: getfield      #17                 // Field remainingRecasts:I
+       4: ireturn
+
+  public int getTotalRecasts();
+    Code:
+       0: aload_0
+       1: getfield      #20                 // Field totalRecasts:I
+       4: ireturn
+
+  public int getTicksToLive();
+    Code:
+       0: aload_0
+       1: getfield      #23                 // Field ticksToLive:I
+       4: ireturn
+
+  public int getTicksRemaining();
+    Code:
+       0: aload_0
+       1: getfield      #26                 // Field remainingTicks:I
+       4: ireturn
+
+  public io.redspace.ironsspellbooks.api.spells.CastSource getCastSource();
+    Code:
+       0: aload_0
+       1: getfield      #29                 // Field castSource:Lio/redspace/ironsspellbooks/api/spells/CastSource;
+       4: areturn
+
+  public io.redspace.ironsspellbooks.api.spells.ICastDataSerializable getCastData();
+    Code:
+       0: aload_0
+       1: getfield      #33                 // Field castData:Lio/redspace/ironsspellbooks/api/spells/ICastDataSerializable;
+       4: areturn
+
+  public void writeToBuffer(net.minecraft.network.FriendlyByteBuf);
+    Code:
+       0: aload_1
+       1: aload_0
+       2: getfield      #7                  // Field spellId:Ljava/lang/String;
+       5: invokevirtual #37                 // Method net/minecraft/network/FriendlyByteBuf.writeUtf:(Ljava/lang/String;)Lnet/minecraft/network/FriendlyByteBuf;
+       8: pop
+       9: aload_1
+      10: aload_0
+      11: getfield      #13                 // Field spellLevel:I
+      14: invokevirtual #43                 // Method net/minecraft/network/FriendlyByteBuf.writeInt:(I)Lnet/minecraft/network/FriendlyByteBuf;
+      17: pop
+      18: aload_1
+      19: aload_0
+      20: getfield      #17                 // Field remainingRecasts:I
+      23: invokevirtual #43                 // Method net/minecraft/network/FriendlyByteBuf.writeInt:(I)Lnet/minecraft/network/FriendlyByteBuf;
+      26: pop
+      27: aload_1
+      28: aload_0
+      29: getfield      #20                 // Field totalRecasts:I
+      32: invokevirtual #43                 // Method net/minecraft/network/FriendlyByteBuf.writeInt:(I)Lnet/minecraft/network/FriendlyByteBuf;
+      35: pop
+      36: aload_1
+      37: aload_0
+      38: getfield      #23                 // Field ticksToLive:I
+      41: invokevirtual #43                 // Method net/minecraft/network/FriendlyByteBuf.writeInt:(I)Lnet/minecraft/network/FriendlyByteBuf;
+      44: pop
+      45: aload_1
+      46: aload_0
+      47: getfield      #26                 // Field remainingTicks:I
+      50: invokevirtual #43                 // Method net/minecraft/network/FriendlyByteBuf.writeInt:(I)Lnet/minecraft/network/FriendlyByteBuf;
+      53: pop
+      54: aload_1
+      55: aload_0
+      56: getfield      #29                 // Field castSource:Lio/redspace/ironsspellbooks/api/spells/CastSource;
+      59: invokevirtual #47                 // Method net/minecraft/network/FriendlyByteBuf.writeEnum:(Ljava/lang/Enum;)Lnet/minecraft/network/FriendlyByteBuf;
+      62: pop
+      63: aload_0
+      64: getfield      #33                 // Field castData:Lio/redspace/ironsspellbooks/api/spells/ICastDataSerializable;
+      67: ifnull        89
+      70: aload_1
+      71: iconst_1
+      72: invokevirtual #51                 // Method net/minecraft/network/FriendlyByteBuf.writeBoolean:(Z)Lnet/minecraft/network/FriendlyByteBuf;
+      75: pop
+      76: aload_0
+      77: getfield      #33                 // Field castData:Lio/redspace/ironsspellbooks/api/spells/ICastDataSerializable;
+      80: aload_1
+      81: invokeinterface #55,  2           // InterfaceMethod io/redspace/ironsspellbooks/api/spells/ICastDataSerializable.writeToBuffer:(Lnet/minecraft/network/FriendlyByteBuf;)V
+      86: goto          95
+      89: aload_1
+      90: iconst_0
+      91: invokevirtual #51                 // Method net/minecraft/network/FriendlyByteBuf.writeBoolean:(Z)Lnet/minecraft/network/FriendlyByteBuf;
+      94: pop
+      95: return
+
+  public void readFromBuffer(net.minecraft.network.FriendlyByteBuf);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: invokevirtual #61                 // Method net/minecraft/network/FriendlyByteBuf.readUtf:()Ljava/lang/String;
+       5: putfield      #7                  // Field spellId:Ljava/lang/String;
+       8: aload_0
+       9: aload_1
+      10: invokevirtual #65                 // Method net/minecraft/network/FriendlyByteBuf.readInt:()I
+      13: putfield      #13                 // Field spellLevel:I
+      16: aload_0
+      17: aload_1
+      18: invokevirtual #65                 // Method net/minecraft/network/FriendlyByteBuf.readInt:()I
+      21: putfield      #17                 // Field remainingRecasts:I
+      24: aload_0
+      25: aload_1
+      26: invokevirtual #65                 // Method net/minecraft/network/FriendlyByteBuf.readInt:()I
+      29: putfield      #20                 // Field totalRecasts:I
+      32: aload_0
+      33: aload_1
+      34: invokevirtual #65                 // Method net/minecraft/network/FriendlyByteBuf.readInt:()I
+      37: putfield      #23                 // Field ticksToLive:I
+      40: aload_0
+      41: aload_1
+      42: invokevirtual #65                 // Method net/minecraft/network/FriendlyByteBuf.readInt:()I
+      45: putfield      #26                 // Field remainingTicks:I
+      48: aload_0
+      49: aload_1
+      50: ldc           #69                 // class io/redspace/ironsspellbooks/api/spells/CastSource
+      52: invokevirtual #71                 // Method net/minecraft/network/FriendlyByteBuf.readEnum:(Ljava/lang/Class;)Ljava/lang/Enum;
+      55: checkcast     #69                 // class io/redspace/ironsspellbooks/api/spells/CastSource
+      58: putfield      #29                 // Field castSource:Lio/redspace/ironsspellbooks/api/spells/CastSource;
+      61: aload_1
+      62: invokevirtual #75                 // Method net/minecraft/network/FriendlyByteBuf.readBoolean:()Z
+      65: istore_2
+      66: iload_2
+      67: ifeq          93
+      70: aload_0
+      71: getfield      #7                  // Field spellId:Ljava/lang/String;
+      74: invokestatic  #79                 // Method io/redspace/ironsspellbooks/api/registry/SpellRegistry.getSpell:(Ljava/lang/String;)Lio/redspace/ironsspellbooks/api/spells/AbstractSpell;
+      77: invokevirtual #85                 // Method io/redspace/ironsspellbooks/api/spells/AbstractSpell.getEmptyCastData:()Lio/redspace/ironsspellbooks/api/spells/ICastDataSerializable;
+      80: astore_3
+      81: aload_3
+      82: aload_1
+      83: invokeinterface #91,  2           // InterfaceMethod io/redspace/ironsspellbooks/api/spells/ICastDataSerializable.readFromBuffer:(Lnet/minecraft/network/FriendlyByteBuf;)V
+      88: aload_0
+      89: aload_3
+      90: putfield      #33                 // Field castData:Lio/redspace/ironsspellbooks/api/spells/ICastDataSerializable;
+      93: return
+
+  public net.minecraft.nbt.CompoundTag serializeNBT(net.minecraft.core.HolderLookup$Provider);
+    Code:
+       0: new           #94                 // class net/minecraft/nbt/CompoundTag
+       3: dup
+       4: invokespecial #96                 // Method net/minecraft/nbt/CompoundTag."<init>":()V
+       7: astore_2
+       8: aload_2
+       9: ldc           #97                 // String spellId
+      11: aload_0
+      12: getfield      #7                  // Field spellId:Ljava/lang/String;
+      15: invokevirtual #98                 // Method net/minecraft/nbt/CompoundTag.putString:(Ljava/lang/String;Ljava/lang/String;)V
+      18: aload_2
+      19: ldc           #102                // String spellLevel
+      21: aload_0
+      22: getfield      #13                 // Field spellLevel:I
+      25: invokevirtual #103                // Method net/minecraft/nbt/CompoundTag.putInt:(Ljava/lang/String;I)V
+      28: aload_2
+      29: ldc           #107                // String remainingRecasts
+      31: aload_0
+      32: getfield      #17                 // Field remainingRecasts:I
+      35: invokevirtual #103                // Method net/minecraft/nbt/CompoundTag.putInt:(Ljava/lang/String;I)V
+      38: aload_2
+      39: ldc           #108                // String totalRecasts
+      41: aload_0
+      42: getfield      #20                 // Field totalRecasts:I
+      45: invokevirtual #103                // Method net/minecraft/nbt/CompoundTag.putInt:(Ljava/lang/String;I)V
+      48: aload_2
+      49: ldc           #109                // String ticksToLive
+      51: aload_0
+      52: getfield      #23                 // Field ticksToLive:I
+      55: invokevirtual #103                // Method net/minecraft/nbt/CompoundTag.putInt:(Ljava/lang/String;I)V
+      58: aload_2
+      59: ldc           #110                // String ticksRemaining
+      61: aload_0
+      62: getfield      #26                 // Field remainingTicks:I
+      65: invokevirtual #103                // Method net/minecraft/nbt/CompoundTag.putInt:(Ljava/lang/String;I)V
+      68: aload_2
+      69: ldc           #112                // String castSource
+      71: aload_0
+      72: getfield      #29                 // Field castSource:Lio/redspace/ironsspellbooks/api/spells/CastSource;
+      75: invokevirtual #113                // Method io/redspace/ironsspellbooks/api/spells/CastSource.toString:()Ljava/lang/String;
+      78: invokevirtual #98                 // Method net/minecraft/nbt/CompoundTag.putString:(Ljava/lang/String;Ljava/lang/String;)V
+      81: aload_0
+      82: getfield      #33                 // Field castData:Lio/redspace/ironsspellbooks/api/spells/ICastDataSerializable;
+      85: ifnull        105
+      88: aload_2
+      89: ldc           #116                // String cd
+      91: aload_0
+      92: getfield      #33                 // Field castData:Lio/redspace/ironsspellbooks/api/spells/ICastDataSerializable;
+      95: aload_1
+      96: invokeinterface #118,  2          // InterfaceMethod io/redspace/ironsspellbooks/api/spells/ICastDataSerializable.serializeNBT:(Lnet/minecraft/core/HolderLookup$Provider;)Lnet/minecraft/nbt/Tag;
+     101: invokevirtual #122                // Method net/minecraft/nbt/CompoundTag.put:(Ljava/lang/String;Lnet/minecraft/nbt/Tag;)Lnet/minecraft/nbt/Tag;
+     104: pop
+     105: aload_2
+     106: areturn
+
+  public void deserializeNBT(net.minecraft.core.HolderLookup$Provider, net.minecraft.nbt.CompoundTag);
+    Code:
+       0: aload_0
+       1: aload_2
+       2: ldc           #97                 // String spellId
+       4: invokevirtual #126                // Method net/minecraft/nbt/CompoundTag.getString:(Ljava/lang/String;)Ljava/lang/String;
+       7: putfield      #7                  // Field spellId:Ljava/lang/String;
+      10: aload_0
+      11: aload_2
+      12: ldc           #102                // String spellLevel
+      14: invokevirtual #130                // Method net/minecraft/nbt/CompoundTag.getInt:(Ljava/lang/String;)I
+      17: putfield      #13                 // Field spellLevel:I
+      20: aload_0
+      21: aload_2
+      22: ldc           #107                // String remainingRecasts
+      24: invokevirtual #130                // Method net/minecraft/nbt/CompoundTag.getInt:(Ljava/lang/String;)I
+      27: putfield      #17                 // Field remainingRecasts:I
+      30: aload_0
+      31: aload_2
+      32: ldc           #108                // String totalRecasts
+      34: invokevirtual #130                // Method net/minecraft/nbt/CompoundTag.getInt:(Ljava/lang/String;)I
+      37: putfield      #20                 // Field totalRecasts:I
+      40: aload_0
+      41: aload_2
+      42: ldc           #109                // String ticksToLive
+      44: invokevirtual #130                // Method net/minecraft/nbt/CompoundTag.getInt:(Ljava/lang/String;)I
+      47: putfield      #23                 // Field ticksToLive:I
+      50: aload_0
+      51: aload_2
+      52: ldc           #110                // String ticksRemaining
+      54: invokevirtual #130                // Method net/minecraft/nbt/CompoundTag.getInt:(Ljava/lang/String;)I
+      57: putfield      #26                 // Field remainingTicks:I
+      60: aload_0
+      61: aload_2
+      62: ldc           #112                // String castSource
+      64: invokevirtual #126                // Method net/minecraft/nbt/CompoundTag.getString:(Ljava/lang/String;)Ljava/lang/String;
+      67: invokestatic  #134                // Method io/redspace/ironsspellbooks/api/spells/CastSource.valueOf:(Ljava/lang/String;)Lio/redspace/ironsspellbooks/api/spells/CastSource;
+      70: putfield      #29                 // Field castSource:Lio/redspace/ironsspellbooks/api/spells/CastSource;
+      73: aload_2
+      74: ldc           #116                // String cd
+      76: invokevirtual #138                // Method net/minecraft/nbt/CompoundTag.contains:(Ljava/lang/String;)Z
+      79: ifeq          122
+      82: aload_0
+      83: aload_0
+      84: getfield      #7                  // Field spellId:Ljava/lang/String;
+      87: invokestatic  #79                 // Method io/redspace/ironsspellbooks/api/registry/SpellRegistry.getSpell:(Ljava/lang/String;)Lio/redspace/ironsspellbooks/api/spells/AbstractSpell;
+      90: invokevirtual #85                 // Method io/redspace/ironsspellbooks/api/spells/AbstractSpell.getEmptyCastData:()Lio/redspace/ironsspellbooks/api/spells/ICastDataSerializable;
+      93: putfield      #33                 // Field castData:Lio/redspace/ironsspellbooks/api/spells/ICastDataSerializable;
+      96: aload_0
+      97: getfield      #33                 // Field castData:Lio/redspace/ironsspellbooks/api/spells/ICastDataSerializable;
+     100: ifnull        122
+     103: aload_0
+     104: getfield      #33                 // Field castData:Lio/redspace/ironsspellbooks/api/spells/ICastDataSerializable;
+     107: aload_1
+     108: aload_2
+     109: ldc           #116                // String cd
+     111: invokevirtual #142                // Method net/minecraft/nbt/CompoundTag.get:(Ljava/lang/String;)Lnet/minecraft/nbt/Tag;
+     114: checkcast     #94                 // class net/minecraft/nbt/CompoundTag
+     117: invokeinterface #146,  3          // InterfaceMethod io/redspace/ironsspellbooks/api/spells/ICastDataSerializable.deserializeNBT:(Lnet/minecraft/core/HolderLookup$Provider;Lnet/minecraft/nbt/Tag;)V
+     122: return
+
+  public void deserializeNBT(net.minecraft.core.HolderLookup$Provider, net.minecraft.nbt.Tag);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: aload_2
+       3: checkcast     #94                 // class net/minecraft/nbt/CompoundTag
+       6: invokevirtual #150                // Method deserializeNBT:(Lnet/minecraft/core/HolderLookup$Provider;Lnet/minecraft/nbt/CompoundTag;)V
+       9: return
+
+  public net.minecraft.nbt.Tag serializeNBT(net.minecraft.core.HolderLookup$Provider);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: invokevirtual #153                // Method serializeNBT:(Lnet/minecraft/core/HolderLookup$Provider;)Lnet/minecraft/nbt/CompoundTag;
+       5: areturn
+}

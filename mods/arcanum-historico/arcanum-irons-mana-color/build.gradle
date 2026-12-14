@@ -1,0 +1,41 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev' version '2.0.141'
+}
+
+group = 'dev.arcanum.irons'
+version = '0.2.0-review'
+
+java {
+    toolchain.languageVersion = JavaLanguageVersion.of(21)
+}
+
+repositories { mavenCentral() }
+
+dependencies {
+    // Compile-only inputs from the frozen local Iron's 3.16.3 installation set.
+    implementation fileTree(dir: '../arcanum-irons-core/local-mods', include: ['*.jar'])
+}
+
+neoForge {
+    version = '21.1.257'
+    mods { mana_color { sourceSet sourceSets.main } }
+}
+
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
+
+tasks.register('verifyManaColor', JavaExec) {
+    dependsOn testClasses
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'dev.arcanum.irons.manacolor.ManaColorAcceptance'
+    args = [
+        file('../references/irons-spells-n-spellbooks-1.21/src/main/resources/assets/irons_spellbooks/textures/entity/fireball/fire_0.png').absolutePath,
+        file('../references/irons-spells-n-spellbooks-1.21/src/main/resources/assets/irons_spellbooks/textures/entity/fireball/fireball_core.png').absolutePath,
+        file('previews/fireball-mana-color-preview.png').absolutePath,
+        file('../references/irons-spells-n-spellbooks-1.21/src/main/resources/assets/irons_spellbooks/textures/entity/comet').absolutePath
+    ]
+}
+
+tasks.named('check') {
+    dependsOn tasks.named('verifyManaColor')
+}

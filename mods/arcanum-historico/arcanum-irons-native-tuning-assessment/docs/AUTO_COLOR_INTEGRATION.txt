@@ -1,0 +1,101 @@
+ARCANUM — RGB PESSOAL AUTOMÁTICO, DIREÇÃO HUMANA ATUAL
+Data: 2026-10-11
+Esta direção substitui a proposta de comando manual em MANA_COLOR_WRITER_ASSESSMENT.txt. A escolha manual não é pré-requisito do novo jogador. O relatório anterior permanece como histórico de leitura.
+Escopo desta entrega: orientação baseada nas fontes existentes. Nenhum código estrangeiro, core instalado ou perfil foi alterado.
+
+1. PALETA E SELEÇÃO EXISTENTES
+Fonte:
+D:\ALTERAÇÕES DE MODS\mine magic\arcanum-visual-bridge\src\main\java\dev\arcanum\visualbridge\progression\ManaOrigin.java:10
+PALETTE contém exatamente 11 valores RGB, nesta ordem:
+0xFF85CC
+0x75B9FF
+0xB48AFF
+0x80E8A0
+0xFFD77B
+0xFF7777
+0x79E8EF
+0xF1F3FF
+0x69DBC7
+0xFFB174
+0xE785FF
+
+ManaOrigin.roll, linha 22:
+int color = PALETTE[random.nextInt(PALETTE.length)];
+O sorteio da afinidade acontece separadamente na linha seguinte. A cor pessoal não deriva da afinidade ou da escola da magia.
+
+Fonte da aleatoriedade no legado:
+D:\ALTERAÇÕES DE MODS\mine magic\arcanum-visual-bridge\src\main\java\dev\arcanum\visualbridge\progression\ManaOrigins.java:22
+ensure(UUID) primeiro consulta players.get(player). Somente para um UUID novo chama ManaOrigin.roll(java.util.concurrent.ThreadLocalRandom.current(), ...). Depois chama set(player, origin), que grava o perfil e setDirty().
+Não há seed por UUID ou por mundo nesse caminho antigo. A estabilidade vem do armazenamento da primeira escolha por UUID, não de repetir o cálculo aleatório a cada cast.
+Para reproduzir a lógica de cor já aprovada, o dono pode usar ThreadLocalRandom.current().nextInt(11) na thread do servidor e a mesma paleta. Não importar ManaOrigins/ManaOrigin como classes de execução: o legado completo depende de Ars e também atribui reserva/tier/afinidade, fora deste patch.
+
+2. PRECEDÊNCIA OBRIGATÓRIA
+1. Preservar a cor válida já existente em arcanum_mana_colors para o UUID.
+2. Antes de gerar qualquer cor nova, concluir a leitura/importação do perfil antigo arcanum_mana_origins, incluindo recuperação da antiga flag defeituosa.
+3. Importar UUID + color válido com putIfAbsent, preservando entradas já existentes. Uma cor legada válida de 24 bits permanece válida mesmo se não estiver na paleta de 11 valores.
+4. Somente se o UUID continuar sem cor, selecionar um valor da paleta existente, gravar uma vez no SavedData e chamar setDirty().
+5. Em consultas/casts seguintes, retornar a entrada existente sem novo sorteio.
+Não gerar uma cor automática por causa de um erro transitório de leitura que possa ocultar uma cor legada válida. O dono deve distinguir migração concluída de recuperação ainda pendente.
+
+3. API MÍNIMA DO DONO MANA-COLOR
+Arquivo dono:
+D:\ALTERAÇÕES DE MODS\mine magic\arcanum-irons-mana-color\src\main\java\dev\arcanum\irons\manacolor\ManaColorProfileStore.java
+Entrada proposta: public int ensureColor(UUID playerId).
+Contrato: UUID não nulo, execução na thread principal do servidor, migração já processada por get(MinecraftServer), valor retornado estritamente 24-bit RGB.
+O getter colorFor(UUID): OptionalInt pode continuar sem efeitos colaterais.
+
+Pseudocódigo para o caminho de sucesso, ainda não implementado por esta auditoria:
+Integer current = colors.get(playerId);
+if (current != null) return current;
+int candidate = EXISTING_PERSONAL_PALETTE[ThreadLocalRandom.current().nextInt(EXISTING_PERSONAL_PALETTE.length)];
+Integer previous = colors.putIfAbsent(playerId, candidate);
+if (previous != null) return previous;
+setDirty();
+return candidate;
+
+O novo mapa permanece SavedData arcanum_mana_colors no overworld; UUID conserva identidade entre dimensões, respawn e relog. setDirty marca a nova escolha para a persistência normal do SavedData. O backend de tuning não armazena RGB e não cobra mana por essa inicialização.
+Uma inicialização antecipada em login é opcional. A garantia mínima necessária é ensureColor concluído no primeiro spawn nativo elegível, inclusive se o jogador só possui scroll.
+
+4. HOOK ANTES DO SPAWN — SOMENTE JOGADOR NO SERVIDOR
+Arquivo dono:
+D:\ALTERAÇÕES DE MODS\mine magic\arcanum-irons-mana-color\src\main\java\dev\arcanum\irons\mixin\manacolor\NativeFireballSpellManaColorMixin.java
+A fonte atual intercepta FireballSpell.onCast antes de spawnLevel.addFreshEntity(entity), valida tipo nativo MAGIC_FIREBALL e owner == caster. Atualmente lê colorFor sem inicialização automática.
+Acrescentar a guarda caster instanceof ServerPlayer player antes de criar um perfil. Não criar perfis para mobs ou UUID enviado pelo cliente.
+
+Sequência proposta no hook existente:
+ManaColorProfileStore store = ManaColorProfileStore.get(serverLevel.getServer());
+int rgb = store.ensureColor(player.getUUID());
+carrier.arcanum$setManaCastColor(new ManaCastColor(player.getUUID(), rgb));
+return spawnLevel.addFreshEntity(entity);
+
+Esse caminho deve ocorrer somente depois das guardas de entidade/owner/ServerLevel já existentes e da conclusão da importação/recuperação pertinente. Não manipula dano, custo, cooldown, scroll ou livro.
+Não filtrar CastSource.SPELLBOOK: o onCast nativo também é usado pelo SCROLL. Ambos recebem a identidade real do jogador e a mesma cor pessoal persistida.
+O snapshot é imutável por conjuração. Um novo cast lê o perfil; o projétil já lançado conserva seu RGB.
+
+Sincronização já presente:
+D:\ALTERAÇÕES DE MODS\mine magic\arcanum-irons-mana-color\src\main\java\dev\arcanum\irons\mixin\manacolor\AbstractMagicProjectileManaColorMixin.java
+writeSpawnData/readSpawnData levam presença + owner UUID + RGB no spawn. O snapshot precisa estar no carrier antes de addFreshEntity para entrar no pacote inicial de tracking.
+O NBT ArcanumManaCastColor conserva owner/rgb ao salvar/recarregar a entidade. A Fireball não depende de um lookup de cor no jogador local do cliente.
+Isso resolve a sincronização de cor desse projétil. Se uma futura UI precisar exibir o perfil pessoal, seu estado deve ser enviado pelo dono do perfil após a inicialização; não confundir essa expansão com o snapshot já existente.
+
+5. MIGRAÇÃO / FLAG DE RECUPERAÇÃO — ESTADO FRESCO OBSERVADO
+A auditoria anterior comprovou que um arcanum_mana_origins.dat real possui envelope NBT data. A primeira implementação passava a raiz externa e gravava legacyColorImported=true sem importar os players.
+Na leitura fresca deste turno, o arquivo ManaColorProfileStore.java já contém:
+- payload = oldRoot.getCompound("data") quando data for compound; aceita o formato sem envelope;
+- importação usando colors.putIfAbsent(uuid, rgb), com validação 24-bit;
+- flag legacyColorRecoveryDone além de legacyColorImported;
+- leitura de flag de recuperação ausente como false, permitindo um rescan protegido de arquivos criados pela versão anterior;
+- erro de leitura mantém a recuperação pendente para uma consulta posterior.
+Preservar essa correção e executar get(server) antes da atribuição automática. Não tratar legacyColorImported sozinho como prova de que a importação válida ocorreu.
+Não resetar cores existentes para recuperar a migração. Não alterar manualmente o .dat do mundo ou a instalação 0.4.1 nesta frente.
+
+6. DELTA A ENTREGAR PELO DONO
+- Paleta existente no módulo independente, com os 11 valores acima.
+- ensureColor(UUID), preservação/importação antes da escolha automática e persistência da primeira escolha.
+- Hook nativo limitado a ServerPlayer, atribuição antes do snapshot/spawn e cobertura compartilhada BOOK/SCROLL.
+- Preservação do snapshot de spawn/NBT e correção de envelope/recovery flag.
+- Sem cor global fixa e sem mapeamento cor → escola/afinidade.
+O relatório antigo de comandos manuais foi substituído pela autorização humana atual de identidade automática. Nenhuma confirmação adicional é necessária para esta atribuição já autorizada.
+
+LIMITES DESTA AUDITORIA
+Somente documentos foram escritos. Nenhum teste, build, jogo ou instalação executados. Fontes lidas comprovam paleta/algoritmo antigos e o estado corrente do store; funcionamento dentro do Minecraft continua dependente da implementação e integração do dono.

@@ -1,0 +1,60 @@
+{
+  "world": "Arcanum-Guarda-Teste-0.4.14",
+  "integratedServerOnly": true,
+  "temporaryAddon": "arcanum_guard_visual_probe",
+  "durationTicks": 2400,
+  "heldRenewalTicks": 4,
+  "nativeInputSynthesized": false,
+  "attackerAddedToWorld": false,
+  "status": "logout",
+  "guardEnabled": true,
+  "impacts": [
+    {
+      "tick": 100,
+      "guardingBefore": true,
+      "damage": 4,
+      "damageAccepted": false,
+      "healthBefore": 20.0,
+      "healthAfter": 20.0,
+      "loadBefore": 0.0,
+      "loadAfter": 20.0,
+      "blockSerial": 1,
+      "blockConfirmed": true,
+      "attackerAddedToWorld": false
+    },
+    {
+      "tick": 140,
+      "guardingBefore": true,
+      "damage": 4,
+      "damageAccepted": false,
+      "healthBefore": 20.0,
+      "healthAfter": 20.0,
+      "loadBefore": 20.0,
+      "loadAfter": 40.0,
+      "blockSerial": 2,
+      "blockConfirmed": true,
+      "attackerAddedToWorld": false
+    },
+    {
+      "tick": 180,
+      "guardingBefore": true,
+      "damage": 4,
+      "damageAccepted": false,
+      "healthBefore": 20.0,
+      "healthAfter": 20.0,
+      "loadBefore": 40.0,
+      "loadAfter": 60.0,
+      "blockSerial": 3,
+      "blockConfirmed": true,
+      "attackerAddedToWorld": false
+    }
+  ],
+  "initialGuarding": false,
+  "waitingForClientBaseline": false,
+  "guardStartedAt": 1016,
+  "confirmedCount": 3,
+  "elapsedTicks": 213,
+  "guarding": true,
+  "load": 60.0,
+  "inputReleased": true
+}

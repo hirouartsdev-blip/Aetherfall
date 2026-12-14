@@ -1,0 +1,103 @@
+Evidência de leitura de recursos ZIP — 16/10/2026
+
+Nenhum Minecraft ou benchmark de geração foi executado nesta análise. Nenhum
+arquivo do perfil foi alterado. Fontes: JFR já coletado, logs e bytecode instalado.
+
+1. Gargalo observado
+
+startup-profile-events.json contém 1.153 ExecutionSamples. Em 375 amostras há
+FilePackResources.listResources na pilha: 308 em ZipFile.getZipEntry/iterator.next
+(linha134), 66 em String.startsWith (linha140), 1 validando ResourceLocation
+(linha145). Top_application_samples conta374 porque outra função aplica filtro
+ligeiramente diferente. Intervalo: 20:44:42.258983605–20:45:27.022183812 -03:00.
+Essas amostras se espalham por Render thread102 e ResourceReload workers273.
+É evidência de CPU gasto enumerando todas as entradas ZIP para cada prefixo.
+Não equivale a 45s de tempo recuperável nem identifica o ZIP receptor sozinho.
+
+2. ModernFix já oferece solução, mas não está aplicada
+
+ModernFix: modernfix-neoforge-5.27.26+mc1.21.1.jar.
+Classe org.embeddedt.modernfix.common.mixin.perf.resourcepacks.FilePackResourcesMixin:
+@RequiresFeatureLevel(BETA). Usa ZipPackIndex para indexar diretório central uma vez,
+responder getNamespaces/listResources por árvore de prefixos, invalida em close.
+ZipPackIndex é classe pública reutilizável. Não exige Bootstrap do Minecraft para
+seu algoritmo; depende de PackType, ResourceLocation, IoSupplier e fastutil.
+
+Config atual: stability_level=GA (padrão), sem overrides ModernFix.
+debug.log mostra PathPackResourcesMixin aplicado às20:43:49.156 e
+SharedZipFileAccessAccessor aplicado às20:44:12.134. NÃO mostra aplicação de
+FilePackResourcesMixin às20:44:12.136 quando FilePackResources é transformado.
+Isso explica por que o método vanilla ainda enumera o ZIP no JFR.
+
+3. Um override simples NÃO libera somente esse mixin
+
+ModernFixEarlyConfig.scanForAndBuildMixinOptions registra opções por pacote,
+removendo o último segmento da classe. Não registra opção individual FilePack... .
+ModernFixEarlyConfig.finalizeLoad compara stability_level com FeatureLevel de cada
+classe/pacote e adiciona classes incompatíveis a mixinsMissingMods.
+ModernFixMixinPlugin.shouldApplyMixin primeiro verifica opção, depois esse mapa
+de desabilitados permanentes. Portanto mixin.perf.resourcepacks=true explícito
+não sobrepõe RequiresFeatureLevel(BETA). Classes individualmente nomeadas viram
+propriedades desconhecidas. ALLOW_OVERRIDE_OVERRIDES só trata overrides de mods.
+
+4. Global BETA tem efeitos adicionais
+
+Além do mixin ZIP, os arquivos instalados anotam nível inferior aGA em:
+cache_strongholds/ConcentricRingsStructurePlacementMixin
+compact_entity_models/package-info
+dynamic_languages/package-info
+faster_item_rendering/package-info
+ingredient_item_deduplication/package-info
+optimize_surface_rules/NamespacedSurfaceRuleSourceMixin
+worldgen_allocation/ClimateRTreeMixin
+
+Os níveis exatos BETA/EXPERIMENTAL devem ser comparados antes de eventual teste.
+Alguns já têm opçãofalse; outros compartilharão pacote com funçõesGA em uso.
+Não recomendo alterar estabilidade global apenas para habilitar o cache ZIP.
+
+5. Candidatos de pacote
+
+Whimscape_1.20.2-1.21.11_r6.zip: 5,15MiB, 9.025 entradas, 20 namespaces assets
+(minecraft7.594, farmersdelight529, waystones114, jei108 etc.). Está selecionado.
+FA+Player-v1.1.zip: 0,11MiB, 51 entradas, 1 namespace. Está selecionado.
+Fusão0.2.1: 26.879 entradas, 12.470assets, 11.140data, 15namespacesassets.
+O log ResourceManager mostra a fusão como UM pack compartilhado pelos14IDs;
+os IDs internos não criam14 FilePackResources duplicados.
+
+Whimscape é candidato forte dentre ZIPs externos selecionados, mas JFR não contém
+receiver/pack ID: confirmação precisa instrumentar chamada ou comparar isoladamente.
+Extrair Whimscape para diretório pode remover a enumeração ZIP; porém o
+PathPackResourcesMixin desta versão contém um generateResourceCache privado sem
+chamada visível em seus métodos e hooksASM da plataforma NeoForge retornam vazio.
+Não assumir indexação efetiva de diretório sem medir; antivírus pode piorar I/O.
+
+6. Experimento leve proposto, antes de alterar perfil
+
+Executar em processo Java separado, Xmx256M/512M e ActiveProcessorCount1, SEM
+Bootstrap, NeoForge launch target, ModLoader, GLFW ou MinecraftServer:
+
+A) Abrir o ZIP como ZipFile e registrar resultados do algoritmo vanilla para
+   namespace/prefixo (textures,models,blockstates,lang,sounds,inexistente), inclusive
+   casos de caminho vazio/ausente e metadados. Não abrir stream de todos os assets.
+B) Construir org.embeddedt.modernfix.resources.ZipPackIndex do JAR já instalado.
+   Repetir consultas com ResourceOutput que coleta IDs+fornecedores, comparar
+   conjuntos/quantidades exatos e alguns streams SHA256.
+C) Medir custo da construção inicial e mediana por consulta em2–3replicações.
+   Interromper se CPU/I/O afetar o jogo. Nenhuma alegação de ganho global antes
+   de JFR do cliente com a futura integração aplicada.
+
+Integração candidata, se aprovado no teste: mixin local específico em FilePackResources
+que reutiliza ZipPackIndex instalado e seu SharedZipFileAccessAccessor (presenteGA),
+mantendo GAglobal. Deve detectar classe/campo da implementaçãoBETA para evitar
+duplicação se usuário posteriormente habilitarBETA; retornar para algoritmo original
+em IOException ou ZIP64 não suportado; marcar falha por instância para não tentar
+recriar índice em toda consulta; invalidar emclose/reload. Sem tocar nos pixels,
+modelos, prioridades de resourcepack ou conteúdo de mundos.
+
+Validações obrigatórias antes de chamar melhoria instalada:
+- Resultados da listagem equivalentes em ZIPs reais.
+- Recarga de resourcepacks cria/invalida índice corretamente.
+- Zero texturas/modelos faltando ou quebra de animação do FA/Punchy/EMF.
+- Tempo de startup/reload e nova JFR, separados do tempo de gerar mundos.
+
+Esta ficha é diagnóstico/proposta. Não instala correção nem promete resultado.

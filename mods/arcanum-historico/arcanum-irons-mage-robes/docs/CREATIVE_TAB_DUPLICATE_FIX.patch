@@ -1,0 +1,59 @@
+--- a/src/main/java/dev/arcanum/irons/robes/MageRobesClient.java
++++ b/src/main/java/dev/arcanum/irons/robes/MageRobesClient.java
+@@ -1,21 +1,13 @@
+ package dev.arcanum.irons.robes;
+ 
+ import dev.arcanum.irons.robes.item.MageRobesItems;
+-import net.minecraft.core.registries.Registries;
+-import net.minecraft.resources.ResourceKey;
+-import net.minecraft.resources.ResourceLocation;
+-import net.minecraft.world.item.CreativeModeTab;
+-import net.minecraft.world.item.Item;
+-import net.minecraft.world.item.ItemStack;
+ import net.neoforged.bus.api.IEventBus;
+ import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
+-import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
+ 
+ /** Internal client-side listeners. MageRobesModule is the only module registration API. */
+ final class MageRobesClient {
+     static void register(IEventBus modBus) {
+         modBus.addListener(MageRobesClient::registerItemColors);
+-        modBus.addListener(MageRobesClient::registerCreativeTab);
+     }
+ 
+     private static void registerItemColors(RegisterColorHandlersEvent.Item event) {
+@@ -28,34 +20,5 @@
+         }
+     }
+ 
+-    private static void registerCreativeTab(BuildCreativeModeTabContentsEvent event) {
+-        ResourceKey<?> arcanumTab = ResourceKey.create(Registries.CREATIVE_MODE_TAB,
+-                ResourceLocation.fromNamespaceAndPath("arcanum", "arcanum"));
+-        if (event.getTabKey().equals(arcanumTab)) {
+-            for (var holder : MageRobesItems.all()) {
+-                Item item = holder.get();
+-                CreativeModeTab.TabVisibility visibility = missingVisibility(
+-                        containsItem(event.getParentEntries(), item),
+-                        containsItem(event.getSearchEntries(), item));
+-                if (visibility != null) event.accept(new ItemStack(item), visibility);
+-            }
+-        }
+-    }
+-
+-    /** The build-contents event may reuse entries when permissions or feature flags trigger a rebuild. */
+-    static CreativeModeTab.TabVisibility missingVisibility(boolean inParent, boolean inSearch) {
+-        if (inParent && inSearch) return null;
+-        if (inParent) return CreativeModeTab.TabVisibility.SEARCH_TAB_ONLY;
+-        if (inSearch) return CreativeModeTab.TabVisibility.PARENT_TAB_ONLY;
+-        return CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS;
+-    }
+-
+-    private static boolean containsItem(Iterable<ItemStack> entries, Item item) {
+-        for (ItemStack stack : entries) {
+-            if (stack.is(item)) return true;
+-        }
+-        return false;
+-    }
+-
+     private MageRobesClient() { }
+ }

@@ -1,0 +1,1385 @@
+{
+  "output_size": [
+    32,
+    32
+  ],
+  "garment_texture": "D:\\ALTERAÇÕES DE MODS\\mine magic\\references\\irons-spells-n-spellbooks-1.21\\src\\main\\resources\\assets\\irons_spellbooks\\textures\\models\\armor\\wizard.png",
+  "garment_texture_sha256": "3cb71e14a26cee15ea310fcd4937b5ab20ba09a81574acb04021f3a8b4d3efc3",
+  "materials_sha256": "0d654702fe6cafe0c8472c07512a8e669db859bc175d86f69451f883ae23f703",
+  "school_tints": {
+    "arcane": {
+      "main": "7047AE",
+      "detail": "D3AE67"
+    },
+    "earth": {
+      "main": "916548",
+      "detail": "738D54"
+    },
+    "fire": {
+      "main": "81384B",
+      "detail": "F2B255"
+    },
+    "gravity": {
+      "main": "503879",
+      "detail": "C7ADD9"
+    },
+    "holy": {
+      "main": "ECE6CD",
+      "detail": "F2CD66"
+    },
+    "ice": {
+      "main": "8AD7E3",
+      "detail": "E5F8FF"
+    },
+    "lightning": {
+      "main": "243C69",
+      "detail": "E8BC49"
+    },
+    "nature": {
+      "main": "71A349",
+      "detail": "D7D2AA"
+    },
+    "necromancy": {
+      "main": "29262D",
+      "detail": "D8CEB5"
+    },
+    "summoning": {
+      "main": "3A8A80",
+      "detail": "EDD2A7"
+    },
+    "time": {
+      "main": "CC9158",
+      "detail": "EAD293"
+    },
+    "void": {
+      "main": "201A2B",
+      "detail": "A677B4"
+    },
+    "water": {
+      "main": "326ABA",
+      "detail": "82C8E5"
+    },
+    "wind": {
+      "main": "C9D6DB",
+      "detail": "809FAF"
+    }
+  },
+  "geometry_hashes": {
+    "assets/arcanum/geo/arcane_robe_armor.geo.json": "fd6008ad31f2b1bccf19066e16a594d8e8751290a361a9cc782211d6813511c3",
+    "assets/arcanum/geo/arcane_robe_hat.geo.json": "a37915cdd3bcf77bb403f7ffee4cb42354200fea0a198e5a6d312883c23f0d31",
+    "assets/arcanum/geo/earth_robe_armor.geo.json": "e8c032e035888a1dbae1998da9ce7f0678a4791de97fbe51f52a775275b87353",
+    "assets/arcanum/geo/earth_robe_hat.geo.json": "17394cac406b70ba2c094e6e0ffbd6efd50f24bcfbf412260746312aeb24fb35",
+    "assets/arcanum/geo/fire_robe_armor.geo.json": "874b3729fc9970dd043a9034c3e3acb5c22097ee72af2c96e10c0b2a0d96d0da",
+    "assets/arcanum/geo/fire_robe_hat.geo.json": "02a88d97de587d196dcd751c8fc37c4eb20c3e76e001b6c7152d0287c0f39e58",
+    "assets/arcanum/geo/gravity_robe_armor.geo.json": "9b0a572e869e5a78a02ae6b79049ecb79dc22a7c4f8f7f7e0928318b45660758",
+    "assets/arcanum/geo/gravity_robe_hat.geo.json": "64006907c9e4d849103f270b29896bf67473993e949de0bcce6e569df0bc9ff8",
+    "assets/arcanum/geo/holy_robe_armor.geo.json": "f448920adbdf9009f0ee228d34d6ed376075c72a8caf3f2b5f5fc3a997e5054a",
+    "assets/arcanum/geo/holy_robe_hat.geo.json": "91970cfdd1b29792274c21339b38b45d195ae9bbb19233fbd2b169620d37c46b",
+    "assets/arcanum/geo/ice_robe_armor.geo.json": "1ee246f5306a27ececb2c48aa3037409d9d25e30106f6d9492173cd09d142d34",
+    "assets/arcanum/geo/ice_robe_hat.geo.json": "bf9922bdf4a24453bde95f3728bd291898f774be2168a90a108602f257ec271f",
+    "assets/arcanum/geo/lightning_robe_armor.geo.json": "40648053811c925a66cad40c24ba8ccb94e8a5be1e600e8a47d1f83dea95bc8c",
+    "assets/arcanum/geo/lightning_robe_hat.geo.json": "77bec9398b4f8300cffce9a9b03ebe5bc1dbcef2135fa5da47c62ba77317e5d9",
+    "assets/arcanum/geo/nature_robe_armor.geo.json": "18bf598acd927f92c576517128b7bd5b6c425fe4530d43f133a71c6bab1eb627",
+    "assets/arcanum/geo/nature_robe_hat.geo.json": "f548d1a8f41cfee1feb8b72a40c8d13fa73ab72a5873873a0db0f791ceb6c5dc",
+    "assets/arcanum/geo/necromancy_robe_armor.geo.json": "9f9f735c0d26c9a30a4a1a1a486c558bc9400df1f54f69ca874433925f6e9d24",
+    "assets/arcanum/geo/necromancy_robe_hat.geo.json": "74b8e09843d4f5d6d2a055f72d5f54b6bdb3932121bb143c2573cfde8131bc72",
+    "assets/arcanum/geo/summoning_robe_armor.geo.json": "04bd01e2ffa3dd1e1350dccb3d491faeb62357a4c5db06eca9eccaf43302d6a3",
+    "assets/arcanum/geo/summoning_robe_hat.geo.json": "2ebaba50f1e6b8b1252a96e24505e5199a3fa37833390097f032eadad59d3166",
+    "assets/arcanum/geo/time_robe_armor.geo.json": "ce95a92c4a8594f69f22102ac5608adc0052a1e4ff796a791ba810851c25c6f2",
+    "assets/arcanum/geo/time_robe_hat.geo.json": "46e98d40bd688fb2aa32f42b312247660940e947ced6b566dd8d620504dd8743",
+    "assets/arcanum/geo/void_robe_armor.geo.json": "83a7eec1f02234db4e26bca1b6e980a55c361ff372fea946ea33e89c58b1452f",
+    "assets/arcanum/geo/void_robe_hat.geo.json": "e1729a4a0044ab8dd0652d620d452e2a977ca7c22ded610e1d9de7507699be35",
+    "assets/arcanum/geo/water_robe_armor.geo.json": "8f3502ce24f8810b37c3bbc4c82046b429188bce4c78816c61319a6bec6e5a56",
+    "assets/arcanum/geo/water_robe_hat.geo.json": "fe29345b8d5f40eca544f54f381c51be96422d7be9b10e5da8c8847d8d144cd2",
+    "assets/arcanum/geo/wind_robe_armor.geo.json": "e7350ae1f95586340af02b148efdaf9f7e93006d824b537e0e29fe25b151b7a1",
+    "assets/arcanum/geo/wind_robe_hat.geo.json": "e30462fb48e3756dc385c129a33aca6143d369a936ef25754cf5383628937ef9"
+  },
+  "projection": {
+    "yaw": 22,
+    "pitch": 12
+  },
+  "layers": {
+    "layer0": "cloth",
+    "layer1": "garment trim",
+    "layer2": "fixed decoration and seals",
+    "layer3": "dyeable decoration; default materials or untinted alternate"
+  },
+  "predicate": "arcanum:accessory_dyed",
+  "items": {
+    "arcane_robe_hat": {
+      "slot": "hat",
+      "face_count": 38,
+      "bone_names": [
+        "belt",
+        "dyeHat1",
+        "dyeHat2",
+        "dyeHat3",
+        "elementAccessory.crystal.ArcaneHatCharm",
+        "elementAccessory.gold.ArcaneHatCharmChain"
+      ],
+      "layer_occlusion_mismatches": 0,
+      "discarded_black_pixels": 0,
+      "textures": {
+        "cloth": "b9a511901c82835c4ec48f517eae53493372dfb33da52e3d013414ecb4ec43c9",
+        "detail": "242011ce5c3263e746acea9f6ae31440319176e2ebc5be7cc87d7fd4a8ea4e6c",
+        "fixed": "b0775cba09eadf2fde241b35daa28cdcd03af6d23e99e0decd32b42f13f6d220",
+        "accessories": "72121d475d7a30666355351b267e529ca8284978e0b7c1eed74cd03c0341d775",
+        "accessories_dyed": "76b91c50f1acb403d9820cf7c00ff16500e573f6a35f86bec1092c87ecb7bc2d"
+      }
+    },
+    "arcane_robe_chestplate": {
+      "slot": "chestplate",
+      "face_count": 198,
+      "bone_names": [
+        "armorBody",
+        "armorLeftArm",
+        "armorRightArm",
+        "dyeBody",
+        "dyeElementalCollar",
+        "dyeElementalCuffLeft",
+        "dyeElementalCuffRight",
+        "dyeElementalMantleLeft",
+        "dyeElementalMantleRight",
+        "dyeElementalSash",
+        "dyeLeftArm",
+        "dyeRightArm",
+        "elementAccessory.crystal.ArcaneCrystal",
+        "elementAccessory.gold.ArcaneCrystalChain",
+        "elementAccessory.gold.EmbroideredCuff-1",
+        "elementAccessory.gold.EmbroideredCuff1",
+        "elementAccessory.gold.TubeRings",
+        "elementAccessory.leather.ScrollTube",
+        "elementAccessory.scroll.RolledScrollEnds"
+      ],
+      "layer_occlusion_mismatches": 0,
+      "discarded_black_pixels": 0,
+      "textures": {
+        "cloth": "f1611dd8b58f4ae82f3b78b13af2c53015b811d9ba41957b95c24e500bbcf300",
+        "detail": "e756835f9aec1be26d3fb7c931ef441222e222e059ca1a491565e3deb99b6cad",
+        "fixed": "b0775cba09eadf2fde241b35daa28cdcd03af6d23e99e0decd32b42f13f6d220",
+        "accessories": "9bd2d32429f63ffe223cbded4ce0a36043a16408d5f63f8e538cc7437766c43a",
+        "accessories_dyed": "86acbd07e219ed0a036129aeaac07c4dc28a5cfe45ee09d1a332bdd66d7eadaa"
+      }
+    },
+    "arcane_robe_leggings": {
+      "slot": "leggings",
+      "face_count": 36,
+      "bone_names": [
+        "armorLeftLeg",
+        "armorLeggingTorsoLayer",
+        "armorRightLeg",
+        "dyeArmorLeggingTorsoLayer",
+        "dyeLeftLeg",
+        "dyeRightLeg"
+      ],
+      "layer_occlusion_mismatches": 0,
+      "discarded_black_pixels": 0,
+      "textures": {
+        "cloth": "8d3e6b935bdad6adc10fc188baf110ebe77623d2332c6783398e1cf3651e4a84",
+        "detail": "b9008001c9c016e2acb75d96da4370ab61e762652324e5787b6c7cf337fa9f71",
+        "fixed": "b0775cba09eadf2fde241b35daa28cdcd03af6d23e99e0decd32b42f13f6d220",
+        "accessories": "b0775cba09eadf2fde241b35daa28cdcd03af6d23e99e0decd32b42f13f6d220",
+        "accessories_dyed": "b0775cba09eadf2fde241b35daa28cdcd03af6d23e99e0decd32b42f13f6d220"
+      }
+    },
+    "arcane_robe_boots": {
+      "slot": "boots",
+      "face_count": 24,
+      "bone_names": [
+        "armorLeftBoot",
+        "armorRightBoot",
+        "dyeLeftBoot",
+        "dyeRightBoot"
+      ],
+      "layer_occlusion_mismatches": 0,
+      "discarded_black_pixels": 0,
+      "textures": {
+        "cloth": "22908f3991633691d4c6c7e18c55f320995356d8eb92c38f913095317733f4ec",
+        "detail": "bc57c842d83a14293f7524a09b43e7c6a0252c0b22ee54d67a8e0a5659dcb025",
+        "fixed": "b0775cba09eadf2fde241b35daa28cdcd03af6d23e99e0decd32b42f13f6d220",
+        "accessories": "b0775cba09eadf2fde241b35daa28cdcd03af6d23e99e0decd32b42f13f6d220",
+        "accessories_dyed": "b0775cba09eadf2fde241b35daa28cdcd03af6d23e99e0decd32b42f13f6d220"
+      }
+    },
+    "earth_robe_hat": {
+      "slot": "hat",
+      "face_count": 44,
+      "bone_names": [
+        "belt",
+        "dyeHat1",
+        "dyeHat2",
+        "dyeHat3",
+        "dyeHatFold",
+        "elementAccessory.leaves.EarthHatSprig"
+      ],
+      "layer_occlusion_mismatches": 0,
+      "discarded_black_pixels": 0,
+      "textures": {
+        "cloth": "c7af1645589e4ef50591dccc57c6cfd69ae555c80300b4ff1c0f3caa4f668953",
+        "detail": "24f575e50a509acb6bf5aa48b3c2790b0f35d71d0f6a663ba3ae8e5571f3a281",
+        "fixed": "b0775cba09eadf2fde241b35daa28cdcd03af6d23e99e0decd32b42f13f6d220",
+        "accessories": "c248626ffe87a345d558cc2db2a41da67cd0be2d4d39209ff96b61dd3100ebc9",
+        "accessories_dyed": "56d281318fdca27f59e1f32e5badcc07bd97ec3737528394fdb4953b57e04a8b"
+      }
+    },
+    "earth_robe_chestplate": {
+      "slot": "chestplate",
+      "face_count": 144,
+      "bone_names": [
+        "armorBody",
+        "armorElementalSashTrim",
+        "armorLeftArm",
+        "armorRightArm",
+        "dyeBody",
+        "dyeElementalCollar",
+        "dyeElementalCuffLeft",
+        "dyeElementalCuffRight",
+        "dyeElementalMantleLeft",
+        "dyeElementalMantleRight",
+        "dyeElementalSash",
+        "dyeLeftArm",
+        "dyeRightArm",
+        "elementAccessory.leather.EarthUtilityPouch",
+        "elementAccessory.leaves.ShawlPin"
+      ],
+      "layer_occlusion_mismatches": 0,
+      "discarded_black_pixels": 0,
+      "textures": {
+        "cloth": "fa6a667fdaa86f58e0298f46b4a7e6806f1e10c276e295033b71444ed088ae17",
+        "detail": "4ee711ea5e72b968ecf432ce93fcd33fa83421450946d7966d5d31ec4e91d032",
+        "fixed": "b0775cba09eadf2fde241b35daa28cdcd03af6d23e99e0decd32b42f13f6d220",
+        "accessories": "c6becc6e21d63fd071aaa9f15eab8c88229de008bc73003f6a981e2396c9e101",
+        "accessories_dyed": "2d4863cc9d6e3bb2643751f1a0dafc6b60bafb1393af6d89c3576860835ef430"
+      }
+    },
+    "earth_robe_leggings": {
+      "slot": "leggings",
+      "face_count": 36,
+      "bone_names": [
+        "armorLeftLeg",
+        "armorLeggingTorsoLayer",
+        "armorRightLeg",
+        "dyeArmorLeggingTorsoLayer",
+        "dyeLeftLeg",
+        "dyeRightLeg"
+      ],
+      "layer_occlusion_mismatches": 0,
+      "discarded_black_pixels": 0,
+      "textures": {
+        "cloth": "8d3e6b935bdad6adc10fc188baf110ebe77623d2332c6783398e1cf3651e4a84",
+        "detail": "b9008001c9c016e2acb75d96da4370ab61e762652324e5787b6c7cf337fa9f71",
+        "fixed": "b0775cba09eadf2fde241b35daa28cdcd03af6d23e99e0decd32b42f13f6d220",
+        "accessories": "b0775cba09eadf2fde241b35daa28cdcd03af6d23e99e0decd32b42f13f6d220",
+        "accessories_dyed": "b0775cba09eadf2fde241b35daa28cdcd03af6d23e99e0decd32b42f13f6d220"
+      }
+    },
+    "earth_robe_boots": {
+      "slot": "boots",
+      "face_count": 24,
+      "bone_names": [
+        "armorLeftBoot",
+        "armorRightBoot",
+        "dyeLeftBoot",
+        "dyeRightBoot"
+      ],
+      "layer_occlusion_mismatches": 0,
+      "discarded_black_pixels": 0,
+      "textures": {
+        "cloth": "22908f3991633691d4c6c7e18c55f320995356d8eb92c38f913095317733f4ec",
+        "detail": "bc57c842d83a14293f7524a09b43e7c6a0252c0b22ee54d67a8e0a5659dcb025",
+        "fixed": "b0775cba09eadf2fde241b35daa28cdcd03af6d23e99e0decd32b42f13f6d220",
+        "accessories": "b0775cba09eadf2fde241b35daa28cdcd03af6d23e99e0decd32b42f13f6d220",
+        "accessories_dyed": "b0775cba09eadf2fde241b35daa28cdcd03af6d23e99e0decd32b42f13f6d220"
+      }
+    },
+    "fire_robe_hat": {
+      "slot": "hat",
+      "face_count": 30,
+      "bone_names": [
+        "belt",
+        "dyeHat1",
+        "dyeHat2",
+        "dyeHat3",
+        "elementAccessory.netherwart.HatWartSprig"
+      ],
+      "layer_occlusion_mismatches": 0,
+      "discarded_black_pixels": 0,
+      "textures": {
+        "cloth": "6d6169332832453d8238e98159ad84f83715fa446b0471154a58709d40552575",
+        "detail": "eecd84d9c21bbe74dbc4f3e283f9df7599ad78a4d36e01aaaa47b04d250588bd",
+        "fixed": "99c164d641d488894a23a3be82c9e663ad46f2d49d392f7fc3ebbda7bd4ab484",
+        "accessories": "b0775cba09eadf2fde241b35daa28cdcd03af6d23e99e0decd32b42f13f6d220",
+        "accessories_dyed": "b0775cba09eadf2fde241b35daa28cdcd03af6d23e99e0decd32b42f13f6d220"
+      }
+    },
+    "fire_robe_chestplate": {
+      "slot": "chestplate",
+      "face_count": 156,
+      "bone_names": [
+        "armorBody",
+        "armorLeftArm",
+        "armorRightArm",
+        "dyeBody",
+        "dyeElementalCollar",
+        "dyeElementalCuffLeft",
+        "dyeElementalCuffRight",
+        "dyeElementalMantleLeft",
+        "dyeElementalMantleRight",
+        "dyeElementalSash",
+        "dyeLeftArm",
+        "dyeRightArm",
+        "elementAccessory.leather.FireSatchel",
+        "elementAccessory.leather.SatchelStrap",
+        "elementAccessory.netherrack.NetherrackKeepsake",
+        "elementAccessory.netherwart.SatchelWartSprigs"
+      ],
+      "layer_occlusion_mismatches": 0,
+      "discarded_black_pixels": 0,
+      "textures": {
+        "cloth": "ebaa079612c139414883ce60662d312393bcea612e18a4f85813be9648d8fb49",
+        "detail": "ec702f21cd7ca789985a9e256e1336b19306687df1da041bc8f2da41402d7dbf",
+        "fixed": "a915c44192bfae33e288c6608e822ffc1cf0f264cde94569ddb7c8536a69f43f",
+        "accessories": "6c3da76f47ecdd42a53d336e13ca7b53c8254446f620f81f1e03cfe05cd4133d",
+        "accessories_dyed": "05000ee46b3355911d1890460022f25f1e2fcedc5c84d237a8eb01ba54ea76c2"
+      }
+    },
+    "fire_robe_leggings": {
+      "slot": "leggings",
+      "face_count": 36,
+      "bone_names": [
+        "armorLeftLeg",
+        "armorLeggingTorsoLayer",
+        "armorRightLeg",
+        "dyeArmorLeggingTorsoLayer",
+        "dyeLeftLeg",
+        "dyeRightLeg"
+      ],
+      "layer_occlusion_mismatches": 0,
+      "discarded_black_pixels": 0,
+      "textures": {
+        "cloth": "8d3e6b935bdad6adc10fc188baf110ebe77623d2332c6783398e1cf3651e4a84",
+        "detail": "b9008001c9c016e2acb75d96da4370ab61e762652324e5787b6c7cf337fa9f71",
+        "fixed": "b0775cba09eadf2fde241b35daa28cdcd03af6d23e99e0decd32b42f13f6d220",
+        "accessories": "b0775cba09eadf2fde241b35daa28cdcd03af6d23e99e0decd32b42f13f6d220",
+        "accessories_dyed": "b0775cba09eadf2fde241b35daa28cdcd03af6d23e99e0decd32b42f13f6d220"
+      }
+    },
+    "fire_robe_boots": {
+      "slot": "boots",
+      "face_count": 24,
+      "bone_names": [
+        "armorLeftBoot",
+        "armorRightBoot",
+        "dyeLeftBoot",
+        "dyeRightBoot"
+      ],
+      "layer_occlusion_mismatches": 0,
+      "discarded_black_pixels": 0,
+      "textures": {
+        "cloth": "22908f3991633691d4c6c7e18c55f320995356d8eb92c38f913095317733f4ec",
+        "detail": "bc57c842d83a14293f7524a09b43e7c6a0252c0b22ee54d67a8e0a5659dcb025",
+        "fixed": "b0775cba09eadf2fde241b35daa28cdcd03af6d23e99e0decd32b42f13f6d220",
+        "accessories": "b0775cba09eadf2fde241b35daa28cdcd03af6d23e99e0decd32b42f13f6d220",
+        "accessories_dyed": "b0775cba09eadf2fde241b35daa28cdcd03af6d23e99e0decd32b42f13f6d220"
+      }
+    },
+    "gravity_robe_hat": {
+      "slot": "hat",
+      "face_count": 44,
+      "bone_names": [
+        "belt",
+        "dyeHat1",
+        "dyeHat2",
+        "dyeHat3",
+        "elementAccessory.gold.HatCrescent"
+      ],
+      "layer_occlusion_mismatches": 0,
+      "discarded_black_pixels": 0,
+      "textures": {
+        "cloth": "be4f16e7124a79076fadb9350a7d36d9d6e71382b3d7fa1168a4c34f2d8d4945",
+        "detail": "1678353bb6c50f2d7bb7f99f9caddd4effea78cc57324dec24910fa6e2d55717",
+        "fixed": "b0775cba09eadf2fde241b35daa28cdcd03af6d23e99e0decd32b42f13f6d220",
+        "accessories": "556dbee5c026802f9a62a2e311eb81aeda5f281c040ca5b92754757a501a47cb",
+        "accessories_dyed": "a5a58a3e0577a70332607c765b8610b4776827dd73e86b22e406457ba3c8b5d3"
+      }
+    },
+    "gravity_robe_chestplate": {
+      "slot": "chestplate",
+      "face_count": 180,
+      "bone_names": [
+        "armorBody",
+        "armorElementalSashTrim",
+        "armorLeftArm",
+        "armorRightArm",
+        "dyeBody",
+        "dyeElementalBackMantle",
+        "dyeElementalCollar",
+        "dyeElementalCuffLeft",
+        "dyeElementalCuffRight",
+        "dyeElementalMantleLeft",
+        "dyeElementalMantleRight",
+        "dyeElementalSash",
+        "dyeLeftArm",
+        "dyeRightArm",
+        "elementAccessory.gold.CapeStars",
+        "elementAccessory.gold.StarPendant",
+        "elementAccessory.gold.StarPendantChain"
+      ],
+      "layer_occlusion_mismatches": 0,
+      "discarded_black_pixels": 0,
+      "textures": {
+        "cloth": "0808897cb92ba680793aa71b97d1a17441d5702b9f994706ab3992b8df535401",
+        "detail": "ba7aaf1e5bd82c2cafe7a4ce903aeb8949090cc52e331b07248a6e845c2d0bdb",
+        "fixed": "b0775cba09eadf2fde241b35daa28cdcd03af6d23e99e0decd32b42f13f6d220",
+        "accessories": "c63aac90ca7dc12b34fb6dc7502b668c6123e6441daddb7c318312a6f5a24607",
+        "accessories_dyed": "ad3c70333a1825447c4add349264078297fee2d443b68d45587dc96ce239bd8b"
+      }
+    },
+    "gravity_robe_leggings": {
+      "slot": "leggings",
+      "face_count": 36,
+      "bone_names": [
+        "armorLeftLeg",
+        "armorLeggingTorsoLayer",
+        "armorRightLeg",
+        "dyeArmorLeggingTorsoLayer",
+        "dyeLeftLeg",
+        "dyeRightLeg"
+      ],
+      "layer_occlusion_mismatches": 0,
+      "discarded_black_pixels": 0,
+      "textures": {
+        "cloth": "8d3e6b935bdad6adc10fc188baf110ebe77623d2332c6783398e1cf3651e4a84",
+        "detail": "b9008001c9c016e2acb75d96da4370ab61e762652324e5787b6c7cf337fa9f71",
+        "fixed": "b0775cba09eadf2fde241b35daa28cdcd03af6d23e99e0decd32b42f13f6d220",
+        "accessories": "b0775cba09eadf2fde241b35daa28cdcd03af6d23e99e0decd32b42f13f6d220",
+        "accessories_dyed": "b0775cba09eadf2fde241b35daa28cdcd03af6d23e99e0decd32b42f13f6d220"
+      }
+    },
+    "gravity_robe_boots": {
+      "slot": "boots",
+      "face_count": 24,
+      "bone_names": [
+        "armorLeftBoot",
+        "armorRightBoot",
+        "dyeLeftBoot",
+        "dyeRightBoot"
+      ],
+      "layer_occlusion_mismatches": 0,
+      "discarded_black_pixels": 0,
+      "textures": {
+        "cloth": "22908f3991633691d4c6c7e18c55f320995356d8eb92c38f913095317733f4ec",
+        "detail": "bc57c842d83a14293f7524a09b43e7c6a0252c0b22ee54d67a8e0a5659dcb025",
+        "fixed": "b0775cba09eadf2fde241b35daa28cdcd03af6d23e99e0decd32b42f13f6d220",
+        "accessories": "b0775cba09eadf2fde241b35daa28cdcd03af6d23e99e0decd32b42f13f6d220",
+        "accessories_dyed": "b0775cba09eadf2fde241b35daa28cdcd03af6d23e99e0decd32b42f13f6d220"
+      }
+    },
+    "holy_robe_hat": {
+      "slot": "hat",
+      "face_count": 38,
+      "bone_names": [
+        "belt",
+        "dyeHat1",
+        "dyeHat2",
+        "dyeHat3",
+        "elementAccessory.gold.NativeHolyStar"
+      ],
+      "layer_occlusion_mismatches": 0,
+      "discarded_black_pixels": 0,
+      "textures": {
+        "cloth": "7bb036a49ee34059f1cd3839ee1bdd4517e18f7c3605b30ba5517b22988b7b8e",
+        "detail": "2960128b67b70686d9688b4917292c96359553a8ae7a5e16d72a0d3436c8844d",
+        "fixed": "b0775cba09eadf2fde241b35daa28cdcd03af6d23e99e0decd32b42f13f6d220",
+        "accessories": "979564298a9b1576ba20aa66d11f2a53473e0733bf37141c15eeddd90d73433b",
+        "accessories_dyed": "7d0065d6f0861e242b6ff4d7d78c23e1d7d8af7bd45be03f0fd2f69c6545538e"
+      }
+    },
+    "holy_robe_chestplate": {
+      "slot": "chestplate",
+      "face_count": 138,
+      "bone_names": [
+        "armorBody",
+        "armorLeftArm",
+        "armorRightArm",
+        "dyeBody",
+        "dyeElementalCollar",
+        "dyeElementalCuffLeft",
+        "dyeElementalCuffRight",
+        "dyeElementalMantleLeft",
+        "dyeElementalMantleRight",
+        "dyeElementalSash",
+        "dyeLeftArm",
+        "dyeRightArm",
+        "elementAccessory.gold.ClericCross",
+        "elementAccessory.gold.ClericCrossChain"
+      ],
+      "layer_occlusion_mismatches": 0,
+      "discarded_black_pixels": 0,
+      "textures": {
+        "cloth": "b9ccacbd3e7256dd90ee7675cd51d5252ee942f43687aea1da6638a34a0dd014",
+        "detail": "e8ad6c6509881210f147ae68b7d302402658c18b068a8d5c4eecd8997677cb09",
+        "fixed": "b0775cba09eadf2fde241b35daa28cdcd03af6d23e99e0decd32b42f13f6d220",
+        "accessories": "65acd307a60da4c81452940348c3de09607f726e8ad8be2398a870557f303ec6",
+        "accessories_dyed": "b6994992117f6b8f77a30038ff60b762ec9ec46113831ec4f7b139ad5ee153d8"
+      }
+    },
+    "holy_robe_leggings": {
+      "slot": "leggings",
+      "face_count": 36,
+      "bone_names": [
+        "armorLeftLeg",
+        "armorLeggingTorsoLayer",
+        "armorRightLeg",
+        "dyeArmorLeggingTorsoLayer",
+        "dyeLeftLeg",
+        "dyeRightLeg"
+      ],
+      "layer_occlusion_mismatches": 0,
+      "discarded_black_pixels": 0,
+      "textures": {
+        "cloth": "8d3e6b935bdad6adc10fc188baf110ebe77623d2332c6783398e1cf3651e4a84",
+        "detail": "b9008001c9c016e2acb75d96da4370ab61e762652324e5787b6c7cf337fa9f71",
+        "fixed": "b0775cba09eadf2fde241b35daa28cdcd03af6d23e99e0decd32b42f13f6d220",
+        "accessories": "b0775cba09eadf2fde241b35daa28cdcd03af6d23e99e0decd32b42f13f6d220",
+        "accessories_dyed": "b0775cba09eadf2fde241b35daa28cdcd03af6d23e99e0decd32b42f13f6d220"
+      }
+    },
+    "holy_robe_boots": {
+      "slot": "boots",
+      "face_count": 24,
+      "bone_names": [
+        "armorLeftBoot",
+        "armorRightBoot",
+        "dyeLeftBoot",
+        "dyeRightBoot"
+      ],
+      "layer_occlusion_mismatches": 0,
+      "discarded_black_pixels": 0,
+      "textures": {
+        "cloth": "22908f3991633691d4c6c7e18c55f320995356d8eb92c38f913095317733f4ec",
+        "detail": "bc57c842d83a14293f7524a09b43e7c6a0252c0b22ee54d67a8e0a5659dcb025",
+        "fixed": "b0775cba09eadf2fde241b35daa28cdcd03af6d23e99e0decd32b42f13f6d220",
+        "accessories": "b0775cba09eadf2fde241b35daa28cdcd03af6d23e99e0decd32b42f13f6d220",
+        "accessories_dyed": "b0775cba09eadf2fde241b35daa28cdcd03af6d23e99e0decd32b42f13f6d220"
+      }
+    },
+    "ice_robe_hat": {
+      "slot": "hat",
+      "face_count": 80,
+      "bone_names": [
+        "belt",
+        "dyeHat1",
+        "dyeHat2",
+        "dyeHat3",
+        "elementAccessory.frost.ThreeNativeIceProngs"
+      ],
+      "layer_occlusion_mismatches": 0,
+      "discarded_black_pixels": 0,
+      "textures": {
+        "cloth": "c5dad5b1bddbd70200d5092f583481f9279c3fc7a65868efc578b41ab91418d4",
+        "detail": "2634745c06a9cb22b4456994dc8f9bd2390790e646d106b3946fa875fc87e5e4",
+        "fixed": "b0775cba09eadf2fde241b35daa28cdcd03af6d23e99e0decd32b42f13f6d220",
+        "accessories": "d1008764e81e6c5e8b6995381a6314762ba0ea60224e187e4ec480b1a1b3becb",
+        "accessories_dyed": "d1008764e81e6c5e8b6995381a6314762ba0ea60224e187e4ec480b1a1b3becb"
+      }
+    },
+    "ice_robe_chestplate": {
+      "slot": "chestplate",
+      "face_count": 138,
+      "bone_names": [
+        "armorBody",
+        "armorLeftArm",
+        "armorRightArm",
+        "dyeBody",
+        "dyeElementalCollar",
+        "dyeElementalCuffLeft",
+        "dyeElementalCuffRight",
+        "dyeElementalMantleLeft",
+        "dyeElementalMantleRight",
+        "dyeElementalSash",
+        "dyeLeftArm",
+        "dyeRightArm",
+        "elementAccessory.frost.NativeIceClasp",
+        "elementAccessory.leather.ClaspAttachment"
+      ],
+      "layer_occlusion_mismatches": 0,
+      "discarded_black_pixels": 0,
+      "textures": {
+        "cloth": "29b45a1f70701812adccf4fb0ee2e002ed11582c5902f38bae9ab874b858fafe",
+        "detail": "2c36fca7d3a5b904a2116d87024cdc80c4bc5ec43b44a53b575c366684456e70",
+        "fixed": "b0775cba09eadf2fde241b35daa28cdcd03af6d23e99e0decd32b42f13f6d220",
+        "accessories": "6922a65726224180a22399657627a6756fe6b8d61d81f0c1542bf8e5a9512960",
+        "accessories_dyed": "79d46c01c91a45322df0a202e0321b8756f109da9e97806318107e406f07d4f6"
+      }
+    },
+    "ice_robe_leggings": {
+      "slot": "leggings",
+      "face_count": 36,
+      "bone_names": [
+        "armorLeftLeg",
+        "armorLeggingTorsoLayer",
+        "armorRightLeg",
+        "dyeArmorLeggingTorsoLayer",
+        "dyeLeftLeg",
+        "dyeRightLeg"
+      ],
+      "layer_occlusion_mismatches": 0,
+      "discarded_black_pixels": 0,
+      "textures": {
+        "cloth": "8d3e6b935bdad6adc10fc188baf110ebe77623d2332c6783398e1cf3651e4a84",
+        "detail": "b9008001c9c016e2acb75d96da4370ab61e762652324e5787b6c7cf337fa9f71",
+        "fixed": "b0775cba09eadf2fde241b35daa28cdcd03af6d23e99e0decd32b42f13f6d220",
+        "accessories": "b0775cba09eadf2fde241b35daa28cdcd03af6d23e99e0decd32b42f13f6d220",
+        "accessories_dyed": "b0775cba09eadf2fde241b35daa28cdcd03af6d23e99e0decd32b42f13f6d220"
+      }
+    },
+    "ice_robe_boots": {
+      "slot": "boots",
+      "face_count": 24,
+      "bone_names": [
+        "armorLeftBoot",
+        "armorRightBoot",
+        "dyeLeftBoot",
+        "dyeRightBoot"
+      ],
+      "layer_occlusion_mismatches": 0,
+      "discarded_black_pixels": 0,
+      "textures": {
+        "cloth": "22908f3991633691d4c6c7e18c55f320995356d8eb92c38f913095317733f4ec",
+        "detail": "bc57c842d83a14293f7524a09b43e7c6a0252c0b22ee54d67a8e0a5659dcb025",
+        "fixed": "b0775cba09eadf2fde241b35daa28cdcd03af6d23e99e0decd32b42f13f6d220",
+        "accessories": "b0775cba09eadf2fde241b35daa28cdcd03af6d23e99e0decd32b42f13f6d220",
+        "accessories_dyed": "b0775cba09eadf2fde241b35daa28cdcd03af6d23e99e0decd32b42f13f6d220"
+      }
+    },
+    "lightning_robe_hat": {
+      "slot": "hat",
+      "face_count": 44,
+      "bone_names": [
+        "belt",
+        "dyeHat1",
+        "dyeHat2",
+        "dyeHat3",
+        "elementAccessory.gold.NativeBoltPin"
+      ],
+      "layer_occlusion_mismatches": 0,
+      "discarded_black_pixels": 0,
+      "textures": {
+        "cloth": "7d400f9f8c71355eb9bc9d3d16058b09eb7f46558b02714490a3ee516fd43fd4",
+        "detail": "91cf0d863bc855765e354da14ed550438634715c67abeb7a0537a46af92797b3",
+        "fixed": "b0775cba09eadf2fde241b35daa28cdcd03af6d23e99e0decd32b42f13f6d220",
+        "accessories": "57bc26fa1244993a54a04345978dc1aef327a0456f9368a988169a4574762598",
+        "accessories_dyed": "5c547686218514af60ed402db7725225ffd6ab09055aeb1a81aef42e29b59286"
+      }
+    },
+    "lightning_robe_chestplate": {
+      "slot": "chestplate",
+      "face_count": 132,
+      "bone_names": [
+        "armorBody",
+        "armorLeftArm",
+        "armorRightArm",
+        "dyeBody",
+        "dyeElementalCollar",
+        "dyeElementalCuffLeft",
+        "dyeElementalCuffRight",
+        "dyeElementalMantleLeft",
+        "dyeElementalSash",
+        "dyeLeftArm",
+        "dyeRightArm",
+        "elementAccessory.gold.BoltBrooch"
+      ],
+      "layer_occlusion_mismatches": 0,
+      "discarded_black_pixels": 0,
+      "textures": {
+        "cloth": "6662eaec0a95890c29ecb03bc553347d82b4f0c03f52eeb31efcb8dc26feaa6d",
+        "detail": "de4fdc750f1acc02da5131f1b6174e8cbfd751a499e3b7599cb2561754ebb9bc",
+        "fixed": "b0775cba09eadf2fde241b35daa28cdcd03af6d23e99e0decd32b42f13f6d220",
+        "accessories": "9fb290a6e17a5650338badd46c7be0d84fc76fa4a7004081753f8009828e8367",
+        "accessories_dyed": "a8eb0fa0256ffe3943d9d4431549046f32d6127aeee157470f280a3ebb03f9cc"
+      }
+    },
+    "lightning_robe_leggings": {
+      "slot": "leggings",
+      "face_count": 36,
+      "bone_names": [
+        "armorLeftLeg",
+        "armorLeggingTorsoLayer",
+        "armorRightLeg",
+        "dyeArmorLeggingTorsoLayer",
+        "dyeLeftLeg",
+        "dyeRightLeg"
+      ],
+      "layer_occlusion_mismatches": 0,
+      "discarded_black_pixels": 0,
+      "textures": {
+        "cloth": "8d3e6b935bdad6adc10fc188baf110ebe77623d2332c6783398e1cf3651e4a84",
+        "detail": "b9008001c9c016e2acb75d96da4370ab61e762652324e5787b6c7cf337fa9f71",
+        "fixed": "b0775cba09eadf2fde241b35daa28cdcd03af6d23e99e0decd32b42f13f6d220",
+        "accessories": "b0775cba09eadf2fde241b35daa28cdcd03af6d23e99e0decd32b42f13f6d220",
+        "accessories_dyed": "b0775cba09eadf2fde241b35daa28cdcd03af6d23e99e0decd32b42f13f6d220"
+      }
+    },
+    "lightning_robe_boots": {
+      "slot": "boots",
+      "face_count": 24,
+      "bone_names": [
+        "armorLeftBoot",
+        "armorRightBoot",
+        "dyeLeftBoot",
+        "dyeRightBoot"
+      ],
+      "layer_occlusion_mismatches": 0,
+      "discarded_black_pixels": 0,
+      "textures": {
+        "cloth": "22908f3991633691d4c6c7e18c55f320995356d8eb92c38f913095317733f4ec",
+        "detail": "bc57c842d83a14293f7524a09b43e7c6a0252c0b22ee54d67a8e0a5659dcb025",
+        "fixed": "b0775cba09eadf2fde241b35daa28cdcd03af6d23e99e0decd32b42f13f6d220",
+        "accessories": "b0775cba09eadf2fde241b35daa28cdcd03af6d23e99e0decd32b42f13f6d220",
+        "accessories_dyed": "b0775cba09eadf2fde241b35daa28cdcd03af6d23e99e0decd32b42f13f6d220"
+      }
+    },
+    "nature_robe_hat": {
+      "slot": "hat",
+      "face_count": 54,
+      "bone_names": [
+        "belt",
+        "dyeHat1",
+        "dyeHat2",
+        "dyeHat3",
+        "dyeHatFold",
+        "elementAccessory.leaves.HatLeafBunch",
+        "elementAccessory.petals.NativeDaisyFlowers"
+      ],
+      "layer_occlusion_mismatches": 0,
+      "discarded_black_pixels": 0,
+      "textures": {
+        "cloth": "e706133b9061a7d933a04ee7a09d736b409f70150cc26d0fad9d465efa7c8877",
+        "detail": "43232a26bf9bcc07a0d6c5776265feeb4c53e3fcf6415b269cf2bc726777fbd0",
+        "fixed": "b0775cba09eadf2fde241b35daa28cdcd03af6d23e99e0decd32b42f13f6d220",
+        "accessories": "e5655fdf0a7534756973e2724b5bd09ad7efea8585fb62db3c815eda01cf177b",
+        "accessories_dyed": "9a581d430c3f51fbe5bc2a7fdf77d0db34379cd3f027adc4f1c2607b47080da0"
+      }
+    },
+    "nature_robe_chestplate": {
+      "slot": "chestplate",
+      "face_count": 162,
+      "bone_names": [
+        "armorBody",
+        "armorLeftArm",
+        "armorRightArm",
+        "dyeBody",
+        "dyeElementalCollar",
+        "dyeElementalCuffLeft",
+        "dyeElementalCuffRight",
+        "dyeElementalMantleLeft",
+        "dyeElementalMantleRight",
+        "dyeElementalSash",
+        "dyeLeftArm",
+        "dyeRightArm",
+        "elementAccessory.leather.NativeHerbPouch",
+        "elementAccessory.leaves.HerbPouchSprig",
+        "elementAccessory.leaves.NativeShoulderLeaves-1",
+        "elementAccessory.leaves.NativeShoulderLeaves1"
+      ],
+      "layer_occlusion_mismatches": 0,
+      "discarded_black_pixels": 0,
+      "textures": {
+        "cloth": "1704b037be028e19ca6a98d18ba2c5618436bd92615869fe54976782bccd8ad4",
+        "detail": "2a983c061c9054589c945c314a60fa9bbcf678ee13c1c8fbec766c9ba36ba300",
+        "fixed": "b0775cba09eadf2fde241b35daa28cdcd03af6d23e99e0decd32b42f13f6d220",
+        "accessories": "7c6c585d91525bbdea0603b79775a93261a621a8cc7a32ed5c9866c057fb59ea",
+        "accessories_dyed": "7597a3ad810494ea665ca6963a71a0029a4ed0cb6ed5350afa99494d7fcf99ea"
+      }
+    },
+    "nature_robe_leggings": {
+      "slot": "leggings",
+      "face_count": 36,
+      "bone_names": [
+        "armorLeftLeg",
+        "armorLeggingTorsoLayer",
+        "armorRightLeg",
+        "dyeArmorLeggingTorsoLayer",
+        "dyeLeftLeg",
+        "dyeRightLeg"
+      ],
+      "layer_occlusion_mismatches": 0,
+      "discarded_black_pixels": 0,
+      "textures": {
+        "cloth": "8d3e6b935bdad6adc10fc188baf110ebe77623d2332c6783398e1cf3651e4a84",
+        "detail": "b9008001c9c016e2acb75d96da4370ab61e762652324e5787b6c7cf337fa9f71",
+        "fixed": "b0775cba09eadf2fde241b35daa28cdcd03af6d23e99e0decd32b42f13f6d220",
+        "accessories": "b0775cba09eadf2fde241b35daa28cdcd03af6d23e99e0decd32b42f13f6d220",
+        "accessories_dyed": "b0775cba09eadf2fde241b35daa28cdcd03af6d23e99e0decd32b42f13f6d220"
+      }
+    },
+    "nature_robe_boots": {
+      "slot": "boots",
+      "face_count": 24,
+      "bone_names": [
+        "armorLeftBoot",
+        "armorRightBoot",
+        "dyeLeftBoot",
+        "dyeRightBoot"
+      ],
+      "layer_occlusion_mismatches": 0,
+      "discarded_black_pixels": 0,
+      "textures": {
+        "cloth": "22908f3991633691d4c6c7e18c55f320995356d8eb92c38f913095317733f4ec",
+        "detail": "bc57c842d83a14293f7524a09b43e7c6a0252c0b22ee54d67a8e0a5659dcb025",
+        "fixed": "b0775cba09eadf2fde241b35daa28cdcd03af6d23e99e0decd32b42f13f6d220",
+        "accessories": "b0775cba09eadf2fde241b35daa28cdcd03af6d23e99e0decd32b42f13f6d220",
+        "accessories_dyed": "b0775cba09eadf2fde241b35daa28cdcd03af6d23e99e0decd32b42f13f6d220"
+      }
+    },
+    "necromancy_robe_hat": {
+      "slot": "hat",
+      "face_count": 56,
+      "bone_names": [
+        "belt",
+        "dyeHat1",
+        "dyeHat2",
+        "dyeHat3",
+        "elementAccessory.bone.WitchHatSkull",
+        "elementAccessory.obsidian.SkullSockets"
+      ],
+      "layer_occlusion_mismatches": 0,
+      "discarded_black_pixels": 0,
+      "textures": {
+        "cloth": "040319ac0b59c96100597a8723e8c7593b9b6f60cd1dd194ecbc197e0f149817",
+        "detail": "6e45b916faa12b478109f1a48e005d4ac4938366de260eba998a1df584911f55",
+        "fixed": "b0775cba09eadf2fde241b35daa28cdcd03af6d23e99e0decd32b42f13f6d220",
+        "accessories": "614bae2a58cb3e87fedf2519e09b682eaac29faf1a643f51fef3527687623d14",
+        "accessories_dyed": "614bae2a58cb3e87fedf2519e09b682eaac29faf1a643f51fef3527687623d14"
+      }
+    },
+    "necromancy_robe_chestplate": {
+      "slot": "chestplate",
+      "face_count": 186,
+      "bone_names": [
+        "armorBody",
+        "armorLeftArm",
+        "armorRightArm",
+        "dyeBody",
+        "dyeElementalBackMantle",
+        "dyeElementalCollar",
+        "dyeElementalCuffLeft",
+        "dyeElementalCuffRight",
+        "dyeElementalMantleLeft",
+        "dyeElementalMantleRight",
+        "dyeElementalSash",
+        "dyeLeftArm",
+        "dyeRightArm",
+        "elementAccessory.bone.BoneChain",
+        "elementAccessory.bone.PouchBoneClasp",
+        "elementAccessory.leather.MidnightPouch"
+      ],
+      "layer_occlusion_mismatches": 0,
+      "discarded_black_pixels": 0,
+      "textures": {
+        "cloth": "3d81d09001f10167ce1421643b8dab698046d8d6add5909f62239e784eaecca5",
+        "detail": "a508c0e94176a637066d924fbad1745c6a703b7db27a31545cec82f4222dee1d",
+        "fixed": "b0775cba09eadf2fde241b35daa28cdcd03af6d23e99e0decd32b42f13f6d220",
+        "accessories": "ea1399bc7e59452e77b979103501994dbc21a231f2761b88ea64478c628a26ff",
+        "accessories_dyed": "d5cbc7b63abb8e8266c0855117f7a99cc93ae6b8e75cf3eb3f2ce6b354f1b6f7"
+      }
+    },
+    "necromancy_robe_leggings": {
+      "slot": "leggings",
+      "face_count": 36,
+      "bone_names": [
+        "armorLeftLeg",
+        "armorLeggingTorsoLayer",
+        "armorRightLeg",
+        "dyeArmorLeggingTorsoLayer",
+        "dyeLeftLeg",
+        "dyeRightLeg"
+      ],
+      "layer_occlusion_mismatches": 0,
+      "discarded_black_pixels": 0,
+      "textures": {
+        "cloth": "8d3e6b935bdad6adc10fc188baf110ebe77623d2332c6783398e1cf3651e4a84",
+        "detail": "b9008001c9c016e2acb75d96da4370ab61e762652324e5787b6c7cf337fa9f71",
+        "fixed": "b0775cba09eadf2fde241b35daa28cdcd03af6d23e99e0decd32b42f13f6d220",
+        "accessories": "b0775cba09eadf2fde241b35daa28cdcd03af6d23e99e0decd32b42f13f6d220",
+        "accessories_dyed": "b0775cba09eadf2fde241b35daa28cdcd03af6d23e99e0decd32b42f13f6d220"
+      }
+    },
+    "necromancy_robe_boots": {
+      "slot": "boots",
+      "face_count": 24,
+      "bone_names": [
+        "armorLeftBoot",
+        "armorRightBoot",
+        "dyeLeftBoot",
+        "dyeRightBoot"
+      ],
+      "layer_occlusion_mismatches": 0,
+      "discarded_black_pixels": 0,
+      "textures": {
+        "cloth": "22908f3991633691d4c6c7e18c55f320995356d8eb92c38f913095317733f4ec",
+        "detail": "bc57c842d83a14293f7524a09b43e7c6a0252c0b22ee54d67a8e0a5659dcb025",
+        "fixed": "b0775cba09eadf2fde241b35daa28cdcd03af6d23e99e0decd32b42f13f6d220",
+        "accessories": "b0775cba09eadf2fde241b35daa28cdcd03af6d23e99e0decd32b42f13f6d220",
+        "accessories_dyed": "b0775cba09eadf2fde241b35daa28cdcd03af6d23e99e0decd32b42f13f6d220"
+      }
+    },
+    "summoning_robe_hat": {
+      "slot": "hat",
+      "face_count": 68,
+      "bone_names": [
+        "belt",
+        "dyeHat1",
+        "dyeHat2",
+        "dyeHat3",
+        "elementAccessory.bone.BatEyes",
+        "elementAccessory.leather.SummonerBat"
+      ],
+      "layer_occlusion_mismatches": 0,
+      "discarded_black_pixels": 0,
+      "textures": {
+        "cloth": "29ecaa2881b571f72c8021cf93bee45b18ae0da8953b2d98890e280e648e8652",
+        "detail": "bcde25c2e5a856511d57b6b9523b51ff51da74b655a697dc7adc318fc0cb7e57",
+        "fixed": "b0775cba09eadf2fde241b35daa28cdcd03af6d23e99e0decd32b42f13f6d220",
+        "accessories": "e9ba1da93d7e1857bee17ab15ca35b944b6a11a44dc3380a655fd22d29fbb7fb",
+        "accessories_dyed": "6e31810c2d8a1efd4332f05cc01ee88f052f9eaf603ca7268770696868095eb5"
+      }
+    },
+    "summoning_robe_chestplate": {
+      "slot": "chestplate",
+      "face_count": 180,
+      "bone_names": [
+        "armorBody",
+        "armorLeftArm",
+        "armorRightArm",
+        "dyeBody",
+        "dyeElementalCollar",
+        "dyeElementalCuffLeft",
+        "dyeElementalCuffRight",
+        "dyeElementalMantleLeft",
+        "dyeElementalMantleRight",
+        "dyeElementalSash",
+        "dyeLeftArm",
+        "dyeRightArm",
+        "elementAccessory.leather.SummonerBeltLoops",
+        "elementAccessory.leather.SummoningScrollPouch",
+        "elementAccessory.scroll.ThreeSummoningScrolls"
+      ],
+      "layer_occlusion_mismatches": 0,
+      "discarded_black_pixels": 0,
+      "textures": {
+        "cloth": "2465def150b8a6c46f6a1ebc90517ce5530c403ff861c24749e9821bd66b4660",
+        "detail": "b575d6de208e62145843bf4709198f895dfa747959858a3e748e33e7063bbb5e",
+        "fixed": "b0775cba09eadf2fde241b35daa28cdcd03af6d23e99e0decd32b42f13f6d220",
+        "accessories": "c118babcfa2f01315ba7df1e72e39829d84a9d78a57d2124d1cef0cca7a14155",
+        "accessories_dyed": "834af272f237798cd1d2decf32b842dbd81c52879e2676c58cf7cda4e5aeec8b"
+      }
+    },
+    "summoning_robe_leggings": {
+      "slot": "leggings",
+      "face_count": 36,
+      "bone_names": [
+        "armorLeftLeg",
+        "armorLeggingTorsoLayer",
+        "armorRightLeg",
+        "dyeArmorLeggingTorsoLayer",
+        "dyeLeftLeg",
+        "dyeRightLeg"
+      ],
+      "layer_occlusion_mismatches": 0,
+      "discarded_black_pixels": 0,
+      "textures": {
+        "cloth": "8d3e6b935bdad6adc10fc188baf110ebe77623d2332c6783398e1cf3651e4a84",
+        "detail": "b9008001c9c016e2acb75d96da4370ab61e762652324e5787b6c7cf337fa9f71",
+        "fixed": "b0775cba09eadf2fde241b35daa28cdcd03af6d23e99e0decd32b42f13f6d220",
+        "accessories": "b0775cba09eadf2fde241b35daa28cdcd03af6d23e99e0decd32b42f13f6d220",
+        "accessories_dyed": "b0775cba09eadf2fde241b35daa28cdcd03af6d23e99e0decd32b42f13f6d220"
+      }
+    },
+    "summoning_robe_boots": {
+      "slot": "boots",
+      "face_count": 24,
+      "bone_names": [
+        "armorLeftBoot",
+        "armorRightBoot",
+        "dyeLeftBoot",
+        "dyeRightBoot"
+      ],
+      "layer_occlusion_mismatches": 0,
+      "discarded_black_pixels": 0,
+      "textures": {
+        "cloth": "22908f3991633691d4c6c7e18c55f320995356d8eb92c38f913095317733f4ec",
+        "detail": "bc57c842d83a14293f7524a09b43e7c6a0252c0b22ee54d67a8e0a5659dcb025",
+        "fixed": "b0775cba09eadf2fde241b35daa28cdcd03af6d23e99e0decd32b42f13f6d220",
+        "accessories": "b0775cba09eadf2fde241b35daa28cdcd03af6d23e99e0decd32b42f13f6d220",
+        "accessories_dyed": "b0775cba09eadf2fde241b35daa28cdcd03af6d23e99e0decd32b42f13f6d220"
+      }
+    },
+    "time_robe_hat": {
+      "slot": "hat",
+      "face_count": 27,
+      "bone_names": [
+        "belt",
+        "dyeHat1",
+        "dyeHat2",
+        "dyeHat3",
+        "elementAccessory.clock.HatClockFace"
+      ],
+      "layer_occlusion_mismatches": 0,
+      "discarded_black_pixels": 0,
+      "textures": {
+        "cloth": "087c828a3f521177492956c0c27d02163e0ca27ee246ffe5e432bab514fec8a8",
+        "detail": "53c9b4fcdb7ca7b99061dbb980b3daabc57fe702065f0eb3353e4f1e0d287b06",
+        "fixed": "3cecd1deb769aacf651b8ed2434cc39725ddc795fa3c7c2fa0aef7c09ba99055",
+        "accessories": "b0775cba09eadf2fde241b35daa28cdcd03af6d23e99e0decd32b42f13f6d220",
+        "accessories_dyed": "b0775cba09eadf2fde241b35daa28cdcd03af6d23e99e0decd32b42f13f6d220"
+      }
+    },
+    "time_robe_chestplate": {
+      "slot": "chestplate",
+      "face_count": 175,
+      "bone_names": [
+        "armorBody",
+        "armorLeftArm",
+        "armorRightArm",
+        "dyeBody",
+        "dyeElementalCollar",
+        "dyeElementalCuffLeft",
+        "dyeElementalCuffRight",
+        "dyeElementalMantleRight",
+        "dyeElementalSash",
+        "dyeLeftArm",
+        "dyeRightArm",
+        "elementAccessory.clock.ClockMedallion",
+        "elementAccessory.glass.HourglassBulbs",
+        "elementAccessory.gold.ClockMedallionChain",
+        "elementAccessory.gold.HourglassFrame",
+        "elementAccessory.soul.HourglassSand"
+      ],
+      "layer_occlusion_mismatches": 0,
+      "discarded_black_pixels": 0,
+      "textures": {
+        "cloth": "f015b5ea7f7ad795decc193664f4133951c11ad2e22a550f053e45883219cac6",
+        "detail": "3fa8ed8bffce4425ee31e7e09543c4454312542ac1b6e1d085ccf7c6083b3d86",
+        "fixed": "44059b4eb88b1a201a2c1850eec339bffc9e0be6acf19e1bdc75c7fd7067247d",
+        "accessories": "d46fcf789408de8f7d2dda02e79c347a0ea78d8a05332661a1a16e8af5aefd43",
+        "accessories_dyed": "ea5dfe9ae7587a73567e2f45437a631dfd46f425471af4b9ecd0e6a4afbdcb56"
+      }
+    },
+    "time_robe_leggings": {
+      "slot": "leggings",
+      "face_count": 36,
+      "bone_names": [
+        "armorLeftLeg",
+        "armorLeggingTorsoLayer",
+        "armorRightLeg",
+        "dyeArmorLeggingTorsoLayer",
+        "dyeLeftLeg",
+        "dyeRightLeg"
+      ],
+      "layer_occlusion_mismatches": 0,
+      "discarded_black_pixels": 0,
+      "textures": {
+        "cloth": "8d3e6b935bdad6adc10fc188baf110ebe77623d2332c6783398e1cf3651e4a84",
+        "detail": "b9008001c9c016e2acb75d96da4370ab61e762652324e5787b6c7cf337fa9f71",
+        "fixed": "b0775cba09eadf2fde241b35daa28cdcd03af6d23e99e0decd32b42f13f6d220",
+        "accessories": "b0775cba09eadf2fde241b35daa28cdcd03af6d23e99e0decd32b42f13f6d220",
+        "accessories_dyed": "b0775cba09eadf2fde241b35daa28cdcd03af6d23e99e0decd32b42f13f6d220"
+      }
+    },
+    "time_robe_boots": {
+      "slot": "boots",
+      "face_count": 24,
+      "bone_names": [
+        "armorLeftBoot",
+        "armorRightBoot",
+        "dyeLeftBoot",
+        "dyeRightBoot"
+      ],
+      "layer_occlusion_mismatches": 0,
+      "discarded_black_pixels": 0,
+      "textures": {
+        "cloth": "22908f3991633691d4c6c7e18c55f320995356d8eb92c38f913095317733f4ec",
+        "detail": "bc57c842d83a14293f7524a09b43e7c6a0252c0b22ee54d67a8e0a5659dcb025",
+        "fixed": "b0775cba09eadf2fde241b35daa28cdcd03af6d23e99e0decd32b42f13f6d220",
+        "accessories": "b0775cba09eadf2fde241b35daa28cdcd03af6d23e99e0decd32b42f13f6d220",
+        "accessories_dyed": "b0775cba09eadf2fde241b35daa28cdcd03af6d23e99e0decd32b42f13f6d220"
+      }
+    },
+    "void_robe_hat": {
+      "slot": "hat",
+      "face_count": 32,
+      "bone_names": [
+        "belt",
+        "dyeHat1",
+        "dyeHat2",
+        "dyeHat3",
+        "elementAccessory.obsidian.NativeVoidHatFocus"
+      ],
+      "layer_occlusion_mismatches": 0,
+      "discarded_black_pixels": 1,
+      "textures": {
+        "cloth": "b4be0708ef174d2ec9b7b2a9056e8716f8c6c681ae9f08c780dac7cd5d8432fb",
+        "detail": "91accd17e6f4e26c84d65cacb9913075cdf858cf6dcd66a18d78598ec04754fd",
+        "fixed": "7284c635e91652ed51ff76f6727c7445b58005bb3802816362861c96454a3bcc",
+        "accessories": "b0775cba09eadf2fde241b35daa28cdcd03af6d23e99e0decd32b42f13f6d220",
+        "accessories_dyed": "b0775cba09eadf2fde241b35daa28cdcd03af6d23e99e0decd32b42f13f6d220"
+      }
+    },
+    "void_robe_chestplate": {
+      "slot": "chestplate",
+      "face_count": 156,
+      "bone_names": [
+        "armorBody",
+        "armorLeftArm",
+        "armorRightArm",
+        "dyeBody",
+        "dyeElementalBackMantle",
+        "dyeElementalCollar",
+        "dyeElementalCuffLeft",
+        "dyeElementalCuffRight",
+        "dyeElementalMantleLeft",
+        "dyeElementalMantleRight",
+        "dyeElementalSash",
+        "dyeLeftArm",
+        "dyeRightArm",
+        "elementAccessory.gold.EclipseCrescent",
+        "elementAccessory.gold.EclipseDiscChain",
+        "elementAccessory.obsidian.EclipseDisc"
+      ],
+      "layer_occlusion_mismatches": 0,
+      "discarded_black_pixels": 2,
+      "textures": {
+        "cloth": "4383eb3411ac36793ca70314f7c0dceda3d84b4e423a2fb84dd4f13259dcddff",
+        "detail": "db0bfed7e77e501067367c58ff9a445ad1b5e7d773d5f63aabc3261900e89e3f",
+        "fixed": "0864a9b0f263957100f28c998672556319f4136648701cad001f211e1952c93b",
+        "accessories": "428054dae80403a575cd0e520b7845bdc8eadf0ec3a810b25f92265e000c4040",
+        "accessories_dyed": "02f0b1f218397c282d1299502936208266a5e4ca0c549b1db0836efa88dbd9b9"
+      }
+    },
+    "void_robe_leggings": {
+      "slot": "leggings",
+      "face_count": 36,
+      "bone_names": [
+        "armorLeftLeg",
+        "armorLeggingTorsoLayer",
+        "armorRightLeg",
+        "dyeArmorLeggingTorsoLayer",
+        "dyeLeftLeg",
+        "dyeRightLeg"
+      ],
+      "layer_occlusion_mismatches": 0,
+      "discarded_black_pixels": 0,
+      "textures": {
+        "cloth": "8d3e6b935bdad6adc10fc188baf110ebe77623d2332c6783398e1cf3651e4a84",
+        "detail": "b9008001c9c016e2acb75d96da4370ab61e762652324e5787b6c7cf337fa9f71",
+        "fixed": "b0775cba09eadf2fde241b35daa28cdcd03af6d23e99e0decd32b42f13f6d220",
+        "accessories": "b0775cba09eadf2fde241b35daa28cdcd03af6d23e99e0decd32b42f13f6d220",
+        "accessories_dyed": "b0775cba09eadf2fde241b35daa28cdcd03af6d23e99e0decd32b42f13f6d220"
+      }
+    },
+    "void_robe_boots": {
+      "slot": "boots",
+      "face_count": 24,
+      "bone_names": [
+        "armorLeftBoot",
+        "armorRightBoot",
+        "dyeLeftBoot",
+        "dyeRightBoot"
+      ],
+      "layer_occlusion_mismatches": 0,
+      "discarded_black_pixels": 0,
+      "textures": {
+        "cloth": "22908f3991633691d4c6c7e18c55f320995356d8eb92c38f913095317733f4ec",
+        "detail": "bc57c842d83a14293f7524a09b43e7c6a0252c0b22ee54d67a8e0a5659dcb025",
+        "fixed": "b0775cba09eadf2fde241b35daa28cdcd03af6d23e99e0decd32b42f13f6d220",
+        "accessories": "b0775cba09eadf2fde241b35daa28cdcd03af6d23e99e0decd32b42f13f6d220",
+        "accessories_dyed": "b0775cba09eadf2fde241b35daa28cdcd03af6d23e99e0decd32b42f13f6d220"
+      }
+    },
+    "water_robe_hat": {
+      "slot": "hat",
+      "face_count": 98,
+      "bone_names": [
+        "belt",
+        "dyeHat1",
+        "dyeHat2",
+        "dyeHat3",
+        "dyeHatFold",
+        "elementAccessory.bone.SquidEyeWhites",
+        "elementAccessory.obsidian.SquidPupils",
+        "elementAccessory.squid.HatSquid",
+        "elementAccessory.squid.SixSquidTentacles"
+      ],
+      "layer_occlusion_mismatches": 0,
+      "discarded_black_pixels": 0,
+      "textures": {
+        "cloth": "69807d14799b95d7a6912c0e7915c5c53ef3a395c3af8451eb1537b187c37052",
+        "detail": "641dfd1766921eb71381419a3254dc64b8270418d70e0ab4a1b4ed98fbf6672f",
+        "fixed": "b0775cba09eadf2fde241b35daa28cdcd03af6d23e99e0decd32b42f13f6d220",
+        "accessories": "67730a048f11a143d5312e479271719f77b032457fc4f9981a76ff2733e735de",
+        "accessories_dyed": "4fd05cd060765bb6f1de8f87f26dd3c596a50ddb22063b46d6d98fde64932f47"
+      }
+    },
+    "water_robe_chestplate": {
+      "slot": "chestplate",
+      "face_count": 168,
+      "bone_names": [
+        "armorBody",
+        "armorLeftArm",
+        "armorRightArm",
+        "dyeBody",
+        "dyeElementalBackMantle",
+        "dyeElementalCollar",
+        "dyeElementalCuffLeft",
+        "dyeElementalCuffRight",
+        "dyeElementalMantleLeft",
+        "dyeElementalMantleRight",
+        "dyeElementalSash",
+        "dyeLeftArm",
+        "dyeRightArm",
+        "elementAccessory.crystal.WaistShell",
+        "elementAccessory.glass.WaterBottle",
+        "elementAccessory.leather.BottleStopperLoop"
+      ],
+      "layer_occlusion_mismatches": 0,
+      "discarded_black_pixels": 0,
+      "textures": {
+        "cloth": "88061fb222071d0c016d0bcd8e8e9c17bf7be7693b8a531c7b340a052cac9518",
+        "detail": "96e2ce930dd6c118f404b1bc419ca75c78759a6e995993f48dd6be38c193a24c",
+        "fixed": "b0775cba09eadf2fde241b35daa28cdcd03af6d23e99e0decd32b42f13f6d220",
+        "accessories": "80da1a11b7e7b6dd473d925dd1a80da835b3c60f89de679593f145dca8698bdc",
+        "accessories_dyed": "5674a18ff6120c653839f2cf6d564064b0af52affcc44aab8823717e640992be"
+      }
+    },
+    "water_robe_leggings": {
+      "slot": "leggings",
+      "face_count": 36,
+      "bone_names": [
+        "armorLeftLeg",
+        "armorLeggingTorsoLayer",
+        "armorRightLeg",
+        "dyeArmorLeggingTorsoLayer",
+        "dyeLeftLeg",
+        "dyeRightLeg"
+      ],
+      "layer_occlusion_mismatches": 0,
+      "discarded_black_pixels": 0,
+      "textures": {
+        "cloth": "8d3e6b935bdad6adc10fc188baf110ebe77623d2332c6783398e1cf3651e4a84",
+        "detail": "b9008001c9c016e2acb75d96da4370ab61e762652324e5787b6c7cf337fa9f71",
+        "fixed": "b0775cba09eadf2fde241b35daa28cdcd03af6d23e99e0decd32b42f13f6d220",
+        "accessories": "b0775cba09eadf2fde241b35daa28cdcd03af6d23e99e0decd32b42f13f6d220",
+        "accessories_dyed": "b0775cba09eadf2fde241b35daa28cdcd03af6d23e99e0decd32b42f13f6d220"
+      }
+    },
+    "water_robe_boots": {
+      "slot": "boots",
+      "face_count": 24,
+      "bone_names": [
+        "armorLeftBoot",
+        "armorRightBoot",
+        "dyeLeftBoot",
+        "dyeRightBoot"
+      ],
+      "layer_occlusion_mismatches": 0,
+      "discarded_black_pixels": 0,
+      "textures": {
+        "cloth": "22908f3991633691d4c6c7e18c55f320995356d8eb92c38f913095317733f4ec",
+        "detail": "bc57c842d83a14293f7524a09b43e7c6a0252c0b22ee54d67a8e0a5659dcb025",
+        "fixed": "b0775cba09eadf2fde241b35daa28cdcd03af6d23e99e0decd32b42f13f6d220",
+        "accessories": "b0775cba09eadf2fde241b35daa28cdcd03af6d23e99e0decd32b42f13f6d220",
+        "accessories_dyed": "b0775cba09eadf2fde241b35daa28cdcd03af6d23e99e0decd32b42f13f6d220"
+      }
+    },
+    "wind_robe_hat": {
+      "slot": "hat",
+      "face_count": 30,
+      "bone_names": [
+        "belt",
+        "dyeHat1",
+        "dyeHat2",
+        "dyeHat3",
+        "elementAccessory.feather.NativeHatFeathers"
+      ],
+      "layer_occlusion_mismatches": 0,
+      "discarded_black_pixels": 0,
+      "textures": {
+        "cloth": "f76fc04496c72473348519ca24ee36a264800812e19a63f40040de3420fa4338",
+        "detail": "d90bdc22d94ac682eb73371e2ad9b6464441b8a0e002a48eca8cfd2740b44b1e",
+        "fixed": "b0775cba09eadf2fde241b35daa28cdcd03af6d23e99e0decd32b42f13f6d220",
+        "accessories": "529f37103bffeb3947d0f49b1a9b0b4b942895a9f9eef17da959ee49830a1674",
+        "accessories_dyed": "529f37103bffeb3947d0f49b1a9b0b4b942895a9f9eef17da959ee49830a1674"
+      }
+    },
+    "wind_robe_chestplate": {
+      "slot": "chestplate",
+      "face_count": 128,
+      "bone_names": [
+        "armorBody",
+        "armorLeftArm",
+        "armorRightArm",
+        "dyeBody",
+        "dyeElementalCollar",
+        "dyeElementalCuffLeft",
+        "dyeElementalCuffRight",
+        "dyeElementalMantleRight",
+        "dyeElementalSash",
+        "dyeLeftArm",
+        "dyeRightArm",
+        "elementAccessory.feather.NativeScarfFeather",
+        "elementAccessory.leather.NativeWindSatchel"
+      ],
+      "layer_occlusion_mismatches": 0,
+      "discarded_black_pixels": 0,
+      "textures": {
+        "cloth": "6a49795a7e629c3ec78fa886273ac31ca0a30f2a2ddf1c3f91140003f1738156",
+        "detail": "d86ad101ab5f6132c0ca1cd5a2c175e4890a7310ebe884bf73d48d943cdd28eb",
+        "fixed": "b0775cba09eadf2fde241b35daa28cdcd03af6d23e99e0decd32b42f13f6d220",
+        "accessories": "194cc83ebb4aef967ed0ad9cc5eb4aa77f6cbdffa9c6e75f476db6371615d6eb",
+        "accessories_dyed": "a2890f1998b7073adcd319deaf50c981a443807ee60361fa5dbff8df36b3e1ed"
+      }
+    },
+    "wind_robe_leggings": {
+      "slot": "leggings",
+      "face_count": 36,
+      "bone_names": [
+        "armorLeftLeg",
+        "armorLeggingTorsoLayer",
+        "armorRightLeg",
+        "dyeArmorLeggingTorsoLayer",
+        "dyeLeftLeg",
+        "dyeRightLeg"
+      ],
+      "layer_occlusion_mismatches": 0,
+      "discarded_black_pixels": 0,
+      "textures": {
+        "cloth": "8d3e6b935bdad6adc10fc188baf110ebe77623d2332c6783398e1cf3651e4a84",
+        "detail": "b9008001c9c016e2acb75d96da4370ab61e762652324e5787b6c7cf337fa9f71",
+        "fixed": "b0775cba09eadf2fde241b35daa28cdcd03af6d23e99e0decd32b42f13f6d220",
+        "accessories": "b0775cba09eadf2fde241b35daa28cdcd03af6d23e99e0decd32b42f13f6d220",
+        "accessories_dyed": "b0775cba09eadf2fde241b35daa28cdcd03af6d23e99e0decd32b42f13f6d220"
+      }
+    },
+    "wind_robe_boots": {
+      "slot": "boots",
+      "face_count": 24,
+      "bone_names": [
+        "armorLeftBoot",
+        "armorRightBoot",
+        "dyeLeftBoot",
+        "dyeRightBoot"
+      ],
+      "layer_occlusion_mismatches": 0,
+      "discarded_black_pixels": 0,
+      "textures": {
+        "cloth": "22908f3991633691d4c6c7e18c55f320995356d8eb92c38f913095317733f4ec",
+        "detail": "bc57c842d83a14293f7524a09b43e7c6a0252c0b22ee54d67a8e0a5659dcb025",
+        "fixed": "b0775cba09eadf2fde241b35daa28cdcd03af6d23e99e0decd32b42f13f6d220",
+        "accessories": "b0775cba09eadf2fde241b35daa28cdcd03af6d23e99e0decd32b42f13f6d220",
+        "accessories_dyed": "b0775cba09eadf2fde241b35daa28cdcd03af6d23e99e0decd32b42f13f6d220"
+      }
+    }
+  }
+}

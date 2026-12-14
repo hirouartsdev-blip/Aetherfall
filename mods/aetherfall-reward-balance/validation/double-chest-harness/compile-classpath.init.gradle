@@ -1,0 +1,13 @@
+allprojects {
+    afterEvaluate { project ->
+        if (project.extensions.findByName('neoForge') != null) {
+            project.tasks.register('writeDoubleHarnessClasspath') {
+                doLast {
+                    def destination = project.file('validation/double-chest-harness/compile-classpath.txt')
+                    destination.parentFile.mkdirs()
+                    destination.setText(project.sourceSets.main.compileClasspath.asPath, 'UTF-8')
+                }
+            }
+        }
+    }
+}

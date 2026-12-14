@@ -1,0 +1,349 @@
+Compiled from "UpgradeTypes.java"
+public final class io.redspace.ironsspellbooks.item.armor.UpgradeTypes extends java.lang.Enum<io.redspace.ironsspellbooks.item.armor.UpgradeTypes> implements io.redspace.ironsspellbooks.item.armor.UpgradeType {
+  public static final io.redspace.ironsspellbooks.item.armor.UpgradeTypes FIRE_SPELL_POWER;
+
+  public static final io.redspace.ironsspellbooks.item.armor.UpgradeTypes ICE_SPELL_POWER;
+
+  public static final io.redspace.ironsspellbooks.item.armor.UpgradeTypes LIGHTNING_SPELL_POWER;
+
+  public static final io.redspace.ironsspellbooks.item.armor.UpgradeTypes HOLY_SPELL_POWER;
+
+  public static final io.redspace.ironsspellbooks.item.armor.UpgradeTypes ENDER_SPELL_POWER;
+
+  public static final io.redspace.ironsspellbooks.item.armor.UpgradeTypes BLOOD_SPELL_POWER;
+
+  public static final io.redspace.ironsspellbooks.item.armor.UpgradeTypes EVOCATION_SPELL_POWER;
+
+  public static final io.redspace.ironsspellbooks.item.armor.UpgradeTypes NATURE_SPELL_POWER;
+
+  public static final io.redspace.ironsspellbooks.item.armor.UpgradeTypes COOLDOWN;
+
+  public static final io.redspace.ironsspellbooks.item.armor.UpgradeTypes SPELL_RESISTANCE;
+
+  public static final io.redspace.ironsspellbooks.item.armor.UpgradeTypes MANA;
+
+  public static final io.redspace.ironsspellbooks.item.armor.UpgradeTypes ATTACK_DAMAGE;
+
+  public static final io.redspace.ironsspellbooks.item.armor.UpgradeTypes ATTACK_SPEED;
+
+  public static final io.redspace.ironsspellbooks.item.armor.UpgradeTypes HEALTH;
+
+  final net.minecraft.core.Holder<net.minecraft.world.entity.ai.attributes.Attribute> attribute;
+
+  final net.minecraft.world.entity.ai.attributes.AttributeModifier$Operation operation;
+
+  final float amountPerUpgrade;
+
+  final net.minecraft.resources.ResourceLocation id;
+
+  final java.util.Optional<net.minecraft.core.Holder<net.minecraft.world.item.Item>> containerItem;
+
+  private static final io.redspace.ironsspellbooks.item.armor.UpgradeTypes[] $VALUES;
+
+  public static io.redspace.ironsspellbooks.item.armor.UpgradeTypes[] values();
+    Code:
+       0: getstatic     #46                 // Field $VALUES:[Lio/redspace/ironsspellbooks/item/armor/UpgradeTypes;
+       3: invokevirtual #50                 // Method "[Lio/redspace/ironsspellbooks/item/armor/UpgradeTypes;".clone:()Ljava/lang/Object;
+       6: checkcast     #51                 // class "[Lio/redspace/ironsspellbooks/item/armor/UpgradeTypes;"
+       9: areturn
+
+  public static io.redspace.ironsspellbooks.item.armor.UpgradeTypes valueOf(java.lang.String);
+    Code:
+       0: ldc           #1                  // class io/redspace/ironsspellbooks/item/armor/UpgradeTypes
+       2: aload_0
+       3: invokestatic  #55                 // Method java/lang/Enum.valueOf:(Ljava/lang/Class;Ljava/lang/String;)Ljava/lang/Enum;
+       6: checkcast     #1                  // class io/redspace/ironsspellbooks/item/armor/UpgradeTypes
+       9: areturn
+
+  private io.redspace.ironsspellbooks.item.armor.UpgradeTypes(java.lang.String, net.minecraft.core.Holder<net.minecraft.world.item.Item>, net.minecraft.core.Holder<net.minecraft.world.entity.ai.attributes.Attribute>, net.minecraft.world.entity.ai.attributes.AttributeModifier$Operation, float);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: iload_2
+       3: aload_3
+       4: aload         4
+       6: invokestatic  #61                 // Method java/util/Optional.of:(Ljava/lang/Object;)Ljava/util/Optional;
+       9: aload         5
+      11: aload         6
+      13: fload         7
+      15: invokespecial #67                 // Method "<init>":(Ljava/lang/String;ILjava/lang/String;Ljava/util/Optional;Lnet/minecraft/core/Holder;Lnet/minecraft/world/entity/ai/attributes/AttributeModifier$Operation;F)V
+      18: return
+
+  private io.redspace.ironsspellbooks.item.armor.UpgradeTypes(java.lang.String, java.util.Optional<net.minecraft.core.Holder<net.minecraft.world.item.Item>>, net.minecraft.core.Holder<net.minecraft.world.entity.ai.attributes.Attribute>, net.minecraft.world.entity.ai.attributes.AttributeModifier$Operation, float);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: iload_2
+       3: invokespecial #71                 // Method java/lang/Enum."<init>":(Ljava/lang/String;I)V
+       6: aload_0
+       7: aload_3
+       8: invokestatic  #74                 // Method io/redspace/ironsspellbooks/IronsSpellbooks.id:(Ljava/lang/String;)Lnet/minecraft/resources/ResourceLocation;
+      11: putfield      #80                 // Field id:Lnet/minecraft/resources/ResourceLocation;
+      14: aload_0
+      15: aload         5
+      17: putfield      #83                 // Field attribute:Lnet/minecraft/core/Holder;
+      20: aload_0
+      21: aload         6
+      23: putfield      #87                 // Field operation:Lnet/minecraft/world/entity/ai/attributes/AttributeModifier$Operation;
+      26: aload_0
+      27: fload         7
+      29: putfield      #91                 // Field amountPerUpgrade:F
+      32: aload_0
+      33: aload         4
+      35: putfield      #95                 // Field containerItem:Ljava/util/Optional;
+      38: aload_0
+      39: invokestatic  #99                 // InterfaceMethod io/redspace/ironsspellbooks/item/armor/UpgradeType.registerUpgrade:(Lio/redspace/ironsspellbooks/item/armor/UpgradeType;)V
+      42: return
+
+  public net.minecraft.core.Holder<net.minecraft.world.entity.ai.attributes.Attribute> getAttribute();
+    Code:
+       0: aload_0
+       1: getfield      #83                 // Field attribute:Lnet/minecraft/core/Holder;
+       4: areturn
+
+  public net.minecraft.world.entity.ai.attributes.AttributeModifier$Operation getOperation();
+    Code:
+       0: aload_0
+       1: getfield      #87                 // Field operation:Lnet/minecraft/world/entity/ai/attributes/AttributeModifier$Operation;
+       4: areturn
+
+  public float getAmountPerUpgrade();
+    Code:
+       0: aload_0
+       1: getfield      #91                 // Field amountPerUpgrade:F
+       4: freturn
+
+  public net.minecraft.resources.ResourceLocation getId();
+    Code:
+       0: aload_0
+       1: getfield      #80                 // Field id:Lnet/minecraft/resources/ResourceLocation;
+       4: areturn
+
+  public java.util.Optional<net.minecraft.core.Holder<net.minecraft.world.item.Item>> getContainerItem();
+    Code:
+       0: aload_0
+       1: getfield      #95                 // Field containerItem:Ljava/util/Optional;
+       4: areturn
+
+  private static io.redspace.ironsspellbooks.item.armor.UpgradeTypes[] $values();
+    Code:
+       0: bipush        14
+       2: anewarray     #1                  // class io/redspace/ironsspellbooks/item/armor/UpgradeTypes
+       5: dup
+       6: iconst_0
+       7: getstatic     #3                  // Field FIRE_SPELL_POWER:Lio/redspace/ironsspellbooks/item/armor/UpgradeTypes;
+      10: aastore
+      11: dup
+      12: iconst_1
+      13: getstatic     #7                  // Field ICE_SPELL_POWER:Lio/redspace/ironsspellbooks/item/armor/UpgradeTypes;
+      16: aastore
+      17: dup
+      18: iconst_2
+      19: getstatic     #10                 // Field LIGHTNING_SPELL_POWER:Lio/redspace/ironsspellbooks/item/armor/UpgradeTypes;
+      22: aastore
+      23: dup
+      24: iconst_3
+      25: getstatic     #13                 // Field HOLY_SPELL_POWER:Lio/redspace/ironsspellbooks/item/armor/UpgradeTypes;
+      28: aastore
+      29: dup
+      30: iconst_4
+      31: getstatic     #16                 // Field ENDER_SPELL_POWER:Lio/redspace/ironsspellbooks/item/armor/UpgradeTypes;
+      34: aastore
+      35: dup
+      36: iconst_5
+      37: getstatic     #19                 // Field BLOOD_SPELL_POWER:Lio/redspace/ironsspellbooks/item/armor/UpgradeTypes;
+      40: aastore
+      41: dup
+      42: bipush        6
+      44: getstatic     #22                 // Field EVOCATION_SPELL_POWER:Lio/redspace/ironsspellbooks/item/armor/UpgradeTypes;
+      47: aastore
+      48: dup
+      49: bipush        7
+      51: getstatic     #25                 // Field NATURE_SPELL_POWER:Lio/redspace/ironsspellbooks/item/armor/UpgradeTypes;
+      54: aastore
+      55: dup
+      56: bipush        8
+      58: getstatic     #28                 // Field COOLDOWN:Lio/redspace/ironsspellbooks/item/armor/UpgradeTypes;
+      61: aastore
+      62: dup
+      63: bipush        9
+      65: getstatic     #31                 // Field SPELL_RESISTANCE:Lio/redspace/ironsspellbooks/item/armor/UpgradeTypes;
+      68: aastore
+      69: dup
+      70: bipush        10
+      72: getstatic     #34                 // Field MANA:Lio/redspace/ironsspellbooks/item/armor/UpgradeTypes;
+      75: aastore
+      76: dup
+      77: bipush        11
+      79: getstatic     #37                 // Field ATTACK_DAMAGE:Lio/redspace/ironsspellbooks/item/armor/UpgradeTypes;
+      82: aastore
+      83: dup
+      84: bipush        12
+      86: getstatic     #40                 // Field ATTACK_SPEED:Lio/redspace/ironsspellbooks/item/armor/UpgradeTypes;
+      89: aastore
+      90: dup
+      91: bipush        13
+      93: getstatic     #43                 // Field HEALTH:Lio/redspace/ironsspellbooks/item/armor/UpgradeTypes;
+      96: aastore
+      97: areturn
+
+  static {};
+    Code:
+       0: new           #1                  // class io/redspace/ironsspellbooks/item/armor/UpgradeTypes
+       3: dup
+       4: ldc           #105                // String FIRE_SPELL_POWER
+       6: iconst_0
+       7: ldc           #106                // String fire_power
+       9: getstatic     #108                // Field io/redspace/ironsspellbooks/registries/ItemRegistry.FIRE_UPGRADE_ORB:Lnet/neoforged/neoforge/registries/DeferredHolder;
+      12: getstatic     #114                // Field io/redspace/ironsspellbooks/api/registry/AttributeRegistry.FIRE_SPELL_POWER:Lnet/neoforged/neoforge/registries/DeferredHolder;
+      15: getstatic     #118                // Field net/minecraft/world/entity/ai/attributes/AttributeModifier$Operation.ADD_MULTIPLIED_BASE:Lnet/minecraft/world/entity/ai/attributes/AttributeModifier$Operation;
+      18: ldc           #123                // float 0.05f
+      20: invokespecial #124                // Method "<init>":(Ljava/lang/String;ILjava/lang/String;Lnet/minecraft/core/Holder;Lnet/minecraft/core/Holder;Lnet/minecraft/world/entity/ai/attributes/AttributeModifier$Operation;F)V
+      23: putstatic     #3                  // Field FIRE_SPELL_POWER:Lio/redspace/ironsspellbooks/item/armor/UpgradeTypes;
+      26: new           #1                  // class io/redspace/ironsspellbooks/item/armor/UpgradeTypes
+      29: dup
+      30: ldc           #127                // String ICE_SPELL_POWER
+      32: iconst_1
+      33: ldc           #128                // String ice_power
+      35: getstatic     #130                // Field io/redspace/ironsspellbooks/registries/ItemRegistry.ICE_UPGRADE_ORB:Lnet/neoforged/neoforge/registries/DeferredHolder;
+      38: getstatic     #133                // Field io/redspace/ironsspellbooks/api/registry/AttributeRegistry.ICE_SPELL_POWER:Lnet/neoforged/neoforge/registries/DeferredHolder;
+      41: getstatic     #118                // Field net/minecraft/world/entity/ai/attributes/AttributeModifier$Operation.ADD_MULTIPLIED_BASE:Lnet/minecraft/world/entity/ai/attributes/AttributeModifier$Operation;
+      44: ldc           #123                // float 0.05f
+      46: invokespecial #124                // Method "<init>":(Ljava/lang/String;ILjava/lang/String;Lnet/minecraft/core/Holder;Lnet/minecraft/core/Holder;Lnet/minecraft/world/entity/ai/attributes/AttributeModifier$Operation;F)V
+      49: putstatic     #7                  // Field ICE_SPELL_POWER:Lio/redspace/ironsspellbooks/item/armor/UpgradeTypes;
+      52: new           #1                  // class io/redspace/ironsspellbooks/item/armor/UpgradeTypes
+      55: dup
+      56: ldc           #135                // String LIGHTNING_SPELL_POWER
+      58: iconst_2
+      59: ldc           #136                // String lightning_power
+      61: getstatic     #138                // Field io/redspace/ironsspellbooks/registries/ItemRegistry.LIGHTNING_UPGRADE_ORB:Lnet/neoforged/neoforge/registries/DeferredHolder;
+      64: getstatic     #141                // Field io/redspace/ironsspellbooks/api/registry/AttributeRegistry.LIGHTNING_SPELL_POWER:Lnet/neoforged/neoforge/registries/DeferredHolder;
+      67: getstatic     #118                // Field net/minecraft/world/entity/ai/attributes/AttributeModifier$Operation.ADD_MULTIPLIED_BASE:Lnet/minecraft/world/entity/ai/attributes/AttributeModifier$Operation;
+      70: ldc           #123                // float 0.05f
+      72: invokespecial #124                // Method "<init>":(Ljava/lang/String;ILjava/lang/String;Lnet/minecraft/core/Holder;Lnet/minecraft/core/Holder;Lnet/minecraft/world/entity/ai/attributes/AttributeModifier$Operation;F)V
+      75: putstatic     #10                 // Field LIGHTNING_SPELL_POWER:Lio/redspace/ironsspellbooks/item/armor/UpgradeTypes;
+      78: new           #1                  // class io/redspace/ironsspellbooks/item/armor/UpgradeTypes
+      81: dup
+      82: ldc           #143                // String HOLY_SPELL_POWER
+      84: iconst_3
+      85: ldc           #144                // String holy_power
+      87: getstatic     #146                // Field io/redspace/ironsspellbooks/registries/ItemRegistry.HOLY_UPGRADE_ORB:Lnet/neoforged/neoforge/registries/DeferredHolder;
+      90: getstatic     #149                // Field io/redspace/ironsspellbooks/api/registry/AttributeRegistry.HOLY_SPELL_POWER:Lnet/neoforged/neoforge/registries/DeferredHolder;
+      93: getstatic     #118                // Field net/minecraft/world/entity/ai/attributes/AttributeModifier$Operation.ADD_MULTIPLIED_BASE:Lnet/minecraft/world/entity/ai/attributes/AttributeModifier$Operation;
+      96: ldc           #123                // float 0.05f
+      98: invokespecial #124                // Method "<init>":(Ljava/lang/String;ILjava/lang/String;Lnet/minecraft/core/Holder;Lnet/minecraft/core/Holder;Lnet/minecraft/world/entity/ai/attributes/AttributeModifier$Operation;F)V
+     101: putstatic     #13                 // Field HOLY_SPELL_POWER:Lio/redspace/ironsspellbooks/item/armor/UpgradeTypes;
+     104: new           #1                  // class io/redspace/ironsspellbooks/item/armor/UpgradeTypes
+     107: dup
+     108: ldc           #151                // String ENDER_SPELL_POWER
+     110: iconst_4
+     111: ldc           #152                // String ender_power
+     113: getstatic     #154                // Field io/redspace/ironsspellbooks/registries/ItemRegistry.ENDER_UPGRADE_ORB:Lnet/neoforged/neoforge/registries/DeferredHolder;
+     116: getstatic     #157                // Field io/redspace/ironsspellbooks/api/registry/AttributeRegistry.ENDER_SPELL_POWER:Lnet/neoforged/neoforge/registries/DeferredHolder;
+     119: getstatic     #118                // Field net/minecraft/world/entity/ai/attributes/AttributeModifier$Operation.ADD_MULTIPLIED_BASE:Lnet/minecraft/world/entity/ai/attributes/AttributeModifier$Operation;
+     122: ldc           #123                // float 0.05f
+     124: invokespecial #124                // Method "<init>":(Ljava/lang/String;ILjava/lang/String;Lnet/minecraft/core/Holder;Lnet/minecraft/core/Holder;Lnet/minecraft/world/entity/ai/attributes/AttributeModifier$Operation;F)V
+     127: putstatic     #16                 // Field ENDER_SPELL_POWER:Lio/redspace/ironsspellbooks/item/armor/UpgradeTypes;
+     130: new           #1                  // class io/redspace/ironsspellbooks/item/armor/UpgradeTypes
+     133: dup
+     134: ldc           #159                // String BLOOD_SPELL_POWER
+     136: iconst_5
+     137: ldc           #160                // String blood_power
+     139: getstatic     #162                // Field io/redspace/ironsspellbooks/registries/ItemRegistry.BLOOD_UPGRADE_ORB:Lnet/neoforged/neoforge/registries/DeferredHolder;
+     142: getstatic     #165                // Field io/redspace/ironsspellbooks/api/registry/AttributeRegistry.BLOOD_SPELL_POWER:Lnet/neoforged/neoforge/registries/DeferredHolder;
+     145: getstatic     #118                // Field net/minecraft/world/entity/ai/attributes/AttributeModifier$Operation.ADD_MULTIPLIED_BASE:Lnet/minecraft/world/entity/ai/attributes/AttributeModifier$Operation;
+     148: ldc           #123                // float 0.05f
+     150: invokespecial #124                // Method "<init>":(Ljava/lang/String;ILjava/lang/String;Lnet/minecraft/core/Holder;Lnet/minecraft/core/Holder;Lnet/minecraft/world/entity/ai/attributes/AttributeModifier$Operation;F)V
+     153: putstatic     #19                 // Field BLOOD_SPELL_POWER:Lio/redspace/ironsspellbooks/item/armor/UpgradeTypes;
+     156: new           #1                  // class io/redspace/ironsspellbooks/item/armor/UpgradeTypes
+     159: dup
+     160: ldc           #167                // String EVOCATION_SPELL_POWER
+     162: bipush        6
+     164: ldc           #168                // String evocation_power
+     166: getstatic     #170                // Field io/redspace/ironsspellbooks/registries/ItemRegistry.EVOCATION_UPGRADE_ORB:Lnet/neoforged/neoforge/registries/DeferredHolder;
+     169: getstatic     #173                // Field io/redspace/ironsspellbooks/api/registry/AttributeRegistry.EVOCATION_SPELL_POWER:Lnet/neoforged/neoforge/registries/DeferredHolder;
+     172: getstatic     #118                // Field net/minecraft/world/entity/ai/attributes/AttributeModifier$Operation.ADD_MULTIPLIED_BASE:Lnet/minecraft/world/entity/ai/attributes/AttributeModifier$Operation;
+     175: ldc           #123                // float 0.05f
+     177: invokespecial #124                // Method "<init>":(Ljava/lang/String;ILjava/lang/String;Lnet/minecraft/core/Holder;Lnet/minecraft/core/Holder;Lnet/minecraft/world/entity/ai/attributes/AttributeModifier$Operation;F)V
+     180: putstatic     #22                 // Field EVOCATION_SPELL_POWER:Lio/redspace/ironsspellbooks/item/armor/UpgradeTypes;
+     183: new           #1                  // class io/redspace/ironsspellbooks/item/armor/UpgradeTypes
+     186: dup
+     187: ldc           #175                // String NATURE_SPELL_POWER
+     189: bipush        7
+     191: ldc           #176                // String nature_power
+     193: getstatic     #178                // Field io/redspace/ironsspellbooks/registries/ItemRegistry.NATURE_UPGRADE_ORB:Lnet/neoforged/neoforge/registries/DeferredHolder;
+     196: getstatic     #181                // Field io/redspace/ironsspellbooks/api/registry/AttributeRegistry.NATURE_SPELL_POWER:Lnet/neoforged/neoforge/registries/DeferredHolder;
+     199: getstatic     #118                // Field net/minecraft/world/entity/ai/attributes/AttributeModifier$Operation.ADD_MULTIPLIED_BASE:Lnet/minecraft/world/entity/ai/attributes/AttributeModifier$Operation;
+     202: ldc           #123                // float 0.05f
+     204: invokespecial #124                // Method "<init>":(Ljava/lang/String;ILjava/lang/String;Lnet/minecraft/core/Holder;Lnet/minecraft/core/Holder;Lnet/minecraft/world/entity/ai/attributes/AttributeModifier$Operation;F)V
+     207: putstatic     #25                 // Field NATURE_SPELL_POWER:Lio/redspace/ironsspellbooks/item/armor/UpgradeTypes;
+     210: new           #1                  // class io/redspace/ironsspellbooks/item/armor/UpgradeTypes
+     213: dup
+     214: ldc           #183                // String COOLDOWN
+     216: bipush        8
+     218: ldc           #184                // String cooldown
+     220: getstatic     #186                // Field io/redspace/ironsspellbooks/registries/ItemRegistry.COOLDOWN_UPGRADE_ORB:Lnet/neoforged/neoforge/registries/DeferredHolder;
+     223: getstatic     #189                // Field io/redspace/ironsspellbooks/api/registry/AttributeRegistry.COOLDOWN_REDUCTION:Lnet/neoforged/neoforge/registries/DeferredHolder;
+     226: getstatic     #118                // Field net/minecraft/world/entity/ai/attributes/AttributeModifier$Operation.ADD_MULTIPLIED_BASE:Lnet/minecraft/world/entity/ai/attributes/AttributeModifier$Operation;
+     229: ldc           #123                // float 0.05f
+     231: invokespecial #124                // Method "<init>":(Ljava/lang/String;ILjava/lang/String;Lnet/minecraft/core/Holder;Lnet/minecraft/core/Holder;Lnet/minecraft/world/entity/ai/attributes/AttributeModifier$Operation;F)V
+     234: putstatic     #28                 // Field COOLDOWN:Lio/redspace/ironsspellbooks/item/armor/UpgradeTypes;
+     237: new           #1                  // class io/redspace/ironsspellbooks/item/armor/UpgradeTypes
+     240: dup
+     241: ldc           #192                // String SPELL_RESISTANCE
+     243: bipush        9
+     245: ldc           #193                // String spell_resistance
+     247: getstatic     #195                // Field io/redspace/ironsspellbooks/registries/ItemRegistry.PROTECTION_UPGRADE_ORB:Lnet/neoforged/neoforge/registries/DeferredHolder;
+     250: getstatic     #198                // Field io/redspace/ironsspellbooks/api/registry/AttributeRegistry.SPELL_RESIST:Lnet/neoforged/neoforge/registries/DeferredHolder;
+     253: getstatic     #118                // Field net/minecraft/world/entity/ai/attributes/AttributeModifier$Operation.ADD_MULTIPLIED_BASE:Lnet/minecraft/world/entity/ai/attributes/AttributeModifier$Operation;
+     256: ldc           #123                // float 0.05f
+     258: invokespecial #124                // Method "<init>":(Ljava/lang/String;ILjava/lang/String;Lnet/minecraft/core/Holder;Lnet/minecraft/core/Holder;Lnet/minecraft/world/entity/ai/attributes/AttributeModifier$Operation;F)V
+     261: putstatic     #31                 // Field SPELL_RESISTANCE:Lio/redspace/ironsspellbooks/item/armor/UpgradeTypes;
+     264: new           #1                  // class io/redspace/ironsspellbooks/item/armor/UpgradeTypes
+     267: dup
+     268: ldc           #201                // String MANA
+     270: bipush        10
+     272: ldc           #202                // String mana
+     274: getstatic     #204                // Field io/redspace/ironsspellbooks/registries/ItemRegistry.MANA_UPGRADE_ORB:Lnet/neoforged/neoforge/registries/DeferredHolder;
+     277: getstatic     #207                // Field io/redspace/ironsspellbooks/api/registry/AttributeRegistry.MAX_MANA:Lnet/neoforged/neoforge/registries/DeferredHolder;
+     280: getstatic     #210                // Field net/minecraft/world/entity/ai/attributes/AttributeModifier$Operation.ADD_VALUE:Lnet/minecraft/world/entity/ai/attributes/AttributeModifier$Operation;
+     283: ldc           #213                // float 50.0f
+     285: invokespecial #124                // Method "<init>":(Ljava/lang/String;ILjava/lang/String;Lnet/minecraft/core/Holder;Lnet/minecraft/core/Holder;Lnet/minecraft/world/entity/ai/attributes/AttributeModifier$Operation;F)V
+     288: putstatic     #34                 // Field MANA:Lio/redspace/ironsspellbooks/item/armor/UpgradeTypes;
+     291: new           #1                  // class io/redspace/ironsspellbooks/item/armor/UpgradeTypes
+     294: dup
+     295: ldc           #214                // String ATTACK_DAMAGE
+     297: bipush        11
+     299: ldc           #215                // String melee_damage
+     301: invokestatic  #217                // Method java/util/Optional.empty:()Ljava/util/Optional;
+     304: getstatic     #221                // Field net/minecraft/world/entity/ai/attributes/Attributes.ATTACK_DAMAGE:Lnet/minecraft/core/Holder;
+     307: getstatic     #118                // Field net/minecraft/world/entity/ai/attributes/AttributeModifier$Operation.ADD_MULTIPLIED_BASE:Lnet/minecraft/world/entity/ai/attributes/AttributeModifier$Operation;
+     310: ldc           #123                // float 0.05f
+     312: invokespecial #67                 // Method "<init>":(Ljava/lang/String;ILjava/lang/String;Ljava/util/Optional;Lnet/minecraft/core/Holder;Lnet/minecraft/world/entity/ai/attributes/AttributeModifier$Operation;F)V
+     315: putstatic     #37                 // Field ATTACK_DAMAGE:Lio/redspace/ironsspellbooks/item/armor/UpgradeTypes;
+     318: new           #1                  // class io/redspace/ironsspellbooks/item/armor/UpgradeTypes
+     321: dup
+     322: ldc           #225                // String ATTACK_SPEED
+     324: bipush        12
+     326: ldc           #226                // String melee_speed
+     328: invokestatic  #217                // Method java/util/Optional.empty:()Ljava/util/Optional;
+     331: getstatic     #228                // Field net/minecraft/world/entity/ai/attributes/Attributes.ATTACK_SPEED:Lnet/minecraft/core/Holder;
+     334: getstatic     #118                // Field net/minecraft/world/entity/ai/attributes/AttributeModifier$Operation.ADD_MULTIPLIED_BASE:Lnet/minecraft/world/entity/ai/attributes/AttributeModifier$Operation;
+     337: ldc           #123                // float 0.05f
+     339: invokespecial #67                 // Method "<init>":(Ljava/lang/String;ILjava/lang/String;Ljava/util/Optional;Lnet/minecraft/core/Holder;Lnet/minecraft/world/entity/ai/attributes/AttributeModifier$Operation;F)V
+     342: putstatic     #40                 // Field ATTACK_SPEED:Lio/redspace/ironsspellbooks/item/armor/UpgradeTypes;
+     345: new           #1                  // class io/redspace/ironsspellbooks/item/armor/UpgradeTypes
+     348: dup
+     349: ldc           #230                // String HEALTH
+     351: bipush        13
+     353: ldc           #231                // String health
+     355: invokestatic  #217                // Method java/util/Optional.empty:()Ljava/util/Optional;
+     358: getstatic     #233                // Field net/minecraft/world/entity/ai/attributes/Attributes.MAX_HEALTH:Lnet/minecraft/core/Holder;
+     361: getstatic     #210                // Field net/minecraft/world/entity/ai/attributes/AttributeModifier$Operation.ADD_VALUE:Lnet/minecraft/world/entity/ai/attributes/AttributeModifier$Operation;
+     364: fconst_2
+     365: invokespecial #67                 // Method "<init>":(Ljava/lang/String;ILjava/lang/String;Ljava/util/Optional;Lnet/minecraft/core/Holder;Lnet/minecraft/world/entity/ai/attributes/AttributeModifier$Operation;F)V
+     368: putstatic     #43                 // Field HEALTH:Lio/redspace/ironsspellbooks/item/armor/UpgradeTypes;
+     371: invokestatic  #236                // Method $values:()[Lio/redspace/ironsspellbooks/item/armor/UpgradeTypes;
+     374: putstatic     #46                 // Field $VALUES:[Lio/redspace/ironsspellbooks/item/armor/UpgradeTypes;
+     377: return
+}

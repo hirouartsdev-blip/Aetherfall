@@ -1,0 +1,10 @@
+allprojects { project ->
+    project.afterEvaluate {
+        tasks.register('spellManaRenderAcceptance', JavaExec) {
+            dependsOn tasks.named('testClasses')
+            classpath = sourceSets.test.runtimeClasspath
+            mainClass = 'dev.arcanum.irons.client.color.spell.SpellManaRenderAcceptance'
+            args file('build/grimoire-book-review/chain-preview/native-chain.png').absolutePath
+        }
+    }
+}

@@ -1,0 +1,13 @@
+{
+  "parent": "minecraft:block/block",
+  "loader": "neoforge:obj",
+  "model": "arcane_ward:models/block/large_arcane_crystal_cluster/north_10.obj",
+  "automatic_culling": false,
+  "shade_quads": false,
+  "emissive_ambient": true,
+  "ambientocclusion": false,
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "particle": "arcane_ward:block/crystal_cluster_facets"
+  }
+}

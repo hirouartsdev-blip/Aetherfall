@@ -1,0 +1,24 @@
+Compiled from "SourceFile"
+public final class net.minecraft.world.level.levelgen.RandomState {
+  final net.minecraft.world.level.levelgen.PositionalRandomFactory random;
+  private final net.minecraft.core.HolderGetter<net.minecraft.world.level.levelgen.synth.NormalNoise$NoiseParameters> noises;
+  private final net.minecraft.world.level.levelgen.NoiseRouter router;
+  private final net.minecraft.world.level.biome.Climate$Sampler sampler;
+  private final net.minecraft.world.level.levelgen.SurfaceSystem surfaceSystem;
+  private final net.minecraft.world.level.levelgen.PositionalRandomFactory aquiferRandom;
+  private final net.minecraft.world.level.levelgen.PositionalRandomFactory oreRandom;
+  private final java.util.Map<net.minecraft.resources.ResourceKey<net.minecraft.world.level.levelgen.synth.NormalNoise$NoiseParameters>, net.minecraft.world.level.levelgen.synth.NormalNoise> noiseIntances;
+  private final java.util.Map<net.minecraft.resources.ResourceLocation, net.minecraft.world.level.levelgen.PositionalRandomFactory> positionalRandoms;
+  public static net.minecraft.world.level.levelgen.RandomState create(net.minecraft.core.HolderGetter$Provider, net.minecraft.resources.ResourceKey<net.minecraft.world.level.levelgen.NoiseGeneratorSettings>, long);
+  public static net.minecraft.world.level.levelgen.RandomState create(net.minecraft.world.level.levelgen.NoiseGeneratorSettings, net.minecraft.core.HolderGetter<net.minecraft.world.level.levelgen.synth.NormalNoise$NoiseParameters>, long);
+  private net.minecraft.world.level.levelgen.RandomState(net.minecraft.world.level.levelgen.NoiseGeneratorSettings, net.minecraft.core.HolderGetter<net.minecraft.world.level.levelgen.synth.NormalNoise$NoiseParameters>, long);
+  public net.minecraft.world.level.levelgen.synth.NormalNoise getOrCreateNoise(net.minecraft.resources.ResourceKey<net.minecraft.world.level.levelgen.synth.NormalNoise$NoiseParameters>);
+  public net.minecraft.world.level.levelgen.PositionalRandomFactory getOrCreateRandomFactory(net.minecraft.resources.ResourceLocation);
+  public net.minecraft.world.level.levelgen.NoiseRouter router();
+  public net.minecraft.world.level.biome.Climate$Sampler sampler();
+  public net.minecraft.world.level.levelgen.SurfaceSystem surfaceSystem();
+  public net.minecraft.world.level.levelgen.PositionalRandomFactory aquiferRandom();
+  public net.minecraft.world.level.levelgen.PositionalRandomFactory oreRandom();
+  private net.minecraft.world.level.levelgen.PositionalRandomFactory lambda$getOrCreateRandomFactory$1(net.minecraft.resources.ResourceLocation, net.minecraft.resources.ResourceLocation);
+  private net.minecraft.world.level.levelgen.synth.NormalNoise lambda$getOrCreateNoise$0(net.minecraft.resources.ResourceKey, net.minecraft.resources.ResourceKey);
+}

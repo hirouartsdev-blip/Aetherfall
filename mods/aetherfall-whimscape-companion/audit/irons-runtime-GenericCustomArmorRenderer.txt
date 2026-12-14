@@ -1,0 +1,269 @@
+Compiled from "GenericCustomArmorRenderer.java"
+public class io.redspace.ironsspellbooks.entity.armor.GenericCustomArmorRenderer<T extends net.minecraft.world.item.Item & software.bernie.geckolib.animatable.GeoItem> extends software.bernie.geckolib.renderer.GeoArmorRenderer<T> {
+  protected final java.util.ArrayList<io.redspace.ironsspellbooks.entity.armor.GenericCustomArmorRenderer<T>.AsyncBone> asyncBones;
+
+  public net.minecraft.resources.ResourceLocation getTextureLocation(T);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: invokespecial #7                  // Method software/bernie/geckolib/renderer/GeoArmorRenderer.getTextureLocation:(Lsoftware/bernie/geckolib/animatable/GeoAnimatable;)Lnet/minecraft/resources/ResourceLocation;
+       5: areturn
+
+  public io.redspace.ironsspellbooks.entity.armor.GenericCustomArmorRenderer(software.bernie.geckolib.model.GeoModel<T>);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: invokespecial #13                 // Method software/bernie/geckolib/renderer/GeoArmorRenderer."<init>":(Lsoftware/bernie/geckolib/model/GeoModel;)V
+       5: aload_0
+       6: new           #17                 // class java/util/ArrayList
+       9: dup
+      10: invokespecial #19                 // Method java/util/ArrayList."<init>":()V
+      13: putfield      #22                 // Field asyncBones:Ljava/util/ArrayList;
+      16: aload_0
+      17: getfield      #22                 // Field asyncBones:Ljava/util/ArrayList;
+      20: new           #26                 // class io/redspace/ironsspellbooks/entity/armor/GenericCustomArmorRenderer$AsyncBone
+      23: dup
+      24: aload_0
+      25: ldc           #28                 // String armorLeggingTorsoLayer
+      27: getstatic     #30                 // Field net/minecraft/world/entity/EquipmentSlot.LEGS:Lnet/minecraft/world/entity/EquipmentSlot;
+      30: invokedynamic #36,  0             // InvokeDynamic #0:apply:()Ljava/util/function/Function;
+      35: getstatic     #40                 // Field net/minecraft/world/phys/Vec3.ZERO:Lnet/minecraft/world/phys/Vec3;
+      38: invokespecial #46                 // Method io/redspace/ironsspellbooks/entity/armor/GenericCustomArmorRenderer$AsyncBone."<init>":(Lio/redspace/ironsspellbooks/entity/armor/GenericCustomArmorRenderer;Ljava/lang/String;Lnet/minecraft/world/entity/EquipmentSlot;Ljava/util/function/Function;Lnet/minecraft/world/phys/Vec3;)V
+      41: invokevirtual #49                 // Method java/util/ArrayList.add:(Ljava/lang/Object;)Z
+      44: pop
+      45: aload_0
+      46: getfield      #22                 // Field asyncBones:Ljava/util/ArrayList;
+      49: new           #26                 // class io/redspace/ironsspellbooks/entity/armor/GenericCustomArmorRenderer$AsyncBone
+      52: dup
+      53: aload_0
+      54: ldc           #53                 // String armorTorsoExtensionRightLeg
+      56: getstatic     #55                 // Field net/minecraft/world/entity/EquipmentSlot.CHEST:Lnet/minecraft/world/entity/EquipmentSlot;
+      59: invokedynamic #58,  0             // InvokeDynamic #1:apply:()Ljava/util/function/Function;
+      64: new           #41                 // class net/minecraft/world/phys/Vec3
+      67: dup
+      68: ldc2_w        #59                 // double 2.0d
+      71: ldc2_w        #61                 // double 12.0d
+      74: dconst_0
+      75: invokespecial #63                 // Method net/minecraft/world/phys/Vec3."<init>":(DDD)V
+      78: invokespecial #46                 // Method io/redspace/ironsspellbooks/entity/armor/GenericCustomArmorRenderer$AsyncBone."<init>":(Lio/redspace/ironsspellbooks/entity/armor/GenericCustomArmorRenderer;Ljava/lang/String;Lnet/minecraft/world/entity/EquipmentSlot;Ljava/util/function/Function;Lnet/minecraft/world/phys/Vec3;)V
+      81: invokevirtual #49                 // Method java/util/ArrayList.add:(Ljava/lang/Object;)Z
+      84: pop
+      85: aload_0
+      86: getfield      #22                 // Field asyncBones:Ljava/util/ArrayList;
+      89: new           #26                 // class io/redspace/ironsspellbooks/entity/armor/GenericCustomArmorRenderer$AsyncBone
+      92: dup
+      93: aload_0
+      94: ldc           #66                 // String armorTorsoExtensionLeftLeg
+      96: getstatic     #55                 // Field net/minecraft/world/entity/EquipmentSlot.CHEST:Lnet/minecraft/world/entity/EquipmentSlot;
+      99: invokedynamic #68,  0             // InvokeDynamic #2:apply:()Ljava/util/function/Function;
+     104: new           #41                 // class net/minecraft/world/phys/Vec3
+     107: dup
+     108: ldc2_w        #69                 // double -2.0d
+     111: ldc2_w        #61                 // double 12.0d
+     114: dconst_0
+     115: invokespecial #63                 // Method net/minecraft/world/phys/Vec3."<init>":(DDD)V
+     118: invokespecial #46                 // Method io/redspace/ironsspellbooks/entity/armor/GenericCustomArmorRenderer$AsyncBone."<init>":(Lio/redspace/ironsspellbooks/entity/armor/GenericCustomArmorRenderer;Ljava/lang/String;Lnet/minecraft/world/entity/EquipmentSlot;Ljava/util/function/Function;Lnet/minecraft/world/phys/Vec3;)V
+     121: invokevirtual #49                 // Method java/util/ArrayList.add:(Ljava/lang/Object;)Z
+     124: pop
+     125: return
+
+  protected void grabRelevantBones(software.bernie.geckolib.cache.object.BakedGeoModel);
+    Code:
+       0: aload_0
+       1: getfield      #71                 // Field lastModel:Lsoftware/bernie/geckolib/cache/object/BakedGeoModel;
+       4: aload_1
+       5: if_acmpeq     21
+       8: aload_0
+       9: getfield      #22                 // Field asyncBones:Ljava/util/ArrayList;
+      12: aload_0
+      13: invokedynamic #75,  0             // InvokeDynamic #3:accept:(Lio/redspace/ironsspellbooks/entity/armor/GenericCustomArmorRenderer;)Ljava/util/function/Consumer;
+      18: invokevirtual #79                 // Method java/util/ArrayList.forEach:(Ljava/util/function/Consumer;)V
+      21: aload_0
+      22: aload_1
+      23: invokespecial #83                 // Method software/bernie/geckolib/renderer/GeoArmorRenderer.grabRelevantBones:(Lsoftware/bernie/geckolib/cache/object/BakedGeoModel;)V
+      26: return
+
+  protected void applyBoneVisibilityBySlot(net.minecraft.world.entity.EquipmentSlot);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: invokespecial #87                 // Method software/bernie/geckolib/renderer/GeoArmorRenderer.applyBoneVisibilityBySlot:(Lnet/minecraft/world/entity/EquipmentSlot;)V
+       5: aload_0
+       6: getfield      #22                 // Field asyncBones:Ljava/util/ArrayList;
+       9: aload_1
+      10: invokedynamic #91,  0             // InvokeDynamic #4:accept:(Lnet/minecraft/world/entity/EquipmentSlot;)Ljava/util/function/Consumer;
+      15: invokevirtual #79                 // Method java/util/ArrayList.forEach:(Ljava/util/function/Consumer;)V
+      18: return
+
+  public void applyBoneVisibilityByPart(net.minecraft.world.entity.EquipmentSlot, net.minecraft.client.model.geom.ModelPart, net.minecraft.client.model.HumanoidModel<?>);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: aload_2
+       3: aload_3
+       4: invokespecial #94                 // Method software/bernie/geckolib/renderer/GeoArmorRenderer.applyBoneVisibilityByPart:(Lnet/minecraft/world/entity/EquipmentSlot;Lnet/minecraft/client/model/geom/ModelPart;Lnet/minecraft/client/model/HumanoidModel;)V
+       7: aload_0
+       8: getfield      #22                 // Field asyncBones:Ljava/util/ArrayList;
+      11: aload_3
+      12: aload_2
+      13: invokedynamic #98,  0             // InvokeDynamic #5:accept:(Lnet/minecraft/client/model/HumanoidModel;Lnet/minecraft/client/model/geom/ModelPart;)Ljava/util/function/Consumer;
+      18: invokevirtual #79                 // Method java/util/ArrayList.forEach:(Ljava/util/function/Consumer;)V
+      21: return
+
+  protected void applyBaseTransformations(net.minecraft.client.model.HumanoidModel<?>);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: invokespecial #101                // Method software/bernie/geckolib/renderer/GeoArmorRenderer.applyBaseTransformations:(Lnet/minecraft/client/model/HumanoidModel;)V
+       5: aload_0
+       6: getfield      #22                 // Field asyncBones:Ljava/util/ArrayList;
+       9: aload_1
+      10: invokedynamic #105,  0            // InvokeDynamic #6:accept:(Lnet/minecraft/client/model/HumanoidModel;)Ljava/util/function/Consumer;
+      15: invokevirtual #79                 // Method java/util/ArrayList.forEach:(Ljava/util/function/Consumer;)V
+      18: return
+
+  public void setAllVisible(boolean);
+    Code:
+       0: aload_0
+       1: iload_1
+       2: invokespecial #108                // Method software/bernie/geckolib/renderer/GeoArmorRenderer.setAllVisible:(Z)V
+       5: aload_0
+       6: getfield      #22                 // Field asyncBones:Ljava/util/ArrayList;
+       9: aload_0
+      10: iload_1
+      11: invokedynamic #112,  0            // InvokeDynamic #7:accept:(Lio/redspace/ironsspellbooks/entity/armor/GenericCustomArmorRenderer;Z)Ljava/util/function/Consumer;
+      16: invokevirtual #79                 // Method java/util/ArrayList.forEach:(Ljava/util/function/Consumer;)V
+      19: return
+
+  public net.minecraft.resources.ResourceLocation getTextureLocation(software.bernie.geckolib.animatable.GeoAnimatable);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: checkcast     #115                // class net/minecraft/world/item/Item
+       5: invokevirtual #117                // Method getTextureLocation:(Lnet/minecraft/world/item/Item;)Lnet/minecraft/resources/ResourceLocation;
+       8: areturn
+
+  private void lambda$setAllVisible$7(boolean, io.redspace.ironsspellbooks.entity.armor.GenericCustomArmorRenderer$AsyncBone);
+    Code:
+       0: aload_0
+       1: aload_2
+       2: getfield      #120                // Field io/redspace/ironsspellbooks/entity/armor/GenericCustomArmorRenderer$AsyncBone.actualBone:Lsoftware/bernie/geckolib/cache/object/GeoBone;
+       5: iload_1
+       6: invokevirtual #1                  // Method setBoneVisible:(Lsoftware/bernie/geckolib/cache/object/GeoBone;Z)V
+       9: return
+
+  private static void lambda$applyBaseTransformations$6(net.minecraft.client.model.HumanoidModel, io.redspace.ironsspellbooks.entity.armor.GenericCustomArmorRenderer$AsyncBone);
+    Code:
+       0: aload_1
+       1: getfield      #120                // Field io/redspace/ironsspellbooks/entity/armor/GenericCustomArmorRenderer$AsyncBone.actualBone:Lsoftware/bernie/geckolib/cache/object/GeoBone;
+       4: ifnull        76
+       7: aload_1
+       8: getfield      #124                // Field io/redspace/ironsspellbooks/entity/armor/GenericCustomArmorRenderer$AsyncBone.partToFollow:Ljava/util/function/Function;
+      11: aload_0
+      12: invokeinterface #128,  2          // InterfaceMethod java/util/function/Function.apply:(Ljava/lang/Object;)Ljava/lang/Object;
+      17: checkcast     #133                // class net/minecraft/client/model/geom/ModelPart
+      20: astore_2
+      21: aload_2
+      22: aload_1
+      23: getfield      #120                // Field io/redspace/ironsspellbooks/entity/armor/GenericCustomArmorRenderer$AsyncBone.actualBone:Lsoftware/bernie/geckolib/cache/object/GeoBone;
+      26: invokestatic  #135                // Method software/bernie/geckolib/util/RenderUtil.matchModelPartRot:(Lnet/minecraft/client/model/geom/ModelPart;Lsoftware/bernie/geckolib/cache/object/GeoBone;)V
+      29: aload_1
+      30: getfield      #120                // Field io/redspace/ironsspellbooks/entity/armor/GenericCustomArmorRenderer$AsyncBone.actualBone:Lsoftware/bernie/geckolib/cache/object/GeoBone;
+      33: aload_1
+      34: getfield      #141                // Field io/redspace/ironsspellbooks/entity/armor/GenericCustomArmorRenderer$AsyncBone.partOffset:Lnet/minecraft/world/phys/Vec3;
+      37: getfield      #144                // Field net/minecraft/world/phys/Vec3.x:D
+      40: d2f
+      41: aload_2
+      42: getfield      #148                // Field net/minecraft/client/model/geom/ModelPart.x:F
+      45: fadd
+      46: aload_1
+      47: getfield      #141                // Field io/redspace/ironsspellbooks/entity/armor/GenericCustomArmorRenderer$AsyncBone.partOffset:Lnet/minecraft/world/phys/Vec3;
+      50: getfield      #151                // Field net/minecraft/world/phys/Vec3.y:D
+      53: d2f
+      54: aload_2
+      55: getfield      #154                // Field net/minecraft/client/model/geom/ModelPart.y:F
+      58: fneg
+      59: fadd
+      60: aload_1
+      61: getfield      #141                // Field io/redspace/ironsspellbooks/entity/armor/GenericCustomArmorRenderer$AsyncBone.partOffset:Lnet/minecraft/world/phys/Vec3;
+      64: getfield      #156                // Field net/minecraft/world/phys/Vec3.z:D
+      67: d2f
+      68: aload_2
+      69: getfield      #159                // Field net/minecraft/client/model/geom/ModelPart.z:F
+      72: fadd
+      73: invokevirtual #161                // Method software/bernie/geckolib/cache/object/GeoBone.updatePosition:(FFF)V
+      76: return
+
+  private static void lambda$applyBoneVisibilityByPart$5(net.minecraft.client.model.HumanoidModel, net.minecraft.client.model.geom.ModelPart, io.redspace.ironsspellbooks.entity.armor.GenericCustomArmorRenderer$AsyncBone);
+    Code:
+       0: aload_2
+       1: aload_0
+       2: aload_1
+       3: invokevirtual #167                // Method io/redspace/ironsspellbooks/entity/armor/GenericCustomArmorRenderer$AsyncBone.applyVisibilityByPart:(Lnet/minecraft/client/model/HumanoidModel;Lnet/minecraft/client/model/geom/ModelPart;)V
+       6: return
+
+  private static void lambda$applyBoneVisibilityBySlot$4(net.minecraft.world.entity.EquipmentSlot, io.redspace.ironsspellbooks.entity.armor.GenericCustomArmorRenderer$AsyncBone);
+    Code:
+       0: aload_1
+       1: aload_0
+       2: invokevirtual #171                // Method io/redspace/ironsspellbooks/entity/armor/GenericCustomArmorRenderer$AsyncBone.applyVisibilityBySlot:(Lnet/minecraft/world/entity/EquipmentSlot;)V
+       5: return
+
+  private void lambda$grabRelevantBones$3(io.redspace.ironsspellbooks.entity.armor.GenericCustomArmorRenderer$AsyncBone);
+    Code:
+       0: aload_1
+       1: aload_0
+       2: getfield      #174                // Field model:Lsoftware/bernie/geckolib/model/GeoModel;
+       5: invokevirtual #178                // Method io/redspace/ironsspellbooks/entity/armor/GenericCustomArmorRenderer$AsyncBone.grabBone:(Lsoftware/bernie/geckolib/model/GeoModel;)V
+       8: return
+
+  private static net.minecraft.client.model.geom.ModelPart lambda$new$2(net.minecraft.client.model.HumanoidModel);
+    Code:
+       0: aload_0
+       1: getfield      #181                // Field net/minecraft/client/model/HumanoidModel.leftLeg:Lnet/minecraft/client/model/geom/ModelPart;
+       4: areturn
+
+  private static net.minecraft.client.model.geom.ModelPart lambda$new$1(net.minecraft.client.model.HumanoidModel);
+    Code:
+       0: aload_0
+       1: getfield      #187                // Field net/minecraft/client/model/HumanoidModel.rightLeg:Lnet/minecraft/client/model/geom/ModelPart;
+       4: areturn
+
+  private static net.minecraft.client.model.geom.ModelPart lambda$new$0(net.minecraft.client.model.HumanoidModel);
+    Code:
+       0: aload_0
+       1: getfield      #190                // Field net/minecraft/client/model/HumanoidModel.body:Lnet/minecraft/client/model/geom/ModelPart;
+       4: areturn
+
+  static void access$000(io.redspace.ironsspellbooks.entity.armor.GenericCustomArmorRenderer, software.bernie.geckolib.cache.object.GeoBone, boolean);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: iload_2
+       3: invokevirtual #1                  // Method setBoneVisible:(Lsoftware/bernie/geckolib/cache/object/GeoBone;Z)V
+       6: return
+
+  static void access$100(io.redspace.ironsspellbooks.entity.armor.GenericCustomArmorRenderer, software.bernie.geckolib.cache.object.GeoBone, boolean);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: iload_2
+       3: invokevirtual #1                  // Method setBoneVisible:(Lsoftware/bernie/geckolib/cache/object/GeoBone;Z)V
+       6: return
+
+  static void access$200(io.redspace.ironsspellbooks.entity.armor.GenericCustomArmorRenderer, software.bernie.geckolib.cache.object.GeoBone, boolean);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: iload_2
+       3: invokevirtual #1                  // Method setBoneVisible:(Lsoftware/bernie/geckolib/cache/object/GeoBone;Z)V
+       6: return
+
+  static void access$300(io.redspace.ironsspellbooks.entity.armor.GenericCustomArmorRenderer, software.bernie.geckolib.cache.object.GeoBone, boolean);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: iload_2
+       3: invokevirtual #1                  // Method setBoneVisible:(Lsoftware/bernie/geckolib/cache/object/GeoBone;Z)V
+       6: return
+}

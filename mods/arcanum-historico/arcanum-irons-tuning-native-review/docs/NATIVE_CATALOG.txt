@@ -1,0 +1,32 @@
+ARCANUM — CATÁLOGO DO FIREBALL NATIVO, CONTRATO MINIMALNATIVE 1.3
+
+Delta restrito a TuningCatalog.java e este documento em
+arcanum-irons-tuning-native-review. Sem testes, compilação, edição de core/perfil,
+reviews anteriores, DTOs/codecs de livro, spells, UI, Snapshot ou Service.
+
+NATIVE_FIREBALL_ID = ResourceLocation("irons_spellbooks", "fireball").
+Esse ID passa a ser supported no catálogo com defaults e validação da família
+Fireball: exatamente size/speed/range, padrão1, size/speed0.5..2.0,
+range0.5..3.0, passo0.1. Descritores imutáveis em ordem size/speed/range.
+Bounds e normalização reutilizam FireballTuning, sem policy duplicada.
+
+REGRA CRÍTICA DE CUSTO
+quote(NATIVE_FIREBALL_ID, nativeBase, parameters) primeiro valida os parâmetros
+e retorna Math.max(0,nativeBase), sem FireballManaCost nem multiplicador de tuning.
+nativeBase deve ser o custo configurado/resolvido pelo próprio Iron's, fornecido
+pelo chamador. O corpo e o débito permanecem na conjuração nativa original.
+Os sliders não prometem alteração de custo no contrato MinimalNative1.3.
+Não há nova reserva, débito adicional ou executeNativeCast neste catálogo.
+
+Os quatro IDs próprios continuam separados e preservam fórmulas/valores anteriores:
+  arcanum:fireball
+  arcanum:crush
+  arcanum:hurricane
+  arcanum:fire_hurricane
+arcanum:fireball e irons_spellbooks:fireball NÃO são aliases. Os dados salvos
+permanecem sob cada chave original: sem migração, merge ou cópia de tuning.
+effectiveSaved lê cada ID separadamente e aplica defaults na memória apenas
+quando parâmetros de um ID conhecido estão ausentes ou inválidos.
+
+IDs desconhecidos continuam somente para leitura. Autorização de schema/escrita,
+snapshot e integração de conjuração pertencem à Service/Snapshot de sua frente.

@@ -1,0 +1,208 @@
+{
+  "scope": "Read-only installed profile; new separate integration project only. No production edits/restarts/world changes.",
+  "profile": "C:\\Users\\Alan\\curseforge\\minecraft\\Instances\\Aetherfall 2.0",
+  "scannedJarCount": 243,
+  "dependencies": [
+    {
+      "jar": "arcane-ward-1.21.1-0.4.0.jar",
+      "sha256": "117c93f7e3fe1a941a10cb58c1eb4f3ac109252ca831e4ac9f17c5a0b0898d93",
+      "licenseMetadata": "license=\"All Rights Reserved\""
+    },
+    {
+      "jar": "chronomancy-1.0.3.jar",
+      "sha256": "11d564fc31b287da20f8c1775b8fe312cff27514edaf1e7de7c6c6614ee8d1f6",
+      "licenseMetadata": "license=\"MIT\""
+    },
+    {
+      "jar": "crystal_chronicles-0.1.4-alpha.jar",
+      "sha256": "8b50bea741d73dade96ffd509a60cadaf647293d51867e0e455d806f0f74b576",
+      "licenseMetadata": null
+    },
+    {
+      "jar": "irons_artifice-1.21.1-1.1.0.jar",
+      "sha256": "73c1452c64d0c74535856fd3e32649e4539ec4fa3baacb3f3a8f8a23ef386409",
+      "licenseMetadata": "license=\"All Rights Reserved\""
+    },
+    {
+      "jar": "irons_jewelry-1.21.1-2.0.2.jar",
+      "sha256": "7413dd081598337133e55dd7c42ac3adff5213bceb56f10da6cfb5b52d57958e",
+      "licenseMetadata": "license=\"All Rights Reserved\""
+    },
+    {
+      "jar": "irons_spellbooks-1.21.1-3.16.3.jar",
+      "sha256": "13d644474ddba4f8478b4ce68294687fd509c994b3f344a224142b102dbe6f73",
+      "licenseMetadata": null
+    },
+    {
+      "jar": "simplyswords-neoforge-1.70.2-1.21.1.jar",
+      "sha256": "5e75bd66ea489079d60c9c1ed98762550fbc0bee88cd7af399f17bbeb56608c3",
+      "licenseMetadata": null
+    },
+    {
+      "jar": "somakespells-1.0.9-fix.jar",
+      "sha256": "75fdd906a8b946b330c07bfd56740cd8ab64b034fcca36b7d9560329d6f90822",
+      "licenseMetadata": "license=\"All Rights Reserved\""
+    }
+  ],
+  "ward": {
+    "source": "D:\\ALTERAÇÕES DE MODS\\mine magic\\arcane-ward-restrictions-release\\src\\main\\java",
+    "sourceBuildMatchesInstalledJar": true,
+    "spellId": "arcane_ward:mana_transfer",
+    "spellCost": 0,
+    "transferPerPulse": 20,
+    "pulseTicks": 10,
+    "transferPerSecondAt20Tps": 40,
+    "capacity": 1600,
+    "referenceMana": 200,
+    "referenceHours": 8,
+    "defaultRadius": 96,
+    "maxRadius": 256,
+    "maxPerOwnerPerDimension": 4,
+    "drainFormula": "referenceMana/(referenceHours*3600)*(radius/defaultRadius)^2 for spheres; shell-area ratio for deformed wards",
+    "defaultDrainPerHour": 25,
+    "capacityDurationHoursAtDefaultRadius": 64,
+    "rawWrites": "WardMana.rawSet invokes ManaDataAccessor.arcaneWard$setMana instead of MagicData.setMana",
+    "conservation": "donor rounded upward remainder; recipient rounded downward; bank credited at most measured debit; server-only guarded transaction"
+  },
+  "potions": {
+    "effect": "irons_spellbooks:instant_mana",
+    "nativeFormula": "int((amplifier+1)*25 + int(maxMana)*((amplifier+1)*0.05f))",
+    "kind": "instant; amplifier zero-based; native ignores strength argument",
+    "ids": [
+      "irons_spellbooks:instant_mana_one",
+      "irons_spellbooks:instant_mana_two",
+      "irons_spellbooks:instant_mana_three",
+      "irons_spellbooks:instant_mana_four"
+    ],
+    "nativeAmountByMaxMana": {
+      "50": [
+        27,
+        55,
+        82,
+        110
+      ],
+      "100": [
+        30,
+        60,
+        90,
+        120
+      ],
+      "400": [
+        45,
+        90,
+        135,
+        180
+      ]
+    },
+    "proposalStatus": "APPROVED by user: fixed mana I=2, II=4, III=6, IV=8; source-specific implementation",
+    "proposedFlatMana": [
+      2,
+      4,
+      6,
+      8
+    ],
+    "proposedRule": "Approved 2/4/6/8 fixed, intensity clamped [0,1], deficit clamp, preserve fractions. AreaEffectCloud permits at most one exposure per player UUID, marker in cloud persistent NBT. Full reserve still consumes exposure; new cloud allows new exposure."
+  },
+  "otherRoutes": [
+    {
+      "id": "irons_spellbooks:gluttony",
+      "class": "io.redspace.ironsspellbooks.effect.GluttonyEffect.finishEating",
+      "currentGain": "food.nutrition()*(4+amplifier)*0.5",
+      "recommendation": "source-specific server-player hook to remove this separate eating bonus; do not change nutrition/saturation/hunger multiplier"
+    },
+    {
+      "id": "chronomancy:hourglass_of_focus",
+      "class": "com.chronomancy.item.ChronoCurioEvents.onPlayerTick",
+      "currentGain": "full MAX_MANA after 100 on-ground stationary game ticks, reset by movement/attack/spell events",
+      "recommendation": "redirect only this MagicData.setMana call; preserve debt payments, watch cooldowns, and other Chronomancy logic"
+    },
+    {
+      "id": "chronomancy:geminated_ring",
+      "class": "com.chronomancy.item.GeminatedRingEvents.onSpellOnCast",
+      "currentCost": "3x native event mana cost, INSTANT and stored matching spell only; delayed echo via onCast(NONE) no further debit",
+      "recommendation": "preserve multiplier and do not charge echo twice"
+    },
+    {
+      "id": "chronomancy:timeless_spellbook",
+      "class": "com.chronomancy.item.TimelessBookCasting",
+      "currentCost": "2x continuous event mana cost; four extra casting ticks per ordinary server tick; telekinesis excluded",
+      "recommendation": "preserve multiplier and accelerated paid pulses; do not add second generic per-time cost"
+    },
+    {
+      "id": "crystal_chronicles:prismatic_school_ring",
+      "class": "net.veroxuniverse.crystal_chronicles.item.curios.PrismaticSchoolRing.swapSchool",
+      "currentCost": 50,
+      "recommendation": "retain existing utility debit and persist observed balance"
+    },
+    {
+      "id": "simplyswords mana spend",
+      "class": "net.sweenus.simplyswords.neoforge.ForgeHelperMethods.spendMana",
+      "currentCost": "subtract specified amount, clamp to >=0, send native sync",
+      "recommendation": "preserve weapon utility debit; swords remain usable physically without mana"
+    },
+    {
+      "id": "somakespells RedEchoEntity constructor",
+      "class": "com.somake.somakespells.entity.RedEchoEntity",
+      "currentGain": "sets own non-player MagicData to MAX_MANA",
+      "recommendation": "leave NPC mana untouched"
+    },
+    {
+      "id": "native command",
+      "class": "io.redspace.ironsspellbooks.command.ManaCommand",
+      "currentGain": "OP set/add raw requested mana",
+      "recommendation": "preserve explicit admin change, do not treat as passive regeneration"
+    },
+    {
+      "id": "native respawn",
+      "class": "io.redspace.ironsspellbooks.player.ServerPlayerEvents.onPlayerRespawn",
+      "currentGain": "maxMana*manaSpawnPercent; installed percent0",
+      "recommendation": "preserve death/respawn balance change; do not credit offline period twice"
+    },
+    {
+      "id": "native scroll",
+      "class": "io.redspace.ironsspellbooks.api.spells.CastSource",
+      "currentCost": "SCROLL consumesMana=false; SWORD consumesMana=installed true; SPELLBOOK true",
+      "recommendation": "document scroll exception, no silent global castsource change"
+    }
+  ],
+  "sync": {
+    "nativePacket": "io.redspace.ironsspellbooks.network.SyncManaPacket",
+    "format": "int mana only",
+    "recommendation": "keep fractional server ledger; own additional client payload needed for sub-integer bar progress; do not alter dependency protocol"
+  },
+  "sourceGaps": [
+    "Full Java sources not found locally for Chronomancy1.0.3, CrystalChronicles0.1.4-alpha, IronsJewelry2.0.2, IronsArtifice1.1.0, SimplySwords1.70.2, Somakespells1.0.9-fix. Installed bytecode/data examined for mana routes; dependency jars unchanged."
+  ],
+  "integrationHooks": [
+    {
+      "class": "dev.minezinho.ward.spell.WardMana",
+      "method": "deposit(ServerPlayer,BlockPos,float)",
+      "hooks": "WrapMethod: beginExternal settles and freezes native balance before transaction; endExternal finally adopts committed balance. For player transfer, donor journal committed before recipient journal; fail closed if debit save fails."
+    },
+    {
+      "class": "dev.minezinho.ward.spell.WardMana",
+      "method": "transfer(ServerPlayer,ServerPlayer,float)",
+      "hooks": "WrapMethod: beginExternal settles and freezes native balance before transaction; endExternal finally adopts committed balance. For player transfer, donor journal committed before recipient journal; fail closed if debit save fails."
+    },
+    {
+      "class": "io.redspace.ironsspellbooks.effect.InstantManaEffect",
+      "method": "applyInstantenousEffect(Entity,Entity,LivingEntity,int,double)",
+      "hooks": "WrapOperation only MagicData.setMana(F)V, retaining Chronomancy HEAD/RETURN InstantRestoration begin/end. Capture source Entity ordinal0 and amplifier/intensity/target args; per-cloud persistent UUID exposure marker; server-player recovery only."
+    },
+    {
+      "class": "io.redspace.ironsspellbooks.effect.GluttonyEffect",
+      "method": "finishEating(LivingEntityUseItemEvent.Finish)",
+      "hooks": "suppress only native separate eat-to-mana for server players; no nutrition change"
+    },
+    {
+      "class": "com.chronomancy.item.ChronoCurioEvents",
+      "method": "onPlayerTick(PlayerTickEvent.Post)",
+      "hooks": "redirect exact MagicData.setMana(F)V invoke; do not cancel whole method because prior code pays temporal health debt"
+    },
+    {
+      "class": "dev.muon.irons_apothic.affix.AffixEventHandler",
+      "method": "onChangeMana(ChangeManaEvent)",
+      "hooks": "HEAD skip only ManaEconomy.externalActive(serverPlayer) or ManaPaymentContext.frozen(serverPlayer). Donation debit is never discounted; Arcanum frozen quoted payment remains exact; ordinary Iron casts retain original discount."
+    }
+  ]
+}

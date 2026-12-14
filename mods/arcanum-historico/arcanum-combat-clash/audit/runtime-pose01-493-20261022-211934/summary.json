@@ -1,0 +1,33 @@
+{
+  "tested_jar_sha256": "493a69eb8f53802e108e8201134ce624b8d37eb575ff8e0bd39b744489cef3f4",
+  "tested_pose_sha256": "5c89c8f73b638d73167d6048c604ced4eec1aa920d49583e1d28ab175134509d",
+  "server_result": "INCOMPLETE",
+  "client_result": "SERVER_COMPLETE",
+  "pack46_load_confirmed": true,
+  "lock": {
+    "serverLockConfirmed": true,
+    "bothInitialHitsCanceled": true,
+    "healthPreservedDuringLock": true,
+    "horizontalSpacingAtLock": 2.0,
+    "playerWon": false,
+    "mobStaggered": false,
+    "lockDurationTicks": 79
+  },
+  "jump": {
+    "jumpWithoutAttackPassed": true,
+    "jumpUnexpectedAutomaticPlunge": false,
+    "jumpWithoutAttackHealthUnchanged": true,
+    "jumpWithoutAttackBlocksUnchanged": true
+  },
+  "slam": {
+    "slamServerActivated": true,
+    "slamPlungeSeen": true,
+    "slamLandingRecoverySeen": true,
+    "slamTargetHealthBefore": 20.0,
+    "slamTargetHealthAfter": 16.87077,
+    "sampledWorldBlocksUnchanged": true
+  },
+  "input_limitation": "Window inactive: native input gate retained; validated ordinary movement rotation plus registered plunge request, not a physical click.",
+  "visual_review": "Custom body/head pose is visible; exact sword contact/editor parity not confirmed. Render trace values match exported blade vectors. No physical push or weapon-style variants are in this tested JAR.",
+  "completed_at": "2026-10-22T21:25:35.639257-03:00"
+}

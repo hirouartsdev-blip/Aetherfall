@@ -1,0 +1,1052 @@
+{
+  "schema": 1,
+  "scope": "Backend hooks implemented; integration compile/runtime validation belongs to root.",
+  "addon_versions": {
+    "ironsable": "1.2.1",
+    "wind_spellbooks": "1.0.5"
+  },
+  "addon_sha256": {
+    "ironsable": "72A39822D77F94D9C128FC94D9D436A8C95BC84CF12CFCBE0BC697FD62B9C93D",
+    "wind_spellbooks": "2B3507ABFA36DF18BD49B289778CE59D1C3E3D9DC10B4E7AAE4CBE0756815D40"
+  },
+  "controls": 34,
+  "spells": [
+    {
+      "id": "ironsable:maelstrom",
+      "target": "com.ironsable.spells.MaelstromSpell",
+      "name_pt_br": "Maelstrom",
+      "controls": [
+        {
+          "key": "pull_range",
+          "label": "Alcance da atração",
+          "help": "Multiplica a distância do cone que alcança criaturas e estruturas; 1× mantém o alcance nativo do nível.",
+          "unit": "× do original",
+          "native_unit": "blocos",
+          "min": 0.5,
+          "max": 2.0,
+          "step": 0.1,
+          "defaultValue": 1.0,
+          "hooks": [
+            {
+              "kind": "constant",
+              "methods": [
+                "onCast(Lnet/minecraft/world/level/Level;ILnet/minecraft/world/entity/LivingEntity;Lio/redspace/ironsspellbooks/api/spells/CastSource;Lio/redspace/ironsspellbooks/api/magic/MagicData;)V"
+              ],
+              "values": [
+                14.0,
+                4.0
+              ],
+              "type": "double",
+              "ordinal": null
+            }
+          ],
+          "evidence": "onCast calcula o mesmo alcance enviado a suckCreatures, suckStructures e drawInrushCone; SpellWinds.livingAround/PhysicsMagic.bodiesNear usam esse alcance no servidor.",
+          "mixin": "MaelstromTuningMixin"
+        },
+        {
+          "key": "entity_pull",
+          "label": "Atração de criaturas",
+          "help": "Multiplica o impulso que puxa criaturas; preserva a redução de força pela distância.",
+          "unit": "× do original",
+          "native_unit": "intensidade",
+          "min": 0.5,
+          "max": 2.0,
+          "step": 0.1,
+          "defaultValue": 1.0,
+          "hooks": [
+            {
+              "kind": "constant",
+              "methods": [
+                "suckCreatures(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/phys/Vec3;Lnet/minecraft/world/phys/Vec3;DI)V"
+              ],
+              "values": [
+                0.55,
+                0.12
+              ],
+              "type": "double",
+              "ordinal": null
+            }
+          ],
+          "evidence": "suckCreatures calcula (0.55+0.12*(nível-1))*falloff e o passa a SpellWinds.suck.",
+          "mixin": "MaelstromTuningMixin"
+        },
+        {
+          "key": "ship_pull",
+          "label": "Atração de estruturas",
+          "help": "Multiplica o impulso aplicado às estruturas, mantendo a compensação nativa de massa.",
+          "unit": "× do original",
+          "native_unit": "intensidade",
+          "min": 0.5,
+          "max": 2.0,
+          "step": 0.1,
+          "defaultValue": 1.0,
+          "hooks": [
+            {
+              "kind": "constant",
+              "methods": [
+                "suckStructures(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/phys/Vec3;Lnet/minecraft/world/phys/Vec3;DI)V"
+              ],
+              "values": [
+                0.3,
+                0.1
+              ],
+              "type": "double",
+              "ordinal": null
+            }
+          ],
+          "evidence": "suckStructures calcula (0.3+0.1*(nível-1))*falloff*massCompensation e aplica PhysicsMagic.impulseOnBody.",
+          "mixin": "MaelstromTuningMixin"
+        }
+      ],
+      "callback_target": "com.ironsable.spells.MaelstromSpell",
+      "guarded_callbacks": [
+        "onCast(Lnet/minecraft/world/level/Level;ILnet/minecraft/world/entity/LivingEntity;Lio/redspace/ironsspellbooks/api/spells/CastSource;Lio/redspace/ironsspellbooks/api/magic/MagicData;)V"
+      ]
+    },
+    {
+      "id": "ironsable:tempests_grasp",
+      "target": "com.ironsable.spells.TempestsGraspSpell",
+      "name_pt_br": "Garra da Tempestade",
+      "controls": [
+        {
+          "key": "grab_range",
+          "label": "Alcance da captura",
+          "help": "Multiplica a distância para mirar uma criatura ou estrutura durante a canalização.",
+          "unit": "× do original",
+          "native_unit": "blocos",
+          "min": 0.5,
+          "max": 2.0,
+          "step": 0.1,
+          "defaultValue": 1.0,
+          "hooks": [
+            {
+              "kind": "constant",
+              "methods": [
+                "onServerCastTick(Lnet/minecraft/world/level/Level;ILnet/minecraft/world/entity/LivingEntity;Lio/redspace/ironsspellbooks/api/magic/MagicData;)V"
+              ],
+              "values": [
+                96.0,
+                42.0
+              ],
+              "type": "double",
+              "ordinal": null
+            }
+          ],
+          "evidence": "onServerCastTick envia 96+42*(nível-1) a PhysicsMagic.raycastBody e SpellWinds.findLivingAlongRay.",
+          "mixin": "TempestsGraspTuningMixin"
+        },
+        {
+          "key": "pull_strength",
+          "label": "Força de atração",
+          "help": "Multiplica a atração da presa e das criaturas próximas; a compensação de massa continua nativa.",
+          "unit": "× do original",
+          "native_unit": "intensidade",
+          "min": 0.5,
+          "max": 2.0,
+          "step": 0.1,
+          "defaultValue": 1.0,
+          "hooks": [
+            {
+              "kind": "constant",
+              "methods": [
+                "haul(Lnet/minecraft/server/level/ServerLevel;Lcom/ironsable/core/PhysicsMagic$RayHit;Lnet/minecraft/world/phys/Vec3;I)V",
+                "haulPrey(Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/phys/Vec3;I)V",
+                "suckBystanders(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/phys/Vec3;DI)V"
+              ],
+              "values": [
+                0.09,
+                0.05
+              ],
+              "type": "double",
+              "ordinal": null
+            }
+          ],
+          "evidence": "haul aplica PhysicsMagic.impulseOnBody; haulPrey e suckBystanders aplicam SpellWinds.suck a partir da fórmula 0.09+0.05*(nível-1).",
+          "mixin": "TempestsGraspTuningMixin"
+        }
+      ],
+      "callback_target": "com.ironsable.spells.TempestsGraspSpell",
+      "guarded_callbacks": [
+        "onServerCastTick(Lnet/minecraft/world/level/Level;ILnet/minecraft/world/entity/LivingEntity;Lio/redspace/ironsspellbooks/api/magic/MagicData;)V"
+      ]
+    },
+    {
+      "id": "ironsable:downburst",
+      "target": "com.ironsable.spells.DownburstSpell",
+      "name_pt_br": "Rajada Descendente",
+      "controls": [
+        {
+          "key": "target_range",
+          "label": "Alcance para posicionar",
+          "help": "Multiplica a distância até o centro escolhido para a coluna de impacto.",
+          "unit": "× do original",
+          "native_unit": "blocos",
+          "min": 0.5,
+          "max": 2.0,
+          "step": 0.1,
+          "defaultValue": 1.0,
+          "hooks": [
+            {
+              "kind": "constant",
+              "methods": [
+                "aimPoint(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/LivingEntity;I)Lnet/minecraft/world/phys/Vec3;"
+              ],
+              "values": [
+                35.0,
+                25.0
+              ],
+              "type": "double",
+              "ordinal": null
+            }
+          ],
+          "evidence": "aimPoint passa 35+25*(nível-1) a SpellAim.pick; é chamado na marcação e no impacto do servidor.",
+          "mixin": "DownburstTuningMixin"
+        },
+        {
+          "key": "field_radius",
+          "label": "Raio da coluna",
+          "help": "Multiplica o raio horizontal que seleciona as estruturas atingidas e desenha a marcação.",
+          "unit": "× do original",
+          "native_unit": "blocos",
+          "min": 0.5,
+          "max": 2.0,
+          "step": 0.1,
+          "defaultValue": 1.0,
+          "hooks": [
+            {
+              "kind": "return",
+              "methods": [
+                "radiusFor(I)D"
+              ],
+              "type": "double",
+              "caster": false,
+              "static": false
+            }
+          ],
+          "evidence": "onCast envia radiusFor a bodiesInColumn antes de aplicar o impulso; onServerCastTick usa o mesmo getter na marcação.",
+          "mixin": "DownburstTuningMixin"
+        },
+        {
+          "key": "column_height",
+          "label": "Altura da coluna",
+          "help": "Multiplica a altura vertical usada para alcançar estruturas dentro da coluna.",
+          "unit": "× do original",
+          "native_unit": "blocos",
+          "min": 0.5,
+          "max": 2.0,
+          "step": 0.1,
+          "defaultValue": 1.0,
+          "hooks": [
+            {
+              "kind": "return",
+              "methods": [
+                "columnHeightFor(I)D"
+              ],
+              "type": "double",
+              "caster": false,
+              "static": false
+            }
+          ],
+          "evidence": "onCast envia columnHeightFor a bodiesInColumn, que consulta a extensão vertical real das estruturas.",
+          "mixin": "DownburstTuningMixin"
+        },
+        {
+          "key": "slam_strength",
+          "label": "Força do impacto",
+          "help": "Multiplica o impulso para baixo nas estruturas selecionadas; a massa é calculada pelo addon.",
+          "unit": "× do original",
+          "native_unit": "intensidade",
+          "min": 0.5,
+          "max": 2.0,
+          "step": 0.1,
+          "defaultValue": 1.0,
+          "hooks": [
+            {
+              "kind": "constant",
+              "methods": [
+                "onCast(Lnet/minecraft/world/level/Level;ILnet/minecraft/world/entity/LivingEntity;Lio/redspace/ironsspellbooks/api/spells/CastSource;Lio/redspace/ironsspellbooks/api/magic/MagicData;)V"
+              ],
+              "values": [
+                1.8,
+                0.4
+              ],
+              "type": "double",
+              "ordinal": null
+            }
+          ],
+          "evidence": "onCast aplica o vetor (0,-(1.8+0.4*(nível-1))*mass,0) a PhysicsMagic.impulseOnBody.",
+          "mixin": "DownburstTuningMixin"
+        }
+      ],
+      "callback_target": "com.ironsable.spells.DownburstSpell",
+      "guarded_callbacks": [
+        "onCast(Lnet/minecraft/world/level/Level;ILnet/minecraft/world/entity/LivingEntity;Lio/redspace/ironsspellbooks/api/spells/CastSource;Lio/redspace/ironsspellbooks/api/magic/MagicData;)V",
+        "onServerCastTick(Lnet/minecraft/world/level/Level;ILnet/minecraft/world/entity/LivingEntity;Lio/redspace/ironsspellbooks/api/magic/MagicData;)V"
+      ]
+    },
+    {
+      "id": "ironsable:gyroscopic_spin",
+      "target": "com.ironsable.spells.GyroscopicSpinSpell",
+      "name_pt_br": "Giro Giroscópico",
+      "controls": [
+        {
+          "key": "target_range",
+          "label": "Alcance da estrutura",
+          "help": "Multiplica a distância máxima de mira durante a canalização do giro.",
+          "unit": "× do original",
+          "native_unit": "blocos",
+          "min": 0.5,
+          "max": 2.0,
+          "step": 0.1,
+          "defaultValue": 1.0,
+          "hooks": [
+            {
+              "kind": "constant",
+              "methods": [
+                "onServerCastTick(Lnet/minecraft/world/level/Level;ILnet/minecraft/world/entity/LivingEntity;Lio/redspace/ironsspellbooks/api/magic/MagicData;)V"
+              ],
+              "values": [
+                20.0,
+                8.0
+              ],
+              "type": "double",
+              "ordinal": null
+            }
+          ],
+          "evidence": "onServerCastTick passa 20+8*(nível-1) a PhysicsMagic.raycastBody.",
+          "mixin": "GyroscopicSpinTuningMixin"
+        },
+        {
+          "key": "spin_acceleration",
+          "label": "Aceleração do giro",
+          "help": "Multiplica o torque que acelera o giro, preservando a direção da mira e a inércia nativa.",
+          "unit": "× do original",
+          "native_unit": "intensidade",
+          "min": 0.5,
+          "max": 2.0,
+          "step": 0.1,
+          "defaultValue": 1.0,
+          "hooks": [
+            {
+              "kind": "constant",
+              "methods": [
+                "spin(Lnet/minecraft/server/level/ServerLevel;Lcom/ironsable/core/PhysicsMagic$RayHit;Lnet/minecraft/world/phys/Vec3;I)V"
+              ],
+              "values": [
+                0.0004,
+                8e-05
+              ],
+              "type": "double",
+              "ordinal": null
+            }
+          ],
+          "evidence": "spin calcula aceleração a partir de 0.0004+0.00008*(nível-1), braço de alavanca e spinInertiaOf, depois aplica spinBody.",
+          "mixin": "GyroscopicSpinTuningMixin"
+        },
+        {
+          "key": "max_spin_speed",
+          "label": "Velocidade máxima de giro",
+          "help": "Multiplica o limite de voltas por segundo que o addon permite à estrutura.",
+          "unit": "× do original",
+          "native_unit": "voltas/segundo",
+          "min": 0.5,
+          "max": 2.0,
+          "step": 0.1,
+          "defaultValue": 1.0,
+          "hooks": [
+            {
+              "kind": "constant",
+              "methods": [
+                "spin(Lnet/minecraft/server/level/ServerLevel;Lcom/ironsable/core/PhysicsMagic$RayHit;Lnet/minecraft/world/phys/Vec3;I)V"
+              ],
+              "values": [
+                0.25,
+                0.03
+              ],
+              "type": "double",
+              "ordinal": null
+            }
+          ],
+          "evidence": "spin passa (0.25+0.03*(nível-1))*2*pi a PhysicsMagic.constrainSpinToAxis.",
+          "mixin": "GyroscopicSpinTuningMixin"
+        }
+      ],
+      "callback_target": "com.ironsable.spells.GyroscopicSpinSpell",
+      "guarded_callbacks": [
+        "onServerCastTick(Lnet/minecraft/world/level/Level;ILnet/minecraft/world/entity/LivingEntity;Lio/redspace/ironsspellbooks/api/magic/MagicData;)V"
+      ]
+    },
+    {
+      "id": "ironsable:stasis_lock",
+      "target": "com.ironsable.spells.StasisLockSpell",
+      "name_pt_br": "Trava de Estase",
+      "controls": [
+        {
+          "key": "target_range",
+          "label": "Alcance da estrutura",
+          "help": "Multiplica a distância de mira da estrutura que será imobilizada.",
+          "unit": "× do original",
+          "native_unit": "blocos",
+          "min": 0.5,
+          "max": 2.0,
+          "step": 0.1,
+          "defaultValue": 1.0,
+          "hooks": [
+            {
+              "kind": "constant",
+              "methods": [
+                "onServerCastTick(Lnet/minecraft/world/level/Level;ILnet/minecraft/world/entity/LivingEntity;Lio/redspace/ironsspellbooks/api/magic/MagicData;)V"
+              ],
+              "values": [
+                40.0,
+                15.0
+              ],
+              "type": "double",
+              "ordinal": null
+            }
+          ],
+          "evidence": "onServerCastTick passa 40+15*(nível-1) a PhysicsMagic.raycastBody.",
+          "mixin": "StasisLockTuningMixin"
+        },
+        {
+          "key": "linear_drag",
+          "label": "Freio do movimento",
+          "help": "Multiplica a fração da velocidade linear removida a cada pulso. Em 2× remove 100%, sem inverter o movimento.",
+          "unit": "× do original",
+          "native_unit": "intensidade",
+          "min": 0.5,
+          "max": 2.0,
+          "step": 0.1,
+          "defaultValue": 1.0,
+          "hooks": [
+            {
+              "kind": "constant",
+              "methods": [
+                "onServerCastTick(Lnet/minecraft/world/level/Level;ILnet/minecraft/world/entity/LivingEntity;Lio/redspace/ironsspellbooks/api/magic/MagicData;)V"
+              ],
+              "values": [
+                0.5
+              ],
+              "type": "double",
+              "ordinal": 0
+            }
+          ],
+          "evidence": "A primeira constante 0.5 de onServerCastTick é o argumento linear de PhysicsMagic.dampBody; a segunda 0.5 é só halo e não é alterada.",
+          "mixin": "StasisLockTuningMixin"
+        },
+        {
+          "key": "angular_drag",
+          "label": "Freio do giro",
+          "help": "Multiplica a fração da velocidade angular removida a cada pulso; 1× mantém o freio original.",
+          "unit": "× do original",
+          "native_unit": "intensidade",
+          "min": 0.5,
+          "max": 2.0,
+          "step": 0.1,
+          "defaultValue": 1.0,
+          "hooks": [
+            {
+              "kind": "constant",
+              "methods": [
+                "onServerCastTick(Lnet/minecraft/world/level/Level;ILnet/minecraft/world/entity/LivingEntity;Lio/redspace/ironsspellbooks/api/magic/MagicData;)V"
+              ],
+              "values": [
+                0.4
+              ],
+              "type": "double",
+              "ordinal": null
+            }
+          ],
+          "evidence": "onServerCastTick passa 0.4 como freio angular de PhysicsMagic.dampBody, que soma -velocidade*fração.",
+          "mixin": "StasisLockTuningMixin"
+        }
+      ],
+      "callback_target": "com.ironsable.spells.StasisLockSpell",
+      "guarded_callbacks": [
+        "onServerCastTick(Lnet/minecraft/world/level/Level;ILnet/minecraft/world/entity/LivingEntity;Lio/redspace/ironsspellbooks/api/magic/MagicData;)V"
+      ]
+    },
+    {
+      "id": "ironsable:kinetic_barrier",
+      "target": "com.ironsable.spells.KineticBarrierSpell",
+      "name_pt_br": "Barreira Cinética",
+      "controls": [
+        {
+          "key": "field_radius",
+          "label": "Raio mínimo da barreira",
+          "help": "Amplia o raio mínimo do campo. A barreira sempre mantém o tamanho necessário para envolver a estrutura.",
+          "unit": "× do original",
+          "native_unit": "blocos",
+          "min": 1.0,
+          "max": 2.0,
+          "step": 0.1,
+          "defaultValue": 1.0,
+          "hooks": [
+            {
+              "kind": "constant",
+              "methods": [
+                "shieldRadius(Ldev/ryanhcode/sable/sublevel/ServerSubLevel;I)D"
+              ],
+              "values": [
+                10.0,
+                2.0
+              ],
+              "type": "double",
+              "ordinal": null
+            }
+          ],
+          "evidence": "shieldRadius retorna max((10+2*(nível-1))*fator, hullRadius+3); repelIntruders e broadcastShield usam o mesmo resultado.",
+          "mixin": "KineticBarrierTuningMixin"
+        },
+        {
+          "key": "repulsion_strength",
+          "label": "Força de repulsão",
+          "help": "Multiplica o impulso que afasta outras estruturas, mantendo a compensação nativa de massa.",
+          "unit": "× do original",
+          "native_unit": "intensidade",
+          "min": 0.5,
+          "max": 2.0,
+          "step": 0.1,
+          "defaultValue": 1.0,
+          "hooks": [
+            {
+              "kind": "constant",
+              "methods": [
+                "repelIntruders(Lnet/minecraft/server/level/ServerLevel;Ldev/ryanhcode/sable/sublevel/ServerSubLevel;Lnet/minecraft/world/phys/Vec3;DI)V"
+              ],
+              "values": [
+                0.35,
+                0.08
+              ],
+              "type": "double",
+              "ordinal": null
+            }
+          ],
+          "evidence": "repelIntruders aplica (0.35+0.08*(nível-1))*falloff*massCompensation por PhysicsMagic.impulseOnBody.",
+          "mixin": "KineticBarrierTuningMixin"
+        }
+      ],
+      "callback_target": "com.ironsable.spells.KineticBarrierSpell",
+      "guarded_callbacks": [
+        "onServerCastTick(Lnet/minecraft/world/level/Level;ILnet/minecraft/world/entity/LivingEntity;Lio/redspace/ironsspellbooks/api/magic/MagicData;)V"
+      ]
+    },
+    {
+      "id": "ironsable:elastic_tether",
+      "target": "com.ironsable.spells.ElasticTetherSpell",
+      "name_pt_br": "Vínculo Elástico",
+      "controls": [
+        {
+          "key": "target_range",
+          "label": "Alcance dos pontos",
+          "help": "Multiplica a distância para selecionar cada ponto do vínculo entre estruturas ou terreno.",
+          "unit": "× do original",
+          "native_unit": "blocos",
+          "min": 0.5,
+          "max": 2.0,
+          "step": 0.1,
+          "defaultValue": 1.0,
+          "hooks": [
+            {
+              "kind": "constant",
+              "methods": [
+                "aimAndStick(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/LivingEntity;I)V"
+              ],
+              "values": [
+                60.0,
+                20.0
+              ],
+              "type": "double",
+              "ordinal": null
+            }
+          ],
+          "evidence": "aimAndStick envia 60+20*(nível-1) a SpellAim.pick antes de selecionar/vincular as âncoras.",
+          "mixin": "ElasticTetherTuningMixin"
+        },
+        {
+          "key": "bond_duration",
+          "label": "Duração do vínculo",
+          "help": "Multiplica os 8 segundos do vínculo concluído. A duração é gravada no vínculo ao conectar o segundo ponto.",
+          "unit": "× do original",
+          "native_unit": "ticks",
+          "min": 0.5,
+          "max": 2.0,
+          "step": 0.1,
+          "defaultValue": 1.0,
+          "hooks": [
+            {
+              "kind": "constant",
+              "methods": [
+                "aimAndStick(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/LivingEntity;I)V"
+              ],
+              "values": [
+                160
+              ],
+              "type": "int",
+              "ordinal": null
+            }
+          ],
+          "evidence": "aimAndStick passa 160 ticks a GlueBonds.link; o Bond guarda ticksLeft e o servidor o decrementa sem reler o livro.",
+          "mixin": "ElasticTetherTuningMixin"
+        }
+      ],
+      "callback_target": "com.ironsable.spells.ElasticTetherSpell",
+      "guarded_callbacks": [
+        "onCast(Lnet/minecraft/world/level/Level;ILnet/minecraft/world/entity/LivingEntity;Lio/redspace/ironsspellbooks/api/spells/CastSource;Lio/redspace/ironsspellbooks/api/magic/MagicData;)V"
+      ]
+    },
+    {
+      "id": "ironsable:puppet_chains",
+      "target": "com.ironsable.core.ChainRules",
+      "name_pt_br": "Correntes de Marionete",
+      "controls": [
+        {
+          "key": "hold_duration",
+          "label": "Duração máxima da captura",
+          "help": "Multiplica o limite de captura do nível. A duração é fixada quando a corrente nasce e a canalização acompanha esse limite.",
+          "unit": "× do original",
+          "native_unit": "ticks",
+          "min": 0.5,
+          "max": 2.0,
+          "step": 0.1,
+          "defaultValue": 1.0,
+          "hooks": [
+            {
+              "kind": "return",
+              "methods": [
+                "holdTicks(I)I"
+              ],
+              "type": "int",
+              "caster": false,
+              "static": true
+            }
+          ],
+          "evidence": "PuppetChains$Grip.<init> guarda ChainRules.holdTicks no campo final holdTicks; PuppetChains.hold compara phaseTicks com esse campo. castTicks usa o mesmo getter mais 20 ticks de voo.",
+          "mixin": "PuppetChainsTuningMixin"
+        }
+      ],
+      "callback_target": "com.ironsable.spells.PuppetChainsSpell",
+      "guarded_callbacks": [
+        "onServerCastTick(Lnet/minecraft/world/level/Level;ILnet/minecraft/world/entity/LivingEntity;Lio/redspace/ironsspellbooks/api/magic/MagicData;)V"
+      ]
+    },
+    {
+      "id": "wind_spellbooks:wind_jump",
+      "target": "net.raptorzizi.wind_spellbooks.spells.wind.WindJumpSpell",
+      "name_pt_br": "Salto do Vento",
+      "controls": [
+        {
+          "key": "jump_strength",
+          "label": "Força do salto",
+          "help": "Multiplica o impulso de lançamento, incluindo a componente vertical. Não altera o tempo de queda lenta.",
+          "unit": "× do original",
+          "native_unit": "intensidade",
+          "min": 0.5,
+          "max": 2.0,
+          "step": 0.1,
+          "defaultValue": 1.0,
+          "hooks": [
+            {
+              "kind": "return",
+              "methods": [
+                "getJumpStrength(ILnet/minecraft/world/entity/LivingEntity;)F"
+              ],
+              "type": "float",
+              "caster": true,
+              "static": false
+            }
+          ],
+          "evidence": "onCast escala o vetor de salto com getJumpStrength, grava ImpulseCastData e aplica setDeltaMovement no servidor.",
+          "mixin": "WindJumpTuningMixin"
+        },
+        {
+          "key": "slow_fall_duration",
+          "label": "Duração da queda lenta",
+          "help": "Multiplica a duração do efeito de queda lenta aplicado no lançamento; 1× mantém 100 ticks por nível.",
+          "unit": "× do original",
+          "native_unit": "ticks",
+          "min": 0.5,
+          "max": 2.0,
+          "step": 0.1,
+          "defaultValue": 1.0,
+          "hooks": [
+            {
+              "kind": "return",
+              "methods": [
+                "getFloatDuration(ILnet/minecraft/world/entity/LivingEntity;)I"
+              ],
+              "type": "int",
+              "caster": true,
+              "static": false
+            }
+          ],
+          "evidence": "onCast usa getFloatDuration nos dois MobEffectInstance de SLOW_FALLING nativos; os valores ficam armazenados nos efeitos.",
+          "mixin": "WindJumpTuningMixin"
+        }
+      ],
+      "callback_target": "net.raptorzizi.wind_spellbooks.spells.wind.WindJumpSpell",
+      "guarded_callbacks": [
+        "onCast(Lnet/minecraft/world/level/Level;ILnet/minecraft/world/entity/LivingEntity;Lio/redspace/ironsspellbooks/api/spells/CastSource;Lio/redspace/ironsspellbooks/api/magic/MagicData;)V"
+      ]
+    },
+    {
+      "id": "wind_spellbooks:tornado",
+      "target": "net.raptorzizi.wind_spellbooks.spells.wind.TornadoSpell",
+      "name_pt_br": "Tornado",
+      "controls": [
+        {
+          "key": "tornado_radius",
+          "label": "Raio do tornado",
+          "help": "Multiplica o raio nativo de atração do tornado. Mantém a física e a aparência já usadas pelo addon.",
+          "unit": "× do original",
+          "native_unit": "blocos",
+          "min": 0.5,
+          "max": 2.0,
+          "step": 0.1,
+          "defaultValue": 1.0,
+          "hooks": [
+            {
+              "kind": "return",
+              "methods": [
+                "getRadius(ILnet/minecraft/world/entity/LivingEntity;)F"
+              ],
+              "type": "float",
+              "caster": true,
+              "static": false
+            }
+          ],
+          "evidence": "onCast chama TornadoEntity.setRadius(getRadius), capturando o valor antes de adicionar a entidade ao servidor.",
+          "mixin": "TornadoTuningMixin"
+        },
+        {
+          "key": "tornado_damage",
+          "label": "Dano do tornado",
+          "help": "Multiplica o dano nativo de cada acerto do tornado; não altera a frequência dos acertos.",
+          "unit": "× do original",
+          "native_unit": "pontos",
+          "min": 0.5,
+          "max": 2.0,
+          "step": 0.1,
+          "defaultValue": 1.0,
+          "hooks": [
+            {
+              "kind": "return",
+              "methods": [
+                "getDamage(ILnet/minecraft/world/entity/LivingEntity;)F"
+              ],
+              "type": "float",
+              "caster": true,
+              "static": false
+            }
+          ],
+          "evidence": "onCast chama TornadoEntity.setDamage(getDamage); a entidade usa o campo damage no dano posterior.",
+          "mixin": "TornadoTuningMixin"
+        },
+        {
+          "key": "tornado_duration",
+          "label": "Duração do tornado",
+          "help": "Multiplica o tempo de existência do tornado nativo, fixado no lançamento.",
+          "unit": "× do original",
+          "native_unit": "ticks",
+          "min": 0.5,
+          "max": 2.0,
+          "step": 0.1,
+          "defaultValue": 1.0,
+          "hooks": [
+            {
+              "kind": "return",
+              "methods": [
+                "getDuration(I)I"
+              ],
+              "type": "int",
+              "caster": false,
+              "static": false
+            }
+          ],
+          "evidence": "onCast chama TornadoEntity.setDuration(getDuration); a entidade guarda o tempo e se remove pelo limite nativo.",
+          "mixin": "TornadoTuningMixin"
+        }
+      ],
+      "callback_target": "net.raptorzizi.wind_spellbooks.spells.wind.TornadoSpell",
+      "guarded_callbacks": [
+        "onCast(Lnet/minecraft/world/level/Level;ILnet/minecraft/world/entity/LivingEntity;Lio/redspace/ironsspellbooks/api/spells/CastSource;Lio/redspace/ironsspellbooks/api/magic/MagicData;)V"
+      ]
+    },
+    {
+      "id": "wind_spellbooks:iron_slash",
+      "target": "net.raptorzizi.wind_spellbooks.spells.wind.IronSlashSpell",
+      "name_pt_br": "Corte de Ferro",
+      "controls": [
+        {
+          "key": "dash_distance",
+          "label": "Distância da investida",
+          "help": "Multiplica a distância de mira usada pela investida e pelo corte. A verificação nativa de obstáculos continua ativa.",
+          "unit": "× do original",
+          "native_unit": "blocos",
+          "min": 0.5,
+          "max": 2.0,
+          "step": 0.1,
+          "defaultValue": 1.0,
+          "hooks": [
+            {
+              "kind": "return",
+              "methods": [
+                "getDistance(ILnet/minecraft/world/entity/LivingEntity;)F"
+              ],
+              "type": "float",
+              "caster": true,
+              "static": false
+            }
+          ],
+          "evidence": "onCast usa getDistance no raycast/clip do destino, cria IronSlashEntity no segmento e realiza performDash.",
+          "mixin": "IronSlashTuningMixin"
+        },
+        {
+          "key": "damage",
+          "label": "Dano do corte",
+          "help": "Multiplica o dano enviado à entidade do corte, incluindo as condições elementais do addon.",
+          "unit": "× do original",
+          "native_unit": "pontos",
+          "min": 0.5,
+          "max": 2.0,
+          "step": 0.1,
+          "defaultValue": 1.0,
+          "hooks": [
+            {
+              "kind": "return",
+              "methods": [
+                "getDamage(ILnet/minecraft/world/entity/LivingEntity;)F"
+              ],
+              "type": "float",
+              "caster": true,
+              "static": false
+            }
+          ],
+          "evidence": "onCast passa getDamage ao construtor de IronSlashEntity antes de adicioná-la ao servidor.",
+          "mixin": "IronSlashTuningMixin"
+        }
+      ],
+      "callback_target": "net.raptorzizi.wind_spellbooks.spells.wind.IronSlashSpell",
+      "guarded_callbacks": [
+        "onCast(Lnet/minecraft/world/level/Level;ILnet/minecraft/world/entity/LivingEntity;Lio/redspace/ironsspellbooks/api/spells/CastSource;Lio/redspace/ironsspellbooks/api/magic/MagicData;)V",
+        "onServerCastTick(Lnet/minecraft/world/level/Level;ILnet/minecraft/world/entity/LivingEntity;Lio/redspace/ironsspellbooks/api/magic/MagicData;)V"
+      ]
+    },
+    {
+      "id": "wind_spellbooks:aeropic",
+      "target": "net.raptorzizi.wind_spellbooks.spells.wind.AeropicSpell",
+      "name_pt_br": "Aeropic",
+      "controls": [
+        {
+          "key": "damage",
+          "label": "Dano da acrobacia",
+          "help": "Multiplica o dano que a acrobacia grava no efeito nativo; o addon arredonda esse dano para inteiro.",
+          "unit": "× do original",
+          "native_unit": "pontos",
+          "min": 0.5,
+          "max": 2.0,
+          "step": 0.1,
+          "defaultValue": 1.0,
+          "hooks": [
+            {
+              "kind": "return",
+              "methods": [
+                "getDamage(ILnet/minecraft/world/entity/LivingEntity;)F"
+              ],
+              "type": "float",
+              "caster": true,
+              "static": false
+            }
+          ],
+          "evidence": "onCast aplica ACROBATICS com amplifier=getDamageInt; getDamageInt chama getDamage uma vez e trunca o resultado.",
+          "mixin": "AeropicTuningMixin"
+        },
+        {
+          "key": "dash_strength",
+          "label": "Força da investida",
+          "help": "Multiplica o impulso direcional da acrobacia. Mantém o pequeno impulso vertical nativo e a mistura com o movimento atual.",
+          "unit": "× do original",
+          "native_unit": "intensidade",
+          "min": 0.5,
+          "max": 2.0,
+          "step": 0.1,
+          "defaultValue": 1.0,
+          "hooks": [
+            {
+              "kind": "constant",
+              "methods": [
+                "onCast(Lnet/minecraft/world/level/Level;ILnet/minecraft/world/entity/LivingEntity;Lio/redspace/ironsspellbooks/api/spells/CastSource;Lio/redspace/ironsspellbooks/api/magic/MagicData;)V"
+              ],
+              "values": [
+                3.0
+              ],
+              "type": "float",
+              "ordinal": null
+            }
+          ],
+          "evidence": "onCast escala o vetor de mira por 3*((15+spellPower)/20), aplica correção vertical e mistura com a velocidade atual antes de setDeltaMovement. getRecastCount é apenas informação/validação e não foi exposto.",
+          "mixin": "AeropicTuningMixin"
+        }
+      ],
+      "callback_target": "net.raptorzizi.wind_spellbooks.spells.wind.AeropicSpell",
+      "guarded_callbacks": [
+        "onCast(Lnet/minecraft/world/level/Level;ILnet/minecraft/world/entity/LivingEntity;Lio/redspace/ironsspellbooks/api/spells/CastSource;Lio/redspace/ironsspellbooks/api/magic/MagicData;)V"
+      ]
+    },
+    {
+      "id": "wind_spellbooks:almighty_push",
+      "target": "net.raptorzizi.wind_spellbooks.spells.wind.AlmightyPushSpell",
+      "name_pt_br": "Empurrão Todo Poderoso",
+      "controls": [
+        {
+          "key": "field_radius",
+          "label": "Raio do campo",
+          "help": "Multiplica o raio do campo que afasta criaturas próximas.",
+          "unit": "× do original",
+          "native_unit": "blocos",
+          "min": 0.5,
+          "max": 2.0,
+          "step": 0.1,
+          "defaultValue": 1.0,
+          "hooks": [
+            {
+              "kind": "return",
+              "methods": [
+                "getRange(ILnet/minecraft/world/entity/LivingEntity;)F"
+              ],
+              "type": "float",
+              "caster": true,
+              "static": false
+            }
+          ],
+          "evidence": "onCast chama AlmightyPushEntity.setRadius(getRange) antes de adicionar a entidade ao servidor.",
+          "mixin": "AlmightyPushTuningMixin"
+        },
+        {
+          "key": "push_strength",
+          "label": "Força do empurrão",
+          "help": "Multiplica a força de empurrão guardada no campo; a física do addon continua a aplicar o impulso.",
+          "unit": "× do original",
+          "native_unit": "intensidade",
+          "min": 0.5,
+          "max": 2.0,
+          "step": 0.1,
+          "defaultValue": 1.0,
+          "hooks": [
+            {
+              "kind": "return",
+              "methods": [
+                "getStrength(ILnet/minecraft/world/entity/LivingEntity;)F"
+              ],
+              "type": "float",
+              "caster": true,
+              "static": false
+            }
+          ],
+          "evidence": "onCast grava AlmightyPushEntity.strength=getStrength para os impulsos posteriores da entidade.",
+          "mixin": "AlmightyPushTuningMixin"
+        },
+        {
+          "key": "field_duration",
+          "label": "Duração do campo",
+          "help": "Multiplica o tempo de existência do campo, fixado ao conjurar.",
+          "unit": "× do original",
+          "native_unit": "ticks",
+          "min": 0.5,
+          "max": 2.0,
+          "step": 0.1,
+          "defaultValue": 1.0,
+          "hooks": [
+            {
+              "kind": "return",
+              "methods": [
+                "getDuration(I)I"
+              ],
+              "type": "int",
+              "caster": false,
+              "static": false
+            }
+          ],
+          "evidence": "onCast chama AlmightyPushEntity.setLifetime(getDuration); o tempo fica guardado na entidade.",
+          "mixin": "AlmightyPushTuningMixin"
+        }
+      ],
+      "callback_target": "net.raptorzizi.wind_spellbooks.spells.wind.AlmightyPushSpell",
+      "guarded_callbacks": [
+        "onCast(Lnet/minecraft/world/level/Level;ILnet/minecraft/world/entity/LivingEntity;Lio/redspace/ironsspellbooks/api/spells/CastSource;Lio/redspace/ironsspellbooks/api/magic/MagicData;)V"
+      ]
+    },
+    {
+      "id": "wind_spellbooks:wind_blade",
+      "target": "net.raptorzizi.wind_spellbooks.spells.wind.WindBladeSpell",
+      "name_pt_br": "Lâmina do Vento",
+      "controls": [
+        {
+          "key": "damage",
+          "label": "Dano da lâmina",
+          "help": "Multiplica o dano gravado no projétil da lâmina de vento.",
+          "unit": "× do original",
+          "native_unit": "pontos",
+          "min": 0.5,
+          "max": 2.0,
+          "step": 0.1,
+          "defaultValue": 1.0,
+          "hooks": [
+            {
+              "kind": "return",
+              "methods": [
+                "getDamage(ILnet/minecraft/world/entity/LivingEntity;)F"
+              ],
+              "type": "float",
+              "caster": true,
+              "static": false
+            }
+          ],
+          "evidence": "onCast chama WindBladeProjectile.setDamage(getDamage) antes de lançar e adicionar o projétil ao servidor.",
+          "mixin": "WindBladeTuningMixin"
+        }
+      ],
+      "callback_target": "net.raptorzizi.wind_spellbooks.spells.wind.WindBladeSpell",
+      "guarded_callbacks": [
+        "onCast(Lnet/minecraft/world/level/Level;ILnet/minecraft/world/entity/LivingEntity;Lio/redspace/ironsspellbooks/api/spells/CastSource;Lio/redspace/ironsspellbooks/api/magic/MagicData;)V"
+      ]
+    },
+    {
+      "id": "wind_spellbooks:tailwind",
+      "target": "net.raptorzizi.wind_spellbooks.spells.wind.TailwindSpell",
+      "name_pt_br": "Vento de Cauda",
+      "controls": [
+        {
+          "key": "effect_duration",
+          "label": "Duração do efeito",
+          "help": "Multiplica a duração do efeito nativo de vento de cauda; mantém os bônus correspondentes ao nível original.",
+          "unit": "× do original",
+          "native_unit": "ticks",
+          "min": 0.5,
+          "max": 2.0,
+          "step": 0.1,
+          "defaultValue": 1.0,
+          "hooks": [
+            {
+              "kind": "constant",
+              "methods": [
+                "onCast(Lnet/minecraft/world/level/Level;ILnet/minecraft/world/entity/LivingEntity;Lio/redspace/ironsspellbooks/api/spells/CastSource;Lio/redspace/ironsspellbooks/api/magic/MagicData;)V"
+              ],
+              "values": [
+                20.0
+              ],
+              "type": "float",
+              "ordinal": null
+            }
+          ],
+          "evidence": "onCast cria MobEffectInstance(TAILWIND,(int)(getSpellPower*20),nível-1,...). Altera só o multiplicador de duração usado nesse construtor.",
+          "mixin": "TailwindTuningMixin"
+        }
+      ],
+      "callback_target": "net.raptorzizi.wind_spellbooks.spells.wind.TailwindSpell",
+      "guarded_callbacks": [
+        "onCast(Lnet/minecraft/world/level/Level;ILnet/minecraft/world/entity/LivingEntity;Lio/redspace/ironsspellbooks/api/spells/CastSource;Lio/redspace/ironsspellbooks/api/magic/MagicData;)V"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "target": {
+    "cpu": "Ryzen 5 3500",
+    "ram_gb": 16,
+    "gpu": "RX 560 4 GB"
+  },
+  "settings": {
+    "minecraftinstance.json": {
+      "isMemoryOverride": true,
+      "allocatedMemory": 8192
+    },
+    "options.txt": {
+      "renderDistance": "6",
+      "simulationDistance": "6",
+      "particles": "1"
+    },
+    "config/iris.properties": {
+      "enableShaders": "true",
+      "shaderPack": "BSL_v10.1.1 + Clrwl_1.0.5.zip"
+    },
+    "shaderpacks/BSL_v10.1.1 + Clrwl_1.0.5.zip.txt": {
+      "AO": "false",
+      "LIGHT_SHAFT": "false",
+      "SHADOW": "true",
+      "SHADOW_COLOR": "false",
+      "SHADOW_FILTER": "false",
+      "shadowMapResolution": "1024",
+      "shadowDistance": "128.0",
+      "CLOUDS": "1",
+      "REFLECTION": "1",
+      "REFLECTION_TRANSLUCENT": "false",
+      "REFLECTION_LOD": "0",
+      "ADVANCED_MATERIALS": "false",
+      "PARALLAX": "false",
+      "WATER_PARALLAX": "false",
+      "MULTICOLORED_BLOCKLIGHT": "false",
+      "DOF": "false",
+      "MOTION_BLUR": "false",
+      "FXAA": "true",
+      "TAA": "false",
+      "DYNAMIC_HANDLIGHT": "2"
+    },
+    "config/DistantHorizons.toml": {
+      "numberOfThreads": "2",
+      "threadRunTimeRatio": "\"0.5\"",
+      "lodChunkRenderDistanceRadius": "50",
+      "horizontalQuality": "\"MEDIUM\"",
+      "verticalQuality": "\"MEDIUM\"",
+      "maxHorizontalResolution": "\"TWO_BLOCKS\"",
+      "lodBiomeBlending": "0",
+      "vanillaFadeMode": "\"SINGLE_PASS\""
+    },
+    "config/sodiumdynamiclights-client.toml": {
+      "mode": "\"FAST\"",
+      "self": "false"
+    },
+    "config/sound_physics_remastered/soundphysics.properties": {
+      "environment_evaluation_ray_count": "16",
+      "environment_evaluation_ray_bounces": "2"
+    },
+    "config/particular-common.toml": {
+      "fallingLeaves": "false"
+    }
+  },
+  "protected_files": 787
+}

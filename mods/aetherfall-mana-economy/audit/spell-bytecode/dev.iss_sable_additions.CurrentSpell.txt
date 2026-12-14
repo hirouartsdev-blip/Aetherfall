@@ -1,0 +1,205 @@
+Compiled from "CurrentSpell.java"
+public final class dev.iss_sable_additions.CurrentSpell extends io.redspace.ironsspellbooks.api.spells.AbstractSpell {
+  private final boolean draft;
+
+  private final io.redspace.ironsspellbooks.api.config.DefaultConfig config;
+
+  public dev.iss_sable_additions.CurrentSpell(boolean);
+    Code:
+       0: aload_0
+       1: invokespecial #1                  // Method io/redspace/ironsspellbooks/api/spells/AbstractSpell."<init>":()V
+       4: aload_0
+       5: iload_1
+       6: putfield      #7                  // Field draft:Z
+       9: aload_0
+      10: new           #13                 // class io/redspace/ironsspellbooks/api/config/DefaultConfig
+      13: dup
+      14: invokespecial #15                 // Method io/redspace/ironsspellbooks/api/config/DefaultConfig."<init>":()V
+      17: iload_1
+      18: ifeq          27
+      21: getstatic     #16                 // Field io/redspace/ironsspellbooks/api/spells/SpellRarity.UNCOMMON:Lio/redspace/ironsspellbooks/api/spells/SpellRarity;
+      24: goto          30
+      27: getstatic     #22                 // Field io/redspace/ironsspellbooks/api/spells/SpellRarity.RARE:Lio/redspace/ironsspellbooks/api/spells/SpellRarity;
+      30: invokevirtual #25                 // Method io/redspace/ironsspellbooks/api/config/DefaultConfig.setMinRarity:(Lio/redspace/ironsspellbooks/api/spells/SpellRarity;)Lio/redspace/ironsspellbooks/api/config/DefaultConfig;
+      33: invokestatic  #29                 // Method dev/iss_sable_additions/LocalWind.windSchool:()Lnet/minecraft/resources/ResourceLocation;
+      36: invokevirtual #35                 // Method io/redspace/ironsspellbooks/api/config/DefaultConfig.setSchoolResource:(Lnet/minecraft/resources/ResourceLocation;)Lio/redspace/ironsspellbooks/api/config/DefaultConfig;
+      39: iconst_5
+      40: invokevirtual #39                 // Method io/redspace/ironsspellbooks/api/config/DefaultConfig.setMaxLevel:(I)Lio/redspace/ironsspellbooks/api/config/DefaultConfig;
+      43: iload_1
+      44: ifeq          51
+      47: dconst_1
+      48: goto          54
+      51: ldc2_w        #43                 // double 3.0d
+      54: invokevirtual #45                 // Method io/redspace/ironsspellbooks/api/config/DefaultConfig.setCooldownSeconds:(D)Lio/redspace/ironsspellbooks/api/config/DefaultConfig;
+      57: invokevirtual #49                 // Method io/redspace/ironsspellbooks/api/config/DefaultConfig.build:()Lio/redspace/ironsspellbooks/api/config/DefaultConfig;
+      60: putfield      #53                 // Field config:Lio/redspace/ironsspellbooks/api/config/DefaultConfig;
+      63: aload_0
+      64: iload_1
+      65: ifeq          72
+      68: iconst_3
+      69: goto          74
+      72: bipush        30
+      74: putfield      #57                 // Field baseManaCost:I
+      77: aload_0
+      78: iload_1
+      79: ifeq          86
+      82: iconst_1
+      83: goto          87
+      86: iconst_5
+      87: putfield      #61                 // Field manaCostPerLevel:I
+      90: aload_0
+      91: bipush        8
+      93: putfield      #64                 // Field baseSpellPower:I
+      96: aload_0
+      97: iconst_3
+      98: putfield      #67                 // Field spellPowerPerLevel:I
+     101: aload_0
+     102: iload_1
+     103: ifeq          111
+     106: bipush        100
+     108: goto          112
+     111: iconst_0
+     112: putfield      #70                 // Field castTime:I
+     115: return
+
+  public net.minecraft.resources.ResourceLocation getSpellResource();
+    Code:
+       0: aload_0
+       1: getfield      #7                  // Field draft:Z
+       4: ifeq          12
+       7: ldc           #73                 // String wind_draft
+       9: goto          14
+      12: ldc           #75                 // String sailing_wind
+      14: invokestatic  #77                 // Method dev/iss_sable_additions/LocalWind.id:(Ljava/lang/String;)Lnet/minecraft/resources/ResourceLocation;
+      17: areturn
+
+  public io.redspace.ironsspellbooks.api.config.DefaultConfig getDefaultConfig();
+    Code:
+       0: aload_0
+       1: getfield      #53                 // Field config:Lio/redspace/ironsspellbooks/api/config/DefaultConfig;
+       4: areturn
+
+  public io.redspace.ironsspellbooks.api.spells.CastType getCastType();
+    Code:
+       0: aload_0
+       1: getfield      #7                  // Field draft:Z
+       4: ifeq          13
+       7: getstatic     #81                 // Field io/redspace/ironsspellbooks/api/spells/CastType.CONTINUOUS:Lio/redspace/ironsspellbooks/api/spells/CastType;
+      10: goto          16
+      13: getstatic     #87                 // Field io/redspace/ironsspellbooks/api/spells/CastType.INSTANT:Lio/redspace/ironsspellbooks/api/spells/CastType;
+      16: areturn
+
+  public java.util.List<net.minecraft.network.chat.MutableComponent> getUniqueInfo(int, net.minecraft.world.entity.LivingEntity);
+    Code:
+       0: new           #90                 // class java/util/ArrayList
+       3: dup
+       4: invokespecial #92                 // Method java/util/ArrayList."<init>":()V
+       7: astore_3
+       8: aload_3
+       9: ldc           #93                 // String ui.iss_sable_additions.strength
+      11: iconst_1
+      12: anewarray     #95                 // class java/lang/Object
+      15: dup
+      16: iconst_0
+      17: aload_0
+      18: getfield      #7                  // Field draft:Z
+      21: ifeq          31
+      24: iload_1
+      25: invokestatic  #97                 // Method dev/iss_sable_additions/Current.strength:(I)D
+      28: goto          35
+      31: iload_1
+      32: invokestatic  #103                // Method dev/iss_sable_additions/Current.sailing_windStrength:(I)D
+      35: d2i
+      36: invokestatic  #106                // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+      39: aastore
+      40: invokestatic  #112                // InterfaceMethod net/minecraft/network/chat/Component.translatable:(Ljava/lang/String;[Ljava/lang/Object;)Lnet/minecraft/network/chat/MutableComponent;
+      43: invokevirtual #118                // Method java/util/ArrayList.add:(Ljava/lang/Object;)Z
+      46: pop
+      47: aload_3
+      48: aload_0
+      49: getfield      #7                  // Field draft:Z
+      52: ifeq          60
+      55: ldc           #122                // String ui.iss_sable_additions.draft_shape
+      57: goto          62
+      60: ldc           #124                // String ui.iss_sable_additions.sailing_wind_shape
+      62: invokestatic  #126                // InterfaceMethod net/minecraft/network/chat/Component.translatable:(Ljava/lang/String;)Lnet/minecraft/network/chat/MutableComponent;
+      65: invokevirtual #118                // Method java/util/ArrayList.add:(Ljava/lang/Object;)Z
+      68: pop
+      69: invokestatic  #129                // Method dev/iss_sable_additions/Currents.windModPresent:()Z
+      72: ifne          85
+      75: aload_3
+      76: ldc           #135                // String ui.iss_sable_additions.wind_steering
+      78: invokestatic  #126                // InterfaceMethod net/minecraft/network/chat/Component.translatable:(Ljava/lang/String;)Lnet/minecraft/network/chat/MutableComponent;
+      81: invokevirtual #118                // Method java/util/ArrayList.add:(Ljava/lang/Object;)Z
+      84: pop
+      85: aload_3
+      86: areturn
+
+  public void onCast(net.minecraft.world.level.Level, int, net.minecraft.world.entity.LivingEntity, io.redspace.ironsspellbooks.api.spells.CastSource, io.redspace.ironsspellbooks.api.magic.MagicData);
+    Code:
+       0: aload_1
+       1: instanceof    #137                // class net/minecraft/server/level/ServerLevel
+       4: ifeq          24
+       7: aload_1
+       8: checkcast     #137                // class net/minecraft/server/level/ServerLevel
+      11: astore        6
+      13: aload         6
+      15: aload_3
+      16: iload_2
+      17: aload_0
+      18: getfield      #7                  // Field draft:Z
+      21: invokestatic  #139                // Method dev/iss_sable_additions/Currents.cast:(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/LivingEntity;IZ)V
+      24: aload_0
+      25: getfield      #7                  // Field draft:Z
+      28: ifne          42
+      31: aload_0
+      32: aload_1
+      33: iload_2
+      34: aload_3
+      35: aload         4
+      37: aload         5
+      39: invokespecial #143                // Method io/redspace/ironsspellbooks/api/spells/AbstractSpell.onCast:(Lnet/minecraft/world/level/Level;ILnet/minecraft/world/entity/LivingEntity;Lio/redspace/ironsspellbooks/api/spells/CastSource;Lio/redspace/ironsspellbooks/api/magic/MagicData;)V
+      42: return
+
+  public void onServerCastTick(net.minecraft.world.level.Level, int, net.minecraft.world.entity.LivingEntity, io.redspace.ironsspellbooks.api.magic.MagicData);
+    Code:
+       0: aload_0
+       1: getfield      #7                  // Field draft:Z
+       4: ifeq          28
+       7: aload_1
+       8: instanceof    #137                // class net/minecraft/server/level/ServerLevel
+      11: ifeq          28
+      14: aload_1
+      15: checkcast     #137                // class net/minecraft/server/level/ServerLevel
+      18: astore        5
+      20: aload         5
+      22: aload_3
+      23: iload_2
+      24: iconst_1
+      25: invokestatic  #139                // Method dev/iss_sable_additions/Currents.cast:(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/LivingEntity;IZ)V
+      28: return
+
+  public void onServerCastComplete(net.minecraft.world.level.Level, int, net.minecraft.world.entity.LivingEntity, io.redspace.ironsspellbooks.api.magic.MagicData, boolean);
+    Code:
+       0: aload_0
+       1: getfield      #7                  // Field draft:Z
+       4: ifeq          29
+       7: aload_1
+       8: instanceof    #137                // class net/minecraft/server/level/ServerLevel
+      11: ifeq          29
+      14: aload_1
+      15: checkcast     #137                // class net/minecraft/server/level/ServerLevel
+      18: astore        6
+      20: aload         6
+      22: aload_3
+      23: invokevirtual #147                // Method net/minecraft/world/entity/LivingEntity.getUUID:()Ljava/util/UUID;
+      26: invokestatic  #153                // Method dev/iss_sable_additions/Currents.removeDraft:(Lnet/minecraft/server/level/ServerLevel;Ljava/util/UUID;)V
+      29: aload_0
+      30: aload_1
+      31: iload_2
+      32: aload_3
+      33: aload         4
+      35: iload         5
+      37: invokespecial #157                // Method io/redspace/ironsspellbooks/api/spells/AbstractSpell.onServerCastComplete:(Lnet/minecraft/world/level/Level;ILnet/minecraft/world/entity/LivingEntity;Lio/redspace/ironsspellbooks/api/magic/MagicData;Z)V
+      40: return
+}

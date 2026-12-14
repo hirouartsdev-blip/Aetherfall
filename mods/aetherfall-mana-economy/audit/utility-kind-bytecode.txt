@@ -1,0 +1,215 @@
+Compiled from "UtilitySpell.java"
+public final class dev.iss_sable_additions.utility.UtilitySpell$Kind extends java.lang.Enum<dev.iss_sable_additions.utility.UtilitySpell$Kind> {
+  public static final dev.iss_sable_additions.utility.UtilitySpell$Kind BOARDING;
+
+  public static final dev.iss_sable_additions.utility.UtilitySpell$Kind FEATHER;
+
+  public static final dev.iss_sable_additions.utility.UtilitySpell$Kind PHANTOM;
+
+  public static final dev.iss_sable_additions.utility.UtilitySpell$Kind VEIL;
+
+  public final java.lang.String id;
+
+  final io.redspace.ironsspellbooks.api.spells.SpellRarity rarity;
+
+  final int mana;
+
+  final int manaStep;
+
+  final int castTicks;
+
+  final int cooldown;
+
+  private static final dev.iss_sable_additions.utility.UtilitySpell$Kind[] $VALUES;
+
+  public static dev.iss_sable_additions.utility.UtilitySpell$Kind[] values();
+    Code:
+       0: getstatic     #16                 // Field $VALUES:[Ldev/iss_sable_additions/utility/UtilitySpell$Kind;
+       3: invokevirtual #20                 // Method "[Ldev/iss_sable_additions/utility/UtilitySpell$Kind;".clone:()Ljava/lang/Object;
+       6: checkcast     #21                 // class "[Ldev/iss_sable_additions/utility/UtilitySpell$Kind;"
+       9: areturn
+
+  public static dev.iss_sable_additions.utility.UtilitySpell$Kind valueOf(java.lang.String);
+    Code:
+       0: ldc           #1                  // class dev/iss_sable_additions/utility/UtilitySpell$Kind
+       2: aload_0
+       3: invokestatic  #25                 // Method java/lang/Enum.valueOf:(Ljava/lang/Class;Ljava/lang/String;)Ljava/lang/Enum;
+       6: checkcast     #1                  // class dev/iss_sable_additions/utility/UtilitySpell$Kind
+       9: areturn
+
+  private dev.iss_sable_additions.utility.UtilitySpell$Kind(java.lang.String, io.redspace.ironsspellbooks.api.spells.SpellRarity, int, int, int, int);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: iload_2
+       3: invokespecial #31                 // Method java/lang/Enum."<init>":(Ljava/lang/String;I)V
+       6: aload_0
+       7: aload_3
+       8: putfield      #35                 // Field id:Ljava/lang/String;
+      11: aload_0
+      12: aload         4
+      14: putfield      #39                 // Field rarity:Lio/redspace/ironsspellbooks/api/spells/SpellRarity;
+      17: aload_0
+      18: iload         5
+      20: putfield      #43                 // Field mana:I
+      23: aload_0
+      24: iload         6
+      26: putfield      #47                 // Field manaStep:I
+      29: aload_0
+      30: iload         7
+      32: putfield      #50                 // Field castTicks:I
+      35: aload_0
+      36: iload         8
+      38: putfield      #53                 // Field cooldown:I
+      41: return
+
+  public int duration(int);
+    Code:
+       0: iload_1
+       1: i2l
+       2: iconst_1
+       3: iconst_3
+       4: invokestatic  #56                 // Method java/lang/Math.clamp:(JII)I
+       7: istore_2
+       8: aload_0
+       9: invokevirtual #62                 // Method ordinal:()I
+      12: tableswitch   { // 0 to 3
+                     0: 54
+                     1: 60
+                     2: 74
+                     3: 102
+               default: 44
+          }
+      44: new           #66                 // class java/lang/MatchException
+      47: dup
+      48: aconst_null
+      49: aconst_null
+      50: invokespecial #68                 // Method java/lang/MatchException."<init>":(Ljava/lang/String;Ljava/lang/Throwable;)V
+      53: athrow
+      54: sipush        400
+      57: goto          127
+      60: bipush        10
+      62: iconst_5
+      63: iload_2
+      64: iconst_1
+      65: isub
+      66: imul
+      67: iadd
+      68: bipush        20
+      70: imul
+      71: goto          127
+      74: iconst_3
+      75: newarray       int
+      77: dup
+      78: iconst_0
+      79: sipush        200
+      82: iastore
+      83: dup
+      84: iconst_1
+      85: sipush        240
+      88: iastore
+      89: dup
+      90: iconst_2
+      91: sipush        300
+      94: iastore
+      95: iload_2
+      96: iconst_1
+      97: isub
+      98: iaload
+      99: goto          127
+     102: iconst_3
+     103: newarray       int
+     105: dup
+     106: iconst_0
+     107: sipush        300
+     110: iastore
+     111: dup
+     112: iconst_1
+     113: sipush        440
+     116: iastore
+     117: dup
+     118: iconst_2
+     119: sipush        600
+     122: iastore
+     123: iload_2
+     124: iconst_1
+     125: isub
+     126: iaload
+     127: ireturn
+
+  private static dev.iss_sable_additions.utility.UtilitySpell$Kind[] $values();
+    Code:
+       0: iconst_4
+       1: anewarray     #1                  // class dev/iss_sable_additions/utility/UtilitySpell$Kind
+       4: dup
+       5: iconst_0
+       6: getstatic     #3                  // Field BOARDING:Ldev/iss_sable_additions/utility/UtilitySpell$Kind;
+       9: aastore
+      10: dup
+      11: iconst_1
+      12: getstatic     #7                  // Field FEATHER:Ldev/iss_sable_additions/utility/UtilitySpell$Kind;
+      15: aastore
+      16: dup
+      17: iconst_2
+      18: getstatic     #10                 // Field PHANTOM:Ldev/iss_sable_additions/utility/UtilitySpell$Kind;
+      21: aastore
+      22: dup
+      23: iconst_3
+      24: getstatic     #13                 // Field VEIL:Ldev/iss_sable_additions/utility/UtilitySpell$Kind;
+      27: aastore
+      28: areturn
+
+  static {};
+    Code:
+       0: new           #1                  // class dev/iss_sable_additions/utility/UtilitySpell$Kind
+       3: dup
+       4: ldc           #71                 // String BOARDING
+       6: iconst_0
+       7: ldc           #72                 // String boarding_wind
+       9: getstatic     #74                 // Field io/redspace/ironsspellbooks/api/spells/SpellRarity.RARE:Lio/redspace/ironsspellbooks/api/spells/SpellRarity;
+      12: bipush        60
+      14: iconst_0
+      15: bipush        30
+      17: bipush        30
+      19: invokespecial #79                 // Method "<init>":(Ljava/lang/String;ILjava/lang/String;Lio/redspace/ironsspellbooks/api/spells/SpellRarity;IIII)V
+      22: putstatic     #3                  // Field BOARDING:Ldev/iss_sable_additions/utility/UtilitySpell$Kind;
+      25: new           #1                  // class dev/iss_sable_additions/utility/UtilitySpell$Kind
+      28: dup
+      29: ldc           #82                 // String FEATHER
+      31: iconst_1
+      32: ldc           #83                 // String featherweight
+      34: getstatic     #74                 // Field io/redspace/ironsspellbooks/api/spells/SpellRarity.RARE:Lio/redspace/ironsspellbooks/api/spells/SpellRarity;
+      37: bipush        85
+      39: bipush        20
+      41: bipush        40
+      43: bipush        45
+      45: invokespecial #79                 // Method "<init>":(Ljava/lang/String;ILjava/lang/String;Lio/redspace/ironsspellbooks/api/spells/SpellRarity;IIII)V
+      48: putstatic     #7                  // Field FEATHER:Ldev/iss_sable_additions/utility/UtilitySpell$Kind;
+      51: new           #1                  // class dev/iss_sable_additions/utility/UtilitySpell$Kind
+      54: dup
+      55: ldc           #85                 // String PHANTOM
+      57: iconst_2
+      58: ldc           #86                 // String phantom_vessel
+      60: getstatic     #88                 // Field io/redspace/ironsspellbooks/api/spells/SpellRarity.EPIC:Lio/redspace/ironsspellbooks/api/spells/SpellRarity;
+      63: bipush        110
+      65: bipush        25
+      67: bipush        50
+      69: bipush        60
+      71: invokespecial #79                 // Method "<init>":(Ljava/lang/String;ILjava/lang/String;Lio/redspace/ironsspellbooks/api/spells/SpellRarity;IIII)V
+      74: putstatic     #10                 // Field PHANTOM:Ldev/iss_sable_additions/utility/UtilitySpell$Kind;
+      77: new           #1                  // class dev/iss_sable_additions/utility/UtilitySpell$Kind
+      80: dup
+      81: ldc           #91                 // String VEIL
+      83: iconst_3
+      84: ldc           #92                 // String veil_of_air
+      86: getstatic     #94                 // Field io/redspace/ironsspellbooks/api/spells/SpellRarity.LEGENDARY:Lio/redspace/ironsspellbooks/api/spells/SpellRarity;
+      89: sipush        140
+      92: bipush        30
+      94: bipush        60
+      96: bipush        90
+      98: invokespecial #79                 // Method "<init>":(Ljava/lang/String;ILjava/lang/String;Lio/redspace/ironsspellbooks/api/spells/SpellRarity;IIII)V
+     101: putstatic     #13                 // Field VEIL:Ldev/iss_sable_additions/utility/UtilitySpell$Kind;
+     104: invokestatic  #97                 // Method $values:()[Ldev/iss_sable_additions/utility/UtilitySpell$Kind;
+     107: putstatic     #16                 // Field $VALUES:[Ldev/iss_sable_additions/utility/UtilitySpell$Kind;
+     110: return
+}

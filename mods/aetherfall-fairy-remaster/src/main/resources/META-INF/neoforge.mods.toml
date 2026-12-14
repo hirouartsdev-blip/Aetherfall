@@ -1,0 +1,35 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="All Rights Reserved"
+[[mods]]
+modId="aetherfall_fairy_remaster"
+version="${version}"
+displayName="Aetherfall Fairy Remaster"
+authors="Alan"
+description="Client-side fairy model and artwork for the customized Aetherfall Ice and Fire. Existing entities, behavior and saved data stay native."
+[[mixins]]
+config="aetherfall_fairy_remaster.mixins.json"
+[[dependencies.aetherfall_fairy_remaster]]
+modId="minecraft"
+type="required"
+versionRange="[1.21.1,1.21.2)"
+ordering="NONE"
+side="CLIENT"
+[[dependencies.aetherfall_fairy_remaster]]
+modId="neoforge"
+type="required"
+versionRange="[21.1.259,)"
+ordering="NONE"
+side="CLIENT"
+[[dependencies.aetherfall_fairy_remaster]]
+modId="iceandfire"
+type="required"
+versionRange="[2.0-beta.16-hiro-opt.1]"
+ordering="AFTER"
+side="CLIENT"
+[[dependencies.aetherfall_fairy_remaster]]
+modId="uranus"
+type="required"
+versionRange="[2.4,2.5)"
+ordering="AFTER"
+side="CLIENT"

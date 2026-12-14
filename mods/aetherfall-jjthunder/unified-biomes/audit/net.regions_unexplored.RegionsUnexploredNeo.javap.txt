@@ -1,0 +1,198 @@
+Compiled from "RegionsUnexploredNeo.java"
+public class net.regions_unexplored.RegionsUnexploredNeo {
+  public static final java.util.Map<net.minecraft.resources.ResourceKey, net.neoforged.neoforge.registries.DeferredRegister> REGISTER_CACHE;
+
+  public static final java.util.List<java.util.function.Consumer<net.neoforged.neoforge.event.entity.RegisterSpawnPlacementsEvent>> SPAWN_PLACEMENTS;
+
+  public static final java.util.List<java.util.function.Consumer<net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent>> ENTITY_ATTRIBUTES;
+
+  public net.regions_unexplored.RegionsUnexploredNeo(net.neoforged.fml.ModContainer);
+    Code:
+       0: aload_0
+       1: invokespecial #27                 // Method java/lang/Object."<init>":()V
+       4: invokestatic  #32                 // Method net/regions_unexplored/RegionsUnexplored.init:()V
+       7: getstatic     #38                 // Field net/neoforged/neoforge/registries/NeoForgeRegistries.CONDITION_SERIALIZERS:Lnet/minecraft/core/Registry;
+      10: ldc           #40                 // String config
+      12: invokedynamic #59,  0             // InvokeDynamic #0:get:()Ljava/util/function/Supplier;
+      17: invokestatic  #65                 // Method net/regions_unexplored/module/platform/Registrar.register:(Lnet/minecraft/core/Registry;Ljava/lang/String;Ljava/util/function/Supplier;)Ljava/util/function/Supplier;
+      20: pop
+      21: aload_1
+      22: invokevirtual #71                 // Method net/neoforged/fml/ModContainer.getEventBus:()Lnet/neoforged/bus/api/IEventBus;
+      25: astore_2
+      26: aload_2
+      27: aload_0
+      28: invokedynamic #83,  0             // InvokeDynamic #1:accept:(Lnet/regions_unexplored/RegionsUnexploredNeo;)Ljava/util/function/Consumer;
+      33: invokeinterface #89,  2           // InterfaceMethod net/neoforged/bus/api/IEventBus.addListener:(Ljava/util/function/Consumer;)V
+      38: aload_2
+      39: aload_0
+      40: invokedynamic #96,  0             // InvokeDynamic #2:accept:(Lnet/regions_unexplored/RegionsUnexploredNeo;)Ljava/util/function/Consumer;
+      45: invokeinterface #89,  2           // InterfaceMethod net/neoforged/bus/api/IEventBus.addListener:(Ljava/util/function/Consumer;)V
+      50: aload_2
+      51: aload_0
+      52: invokedynamic #103,  0            // InvokeDynamic #3:accept:(Lnet/regions_unexplored/RegionsUnexploredNeo;)Ljava/util/function/Consumer;
+      57: invokeinterface #89,  2           // InterfaceMethod net/neoforged/bus/api/IEventBus.addListener:(Ljava/util/function/Consumer;)V
+      62: aload_2
+      63: aload_0
+      64: invokedynamic #110,  0            // InvokeDynamic #4:accept:(Lnet/regions_unexplored/RegionsUnexploredNeo;)Ljava/util/function/Consumer;
+      69: invokeinterface #89,  2           // InterfaceMethod net/neoforged/bus/api/IEventBus.addListener:(Ljava/util/function/Consumer;)V
+      74: aload_2
+      75: aload_0
+      76: invokedynamic #117,  0            // InvokeDynamic #5:accept:(Lnet/regions_unexplored/RegionsUnexploredNeo;)Ljava/util/function/Consumer;
+      81: invokeinterface #89,  2           // InterfaceMethod net/neoforged/bus/api/IEventBus.addListener:(Ljava/util/function/Consumer;)V
+      86: getstatic     #119                // Field REGISTER_CACHE:Ljava/util/Map;
+      89: invokeinterface #125,  1          // InterfaceMethod java/util/Map.values:()Ljava/util/Collection;
+      94: aload_2
+      95: invokedynamic #135,  0            // InvokeDynamic #6:accept:(Lnet/neoforged/bus/api/IEventBus;)Ljava/util/function/Consumer;
+     100: invokeinterface #140,  2          // InterfaceMethod java/util/Collection.forEach:(Ljava/util/function/Consumer;)V
+     105: getstatic     #146                // Field net/minecraft/core/registries/BuiltInRegistries.BLOCK:Lnet/minecraft/core/DefaultedRegistry;
+     108: dup
+     109: invokestatic  #152                // Method java/util/Objects.requireNonNull:(Ljava/lang/Object;)Ljava/lang/Object;
+     112: pop
+     113: invokedynamic #165,  0            // InvokeDynamic #7:accept:(Lnet/minecraft/core/DefaultedRegistry;)Ljava/util/function/BiConsumer;
+     118: invokestatic  #171                // InterfaceMethod net/regions_unexplored/registry/RUBlocks.applyAliases:(Ljava/util/function/BiConsumer;)V
+     121: getstatic     #174                // Field net/minecraft/core/registries/BuiltInRegistries.ITEM:Lnet/minecraft/core/DefaultedRegistry;
+     124: dup
+     125: invokestatic  #152                // Method java/util/Objects.requireNonNull:(Ljava/lang/Object;)Ljava/lang/Object;
+     128: pop
+     129: invokedynamic #165,  0            // InvokeDynamic #7:accept:(Lnet/minecraft/core/DefaultedRegistry;)Ljava/util/function/BiConsumer;
+     134: invokestatic  #177                // InterfaceMethod net/regions_unexplored/registry/RUItems.applyAliases:(Ljava/util/function/BiConsumer;)V
+     137: return
+
+  private void setupBlockEntities(net.neoforged.neoforge.event.BlockEntityTypeAddBlocksEvent);
+    Code:
+       0: getstatic     #186                // Field net/regions_unexplored/registry/RUBlocks.WOOD_SETS:Ljava/util/List;
+       3: invokeinterface #192,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+       8: astore_2
+       9: aload_2
+      10: invokeinterface #198,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+      15: ifeq          131
+      18: aload_2
+      19: invokeinterface #201,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      24: checkcast     #203                // class net/regions_unexplored/block/set/WoodSet
+      27: astore_3
+      28: aload_3
+      29: invokevirtual #207                // Method net/regions_unexplored/block/set/WoodSet.getSign:()Lnet/minecraft/world/level/block/Block;
+      32: ifnull        53
+      35: aload_1
+      36: getstatic     #213                // Field net/minecraft/world/level/block/entity/BlockEntityType.SIGN:Lnet/minecraft/world/level/block/entity/BlockEntityType;
+      39: iconst_1
+      40: anewarray     #215                // class net/minecraft/world/level/block/Block
+      43: dup
+      44: iconst_0
+      45: aload_3
+      46: invokevirtual #207                // Method net/regions_unexplored/block/set/WoodSet.getSign:()Lnet/minecraft/world/level/block/Block;
+      49: aastore
+      50: invokevirtual #221                // Method net/neoforged/neoforge/event/BlockEntityTypeAddBlocksEvent.modify:(Lnet/minecraft/world/level/block/entity/BlockEntityType;[Lnet/minecraft/world/level/block/Block;)V
+      53: aload_3
+      54: invokevirtual #224                // Method net/regions_unexplored/block/set/WoodSet.getWallSign:()Lnet/minecraft/world/level/block/Block;
+      57: ifnull        78
+      60: aload_1
+      61: getstatic     #213                // Field net/minecraft/world/level/block/entity/BlockEntityType.SIGN:Lnet/minecraft/world/level/block/entity/BlockEntityType;
+      64: iconst_1
+      65: anewarray     #215                // class net/minecraft/world/level/block/Block
+      68: dup
+      69: iconst_0
+      70: aload_3
+      71: invokevirtual #224                // Method net/regions_unexplored/block/set/WoodSet.getWallSign:()Lnet/minecraft/world/level/block/Block;
+      74: aastore
+      75: invokevirtual #221                // Method net/neoforged/neoforge/event/BlockEntityTypeAddBlocksEvent.modify:(Lnet/minecraft/world/level/block/entity/BlockEntityType;[Lnet/minecraft/world/level/block/Block;)V
+      78: aload_3
+      79: invokevirtual #227                // Method net/regions_unexplored/block/set/WoodSet.getHangingSign:()Lnet/minecraft/world/level/block/Block;
+      82: ifnull        103
+      85: aload_1
+      86: getstatic     #230                // Field net/minecraft/world/level/block/entity/BlockEntityType.HANGING_SIGN:Lnet/minecraft/world/level/block/entity/BlockEntityType;
+      89: iconst_1
+      90: anewarray     #215                // class net/minecraft/world/level/block/Block
+      93: dup
+      94: iconst_0
+      95: aload_3
+      96: invokevirtual #227                // Method net/regions_unexplored/block/set/WoodSet.getHangingSign:()Lnet/minecraft/world/level/block/Block;
+      99: aastore
+     100: invokevirtual #221                // Method net/neoforged/neoforge/event/BlockEntityTypeAddBlocksEvent.modify:(Lnet/minecraft/world/level/block/entity/BlockEntityType;[Lnet/minecraft/world/level/block/Block;)V
+     103: aload_3
+     104: invokevirtual #233                // Method net/regions_unexplored/block/set/WoodSet.getWallHangingSign:()Lnet/minecraft/world/level/block/Block;
+     107: ifnull        128
+     110: aload_1
+     111: getstatic     #230                // Field net/minecraft/world/level/block/entity/BlockEntityType.HANGING_SIGN:Lnet/minecraft/world/level/block/entity/BlockEntityType;
+     114: iconst_1
+     115: anewarray     #215                // class net/minecraft/world/level/block/Block
+     118: dup
+     119: iconst_0
+     120: aload_3
+     121: invokevirtual #233                // Method net/regions_unexplored/block/set/WoodSet.getWallHangingSign:()Lnet/minecraft/world/level/block/Block;
+     124: aastore
+     125: invokevirtual #221                // Method net/neoforged/neoforge/event/BlockEntityTypeAddBlocksEvent.modify:(Lnet/minecraft/world/level/block/entity/BlockEntityType;[Lnet/minecraft/world/level/block/Block;)V
+     128: goto          9
+     131: return
+
+  private void registerSpawnPlacements(net.neoforged.neoforge.event.entity.RegisterSpawnPlacementsEvent);
+    Code:
+       0: getstatic     #238                // Field SPAWN_PLACEMENTS:Ljava/util/List;
+       3: aload_1
+       4: invokedynamic #247,  0            // InvokeDynamic #8:accept:(Lnet/neoforged/neoforge/event/entity/RegisterSpawnPlacementsEvent;)Ljava/util/function/Consumer;
+       9: invokeinterface #248,  2          // InterfaceMethod java/util/List.forEach:(Ljava/util/function/Consumer;)V
+      14: return
+
+  private void registerDefaultAttributes(net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent);
+    Code:
+       0: getstatic     #251                // Field ENTITY_ATTRIBUTES:Ljava/util/List;
+       3: aload_1
+       4: invokedynamic #259,  0            // InvokeDynamic #9:accept:(Lnet/neoforged/neoforge/event/entity/EntityAttributeCreationEvent;)Ljava/util/function/Consumer;
+       9: invokeinterface #248,  2          // InterfaceMethod java/util/List.forEach:(Ljava/util/function/Consumer;)V
+      14: return
+
+  public void clientSetup(net.neoforged.fml.event.lifecycle.FMLClientSetupEvent);
+    Code:
+       0: invokestatic  #265                // Method net/regions_unexplored/client/RegionsUnexploredClient.clientInit:()V
+       3: return
+
+  private void commonSetup(net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent);
+    Code:
+       0: aload_1
+       1: invokedynamic #276,  0            // InvokeDynamic #10:run:()Ljava/lang/Runnable;
+       6: invokevirtual #282                // Method net/neoforged/fml/event/lifecycle/FMLCommonSetupEvent.enqueueWork:(Ljava/lang/Runnable;)Ljava/util/concurrent/CompletableFuture;
+       9: pop
+      10: return
+
+  private static void lambda$registerDefaultAttributes$0(net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent, java.util.function.Consumer);
+    Code:
+       0: aload_1
+       1: aload_0
+       2: invokeinterface #288,  2          // InterfaceMethod java/util/function/Consumer.accept:(Ljava/lang/Object;)V
+       7: return
+
+  private static void lambda$registerSpawnPlacements$0(net.neoforged.neoforge.event.entity.RegisterSpawnPlacementsEvent, java.util.function.Consumer);
+    Code:
+       0: aload_1
+       1: aload_0
+       2: invokeinterface #288,  2          // InterfaceMethod java/util/function/Consumer.accept:(Ljava/lang/Object;)V
+       7: return
+
+  private static void lambda$new$1(net.neoforged.bus.api.IEventBus, net.neoforged.neoforge.registries.DeferredRegister);
+    Code:
+       0: aload_1
+       1: aload_0
+       2: invokevirtual #295                // Method net/neoforged/neoforge/registries/DeferredRegister.register:(Lnet/neoforged/bus/api/IEventBus;)V
+       5: return
+
+  private static com.mojang.serialization.MapCodec lambda$new$0();
+    Code:
+       0: getstatic     #302                // Field net/regions_unexplored/RUConfigCondition.CODEC:Lcom/mojang/serialization/MapCodec;
+       3: areturn
+
+  static {};
+    Code:
+       0: new           #305                // class java/util/HashMap
+       3: dup
+       4: invokespecial #306                // Method java/util/HashMap."<init>":()V
+       7: putstatic     #119                // Field REGISTER_CACHE:Ljava/util/Map;
+      10: new           #308                // class java/util/ArrayList
+      13: dup
+      14: invokespecial #309                // Method java/util/ArrayList."<init>":()V
+      17: putstatic     #238                // Field SPAWN_PLACEMENTS:Ljava/util/List;
+      20: new           #308                // class java/util/ArrayList
+      23: dup
+      24: invokespecial #309                // Method java/util/ArrayList."<init>":()V
+      27: putstatic     #251                // Field ENTITY_ATTRIBUTES:Ljava/util/List;
+      30: return
+}

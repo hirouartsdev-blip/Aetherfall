@@ -1,0 +1,68 @@
+ARCANUM — CATÁLOGO/SELEÇÃO POR JOGADOR: CONTRATO PROPOSTO
+STATUS: especificação pendente de implementação. Não é API disponível no core.
+
+ATENDIDO HOJE
+TuningSpellAccess.registerUnlockedLevelResolver((ServerPlayer,ResourceLocation)
+->OptionalInt baseLevel) consulta autorização do jogador no servidor; não grava
+unlock no livro. Resolver PST lê nós aprendidos e condições reais. Castprioriza
+slot real, senão grant válido, e revalida nofinish. Trocar grimório não apaga nós.
+TuningStatePayload.pages continua lista completa/canônica de slots do livro;
+BookSpellTuning guarda parâmetros do livro porID, não propriedade de spells.
+
+PENDENTE
+Enumeração canônica de unlocks do jogador, catálogo unido/paginado, seleção porID,
+ordem lógica persistida por jogador, novos payloads/ACKs e UI. A função OptionalInt
+consulta umID; não fornece lista nem distingue posse de condição temporáriafalse.
+
+ENUMERAÇÃO SERVIDOR PROPOSTA
+PlayerUnlockSource.list(ServerPlayer)->coleção de ServerUnlock.
+ServerUnlock: spellId,baseLevel,owned,available,reason/sourceNodeIds.
+Derivar só nós realmente aprendidos e GrantSpellSkillBonus canônicos; não incluir
+equipment/effects como propriedade permanente, fake slots ou dados do cliente.
+Nó aprendido com condição temporáriafalse conserva posse/linha indisponível;
+respec/perda real do nó segue a regra oficial de progresso e muda autorização.
+Não armazenar nova lista de unlocks por bookId; fonte é estado do jogador.
+
+CATÁLOGO PROPOSTO, SEPARADO DA REDE DE TUNING
+ReadCatalogRequest: requestId,queryToken/cursor opaco,limit bounded.
+CatalogPage: requestId,queryToken,accessRevision,orderRevision,bookContext opcional,
+entries,nextCursor. Consulta vinculada ao player da conexão, nunca UUIDcliente.
+BookContext: referência/identidade física servidor,bookId/revision; trocar livro
+invalida consulta/cursor. Unlocks e preferências continuam no jogador.
+CatalogEntry: spellId,origins(BOOK,PLAYER_UNLOCK),physicalSlots refs,
+bookBaseLevel/grantBaseLevel,resolvedCastBaseLevel,available/reason,logicalPosition.
+Dedupe por spellId sem perder origens, flagslocked e níveis separados. Usar a
+mesma escolha de acesso do resolver para nivel/custo exibidos; não cotar nível
+maior de grant se ocast atualmenteprioriza slot real de menor nível.
+Consulta não altera tuningrevision/bookId/sessionToken nem produz ACK SAVED.
+UI ignora requestId/queryToken/revisão atrasados. Páginas parciais não substituem
+TuningState.pages, não criam Draft/SAVE/RESET para entradas unlock-only.
+
+ORDEM/SELEÇÃO LÓGICA PROPOSTA
+PlayerSpellOrder: UUIDjogador,revision,lista ordenada de spellIds,limite explícito.
+Persistência independente do grimório, por jogador/contexto de servidor.
+SetLogicalOrderRequest: requestId,expectedOrderRevision,spellIds ordenados.
+Servidor valida IDs/repetições/tamanho/revisão e confirma lista canônica. Ordem
+nunca concede propriedade; preserva IDslegados/desconhecidos salvos semexibircaste.
+Entradas indisponíveis por livro ausente/condiçãofalse não apagam preferência;
+spells novas usam ordenação estável e podemser posicionadas explicitamente.
+SelectSpellRequest: requestId,spellId,expectedAccessRevision/queryToken.
+Seleção usaID, não indice físico/lógico enviado como autoridade. Novo SelectedState
+servidor separado de seleção/ACK de tuning; uma ordem não é um unlock.
+
+CAST/INSCRIÇÃO
+CastRequestedSpell: spellId/requestId/contexto de consulta; sem preço/nívelcliente.
+Servidor resolve ownership/condição/nivel/slot reais novamente no momento de cast,
+usando grimório equipado quando fonte é BOOK. Não trocar índices do container.
+Inscrição nativa continua escrevendo seus slots físicos0..N-1 (UI1..N) intactos;
+ordem lógica e posição de seleção não chamam add/removeSpellAtIndex.
+Quando livro está cheio, unlock pode autorizar cast pela ponte do jogador sem
+injetar slot. Catálogo/seleção nova precisam adapterpróprio; lookup existente
+sozinho não torna essa navegação disponível no cliente.
+Preço/debito seguem a política real de cadaID: ownArcanum usa fluxo aprovado,
+nativeFireball preserva fluxo/preço Iron original. Nunca debitar na seleção.
+
+POSSE E ENTREGA
+Backend define validação/payload/ordem persistida; frentePST fornece enumeração
+canônica; UIimplementa catálogo/seleção separados. Nenhuma dessas APIs novas foi
+implementada nesta avaliação. Não mudar core0.4.0/perfil ou snapshots congelados.

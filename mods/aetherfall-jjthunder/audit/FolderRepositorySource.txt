@@ -1,0 +1,16 @@
+Compiled from "SourceFile"
+public class net.minecraft.server.packs.repository.FolderRepositorySource implements net.minecraft.server.packs.repository.RepositorySource {
+  static final org.slf4j.Logger LOGGER;
+  private static final net.minecraft.server.packs.PackSelectionConfig DISCOVERED_PACK_SELECTION_CONFIG;
+  private final java.nio.file.Path folder;
+  private final net.minecraft.server.packs.PackType packType;
+  private final net.minecraft.server.packs.repository.PackSource packSource;
+  private final net.minecraft.world.level.validation.DirectoryValidator validator;
+  public net.minecraft.server.packs.repository.FolderRepositorySource(java.nio.file.Path, net.minecraft.server.packs.PackType, net.minecraft.server.packs.repository.PackSource, net.minecraft.world.level.validation.DirectoryValidator);
+  private static java.lang.String nameFromPath(java.nio.file.Path);
+  public void loadPacks(java.util.function.Consumer<net.minecraft.server.packs.repository.Pack>);
+  private net.minecraft.server.packs.PackLocationInfo createDiscoveredFilePackInfo(java.nio.file.Path);
+  public static void discoverPacks(java.nio.file.Path, net.minecraft.world.level.validation.DirectoryValidator, java.util.function.BiConsumer<java.nio.file.Path, net.minecraft.server.packs.repository.Pack$ResourcesSupplier>) throws java.io.IOException;
+  private void lambda$loadPacks$0(java.util.function.Consumer, java.nio.file.Path, net.minecraft.server.packs.repository.Pack$ResourcesSupplier);
+  static {};
+}

@@ -1,0 +1,92 @@
+{
+  "dateLocal": "2026-10-11",
+  "scope": "Visual do Bastião de Estratos; dois arquivos novos e três linhas de registro cliente",
+  "worktree": "D:\\ALTERAÇÕES DE MODS\\mine magic\\arcanum-visual-bridge-bastion-visual",
+  "branch": "codex/bastion-visual",
+  "baselineCommit": "c9720cc",
+  "baseline": "Snapshot congelado 0.3.4 arcanum-visual-bridge-next-integration, recebido após martelo/Furacão e ícones; nenhum arquivo da baseline foi editado",
+  "contract": {
+    "entity": "dev.arcanum.visualbridge.common.entity.BastionPlateEntity",
+    "registry": "arcanum_visual_bridge:bastion_plate",
+    "registryField": "dev.arcanum.visualbridge.common.BridgeEntities.BASTION_PLATE",
+    "transport": "Spawn e SynchedEntityData vanilla; nenhum payload novo",
+    "getters": ["collisionWidth", "collisionHeight", "targetHeight", "solid", "phase", "healthFraction", "health", "actionId"],
+    "phases": {"WARNING": 0, "GROWING": 1, "HOLD": 2, "CRUMBLE": 3},
+    "serverDefaults": {"warningTicks": 8, "riseTicks": 10, "crumbleTicks": 8},
+    "timing": "Padrões configuráveis do servidor; o cliente não fixa duração ou calcula fases por conta própria",
+    "shape": "Meia-lua dada pelas posições das entidades; cada placa é caixa axis aligned, base na posição Y, largura/profundidade collisionWidth e altura collisionHeight",
+    "health": "Vida sincronizada define estágio 0..9 de rachadura; não há resistência própria no renderer",
+    "crumble": "solid=false; a altura pode continuar armazenada para poeira, mas nenhum corpo de pedra é desenhado"
+  },
+  "deliverOnly": [
+    {"path": "src/main/java/dev/arcanum/visualbridge/client/BastionPlateRenderer.java", "sha256": "8AADA4C34C7F8B8948AF289EF43453CE2FBF8B3A68808A83B0395A7DEAE23E3D"},
+    {"path": "src/main/java/dev/arcanum/visualbridge/client/BastionVisuals.java", "sha256": "3C1E881F95332A3B4E4D9FC50BD1CF3747D9F337141CF8C5CC0A9AC6ABB9A67E"},
+    {"path": "docs/BASTION_BOOTSTRAP.patch", "purpose": "Aplicar só import BridgeEntities, listener BastionVisuals::tick e renderer BridgeEntities.BASTION_PLATE; não copiar ClientBootstrap inteiro sobre outro trabalho"}
+  ],
+  "requiredGameplayIntegration": [
+    "Entidade, registry e lifecycle do ramo arcanum-visual-bridge-bastion, sob o dono de gameplay",
+    "BridgeEntities.register no mod bus é responsabilidade da integração mecânica; a cópia visual inclui somente dois arquivos de API para compilar",
+    "Parser, glifo, custo, proteção, colisão e presets não pertencem a este patch cliente",
+    "Ícone Bastião pronto no arcanum-art-set04 deve vir da frente de artes; nenhum ícone/modelo existente foi substituído aqui"
+  ],
+  "compileApiCopiesNotForHandoff": [
+    {"path": "src/main/java/dev/arcanum/visualbridge/common/entity/BastionPlateEntity.java", "sha256": "58E37F10ABB4F99B84745EDD59CB19F61D976D51BE8210D0F92A95C55EF628EA"},
+    {"path": "src/main/java/dev/arcanum/visualbridge/common/BridgeEntities.java", "sha256": "5A393AFB1F3CFBCB9883597C041D6A88AC23744B7F40693F445FB5E3EEEB309C"}
+  ],
+  "presentation": [
+    "WARNING: contorno quadrado luminoso no chão, sem parede visual ou colisão simulada",
+    "GROWING/HOLD: basalto opaco, camada superior e estratos suaves nas faces; vértices seguem os limites atuais da entidade sem rotação estética ou crescimento duplo",
+    "Desgaste: texturas destroy_stage vanilla aplicadas em decals com offset0.002 para evitar z-fighting",
+    "Poeira Iron's durante subida e desmonte; lascas Iron's ao sofrer dano; nenhuma bola de fogo, entidade simulada, bloco ou áudio novo",
+    "Desmonte: desaparece a massa não colidível, restam partículas limitadas enquanto a entidade existente permanece em CRUMBLE",
+    "Caixa e rachaduras usam renderização normal de entidade; não dependem do volume de partículas nem do toggle visual para ocultar uma colisão física"
+  ],
+  "runtimeResources": [
+    "minecraft:textures/block/polished_basalt_side.png",
+    "minecraft:textures/block/polished_basalt_top.png",
+    "minecraft:textures/block/white_concrete.png",
+    "minecraft:textures/block/destroy_stage_0.png até destroy_stage_9.png",
+    "IronVisualResources.fog e fallingBlock, providers originais do Iron's em runtime"
+  ],
+  "budgetsAndCleanup": {
+    "particleMaximumPerClientTick": 32,
+    "particleObservationDistanceBlocks": 64,
+    "maximumObservations": 256,
+    "observationExpiryTicks": 20,
+    "pausedWorld": "Não emite novamente no mesmo gameTime",
+    "levelChange": "Limpa histórico ao trocar de nível, jogador ausente ou configuração de partículas da ponte desativada",
+    "rendererLifetime": "Sem mapa de entidades, TTL próprio ou geometria persistente; segue fase e remoção reais",
+    "saturationLimit": "Sob saturação, um burst de dano/transição pode ser descartado. A placa e suas rachaduras continuam desenhadas"
+  },
+  "validation": {
+    "compileJava": "PASS",
+    "jar": "PASS",
+    "command": "scripts/Build.ps1 -Tasks compileJava,jar,--offline",
+    "elapsedSeconds": 36,
+    "readOnlyReview": "Dimensões, fases, winding, decals, budget e cleanup revisados; sem bloqueador. Verificado no cache MC1.21.1: destroy_stage tem fundo alpha1 e rachadura alpha255, compatível com cutout",
+    "unitTestsRun": false,
+    "minecraftLaunched": false,
+    "visualValidatedInGame": false,
+    "collisionValidatedInGame": false
+  },
+  "artifact": {
+    "path": "build/libs/arcanum_visual_bridge-1.21.1-0.3.4.jar",
+    "purpose": "Prova de compilação da cópia visual com API; não é pacote completo de Bastião nem substituto para JAR final do integrador",
+    "integrated": false,
+    "installedByThisFront": false
+  },
+  "manualTestAfterIntegration": [
+    "Reiniciar Minecraft com pacote final indicado pelo integrador e usar mundo criativo de teste",
+    "Receita: Sob os Pés -> Fundação -> Erguimento -> Bastião -> Estender Tempo",
+    "Conferir meia-lua anunciada no piso, placas subindo do mesmo footprint e altura visual igual à superfície que impede passagem",
+    "Atingir uma placa e conferir rachaduras somente nela; depois conferir desgaste/remoção sem parede invisível ou geometria restante",
+    "Repetir com partículas no mínimo: pedra, aviso e rachaduras continuam visíveis",
+    "Conferir expiração, cancelamento, troca de dimensão e descarregamento na integração completa; esta compilação não prova esses casos no jogo",
+    "Registrar textura magenta/preta, crescimento deslocado, falha de colisão ou placa que permaneça após terminar"
+  ],
+  "limits": [
+    "Aparência final e colisão não executadas no Minecraft; dependem da revisão do Alan",
+    "Não certifica shaders, multiplayer ou superfícies móveis Sable",
+    "Sem alterações de dano, mana, payload, controller, ícones existentes ou perfil Minezinho"
+  ]
+}

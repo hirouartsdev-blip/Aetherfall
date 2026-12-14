@@ -1,0 +1,412 @@
+{
+  "name": "pyromancer",
+  "sourceJar": "C:\\Users\\Alan\\curseforge\\minecraft\\Instances\\Aetherfall 2.0\\mods\\irons_spellbooks-1.21.1-3.16.3.jar",
+  "model": "assets/irons_spellbooks/geo/pyromancer_armor.geo.json",
+  "texture": "assets/irons_spellbooks/textures/models/armor/pyromancer.png",
+  "modelPath": "assets/irons_spellbooks/geo/pyromancer_armor.geo.json",
+  "texturePath": "assets/irons_spellbooks/textures/models/armor/pyromancer.png",
+  "logicalAtlasSize": [
+    96,
+    96
+  ],
+  "pngSize": [
+    96,
+    96
+  ],
+  "bones": 18,
+  "cubes": 19,
+  "faces": 100,
+  "modelSha256": "ddf82145449d1ec500fc00b6e36fc97f52d723f34877c0ea9d375460e9d3c962",
+  "textureSha256": "207e6c36e227a6fbf8dd47acffca703158753f9f29b212fac1b71f54412a5161",
+  "dyeBones": [],
+  "defaultDye": null,
+  "activeRoots": "all wearable slots",
+  "cape": "pyromancer_cape.png",
+  "capeIncludedInModelPreview": false,
+  "alphaHistogram": {
+    "0": 7272,
+    "255": 1944
+  },
+  "protection": {
+    "rule": "Keep original transparent texels transparent. Component rectangles are guides, not masks; preserve listed pixels, not all pixels inside the rectangles.",
+    "scope": "Front-facing head quads overlapping the neutral wearer head region. No claim of animated occlusion parity.",
+    "nativePngSize": [
+      96,
+      96
+    ],
+    "protectedPixelCount": 40,
+    "protectedPixelsXY": [
+      [
+        8,
+        8
+      ],
+      [
+        9,
+        8
+      ],
+      [
+        10,
+        8
+      ],
+      [
+        11,
+        8
+      ],
+      [
+        12,
+        8
+      ],
+      [
+        13,
+        8
+      ],
+      [
+        14,
+        8
+      ],
+      [
+        15,
+        8
+      ],
+      [
+        8,
+        9
+      ],
+      [
+        9,
+        9
+      ],
+      [
+        10,
+        9
+      ],
+      [
+        11,
+        9
+      ],
+      [
+        12,
+        9
+      ],
+      [
+        13,
+        9
+      ],
+      [
+        14,
+        9
+      ],
+      [
+        15,
+        9
+      ],
+      [
+        8,
+        10
+      ],
+      [
+        9,
+        10
+      ],
+      [
+        10,
+        10
+      ],
+      [
+        11,
+        10
+      ],
+      [
+        12,
+        10
+      ],
+      [
+        13,
+        10
+      ],
+      [
+        14,
+        10
+      ],
+      [
+        15,
+        10
+      ],
+      [
+        8,
+        11
+      ],
+      [
+        9,
+        11
+      ],
+      [
+        10,
+        11
+      ],
+      [
+        11,
+        11
+      ],
+      [
+        12,
+        11
+      ],
+      [
+        13,
+        11
+      ],
+      [
+        14,
+        11
+      ],
+      [
+        15,
+        11
+      ],
+      [
+        8,
+        12
+      ],
+      [
+        9,
+        12
+      ],
+      [
+        10,
+        12
+      ],
+      [
+        11,
+        12
+      ],
+      [
+        12,
+        12
+      ],
+      [
+        13,
+        12
+      ],
+      [
+        14,
+        12
+      ],
+      [
+        15,
+        12
+      ]
+    ],
+    "headFrontFaces": [
+      {
+        "bone": "armorHead",
+        "face": "north",
+        "faceIndex": 0,
+        "uvBoundsPixelsXYXY": [
+          8,
+          8,
+          16,
+          16
+        ],
+        "transparentComponents": [
+          {
+            "boundsXYXY": [
+              8,
+              8,
+              16,
+              13
+            ],
+            "pixelCount": 40,
+            "pixelsXY": [
+              [
+                8,
+                8
+              ],
+              [
+                9,
+                8
+              ],
+              [
+                8,
+                9
+              ],
+              [
+                10,
+                8
+              ],
+              [
+                9,
+                9
+              ],
+              [
+                8,
+                10
+              ],
+              [
+                11,
+                8
+              ],
+              [
+                10,
+                9
+              ],
+              [
+                9,
+                10
+              ],
+              [
+                8,
+                11
+              ],
+              [
+                12,
+                8
+              ],
+              [
+                11,
+                9
+              ],
+              [
+                10,
+                10
+              ],
+              [
+                9,
+                11
+              ],
+              [
+                8,
+                12
+              ],
+              [
+                13,
+                8
+              ],
+              [
+                12,
+                9
+              ],
+              [
+                11,
+                10
+              ],
+              [
+                10,
+                11
+              ],
+              [
+                9,
+                12
+              ],
+              [
+                14,
+                8
+              ],
+              [
+                13,
+                9
+              ],
+              [
+                12,
+                10
+              ],
+              [
+                11,
+                11
+              ],
+              [
+                10,
+                12
+              ],
+              [
+                15,
+                8
+              ],
+              [
+                14,
+                9
+              ],
+              [
+                13,
+                10
+              ],
+              [
+                12,
+                11
+              ],
+              [
+                11,
+                12
+              ],
+              [
+                15,
+                9
+              ],
+              [
+                14,
+                10
+              ],
+              [
+                13,
+                11
+              ],
+              [
+                12,
+                12
+              ],
+              [
+                15,
+                10
+              ],
+              [
+                14,
+                11
+              ],
+              [
+                13,
+                12
+              ],
+              [
+                15,
+                11
+              ],
+              [
+                14,
+                12
+              ],
+              [
+                15,
+                12
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "bone": "hat",
+        "face": "north",
+        "faceIndex": 8,
+        "uvBoundsPixelsXYXY": [
+          43,
+          12,
+          52,
+          16
+        ],
+        "transparentComponents": []
+      },
+      {
+        "bone": "hat_rotate_1",
+        "face": "north",
+        "faceIndex": 14,
+        "uvBoundsPixelsXYXY": [
+          57,
+          11,
+          64,
+          16
+        ],
+        "transparentComponents": []
+      }
+    ]
+  },
+  "runtimeTest": false
+}

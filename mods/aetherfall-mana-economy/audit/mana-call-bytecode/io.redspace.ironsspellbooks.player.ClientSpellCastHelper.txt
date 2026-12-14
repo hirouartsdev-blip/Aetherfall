@@ -1,0 +1,1213 @@
+Compiled from "ClientSpellCastHelper.java"
+public class io.redspace.ironsspellbooks.player.ClientSpellCastHelper {
+  private static boolean suppressRightClicks;
+
+  public io.redspace.ironsspellbooks.player.ClientSpellCastHelper();
+    Code:
+       0: aload_0
+       1: invokespecial #1                  // Method java/lang/Object."<init>":()V
+       4: return
+
+  public static boolean shouldSuppressRightClicks();
+    Code:
+       0: getstatic     #7                  // Field suppressRightClicks:Z
+       3: ireturn
+
+  public static void setSuppressRightClicks(boolean);
+    Code:
+       0: iload_0
+       1: putstatic     #7                  // Field suppressRightClicks:Z
+       4: return
+
+  public static void openEldritchResearchScreen(net.minecraft.world.InteractionHand);
+    Code:
+       0: invokestatic  #13                 // Method net/minecraft/client/Minecraft.getInstance:()Lnet/minecraft/client/Minecraft;
+       3: new           #19                 // class io/redspace/ironsspellbooks/gui/EldritchResearchScreen
+       6: dup
+       7: invokestatic  #21                 // InterfaceMethod net/minecraft/network/chat/Component.empty:()Lnet/minecraft/network/chat/MutableComponent;
+      10: aload_0
+      11: invokespecial #27                 // Method io/redspace/ironsspellbooks/gui/EldritchResearchScreen."<init>":(Lnet/minecraft/network/chat/Component;Lnet/minecraft/world/InteractionHand;)V
+      14: invokevirtual #30                 // Method net/minecraft/client/Minecraft.setScreen:(Lnet/minecraft/client/gui/screens/Screen;)V
+      17: return
+
+  public static void handleCastErrorMessage(io.redspace.ironsspellbooks.network.casting.CastErrorPacket);
+    Code:
+       0: aload_0
+       1: getfield      #34                 // Field io/redspace/ironsspellbooks/network/casting/CastErrorPacket.spellId:Ljava/lang/String;
+       4: invokestatic  #40                 // Method io/redspace/ironsspellbooks/api/registry/SpellRegistry.getSpell:(Ljava/lang/String;)Lio/redspace/ironsspellbooks/api/spells/AbstractSpell;
+       7: astore_1
+       8: aload_0
+       9: getfield      #46                 // Field io/redspace/ironsspellbooks/network/casting/CastErrorPacket.errorType:Lio/redspace/ironsspellbooks/network/casting/CastErrorPacket$ErrorType;
+      12: getstatic     #50                 // Field io/redspace/ironsspellbooks/network/casting/CastErrorPacket$ErrorType.COOLDOWN:Lio/redspace/ironsspellbooks/network/casting/CastErrorPacket$ErrorType;
+      15: if_acmpne     65
+      18: getstatic     #55                 // Field io/redspace/ironsspellbooks/player/ClientInputEvents.hasReleasedSinceCasting:Z
+      21: ifeq          103
+      24: invokestatic  #13                 // Method net/minecraft/client/Minecraft.getInstance:()Lnet/minecraft/client/Minecraft;
+      27: getfield      #60                 // Field net/minecraft/client/Minecraft.gui:Lnet/minecraft/client/gui/Gui;
+      30: ldc           #64                 // String ui.irons_spellbooks.cast_error_cooldown
+      32: iconst_1
+      33: anewarray     #2                  // class java/lang/Object
+      36: dup
+      37: iconst_0
+      38: aload_1
+      39: invokestatic  #13                 // Method net/minecraft/client/Minecraft.getInstance:()Lnet/minecraft/client/Minecraft;
+      42: getfield      #66                 // Field net/minecraft/client/Minecraft.player:Lnet/minecraft/client/player/LocalPlayer;
+      45: invokevirtual #70                 // Method io/redspace/ironsspellbooks/api/spells/AbstractSpell.getDisplayName:(Lnet/minecraft/world/entity/player/Player;)Lnet/minecraft/network/chat/MutableComponent;
+      48: aastore
+      49: invokestatic  #76                 // InterfaceMethod net/minecraft/network/chat/Component.translatable:(Ljava/lang/String;[Ljava/lang/Object;)Lnet/minecraft/network/chat/MutableComponent;
+      52: getstatic     #80                 // Field net/minecraft/ChatFormatting.RED:Lnet/minecraft/ChatFormatting;
+      55: invokevirtual #86                 // Method net/minecraft/network/chat/MutableComponent.withStyle:(Lnet/minecraft/ChatFormatting;)Lnet/minecraft/network/chat/MutableComponent;
+      58: iconst_0
+      59: invokevirtual #92                 // Method net/minecraft/client/gui/Gui.setOverlayMessage:(Lnet/minecraft/network/chat/Component;Z)V
+      62: goto          103
+      65: invokestatic  #13                 // Method net/minecraft/client/Minecraft.getInstance:()Lnet/minecraft/client/Minecraft;
+      68: getfield      #60                 // Field net/minecraft/client/Minecraft.gui:Lnet/minecraft/client/gui/Gui;
+      71: ldc           #98                 // String ui.irons_spellbooks.cast_error_mana
+      73: iconst_1
+      74: anewarray     #2                  // class java/lang/Object
+      77: dup
+      78: iconst_0
+      79: aload_1
+      80: invokestatic  #13                 // Method net/minecraft/client/Minecraft.getInstance:()Lnet/minecraft/client/Minecraft;
+      83: getfield      #66                 // Field net/minecraft/client/Minecraft.player:Lnet/minecraft/client/player/LocalPlayer;
+      86: invokevirtual #70                 // Method io/redspace/ironsspellbooks/api/spells/AbstractSpell.getDisplayName:(Lnet/minecraft/world/entity/player/Player;)Lnet/minecraft/network/chat/MutableComponent;
+      89: aastore
+      90: invokestatic  #76                 // InterfaceMethod net/minecraft/network/chat/Component.translatable:(Ljava/lang/String;[Ljava/lang/Object;)Lnet/minecraft/network/chat/MutableComponent;
+      93: getstatic     #80                 // Field net/minecraft/ChatFormatting.RED:Lnet/minecraft/ChatFormatting;
+      96: invokevirtual #86                 // Method net/minecraft/network/chat/MutableComponent.withStyle:(Lnet/minecraft/ChatFormatting;)Lnet/minecraft/network/chat/MutableComponent;
+      99: iconst_0
+     100: invokevirtual #92                 // Method net/minecraft/client/gui/Gui.setOverlayMessage:(Lnet/minecraft/network/chat/Component;Z)V
+     103: return
+
+  public static void handleClientboundBloodSiphonParticles(net.minecraft.world.phys.Vec3, net.minecraft.world.phys.Vec3);
+    Code:
+       0: invokestatic  #13                 // Method net/minecraft/client/Minecraft.getInstance:()Lnet/minecraft/client/Minecraft;
+       3: getfield      #66                 // Field net/minecraft/client/Minecraft.player:Lnet/minecraft/client/player/LocalPlayer;
+       6: ifnonnull     10
+       9: return
+      10: invokestatic  #13                 // Method net/minecraft/client/Minecraft.getInstance:()Lnet/minecraft/client/Minecraft;
+      13: getfield      #66                 // Field net/minecraft/client/Minecraft.player:Lnet/minecraft/client/player/LocalPlayer;
+      16: getfield      #100                // Field net/minecraft/client/player/LocalPlayer.level:Lnet/minecraft/world/level/Level;
+      19: astore_2
+      20: aload_1
+      21: aload_0
+      22: invokevirtual #106                // Method net/minecraft/world/phys/Vec3.subtract:(Lnet/minecraft/world/phys/Vec3;)Lnet/minecraft/world/phys/Vec3;
+      25: ldc2_w        #112                // double 0.10000000149011612d
+      28: invokevirtual #114                // Method net/minecraft/world/phys/Vec3.scale:(D)Lnet/minecraft/world/phys/Vec3;
+      31: astore_3
+      32: iconst_0
+      33: istore        4
+      35: iload         4
+      37: bipush        40
+      39: if_icmpge     141
+      42: aload_3
+      43: dconst_1
+      44: ldc2_w        #118                // double 0.35d
+      47: invokestatic  #120                // Method io/redspace/ironsspellbooks/api/util/Utils.getRandomScaled:(D)D
+      50: dadd
+      51: invokevirtual #114                // Method net/minecraft/world/phys/Vec3.scale:(D)Lnet/minecraft/world/phys/Vec3;
+      54: astore        5
+      56: new           #107                // class net/minecraft/world/phys/Vec3
+      59: dup
+      60: ldc2_w        #126                // double 0.07999999821186066d
+      63: invokestatic  #120                // Method io/redspace/ironsspellbooks/api/util/Utils.getRandomScaled:(D)D
+      66: ldc2_w        #126                // double 0.07999999821186066d
+      69: invokestatic  #120                // Method io/redspace/ironsspellbooks/api/util/Utils.getRandomScaled:(D)D
+      72: ldc2_w        #126                // double 0.07999999821186066d
+      75: invokestatic  #120                // Method io/redspace/ironsspellbooks/api/util/Utils.getRandomScaled:(D)D
+      78: invokespecial #128                // Method net/minecraft/world/phys/Vec3."<init>":(DDD)V
+      81: astore        6
+      83: aload_2
+      84: getstatic     #131                // Field io/redspace/ironsspellbooks/util/ParticleHelper.BLOOD:Lnet/minecraft/core/particles/ParticleOptions;
+      87: aload_0
+      88: getfield      #137                // Field net/minecraft/world/phys/Vec3.x:D
+      91: aload_0
+      92: getfield      #141                // Field net/minecraft/world/phys/Vec3.y:D
+      95: aload_0
+      96: getfield      #144                // Field net/minecraft/world/phys/Vec3.z:D
+      99: aload         5
+     101: getfield      #137                // Field net/minecraft/world/phys/Vec3.x:D
+     104: aload         6
+     106: getfield      #137                // Field net/minecraft/world/phys/Vec3.x:D
+     109: dadd
+     110: aload         5
+     112: getfield      #141                // Field net/minecraft/world/phys/Vec3.y:D
+     115: aload         6
+     117: getfield      #141                // Field net/minecraft/world/phys/Vec3.y:D
+     120: dadd
+     121: aload         5
+     123: getfield      #144                // Field net/minecraft/world/phys/Vec3.z:D
+     126: aload         6
+     128: getfield      #144                // Field net/minecraft/world/phys/Vec3.z:D
+     131: dadd
+     132: invokevirtual #147                // Method net/minecraft/world/level/Level.addParticle:(Lnet/minecraft/core/particles/ParticleOptions;DDDDDD)V
+     135: iinc          4, 1
+     138: goto          35
+     141: return
+
+  public static void handleClientboundFlamethrowerParticles(net.minecraft.world.phys.Vec3, net.minecraft.world.phys.Vec3);
+    Code:
+       0: invokestatic  #13                 // Method net/minecraft/client/Minecraft.getInstance:()Lnet/minecraft/client/Minecraft;
+       3: getfield      #66                 // Field net/minecraft/client/Minecraft.player:Lnet/minecraft/client/player/LocalPlayer;
+       6: ifnonnull     10
+       9: return
+      10: invokestatic  #13                 // Method net/minecraft/client/Minecraft.getInstance:()Lnet/minecraft/client/Minecraft;
+      13: getfield      #66                 // Field net/minecraft/client/Minecraft.player:Lnet/minecraft/client/player/LocalPlayer;
+      16: getfield      #100                // Field net/minecraft/client/player/LocalPlayer.level:Lnet/minecraft/world/level/Level;
+      19: astore_2
+      20: aload_1
+      21: invokevirtual #153                // Method net/minecraft/world/phys/Vec3.lengthSqr:()D
+      24: ldc2_w        #157                // double 0.25d
+      27: dcmpg
+      28: ifge          35
+      31: iconst_3
+      32: goto          36
+      35: iconst_5
+      36: istore_3
+      37: iconst_0
+      38: istore        4
+      40: iload         4
+      42: iload_3
+      43: if_icmpge     144
+      46: ldc2_w        #159                // double 0.025d
+      49: invokestatic  #161                // Method io/redspace/ironsspellbooks/api/util/Utils.getRandomVec3:(D)Lnet/minecraft/world/phys/Vec3;
+      52: astore        5
+      54: aload_1
+      55: getstatic     #164                // Field io/redspace/ironsspellbooks/api/util/Utils.random:Lnet/minecraft/util/RandomSource;
+      58: invokeinterface #168,  1          // InterfaceMethod net/minecraft/util/RandomSource.nextFloat:()F
+      63: f2d
+      64: invokevirtual #114                // Method net/minecraft/world/phys/Vec3.scale:(D)Lnet/minecraft/world/phys/Vec3;
+      67: aload_0
+      68: invokevirtual #174                // Method net/minecraft/world/phys/Vec3.add:(Lnet/minecraft/world/phys/Vec3;)Lnet/minecraft/world/phys/Vec3;
+      71: astore        6
+      73: aload_1
+      74: getstatic     #164                // Field io/redspace/ironsspellbooks/api/util/Utils.random:Lnet/minecraft/util/RandomSource;
+      77: bipush        8
+      79: bipush        11
+      81: invokeinterface #177,  3          // InterfaceMethod net/minecraft/util/RandomSource.nextIntBetweenInclusive:(II)I
+      86: i2f
+      87: ldc           #181                // float 0.08f
+      89: fmul
+      90: f2d
+      91: invokevirtual #114                // Method net/minecraft/world/phys/Vec3.scale:(D)Lnet/minecraft/world/phys/Vec3;
+      94: aload         5
+      96: invokevirtual #174                // Method net/minecraft/world/phys/Vec3.add:(Lnet/minecraft/world/phys/Vec3;)Lnet/minecraft/world/phys/Vec3;
+      99: astore        7
+     101: aload_2
+     102: getstatic     #182                // Field io/redspace/ironsspellbooks/util/ParticleHelper.FIRE_EMITTER:Lnet/minecraft/core/particles/ParticleOptions;
+     105: aload         6
+     107: getfield      #137                // Field net/minecraft/world/phys/Vec3.x:D
+     110: aload         6
+     112: getfield      #141                // Field net/minecraft/world/phys/Vec3.y:D
+     115: aload         6
+     117: getfield      #144                // Field net/minecraft/world/phys/Vec3.z:D
+     120: aload         7
+     122: getfield      #137                // Field net/minecraft/world/phys/Vec3.x:D
+     125: aload         7
+     127: getfield      #141                // Field net/minecraft/world/phys/Vec3.y:D
+     130: aload         7
+     132: getfield      #144                // Field net/minecraft/world/phys/Vec3.z:D
+     135: invokevirtual #147                // Method net/minecraft/world/level/Level.addParticle:(Lnet/minecraft/core/particles/ParticleOptions;DDDDDD)V
+     138: iinc          4, 1
+     141: goto          40
+     144: return
+
+  public static void handleClientboundShockwaveParticle(net.minecraft.world.phys.Vec3, float, net.minecraft.core.particles.ParticleType<?>);
+    Code:
+       0: invokestatic  #13                 // Method net/minecraft/client/Minecraft.getInstance:()Lnet/minecraft/client/Minecraft;
+       3: getfield      #66                 // Field net/minecraft/client/Minecraft.player:Lnet/minecraft/client/player/LocalPlayer;
+       6: ifnull        16
+       9: aload_2
+      10: instanceof    #185                // class net/minecraft/core/particles/ParticleOptions
+      13: ifne          17
+      16: return
+      17: invokestatic  #13                 // Method net/minecraft/client/Minecraft.getInstance:()Lnet/minecraft/client/Minecraft;
+      20: getfield      #66                 // Field net/minecraft/client/Minecraft.player:Lnet/minecraft/client/player/LocalPlayer;
+      23: getfield      #100                // Field net/minecraft/client/player/LocalPlayer.level:Lnet/minecraft/world/level/Level;
+      26: astore_3
+      27: ldc           #189                // float 6.2831855f
+      29: fload_1
+      30: fmul
+      31: f2i
+      32: iconst_2
+      33: imul
+      34: istore        4
+      36: ldc           #190                // float 360.0f
+      38: iload         4
+      40: i2f
+      41: fdiv
+      42: ldc           #191                // float 0.017453292f
+      44: fmul
+      45: fstore        5
+      47: iconst_0
+      48: istore        6
+      50: iload         6
+      52: iload         4
+      54: if_icmpge     172
+      57: new           #107                // class net/minecraft/world/phys/Vec3
+      60: dup
+      61: fload         5
+      63: iload         6
+      65: i2f
+      66: fmul
+      67: invokestatic  #192                // Method net/minecraft/util/Mth.cos:(F)F
+      70: fload_1
+      71: fmul
+      72: f2d
+      73: dconst_0
+      74: fload         5
+      76: iload         6
+      78: i2f
+      79: fmul
+      80: invokestatic  #196                // Method net/minecraft/util/Mth.sin:(F)F
+      83: fload_1
+      84: fmul
+      85: f2d
+      86: invokespecial #128                // Method net/minecraft/world/phys/Vec3."<init>":(DDD)V
+      89: getstatic     #164                // Field io/redspace/ironsspellbooks/api/util/Utils.random:Lnet/minecraft/util/RandomSource;
+      92: bipush        50
+      94: bipush        70
+      96: invokeinterface #177,  3          // InterfaceMethod net/minecraft/util/RandomSource.nextIntBetweenInclusive:(II)I
+     101: i2d
+     102: ldc2_w        #199                // double 0.00155d
+     105: dmul
+     106: invokevirtual #114                // Method net/minecraft/world/phys/Vec3.scale:(D)Lnet/minecraft/world/phys/Vec3;
+     109: astore        7
+     111: aload_3
+     112: aload_2
+     113: checkcast     #185                // class net/minecraft/core/particles/ParticleOptions
+     116: aload_0
+     117: getfield      #137                // Field net/minecraft/world/phys/Vec3.x:D
+     120: aload         7
+     122: getfield      #137                // Field net/minecraft/world/phys/Vec3.x:D
+     125: ldc2_w        #201                // double 4.0d
+     128: dmul
+     129: dadd
+     130: aload_0
+     131: getfield      #141                // Field net/minecraft/world/phys/Vec3.y:D
+     134: aload_0
+     135: getfield      #144                // Field net/minecraft/world/phys/Vec3.z:D
+     138: aload         7
+     140: getfield      #144                // Field net/minecraft/world/phys/Vec3.z:D
+     143: ldc2_w        #201                // double 4.0d
+     146: dmul
+     147: dadd
+     148: aload         7
+     150: getfield      #137                // Field net/minecraft/world/phys/Vec3.x:D
+     153: aload         7
+     155: getfield      #141                // Field net/minecraft/world/phys/Vec3.y:D
+     158: aload         7
+     160: getfield      #144                // Field net/minecraft/world/phys/Vec3.z:D
+     163: invokevirtual #147                // Method net/minecraft/world/level/Level.addParticle:(Lnet/minecraft/core/particles/ParticleOptions;DDDDDD)V
+     166: iinc          6, 1
+     169: goto          50
+     172: return
+
+  public static void handleClientsideHealParticles(net.minecraft.world.phys.Vec3);
+    Code:
+       0: invokestatic  #13                 // Method net/minecraft/client/Minecraft.getInstance:()Lnet/minecraft/client/Minecraft;
+       3: getfield      #66                 // Field net/minecraft/client/Minecraft.player:Lnet/minecraft/client/player/LocalPlayer;
+       6: astore_1
+       7: aload_1
+       8: ifnull        107
+      11: invokestatic  #13                 // Method net/minecraft/client/Minecraft.getInstance:()Lnet/minecraft/client/Minecraft;
+      14: getfield      #66                 // Field net/minecraft/client/Minecraft.player:Lnet/minecraft/client/player/LocalPlayer;
+      17: getfield      #100                // Field net/minecraft/client/player/LocalPlayer.level:Lnet/minecraft/world/level/Level;
+      20: astore_2
+      21: iconst_0
+      22: istore_3
+      23: iload_3
+      24: bipush        15
+      26: if_icmpge     107
+      29: aload_2
+      30: getstatic     #203                // Field net/minecraft/world/effect/MobEffects.HEAL:Lnet/minecraft/core/Holder;
+      33: invokeinterface #209,  1          // InterfaceMethod net/minecraft/core/Holder.value:()Ljava/lang/Object;
+      38: checkcast     #215                // class net/minecraft/world/effect/MobEffect
+      41: invokevirtual #217                // Method net/minecraft/world/effect/MobEffect.getColor:()I
+      44: invokestatic  #221                // Method coloredMobEffect:(I)Lnet/minecraft/core/particles/ColorParticleOption;
+      47: aload_0
+      48: getfield      #137                // Field net/minecraft/world/phys/Vec3.x:D
+      51: ldc2_w        #157                // double 0.25d
+      54: invokestatic  #120                // Method io/redspace/ironsspellbooks/api/util/Utils.getRandomScaled:(D)D
+      57: dadd
+      58: aload_0
+      59: getfield      #141                // Field net/minecraft/world/phys/Vec3.y:D
+      62: dconst_1
+      63: invokestatic  #120                // Method io/redspace/ironsspellbooks/api/util/Utils.getRandomScaled:(D)D
+      66: dadd
+      67: dconst_1
+      68: dadd
+      69: aload_0
+      70: getfield      #144                // Field net/minecraft/world/phys/Vec3.z:D
+      73: ldc2_w        #157                // double 0.25d
+      76: invokestatic  #120                // Method io/redspace/ironsspellbooks/api/util/Utils.getRandomScaled:(D)D
+      79: dadd
+      80: ldc2_w        #225                // double 0.005d
+      83: invokestatic  #120                // Method io/redspace/ironsspellbooks/api/util/Utils.getRandomScaled:(D)D
+      86: ldc2_w        #159                // double 0.025d
+      89: invokestatic  #120                // Method io/redspace/ironsspellbooks/api/util/Utils.getRandomScaled:(D)D
+      92: ldc2_w        #225                // double 0.005d
+      95: invokestatic  #120                // Method io/redspace/ironsspellbooks/api/util/Utils.getRandomScaled:(D)D
+      98: invokevirtual #147                // Method net/minecraft/world/level/Level.addParticle:(Lnet/minecraft/core/particles/ParticleOptions;DDDDDD)V
+     101: iinc          3, 1
+     104: goto          23
+     107: return
+
+  public static net.minecraft.core.particles.ColorParticleOption coloredMobEffect(int);
+    Code:
+       0: iload_0
+       1: bipush        16
+       3: ishr
+       4: sipush        255
+       7: iand
+       8: i2d
+       9: ldc2_w        #227                // double 255.0d
+      12: ddiv
+      13: dstore_1
+      14: iload_0
+      15: bipush        8
+      17: ishr
+      18: sipush        255
+      21: iand
+      22: i2d
+      23: ldc2_w        #227                // double 255.0d
+      26: ddiv
+      27: dstore_3
+      28: iload_0
+      29: iconst_0
+      30: ishr
+      31: sipush        255
+      34: iand
+      35: i2d
+      36: ldc2_w        #227                // double 255.0d
+      39: ddiv
+      40: dstore        5
+      42: getstatic     #229                // Field net/minecraft/core/particles/ParticleTypes.ENTITY_EFFECT:Lnet/minecraft/core/particles/ParticleType;
+      45: dload_1
+      46: d2f
+      47: dload_3
+      48: d2f
+      49: dload         5
+      51: d2f
+      52: invokestatic  #235                // Method net/minecraft/core/particles/ColorParticleOption.create:(Lnet/minecraft/core/particles/ParticleType;FFF)Lnet/minecraft/core/particles/ColorParticleOption;
+      55: areturn
+
+  public static void handleClientsideAbsorptionParticles(net.minecraft.world.phys.Vec3);
+    Code:
+       0: invokestatic  #13                 // Method net/minecraft/client/Minecraft.getInstance:()Lnet/minecraft/client/Minecraft;
+       3: getfield      #66                 // Field net/minecraft/client/Minecraft.player:Lnet/minecraft/client/player/LocalPlayer;
+       6: astore_1
+       7: aload_1
+       8: ifnull        88
+      11: invokestatic  #13                 // Method net/minecraft/client/Minecraft.getInstance:()Lnet/minecraft/client/Minecraft;
+      14: getfield      #66                 // Field net/minecraft/client/Minecraft.player:Lnet/minecraft/client/player/LocalPlayer;
+      17: getfield      #100                // Field net/minecraft/client/player/LocalPlayer.level:Lnet/minecraft/world/level/Level;
+      20: astore_2
+      21: iconst_0
+      22: istore_3
+      23: iload_3
+      24: bipush        15
+      26: if_icmpge     88
+      29: aload_2
+      30: getstatic     #241                // Field io/redspace/ironsspellbooks/registries/MobEffectRegistry.FORTIFY:Lnet/neoforged/neoforge/registries/DeferredHolder;
+      33: invokevirtual #247                // Method net/neoforged/neoforge/registries/DeferredHolder.get:()Ljava/lang/Object;
+      36: checkcast     #215                // class net/minecraft/world/effect/MobEffect
+      39: invokevirtual #217                // Method net/minecraft/world/effect/MobEffect.getColor:()I
+      42: invokestatic  #221                // Method coloredMobEffect:(I)Lnet/minecraft/core/particles/ColorParticleOption;
+      45: aload_0
+      46: getfield      #137                // Field net/minecraft/world/phys/Vec3.x:D
+      49: ldc2_w        #252                // double 0.5d
+      52: invokestatic  #120                // Method io/redspace/ironsspellbooks/api/util/Utils.getRandomScaled:(D)D
+      55: dadd
+      56: aload_0
+      57: getfield      #141                // Field net/minecraft/world/phys/Vec3.y:D
+      60: dconst_1
+      61: invokestatic  #120                // Method io/redspace/ironsspellbooks/api/util/Utils.getRandomScaled:(D)D
+      64: dadd
+      65: aload_0
+      66: getfield      #144                // Field net/minecraft/world/phys/Vec3.z:D
+      69: ldc2_w        #252                // double 0.5d
+      72: invokestatic  #120                // Method io/redspace/ironsspellbooks/api/util/Utils.getRandomScaled:(D)D
+      75: dadd
+      76: dconst_0
+      77: dconst_0
+      78: dconst_0
+      79: invokevirtual #147                // Method net/minecraft/world/level/Level.addParticle:(Lnet/minecraft/core/particles/ParticleOptions;DDDDDD)V
+      82: iinc          3, 1
+      85: goto          23
+      88: return
+
+  public static void handleClientboundOakskinParticles(net.minecraft.world.phys.Vec3);
+    Code:
+       0: invokestatic  #13                 // Method net/minecraft/client/Minecraft.getInstance:()Lnet/minecraft/client/Minecraft;
+       3: getfield      #66                 // Field net/minecraft/client/Minecraft.player:Lnet/minecraft/client/player/LocalPlayer;
+       6: astore_1
+       7: aload_1
+       8: invokevirtual #254                // Method net/minecraft/client/player/LocalPlayer.getRandom:()Lnet/minecraft/util/RandomSource;
+      11: astore_2
+      12: iconst_0
+      13: istore_3
+      14: iload_3
+      15: bipush        50
+      17: if_icmpge     143
+      20: aload_2
+      21: ldc_w         #258                // float -0.5f
+      24: ldc_w         #259                // float 0.5f
+      27: invokestatic  #260                // Method net/minecraft/util/Mth.randomBetween:(Lnet/minecraft/util/RandomSource;FF)F
+      30: f2d
+      31: dstore        4
+      33: aload_2
+      34: fconst_0
+      35: fconst_2
+      36: invokestatic  #260                // Method net/minecraft/util/Mth.randomBetween:(Lnet/minecraft/util/RandomSource;FF)F
+      39: f2d
+      40: dstore        6
+      42: aload_2
+      43: ldc_w         #258                // float -0.5f
+      46: ldc_w         #259                // float 0.5f
+      49: invokestatic  #260                // Method net/minecraft/util/Mth.randomBetween:(Lnet/minecraft/util/RandomSource;FF)F
+      52: f2d
+      53: dstore        8
+      55: aload_2
+      56: invokeinterface #168,  1          // InterfaceMethod net/minecraft/util/RandomSource.nextFloat:()F
+      61: ldc_w         #264                // float 0.1f
+      64: fcmpg
+      65: ifge          74
+      68: getstatic     #265                // Field io/redspace/ironsspellbooks/util/ParticleHelper.FIREFLY:Lnet/minecraft/core/particles/ParticleOptions;
+      71: goto          90
+      74: new           #268                // class net/minecraft/core/particles/BlockParticleOption
+      77: dup
+      78: getstatic     #270                // Field net/minecraft/core/particles/ParticleTypes.BLOCK:Lnet/minecraft/core/particles/ParticleType;
+      81: getstatic     #273                // Field net/minecraft/world/level/block/Blocks.OAK_WOOD:Lnet/minecraft/world/level/block/Block;
+      84: invokevirtual #279                // Method net/minecraft/world/level/block/Block.defaultBlockState:()Lnet/minecraft/world/level/block/state/BlockState;
+      87: invokespecial #285                // Method net/minecraft/core/particles/BlockParticleOption."<init>":(Lnet/minecraft/core/particles/ParticleType;Lnet/minecraft/world/level/block/state/BlockState;)V
+      90: astore        10
+      92: aload_1
+      93: getfield      #100                // Field net/minecraft/client/player/LocalPlayer.level:Lnet/minecraft/world/level/Level;
+      96: aload         10
+      98: aload_0
+      99: getfield      #137                // Field net/minecraft/world/phys/Vec3.x:D
+     102: dload         4
+     104: dadd
+     105: aload_0
+     106: getfield      #141                // Field net/minecraft/world/phys/Vec3.y:D
+     109: dload         6
+     111: dadd
+     112: aload_0
+     113: getfield      #144                // Field net/minecraft/world/phys/Vec3.z:D
+     116: dload         8
+     118: dadd
+     119: dload         4
+     121: ldc2_w        #288                // double 0.05d
+     124: dmul
+     125: ldc2_w        #288                // double 0.05d
+     128: dload         8
+     130: ldc2_w        #288                // double 0.05d
+     133: dmul
+     134: invokevirtual #147                // Method net/minecraft/world/level/Level.addParticle:(Lnet/minecraft/core/particles/ParticleOptions;DDDDDD)V
+     137: iinc          3, 1
+     140: goto          14
+     143: return
+
+  public static void handleClientsideRegenCloudParticles(net.minecraft.world.phys.Vec3);
+    Code:
+       0: invokestatic  #13                 // Method net/minecraft/client/Minecraft.getInstance:()Lnet/minecraft/client/Minecraft;
+       3: getfield      #66                 // Field net/minecraft/client/Minecraft.player:Lnet/minecraft/client/player/LocalPlayer;
+       6: astore_1
+       7: aload_1
+       8: ifnull        176
+      11: aload_1
+      12: getfield      #100                // Field net/minecraft/client/player/LocalPlayer.level:Lnet/minecraft/world/level/Level;
+      15: astore_2
+      16: bipush        16
+      18: istore_3
+      19: bipush        48
+      21: istore        4
+      23: ldc_w         #290                // float 180.0f
+      26: iload_3
+      27: i2f
+      28: fdiv
+      29: ldc           #191                // float 0.017453292f
+      31: fmul
+      32: fstore        5
+      34: ldc           #190                // float 360.0f
+      36: iload         4
+      38: i2f
+      39: fdiv
+      40: ldc           #191                // float 0.017453292f
+      42: fmul
+      43: fstore        6
+      45: iconst_0
+      46: istore        7
+      48: iload         7
+      50: iload         4
+      52: if_icmpge     176
+      55: iconst_0
+      56: istore        8
+      58: iload         8
+      60: iload_3
+      61: if_icmpge     170
+      64: new           #107                // class net/minecraft/world/phys/Vec3
+      67: dup
+      68: dconst_0
+      69: dconst_0
+      70: ldc2_w        #293                // double 5.0d
+      73: invokespecial #128                // Method net/minecraft/world/phys/Vec3."<init>":(DDD)V
+      76: iload         8
+      78: i2f
+      79: fload         5
+      81: fmul
+      82: invokevirtual #295                // Method net/minecraft/world/phys/Vec3.yRot:(F)Lnet/minecraft/world/phys/Vec3;
+      85: iload         7
+      87: i2f
+      88: fload         6
+      90: fmul
+      91: invokevirtual #299                // Method net/minecraft/world/phys/Vec3.xRot:(F)Lnet/minecraft/world/phys/Vec3;
+      94: ldc_w         #302                // float -1.5707964f
+      97: invokevirtual #303                // Method net/minecraft/world/phys/Vec3.zRot:(F)Lnet/minecraft/world/phys/Vec3;
+     100: dconst_1
+     101: ldc2_w        #306                // double 0.8500000238418579d
+     104: dconst_1
+     105: invokevirtual #308                // Method net/minecraft/world/phys/Vec3.multiply:(DDD)Lnet/minecraft/world/phys/Vec3;
+     108: astore        9
+     110: aload_2
+     111: getstatic     #203                // Field net/minecraft/world/effect/MobEffects.HEAL:Lnet/minecraft/core/Holder;
+     114: invokeinterface #209,  1          // InterfaceMethod net/minecraft/core/Holder.value:()Ljava/lang/Object;
+     119: checkcast     #215                // class net/minecraft/world/effect/MobEffect
+     122: invokevirtual #217                // Method net/minecraft/world/effect/MobEffect.getColor:()I
+     125: invokestatic  #221                // Method coloredMobEffect:(I)Lnet/minecraft/core/particles/ColorParticleOption;
+     128: aload_0
+     129: getfield      #137                // Field net/minecraft/world/phys/Vec3.x:D
+     132: aload         9
+     134: getfield      #137                // Field net/minecraft/world/phys/Vec3.x:D
+     137: dadd
+     138: aload_0
+     139: getfield      #141                // Field net/minecraft/world/phys/Vec3.y:D
+     142: aload         9
+     144: getfield      #141                // Field net/minecraft/world/phys/Vec3.y:D
+     147: dadd
+     148: aload_0
+     149: getfield      #144                // Field net/minecraft/world/phys/Vec3.z:D
+     152: aload         9
+     154: getfield      #144                // Field net/minecraft/world/phys/Vec3.z:D
+     157: dadd
+     158: dconst_0
+     159: dconst_0
+     160: dconst_0
+     161: invokevirtual #147                // Method net/minecraft/world/level/Level.addParticle:(Lnet/minecraft/core/particles/ParticleOptions;DDDDDD)V
+     164: iinc          8, 1
+     167: goto          58
+     170: iinc          7, 1
+     173: goto          48
+     176: return
+
+  public static void handleClientsideFortifyAreaParticles(net.minecraft.world.phys.Vec3);
+    Code:
+       0: invokestatic  #13                 // Method net/minecraft/client/Minecraft.getInstance:()Lnet/minecraft/client/Minecraft;
+       3: getfield      #66                 // Field net/minecraft/client/Minecraft.player:Lnet/minecraft/client/player/LocalPlayer;
+       6: astore_1
+       7: aload_1
+       8: ifnull        158
+      11: aload_1
+      12: getfield      #100                // Field net/minecraft/client/player/LocalPlayer.level:Lnet/minecraft/world/level/Level;
+      15: astore_2
+      16: sipush        128
+      19: istore_3
+      20: ldc           #190                // float 360.0f
+      22: iload_3
+      23: i2f
+      24: fdiv
+      25: ldc           #191                // float 0.017453292f
+      27: fmul
+      28: fstore        4
+      30: iconst_0
+      31: istore        5
+      33: iload         5
+      35: iload_3
+      36: if_icmpge     158
+      39: new           #107                // class net/minecraft/world/phys/Vec3
+      42: dup
+      43: dconst_0
+      44: dconst_0
+      45: ldc2_w        #314                // double 8.0d
+      48: invokespecial #128                // Method net/minecraft/world/phys/Vec3."<init>":(DDD)V
+      51: iload         5
+      53: i2f
+      54: fload         4
+      56: fmul
+      57: invokevirtual #295                // Method net/minecraft/world/phys/Vec3.yRot:(F)Lnet/minecraft/world/phys/Vec3;
+      60: astore        6
+      62: new           #107                // class net/minecraft/world/phys/Vec3
+      65: dup
+      66: invokestatic  #316                // Method java/lang/Math.random:()D
+      69: ldc2_w        #252                // double 0.5d
+      72: dsub
+      73: invokestatic  #316                // Method java/lang/Math.random:()D
+      76: ldc2_w        #252                // double 0.5d
+      79: dsub
+      80: invokestatic  #316                // Method java/lang/Math.random:()D
+      83: ldc2_w        #252                // double 0.5d
+      86: dsub
+      87: invokespecial #128                // Method net/minecraft/world/phys/Vec3."<init>":(DDD)V
+      90: ldc2_w        #320                // double 0.1d
+      93: invokevirtual #114                // Method net/minecraft/world/phys/Vec3.scale:(D)Lnet/minecraft/world/phys/Vec3;
+      96: astore        7
+      98: aload_2
+      99: getstatic     #322                // Field io/redspace/ironsspellbooks/util/ParticleHelper.WISP:Lnet/minecraft/core/particles/ParticleOptions;
+     102: aload_0
+     103: getfield      #137                // Field net/minecraft/world/phys/Vec3.x:D
+     106: aload         6
+     108: getfield      #137                // Field net/minecraft/world/phys/Vec3.x:D
+     111: dadd
+     112: dconst_1
+     113: aload_0
+     114: getfield      #141                // Field net/minecraft/world/phys/Vec3.y:D
+     117: dadd
+     118: aload         6
+     120: getfield      #141                // Field net/minecraft/world/phys/Vec3.y:D
+     123: dadd
+     124: aload_0
+     125: getfield      #144                // Field net/minecraft/world/phys/Vec3.z:D
+     128: aload         6
+     130: getfield      #144                // Field net/minecraft/world/phys/Vec3.z:D
+     133: dadd
+     134: aload         7
+     136: getfield      #137                // Field net/minecraft/world/phys/Vec3.x:D
+     139: aload         7
+     141: getfield      #141                // Field net/minecraft/world/phys/Vec3.y:D
+     144: aload         7
+     146: getfield      #144                // Field net/minecraft/world/phys/Vec3.z:D
+     149: invokevirtual #147                // Method net/minecraft/world/level/Level.addParticle:(Lnet/minecraft/core/particles/ParticleOptions;DDDDDD)V
+     152: iinc          5, 1
+     155: goto          33
+     158: return
+
+  public static void handleClientboundOnClientCast(java.lang.String, int, io.redspace.ironsspellbooks.api.spells.CastSource, io.redspace.ironsspellbooks.api.spells.ICastData);
+    Code:
+       0: aload_0
+       1: invokestatic  #40                 // Method io/redspace/ironsspellbooks/api/registry/SpellRegistry.getSpell:(Ljava/lang/String;)Lio/redspace/ironsspellbooks/api/spells/AbstractSpell;
+       4: astore        4
+       6: aload         4
+       8: invokestatic  #13                 // Method net/minecraft/client/Minecraft.getInstance:()Lnet/minecraft/client/Minecraft;
+      11: getfield      #66                 // Field net/minecraft/client/Minecraft.player:Lnet/minecraft/client/player/LocalPlayer;
+      14: getfield      #100                // Field net/minecraft/client/player/LocalPlayer.level:Lnet/minecraft/world/level/Level;
+      17: iload_1
+      18: invokestatic  #13                 // Method net/minecraft/client/Minecraft.getInstance:()Lnet/minecraft/client/Minecraft;
+      21: getfield      #66                 // Field net/minecraft/client/Minecraft.player:Lnet/minecraft/client/player/LocalPlayer;
+      24: aload_3
+      25: invokevirtual #325                // Method io/redspace/ironsspellbooks/api/spells/AbstractSpell.onClientCast:(Lnet/minecraft/world/level/Level;ILnet/minecraft/world/entity/LivingEntity;Lio/redspace/ironsspellbooks/api/spells/ICastData;)V
+      28: return
+
+  public static void handleClientboundTeleport(net.minecraft.world.phys.Vec3, net.minecraft.world.phys.Vec3);
+    Code:
+       0: invokestatic  #13                 // Method net/minecraft/client/Minecraft.getInstance:()Lnet/minecraft/client/Minecraft;
+       3: getfield      #66                 // Field net/minecraft/client/Minecraft.player:Lnet/minecraft/client/player/LocalPlayer;
+       6: astore_2
+       7: aload_2
+       8: ifnull        31
+      11: invokestatic  #13                 // Method net/minecraft/client/Minecraft.getInstance:()Lnet/minecraft/client/Minecraft;
+      14: getfield      #66                 // Field net/minecraft/client/Minecraft.player:Lnet/minecraft/client/player/LocalPlayer;
+      17: getfield      #100                // Field net/minecraft/client/player/LocalPlayer.level:Lnet/minecraft/world/level/Level;
+      20: astore_3
+      21: aload_3
+      22: aload_0
+      23: invokestatic  #329                // Method io/redspace/ironsspellbooks/spells/ender/TeleportSpell.particleCloud:(Lnet/minecraft/world/level/Level;Lnet/minecraft/world/phys/Vec3;)V
+      26: aload_3
+      27: aload_1
+      28: invokestatic  #329                // Method io/redspace/ironsspellbooks/spells/ender/TeleportSpell.particleCloud:(Lnet/minecraft/world/level/Level;Lnet/minecraft/world/phys/Vec3;)V
+      31: return
+
+  public static void handleClientboundFieryExplosion(net.minecraft.world.phys.Vec3, float);
+    Code:
+       0: aload_0
+       1: fload_1
+       2: invokedynamic #335,  0            // InvokeDynamic #0:accept:(Lnet/minecraft/world/phys/Vec3;F)Ljava/util/function/Consumer;
+       7: invokestatic  #339                // Method io/redspace/ironsspellbooks/util/MinecraftInstanceHelper.ifPlayerPresent:(Ljava/util/function/Consumer;)V
+      10: return
+
+  public static void handleClientboundFrostStep(net.minecraft.world.phys.Vec3, net.minecraft.world.phys.Vec3);
+    Code:
+       0: invokestatic  #13                 // Method net/minecraft/client/Minecraft.getInstance:()Lnet/minecraft/client/Minecraft;
+       3: getfield      #66                 // Field net/minecraft/client/Minecraft.player:Lnet/minecraft/client/player/LocalPlayer;
+       6: astore_2
+       7: aload_2
+       8: ifnull        31
+      11: invokestatic  #13                 // Method net/minecraft/client/Minecraft.getInstance:()Lnet/minecraft/client/Minecraft;
+      14: getfield      #66                 // Field net/minecraft/client/Minecraft.player:Lnet/minecraft/client/player/LocalPlayer;
+      17: getfield      #100                // Field net/minecraft/client/player/LocalPlayer.level:Lnet/minecraft/world/level/Level;
+      20: astore_3
+      21: aload_3
+      22: aload_0
+      23: invokestatic  #345                // Method io/redspace/ironsspellbooks/spells/ice/FrostStepSpell.particleCloud:(Lnet/minecraft/world/level/Level;Lnet/minecraft/world/phys/Vec3;)V
+      26: aload_3
+      27: aload_1
+      28: invokestatic  #345                // Method io/redspace/ironsspellbooks/spells/ice/FrostStepSpell.particleCloud:(Lnet/minecraft/world/level/Level;Lnet/minecraft/world/phys/Vec3;)V
+      31: return
+
+  public static void handleClientBoundOnCastStarted(java.util.UUID, java.lang.String, int);
+    Code:
+       0: invokestatic  #13                 // Method net/minecraft/client/Minecraft.getInstance:()Lnet/minecraft/client/Minecraft;
+       3: getfield      #66                 // Field net/minecraft/client/Minecraft.player:Lnet/minecraft/client/player/LocalPlayer;
+       6: getfield      #100                // Field net/minecraft/client/player/LocalPlayer.level:Lnet/minecraft/world/level/Level;
+       9: aload_0
+      10: invokevirtual #348                // Method net/minecraft/world/level/Level.getPlayerByUUID:(Ljava/util/UUID;)Lnet/minecraft/world/entity/player/Player;
+      13: astore_3
+      14: aload_1
+      15: invokestatic  #40                 // Method io/redspace/ironsspellbooks/api/registry/SpellRegistry.getSpell:(Ljava/lang/String;)Lio/redspace/ironsspellbooks/api/spells/AbstractSpell;
+      18: astore        4
+      20: aload         4
+      22: invokevirtual #352                // Method io/redspace/ironsspellbooks/api/spells/AbstractSpell.getCastStartAnimation:()Lio/redspace/ironsspellbooks/api/util/AnimationHolder;
+      25: invokevirtual #356                // Method io/redspace/ironsspellbooks/api/util/AnimationHolder.getForPlayer:()Ljava/util/Optional;
+      28: aload_3
+      29: invokedynamic #362,  0            // InvokeDynamic #1:accept:(Lnet/minecraft/world/entity/player/Player;)Ljava/util/function/Consumer;
+      34: invokevirtual #365                // Method java/util/Optional.ifPresent:(Ljava/util/function/Consumer;)V
+      37: aload         4
+      39: aload_3
+      40: getfield      #370                // Field net/minecraft/world/entity/player/Player.level:Lnet/minecraft/world/level/Level;
+      43: iload_2
+      44: aload_3
+      45: aload_3
+      46: invokevirtual #373                // Method net/minecraft/world/entity/player/Player.getUsedItemHand:()Lnet/minecraft/world/InteractionHand;
+      49: aconst_null
+      50: invokevirtual #377                // Method io/redspace/ironsspellbooks/api/spells/AbstractSpell.onClientPreCast:(Lnet/minecraft/world/level/Level;ILnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/InteractionHand;Lio/redspace/ironsspellbooks/api/magic/MagicData;)V
+      53: return
+
+  public static void handleClientBoundOnCastFinished(java.util.UUID, java.lang.String, boolean);
+    Code:
+       0: aload_0
+       1: invokestatic  #381                // Method io/redspace/ironsspellbooks/player/ClientMagicData.resetClientCastState:(Ljava/util/UUID;)V
+       4: invokestatic  #13                 // Method net/minecraft/client/Minecraft.getInstance:()Lnet/minecraft/client/Minecraft;
+       7: getfield      #66                 // Field net/minecraft/client/Minecraft.player:Lnet/minecraft/client/player/LocalPlayer;
+      10: getfield      #100                // Field net/minecraft/client/player/LocalPlayer.level:Lnet/minecraft/world/level/Level;
+      13: aload_0
+      14: invokevirtual #348                // Method net/minecraft/world/level/Level.getPlayerByUUID:(Ljava/util/UUID;)Lnet/minecraft/world/entity/player/Player;
+      17: astore_3
+      18: aload_1
+      19: invokestatic  #40                 // Method io/redspace/ironsspellbooks/api/registry/SpellRegistry.getSpell:(Ljava/lang/String;)Lio/redspace/ironsspellbooks/api/spells/AbstractSpell;
+      22: astore        4
+      24: aload         4
+      26: invokevirtual #387                // Method io/redspace/ironsspellbooks/api/spells/AbstractSpell.getCastFinishAnimation:()Lio/redspace/ironsspellbooks/api/util/AnimationHolder;
+      29: astore        5
+      31: aload         5
+      33: invokevirtual #356                // Method io/redspace/ironsspellbooks/api/util/AnimationHolder.getForPlayer:()Ljava/util/Optional;
+      36: invokevirtual #390                // Method java/util/Optional.isPresent:()Z
+      39: ifeq          64
+      42: iload_2
+      43: ifne          64
+      46: aload_3
+      47: aload         5
+      49: invokevirtual #356                // Method io/redspace/ironsspellbooks/api/util/AnimationHolder.getForPlayer:()Ljava/util/Optional;
+      52: invokevirtual #394                // Method java/util/Optional.get:()Ljava/lang/Object;
+      55: checkcast     #395                // class net/minecraft/resources/ResourceLocation
+      58: invokestatic  #397                // Method io/redspace/ironsspellbooks/render/animation/AnimationHelper.animatePlayerStart:(Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/resources/ResourceLocation;)V
+      61: goto          83
+      64: aload         5
+      66: invokestatic  #403                // Method io/redspace/ironsspellbooks/api/util/AnimationHolder.pass:()Lio/redspace/ironsspellbooks/api/util/AnimationHolder;
+      69: if_acmpne     76
+      72: iload_2
+      73: ifeq          83
+      76: aload_3
+      77: checkcast     #406                // class net/minecraft/client/player/AbstractClientPlayer
+      80: invokestatic  #408                // Method io/redspace/ironsspellbooks/render/animation/AnimationHelper.cancelPlayerAnimation:(Lnet/minecraft/client/player/AbstractClientPlayer;)V
+      83: iload_2
+      84: ifeq          108
+      87: aload         4
+      89: invokevirtual #412                // Method io/redspace/ironsspellbooks/api/spells/AbstractSpell.stopSoundOnCancel:()Z
+      92: ifeq          108
+      95: aload         4
+      97: invokevirtual #415                // Method io/redspace/ironsspellbooks/api/spells/AbstractSpell.getCastStartSound:()Ljava/util/Optional;
+     100: invokedynamic #418,  0            // InvokeDynamic #2:accept:()Ljava/util/function/Consumer;
+     105: invokevirtual #365                // Method java/util/Optional.ifPresent:(Ljava/util/function/Consumer;)V
+     108: aload_0
+     109: invokestatic  #13                 // Method net/minecraft/client/Minecraft.getInstance:()Lnet/minecraft/client/Minecraft;
+     112: getfield      #66                 // Field net/minecraft/client/Minecraft.player:Lnet/minecraft/client/player/LocalPlayer;
+     115: invokevirtual #421                // Method net/minecraft/client/player/LocalPlayer.getUUID:()Ljava/util/UUID;
+     118: invokevirtual #425                // Method java/util/UUID.equals:(Ljava/lang/Object;)Z
+     121: ifeq          134
+     124: invokestatic  #431                // Method io/redspace/ironsspellbooks/player/ClientInputEvents.isUseKeyDown:()Z
+     127: ifeq          134
+     130: iconst_0
+     131: putstatic     #55                 // Field io/redspace/ironsspellbooks/player/ClientInputEvents.hasReleasedSinceCasting:Z
+     134: return
+
+  public static void animatePlayerStart(net.minecraft.world.entity.player.Player, net.minecraft.resources.ResourceLocation);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: invokestatic  #397                // Method io/redspace/ironsspellbooks/render/animation/AnimationHelper.animatePlayerStart:(Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/resources/ResourceLocation;)V
+       5: return
+
+  public static void handleCastingMobAimingData(int, io.redspace.ironsspellbooks.spells.CastingMobAimingData);
+    Code:
+       0: invokestatic  #13                 // Method net/minecraft/client/Minecraft.getInstance:()Lnet/minecraft/client/Minecraft;
+       3: getfield      #434                // Field net/minecraft/client/Minecraft.level:Lnet/minecraft/client/multiplayer/ClientLevel;
+       6: astore_2
+       7: aload_2
+       8: ifnonnull     12
+      11: return
+      12: aload_2
+      13: iload_0
+      14: invokevirtual #437                // Method net/minecraft/client/multiplayer/ClientLevel.getEntity:(I)Lnet/minecraft/world/entity/Entity;
+      17: astore_3
+      18: aload_3
+      19: instanceof    #443                // class net/minecraft/world/entity/LivingEntity
+      22: ifeq          40
+      25: aload_3
+      26: checkcast     #443                // class net/minecraft/world/entity/LivingEntity
+      29: astore        4
+      31: aload         4
+      33: invokestatic  #445                // Method io/redspace/ironsspellbooks/api/magic/MagicData.getPlayerMagicData:(Lnet/minecraft/world/entity/LivingEntity;)Lio/redspace/ironsspellbooks/api/magic/MagicData;
+      36: aload_1
+      37: invokevirtual #451                // Method io/redspace/ironsspellbooks/api/magic/MagicData.setAdditionalCastData:(Lio/redspace/ironsspellbooks/api/spells/ICastData;)V
+      40: return
+
+  private static void lambda$handleClientBoundOnCastFinished$2(net.minecraft.sounds.SoundEvent);
+    Code:
+       0: invokestatic  #13                 // Method net/minecraft/client/Minecraft.getInstance:()Lnet/minecraft/client/Minecraft;
+       3: invokevirtual #455                // Method net/minecraft/client/Minecraft.getSoundManager:()Lnet/minecraft/client/sounds/SoundManager;
+       6: aload_0
+       7: invokevirtual #459                // Method net/minecraft/sounds/SoundEvent.getLocation:()Lnet/minecraft/resources/ResourceLocation;
+      10: aconst_null
+      11: invokevirtual #465                // Method net/minecraft/client/sounds/SoundManager.stop:(Lnet/minecraft/resources/ResourceLocation;Lnet/minecraft/sounds/SoundSource;)V
+      14: return
+
+  private static void lambda$handleClientBoundOnCastStarted$1(net.minecraft.world.entity.player.Player, net.minecraft.resources.ResourceLocation);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: invokestatic  #397                // Method io/redspace/ironsspellbooks/render/animation/AnimationHelper.animatePlayerStart:(Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/resources/ResourceLocation;)V
+       5: return
+
+  private static void lambda$handleClientboundFieryExplosion$0(net.minecraft.world.phys.Vec3, float, net.minecraft.world.entity.player.Player);
+    Code:
+       0: aload_2
+       1: getfield      #370                // Field net/minecraft/world/entity/player/Player.level:Lnet/minecraft/world/level/Level;
+       4: astore_3
+       5: aload_0
+       6: getfield      #137                // Field net/minecraft/world/phys/Vec3.x:D
+       9: dstore        4
+      11: aload_0
+      12: getfield      #141                // Field net/minecraft/world/phys/Vec3.y:D
+      15: dstore        6
+      17: aload_0
+      18: getfield      #144                // Field net/minecraft/world/phys/Vec3.z:D
+      21: dstore        8
+      23: aload_3
+      24: new           #471                // class io/redspace/ironsspellbooks/particle/BlastwaveParticleOptions
+      27: dup
+      28: new           #473                // class org/joml/Vector3f
+      31: dup
+      32: fconst_1
+      33: ldc_w         #475                // float 0.6f
+      36: ldc_w         #476                // float 0.3f
+      39: invokespecial #477                // Method org/joml/Vector3f."<init>":(FFF)V
+      42: fload_1
+      43: fconst_1
+      44: fadd
+      45: invokespecial #480                // Method io/redspace/ironsspellbooks/particle/BlastwaveParticleOptions."<init>":(Lorg/joml/Vector3f;F)V
+      48: dload         4
+      50: dload         6
+      52: dload         8
+      54: dconst_0
+      55: dconst_0
+      56: dconst_0
+      57: invokevirtual #147                // Method net/minecraft/world/level/Level.addParticle:(Lnet/minecraft/core/particles/ParticleOptions;DDDDDD)V
+      60: ldc2_w        #483                // double 6.28d
+      63: fload_1
+      64: f2d
+      65: dmul
+      66: d2i
+      67: iconst_3
+      68: imul
+      69: istore        10
+      71: ldc           #190                // float 360.0f
+      73: iload         10
+      75: i2f
+      76: fdiv
+      77: ldc           #191                // float 0.017453292f
+      79: fmul
+      80: fstore        11
+      82: ldc_w         #485                // float 0.06f
+      85: ldc_w         #486                // float 0.01f
+      88: fload_1
+      89: fmul
+      90: fadd
+      91: ldc_w         #487                // float 4.0f
+      94: fmul
+      95: fstore        12
+      97: iconst_0
+      98: istore        13
+     100: iload         13
+     102: iload         10
+     104: if_icmpge     221
+     107: new           #107                // class net/minecraft/world/phys/Vec3
+     110: dup
+     111: fload         11
+     113: iload         13
+     115: i2f
+     116: fmul
+     117: invokestatic  #192                // Method net/minecraft/util/Mth.cos:(F)F
+     120: f2d
+     121: dconst_0
+     122: fload         11
+     124: iload         13
+     126: i2f
+     127: fmul
+     128: invokestatic  #196                // Method net/minecraft/util/Mth.sin:(F)F
+     131: f2d
+     132: invokespecial #128                // Method net/minecraft/world/phys/Vec3."<init>":(DDD)V
+     135: fload         12
+     137: f2d
+     138: invokevirtual #114                // Method net/minecraft/world/phys/Vec3.scale:(D)Lnet/minecraft/world/phys/Vec3;
+     141: astore        14
+     143: ldc2_w        #252                // double 0.5d
+     146: invokestatic  #161                // Method io/redspace/ironsspellbooks/api/util/Utils.getRandomVec3:(D)Lnet/minecraft/world/phys/Vec3;
+     149: aload         14
+     151: invokevirtual #174                // Method net/minecraft/world/phys/Vec3.add:(Lnet/minecraft/world/phys/Vec3;)Lnet/minecraft/world/phys/Vec3;
+     154: astore        15
+     156: aload         14
+     158: ldc2_w        #488                // double 0.01d
+     161: invokestatic  #161                // Method io/redspace/ironsspellbooks/api/util/Utils.getRandomVec3:(D)Lnet/minecraft/world/phys/Vec3;
+     164: invokevirtual #174                // Method net/minecraft/world/phys/Vec3.add:(Lnet/minecraft/world/phys/Vec3;)Lnet/minecraft/world/phys/Vec3;
+     167: astore        14
+     169: aload_3
+     170: getstatic     #490                // Field io/redspace/ironsspellbooks/util/ParticleHelper.FIERY_SMOKE:Lnet/minecraft/core/particles/ParticleOptions;
+     173: dload         4
+     175: aload         15
+     177: getfield      #137                // Field net/minecraft/world/phys/Vec3.x:D
+     180: dadd
+     181: dload         6
+     183: aload         15
+     185: getfield      #141                // Field net/minecraft/world/phys/Vec3.y:D
+     188: dadd
+     189: dload         8
+     191: aload         15
+     193: getfield      #144                // Field net/minecraft/world/phys/Vec3.z:D
+     196: dadd
+     197: aload         14
+     199: getfield      #137                // Field net/minecraft/world/phys/Vec3.x:D
+     202: aload         14
+     204: getfield      #141                // Field net/minecraft/world/phys/Vec3.y:D
+     207: aload         14
+     209: getfield      #144                // Field net/minecraft/world/phys/Vec3.z:D
+     212: invokevirtual #147                // Method net/minecraft/world/level/Level.addParticle:(Lnet/minecraft/core/particles/ParticleOptions;DDDDDD)V
+     215: iinc          13, 1
+     218: goto          100
+     221: bipush        50
+     223: ldc_w         #493                // float 25.0f
+     226: fload_1
+     227: fmul
+     228: fload_1
+     229: ldc_w         #494                // float 10.0f
+     232: fdiv
+     233: fconst_1
+     234: ldc_w         #495                // float 50.0f
+     237: invokestatic  #496                // Method java/lang/Math.clamp:(FFF)F
+     240: fmul
+     241: f2i
+     242: iadd
+     243: istore        13
+     245: iconst_0
+     246: istore        14
+     248: iload         14
+     250: iload         13
+     252: if_icmpge     386
+     255: dconst_1
+     256: invokestatic  #161                // Method io/redspace/ironsspellbooks/api/util/Utils.getRandomVec3:(D)Lnet/minecraft/world/phys/Vec3;
+     259: fload_1
+     260: ldc_w         #486                // float 0.01f
+     263: fmul
+     264: f2d
+     265: invokevirtual #114                // Method net/minecraft/world/phys/Vec3.scale:(D)Lnet/minecraft/world/phys/Vec3;
+     268: astore        15
+     270: aload         15
+     272: invokevirtual #500                // Method net/minecraft/world/phys/Vec3.normalize:()Lnet/minecraft/world/phys/Vec3;
+     275: fload         12
+     277: ldc_w         #259                // float 0.5f
+     280: fmul
+     281: f2d
+     282: invokevirtual #114                // Method net/minecraft/world/phys/Vec3.scale:(D)Lnet/minecraft/world/phys/Vec3;
+     285: astore        16
+     287: aload         15
+     289: aload         16
+     291: dconst_1
+     292: invokestatic  #120                // Method io/redspace/ironsspellbooks/api/util/Utils.getRandomScaled:(D)D
+     295: invokevirtual #114                // Method net/minecraft/world/phys/Vec3.scale:(D)Lnet/minecraft/world/phys/Vec3;
+     298: invokevirtual #500                // Method net/minecraft/world/phys/Vec3.normalize:()Lnet/minecraft/world/phys/Vec3;
+     301: invokevirtual #174                // Method net/minecraft/world/phys/Vec3.add:(Lnet/minecraft/world/phys/Vec3;)Lnet/minecraft/world/phys/Vec3;
+     304: astore        15
+     306: aload         16
+     308: fload         12
+     310: ldc_w         #504                // float 0.2f
+     313: fmul
+     314: iload         14
+     316: iload         13
+     318: iadd
+     319: i2f
+     320: fmul
+     321: iload         13
+     323: i2f
+     324: fdiv
+     325: f2d
+     326: invokestatic  #161                // Method io/redspace/ironsspellbooks/api/util/Utils.getRandomVec3:(D)Lnet/minecraft/world/phys/Vec3;
+     329: invokevirtual #174                // Method net/minecraft/world/phys/Vec3.add:(Lnet/minecraft/world/phys/Vec3;)Lnet/minecraft/world/phys/Vec3;
+     332: astore        16
+     334: aload_3
+     335: getstatic     #490                // Field io/redspace/ironsspellbooks/util/ParticleHelper.FIERY_SMOKE:Lnet/minecraft/core/particles/ParticleOptions;
+     338: dload         4
+     340: aload         15
+     342: getfield      #137                // Field net/minecraft/world/phys/Vec3.x:D
+     345: dadd
+     346: dload         6
+     348: aload         15
+     350: getfield      #141                // Field net/minecraft/world/phys/Vec3.y:D
+     353: dadd
+     354: dload         8
+     356: aload         15
+     358: getfield      #144                // Field net/minecraft/world/phys/Vec3.z:D
+     361: dadd
+     362: aload         16
+     364: getfield      #137                // Field net/minecraft/world/phys/Vec3.x:D
+     367: aload         16
+     369: getfield      #141                // Field net/minecraft/world/phys/Vec3.y:D
+     372: aload         16
+     374: getfield      #144                // Field net/minecraft/world/phys/Vec3.z:D
+     377: invokevirtual #147                // Method net/minecraft/world/level/Level.addParticle:(Lnet/minecraft/core/particles/ParticleOptions;DDDDDD)V
+     380: iinc          14, 1
+     383: goto          248
+     386: bipush        50
+     388: ldc_w         #493                // float 25.0f
+     391: fload_1
+     392: fmul
+     393: f2i
+     394: iadd
+     395: istore        14
+     397: iconst_0
+     398: istore        15
+     400: iload         15
+     402: iload         14
+     404: if_icmpge     563
+     407: dconst_1
+     408: invokestatic  #161                // Method io/redspace/ironsspellbooks/api/util/Utils.getRandomVec3:(D)Lnet/minecraft/world/phys/Vec3;
+     411: fload_1
+     412: ldc_w         #505                // float 0.4f
+     415: fmul
+     416: f2d
+     417: invokevirtual #114                // Method net/minecraft/world/phys/Vec3.scale:(D)Lnet/minecraft/world/phys/Vec3;
+     420: astore        16
+     422: aload         16
+     424: invokevirtual #500                // Method net/minecraft/world/phys/Vec3.normalize:()Lnet/minecraft/world/phys/Vec3;
+     427: fload         12
+     429: ldc_w         #259                // float 0.5f
+     432: fmul
+     433: f2d
+     434: invokevirtual #114                // Method net/minecraft/world/phys/Vec3.scale:(D)Lnet/minecraft/world/phys/Vec3;
+     437: astore        17
+     439: aload         17
+     441: ldc2_w        #157                // double 0.25d
+     444: invokestatic  #161                // Method io/redspace/ironsspellbooks/api/util/Utils.getRandomVec3:(D)Lnet/minecraft/world/phys/Vec3;
+     447: invokevirtual #174                // Method net/minecraft/world/phys/Vec3.add:(Lnet/minecraft/world/phys/Vec3;)Lnet/minecraft/world/phys/Vec3;
+     450: astore        17
+     452: aload_3
+     453: getstatic     #506                // Field io/redspace/ironsspellbooks/util/ParticleHelper.EMBERS:Lnet/minecraft/core/particles/ParticleOptions;
+     456: iconst_1
+     457: dload         4
+     459: aload         16
+     461: getfield      #137                // Field net/minecraft/world/phys/Vec3.x:D
+     464: dadd
+     465: dload         6
+     467: aload         16
+     469: getfield      #141                // Field net/minecraft/world/phys/Vec3.y:D
+     472: dadd
+     473: dload         8
+     475: aload         16
+     477: getfield      #144                // Field net/minecraft/world/phys/Vec3.z:D
+     480: dadd
+     481: aload         17
+     483: getfield      #137                // Field net/minecraft/world/phys/Vec3.x:D
+     486: aload         17
+     488: getfield      #141                // Field net/minecraft/world/phys/Vec3.y:D
+     491: aload         17
+     493: getfield      #144                // Field net/minecraft/world/phys/Vec3.z:D
+     496: invokevirtual #509                // Method net/minecraft/world/level/Level.addParticle:(Lnet/minecraft/core/particles/ParticleOptions;ZDDDDDD)V
+     499: aload_3
+     500: getstatic     #512                // Field io/redspace/ironsspellbooks/util/ParticleHelper.FIRE:Lnet/minecraft/core/particles/ParticleOptions;
+     503: dload         4
+     505: aload         16
+     507: getfield      #137                // Field net/minecraft/world/phys/Vec3.x:D
+     510: ldc2_w        #252                // double 0.5d
+     513: dmul
+     514: dadd
+     515: dload         6
+     517: aload         16
+     519: getfield      #141                // Field net/minecraft/world/phys/Vec3.y:D
+     522: ldc2_w        #252                // double 0.5d
+     525: dmul
+     526: dadd
+     527: dload         8
+     529: aload         16
+     531: getfield      #144                // Field net/minecraft/world/phys/Vec3.z:D
+     534: ldc2_w        #252                // double 0.5d
+     537: dmul
+     538: dadd
+     539: aload         17
+     541: getfield      #137                // Field net/minecraft/world/phys/Vec3.x:D
+     544: aload         17
+     546: getfield      #141                // Field net/minecraft/world/phys/Vec3.y:D
+     549: aload         17
+     551: getfield      #144                // Field net/minecraft/world/phys/Vec3.z:D
+     554: invokevirtual #147                // Method net/minecraft/world/level/Level.addParticle:(Lnet/minecraft/core/particles/ParticleOptions;DDDDDD)V
+     557: iinc          15, 2
+     560: goto          400
+     563: iconst_0
+     564: istore        15
+     566: iload         15
+     568: iload         14
+     570: if_icmpge     676
+     573: fload_1
+     574: f2d
+     575: invokestatic  #161                // Method io/redspace/ironsspellbooks/api/util/Utils.getRandomVec3:(D)Lnet/minecraft/world/phys/Vec3;
+     578: ldc2_w        #515                // double 0.20000000298023224d
+     581: invokevirtual #114                // Method net/minecraft/world/phys/Vec3.scale:(D)Lnet/minecraft/world/phys/Vec3;
+     584: astore        16
+     586: aload         16
+     588: invokevirtual #500                // Method net/minecraft/world/phys/Vec3.normalize:()Lnet/minecraft/world/phys/Vec3;
+     591: ldc2_w        #517                // double 0.8d
+     594: invokevirtual #114                // Method net/minecraft/world/phys/Vec3.scale:(D)Lnet/minecraft/world/phys/Vec3;
+     597: astore        17
+     599: aload         17
+     601: ldc2_w        #519                // double 0.18d
+     604: invokestatic  #161                // Method io/redspace/ironsspellbooks/api/util/Utils.getRandomVec3:(D)Lnet/minecraft/world/phys/Vec3;
+     607: invokevirtual #174                // Method net/minecraft/world/phys/Vec3.add:(Lnet/minecraft/world/phys/Vec3;)Lnet/minecraft/world/phys/Vec3;
+     610: astore        17
+     612: aload_3
+     613: getstatic     #521                // Field io/redspace/ironsspellbooks/util/ParticleHelper.FIERY_SPARKS:Lnet/minecraft/core/particles/ParticleOptions;
+     616: dload         4
+     618: aload         16
+     620: getfield      #137                // Field net/minecraft/world/phys/Vec3.x:D
+     623: ldc2_w        #252                // double 0.5d
+     626: dmul
+     627: dadd
+     628: dload         6
+     630: aload         16
+     632: getfield      #141                // Field net/minecraft/world/phys/Vec3.y:D
+     635: ldc2_w        #252                // double 0.5d
+     638: dmul
+     639: dadd
+     640: dload         8
+     642: aload         16
+     644: getfield      #144                // Field net/minecraft/world/phys/Vec3.z:D
+     647: ldc2_w        #252                // double 0.5d
+     650: dmul
+     651: dadd
+     652: aload         17
+     654: getfield      #137                // Field net/minecraft/world/phys/Vec3.x:D
+     657: aload         17
+     659: getfield      #141                // Field net/minecraft/world/phys/Vec3.y:D
+     662: aload         17
+     664: getfield      #144                // Field net/minecraft/world/phys/Vec3.z:D
+     667: invokevirtual #147                // Method net/minecraft/world/level/Level.addParticle:(Lnet/minecraft/core/particles/ParticleOptions;DDDDDD)V
+     670: iinc          15, 2
+     673: goto          566
+     676: return
+}

@@ -1,0 +1,15 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "dev.arcanum.irons.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "manacolor.MagicFireballManaColorMixin",
+    "manacolor.NativeFireballSpellManaColorMixin",
+    "manacolor.AbstractMagicProjectileManaColorMixin"
+  ],
+  "client": [
+    "client.manacolor.FireballRendererManaColorMixin"
+  ],
+  "injectors": { "defaultRequire": 1 }
+}

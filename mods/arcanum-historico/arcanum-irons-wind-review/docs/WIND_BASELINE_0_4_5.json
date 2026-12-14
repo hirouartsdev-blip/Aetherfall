@@ -1,0 +1,2092 @@
+{
+  "source": "D:\\ALTERAÇÕES DE MODS\\mine magic\\arcanum-irons-next-integration",
+  "version": "0.4.5",
+  "copiedAtUtc": "2026-10-12T12:13:42.3347395Z",
+  "profileChanged": false,
+  "sourceHashes": [
+    {
+      "path": "src/main/java/dev/arcanum/irons/ArcanumCore.java",
+      "sha256": "BCE97B14FEC835D352D5CF3B2D0BEDFD71371D9EA782FC555E9CC9CA155CFCAE"
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/client/ArcanumClient.java",
+      "sha256": "D07860A78EFDAF9D1ACFF87609994E40BEE3BB7C92E8DF19314C3DB63635664A"
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/client/ClientStartupProbe.java",
+      "sha256": "3C5B9029B7F85D23577257FCF0F05DCCB610E06B923E117FE66B7817367B75F8"
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/client/color/FireballManaColorClientLifecycle.java",
+      "sha256": "6ECE3A6CF10EABAF29820345BD3E8FB4F137F5E69823852AFADB23C46AC6F481"
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/client/color/FireballManaTextureAdapter.java",
+      "sha256": "2A2F3FA6D0B5254CFC51EB118F05E13F63E66100AF16154B457DEF3A7E6930D2"
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/client/color/FireballManaTextureCache.java",
+      "sha256": "D0A2791479EDF6D124B7F8D0599C299242C9157ED9B737B5AE5CF4D6369078E4"
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/client/color/ManaColorTextureCache.java",
+      "sha256": "411BB7DC129C4E5F0CB8B82F9BF10506FD680BE4A193B7207F1C04E058478575"
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/client/color/ManaFireballTrailParticleAtlasCache.java",
+      "sha256": "DCB5068D803A9CF59F5334F824900D552F717F6F888EC8122EAD678136A7BBBE"
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/client/grimoire/ArcanumGrimoireScreen.java",
+      "sha256": "6A2F84DF132A5D69B9F799AD5086D767327F277ED93197470CB1B743186BCD0C"
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/client/grimoire/GrimoireClientEntry.java",
+      "sha256": "D9B2924B418EACEA65D306499DC89823C6815DEEAA797CD76BC0BC68C5BB5EB2"
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/client/grimoire/GrimoireUiSession.java",
+      "sha256": "4A2F30D09EFCA2081C6E156B9F76B3DBAEA7D7420B170152A605CD43B4EB1788"
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/client/manafamiliar/ManaFamiliarClient.java",
+      "sha256": "592E66276C7D2531E7F8AF04D507B317678F7594FA83BFA5547EB4D3F0032EAD"
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/client/manafamiliar/ManaFamiliarScale.java",
+      "sha256": "B0D6966C3326094FB6FF090116D9DFC3713EA73FAC0F87F9B7DBDF7A7B48F039"
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/client/manafamiliar/ManaFamiliarTexture.java",
+      "sha256": "6A5FD5E94EA59F947E3B46865AA389AE5E122AD302744812F2E4AD208140C085"
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/client/manafamiliar/ManaFamiliarVisuals.java",
+      "sha256": "E8F58D799AEA0FEEE06727CE441A576433539792182C3AEE66AC1B1CB4617E3E"
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/client/manafamiliar/ManaFamiliarWings.java",
+      "sha256": "E2C7DB06431C4EB9961CB9CEDCE9CC31C2E0FD12F2381AE1FB6526CFDEA74E51"
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/command/ArcanumCommands.java",
+      "sha256": "32C6C61F8AD4549731B689B924424B02BCE7B615E8F12E687A5DEF66F3EFD674"
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/grimoire/NativeBookEditorTrigger.java",
+      "sha256": "CD1779833273CA866E004ACEACD89767CB45B758B1DFEA359A139E91C625CEFC"
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/hurricane/HurricaneCastController.java",
+      "sha256": "A3AA8B97C662A31B82DCFC82CC33C18E72FED3BB43958280FFF92F6406F4830F"
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/hurricane/HurricaneCommands.java",
+      "sha256": "99782244B341E5C6F24F348CD09E3548F9B40199F78F87A741FDD2C2A1058B8E"
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/hurricane/HurricaneRegistry.java",
+      "sha256": "17659978A07EF654A284F2B8CB8EBA136C1C6E25E42A656575E76D5CC3477A57"
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/hurricane/HurricaneSpell.java",
+      "sha256": "3A5B128C447FB3FA984BF5A0D583B4AC7ADA4710D0BDDCACA734585449EBD44A"
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/hurricane/client/HurricaneFieldRenderer.java",
+      "sha256": "887383130F550422520CA50821B9CE3BEFF29C02DC2DCE128800B8D034057BDA"
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/hurricane/client/HurricaneVisualClient.java",
+      "sha256": "A2BF47E9DAC9556BEDE71DBB12288216A1523A11CE6FDF0C1513BA7C777FDB4C"
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/hurricane/field/HurricaneFieldConfig.java",
+      "sha256": "10D022E32355B87665190082186EBF9C0B85B5B13FB39D260CC42B1884C55333"
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/hurricane/field/HurricaneFieldEntity.java",
+      "sha256": "8F9FA36F8351C6FADBAA49B1FF1BEB88FE82BB2C0079EEC880C508ACA9B3297E"
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/hurricane/field/HurricaneFieldRuntime.java",
+      "sha256": "C883F7FB50BBA0F4EC6A98D071CF80E42D8195817CDA4C937867480F51D212B1"
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/hurricane/field/HurricaneFireAbsorption.java",
+      "sha256": "7C4B40742253749E378BD94951E341B4CCFCED1A97E063EEC59B3903BD5C189E"
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/hurricane/field/HurricaneFlow.java",
+      "sha256": "413A0F89DC4A1D12B88CB299AE81100217DF53F4747E94D4076640E32228DEC7"
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/item/ArcanumGrimoireItem.java",
+      "sha256": "3DF48E09C036F55132F0B3302567376278751BCA05F70B1D6F2EC32FA6BF263D"
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/item/ArcanumItems.java",
+      "sha256": "FBBB008938FE5EF5318C3262D93FC6C44CDB47A72D12D7C8E1EE7F3CE30D12F4"
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/manacolor/ManaCastColor.java",
+      "sha256": "2C9FDC47F8956EE84E7115F46BEABEE593E292E28D3A2618AFDCB3D1067D97EA"
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/manacolor/ManaCastColorCarrier.java",
+      "sha256": "790951B8342E92D6CD6F71F40FCE0BA765DA05C741C61641170F7B00040A5709"
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/manacolor/ManaChromaticPalette.java",
+      "sha256": "C755897892392157C498AC91E37FC54A22E3EA7192F1357D725CD82D52FC6F1C"
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/manacolor/ManaColorCache.java",
+      "sha256": "CF149D34B4AB1649A45F4F2BC5CE1EEB060C5D3556029DD4F6323BC223F4541D"
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/manacolor/ManaColorProfileStore.java",
+      "sha256": "DCB92F0CA220CDF306581BF8BA336F794F987AA47B746515DE369375D1E5FE53"
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/manacolor/ManaColorRenderHook.java",
+      "sha256": "5EA6001BBD0AC902F69C5B006DFDD8C59AA9870A9C91B1F1A49D1CE8952081CD"
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/manacolor/ManaColorSource.java",
+      "sha256": "8DCF33610EEAD8B480FD161F41C6C57EEF3CB2D7F841CF1D0B8A4B0E79AA5350"
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/manacolor/ManaFireballTrailColorContext.java",
+      "sha256": "E5A8EABB2BE3AE4B4AD76F62729312C55F1BEB1CB95BB310A6D9606545C3F211"
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/manacolor/ManaFireballTrailParticleCarrier.java",
+      "sha256": "E634E3BE3D2A287211E3B181DD9D246C5A6FACC54F7E0E20FD975C5CD0A1FADA"
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/manacolor/ManaFirePalette.java",
+      "sha256": "2D4B1EF0CA6AF6792B135AC67B8FDD652C7AAE79FD24A0634637A2B0FF5AA8A8"
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/manacolor/ManaVertexColorAdapter.java",
+      "sha256": "4032512F114880F214DDBBF680AC93AFCDD025A4001CC239F662A0887915716D"
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/manafamiliar/ManaFamiliarActionPayload.java",
+      "sha256": "0251A441DF67853374C34B39014E4C68763FE66329FCD207E7A914165DFB1A49"
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/manafamiliar/ManaFamiliarController.java",
+      "sha256": "A85B1154A83CB6D12C558FAE3598B2C379BB842FAA33FA7EC64B6B49615DE799"
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/manafamiliar/ManaFamiliarModule.java",
+      "sha256": "B679524DB737A2EBC88E9FDEF81F7E0A2C01731C5BF6602A42E4EB79775DF43D"
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/manafamiliar/ManaFamiliarNetwork.java",
+      "sha256": "1ADF9C6B213D14280A3E91BA8F1F1A21E99F4CDD03406A87F3628FFFC7208769"
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/manafamiliar/ManaFamiliarPreferenceStore.java",
+      "sha256": "85505E5D4759C3AF8B92084E60FFA46D080BD5AE0DB30877705DF41289141658"
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/manafamiliar/ManaFamiliarProfilePayload.java",
+      "sha256": "998608C9678A0C3943EACCE881F5FC9D491D6A1387B30C8BC78242C24FACE708"
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/mixin/ArcanumSpellIconMixin.java",
+      "sha256": "47BA071D92AB4592E7955FF10EB599C2984F946C98F2621FC4C3688767AE0ADF"
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/mixin/client/manacolor/FierySmokeParticleManaColorMixin.java",
+      "sha256": "05A6F56229C8DB105440585CD1AB96D564E5ECA6FBEAD0B74223006B91005E07"
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/mixin/client/manacolor/FireballRendererManaColorMixin.java",
+      "sha256": "5CFE640B2CE1E5B8E6748BF89376BB54EF7175092BE7D4277B1C25C39A25A977"
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/mixin/manacolor/AbstractMagicProjectileManaColorMixin.java",
+      "sha256": "5293E5CF5241432BB41799DDB9F933723ED79E5E4529FDF96D1F70369C38F0C6"
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/mixin/manacolor/MagicFireballManaColorMixin.java",
+      "sha256": "535CE7840E6C990A7BCA8DD7BA5FBCBD48B7A0734CE135CB4912DC7A68E9DA01"
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/mixin/manacolor/MagicFireballManaTrailColorMixin.java",
+      "sha256": "9EE843C6236774CE553A1089DBE80ADF6E203A3C9158A412FF84C1D002F39FE0"
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/mixin/manacolor/NativeFireballManaColorCaptureMixin.java",
+      "sha256": "BCBFD962513317FC8BEB091DDD5D451A88C9563512BBAEA905490794DDFCB3A4"
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/mixin/manacolor/NativeFireballSpellManaColorMixin.java",
+      "sha256": "BCDD364F770AE6B5DB577BFF7445D291FDA06F5ECAF5BC8C34BC3B36E584FF61"
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/mixin/manacolor/ScorchTargetAreaManaColorMixin.java",
+      "sha256": "ED7FCE22B425736D44A17AE751FBC6198CF913BEE8FCA5E74F8F0B9ABA35E366"
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/mixin/manacolor/TargetedAreaPersonalManaColorMixin.java",
+      "sha256": "9DD27F3849D8D81FB62EFB80E46A4745F7339198C5C9F31081BFAC2AE0A1A607"
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/nativefireball/NativeFireballBridge.java",
+      "sha256": "F903822ED1C38221C76D660703AD9F255043DB291DCD2A70F35BC0772C431620"
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/nativefireball/NativeFireballData.java",
+      "sha256": "470E1E929730165216AD3813B76FFD40B2404BDAA00CAB21866E88089B30D9F3"
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/nativefireball/NativeFireballPayment.java",
+      "sha256": "BB97E729253CA701B3139EE5DDE0BAA44E62C03A2B84EBA4272E294CCBF2CEF4"
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/nativefireball/NativeFireballTuningCarrier.java",
+      "sha256": "1EBE4191497E4A7019B32861DFEF49AFF400CEC500F03EBD824D19399D1C9D60"
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/nativefireball/mixin/NativeFireballMotionMixin.java",
+      "sha256": "EDD9C1CC83AFAD9DC88A118D099E38EE237C574E9BFE2BD2D0EDF54A19FA2B0F"
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/nativefireball/mixin/NativeFireballSizeRendererMixin.java",
+      "sha256": "103A524E8089823A065A3B013D91F3F8FE2CD0A6C7672ACF8DFEF9F11474C98D"
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/nativefireball/mixin/NativeFireballSpawnMixin.java",
+      "sha256": "E51A1664081C68DC56E972650EF02F4CE4A38C37B466F69DD18F41A9BA2104A6"
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/nativefireball/mixin/NativeMagicFireballMixin.java",
+      "sha256": "00B7A3F00F33FE78C15C530F7D02C21AB800F9BCF19A0D0B0DA1D5E961C5F08A"
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/nativefireball/mixin/NativeSpellLifecycleMixin.java",
+      "sha256": "809D7C5BD36D3D5359D1BD44579C8E402483BFF5CEABE740223A141979835043"
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/robes/MageRobesClient.java",
+      "sha256": "2EE6899CA0E52150B505616246E2DC835251706C37037EF780E9A06805CEFC91"
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/robes/MageRobesComponents.java",
+      "sha256": "67D124448C47F726230623A0475C9B5E96F7B517313FDF7B4CD72FE392076666"
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/robes/MageRobesModule.java",
+      "sha256": "42C8F28F0AE6C3BB32F9387C6275505E900DC47769A0BF8A4349411528B16FB1"
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/robes/client/MageRobeArmorRenderer.java",
+      "sha256": "38C429FA9D727537E66A105B72154CAEA80F1A1D44D199FB21F0958D8EF47ED3"
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/robes/item/MageRobeArmorItem.java",
+      "sha256": "BC5B4ADA9F3787BCD824A339FBC794082756A248FE3F6A532DC00BE846C53A55"
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/robes/item/MageRobePiece.java",
+      "sha256": "3CBF163AC53D95AA62BD6117071E986406C8D3C8F2C078D9E08655F30CF8AFA5"
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/robes/item/MageRobeSchool.java",
+      "sha256": "F18DC6E79261A9A52FDFE27EFCA1B6982E48A74387655DF7CA23C2F36A20D07F"
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/robes/item/MageRobesItems.java",
+      "sha256": "15224293EA9B6D6E59280EF8AF76098BA4208F29CB46AE59A27A7799887CA09B"
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/robes/recipe/MageRobesRecipes.java",
+      "sha256": "B2E068514EF17B78D15EC3A35D81731EA876F7F9915480A3CAFEC35987D092C8"
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/robes/recipe/RobeLayerDyeRecipe.java",
+      "sha256": "6D60477B622EA580DB7612F8A6A0EA843ECA73424AE48017B6258DACCD7D8CA2"
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/robes/recipe/RobeStackTint.java",
+      "sha256": "EFACCE4E24F6E6D8675E5B823D177AE0B88CD69196F8A730CC84CE19DEC8B05A"
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/robes/recipe/WizardRobeConversionRecipe.java",
+      "sha256": "63E2977A853D21E1B0681E19E0BB60AF786759332A49A146AB8EEBEA980C48EB"
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/skilltree/LegacyTreeAttributes.java",
+      "sha256": "E03096129CF0E09D363E4B5B08474E75E175BFC3A9FB4AD3B0D92128BF54C7C0"
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/spells/ArcanumEntities.java",
+      "sha256": "D6BFABCEFB002513A01A2091C08F6C1A469028B630E677CC76BE880A2498E9A7"
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/spells/ArcanumFireballEntity.java",
+      "sha256": "34DCD21DD7BC63A6064F3D8CE766E54453E87ACEE6D95636DCCCD40F784E10F2"
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/spells/ArcanumFireballSpell.java",
+      "sha256": "51C6AA94DB0D59FFF9C27E100B0F011BC479FC0E0014CB958979A3D4AFB260D6"
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/spells/ArcanumSpellRegistry.java",
+      "sha256": "2C7DE75817CF114F26E177A9678BEFD7D89CF650047FAC9DE21A3E29B6770A84"
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/spells/FireballCastController.java",
+      "sha256": "5F66232C6943CB4D9665FCDEC4930F5819D47F4948552A65EF81F654EBF7C2A5"
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/spells/FireballMotion.java",
+      "sha256": "B0601A68C04CBE047D31AE312592D8E5DBED9865665298E980847D7B62747DC9"
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/spells/FireballPreparation.java",
+      "sha256": "2D742C5B2767194DDD5FB3F3A63E796974B31BDA48197F2156FF828735CD723D"
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/spells/client/ArcanumFireballRenderer.java",
+      "sha256": "DD3DE37C116D16F9C967DC6FB568D2D05BFBAC2F92194C4DF5C6CB2238CE20A1"
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/spells/client/ArcanumSpellClient.java",
+      "sha256": "0C0F9EB6A023BB074B5EC36F57E797837DC3143D6A9C0E4A4B0F25D9572294E8"
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/spells/crush/ArcanumCrushEntity.java",
+      "sha256": "25E00D34230660AB556EF0F4CC0268E88E78A786D455B7C0B2AFE18BD16806D9"
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/spells/crush/ArcanumCrushSpell.java",
+      "sha256": "45640EF2DFF57DB4C151C3BD576A1C6CCEFE6B7D8545C415EF79F4B5FDE43E7B"
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/spells/crush/CrushCastController.java",
+      "sha256": "22602E8D2548F1D6547B3383000B875E76EAC3284D0769FAA7C35391CDDE83D3"
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/spells/crush/CrushImpact.java",
+      "sha256": "636BB347F0B65C52B9D0CEB7A2578D50474F36EA867D63B87800FF55BE63C649"
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/spells/crush/CrushRules.java",
+      "sha256": "3DCA447FA72C38F3258000E441E6FF37004A90B47E2867662ACE14D0C223B7EA"
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/spells/crush/CrushSpellConfig.java",
+      "sha256": "82B1A7F37D7730C13D65A1AB5025929B3C6C44DCDFF0DD9793FC24ACC981210C"
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/spells/crush/CrushTargeting.java",
+      "sha256": "AA4810BFC5D46F4FDA59A5217841D4A7D630A3E8D3B757F31A566177C3ECBF8B"
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/spells/crush/client/ArcanumCrushRenderer.java",
+      "sha256": "97B032612BD1B2B55C2A6BBE4940E7D5E29DC12AF0CC076C917E542F02CA06FF"
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/spells/crush/client/CrushHammerMesh.java",
+      "sha256": "034AAE821EC5FA3DB24F72BA223D61D20695B901C2739B951FF0572F2A100BBF"
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/spells/crush/client/CrushSpellClient.java",
+      "sha256": "30322B231FDDFD446169804D423990B5C093BC1FD9704208EC20771BA29870CC"
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/tuning/ArcanumTuningComponents.java",
+      "sha256": "CF05616AA827DCE0A5A37E522CBC03971C98AE76B37FE9174E65502A339DC8F1"
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/tuning/BookSpellTuning.java",
+      "sha256": "238DFCFC0BC5E7B0ED80349E29F53BF240086FA380FB84BEDAFD852256D88676"
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/tuning/CrushManaCost.java",
+      "sha256": "394FC891F4A74CF5A47C5A70E8E8AA1E8A1C2A2022B5AB58EDC7531E8A11F0B1"
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/tuning/CrushTuning.java",
+      "sha256": "E326B561D02D0E392982075E15FB293E41D29A53EC59559CDCF75BD610C557C6"
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/tuning/FireballManaCost.java",
+      "sha256": "E51199FEDE9592F69B82E1BF2E7B068FC2BCA129080F80FE93F173DDADB9D719"
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/tuning/FireballTuning.java",
+      "sha256": "AE2A60872C72C82F50F932BA2249C3F8D8B7B9E2D04F042F1399B98AF16086BA"
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/tuning/HurricaneTuning.java",
+      "sha256": "E8555FE44B76063B6946E92D3D2D5FD87FD040BA08FFB2ED928F81FD8304FE90"
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/tuning/IronManaCostContext.java",
+      "sha256": "3192BE9ED32A8B87272D8AEDCFBC59EA2503FF5D9F8A172959228F948157DFFB"
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/tuning/SpellParameters.java",
+      "sha256": "68D44960631CFC690D09AE2DC57384DD36253EC12FC72BA7AA6A3E62394F6342"
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/tuning/TuningBackend.java",
+      "sha256": "EB40A28C8D1C44EB015399D90B0CB37ED367E02E52107570BD674871DE9A853D"
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/tuning/TuningCastSnapshot.java",
+      "sha256": "F965417525B210CA6002FE778F75DB1786388A4482254BCC92D5CEE4E7F1D58A"
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/tuning/TuningCatalog.java",
+      "sha256": "63BD6DE53FF53B9EABD4F3CD3E86F1CE776D42E95FCB18C7BC28493930FC4156"
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/tuning/TuningNetwork.java",
+      "sha256": "8AE750B3C37B0FCE0326FC0C5C1A963065CF60AB531B7B684392A3A58E35FC83"
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/tuning/TuningRequestPayload.java",
+      "sha256": "E92BE32CCEAFB596303B96E3582629B6CB40F2ED381B44B7B78A3C4D895692F1"
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/tuning/TuningService.java",
+      "sha256": "FECF335913C8D7B179AC1E8A1DF63653A831B1283A23CCB85D9752384F6216DE"
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/tuning/TuningSpellAccess.java",
+      "sha256": "70EE662F4DF0EAE707CFA3EB1D202EDEFF9F91DAD00804BF6A3A9D0728B67C77"
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/tuning/TuningStatePayload.java",
+      "sha256": "8FCF39D2BBEC6E1D48FBAF1E69D9E5EEB0DD712C46311DBD50BF2AD6263233C3"
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/validation/StartupProbe.java",
+      "sha256": "BD556718D8AAF6DA1850F353CD9EA58BE4B5F744440ECD7A68AF7374556E2E6D"
+    },
+    {
+      "path": "src/main/resources/arcanum.manacolor.mixins.json",
+      "sha256": "0BB57E0AE57AE52F9AB922275638EE7784B02937DC5C09F21244CAD9860F1335"
+    },
+    {
+      "path": "src/main/resources/arcanum.manacolor.recovery.mixins.json",
+      "sha256": "11A417374E9365107518E9A902A735F03A6CA4598EB76F67DD71175F9780F5BE"
+    },
+    {
+      "path": "src/main/resources/arcanum.manacolor.targetarea.mixins.json",
+      "sha256": "6EA619531055234209B08C6D387F5020FAEF691EF701DE04B03C9B47F14B9F06"
+    },
+    {
+      "path": "src/main/resources/arcanum.mixins.json",
+      "sha256": "C564C71011C54B590FCC4848AA1F60C705C075A75F5B04567B10E4FD352ED97E"
+    },
+    {
+      "path": "src/main/resources/arcanum.native-fireball.mixins.json",
+      "sha256": "6122317038FAC2EF8EAD445796577104F514761300D80FA301C0D29B62CF2C83"
+    },
+    {
+      "path": "src/main/resources/pack.mcmeta",
+      "sha256": "7B3C441D9DDDCA685276ED0E49F3FB5F096F43B953D4F4634340E5DBB68AAB52"
+    },
+    {
+      "path": "src/main/resources/assets/arcanum/lang/en_us.json",
+      "sha256": "00C66F7B8464FB715C9D469268A69C4FB8970BA892FCD7C7B727A267C6E2D39B"
+    },
+    {
+      "path": "src/main/resources/assets/arcanum/lang/pt_br.json",
+      "sha256": "6B69E5A8F22FDF6DD38E9F18EA9FD9EE1756D57D67403DAFF2BD5706D10E39DE"
+    },
+    {
+      "path": "src/main/resources/assets/arcanum/models/item/arcane_robe_boots.json",
+      "sha256": "1C6235AE9B084E40330ED8A2F355BE5E26EB02628022ACD2B200831C1E91161C"
+    },
+    {
+      "path": "src/main/resources/assets/arcanum/models/item/arcane_robe_chestplate.json",
+      "sha256": "CCCB6160AD4F783F3D1A77C55D7D709AFC7BF9F3B85206A3834BF174595D5C1B"
+    },
+    {
+      "path": "src/main/resources/assets/arcanum/models/item/arcane_robe_hat.json",
+      "sha256": "C5CD0AF383F6DA75C6E1927A8F1ECDFBB64D24A3044D3AE001661C8216C151CE"
+    },
+    {
+      "path": "src/main/resources/assets/arcanum/models/item/arcane_robe_leggings.json",
+      "sha256": "274148AB52E42DE99FDB4C0935C2BF048AD212771BAF24B003D080EA027AB159"
+    },
+    {
+      "path": "src/main/resources/assets/arcanum/models/item/earth_robe_boots.json",
+      "sha256": "1C6235AE9B084E40330ED8A2F355BE5E26EB02628022ACD2B200831C1E91161C"
+    },
+    {
+      "path": "src/main/resources/assets/arcanum/models/item/earth_robe_chestplate.json",
+      "sha256": "CCCB6160AD4F783F3D1A77C55D7D709AFC7BF9F3B85206A3834BF174595D5C1B"
+    },
+    {
+      "path": "src/main/resources/assets/arcanum/models/item/earth_robe_hat.json",
+      "sha256": "C5CD0AF383F6DA75C6E1927A8F1ECDFBB64D24A3044D3AE001661C8216C151CE"
+    },
+    {
+      "path": "src/main/resources/assets/arcanum/models/item/earth_robe_leggings.json",
+      "sha256": "274148AB52E42DE99FDB4C0935C2BF048AD212771BAF24B003D080EA027AB159"
+    },
+    {
+      "path": "src/main/resources/assets/arcanum/models/item/fire_robe_boots.json",
+      "sha256": "1C6235AE9B084E40330ED8A2F355BE5E26EB02628022ACD2B200831C1E91161C"
+    },
+    {
+      "path": "src/main/resources/assets/arcanum/models/item/fire_robe_chestplate.json",
+      "sha256": "CCCB6160AD4F783F3D1A77C55D7D709AFC7BF9F3B85206A3834BF174595D5C1B"
+    },
+    {
+      "path": "src/main/resources/assets/arcanum/models/item/fire_robe_hat.json",
+      "sha256": "C5CD0AF383F6DA75C6E1927A8F1ECDFBB64D24A3044D3AE001661C8216C151CE"
+    },
+    {
+      "path": "src/main/resources/assets/arcanum/models/item/fire_robe_leggings.json",
+      "sha256": "274148AB52E42DE99FDB4C0935C2BF048AD212771BAF24B003D080EA027AB159"
+    },
+    {
+      "path": "src/main/resources/assets/arcanum/models/item/gravity_robe_boots.json",
+      "sha256": "1C6235AE9B084E40330ED8A2F355BE5E26EB02628022ACD2B200831C1E91161C"
+    },
+    {
+      "path": "src/main/resources/assets/arcanum/models/item/gravity_robe_chestplate.json",
+      "sha256": "CCCB6160AD4F783F3D1A77C55D7D709AFC7BF9F3B85206A3834BF174595D5C1B"
+    },
+    {
+      "path": "src/main/resources/assets/arcanum/models/item/gravity_robe_hat.json",
+      "sha256": "C5CD0AF383F6DA75C6E1927A8F1ECDFBB64D24A3044D3AE001661C8216C151CE"
+    },
+    {
+      "path": "src/main/resources/assets/arcanum/models/item/gravity_robe_leggings.json",
+      "sha256": "274148AB52E42DE99FDB4C0935C2BF048AD212771BAF24B003D080EA027AB159"
+    },
+    {
+      "path": "src/main/resources/assets/arcanum/models/item/grimoire.json",
+      "sha256": "98F8F76D49D6588F53E790DFCBD086BEB31278DF0D6100F019F7722A5398D849"
+    },
+    {
+      "path": "src/main/resources/assets/arcanum/models/item/holy_robe_boots.json",
+      "sha256": "1C6235AE9B084E40330ED8A2F355BE5E26EB02628022ACD2B200831C1E91161C"
+    },
+    {
+      "path": "src/main/resources/assets/arcanum/models/item/holy_robe_chestplate.json",
+      "sha256": "CCCB6160AD4F783F3D1A77C55D7D709AFC7BF9F3B85206A3834BF174595D5C1B"
+    },
+    {
+      "path": "src/main/resources/assets/arcanum/models/item/holy_robe_hat.json",
+      "sha256": "C5CD0AF383F6DA75C6E1927A8F1ECDFBB64D24A3044D3AE001661C8216C151CE"
+    },
+    {
+      "path": "src/main/resources/assets/arcanum/models/item/holy_robe_leggings.json",
+      "sha256": "274148AB52E42DE99FDB4C0935C2BF048AD212771BAF24B003D080EA027AB159"
+    },
+    {
+      "path": "src/main/resources/assets/arcanum/models/item/ice_robe_boots.json",
+      "sha256": "1C6235AE9B084E40330ED8A2F355BE5E26EB02628022ACD2B200831C1E91161C"
+    },
+    {
+      "path": "src/main/resources/assets/arcanum/models/item/ice_robe_chestplate.json",
+      "sha256": "CCCB6160AD4F783F3D1A77C55D7D709AFC7BF9F3B85206A3834BF174595D5C1B"
+    },
+    {
+      "path": "src/main/resources/assets/arcanum/models/item/ice_robe_hat.json",
+      "sha256": "C5CD0AF383F6DA75C6E1927A8F1ECDFBB64D24A3044D3AE001661C8216C151CE"
+    },
+    {
+      "path": "src/main/resources/assets/arcanum/models/item/ice_robe_leggings.json",
+      "sha256": "274148AB52E42DE99FDB4C0935C2BF048AD212771BAF24B003D080EA027AB159"
+    },
+    {
+      "path": "src/main/resources/assets/arcanum/models/item/lightning_robe_boots.json",
+      "sha256": "1C6235AE9B084E40330ED8A2F355BE5E26EB02628022ACD2B200831C1E91161C"
+    },
+    {
+      "path": "src/main/resources/assets/arcanum/models/item/lightning_robe_chestplate.json",
+      "sha256": "CCCB6160AD4F783F3D1A77C55D7D709AFC7BF9F3B85206A3834BF174595D5C1B"
+    },
+    {
+      "path": "src/main/resources/assets/arcanum/models/item/lightning_robe_hat.json",
+      "sha256": "C5CD0AF383F6DA75C6E1927A8F1ECDFBB64D24A3044D3AE001661C8216C151CE"
+    },
+    {
+      "path": "src/main/resources/assets/arcanum/models/item/lightning_robe_leggings.json",
+      "sha256": "274148AB52E42DE99FDB4C0935C2BF048AD212771BAF24B003D080EA027AB159"
+    },
+    {
+      "path": "src/main/resources/assets/arcanum/models/item/mage_robe_boots.json",
+      "sha256": "447903A28CD8A3DF509AB9AA4C12660D4E871BA20185FBA2F803BBB3727046D9"
+    },
+    {
+      "path": "src/main/resources/assets/arcanum/models/item/mage_robe_chestplate.json",
+      "sha256": "9FF37C4AD47C3F9A7C3177536AE3F04A4FF05BAD4CE6E679B2D3CE4D09CF7DE3"
+    },
+    {
+      "path": "src/main/resources/assets/arcanum/models/item/mage_robe_hat.json",
+      "sha256": "709C27190C5B9FE6BF6D1F68C0F52A81682AD3F86E847F71044572C5D1B692BC"
+    },
+    {
+      "path": "src/main/resources/assets/arcanum/models/item/mage_robe_leggings.json",
+      "sha256": "D76E910823306575BF50237EF10BB03059C2AF0FC0367D957EF4EA2473F2754A"
+    },
+    {
+      "path": "src/main/resources/assets/arcanum/models/item/nature_robe_boots.json",
+      "sha256": "1C6235AE9B084E40330ED8A2F355BE5E26EB02628022ACD2B200831C1E91161C"
+    },
+    {
+      "path": "src/main/resources/assets/arcanum/models/item/nature_robe_chestplate.json",
+      "sha256": "CCCB6160AD4F783F3D1A77C55D7D709AFC7BF9F3B85206A3834BF174595D5C1B"
+    },
+    {
+      "path": "src/main/resources/assets/arcanum/models/item/nature_robe_hat.json",
+      "sha256": "C5CD0AF383F6DA75C6E1927A8F1ECDFBB64D24A3044D3AE001661C8216C151CE"
+    },
+    {
+      "path": "src/main/resources/assets/arcanum/models/item/nature_robe_leggings.json",
+      "sha256": "274148AB52E42DE99FDB4C0935C2BF048AD212771BAF24B003D080EA027AB159"
+    },
+    {
+      "path": "src/main/resources/assets/arcanum/models/item/necromancy_robe_boots.json",
+      "sha256": "1C6235AE9B084E40330ED8A2F355BE5E26EB02628022ACD2B200831C1E91161C"
+    },
+    {
+      "path": "src/main/resources/assets/arcanum/models/item/necromancy_robe_chestplate.json",
+      "sha256": "CCCB6160AD4F783F3D1A77C55D7D709AFC7BF9F3B85206A3834BF174595D5C1B"
+    },
+    {
+      "path": "src/main/resources/assets/arcanum/models/item/necromancy_robe_hat.json",
+      "sha256": "C5CD0AF383F6DA75C6E1927A8F1ECDFBB64D24A3044D3AE001661C8216C151CE"
+    },
+    {
+      "path": "src/main/resources/assets/arcanum/models/item/necromancy_robe_leggings.json",
+      "sha256": "274148AB52E42DE99FDB4C0935C2BF048AD212771BAF24B003D080EA027AB159"
+    },
+    {
+      "path": "src/main/resources/assets/arcanum/models/item/student_robe_boots.json",
+      "sha256": "1C6235AE9B084E40330ED8A2F355BE5E26EB02628022ACD2B200831C1E91161C"
+    },
+    {
+      "path": "src/main/resources/assets/arcanum/models/item/student_robe_chestplate.json",
+      "sha256": "CCCB6160AD4F783F3D1A77C55D7D709AFC7BF9F3B85206A3834BF174595D5C1B"
+    },
+    {
+      "path": "src/main/resources/assets/arcanum/models/item/student_robe_hat.json",
+      "sha256": "C5CD0AF383F6DA75C6E1927A8F1ECDFBB64D24A3044D3AE001661C8216C151CE"
+    },
+    {
+      "path": "src/main/resources/assets/arcanum/models/item/student_robe_leggings.json",
+      "sha256": "274148AB52E42DE99FDB4C0935C2BF048AD212771BAF24B003D080EA027AB159"
+    },
+    {
+      "path": "src/main/resources/assets/arcanum/models/item/summoning_robe_boots.json",
+      "sha256": "1C6235AE9B084E40330ED8A2F355BE5E26EB02628022ACD2B200831C1E91161C"
+    },
+    {
+      "path": "src/main/resources/assets/arcanum/models/item/summoning_robe_chestplate.json",
+      "sha256": "CCCB6160AD4F783F3D1A77C55D7D709AFC7BF9F3B85206A3834BF174595D5C1B"
+    },
+    {
+      "path": "src/main/resources/assets/arcanum/models/item/summoning_robe_hat.json",
+      "sha256": "C5CD0AF383F6DA75C6E1927A8F1ECDFBB64D24A3044D3AE001661C8216C151CE"
+    },
+    {
+      "path": "src/main/resources/assets/arcanum/models/item/summoning_robe_leggings.json",
+      "sha256": "274148AB52E42DE99FDB4C0935C2BF048AD212771BAF24B003D080EA027AB159"
+    },
+    {
+      "path": "src/main/resources/assets/arcanum/models/item/time_robe_boots.json",
+      "sha256": "1C6235AE9B084E40330ED8A2F355BE5E26EB02628022ACD2B200831C1E91161C"
+    },
+    {
+      "path": "src/main/resources/assets/arcanum/models/item/time_robe_chestplate.json",
+      "sha256": "CCCB6160AD4F783F3D1A77C55D7D709AFC7BF9F3B85206A3834BF174595D5C1B"
+    },
+    {
+      "path": "src/main/resources/assets/arcanum/models/item/time_robe_hat.json",
+      "sha256": "C5CD0AF383F6DA75C6E1927A8F1ECDFBB64D24A3044D3AE001661C8216C151CE"
+    },
+    {
+      "path": "src/main/resources/assets/arcanum/models/item/time_robe_leggings.json",
+      "sha256": "274148AB52E42DE99FDB4C0935C2BF048AD212771BAF24B003D080EA027AB159"
+    },
+    {
+      "path": "src/main/resources/assets/arcanum/models/item/void_robe_boots.json",
+      "sha256": "1C6235AE9B084E40330ED8A2F355BE5E26EB02628022ACD2B200831C1E91161C"
+    },
+    {
+      "path": "src/main/resources/assets/arcanum/models/item/void_robe_chestplate.json",
+      "sha256": "CCCB6160AD4F783F3D1A77C55D7D709AFC7BF9F3B85206A3834BF174595D5C1B"
+    },
+    {
+      "path": "src/main/resources/assets/arcanum/models/item/void_robe_hat.json",
+      "sha256": "C5CD0AF383F6DA75C6E1927A8F1ECDFBB64D24A3044D3AE001661C8216C151CE"
+    },
+    {
+      "path": "src/main/resources/assets/arcanum/models/item/void_robe_leggings.json",
+      "sha256": "274148AB52E42DE99FDB4C0935C2BF048AD212771BAF24B003D080EA027AB159"
+    },
+    {
+      "path": "src/main/resources/assets/arcanum/models/item/water_robe_boots.json",
+      "sha256": "1C6235AE9B084E40330ED8A2F355BE5E26EB02628022ACD2B200831C1E91161C"
+    },
+    {
+      "path": "src/main/resources/assets/arcanum/models/item/water_robe_chestplate.json",
+      "sha256": "CCCB6160AD4F783F3D1A77C55D7D709AFC7BF9F3B85206A3834BF174595D5C1B"
+    },
+    {
+      "path": "src/main/resources/assets/arcanum/models/item/water_robe_hat.json",
+      "sha256": "C5CD0AF383F6DA75C6E1927A8F1ECDFBB64D24A3044D3AE001661C8216C151CE"
+    },
+    {
+      "path": "src/main/resources/assets/arcanum/models/item/water_robe_leggings.json",
+      "sha256": "274148AB52E42DE99FDB4C0935C2BF048AD212771BAF24B003D080EA027AB159"
+    },
+    {
+      "path": "src/main/resources/assets/arcanum/models/item/wind_robe_boots.json",
+      "sha256": "1C6235AE9B084E40330ED8A2F355BE5E26EB02628022ACD2B200831C1E91161C"
+    },
+    {
+      "path": "src/main/resources/assets/arcanum/models/item/wind_robe_chestplate.json",
+      "sha256": "CCCB6160AD4F783F3D1A77C55D7D709AFC7BF9F3B85206A3834BF174595D5C1B"
+    },
+    {
+      "path": "src/main/resources/assets/arcanum/models/item/wind_robe_hat.json",
+      "sha256": "C5CD0AF383F6DA75C6E1927A8F1ECDFBB64D24A3044D3AE001661C8216C151CE"
+    },
+    {
+      "path": "src/main/resources/assets/arcanum/models/item/wind_robe_leggings.json",
+      "sha256": "274148AB52E42DE99FDB4C0935C2BF048AD212771BAF24B003D080EA027AB159"
+    },
+    {
+      "path": "src/main/resources/assets/arcanum/textures/gui/spell_icons/crush.png",
+      "sha256": "F5D4ED430D2D27340D5A8580D13BD0C06ABBC84BA7B9CBC26968BB9C3D78980E"
+    },
+    {
+      "path": "src/main/resources/assets/arcanum/textures/gui/spell_icons/fire_hurricane.png",
+      "sha256": "96722B1AD28A99123755534400C7B61B0E4E02B6D498A8F9AE31AD3294DE77E8"
+    },
+    {
+      "path": "src/main/resources/assets/arcanum/textures/gui/spell_icons/hurricane.png",
+      "sha256": "0C45AEE58B5EEF9245A6207F75D4659876E6D880257BBF147083D4173EB3BC6B"
+    },
+    {
+      "path": "src/main/resources/assets/arcanum_visual_bridge/lang/en_us.json",
+      "sha256": "56ACA5D734E7EBC1F00D6AF4888BB4980ABE09C08BF88C343151E98E9F8CE493"
+    },
+    {
+      "path": "src/main/resources/assets/arcanum_visual_bridge/lang/pt_br.json",
+      "sha256": "50743A6A3471CB723F607B9B0F084436794C59E1708D4F4C52616A6F5E9D8D05"
+    },
+    {
+      "path": "src/main/resources/data/arcanum/recipe/robe_layer_dye.json",
+      "sha256": "C765FD2F26E4475C6D88B1BEDE48CD99ED419310A5233831575A3D860062F48D"
+    },
+    {
+      "path": "src/main/resources/data/arcanum/recipe/wizard_robe_conversion.json",
+      "sha256": "599AFE1AFEC90E927000ABB737BF37678A21B40589D2BDB0182FF7BEE9350BD7"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/agility_jump_1.json",
+      "sha256": "ADB9B4779AE4A0069E2BF87C5800E84A2E9D6A7C7FC6BA3903393904BBE16CE6"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/agility_jump_2.json",
+      "sha256": "9E225D73FC08A1DC74BF9DA6D05DA5C6FBE254D4A764F9A315A1AE6DBFF0268F"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/agility_jump_3.json",
+      "sha256": "D78DAC28A7CD5E81F69990512DC4C8DB39A70D80F323B03983B5BF46A48F9292"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/agility_jump_4.json",
+      "sha256": "3BDB227F1959184D48F7BE83E5E87589B4C697E639FF4578F59E86AFDFC882EB"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/agility_jump_5.json",
+      "sha256": "60DE323E433EDB61C11749DEB5D70097A41CD9CEA16AD0DD5EE69FF2D8FBB9C3"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/agility_landing_1.json",
+      "sha256": "973684BC02750F626D5E4F33163FDE9228F91923378A5955783652B605BBBC83"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/agility_landing_2.json",
+      "sha256": "BAA0E506CB56F8992FCCEFD7AFB2F259E9713BCBEE98FB6AC8BB811A1582A123"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/agility_landing_3.json",
+      "sha256": "C7589B1B222A63CA9431BFDC0F40210EE8BE6389D1F705DA0A104548D85203EE"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/agility_landing_4.json",
+      "sha256": "2A2B2B7976C1C50EA3A0830710DEE17D1F1388ABA7D4C6012D99AC7697EB2016"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/agility_landing_5.json",
+      "sha256": "0EC1FFDBB0FABD7CAF4EC0ABEA1E2BA6BC5FACE9DB3CF8F43C97DB0951D573B1"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/agility_root.json",
+      "sha256": "39A81825A969E69DB19F56461426C80D5C711E8CA4AEB3A6C3E33C620B608C2F"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/core_agility_1.json",
+      "sha256": "93BCF2845CBB9A20DA8CFC10D4EF7DE77006A15AB0245DB2249F159563D844A6"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/core_agility_2.json",
+      "sha256": "25EDE55F8924286BC9DCEAB87C62BA0DE19F1ED1EB93E2EEA22C03758AB56197"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/core_agility_3.json",
+      "sha256": "AB06F7EEEF032DE2A3FEAC38B7C752CB5E7C404026FB1FC792D04DD039A42D0A"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/core_agility_4.json",
+      "sha256": "2319A8673299A209091B679D86378022BEB4CC77CBFD962C72530F4B55AB9178"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/core_agility_5.json",
+      "sha256": "6891C7DF01AA096BDD0C6B55E5B6D7FD4A4267C89A849EFA4AC9DF43DD82E8A4"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/core_efficiency_1.json",
+      "sha256": "5D7630569C4138C046FBA5C905B5AAC2273F46DAE127AF5F720CFCE0A4791CC6"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/core_efficiency_2.json",
+      "sha256": "47A4E429FA67D326D76B781EA1ED56B48CE26457557E4991250C21ADB394CC74"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/core_efficiency_3.json",
+      "sha256": "D41FCD8B24BAF33992A7999AE395DFFB4EE73DB71D8B9FC6C59224F23F5F1C2E"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/core_efficiency_4.json",
+      "sha256": "FE80ADC41404635AF0B96D6D2890C573AD96A7B380FAFDF425C075C3ADC5E713"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/core_efficiency_5.json",
+      "sha256": "5257CC8FE515E4E30B2913DCF78BD97B068BC766D9EF6B178723A3CD67C73DC2"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/core_mana_1.json",
+      "sha256": "4EC7A012F68087A58766A713ADC5C163DBA4538F335AF58EF15C458E99FDE394"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/core_mana_2.json",
+      "sha256": "AC04519CF62142B4DEB527482AC2D17D1ACFB37F962F05ACB7B6F1E7B1F44ADE"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/core_mana_3.json",
+      "sha256": "9C73A53F3D5EEBE586AAC4A9A27423B28C785C5AC1AA012CEB9B5F12CB97764D"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/core_mana_4.json",
+      "sha256": "85AE0DB9F8D9271373D408F81D6000E2844CA2A7323A9512008170FBE6B4DE00"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/core_mana_5.json",
+      "sha256": "550919EF3CCAE64956929732FF94AE425D6EAB322BF59D92AD7BDFBC8FCC6314"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/core_regeneration_1.json",
+      "sha256": "373CE89C0D6884691751892833CC436D30693BB41576B348197BF962C8643CEA"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/core_regeneration_2.json",
+      "sha256": "D7D64EC4E9814B3703646CDF19254FE93189E3FDC0B9256FA48365303513AE1E"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/core_regeneration_3.json",
+      "sha256": "91F4AA2E287CA5CDB5E71B106CCD99D2C9707B649F773F095EF825C74831DA85"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/core_regeneration_4.json",
+      "sha256": "198C22B693207953C6250FF3378C2C9ADEC02DEA3F7BE193FF4D392799D1F8F4"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/core_regeneration_5.json",
+      "sha256": "22ED8F5961F0F9E0E7A3BDF56A81EBB5B449149A47BCE6FD046D095FEF89873E"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/core_root.json",
+      "sha256": "358FBFD2E44F8FD5D918E5CA2E90EC096CCB47B0CA3DE5726DB4B6611BA94618"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/core_strength_1.json",
+      "sha256": "F72C140502ED3D7D9BB1277258BDB40C087AABD5302358C0AADD2A3C8886531A"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/core_strength_2.json",
+      "sha256": "E0906A060CD3DA15ED1981481123D966F15884715A095250BD35F3BA81D8F023"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/core_strength_3.json",
+      "sha256": "92D5BC136E593ACE95A83D1788BBF1CF12A623D3EB65AD99C1F99455B0828B2D"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/core_strength_4.json",
+      "sha256": "24A0D9F28C0B214CE96E09480B7DFF8866C66EEA3DFFB6965A33081766889FBF"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/core_strength_5.json",
+      "sha256": "2DC97ED4109EF5F4224D666AAFDDA1777D1B3C37BD79AAF7A9AEED69B72EE0E5"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/core_vitality_1.json",
+      "sha256": "D8FCDC70BC69DECCB32ABCB680E707187407C8AA081F4CEA2E8409FF42A4C8E1"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/core_vitality_2.json",
+      "sha256": "DD3BA17EAFCD8F1CFFFBAF65B0F622E9D8CB7A2CB8F3780DFE9F4DA6FE7D297E"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/core_vitality_3.json",
+      "sha256": "A2C4A5D37C510BC110ABB6C0E4D832F3F8737F5715D9C8204DC7D6FC8D462220"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/core_vitality_4.json",
+      "sha256": "4DEDD05A3F8D73D8EA03FF467F525F224CBAF4BB709185BB557C3D447301520A"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/core_vitality_5.json",
+      "sha256": "65FAEBD892E00A42DC865040520076D4021AF8F5B4E9874D66C14D1AC333BBB3"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/core_wind_duration_1.json",
+      "sha256": "F96742158A187FC780666F472C2A7F265F43CC0F11713AD71EF2ADAA5EA3904D"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/core_wind_duration_2.json",
+      "sha256": "C91157D315DC876285DDA10D8279C144C0905F31C67175FA731F165157BD906E"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/core_wind_duration_3.json",
+      "sha256": "E39BA45DF4E9BA3BFBC6EF2336017C143A8B248CCC27A37ABC6188ACF19985FB"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/core_wind_duration_4.json",
+      "sha256": "05AD7B2F27661968FAFA68D2F9BF7740A168C4A09C017EAF722BB76D19E97191"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/core_wind_duration_5.json",
+      "sha256": "93C7F4DEDCA65D58BBEA94F66E230B4E576409DA8EA90C42AD8C73A181DA0F72"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/core_wind_power_1.json",
+      "sha256": "11FEEC70FD2601505D26993EDE28AB6FBB627C6A06CE07636B70D509C31810CF"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/core_wind_power_2.json",
+      "sha256": "5BAF73E782ADCA1F54F3314B48731E37B6CFE992174631CF287E57A0F9EE45DC"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/core_wind_power_3.json",
+      "sha256": "01D176A57585F9DDEE40AB580F3DA308FFE4C533B370AD89E11B2514057F37BC"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/core_wind_power_4.json",
+      "sha256": "BC021B138DE46C0172141BCBABC2989436EEF3E4C9D04E79366CC430CDBE35DA"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/core_wind_power_5.json",
+      "sha256": "A13E7F64980EA1CB963F26B4D704554D816DCC1FD1ECBD18DB70AC4C84CF64FE"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/defence_armor_1.json",
+      "sha256": "CE6ED67E7717FC8FF88F21E02344AF773D59928486E4F6C25398B8B09A76DD5E"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/defence_armor_2.json",
+      "sha256": "21058D4EE00C22DED2F6E872A0A8B6D16C728F09C2413A0D6F2E61D59697364F"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/defence_armor_3.json",
+      "sha256": "7F0451240146460A56C7BC25D9A437475DADC991320D5F183E1ADDD090DD51F1"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/defence_armor_4.json",
+      "sha256": "6B790FDD4B9F6FB05224DD264F126DE7EB2C24BE01D9D2C744E35677B4469160"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/defence_armor_5.json",
+      "sha256": "F96B5EA65EAF5027A4CF8FB40A657F75E5833D021567574121E3471FDC7F205A"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/defence_health_percent_1.json",
+      "sha256": "9D58EC5CD9D0709D512F3933C2CB3742B39292E0411699C5E7F70708BA659C54"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/defence_health_percent_2.json",
+      "sha256": "9C33DC9A0235EF1169E236D5CECB189A9D9EFA4F46A0D74F4DA12FFAC175E7FE"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/defence_health_percent_3.json",
+      "sha256": "D87370DCFEFBA7DCF801BFB23DF4E9C66B85F0C7AE670B4C1605981170279CCF"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/defence_health_percent_4.json",
+      "sha256": "37D750C24FAB5CEEBD6948CADE935C1558C41FD82B5268CE9647A7E3389AE99A"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/defence_health_percent_5.json",
+      "sha256": "A848FE2AC20B2DAB082BC63BA0299F41F8FE97D9645A2DF7CAFD3298C8D68583"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/defence_regeneration_1.json",
+      "sha256": "0F621A96104F3CA047FE3A3AB38E18C1CD468C3DD18652890760937CFD05461F"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/defence_regeneration_2.json",
+      "sha256": "C42FBC3DFE200A7FF0E25CA2920B359E843F771E99058757B126E4A024F0CD89"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/defence_regeneration_3.json",
+      "sha256": "C6644394D080A37F5ABB24B02636FF79B69E968EA878F7236631D7570D3B4B9A"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/defence_regeneration_4.json",
+      "sha256": "E7B4860A8675E4522A246AF5F933E5DEB91526988757019C8BE1CB0C529437AC"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/defence_regeneration_5.json",
+      "sha256": "FFF640BB4F94E7815193B022455C37F2ADB9892A9DFF6DDF9DCE984A25BBEB39"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/defence_toughness_1.json",
+      "sha256": "C8CCD735BB697F82C8BF09D20CD0BF80D90D0BCFC573D605E80234ED69EB7A56"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/defence_toughness_2.json",
+      "sha256": "DCD761E5BAEED6BCAF9E66ACA9D00E1CA6D0E018A8BA3131CC4633535D7196CB"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/defence_toughness_3.json",
+      "sha256": "C03B1F4C9C188F05504EE1EB8FFACCBB11213600BD2CC27FE7C28CEA264DB711"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/defence_toughness_4.json",
+      "sha256": "76E6B043E91F54C6839C8344F04F899D15C111E79354A0BB6988BBC32D8AFA3C"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/defence_toughness_5.json",
+      "sha256": "5510FFECAFA56FA2D66C00489A01B65B6570459D5AE93F6F1B75B5E665A5D0E2"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/school_arcane_1.json",
+      "sha256": "70C196D2F4D76B322431168E22DED739145609C7BD82ED1ED247167BFB8D5EA4"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/school_arcane_10.json",
+      "sha256": "2551C2E1357583081BA5AB1FCC74FE984B59E61ADF57CADE22ED73297B8E7D58"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/school_arcane_2.json",
+      "sha256": "31EA734E5EA78AE2FB625C373C941624E4300270BF850409F8AC4C2AAA46B445"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/school_arcane_3.json",
+      "sha256": "A8DA53680C8147F35B681EF9A8E75119F3B75954F1895173D4722D732CA874D3"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/school_arcane_4.json",
+      "sha256": "34186E364FEAFFE4458CFECDA16538CB0A5249E847DF74ADE156E9FEE9AD9469"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/school_arcane_5.json",
+      "sha256": "663E0951DE4641713DA7B8C6CFB2297D7825AFAF2F4C18EA84EC33D1BF59C91A"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/school_arcane_6.json",
+      "sha256": "15F2413D9402AB4A5723B89DA87AFED69CC70AE6E95101AF910087C6808C90EF"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/school_arcane_7.json",
+      "sha256": "DED69EF607A8966BDB59FBD834049185D6391BEBDCA83AD3A979A9AF43D20CE4"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/school_arcane_8.json",
+      "sha256": "7FC6D19812E022B42036C8A31E1B4946E7795B18F6DC3B0C058028CD7A9E370C"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/school_arcane_9.json",
+      "sha256": "DC60651B7878C4D04613755508A7B8746B164D6B31D8A4F714C668C759A4D266"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/school_arcane_discovery_1.json",
+      "sha256": "741831717A165A7799AF73C6144C41687705F3E930719C6E1AA977179652F04F"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/school_arcane_discovery_2.json",
+      "sha256": "F8A717C6550283FD0F4096A3C6430A2C2D53C8C3494997CD0BA803EB7CC5E660"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/school_arcane_discovery_3.json",
+      "sha256": "031C9CE4A7EAB2BF1CBB04580B65949E0B38D4BC2791C8385A9775B2FEB1C1DA"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/school_arcane_root.json",
+      "sha256": "91BFC1CAD849D5C8021BC66903220A0BDD33FFB839A99A1EBB64B34B2390C231"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/school_earth_1.json",
+      "sha256": "7E07114B5FD67B4D61A82D643A7EF1F5D312292721B4D929759C2CCB8CCCE22D"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/school_earth_10.json",
+      "sha256": "A891F23B0B98AC4679F4F2466DDF363BB6508D8FC0E30EEFEB6A919EE764BED1"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/school_earth_2.json",
+      "sha256": "8233B0E185CC9FBABC604F42F8ACAEA451EEFCEDAE607CD165646101C0B4A906"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/school_earth_3.json",
+      "sha256": "ED9C608F9AAF512BCE04BE612B894D11FC90CF9C3BF50DB475EF1290368CB113"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/school_earth_4.json",
+      "sha256": "9FC38C63B43F661A555C480C37AD90259D8F23D1D2A969AC5E596CE0DFB34B9E"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/school_earth_5.json",
+      "sha256": "0D306E0CF419AE6CD60ADE6F53832C7C412521E74C074C0676F9AE1AED6C465D"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/school_earth_6.json",
+      "sha256": "BF2581293EB389D2E72C8F94C3BD5BD6AF190C46D5288FCCE377863CFCBD80BE"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/school_earth_7.json",
+      "sha256": "FCE93F0D60BCE0930564D9A0078B9C518402D7840F889748F7CA5D126DD4D5AC"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/school_earth_8.json",
+      "sha256": "209B5B411B927ABCD97E84CDB9EB9AD41F4828601C6F8E192B9FD7D28CFDCA05"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/school_earth_9.json",
+      "sha256": "9AE24367197F711016E9243BD05D76247ABDA6C833E041AAE633DEDD3EEA24D1"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/school_earth_discovery_1.json",
+      "sha256": "D106E6F6CBCA4026DB2282FA976D522848F0F78A4510677E4DF0B30C2A0D1464"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/school_earth_discovery_2.json",
+      "sha256": "0B13586E019F0578D46C679775F8A1DA59D388B050EE364F80C436089C0AABDD"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/school_earth_discovery_3.json",
+      "sha256": "381C182B4AB48419F71052D0A0F26983F79CEAB7A89E9D4D66AFEC6B59B3BCEB"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/school_earth_root.json",
+      "sha256": "06123DBF4F4C4D71CDB1C277E23B07AB3671E052C8EFFF589655934A7D8311DB"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/school_fire_1.json",
+      "sha256": "BF8C87410B43A2E47D1D8E5BA8A006B5104D22FABEB697D9647EB7EB72BE5622"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/school_fire_10.json",
+      "sha256": "576EF80D2B4C12DE98FC354D5D9E9D27A183EA97DCA3E2622EDBED6E122ACAF0"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/school_fire_2.json",
+      "sha256": "4C93A45319412C2A660DD15FF5A08DDDA912836A51E4271D9F31BEF04A4FDDE9"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/school_fire_3.json",
+      "sha256": "05E8D45869C776E5721A17C8FBA97F5FD9B0E1104D14A35F401D88B9D71512E2"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/school_fire_4.json",
+      "sha256": "0B7237AFC4271D8BC679B1DBEB599D8180A1BEC0B3012F0FB7DBD2DB74A83ACF"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/school_fire_5.json",
+      "sha256": "FF41E52D9C72692C71830C4B8085679947B35D9BC0D2B12A544F42B1D52637E7"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/school_fire_6.json",
+      "sha256": "222AECF76FA868B2E20C61DC9BC3049BDED084FD9F8C40C836C066E0A3FDD19C"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/school_fire_7.json",
+      "sha256": "9B2D18898E8332DBB89461D1DC33CFFB0527A4646D421B10737299D0B79873B1"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/school_fire_8.json",
+      "sha256": "A8246DD21E9698C484A95FBBD22047E618ADFA279DB8D0D51AAB13CD7E23A9BE"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/school_fire_9.json",
+      "sha256": "A2BF5D335BDBF5F1110FC24CD4532DF4C4026E0FDA7F390D2A2A93E0A1A0E246"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/school_fire_discovery_1.json",
+      "sha256": "141BDD41D7408E44BE29F24C0519521F0360B1FAFE7B52A721E9829EEA4F8F64"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/school_fire_discovery_2.json",
+      "sha256": "F6367F1D03CB087924A93253ABDA435179707CE3B8D18AAE5AA4771330BD96DC"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/school_fire_discovery_3.json",
+      "sha256": "B62D9232EFFD8C4630F5F9ABE4628A110C0264BF39F15A4A5CEB0EA73EFD1E72"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/school_fire_root.json",
+      "sha256": "1CCF068D5A5D6B4C7623E9C4DDB3DB5BDBF1EA84814EE6E6F2CEA32EFEBFF0E6"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/school_gravity_1.json",
+      "sha256": "C3A94476485F98411D9515726FF6C5DDAAA802C0C7EE31B0F7DF19ECADBB73B8"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/school_gravity_10.json",
+      "sha256": "43435A765A44DE362F61955EC97771F49E688CF305D08742D006E45C49D94712"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/school_gravity_2.json",
+      "sha256": "E05BF7079AF17310199C3A32E338A99BDD4B9AE837E22763AC27933808411129"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/school_gravity_3.json",
+      "sha256": "5A8F5867E2CA9E3568FB22AA32DD3E2A0AE5D047C0946A33508AF6C97EE05310"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/school_gravity_4.json",
+      "sha256": "33250DD63138067F6D50509E1BAF6F7FD994649B6103E7B8CCED3D0162FABA6C"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/school_gravity_5.json",
+      "sha256": "E24121BC594CC6DB0FD780585B1EA231BF9851B1B5ECA4178496D23E635ACFE7"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/school_gravity_6.json",
+      "sha256": "0D8CC837AF5D77B23A2D55D60C0173CDA31F66D06DCF41AB2B9951F8C492A36C"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/school_gravity_7.json",
+      "sha256": "9DB11780F041E1C1363B968B00664837ADCD5BB1004AEC772C704F9D39E75428"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/school_gravity_8.json",
+      "sha256": "32615F0F85D4C86B5F614DEB30538716E9303B9CAEFF64ECF09681A500CA0296"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/school_gravity_9.json",
+      "sha256": "4643EC2A3B828F01BA6C914C754D82A74A03F0D02319C622C5D3C7E1A1D54E7C"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/school_gravity_discovery_1.json",
+      "sha256": "B10C75BCF608284214A2B3356EDDBEC57A7675ACE8B450D2522FC5DCCA15A96C"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/school_gravity_discovery_2.json",
+      "sha256": "BBAC8F3A43CAEC8807D580FE037EDE524EFA4E0385A0327186652BDBE005D629"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/school_gravity_discovery_3.json",
+      "sha256": "871B1A41E0298D6783B5EFC0CD57D2DD57EB0754C66C4CE428F697131D73FAAB"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/school_gravity_root.json",
+      "sha256": "008902DF891B3B6731AF0FE06600C75FF043627A3E8821BF8143F6B33433C0A7"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/school_holy_1.json",
+      "sha256": "CF19758568088348E2A33C1BFE3E75EEDB0C34217EE3F102FDF3DD536D5FB251"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/school_holy_10.json",
+      "sha256": "FD1FF178CD068F3727BAA21681C4858EB97EE5480DF8BE8FF5F89D779963AD48"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/school_holy_2.json",
+      "sha256": "728604D332CE3E6D7304B4729B49E0EE421C5B343A8C21F26175A044D46BC284"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/school_holy_3.json",
+      "sha256": "832D472EA74E5DF22DC96F9CB0B3F458136EBE18102F14732936C626BFCF1B5C"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/school_holy_4.json",
+      "sha256": "BC20100AD1AEA6DA57DBE93DE9C6F4B3F85726B5BA283368665FAC733CDA714E"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/school_holy_5.json",
+      "sha256": "E66C4FC8CE224807BAB786C3351124CF6317EA8730B983D6206BE36D839AB2B3"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/school_holy_6.json",
+      "sha256": "FCDA39A48029123B7DB89FDB2E6FF639D5BB04B8BE12519FDAFB3F19FF83A113"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/school_holy_7.json",
+      "sha256": "B16723B8505D1473AC1559382F56D63DEDB9B7DFB8EB7C9F178FB544DAFF836A"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/school_holy_8.json",
+      "sha256": "A7385FFD52D268BAB3745DBF9A209685B01D0901A687CBDDB836EA037718AED4"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/school_holy_9.json",
+      "sha256": "F48CF59F3BDCE5F22C093EC09303772D28F12873545A559385D21F2810773499"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/school_holy_discovery_1.json",
+      "sha256": "042BE932E12DF5D0EB47F786BAD12430CE8ABA7F3BABBD22EE892146A59CAEA7"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/school_holy_discovery_2.json",
+      "sha256": "9546300AD2082E2011D22F88316B6F3A7EE342D59421758A10B6BF2E0C439CDF"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/school_holy_discovery_3.json",
+      "sha256": "8395113E489EEC46BD55AE25EBA93AC8C745F30000D9317B7A30E8F3A0D4A067"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/school_holy_root.json",
+      "sha256": "514C0A2015AEE05B2C515C49AF110228499956F32FD61B14EC17B3A32A507160"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/school_ice_1.json",
+      "sha256": "11AB26A47C69B221F601A6EB339F9CB122AC2695EBE67C3030D197FB713D3DEF"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/school_ice_10.json",
+      "sha256": "E8BFA0F979FC4DA9354DB60E16C35F8C133BDC7AC37CC1905076FBEC695C9829"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/school_ice_2.json",
+      "sha256": "18DD9E6284A7FB7F3E09D865A31A1851402EF217A9B43A9AD100339543CA41B3"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/school_ice_3.json",
+      "sha256": "5F3946803A70E73488CD0ADF0AB82E90985495E152005141A112326E448E2F5E"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/school_ice_4.json",
+      "sha256": "2596F7997469C394108880C2BBB026AECCAB3EE4086CDB34A03E2496E430643E"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/school_ice_5.json",
+      "sha256": "506EB0C17F53CFBA4AA3E5ABE42C8154BC4A974B6822BA98A5A92C061C3DB9DE"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/school_ice_6.json",
+      "sha256": "B13A8B9559336ABB8EB2D96196EF9DCE4E99B9AD5EE5624B3F15CC57451B0212"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/school_ice_7.json",
+      "sha256": "C0CFE00C0673BAB31F0E6994965E051EB0E090F4922AA276786ED6FA449FE5DD"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/school_ice_8.json",
+      "sha256": "46A0C326E504824BAD36F6B7CDBFD290475A526550544901AB7C8A1F0E339E72"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/school_ice_9.json",
+      "sha256": "2258BD9B88D6F88538DF5E550D50BB68D65ABCD2658065C6B2CEE4BB63ADF4D5"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/school_ice_discovery_1.json",
+      "sha256": "939919379952DDB8EF06B3D8F272F890C2EBDE61431D50E1C8468ADE5F8500C9"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/school_ice_discovery_2.json",
+      "sha256": "0B94B538F9C1C04F76116C32FDEC7726E9C3197A3BAAEE134D518D626BEEA7FB"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/school_ice_discovery_3.json",
+      "sha256": "A235BDC48953CF158000C0E9D7769D4979D05D0380629EC43862639C998EBA3B"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/school_ice_root.json",
+      "sha256": "90C677E0F5A7DEA363F27B0C2D01ED46BB7B39BC9945CC25FA89578BE657BE1C"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/school_lightning_1.json",
+      "sha256": "EF10B604E341F735867CB706627273F186D4A1AD0439C6BDC11E9DA1C19677FD"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/school_lightning_10.json",
+      "sha256": "A9684C0BB1A8611C6A0E738555B98177F5386FDAD3AC25A4E948E3A3A9B07CAA"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/school_lightning_2.json",
+      "sha256": "35E9D15860F839A3B111677F2BAF7380B4EA0DB241C60F621F1B3995DAD14A62"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/school_lightning_3.json",
+      "sha256": "ECFA293775FB9C9919F6602C2374F10834821A06148E33FFC8B42E0A5999CBD1"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/school_lightning_4.json",
+      "sha256": "D7755806066D0E3E7E3C2828E9AA8301ABA941ED48206BEC77D570E1F6BEB2D9"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/school_lightning_5.json",
+      "sha256": "AB2AAAAAF9BF6D7EBA84BF9134C2DC12452F5575BB2358974EB086EBB0CA60F0"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/school_lightning_6.json",
+      "sha256": "F2670D3E99380673DC0507EB52899E40CF0F0DCC0333B0B8E2D7963B4FCD7C8B"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/school_lightning_7.json",
+      "sha256": "70385D6703FBF2FD2D5BA2BFAA3C19B76EF7CB6CF01A10B1F136677F0B85820C"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/school_lightning_8.json",
+      "sha256": "C11611BC178658660BA3DF35BB246AFF049014C34E6D668FC66D0667DFBEF5AE"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/school_lightning_9.json",
+      "sha256": "ABD1A1EDE24D66FD504F6A9AE28B71809962A31EA828DC6AFDAB09B746DFDF10"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/school_lightning_discovery_1.json",
+      "sha256": "0C2E73B8BCD355630286DF75F36117B39953FEE951FF7B2B3BD511B3D6774396"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/school_lightning_discovery_2.json",
+      "sha256": "D5943AB1BEC659900AB39894C20B6AC32667B7B7B51D86B47D62BC7335EDD7AD"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/school_lightning_discovery_3.json",
+      "sha256": "23698483C9ACF3B4B1A02750043F355DB4264D994239D0197D0F1F936F1E9C89"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/school_lightning_root.json",
+      "sha256": "06FA0E7028E64EAC7B3595FBF77266E40669DBD72BE1B378FDED0E3BA50E2C58"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/school_nature_1.json",
+      "sha256": "24CE46CF6BD49D5F456DF63667A18C1CE773F9BB806D53562DF960966BEE8E1E"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/school_nature_10.json",
+      "sha256": "6E7DB4F028BF420B8EC31D396D721B645B03C0293FCEE812F74823FFED43C36A"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/school_nature_2.json",
+      "sha256": "0507B63905184634AD0C95F32522ECEE56D5304DD85694BC0EBEF98D9172DC95"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/school_nature_3.json",
+      "sha256": "9F51EA9A2C3EB6834B590EA195A5453B59C17B9FB6F1480AFDBF388A851EC767"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/school_nature_4.json",
+      "sha256": "022B3FE4947E009BB4AD03CA552A0CC43D1E70B105062B867487020455F2C202"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/school_nature_5.json",
+      "sha256": "885838035BE9D23BAEE0EAB3A52B0D40E3A570BADD215713867CEF0AAA992672"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/school_nature_6.json",
+      "sha256": "B0C6CAADAC96D110E629A9E2447B38B5B5E61E91DE90B5EAA1B85C1D2036FF6C"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/school_nature_7.json",
+      "sha256": "752F44980B7E8F85617D767C7E3EF53EC2DC016D844780F68D6728E4A89DF571"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/school_nature_8.json",
+      "sha256": "E9CAD5098FB924438E26190AFA20F5ACC64C2560BB13B08B36BF2BAC63084A1F"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/school_nature_9.json",
+      "sha256": "99AD86A2C9DAE67D6E9853582D43FDB3B6345D851EA0F6266264469381854583"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/school_nature_discovery_1.json",
+      "sha256": "44035DDDD80CA5E5CD569CB0CF3F894E61A393AEBE6975F3713DA33E5D183C66"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/school_nature_discovery_2.json",
+      "sha256": "AEEEB7EE73B2066A1040D59E75452D05CD83C968BA9DB744139A18DA80CE09E3"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/school_nature_discovery_3.json",
+      "sha256": "29D11260A99CFCF4B5A48020ADB5243D8072AB3987FA8ED90C484D0B48A8B063"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/school_nature_root.json",
+      "sha256": "8BAF02054295590CCB5F3A2B804FF705C76E212F35D1FA8E72E62A9B57A68112"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/school_necromancy_1.json",
+      "sha256": "9566E84D2362EF3BD685018C520E3344D76978A51944DA8DB663CA07A1C6AA05"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/school_necromancy_10.json",
+      "sha256": "C05529EB09C54A210E5402403DFEA8536B34A3EBC2D08E7D1FB0E2279589C7A1"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/school_necromancy_2.json",
+      "sha256": "C45BFDAF71841CC7F38F9C2A8C2BF8085122466DA323E30B9F53877BD8DD411E"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/school_necromancy_3.json",
+      "sha256": "7B5275C29509F906FCB337675657060B067C12D4D7F0E260AE9E061F3982EA9F"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/school_necromancy_4.json",
+      "sha256": "EEEAE0EFC9308FDCDA53601673656FA5ACF540FB4FE7BE8F0E0FFBBC00C337C2"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/school_necromancy_5.json",
+      "sha256": "506A546B3FC48CD039ABC246D0323ABBEF72D807A375C5DD45B95B5285914D20"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/school_necromancy_6.json",
+      "sha256": "F50F60E80716559A9AADDA254989E519052B22A70BB0CA789F41041879BCDB84"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/school_necromancy_7.json",
+      "sha256": "1E7F58AB1D1C5860769CFE32C1B9B5CCA1841A6D0726FBF9AD35D7F4F4093867"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/school_necromancy_8.json",
+      "sha256": "EFEE6C6D81253EE12D65AE04658E160F895090478EC6C7CBD3792B04793753A0"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/school_necromancy_9.json",
+      "sha256": "4979CDE21A326E1E2B513D139C3BF8200F6E00F384212AE620F8E577ECBA42AC"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/school_necromancy_discovery_1.json",
+      "sha256": "ED4BDD51D6C91A8C1F9BCDB1BD95A30CB34D5AFAA4449870C477CE2E72B15F2E"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/school_necromancy_discovery_2.json",
+      "sha256": "0B02146AAE577D898DFF7B694B7A51A697B13AC1E0442EC1CEB7F6DA1CB6083B"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/school_necromancy_discovery_3.json",
+      "sha256": "3C40EBA142118EDDB20CA7013322DB76215694A167DAB6F0E70C00AC307261AE"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/school_necromancy_root.json",
+      "sha256": "F9ABEEF2FA5F28E1CD1C025E81CD083921B65DD2A7CE79FA85AE2AC69A8376FE"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/school_summoning_1.json",
+      "sha256": "2E055D8D5F3C96A6152ED9F44A6AD98C955378CCF99BF9B7978F6CB2836B0156"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/school_summoning_10.json",
+      "sha256": "181BDDC8D0DFDF3046FC91516D9297DD8D204635DFE2F7356375E0EF769C0EC0"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/school_summoning_2.json",
+      "sha256": "28333BFCBAA87B8DFD9FBE9F2D8B06284A62C03773F5F5F609783FFF4E0D7E4C"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/school_summoning_3.json",
+      "sha256": "96FAF054FA2E1F8E0FFB939124DAA6F04498899B465D9A35D874B8A2EA8913C4"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/school_summoning_4.json",
+      "sha256": "F806D1EF46D5C8397E6F8983AD010EBC91F508FC01C94385136FC26B776D5D94"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/school_summoning_5.json",
+      "sha256": "D8AC2DF5E9A5AE788A75E3BEB8A4B8DDE41B791513FF928EAA4E04B9E7C8DFB9"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/school_summoning_6.json",
+      "sha256": "E7DD76FD5C59C7506EAF9263E131295BA8A3BB9C30D7C119D52428131C755E3C"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/school_summoning_7.json",
+      "sha256": "A3D9679041B6119282CBA99627A39E51164C488AE453C2C8622CF5B288D17EB4"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/school_summoning_8.json",
+      "sha256": "B2338C6B420A0B13284635AFA096CCFD48B65AF38D102FBB1238474FE1EF5691"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/school_summoning_9.json",
+      "sha256": "54920DD622AE6BC8A7F56013F71C99DC6D20E030AC2CCA573ACD4CF6490D3980"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/school_summoning_discovery_1.json",
+      "sha256": "7AE19F0111862940B2F8AE868D27E4E716D8E6B6700C2FF326F3B43F1D093F03"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/school_summoning_discovery_2.json",
+      "sha256": "CBCF60303AEC5B2116086682A414CCAD437221695911CA19B8F92012DA26F854"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/school_summoning_discovery_3.json",
+      "sha256": "871474EB5D4B7A8CD1917BB08BCDFF829A2F6FC4D6FA7F8FA8F95478DBED7CBB"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/school_summoning_root.json",
+      "sha256": "39EEEE603557A1D6A406EC5BCC67564612688B3F21D164DAC159DA5CFF2E0401"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/school_time_1.json",
+      "sha256": "B6E807637C6AC49A38041891F2ACF1458A66244AE82CA9076AD1C898BA78352C"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/school_time_10.json",
+      "sha256": "5461F851E22EDC7307A483E86CEF6EFCD465A46A5D5B32DF83C31C0F2F55D16C"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/school_time_2.json",
+      "sha256": "6F76BE4029CB1B8AF182E0FEEA6C492B4AE71AE922566478FE3887DED781B422"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/school_time_3.json",
+      "sha256": "52B2E4A0DC63BD966F11E56DEEB30E223401D3191397F44CBE8C92EE19CC1D5E"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/school_time_4.json",
+      "sha256": "1BD5CCEEDEF727D2403BC3D769874652736D31BAA222D31FB17555FB0CF16CF9"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/school_time_5.json",
+      "sha256": "850C18D5A455943095695A967186A68A23A1E550EA8CB0C75B7DF1EEBB7036FF"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/school_time_6.json",
+      "sha256": "10793AEF66B938B02D529EE63568BFDAA181516E099D3881AB044B74495C672A"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/school_time_7.json",
+      "sha256": "CFA625DDED310267E5337C50FB62A4B43B5567D194DC83330B10C5C770FD9624"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/school_time_8.json",
+      "sha256": "569608105C0018E65B11F9DECD8C2AD175E53F1816805D0118A9806071529BA1"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/school_time_9.json",
+      "sha256": "6566E7CAA85ACBFFE014B907F3DBBB9665C16908BBF52A99C24E96E4CAF552C0"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/school_time_discovery_1.json",
+      "sha256": "2C779FF0DDC9A1A0AB4B7B17762C82A3ACC17781544C9E37C36392C5697FCE38"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/school_time_discovery_2.json",
+      "sha256": "2D000E2B08B14283AE99685E03D0EB60D7B1DED15C7F7BDFB6C0E77936FCF0F8"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/school_time_discovery_3.json",
+      "sha256": "B9BC938638FB17C4BAEBCB371F1DBB471716B38B7D4E433DDDBC220E764609DB"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/school_time_root.json",
+      "sha256": "2E8BAAA62831A78A2C30E8F0A08C89EF36442034096248FAD3D7E1999A1E3C37"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/school_void_1.json",
+      "sha256": "936EA111BCCFA3CE292A916D28C1C322E4F417B10485C9C902C4584BA84CFB42"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/school_void_10.json",
+      "sha256": "30C862C2EDAC8E76D424150989ADFB8A882F5117C47D79DD506872E32750E7E2"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/school_void_2.json",
+      "sha256": "7C7DCB259D0660502BCC6CC8059E7E14D4C4686E5FE25C1E8F63FBC6B5B6A84F"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/school_void_3.json",
+      "sha256": "666CC72143687141F01BC77E1F173736E6B5D7A47D124682EABB6EE2FC689737"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/school_void_4.json",
+      "sha256": "7ABA7EFF3328363AE2FC253012AB51020A8F642164C77EF2ED425496D891304D"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/school_void_5.json",
+      "sha256": "19A081EDB04F358154C6C982781F09E13AF9F1A3AB29080715AC5C43C2A39FE0"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/school_void_6.json",
+      "sha256": "069880E43215E768489ADFE61D888DC63695681DB45F52EA0C78A215CCBBD0D0"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/school_void_7.json",
+      "sha256": "54CA34CD1759DAB46FFACDCE51816863239C1EBF736AC170A868AF35ACAE241E"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/school_void_8.json",
+      "sha256": "05BE69D0EFBCBBA6BB190A20ACEEFEDCBC9144EAB7A119AAA17E5317C891ACBD"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/school_void_9.json",
+      "sha256": "6679E507FACD061D00E2E61E77790F883F9885B1CBFAA66404F8CF461B708FBF"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/school_void_discovery_1.json",
+      "sha256": "B3436156E4E723EBDE8622203200F41B2E26E36642D21DF6F2F5A404A88FFD4F"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/school_void_discovery_2.json",
+      "sha256": "4985CCB65358C929F23737107F311DCF83659FF59AA74F48A809759E6B5E0594"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/school_void_discovery_3.json",
+      "sha256": "D301479DCE355A524E5BE559BE1D59CE247AE7CD7C4315967422E794A357C657"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/school_void_root.json",
+      "sha256": "FA537542D77D085F0539A9E3DB2B3691A560053F5E6FEA2EAE665B6F472921B8"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/school_water_1.json",
+      "sha256": "11D9A691C9EC1B01149EDBF4126C93376F265260CBB38220419D93F7C5C1BC89"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/school_water_10.json",
+      "sha256": "8291499EADA5256B0EEEC521E4884F26A7C1B9F1F9CFC52782B5599E0CA16F8F"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/school_water_2.json",
+      "sha256": "64C1C1931C2CD640980C027415826728EAFF1BC1E266D9B5AAE794F246ACF908"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/school_water_3.json",
+      "sha256": "0A35F364458020D2C2ADA07590DF97CCD3E835B288B9D90D931D72E8784E9643"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/school_water_4.json",
+      "sha256": "01025DFA6EA6D6592E1DB286E5B383B54DAEC931B95C3076073D800CD6A2F161"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/school_water_5.json",
+      "sha256": "A29547CA6C9BA445B8709BE8B86AAB312C2E68EB68584CE3A5C444D8F2E0A0A6"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/school_water_6.json",
+      "sha256": "3F611F2CA3E3134C3EEA54364AD41F1D7D972B431A8E7A11C67A24151442EB2D"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/school_water_7.json",
+      "sha256": "ED1B61A32F4AFCCE33B2CFAEA37AD1FD6A5A93A716F9CA105504CC0F8F05E656"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/school_water_8.json",
+      "sha256": "8A5A3465BA6F9544E5FC2E37F2DBC6B1C5CB192CC0855568793FDEC69A07513D"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/school_water_9.json",
+      "sha256": "D70295BF524B2722846E97F385FFEBF1C4699592AD03AFA4C34A2537F49091ED"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/school_water_discovery_1.json",
+      "sha256": "86238BE62F627F6A84682C15C8B1CA7F34A6FA1EC287684721E9AAA1E88A008D"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/school_water_discovery_2.json",
+      "sha256": "B385185AF38F1D508766DBD5A14F9FE95B122180CFEDDCB0D6231B4235290284"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/school_water_discovery_3.json",
+      "sha256": "6ED83DB270A8512736301A5FC421637090C1616A890DEF9A0F4D8CA3AD61A161"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/school_water_root.json",
+      "sha256": "566DA6F710564B66278D52EDC5000C973F47653BEE5A49BAD0EBB25BDEAE404E"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/school_wind_1.json",
+      "sha256": "FE1AB9E2BE609F6219BCF7810B683AB3E3E3EBE6DA7941207E945ECE52EC28E9"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/school_wind_10.json",
+      "sha256": "7D384A29561C67AE1ED79B39ACC063A9990611253577A5E7532C4B3FAA723DB5"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/school_wind_2.json",
+      "sha256": "1340EFFCCDC83D5CB849E1CFAE0B833DC0FC87818F0502F8C1D94B78F13B9C6E"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/school_wind_3.json",
+      "sha256": "C962A94621CBA6475ED1CE955CC73AAD132E46069B394383E7F5139A9102E77E"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/school_wind_4.json",
+      "sha256": "4B316CF7C849D436C0A54DDF4163143DC7CF7E0239EF3390041366484E6CF74D"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/school_wind_5.json",
+      "sha256": "46B56A6A7286833D0C2A0EA23AE2E4540E3CE9AF18DA73F5833BE6A601A5A461"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/school_wind_6.json",
+      "sha256": "020A20F51D94A584748564342F02783EA1D358C2F8B026130544E8E460260F87"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/school_wind_7.json",
+      "sha256": "44C3A2D6D984028AE40A6BE875D7DFF9399019717D24124D329F205FD8A892F8"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/school_wind_8.json",
+      "sha256": "F13D56C185A7455594F425C69F34EB8649608CD261A5F213767590B44E4C78C8"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/school_wind_9.json",
+      "sha256": "18A0CD0D9FA176DCD6360D06CA149BBCECA935D2DE903D804D1EE57E1BFE1FFE"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/school_wind_discovery_1.json",
+      "sha256": "4E9521E1F5C6149111A786BC1C217C4B2EE6533591CF42A05B7A17BF56899C9F"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/school_wind_discovery_2.json",
+      "sha256": "67632C0919C68AF8B4A8BADD60807501D2C773CE38CB9A446C6116746CDD4F98"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/school_wind_discovery_3.json",
+      "sha256": "226F3173C607C504160D88BEEF77CE8BF0C75C27EFADB3F0937D1CA7FA991B1C"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/school_wind_root.json",
+      "sha256": "620E453135F4FA80F499EFF6B7BC9DF2C3EC0A27434AF843F071F0F25A40508A"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/schools_root.json",
+      "sha256": "F5D460826A5BB172364369588A0C2E868556735EEA49C176778E7A97BBC11328"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/weapon_axe_1.json",
+      "sha256": "040D6417474E77B7A78623DAA0C2A7B35107D1D7791D4C8AEBB042883FFC5FBC"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/weapon_axe_2.json",
+      "sha256": "D11E50E8C39320E7E3ECE2DA038A74F7A75C5A6A337E0FE80617B22BBCC7031E"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/weapon_axe_3.json",
+      "sha256": "6DA379FE59D6BD581A4DD65BA416A59F7D376204976781B6392D60C1F9A6C9FD"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/weapon_axe_4.json",
+      "sha256": "D300C1F146C52D5D3AC64BCAB6F56FF618C069E5E990A8BD338B9352C24AA06F"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/weapon_axe_5.json",
+      "sha256": "736DB41D74116F83C7880E39E5F439070BA683545ABD1017E302CDC7D2E244A9"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/weapon_bow_1.json",
+      "sha256": "99392F08CE604F9C023D3D962C57756D123A6621F3C3E94524B9BA88C39C243C"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/weapon_bow_2.json",
+      "sha256": "0E0D4C5C0C7D0CEECCFC6FA1F682FBD0D0EEA206EE1D27DAC96F16A248FE6240"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/weapon_bow_3.json",
+      "sha256": "AEFDCD9F02612607137AEFF97F59F4697A13940A318E28BBFC1144C3014E9609"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/weapon_bow_4.json",
+      "sha256": "2A8D7F6A76C1DE31234DFE8B2E9CD417463D1A2AC779464E3CFF61C9735DC471"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/weapon_bow_5.json",
+      "sha256": "946013FD6B471C2B349AFDC240EBE976207B701AD8817D1B1EA18984AFA12530"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/weapon_sword_1.json",
+      "sha256": "9E3DE3B66CAC5F97CDD83B6252AC1C147D97A25B9FC1497B0F9E4C3E83C21300"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/weapon_sword_2.json",
+      "sha256": "BFF605A1687A6E1371DC8D2F5D809B88C7F35675C838E11D38B02B1261C21E78"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/weapon_sword_3.json",
+      "sha256": "68E4C0198667CDA48EA327751B5A5648E7FEB6D19C4F58E96D373FD1D0198624"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/weapon_sword_4.json",
+      "sha256": "90E06F62A832DA535413351127150EE10F4FA1C8C1B3D77433E43806054BB0BD"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/weapon_sword_5.json",
+      "sha256": "01A488A8330DEF65AA405C7E866F0FC66DCEAE0E53586D2790290FB86E17D95B"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/weapon_trident_1.json",
+      "sha256": "5812357A40824AFC5E7C4B55A6B30D7280F46DE4C871AE6DFF738FF99DE96C81"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/weapon_trident_2.json",
+      "sha256": "C816F8F903F76084244C66E99912AD38D8BDC644259F56141684472FA1917304"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/weapon_trident_3.json",
+      "sha256": "1D8E06EB94935D7859B0926B2AFD359742F1CBDFF503451F106E1D1B88840425"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/weapon_trident_4.json",
+      "sha256": "261F3DBF38DA00CBE4EC74E9450347B5CB8F8DC98AE36DFF0A7F096FF926D950"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/weapon_trident_5.json",
+      "sha256": "9DB183AAFAB66A9347F9E80E61DD1CA7E137CE4B3F5B0CBF6ABA60AE47770C78"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/weapons_root.json",
+      "sha256": "FFCF9382D3860A26979135061D4CBF8BBD7EBFAA674D28AC2C3CFED31D37B9BC"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/wind_control_root.json",
+      "sha256": "30D3632F3540706E03AE1D3DAD9D802493955A186962B043270F5B8A98EDC926"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/wind_duration_10.json",
+      "sha256": "10C8C018BF290F2785BA6BEB57DFB0E6748BE23762C5DB9113539201068ED68D"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/wind_duration_6.json",
+      "sha256": "1CACEA2E380912E8BAE55CAADFA59B8AA86703E974FA65547F456D61AA9E5F84"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/wind_duration_7.json",
+      "sha256": "4C2B4366EFA479591F55608799194BECD27BD626FF11F339788C3AC28D597CB9"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/wind_duration_8.json",
+      "sha256": "F2681A4E43052ACCD66F7C6213357E156B47CD7A58C165AB1185255BFE07D505"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/wind_duration_9.json",
+      "sha256": "CDAE0030D65EEA26F6099D32473AEC44D579E486FC7B88F2B0AEE4EC64A6EE95"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/wind_power_10.json",
+      "sha256": "CCD789E972C0270BEA307EDC08D1796279F948A756E49B41EE04452B42D2C7A6"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/wind_power_6.json",
+      "sha256": "96B93053D7633C845FEEC186D1739C3B11E440320A9B228A170B0C3F4B3B0988"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/wind_power_7.json",
+      "sha256": "7B600AFDA605C6A7C2191C8DB02CA5A4D8BFCC45CAEE33B7F9B376827674D12F"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/wind_power_8.json",
+      "sha256": "38D49E9A91DF2197F7DEE3021A03D857F72C4892D4BB556DA277765CBFA9D518"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skills/wind_power_9.json",
+      "sha256": "61C83A27A503076B6997727D458A23ADC787EECE278133D9AAC5FD054FD0E97A"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skill_trees/arcanum_agility.json",
+      "sha256": "51B6AA9960949265135EB6389C37A7F452A47CECF3AB3EC56EB1C74ED0A43500"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skill_trees/arcanum_core.json",
+      "sha256": "48ED0B636F57827D7EAB237CE3A457D1A28E86059963A7D05235F518E7AD8B0E"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skill_trees/arcanum_element_arcane.json",
+      "sha256": "788C06B01C7E60E7FB7A6F90099789F883848A4EAC6D9A16B161644604C460C0"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skill_trees/arcanum_element_earth.json",
+      "sha256": "52C5B1EBEF4344C49534D5FDFA4EC83926AF056F88408BA7FBDBB94C1D287747"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skill_trees/arcanum_element_fire.json",
+      "sha256": "BF13CE1EAC9FB3BAA08BF7C80E496250E7C1A7D6F16C1D848327AE7A34450E35"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skill_trees/arcanum_element_gravity.json",
+      "sha256": "87721A5067AAF932BF15735205034F5598CD67F0C4039D3A22238DC3571FEB66"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skill_trees/arcanum_element_holy.json",
+      "sha256": "DCC261D518961D59DA0778420F23674A87A0F53AF7AE22AD8F1CAE16BD60324A"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skill_trees/arcanum_element_ice.json",
+      "sha256": "7586012CB2BFE283A86B45CDCD5C6D26CDDA8BB64559170D2F8855ED11494AB8"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skill_trees/arcanum_element_lightning.json",
+      "sha256": "83365F5BC4F9187F184F6E732B315AE90513BDC1B5169674AAE5A8658210A7F6"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skill_trees/arcanum_element_nature.json",
+      "sha256": "0502525A4387C4184FB7509C618C72D61269230E5E0FC20C680534E313651421"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skill_trees/arcanum_element_necromancy.json",
+      "sha256": "3A8D15811C69138F37A9B03DF95924F82E6E803B3DB4891DA79C18CE23D264B7"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skill_trees/arcanum_element_summoning.json",
+      "sha256": "C3DACD025B6BB73E003A26D7D1E3FA00BCA9E4CBC78D4507B6D8985DD7BCD205"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skill_trees/arcanum_element_time.json",
+      "sha256": "6B171E74910FDC8198A762620483275B28B63FB1076A7E60DE3550C4B2084EB2"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skill_trees/arcanum_element_void.json",
+      "sha256": "4804C4919344326EB52E009A9AF25CD00A1FA22DD83FE5155C0367006D25472F"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skill_trees/arcanum_element_water.json",
+      "sha256": "479F502DE23D7C3E1C6918B1636FDB8FF64C4826B655C5C7D919F7FCC2626757"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skill_trees/arcanum_element_wind.json",
+      "sha256": "BE5956B704AF59E3921176BC30D5B9A2C98C4FEC6DF89A925E57C8C837F171CB"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skill_trees/arcanum_schools.json",
+      "sha256": "99A7E068973AA1CB8C02AB4E50F671A43FAF23E879D087C001A9D23AC56D06E3"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skill_trees/arcanum_weapons.json",
+      "sha256": "7708B3CAF32FFF1DA14008DB6330306BEBD71C81060340F759E925A35A163313"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/skill_trees/arcanum_wind_control.json",
+      "sha256": "8692166A657ECECD34C79B16A6AAD2BDC3EE523005D2FFD564AC18CBF3B761F8"
+    },
+    {
+      "path": "src/main/resources/data/curios/tags/item/spellbook.json",
+      "sha256": "6C31FA601F4FFC131810E7950C76FD65390B5AD8026789E91DFEC3C34B61D72E"
+    },
+    {
+      "path": "src/main/resources/META-INF/neoforge.mods.toml",
+      "sha256": "7CB8F065999F9C686CF4B6C8623BB03F6466176D106CA113E20C54DD40572753"
+    },
+    {
+      "path": "src/test/java/dev/arcanum/irons/client/color/ManaFireballTrailColorAcceptance.java",
+      "sha256": "8957F051977EA47AB4552184171E677B43581E001CF7406CFDD8C5DD436CB38E"
+    },
+    {
+      "path": "src/test/java/dev/arcanum/irons/manafamiliar/ManaFamiliarAcceptance.java",
+      "sha256": "DBF88BE3A0A28573753CFBC2FA3F076A4A34777EF3E09E562FA250D5C4CD16DE"
+    }
+  ]
+}

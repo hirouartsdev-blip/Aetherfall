@@ -1,0 +1,32 @@
+Compiled from "SourceFile"
+public class net.minecraft.world.level.levelgen.SurfaceRules {
+  public static final net.minecraft.world.level.levelgen.SurfaceRules$ConditionSource ON_FLOOR;
+  public static final net.minecraft.world.level.levelgen.SurfaceRules$ConditionSource UNDER_FLOOR;
+  public static final net.minecraft.world.level.levelgen.SurfaceRules$ConditionSource DEEP_UNDER_FLOOR;
+  public static final net.minecraft.world.level.levelgen.SurfaceRules$ConditionSource VERY_DEEP_UNDER_FLOOR;
+  public static final net.minecraft.world.level.levelgen.SurfaceRules$ConditionSource ON_CEILING;
+  public static final net.minecraft.world.level.levelgen.SurfaceRules$ConditionSource UNDER_CEILING;
+  public net.minecraft.world.level.levelgen.SurfaceRules();
+  public static net.minecraft.world.level.levelgen.SurfaceRules$ConditionSource stoneDepthCheck(int, boolean, net.minecraft.world.level.levelgen.placement.CaveSurface);
+  public static net.minecraft.world.level.levelgen.SurfaceRules$ConditionSource stoneDepthCheck(int, boolean, int, net.minecraft.world.level.levelgen.placement.CaveSurface);
+  public static net.minecraft.world.level.levelgen.SurfaceRules$ConditionSource not(net.minecraft.world.level.levelgen.SurfaceRules$ConditionSource);
+  public static net.minecraft.world.level.levelgen.SurfaceRules$ConditionSource yBlockCheck(net.minecraft.world.level.levelgen.VerticalAnchor, int);
+  public static net.minecraft.world.level.levelgen.SurfaceRules$ConditionSource yStartCheck(net.minecraft.world.level.levelgen.VerticalAnchor, int);
+  public static net.minecraft.world.level.levelgen.SurfaceRules$ConditionSource waterBlockCheck(int, int);
+  public static net.minecraft.world.level.levelgen.SurfaceRules$ConditionSource waterStartCheck(int, int);
+  public static net.minecraft.world.level.levelgen.SurfaceRules$ConditionSource isBiome(net.minecraft.resources.ResourceKey<net.minecraft.world.level.biome.Biome>...);
+  private static net.minecraft.world.level.levelgen.SurfaceRules$BiomeConditionSource isBiome(java.util.List<net.minecraft.resources.ResourceKey<net.minecraft.world.level.biome.Biome>>);
+  public static net.minecraft.world.level.levelgen.SurfaceRules$ConditionSource noiseCondition(net.minecraft.resources.ResourceKey<net.minecraft.world.level.levelgen.synth.NormalNoise$NoiseParameters>, double);
+  public static net.minecraft.world.level.levelgen.SurfaceRules$ConditionSource noiseCondition(net.minecraft.resources.ResourceKey<net.minecraft.world.level.levelgen.synth.NormalNoise$NoiseParameters>, double, double);
+  public static net.minecraft.world.level.levelgen.SurfaceRules$ConditionSource verticalGradient(java.lang.String, net.minecraft.world.level.levelgen.VerticalAnchor, net.minecraft.world.level.levelgen.VerticalAnchor);
+  public static net.minecraft.world.level.levelgen.SurfaceRules$ConditionSource steep();
+  public static net.minecraft.world.level.levelgen.SurfaceRules$ConditionSource hole();
+  public static net.minecraft.world.level.levelgen.SurfaceRules$ConditionSource abovePreliminarySurface();
+  public static net.minecraft.world.level.levelgen.SurfaceRules$ConditionSource temperature();
+  public static net.minecraft.world.level.levelgen.SurfaceRules$RuleSource ifTrue(net.minecraft.world.level.levelgen.SurfaceRules$ConditionSource, net.minecraft.world.level.levelgen.SurfaceRules$RuleSource);
+  public static net.minecraft.world.level.levelgen.SurfaceRules$RuleSource sequence(net.minecraft.world.level.levelgen.SurfaceRules$RuleSource...);
+  public static net.minecraft.world.level.levelgen.SurfaceRules$RuleSource state(net.minecraft.world.level.block.state.BlockState);
+  public static net.minecraft.world.level.levelgen.SurfaceRules$RuleSource bandlands();
+  static <A> com.mojang.serialization.MapCodec<? extends A> register(net.minecraft.core.Registry<com.mojang.serialization.MapCodec<? extends A>>, java.lang.String, net.minecraft.util.KeyDispatchDataCodec<? extends A>);
+  static {};
+}

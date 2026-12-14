@@ -1,0 +1,102 @@
+EXPERIMENTO ISOLADO — NÃO INSTALADO
+
+Alvo: DistantHorizons 3.3.3, Minecraft 1.21.1, NeoForge 21.1.259.
+Compilação contra os arquivos reais instalados: passou.
+Teste leve de persistência e invalidação do cache: passou.
+Aplicação dos mixins, geração real, cores e desempenho: ainda não testados.
+
+ACHADOS DO CÓDIGO INSTALADO
+
+DhRoughSurfaceGenerator_neoforge.generateSurface amostra uma grade a cada
+duas colunas e interpola as restantes. findSurfaceHeightMarching começa
+no teto da dimensão, desce em passos de 8 e avalia finalDensity em
+SinglePointContext. Com teto 2032 e chão próximo de 80 isso representa
+cerca de 244 avaliações por coluna amostrada, antes do refinamento.
+SURFACE_ONLY evita features, mas ainda paga esse custo do campo de densidade.
+
+getSurfaceBlockState utiliza ConcurrentHashMap<IBiomeWrapper,BlockCountPair>.
+Se o material de um bioma não está no mapa, cria ChunkGenEvent tamanho 4
+no modo SURFACE e vai até SURFACE. Isso gera uma área de 4x4 chunks para
+descobrir seu material dominante, podendo aprender outros biomas próximos.
+O mapa é um campo da instância; não encontrei persistência desse mapa.
+Os LODs já possuem persistência própria; este é apenas o mapa de calibração.
+
+IDEIA IMPLEMENTADA PARA TESTE
+
+RoughMaterialMixin consulta um mapa persistente antes da calibração original.
+Só contém materiais que o próprio DH retornou anteriormente. Bioma ausente,
+bloco ausente, dado inválido ou arquivo corrompido usa o caminho original.
+Nenhuma regra por nome de bioma e nenhum material padrão presumido.
+Ao fechar o gerador, MaterialPairAccessor captura o mapa final do DH,
+incluindo melhorias incidentais aprendidas ao calibrar biomas vizinhos.
+
+O cache fica dentro do mundo, em aetherfall-cache/dh-materials. Cada arquivo
+é separado por caminho real do mundo, seed, dimensão, lista de datapacks,
+fingerprint SHA256 do conteúdo gerador e versão do DH. Escrita atômica.
+Não altera chunks completos, NoiseRouter, altura, árvores ou shaders.
+Como o DH já usa um material representativo por bioma, preservamos o valor
+representativo escolhido em uma sessão anterior. A calibração que seria
+escolhida em outra posição pode variar: comparar cores/estados é obrigatório.
+
+SEGURANÇA DA INTEGRAÇÃO
+
+Nenhum cache é utilizado sem a propriedade JVM:
+  -Daetherfall.dh.worldgenFingerprint=<64 dígitos hexadecimais>
+
+Essa fingerprint é um contrato do chamador e precisa incluir os conteúdos
+que podem alterar superfícies: mod integrado, outros mods que alteram
+worldgen, datapacks locais e configurações relevantes. A lista de IDs de
+datapacks sozinha NÃO invalida um datapack editado mantendo o mesmo ID.
+O experimento NÃO calcula sozinho essa fingerprint e NÃO deve ser instalado
+até a geração desse digest e a aplicação dos mixins serem testadas.
+Texturas/shaders não são gravados no cache, apenas estados de blocos; os
+wrappers DH atuais resolvem sua aparência usando os recursos da sessão.
+Caso se deseje invalidação ainda mais conservadora, incluir hashes dos
+resource packs no digest externo é permitido.
+
+Os alvos com sufixo _neoforge e as assinaturas foram conferidos por javap.
+Misturar um Mixin próprio em classes DH é integração privada dependente de
+versão. Não ativar silenciosamente em outra versão. @Pseudo/required:false
+impedem dependência obrigatória de classe se DH faltar, mas a integração
+deve verificar a versão e confirmar as injeções em teste real.
+
+COMO MEDIR SEM CONFUNDIR COM RENDERIZAÇÃO
+
+1. Mesmo mundo/seed/posição e diretório de LODs inicialmente vazio em cópias
+   descartáveis; manter shader e configurações iguais. Não tocar mundos do usuário.
+2. Baseline fria: contar chamadas getSurfaceBlockState sem cache, chamadas
+   DhChunkGenerator.generateChunks SURFACE de tamanho4, tempo total desses
+   lotes, tempo até cobertura LOD de raio16/32/64 e MSPT p50/p95.
+3. Fechar corretamente para salvar mapa aprendido. Reabrir outra cópia com
+   mesmos dados geradores e mapa, mas LODs vazios, para isolar este cache
+   da persistência LOD padrão. Comparar blocos representativos e alturas.
+4. Medir HITS, FALLBACKS e OBSERVATIONS expostos em MaterialMap. O esperado
+   é eliminar lotes4x4 apenas para biomas já aprendidos, não acelerar o
+   primeiro encontro de um bioma completamente novo.
+5. Depois medir com LODs reais em cache, que tende a ser o melhor caso de
+   reentrada. Não atribuir esse ganho à geração fria.
+
+OUTRAS CONFIGURAÇÕES VERIFICADAS
+
+CPU: i7-7700, 4 núcleos / 8 threads lógicas. DH atual usa1 worker a50%,
+raio64, SURFACE_ONLY, vertical LOW, horizontal MEDIUM, maxres BLOCK.
+Frustum culling e cave culling já ativos; não estão faltando no perfil.
+limitIfServerUnhealthy e pauseIfMovingQuickly ativos preservam chunks reais.
+A fila original prioriza distância2D ao alvo / nível de detalhe; não há
+prioridade angular da câmera no seletor verificado.
+
+Experimentos de configuração sugeridos: um worker a0.75/1.0 contra atual0.5,
+com métricas MSPT/frame-time; não aumentar threads indiscriminadamente numa
+CPU4-core. Aumentar duty pode preencher LOD mais rápido e piorar chunks reais.
+maxHorizontalResolution TWO_BLOCKS reduz resolução LOD próxima, mas pode
+alterar aparência. Precisa comparação visual; não aplicar como ganho gratuito.
+Não habilitar SURFACE_THEN_CHUNKS sem limitar refinamento: isso acrescenta
+uma segunda passagem de geração completa e pode piorar carregamento inicial.
+
+COMANDO DE VERIFICAÇÃO LEVE
+
+python compile_api.py
+
+O script compila fontes locais e executa somente CacheSmokeTest (sem iniciar
+Minecraft, sem servidor, sem geração e sem alterar o perfil). Resultado em
+build/api-proof.json. Não cria JAR instalável.

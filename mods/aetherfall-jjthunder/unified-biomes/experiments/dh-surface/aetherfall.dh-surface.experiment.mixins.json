@@ -1,0 +1,8 @@
+{
+  "required": false,
+  "minVersion": "0.8",
+  "package": "dev.aetherfall.experiment.dh.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": ["MaterialPairAccessor", "RoughMaterialMixin"],
+  "injectors": { "defaultRequire": 1 }
+}

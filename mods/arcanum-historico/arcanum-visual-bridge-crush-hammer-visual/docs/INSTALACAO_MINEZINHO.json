@@ -1,0 +1,59 @@
+{
+  "project": "Arcanum Visual Bridge",
+  "version": "0.3.3",
+  "installedAtUtc": "2026-10-11T20:40:27.2061399Z",
+  "status": "INSTALLED",
+  "build": "assemble -x test --offline: SUCCESS",
+  "testsRunForThisDelivery": false,
+  "clientRunForThisDelivery": false,
+  "sourceArtifact": "D:\\ALTERAÇÕES DE MODS\\mine magic\\arcanum-visual-bridge\\build\\libs\\arcanum_visual_bridge-1.21.1-0.3.3.jar",
+  "installedArtifact": "C:\\Users\\Alan\\curseforge\\minecraft\\Instances\\Minezinho\\mods\\arcanum_visual_bridge-1.21.1-0.3.3.jar",
+  "sha256": "9022E0D8974832D3FD51BB28D1B228DA8CBE50792E16B58AE6688F0A3240D8F3",
+  "artifactBytes": 621731,
+  "activeAddonCount": 1,
+  "backup": "C:\\Users\\Alan\\curseforge\\minecraft\\Instances\\Minezinho\\arcanum-backups\\install-0.3.3-20261011-204027",
+  "previousArtifacts": [
+    {
+      "name": "arcanum_visual_bridge-1.21.1-0.3.2.jar",
+      "source": "C:\\Users\\Alan\\curseforge\\minecraft\\Instances\\Minezinho\\mods\\arcanum_visual_bridge-1.21.1-0.3.2.jar",
+      "sha256": "01D9F9641D702A36A4A84970E6388BFD4EC94B4BE785F319D9F89D34A50D9859",
+      "backup": "C:\\Users\\Alan\\curseforge\\minecraft\\Instances\\Minezinho\\arcanum-backups\\install-0.3.3-20261011-204027\\arcanum_visual_bridge-1.21.1-0.3.2.jar"
+    }
+  ],
+  "configurationBackups": [
+    "C:\\Users\\Alan\\curseforge\\minecraft\\Instances\\Minezinho\\arcanum-backups\\install-0.3.3-20261011-204027\\config\\arcanum_visual_bridge-client.toml",
+    "C:\\Users\\Alan\\curseforge\\minecraft\\Instances\\Minezinho\\arcanum-backups\\install-0.3.3-20261011-204027\\config\\arcanum-crush-server.toml",
+    "C:\\Users\\Alan\\curseforge\\minecraft\\Instances\\Minezinho\\arcanum-backups\\install-0.3.3-20261011-204027\\config\\arcanum-hurricane-server.toml",
+    "C:\\Users\\Alan\\curseforge\\minecraft\\Instances\\Minezinho\\arcanum-backups\\install-0.3.3-20261011-204027\\config\\arcanum-mana-server.toml",
+    "C:\\Users\\Alan\\curseforge\\minecraft\\Instances\\Minezinho\\arcanum-backups\\install-0.3.3-20261011-204027\\config\\arcanum-physics-server.toml",
+    "C:\\Users\\Alan\\curseforge\\minecraft\\Instances\\Minezinho\\arcanum-backups\\install-0.3.3-20261011-204027\\config\\arcanum-sustained-server.toml"
+  ],
+  "sourceSnapshot": "D:\\ALTERAÇÕES DE MODS\\mine magic\\arcanum-backups\\integration-0.3.3-20261011-203853",
+  "integrationManifest": "D:\\ALTERAÇÕES DE MODS\\mine magic\\arcanum-visual-bridge\\docs\\INTEGRACAO_0_3_3.json",
+  "presets": [
+    "/arcanum testar set01",
+    "/arcanum testar visuais",
+    "/arcanum testar geomancia"
+  ],
+  "recipes": [
+    "Projectile -> Crush",
+    "Projectile -> Hurricane -> Ignite",
+    "Projectile -> Grounding -> Fault -> Fracture",
+    "Projectile -> Grounding -> Uplift -> Stone Spires"
+  ],
+  "newGlyphs": [
+    "grounding",
+    "fault",
+    "uplift",
+    "fracture",
+    "stone_spires"
+  ],
+  "limitations": [
+    "New geomancy, combined visuals and preset command were compiled and packaged; not validated in the game for this delivery.",
+    "Restart Minecraft to load 0.3.3; no running Minecraft process was stopped.",
+    "Geomancy uses ordinary loaded world terrain; moving Sable surfaces are not supported yet.",
+    "Bastion and original geomancy icons remain in progress in separate chats; current glyph icons reference Ars mineral sprites.",
+    "Geomancy skips allied creatures and entities exposing a custom spell resolution capability; no terrain blocks are changed.",
+    "Operator permission level 2 is required for preset books; Ars mana and progression remain active."
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "arcanum:item/robes/nature_leggings_cloth",
+    "layer1": "arcanum:item/robes/nature_leggings_detail",
+    "layer2": "arcanum:item/robes/nature_leggings_fixed",
+    "layer3": "arcanum:item/robes/nature_leggings_accessories"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "arcanum:main_dyed": 1
+      },
+      "model": "arcanum:item/nature_robe_leggings_dyed_1"
+    },
+    {
+      "predicate": {
+        "arcanum:detail_dyed": 1
+      },
+      "model": "arcanum:item/nature_robe_leggings_dyed_2"
+    },
+    {
+      "predicate": {
+        "arcanum:main_dyed": 1,
+        "arcanum:detail_dyed": 1
+      },
+      "model": "arcanum:item/nature_robe_leggings_dyed_3"
+    },
+    {
+      "predicate": {
+        "arcanum:accessory_dyed": 1
+      },
+      "model": "arcanum:item/nature_robe_leggings_accessory_dyed"
+    },
+    {
+      "predicate": {
+        "arcanum:main_dyed": 1,
+        "arcanum:accessory_dyed": 1
+      },
+      "model": "arcanum:item/nature_robe_leggings_dyed_5"
+    },
+    {
+      "predicate": {
+        "arcanum:detail_dyed": 1,
+        "arcanum:accessory_dyed": 1
+      },
+      "model": "arcanum:item/nature_robe_leggings_dyed_6"
+    },
+    {
+      "predicate": {
+        "arcanum:main_dyed": 1,
+        "arcanum:detail_dyed": 1,
+        "arcanum:accessory_dyed": 1
+      },
+      "model": "arcanum:item/nature_robe_leggings_dyed_7"
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+AETHERFALL FAIRY REMASTER 0.1.1
+Instalado no Aetherfall 2.0 em 27/10/2026.
+
+RESULTADO
+Revisao 0.1.1: corrigido o recorte deslocado/comprimido do rosto e removida
+a repeticao dos olhos/boca sob o queixo. Cabelo formado por nove volumes
+de franja, laterais e nuca. Pernas separadas; botas com encaixe corrigido.
+A roupa inferior agora acompanha cada perna, evitando atravessar uma
+saia rigida nas poses de andar e sentar. Os cinco PNGs da arte continuam
+byte a byte iguais aos da 0.1.0; a cor e as asas foram preservadas.
+
+Cinco fadas do Ice and Fire com novo modelo humanoide em miniatura:
+rosto aberto, cabelo castanho, vestido de maga, botas e quatro asas.
+Cores: rosa, lilas, azul, marfim e amarela. A escala externa nativa 0.55
+foi preservada; a geometria humana usa escala interna 0.5 para manter
+aproximadamente a altura pequena anterior (cerca de meio bloco).
+
+O complemento altera apenas a construcao do modelo no cliente e a posicao
+visual do objeto carregado, que agora acompanha a mao animada. Nenhuma
+entidade, IA, oferta, regra de domesticacao, inventario, colisao ou dado
+salvo foi alterado. O modelo compartilhado tambem atende potes, casas e
+estatuas. O brilho nativo continua utilizando a textura inteira.
+No Ice and Fire instalado, as brincadeiras sociais sao das fadas selvagens;
+a domesticacao interrompe essas brincadeiras por regra existente do mod.
+
+ESTA ETAPA NAO INCLUI Medusa, dragoes e outras criaturas. O inventario
+dessas familias foi salvo no projeto companion para etapas seguintes.
+
+INSTALACAO
+Perfil: C:\Users\Alan\curseforge\minecraft\Instances\Aetherfall 2.0
+Arquivo: mods\aetherfall-fairy-remaster-1.21.1-0.1.1.jar
+SHA256: 0b945a8d7ea68f4052f710137f56e6967d8f5c581c736f3644dab91c8e8c61cd
+Minecraft 1.21.1 / NeoForge 21.1.259 / Uranus 2.4.
+Depende especificamente do IceAndFireCE 2.0-beta.16-hiro-opt.1 instalado.
+Somente o complemento de fadas 0.1.0 foi substituido pela versao 0.1.1.
+A versao anterior esta guardada no backup.
+743 arquivos de mods, resourcepacks, shaders, configuracoes e metadados
+monitorados mantiveram seus hashes. Mundos nao foram modificados.
+Recibo: dist/installation-receipt.json
+
+TAMBEM INSTALADO NO PERFIL EPIC FIGHT
+C:\Users\Alan\curseforge\minecraft\Instances\Aetherfall 2.0 - Epic Fight (beta)
+Mesma versao 0.1.1 e SHA256 acima. Dependencias identicas as verificadas;
+742 arquivos protegidos permaneceram iguais. Nenhum JAR anterior substituido.
+Recibo: dist/installation-receipt-epic-fight-0.1.1.json
+Ainda nao houve teste dentro de um mundo deste perfil.
+
+VERIFICACAO
+Oito testes passaram: geometria, escala, poses nativas, batida das asas,
+orientacao de UV, abertura do rosto, cabelo e separacao das pernas.
+As 110 faces visiveis/440 vertices da previa foram
+comparadas com os vertices emitidos pelo Uranus real e coincidiram.
+Cliente Minecraft isolado abriu, aplicou o modelo, carregou as cinco
+texturas do complemento e passou na verificacao das poses de pote/casa.
+Relatorios: build/preview-parity.json e run-client-check/clientcheck-result.json.
+O cliente de teste nao abriu um mundo. Nao houve teste visual em mundo
+completo do Aetherfall, BSL, interacoes sociais ou item carregado em movimento.
+As imagens de entrega sao previas fora do jogo, sem o brilho ou shaders.
+
+VER E COMPARAR
+../aetherfall-whimscape-companion/preview/pixie-remaster/index.html
+../aetherfall-whimscape-companion/preview/pixie-remaster/fairy-before-after.png
+../aetherfall-whimscape-companion/preview/pixie-remaster/five-remastered-fairies.png
+../aetherfall-whimscape-companion/preview/pixie-remaster/correction-before-after-0.1.1.png
+../aetherfall-whimscape-companion/preview/pixie-remaster/fairy-hair-3d-0.1.1.gif
+
+REVERTER
+Com o Aetherfall 2.0 fechado, remover somente o JAR acima.
+O modelo e as texturas originais voltam juntos; o companion de armaduras
+0.2.0 e os dados das fadas continuam intactos.
+Para voltar a 0.1.0, remova a 0.1.1 e restaure o JAR anterior guardado em:
+C:\Users\Alan\curseforge\minecraft\Instances\Aetherfall 2.0\backups\codex-fairy-remaster-20261027-224734Z
+
+ARTE E FONTES
+Arte criada com ImageGen integrado; nao foi usada API/CLI externa.
+Referencia visual: Whimscape de Kavast e roupas de mago aprovadas pelo usuario.
+https://modrinth.com/resourcepack/whimscape/gallery
+Imagens geradas foram preservadas sem pintura ou recoloracao programatica.
+O encaixe foi feito nos UVs de cada face do modelo, mantendo os PNGs gerados.
+Primeiro atlas foi rejeitado por incompatibilidade de layout.
+Arte final: ../aetherfall-whimscape-companion/generated/pixie-remaster/
+Prompt base final: ../aetherfall-whimscape-companion/references/pixie-remaster/pink-atlas-v2-prompt.txt
+Prompts de cores: ../aetherfall-whimscape-companion/generated/pixie-remaster/variant-prompts.json
+Mapeamento exato: model/pixie-art-uv.json
+Modelo: model/pixie-remaster.geometry.json
+Auditoria do comportamento: ../aetherfall-whimscape-companion/audit/pixie-remaster/behavior-audit.txt
+
+Complemento pessoal nao oficial. O mod Ice and Fire original permanece separado.

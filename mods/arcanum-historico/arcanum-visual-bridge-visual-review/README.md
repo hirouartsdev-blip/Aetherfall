@@ -1,0 +1,118 @@
+# Arcanum Visual Bridge
+
+Addon privado **0.3.1** para **Minecraft 1.21.1 / NeoForge 21.1.257 / Java 21**. Esta revisão associa visuais à intenção da magia: a ação escolhe a silhueta; os elementos colorem ou complementam essa mesma ação. Furacão + Fogo deve ser um vórtice único que cresce e avança; Esmagar deve marcar o alvo e derrubar uma massa visual. O Ars continua sendo a fonte dos glifos e o Iron’s fornece recursos visuais em runtime.
+
+**Integração posterior:** as fontes visuais prioritárias desta worktree estão no pacote **0.3.2** do integrador. Em 11/10/2026, fontes principais e source JAR foram conferidos; o hash do JAR instalado no Minezinho coincide com o artefato integrado. Nenhuma nova instalação foi feita por esta frente. A aparência final combinada ainda não foi validada no Minezinho. [Verificação, arquivos e roteiro de teste](docs/VERIFICACAO_VISUAL_0_3_2.json).
+
+Somente a receita **Projétil → Incendiar** usa o `FireballRenderer` do Iron’s, com núcleo, casca animada, fumaça, brasas, rastro e impacto. A forma de conjuração e o efeito continuam determinando a associação; outras receitas sem associação permanecem no renderer original do Ars. O gesto visual de lançamento não acrescenta espera ou recarga.
+
+O projétil de fogo continua sendo a entidade original do Ars, com a mesma trajetória, colisão, mana e efeitos. A origem no ombro é apenas desenhada: ela converge para a trajetória original em 12 ticks, aproximadamente 0,6 segundo a 20 ticks por segundo. Os JARs originais e seus recursos não são alterados nem embutidos no addon.
+
+O vento consome mana do Ars enquanto o botão permanece pressionado, move criaturas e, quando Sable está presente, exerce pressão sobre estruturas físicas. De pé em um convés real, soprar para a direita aplica uma reação para a esquerda na embarcação. Fora dela, apontar o vento contra a estrutura a empurra na direção do sopro. A animação mantém o braço estendido, acompanhada de faixas de vento e névoa. Outras receitas continuam usando a conjuração original do Ars.
+
+## Estado
+
+- **Fogo validado:** seis casos reais `PASS`, repetidos com os mods do perfil na [0.2.0](docs/validation/0.2.0/core/smoke-report.json), incluindo partículas originais suprimidas/restauradas, ombro, gesto, mana, movimento, colisão e impacto. Há também 14 testes da interpretação de glifos.
+- **Vento 0.2.1 validado:** uso normal do grimório pelo botão direito, mana, reação no convés, pressão externa, criaturas, encerramento e esgotamento passaram no [teste real](docs/validation/0.2.1/wind/wind-smoke-report.json). O teste usa dois pequenos conveses físicos; não cobre todos os projetos de aeronaves.
+- **Vento 0.2.2 validado e instalado no Minezinho:** o [teste completo final](docs/validation/0.2.2/wind-tilt-final/wind-smoke-report.json) passou com convés inclinado em 15°, jogador fora do centro e variação de orientação/velocidade angular zero a bordo. A pressão externa moveu o casco e produziu torque legítimo; criaturas, mana, esgotamento e encerramento passaram. As estruturas temporárias foram removidas e o jogo encerrou com código 0. O JAR instalado permanece o mesmo. [Histórico e limites](docs/VALIDACAO_0_2_2.md), [instalação e backup](docs/INSTALACAO_MINEZINHO.json).
+- **Ações Furacão/Esmagar e ícones circulares da árvore:** 45 testes JUnit, compilação do JAR e fontes de smoke passaram no checkout isolado `arcanum-visual-bridge-visual-review`, branch `codex/spell-visuals`. A massa de Esmagar usa bigorna sólida vanilla, marca/onda geométricas próprias e partículas Iron’s; o furacão usa sprites de fumaça Iron’s em um campo contínuo com helices e faíscas. O emissor de fases de Esmagar pertence à revisão de gameplay e deve ser integrado junto do receptor visual. O relatório sintético de 17:28Z foi FAIL por capturas ausentes e ficou registrado como tentativa incompleta; a captura após o ajuste está pendente. O Minezinho não recebeu esta revisão. [Associações, catálogo e limites](docs/CATALOGO_VISUAL_ACAO_0_3_1.md).
+
+## Dependências usadas
+
+| Mod | Versão |
+| --- | --- |
+| Ars Nouveau | 5.13.3 |
+| Iron's Spells 'n Spellbooks | 1.21.1-3.16.3 |
+| Iron's Lib | 1.21.1-2.2.0 |
+| GeckoLib | 4.9.3 |
+| Curios | 9.5.1+1.21.1 |
+| Player Animator | 2.0.4+1.21.1 |
+| Sable, integração opcional | 2.0.6 |
+| Aeronautics, incluído no pacote Sable examinado | 1.3.2 |
+
+As dependências internas do Ars e do Sable são carregadas dos seus próprios JARs. Sable não é uma dependência obrigatória: o vento sobre criaturas e a apresentação do fogo funcionam pela integração comum. As APIs físicas foram examinadas no JAR Sable 2.0.6 e nas fontes extraídas em `references/Simulated-Project-main`; a fonte auxilia o estudo, enquanto a versão do JAR determina a API utilizada. Atualizar versões exige repetir a validação.
+
+## Testar no Minezinho
+
+O instalador `scripts/Install-Minezinho.ps1` valida Minecraft/NeoForge, verifica dependências, registra hashes e guarda backup das versões substituídas. Ele recusa versões duplicadas do Ars ou da ponte. A instalação da 0.2.2 foi concluída em 10/10/2026, com relatório em `docs/INSTALACAO_MINEZINHO.json` e backup no diretório `arcanum-backups` do perfil.
+
+Para o **vento**, depois de carregar um mundo com o addon:
+
+1. Monte **Toque → Repulsão** no grimório do Ars e deixe essa magia selecionada. O nome em português é **Repulsão**; seu identificador é `ars_nouveau:glyph_gust`, chamado **Gust** em inglês.
+2. Segure o grimório e mantenha o **botão direito** pressionado. Solte para encerrar. O canal usa a ação normal **Usar item** do Minecraft, inclusive se ela for remapeada.
+3. Mire em uma criatura para observar o empurrão. Confira a mana durante o canal; ela também é consumida no modo criativo.
+4. Com Sable, fique realmente apoiado no convés, com o voo criativo desligado e sem ocupar um assento. Sopre para a direita e observe a reação da embarcação para a esquerda.
+5. Saia do convés e aponte para o casco dentro do alcance: a pressão deve empurrar a embarcação para longe na direção da mira. Soltar o botão encerra a força; o movimento já adquirido continua conforme a física.
+
+O canal aceita **Toque → Repulsão**, seguido de Amplificar/Atenuar/AdE/Perfurar compatíveis. Projétil, Dano, Incendiar, outra Repulsão ou outros efeitos seguem o uso original do Ars. O canal não executa a extração de blocos do Gust original.
+
+Para o **fogo**:
+
+1. Abra **Minezinho** pelo CurseForge e crie um mundo de teste em modo criativo.
+2. Pegue um grimório do Ars e crie a receita **Projétil → Incendiar**.
+3. Conjure contra um bloco e contra uma criatura. Observe a bola de fogo, o rastro, o impacto e o gesto de braço. Em terceira pessoa, confira o lançamento visual pelo ombro.
+4. Experimente **Projétil → Dividir → Incendiar → Estender Tempo**.
+5. Experimente **Projétil → Furacão → Incendiar**. Deve aparecer um furacão só: nasce pequeno no conjurador, avança aumentando, com chamas e fumaça no mesmo corpo.
+6. Na build integrada com o emissor de fases, experimente **Projétil → Esmagar** contra uma criatura. Confira o círculo de carga, massa/bigorna sobre o mesmo alvo, descida e onda no ponto do impacto. Esta revisão visual não implementa dano, custo ou temporização de gameplay.
+7. Experimente **Projétil → Dano** para conferir o fallback original do Ars nas combinações ainda não adaptadas.
+
+Fogo nesta etapa significa o glifo `ars_nouveau:glyph_ignite`. A receita simples mantém o comportamento de incendiar do Ars; acrescentar uma aparência explosiva não cria dano de explosão ou destruição adicional.
+
+## Configuração visual
+
+Após a primeira abertura, edite `config/arcanum_visual_bridge-client.toml` com o Minecraft fechado.
+
+| Opção | Padrão | Uso |
+| --- | --- | --- |
+| `enabled` | `true` | Desliga os visuais da ponte e restaura o voo/resolução originais do fogo; não muda a força ou a mana do canal de vento |
+| `sizeMultiplier` | `1.0` | Ajusta somente o tamanho desenhado |
+| `shoulderOrigin` | `true` | Desenha a saída pelo ombro, convergindo para a trajetória original em 12 ticks |
+| `castGesture` | `true` | Ativa o gesto breve de braço, sem atrasar a conjuração |
+| `trailParticlesPerTick` | `96` | Limite global de partículas de voo por tick |
+| `impactParticlesPerTick` | `160` | Limite global de partículas de impacto por tick |
+| `particleDistance` | `64` | Distância máxima de emissão de partículas |
+
+As preferências de partículas do Minecraft também são respeitadas. A iluminação máxima do núcleo não adiciona luz física ao mundo.
+
+O vento tem configuração própria do servidor em **`config/arcanum-physics-server.toml`**, no diretório do perfil ou servidor. Esse é o caminho global padrão do NeoForge 21.1.257/FML 4.0.45; se já existir **`<mundo>/serverconfig/arcanum-physics-server.toml`**, esse arquivo do mundo tem precedência. Os padrões são **500 unidades de força simulada**, **12 blocos de alcance** e **2 blocos de raio no fim do cone**. A unidade de força usada nas fontes Sable/Create é chamada **pixel-newtons (pN)**. O consumo por segundo é o maior entre **5 de mana** e **0,25× o custo de resolução da magia selecionada**, debitado em parcelas por tick. Amplificar, Atenuar, AdE (Área de Efeito) e Perfurar ligados ao glifo Repulsão ajustam força, largura e alcance dentro de limites. Veja [as opções e seus limites](docs/VENTO_E_FISICA.md).
+
+Para calibrar, comece no padrão 500 e compare cascos de massas diferentes em um mundo de teste. O deslocamento depende da massa; aplicar força fora do centro de massa também pode produzir uma rotação legítima. Ajuste `baseForce` gradualmente conforme essa resposta simulada.
+
+## Compilar e repetir os testes
+
+As dependências originais ficam em `local-mods`, fora do JAR do addon. Para reconstruir este checkout, conserve os arquivos listados acima nesse diretório. O wrapper Gradle acompanha o projeto.
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\scripts\Build.ps1 -Tasks build
+powershell -ExecutionPolicy Bypass -File .\scripts\Build.ps1 -Tasks runVisualSmoke
+powershell -ExecutionPolicy Bypass -File .\scripts\Build.ps1 -Tasks runWindSmoke
+powershell -ExecutionPolicy Bypass -File .\scripts\Install-Minezinho.ps1
+```
+
+`Build.ps1` cria um alias temporário de unidade para contornar a leitura de caminhos acentuados em arquivos de argumentos Java no Windows. Ele trabalha no mesmo projeto, sem copiar o checkout, e remove o alias ao terminar.
+
+Os testes do jogo usam um mundo plano novo dentro de `runs/visual-smoke` e não acessam mundos do Minezinho. Seu mod de teste pertence ao source set `smoke`, não ao JAR de produção. O teste visual exige relatório `PASS`, capturas reais e marcador de log correspondente. Veja [o procedimento visual](docs/SMOKE-TEST.md) e [o teste do vento](docs/WIND-SMOKE-TEST.md), incluindo seus limites e evidências separadas.
+
+## Arquitetura e estado da adaptação visual
+
+`VisualProfiles` lê a receita sincronizada e mantém um cache fraco por identidade, evitando tocar o contexto do conjurador ou os timelines do Ars. `SpellVisualDescriptor` conserva a ordem e associa modificadores ao glifo proprietário. `VisualRuleRegistry` escolhe regras por prioridade; `VisualProfile.visualKey` identifica o adaptador visual. As ações reconhecidas agora incluem `projectile_fire`, `spell_hurricane_<elementos>` e `spell_crush_<elementos>`.
+
+Dividir é lido na forma de conjuração; Área de Efeito e duração são lidos no Incendiar. Amplificar em Dano não aumenta falsamente a intensidade do Incendiar. Duração do efeito e vida do projétil são distintas. A leitura da receita não representa bônus de equipamentos ou configurações efetivas do servidor; uma expansão que precisar desses dados deverá sincronizar apenas o perfil cosmético calculado no servidor.
+
+O renderer delega combinações não reconhecidas ao Ars, mas não inventa uma bola de fogo para elas. Incendiar simples usa `FireballRenderer`, seu núcleo iluminado e a casca animada. Furacão e Esmagar são ações que controlam a silhueta; Fogo fica como camada secundária. O furacão nasce no lançamento do projétil no servidor e acompanha seu trajeto como um único campo crescente. Se a entidade de projétil entrar tarde ou sem contexto, o evento de resolução usa a trajetória até o alvo como recuperação visual. O gesto reutiliza em tempo de execução o clip `irons_spellbooks:continuous_thrust_one_handed`, aplicado a uma camada própria de animação e limitado ao braço/item de conjuração.
+
+Um mixin cliente substitui `playParticles()` nos projéteis elegíveis. Para retirar também a pequena esfera luminosa no impacto, dois mixins comuns envolvem apenas o pacote emitido pelo `resolveEmitter`: o `ParticleEmitter.tick()` original continua executando sua atualização completa. O cliente descarta essas partículas antigas somente para Projétil + Incendiar com a ponte ativa; ao desativar a ponte, reproduz o pacote original usando o próprio codec e handler do Ars. O som original permanece.
+
+Na apresentação do fogo, o evento oficial do Ars transmite o impacto em uma mensagem **servidor → cliente**. Outra mensagem informa um lançamento real para iniciar o gesto imediatamente. O deslocamento de ombro atua no modelo e no rastro, sem mover a entidade ou sua colisão. Essa adaptação conserva dano, mana e resolução mecânica do Ars e não cria uma entidade `MagicFireball`.
+
+O canal de vento é uma extensão mecânica explícita iniciada na 0.2.0; a 0.2.1 usa a ação normal do grimório. A mensagem **cliente → servidor** contém apenas segurar/soltar e a mão; o servidor lê livro, receita, mira e mana. `WindChannelController` mantém o canal e chama `MagicPhysics`, que atende criaturas e o adaptador opcional Sable. A apresentação recebe estados **servidor → cliente**. Soltar, trocar receita/livro, perder mana, morrer, desconectar ou mudar de dimensão encerra o canal. Após esgotamento, é necessário soltar antes de reiniciar. O gesto contínuo acessa o clip do Iron's em tempo de execução.
+
+O mapeamento de Furacão/Esmagar também atende as variantes de projétil arcano e perseguido registradas pelo Ars; outras magias e entidades ainda usam o renderer original até receberem uma regra semântica específica. A sequência de Esmagar é visual: o efeito mecânico do Ars continua resolvendo no impacto nesta revisão. O atraso de dano e outras mudanças de comportamento entram como decisões de design incrementais, com validação própria.
+
+A tela de seleção do Passive Skill Tree usa os próprios ícones de glifo do Ars e coloca árvores elementais e gerais em anéis separados. O ajuste substitui as texturas ausentes no botão de seleção e depende do mixin cliente opcional quando Skill Tree está presente.
+
+O [estudo de integração](docs/ESTUDO_DE_INTEGRACAO.md) detalha o reuso de partículas, modelos, texturas, animações e renderizadores. O [roadmap visual](docs/ROADMAP_VISUAL.md) prepara gelo, eletricidade, natureza/vida, mana/arcano, espaço/tempo, outras formas, grimórios, **Sopro da Vida** e **Concentração de Mana**. O [roadmap de física](docs/ROADMAP_FISICA.md) organiza furacões, progressão, propulsão, ilhas e o futuro registro físico por glifo. Essas expansões permanecem planejadas; o canal atual não implementa todas as combinações do Ars.
+
+O glifo **Furacão** usa partículas brancas, contenção e subida em espiral, peso de criaturas/objetos soltos e forças Sable. A contenção enfraquece no topo e lança alvos enquanto a magia ainda existe. A maestria tem 20 níveis persistentes e libera limites de tamanho/força/duração. [Uso e limites](docs/FURACAO.md).
+
+A etapa **0.3.0** acrescenta origem de mana persistente em cinco categorias, ausência permanente e rara de mana, potencial individual contínuo com grandes reservas raras, espírito visual Allay e os primeiros **81 talentos** no Passive Skill Tree nativo. [Mana, atalhos, árvores e limites da etapa](docs/MANA_E_TALENTOS.md). O instalador exige o manifesto aprovado dos testes desta versão. Editor avançado, versão ampla de 150 nós e demais conteúdos do prompt continuam no roteiro.

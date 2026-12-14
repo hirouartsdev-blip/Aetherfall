@@ -1,0 +1,31 @@
+Built-in image_gen tool; generated 2026-10-13. Revised for simpler pixel art at the user's request.
+Image source: inspection/reference-tailoring/imagegen-tailoring-simple-source.png
+Production asset: src/main/resources/assets/arcanum/textures/models/armor/elemental_tailoring.png
+Import: 96x96 nearest-neighbor, grayscale and five-tone palette conversion without dithering (160,185,210,235,255).
+
+Use case: style-transfer
+Asset type: flat Minecraft game material texture atlas.
+Edit target: the supplied gray 4x4 tile sheet. Make ALL of its textures MUCH SIMPLER and calmer, matching vanilla Minecraft pixel art. The existing image is far too busy.
+Keep exactly the SAME 4 by 4 grid layout, equal square cells, edge to edge no gutters or outlines, opaque and strictly grayscale. Keep all sixteen motif categories at the same tile positions.
+Use only FIVE tones of gray (160,185,210,235,255). The overall logical pixel resolution is96x96, so24x24pixels per tile; enlarge that lowresgrid with crisp nearest-neighbor edges. Absolutely no antialiasing, no tiny weave, no checkered texture, no mesh, no gradients, no noise, no fine grain. The pixel clusters should be LARGE and coherent, each cluster about3x3 to8x8 logicalpixels. Most of every tile is a flat bright gray color, with at most 5-8 subtle large pixel patches. Quiet simple handpainted vanilla Minecraft textures.
+Top row:
+1 plain flatcloth with3subtle rectangular pixelpatches;
+2 three broad verticalfolds with large flat steppedshading;
+3 plainleather with two discreet seams only;
+4 plainlinen almostflat,3subtle clusters.
+Second row:
+1 one single thin vertical whitestitchedstripe centered, sparse spaced whitepixels no complexbraid;
+2 one single horizontal whitetrimstripe acrosscenter;
+3 one simple whitediamondoutline in thecenter on flatgray, no extrastars;
+4 almostflatcloth only5widelyspaced pale square speckles.
+Third row:
+1 plain knittedcloth with4large shallow steppedpatches, NOchainmail;
+2 one simple runesymbol centered on flatgray;
+3 one simple verticalstem with2pairs ofleafangles centered on flatgray;
+4 one large shallow chevron stripe on flatgray, NOrepeating scales.
+Bottom row:
+1 simpleice facet with3large polygonalpixelpatches;
+2 simplemetal surface withone broad highlight;
+3 plainbone with2lightverticalstreaks;
+4 almostsolidwhite gray235 with2verypalesquarepatches.
+Everything fills its cell exactly. No clothobjects, no renderedmodels, no text, no backgroundpanel, no grids. This is a very simple usable grayscale texture to dye in a pixelgame. Simplicity is the overriding priority.

@@ -1,0 +1,205 @@
+{
+  "document": "Arcos da Natureza — conceito visual",
+  "revision": 1,
+  "date": "2026-10-11",
+  "status": "concept_only",
+  "scope": {
+    "release": "Proposta posterior ao piloto 0.4.0; não faz parte de sua implementação",
+    "deliverable": "Este documento de conceito visual",
+    "implementationPerformed": false,
+    "clientGrimoireFilesModified": false,
+    "gameplayChangesPerformed": false,
+    "captureTargetDamageOrCastImplemented": false,
+    "minecraftExecuted": false,
+    "buildExecuted": false,
+    "testsExecuted": false,
+    "visualApproval": "Pendente de implementação futura e revisão no Minecraft"
+  },
+  "composition": {
+    "silhouette": "Dois arcos de madeira atrás dos ombros, envoltos por cipós e pequenas flores; flechas legíveis orientadas na direção autorizada da magia",
+    "anchors": {
+      "count": 2,
+      "reference": "Posição interpolada do conjurador e orientação corporal",
+      "placement": "Um arco atrás de cada ombro, com afastamento suficiente para não atravessar o corpo",
+      "aim": "Orientação de mira independente da orientação corporal, recebida no futuro snapshot autorizado",
+      "offsets": "Ajustar na validação futura; não são posições de disparo, colisão ou alvo do servidor"
+    },
+    "decoration": {
+      "vines": "Faixas curtas de cipó acompanham cada arco; crescimento por escala e balanço por transformação visual",
+      "flowers": "Poucas flores nas extremidades e junto à empunhadura, sem cobrir a corda ou a flecha",
+      "worldMutation": "Nenhum bloco vegetal é colocado ou removido"
+    },
+    "firstPerson": "Os arcos podem permanecer parcialmente fora da visão; a implementação deve evitar obstruir a mira e não mover posições autoritativas para obter visibilidade",
+    "thirdPerson": "Preservar espaço entre os arcos, o corpo e suas decorações; conferir visibilidade lateral do modelo fino do arco"
+  },
+  "bowRendering": {
+    "item": "minecraft:bow",
+    "modelSelection": "Selecionar BakedModel explicitamente pela fase visual",
+    "models": [
+      "minecraft:item/bow",
+      "minecraft:item/bow_pulling_0",
+      "minecraft:item/bow_pulling_1",
+      "minecraft:item/bow_pulling_2"
+    ],
+    "registration": "ModelEvent.RegisterAdditional.register(ModelResourceLocation.standalone(modelId)) no barramento CLIENT do mod",
+    "lookup": "Minecraft.getModelManager().getModel(modelResourceLocation)",
+    "drawApi": "ItemRenderer.render(ItemStack, ItemDisplayContext, boolean, PoseStack, MultiBufferSource, int light, int overlay, BakedModel)",
+    "displayContext": "ItemDisplayContext.NONE; orientação e escala pertencem à transformação cosmética",
+    "independentDraw": "O overload render recebe o modelo diretamente; a animação não altera nem depende de isUsingItem/getUseItem do jogador",
+    "renderStaticLimitation": "renderStatic chama getModel e resolve overrides. As propriedades vanilla pull/pulling verificam o uso real do ItemStack; portanto não controlam estes arcos independentes",
+    "reload": "Registrar os quatro modelos como standalone e atualizar referências após recarga de recursos, ou consultá-los pelo ModelManager sem manter BakedModel obsoleto",
+    "missingModel": "Detectar o modelo ausente e usar o arco em repouso se disponível; se também faltar, omitir a peça e registrar diagnóstico, preservando a associação correta"
+  },
+  "animationStates": [
+    {
+      "state": "materialize",
+      "visual": "Os dois arcos e cipós crescem a partir de suas âncoras",
+      "model": "minecraft:item/bow",
+      "trigger": "Início visual autorizado no snapshot futuro"
+    },
+    {
+      "state": "ready",
+      "visual": "Arcos estabilizados, flores abertas e balanço discreto",
+      "model": "minecraft:item/bow"
+    },
+    {
+      "state": "draw_0",
+      "visual": "Corda começa a tensionar; flecha visual junto à corda",
+      "model": "minecraft:item/bow_pulling_0"
+    },
+    {
+      "state": "draw_1",
+      "visual": "Tensão intermediária e cipós mais firmes",
+      "model": "minecraft:item/bow_pulling_1"
+    },
+    {
+      "state": "draw_2",
+      "visual": "Tensão completa; silhueta da flecha permanece clara",
+      "model": "minecraft:item/bow_pulling_2"
+    },
+    {
+      "state": "release",
+      "visual": "Recuo breve do arco e saída visual da flecha",
+      "model": "minecraft:item/bow",
+      "trigger": "Somente após evento de emissão autorizado pelo servidor, identificado de forma única"
+    },
+    {
+      "state": "recover",
+      "visual": "Arco volta ao repouso; vegetação acompanha o movimento",
+      "model": "minecraft:item/bow"
+    },
+    {
+      "state": "fade_or_cancel",
+      "visual": "Escala diminui e decoração desaparece; nenhum disparo adicional",
+      "trigger": "Encerramento, cancelamento, entidade removida, mudança de dimensão ou expiração do estado visual"
+    }
+  ],
+  "animationTiming": "Tempos e repetição serão definidos pelo contrato futuro. Interpolação local pode suavizar as fases, mas não cria disparos nem conclui conjurações por conta própria",
+  "ironArrowReuse": {
+    "spellId": "irons_spellbooks:magic_arrow",
+    "entityId": "irons_spellbooks:magic_arrow",
+    "class": "io.redspace.ironsspellbooks.entity.spells.magic_arrow.MagicArrowRenderer",
+    "visualOnlyApi": "MagicArrowRenderer.renderModel(PoseStack, MultiBufferSource, float scale)",
+    "usage": "Invocar o método estático dentro de pushPose/popPose próprios e orientar a geometria pela direção autorizada; não instanciar MagicArrowProjectile",
+    "texture": "irons_spellbooks:textures/entity/magic_arrow.png",
+    "textureSize": [32, 32],
+    "icon": "irons_spellbooks:textures/gui/spell_icons/magic_arrow.png",
+    "iconSize": [16, 16],
+    "smallAlternative": {
+      "class": "io.redspace.ironsspellbooks.entity.spells.small_magic_arrow.SmallMagicArrowRenderer",
+      "visualOnlyApi": "SmallMagicArrowRenderer.renderModel(PoseStack, MultiBufferSource)",
+      "texture": "irons_spellbooks:textures/entity/small_magic_arrow.png",
+      "textureSize": [32, 32]
+    },
+    "limits": [
+      "O renderer principal usa cor fixa cinza e iluminação máxima; tonalização verde exige adaptação de buffer/vértices ou decoração vegetal complementar",
+      "A composição nativa magic usa mistura aditiva e o shader vanilla de energy swirl; legibilidade sob shaders externos não foi validada",
+      "Trail, som, dano, perfuração e emissão de entidades do Iron's não são importados pelo método estático"
+    ],
+    "fallback": "Flecha original adaptada com a mesma textura externa e um tipo de renderização vanilla legível, ou geometria de flecha vanilla se o Iron's estiver indisponível; nunca usar uma esfera ou bola de fogo como substituição"
+  },
+  "runtimeAssets": {
+    "policy": "Referenciar namespaces originais no gerenciador de recursos; não copiar PNGs/modelos/animações desses mods, modificar JARs ou empacotar suas artes no addon",
+    "vanillaBowTextures": [
+      {"resource": "minecraft:textures/item/bow.png", "size": [16, 16]},
+      {"resource": "minecraft:textures/item/bow_pulling_0.png", "size": [16, 16]},
+      {"resource": "minecraft:textures/item/bow_pulling_1.png", "size": [16, 16]},
+      {"resource": "minecraft:textures/item/bow_pulling_2.png", "size": [16, 16]}
+    ],
+    "vanillaVegetationTextures": [
+      {"resource": "minecraft:textures/block/vine.png", "size": [16, 16]},
+      {"resource": "minecraft:textures/block/dandelion.png", "size": [16, 16]},
+      {"resource": "minecraft:textures/block/poppy.png", "size": [16, 16]},
+      {"resource": "minecraft:textures/block/azure_bluet.png", "size": [16, 16]},
+      {"resource": "minecraft:textures/block/flowering_azalea_leaves.png", "size": [16, 16]},
+      {"resource": "minecraft:textures/block/moss_block.png", "size": [16, 16]}
+    ],
+    "vegetationDrawing": "Usar modelos/itens existentes ou pequenos planos com recorte de transparência. Aplicar tonalização verde ao cipó, cujo modelo vanilla possui tintindex 0"
+  },
+  "futureSnapshotRequirements": {
+    "implementationStatus": "Requisitos propostos; nenhum payload ou controller criado neste trabalho",
+    "identity": ["ID da ação visual", "ID/UUID do conjurador", "dimensão", "sequência única para deduplicação"],
+    "timing": ["tick autoritativo de início", "fase", "duração das fases ou progresso", "encerramento/cancelamento"],
+    "emission": ["evento único de emissão autorizado pelo servidor", "qual arco participou", "direção/origem autoritativas relevantes", "referência ao projétil existente quando houver"],
+    "association": "A forma deve pertencer à ação Arcos da Natureza. Um elemento secundário pode complementar a decoração, sem converter o efeito inteiro em outro projétil",
+    "tracking": "Os offsets dos arcos são apresentação cosmética. Uma flecha de voo deve acompanhar a trajetória autorizada e convergir para ela, sem inventar captura, alvo ou colisão",
+    "cleanup": "Remover todas as instâncias ao terminar/cancelar, perder o conjurador, trocar de mundo/dimensão ou receber estado expirado; limitar instâncias e distância de desenho",
+    "sound": "Não emitir som local automaticamente; integrar somente após definir o responsável por eventos sonoros para evitar duplicação"
+  },
+  "renderingRequirements": [
+    "Usar o ItemRenderer e os render types dos BakedModels para os arcos; evitar misturar animação cosmética com as propriedades do item real",
+    "Vegetação com recorte de transparência e faces visíveis dos dois lados quando necessário; evitar depender exclusivamente de transparência aditiva para a silhueta principal",
+    "Conservar teste de profundidade, frustum e limite de distância; não desenhar através de paredes para compensar o posicionamento atrás do conjurador",
+    "Conferir luz diurna, sombra, shaders comuns e configurações gráficas comuns na implementação futura; não há promessa de compatibilidade visual validada",
+    "Não descarregar todos os buffers globais do Minecraft; qualquer flush futuro deve ser limitado aos tipos ou buffers próprios",
+    "Tratar resource reload e recursos ausentes sem quadrados magenta/preto",
+    "Verificar orientação lateral, clipping pelo corpo, câmera em primeira/terceira pessoa e espaço ocupado pelos cipós antes de aprovar a aparência"
+  ],
+  "verifiedLocalSources": {
+    "minecraftSourcesJar": {
+      "path": "D:/ALTERAÇÕES DE MODS/mine magic/arcanum-visual-bridge/build/moddev/artifacts/neoforge-21.1.257-sources.jar",
+      "entriesRead": [
+        "net/minecraft/client/renderer/entity/ItemRenderer.java",
+        "net/minecraft/client/renderer/item/ItemProperties.java",
+        "net/minecraft/client/resources/model/ModelManager.java",
+        "net/minecraft/client/resources/model/ModelResourceLocation.java",
+        "net/neoforged/neoforge/client/event/ModelEvent.java"
+      ],
+      "evidence": "Assinaturas locais de render/renderStatic, resolução de overrides e registro de modelos standalone lidas"
+    },
+    "minecraftResourcesJar": {
+      "path": "D:/ALTERAÇÕES DE MODS/mine magic/arcanum-visual-bridge/build/moddev/artifacts/neoforge-21.1.257-client-extra-aka-minecraft-resources.jar",
+      "modelsRead": [
+        "assets/minecraft/models/item/bow.json",
+        "assets/minecraft/models/item/bow_pulling_0.json",
+        "assets/minecraft/models/item/bow_pulling_1.json",
+        "assets/minecraft/models/item/bow_pulling_2.json",
+        "assets/minecraft/models/block/vine.json",
+        "assets/minecraft/models/block/dandelion.json"
+      ],
+      "evidence": "Modelos e caminhos presentes; dimensões dos PNGs listados neste documento conferidas por leitura"
+    },
+    "ironOriginalJar": {
+      "path": "D:/ALTERAÇÕES DE MODS/mine magic/arcanum-visual-bridge/local-mods/irons_spellbooks-1.21.1-3.16.3.jar",
+      "evidence": "Entradas das classes MagicArrowRenderer/SmallMagicArrowRenderer e PNGs listados presentes; dimensões dos PNGs conferidas por leitura"
+    },
+    "ironReferenceSources": [
+      "D:/ALTERAÇÕES DE MODS/mine magic/references/irons-spells-n-spellbooks-1.21/src/main/java/io/redspace/ironsspellbooks/entity/spells/magic_arrow/MagicArrowRenderer.java",
+      "D:/ALTERAÇÕES DE MODS/mine magic/references/irons-spells-n-spellbooks-1.21/src/main/java/io/redspace/ironsspellbooks/entity/spells/small_magic_arrow/SmallMagicArrowRenderer.java",
+      "D:/ALTERAÇÕES DE MODS/mine magic/references/irons-spells-n-spellbooks-1.21/src/main/java/io/redspace/ironsspellbooks/spells/ender/MagicArrowSpell.java",
+      "D:/ALTERAÇÕES DE MODS/mine magic/references/irons-spells-n-spellbooks-1.21/src/main/java/io/redspace/ironsspellbooks/registries/EntityRegistry.java",
+      "D:/ALTERAÇÕES DE MODS/mine magic/references/irons-spells-n-spellbooks-1.21/src/main/java/io/redspace/ironsspellbooks/setup/ClientSetup.java",
+      "D:/ALTERAÇÕES DE MODS/mine magic/references/irons-spells-n-spellbooks-1.21/src/main/java/io/redspace/ironsspellbooks/render/RenderHelper.java"
+    ],
+    "verificationBoundary": "Estudo de arquivos locais: assinaturas dos métodos estáticos lidas nas fontes de referência e classes/recursos confirmados no JAR original. A chamada integrada deve ser compilada e executada somente na implementação futura"
+  },
+  "futureValidation": {
+    "required": [
+      "Compilação contra a versão efetivamente integrada do Iron's",
+      "Revisão de emissão única, cancelamento e cleanup com o futuro contrato autoritativo",
+      "Observação real dos dois arcos, tensão da corda e flecha no Minecraft",
+      "Conferência de recarga de recursos, configurações gráficas e shaders disponíveis"
+    ],
+    "performedForThisConcept": "Nenhuma compilação, teste automatizado, captura ou execução no Minecraft"
+  }
+}

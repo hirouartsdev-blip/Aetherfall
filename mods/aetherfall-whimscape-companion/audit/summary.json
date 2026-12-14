@@ -1,0 +1,177 @@
+{
+  "created_local": "2026-10-22T19:58:34.162402-03:00",
+  "profile": "C:\\Users\\Alan\\curseforge\\minecraft\\Instances\\Aetherfall 2.0",
+  "minecraft_resource_format": 34,
+  "mod_jar_count": 245,
+  "mod_png_records": 28740,
+  "unique_mod_png_paths": 28738,
+  "base_categories": {
+    "other_png": 44,
+    "ui": 2687,
+    "armor_and_clothing": 1358,
+    "world_blocks": 8604,
+    "entities_and_models": 3555,
+    "item_icons": 7530,
+    "utility_or_fx": 117,
+    "particles_or_spell_fx": 3549,
+    "other_textures": 1129,
+    "pbr_or_emissive_auxiliary": 165
+  },
+  "resourcepack_zip_count": 18,
+  "selected_packs_low_to_high_priority": [
+    "mod/punchy:resourcepacks/punchy",
+    "vanilla",
+    "fabric",
+    "generated/fragmentum_layer",
+    "mod_resources",
+    "moonlight:merged_pack",
+    "file/FA+Player-v1.1.zip",
+    "file/Whimscape_1.20.2-1.21.11_r6.zip",
+    "file/cubic-sun-moon-v1.8.5.zip",
+    "file/§6Immersive_Interfaces_Modded.zip",
+    "file/§6Immersive§8_§6Interfaces§8.zip",
+    "file/§9Drodi's Arsenal [V1.4.1].zip",
+    "file/§eTorches§8-§eReimagined§0_§8[v1.8]§0.zip",
+    "white_icons",
+    "mod/iceandfire:resourcepacks/iaf_legacy"
+  ],
+  "unresolved_selected_packs": [
+    "generated/fragmentum_layer",
+    "moonlight:merged_pack",
+    "white_icons"
+  ],
+  "unique_mod_png_paths_with_selected_pack_override": 1005,
+  "unique_mod_png_paths_without_selected_pack_override": 27733,
+  "focus": {
+    "iceandfire": {
+      "namespace": "iceandfire",
+      "base_unique_png_count": 1233,
+      "selected_pack_override_count": 320,
+      "unmatched_count": 913,
+      "base_categories": {
+        "world_blocks": 118,
+        "entities_and_models": 528,
+        "utility_or_fx": 14,
+        "other_textures": 65,
+        "ui": 52,
+        "item_icons": 383,
+        "armor_and_clothing": 65,
+        "particles_or_spell_fx": 8
+      },
+      "unmatched_categories": {
+        "world_blocks": 108,
+        "entities_and_models": 528,
+        "utility_or_fx": 14,
+        "other_textures": 65,
+        "ui": 52,
+        "item_icons": 81,
+        "armor_and_clothing": 63,
+        "particles_or_spell_fx": 2
+      },
+      "active_override_providers": {
+        "mod/iceandfire:resourcepacks/iaf_legacy": 320
+      }
+    },
+    "irons_spellbooks": {
+      "namespace": "irons_spellbooks",
+      "base_unique_png_count": 885,
+      "selected_pack_override_count": 5,
+      "unmatched_count": 880,
+      "base_categories": {
+        "world_blocks": 71,
+        "entities_and_models": 182,
+        "utility_or_fx": 1,
+        "other_textures": 28,
+        "ui": 160,
+        "item_icons": 320,
+        "armor_and_clothing": 21,
+        "particles_or_spell_fx": 102
+      },
+      "unmatched_categories": {
+        "world_blocks": 71,
+        "entities_and_models": 182,
+        "utility_or_fx": 1,
+        "other_textures": 28,
+        "ui": 155,
+        "item_icons": 320,
+        "armor_and_clothing": 21,
+        "particles_or_spell_fx": 102
+      },
+      "active_override_providers": {
+        "file/§6Immersive_Interfaces_Modded.zip": 5
+      }
+    },
+    "create": {
+      "namespace": "create",
+      "base_unique_png_count": 1294,
+      "selected_pack_override_count": 0,
+      "unmatched_count": 1294,
+      "base_categories": {
+        "other_png": 1,
+        "other_textures": 18,
+        "ui": 38,
+        "utility_or_fx": 1,
+        "particles_or_spell_fx": 100,
+        "entities_and_models": 7,
+        "item_icons": 126,
+        "world_blocks": 961,
+        "armor_and_clothing": 42
+      },
+      "unmatched_categories": {
+        "other_png": 1,
+        "other_textures": 18,
+        "ui": 38,
+        "utility_or_fx": 1,
+        "particles_or_spell_fx": 100,
+        "entities_and_models": 7,
+        "item_icons": 126,
+        "world_blocks": 961,
+        "armor_and_clothing": 42
+      },
+      "active_override_providers": {}
+    }
+  },
+  "limits": [
+    "Static resource-path inventory, not an in-game visual or runtime test.",
+    "Source PNG inventory counts top-level JAR assets; nested JAR paths are listed but not recursively inventoried.",
+    "Vanilla client JAR was not inventoried. minecraft namespace here includes resources contributed by mods only.",
+    "Selected file packs and resolvable built-in packs are applied in options.txt order, including matching format-34 overlays.",
+    "Generated packs and unresolved built-in packs are not reconstructed; their actual runtime coverage can differ.",
+    "Exact PNG-path matches count as coverage, irrespective of style or whether a JSON model references a different texture.",
+    "Pack filters, OptiFine/CIT/ETF/CEM predicates, model redirects and runtime-generated textures are not fully evaluated.",
+    "Categories are path heuristics; auxiliary emissive and particle textures should not be treated as ordinary art canvases.",
+    "Multiple JAR resources at the same path are collapsed in filename sort order solely for counting; mod runtime precedence is not asserted."
+  ],
+  "errors": [
+    {
+      "source": "C:\\Users\\Alan\\curseforge\\minecraft\\Instances\\Aetherfall 2.0\\mods\\enhancedbossbars-1.0.0.jar",
+      "path": "META-INF/mods.toml",
+      "error": "Invalid initial character for a key part (at line 47, column 16)"
+    },
+    {
+      "source": "IceAndFireCE-neoforge-2.0-beta.16-hiro-opt.1.jar",
+      "path": "assets/iceandfire/textures/item/dragon_seeker.png",
+      "error": "cannot identify image file <_io.BytesIO object at 0x000001ACB78FCBD0>"
+    },
+    {
+      "source": "IceAndFireCE-neoforge-2.0-beta.16-hiro-opt.1.jar",
+      "path": "assets/iceandfire/textures/item/epic_dragon_seeker.png",
+      "error": "cannot identify image file <_io.BytesIO object at 0x000001ACB867CF90>"
+    },
+    {
+      "source": "IceAndFireCE-neoforge-2.0-beta.16-hiro-opt.1.jar",
+      "path": "assets/iceandfire/textures/item/godly_dragon_seeker.png",
+      "error": "cannot identify image file <_io.BytesIO object at 0x000001ACB78FCBD0>"
+    },
+    {
+      "source": "IceAndFireCE-neoforge-2.0-beta.16-hiro-opt.1.jar",
+      "path": "assets/iceandfire/textures/item/legendary_dragon_seeker.png",
+      "error": "cannot identify image file <_io.BytesIO object at 0x000001ACB78FCBD0>"
+    },
+    {
+      "source": "IceAndFireCE-neoforge-2.0-beta.16-hiro-opt.1.jar",
+      "path": "resourcepacks/iaf_legacy/assets/iceandfire/textures/item/dragon_seeker.png",
+      "error": "cannot identify image file <_io.BytesIO object at 0x000001ACB9AD8310>"
+    }
+  ]
+}

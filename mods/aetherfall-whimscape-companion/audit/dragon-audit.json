@@ -1,0 +1,3549 @@
+{
+  "installed_jar": "C:\\Users\\Alan\\curseforge\\minecraft\\Instances\\Aetherfall 2.0\\mods\\IceAndFireCE-neoforge-2.0-beta.16-hiro-opt.1.jar",
+  "mesh": {
+    "jar_resource": "assets/iceandfire/models/tabula/firedragon/firedragon_ground.tbl",
+    "sha256": "4891325a2d6c76ec5cc7a912e6f9f8078cc678da108719fd787412d914b318ff",
+    "equals_local_source": true
+  },
+  "logical_texture_size": [
+    256,
+    128
+  ],
+  "actual_texture_size": [
+    512,
+    256
+  ],
+  "cube_count": 104,
+  "nondegenerate_quad_count": 576,
+  "uv_pixels_used": 22280,
+  "membrane_uv_pixels": 9928,
+  "variants": [
+    {
+      "name": "ground",
+      "jar_resource": "assets/iceandfire/models/tabula/firedragon/firedragon_ground.tbl",
+      "sha256": "4891325a2d6c76ec5cc7a912e6f9f8078cc678da108719fd787412d914b318ff",
+      "equals_local_source": true,
+      "cubes": 104,
+      "uv_layout_equal_ground": true,
+      "different_geometry_or_uv_parts": []
+    },
+    {
+      "name": "base_female",
+      "jar_resource": "assets/iceandfire/models/tabula/firedragon/firedragon_base_female.tbl",
+      "sha256": "d5d533fb41b3ceaba65a20b92eaee684d30f536de48b27a5de81cf7970359b01",
+      "equals_local_source": true,
+      "cubes": 104,
+      "uv_layout_equal_ground": true,
+      "different_geometry_or_uv_parts": []
+    },
+    {
+      "name": "base_male",
+      "jar_resource": "assets/iceandfire/models/tabula/firedragon/firedragon_base_male.tbl",
+      "sha256": "fe42c330efc325b967a945a601bf1a0a11adea0eb1891031bb23ea8349a5b45a",
+      "equals_local_source": true,
+      "cubes": 104,
+      "uv_layout_equal_ground": true,
+      "different_geometry_or_uv_parts": []
+    },
+    {
+      "name": "sleeping",
+      "jar_resource": "assets/iceandfire/models/tabula/firedragon/firedragon_sleeping.tbl",
+      "sha256": "8669057246a2764650dad4cf2e39250f48bf1e685c62d1744c4d161ee47885a7",
+      "equals_local_source": true,
+      "cubes": 104,
+      "uv_layout_equal_ground": true,
+      "different_geometry_or_uv_parts": []
+    },
+    {
+      "name": "flight1",
+      "jar_resource": "assets/iceandfire/models/tabula/firedragon/firedragon_flight1.tbl",
+      "sha256": "0d3a6b68c72ce8015654eb0e1ca41ea55bbafafe414d4ab38d0521c034ae3cf4",
+      "equals_local_source": true,
+      "cubes": 104,
+      "uv_layout_equal_ground": true,
+      "different_geometry_or_uv_parts": []
+    },
+    {
+      "name": "flight2",
+      "jar_resource": "assets/iceandfire/models/tabula/firedragon/firedragon_flight2.tbl",
+      "sha256": "4e6e7b85c553b604253a38049710bc4fdbef02cc3ae179ae5a75bbe6dcc6f5dd",
+      "equals_local_source": true,
+      "cubes": 104,
+      "uv_layout_equal_ground": true,
+      "different_geometry_or_uv_parts": []
+    },
+    {
+      "name": "flight3",
+      "jar_resource": "assets/iceandfire/models/tabula/firedragon/firedragon_flight3.tbl",
+      "sha256": "6396e7db525b1c82d71e3f3dc6f673733ca99a483e4e121bd61ce4221a7c6050",
+      "equals_local_source": true,
+      "cubes": 104,
+      "uv_layout_equal_ground": true,
+      "different_geometry_or_uv_parts": []
+    },
+    {
+      "name": "flight4",
+      "jar_resource": "assets/iceandfire/models/tabula/firedragon/firedragon_flight4.tbl",
+      "sha256": "ff8d4468dd590c46fb2c0c9688169aea4830de8ff63a902cfa510a081896fc39",
+      "equals_local_source": true,
+      "cubes": 104,
+      "uv_layout_equal_ground": true,
+      "different_geometry_or_uv_parts": []
+    },
+    {
+      "name": "flight5",
+      "jar_resource": "assets/iceandfire/models/tabula/firedragon/firedragon_flight5.tbl",
+      "sha256": "debd84f75e26a45ce230593899e91dc79be9650b4bc1d10483754444c0a04fb7",
+      "equals_local_source": true,
+      "cubes": 104,
+      "uv_layout_equal_ground": true,
+      "different_geometry_or_uv_parts": []
+    },
+    {
+      "name": "flight6",
+      "jar_resource": "assets/iceandfire/models/tabula/firedragon/firedragon_flight6.tbl",
+      "sha256": "92f9f9ff25b01d8ce4c9e5aff668881f131692c68d78272cfe0879588e5ec51a",
+      "equals_local_source": true,
+      "cubes": 104,
+      "uv_layout_equal_ground": true,
+      "different_geometry_or_uv_parts": []
+    }
+  ],
+  "stages": [
+    {
+      "stage": 1,
+      "body_size": [
+        512,
+        256
+      ],
+      "body_alpha_differs_from_stage3_pixels": 191,
+      "body_rgba_differs_from_stage3_pixels": 16946,
+      "body_sleep_rgba_difference_pixels": 31,
+      "eyes_visible_pixels": 16
+    },
+    {
+      "stage": 2,
+      "body_size": [
+        512,
+        256
+      ],
+      "body_alpha_differs_from_stage3_pixels": 68,
+      "body_rgba_differs_from_stage3_pixels": 16876,
+      "body_sleep_rgba_difference_pixels": 25,
+      "eyes_visible_pixels": 14
+    },
+    {
+      "stage": 3,
+      "body_size": [
+        512,
+        256
+      ],
+      "body_alpha_differs_from_stage3_pixels": 0,
+      "body_rgba_differs_from_stage3_pixels": 0,
+      "body_sleep_rgba_difference_pixels": 21,
+      "eyes_visible_pixels": 12
+    },
+    {
+      "stage": 4,
+      "body_size": [
+        512,
+        256
+      ],
+      "body_alpha_differs_from_stage3_pixels": 41,
+      "body_rgba_differs_from_stage3_pixels": 16821,
+      "body_sleep_rgba_difference_pixels": 20,
+      "eyes_visible_pixels": 12
+    },
+    {
+      "stage": 5,
+      "body_size": [
+        512,
+        256
+      ],
+      "body_alpha_differs_from_stage3_pixels": 61,
+      "body_rgba_differs_from_stage3_pixels": 16851,
+      "body_sleep_rgba_difference_pixels": 11,
+      "eyes_visible_pixels": 6
+    }
+  ],
+  "candidates": [
+    {
+      "candidate": "D:\\ALTERAÇÕES DE MODS\\mine magic\\aetherfall-whimscape-companion\\generated\\firedragon-v1.png",
+      "input_size": [
+        1774,
+        887
+      ],
+      "sampled_to": [
+        512,
+        256
+      ],
+      "sha256": "df493030f3e1f5129957ebb3bfad6f9ff2a8a825cab70686c1e4e7230e4574ce",
+      "thresholds": {
+        "0": {
+          "total_added_visible": 11588,
+          "total_lost_visible": 0,
+          "added_inside_used_uv": 1693,
+          "lost_inside_used_uv": 0,
+          "added_on_membrane_uv": 1500,
+          "lost_on_membrane_uv": 0,
+          "affected_parts": [
+            {
+              "name": "membraneR1",
+              "added_visible": 743,
+              "lost_visible": 0
+            },
+            {
+              "name": "membraneL1",
+              "added_visible": 743,
+              "lost_visible": 0
+            },
+            {
+              "name": "membraneR2",
+              "added_visible": 724,
+              "lost_visible": 0
+            },
+            {
+              "name": "membraneL2",
+              "added_visible": 724,
+              "lost_visible": 0
+            },
+            {
+              "name": "membraneR3",
+              "added_visible": 678,
+              "lost_visible": 0
+            },
+            {
+              "name": "membraneR4",
+              "added_visible": 678,
+              "lost_visible": 0
+            },
+            {
+              "name": "membraneL3",
+              "added_visible": 678,
+              "lost_visible": 0
+            },
+            {
+              "name": "membraneL4",
+              "added_visible": 678,
+              "lost_visible": 0
+            },
+            {
+              "name": "membraneR5",
+              "added_visible": 589,
+              "lost_visible": 0
+            },
+            {
+              "name": "membraneL5",
+              "added_visible": 589,
+              "lost_visible": 0
+            },
+            {
+              "name": "membraneR6",
+              "added_visible": 150,
+              "lost_visible": 0
+            },
+            {
+              "name": "membraneL6",
+              "added_visible": 150,
+              "lost_visible": 0
+            },
+            {
+              "name": "Teeth2",
+              "added_visible": 70,
+              "lost_visible": 0
+            },
+            {
+              "name": "Teeth1",
+              "added_visible": 70,
+              "lost_visible": 0
+            },
+            {
+              "name": "Teeth3",
+              "added_visible": 54,
+              "lost_visible": 0
+            },
+            {
+              "name": "Teeth4",
+              "added_visible": 54,
+              "lost_visible": 0
+            },
+            {
+              "name": "HornR3",
+              "added_visible": 25,
+              "lost_visible": 0
+            },
+            {
+              "name": "HornL3",
+              "added_visible": 25,
+              "lost_visible": 0
+            },
+            {
+              "name": "ClawR3",
+              "added_visible": 22,
+              "lost_visible": 0
+            },
+            {
+              "name": "ClawL3",
+              "added_visible": 22,
+              "lost_visible": 0
+            },
+            {
+              "name": "HornR5",
+              "added_visible": 21,
+              "lost_visible": 0
+            },
+            {
+              "name": "HornL5",
+              "added_visible": 21,
+              "lost_visible": 0
+            },
+            {
+              "name": "ClawR2",
+              "added_visible": 20,
+              "lost_visible": 0
+            },
+            {
+              "name": "ClawL2",
+              "added_visible": 20,
+              "lost_visible": 0
+            },
+            {
+              "name": "ToeR1.1",
+              "added_visible": 9,
+              "lost_visible": 0
+            },
+            {
+              "name": "ToeR2.1",
+              "added_visible": 9,
+              "lost_visible": 0
+            },
+            {
+              "name": "ToeR3.1",
+              "added_visible": 9,
+              "lost_visible": 0
+            },
+            {
+              "name": "ToeL3.1",
+              "added_visible": 9,
+              "lost_visible": 0
+            },
+            {
+              "name": "ToeL2.1",
+              "added_visible": 9,
+              "lost_visible": 0
+            },
+            {
+              "name": "ToeL1.1",
+              "added_visible": 9,
+              "lost_visible": 0
+            },
+            {
+              "name": "spike20",
+              "added_visible": 8,
+              "lost_visible": 0
+            },
+            {
+              "name": "spike21",
+              "added_visible": 8,
+              "lost_visible": 0
+            },
+            {
+              "name": "spike22",
+              "added_visible": 8,
+              "lost_visible": 0
+            },
+            {
+              "name": "spike8",
+              "added_visible": 8,
+              "lost_visible": 0
+            },
+            {
+              "name": "spike6",
+              "added_visible": 8,
+              "lost_visible": 0
+            },
+            {
+              "name": "spike7",
+              "added_visible": 8,
+              "lost_visible": 0
+            },
+            {
+              "name": "spike16",
+              "added_visible": 6,
+              "lost_visible": 0
+            },
+            {
+              "name": "spike17",
+              "added_visible": 6,
+              "lost_visible": 0
+            },
+            {
+              "name": "spike18",
+              "added_visible": 6,
+              "lost_visible": 0
+            },
+            {
+              "name": "spike19",
+              "added_visible": 6,
+              "lost_visible": 0
+            },
+            {
+              "name": "spike13",
+              "added_visible": 6,
+              "lost_visible": 0
+            },
+            {
+              "name": "spike14",
+              "added_visible": 6,
+              "lost_visible": 0
+            },
+            {
+              "name": "spike15",
+              "added_visible": 6,
+              "lost_visible": 0
+            },
+            {
+              "name": "spike11",
+              "added_visible": 6,
+              "lost_visible": 0
+            },
+            {
+              "name": "spike12",
+              "added_visible": 6,
+              "lost_visible": 0
+            },
+            {
+              "name": "spike10",
+              "added_visible": 6,
+              "lost_visible": 0
+            },
+            {
+              "name": "spike9",
+              "added_visible": 6,
+              "lost_visible": 0
+            },
+            {
+              "name": "spike1",
+              "added_visible": 6,
+              "lost_visible": 0
+            },
+            {
+              "name": "HornR2",
+              "added_visible": 6,
+              "lost_visible": 0
+            },
+            {
+              "name": "HornL2",
+              "added_visible": 6,
+              "lost_visible": 0
+            },
+            {
+              "name": "HornR4",
+              "added_visible": 6,
+              "lost_visible": 0
+            },
+            {
+              "name": "HornL4",
+              "added_visible": 6,
+              "lost_visible": 0
+            },
+            {
+              "name": "spike2",
+              "added_visible": 6,
+              "lost_visible": 0
+            },
+            {
+              "name": "spike3",
+              "added_visible": 6,
+              "lost_visible": 0
+            },
+            {
+              "name": "spike4",
+              "added_visible": 6,
+              "lost_visible": 0
+            },
+            {
+              "name": "spike5",
+              "added_visible": 6,
+              "lost_visible": 0
+            }
+          ]
+        },
+        "25": {
+          "total_added_visible": 7441,
+          "total_lost_visible": 0,
+          "added_inside_used_uv": 1046,
+          "lost_inside_used_uv": 0,
+          "added_on_membrane_uv": 900,
+          "lost_on_membrane_uv": 0,
+          "affected_parts": [
+            {
+              "name": "membraneR1",
+              "added_visible": 436,
+              "lost_visible": 0
+            },
+            {
+              "name": "membraneL1",
+              "added_visible": 436,
+              "lost_visible": 0
+            },
+            {
+              "name": "membraneR2",
+              "added_visible": 426,
+              "lost_visible": 0
+            },
+            {
+              "name": "membraneL2",
+              "added_visible": 426,
+              "lost_visible": 0
+            },
+            {
+              "name": "membraneR3",
+              "added_visible": 402,
+              "lost_visible": 0
+            },
+            {
+              "name": "membraneR4",
+              "added_visible": 402,
+              "lost_visible": 0
+            },
+            {
+              "name": "membraneL3",
+              "added_visible": 402,
+              "lost_visible": 0
+            },
+            {
+              "name": "membraneL4",
+              "added_visible": 402,
+              "lost_visible": 0
+            },
+            {
+              "name": "membraneR5",
+              "added_visible": 350,
+              "lost_visible": 0
+            },
+            {
+              "name": "membraneL5",
+              "added_visible": 350,
+              "lost_visible": 0
+            },
+            {
+              "name": "membraneR6",
+              "added_visible": 103,
+              "lost_visible": 0
+            },
+            {
+              "name": "membraneL6",
+              "added_visible": 103,
+              "lost_visible": 0
+            },
+            {
+              "name": "Teeth2",
+              "added_visible": 42,
+              "lost_visible": 0
+            },
+            {
+              "name": "Teeth1",
+              "added_visible": 42,
+              "lost_visible": 0
+            },
+            {
+              "name": "Teeth3",
+              "added_visible": 30,
+              "lost_visible": 0
+            },
+            {
+              "name": "Teeth4",
+              "added_visible": 30,
+              "lost_visible": 0
+            },
+            {
+              "name": "HornR3",
+              "added_visible": 20,
+              "lost_visible": 0
+            },
+            {
+              "name": "HornL3",
+              "added_visible": 20,
+              "lost_visible": 0
+            },
+            {
+              "name": "ClawR2",
+              "added_visible": 20,
+              "lost_visible": 0
+            },
+            {
+              "name": "ClawL2",
+              "added_visible": 20,
+              "lost_visible": 0
+            },
+            {
+              "name": "HornR5",
+              "added_visible": 17,
+              "lost_visible": 0
+            },
+            {
+              "name": "HornL5",
+              "added_visible": 17,
+              "lost_visible": 0
+            },
+            {
+              "name": "ClawR3",
+              "added_visible": 14,
+              "lost_visible": 0
+            },
+            {
+              "name": "ClawL3",
+              "added_visible": 14,
+              "lost_visible": 0
+            },
+            {
+              "name": "spike20",
+              "added_visible": 8,
+              "lost_visible": 0
+            },
+            {
+              "name": "spike21",
+              "added_visible": 8,
+              "lost_visible": 0
+            },
+            {
+              "name": "spike22",
+              "added_visible": 8,
+              "lost_visible": 0
+            },
+            {
+              "name": "spike8",
+              "added_visible": 8,
+              "lost_visible": 0
+            },
+            {
+              "name": "ToeR1.1",
+              "added_visible": 8,
+              "lost_visible": 0
+            },
+            {
+              "name": "ToeR2.1",
+              "added_visible": 8,
+              "lost_visible": 0
+            },
+            {
+              "name": "ToeR3.1",
+              "added_visible": 8,
+              "lost_visible": 0
+            },
+            {
+              "name": "ToeL3.1",
+              "added_visible": 8,
+              "lost_visible": 0
+            },
+            {
+              "name": "ToeL2.1",
+              "added_visible": 8,
+              "lost_visible": 0
+            },
+            {
+              "name": "ToeL1.1",
+              "added_visible": 8,
+              "lost_visible": 0
+            },
+            {
+              "name": "spike6",
+              "added_visible": 8,
+              "lost_visible": 0
+            },
+            {
+              "name": "spike7",
+              "added_visible": 8,
+              "lost_visible": 0
+            },
+            {
+              "name": "spike16",
+              "added_visible": 6,
+              "lost_visible": 0
+            },
+            {
+              "name": "spike17",
+              "added_visible": 6,
+              "lost_visible": 0
+            },
+            {
+              "name": "spike18",
+              "added_visible": 6,
+              "lost_visible": 0
+            },
+            {
+              "name": "spike19",
+              "added_visible": 6,
+              "lost_visible": 0
+            },
+            {
+              "name": "spike13",
+              "added_visible": 6,
+              "lost_visible": 0
+            },
+            {
+              "name": "spike14",
+              "added_visible": 6,
+              "lost_visible": 0
+            },
+            {
+              "name": "spike15",
+              "added_visible": 6,
+              "lost_visible": 0
+            },
+            {
+              "name": "spike11",
+              "added_visible": 6,
+              "lost_visible": 0
+            },
+            {
+              "name": "spike12",
+              "added_visible": 6,
+              "lost_visible": 0
+            },
+            {
+              "name": "spike10",
+              "added_visible": 6,
+              "lost_visible": 0
+            },
+            {
+              "name": "spike9",
+              "added_visible": 6,
+              "lost_visible": 0
+            },
+            {
+              "name": "spike1",
+              "added_visible": 6,
+              "lost_visible": 0
+            },
+            {
+              "name": "HornR2",
+              "added_visible": 6,
+              "lost_visible": 0
+            },
+            {
+              "name": "HornL2",
+              "added_visible": 6,
+              "lost_visible": 0
+            },
+            {
+              "name": "spike2",
+              "added_visible": 6,
+              "lost_visible": 0
+            },
+            {
+              "name": "spike3",
+              "added_visible": 6,
+              "lost_visible": 0
+            },
+            {
+              "name": "spike4",
+              "added_visible": 6,
+              "lost_visible": 0
+            },
+            {
+              "name": "spike5",
+              "added_visible": 6,
+              "lost_visible": 0
+            },
+            {
+              "name": "HornR4",
+              "added_visible": 5,
+              "lost_visible": 0
+            },
+            {
+              "name": "HornL4",
+              "added_visible": 5,
+              "lost_visible": 0
+            }
+          ]
+        },
+        "127": {
+          "total_added_visible": 6777,
+          "total_lost_visible": 2,
+          "added_inside_used_uv": 979,
+          "lost_inside_used_uv": 2,
+          "added_on_membrane_uv": 844,
+          "lost_on_membrane_uv": 0,
+          "affected_parts": [
+            {
+              "name": "membraneR1",
+              "added_visible": 416,
+              "lost_visible": 0
+            },
+            {
+              "name": "membraneL1",
+              "added_visible": 416,
+              "lost_visible": 0
+            },
+            {
+              "name": "membraneR2",
+              "added_visible": 408,
+              "lost_visible": 0
+            },
+            {
+              "name": "membraneL2",
+              "added_visible": 408,
+              "lost_visible": 0
+            },
+            {
+              "name": "membraneR3",
+              "added_visible": 384,
+              "lost_visible": 0
+            },
+            {
+              "name": "membraneR4",
+              "added_visible": 384,
+              "lost_visible": 0
+            },
+            {
+              "name": "membraneL3",
+              "added_visible": 384,
+              "lost_visible": 0
+            },
+            {
+              "name": "membraneL4",
+              "added_visible": 384,
+              "lost_visible": 0
+            },
+            {
+              "name": "membraneR5",
+              "added_visible": 334,
+              "lost_visible": 0
+            },
+            {
+              "name": "membraneL5",
+              "added_visible": 334,
+              "lost_visible": 0
+            },
+            {
+              "name": "membraneR6",
+              "added_visible": 84,
+              "lost_visible": 0
+            },
+            {
+              "name": "membraneL6",
+              "added_visible": 84,
+              "lost_visible": 0
+            },
+            {
+              "name": "Teeth2",
+              "added_visible": 38,
+              "lost_visible": 0
+            },
+            {
+              "name": "Teeth1",
+              "added_visible": 38,
+              "lost_visible": 0
+            },
+            {
+              "name": "Teeth3",
+              "added_visible": 28,
+              "lost_visible": 0
+            },
+            {
+              "name": "Teeth4",
+              "added_visible": 28,
+              "lost_visible": 0
+            },
+            {
+              "name": "ClawR2",
+              "added_visible": 19,
+              "lost_visible": 0
+            },
+            {
+              "name": "ClawL2",
+              "added_visible": 19,
+              "lost_visible": 0
+            },
+            {
+              "name": "HornR3",
+              "added_visible": 18,
+              "lost_visible": 0
+            },
+            {
+              "name": "HornL3",
+              "added_visible": 18,
+              "lost_visible": 0
+            },
+            {
+              "name": "HornR5",
+              "added_visible": 15,
+              "lost_visible": 0
+            },
+            {
+              "name": "HornL5",
+              "added_visible": 15,
+              "lost_visible": 0
+            },
+            {
+              "name": "ClawR3",
+              "added_visible": 14,
+              "lost_visible": 0
+            },
+            {
+              "name": "ClawL3",
+              "added_visible": 14,
+              "lost_visible": 0
+            },
+            {
+              "name": "ToeR1.1",
+              "added_visible": 7,
+              "lost_visible": 2
+            },
+            {
+              "name": "ToeR2.1",
+              "added_visible": 7,
+              "lost_visible": 2
+            },
+            {
+              "name": "ToeR3.1",
+              "added_visible": 7,
+              "lost_visible": 2
+            },
+            {
+              "name": "ToeL3.1",
+              "added_visible": 7,
+              "lost_visible": 2
+            },
+            {
+              "name": "ToeL2.1",
+              "added_visible": 7,
+              "lost_visible": 2
+            },
+            {
+              "name": "ToeL1.1",
+              "added_visible": 7,
+              "lost_visible": 2
+            },
+            {
+              "name": "spike20",
+              "added_visible": 8,
+              "lost_visible": 0
+            },
+            {
+              "name": "spike21",
+              "added_visible": 8,
+              "lost_visible": 0
+            },
+            {
+              "name": "spike22",
+              "added_visible": 8,
+              "lost_visible": 0
+            },
+            {
+              "name": "spike8",
+              "added_visible": 8,
+              "lost_visible": 0
+            },
+            {
+              "name": "spike6",
+              "added_visible": 8,
+              "lost_visible": 0
+            },
+            {
+              "name": "spike7",
+              "added_visible": 8,
+              "lost_visible": 0
+            },
+            {
+              "name": "HornR2",
+              "added_visible": 6,
+              "lost_visible": 0
+            },
+            {
+              "name": "HornL2",
+              "added_visible": 6,
+              "lost_visible": 0
+            },
+            {
+              "name": "spike16",
+              "added_visible": 5,
+              "lost_visible": 0
+            },
+            {
+              "name": "spike17",
+              "added_visible": 5,
+              "lost_visible": 0
+            },
+            {
+              "name": "spike18",
+              "added_visible": 5,
+              "lost_visible": 0
+            },
+            {
+              "name": "spike19",
+              "added_visible": 5,
+              "lost_visible": 0
+            },
+            {
+              "name": "spike13",
+              "added_visible": 5,
+              "lost_visible": 0
+            },
+            {
+              "name": "spike14",
+              "added_visible": 5,
+              "lost_visible": 0
+            },
+            {
+              "name": "spike15",
+              "added_visible": 5,
+              "lost_visible": 0
+            },
+            {
+              "name": "spike11",
+              "added_visible": 5,
+              "lost_visible": 0
+            },
+            {
+              "name": "spike12",
+              "added_visible": 5,
+              "lost_visible": 0
+            },
+            {
+              "name": "spike10",
+              "added_visible": 5,
+              "lost_visible": 0
+            },
+            {
+              "name": "spike9",
+              "added_visible": 5,
+              "lost_visible": 0
+            },
+            {
+              "name": "spike1",
+              "added_visible": 5,
+              "lost_visible": 0
+            },
+            {
+              "name": "HornR4",
+              "added_visible": 5,
+              "lost_visible": 0
+            },
+            {
+              "name": "HornL4",
+              "added_visible": 5,
+              "lost_visible": 0
+            },
+            {
+              "name": "spike2",
+              "added_visible": 5,
+              "lost_visible": 0
+            },
+            {
+              "name": "spike3",
+              "added_visible": 5,
+              "lost_visible": 0
+            },
+            {
+              "name": "spike4",
+              "added_visible": 5,
+              "lost_visible": 0
+            },
+            {
+              "name": "spike5",
+              "added_visible": 5,
+              "lost_visible": 0
+            }
+          ]
+        },
+        "254": {
+          "total_added_visible": 181,
+          "total_lost_visible": 14495,
+          "added_inside_used_uv": 20,
+          "lost_inside_used_uv": 14209,
+          "added_on_membrane_uv": 17,
+          "lost_on_membrane_uv": 2148,
+          "affected_parts": [
+            {
+              "name": "membraneR2",
+              "added_visible": 8,
+              "lost_visible": 1121
+            },
+            {
+              "name": "membraneL2",
+              "added_visible": 8,
+              "lost_visible": 1121
+            },
+            {
+              "name": "membraneR1",
+              "added_visible": 8,
+              "lost_visible": 1119
+            },
+            {
+              "name": "membraneL1",
+              "added_visible": 8,
+              "lost_visible": 1119
+            },
+            {
+              "name": "membraneR3",
+              "added_visible": 8,
+              "lost_visible": 1107
+            },
+            {
+              "name": "membraneR4",
+              "added_visible": 8,
+              "lost_visible": 1107
+            },
+            {
+              "name": "membraneL3",
+              "added_visible": 8,
+              "lost_visible": 1107
+            },
+            {
+              "name": "membraneL4",
+              "added_visible": 8,
+              "lost_visible": 1107
+            },
+            {
+              "name": "BodyUpper",
+              "added_visible": 0,
+              "lost_visible": 1064
+            },
+            {
+              "name": "BodyLower",
+              "added_visible": 0,
+              "lost_visible": 1064
+            },
+            {
+              "name": "armR2",
+              "added_visible": 0,
+              "lost_visible": 888
+            },
+            {
+              "name": "armL2",
+              "added_visible": 0,
+              "lost_visible": 888
+            },
+            {
+              "name": "membraneR5",
+              "added_visible": 7,
+              "lost_visible": 701
+            },
+            {
+              "name": "membraneL5",
+              "added_visible": 7,
+              "lost_visible": 701
+            },
+            {
+              "name": "armR1",
+              "added_visible": 0,
+              "lost_visible": 688
+            },
+            {
+              "name": "armL1",
+              "added_visible": 0,
+              "lost_visible": 688
+            },
+            {
+              "name": "Neck2",
+              "added_visible": 0,
+              "lost_visible": 664
+            },
+            {
+              "name": "Tail1",
+              "added_visible": 0,
+              "lost_visible": 592
+            },
+            {
+              "name": "Neck1",
+              "added_visible": 0,
+              "lost_visible": 592
+            },
+            {
+              "name": "Tail2",
+              "added_visible": 0,
+              "lost_visible": 544
+            },
+            {
+              "name": "Neck3",
+              "added_visible": 0,
+              "lost_visible": 544
+            },
+            {
+              "name": "Tail3",
+              "added_visible": 0,
+              "lost_visible": 504
+            },
+            {
+              "name": "ThighR",
+              "added_visible": 0,
+              "lost_visible": 488
+            },
+            {
+              "name": "ThighL",
+              "added_visible": 0,
+              "lost_visible": 488
+            },
+            {
+              "name": "Club",
+              "added_visible": 0,
+              "lost_visible": 448
+            },
+            {
+              "name": "fingerR1.1",
+              "added_visible": 0,
+              "lost_visible": 448
+            },
+            {
+              "name": "fingerL1.1",
+              "added_visible": 0,
+              "lost_visible": 448
+            },
+            {
+              "name": "fingerR.2",
+              "added_visible": 0,
+              "lost_visible": 424
+            },
+            {
+              "name": "fingerR2.1",
+              "added_visible": 0,
+              "lost_visible": 424
+            },
+            {
+              "name": "fingerL1.2",
+              "added_visible": 0,
+              "lost_visible": 424
+            },
+            {
+              "name": "fingerL2.1",
+              "added_visible": 0,
+              "lost_visible": 424
+            },
+            {
+              "name": "fingerR2.2",
+              "added_visible": 0,
+              "lost_visible": 400
+            },
+            {
+              "name": "fingerR3.1",
+              "added_visible": 0,
+              "lost_visible": 400
+            },
+            {
+              "name": "fingerR4.1",
+              "added_visible": 0,
+              "lost_visible": 400
+            },
+            {
+              "name": "fingerL2.2",
+              "added_visible": 0,
+              "lost_visible": 400
+            },
+            {
+              "name": "fingerL3.1",
+              "added_visible": 0,
+              "lost_visible": 400
+            },
+            {
+              "name": "fingerL4.1",
+              "added_visible": 0,
+              "lost_visible": 400
+            },
+            {
+              "name": "Head",
+              "added_visible": 0,
+              "lost_visible": 384
+            },
+            {
+              "name": "fingerR3.2",
+              "added_visible": 0,
+              "lost_visible": 376
+            },
+            {
+              "name": "fingerR4.2",
+              "added_visible": 0,
+              "lost_visible": 376
+            },
+            {
+              "name": "fingerL3.2",
+              "added_visible": 0,
+              "lost_visible": 376
+            },
+            {
+              "name": "fingerL4.2",
+              "added_visible": 0,
+              "lost_visible": 376
+            },
+            {
+              "name": "membraneR6",
+              "added_visible": 2,
+              "lost_visible": 324
+            },
+            {
+              "name": "membraneL6",
+              "added_visible": 2,
+              "lost_visible": 324
+            },
+            {
+              "name": "HeadFront",
+              "added_visible": 0,
+              "lost_visible": 312
+            },
+            {
+              "name": "Tail4",
+              "added_visible": 0,
+              "lost_visible": 288
+            },
+            {
+              "name": "Tail5",
+              "added_visible": 0,
+              "lost_visible": 288
+            },
+            {
+              "name": "LegR",
+              "added_visible": 0,
+              "lost_visible": 256
+            },
+            {
+              "name": "LegL",
+              "added_visible": 0,
+              "lost_visible": 256
+            },
+            {
+              "name": "Jaw",
+              "added_visible": 0,
+              "lost_visible": 184
+            },
+            {
+              "name": "ToeR1",
+              "added_visible": 0,
+              "lost_visible": 112
+            },
+            {
+              "name": "ToeR2",
+              "added_visible": 0,
+              "lost_visible": 112
+            },
+            {
+              "name": "ToeR3",
+              "added_visible": 0,
+              "lost_visible": 112
+            },
+            {
+              "name": "ToeL3",
+              "added_visible": 0,
+              "lost_visible": 112
+            },
+            {
+              "name": "ToeL2",
+              "added_visible": 0,
+              "lost_visible": 112
+            },
+            {
+              "name": "ToeL1",
+              "added_visible": 0,
+              "lost_visible": 112
+            },
+            {
+              "name": "HornR",
+              "added_visible": 0,
+              "lost_visible": 112
+            },
+            {
+              "name": "HornL",
+              "added_visible": 0,
+              "lost_visible": 112
+            },
+            {
+              "name": "HornR4",
+              "added_visible": 1,
+              "lost_visible": 66
+            },
+            {
+              "name": "HornL4",
+              "added_visible": 1,
+              "lost_visible": 66
+            },
+            {
+              "name": "ClawR",
+              "added_visible": 0,
+              "lost_visible": 64
+            },
+            {
+              "name": "ClawL",
+              "added_visible": 0,
+              "lost_visible": 64
+            },
+            {
+              "name": "ToeR1.1",
+              "added_visible": 1,
+              "lost_visible": 54
+            },
+            {
+              "name": "ToeR2.1",
+              "added_visible": 1,
+              "lost_visible": 54
+            },
+            {
+              "name": "ToeR3.1",
+              "added_visible": 1,
+              "lost_visible": 54
+            },
+            {
+              "name": "ToeL3.1",
+              "added_visible": 1,
+              "lost_visible": 54
+            },
+            {
+              "name": "ToeL2.1",
+              "added_visible": 1,
+              "lost_visible": 54
+            },
+            {
+              "name": "ToeL1.1",
+              "added_visible": 1,
+              "lost_visible": 54
+            },
+            {
+              "name": "HornR2",
+              "added_visible": 0,
+              "lost_visible": 50
+            },
+            {
+              "name": "HornL2",
+              "added_visible": 0,
+              "lost_visible": 50
+            },
+            {
+              "name": "spike20",
+              "added_visible": 0,
+              "lost_visible": 48
+            },
+            {
+              "name": "spike21",
+              "added_visible": 0,
+              "lost_visible": 48
+            },
+            {
+              "name": "spike22",
+              "added_visible": 0,
+              "lost_visible": 48
+            },
+            {
+              "name": "spike8",
+              "added_visible": 0,
+              "lost_visible": 48
+            },
+            {
+              "name": "spike6",
+              "added_visible": 0,
+              "lost_visible": 48
+            },
+            {
+              "name": "spike7",
+              "added_visible": 0,
+              "lost_visible": 48
+            },
+            {
+              "name": "ClawR2",
+              "added_visible": 0,
+              "lost_visible": 44
+            },
+            {
+              "name": "ClawL2",
+              "added_visible": 0,
+              "lost_visible": 44
+            },
+            {
+              "name": "spike16",
+              "added_visible": 0,
+              "lost_visible": 34
+            },
+            {
+              "name": "spike17",
+              "added_visible": 0,
+              "lost_visible": 34
+            },
+            {
+              "name": "spike18",
+              "added_visible": 0,
+              "lost_visible": 34
+            },
+            {
+              "name": "spike19",
+              "added_visible": 0,
+              "lost_visible": 34
+            },
+            {
+              "name": "spike13",
+              "added_visible": 0,
+              "lost_visible": 34
+            },
+            {
+              "name": "spike14",
+              "added_visible": 0,
+              "lost_visible": 34
+            },
+            {
+              "name": "spike15",
+              "added_visible": 0,
+              "lost_visible": 34
+            },
+            {
+              "name": "spike11",
+              "added_visible": 0,
+              "lost_visible": 34
+            },
+            {
+              "name": "spike12",
+              "added_visible": 0,
+              "lost_visible": 34
+            },
+            {
+              "name": "spike10",
+              "added_visible": 0,
+              "lost_visible": 34
+            },
+            {
+              "name": "spike9",
+              "added_visible": 0,
+              "lost_visible": 34
+            },
+            {
+              "name": "spike1",
+              "added_visible": 0,
+              "lost_visible": 34
+            },
+            {
+              "name": "spike2",
+              "added_visible": 0,
+              "lost_visible": 34
+            },
+            {
+              "name": "spike3",
+              "added_visible": 0,
+              "lost_visible": 34
+            },
+            {
+              "name": "spike4",
+              "added_visible": 0,
+              "lost_visible": 34
+            },
+            {
+              "name": "spike5",
+              "added_visible": 0,
+              "lost_visible": 34
+            },
+            {
+              "name": "HornR3",
+              "added_visible": 1,
+              "lost_visible": 10
+            },
+            {
+              "name": "HornL3",
+              "added_visible": 1,
+              "lost_visible": 10
+            },
+            {
+              "name": "HornR5",
+              "added_visible": 0,
+              "lost_visible": 10
+            },
+            {
+              "name": "HornL5",
+              "added_visible": 0,
+              "lost_visible": 10
+            },
+            {
+              "name": "Teeth2",
+              "added_visible": 0,
+              "lost_visible": 9
+            },
+            {
+              "name": "Teeth1",
+              "added_visible": 0,
+              "lost_visible": 9
+            },
+            {
+              "name": "ClawR3",
+              "added_visible": 0,
+              "lost_visible": 8
+            },
+            {
+              "name": "ClawL3",
+              "added_visible": 0,
+              "lost_visible": 8
+            },
+            {
+              "name": "Teeth3",
+              "added_visible": 0,
+              "lost_visible": 7
+            },
+            {
+              "name": "Teeth4",
+              "added_visible": 0,
+              "lost_visible": 7
+            }
+          ]
+        }
+      }
+    },
+    {
+      "candidate": "D:\\ALTERAÇÕES DE MODS\\mine magic\\aetherfall-whimscape-companion\\generated\\firedragon-stage3-candidate.png",
+      "input_size": [
+        512,
+        256
+      ],
+      "sampled_to": [
+        512,
+        256
+      ],
+      "sha256": "2aacf3e8471c55961787ca46f3e06c6ea95a70d8e04d1c111975422ca0e49c45",
+      "thresholds": {
+        "0": {
+          "total_added_visible": 18785,
+          "total_lost_visible": 115,
+          "added_inside_used_uv": 3271,
+          "lost_inside_used_uv": 109,
+          "added_on_membrane_uv": 3115,
+          "lost_on_membrane_uv": 19,
+          "affected_parts": [
+            {
+              "name": "membraneR2",
+              "added_visible": 1545,
+              "lost_visible": 9
+            },
+            {
+              "name": "membraneL2",
+              "added_visible": 1545,
+              "lost_visible": 9
+            },
+            {
+              "name": "membraneR1",
+              "added_visible": 1531,
+              "lost_visible": 10
+            },
+            {
+              "name": "membraneL1",
+              "added_visible": 1531,
+              "lost_visible": 10
+            },
+            {
+              "name": "membraneR3",
+              "added_visible": 1521,
+              "lost_visible": 9
+            },
+            {
+              "name": "membraneR4",
+              "added_visible": 1521,
+              "lost_visible": 9
+            },
+            {
+              "name": "membraneL3",
+              "added_visible": 1521,
+              "lost_visible": 9
+            },
+            {
+              "name": "membraneL4",
+              "added_visible": 1521,
+              "lost_visible": 9
+            },
+            {
+              "name": "membraneR5",
+              "added_visible": 1191,
+              "lost_visible": 6
+            },
+            {
+              "name": "membraneL5",
+              "added_visible": 1191,
+              "lost_visible": 6
+            },
+            {
+              "name": "membraneR6",
+              "added_visible": 375,
+              "lost_visible": 3
+            },
+            {
+              "name": "membraneL6",
+              "added_visible": 375,
+              "lost_visible": 3
+            },
+            {
+              "name": "HornR3",
+              "added_visible": 30,
+              "lost_visible": 0
+            },
+            {
+              "name": "HornL3",
+              "added_visible": 30,
+              "lost_visible": 0
+            },
+            {
+              "name": "HornR5",
+              "added_visible": 30,
+              "lost_visible": 0
+            },
+            {
+              "name": "HornL5",
+              "added_visible": 30,
+              "lost_visible": 0
+            },
+            {
+              "name": "ClawR2",
+              "added_visible": 20,
+              "lost_visible": 2
+            },
+            {
+              "name": "ClawL2",
+              "added_visible": 20,
+              "lost_visible": 2
+            },
+            {
+              "name": "Teeth2",
+              "added_visible": 21,
+              "lost_visible": 0
+            },
+            {
+              "name": "Teeth1",
+              "added_visible": 21,
+              "lost_visible": 0
+            },
+            {
+              "name": "ClawR3",
+              "added_visible": 19,
+              "lost_visible": 2
+            },
+            {
+              "name": "ClawL3",
+              "added_visible": 19,
+              "lost_visible": 2
+            },
+            {
+              "name": "Neck3",
+              "added_visible": 0,
+              "lost_visible": 19
+            },
+            {
+              "name": "Teeth3",
+              "added_visible": 15,
+              "lost_visible": 0
+            },
+            {
+              "name": "Teeth4",
+              "added_visible": 15,
+              "lost_visible": 0
+            },
+            {
+              "name": "fingerR2.2",
+              "added_visible": 0,
+              "lost_visible": 15
+            },
+            {
+              "name": "fingerL2.2",
+              "added_visible": 0,
+              "lost_visible": 15
+            },
+            {
+              "name": "spike20",
+              "added_visible": 8,
+              "lost_visible": 5
+            },
+            {
+              "name": "spike21",
+              "added_visible": 8,
+              "lost_visible": 5
+            },
+            {
+              "name": "spike22",
+              "added_visible": 8,
+              "lost_visible": 5
+            },
+            {
+              "name": "spike8",
+              "added_visible": 8,
+              "lost_visible": 5
+            },
+            {
+              "name": "spike6",
+              "added_visible": 8,
+              "lost_visible": 5
+            },
+            {
+              "name": "spike7",
+              "added_visible": 8,
+              "lost_visible": 5
+            },
+            {
+              "name": "armR2",
+              "added_visible": 0,
+              "lost_visible": 13
+            },
+            {
+              "name": "armL2",
+              "added_visible": 0,
+              "lost_visible": 13
+            },
+            {
+              "name": "ToeR1.1",
+              "added_visible": 10,
+              "lost_visible": 0
+            },
+            {
+              "name": "ToeR2.1",
+              "added_visible": 10,
+              "lost_visible": 0
+            },
+            {
+              "name": "ToeR3.1",
+              "added_visible": 10,
+              "lost_visible": 0
+            },
+            {
+              "name": "ToeL3.1",
+              "added_visible": 10,
+              "lost_visible": 0
+            },
+            {
+              "name": "ToeL2.1",
+              "added_visible": 10,
+              "lost_visible": 0
+            },
+            {
+              "name": "ToeL1.1",
+              "added_visible": 10,
+              "lost_visible": 0
+            },
+            {
+              "name": "HornR2",
+              "added_visible": 6,
+              "lost_visible": 4
+            },
+            {
+              "name": "HornL2",
+              "added_visible": 6,
+              "lost_visible": 4
+            },
+            {
+              "name": "Head",
+              "added_visible": 0,
+              "lost_visible": 9
+            },
+            {
+              "name": "spike16",
+              "added_visible": 6,
+              "lost_visible": 0
+            },
+            {
+              "name": "spike17",
+              "added_visible": 6,
+              "lost_visible": 0
+            },
+            {
+              "name": "spike18",
+              "added_visible": 6,
+              "lost_visible": 0
+            },
+            {
+              "name": "spike19",
+              "added_visible": 6,
+              "lost_visible": 0
+            },
+            {
+              "name": "spike13",
+              "added_visible": 6,
+              "lost_visible": 0
+            },
+            {
+              "name": "spike14",
+              "added_visible": 6,
+              "lost_visible": 0
+            },
+            {
+              "name": "spike15",
+              "added_visible": 6,
+              "lost_visible": 0
+            },
+            {
+              "name": "spike11",
+              "added_visible": 6,
+              "lost_visible": 0
+            },
+            {
+              "name": "spike12",
+              "added_visible": 6,
+              "lost_visible": 0
+            },
+            {
+              "name": "spike10",
+              "added_visible": 6,
+              "lost_visible": 0
+            },
+            {
+              "name": "spike9",
+              "added_visible": 6,
+              "lost_visible": 0
+            },
+            {
+              "name": "spike1",
+              "added_visible": 6,
+              "lost_visible": 0
+            },
+            {
+              "name": "HornR4",
+              "added_visible": 6,
+              "lost_visible": 0
+            },
+            {
+              "name": "HornL4",
+              "added_visible": 6,
+              "lost_visible": 0
+            },
+            {
+              "name": "spike2",
+              "added_visible": 6,
+              "lost_visible": 0
+            },
+            {
+              "name": "spike3",
+              "added_visible": 6,
+              "lost_visible": 0
+            },
+            {
+              "name": "spike4",
+              "added_visible": 6,
+              "lost_visible": 0
+            },
+            {
+              "name": "spike5",
+              "added_visible": 6,
+              "lost_visible": 0
+            },
+            {
+              "name": "fingerR1.1",
+              "added_visible": 0,
+              "lost_visible": 5
+            },
+            {
+              "name": "fingerR2.1",
+              "added_visible": 0,
+              "lost_visible": 5
+            },
+            {
+              "name": "fingerR3.1",
+              "added_visible": 0,
+              "lost_visible": 5
+            },
+            {
+              "name": "fingerR3.2",
+              "added_visible": 0,
+              "lost_visible": 5
+            },
+            {
+              "name": "fingerR4.1",
+              "added_visible": 0,
+              "lost_visible": 5
+            },
+            {
+              "name": "fingerR4.2",
+              "added_visible": 0,
+              "lost_visible": 5
+            },
+            {
+              "name": "fingerL1.1",
+              "added_visible": 0,
+              "lost_visible": 5
+            },
+            {
+              "name": "fingerL2.1",
+              "added_visible": 0,
+              "lost_visible": 5
+            },
+            {
+              "name": "fingerL3.1",
+              "added_visible": 0,
+              "lost_visible": 5
+            },
+            {
+              "name": "fingerL3.2",
+              "added_visible": 0,
+              "lost_visible": 5
+            },
+            {
+              "name": "fingerL4.1",
+              "added_visible": 0,
+              "lost_visible": 5
+            },
+            {
+              "name": "fingerL4.2",
+              "added_visible": 0,
+              "lost_visible": 5
+            },
+            {
+              "name": "Jaw",
+              "added_visible": 0,
+              "lost_visible": 4
+            },
+            {
+              "name": "fingerR.2",
+              "added_visible": 0,
+              "lost_visible": 4
+            },
+            {
+              "name": "fingerL1.2",
+              "added_visible": 0,
+              "lost_visible": 4
+            },
+            {
+              "name": "Neck1",
+              "added_visible": 0,
+              "lost_visible": 2
+            },
+            {
+              "name": "ClawR",
+              "added_visible": 0,
+              "lost_visible": 1
+            },
+            {
+              "name": "ClawL",
+              "added_visible": 0,
+              "lost_visible": 1
+            }
+          ]
+        },
+        "25": {
+          "total_added_visible": 10372,
+          "total_lost_visible": 718,
+          "added_inside_used_uv": 2464,
+          "lost_inside_used_uv": 680,
+          "added_on_membrane_uv": 2353,
+          "lost_on_membrane_uv": 140,
+          "affected_parts": [
+            {
+              "name": "membraneR2",
+              "added_visible": 1222,
+              "lost_visible": 77
+            },
+            {
+              "name": "membraneL2",
+              "added_visible": 1222,
+              "lost_visible": 77
+            },
+            {
+              "name": "membraneR1",
+              "added_visible": 1213,
+              "lost_visible": 79
+            },
+            {
+              "name": "membraneL1",
+              "added_visible": 1213,
+              "lost_visible": 79
+            },
+            {
+              "name": "membraneR3",
+              "added_visible": 1205,
+              "lost_visible": 70
+            },
+            {
+              "name": "membraneR4",
+              "added_visible": 1205,
+              "lost_visible": 70
+            },
+            {
+              "name": "membraneL3",
+              "added_visible": 1205,
+              "lost_visible": 70
+            },
+            {
+              "name": "membraneL4",
+              "added_visible": 1205,
+              "lost_visible": 70
+            },
+            {
+              "name": "membraneR5",
+              "added_visible": 832,
+              "lost_visible": 56
+            },
+            {
+              "name": "membraneL5",
+              "added_visible": 832,
+              "lost_visible": 56
+            },
+            {
+              "name": "membraneR6",
+              "added_visible": 299,
+              "lost_visible": 5
+            },
+            {
+              "name": "membraneL6",
+              "added_visible": 299,
+              "lost_visible": 5
+            },
+            {
+              "name": "armR2",
+              "added_visible": 0,
+              "lost_visible": 96
+            },
+            {
+              "name": "armL2",
+              "added_visible": 0,
+              "lost_visible": 96
+            },
+            {
+              "name": "fingerR1.1",
+              "added_visible": 0,
+              "lost_visible": 72
+            },
+            {
+              "name": "fingerL1.1",
+              "added_visible": 0,
+              "lost_visible": 72
+            },
+            {
+              "name": "fingerR2.1",
+              "added_visible": 0,
+              "lost_visible": 68
+            },
+            {
+              "name": "fingerL2.1",
+              "added_visible": 0,
+              "lost_visible": 68
+            },
+            {
+              "name": "fingerR.2",
+              "added_visible": 0,
+              "lost_visible": 66
+            },
+            {
+              "name": "fingerL1.2",
+              "added_visible": 0,
+              "lost_visible": 66
+            },
+            {
+              "name": "fingerR3.1",
+              "added_visible": 0,
+              "lost_visible": 64
+            },
+            {
+              "name": "fingerR4.1",
+              "added_visible": 0,
+              "lost_visible": 64
+            },
+            {
+              "name": "fingerL3.1",
+              "added_visible": 0,
+              "lost_visible": 64
+            },
+            {
+              "name": "fingerL4.1",
+              "added_visible": 0,
+              "lost_visible": 64
+            },
+            {
+              "name": "fingerR3.2",
+              "added_visible": 0,
+              "lost_visible": 47
+            },
+            {
+              "name": "fingerR4.2",
+              "added_visible": 0,
+              "lost_visible": 47
+            },
+            {
+              "name": "fingerL3.2",
+              "added_visible": 0,
+              "lost_visible": 47
+            },
+            {
+              "name": "fingerL4.2",
+              "added_visible": 0,
+              "lost_visible": 47
+            },
+            {
+              "name": "fingerR2.2",
+              "added_visible": 0,
+              "lost_visible": 36
+            },
+            {
+              "name": "fingerL2.2",
+              "added_visible": 0,
+              "lost_visible": 36
+            },
+            {
+              "name": "Neck3",
+              "added_visible": 0,
+              "lost_visible": 31
+            },
+            {
+              "name": "HornR5",
+              "added_visible": 30,
+              "lost_visible": 0
+            },
+            {
+              "name": "HornL5",
+              "added_visible": 30,
+              "lost_visible": 0
+            },
+            {
+              "name": "Neck1",
+              "added_visible": 0,
+              "lost_visible": 29
+            },
+            {
+              "name": "HornR3",
+              "added_visible": 26,
+              "lost_visible": 1
+            },
+            {
+              "name": "HornL3",
+              "added_visible": 26,
+              "lost_visible": 1
+            },
+            {
+              "name": "armR1",
+              "added_visible": 0,
+              "lost_visible": 27
+            },
+            {
+              "name": "ClawR2",
+              "added_visible": 18,
+              "lost_visible": 9
+            },
+            {
+              "name": "armL1",
+              "added_visible": 0,
+              "lost_visible": 27
+            },
+            {
+              "name": "ClawL2",
+              "added_visible": 18,
+              "lost_visible": 9
+            },
+            {
+              "name": "Jaw",
+              "added_visible": 0,
+              "lost_visible": 21
+            },
+            {
+              "name": "HornR2",
+              "added_visible": 5,
+              "lost_visible": 13
+            },
+            {
+              "name": "HornL2",
+              "added_visible": 5,
+              "lost_visible": 13
+            },
+            {
+              "name": "ToeR1.1",
+              "added_visible": 6,
+              "lost_visible": 11
+            },
+            {
+              "name": "ToeR2.1",
+              "added_visible": 6,
+              "lost_visible": 11
+            },
+            {
+              "name": "ToeR3.1",
+              "added_visible": 6,
+              "lost_visible": 11
+            },
+            {
+              "name": "ToeL3.1",
+              "added_visible": 6,
+              "lost_visible": 11
+            },
+            {
+              "name": "ToeL2.1",
+              "added_visible": 6,
+              "lost_visible": 11
+            },
+            {
+              "name": "ToeL1.1",
+              "added_visible": 6,
+              "lost_visible": 11
+            },
+            {
+              "name": "BodyLower",
+              "added_visible": 0,
+              "lost_visible": 14
+            },
+            {
+              "name": "spike20",
+              "added_visible": 8,
+              "lost_visible": 6
+            },
+            {
+              "name": "spike21",
+              "added_visible": 8,
+              "lost_visible": 6
+            },
+            {
+              "name": "spike22",
+              "added_visible": 8,
+              "lost_visible": 6
+            },
+            {
+              "name": "spike8",
+              "added_visible": 8,
+              "lost_visible": 6
+            },
+            {
+              "name": "Head",
+              "added_visible": 0,
+              "lost_visible": 14
+            },
+            {
+              "name": "spike6",
+              "added_visible": 8,
+              "lost_visible": 6
+            },
+            {
+              "name": "spike7",
+              "added_visible": 8,
+              "lost_visible": 6
+            },
+            {
+              "name": "Tail1",
+              "added_visible": 0,
+              "lost_visible": 11
+            },
+            {
+              "name": "ClawR3",
+              "added_visible": 5,
+              "lost_visible": 5
+            },
+            {
+              "name": "ClawL3",
+              "added_visible": 5,
+              "lost_visible": 5
+            },
+            {
+              "name": "HornR",
+              "added_visible": 0,
+              "lost_visible": 9
+            },
+            {
+              "name": "HornL",
+              "added_visible": 0,
+              "lost_visible": 9
+            },
+            {
+              "name": "HornR4",
+              "added_visible": 5,
+              "lost_visible": 4
+            },
+            {
+              "name": "HornL4",
+              "added_visible": 5,
+              "lost_visible": 4
+            },
+            {
+              "name": "ClawR",
+              "added_visible": 0,
+              "lost_visible": 8
+            },
+            {
+              "name": "ClawL",
+              "added_visible": 0,
+              "lost_visible": 8
+            },
+            {
+              "name": "spike16",
+              "added_visible": 3,
+              "lost_visible": 4
+            },
+            {
+              "name": "spike17",
+              "added_visible": 3,
+              "lost_visible": 4
+            },
+            {
+              "name": "spike18",
+              "added_visible": 3,
+              "lost_visible": 4
+            },
+            {
+              "name": "spike19",
+              "added_visible": 3,
+              "lost_visible": 4
+            },
+            {
+              "name": "spike13",
+              "added_visible": 3,
+              "lost_visible": 4
+            },
+            {
+              "name": "spike14",
+              "added_visible": 3,
+              "lost_visible": 4
+            },
+            {
+              "name": "spike15",
+              "added_visible": 3,
+              "lost_visible": 4
+            },
+            {
+              "name": "spike11",
+              "added_visible": 3,
+              "lost_visible": 4
+            },
+            {
+              "name": "spike12",
+              "added_visible": 3,
+              "lost_visible": 4
+            },
+            {
+              "name": "spike10",
+              "added_visible": 3,
+              "lost_visible": 4
+            },
+            {
+              "name": "spike9",
+              "added_visible": 3,
+              "lost_visible": 4
+            },
+            {
+              "name": "spike1",
+              "added_visible": 3,
+              "lost_visible": 4
+            },
+            {
+              "name": "Teeth2",
+              "added_visible": 5,
+              "lost_visible": 2
+            },
+            {
+              "name": "Teeth1",
+              "added_visible": 5,
+              "lost_visible": 2
+            },
+            {
+              "name": "spike2",
+              "added_visible": 3,
+              "lost_visible": 4
+            },
+            {
+              "name": "spike3",
+              "added_visible": 3,
+              "lost_visible": 4
+            },
+            {
+              "name": "spike4",
+              "added_visible": 3,
+              "lost_visible": 4
+            },
+            {
+              "name": "spike5",
+              "added_visible": 3,
+              "lost_visible": 4
+            },
+            {
+              "name": "Teeth3",
+              "added_visible": 3,
+              "lost_visible": 2
+            },
+            {
+              "name": "Teeth4",
+              "added_visible": 3,
+              "lost_visible": 2
+            },
+            {
+              "name": "Club",
+              "added_visible": 0,
+              "lost_visible": 2
+            },
+            {
+              "name": "BodyUpper",
+              "added_visible": 0,
+              "lost_visible": 1
+            },
+            {
+              "name": "ToeR1",
+              "added_visible": 0,
+              "lost_visible": 1
+            },
+            {
+              "name": "ToeR2",
+              "added_visible": 0,
+              "lost_visible": 1
+            },
+            {
+              "name": "ToeR3",
+              "added_visible": 0,
+              "lost_visible": 1
+            },
+            {
+              "name": "ToeL3",
+              "added_visible": 0,
+              "lost_visible": 1
+            },
+            {
+              "name": "ToeL2",
+              "added_visible": 0,
+              "lost_visible": 1
+            },
+            {
+              "name": "ToeL1",
+              "added_visible": 0,
+              "lost_visible": 1
+            }
+          ]
+        },
+        "127": {
+          "total_added_visible": 9550,
+          "total_lost_visible": 1161,
+          "added_inside_used_uv": 2315,
+          "lost_inside_used_uv": 1109,
+          "added_on_membrane_uv": 2230,
+          "lost_on_membrane_uv": 177,
+          "affected_parts": [
+            {
+              "name": "membraneR2",
+              "added_visible": 1172,
+              "lost_visible": 94
+            },
+            {
+              "name": "membraneL2",
+              "added_visible": 1172,
+              "lost_visible": 94
+            },
+            {
+              "name": "membraneR1",
+              "added_visible": 1165,
+              "lost_visible": 95
+            },
+            {
+              "name": "membraneL1",
+              "added_visible": 1165,
+              "lost_visible": 95
+            },
+            {
+              "name": "membraneR3",
+              "added_visible": 1156,
+              "lost_visible": 86
+            },
+            {
+              "name": "membraneR4",
+              "added_visible": 1156,
+              "lost_visible": 86
+            },
+            {
+              "name": "membraneL3",
+              "added_visible": 1156,
+              "lost_visible": 86
+            },
+            {
+              "name": "membraneL4",
+              "added_visible": 1156,
+              "lost_visible": 86
+            },
+            {
+              "name": "membraneR5",
+              "added_visible": 773,
+              "lost_visible": 69
+            },
+            {
+              "name": "membraneL5",
+              "added_visible": 773,
+              "lost_visible": 69
+            },
+            {
+              "name": "membraneR6",
+              "added_visible": 285,
+              "lost_visible": 12
+            },
+            {
+              "name": "membraneL6",
+              "added_visible": 285,
+              "lost_visible": 12
+            },
+            {
+              "name": "armR2",
+              "added_visible": 0,
+              "lost_visible": 96
+            },
+            {
+              "name": "armL2",
+              "added_visible": 0,
+              "lost_visible": 96
+            },
+            {
+              "name": "fingerR1.1",
+              "added_visible": 0,
+              "lost_visible": 80
+            },
+            {
+              "name": "fingerL1.1",
+              "added_visible": 0,
+              "lost_visible": 80
+            },
+            {
+              "name": "fingerR.2",
+              "added_visible": 0,
+              "lost_visible": 76
+            },
+            {
+              "name": "fingerR2.1",
+              "added_visible": 0,
+              "lost_visible": 76
+            },
+            {
+              "name": "fingerL1.2",
+              "added_visible": 0,
+              "lost_visible": 76
+            },
+            {
+              "name": "fingerL2.1",
+              "added_visible": 0,
+              "lost_visible": 76
+            },
+            {
+              "name": "fingerR3.2",
+              "added_visible": 0,
+              "lost_visible": 73
+            },
+            {
+              "name": "fingerR4.2",
+              "added_visible": 0,
+              "lost_visible": 73
+            },
+            {
+              "name": "fingerL3.2",
+              "added_visible": 0,
+              "lost_visible": 73
+            },
+            {
+              "name": "fingerL4.2",
+              "added_visible": 0,
+              "lost_visible": 73
+            },
+            {
+              "name": "fingerR3.1",
+              "added_visible": 0,
+              "lost_visible": 72
+            },
+            {
+              "name": "fingerR4.1",
+              "added_visible": 0,
+              "lost_visible": 72
+            },
+            {
+              "name": "fingerL3.1",
+              "added_visible": 0,
+              "lost_visible": 72
+            },
+            {
+              "name": "fingerL4.1",
+              "added_visible": 0,
+              "lost_visible": 72
+            },
+            {
+              "name": "armR1",
+              "added_visible": 0,
+              "lost_visible": 68
+            },
+            {
+              "name": "armL1",
+              "added_visible": 0,
+              "lost_visible": 68
+            },
+            {
+              "name": "BodyUpper",
+              "added_visible": 0,
+              "lost_visible": 52
+            },
+            {
+              "name": "Neck3",
+              "added_visible": 0,
+              "lost_visible": 43
+            },
+            {
+              "name": "BodyLower",
+              "added_visible": 0,
+              "lost_visible": 42
+            },
+            {
+              "name": "fingerR2.2",
+              "added_visible": 0,
+              "lost_visible": 39
+            },
+            {
+              "name": "fingerL2.2",
+              "added_visible": 0,
+              "lost_visible": 39
+            },
+            {
+              "name": "Jaw",
+              "added_visible": 0,
+              "lost_visible": 36
+            },
+            {
+              "name": "Neck1",
+              "added_visible": 0,
+              "lost_visible": 35
+            },
+            {
+              "name": "Tail1",
+              "added_visible": 0,
+              "lost_visible": 29
+            },
+            {
+              "name": "HornR5",
+              "added_visible": 24,
+              "lost_visible": 2
+            },
+            {
+              "name": "HornL5",
+              "added_visible": 24,
+              "lost_visible": 2
+            },
+            {
+              "name": "ToeR1",
+              "added_visible": 0,
+              "lost_visible": 25
+            },
+            {
+              "name": "ToeR2",
+              "added_visible": 0,
+              "lost_visible": 25
+            },
+            {
+              "name": "ToeR3",
+              "added_visible": 0,
+              "lost_visible": 25
+            },
+            {
+              "name": "ToeL3",
+              "added_visible": 0,
+              "lost_visible": 25
+            },
+            {
+              "name": "ToeL2",
+              "added_visible": 0,
+              "lost_visible": 25
+            },
+            {
+              "name": "ToeL1",
+              "added_visible": 0,
+              "lost_visible": 25
+            },
+            {
+              "name": "HornR3",
+              "added_visible": 21,
+              "lost_visible": 4
+            },
+            {
+              "name": "HornL3",
+              "added_visible": 21,
+              "lost_visible": 4
+            },
+            {
+              "name": "ClawR2",
+              "added_visible": 13,
+              "lost_visible": 12
+            },
+            {
+              "name": "ClawL2",
+              "added_visible": 13,
+              "lost_visible": 12
+            },
+            {
+              "name": "Tail2",
+              "added_visible": 0,
+              "lost_visible": 21
+            },
+            {
+              "name": "HornR2",
+              "added_visible": 5,
+              "lost_visible": 16
+            },
+            {
+              "name": "HornL2",
+              "added_visible": 5,
+              "lost_visible": 16
+            },
+            {
+              "name": "spike20",
+              "added_visible": 8,
+              "lost_visible": 12
+            },
+            {
+              "name": "spike21",
+              "added_visible": 8,
+              "lost_visible": 12
+            },
+            {
+              "name": "spike22",
+              "added_visible": 8,
+              "lost_visible": 12
+            },
+            {
+              "name": "spike8",
+              "added_visible": 8,
+              "lost_visible": 12
+            },
+            {
+              "name": "HornR4",
+              "added_visible": 3,
+              "lost_visible": 17
+            },
+            {
+              "name": "HornL4",
+              "added_visible": 3,
+              "lost_visible": 17
+            },
+            {
+              "name": "spike6",
+              "added_visible": 8,
+              "lost_visible": 12
+            },
+            {
+              "name": "spike7",
+              "added_visible": 8,
+              "lost_visible": 12
+            },
+            {
+              "name": "Head",
+              "added_visible": 0,
+              "lost_visible": 19
+            },
+            {
+              "name": "ToeR1.1",
+              "added_visible": 5,
+              "lost_visible": 13
+            },
+            {
+              "name": "ToeR2.1",
+              "added_visible": 5,
+              "lost_visible": 13
+            },
+            {
+              "name": "ToeR3.1",
+              "added_visible": 5,
+              "lost_visible": 13
+            },
+            {
+              "name": "ToeL3.1",
+              "added_visible": 5,
+              "lost_visible": 13
+            },
+            {
+              "name": "ToeL2.1",
+              "added_visible": 5,
+              "lost_visible": 13
+            },
+            {
+              "name": "ToeL1.1",
+              "added_visible": 5,
+              "lost_visible": 13
+            },
+            {
+              "name": "Tail4",
+              "added_visible": 0,
+              "lost_visible": 16
+            },
+            {
+              "name": "Neck2",
+              "added_visible": 0,
+              "lost_visible": 16
+            },
+            {
+              "name": "HornR",
+              "added_visible": 0,
+              "lost_visible": 16
+            },
+            {
+              "name": "HornL",
+              "added_visible": 0,
+              "lost_visible": 16
+            },
+            {
+              "name": "Tail5",
+              "added_visible": 0,
+              "lost_visible": 15
+            },
+            {
+              "name": "Tail3",
+              "added_visible": 0,
+              "lost_visible": 14
+            },
+            {
+              "name": "HeadFront",
+              "added_visible": 0,
+              "lost_visible": 10
+            },
+            {
+              "name": "ClawR",
+              "added_visible": 0,
+              "lost_visible": 10
+            },
+            {
+              "name": "ClawR3",
+              "added_visible": 4,
+              "lost_visible": 6
+            },
+            {
+              "name": "ClawL",
+              "added_visible": 0,
+              "lost_visible": 10
+            },
+            {
+              "name": "ClawL3",
+              "added_visible": 4,
+              "lost_visible": 6
+            },
+            {
+              "name": "spike16",
+              "added_visible": 2,
+              "lost_visible": 6
+            },
+            {
+              "name": "spike17",
+              "added_visible": 2,
+              "lost_visible": 6
+            },
+            {
+              "name": "spike18",
+              "added_visible": 2,
+              "lost_visible": 6
+            },
+            {
+              "name": "spike19",
+              "added_visible": 2,
+              "lost_visible": 6
+            },
+            {
+              "name": "spike13",
+              "added_visible": 2,
+              "lost_visible": 6
+            },
+            {
+              "name": "spike14",
+              "added_visible": 2,
+              "lost_visible": 6
+            },
+            {
+              "name": "spike15",
+              "added_visible": 2,
+              "lost_visible": 6
+            },
+            {
+              "name": "spike11",
+              "added_visible": 2,
+              "lost_visible": 6
+            },
+            {
+              "name": "spike12",
+              "added_visible": 2,
+              "lost_visible": 6
+            },
+            {
+              "name": "spike10",
+              "added_visible": 2,
+              "lost_visible": 6
+            },
+            {
+              "name": "spike9",
+              "added_visible": 2,
+              "lost_visible": 6
+            },
+            {
+              "name": "spike1",
+              "added_visible": 2,
+              "lost_visible": 6
+            },
+            {
+              "name": "Teeth2",
+              "added_visible": 0,
+              "lost_visible": 8
+            },
+            {
+              "name": "Teeth1",
+              "added_visible": 0,
+              "lost_visible": 8
+            },
+            {
+              "name": "spike2",
+              "added_visible": 2,
+              "lost_visible": 6
+            },
+            {
+              "name": "spike3",
+              "added_visible": 2,
+              "lost_visible": 6
+            },
+            {
+              "name": "spike4",
+              "added_visible": 2,
+              "lost_visible": 6
+            },
+            {
+              "name": "spike5",
+              "added_visible": 2,
+              "lost_visible": 6
+            },
+            {
+              "name": "Teeth3",
+              "added_visible": 0,
+              "lost_visible": 7
+            },
+            {
+              "name": "Teeth4",
+              "added_visible": 0,
+              "lost_visible": 7
+            },
+            {
+              "name": "Club",
+              "added_visible": 0,
+              "lost_visible": 4
+            },
+            {
+              "name": "LegR",
+              "added_visible": 0,
+              "lost_visible": 1
+            },
+            {
+              "name": "LegL",
+              "added_visible": 0,
+              "lost_visible": 1
+            }
+          ]
+        },
+        "254": {
+          "total_added_visible": 48,
+          "total_lost_visible": 14444,
+          "added_inside_used_uv": 7,
+          "lost_inside_used_uv": 14158,
+          "added_on_membrane_uv": 7,
+          "lost_on_membrane_uv": 2146,
+          "affected_parts": [
+            {
+              "name": "membraneR2",
+              "added_visible": 3,
+              "lost_visible": 1119
+            },
+            {
+              "name": "membraneL2",
+              "added_visible": 3,
+              "lost_visible": 1119
+            },
+            {
+              "name": "membraneR1",
+              "added_visible": 3,
+              "lost_visible": 1117
+            },
+            {
+              "name": "membraneL1",
+              "added_visible": 3,
+              "lost_visible": 1117
+            },
+            {
+              "name": "membraneR3",
+              "added_visible": 3,
+              "lost_visible": 1105
+            },
+            {
+              "name": "membraneR4",
+              "added_visible": 3,
+              "lost_visible": 1105
+            },
+            {
+              "name": "membraneL3",
+              "added_visible": 3,
+              "lost_visible": 1105
+            },
+            {
+              "name": "membraneL4",
+              "added_visible": 3,
+              "lost_visible": 1105
+            },
+            {
+              "name": "BodyUpper",
+              "added_visible": 0,
+              "lost_visible": 1064
+            },
+            {
+              "name": "BodyLower",
+              "added_visible": 0,
+              "lost_visible": 1060
+            },
+            {
+              "name": "armR2",
+              "added_visible": 0,
+              "lost_visible": 884
+            },
+            {
+              "name": "armL2",
+              "added_visible": 0,
+              "lost_visible": 884
+            },
+            {
+              "name": "membraneR5",
+              "added_visible": 2,
+              "lost_visible": 701
+            },
+            {
+              "name": "membraneL5",
+              "added_visible": 2,
+              "lost_visible": 701
+            },
+            {
+              "name": "armR1",
+              "added_visible": 0,
+              "lost_visible": 688
+            },
+            {
+              "name": "armL1",
+              "added_visible": 0,
+              "lost_visible": 688
+            },
+            {
+              "name": "Neck2",
+              "added_visible": 0,
+              "lost_visible": 664
+            },
+            {
+              "name": "Tail1",
+              "added_visible": 0,
+              "lost_visible": 592
+            },
+            {
+              "name": "Neck1",
+              "added_visible": 0,
+              "lost_visible": 592
+            },
+            {
+              "name": "Tail2",
+              "added_visible": 0,
+              "lost_visible": 544
+            },
+            {
+              "name": "Neck3",
+              "added_visible": 0,
+              "lost_visible": 544
+            },
+            {
+              "name": "Tail3",
+              "added_visible": 0,
+              "lost_visible": 504
+            },
+            {
+              "name": "ThighR",
+              "added_visible": 0,
+              "lost_visible": 488
+            },
+            {
+              "name": "ThighL",
+              "added_visible": 0,
+              "lost_visible": 488
+            },
+            {
+              "name": "Club",
+              "added_visible": 0,
+              "lost_visible": 448
+            },
+            {
+              "name": "fingerR1.1",
+              "added_visible": 0,
+              "lost_visible": 448
+            },
+            {
+              "name": "fingerL1.1",
+              "added_visible": 0,
+              "lost_visible": 448
+            },
+            {
+              "name": "fingerR.2",
+              "added_visible": 0,
+              "lost_visible": 424
+            },
+            {
+              "name": "fingerR2.1",
+              "added_visible": 0,
+              "lost_visible": 424
+            },
+            {
+              "name": "fingerL1.2",
+              "added_visible": 0,
+              "lost_visible": 424
+            },
+            {
+              "name": "fingerL2.1",
+              "added_visible": 0,
+              "lost_visible": 424
+            },
+            {
+              "name": "fingerR2.2",
+              "added_visible": 0,
+              "lost_visible": 400
+            },
+            {
+              "name": "fingerR3.1",
+              "added_visible": 0,
+              "lost_visible": 400
+            },
+            {
+              "name": "fingerR4.1",
+              "added_visible": 0,
+              "lost_visible": 400
+            },
+            {
+              "name": "fingerL2.2",
+              "added_visible": 0,
+              "lost_visible": 400
+            },
+            {
+              "name": "fingerL3.1",
+              "added_visible": 0,
+              "lost_visible": 400
+            },
+            {
+              "name": "fingerL4.1",
+              "added_visible": 0,
+              "lost_visible": 400
+            },
+            {
+              "name": "Head",
+              "added_visible": 0,
+              "lost_visible": 384
+            },
+            {
+              "name": "fingerR3.2",
+              "added_visible": 0,
+              "lost_visible": 376
+            },
+            {
+              "name": "fingerR4.2",
+              "added_visible": 0,
+              "lost_visible": 376
+            },
+            {
+              "name": "fingerL3.2",
+              "added_visible": 0,
+              "lost_visible": 376
+            },
+            {
+              "name": "fingerL4.2",
+              "added_visible": 0,
+              "lost_visible": 376
+            },
+            {
+              "name": "membraneR6",
+              "added_visible": 2,
+              "lost_visible": 324
+            },
+            {
+              "name": "membraneL6",
+              "added_visible": 2,
+              "lost_visible": 324
+            },
+            {
+              "name": "HeadFront",
+              "added_visible": 0,
+              "lost_visible": 300
+            },
+            {
+              "name": "Tail5",
+              "added_visible": 0,
+              "lost_visible": 288
+            },
+            {
+              "name": "Tail4",
+              "added_visible": 0,
+              "lost_visible": 259
+            },
+            {
+              "name": "LegR",
+              "added_visible": 0,
+              "lost_visible": 256
+            },
+            {
+              "name": "LegL",
+              "added_visible": 0,
+              "lost_visible": 256
+            },
+            {
+              "name": "Jaw",
+              "added_visible": 0,
+              "lost_visible": 184
+            },
+            {
+              "name": "ToeR1",
+              "added_visible": 0,
+              "lost_visible": 112
+            },
+            {
+              "name": "ToeR2",
+              "added_visible": 0,
+              "lost_visible": 112
+            },
+            {
+              "name": "ToeR3",
+              "added_visible": 0,
+              "lost_visible": 112
+            },
+            {
+              "name": "ToeL3",
+              "added_visible": 0,
+              "lost_visible": 112
+            },
+            {
+              "name": "ToeL2",
+              "added_visible": 0,
+              "lost_visible": 112
+            },
+            {
+              "name": "ToeL1",
+              "added_visible": 0,
+              "lost_visible": 112
+            },
+            {
+              "name": "HornR",
+              "added_visible": 0,
+              "lost_visible": 112
+            },
+            {
+              "name": "HornL",
+              "added_visible": 0,
+              "lost_visible": 112
+            },
+            {
+              "name": "HornR4",
+              "added_visible": 0,
+              "lost_visible": 66
+            },
+            {
+              "name": "HornL4",
+              "added_visible": 0,
+              "lost_visible": 66
+            },
+            {
+              "name": "ClawR",
+              "added_visible": 0,
+              "lost_visible": 64
+            },
+            {
+              "name": "ClawL",
+              "added_visible": 0,
+              "lost_visible": 64
+            },
+            {
+              "name": "ToeR1.1",
+              "added_visible": 0,
+              "lost_visible": 54
+            },
+            {
+              "name": "ToeR2.1",
+              "added_visible": 0,
+              "lost_visible": 54
+            },
+            {
+              "name": "ToeR3.1",
+              "added_visible": 0,
+              "lost_visible": 54
+            },
+            {
+              "name": "ToeL3.1",
+              "added_visible": 0,
+              "lost_visible": 54
+            },
+            {
+              "name": "ToeL2.1",
+              "added_visible": 0,
+              "lost_visible": 54
+            },
+            {
+              "name": "ToeL1.1",
+              "added_visible": 0,
+              "lost_visible": 54
+            },
+            {
+              "name": "HornR2",
+              "added_visible": 0,
+              "lost_visible": 50
+            },
+            {
+              "name": "HornL2",
+              "added_visible": 0,
+              "lost_visible": 50
+            },
+            {
+              "name": "spike20",
+              "added_visible": 0,
+              "lost_visible": 48
+            },
+            {
+              "name": "spike21",
+              "added_visible": 0,
+              "lost_visible": 48
+            },
+            {
+              "name": "spike22",
+              "added_visible": 0,
+              "lost_visible": 48
+            },
+            {
+              "name": "spike8",
+              "added_visible": 0,
+              "lost_visible": 48
+            },
+            {
+              "name": "spike6",
+              "added_visible": 0,
+              "lost_visible": 48
+            },
+            {
+              "name": "spike7",
+              "added_visible": 0,
+              "lost_visible": 48
+            },
+            {
+              "name": "ClawR2",
+              "added_visible": 0,
+              "lost_visible": 44
+            },
+            {
+              "name": "ClawL2",
+              "added_visible": 0,
+              "lost_visible": 44
+            },
+            {
+              "name": "spike16",
+              "added_visible": 0,
+              "lost_visible": 34
+            },
+            {
+              "name": "spike17",
+              "added_visible": 0,
+              "lost_visible": 34
+            },
+            {
+              "name": "spike18",
+              "added_visible": 0,
+              "lost_visible": 34
+            },
+            {
+              "name": "spike19",
+              "added_visible": 0,
+              "lost_visible": 34
+            },
+            {
+              "name": "spike13",
+              "added_visible": 0,
+              "lost_visible": 34
+            },
+            {
+              "name": "spike14",
+              "added_visible": 0,
+              "lost_visible": 34
+            },
+            {
+              "name": "spike15",
+              "added_visible": 0,
+              "lost_visible": 34
+            },
+            {
+              "name": "spike11",
+              "added_visible": 0,
+              "lost_visible": 34
+            },
+            {
+              "name": "spike12",
+              "added_visible": 0,
+              "lost_visible": 34
+            },
+            {
+              "name": "spike10",
+              "added_visible": 0,
+              "lost_visible": 34
+            },
+            {
+              "name": "spike9",
+              "added_visible": 0,
+              "lost_visible": 34
+            },
+            {
+              "name": "spike1",
+              "added_visible": 0,
+              "lost_visible": 34
+            },
+            {
+              "name": "spike2",
+              "added_visible": 0,
+              "lost_visible": 34
+            },
+            {
+              "name": "spike3",
+              "added_visible": 0,
+              "lost_visible": 34
+            },
+            {
+              "name": "spike4",
+              "added_visible": 0,
+              "lost_visible": 34
+            },
+            {
+              "name": "spike5",
+              "added_visible": 0,
+              "lost_visible": 34
+            },
+            {
+              "name": "HornR3",
+              "added_visible": 0,
+              "lost_visible": 10
+            },
+            {
+              "name": "HornL3",
+              "added_visible": 0,
+              "lost_visible": 10
+            },
+            {
+              "name": "HornR5",
+              "added_visible": 0,
+              "lost_visible": 10
+            },
+            {
+              "name": "HornL5",
+              "added_visible": 0,
+              "lost_visible": 10
+            },
+            {
+              "name": "Teeth2",
+              "added_visible": 0,
+              "lost_visible": 9
+            },
+            {
+              "name": "Teeth1",
+              "added_visible": 0,
+              "lost_visible": 9
+            },
+            {
+              "name": "ClawR3",
+              "added_visible": 0,
+              "lost_visible": 8
+            },
+            {
+              "name": "ClawL3",
+              "added_visible": 0,
+              "lost_visible": 8
+            },
+            {
+              "name": "Teeth3",
+              "added_visible": 0,
+              "lost_visible": 7
+            },
+            {
+              "name": "Teeth4",
+              "added_visible": 0,
+              "lost_visible": 7
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "reference_equals_installed": true,
+  "runtime_notes": [
+    "Registry uses firedragon_ground.tbl; all stages reuse this mesh with age scaling.",
+    "Body changes to red_STAGE_sleeping.png while sleeping, blinking, or nonskeletal dead.",
+    "Eyes overlay red_STAGE_eyes.png only renders awake, living, not blinking, not stone.",
+    "Males add translucent male_red.png when not skeletal; this must be reviewed against new body.",
+    "Uranus TabulaModel.createBox uses offset, dimensions, texture offset, texture mirror and rotation degrees; inflation is hardcoded 0.",
+    "AdvancedModelBox hierarchy transform order is translation then Z, Y, X rotation. Export positions use native model units with Y down.",
+    "Mesh JSON is a static ground-pose export; live animation, shader lighting and age-dependent articulation are not validated."
+  ]
+}

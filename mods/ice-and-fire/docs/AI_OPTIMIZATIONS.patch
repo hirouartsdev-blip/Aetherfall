@@ -1,0 +1,252 @@
+diff --git a/common/src/main/java/com/iafenvoy/iceandfire/entity/ai/DragonAIHighFlightWanderGoal.java b/common/src/main/java/com/iafenvoy/iceandfire/entity/ai/DragonAIHighFlightWanderGoal.java
+index ae12b48..606ef3d 100644
+--- a/common/src/main/java/com/iafenvoy/iceandfire/entity/ai/DragonAIHighFlightWanderGoal.java
++++ b/common/src/main/java/com/iafenvoy/iceandfire/entity/ai/DragonAIHighFlightWanderGoal.java
+@@ -34,6 +34,7 @@ public class DragonAIHighFlightWanderGoal extends Goal {
+         if (!this.dragon.canMove() || this.dragon.isSitting() || this.dragon.isSleeping() || this.dragon.isBaby()) return false;
+         if (this.dragon.isTamed() || this.dragon.getTarget() != null || this.dragon.isFuelingForge()) return false;
+         if (this.dragon.hasImmersiveNest()) return false;
++        if (this.hasEcologyFlightOwner()) return false;
+         if (this.cooldown-- > 0) return false;
+         if (this.dragon.getRandom().nextInt(this.dragon.isFlying() || this.dragon.isHovering() ? 20 : 60) != 0) return false;
+ 
+@@ -48,6 +49,7 @@ public class DragonAIHighFlightWanderGoal extends Goal {
+                 && !this.dragon.isBaby()
+                 && !this.dragon.isTamed()
+                 && !this.dragon.hasImmersiveNest()
++                && !this.hasEcologyFlightOwner()
+                 && this.dragon.getTarget() == null
+                 && this.dragon.squaredDistanceTo(this.target.x, this.target.y, this.target.z) > 144.0D;
+     }
+@@ -61,6 +63,8 @@ public class DragonAIHighFlightWanderGoal extends Goal {
+ 
+     @Override
+     public void tick() {
++        // The ecology manager owns migration, formation, raid and escape routes.
++        if (this.hasEcologyFlightOwner()) return;
+         if (this.target == null || this.dragon.squaredDistanceTo(this.target.x, this.target.y, this.target.z) < 256.0D) {
+             this.target = this.findSkyTarget();
+         }
+@@ -81,7 +85,11 @@ public class DragonAIHighFlightWanderGoal extends Goal {
+         int x = this.dragon.getBlockX() + this.dragon.getRandom().nextInt(range * 2 + 1) - range;
+         int z = this.dragon.getBlockZ() + this.dragon.getRandom().nextInt(range * 2 + 1) - range;
+ 
+-        int groundY = this.dragon.getWorld().getTopY(Heightmap.Type.MOTION_BLOCKING_NO_LEAVES, x, z);
++        // Long routes are intentional; their terrain must not synchronously load distant chunks.
++        boolean destinationLoaded = this.dragon.getWorld().isChunkLoaded(new BlockPos(x, 0, z));
++        int groundY = destinationLoaded
++                ? this.dragon.getWorld().getTopY(Heightmap.Type.MOTION_BLOCKING_NO_LEAVES, x, z)
++                : this.dragon.getWorld().getBottomY() - 1;
+         int configuredMaxFlight = IafCommonConfig.INSTANCE.dragon.maxFlight.getValue();
+         int maxSky = Math.max(SKY_MIN_Y + 8, Math.min(SKY_MAX_Y, configuredMaxFlight));
+         int minSky = Math.min(SKY_MIN_Y, maxSky - 8);
+@@ -94,9 +102,13 @@ public class DragonAIHighFlightWanderGoal extends Goal {
+         y = Math.min(y, configuredMaxFlight);
+ 
+         BlockPos pos = BlockPos.ofFloored(x, y, z);
+-        for (int i = 0; i < 12 && !this.dragon.getWorld().isAir(pos); i++) {
++        for (int i = 0; destinationLoaded && i < 12 && !this.dragon.getWorld().isAir(pos); i++) {
+             pos = pos.up();
+         }
+         return Vec3d.ofCenter(pos);
+     }
++
++    private boolean hasEcologyFlightOwner() {
++        return this.dragon.hiroEcologyMode != null && !this.dragon.hiroEcologyMode.isEmpty();
++    }
+ }
+diff --git a/common/src/main/java/com/iafenvoy/iceandfire/entity/ai/DragonAIDomesticPatrolGoal.java b/common/src/main/java/com/iafenvoy/iceandfire/entity/ai/DragonAIDomesticPatrolGoal.java
+index ce71f8b..5733911 100644
+--- a/common/src/main/java/com/iafenvoy/iceandfire/entity/ai/DragonAIDomesticPatrolGoal.java
++++ b/common/src/main/java/com/iafenvoy/iceandfire/entity/ai/DragonAIDomesticPatrolGoal.java
+@@ -1,7 +1,6 @@
+ package com.iafenvoy.iceandfire.entity.ai;
+ 
+ import com.iafenvoy.iceandfire.entity.DragonBaseEntity;
+-import net.minecraft.entity.Entity;
+ import net.minecraft.entity.LivingEntity;
+ import net.minecraft.entity.ai.goal.Goal;
+ import net.minecraft.entity.mob.HostileEntity;
+@@ -15,6 +14,10 @@ import java.util.List;
+ public class DragonAIDomesticPatrolGoal extends Goal {
+     private final DragonBaseEntity dragon;
+     private int patrolTicks;
++    private LivingEntity cachedHostile;
++    private AnimalEntity cachedGift;
++    private long nextHostileSearchTick = Long.MIN_VALUE;
++    private long nextGiftSearchTick = Long.MIN_VALUE;
+ 
+     public DragonAIDomesticPatrolGoal(DragonBaseEntity dragon) {
+         this.dragon = dragon;
+@@ -41,14 +44,34 @@ public class DragonAIDomesticPatrolGoal extends Goal {
+         BlockPos center = this.dragon.hiroHomePatrolCenter;
+         double radius = this.dragon.getDragonStage() >= 5 ? 130.0D : this.dragon.getDragonStage() >= 4 ? 85.0D : 52.0D;
+ 
+-        LivingEntity hostile = this.findHostile(radius * 0.75D);
++        long now = this.dragon.getWorld().getTime();
++        if (now >= this.nextHostileSearchTick) {
++            this.cachedHostile = this.findHostile(radius * 0.75D);
++            this.nextHostileSearchTick = this.nextSearchTick(now, 10);
++        }
++        LivingEntity hostile = this.cachedHostile;
++        if (hostile != null && (!hostile.isAlive() || hostile.isRemoved() || hostile.isSpectator()
++                || hostile.getWorld() != this.dragon.getWorld()
++                || !hostile.getBoundingBox().intersects(this.dragon.getBoundingBox().expand(radius * 0.75D, 40, radius * 0.75D)))) {
++            this.cachedHostile = hostile = null;
++        }
+         if (hostile != null) {
+             this.dragon.setTarget(hostile);
+             return;
+         }
+ 
+         if (this.dragon.hiroTamedMode == HiroDragonEcologyManager.TAMED_GIFT_HUNT && this.dragon.getDragonStage() < 5 && this.dragon.getHiroCarriedPrey() == null && this.dragon.hiroDropPreyCooldown <= 0) {
+-            AnimalEntity gift = this.findGiftAnimal(radius);
++            if (now >= this.nextGiftSearchTick) {
++                this.cachedGift = this.findGiftAnimal(radius);
++                this.nextGiftSearchTick = this.nextSearchTick(now, 20);
++            }
++            AnimalEntity gift = this.cachedGift;
++            if (gift != null && (!gift.isAlive() || gift.isRemoved() || gift.getCustomName() != null
++                    || gift.hasVehicle() || gift.isLeashed() || gift.getWorld() != this.dragon.getWorld()
++                    || gift.squaredDistanceTo(Vec3d.ofCenter(center)) > radius * radius
++                    || !gift.getBoundingBox().intersects(this.dragon.getBoundingBox().expand(radius, 32, radius)))) {
++                this.cachedGift = gift = null;
++            }
+             if (gift != null && this.dragon.squaredDistanceTo(gift) < 8.0D * 8.0D) {
+                 this.dragon.startCarryingHiroPrey(gift);
+             } else if (gift != null) {
+@@ -80,6 +103,10 @@ public class DragonAIDomesticPatrolGoal extends Goal {
+         return hostiles.isEmpty() ? null : hostiles.get(0);
+     }
+ 
++    private long nextSearchTick(long now, int interval) {
++        return now + interval - Math.floorMod(now + this.dragon.getId(), interval);
++    }
++
+     private AnimalEntity findGiftAnimal(double radius) {
+         if (this.dragon.getDragonStage() >= 5) return null;
+         List<AnimalEntity> animals = this.dragon.getWorld().getEntitiesByClass(AnimalEntity.class, this.dragon.getBoundingBox().expand(radius, 32, radius), animal -> animal.isAlive() && animal.getCustomName() == null && !animal.hasVehicle() && !animal.isLeashed());
+diff --git a/common/src/main/java/com/iafenvoy/iceandfire/entity/ai/DragonAIAirshipThreatGoal.java b/common/src/main/java/com/iafenvoy/iceandfire/entity/ai/DragonAIAirshipThreatGoal.java
+index d5ddb4b..c30963c 100644
+--- a/common/src/main/java/com/iafenvoy/iceandfire/entity/ai/DragonAIAirshipThreatGoal.java
++++ b/common/src/main/java/com/iafenvoy/iceandfire/entity/ai/DragonAIAirshipThreatGoal.java
+@@ -12,6 +12,7 @@ import java.util.List;
+ public class DragonAIAirshipThreatGoal extends Goal {
+     private final DragonBaseEntity dragon;
+     private Entity threat;
++    private long nextThreatSearchTick = Long.MIN_VALUE;
+ 
+     public DragonAIAirshipThreatGoal(DragonBaseEntity dragon) {
+         this.dragon = dragon;
+@@ -22,6 +23,10 @@ public class DragonAIAirshipThreatGoal extends Goal {
+     public boolean canStart() {
+         if (!this.dragon.canUseHiroTerritoryAI()) return false;
+         if (!this.dragon.hasImmersiveNest() && this.dragon.immersiveNestRageTicks <= 0) return false;
++        long now = this.dragon.getWorld().getTime();
++        if (now < this.nextThreatSearchTick) return false;
++        // Stagger broad entity scans; intercept and attack timing remain unchanged.
++        this.nextThreatSearchTick = now + 20 - Math.floorMod(now + this.dragon.getId(), 20);
+         Box box = this.dragon.getBoundingBox().expand(130, 90, 130);
+         List<Entity> entities = this.dragon.getWorld().getOtherEntities(this.dragon, box, entity -> entity.isAlive() && HiroDragonEcologyManager.isAirshipLike(entity));
+         if (entities.isEmpty()) return false;
+@@ -31,7 +36,9 @@ public class DragonAIAirshipThreatGoal extends Goal {
+ 
+     @Override
+     public boolean shouldContinue() {
+-        return this.threat != null && this.threat.isAlive() && !this.dragon.isTamed() && this.dragon.squaredDistanceTo(this.threat) < 220 * 220;
++        return this.threat != null && this.threat.isAlive() && !this.threat.isRemoved()
++                && this.threat.getWorld() == this.dragon.getWorld() && !this.dragon.isTamed()
++                && this.dragon.squaredDistanceTo(this.threat) < 220 * 220;
+     }
+ 
+     @Override
+diff --git a/common/src/main/java/com/iafenvoy/iceandfire/entity/util/dragon/IafDragonFlightManager.java b/common/src/main/java/com/iafenvoy/iceandfire/entity/util/dragon/IafDragonFlightManager.java
+index 8429469..c7e354e 100644
+--- a/common/src/main/java/com/iafenvoy/iceandfire/entity/util/dragon/IafDragonFlightManager.java
++++ b/common/src/main/java/com/iafenvoy/iceandfire/entity/util/dragon/IafDragonFlightManager.java
+@@ -71,7 +71,7 @@ public class IafDragonFlightManager {
+             }
+ 
+         } else if (this.target == null || this.dragon.squaredDistanceTo(this.target.x, this.target.y, this.target.z) < 4
+-                || !this.dragon.getWorld().isAir(BlockPos.ofFloored(this.target.x, this.target.y, this.target.z))
++                || this.isFlightTargetBlocked()
+                 && (this.dragon.isHovering() || this.dragon.isFlying())
+                 || this.dragon.getCommand() == 2 && this.dragon.shouldTPtoOwner()) {
+             BlockPos viewBlock = null;
+@@ -109,6 +109,12 @@ public class IafDragonFlightManager {
+         return this.target == null ? Vec3d.ZERO : this.target;
+     }
+ 
++    private boolean isFlightTargetBlocked() {
++        if (this.target == null) return false;
++        BlockPos targetPos = BlockPos.ofFloored(this.target);
++        return this.dragon.getWorld().isChunkLoaded(targetPos) && !this.dragon.getWorld().isAir(targetPos);
++    }
++
+     public void setFlightTarget(Vec3d target) {
+         this.target = target;
+     }
+@@ -214,11 +220,19 @@ public class IafDragonFlightManager {
+                 this.dragon.flightManager.target = null;
+                 return;
+             }
++            if (this.dragon.flightManager.target == null) return;
+             float distX = (float) (this.dragon.flightManager.getFlightTarget().x - this.dragon.getX());
+             float distY = (float) (this.dragon.flightManager.getFlightTarget().y - this.dragon.getY());
+             float distZ = (float) (this.dragon.flightManager.getFlightTarget().z - this.dragon.getZ());
++            if (!Float.isFinite(distX) || !Float.isFinite(distY) || !Float.isFinite(distZ)) {
++                this.dragon.flightManager.target = null;
++                return;
++            }
+             double planeDist = Math.sqrt(distX * distX + distZ * distZ);
+-            double yDistMod = 1.0D - (double) MathHelper.abs(distY * 0.7F) / planeDist;
++            // A vertical target must not produce 0 * infinity; steep climbs must not reverse X/Z.
++            double yDistMod = planeDist > 1.0E-6D
++                    ? MathHelper.clamp(1.0D - (double) MathHelper.abs(distY * 0.7F) / planeDist, 0.0D, 1.0D)
++                    : 1.0D;
+             distX = (float) ((double) distX * yDistMod);
+             distZ = (float) ((double) distZ * yDistMod);
+             planeDist = MathHelper.sqrt(distX * distX + distZ * distZ);
+@@ -228,10 +242,11 @@ public class IafDragonFlightManager {
+                 float atan = (float) MathHelper.atan2(distZ, distX);
+                 float yawTurn = MathHelper.wrapDegrees(this.dragon.getYaw() + 90);
+                 float yawTurnAtan = MathHelper.wrapDegrees(atan * 57.295776F);
+-                this.dragon.setYaw(IafDragonFlightManager.approachDegrees(yawTurn, yawTurnAtan, this.dragon.airAttack == IafDragonAttacks.Air.TACKLE && this.dragon.getTarget() != null ? 10 : 4.0F) - 90.0F);
++                if (planeDist > 1.0E-6D)
++                    this.dragon.setYaw(IafDragonFlightManager.approachDegrees(yawTurn, yawTurnAtan, this.dragon.airAttack == IafDragonAttacks.Air.TACKLE && this.dragon.getTarget() != null ? 10 : 4.0F) - 90.0F);
+                 this.dragon.bodyYaw = this.dragon.getYaw();
+                 if (IafDragonFlightManager.degreesDifferenceAbs(yawCopy, this.dragon.getYaw()) < 3.0F)
+-                    this.speed = IafDragonFlightManager.approach((float) this.speed, 1.8F, 0.005F * (1.8F / (float) this.speed));
++                    this.speed = IafDragonFlightManager.approach((float) this.speed, 1.8F, 0.005F * (1.8F / Math.max(0.01F, (float) this.speed)));
+                 else {
+                     this.speed = IafDragonFlightManager.approach((float) this.speed, 0.2F, 0.025F);
+                     if (dist < 100D && this.dragon.getTarget() != null)
+@@ -246,7 +261,7 @@ public class IafDragonFlightManager {
+                 double y = this.speed * MathHelper.sin(finPitch * 0.017453292F) * Math.abs((double) distY / dist);
+                 double z = this.speed * MathHelper.sin(yawTurnHead * 0.017453292F) * Math.abs((double) distZ / dist);
+                 double motionCap = 0.2D;
+-                this.dragon.setVelocity(this.dragon.getVelocity().add(Math.min(x * 0.2D, motionCap), Math.min(y * 0.2D, motionCap), Math.min(z * 0.2D, motionCap)));
++                this.dragon.setVelocity(this.dragon.getVelocity().add(MathHelper.clamp(x * 0.2D, -motionCap, motionCap), MathHelper.clamp(y * 0.2D, -motionCap, motionCap), MathHelper.clamp(z * 0.2D, -motionCap, motionCap)));
+             }
+         }
+     }
+diff --git a/gradle.properties b/gradle.properties
+index 927617d..5c153e0 100644
+--- a/gradle.properties
++++ b/gradle.properties
+@@ -2,7 +2,7 @@
+ org.gradle.jvmargs=-Xmx2G
+ org.gradle.parallel=true
+ # Mod properties
+-mod_version=2.0-beta.16
++mod_version=2.0-beta.16-hiro-opt.1
+ maven_group=com.iafenvoy.iceandfire
+ archives_name=IceAndFireCE
+ enabled_platforms=fabric,neoforge
+@@ -23,4 +23,4 @@ ponder_version=1.0.61
+ integration_version=0.2
+ ars_version=5.10.3.1204
+ geckolib_version=4.7.7
+-curios_version=9.5.1+1.21.1
+\ No newline at end of file
++curios_version=9.5.1+1.21.1

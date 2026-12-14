@@ -1,0 +1,200 @@
+Compiled from "GenericArmorModel.java"
+public class io.redspace.ironsspellbooks.entity.armor.GenericArmorModel<T extends io.redspace.ironsspellbooks.item.armor.ExtendedArmorItem> extends software.bernie.geckolib.model.DefaultedItemGeoModel<T> {
+  private final net.minecraft.resources.ResourceLocation model;
+
+  private final net.minecraft.resources.ResourceLocation texture;
+
+  private static final net.minecraft.resources.ResourceLocation ANIMATION;
+
+  private final java.util.Map<java.lang.String, io.redspace.ironsspellbooks.entity.armor.GenericArmorModel$ModelVariantResult> modelVariants;
+
+  public io.redspace.ironsspellbooks.entity.armor.GenericArmorModel(java.lang.String, java.lang.String);
+    Code:
+       0: aload_0
+       1: ldc           #3                  // String irons_spellbooks
+       3: ldc           #5                  // String
+       5: invokestatic  #7                  // Method net/minecraft/resources/ResourceLocation.fromNamespaceAndPath:(Ljava/lang/String;Ljava/lang/String;)Lnet/minecraft/resources/ResourceLocation;
+       8: invokespecial #13                 // Method software/bernie/geckolib/model/DefaultedItemGeoModel."<init>":(Lnet/minecraft/resources/ResourceLocation;)V
+      11: aload_0
+      12: aload_1
+      13: ldc           #19                 // String geo/%s_armor.geo.json
+      15: iconst_1
+      16: anewarray     #21                 // class java/lang/Object
+      19: dup
+      20: iconst_0
+      21: aload_2
+      22: aastore
+      23: invokestatic  #23                 // Method java/lang/String.format:(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+      26: invokestatic  #7                  // Method net/minecraft/resources/ResourceLocation.fromNamespaceAndPath:(Ljava/lang/String;Ljava/lang/String;)Lnet/minecraft/resources/ResourceLocation;
+      29: putfield      #29                 // Field model:Lnet/minecraft/resources/ResourceLocation;
+      32: aload_0
+      33: aload_1
+      34: ldc           #35                 // String textures/models/armor/%s.png
+      36: iconst_1
+      37: anewarray     #21                 // class java/lang/Object
+      40: dup
+      41: iconst_0
+      42: aload_2
+      43: aastore
+      44: invokestatic  #23                 // Method java/lang/String.format:(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+      47: invokestatic  #7                  // Method net/minecraft/resources/ResourceLocation.fromNamespaceAndPath:(Ljava/lang/String;Ljava/lang/String;)Lnet/minecraft/resources/ResourceLocation;
+      50: putfield      #37                 // Field texture:Lnet/minecraft/resources/ResourceLocation;
+      53: aload_0
+      54: new           #40                 // class java/util/HashMap
+      57: dup
+      58: invokespecial #42                 // Method java/util/HashMap."<init>":()V
+      61: putfield      #45                 // Field modelVariants:Ljava/util/Map;
+      64: return
+
+  public io.redspace.ironsspellbooks.entity.armor.GenericArmorModel(java.lang.String);
+    Code:
+       0: aload_0
+       1: ldc           #3                  // String irons_spellbooks
+       3: aload_1
+       4: invokespecial #49                 // Method "<init>":(Ljava/lang/String;Ljava/lang/String;)V
+       7: return
+
+  public io.redspace.ironsspellbooks.entity.armor.GenericArmorModel<T> variants(java.util.Map<java.lang.String, net.minecraft.resources.ResourceLocation>);
+    Code:
+       0: aload_1
+       1: aload_0
+       2: invokedynamic #52,  0             // InvokeDynamic #0:accept:(Lio/redspace/ironsspellbooks/entity/armor/GenericArmorModel;)Ljava/util/function/BiConsumer;
+       7: invokeinterface #56,  2           // InterfaceMethod java/util/Map.forEach:(Ljava/util/function/BiConsumer;)V
+      12: aload_0
+      13: areturn
+
+  public net.minecraft.resources.ResourceLocation getModelResource(T, software.bernie.geckolib.renderer.GeoRenderer<T>);
+    Code:
+       0: aload_2
+       1: instanceof    #62                 // class software/bernie/geckolib/renderer/GeoArmorRenderer
+       4: ifeq          77
+       7: aload_2
+       8: checkcast     #62                 // class software/bernie/geckolib/renderer/GeoArmorRenderer
+      11: astore_3
+      12: aload_3
+      13: invokevirtual #64                 // Method software/bernie/geckolib/renderer/GeoArmorRenderer.getCurrentStack:()Lnet/minecraft/world/item/ItemStack;
+      16: ifnull        77
+      19: aload_3
+      20: invokevirtual #64                 // Method software/bernie/geckolib/renderer/GeoArmorRenderer.getCurrentStack:()Lnet/minecraft/world/item/ItemStack;
+      23: getstatic     #68                 // Field io/redspace/ironsspellbooks/registries/ComponentRegistry.CLOTHING_VARIANT:Lnet/neoforged/neoforge/registries/DeferredHolder;
+      26: invokevirtual #74                 // Method net/minecraft/world/item/ItemStack.get:(Ljava/util/function/Supplier;)Ljava/lang/Object;
+      29: checkcast     #24                 // class java/lang/String
+      32: astore        4
+      34: aload         4
+      36: ifnull        77
+      39: aload_0
+      40: getfield      #45                 // Field modelVariants:Ljava/util/Map;
+      43: aload         4
+      45: invokeinterface #80,  2           // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+      50: checkcast     #83                 // class io/redspace/ironsspellbooks/entity/armor/GenericArmorModel$ModelVariantResult
+      53: astore        5
+      55: aload         5
+      57: ifnull        77
+      60: aload_0
+      61: aload         5
+      63: aload         4
+      65: invokevirtual #85                 // Method validateModelLocation:(Lio/redspace/ironsspellbooks/entity/armor/GenericArmorModel$ModelVariantResult;Ljava/lang/String;)Z
+      68: ifeq          77
+      71: aload         5
+      73: getfield      #89                 // Field io/redspace/ironsspellbooks/entity/armor/GenericArmorModel$ModelVariantResult.location:Lnet/minecraft/resources/ResourceLocation;
+      76: areturn
+      77: aload_0
+      78: getfield      #29                 // Field model:Lnet/minecraft/resources/ResourceLocation;
+      81: areturn
+
+  private boolean validateModelLocation(io.redspace.ironsspellbooks.entity.armor.GenericArmorModel$ModelVariantResult, java.lang.String);
+    Code:
+       0: aload_1
+       1: getfield      #92                 // Field io/redspace/ironsspellbooks/entity/armor/GenericArmorModel$ModelVariantResult.validated:Z
+       4: ifeq          9
+       7: iconst_1
+       8: ireturn
+       9: invokestatic  #96                 // Method software/bernie/geckolib/cache/GeckoLibCache.getBakedModels:()Ljava/util/Map;
+      12: aload_1
+      13: getfield      #89                 // Field io/redspace/ironsspellbooks/entity/armor/GenericArmorModel$ModelVariantResult.location:Lnet/minecraft/resources/ResourceLocation;
+      16: invokeinterface #80,  2           // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+      21: ifnull        49
+      24: aload_0
+      25: getfield      #45                 // Field modelVariants:Ljava/util/Map;
+      28: aload_2
+      29: new           #83                 // class io/redspace/ironsspellbooks/entity/armor/GenericArmorModel$ModelVariantResult
+      32: dup
+      33: aload_1
+      34: getfield      #89                 // Field io/redspace/ironsspellbooks/entity/armor/GenericArmorModel$ModelVariantResult.location:Lnet/minecraft/resources/ResourceLocation;
+      37: iconst_1
+      38: invokespecial #102                // Method io/redspace/ironsspellbooks/entity/armor/GenericArmorModel$ModelVariantResult."<init>":(Lnet/minecraft/resources/ResourceLocation;Z)V
+      41: invokeinterface #105,  3          // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+      46: pop
+      47: iconst_1
+      48: ireturn
+      49: aload_0
+      50: getfield      #45                 // Field modelVariants:Ljava/util/Map;
+      53: aload_2
+      54: invokeinterface #109,  2          // InterfaceMethod java/util/Map.remove:(Ljava/lang/Object;)Ljava/lang/Object;
+      59: pop
+      60: getstatic     #112                // Field io/redspace/ironsspellbooks/IronsSpellbooks.LOGGER:Lorg/slf4j/Logger;
+      63: ldc           #116                // String Could not find model variant location \"{}\", ignoring for the future!
+      65: aload_1
+      66: getfield      #89                 // Field io/redspace/ironsspellbooks/entity/armor/GenericArmorModel$ModelVariantResult.location:Lnet/minecraft/resources/ResourceLocation;
+      69: invokeinterface #118,  3          // InterfaceMethod org/slf4j/Logger.error:(Ljava/lang/String;Ljava/lang/Object;)V
+      74: iconst_0
+      75: ireturn
+
+  public net.minecraft.resources.ResourceLocation getTextureResource(T);
+    Code:
+       0: aload_0
+       1: getfield      #37                 // Field texture:Lnet/minecraft/resources/ResourceLocation;
+       4: areturn
+
+  public net.minecraft.resources.ResourceLocation getAnimationResource(T);
+    Code:
+       0: getstatic     #124                // Field ANIMATION:Lnet/minecraft/resources/ResourceLocation;
+       3: areturn
+
+  public net.minecraft.resources.ResourceLocation getAnimationResource(software.bernie.geckolib.animatable.GeoAnimatable);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: checkcast     #127                // class io/redspace/ironsspellbooks/item/armor/ExtendedArmorItem
+       5: invokevirtual #129                // Method getAnimationResource:(Lio/redspace/ironsspellbooks/item/armor/ExtendedArmorItem;)Lnet/minecraft/resources/ResourceLocation;
+       8: areturn
+
+  public net.minecraft.resources.ResourceLocation getTextureResource(software.bernie.geckolib.animatable.GeoAnimatable);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: checkcast     #127                // class io/redspace/ironsspellbooks/item/armor/ExtendedArmorItem
+       5: invokevirtual #133                // Method getTextureResource:(Lio/redspace/ironsspellbooks/item/armor/ExtendedArmorItem;)Lnet/minecraft/resources/ResourceLocation;
+       8: areturn
+
+  public net.minecraft.resources.ResourceLocation getModelResource(software.bernie.geckolib.animatable.GeoAnimatable, software.bernie.geckolib.renderer.GeoRenderer);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: checkcast     #127                // class io/redspace/ironsspellbooks/item/armor/ExtendedArmorItem
+       5: aload_2
+       6: invokevirtual #136                // Method getModelResource:(Lio/redspace/ironsspellbooks/item/armor/ExtendedArmorItem;Lsoftware/bernie/geckolib/renderer/GeoRenderer;)Lnet/minecraft/resources/ResourceLocation;
+       9: areturn
+
+  private void lambda$variants$0(java.lang.String, net.minecraft.resources.ResourceLocation);
+    Code:
+       0: aload_0
+       1: getfield      #45                 // Field modelVariants:Ljava/util/Map;
+       4: aload_1
+       5: new           #83                 // class io/redspace/ironsspellbooks/entity/armor/GenericArmorModel$ModelVariantResult
+       8: dup
+       9: aload_2
+      10: iconst_0
+      11: invokespecial #102                // Method io/redspace/ironsspellbooks/entity/armor/GenericArmorModel$ModelVariantResult."<init>":(Lnet/minecraft/resources/ResourceLocation;Z)V
+      14: invokeinterface #105,  3          // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+      19: pop
+      20: return
+
+  static {};
+    Code:
+       0: ldc           #3                  // String irons_spellbooks
+       2: ldc           #140                // String animations/wizard_armor_animation.json
+       4: invokestatic  #7                  // Method net/minecraft/resources/ResourceLocation.fromNamespaceAndPath:(Ljava/lang/String;Ljava/lang/String;)Lnet/minecraft/resources/ResourceLocation;
+       7: putstatic     #124                // Field ANIMATION:Lnet/minecraft/resources/ResourceLocation;
+      10: return
+}

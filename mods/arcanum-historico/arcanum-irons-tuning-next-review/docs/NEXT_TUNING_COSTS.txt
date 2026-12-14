@@ -1,0 +1,61 @@
+ARCANUM — CATÁLOGO DE TUNING DO PRÓXIMO LOTE
+
+Cópia isolada: arcanum-irons-tuning-next-review.
+Escopo desta frente: quatro classes novas e este documento. FireballTuning e
+FireballManaCost existentes foram preservados sem alterações.
+Não houve compilação, testes, edição do core/perfil, bootstrap, UI ou controllers.
+
+IDs editáveis e constantes de TuningCatalog:
+  FIREBALL_ID        arcanum:fireball
+  CRUSH_ID           arcanum:crush
+  HURRICANE_ID       arcanum:hurricane
+  FIRE_HURRICANE_ID  arcanum:fire_hurricane
+
+CRUSH
+CrushTuning(size, range), DEFAULT=(1,1), fromMap()/toMap().
+Requests têm exatamente size e range; speed é rejeitado.
+Size 0.5..2.0, range 0.5..3.0; passo 0.1, padrão 1.0.
+Size descreve corpo/raio limitado de impacto; range, aquisição inicial.
+Validação reutiliza FireballTuning(size,1,range) para compartilhar bounds,
+finite, passo e normalização; requests inválidos nunca recebem clamp.
+CrushManaCost.calculate(baseIronMana, CrushTuning):
+  ceil(baseIronMana * (0.5 + 0.5 * size^2 * range)).
+Inteiros dos décimos: base*(1000+sizeTicks^2*rangeTicks), teto sobre 2000.
+
+HURRICANE E FIRE HURRICANE
+HurricaneTuning(size, speed, range), DEFAULT=(1,1,1), fromMap()/toMap().
+Requests têm exatamente size, speed e range.
+Size/speed 0.5..2.0, range 0.5..3.0; passo 0.1, padrão 1.0.
+Validação reutiliza FireballTuning integralmente.
+O catálogo reutiliza FireballManaCost para os dois IDs:
+  ceil(baseIronMana * (0.5 + 0.5 * size^2 * speed * range)).
+Cada spell/controlador fornece sua própria base Iron's configurada.
+A transformação por absorção de fogo não é uma nova quote/conjuração/débito.
+
+REGRAS COMUNS
+As definições acima são o contrato de balanceamento aprovado do Arcanum,
+não limites ou equivalências presumidos da implementação nativa Iron's.
+Base nativa <=0 preserva custo 0; positiva mínimo1, saturação Integer.MAX_VALUE.
+Não há base hardcoded no catálogo nem nos dois cálculos.
+Aritmética inteira evita custo adicional por imprecisão de doubles.
+Exemplos apenas ilustrativos com base60:
+  Crush default60; mínimo(0.5,0.5)=34; máximo(2,3)=390.
+  Fireball/Hurricane default60; mínimo(0.5,0.5,0.5)=32; máximo(2,2,3)=750.
+
+API ESTÁVEL DE TuningCatalog
+isSupported(ResourceLocation) -> boolean.
+defaults(id) -> SpellParameters.
+validate(id, SpellParameters) -> SpellParameters canônicos ou IllegalArgumentException.
+descriptors(id) -> List<TuningStatePayload.ParameterDescriptor> imutável,
+  ordenada size/range em Crush, size/speed/range nos demais; unit=multiplier.
+quote(id, int nativeBase, SpellParameters) -> int.
+effectiveSaved(id, BookSpellTuning) -> SpellParameters.
+
+SALVOS E READ-ONLY
+Known salvo ausente/inválido usa defaults somente na leitura; não regrava livro.
+Desconhecido: isSupported=false, defaults=EMPTY, descriptors=[], validate rejeita;
+quote retorna base nativa não-negativa e effectiveSaved preserva parâmetros
+desconhecidos salvos. Não altera IDs desconhecidos ou schemas futuros.
+A autorização de escrita/schema atual continua responsabilidade da TuningService.
+Snapshots, identidade física, cotação servidor, preparo e único débito continuam
+nos serviços/spells existentes; este catálogo não debita mana nem concede XP.

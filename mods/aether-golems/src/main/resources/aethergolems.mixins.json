@@ -1,0 +1,8 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "dev.aetherfall.golems.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": ["ItemInHandLayerMixin", "LivingEntityRendererMixin", "GameRendererMixin"],
+  "injectors": { "defaultRequire": 1 }
+}

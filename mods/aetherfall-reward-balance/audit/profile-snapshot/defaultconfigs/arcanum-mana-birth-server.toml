@@ -1,0 +1,57 @@
+#Natural mana is assigned once per UUID and world. Existing characters keep their saved potential.
+#Weights are relative and normalized. Defaults total 100: 0.5% no mana, 15% weak, 78% common, 5% high, 1.5% exceptional.
+#If all weights are zero, the default distribution is used.
+[birth]
+	# Default: 0.5
+	# Range: 0.0 ~ 10000.0
+	noManaWeight = 0.5
+	# Default: 15.0
+	# Range: 0.0 ~ 10000.0
+	weakWeight = 15.0
+	# Default: 78.0
+	# Range: 0.0 ~ 10000.0
+	commonWeight = 78.0
+	# Default: 5.0
+	# Range: 0.0 ~ 10000.0
+	highWeight = 5.0
+	# Default: 1.5
+	# Range: 0.0 ~ 10000.0
+	exceptionalWeight = 1.5
+	# Default: 20
+	# Range: 1 ~ 1000000
+	weakMinimum = 20
+	# Default: 79
+	# Range: 1 ~ 1000000
+	weakMaximum = 79
+	# Default: 80
+	# Range: 1 ~ 1000000
+	commonMinimum = 80
+	# Default: 200
+	# Range: 1 ~ 1000000
+	commonMaximum = 200
+	# Default: 201
+	# Range: 1 ~ 1000000
+	highMinimum = 201
+	# Default: 500
+	# Range: 1 ~ 1000000
+	highMaximum = 500
+	# Default: 501
+	# Range: 1 ~ 1000000
+	exceptionalMinimum = 501
+	# Default: 1000
+	# Range: 1 ~ 1000000
+	exceptionalMaximum = 1000
+
+#Compensation for characters permanently born without mana.
+#Damage and movement bonuses multiply the physical attack/movement attributes. No mana is granted.
+[noMana]
+	# Default: 0.3
+	# Range: 0.0 ~ 10.0
+	physicalDamageBonus = 0.3
+	# Default: 0.15
+	# Range: 0.0 ~ 2.0
+	movementSpeedBonus = 0.15
+	#1.5 grants 50% faster Passive Skill Tree point progression.
+	# Default: 1.5
+	# Range: 1.0 ~ 10.0
+	skillPointGainMultiplier = 1.5

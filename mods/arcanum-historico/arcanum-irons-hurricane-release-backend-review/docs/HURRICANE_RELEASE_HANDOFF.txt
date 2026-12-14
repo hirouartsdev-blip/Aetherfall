@@ -1,0 +1,46 @@
+ARCANUM — BACKEND MÍNIMO DE RELEASE DO FURACÃO
+Data: 2026-10-12. Próxima etapa, somente integração seletiva após lease0.4.6.
+
+BASE IMUTÁVEL
+Core0.4.5 SHA A58FBCBB7ECD993183C2569C3D0DEB62A37DB1DDF91B2BFC973DA4186D316404.
+SourcesJar0.4.5 SHA BE803E42354BD2A1EEE52A23F06E8CFDCA19674CE5599C27D4955FC50951DF2F.
+TuningService original SHA A80D08E788CC8BCCCCA5E2B94BCDD62FC1E34F6F869B48466518C89FB66D44F7.
+17 fontes tuning extraídos do sourcesJar; somente TuningService alterado, outros16 byte-idênticos.
+Não usa a revisão1.4, provider de conhecimento, catálogo/PST novo ou Wind.
+
+API REAL, PACOTE dev.arcanum.irons.tuning
+TuningService.validateCharging(ServerPlayer player, TuningCastSnapshot snapshot): boolean.
+Valida estado/book físico/UUID/revisão/nível base e casting nativo BOOK para arcanum:hurricane ou arcanum:fire_hurricane. Ignora a exigência de timer<=0. É STATE-ONLY: não cobra nem exige saldo; pode compor o predicado após pagamento sem exigir a mana uma segunda vez.
+
+TuningService.executeReleasedCast(AbstractSpell spell, Level world, ServerPlayer player,
+ TuningCastSnapshot snapshot, CastSource source, boolean triggerCooldown,
+ BooleanSupplier releaseStillValid): boolean.
+Disponível somente para os dois IDs H/HF e BOOK. Native Fireball não entra neste helper. O método normal executeNativeCast mantém a exigência de timer terminado e sua política anterior.
+
+RESPONSABILIDADE DA MECÂNICA
+O controller/handler RELEASE autenticado é dono da sessão, castId, dimensão, slot real congelado, início/min12ticks, fase RELEASING única, keepalive/timeout e canLaunch (chunks/LOS/posição/limites). Não há segunda sessão de carga no backend.
+releaseStillValid é exclusivamente servidor, read-only, relacionado a essa mesma sessão/castId. Deve verificar esses requisitos antes/depois de eventos e pagamento. Não deve exigir saldo após pagamento; o helper cuida da suficiência antes de debitar. validateCharging pode ser usado dentro dele.
+Callback automático, timer0, timeout, morte, ABORT e cancelled=true nunca fabricam RELEASE nem invocam o helper. A ponte LONG/saturação em1 e os controles de entrada pertencem à mecânica, sem debitar durante preparo.
+Somente o dono do RELEASE genuíno encerra o casting original uma vez após resultado, com cancelamento em falha. Não chamar super.castSpell depois do helper. Um retorno falso de replay/reentrada não autoriza cancelar outra sessão.
+onCast exige mayApplyEffect antes de consumeEffect; consumo duplicado retorna sem invalidar o callback legítimo.
+
+OPERAÇÃO ÚNICA
+O adapter foi fatorado em uma rotina privada compartilhada. Não há dois pipelines de cobrança. Mantém um SpellOnCastEvent, um setMana/SyncMana, um onCast e um cooldown/pacote de sucesso quando aceito.
+Inicialmente mundo/source/spell/snapshot/saldo e predicado são validados sob COMMITTING. Reentrada retorna antes de finally. RELEASE inválido antes de assumir o cast não limpa snapshot/REJECT/EFFECT_PERMITS do dono.
+Após assumir: preço e nível do evento devem continuar congelados; estado/saldo/predicado são rechecados antes de setMana. ChangeManaEvent cancelado/alterado não concede efeito. Depois do débito, estado e predicado são rechecados sem nova suficiência de mana.
+A permissão mayApplyEffect só existe em torno do onCast legítimo, após resultado exato da cobrança. Invalidação após pagamento pode impedir o efeito; não há refund automático ou reserva paralela.
+No finally RELEASE, remove somente o permit desse castId; não marca outro snapshot como rejeitado se um listener substituiu a sessão. clearCast já é específico do snapshot. Flag/completion do caminho normal permanecem anteriores.
+Custos/IDs/parâmetros dos Furacões continuam existentes: base40/60 e fórmula size/speed/range atual, inclusive base nativa0 legítima. Nenhuma mutação de TuningCatalog ou mana persistente.
+
+ENTREGA / MERGE
+hurricane-release.patch é o delta canônico. reference/TuningService.java serve apenas para comparação/compilação, nunca substituição wholesale no staging.
+Hunks: import BooleanSupplier; validateCharging + isReleasedSpell; overload privado do state validator controlando somente timer; executeReleasedCast + validRelease/validateCommit; execução compartilhada; cleanup RELEASE específico.
+No merge após freeze, preservar todos os guards e alterações0.4.6 do writer em TuningService, TuningCatalog, ArcanumItems/native lifecycle. Acrescentar o overload de validação à implementação corrente sem substituir seu corpo pelos guards antigos. Não copiar a pasta tuning inteira.
+Sem registro, payload, item, mixin ou dependência runtime novo neste backend. A ponte input/controller/visual é outro delta. Biblioteca JAR não é mod instalável e não deve ser incorporada ao pacote gameplay como segunda cópia do backend.
+
+COMPILAÇÃO E LIMITES
+compileJava/jar/sourcesJar --offline PASS43s, uma única compilação desta extensão. Biblioteca arcanum_irons_tuning-0.2.0-hurricane-release1.jar SHA D574A233B060DBFD2947CD1E92EADDD52397F64C0BB79498E6B0E133D2173BE7.
+Source final TuningService SHA15C67EB7BA899078685BBA076C66B72F601555668A43E54EDBCB4F00F77C45FB.
+Revisão independente estática confirmou única rotina de pagamento, política one-shot preservada e rejeição inicial/reentrante sem consumir dono. A proteção adicional de cleanup por castId também foi conferida.
+Nenhum teste, Minecraft, captura, staging ou perfil foi alterado. Compilação não prova o input RELEASE, aplicação do hook de saturação, renderização ou multiplayer; dependem das entregas e QA correspondentes.
+Backend1.4/1.4.1 permanece HELD; canalização de vento permanece em fila, sem código/build desse lote.

@@ -1,0 +1,163 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev' version '2.0.141'
+}
+
+group = 'dev.arcanum'
+version = "${minecraft_version}-${mod_version}"
+base.archivesName = 'arcanum'
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+java.withSourcesJar()
+repositories { mavenCentral() }
+dependencies {
+    // Original installed mods are external dependencies; never bundled in Arcanum.
+    implementation fileTree(dir: 'local-mods', include: ['*.jar'])
+}
+// Isolated server acceptance code is loaded only by development runs, never by the production JAR.
+sourceSets {
+    editorProbe {
+        compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
+        runtimeClasspath += sourceSets.main.output + sourceSets.main.runtimeClasspath
+    }
+}
+neoForge {
+    version = project.neo_version
+    runs {
+        dedicated {
+            server()
+            gameDirectory = file('runs/dedicated-0.4.6')
+            programArgument '--nogui'
+            systemProperty 'arcanum.startupProbe', providers.gradleProperty('startupProbe').getOrElse('false')
+            systemProperty 'arcanum.nativeBookProbe', providers.gradleProperty('nativeBookProbe').getOrElse('false')
+            systemProperty 'arcanum.portalProbe', providers.gradleProperty('portalProbe').getOrElse('false')
+            systemProperty 'arcanum.spellColorProbe', providers.gradleProperty('spellColorProbe').getOrElse('false')
+            systemProperty 'arcanum.spellVisualProbe', providers.gradleProperty('spellVisualProbe').getOrElse('false')
+            systemProperty 'arcanum.editorProbe', providers.gradleProperty('editorProbe').getOrElse('false')
+            systemProperty 'arcanum.editorReferenceDir', file('reference').absolutePath
+        }
+        client {
+            client()
+            gameDirectory = file('runs/client-0.4.6')
+            programArguments.addAll('--width', '1280', '--height', '720')
+            systemProperty 'arcanum.startupProbe', providers.gradleProperty('startupProbe').getOrElse('false')
+        }
+    }
+    mods { arcanum { sourceSet sourceSets.main; sourceSet sourceSets.editorProbe } }
+}
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
+// The executable acceptance checks use Minecraft NBT and the same mapped classes as the mod.
+sourceSets.test.compileClasspath += sourceSets.main.compileClasspath
+sourceSets.test.runtimeClasspath += sourceSets.main.compileClasspath
+tasks.register('p0FamiliarAcceptance', JavaExec) {
+    dependsOn tasks.named('testClasses')
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'dev.arcanum.irons.manafamiliar.ManaFamiliarAcceptance'
+}
+tasks.register('manaBirthAcceptance', JavaExec) {
+    dependsOn tasks.named('testClasses')
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'dev.arcanum.irons.manabirth.ManaBirthAcceptance'
+}
+tasks.register('noManaSkillProgressAcceptance', JavaExec) {
+    dependsOn tasks.named('testClasses')
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'dev.arcanum.irons.nomanaskill.NoManaSkillProgressAcceptance'
+}
+tasks.register('manaFamiliarIdleAcceptance', JavaExec) {
+    dependsOn tasks.named('testClasses')
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'dev.arcanum.irons.client.manafamiliar.ManaFamiliarIdleAcceptance'
+}
+tasks.register('manaFamiliarPlayerPoseAcceptance', JavaExec) {
+    dependsOn tasks.named('testClasses')
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'dev.arcanum.irons.client.manafamiliar.ManaFamiliarPlayerPoseAcceptance'
+}
+tasks.register('manaFamiliarScaleAcceptance', JavaExec) {
+    dependsOn tasks.named('testClasses')
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'dev.arcanum.irons.client.manafamiliar.ManaFamiliarScaleAcceptance'
+}
+tasks.register('p0TrailAcceptance', JavaExec) {
+    dependsOn tasks.named('testClasses')
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'dev.arcanum.irons.client.color.ManaFireballTrailColorAcceptance'
+}
+tasks.register('manaAffinityAcceptance', JavaExec) {
+    dependsOn tasks.named('testClasses')
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'dev.arcanum.irons.manacolor.ManaAffinityAcceptance'
+}
+tasks.register('darkManaPaletteAcceptance', JavaExec) {
+    dependsOn tasks.named('testClasses')
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'dev.arcanum.irons.manacolor.DarkManaPaletteAcceptance'
+}
+tasks.register('manaFamiliarColorAcceptance', JavaExec) {
+    dependsOn tasks.named('testClasses')
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'dev.arcanum.irons.client.manafamiliar.ManaFamiliarColorAcceptance'
+}
+
+tasks.register('portalTuningAcceptance', JavaExec) {
+    dependsOn tasks.named('testClasses')
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'dev.arcanum.irons.nativeportal.PortalTuningAcceptance'
+}
+
+tasks.register('legacyFireballAcceptance', JavaExec) {
+    dependsOn tasks.named('testClasses')
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'dev.arcanum.irons.tuning.LegacyFireballMigrationAcceptance'
+}
+tasks.register('nativeScalarAcceptance', JavaExec) {
+    dependsOn tasks.named('testClasses')
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'dev.arcanum.irons.nativescalars.NativeScalarAcceptance'
+}
+tasks.register('nativeAddonAcceptance', JavaExec) {
+    dependsOn tasks.named('testClasses')
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'dev.arcanum.irons.nativeaddons.NativeAddonValuesAcceptance'
+}
+tasks.register('nativeTuningContractAcceptance', JavaExec) {
+    dependsOn tasks.named('testClasses')
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'dev.arcanum.irons.nativetuning.NativeTuningContractAcceptance'
+}
+
+tasks.register('spellColorContextAcceptance', JavaExec) {
+    dependsOn tasks.named('testClasses')
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'dev.arcanum.irons.manacolor.spell.SpellManaColorContextAcceptance'
+}
+
+tasks.register('spellManaRenderAcceptance', JavaExec) {
+    dependsOn tasks.named('testClasses')
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'dev.arcanum.irons.client.color.spell.SpellManaRenderAcceptance'
+}
+tasks.register('fireballFixtures', Copy) {
+    outputs.upToDateWhen { false }
+    from(zipTree(file('local-mods/irons_spellbooks-1.21.1-3.16.3.jar'))) {
+        include 'assets/irons_spellbooks/textures/particle/fiery_smoke_*.png'
+        include 'assets/irons_spellbooks/textures/particle/dragon_fire_*.png'
+        include 'assets/irons_spellbooks/textures/entity/fireball/fireball_core.png'
+        include 'assets/irons_spellbooks/textures/entity/fireball/fire_0.png'
+    }
+    into layout.buildDirectory.dir('validation/native-fixtures')
+}
+tasks.register('fireballColorAcceptance', JavaExec) {
+    dependsOn tasks.named('testClasses')
+    dependsOn tasks.named('fireballFixtures')
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'dev.arcanum.irons.client.color.ManaFireballCompleteAcceptance'
+    args layout.buildDirectory.dir('validation/native-fixtures/assets/irons_spellbooks/textures/particle').get().asFile.absolutePath
+}
+tasks.named('processResources', ProcessResources) {
+    inputs.property('version', project.version)
+    filesMatching('META-INF/neoforge.mods.toml') { expand(version: project.version) }
+}
+tasks.named('jar', Jar) {
+    manifest.attributes('Implementation-Title': 'Arcanum', 'Implementation-Version': project.version)
+}

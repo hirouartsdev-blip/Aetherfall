@@ -1,0 +1,34 @@
+OFFLINE INVENTORY - CURRENT INSTALLED ICE AND FIRE
+
+Gorgon / Medusa
+- Java model: com.iafenvoy.iceandfire.render.model.GorgonModel
+- Renderer: GorgonEntityRenderer; feature layer: GorgonEyesFeatureRenderer.
+- Required body states: textures/entity/gorgon/gorgon_passive.png,
+  gorgon_active.png, gorgon_decapitated.png, gorgon_eyes.png.
+- Separate severed-head textures: head_active.png and head_inactive.png.
+- stone_player.png also lives in this directory; review separately.
+
+Dragons
+- Fire and Ice use DragonBaseEntityRenderer; Lightning uses
+  LightningDragonEntityRenderer. All three use Uranus TabulaModel.
+- Each has four colors x five ages/stages x awake/sleeping/eyes states,
+  plus gender overlays, eggs, skeletons and breath/other related assets.
+- Animator pathways: FireDragonTabulaModelAnimator,
+  IceDragonTabulaModelAnimator, LightningTabulaDragonAnimator.
+- A resource pack can change the PNGs. Model and pose review must use
+  the actual Tabula geometry and animator, not an Iron's armor mesh.
+- Exact275dragon/gorgon-relatedPNGpaths are saved in original-assets.json;
+  this broad count includes dragon armor, banners, shields and arrow.
+
+Pixie findings for the current priority
+- Natural and effective entity colors are0..4 (five): getColor clamps0..4.
+- Five32x32PNGs exist and were extracted unchanged into
+  preview/pixie-remaster/original-textures/.
+- Renderer declares an unused pixie_5 path but no such PNG is present in
+  installed mods or resourcepacks. Do not describe six natural variants.
+- No separate glow PNG: same pixie atlas is redrawn through eyes RenderLayer.
+- Original geometry, exactUVlayout and staticviews are saved beside the
+  extracted textures. Source uses JavaYdown and parent-relative pivots;
+  original-pixie-model.json records this coordinate system explicitly.
+- Renderer draws static neutral pose and alpha cutout, not Minecraft glow,
+  translucent blending, shaders, animation or gameplay.

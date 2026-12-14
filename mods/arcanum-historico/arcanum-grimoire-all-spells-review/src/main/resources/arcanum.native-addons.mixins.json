@@ -1,0 +1,27 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "dev.arcanum.irons.nativeaddons.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "MaelstromTuningMixin",
+    "TempestsGraspTuningMixin",
+    "DownburstTuningMixin",
+    "GyroscopicSpinTuningMixin",
+    "StasisLockTuningMixin",
+    "KineticBarrierTuningMixin",
+    "ElasticTetherTuningMixin",
+    "PuppetChainsTuningMixin",
+    "WindJumpTuningMixin",
+    "TornadoTuningMixin",
+    "IronSlashTuningMixin",
+    "AeropicTuningMixin",
+    "AlmightyPushTuningMixin",
+    "WindBladeTuningMixin",
+    "TailwindTuningMixin",
+    "PuppetChainsCallbackGuardMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "dev.arcanum.irons.nativefireball.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "NativeSpellLifecycleMixin",
+    "NativeFireballSpawnMixin",
+    "NativeMagicFireballMixin",
+    "NativeFireballMotionMixin"
+  ],
+  "client": [
+    "NativeFireballSizeRendererMixin"
+  ],
+  "injectors": { "defaultRequire": 1 }
+}

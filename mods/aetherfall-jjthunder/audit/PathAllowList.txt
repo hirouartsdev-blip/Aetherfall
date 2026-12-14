@@ -1,0 +1,18 @@
+Compiled from "SourceFile"
+public class net.minecraft.world.level.validation.PathAllowList implements java.nio.file.PathMatcher {
+  private static final org.slf4j.Logger LOGGER;
+  private static final java.lang.String COMMENT_PREFIX;
+  private final java.util.List<net.minecraft.world.level.validation.PathAllowList$ConfigEntry> entries;
+  private final java.util.Map<java.lang.String, java.nio.file.PathMatcher> compiledPaths;
+  public net.minecraft.world.level.validation.PathAllowList(java.util.List<net.minecraft.world.level.validation.PathAllowList$ConfigEntry>);
+  public java.nio.file.PathMatcher getForFileSystem(java.nio.file.FileSystem);
+  public boolean matches(java.nio.file.Path);
+  public static net.minecraft.world.level.validation.PathAllowList readPlain(java.io.BufferedReader);
+  private static java.util.stream.Stream lambda$readPlain$5(java.lang.String);
+  private java.nio.file.PathMatcher lambda$getForFileSystem$4(java.nio.file.FileSystem, java.lang.String);
+  private static boolean lambda$getForFileSystem$3(java.util.List, java.nio.file.Path);
+  private static boolean lambda$getForFileSystem$2(java.nio.file.Path);
+  private static boolean lambda$getForFileSystem$1(java.nio.file.Path);
+  private static java.nio.file.PathMatcher lambda$getForFileSystem$0(java.nio.file.FileSystem, net.minecraft.world.level.validation.PathAllowList$ConfigEntry);
+  static {};
+}

@@ -1,0 +1,9 @@
+HIRO 1.21.1 COMPILE HOTFIX 01
+
+Correção aplicada após erro de build em common:compileJava:
+- PixieEntity.java chamava PixieEntity.isPixieFlower(ItemStack), mas o helper não existia.
+- Adicionado método public static boolean isPixieFlower(ItemStack stack).
+- O método considera flor quando o ItemStack é um BlockItem cujo BlockState padrão pertence a BlockTags.FLOWERS.
+
+Motivo:
+- A lógica portada de jardinagem/coleta da fada usa esse helper para decidir quando ela está carregando uma flor para plantar ou devolver ao modo casa.

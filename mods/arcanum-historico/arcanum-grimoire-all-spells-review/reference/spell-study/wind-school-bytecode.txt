@@ -1,0 +1,31 @@
+Compiled from "WindSchool.java"
+public final class com.ironsable.compat.WindSchool {
+  private static final java.lang.String WIND_MODID;
+
+  private static final net.minecraft.resources.ResourceLocation WIND;
+
+  private com.ironsable.compat.WindSchool();
+    Code:
+       0: aload_0
+       1: invokespecial #1                  // Method java/lang/Object."<init>":()V
+       4: return
+
+  public static net.minecraft.resources.ResourceLocation orEvocation();
+    Code:
+       0: invokestatic  #7                  // Method net/neoforged/fml/ModList.get:()Lnet/neoforged/fml/ModList;
+       3: ldc           #15                 // String wind_spellbooks
+       5: invokevirtual #17                 // Method net/neoforged/fml/ModList.isLoaded:(Ljava/lang/String;)Z
+       8: ifeq          17
+      11: getstatic     #21                 // Field WIND:Lnet/minecraft/resources/ResourceLocation;
+      14: goto          20
+      17: getstatic     #25                 // Field io/redspace/ironsspellbooks/api/registry/SchoolRegistry.EVOCATION_RESOURCE:Lnet/minecraft/resources/ResourceLocation;
+      20: areturn
+
+  static {};
+    Code:
+       0: ldc           #15                 // String wind_spellbooks
+       2: ldc           #30                 // String wind
+       4: invokestatic  #32                 // Method net/minecraft/resources/ResourceLocation.fromNamespaceAndPath:(Ljava/lang/String;Ljava/lang/String;)Lnet/minecraft/resources/ResourceLocation;
+       7: putstatic     #21                 // Field WIND:Lnet/minecraft/resources/ResourceLocation;
+      10: return
+}

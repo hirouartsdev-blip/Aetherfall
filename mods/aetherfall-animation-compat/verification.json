@@ -1,0 +1,21 @@
+{
+  "checks": {
+    "emf_compat_core_sha512": true,
+    "emf_compat_core_zip": true,
+    "emf_compat_better_combat_sha512": true,
+    "emf_compat_better_combat_zip": true,
+    "compatibility_flags_enabled": true,
+    "punchy_native_takeover_disabled": true,
+    "combat_first_person_arms_enabled": true,
+    "combat_first_person_mode_auto": true,
+    "only_one_existing_combat_setting_changed": true,
+    "preserved:options.txt": true,
+    "preserved:config/punchy/punchy_config.json": true,
+    "preserved:config/entity_model_features.json": true,
+    "preserved:config/entity_texture_features.json": true,
+    "preserved:config/iris.properties": true,
+    "fresh_moves_not_simultaneously_active": true
+  },
+  "static_checks_passed": true,
+  "runtime_visual_test": "pending_full_game_restart"
+}
