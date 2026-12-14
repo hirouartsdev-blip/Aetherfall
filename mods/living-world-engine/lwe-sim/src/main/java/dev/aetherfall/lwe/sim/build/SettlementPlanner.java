@@ -92,6 +92,12 @@ public final class SettlementPlanner {
      */
     public static Optional<Building> next(Settlement s, Blueprints bp, int residents, Key species, Optional<Key> wood,
                                           Predicate<BuildingPlan> feasible, SplittableRandom random, long now) {
+        return next(s, bp, residents, species, wood, feasible, random, now, (ox, oz, w, d, r) -> true);
+    }
+
+    /** Como o anterior, só em lotes que passam em {@code lot} (fora dos que o mundo já recusou). */
+    public static Optional<Building> next(Settlement s, Blueprints bp, int residents, Key species, Optional<Key> wood,
+                                          Predicate<BuildingPlan> feasible, SplittableRandom random, long now, LotCheck lot) {
         if (s.activeBuilding().filter(b -> !b.parked()).isPresent()) return Optional.empty();
         Optional<Need> need = need(s, bp, residents, species);
         if (need.isEmpty()) return Optional.empty();
@@ -115,7 +121,8 @@ public final class SettlementPlanner {
         options.sort(fresh.thenComparing(residents < 10 ? byPriority.thenComparing(cost) : byPriority.reversed().thenComparing(cost)));
         for (BuildingPlan p : options) {
             Optional<Key> used = bp.plan(p.id()).filter(orig -> orig != p).isPresent() ? Blueprints.woodFor(p, wood) : Optional.empty();
-            Optional<Building> placed = place(s, p, random, now, used);
+            Optional<Building> placed = spot(s, p, random, null, lot)
+                    .map(v -> Building.planned(new UUID(random.nextLong(), random.nextLong()), p, v[0], v[1], v[2], now, used));
             if (placed.isPresent()) {
                 s.buildings().add(placed.get());
                 return placed;
@@ -131,7 +138,7 @@ public final class SettlementPlanner {
     }
 
     /** Quantos lotes, no máximo, são examinados numa mudança de lugar (cada exame lê blocos do mundo). */
-    static final int MAX_RELOCATION_CHECKS = 24;
+    static final int MAX_RELOCATION_CHECKS = 40;
 
     /**
      * O terreno do lote não serve: procura outro lote livre que o lado do jogo aprove. A obra mantém o
@@ -176,6 +183,7 @@ public final class SettlementPlanner {
         int w = turned ? p.sizeZ() : p.sizeX(), d = turned ? p.sizeX() : p.sizeZ();
         int cx = (int) Math.floor(s.center().x()), cz = (int) Math.floor(s.center().z());
         double phase = random.nextDouble() * Math.PI * 2;
+        List<int[]> spots = new ArrayList<>();
         for (int ring = PLAZA + 2; ring + Math.max(w, d) <= s.radius(); ring += 2) {
             int slots = Math.max(8, ring);
             for (int k = 0; k < slots; k++) {
@@ -185,9 +193,14 @@ public final class SettlementPlanner {
                 int ox = mx - w / 2, oz = mz - d / 2;
                 if (!inside(s, ox, oz, w, d, cx, cz)) continue;
                 boolean free = s.buildings().stream().noneMatch(b -> b != ignore && b.overlaps(ox, oz, w, d, GAP));
-                if (free && check.ok(ox, oz, w, d, rotation)) return Optional.of(new int[] {ox, oz, rotation});
+                if (free) spots.add(new int[] {ox, oz});
             }
         }
+        // Mudando de lugar (o terreno perto do primeiro lote não serviu): os lotes a examinar vêm espalhados
+        // pela vila toda, não só o anel seguinte, que costuma ter o mesmo morro ou a mesma mata.
+        if (ignore != null)
+            for (int i = spots.size() - 1; i > 0; i--) { int j = random.nextInt(i + 1); int[] t = spots.get(i); spots.set(i, spots.get(j)); spots.set(j, t); }
+        for (int[] v : spots) if (check.ok(v[0], v[1], w, d, rotation)) return Optional.of(new int[] {v[0], v[1], rotation});
         return Optional.empty();
     }
 

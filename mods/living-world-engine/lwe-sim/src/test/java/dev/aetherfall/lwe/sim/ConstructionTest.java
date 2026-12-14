@@ -312,4 +312,30 @@ class ConstructionTest {
         assertEquals(s.stockpile().count(BREAD) > 0, true, "comida não sai");
         assertEquals(0, w.makeRoom(s, 0), "com espaço, não joga mais nada fora");
     }
+
+    @Test
+    void aBuildingWithNoGoodLotIsUndoneAndItsMaterialComesBack() {
+        WorldSim w = world(29, hut(2));
+        Settlement s = settlement(w, "Morro", MOSSFANG_CLAN, 0, 0);
+        s.setSurvey(FOREST_BEACH);
+        Key[] jobs = {BUILDER, BUILDER, FARMER, FARMER};
+        for (int i = 0; i < jobs.length; i++) assertTrue(w.assignProfession(resident(w, s, "m" + i, GOBLIN), jobs[i]));
+        w.foundingKit(s, BREAD, 12, 0);
+        for (int d = 0; d < 4 && s.buildings().isEmpty(); d++)
+            run(w, (long) d * SimTime.TICKS_PER_DAY + (d == 0 ? 0 : 1), (long) (d + 1) * SimTime.TICKS_PER_DAY);
+        assertFalse(s.buildings().isEmpty(), "planejaram a primeira casa");
+        Building b = s.buildings().get(0);
+        for (int day = 4; day < 9 && b.delivered().getOrDefault(PLANKS, 0) == 0; day++)
+            run(w, (long) day * SimTime.TICKS_PER_DAY + 1, (long) (day + 1) * SimTime.TICKS_PER_DAY);
+        int sent = b.delivered().getOrDefault(PLANKS, 0);
+        assertTrue(sent > 0, "chegou madeira ao canteiro");
+        int before = s.stockpile().count(PLANKS);
+        int bx = b.x(), bz = b.z(), bw = b.sizeX(), bd = b.sizeZ();
+        assertFalse(w.relocate(s, b, (ox, oz, ww, dd, r) -> false, "morro", 10 * SimTime.TICKS_PER_DAY));
+        assertFalse(s.buildings().contains(b), "a obra sem lote bom foi desfeita");
+        assertEquals(before + sent, s.stockpile().count(PLANKS), "a madeira entregue voltou ao estoque");
+        assertTrue(w.badLot(s, bx, bz, bw, bd), "o lote recusado fica marcado");
+        var again = w.planBuilding(s, 10 * SimTime.TICKS_PER_DAY, new java.util.SplittableRandom(3));
+        again.ifPresent(n -> assertFalse(n.overlaps(bx, bz, bw, bd, 0), "a obra nova não volta ao lote recusado"));
+    }
 }

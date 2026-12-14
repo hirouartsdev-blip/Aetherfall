@@ -855,7 +855,7 @@ public final class WorldSim {
         int alive = (int) s.residentList().stream().filter(id -> data.personas.get(id).filter(Persona::alive).isPresent()).count();
         SettlementEconomy econ = economyOf(s);
         var b = dev.aetherfall.lwe.sim.build.SettlementPlanner.next(s, blueprints, alive, species.get(), regionalWood(s),
-                plan -> feasible(s, plan, econ), random, now);
+                plan -> feasible(s, plan, econ), random, now, (ox, oz, w, d, r) -> !badLot(s, ox, oz, w, d));
         b.ifPresent(x -> bus.publish(new SimEvents.BuildingPlanned(now, s.id(), x.id(), x.plan())));
         return b;
     }
@@ -885,12 +885,48 @@ public final class WorldSim {
      */
     public boolean relocate(Settlement s, dev.aetherfall.lwe.sim.build.Building b,
                             dev.aetherfall.lwe.sim.build.SettlementPlanner.LotCheck check, String why) {
+        return relocate(s, b, check, why, -1);
+    }
+
+    /**
+     * Como {@link #relocate(Settlement, dev.aetherfall.lwe.sim.build.Building,
+     * dev.aetherfall.lwe.sim.build.SettlementPlanner.LotCheck, String)}; sem lote bom e sem bloco no mundo,
+     * a obra é desfeita: o material entregue volta ao estoque e o lote fica marcado como ruim, para a vila
+     * escolher outra obra ou outro lugar no dia seguinte (teste no pack, 2026-12-14: obras paradas para sempre
+     * por árvore ou morro no lote).
+     */
+    public boolean relocate(Settlement s, dev.aetherfall.lwe.sim.build.Building b,
+                            dev.aetherfall.lwe.sim.build.SettlementPlanner.LotCheck check, String why, long now) {
         var plan = blueprints.plan(b.plan()).orElse(null);
         if (plan == null) return false;
+        List<int[]> bad = badLots.computeIfAbsent(s.id(), k -> new ArrayList<>());
+        bad.add(new int[] {b.x(), b.z(), b.sizeX(), b.sizeZ()});
         SplittableRandom random = new SplittableRandom(b.id().getLeastSignificantBits() ^ b.x() * 31L ^ b.z());
-        boolean moved = dev.aetherfall.lwe.sim.build.SettlementPlanner.relocate(s, b, plan, random, check);
-        if (!moved) b.block(why + " e nenhum outro lote livre serve");
-        return moved;
+        boolean moved = dev.aetherfall.lwe.sim.build.SettlementPlanner.relocate(s, b, plan, random, (ox, oz, w, d, r) -> {
+            if (badLot(s, ox, oz, w, d)) return false;
+            boolean ok = check.ok(ox, oz, w, d, r);
+            if (!ok) bad.add(new int[] {ox, oz, w, d});
+            return ok;
+        });
+        if (moved) return true;
+        if (b.placed() == 0 && now >= 0) {
+            b.delivered().forEach((k, n) -> { if (n > 0) stockIn(s, k, n, StockReason.RETURNED, now); });
+            s.buildings().remove(b);
+            buildingProgress.remove(b.id());
+            return false;
+        }
+        b.block(why + " e nenhum outro lote livre serve");
+        return false;
+    }
+
+    /** Lotes que o lado do jogo já recusou (árvore, morro, água), por vila. Só em memória: o terreno muda. */
+    private final Map<UUID, List<int[]>> badLots = new HashMap<>();
+
+    /** O lote cobre um lugar que o mundo já recusou? */
+    public boolean badLot(Settlement s, int ox, int oz, int w, int d) {
+        for (int[] l : badLots.getOrDefault(s.id(), List.of()))
+            if (ox < l[0] + l[2] && l[0] < ox + w && oz < l[1] + l[3] && l[1] < oz + d) return true;
+        return false;
     }
 
     /** Os materiais brutos da construção existem na região (ou já estão guardados)? */
@@ -947,9 +983,9 @@ public final class WorldSim {
             else {
                 var local = blueprints.withWood(p, regionalWood(s));
                 Optional<String> m = missing(s, local, econ);
-                if (m.isPresent() && local != p) m = missing(s, p, econ);
-                if (m.isEmpty()) { ok++; continue; }
-                r = m.get();
+                Optional<String> oak = m.isPresent() && local != p ? missing(s, p, econ) : m;
+                if (m.isEmpty() || oak.isEmpty()) { ok++; continue; }
+                r = local != p ? "com a madeira da região: " + m.get() + " / de carvalho: " + oak.get() : m.get();
             }
             why.add(p.id().path() + ": " + r);
         }

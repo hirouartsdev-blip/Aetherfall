@@ -248,6 +248,8 @@ public final class SettlementEconomy {
             r[10] += moved;
         }
         if (deliverOnly) return;
+        // Lote recusado no mundo (árvore, morro, bloco de jogador): a obra não anda no papel enquanto não muda de lugar.
+        if (!b.blocked().isEmpty()) return;
         float c = credits.getOrDefault(WorkKind.BUILD, 0f);
         int moved = BuildingAccess.advance(b, (int) (c * config.stepsPerBuilderHour()));
         spend(WorkKind.BUILD, moved / config.stepsPerBuilderHour());

@@ -79,7 +79,7 @@ public final class BuildPlacer {
         for (int n = 0; n < all.size() && quota > 0; n++) {
             if (!budget.hasTime()) return false;
             Settlement s = all.get((cursor + n) % all.size());
-            for (Building b : s.buildings()) {
+            for (Building b : List.copyOf(s.buildings())) { // a obra sem lote bom pode ser desfeita no meio
                 if (quota <= 0 || !budget.hasTime()) break;
                 if (b.toPlace() <= 0) continue;
                 quota -= work(s, b, quota, budget);
@@ -101,9 +101,12 @@ public final class BuildPlacer {
             Site site = dug ? evaluateDugout(level, bp.get(), b.x(), b.z(), b.rotation()) : evaluate(level, bp.get(), b.x(), b.z(), b.rotation());
             if (!site.ok()) {
                 boolean moved = sim.relocate(s, b, (ox, oz, w, d, r) -> loaded(level, ox, oz, w, d)
-                        && (dug ? evaluateDugout(level, bp.get(), ox, oz, r) : evaluate(level, bp.get(), ox, oz, r)).ok(), site.why());
+                        && (dug ? evaluateDugout(level, bp.get(), ox, oz, r) : evaluate(level, bp.get(), ox, oz, r)).ok(), site.why(),
+                        level.getGameTime());
+                boolean gone = !s.buildings().contains(b);
                 LivingWorld.LOG.info("Living World: obra {} em {} — lote ruim ({}), {}", b.plan(), s.name(), site.why(),
-                        moved ? "mudou para " + b.x() + ", " + b.z() : "parada");
+                        moved ? "mudou para " + b.x() + ", " + b.z() : gone ? "desfeita: material de volta ao estoque, a vila escolhe outra" : "parada");
+                if (gone) LweServer.get().ifPresent(LweServer::markDirty);
                 return 0;
             }
             b.site(site.y());
