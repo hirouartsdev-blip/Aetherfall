@@ -230,8 +230,29 @@ public final class Founder {
         }
         if (lo == Integer.MAX_VALUE) return Optional.of("só árvore no meio");
         if (hi - lo > MAX_SLOPE) return Optional.of("muito íngreme");
+        // Espaço para crescer: até ROOM_RADIUS do centro, boa parte do chão perto da altura do meio e seco.
+        // Sem isso o acampamento nascia num cume e a segunda casa nunca achava lote (teste no pack, 2026-12-14).
+        for (int dx = -ROOM_RADIUS; dx <= ROOM_RADIUS + 15; dx += 16) for (int dz = -ROOM_RADIUS; dz <= ROOM_RADIUS + 15; dz += 16)
+            if (!level.hasChunk((cx + Math.min(dx, ROOM_RADIUS)) >> 4, (cz + Math.min(dz, ROOM_RADIUS)) >> 4)) return Optional.of("área não carregada");
+        int mid = (lo + hi) / 2, good = 0, all = 0;
+        for (int dx = -ROOM_RADIUS; dx <= ROOM_RADIUS; dx += 4) for (int dz = -ROOM_RADIUS; dz <= ROOM_RADIUS; dz += 4) {
+            if (dx * dx + dz * dz > ROOM_RADIUS * ROOM_RADIUS) continue;
+            int x = cx + dx, z = cz + dz;
+            int top = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z);
+            all++;
+            BlockState g = level.getBlockState(new BlockPos(x, top - 1, z));
+            if (g.getFluidState().isEmpty() && Math.abs(top - mid) <= ROOM_STEP) good++;
+        }
+        if (good < all * ROOM_SHARE) return Optional.of("sem espaço plano em volta para as casas (" + good + " de " + all + " pontos)");
         return Optional.empty();
     }
+
+    /** Até onde do centro se procura chão para as casas seguintes. */
+    static final int ROOM_RADIUS = 28;
+    /** Diferença de altura que ainda conta como "mesmo nível" (a obra aplaina o resto). */
+    static final int ROOM_STEP = 4;
+    /** Parte dos pontos que precisa estar nesse nível. */
+    static final double ROOM_SHARE = 0.5;
 
     /** Bloco que só existe porque alguém o pôs: plantação, madeira trabalhada, porta, vidro, luz, baú e afins. */
     static boolean manMade(BlockState st) {
