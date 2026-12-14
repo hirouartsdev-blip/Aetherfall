@@ -91,6 +91,17 @@ a vila pede pedra-de-fogo, graveto e pena. Os coletores tiram pedra-de-fogo do c
 A munição dos canhões das naves continua vindo do pedregulho do estoque (2 pedregulhos por bala, feito pela parte das
 naves em `ShipSupply`); não foi mudado.
 
+## 3c. Pescador na economia (3.6)
+
+- Novo coletável `fish.json`: o levantamento da região conta a água em volta.
+- **A vila escolhe pescador sozinha**: com 6 moradores ou mais e água boa perto, um carregador (ou coletor, se
+  sobrarem pelo menos 2) vira pescador, se a espécie sabe pescar (Villager e Humano). Vila grande (20+) ou com fome
+  pode ter mais um. Despensa cheia: fica só um.
+- **Longe dos jogadores, o pescador traz peixe em números**: cerca de 2 por hora com bastante água, 7 bacalhaus para
+  3 salmões. Perto de um jogador, o corpo pesca de verdade com vara (isso já existia, `Fisher`).
+- Em aldeia pequena o pescador ajuda na obra metade do tempo (como o cozinheiro e o criador).
+- Coletor comum só pesca quando a vila passa fome.
+
 ## 4. Diplomacia: guerra rara, com motivo e consequência (4.1)
 
 **O ciclo.** neutro → tensão → guerra → trégua → negociação → paz → (aliança).
@@ -162,7 +173,7 @@ entram em trégua no primeiro dia.
 
 ## Testes
 
-- Simulação (JUnit, `./gradlew :lwe-sim:test`): `DepotTest` (5), `CaravanTest` (6), `DiplomacyTest` (9), `ArrowTest` (1) e o
+- Simulação (JUnit, `./gradlew :lwe-sim:test`): `DepotTest` (5), `CaravanTest` (6), `DiplomacyTest` (9), `ArrowTest` (1), `FishingEconomyTest` (2) e o
   `WarTest` ajustado (guerra declarada antes do ataque). Todos passam.
 - Dentro do jogo (GameTest, `./gradlew :lwe-neoforge:runGameTestServer`): `EconomyGameTests` — depósito com doação,
   aviso e ataque do guarda; caravana com corpo andando e burro de carga na guia.
@@ -170,7 +181,7 @@ entram em trégua no primeiro dia.
 ## O que falta (próximos passos desta área)
 
 - 3.4: comerciante da vila vender ao jogador com o preço da falta (tela de troca).
-- 3.6 pescador na economia em números; 3.8 Farmer's Delight;
+- 3.8 Farmer's Delight;
   3.9 Create.
 - 4.3 território com mapa por comando;
   4.4 cerco; 4.5 destruição e reconstrução; 4.6 conquista; 4.7 bandidos como facção sem terra; 4.8 jogador

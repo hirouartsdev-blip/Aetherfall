@@ -1118,7 +1118,7 @@ public final class WorldSim {
      * gente da coleta, do transporte e do comércio para plantar, criar e cozinhar.
      */
     public int rebalanceJobs(Settlement s) {
-        return rebalanceBuilders(s) + rebalanceFood(s);
+        return rebalanceBuilders(s) + rebalanceFood(s) + dev.aetherfall.lwe.sim.economy.FisherJobs.rebalance(this, s);
     }
 
     /** Com obra em andamento e ninguém construindo, 15% dos coletores e carregadores viram construtores. */
