@@ -83,6 +83,14 @@ diferentes melhora a relação** entre eles (pode virar aliança, ver abaixo).
 **Comandos.** `/lwe caravan list`, `/lwe caravan council` (a vila onde você está pensa em mandar agora),
 `/lwe caravan send <vila>`.
 
+## 3b. Flechas no estoque (3.7)
+
+A reserva do nível (flechas, pedra, madeira, ferro) agora é aberta em receitas, como as obras: faltam flechas →
+a vila pede pedra-de-fogo, graveto e pena. Os coletores tiram pedra-de-fogo do cascalho (novo coletável
+`flint.json`, 1 a cada 10 como no jogo), as galinhas dão pena, e o artesão faz as flechas na bancada.
+A munição dos canhões das naves continua vindo do pedregulho do estoque (2 pedregulhos por bala, feito pela parte das
+naves em `ShipSupply`); não foi mudado.
+
 ## 4. Diplomacia: guerra rara, com motivo e consequência (4.1)
 
 **O ciclo.** neutro → tensão → guerra → trégua → negociação → paz → (aliança).
@@ -154,7 +162,7 @@ entram em trégua no primeiro dia.
 
 ## Testes
 
-- Simulação (JUnit, `./gradlew :lwe-sim:test`): `DepotTest` (5), `CaravanTest` (6), `DiplomacyTest` (9) e o
+- Simulação (JUnit, `./gradlew :lwe-sim:test`): `DepotTest` (5), `CaravanTest` (6), `DiplomacyTest` (9), `ArrowTest` (1) e o
   `WarTest` ajustado (guerra declarada antes do ataque). Todos passam.
 - Dentro do jogo (GameTest, `./gradlew :lwe-neoforge:runGameTestServer`): `EconomyGameTests` — depósito com doação,
   aviso e ataque do guarda; caravana com corpo andando e burro de carga na guia.
@@ -162,7 +170,7 @@ entram em trégua no primeiro dia.
 ## O que falta (próximos passos desta área)
 
 - 3.4: comerciante da vila vender ao jogador com o preço da falta (tela de troca).
-- 3.6 pescador na economia em números; 3.7 flechas e munição de canhão no estoque; 3.8 Farmer's Delight;
+- 3.6 pescador na economia em números; 3.8 Farmer's Delight;
   3.9 Create.
 - 4.3 território com mapa por comando;
   4.4 cerco; 4.5 destruição e reconstrução; 4.6 conquista; 4.7 bandidos como facção sem terra; 4.8 jogador

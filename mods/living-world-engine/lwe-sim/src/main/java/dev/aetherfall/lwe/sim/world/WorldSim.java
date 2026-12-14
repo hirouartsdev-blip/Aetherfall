@@ -1089,10 +1089,13 @@ public final class WorldSim {
 
     /** Materiais que a aldeia precisa além do estoque normal (obras em andamento). */
     public Map<Key, Integer> demandOf(Settlement s) {
-        Map<Key, Integer> supplies = villages.suppliesMissing(s);
+        SettlementEconomy econ = economyOf(s);
+        // A reserva do nível também é aberta em receitas: flechas viram pedra-de-fogo, graveto e pena (item 3.7);
+        // assim os coletores buscam o que falta e os artesãos fabricam as flechas.
+        Map<Key, Integer> supplies = s.tier().supplies().isEmpty() ? new LinkedHashMap<>()
+                : blueprints.expand(villages.suppliesFor(s), k -> s.stockpile().count(k), econ::isRaw, here(s));
         var active = s.activeBuilding().orElse(null);
         if (active == null) return supplies;
-        SettlementEconomy econ = economyOf(s);
         Map<Key, Integer> need = new LinkedHashMap<>(active.remaining());
         Map<Key, Integer> out = new LinkedHashMap<>(blueprints.expand(need, k -> s.stockpile().count(k), econ::isRaw, here(s)));
         // Estações que faltam para alguma receita da cadeia (ex.: fornalha para o vidro) também viram pedido.
