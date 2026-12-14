@@ -76,10 +76,11 @@ Nenhum campo "hiro" do dragão é usado.
 - Cada magia custa o que o Iron's cobra do jogador; sem o Iron's, cada poção custa 20.
 - Sem mana para nenhuma magia que sabe, o mago **fica esgotado**: solta fumaça, respira pesado, larga a luta e
   recua. Só volta a lutar com metade da reserva.
-- **Recuperação igual à do jogador** quando o Aetherfall Mana Economy (mod do dono, no pack) está instalado: a
-  reserva enche em 8 horas reais; 1,5× descansando, 2× dormindo. O custo das magias também é o dele (o mod troca o
-  preço na fonte, `getManaCost`, e o mago lê de lá). Sem esse mod: recuperação rápida (1 a 16 por segundo).
-- Configuração `[mages] manaRegen` em `livingworld-beasts-server.toml`: AUTO (padrão), SCARCE ou FAST.
+- **Recuperação rápida** (decisão do dono, 2026-12-14: "não quero que um NPC leve 8 horas pra carregar mana [...]
+  às vezes o NPC morre antes de carregar 100%"): em luta 1 a 3 por segundo, em paz 4 a 8, dormindo 8 a 16 (conforme o
+  grau). O custo das magias é o do pack: com o Aetherfall Mana Economy, as magias ficam mais baratas também para o NPC
+  (o mod troca o preço na fonte, `getManaCost`, e o mago lê de lá).
+- Configuração `[mages] manaRegen` em `livingworld-beasts-server.toml`: FAST (padrão); SCARCE (8 horas, como o jogador) ou AUTO (SCARCE só com o Mana Economy) ficam como opção.
 - Não vai para o save: depois de reiniciar, todos acordam descansados.
 - Testes: `ManaTest` (simulação) e `aMageRunsOutOfMana` (no jogo, com e sem o Iron's).
 - **Atenção:** na rodada com o Iron's (`runGameTestServerMagic`), 9 testes antigos falham porque usam jogador falso
