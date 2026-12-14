@@ -515,7 +515,10 @@ public final class BuildPlacer {
         return st.is(BlockTags.DIRT) || st.is(BlockTags.SAND) || st.is(BlockTags.BASE_STONE_OVERWORLD)
                 || st.is(Blocks.GRAVEL) || st.is(Blocks.CLAY) || st.is(Blocks.SNOW_BLOCK) || st.is(BlockTags.TERRACOTTA)
                 || st.is(BlockTags.SMALL_FLOWERS) || st.is(Blocks.SWEET_BERRY_BUSH) || st.is(Blocks.SUGAR_CANE)
-                || st.is(BlockTags.CORAL_PLANTS) || st.is(Blocks.MOSS_BLOCK) || st.is(Blocks.MOSS_CARPET);
+                || st.is(BlockTags.CORAL_PLANTS) || st.is(Blocks.MOSS_BLOCK) || st.is(Blocks.MOSS_CARPET)
+                // Abóbora e melancia soltas nascem sozinhas; pedras e minérios de mods (ochrum do Create etc.) são terreno.
+                || st.is(Blocks.PUMPKIN) || st.is(Blocks.MELON)
+                || st.is(net.neoforged.neoforge.common.Tags.Blocks.STONES) || st.is(net.neoforged.neoforge.common.Tags.Blocks.ORES);
     }
 
     /** Tronco, folha, ou partes de árvore do Dynamic Trees: a obra nunca derruba árvore. */
