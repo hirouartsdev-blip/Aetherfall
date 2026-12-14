@@ -1,0 +1,343 @@
+package dev.aetherfall.lwe.combat.formation;
+
+import dev.aetherfall.lwe.combat.CombatRoles;
+import dev.aetherfall.lwe.combat.CombatState;
+import dev.aetherfall.lwe.entity.CivilianBody;
+import dev.aetherfall.lwe.sim.combat.CombatStyle;
+import dev.aetherfall.lwe.sim.combat.Formation;
+import dev.aetherfall.lwe.sim.combat.Tactics;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.entity.EntityTypeTest;
+import net.minecraft.world.phys.Vec3;
+import org.jetbrains.annotations.Nullable;
+
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.UUID;
+import java.util.WeakHashMap;
+
+/**
+ * Grupos em luta (pedido do dono: "formações em grupos pra lutar, se defender, às vezes uma roda pra ninguém atacar eles
+ * pelas costas [...] parede de escudos").
+ *
+ * <p>A cada meio segundo, em cada mundo: junta os lutadores Villager e Pillager da mesma facção que estão a até
+ * {@link #LINK} blocos uns dos outros e em que pelo menos um está lutando. Com 3 ou mais, o mais graduado (Campeão,
+ * depois quem tem mais experiência) é o líder e escolhe a formação ({@link Tactics#choose}); cada um recebe um lugar
+ * ({@link Formation#slots}), anda até ele pelo caminho normal e luta dali. Quem não acha chão no seu lugar luta solto;
+ * se mais da metade não acha, o grupo desfaz a formação por 3 segundos e tenta de novo.
+ *
+ * <p>Goblin e Ogro nunca entram (ver {@code Brawlers}). Vigia, mago, quem está recuando ferido e tripulante no posto
+ * também não.
+ */
+public final class SquadManager {
+    static final double LINK = 10, SCAN = 20;
+    static final int PERIOD = 10, ORDER_TICKS = 25;
+
+    /** O que cada grupo lembra entre uma conta e outra (pelo líder). */
+    static final class Memo {
+        Formation shape = Formation.NONE;
+        long since, seen, brokenUntil;
+        @Nullable Vec3 anchor;
+        double facing;
+        int size;
+        String leaderName = "";
+    }
+
+    private static final Map<ServerLevel, Map<UUID, Memo>> MEMOS = new WeakHashMap<>();
+
+    private SquadManager() {}
+
+    public static void tick(ServerLevel level) {
+        long now = level.getGameTime();
+        if (now % PERIOD != 0 || !dev.aetherfall.lwe.core.LweConfig.COMBAT_TACTICS.get()) return;
+        Map<UUID, Memo> memos = MEMOS.computeIfAbsent(level, l -> new HashMap<>());
+        memos.values().removeIf(m -> now - m.seen > 100);
+        List<CivilianBody> fighters = new ArrayList<>();
+        for (CivilianBody b : level.getEntities(EntityTypeTest.forClass(CivilianBody.class), SquadManager::candidate)) fighters.add(b);
+        if (fighters.size() < Tactics.MIN_SQUAD) return;
+        for (List<CivilianBody> group : clusters(fighters)) {
+            if (group.size() < Tactics.MIN_SQUAD) continue;
+            if (group.stream().noneMatch(SquadManager::engaged)) continue;
+            command(level, group, memos, now);
+        }
+    }
+
+    static boolean candidate(CivilianBody b) {
+        return b.isAlive() && b.isFighter() && CombatRoles.style(b).formations() && !b.isLookout() && !b.retreating()
+                && !b.onDuty() && !dev.aetherfall.lwe.magic.MageCombat.isMage(b) && b.persona().flatMap(p -> p.faction()).isPresent();
+    }
+
+    static boolean engaged(CivilianBody b) {
+        LivingEntity t = b.getTarget();
+        return t != null && t.isAlive();
+    }
+
+    /** Grupos: mesma facção e encadeados a até {@link #LINK} blocos. */
+    static List<List<CivilianBody>> clusters(List<CivilianBody> all) {
+        int n = all.size();
+        int[] parent = new int[n];
+        for (int i = 0; i < n; i++) parent[i] = i;
+        for (int i = 0; i < n; i++)
+            for (int j = i + 1; j < n; j++) {
+                CivilianBody a = all.get(i), c = all.get(j);
+                if (a.distanceToSqr(c) <= LINK * LINK && a.isAlly(c)) parent[find(parent, i)] = find(parent, j);
+            }
+        Map<Integer, List<CivilianBody>> by = new HashMap<>();
+        for (int i = 0; i < n; i++) by.computeIfAbsent(find(parent, i), k -> new ArrayList<>()).add(all.get(i));
+        return new ArrayList<>(by.values());
+    }
+
+    private static int find(int[] p, int i) {
+        while (p[i] != i) i = p[i] = p[p[i]];
+        return i;
+    }
+
+    static void command(ServerLevel level, List<CivilianBody> group, Map<UUID, Memo> memos, long now) {
+        group.sort(Comparator.comparing(net.minecraft.world.entity.Entity::getUUID));
+        int[] ranks = new int[group.size()];
+        for (int i = 0; i < ranks.length; i++) ranks[i] = CombatRoles.rank(group.get(i));
+        CivilianBody leader = group.get(Tactics.leader(ranks));
+        CombatStyle style = CombatRoles.style(leader);
+        Vec3 center = Vec3.ZERO;
+        float hp = 0;
+        for (CivilianBody b : group) {
+            center = center.add(b.position());
+            hp += b.getHealth() / b.getMaxHealth();
+        }
+        center = center.scale(1.0 / group.size());
+        hp /= group.size();
+        // Inimigos por perto (de qualquer membro), na direção vista do centro do grupo.
+        final Vec3 c0 = center;
+        List<LivingEntity> threats = level.getEntitiesOfClass(LivingEntity.class, new net.minecraft.world.phys.AABB(center, center).inflate(SCAN, 8, SCAN),
+                e -> e.isAlive() && !(e instanceof CivilianBody cb && cb.isAlly(leader)) && hostileToGroup(group, e)
+                        && !(e instanceof Player p && (p.isCreative() || p.isSpectator())));
+        Memo memo = memos.computeIfAbsent(leader.getUUID(), k -> new Memo());
+        memo.seen = now;
+        memo.size = group.size();
+        memo.leaderName = leader.getName().getString();
+        if (threats.isEmpty()) {
+            release(group);
+            memo.shape = Formation.NONE;
+            return;
+        }
+        double[] bearings = new double[threats.size()];
+        Vec3 threatMean = Vec3.ZERO;
+        for (int i = 0; i < bearings.length; i++) {
+            Vec3 p = threats.get(i).position();
+            bearings[i] = Math.atan2(p.z - c0.z, p.x - c0.x);
+            threatMean = threatMean.add(p);
+        }
+        threatMean = threatMean.scale(1.0 / threats.size());
+        LivingEntity isolated = isolated(threats, center);
+        var sit = new Tactics.Situation(group.size(), hp, bearings, isolated != null);
+        Formation wanted = memo.brokenUntil > now ? Formation.NONE : Tactics.choose(style, sit);
+        Formation shape = Tactics.keep(memo.shape, wanted, (int) (now - memo.since));
+        if (shape != memo.shape) {
+            memo.since = now;
+            memo.anchor = null;
+            announce(level, leader, style, shape);
+        }
+        memo.shape = shape;
+        if (shape == Formation.NONE) {
+            release(group);
+            return;
+        }
+        // Ponto e frente da formação.
+        LivingEntity focus = isolated != null ? isolated : leader.getTarget() != null && leader.getTarget().isAlive() ? leader.getTarget()
+                : nearest(threats, center);
+        Vec3 anchor = memo.anchor != null ? memo.anchor : center;
+        double facing;
+        switch (shape) {
+            case LINE -> {
+                // A parede anda devagar até o inimigo (até 3 blocos dele) e para: quem chega bate no escudo.
+                LivingEntity near = nearest(threats, anchor);
+                Vec3 to = near.position().subtract(anchor).multiply(1, 0, 1);
+                double d = to.length(), step = style == CombatStyle.DISCIPLINED ? 0.5 : 0.9;
+                if (d > 3.0) anchor = anchor.add(to.normalize().scale(Math.min(step, d - 3.0)));
+                facing = Math.atan2(threatMean.z - anchor.z, threatMean.x - anchor.x);
+            }
+            case RING -> facing = Tactics.meanBearing(bearings);
+            case WEDGE -> {
+                anchor = focus.position();
+                facing = Math.atan2(focus.getZ() - center.z, focus.getX() - center.x);
+            }
+            case RETREAT -> {
+                Vec3 home = leader.persona().flatMap(p -> leader.sim().flatMap(s -> s.homeOf(p)))
+                        .map(h -> new Vec3(h.center().x(), c0.y, h.center().z()))
+                        .filter(h -> h.distanceToSqr(c0) < 96 * 96 && h.distanceToSqr(c0) > 4 * 4).orElse(null);
+                Vec3 away = home != null ? home.subtract(anchor) : anchor.subtract(threatMean);
+                away = away.multiply(1, 0, 1);
+                if (away.lengthSqr() > 1e-4) anchor = anchor.add(away.normalize().scale(0.5));
+                facing = Math.atan2(threatMean.z - anchor.z, threatMean.x - anchor.x);
+            }
+            default -> facing = 0;
+        }
+        memo.anchor = anchor;
+        memo.facing = facing;
+        // Lugares: cada um pega o mais perto do seu papel.
+        boolean cover = shape == Formation.RETREAT || shape == Formation.RING;
+        List<Formation.Role> roles = new ArrayList<>();
+        double[] xs = new double[group.size()], zs = new double[group.size()];
+        for (int i = 0; i < group.size(); i++) {
+            CivilianBody b = group.get(i);
+            roles.add(CombatRoles.role(b, cover));
+            xs[i] = b.getX() - anchor.x;
+            zs[i] = b.getZ() - anchor.z;
+        }
+        List<Formation.Slot> slots = shape.slots(roles, facing);
+        int[] pick = Formation.assign(slots, xs, zs, roles);
+        Vec3[] spots = new Vec3[group.size()];
+        int lost = 0;
+        for (int i = 0; i < group.size(); i++) {
+            Formation.Slot s = slots.get(pick[i] < 0 ? i : pick[i]);
+            Double y = stand(level, anchor.x + s.dx(), anchor.z + s.dz(), group.get(i).getY());
+            if (y == null) lost++;
+            else spots[i] = new Vec3(anchor.x + s.dx(), y, anchor.z + s.dz());
+        }
+        if (lost * 2 > group.size()) {
+            // O terreno não deixa (barranco, água, parede): desfaz e tenta de novo em 3 segundos.
+            memo.brokenUntil = now + 60;
+            memo.shape = Formation.NONE;
+            release(group);
+            return;
+        }
+        for (int i = 0; i < group.size(); i++) {
+            CivilianBody b = group.get(i);
+            CombatState st = b.combat;
+            Formation.Slot s = slots.get(pick[i] < 0 ? i : pick[i]);
+            if (spots[i] == null) {
+                st.clearOrder();
+            } else {
+                st.slot = spots[i];
+                st.slotFace = (float) Math.toDegrees(s.face()) - 90f;
+                st.shape = shape;
+                st.role = s.role();
+                st.orderUntil = now + ORDER_TICKS;
+                st.leader = b == leader;
+            }
+            // Alvo de cada um: no cerco, todos no mesmo; na parede e na roda, o inimigo mais perto do seu lugar; o
+            // besteiro, o mais perto que ele enxerga.
+            Vec3 from = spots[i] != null ? spots[i] : b.position();
+            LivingEntity t;
+            if (shape == Formation.WEDGE && s.role() != Formation.Role.RANGED) t = focus;
+            else if (s.role() == Formation.Role.RANGED) t = nearestVisible(b, threats);
+            else t = nearest(threats, from);
+            if (t != null && t != b.getTarget() && (b.getTarget() == null || !b.getTarget().isAlive()
+                    || shape == Formation.WEDGE || t.distanceToSqr(from) + 4 < b.getTarget().distanceToSqr(from))) b.engage(t);
+        }
+    }
+
+    static boolean hostileToGroup(List<CivilianBody> group, LivingEntity e) {
+        for (CivilianBody b : group) {
+            if (b.getTarget() == e || b.isThreat(e)) return true;
+            if (e instanceof net.minecraft.world.entity.Mob m && m.getTarget() == b) return true;
+        }
+        return false;
+    }
+
+    /** Inimigo sozinho: nenhum outro inimigo a menos de 6 blocos dele. O mais perto do grupo. */
+    @Nullable
+    static LivingEntity isolated(List<LivingEntity> threats, Vec3 center) {
+        LivingEntity best = null;
+        double bestD = Double.MAX_VALUE;
+        for (LivingEntity t : threats) {
+            boolean alone = true;
+            for (LivingEntity o : threats) if (o != t && o.distanceToSqr(t) < 6 * 6) { alone = false; break; }
+            double d = t.position().distanceToSqr(center);
+            if (alone && d < bestD) {
+                best = t;
+                bestD = d;
+            }
+        }
+        return best;
+    }
+
+    static LivingEntity nearest(List<LivingEntity> threats, Vec3 from) {
+        return threats.stream().min(Comparator.comparingDouble(t -> t.position().distanceToSqr(from))).orElseThrow();
+    }
+
+    @Nullable
+    static LivingEntity nearestVisible(CivilianBody b, List<LivingEntity> threats) {
+        return threats.stream().filter(b::hasLineOfSight).min(Comparator.comparingDouble(b::distanceToSqr)).orElse(null);
+    }
+
+    static void release(List<CivilianBody> group) {
+        for (CivilianBody b : group) b.combat.clearOrder();
+    }
+
+    /** Altura onde dá para ficar de pé perto de (x, z), sem cair nem entrar em parede; nulo se não há. */
+    @Nullable
+    static Double stand(ServerLevel level, double x, double z, double y0) {
+        int bx = (int) Math.floor(x), bz = (int) Math.floor(z), by = (int) Math.floor(y0 + 0.01);
+        for (int dy : new int[] {0, 1, -1, 2, -2}) {
+            BlockPos p = new BlockPos(bx, by + dy, bz);
+            if (!level.hasChunkAt(p)) return null;
+            if (!level.getBlockState(p).getCollisionShape(level, p).isEmpty()) continue;
+            if (!level.getBlockState(p.above()).getCollisionShape(level, p.above()).isEmpty()) continue;
+            if (!level.getFluidState(p).isEmpty()) continue;
+            BlockPos below = p.below();
+            if (!level.getBlockState(below).isFaceSturdy(level, below, Direction.UP)) continue;
+            return (double) p.getY();
+        }
+        return null;
+    }
+
+    /** O líder grita a ordem: som de corneta e a frase para quem está perto. */
+    static void announce(ServerLevel level, CivilianBody leader, CombatStyle style, Formation shape) {
+        if (shape == Formation.NONE) return;
+        leader.swing(InteractionHand.MAIN_HAND);
+        boolean pillager = style == CombatStyle.AGGRESSIVE;
+        String order = switch (shape) {
+            case LINE -> pillager ? "Em linha! Besteiros, atirar!" : "Parede de escudos!";
+            case RING -> pillager ? "Fechem a roda!" : "Em roda! Costas com costas!";
+            case WEDGE -> pillager ? "Cerquem!" : "Cerquem ele!";
+            case RETREAT -> pillager ? "Recuar, protejam os feridos!" : "Recuar em ordem! Cubram os feridos!";
+            default -> "";
+        };
+        if (pillager) level.playSound(null, leader.getX(), leader.getY(), leader.getZ(),
+                shape == Formation.WEDGE ? SoundEvents.PILLAGER_CELEBRATE : SoundEvents.PILLAGER_AMBIENT, leader.getSoundSource(), 1.4f, 0.9f);
+        else {
+            int variant = switch (shape) { case LINE -> 5; case RING -> 2; case WEDGE -> 0; default -> 6; };
+            level.playSound(null, leader.getX(), leader.getY(), leader.getZ(), SoundEvents.GOAT_HORN_SOUND_VARIANTS.get(variant).value(),
+                    leader.getSoundSource(), 2.0f, 1f);
+        }
+        dev.aetherfall.lwe.LivingWorld.LOG.info("Living World: {} ({}) manda: {} [{}]", leader.getName().getString(),
+                pillager ? "Pillager" : "Villager", order, label(shape));
+        Component msg = Component.literal(leader.getName().getString() + ": " + order).withStyle(pillager
+                ? net.minecraft.ChatFormatting.DARK_RED : net.minecraft.ChatFormatting.GOLD);
+        for (ServerPlayer p : level.players()) if (p.distanceToSqr(leader) < 32 * 32) p.displayClientMessage(msg, true);
+    }
+
+    /** Grupos ativos agora (para o comando de teste). */
+    public static List<String> describe(ServerLevel level) {
+        List<String> out = new ArrayList<>();
+        long now = level.getGameTime();
+        for (Memo m : MEMOS.getOrDefault(level, Map.of()).values()) {
+            if (now - m.seen > 40) continue;
+            out.add(String.format(java.util.Locale.ROOT, "%s: %d lutadores, %s%s", m.leaderName, m.size, label(m.shape),
+                    m.brokenUntil > now ? " (terreno não deixa)" : ""));
+        }
+        return out;
+    }
+
+    public static String label(Formation f) {
+        return switch (f) {
+            case NONE -> "sem formação";
+            case LINE -> "parede de escudos";
+            case RING -> "roda";
+            case WEDGE -> "cerco";
+            case RETREAT -> "recuo em ordem";
+        };
+    }
+}

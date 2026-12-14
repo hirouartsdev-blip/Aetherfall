@@ -66,6 +66,12 @@ public final class GuardGameTests {
             Vec3 pos = Vec3.atBottomCenterOf(h.absolutePos(at));
             Persona p = sim().createPersona(job, VILLAGER, home.faction(), DimensionKeys.location(h.getLevel(), pos),
                     h.getLevel().getGameTime()).orElseThrow();
+            // Combate tático: 1 em 4 guardas é besteiro (sem escudo); estes testes querem o guarda de espada e escudo.
+            for (int i = 0; i < 40 && dev.aetherfall.lwe.combat.CombatRoles.crossbowmanById(p.id(), VILLAGER, job); i++) {
+                sim().personas().remove(p.id());
+                p = sim().createPersona(job, VILLAGER, home.faction(), DimensionKeys.location(h.getLevel(), pos),
+                        h.getLevel().getGameTime()).orElseThrow();
+            }
             if (!sim().assignProfession(p, Key.lwe(job))) throw new AssertionError("profissão recusada: " + job);
             sim().moveIn(home, p);
             people.add(p);

@@ -75,6 +75,8 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
     public static final byte HANDS_SIT = 20, HANDS_TALK = 21;
     /** Vigia: luneta e arma de longe. */
     public final LookoutArcher.State archer = new LookoutArcher.State();
+    /** Combate tático: escudo, formação, bando Goblin, Ogro (ver pacote {@code combat}). Não vai no save. */
+    public final dev.aetherfall.lwe.combat.CombatState combat = new dev.aetherfall.lwe.combat.CombatState();
     /** Mago em luta (ver {@link dev.aetherfall.lwe.magic.MageCombat}). */
     private final dev.aetherfall.lwe.magic.MageCombat.State mage = new dev.aetherfall.lwe.magic.MageCombat.State();
     /** Magia que está lançando agora (id do Iron's), para o cliente tocar a animação. Vazio = nenhuma. */
@@ -520,9 +522,12 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
             }
             if (t == LweEntities.VILLAGER_GUARD.get()) {
                 // Guarda Villager: a armadura é desenhada pelo modelo (cor do material); as peças vestidas protegem.
-                map.put(net.minecraft.world.entity.EquipmentSlot.MAINHAND, weapon(b, m, sword(m)));
+                // Atirador Villager: arco (o Pillager usa besta).
+                map.put(net.minecraft.world.entity.EquipmentSlot.MAINHAND, dev.aetherfall.lwe.combat.CombatRoles.crossbowman(b)
+                        ? net.minecraft.world.item.Items.BOW : weapon(b, m, sword(m)));
                 // Arma grande é de duas mãos: sem escudo.
-                if (!WeaponPool.large(map.get(net.minecraft.world.entity.EquipmentSlot.MAINHAND)))
+                if (!WeaponPool.large(map.get(net.minecraft.world.entity.EquipmentSlot.MAINHAND))
+                        && map.get(net.minecraft.world.entity.EquipmentSlot.MAINHAND) != net.minecraft.world.item.Items.BOW)
                     map.put(net.minecraft.world.entity.EquipmentSlot.OFFHAND, net.minecraft.world.item.Items.SHIELD);
                 for (var slot : List.of(net.minecraft.world.entity.EquipmentSlot.HEAD, net.minecraft.world.entity.EquipmentSlot.CHEST,
                         net.minecraft.world.entity.EquipmentSlot.LEGS, net.minecraft.world.entity.EquipmentSlot.FEET))
@@ -538,14 +543,17 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
             }
             map.put(net.minecraft.world.entity.EquipmentSlot.MAINHAND, weapon(b, m, sword(m)));
             map.put(net.minecraft.world.entity.EquipmentSlot.HEAD, armor(m, net.minecraft.world.entity.EquipmentSlot.HEAD));
+            if (dev.aetherfall.lwe.combat.CombatRoles.crossbowman(b))
+                map.put(net.minecraft.world.entity.EquipmentSlot.MAINHAND, net.minecraft.world.item.Items.CROSSBOW); // besteiro
             map.put(net.minecraft.world.entity.EquipmentSlot.CHEST, armor(m, net.minecraft.world.entity.EquipmentSlot.CHEST));
             if (m.ordinal() >= GearTier.Material.IRON.ordinal())
                 map.put(net.minecraft.world.entity.EquipmentSlot.FEET, armor(m, net.minecraft.world.entity.EquipmentSlot.FEET));
             if (m.ordinal() >= GearTier.Material.DIAMOND.ordinal())
                 map.put(net.minecraft.world.entity.EquipmentSlot.LEGS, armor(m, net.minecraft.world.entity.EquipmentSlot.LEGS));
-            // Guarda Villager (e quem tem corpo de gente, menos o Pillager e o Goblin): escudo na outra mão.
-            if (t != LweEntities.GOBLIN.get() && t != LweEntities.PILLAGER.get()
-                    && !WeaponPool.large(map.get(net.minecraft.world.entity.EquipmentSlot.MAINHAND)))
+            // Escudo na outra mão (quem tem corpo de gente, menos o Goblin; o Pillager também, pedido do dono para a
+            // parede de escudos). Arma grande e besta são de duas mãos.
+            var main = map.get(net.minecraft.world.entity.EquipmentSlot.MAINHAND);
+            if (t != LweEntities.GOBLIN.get() && main != net.minecraft.world.item.Items.CROSSBOW && !WeaponPool.large(main))
                 map.put(net.minecraft.world.entity.EquipmentSlot.OFFHAND, net.minecraft.world.item.Items.SHIELD);
             return new Kit(map, false);
         }
@@ -554,7 +562,12 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
         static net.minecraft.world.item.Item weapon(CivilianBody b, GearTier.Material m, net.minecraft.world.item.Item vanilla) {
             int vet = b.persona().map(dev.aetherfall.lwe.sim.persona.Persona::veterancy).orElse(0);
             java.util.UUID who = b.personaId().orElse(b.getUUID());
-            return WeaponPool.pick(who, WeaponPool.sizeFor(b, vet), m, vanilla);
+            var size = WeaponPool.sizeFor(b, vet);
+            // Veterano e Campeão com o Simply Swords instalado: arma dele, pela facção e pelo nível da vila.
+            int tier = b.persona().flatMap(p -> b.sim().flatMap(s -> s.homeOf(p))).map(h -> h.tier().ordinal()).orElse(2);
+            var ss = dev.aetherfall.lwe.compat.SimplySwordsCompat.weapon(b, m, size == WeaponPool.Size.LARGE, tier);
+            if (ss != null) return ss;
+            return WeaponPool.pick(who, size, m, vanilla);
         }
 
         static net.minecraft.world.item.Item sword(GearTier.Material m) {
@@ -599,7 +612,8 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
     private boolean retreating;
 
     public boolean retreating() {
-        return retreating;
+        // Goblin fugindo com o bando (combate tático) conta como recuo: não procura briga.
+        return retreating || combat.fleeing(level().getGameTime());
     }
 
     /**
@@ -607,13 +621,9 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
      * machuca). Baixa o escudo para bater de novo. Ninguém fica atrás do escudo para sempre: só no intervalo do golpe.
      */
     private void tickShield() {
-        boolean shield = getOffhandItem().is(net.minecraft.world.item.Items.SHIELD);
-        LivingEntity t = getTarget();
-        boolean cooling = net.tslat.smartbrainlib.util.BrainUtils.hasMemory(this,
-                net.minecraft.world.entity.ai.memory.MemoryModuleType.ATTACK_COOLING_DOWN);
-        boolean want = shield && !retreating && t != null && t.isAlive() && cooling && distanceToSqr(t) < 5 * 5;
-        if (want && !isUsingItem()) startUsingItem(net.minecraft.world.InteractionHand.OFF_HAND);
-        else if (!want && isUsingItem() && getUsedItemHand() == net.minecraft.world.InteractionHand.OFF_HAND) stopUsingItem();
+        // Escudo de verdade (combate tático): levanta contra besta mirando, flecha vindo e golpe de perto; baixa para
+        // contra-atacar; machado desliga por 5 s. Também cuida dos besteiros, do bando Goblin e do Ogro.
+        dev.aetherfall.lwe.combat.CombatBrain.tick(this);
     }
 
     /**
@@ -1092,9 +1102,13 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
         return BrainActivityGroup.fightTasks(
                 new InvalidateAttackTarget<CivilianBody>().invalidateIf((self, target) -> !target.isAlive() || self.distanceToSqr(target) > 24 * 24),
                 // O mago não corre para bater: fica a meia distância e lança magia (MageCombat).
+                // Combate tático: quem está em formação, o besteiro e o Goblin no enxame andam pelo TacticalMove.
+                new dev.aetherfall.lwe.combat.TacticalMove(),
                 new SetWalkTargetToAttackTarget<CivilianBody>().speedMod((self, target) -> 1.15f)
-                        .startCondition(b -> !dev.aetherfall.lwe.magic.MageCombat.isMage(b)),
-                new AnimatableMeleeAttack<CivilianBody>(6).startCondition(b -> !dev.aetherfall.lwe.magic.MageCombat.isMage(b)).whenStarting(e -> {
+                        .startCondition(b -> !dev.aetherfall.lwe.magic.MageCombat.isMage(b) && !dev.aetherfall.lwe.combat.CombatBrain.movesOnItsOwn(b)),
+                new AnimatableMeleeAttack<CivilianBody>(6).startCondition(b -> !dev.aetherfall.lwe.magic.MageCombat.isMage(b)
+                        && !dev.aetherfall.lwe.combat.CombatRoles.ranged(b)).whenStarting(e -> {
+                    dev.aetherfall.lwe.combat.ShieldReflex.onStrike(e); // ninguém golpeia de escudo levantado
                     e.triggerAnim("action", "attack");
                     e.swing(net.minecraft.world.InteractionHand.MAIN_HAND); // golpe do braço no corpo de jogador
                 }));
