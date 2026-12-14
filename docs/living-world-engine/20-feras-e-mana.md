@@ -86,3 +86,24 @@ Nenhum campo "hiro" do dragão é usado.
 - **Atenção:** na rodada com o Iron's (`runGameTestServerMagic`), 9 testes antigos falham porque usam jogador falso
   e o Iron's tenta mandar dados a ele. Já era assim antes desta mudança (conferido: 10 falhas antes, 9 depois). Os
   testes dos magos passam.
+
+## Defesa mágica da cidade — item 9.4 (Barreira Arcana do dono)
+
+Aprovado pelo dono em 2026-12-14 ("Pode [...] o que você achar melhor, não estragando meu mod").
+
+- **O mod do dono não foi alterado.** O código que subiu para o GitHub (`mods/arcane-ward`) é a versão 0.2.2; o pack usa a
+  0.4.0, bem mais nova. Mexer no código antigo apagaria o que mudou. Tudo é feito do nosso lado, chamando a API pública
+  da 0.4.0 em tempo de jogo (`compat/ArcaneWardCompat.java`, conferida com `javap` no jar do pack).
+- **Totem:** uma Cidade ou Capital que tem mago ergue o totem perto do centro, fora dos lotes e sem encostar em outra
+  barreira. Custa 32 pedregulhos do estoque. A vila é a dona (o jogador não administra o totem da vila).
+- **Mana de verdade:** magos livres (sem luta, acordados, com mais de 40% de mana) andam até o totem e passam a mana
+  deles, até 40 por segundo, com rastro de partículas e som de ametista, até o totem ter 60% da capacidade.
+- **Sobe só no ataque:** a barreira do dono só deixa passar jogadores da lista, nunca criaturas. Ligada o tempo todo,
+  quem estivesse fora não voltaria para casa. Então ela **sobe quando o sino toca** (vigia ou fera agressiva) e **desce
+  quando o perigo passa**, como fechar os portões. Os jogadores perto da vila entram na lista dela.
+- **Teste:** `./gradlew :lwe-neoforge:runGameTestServerWard -PlweModsDir=<pasta com arcane-ward-1.21.1-0.4.0.jar>`
+  (o jar sai do pack com `baixar_mods_do_pack.py ... arcane-ward`). Passou: totem erguido, pedra paga, mana passada da
+  maga para o totem (a mesma quantidade), barreira subiu com o sino e desceu depois.
+- **Falta:** na barreira ligada, um morador que ficou fora espera o fim do ataque (só um gancho no mod do dono deixaria
+  moradores passarem; decidimos não mexer nele). Barreira nas naves: com a sessão das naves (o totem do dono é fixo no
+  mundo e não acompanha a nave). Em números (longe do jogador), a barreira ainda não conta na defesa.
