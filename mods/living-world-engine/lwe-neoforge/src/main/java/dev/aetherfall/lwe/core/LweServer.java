@@ -229,6 +229,8 @@ public final class LweServer {
         var woodCandidates = dev.aetherfall.lwe.build.WoodPalettes.itemCandidates(needed, logs);
         java.util.Set<Key> allNeeded = new java.util.HashSet<>(needed);
         woodCandidates.values().forEach(m -> allNeeded.addAll(m.values()));
+        // Reserva dos níveis (flechas, ferro...): também precisa de receita para a vila fabricar (item 3.7).
+        for (var tier : dev.aetherfall.lwe.sim.settlement.SettlementTier.values()) allNeeded.addAll(tier.supplies().keySet());
         MaterialBooks.Result mats = MaterialBooks.resolve(allNeeded, base, server.getRecipeManager(), server.registryAccess());
         java.util.Map<Key, java.util.Map<Key, Key>> woods = new java.util.LinkedHashMap<>();
         woodCandidates.forEach((log, pal) -> {

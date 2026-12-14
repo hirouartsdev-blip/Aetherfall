@@ -91,6 +91,8 @@ class WarTest {
         people(w, camp, ILLAGER, SOLDIER, soldiers);
         people(w, village, VILLAGER, GUARD, guards);
         people(w, village, VILLAGER, FARMER, 4);
+        // Desde a diplomacia (4.1) só há ataque com guerra declarada e motivo registrado.
+        w.diplomacyService().declare(ILLAGER_EMPIRE, VILLAGER_LEAGUE, dev.aetherfall.lwe.sim.diplomacy.Motive.RAID, 0);
         return new Fixture(w, camp, village);
     }
 
