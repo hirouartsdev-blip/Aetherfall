@@ -338,4 +338,20 @@ class ConstructionTest {
         var again = w.planBuilding(s, 10 * SimTime.TICKS_PER_DAY, new java.util.SplittableRandom(3));
         again.ifPresent(n -> assertFalse(n.overlaps(bx, bz, bw, bd, 0), "a obra nova não volta ao lote recusado"));
     }
+
+    /** A bancada aceita tábua de qualquer madeira: sem carvalho na região, sai da tábua da madeira que existe. */
+    @Test
+    void aTagIngredientUsesTheWoodThatGrowsHere() {
+        Key oakLog = Key.of("minecraft", "oak_log"), oakPl = Key.of("minecraft", "oak_planks");
+        Key jLog = Key.of("minecraft", "jungle_log"), jPl = Key.of("minecraft", "jungle_planks");
+        Key table = Key.of("minecraft", "crafting_table");
+        List<CookRecipe> recipes = List.of(
+                new CookRecipe(Key.lwe("oak_planks"), List.of(new CookRecipe.Ingredient(List.of(oakLog), 1)), oakPl, 4, TABLE),
+                new CookRecipe(Key.lwe("jungle_planks"), List.of(new CookRecipe.Ingredient(List.of(jLog), 1)), jPl, 4, TABLE),
+                new CookRecipe(Key.lwe("table"), List.of(new CookRecipe.Ingredient(List.of(oakPl, jPl), 4)), table, 1, TABLE));
+        var bp = new Blueprints(List.of(hut(2)), recipes);
+        var out = bp.expand(Map.of(table, 1), k -> 0, k -> k.equals(oakLog) || k.equals(jLog), k -> k.equals(jLog));
+        assertEquals(1, out.get(jLog), "bancada da tábua da selva: " + out);
+        assertNull(out.get(oakLog), "nada de carvalho: " + out);
+    }
 }

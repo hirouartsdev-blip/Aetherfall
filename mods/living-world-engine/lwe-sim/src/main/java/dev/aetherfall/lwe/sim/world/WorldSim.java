@@ -843,9 +843,29 @@ public final class WorldSim {
                 continue;
             }
             var plan = blueprints.plan(b.plan()).orElse(null);
-            if (plan == null || !plan.usable(b)) continue;
-            if (now - last[1] >= PARK_AFTER_DAYS * SimTime.TICKS_PER_DAY) b.parked(true);
+            if (plan == null) continue;
+            boolean stalled = now - last[1] >= PARK_AFTER_DAYS * SimTime.TICKS_PER_DAY;
+            if (stalled && rewoodIfStuck(s, b, plan)) { buildingProgress.remove(b.id()); continue; }
+            if (!plan.usable(b)) continue;
+            if (stalled) b.parked(true);
         }
+    }
+
+    /**
+     * Obra de carvalho parada esperando material que não existe na região (o carvalho do estoque acabou): o resto
+     * da obra passa para a madeira da região. Teste no pack, 2026-12-14: a casa do Ninho de Lama ficou dias
+     * esperando 5 troncos de carvalho descascado numa taiga sem carvalho.
+     */
+    public boolean rewoodIfStuck(Settlement s, dev.aetherfall.lwe.sim.build.Building b, dev.aetherfall.lwe.sim.build.BuildingPlan plan) {
+        if (b.wood().isPresent() || plan.def().asIs() || plan.def().wood().isPresent()) return false;
+        Optional<Key> regional = regionalWood(s);
+        if (regional.isEmpty()) return false;
+        SettlementEconomy econ = economyOf(s);
+        var need = blueprints.expand(new LinkedHashMap<>(b.remaining()), k -> s.stockpile().count(k), econ::isRaw, here(s));
+        boolean stuck = need.entrySet().stream().anyMatch(e -> e.getValue() > 0 && econ.isRaw(e.getKey()) && !here(s).test(e.getKey()));
+        if (!stuck) return false;
+        b.rewood(regional.get(), blueprints.palette(regional.get()));
+        return true;
     }
 
     /** Uma vez por dia: se não há obra, escolhe a próxima pela necessidade da aldeia. */

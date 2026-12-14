@@ -92,4 +92,19 @@ class RegionalWoodTest {
         Settlement back = Settlement.CODEC.parse(com.mojang.serialization.JsonOps.INSTANCE, json).getOrThrow();
         assertEquals(Optional.of(SPRUCE_LOG), back.buildings().get(0).wood());
     }
+
+    /** Obra de carvalho começada quando havia carvalho no estoque: sem carvalho na mata, o resto sai de abeto. */
+    @Test
+    void anOakBuildingStuckWithoutOakFinishesInTheLocalWood() {
+        WorldSim w = spruceWorld(44, true);
+        Settlement s = village(w, new Survey(0, Map.of(Key.lwe("spruce"), 400), Map.of(COW, 6, HEN, 6), 25));
+        var plan = w.blueprints().plan(Key.lwe("cabin")).orElseThrow();
+        Building b = Building.planned(java.util.UUID.randomUUID(), plan, 10, 10, 0, 0);
+        s.buildings().add(b);
+        assertTrue(w.rewoodIfStuck(s, b, plan), "parada sem carvalho na região: troca a madeira");
+        assertEquals(Optional.of(SPRUCE_LOG), b.wood());
+        assertEquals(60, b.remaining().get(SPRUCE_PLANKS), "o que falta agora é de abeto: " + b.remaining());
+        assertNull(b.remaining().get(PLANKS));
+        assertFalse(w.rewoodIfStuck(s, b, plan), "não troca de novo");
+    }
 }

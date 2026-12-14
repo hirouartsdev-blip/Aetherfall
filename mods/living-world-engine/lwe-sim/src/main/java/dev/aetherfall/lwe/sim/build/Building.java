@@ -72,12 +72,12 @@ public final class Building {
     private int placed;
     /** Por que a obra física está parada ("" = não está). */
     private String blocked;
-    private final Map<Key, Integer> needed;
+    private Map<Key, Integer> needed;
     private final Map<Key, Integer> delivered;
     private Stage stage;
     private final long startedAt;
     /** Madeira usada no lugar do carvalho da planta (vazio: a da planta). */
-    private final Optional<Key> wood;
+    private Optional<Key> wood;
 
     public Building(UUID id, Key plan, int x, int y, int z, int rotation, int sizeX, int sizeZ, int steps, int done,
                     Map<Key, Integer> needed, Map<Key, Integer> delivered, Stage stage, long startedAt) {
@@ -166,6 +166,21 @@ public final class Building {
         needed.forEach((k, n) -> delivered.put(k, n));
         done = steps;
         stage = Stage.DONE;
+    }
+
+    /**
+     * A obra de carvalho parou porque a região não tem carvalho: o que ainda falta entregar passa para a
+     * madeira {@code newWood} (o que já chegou e já está no mundo fica como está). {@code palette}: carvalho → nova.
+     */
+    public void rewood(Key newWood, Map<Key, Key> palette) {
+        Map<Key, Integer> n = new HashMap<>();
+        needed.forEach((k, v) -> {
+            int got = Math.min(v, delivered.getOrDefault(k, 0));
+            if (got > 0) n.merge(k, got, Integer::sum);
+            if (v - got > 0) n.merge(palette.getOrDefault(k, k), v - got, Integer::sum);
+        });
+        needed = Map.copyOf(n);
+        wood = Optional.of(newWood);
     }
 
     public void block(String why) { blocked = why == null ? "" : why; }
