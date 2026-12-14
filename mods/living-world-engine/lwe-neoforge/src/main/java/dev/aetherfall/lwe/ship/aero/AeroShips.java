@@ -173,7 +173,9 @@ public final class AeroShips {
             else LivingWorld.LOG.warn("Living World: canhão da nave {} não apareceu no plot em {}", ship.id, toPlot(pose, w));
         }
         ship.restoreUntil = level.getGameTime() + 200;
-        ship.liftUntil = level.getGameTime() + 900;
+        // Queimador no máximo desde a montagem: o balão começa a esquentar já, pelo próprio queimador da nave, e o
+        // capitão regula quando assume. (Antes a nave nascia com o queimador apagado e despencava até o mar.)
+        throttle(level, ship, 15);
         // Todos os motores portáteis do modelo recebem carvão juntos (o Akis tem três, o Starter dois).
         for (BlockPos p : engines) ship.extraEngines.add(toPlot(pose, p));
         if (hc != null) {
@@ -441,7 +443,6 @@ public final class AeroShips {
             }
             if (s.turnAssist && !Float.isNaN(s.helmCmd)) turnAssist(level, s);
             if (s.turnAssist && s.thrustWant != 0) thrustAssist(level, s);
-            if (now < s.liftUntil) holdLift(level, s);
             if (s.state == AeroShip.State.CREWED) ShipRope.tick(level, s, now);
             if (s.state == AeroShip.State.CREWED && (now + s.id) % 20 == 0) {
                 ShipMission.tick(level, s, now);
@@ -478,19 +479,6 @@ public final class AeroShips {
      */
     /** Ganho e empurrão máximo por tick (blocos/s) da hélice assistida; ajustáveis em teste (lwe ship thrust). */
     static double THRUST_GAIN = 0.1, THRUST_MAX = 0.15;
-
-    /**
-     * Nave recém-montada: o ar quente leva uns segundos para encher o balão e a tripulação ainda está embarcando.
-     * Antes ela despencava 30 a 70 blocos nesse meio-tempo (do céu até o mar). Segura só a queda, por 45 s.
-     */
-    private static void holdLift(ServerLevel level, AeroShip ship) {
-        var sub = body(level, ship).orElse(null);
-        if (!(sub instanceof ServerSubLevel ss)) return;
-        RigidBodyHandle rb = RigidBodyHandle.of(ss);
-        if (rb == null || !rb.isValid()) return;
-        Vec3 v = velocity(sub);
-        if (v.y < 0) rb.addLinearAndAngularVelocity(new org.joml.Vector3d(0, -v.y * 0.9, 0), new org.joml.Vector3d());
-    }
 
     private static void thrustAssist(ServerLevel level, AeroShip ship) {
         var sub = body(level, ship).orElse(null);

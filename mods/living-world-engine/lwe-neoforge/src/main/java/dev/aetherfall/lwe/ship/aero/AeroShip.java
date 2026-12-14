@@ -66,8 +66,6 @@ public final class AeroShip {
     public BlockPos moorPost;
     /** Logo depois de montar, alguns blocos somem do plot (barris, alçapões): até este tick, são recolocados. */
     public transient long restoreUntil;
-    /** Logo depois de montar: o balão ainda está frio e a tripulação subindo; até aqui a nave não despenca. */
-    transient long liftUntil;
     /** Há um mago vivo a bordo: a nave rodeia o inimigo mais perto, ao alcance das magias. */
     transient boolean mageAboard;
     /** Destino em que a nave vai pousar (ver {@link ShipApproach}): o capitão desce em rampa e olha o caminho. */

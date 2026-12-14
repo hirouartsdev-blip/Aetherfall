@@ -36,6 +36,8 @@ final class ShipCrew {
     static final double AT_POST = 0.8;
     /** Ao alcance do timão: um capitão novo parava a 0,8x bloco do posto e ficava "indo para o timão" para sempre. */
     static final double HELM_REACH = 1.3;
+    /** Distância mínima entre naves (centro a centro): os balões têm uns 20 blocos de largura. */
+    static final double AVOID = 32;
     /** Ticks por carvão no motor portátil (o mesmo do carvão numa fornalha). */
     static final int COAL_TICKS = 1600;
     static final double ARRIVE = 16;
@@ -261,6 +263,8 @@ final class ShipCrew {
         double speed = CRUISE_SPEED; // blocos/s que o capitão quer à frente (hélice assistida)
         String doing;
         net.minecraft.world.entity.Entity enemy = engageTarget(level, ship, now);
+        SubLevelAccess leadBody = ship.escortOf >= 0 && ship.escortOf != ship.id
+                ? AeroShips.get(ship.escortOf).filter(l -> l.state == AeroShip.State.CREWED).flatMap(l -> AeroShips.body(level, l)).orElse(null) : null;
         if (enemy != null) {
             // Combate: o capitão compara as forças e manobra (atacar, rodear, recuar, perseguir, desviar).
             if (ship.resume == null) {
@@ -276,6 +280,33 @@ final class ShipCrew {
             targetY = Math.max(st.targetY(), clearance(level, pos.x(), pos.z(), st.heading()) + COMBAT_FLOOR - CLEAR) + ship.climb;
             doing = st.doing();
             speed = st.speed();
+        } else if (leadBody != null) {
+            // Escolta: o capitão segue a líder pilotando (timão e hélice), sem nada que prenda uma nave na outra.
+            // Mira um ponto à frente do lugar dela na formação (assim entra em paralelo em vez de ficar rodando em
+            // volta) e acelera se ficou para trás, alivia se passou à frente.
+            ShipTactics.calm(ship, now);
+            AeroShip lead = AeroShips.get(ship.escortOf).orElseThrow();
+            var lp = leadBody.logicalPose().position();
+            double ly = Math.toRadians(AeroShips.yaw(leadBody, lead));
+            double fx = -Math.sin(ly), fz = Math.cos(ly);
+            double gapSide = (ship.id % 2 == 0 ? 1 : -1) * ShipMission.ESCORT_GAP;
+            double sx = lp.x() - fx * ShipMission.ESCORT_GAP * 0.5 + fz * gapSide;
+            double sz = lp.z() - fz * ShipMission.ESCORT_GAP * 0.5 - fx * gapSide;
+            double ex = sx - pos.x(), ez = sz - pos.z();
+            double gap = Math.sqrt(ex * ex + ez * ez);
+            double along = ex * fx + ez * fz; // > 0: o lugar está à frente (ficou para trás)
+            double look = Mth.clamp(gap, 25, 80);
+            double ax = sx + fx * look - pos.x(), az = sz + fz * look - pos.z();
+            double want = Math.toDegrees(Math.atan2(-ax, az));
+            double err = Mth.wrapDegrees(want - AeroShips.yaw(body, ship));
+            helm = (float) Mth.clamp(-err * 1.5, -45, 45);
+            Vec3 lv = AeroShips.velocity(leadBody);
+            double leadSpeed = Math.sqrt(lv.x * lv.x + lv.z * lv.z);
+            speed = Mth.clamp(leadSpeed + along / 6.0, 1.5, 7.0);
+            engineOn = gap > 8 || leadSpeed > 0.5;
+            targetY = Math.max(lp.y(), clearance(level, pos.x(), pos.z(), want)) + ship.climb;
+            doing = String.format(java.util.Locale.ROOT, "seguindo a nave %d em formação (%.0f blocos do lugar, %s)", lead.id, gap,
+                    along > 10 ? "acelerando" : along < -10 ? "aliviando" : "no ritmo");
         } else if (ship.target != null) {
             ShipTactics.calm(ship, now);
             double dx = ship.target.x - pos.x(), dz = ship.target.z - pos.z();
@@ -377,6 +408,35 @@ final class ShipCrew {
                 if (along > brake && ahead < 0.8) engineOn = true;
                 else if (along < -brake && ahead > -0.8 && AeroShips.canReverse(ship)) back = true;
                 doing = String.format(java.util.Locale.ROOT, "ajustando a posição para ancorar (%.1f blocos %s)", Math.abs(along), along >= 0 ? "à frente" : "atrás");
+            }
+        }
+        // Não bater em outra nave: a menos de AVOID blocos (de centro a centro, na mesma faixa de altura), vira para
+        // longe dela e a de número menor sobe. Antes as naves de uma frota (ou duas rodeando o mesmo inimigo) se
+        // encostavam, os balões engatavam e elas ficavam paradas no ar atirando.
+        if (engineOn && ship.nudge == null) {
+            AeroShip near = null;
+            Vec3 nearPos = null;
+            double best = AVOID * AVOID;
+            for (AeroShip o : AeroShips.all()) {
+                if (o == ship || o.state == AeroShip.State.WRECKED || !level.isLoaded(o.helm)) continue;
+                if (o.escortOf == ship.id) continue; // a líder segue a rota; quem abre espaço é a escolta
+                var ob = AeroShips.body(level, o).orElse(null);
+                if (ob == null) continue;
+                var op = ob.logicalPose().position();
+                double dx = op.x() - pos.x(), dz = op.z() - pos.z();
+                if (Math.abs(op.y() - pos.y()) > 24) continue;
+                double d2 = dx * dx + dz * dz;
+                if (d2 < best) { best = d2; near = o; nearPos = new Vec3(op.x(), op.y(), op.z()); }
+            }
+            if (near != null) {
+                double d = Math.sqrt(best);
+                double away = Math.toDegrees(Math.atan2(-(pos.x() - nearPos.x), pos.z() - nearPos.z));
+                float out = (float) Mth.clamp(-Mth.wrapDegrees(away - AeroShips.yaw(body, ship)) * 1.5, -45, 45);
+                double w = Mth.clamp((AVOID - d) / (AVOID * 0.4), 0, 1); // perto demais: só desvia
+                helm = (float) (helm * (1 - w) + out * w);
+                if (ship.id < near.id) targetY += 12 * w + 4;
+                speed = Math.max(speed, 4);
+                doing += String.format(java.util.Locale.ROOT, " (abrindo distância da nave %d, %.0f blocos)", near.id, d);
             }
         }
         ship.thrustWant = back ? -2.0 : engineOn && ship.nudge == null ? speed : 0;

@@ -67,7 +67,8 @@ Tudo abaixo foi testado no servidor de teste (batalha 3×3, duelo de magos, tim�
 
 ### Altura
 - Viagem a ~45 blocos acima do terreno; combate nunca abaixo de 35 acima do chão. Quem cai de lá morre.
-- Nave recém-montada segura a queda por 45 s enquanto o balão esquenta (antes despencava até o mar).
+- Nave recém-montada nasce com o queimador no máximo (o balão começa a esquentar na hora); ainda perde uns 50 blocos
+  até o ar quente encher o balão, então gere a nave bem alto.
 - Sem ninguém no timão (capitão morto ou longe), a nave **não cai**: o balão segura a altura e o tripulante mais
   perto do timão assume.
 
@@ -96,7 +97,11 @@ Tudo abaixo foi testado no servidor de teste (batalha 3×3, duelo de magos, tim�
   dano) com arco longo calculado. Com Iron's Spells, usa as magias dele.
 
 ### Frotas
-- `/lwe ship <id> escort <líder>`: segue o líder e defende quando ele é atacado.
+- `/lwe ship <id> escort <líder>`: segue a líder e defende quando ela é atacada. Nada prende uma nave na outra: o
+  capitão da escolta pilota (timão e hélice) mirando um ponto à frente do lugar dela na formação (34 blocos ao
+  lado, 17 atrás); ficou para trás, acelera e vira para voltar; passou à frente, alivia.
+- Nenhuma nave encosta em outra: a menos de 32 blocos (centro a centro, mesma faixa de altura) o capitão vira para
+  longe e a de número menor sobe. A líder não desvia das próprias escoltas (quem abre espaço é a escolta).
 - Exemplo de comboio: nave de comércio + 2 escoltas com mago contra 3 naves pillager.
 
 ### Missões do diretor

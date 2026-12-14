@@ -35,7 +35,8 @@ public final class ShipMission {
     /** Altura em que o mercador paira sobre o chão da vila. */
     static final int TRADE_HOVER = 10;
     /** Distância a que a escolta voa da nave que acompanha. */
-    static final double ESCORT_GAP = 14;
+    // 14 era menos que a largura de dois balões: a escolta encostava na líder e as duas ficavam engatadas no ar.
+    static final double ESCORT_GAP = 34;
     /** Quanto tempo a nave atacante fica rondando a vila inimiga (ticks). */
     static final int RAID_TICKS = 20 * 120;
 
