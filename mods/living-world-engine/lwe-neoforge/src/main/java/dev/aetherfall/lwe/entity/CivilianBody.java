@@ -718,6 +718,12 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
         if (tickCount % 10 == 0) tickRetreat();
         tickShield();
         if (tickCount % 20 == 0) tickLeaveWater();
+        // Ninguém fica parado no ar: sem posto, sem escalada e fora da corda, o corpo tem peso (o "sem gravidade" fica
+        // salvo no corpo e sobrevivia a reinícios, deixando tripulante flutuando longe da nave).
+        if (tickCount % 20 == 5 && isNoGravity() && dutyPost == null && climbTarget == null && !onRope()) {
+            setNoGravity(false);
+            noPhysics = false;
+        }
         if (level() instanceof net.minecraft.server.level.ServerLevel sl) LookoutArcher.tick(this, sl);
         if (level() instanceof net.minecraft.server.level.ServerLevel sl && dev.aetherfall.lwe.magic.MageCombat.isMage(this))
             sim().ifPresent(w -> dev.aetherfall.lwe.magic.MageCombat.tick(this, sl, w));
