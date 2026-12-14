@@ -91,6 +91,15 @@ a vila pede pedra-de-fogo, graveto e pena. Os coletores tiram pedra-de-fogo do c
 A munição dos canhões das naves continua vindo do pedregulho do estoque (2 pedregulhos por bala, feito pela parte das
 naves em `ShipSupply`); não foi mudado.
 
+## 3d. Carvão e munição para as naves (pedido da parte das naves)
+
+As naves das vilas gastam carvão (mineral ou vegetal) e munição (2 pedregulhos por bala) do estoque da vila. Sem
+isso, a frota parava depois de cerca de 1 dia de jogo. Agora toda vila de nível **Vila** ou mais (é ela que tem
+estaleiro) guarda uma **reserva para as naves**: 32 de carvão (mineral e vegetal somados) e 48 pedregulhos a mais.
+- Falta carvão: o artesão **queima madeira do estoque na fornalha** e faz carvão vegetal, em números, longe do jogador.
+- Uma vila amiga com carvão sobrando manda **caravana com carvão** (mineral serve no lugar do vegetal).
+- A pedra vem da mineração em grupo, como antes.
+
 ## 3c. Pescador na economia (3.6)
 
 - Novo coletável `fish.json`: o levantamento da região conta a água em volta.
@@ -185,7 +194,7 @@ entram em trégua no primeiro dia.
 ## Testes
 
 - A crônica (outra sessão) recebe: rota de caravana nova, caravana atacada, patrulha, refugiados, trégua, paz, aliança, tensão e conquista (`ChronicleBridge`).
-- Simulação (JUnit, `./gradlew :lwe-sim:test`): `DepotTest` (5), `CaravanTest` (6), `DiplomacyTest` (11), `ArrowTest` (1), `FishingEconomyTest` (2) e o
+- Simulação (JUnit, `./gradlew :lwe-sim:test`): `DepotTest` (5), `CaravanTest` (6), `DiplomacyTest` (11), `ArrowTest` (1), `FishingEconomyTest` (2), `PortReserveTest` (2) e o
   `WarTest` ajustado (guerra declarada antes do ataque). Todos passam.
 - Dentro do jogo (GameTest, `./gradlew :lwe-neoforge:runGameTestServer`): `EconomyGameTests` — depósito com doação,
   aviso e ataque do guarda; caravana com corpo andando e burro de carga na guia.

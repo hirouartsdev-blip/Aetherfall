@@ -1113,8 +1113,10 @@ public final class WorldSim {
         SettlementEconomy econ = economyOf(s);
         // A reserva do nível também é aberta em receitas: flechas viram pedra-de-fogo, graveto e pena (item 3.7);
         // assim os coletores buscam o que falta e os artesãos fabricam as flechas.
-        Map<Key, Integer> supplies = s.tier().supplies().isEmpty() ? new LinkedHashMap<>()
-                : blueprints.expand(villages.suppliesFor(s), k -> s.stockpile().count(k), econ::isRaw, here(s));
+        Map<Key, Integer> reserve = new LinkedHashMap<>(villages.suppliesFor(s));
+        dev.aetherfall.lwe.sim.economy.PortReserve.of(s).forEach((k, v) -> reserve.merge(k, v, Integer::sum)); // naves
+        Map<Key, Integer> supplies = reserve.isEmpty() ? new LinkedHashMap<>()
+                : blueprints.expand(reserve, k -> dev.aetherfall.lwe.sim.economy.PortReserve.have(s, k), econ::isRaw, here(s));
         var active = s.activeBuilding().orElse(null);
         if (active == null) return supplies;
         Map<Key, Integer> need = new LinkedHashMap<>(active.remaining());
