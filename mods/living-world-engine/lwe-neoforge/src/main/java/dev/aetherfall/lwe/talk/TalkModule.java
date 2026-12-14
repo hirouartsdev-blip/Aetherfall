@@ -35,8 +35,9 @@ public final class TalkModule {
     public static void register(IEventBus bus) {
         bus.addListener((PlayerInteractEvent.EntityInteract e) -> {
             if (e.getLevel().isClientSide() || !(e.getTarget() instanceof PersonaBody body)
-                    || !(e.getEntity() instanceof ServerPlayer player) || player.isShiftKeyDown()) return;
-            if (Talk.interact(player, body, e.getHand())) {
+                    || !(e.getEntity() instanceof ServerPlayer player)) return;
+            boolean used = player.isShiftKeyDown() ? Talk.thoughts(player, body, e.getHand()) : Talk.interact(player, body, e.getHand());
+            if (used) {
                 e.setCancellationResult(InteractionResult.SUCCESS);
                 e.setCanceled(true);
             }

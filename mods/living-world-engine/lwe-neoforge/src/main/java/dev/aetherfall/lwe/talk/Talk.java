@@ -87,6 +87,7 @@ public final class Talk {
         Mood mood = Mood.of(o);
         say(player, p, greeting(mood, player, home, heardOf));
         meet(sim, p, who, player, now);
+        if (mood == Mood.HOSTILE && o.resentment() >= 0.7f) callGuards(sim, player, body, p, home);
         if (mood == Mood.HOSTILE || mood == Mood.AFRAID) return true;
 
         if (home.isPresent()) {
@@ -95,6 +96,103 @@ public final class Talk {
             ChronicleBook.offerIfScribe(sim, player, p, home.get());
         }
         return true;
+    }
+
+    /**
+     * Agachar e clicar: mostra só para o jogador o que aquele NPC pensa dele, em palavras simples,
+     * e por quê (as lembranças mais fortes).
+     */
+    public static boolean thoughts(ServerPlayer player, PersonaBody body, InteractionHand hand) {
+        if (hand != InteractionHand.MAIN_HAND) return false;
+        Optional<LweServer> srv = LweServer.get();
+        WorldSim sim = srv.flatMap(LweServer::sim).orElse(null);
+        if (sim == null || body.personaId().isEmpty()) return false;
+        Persona p = sim.personas().get(body.personaId().get()).filter(Persona::alive).orElse(null);
+        if (p == null) return false;
+        long now = srv.get().server().overworld().getGameTime();
+        Subject who = Subject.player(player.getUUID());
+        Opinion o = p.mind().opinionOf(who, p.personality(), now);
+        player.sendSystemMessage(Component.literal("— O que " + p.name() + " pensa de você —").withStyle(ChatFormatting.GOLD));
+        if (o.isUnknown()) {
+            player.sendSystemMessage(Component.literal("Não conhece você.").withStyle(ChatFormatting.GRAY));
+        } else {
+            player.sendSystemMessage(Component.literal(feelings(o)).withStyle(ChatFormatting.WHITE));
+            List<Episode> about = new java.util.ArrayList<>(p.mind().memory().about(who));
+            about.sort(java.util.Comparator.comparingDouble((Episode e) -> -Math.abs(e.intensity())));
+            int shown = 0;
+            for (Episode e : about) {
+                if (e.deed() == Deed.MET || shown >= 3) continue;
+                player.sendSystemMessage(Component.literal(" • " + memoryLine(e, now)).withStyle(ChatFormatting.GRAY));
+                shown++;
+            }
+        }
+        p.home().flatMap(sim.communities()::settlement).ifPresent(home -> {
+            Opinion c = sim.reputation().community(home.id(), who, now);
+            if (!c.isUnknown()) player.sendSystemMessage(Component.literal("Em " + home.name() + ", no geral: " + feelings(c))
+                    .withStyle(ChatFormatting.DARK_AQUA));
+            sim.leaders().leaderOf(home).filter(l -> l.id().equals(p.id())).ifPresent(l -> player.sendSystemMessage(
+                    Component.literal(p.name() + " lidera " + home.name() + " e quer " + sim.leaders().agendaOf(home).goal() + ".")
+                            .withStyle(ChatFormatting.DARK_AQUA)));
+        });
+        return true;
+    }
+
+    static String feelings(Opinion o) {
+        List<String> parts = new java.util.ArrayList<>();
+        if (o.gratitude() >= 0.5f) parts.add("muito grato");
+        else if (o.gratitude() >= 0.15f) parts.add("grato");
+        if (o.trust() >= 0.4f) parts.add("confia em você");
+        else if (o.trust() <= -0.4f) parts.add("não confia em você");
+        else if (o.trust() < -0.1f) parts.add("desconfiado");
+        if (o.resentment() >= 0.5f) parts.add("com muito rancor");
+        else if (o.resentment() >= 0.15f) parts.add("magoado");
+        if (o.fear() >= 0.4f) parts.add("com medo de você");
+        if (o.respect() >= 0.3f) parts.add("respeita você");
+        if (parts.isEmpty()) parts.add(o.familiarity() >= 0.15f ? "conhece você, nada de mais" : "mal conhece você");
+        return String.join(", ", parts) + ".";
+    }
+
+    static String memoryLine(Episode e, long now) {
+        String what = switch (e.deed()) {
+            case TRADED_HONESTLY -> "negociou honestamente";
+            case GAVE_GIFT -> "deu um presente";
+            case HELPED_COMMUNITY -> "ajudou a vila";
+            case HELPED_KIN -> "ajudou alguém da família";
+            case PROTECTED_CARAVAN -> "protegeu a vila ou a caravana";
+            case PROTECTED_ME -> "protegeu";
+            case HEALED_ME -> "curou";
+            case SPARED_ME -> "poupou a vida";
+            case SAVED_MY_LIFE -> "salvou a vida";
+            case CHEATED_TRADE -> "não cumpriu o combinado";
+            case THREATENED_ME -> "ameaçou";
+            case DESTROYED_PROPERTY -> "destruiu algo da vila";
+            case STOLE_FROM_COMMUNITY -> "roubou da vila";
+            case STOLE_FROM_ME -> "roubou";
+            case ATTACKED_COMMUNITY -> "atacou a vila";
+            case ATTACKED_ME -> "atacou";
+            case BROKE_AGREEMENT -> "quebrou um acordo";
+            case KILLED_KIN -> "matou alguém próximo";
+            case MET -> "conheceu";
+        };
+        return "Lembra que você " + what + " (" + ChronicleService.ago(now - e.tick()) + (e.firsthand() ? "" : ", ouviu dizer") + ").";
+    }
+
+    /**
+     * Rancor forte: o NPC chama os guardas. Eles vêm olhar e avisam; não atacam por isso (quem ataca
+     * é a IA de combate, quando o jogador agride de novo).
+     */
+    private static void callGuards(WorldSim sim, ServerPlayer player, PersonaBody body, Persona p, Optional<Settlement> home) {
+        say(player, p, "Guardas! Guardas!");
+        if (home.isEmpty()) return;
+        for (PersonaBody b : body.level().getEntitiesOfClass(PersonaBody.class, body.getBoundingBox().inflate(24))) {
+            Persona g = b.personaId().flatMap(sim.personas()::get).orElse(null);
+            if (g == null || g.home().filter(home.get().id()::equals).isEmpty()) continue;
+            if (g.profession().filter(k -> k.path().equals("guard") || k.path().equals("soldier") || k.path().equals("champion")).isEmpty()) continue;
+            b.getLookControl().setLookAt(player);
+            b.getNavigation().moveTo(player, 1.0);
+            say(player, g, "Ei, você! Deixe nosso povo em paz, ou vai se ver comigo.");
+            return;
+        }
     }
 
     /** O que o NPC sente pelo jogador, simplificado para escolher as falas. */
