@@ -178,6 +178,8 @@ public final class AeroShip {
     @Nullable public UUID home;
     /** No papel: descansa na vila até este tick depois de uma missão (não é salvo). */
     transient long paperRest;
+    /** Velocidade de cruzeiro medida (blocos/s; NaN: ainda não voou). */
+    public double cruise = Double.NaN;
 
     /** Material de reparo a bordo (1 por bloco consertado). */
     public int repairStock;
@@ -335,6 +337,7 @@ public final class AeroShip {
             t.putIntArray("pbroken", paperBroken.stream().mapToInt(Integer::intValue).toArray());
         }
         t.putInt("pguns", paperGuns);
+        if (!Double.isNaN(cruise)) t.putDouble("cruise", cruise);
         if (paperRope) t.putBoolean("prope", true);
         if (home != null) t.putUUID("home", home);
         supply.save(t);
@@ -427,6 +430,7 @@ public final class AeroShip {
             for (int i : t.getIntArray("pbroken")) s.paperBroken.add(i);
         }
         s.paperGuns = t.getInt("pguns");
+        if (t.contains("cruise")) s.cruise = t.getDouble("cruise");
         s.paperRope = t.getBoolean("prope");
         if (t.hasUUID("home")) s.home = t.getUUID("home");
         s.supply.load(t);

@@ -304,9 +304,7 @@ final class ShipCrew {
             // Timão positivo vira a proa para o lado de yaw menor (medido no pack).
             helm = (float) Mth.clamp(-err * 1.5, -45, 45);
             // A hélice gira junto com o leme: sem empurrão a nave não vira. Fica ligada até chegar.
-            // Com leme assistido a nave vira parada: muito fora do rumo, desliga e gira no lugar (rápida, ela
-            // ficaria rodando em volta do destino sem nunca chegar).
-            engineOn = dist > ARRIVE && (!ship.turnAssist || Math.abs(err) < 60);
+            engineOn = dist > ARRIVE;
             // Perto do destino vai freando (a hélice assistida não deixa a nave passar do ponto).
             speed = Mth.clamp(dist / 10.0, 1.5, CRUISE_SPEED);
             if (ship.landTarget != null) speed = Math.min(speed, 3.0);

@@ -104,6 +104,10 @@ public final class AeroShips {
                 level.setBlock(p, nb.withPropertiesOf(st), Block.UPDATE_CLIENTS);
             }
         }
+        for (ShipLayout.Add a : layout.add()) {
+            BlockPos w = StructureTemplate.calculateRelativePosition(settings, a.pos()).offset(at);
+            if (level.getBlockState(w).isAir()) level.setBlock(w, a.state().rotate(rotation), Block.UPDATE_CLIENTS);
+        }
         for (BlockPos rel : layout.remove())
             level.setBlock(StructureTemplate.calculateRelativePosition(settings, rel).offset(at), net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(), Block.UPDATE_CLIENTS);
         List<BlockPos> cannonWorld = new ArrayList<>();
@@ -274,7 +278,8 @@ public final class AeroShips {
 
     /** A nave no Sable (vazio se foi desmontada, destruída ou está descarregada). */
     public static Optional<SubLevelAccess> body(ServerLevel level, AeroShip ship) {
-        if (!level.isLoaded(ship.helm)) return Optional.empty();
+        // No papel a nave não existe no Sable, e o plot antigo dela pode já ser de outra nave montada depois.
+        if (ship.paper || !level.isLoaded(ship.helm)) return Optional.empty();
         return Optional.ofNullable(SableCompanion.INSTANCE.getContaining(level, ship.helm));
     }
 
@@ -454,8 +459,7 @@ public final class AeroShips {
                     }
                 }
             }
-            if (s.turnAssist && !Float.isNaN(s.helmCmd)) turnAssist(level, s);
-            if (s.turnAssist && s.thrustWant != 0) thrustAssist(level, s);
+            if (s.thrustWant > 0 && (now + s.id) % 20 == 0) measureSpeed(level, s);
             if (s.state == AeroShip.State.CREWED) ShipRope.tick(level, s, now);
             if (s.state == AeroShip.State.CREWED && (now + s.id) % 20 == 0) {
                 ShipMission.tick(level, s, now);
@@ -467,50 +471,18 @@ public final class AeroShips {
         }
     }
 
-    /** Giro máximo do leme assistido, em graus por segundo (timão todo para um lado). */
-    static final double ASSIST_RATE = 10;
-
     /**
-     * Leme assistido: puxa a velocidade de giro da nave (em torno do eixo vertical) para a que o timão pede. Timão
-     * positivo diminui o yaw, como nas naves cujo leme funciona sozinho. Só o giro em pé: inclinação fica com a física.
+     * Velocidade de cruzeiro que o modelo dá de verdade (média da velocidade à frente com a hélice ligada). É a que a
+     * nave usa quando está no papel. Nada empurra a nave: só o timão, as alavancas e a física do Sable.
      */
-    private static void turnAssist(ServerLevel level, AeroShip ship) {
+    private static void measureSpeed(ServerLevel level, AeroShip ship) {
         var sub = body(level, ship).orElse(null);
-        if (!(sub instanceof ServerSubLevel ss)) return;
-        RigidBodyHandle rb = RigidBodyHandle.of(ss);
-        if (rb == null || !rb.isValid()) return;
-        double want = Math.toRadians(ship.helmCmd / 45.0 * ASSIST_RATE);
-        org.joml.Vector3d w = rb.getAngularVelocity(new org.joml.Vector3d());
-        rb.addLinearAndAngularVelocity(new org.joml.Vector3d(), new org.joml.Vector3d(0, (want - w.y) * 0.2, 0));
-    }
-
-    /**
-     * Hélice assistida: a hélice do modelo empurra pouco (cerca de 1 bloco/s), e a nave parecia parada no combate,
-     * levando minutos para dar uma volta no inimigo. Com a hélice ligada, o motor inteiro e combustível, a nave chega
-     * à velocidade que o capitão pede. Motor atingido ou sem fogo: o empurrão some e a nave fica à deriva.
-     * A deriva de lado também é amortecida um pouco, para a curva "pegar".
-     */
-    /** Ganho e empurrão máximo por tick (blocos/s) da hélice assistida; ajustáveis em teste (lwe ship thrust). */
-    static double THRUST_GAIN = 0.1, THRUST_MAX = 0.15;
-
-    private static void thrustAssist(ServerLevel level, AeroShip ship) {
-        var sub = body(level, ship).orElse(null);
-        if (!(sub instanceof ServerSubLevel ss)) return;
-        if (ship.engine != null && level.getBlockState(ship.engine).isAir()) return; // motor arrancado
-        if (fuel(level, ship) == 0) return;
-        Boolean lever = engineLever(level, ship);
-        if (ship.thrustWant > 0 && !Boolean.TRUE.equals(lever)) return;
-        RigidBodyHandle rb = RigidBodyHandle.of(ss);
-        if (rb == null || !rb.isValid()) return;
+        if (sub == null) return;
         double rad = Math.toRadians(yaw(sub, ship));
-        double fx = -Math.sin(rad), fz = Math.cos(rad);
         Vec3 v = velocity(sub);
-        double fwd = v.x * fx + v.z * fz;
-        double side = -v.x * fz + v.z * fx;
-        double push = Mth.clamp((ship.thrustWant - fwd) * THRUST_GAIN, -THRUST_MAX, THRUST_MAX);
-        if (ship.thrustWant > 0 && push < 0) push = 0; // não freia: só não deixa passar do que a hélice já dá
-        double damp = -side * 0.03;
-        rb.addLinearAndAngularVelocity(new org.joml.Vector3d(fx * push - fz * damp, 0, fz * push + fx * damp), new org.joml.Vector3d());
+        double fwd = -v.x * Math.sin(rad) + v.z * Math.cos(rad);
+        if (fwd <= 0.2) return;
+        ship.cruise = Double.isNaN(ship.cruise) ? fwd : ship.cruise * 0.95 + fwd * 0.05;
     }
 
     /**

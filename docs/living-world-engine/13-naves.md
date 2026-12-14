@@ -156,3 +156,26 @@ Limitações:
 - O Distant Horizons desenha só terreno: a nave no papel não aparece de longe. Mostrá-la seria um próximo passo,
   com caixas pela API de render do DH no cliente.
 - Uma nave cujo chunk descarregou antes de virar registro fica congelada até alguém voltar perto.
+
+## Sem empurrão do mod (dez/2026)
+
+O leme assistido e a hélice assistida foram retirados. Antes, o mod somava velocidade à nave pela física; agora
+ela anda só pelo que o modelo tem: timão, alavancas, queimador e hélices do Aeronautics. A tripulação só
+decide o que fazer com os controles e quando.
+
+Velocidade e curva medidas sem ajuda, a uns 150 blocos de altura:
+
+| Modelo | Velocidade | Curva |
+|---|---|---|
+| airship e variantes | 0,6–1,2 m/s | quase nenhuma: 18° em 140 s com o timão todo para um lado |
+| Starter | ~2,5 m/s | nenhuma visível |
+| Akis | até 6 m/s | nenhuma visível |
+
+No Aeronautics, o empuxo da hélice de rolamento é velas^1,5 × RPM × config, e o fluxo de ar (o teto de velocidade)
+é √velas × RPM. O empuxo também cai com a altitude. O motor portátil dá 32 RPM.
+
+A nave guarda a velocidade que mede voando (`cruise`), e é essa velocidade que ela usa quando está no papel.
+
+O layout pode acrescentar blocos ao modelo (`"add"`), só onde o modelo tem ar. A variante herda os blocos a mais
+do modelo base. A primeira tentativa, velas a mais no disco da hélice do airship, não funcionou: o rolamento não
+levou as velas novas.

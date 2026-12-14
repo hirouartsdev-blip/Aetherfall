@@ -33,14 +33,6 @@ public final class ShipCommands {
                                         .executes(c -> spawn(c, 0))
                                         .then(Commands.argument("rotation", IntegerArgumentType.integer(0, 3)).executes(c -> spawn(c, IntegerArgumentType.getInteger(c, "rotation"))))))
                         .then(Commands.literal("list").executes(ShipCommands::list))
-                        .then(Commands.literal("thrust")
-                                .then(Commands.argument("gain", com.mojang.brigadier.arguments.DoubleArgumentType.doubleArg(0, 1))
-                                        .then(Commands.argument("max", com.mojang.brigadier.arguments.DoubleArgumentType.doubleArg(0, 2)).executes(c -> {
-                                            AeroShips.THRUST_GAIN = com.mojang.brigadier.arguments.DoubleArgumentType.getDouble(c, "gain");
-                                            AeroShips.THRUST_MAX = com.mojang.brigadier.arguments.DoubleArgumentType.getDouble(c, "max");
-                                            c.getSource().sendSuccess(() -> Component.literal("Hélice assistida: ganho " + AeroShips.THRUST_GAIN + ", máximo " + AeroShips.THRUST_MAX), false);
-                                            return 1;
-                                        }))))
                         .then(Commands.literal("yard").executes(c -> {
                             var sim = dev.aetherfall.lwe.core.LweServer.get().flatMap(dev.aetherfall.lwe.core.LweServer::sim).orElse(null);
                             boolean ok = sim != null && AeroShips.data() != null && PaperShips.yard(c.getSource().getLevel(), AeroShips.data(), sim, c.getSource().getLevel().getGameTime());
@@ -138,7 +130,6 @@ public final class ShipCommands {
                                 .then(Commands.literal("auto")
                                         .then(Commands.literal("on").executes(c -> { AeroShip s = ship(c); s.auto = true; AeroShips.dirty(); c.getSource().sendSuccess(() -> Component.literal("Nave " + s.id + ": o diretor escolhe as viagens"), true); return 1; }))
                                         .then(Commands.literal("off").executes(c -> { AeroShip s = ship(c); s.auto = false; AeroShips.dirty(); c.getSource().sendSuccess(() -> Component.literal("Nave " + s.id + ": só com ordens"), true); return 1; })))
-                                .then(Commands.literal("assist").executes(c -> { AeroShip s = ship(c); s.turnAssist = !s.turnAssist; AeroShips.dirty(); c.getSource().sendSuccess(() -> Component.literal("Nave " + s.id + ": leme assistido " + (s.turnAssist ? "ligado" : "desligado")), true); return 1; }))
                                 .then(Commands.literal("walkmap").executes(c -> {
                                     AeroShip s = ship(c);
                                     ShipWalk.Grid g = ShipWalk.grid(c.getSource().getLevel(), s, c.getSource().getLevel().getGameTime());

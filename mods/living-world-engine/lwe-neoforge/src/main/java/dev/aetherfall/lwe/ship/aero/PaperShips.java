@@ -38,8 +38,8 @@ import java.util.UUID;
 final class PaperShips {
     /** Jogador a menos disto (na horizontal): o registro vira nave. Mais longe que {@link #FAR}: a nave vira registro. */
     static final double NEAR = 96, FAR = 128;
-    /** Velocidade de cruzeiro no papel (blocos/s, a das naves de verdade) e distância de chegada. */
-    static final double SPEED = 5, ARRIVE = 16;
+    /** Velocidade no papel para nave que ainda não voou de verdade (depois, a medida: {@link AeroShip#cruise}). */
+    static final double SPEED = 2, ARRIVE = 16;
     /** Duas naves inimigas no papel a menos disto se enfrentam. */
     static final double FIGHT = 64;
     /** Estaleiro: a cada quantos ticks as vilas pensam em construir. */
@@ -68,7 +68,7 @@ final class PaperShips {
         if (!(body instanceof ServerSubLevel sub)) return false;
         var p = body.logicalPose().position();
         Vec3 pos = new Vec3(p.x(), p.y(), p.z());
-        if ((!force && playerNear(level, pos, FAR)) || ShipRope.phase(s) != ShipRope.Phase.STOWED || !s.contracts.isEmpty()
+        if ((!force && (playerNear(level, pos, FAR) || s.crew.isEmpty() || now < s.restoreUntil)) || ShipRope.phase(s) != ShipRope.Phase.STOWED || !s.contracts.isEmpty()
                 || s.alarmUntil > now || s.supply.active || s.resume != null) return false;
         s.paperPos = pos;
         s.paperYaw = (float) AeroShips.yaw(body, s);
@@ -188,7 +188,7 @@ final class PaperShips {
         double cruise = goal.y + (s.mission != null && s.mission.kind == ShipMission.Kind.RAID ? 0 : 24);
         if (d > ARRIVE) {
             if (s.coal <= 0) return; // sem carvão a hélice para: fica pairando
-            double step = Math.min(d, SPEED);
+            double step = Math.min(d, Double.isNaN(s.cruise) ? SPEED : s.cruise);
             double dy = Math.max(-1, Math.min(1, cruise - s.paperPos.y));
             s.paperPos = s.paperPos.add(dx / d * step, dy, dz / d * step);
             s.paperYaw = (float) Math.toDegrees(Math.atan2(-dx, dz));
