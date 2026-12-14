@@ -179,3 +179,60 @@ A nave guarda a velocidade que mede voando (`cruise`), e é essa velocidade que 
 O layout pode acrescentar blocos ao modelo (`"add"`), só onde o modelo tem ar. A variante herda os blocos a mais
 do modelo base. A primeira tentativa, velas a mais no disco da hélice do airship, não funcionou: o rolamento não
 levou as velas novas.
+
+### Ajuste recomendado no pack
+
+Com o padrão do Aeronautics (`propellerBearingThrust = 0.2`), o airship mal vira. No teste com
+`propellerBearingThrust = 1.0` em `config/aeronautics-server.toml`, o airship foi a ~2,4 m/s e virou ~0,6–0,9°/s:
+deu meia-volta num arco de ~150 blocos. Esse valor vale para todas as naves, também as do jogador. Não é script:
+é a força que o próprio Aeronautics dá à hélice. Recomendo usá-lo no pack.
+
+## Naves distantes, transporte e correções (dez/2026)
+
+### Naves no papel vistas de longe (Distant Horizons)
+
+A cada 2 s, o servidor manda as naves no papel até 4096 blocos a quem tem o mod no cliente (`FarShips`, canal
+opcional `livingworld:far_ships`; cliente sem o mod continua entrando). Com o Distant Horizons instalado, o cliente
+desenha cada uma como duas caixas: o casco marrom e o balão na cor do modelo (villager azul-claro, pillager
+cinza-escuro, goblin verde, Starter branco, Akis vermelho). As caixas andam junto com a simulação. Quando o jogador
+chega perto, a nave de verdade aparece no lugar.
+
+![Naves no papel desenhadas pelo Distant Horizons](img/naves-distantes-dh.png)
+
+### Transporte entre vilas
+
+O diretor às vezes manda uma nave com corda levar até 2 moradores de uma vila amiga grande (10 ou mais moradores)
+para morar em outra. Eles embarcam como passageiros. No destino, descem pela corda e mudam de comunidade. No papel
+acontece o mesmo, resumido. Se o passageiro não alcança a portinhola em 2 minutos, a descida é cancelada e a nave
+segue. Antes, o transporte travava para sempre.
+
+Carona para o jogador: basta subir no convés de uma nave das vilas. Ninguém expulsa, e a nave segue a rota dela.
+
+### Correções
+
+- Ao virar papel, só sai junto o leme ligado à nave pelo `SubLevelID` do rolamento. Antes, a corrente de ligações
+  do Sable às vezes levava outra nave encostada. Dois registros que apontam para o mesmo corpo se desfazem sozinhos.
+- Nave tripulada e em serviço segura o próprio chunk carregado. A última posição fica salva: depois de reiniciar,
+  o chunk dali é recarregado e a nave vira papel normalmente. Antes ela ficava congelada "fora do mundo carregado".
+- Nave no papel volta ao mundo quando uma nave inimiga de verdade chega a ~96 blocos, para lutar com física.
+- Ao voltar do papel, o tripulante aparece no convés e o corpo antigo dele no chão some. Esse corpo existe porque a
+  vila dá corpo às Personas perto do jogador. Antes ele contava como "caiu da nave".
+- Alvo bem atrás (desvio perto de 180°): o capitão mantém o lado da volta. Antes o timão alternava de um lado para o
+  outro e a nave seguia reto, para longe.
+- Inimigo a mais de 64 blocos (um Illager no chão, por exemplo) não tira mais a tripulação do conserto. O vigia
+  continua de olho.
+
+### Testado
+
+- Conserto: 3 tábuas arrancadas do convés foram repostas em ~30 s, gastando 3 de material. O tripulante anda até o
+  lugar.
+- Carga: a nave parou sobre o ponto, desceu até 7 blocos da água, amarrou, carregou e recolheu a corda.
+- Papel: vilas montam naves (estaleiro), saqueiam e voltam no papel. A nave reaparece quando o jogador chega perto.
+- Distant Horizons: as caixas das naves no papel aparecem de longe (imagem acima).
+- Erros "Sub-level dependency" do Sable: só nos primeiros ~40 s depois de ligar o mundo de teste, que tem sobras de
+  naves antigas. Naves novas que viram papel não criam erros novos.
+
+### Ainda não testado ao vivo
+
+- Nave no papel contra nave física: a lógica existe, mas o teste não foi feito.
+- Ida e volta completa da carga com entrega no segundo ponto: só a ida foi testada.
