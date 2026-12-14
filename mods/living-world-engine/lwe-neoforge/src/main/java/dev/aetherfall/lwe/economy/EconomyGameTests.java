@@ -84,7 +84,7 @@ public final class EconomyGameTests {
      * Um baú vazio dentro de uma casa da vila é o depósito: deixar pão aumenta o estoque e quem viu fica grato;
      * levar ferro na frente do guarda faz ele avisar; levar de novo faz os guardas atacarem o ladrão.
      */
-    @GameTest(template = "empty", timeoutTicks = 400)
+    @GameTest(template = "empty", timeoutTicks = 400, batch = "economia_deposito")
     @SuppressWarnings("removal")
     public static void depotGiftAndTheft(GameTestHelper h) {
         h.getLevel().setDayTime(6000);
@@ -139,7 +139,7 @@ public final class EconomyGameTests {
     }
 
     /** Caravana com corpo: o carroceiro anda pela estrada até a outra vila com um burro de carga na guia. */
-    @GameTest(template = "empty", timeoutTicks = 1200)
+    @GameTest(template = "empty", timeoutTicks = 1200, batch = "economia_caravana")
     @SuppressWarnings("removal")
     public static void caravanWalksWithAPackAnimal(GameTestHelper h) {
         h.getLevel().setDayTime(6000);
