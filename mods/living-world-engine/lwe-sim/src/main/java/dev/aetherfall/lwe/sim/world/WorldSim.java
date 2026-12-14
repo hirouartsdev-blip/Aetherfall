@@ -98,6 +98,7 @@ public final class WorldSim {
     private final TradeService trade = new TradeService(this);
     private dev.aetherfall.lwe.sim.chronicle.ChronicleService chronicle;
     private dev.aetherfall.lwe.sim.request.RequestService requests;
+    private final dev.aetherfall.lwe.sim.leader.LeaderService leaders = new dev.aetherfall.lwe.sim.leader.LeaderService(this);
 
     public WorldSim(Definitions defs, SimConfig config, WorldData data, BudgetScheduler scheduler) {
         this.defs = defs;
@@ -125,6 +126,7 @@ public final class WorldSim {
         scheduler.register("livingworld:chronicle", 600, 29, chronicle::slice);
         this.requests = new dev.aetherfall.lwe.sim.request.RequestService(this, data.requests);
         scheduler.register("livingworld:requests", 1200, 31, requests::slice);
+        scheduler.register("livingworld:leaders", 1200, 37, leaders::slice);
         scheduler.register("livingworld:rumor-gc", SimTime.TICKS_PER_DAY, 101, (tick, budget) -> {
             data.rumors.collectGarbage();
             return true;
@@ -152,6 +154,8 @@ public final class WorldSim {
     public dev.aetherfall.lwe.sim.chronicle.ChronicleService chronicle() { return chronicle; }
     /** Pedidos dos NPCs aos jogadores. */
     public dev.aetherfall.lwe.sim.request.RequestService requests() { return requests; }
+    /** Líderes dos povoados e o rumo que dão a eles. */
+    public dev.aetherfall.lwe.sim.leader.LeaderService leaders() { return leaders; }
     /** Se a Persona está fora de casa (numa tropa ou num grupo de mineração). */
     public boolean isAway(UUID persona) {
         return war.bandOf(persona).isPresent() || mining.of(persona).isPresent();

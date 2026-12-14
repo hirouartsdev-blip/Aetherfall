@@ -289,7 +289,7 @@ public final class RequestService {
         sim.witness(fact, witnesses, now);
         String did = switch (r.kind()) {
             case FOOD -> "trouxe comida quando ela estava acabando";
-            case SLAY -> "acabou com os " + r.what() + " que rondavam o povoado";
+            case SLAY -> "acabou com os monstros (" + r.what() + ") que rondavam o povoado";
             default -> "trouxe material " + r.reason();
         };
         sim.chronicle().record(NewsKind.PLAYER, s.id(), playerName + " ajudou " + s.name() + ": " + did + ".", now);
