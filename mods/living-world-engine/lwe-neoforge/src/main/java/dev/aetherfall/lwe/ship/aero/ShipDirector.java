@@ -93,6 +93,7 @@ final class ShipDirector {
                 ship.crew.addAll(m.passengers);
                 m.leg = 1;
                 LivingWorld.LOG.info("Living World: nave {} ({}) leva {} morador(es) de {} para morar em {}", ship.id, f.get(), m.passengers.size(), home.name(), t.name());
+                ShipNews.tell(dev.aetherfall.lwe.sim.chronicle.NewsKind.MIGRANTS, home.id(), m.passengers.size() + " morador(es) de " + home.name() + " partiram de nave para morar em " + t.name() + ".");
             }
         } else if (rope && !friends.isEmpty()) {
             Settlement t = friends.get(level.random.nextInt(Math.min(3, friends.size())));
