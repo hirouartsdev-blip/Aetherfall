@@ -285,6 +285,38 @@ public final class GuardGameTests {
     }
 
     /**
+     * Mana (9.1): o mago que gastou toda a mana não lança mais, larga o alvo e recua; descansando, a mana volta e ele
+     * pode lutar de novo. Cada magia custa o que o Iron's cobra (poção sem ele: 20).
+     */
+    @GameTest(template = "empty", timeoutTicks = 200, batch = "guards_amagerunsoutofmana")
+    public static void aMageRunsOutOfMana(GameTestHelper h) {
+        Scene sc = Scene.of(h);
+        CivilianBody mage = sc.body("mage", new BlockPos(1, 2, 4));
+        Persona p = sc.people().get(0);
+        if (!sim().magic().catalog().isEmpty()) sim().magic().study(p, new java.util.SplittableRandom(7)); // com o Iron's: sabe uma magia
+        var circle = sim().magic().circle(p);
+        var pool = mage.mageState().mana;
+        h.assertTrue(pool.mana(circle) == dev.aetherfall.lwe.sim.magic.ManaPool.max(circle), "mago não começa descansado");
+        pool.pay(circle, pool.mana(circle) - 1); // sobra 1 de mana: nada cabe
+        Zombie z = sc.zombie(new BlockPos(7, 2, 4));
+        int arcana = p.grimoire().arcana(); // cada magia lançada em luta dá experiência: sem magia, não muda
+        h.startSequence()
+                .thenExecute(() -> mage.setTarget(z))
+                .thenIdle(30)
+                .thenExecute(() -> {
+                    h.assertTrue(pool.exhausted(), "o mago sem mana não ficou esgotado");
+                    h.assertTrue(p.grimoire().arcana() == arcana && !mage.isCastingSpell(), "o mago lançou magia sem mana");
+                    h.assertTrue(mage.getTarget() == null, "o mago esgotado não largou a luta");
+                    z.discard();
+                    // Descanso rápido (o teste não espera um minuto inteiro): a mana volta e ele sai do cansaço.
+                    for (int i = 0; i < 60; i++) pool.tick(circle, dev.aetherfall.lwe.sim.magic.ManaPool.Rest.AWAKE, 1f);
+                    h.assertTrue(!pool.exhausted() && pool.fraction(circle) > 0.5f, "a mana não voltou com descanso");
+                })
+                .thenExecute(sc::cleanup)
+                .thenSucceed();
+    }
+
+    /**
      * Armas dos mods: o Goblin pega arma pequena, o Ogro grande, o recruta média, e o dano acompanha o material. Sem
      * mods de armas instalados, todos ficam com as do Minecraft.
      */

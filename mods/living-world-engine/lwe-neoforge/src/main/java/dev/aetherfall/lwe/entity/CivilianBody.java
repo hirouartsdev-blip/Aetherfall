@@ -1081,6 +1081,8 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
     public boolean isThreat(LivingEntity e) {
         if (!e.isAlive()) return false;
         if (e instanceof CivilianBody other) return hostileTo(other);
+        // Feras do Ice and Fire: dragão e serpente são "animais" no jogo; acordados e soltos, são perigo para todos.
+        if (dev.aetherfall.lwe.beast.Beasts.family(e).isPresent()) return dev.aetherfall.lwe.beast.Beasts.isThreat(e);
         // Neutro (Enderman, Piglin zumbificado...) só é ameaça quando está bravo: provocar um Enderman
         // matava os moradores.
         if (e instanceof net.minecraft.world.entity.NeutralMob n && !n.isAngry()) return false;

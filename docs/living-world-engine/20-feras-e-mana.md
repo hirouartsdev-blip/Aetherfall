@@ -1,0 +1,88 @@
+# 20 — Feras do Ice and Fire e mana dos magos
+
+Atualizado em 2026-12-14. Branch: `claude/lwe-integracoes`.
+
+## Feras grandes (Ice and Fire) — itens 8.1, 8.2, 8.3 (parte) e 8.7
+
+Feras reconhecidas: dragões (fogo, gelo, raio, geada negra), troll, ciclope, hidra, górgona, a família Dread,
+serpente marinha e sereia. Sem o Ice and Fire instalado nada disto faz efeito.
+
+**Perto do jogador:**
+- Fera acordada a até 64 blocos da vila: o **sino toca** (três badaladas e depois uma a cada 10 s), aparece um aviso
+  para quem está perto, a vila entra em alerta (o mesmo do vigia da torre) e **quem não luta corre para dentro de casa**.
+- Guardas e magos vão para cima da fera quando ela está ao alcance (no chão ou voando baixo).
+- Morador desarmado foge de uma fera a 24 blocos (de monstro comum, 8).
+- Dragão **dormindo ou domado não assusta**: ninguém cutuca o dragão no ninho.
+- O fogo, o gelo, o raio e os golpes das feras numa construção da vila **marcam a casa**. Explosão (creeper,
+  canhão) também marca.
+- Quando a fera vai embora, **os moradores reconstroem**: andam até cada bloco queimado, quebrado ou congelado e
+  recolocam, de baixo para cima, com o gesto e o som. O material sai do estoque; se faltar, o bloco é posto assim
+  mesmo e a vila fica devendo (paga nos dias seguintes). Nunca troca um bloco que outro pôs ali. Nunca mexe em
+  construção de jogador.
+- Quem mata a fera perto da vila ganha fama: os moradores que viram espalham o boato ("ajudou a vila"). O guarda
+  que mata ganha experiência (dragão vale muito).
+
+**Longe do jogador (em números):**
+- Os ninhos e cavernas (caverna e poleiro de dragão, caverna do ciclope e da hidra, templo da górgona, mausoléu,
+  ilha da sereia) entram no registro quando o chunk deles carrega. Feras vistas perto de jogadores também.
+- Uma vez por dia, cada vila sem ninguém com corpo pode ser atacada por um covil perto. **Raro**: numa vila colada
+  num ninho de dragão, de 1 a 6 ataques em 60 dias no teste; no mínimo 6 dias entre ataques à mesma vila.
+- O ataque compara a força da fera com a defesa da vila (guardas, milícia; magos valem mais contra dragão).
+  - **A vila rechaça:** a fera sai ferida; ferida demais, morre e a vila fica com os troféus (osso e sangue de
+    dragão, presa de troll, olho de ciclope…).
+  - **A fera vence:** mortos (no máximo 1/3 dos moradores), animais levados, comida perdida e, com dragão, casas
+    queimadas que a vila conserta nos dias seguintes pagando o material.
+- Cada ataque vira um evento (`BeastEvents.Raided`) para a crônica e os boatos (sessão do mundo vivo). Hoje o aviso
+  aparece no registro do servidor e no chat dos administradores.
+
+**Configuração:** `world/serverconfig/livingworld-beasts-server.toml` (ligar/desligar, frequência — 0 = nunca —,
+dias de descanso, máximo de mortos, reconstrução, alcance do sino).
+
+**Comandos:** `/lwe beasts` (covis, últimos ataques, consertos); `/lwe beasts raid <vila>` (força um ataque em
+números); `/lwe beasts lair <família>` (registra um covil onde você está).
+
+**Save:** arquivo próprio `world/data/livingworld_beasts.dat`. Se der problema nele, o save principal não é afetado.
+
+**Dragões do pack ("hiro"):** o código do Ice and Fire modificado está no branch `claude/mods-codigo-fonte`
+(`mods/ice-and-fire`, LGPL-3.0). Lá o dragão selvagem só briga com motivo (ferido, ninho, ovo), rouba ovelhas
+(`young_raid`) e tesouro de baús (`hoard_attack`). Por isso: **o sino toca para qualquer dragão acordado, mas os
+guardas só atacam dragão agressivo** (com alvo, levando presa, ou nesses dois modos). Atirar num dragão calmo daria
+o motivo para ele queimar a vila. O dragão domado com `hiroTamedMode` > 0 e `hiroHomePatrolCenter` patrulha a casa e
+ataca hostis (`DragonAIDomesticPatrolGoal`): é o caminho para o dragão de facção (8.12), se o dono aprovar.
+
+**Como foi feito (para quem continuar):** pasta `beast/`, `compat/IceAndFireCompat.java` (eventos do Ice and Fire
+por reflexão, conferidos com `javap`; nunca cancela o fogo), `build/Rebuilder.java`, e na simulação
+`sim/threat/`. Ganchos pequenos em `CivilianBody.isThreat`, `FleeDanger`, `Lookout.raise` e `LivingWorld`.
+Nenhum campo "hiro" do dragão é usado.
+
+**Testes:**
+- `./gradlew :lwe-sim:test` (`BeastTest`, 7 testes).
+- `./gradlew :lwe-neoforge:runGameTestServer` (reconstrução depois do estrago).
+- Com o Ice and Fire de verdade:
+  `./gradlew :lwe-neoforge:runGameTestServerIaf -PlweModsDir=<pasta>`, com a pasta preenchida por
+  `baixar_mods_do_pack.py` (IceAndFireCE, uranus, jupiter, architectury). Um dragão de fogo perto da vila:
+  sino, alerta, casa marcada pelo sopro e ataque registrado. Passou.
+
+**Falta:**
+- Rodada no servidor com o pack completo e jogador de verdade.
+- Ligar o evento de ataque à crônica e aos boatos (sessão B).
+- 8.4 caçadas; 8.5 forja com material de dragão (os troféus já entram no estoque); 8.6 expedições aos ninhos;
+  8.9 serpentes atacando barcos; 8.10 fadas; 8.11 escriba; 8.8 e 8.12 esperam o dono.
+- Caravanas atacadas por feras (quando a sessão C fizer as caravanas).
+
+## Mana dos magos — item 9.1
+
+- Cada mago tem uma reserva de mana pelo grau: Aprendiz 100, Iniciado 150, Mago 200, Mestre 250, Arquimago 300.
+- Cada magia custa o que o Iron's cobra do jogador; sem o Iron's, cada poção custa 20.
+- Sem mana para nenhuma magia que sabe, o mago **fica esgotado**: solta fumaça, respira pesado, larga a luta e
+  recua. Só volta a lutar com metade da reserva.
+- **Recuperação rápida** (decisão do dono, 2026-12-14: "não quero que um NPC leve 8 horas pra carregar mana [...]
+  às vezes o NPC morre antes de carregar 100%"): em luta 1 a 3 por segundo, em paz 4 a 8, dormindo 8 a 16 (conforme o
+  grau). O custo das magias é o do pack: com o Aetherfall Mana Economy, as magias ficam mais baratas também para o NPC
+  (o mod troca o preço na fonte, `getManaCost`, e o mago lê de lá).
+- Configuração `[mages] manaRegen` em `livingworld-beasts-server.toml`: FAST (padrão); SCARCE (8 horas, como o jogador) ou AUTO (SCARCE só com o Mana Economy) ficam como opção.
+- Não vai para o save: depois de reiniciar, todos acordam descansados.
+- Testes: `ManaTest` (simulação) e `aMageRunsOutOfMana` (no jogo, com e sem o Iron's).
+- **Atenção:** na rodada com o Iron's (`runGameTestServerMagic`), 9 testes antigos falham porque usam jogador falso
+  e o Iron's tenta mandar dados a ele. Já era assim antes desta mudança (conferido: 10 falhas antes, 9 depois). Os
+  testes dos magos passam.
