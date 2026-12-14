@@ -61,6 +61,10 @@ public final class LweConfig {
     public static final ModConfigSpec.IntValue FOUNDING_MIN_DISTANCE;
     public static final ModConfigSpec.IntValue FOUNDING_PLAYER_MIN;
     public static final ModConfigSpec.IntValue FOUNDING_PLAYER_MAX;
+    /** Teto de povoados por região (item 2.4). */
+    public static final ModConfigSpec.IntValue FOUNDING_REGION_SIZE, FOUNDING_MAX_PER_REGION;
+    /** Só para servidor de teste: comando /lwe testplayer. */
+    public static final ModConfigSpec.BooleanValue DEBUG_TEST_PLAYERS;
     public static final ModConfigSpec.IntValue ENGAGE_LEASH;
 
     static {
@@ -87,6 +91,11 @@ public final class LweConfig {
                 .defineInRange("playerMinDistance", 96, 32, 1000);
         FOUNDING_PLAYER_MAX = b.comment("E no máximo a esta distância de algum jogador: só em área já carregada, sem forçar chunks.")
                 .defineInRange("playerMaxDistance", 160, 48, 2000);
+        FOUNDING_REGION_SIZE = b.comment("Lado (blocos) de uma região para o teto de povoados abaixo.")
+                .defineInRange("regionSize", 1024, 256, 16384);
+        FOUNDING_MAX_PER_REGION = b.comment("Máximo de povoados (ruínas contam) numa região: o servidor não lota onde os jogadores ficam.",
+                "Povoados criados por comando também contam, mas o comando não é barrado.")
+                .defineInRange("maxPerRegion", 4, 1, 100);
         b.pop();
 
         b.comment("Guerra em terra entre assentamentos").push("war");
@@ -182,6 +191,11 @@ public final class LweConfig {
                 .defineInRange("engageLeash", 192, 16, 1024);
         REPAIR_SECONDS = b.comment("Segundos de trabalho de um tripulante para consertar um bloco da nave.")
                 .defineInRange("repairSeconds", 5, 1, 300);
+        b.pop();
+
+        b.comment("Ferramentas de teste (deixe desligado no servidor de verdade)").push("debug");
+        DEBUG_TEST_PLAYERS = b.comment("Libera /lwe testplayer: jogadores falsos para testar vilas sem ninguém conectado.")
+                .define("testPlayers", false);
         b.pop();
 
         SPEC = b.build();

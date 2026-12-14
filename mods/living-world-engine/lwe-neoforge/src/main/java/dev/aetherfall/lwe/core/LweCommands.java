@@ -53,6 +53,21 @@ public final class LweCommands {
 
     public static void register(CommandDispatcher<CommandSourceStack> d) {
         d.register(Commands.literal("lwe").requires(s -> s.hasPermission(2))
+                .then(Commands.literal("testplayer").requires(s -> s.hasPermission(4) && LweConfig.DEBUG_TEST_PLAYERS.get())
+                        .then(Commands.literal("add").then(Commands.argument("name", com.mojang.brigadier.arguments.StringArgumentType.word())
+                                .executes(c -> {
+                                    String n = com.mojang.brigadier.arguments.StringArgumentType.getString(c, "name");
+                                    TestPlayers.add(c.getSource().getServer(), c.getSource().getLevel(), n, c.getSource().getPosition());
+                                    c.getSource().sendSuccess(() -> Component.literal("Jogador de teste " + n + " entrou"), true);
+                                    return 1;
+                                })))
+                        .then(Commands.literal("remove").then(Commands.argument("name", com.mojang.brigadier.arguments.StringArgumentType.word())
+                                .executes(c -> {
+                                    String n = com.mojang.brigadier.arguments.StringArgumentType.getString(c, "name");
+                                    boolean ok = TestPlayers.remove(c.getSource().getServer(), n).isPresent();
+                                    c.getSource().sendSuccess(() -> Component.literal(ok ? n + " saiu" : "Não há " + n), true);
+                                    return ok ? 1 : 0;
+                                }))))
                 .then(Commands.literal("diag").executes(LweCommands::diag)
                         .then(Commands.literal("reset").executes(LweCommands::diagReset))
                         .then(Commands.literal("idle").executes(LweCommands::diagIdle)

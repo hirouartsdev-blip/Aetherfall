@@ -58,6 +58,8 @@ public final class VillageLeisure {
     static final int MAX_CIRCLE = 4;
     /** Tempo de cada fala numa roda. */
     static final long TURN_TICKS = 70;
+    /** Chegou (ao quadrado, no plano): a navegação para a até 1 bloco do destino, então 1,6 bloco já é "lá". */
+    static final double ARRIVED = 1.6 * 1.6;
 
     // ------------------------------------------------------------------ lugares da vila
 
@@ -271,7 +273,7 @@ public final class VillageLeisure {
         double angle = (c.seed & 0xFF) / 256.0 * Math.PI * 2 + idx * Math.PI * 2 / c.members.size();
         double radius = c.members.size() == 2 ? 0.9 : 1.3;
         Vec3 stand = c.center.add(Math.cos(angle) * radius, 0, Math.sin(angle) * radius);
-        if (horizontalSqr(stand, body.position()) > 1.2 * 1.2) {
+        if (horizontalSqr(stand, body.position()) > ARRIVED) {
             body.releaseHands(CivilianBody.HANDS_TALK);
             walk(body, level, stand, 0.55f);
             return true;
@@ -388,7 +390,7 @@ public final class VillageLeisure {
     private static void ringSit(CivilianBody body, ServerLevel level, Vec3 center, Persona p, long now, double rMin, double rMax) {
         Vec3 spot = ringSpot(level, center, p, rMin, rMax);
         if (spot == null) { stroll(body, level, null, null, p, now); return; }
-        if (horizontalSqr(spot, body.position()) > 1.0) {
+        if (horizontalSqr(spot, body.position()) > ARRIVED) {
             body.releaseHands(CivilianBody.HANDS_SIT);
             walk(body, level, spot, 0.55f);
             return;
@@ -407,7 +409,7 @@ public final class VillageLeisure {
         if (sits) { ringSit(body, level, center, p, now, 2.6, 4.5); return; }
         Vec3 spot = ringSpot(level, center, p, 2.8, 5.0);
         if (spot == null) { stroll(body, level, home, pl, p, now); return; }
-        if (horizontalSqr(spot, body.position()) > 1.5) {
+        if (horizontalSqr(spot, body.position()) > ARRIVED) {
             body.releaseHands(CivilianBody.HANDS_TALK);
             walk(body, level, spot, 0.55f);
             return;
@@ -467,7 +469,7 @@ public final class VillageLeisure {
             }
         }
         if (dry == null) return false;
-        BrainUtils.setMemory(body, MemoryModuleType.WALK_TARGET, new WalkTarget(dry, speed, 1));
+        BrainUtils.setMemory(body, MemoryModuleType.WALK_TARGET, new WalkTarget(dry, speed, 0));
         return true;
     }
 
