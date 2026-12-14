@@ -72,6 +72,8 @@ public final class CaravanService {
     private List<Settlement> councilRound = List.of();
     private int councilCursor;
     private Prices prices;
+    /** Notícias que cada caravana leva (mensageiro sem corpo). Não vai para o save: no pior caso a notícia chega. */
+    private final Map<UUID, UUID> news = new HashMap<>();
     private Object pricesFor;
 
     public CaravanService(WorldSim sim, CaravanBook book) {
@@ -264,8 +266,10 @@ public final class CaravanService {
                 to.center(), members, Optional.of(driver.id()), cargo, from.center(), now);
         book.add(c);
         book.departed(from.id(), now);
-        // As notícias da vila vão com o carroceiro (se ele morrer, elas se perdem).
-        sim.dispatchCourier(Courier.Kind.CARAVAN, from, to, now, config.speedPerHour() / 1000.0, Optional.of(driver));
+        // As notícias da vila vão com a caravana. Sem "carregador" no mensageiro: ele levaria o carroceiro direto ao
+        // destino ao chegar (teleporte). Se a caravana morrer toda, as notícias se perdem (ver lostAll).
+        var courier = sim.dispatchCourier(Courier.Kind.CARAVAN, from, to, now, config.speedPerHour() / 1000.0, Optional.empty());
+        news.put(c.id(), courier.id());
         sim.bus().publish(new CaravanEvents.Departed(now, c.id(), from.id(), to.id(), members.size() - 1, Map.copyOf(cargo)));
         return Optional.of(c);
     }
@@ -355,7 +359,9 @@ public final class CaravanService {
         for (Persona p : alive) bodies |= sim.isEmbodied(p.id());
         float hours = move(c, alive, to, bodies, now);
         if (!bodies && hours > 0 && danger(c, alive, hours, now)) return;
-        if (c.position().horizontalDistance(to) > 16) return;
+        // Chegou: perto do centro (16 blocos numa vila de verdade; menos numa vila pequena).
+        double arrive = c.phase() == Caravan.Phase.RETURN ? reach(home.get()) : dest.map(CaravanService::reach).orElse(16.0);
+        if (c.position().horizontalDistance(to) > arrive) return;
         if (c.phase() == Caravan.Phase.OUTBOUND) {
             if (c.kind() == Caravan.Kind.TRADE) arrive(c, home.get(), dest.get(), now);
             else search(c, alive, now);
@@ -366,6 +372,10 @@ public final class CaravanService {
             for (var e : c.unloadPayment().entrySet()) sim.stockIn(h, e.getKey(), e.getValue(), StockReason.TRADED, now);
             finish(c, now, c.kind() == Caravan.Kind.PATROL ? "a patrulha voltou" : "a caravana voltou");
         }
+    }
+
+    private static double reach(Settlement s) {
+        return Math.min(16, Math.max(4, s.radius() / 2.0));
     }
 
     /** Anda até {@code dest}; devolve as horas andadas em números (0 se andou com corpos). */
@@ -586,6 +596,8 @@ public final class CaravanService {
     }
 
     private void lostAll(Caravan c, long now) {
+        UUID courier = news.remove(c.id());
+        if (courier != null) sim.intercept(courier, now);
         Settlement home = sim.communities().settlement(c.home()).orElse(null);
         Map<Key, Integer> left = c.lose(1f);
         if (home != null && !left.isEmpty() && c.kind() == Caravan.Kind.TRADE) {
@@ -597,6 +609,7 @@ public final class CaravanService {
 
     private void finish(Caravan c, long now, String why) {
         book.remove(c);
+        news.remove(c.id());
         sim.bus().publish(new CaravanEvents.Ended(now, c.id(), c.home(), c.kind() == Caravan.Kind.PATROL, why));
     }
 

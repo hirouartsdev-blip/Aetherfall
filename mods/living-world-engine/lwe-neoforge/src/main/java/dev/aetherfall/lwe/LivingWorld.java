@@ -35,6 +35,7 @@ public final class LivingWorld {
         container.registerConfig(ModConfig.Type.SERVER, LweConfig.SPEC);
         LweEntities.register(modBus);
         dev.aetherfall.lwe.block.LweBlocks.register(modBus);
+        dev.aetherfall.lwe.economy.EconomyHooks.register(modBus, container); // economia, caravanas e diplomacia
         modBus.addListener((ModConfigEvent.Reloading e) -> {
             if (e.getConfig().getSpec() == LweConfig.SPEC) LweServer.get().ifPresent(LweServer::reloadConfig);
         });

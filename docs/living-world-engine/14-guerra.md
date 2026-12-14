@@ -2,6 +2,9 @@
 
 ## Como funciona
 
+> **Mudou em 2026-12-14 ([20](20-economia-caravanas-diplomacia.md)):** agora só há ataque com **guerra declarada**
+> (com motivo registrado) ou saque por fome contra povo hostil. A guerra acaba sozinha em trégua e paz.
+
 **Quem pode atacar quem.** Só assentamentos de civilizações hostis ou em guerra (diplomacia da simulação). O Império Illager trata desconhecidos como hostis; a Liga Villager e o Pacto Goblinoide são neutros. Por isso, hoje, os Pillagers atacam Villagers e Goblins, mas Villagers e Goblins não atacam ninguém por conta própria (eles se defendem).
 
 **Decisão (uma vez por dia por assentamento).** O assentamento só manda uma tropa se:

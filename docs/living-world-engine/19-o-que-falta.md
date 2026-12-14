@@ -98,11 +98,11 @@ comerciante novo, ruína reocupada, notícia de algo que aconteceu longe.
 
 | # | O que |
 |---|---|
-| 3.1 | **Depósito (E6d):** bloco físico com o estoque da vila. Jogador pode doar (gratidão) ou roubar (ressentimento, guardas reagem). |
-| 3.2 | **Caravanas terrestres** entre vilas da mesma facção e aliados: carroça ou animais de carga, escolta de guardas, rota pela estrada. Longe dos jogadores, viagem em números com chance de ataque por monstros/bandidos. |
-| 3.3 | **Caravana atacada:** sobreviventes contam quem atacou; a vila manda patrulha se tiver gente e o agressor estiver perto (nada mágico). |
-| 3.4 | **Preços que mudam:** item escasso fica caro, item sobrando fica barato. O comerciante da vila usa esses preços com o jogador. |
-| 3.5 | **Especialização:** vila de mina vende pedra/ferro, vila de fazenda vende comida, vila de madeira vende tábua. Rotas nascem da falta de um e sobra do outro. |
+| 3.1 | ✅ **Feito 2026-12-14** ([20](20-economia-caravanas-diplomacia.md)). **Depósito (E6d):** bloco físico com o estoque da vila. Jogador pode doar (gratidão) ou roubar (ressentimento, guardas reagem). |
+| 3.2 | ✅ **Feito 2026-12-14** ([20](20-economia-caravanas-diplomacia.md)); falta rodada no pack. **Caravanas terrestres** entre vilas da mesma facção e aliados: carroça ou animais de carga, escolta de guardas, rota pela estrada. Longe dos jogadores, viagem em números com chance de ataque por monstros/bandidos. |
+| 3.3 | ✅ **Feito 2026-12-14** ([20](20-economia-caravanas-diplomacia.md)). **Caravana atacada:** sobreviventes contam quem atacou; a vila manda patrulha se tiver gente e o agressor estiver perto (nada mágico). |
+| 3.4 | 🟡 **Em parte 2026-12-14**: preços com falta prontos e usados pelas caravanas; falta o comerciante usar com o jogador. **Preços que mudam:** item escasso fica caro, item sobrando fica barato. O comerciante da vila usa esses preços com o jogador. |
+| 3.5 | 🟡 **Em parte 2026-12-14**: as rotas de caravana já nascem da falta e da sobra. **Especialização:** vila de mina vende pedra/ferro, vila de fazenda vende comida, vila de madeira vende tábua. Rotas nascem da falta de um e sobra do outro. |
 | 3.6 | **Pescador na economia** (pedido da sessão dos guardas): pesca rende peixe longe dos jogadores; a vila escolhe pescadores sozinha. |
 | 3.7 | **Fabricar flechas** e munição de canhão no estoque (hoje vêm por comando). |
 | 3.8 | **Farmer's Delight** (está no pack; a lavoura de tomate já é reconhecida): cozinheiro faz pratos do mod (tomate, sopas, lanches) que alimentam mais; integração opcional por receita/tag, conferindo IDs no jar. |
@@ -123,7 +123,7 @@ O dono não quer guerra toda hora. Regras para todo o sistema:
 
 | # | O que |
 |---|---|
-| 4.1 | **Ciclo diplomático completo:** neutro → tensão → guerra → trégua → negociação → paz/aliança. Hoje existe o estado e a guerra começa num ataque; falta trégua, paz e aliança acontecerem sozinhas. |
+| 4.1 | ✅ **Feito 2026-12-14** ([20](20-economia-caravanas-diplomacia.md)): motivo obrigatório, custo, cansaço, `war.intensity`, dias mínimos de paz. **Ciclo diplomático completo:** neutro → tensão → guerra → trégua → negociação → paz/aliança. Hoje existe o estado e a guerra começa num ataque; falta trégua, paz e aliança acontecerem sozinhas. |
 | 4.2 | **Mensageiros e emissários** físicos (já existe `Courier` para boatos): emissário vai à capital do outro propor trégua, comércio ou aliança. Matar o emissário é crime grave. |
 | 4.3 | **Território:** cada povoado reivindica uma área; sobreposição gera tensão. Mapa por comando. |
 | 4.4 | **Cerco:** tropa acampa perto, corta suprimentos (caravanas não passam), a vila come a reserva; termina em rendição, assalto ou retirada. |
