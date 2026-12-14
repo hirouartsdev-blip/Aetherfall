@@ -1,0 +1,47 @@
+Crie um mod SEPARADO de balanceamento de recompensas para meu modpack Aetherfall, Minecraft Java 1.21.1 com NeoForge. O projeto dos portais/expedicoes ja e separado: aqui o foco e tornar equipamentos e recompensas magicas poderosas muito raros no mundo normal, preservando a progressao basica. Trabalhe primeiro em uma copia de teste. Nao altere nem reinicie o servidor em producao sem minha confirmacao.
+
+PERFIL E EVIDENCIAS
+Inspecione a instalacao real em C:\Users\Alan\curseforge\minecraft\Instances\Aetherfall 2.0. A auditoria inicial encontrou 242 JARs, 241 IDs de mods principais distintos, 8.468 arquivos de tabelas de loot e 352 arquivos de modificadores. Esses numeros incluem loot de blocos e sobreposicoes entre mods; nao representam 8.468 fontes independentes. Ha 5.579 entradas de traducao de itens: traducoes nao substituem uma enumeracao dos itens registrados em execucao.
+
+Use os arquivos em audit/ como indice e confira configuracoes, datapacks, scripts, registros reais, componentes e codigo dos geradores. Analise TODOS os mods da pasta, inclusive recompensas adicionadas por codigo. Nao limite a busca aos mods citados abaixo. Entregue um catalogo com ID, efeito, poder, fontes, frequencia efetiva atual, ajuste proposto e dependencias de progressao. Quando a frequencia depender de varios sorteios ou modificadores, calcule ou simule o resultado combinado.
+
+A auditoria posterior em execucao enumerou 13.122 itens, sem falhas de inspecao de pilhas padrao, e 220 feiticos habilitados. Use audit/registered_items.json e registered_spells.json como ponto de partida, sem confundir propriedades padrao com todos os efeitos e componentes das recompensas geradas.
+
+PRIORIDADES CONFIRMADAS
+- Artifacts 13.2.5: curios poderosos; artifacts:aqua_dashers permite correr sobre a agua.
+- Relics 0.10.7.8: relics:aqua_walker tambem permite andar sobre agua, com funcionamento diferente. Nao confundir os dois itens. Investigue reliquias, melhorias e outras rotas de recompensa.
+- Apotheosis 8.9.0 e Apothic Attributes: gemas, equipamentos afixados, conversao de itens, invasores e drops adicionais. Inspecione os componentes para distinguir equipamento comum de equipamento afixado e a qualidade de cada gema.
+- Iron's Spells 'n Spellbooks 1.21.1-3.16.3: pergaminhos, magias, tintas, livros e equipamentos poderosos. Classifique pergaminhos pelo feitico, nivel e raridade guardados nos componentes. Nao basta olhar o ID generico do pergaminho.
+- O teste do pacote completo encontrou regras existentes que limitam nivel e raridade de magias. Nao presuma que duas magias de nivel 1 e raridade incomum tenham o mesmo poder. Compare efeito, ID e configuracao original/atual; preserve as regras ja escolhidas pelo usuario. Consulte tambem audit/registered_spells.json quando disponivel.
+- Iron's Jewelry, Artifice, Simply Swords, Runic Arsenal e todos os demais mods de armas, curios, magia, bosses, estruturas e recompensas instalados. Inclua recompensas de missao, comercio, arqueologia, pesca, entidades, baus, eventos e modificadores globais quando presentes.
+
+EXCECOES OBRIGATORIAS CONFIRMADAS PELO USUARIO
+Preservar os DOIS itens: irons_spellbooks:arcane_essence e irons_spellbooks:cinder_essence. Nao reduzir seus drops, quantidades ou disponibilidade. Nao remova uma tabela inteira que tambem contenha essencias so porque ela gera pergaminhos. Preserve alimentos, materiais comuns, recursos necessarios a receitas e progressao basica. Este mod trata de oferta de recompensas; nao altera mana, atributos ou funcionamento das magias.
+
+LOOT INDIVIDUAL E EFEITO ACUMULADO
+O bau dourado e o Lootr 1.11.38.127: jogadores diferentes recebem inventarios diferentes do mesmo bau. O perfil tem randomise_seed=true e team_loot=false. Preserve essa funcionalidade e os inventarios ja gerados. Nao substitua todo bau por um inventario compartilhado nem apague loot adquirido.
+
+Existe tambem Loot Integrations 4.7, com moddedItemWeight=3 e skipExistingItems=false. Investigue sorteios adicionais e tabelas aninhadas: reduzir a tabela original nao garante reduzir a recompensa final depois das injecoes. Considere sorte, multiplicadores, eventos e sistemas de pity. Filtre o resultado final de cada rota sem contar ou reduzir o mesmo item repetidamente.
+
+PONTOS REAIS ENCONTRADOS PARA INVESTIGAR
+- Artifacts: artifactRarity=1, archaeologyRarity=0.0625, entityEquipChance=0.0015, campsiteCount=40, mimicChance=0.3. campsiteCount e numero de tentativas, nao prova de quarenta acampamentos por chunk. Confirme a semantica de cada parametro antes de muda-lo.
+- Apotheosis: affix_conversion default 0.35; affix_loot_injection 0.35 em baus vanilla e 0.30 em baus de mods; gem_loot_injection 0.25 e 0.20. Ha modificadores separados de gemas por morte de entidade e por jogador real, com valores brutos 0.005 e 0.04. Nao some esses numeros sem conferir condicoes e codigo.
+- Iron's injeta additional_generic_loot em varias tabelas vanilla. Essa tabela mistura essencias, pergaminhos, tintas e outros itens. Preserve as essencias dentro da tabela e ajuste somente as recompensas alvo.
+- Relics possui modificador relics:relic_loot com logica em codigo. Nao considere a ausencia de uma chance explicita no JSON como ausencia de drop.
+- Simply Swords possui loot habilitado, pesos e pity; baus de vila estao desabilitados na configuracao inspecionada. Confira o comportamento real e as rotas dos itens unicos.
+- Foram detectados JARs duplicados com IDs citadel e curios. Registre o problema separadamente; nao remova bibliotecas automaticamente como parte deste balanceamento.
+
+OBJETIVO DE RARIDADE
+No mundo normal de baixo risco, use como ponto inicial uma reducao EFETIVA de aproximadamente 90% a 95% para recompensas poderosas e de 95% a 99% para as excepcionais. Sao metas iniciais a validar por simulacao e jogo, nao percentuais a aplicar cegamente em cada camada. Preserve encontros perigosos e progressao necessaria. O jogador deve ter incentivo para assumir riscos e explorar dungeons, sem tornar os recursos comuns escassos ou remover toda recompensa interessante.
+
+Classifique ao menos: comum, utilitario, poderoso e excepcional. Nem todo item magico e raro ou poderoso; ingredientes e ferramentas basicas nao devem ser punidos por pertencerem ao mesmo namespace de um equipamento forte. Defina regras comentadas por IDs, tags, componentes e rotas, com excecoes explicitas. Evite bloquear receitas, conquistas, invocacoes de bosses e progressao de mods por acidente.
+
+CONTRATO COM AS EXPEDICOES
+As dungeons dos mods serao transferidas gradualmente para expedicoes em uma dimensao vazia, com identificador persistente por instancia e dificuldade de 1 a 4. Estruturas vanilla permanecem no mundo normal. Quanto maior o risco da expedicao, melhor deve ser a qualidade media do loot, sem garantir itens raros.
+
+Cada expedicao tem um teto ABSOLUTO de cinco UNIDADES de recompensas raras somando todos os jogadores, baus Lootr, entidades e fontes controladas. Nunca cinco por jogador, bau ou visita. Pilhas contam por unidade. Reentrada, refresh, reconexao e reinicio nao renovam o orcamento. Integre com o servico de reserva persistente do mod de expedicoes; nao crie um segundo contador paralelo ou filtre a mesma recompensa duas vezes. Nao copie a restricao de cinco para todo o Overworld: o balanceamento normal e por fonte/probabilidade.
+
+ENTREGA E TESTES
+Entregue mod separado, fontes, configuracao comentada, catalogo auditavel e relatorio antes/depois com probabilidades combinadas e amostras suficientes. Teste tabelas aninhadas, injecoes, drops por codigo, itens com componentes, pity, pilhas, baus Lootr novos e ja abertos, dois jogadores, abertura simultanea e reinicio. Teste explicitamente que as duas essencias continuam iguais. Documente rotas e mods nao validados sem afirmar compatibilidade universal.
+
+Nao remova itens que os jogadores ja possuem, nao altere inventarios ja preenchidos e nao implemente outro mod de portais neste projeto. Prepare tudo em copia isolada e apresente os resultados concretos antes de pedir aprovacao para instalar em producao.

@@ -1,0 +1,190 @@
+Compiled from "ChronoDoubleSpell.java"
+public class com.chronomancy.spell.ChronoDoubleSpell extends io.redspace.ironsspellbooks.api.spells.AbstractSpell {
+  private final net.minecraft.resources.ResourceLocation spellId;
+
+  private final io.redspace.ironsspellbooks.api.config.DefaultConfig defaultConfig;
+
+  public static final int DURATION_TICKS;
+
+  public static final double SIDE_LATERAL;
+
+  public static final float MIRROR_FRACTION_BASE;
+
+  public static final float MIRROR_FRACTION_PER_LEVEL;
+
+  public static final float MIRROR_FRACTION_MAX;
+
+  public static final float MIRROR_FRACTION_CAP;
+
+  public static final float SPELL_POWER_TO_MIRROR_RATIO;
+
+  public com.chronomancy.spell.ChronoDoubleSpell();
+    Code:
+       0: aload_0
+       1: invokespecial #1                  // Method io/redspace/ironsspellbooks/api/spells/AbstractSpell."<init>":()V
+       4: aload_0
+       5: ldc           #9                  // String chronomancy
+       7: ldc           #11                 // String chrono_double
+       9: invokestatic  #13                 // Method net/minecraft/resources/ResourceLocation.fromNamespaceAndPath:(Ljava/lang/String;Ljava/lang/String;)Lnet/minecraft/resources/ResourceLocation;
+      12: putfield      #19                 // Field spellId:Lnet/minecraft/resources/ResourceLocation;
+      15: aload_0
+      16: new           #25                 // class io/redspace/ironsspellbooks/api/config/DefaultConfig
+      19: dup
+      20: invokespecial #27                 // Method io/redspace/ironsspellbooks/api/config/DefaultConfig."<init>":()V
+      23: getstatic     #28                 // Field io/redspace/ironsspellbooks/api/spells/SpellRarity.LEGENDARY:Lio/redspace/ironsspellbooks/api/spells/SpellRarity;
+      26: invokevirtual #34                 // Method io/redspace/ironsspellbooks/api/config/DefaultConfig.setMinRarity:(Lio/redspace/ironsspellbooks/api/spells/SpellRarity;)Lio/redspace/ironsspellbooks/api/config/DefaultConfig;
+      29: getstatic     #38                 // Field com/chronomancy/registry/ChronoSchools.CHRONOMANCY_RESOURCE:Lnet/minecraft/resources/ResourceLocation;
+      32: invokevirtual #43                 // Method io/redspace/ironsspellbooks/api/config/DefaultConfig.setSchoolResource:(Lnet/minecraft/resources/ResourceLocation;)Lio/redspace/ironsspellbooks/api/config/DefaultConfig;
+      35: iconst_1
+      36: invokevirtual #47                 // Method io/redspace/ironsspellbooks/api/config/DefaultConfig.setMaxLevel:(I)Lio/redspace/ironsspellbooks/api/config/DefaultConfig;
+      39: ldc2_w        #51                 // double 120.0d
+      42: invokevirtual #53                 // Method io/redspace/ironsspellbooks/api/config/DefaultConfig.setCooldownSeconds:(D)Lio/redspace/ironsspellbooks/api/config/DefaultConfig;
+      45: invokevirtual #57                 // Method io/redspace/ironsspellbooks/api/config/DefaultConfig.build:()Lio/redspace/ironsspellbooks/api/config/DefaultConfig;
+      48: putfield      #61                 // Field defaultConfig:Lio/redspace/ironsspellbooks/api/config/DefaultConfig;
+      51: aload_0
+      52: sipush        500
+      55: putfield      #65                 // Field baseManaCost:I
+      58: aload_0
+      59: iconst_0
+      60: putfield      #69                 // Field manaCostPerLevel:I
+      63: aload_0
+      64: bipush        25
+      66: putfield      #72                 // Field castTime:I
+      69: return
+
+  public static float spellPowerBonus(net.minecraft.world.entity.LivingEntity);
+    Code:
+       0: aload_0
+       1: ifnonnull     6
+       4: fconst_0
+       5: freturn
+       6: aload_0
+       7: getstatic     #75                 // Field io/redspace/ironsspellbooks/api/registry/AttributeRegistry.SPELL_POWER:Lnet/neoforged/neoforge/registries/DeferredHolder;
+      10: invokevirtual #81                 // Method net/minecraft/world/entity/LivingEntity.getAttributeValue:(Lnet/minecraft/core/Holder;)D
+      13: dstore_1
+      14: aload_0
+      15: getstatic     #87                 // Field com/chronomancy/registry/ChronoAttributes.CHRONOMANCY_SPELL_POWER:Lnet/neoforged/neoforge/registries/DeferredHolder;
+      18: invokevirtual #81                 // Method net/minecraft/world/entity/LivingEntity.getAttributeValue:(Lnet/minecraft/core/Holder;)D
+      21: dstore_3
+      22: dload_1
+      23: dload_3
+      24: invokestatic  #92                 // Method java/lang/Math.max:(DD)D
+      27: dstore        5
+      29: dconst_0
+      30: dload         5
+      32: dconst_1
+      33: dsub
+      34: invokestatic  #92                 // Method java/lang/Math.max:(DD)D
+      37: d2f
+      38: freturn
+
+  public static float damageFraction(int, net.minecraft.world.entity.LivingEntity);
+    Code:
+       0: ldc           #98                 // float 0.55f
+       2: ldc           #99                 // float 0.4f
+       4: ldc           #100                // float 0.035f
+       6: iload_0
+       7: iconst_1
+       8: isub
+       9: i2f
+      10: fmul
+      11: fadd
+      12: invokestatic  #101                // Method java/lang/Math.min:(FF)F
+      15: fstore_2
+      16: fload_2
+      17: aload_1
+      18: invokestatic  #105                // Method spellPowerBonus:(Lnet/minecraft/world/entity/LivingEntity;)F
+      21: ldc           #109                // float 0.1f
+      23: fmul
+      24: fadd
+      25: fstore_3
+      26: fconst_1
+      27: fload_3
+      28: invokestatic  #101                // Method java/lang/Math.min:(FF)F
+      31: freturn
+
+  public io.redspace.ironsspellbooks.api.spells.CastType getCastType();
+    Code:
+       0: getstatic     #110                // Field io/redspace/ironsspellbooks/api/spells/CastType.LONG:Lio/redspace/ironsspellbooks/api/spells/CastType;
+       3: areturn
+
+  public io.redspace.ironsspellbooks.api.util.AnimationHolder getCastStartAnimation();
+    Code:
+       0: getstatic     #116                // Field io/redspace/ironsspellbooks/api/spells/SpellAnimations.CHARGE_WAVY_ANIMATION:Lio/redspace/ironsspellbooks/api/util/AnimationHolder;
+       3: areturn
+
+  public io.redspace.ironsspellbooks.api.util.AnimationHolder getCastFinishAnimation();
+    Code:
+       0: getstatic     #122                // Field io/redspace/ironsspellbooks/api/spells/SpellAnimations.ANIMATION_LONG_CAST_FINISH:Lio/redspace/ironsspellbooks/api/util/AnimationHolder;
+       3: areturn
+
+  public io.redspace.ironsspellbooks.api.config.DefaultConfig getDefaultConfig();
+    Code:
+       0: aload_0
+       1: getfield      #61                 // Field defaultConfig:Lio/redspace/ironsspellbooks/api/config/DefaultConfig;
+       4: areturn
+
+  public net.minecraft.resources.ResourceLocation getSpellResource();
+    Code:
+       0: aload_0
+       1: getfield      #19                 // Field spellId:Lnet/minecraft/resources/ResourceLocation;
+       4: areturn
+
+  public java.util.List<net.minecraft.network.chat.MutableComponent> getUniqueInfo(int, net.minecraft.world.entity.LivingEntity);
+    Code:
+       0: ldc           #125                // String spell.chronomancy.chrono_double.duration
+       2: iconst_1
+       3: anewarray     #127                // class java/lang/Object
+       6: dup
+       7: iconst_0
+       8: ldc           #129                // String 20.0s
+      10: aastore
+      11: invokestatic  #131                // InterfaceMethod net/minecraft/network/chat/Component.translatable:(Ljava/lang/String;[Ljava/lang/Object;)Lnet/minecraft/network/chat/MutableComponent;
+      14: ldc           #137                // String spell.chronomancy.chrono_double.mirror
+      16: iconst_1
+      17: anewarray     #127                // class java/lang/Object
+      20: dup
+      21: iconst_0
+      22: getstatic     #139                // Field java/util/Locale.ROOT:Ljava/util/Locale;
+      25: ldc           #145                // String %d%%
+      27: iconst_1
+      28: anewarray     #127                // class java/lang/Object
+      31: dup
+      32: iconst_0
+      33: iload_1
+      34: aload_2
+      35: invokestatic  #147                // Method damageFraction:(ILnet/minecraft/world/entity/LivingEntity;)F
+      38: ldc           #151                // float 100.0f
+      40: fmul
+      41: invokestatic  #152                // Method java/lang/Math.round:(F)I
+      44: invokestatic  #156                // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+      47: aastore
+      48: invokestatic  #162                // Method java/lang/String.format:(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+      51: aastore
+      52: invokestatic  #131                // InterfaceMethod net/minecraft/network/chat/Component.translatable:(Ljava/lang/String;[Ljava/lang/Object;)Lnet/minecraft/network/chat/MutableComponent;
+      55: invokestatic  #168                // InterfaceMethod java/util/List.of:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/util/List;
+      58: areturn
+
+  public void onCast(net.minecraft.world.level.Level, int, net.minecraft.world.entity.LivingEntity, io.redspace.ironsspellbooks.api.spells.CastSource, io.redspace.ironsspellbooks.api.magic.MagicData);
+    Code:
+       0: aload_1
+       1: getfield      #174                // Field net/minecraft/world/level/Level.isClientSide:Z
+       4: ifne          26
+       7: aload_3
+       8: instanceof    #180                // class net/minecraft/server/level/ServerPlayer
+      11: ifeq          26
+      14: aload_3
+      15: checkcast     #180                // class net/minecraft/server/level/ServerPlayer
+      18: astore        6
+      20: aload         6
+      22: iload_2
+      23: invokestatic  #182                // Method com/chronomancy/temporal/chronodouble/ChronoDoubleManager.spawn:(Lnet/minecraft/server/level/ServerPlayer;I)V
+      26: aload_0
+      27: aload_1
+      28: iload_2
+      29: aload_3
+      30: aload         4
+      32: aload         5
+      34: invokespecial #188                // Method io/redspace/ironsspellbooks/api/spells/AbstractSpell.onCast:(Lnet/minecraft/world/level/Level;ILnet/minecraft/world/entity/LivingEntity;Lio/redspace/ironsspellbooks/api/spells/CastSource;Lio/redspace/ironsspellbooks/api/magic/MagicData;)V
+      37: return
+}

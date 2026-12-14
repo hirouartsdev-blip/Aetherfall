@@ -1,0 +1,68 @@
+AETHERFALL MANA ECONOMY 1.21.1-0.1.0 — RESULTADOS
+Execuções concluídas em 18/10/2026, ambiente isolado de desenvolvimento.
+
+RESULTADO: APROVADO NOS TESTES AUTOMATIZADOS DESCRITOS ABAIXO.
+Produção: instalação pendente de aprovação. Nenhum mundo original foi aberto.
+
+25 testes unitários: 19 de contabilidade e 6 de persistência; zero falhas.
+1.847 verificações de custos: todos os 220 identificadores e 1.353 níveis,
+  contexto congelado do Arcanum, custo final de eventos, saldo insuficiente,
+  cobrança única, canais reais, recasts, pergaminhos, afixos, anel geminado
+  e livro atemporal realmente equipados em Curios.
+56 verificações de poções e transferências: quatro níveis, intensidade de
+  arremesso, nuvem por jogador após recarregar seu NBT, limites, cancelamento,
+  restituição, gravações diretas do Ward e conservação estrita de frações.
+34 verificações de tempo e regras: máximos 50/100/400, oito horas normais,
+  fome cheia, offline normal, reconexão sem duplicação, equipamentos,
+  tick parado por uma hora, comandos/reembolsos, morte/revive e noite pulada.
+44 verificações de descanso: cama vanilla, multiplayer, fome somada ao
+  descanso, dia sem salto, tempestade, cancelamento, distância, noite parcial,
+  tempo já descansado antes do salto, repetição do despertar e clique real
+  no saco de dormir/rede do Comforts. A rede DAY mantém seu veto noturno.
+16 verificações de entrada: armadura e Curios restaurados em fases distintas,
+  reserva de 400 preservada, primeira instalação sem registro, transferência
+  bloqueada durante carregamento e poção pendente aplicada uma única vez
+  mesmo após sair antes de terminar a entrada.
+6 verificações do nascimento permanente SEM MANA: perfil original mantido,
+  oito horas, poção IV, comando nativo de mana e reabertura do registro não
+  criam uma reserva para esse personagem.
+2 verificações após REINÍCIO REAL do servidor dedicado: oito horas offline
+  recuperadas ao ler o registro de outro processo e reconexão sem recrédito.
+26 verificações no CLIENTE REAL isolado: pacote do servidor recebido,
+  precisão fracionária, codec, ordenação/UUID, sincronização inteira nativa
+  sem ressuscitar saldo antigo e descrições das poções/equipamentos.
+
+Total: 2.056 verificações, contando cada grupo uma vez. Rodadas repetidas
+não foram somadas para inflar esse número.
+
+EVIDÊNCIAS
+Arquivos runtime-*-tests.json e XMLs JUnit acompanham a auditoria.
+runtime-spells-baseline.json foi exportado do registro real APÓS a etapa
+nativa de sincronização de datapacks: 220 registradas, 219 habilitadas.
+Cloud of Regeneration continua desabilitada por sua definição deprecated.
+As tabelas distinguem configuração ativa e níveis originais disponíveis.
+O catálogo estático também passou sua validação de cobertura e consistência.
+
+Servidor: NeoForge 21.1.259, mundo novo plano, somente conexão local,
+242 cópias de JARs do perfil, sem Punchy por ser cliente. Jogadores de teste
+são ServerPlayers reais com transporte embutido, não usuários de produção.
+Os intervalos longos usam um relógio de teste acelerado, habilitado somente
+pela propriedade da execução smoke; não existe comando disso em produção.
+
+Cliente: mundo copiado SOMENTE do desenvolvimento. Para o ModDev, ficaram
+fora Sodium/Iris/Colorwheel, integrações relacionadas e voz; detalhes no guia
+de compilação. Os 26 testes são de protocolo, estado e descrições. Não são
+uma aprovação visual do jogador nem uma sessão multiplayer prolongada com
+todos os renderizadores do perfil. O cliente de teste encerrou normalmente.
+
+A inspeção dos 243 JARs originais confirmou hashes iguais às cópias de
+desenvolvimento e ausência do novo mod no perfil. O JAR distribuído não
+contém classes de testes nem classes/assets das dependências. Os JARs
+originais não foram modificados. Fontes Java ausentes e as rotas analisadas
+por bytecode estão listadas no documento de economia e compatibilidade.
+
+INSTALAÇÃO E REVERSÃO
+Consultar INSTALACAO_E_REVERSAO.txt. Primeiro testar uma cópia do mundo.
+Custos e configurações estão separados para revisão. O consumo e a
+capacidade existentes da barreira permanecem iguais. Sem alterações de loot,
+corpos offline, guardiões, estruturas ou dimensões.

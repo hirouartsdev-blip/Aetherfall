@@ -1,0 +1,246 @@
+Compiled from "KineticBarrierSpell.java"
+public class com.ironsable.spells.KineticBarrierSpell extends io.redspace.ironsspellbooks.api.spells.AbstractSpell {
+  private static final net.minecraft.resources.ResourceLocation SPELL_ID;
+
+  private static final double BASE_RADIUS;
+
+  private static final double RADIUS_PER_LEVEL;
+
+  private static final double HULL_MARGIN;
+
+  private static final double BASE_REPULSION;
+
+  private static final double REPULSION_PER_LEVEL;
+
+  private static final double VIEW_DISTANCE;
+
+  private final io.redspace.ironsspellbooks.api.config.DefaultConfig defaultConfig;
+
+  public com.ironsable.spells.KineticBarrierSpell();
+    Code:
+       0: aload_0
+       1: invokespecial #1                  // Method io/redspace/ironsspellbooks/api/spells/AbstractSpell."<init>":()V
+       4: aload_0
+       5: new           #7                  // class io/redspace/ironsspellbooks/api/config/DefaultConfig
+       8: dup
+       9: invokespecial #9                  // Method io/redspace/ironsspellbooks/api/config/DefaultConfig."<init>":()V
+      12: getstatic     #10                 // Field io/redspace/ironsspellbooks/api/spells/SpellRarity.UNCOMMON:Lio/redspace/ironsspellbooks/api/spells/SpellRarity;
+      15: invokevirtual #16                 // Method io/redspace/ironsspellbooks/api/config/DefaultConfig.setMinRarity:(Lio/redspace/ironsspellbooks/api/spells/SpellRarity;)Lio/redspace/ironsspellbooks/api/config/DefaultConfig;
+      18: getstatic     #20                 // Field io/redspace/ironsspellbooks/api/registry/SchoolRegistry.EVOCATION_RESOURCE:Lnet/minecraft/resources/ResourceLocation;
+      21: invokevirtual #26                 // Method io/redspace/ironsspellbooks/api/config/DefaultConfig.setSchoolResource:(Lnet/minecraft/resources/ResourceLocation;)Lio/redspace/ironsspellbooks/api/config/DefaultConfig;
+      24: bipush        6
+      26: invokevirtual #30                 // Method io/redspace/ironsspellbooks/api/config/DefaultConfig.setMaxLevel:(I)Lio/redspace/ironsspellbooks/api/config/DefaultConfig;
+      29: ldc2_w        #34                 // double 22.0d
+      32: invokevirtual #36                 // Method io/redspace/ironsspellbooks/api/config/DefaultConfig.setCooldownSeconds:(D)Lio/redspace/ironsspellbooks/api/config/DefaultConfig;
+      35: invokevirtual #40                 // Method io/redspace/ironsspellbooks/api/config/DefaultConfig.build:()Lio/redspace/ironsspellbooks/api/config/DefaultConfig;
+      38: putfield      #44                 // Field defaultConfig:Lio/redspace/ironsspellbooks/api/config/DefaultConfig;
+      41: aload_0
+      42: bipush        6
+      44: putfield      #50                 // Field manaCostPerLevel:I
+      47: aload_0
+      48: bipush        6
+      50: putfield      #54                 // Field baseSpellPower:I
+      53: aload_0
+      54: iconst_2
+      55: putfield      #57                 // Field spellPowerPerLevel:I
+      58: aload_0
+      59: bipush        100
+      61: putfield      #60                 // Field castTime:I
+      64: aload_0
+      65: bipush        50
+      67: putfield      #63                 // Field baseManaCost:I
+      70: return
+
+  public net.minecraft.resources.ResourceLocation getSpellResource();
+    Code:
+       0: getstatic     #66                 // Field SPELL_ID:Lnet/minecraft/resources/ResourceLocation;
+       3: areturn
+
+  public io.redspace.ironsspellbooks.api.config.DefaultConfig getDefaultConfig();
+    Code:
+       0: aload_0
+       1: getfield      #44                 // Field defaultConfig:Lio/redspace/ironsspellbooks/api/config/DefaultConfig;
+       4: areturn
+
+  public io.redspace.ironsspellbooks.api.spells.CastType getCastType();
+    Code:
+       0: getstatic     #69                 // Field io/redspace/ironsspellbooks/api/spells/CastType.CONTINUOUS:Lio/redspace/ironsspellbooks/api/spells/CastType;
+       3: areturn
+
+  public void onServerCastTick(net.minecraft.world.level.Level, int, net.minecraft.world.entity.LivingEntity, io.redspace.ironsspellbooks.api.magic.MagicData);
+    Code:
+       0: aload_1
+       1: instanceof    #75                 // class net/minecraft/server/level/ServerLevel
+       4: ifeq          64
+       7: aload_1
+       8: checkcast     #75                 // class net/minecraft/server/level/ServerLevel
+      11: astore        5
+      13: aload_3
+      14: invokestatic  #77                 // Method com/ironsable/core/PhysicsMagic.bodyOf:(Lnet/minecraft/world/entity/Entity;)Ldev/ryanhcode/sable/sublevel/ServerSubLevel;
+      17: astore        6
+      19: aload         6
+      21: ifnull        64
+      24: aload         6
+      26: invokestatic  #83                 // Method com/ironsable/core/PhysicsMagic.worldCenterOf:(Ldev/ryanhcode/sable/sublevel/ServerSubLevel;)Lnet/minecraft/world/phys/Vec3;
+      29: astore        7
+      31: aload_0
+      32: aload         6
+      34: iload_2
+      35: invokevirtual #87                 // Method shieldRadius:(Ldev/ryanhcode/sable/sublevel/ServerSubLevel;I)D
+      38: dstore        8
+      40: aload_0
+      41: aload         5
+      43: aload         6
+      45: aload         7
+      47: dload         8
+      49: iload_2
+      50: invokevirtual #91                 // Method repelIntruders:(Lnet/minecraft/server/level/ServerLevel;Ldev/ryanhcode/sable/sublevel/ServerSubLevel;Lnet/minecraft/world/phys/Vec3;DI)V
+      53: aload_0
+      54: aload         5
+      56: aload_3
+      57: aload         7
+      59: dload         8
+      61: invokevirtual #95                 // Method broadcastShield:(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/phys/Vec3;D)V
+      64: aload_0
+      65: aload_1
+      66: iload_2
+      67: aload_3
+      68: aload         4
+      70: invokespecial #99                 // Method io/redspace/ironsspellbooks/api/spells/AbstractSpell.onServerCastTick:(Lnet/minecraft/world/level/Level;ILnet/minecraft/world/entity/LivingEntity;Lio/redspace/ironsspellbooks/api/magic/MagicData;)V
+      73: return
+
+  private double shieldRadius(dev.ryanhcode.sable.sublevel.ServerSubLevel, int);
+    Code:
+       0: ldc2_w        #103                // double 10.0d
+       3: ldc2_w        #105                // double 2.0d
+       6: iload_2
+       7: iconst_1
+       8: isub
+       9: i2d
+      10: dmul
+      11: dadd
+      12: dstore_3
+      13: aload_1
+      14: invokestatic  #107                // Method com/ironsable/core/PhysicsMagic.worldExtentOf:(Ldev/ryanhcode/sable/sublevel/ServerSubLevel;)Lnet/minecraft/world/phys/Vec3;
+      17: astore        5
+      19: aload         5
+      21: getfield      #110                // Field net/minecraft/world/phys/Vec3.x:D
+      24: aload         5
+      26: getfield      #116                // Field net/minecraft/world/phys/Vec3.y:D
+      29: aload         5
+      31: getfield      #119                // Field net/minecraft/world/phys/Vec3.z:D
+      34: invokestatic  #122                // Method java/lang/Math.max:(DD)D
+      37: invokestatic  #122                // Method java/lang/Math.max:(DD)D
+      40: ldc2_w        #128                // double 0.5d
+      43: dmul
+      44: ldc2_w        #130                // double 3.0d
+      47: dadd
+      48: dstore        6
+      50: dload_3
+      51: dload         6
+      53: invokestatic  #122                // Method java/lang/Math.max:(DD)D
+      56: dreturn
+
+  private void repelIntruders(net.minecraft.server.level.ServerLevel, dev.ryanhcode.sable.sublevel.ServerSubLevel, net.minecraft.world.phys.Vec3, double, int);
+    Code:
+       0: ldc2_w        #132                // double 0.35d
+       3: ldc2_w        #134                // double 0.08d
+       6: iload         6
+       8: iconst_1
+       9: isub
+      10: i2d
+      11: dmul
+      12: dadd
+      13: dstore        7
+      15: aload_1
+      16: aload_3
+      17: dload         4
+      19: invokestatic  #136                // Method com/ironsable/core/PhysicsMagic.bodiesNear:(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/phys/Vec3;D)Ljava/util/List;
+      22: invokeinterface #140,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+      27: astore        9
+      29: aload         9
+      31: invokeinterface #146,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+      36: ifeq          150
+      39: aload         9
+      41: invokeinterface #152,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      46: checkcast     #156                // class dev/ryanhcode/sable/sublevel/ServerSubLevel
+      49: astore        10
+      51: aload         10
+      53: aload_2
+      54: if_acmpne     60
+      57: goto          29
+      60: aload         10
+      62: invokestatic  #83                 // Method com/ironsable/core/PhysicsMagic.worldCenterOf:(Ldev/ryanhcode/sable/sublevel/ServerSubLevel;)Lnet/minecraft/world/phys/Vec3;
+      65: astore        11
+      67: aload         11
+      69: aload_3
+      70: invokevirtual #158                // Method net/minecraft/world/phys/Vec3.subtract:(Lnet/minecraft/world/phys/Vec3;)Lnet/minecraft/world/phys/Vec3;
+      73: astore        12
+      75: aload         12
+      77: invokevirtual #162                // Method net/minecraft/world/phys/Vec3.length:()D
+      80: dstore        13
+      82: dload         13
+      84: ldc2_w        #166                // double 0.001d
+      87: dcmpg
+      88: ifge          94
+      91: goto          29
+      94: dload         13
+      96: dload         4
+      98: invokestatic  #168                // Method com/ironsable/core/ArcaneMath.falloff:(DD)D
+     101: dstore        15
+     103: dload         15
+     105: dconst_0
+     106: dcmpg
+     107: ifgt          113
+     110: goto          29
+     113: aload         10
+     115: invokestatic  #173                // Method com/ironsable/core/PhysicsMagic.massOf:(Ldev/ryanhcode/sable/sublevel/ServerSubLevel;)D
+     118: invokestatic  #177                // Method com/ironsable/core/ArcaneMath.massCompensation:(D)D
+     121: dstore        17
+     123: aload_1
+     124: aload         10
+     126: aload         11
+     128: aload         12
+     130: dload         7
+     132: dload         15
+     134: dmul
+     135: dload         17
+     137: dmul
+     138: dload         13
+     140: ddiv
+     141: invokevirtual #181                // Method net/minecraft/world/phys/Vec3.scale:(D)Lnet/minecraft/world/phys/Vec3;
+     144: invokestatic  #185                // Method com/ironsable/core/PhysicsMagic.impulseOnBody:(Lnet/minecraft/server/level/ServerLevel;Ldev/ryanhcode/sable/sublevel/ServerSubLevel;Lnet/minecraft/world/phys/Vec3;Lnet/minecraft/world/phys/Vec3;)V
+     147: goto          29
+     150: return
+
+  private void broadcastShield(net.minecraft.server.level.ServerLevel, net.minecraft.world.entity.LivingEntity, net.minecraft.world.phys.Vec3, double);
+    Code:
+       0: aload_1
+       1: aconst_null
+       2: aload_3
+       3: getfield      #110                // Field net/minecraft/world/phys/Vec3.x:D
+       6: aload_3
+       7: getfield      #116                // Field net/minecraft/world/phys/Vec3.y:D
+      10: aload_3
+      11: getfield      #119                // Field net/minecraft/world/phys/Vec3.z:D
+      14: ldc2_w        #189                // double 160.0d
+      17: new           #191                // class com/ironsable/net/BarrierPayload
+      20: dup
+      21: aload_2
+      22: invokevirtual #193                // Method net/minecraft/world/entity/LivingEntity.getId:()I
+      25: aload_3
+      26: dload         4
+      28: invokespecial #199                // Method com/ironsable/net/BarrierPayload."<init>":(ILnet/minecraft/world/phys/Vec3;D)V
+      31: iconst_0
+      32: anewarray     #202                // class net/minecraft/network/protocol/common/custom/CustomPacketPayload
+      35: invokestatic  #204                // Method net/neoforged/neoforge/network/PacketDistributor.sendToPlayersNear:(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/server/level/ServerPlayer;DDDDLnet/minecraft/network/protocol/common/custom/CustomPacketPayload;[Lnet/minecraft/network/protocol/common/custom/CustomPacketPayload;)V
+      38: return
+
+  static {};
+    Code:
+       0: ldc           #212                // String ironsable
+       2: ldc           #214                // String kinetic_barrier
+       4: invokestatic  #216                // Method net/minecraft/resources/ResourceLocation.fromNamespaceAndPath:(Ljava/lang/String;Ljava/lang/String;)Lnet/minecraft/resources/ResourceLocation;
+       7: putstatic     #66                 // Field SPELL_ID:Lnet/minecraft/resources/ResourceLocation;
+      10: return
+}

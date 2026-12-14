@@ -1,0 +1,1074 @@
+Compiled from "ComfortingLullabySpell.java"
+public class com.somake.somakespells.spells.sound.ComfortingLullabySpell extends io.redspace.ironsspellbooks.api.spells.AbstractSpell {
+  private static final double TWO_PI;
+
+  private static final int SLEEPY_DURATION_TICKS;
+
+  private static final float BASE_RADIUS;
+
+  private static final float RADIUS_PER_LEVEL;
+
+  private static final float HEALING_MULTIPLIER;
+
+  private static final net.minecraft.core.particles.DustParticleOptions MELODY_DUST;
+
+  private static final net.minecraft.core.particles.DustParticleOptions HEALING_DUST;
+
+  private static final net.minecraft.core.particles.DustParticleOptions COMFORT_DUST;
+
+  private static final float[] MELODY_PITCHES;
+
+  private final net.minecraft.resources.ResourceLocation spellId;
+
+  private final io.redspace.ironsspellbooks.api.config.DefaultConfig defaultConfig;
+
+  public com.somake.somakespells.spells.sound.ComfortingLullabySpell();
+    Code:
+       0: aload_0
+       1: invokespecial #3                  // Method io/redspace/ironsspellbooks/api/spells/AbstractSpell."<init>":()V
+       4: aload_0
+       5: ldc           #11                 // String somakespells
+       7: ldc           #13                 // String comforting_lullaby
+       9: invokestatic  #15                 // Method net/minecraft/resources/ResourceLocation.fromNamespaceAndPath:(Ljava/lang/String;Ljava/lang/String;)Lnet/minecraft/resources/ResourceLocation;
+      12: putfield      #21                 // Field spellId:Lnet/minecraft/resources/ResourceLocation;
+      15: aload_0
+      16: iconst_3
+      17: putfield      #27                 // Field baseManaCost:I
+      20: aload_0
+      21: iconst_1
+      22: putfield      #31                 // Field manaCostPerLevel:I
+      25: aload_0
+      26: iconst_3
+      27: putfield      #34                 // Field baseSpellPower:I
+      30: aload_0
+      31: iconst_1
+      32: putfield      #37                 // Field spellPowerPerLevel:I
+      35: aload_0
+      36: bipush        120
+      38: putfield      #40                 // Field castTime:I
+      41: aload_0
+      42: new           #43                 // class io/redspace/ironsspellbooks/api/config/DefaultConfig
+      45: dup
+      46: invokespecial #45                 // Method io/redspace/ironsspellbooks/api/config/DefaultConfig."<init>":()V
+      49: getstatic     #46                 // Field io/redspace/ironsspellbooks/api/spells/SpellRarity.EPIC:Lio/redspace/ironsspellbooks/api/spells/SpellRarity;
+      52: invokevirtual #52                 // Method io/redspace/ironsspellbooks/api/config/DefaultConfig.setMinRarity:(Lio/redspace/ironsspellbooks/api/spells/SpellRarity;)Lio/redspace/ironsspellbooks/api/config/DefaultConfig;
+      55: invokestatic  #56                 // Method com/somake/somakespells/compat/TunesCompat.schoolOrEvocation:()Lnet/minecraft/resources/ResourceLocation;
+      58: invokevirtual #62                 // Method io/redspace/ironsspellbooks/api/config/DefaultConfig.setSchoolResource:(Lnet/minecraft/resources/ResourceLocation;)Lio/redspace/ironsspellbooks/api/config/DefaultConfig;
+      61: iconst_4
+      62: invokevirtual #66                 // Method io/redspace/ironsspellbooks/api/config/DefaultConfig.setMaxLevel:(I)Lio/redspace/ironsspellbooks/api/config/DefaultConfig;
+      65: ldc2_w        #70                 // double 26.0d
+      68: invokevirtual #72                 // Method io/redspace/ironsspellbooks/api/config/DefaultConfig.setCooldownSeconds:(D)Lio/redspace/ironsspellbooks/api/config/DefaultConfig;
+      71: invokevirtual #76                 // Method io/redspace/ironsspellbooks/api/config/DefaultConfig.build:()Lio/redspace/ironsspellbooks/api/config/DefaultConfig;
+      74: putfield      #80                 // Field defaultConfig:Lio/redspace/ironsspellbooks/api/config/DefaultConfig;
+      77: return
+
+  public java.util.List<net.minecraft.network.chat.MutableComponent> getUniqueInfo(int, net.minecraft.world.entity.LivingEntity);
+    Code:
+       0: ldc           #84                 // String ui.irons_spellbooks.healing
+       2: iconst_1
+       3: anewarray     #86                 // class java/lang/Object
+       6: dup
+       7: iconst_0
+       8: aload_0
+       9: iload_1
+      10: aload_2
+      11: invokevirtual #88                 // Method getHealing:(ILnet/minecraft/world/entity/LivingEntity;)F
+      14: f2d
+      15: iconst_1
+      16: invokestatic  #92                 // Method io/redspace/ironsspellbooks/api/util/Utils.stringTruncation:(DI)Ljava/lang/String;
+      19: aastore
+      20: invokestatic  #98                 // InterfaceMethod net/minecraft/network/chat/Component.translatable:(Ljava/lang/String;[Ljava/lang/Object;)Lnet/minecraft/network/chat/MutableComponent;
+      23: ldc           #104                // String ui.irons_spellbooks.radius
+      25: iconst_1
+      26: anewarray     #86                 // class java/lang/Object
+      29: dup
+      30: iconst_0
+      31: aload_0
+      32: iload_1
+      33: invokevirtual #106                // Method getRadius:(I)F
+      36: f2d
+      37: iconst_1
+      38: invokestatic  #92                 // Method io/redspace/ironsspellbooks/api/util/Utils.stringTruncation:(DI)Ljava/lang/String;
+      41: aastore
+      42: invokestatic  #98                 // InterfaceMethod net/minecraft/network/chat/Component.translatable:(Ljava/lang/String;[Ljava/lang/Object;)Lnet/minecraft/network/chat/MutableComponent;
+      45: ldc           #110                // String ui.irons_spellbooks.effect_length
+      47: iconst_1
+      48: anewarray     #86                 // class java/lang/Object
+      51: dup
+      52: iconst_0
+      53: ldc           #112                // float 60.0f
+      55: iconst_1
+      56: invokestatic  #113                // Method io/redspace/ironsspellbooks/api/util/Utils.timeFromTicks:(FI)Ljava/lang/String;
+      59: aastore
+      60: invokestatic  #98                 // InterfaceMethod net/minecraft/network/chat/Component.translatable:(Ljava/lang/String;[Ljava/lang/Object;)Lnet/minecraft/network/chat/MutableComponent;
+      63: invokestatic  #117                // InterfaceMethod java/util/List.of:(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)Ljava/util/List;
+      66: areturn
+
+  public io.redspace.ironsspellbooks.api.spells.CastType getCastType();
+    Code:
+       0: getstatic     #123                // Field io/redspace/ironsspellbooks/api/spells/CastType.CONTINUOUS:Lio/redspace/ironsspellbooks/api/spells/CastType;
+       3: areturn
+
+  public io.redspace.ironsspellbooks.api.config.DefaultConfig getDefaultConfig();
+    Code:
+       0: aload_0
+       1: getfield      #80                 // Field defaultConfig:Lio/redspace/ironsspellbooks/api/config/DefaultConfig;
+       4: areturn
+
+  public net.minecraft.resources.ResourceLocation getSpellResource();
+    Code:
+       0: aload_0
+       1: getfield      #21                 // Field spellId:Lnet/minecraft/resources/ResourceLocation;
+       4: areturn
+
+  public java.util.Optional<net.minecraft.sounds.SoundEvent> getCastStartSound();
+    Code:
+       0: invokestatic  #129                // Method com/somake/somakespells/compat/TunesCompat.getHarpWaveSound:()Ljava/util/Optional;
+       3: areturn
+
+  public java.util.Optional<net.minecraft.sounds.SoundEvent> getCastFinishSound();
+    Code:
+       0: invokestatic  #133                // Method java/util/Optional.empty:()Ljava/util/Optional;
+       3: areturn
+
+  public io.redspace.ironsspellbooks.api.util.AnimationHolder getCastStartAnimation();
+    Code:
+       0: getstatic     #138                // Field io/redspace/ironsspellbooks/api/spells/SpellAnimations.ANIMATION_CONTINUOUS_CAST:Lio/redspace/ironsspellbooks/api/util/AnimationHolder;
+       3: areturn
+
+  public boolean allowLooting();
+    Code:
+       0: iconst_0
+       1: ireturn
+
+  public boolean allowCrafting();
+    Code:
+       0: iconst_0
+       1: ireturn
+
+  public void onCast(net.minecraft.world.level.Level, int, net.minecraft.world.entity.LivingEntity, io.redspace.ironsspellbooks.api.spells.CastSource, io.redspace.ironsspellbooks.api.magic.MagicData);
+    Code:
+       0: aload_1
+       1: instanceof    #144                // class net/minecraft/server/level/ServerLevel
+       4: ifeq          43
+       7: aload_1
+       8: checkcast     #144                // class net/minecraft/server/level/ServerLevel
+      11: astore        6
+      13: iconst_0
+      14: aload         5
+      16: invokevirtual #146                // Method io/redspace/ironsspellbooks/api/magic/MagicData.getCastDuration:()I
+      19: aload         5
+      21: invokevirtual #152                // Method io/redspace/ironsspellbooks/api/magic/MagicData.getCastDurationRemaining:()I
+      24: isub
+      25: invokestatic  #155                // Method java/lang/Math.max:(II)I
+      28: istore        7
+      30: aload_0
+      31: aload         6
+      33: iload_2
+      34: aload_3
+      35: iload         7
+      37: bipush        10
+      39: idiv
+      40: invokevirtual #159                // Method applyPulse:(Lnet/minecraft/server/level/ServerLevel;ILnet/minecraft/world/entity/LivingEntity;I)V
+      43: aload_0
+      44: aload_1
+      45: iload_2
+      46: aload_3
+      47: aload         4
+      49: aload         5
+      51: invokespecial #163                // Method io/redspace/ironsspellbooks/api/spells/AbstractSpell.onCast:(Lnet/minecraft/world/level/Level;ILnet/minecraft/world/entity/LivingEntity;Lio/redspace/ironsspellbooks/api/spells/CastSource;Lio/redspace/ironsspellbooks/api/magic/MagicData;)V
+      54: return
+
+  public void onServerCastTick(net.minecraft.world.level.Level, int, net.minecraft.world.entity.LivingEntity, io.redspace.ironsspellbooks.api.magic.MagicData);
+    Code:
+       0: aload_1
+       1: instanceof    #144                // class net/minecraft/server/level/ServerLevel
+       4: ifeq          18
+       7: aload_1
+       8: checkcast     #144                // class net/minecraft/server/level/ServerLevel
+      11: astore        5
+      13: aload         4
+      15: ifnonnull     19
+      18: return
+      19: iconst_0
+      20: aload         4
+      22: invokevirtual #146                // Method io/redspace/ironsspellbooks/api/magic/MagicData.getCastDuration:()I
+      25: aload         4
+      27: invokevirtual #152                // Method io/redspace/ironsspellbooks/api/magic/MagicData.getCastDurationRemaining:()I
+      30: isub
+      31: invokestatic  #155                // Method java/lang/Math.max:(II)I
+      34: istore        6
+      36: aload_0
+      37: aload         5
+      39: aload_3
+      40: aload_0
+      41: iload_2
+      42: invokevirtual #106                // Method getRadius:(I)F
+      45: iload         6
+      47: invokevirtual #167                // Method spawnAuraParticles:(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/LivingEntity;FI)V
+      50: return
+
+  private void applyPulse(net.minecraft.server.level.ServerLevel, int, net.minecraft.world.entity.LivingEntity, int);
+    Code:
+       0: aload_0
+       1: iload_2
+       2: invokevirtual #106                // Method getRadius:(I)F
+       5: fstore        5
+       7: fload         5
+       9: fload         5
+      11: fmul
+      12: f2d
+      13: dstore        6
+      15: aload_0
+      16: iload_2
+      17: aload_3
+      18: invokevirtual #88                 // Method getHealing:(ILnet/minecraft/world/entity/LivingEntity;)F
+      21: fstore        8
+      23: getstatic     #171                // Field net/minecraft/core/registries/BuiltInRegistries.MOB_EFFECT:Lnet/minecraft/core/Registry;
+      26: getstatic     #177                // Field com/somake/somakespells/compat/TunesCompat.SLEEPY_EFFECT_ID:Lnet/minecraft/resources/ResourceLocation;
+      29: invokeinterface #180,  2          // InterfaceMethod net/minecraft/core/Registry.getHolder:(Lnet/minecraft/resources/ResourceLocation;)Ljava/util/Optional;
+      34: astore        9
+      36: aload_1
+      37: ldc           #186                // class net/minecraft/world/entity/player/Player
+      39: aload_3
+      40: invokevirtual #188                // Method net/minecraft/world/entity/LivingEntity.getBoundingBox:()Lnet/minecraft/world/phys/AABB;
+      43: fload         5
+      45: f2d
+      46: invokevirtual #194                // Method net/minecraft/world/phys/AABB.inflate:(D)Lnet/minecraft/world/phys/AABB;
+      49: aload_0
+      50: aload_3
+      51: dload         6
+      53: invokedynamic #200,  0            // InvokeDynamic #0:test:(Lcom/somake/somakespells/spells/sound/ComfortingLullabySpell;Lnet/minecraft/world/entity/LivingEntity;D)Ljava/util/function/Predicate;
+      58: invokevirtual #204                // Method net/minecraft/server/level/ServerLevel.getEntitiesOfClass:(Ljava/lang/Class;Lnet/minecraft/world/phys/AABB;Ljava/util/function/Predicate;)Ljava/util/List;
+      61: astore        10
+      63: aload_3
+      64: instanceof    #186                // class net/minecraft/world/entity/player/Player
+      67: ifeq          107
+      70: aload_3
+      71: checkcast     #186                // class net/minecraft/world/entity/player/Player
+      74: astore        11
+      76: aload_0
+      77: aload         11
+      79: invokevirtual #208                // Method canReceiveLullaby:(Lnet/minecraft/world/entity/player/Player;)Z
+      82: ifeq          107
+      85: aload         10
+      87: aload         11
+      89: invokeinterface #212,  2          // InterfaceMethod java/util/List.contains:(Ljava/lang/Object;)Z
+      94: ifne          107
+      97: aload         10
+      99: aload         11
+     101: invokeinterface #216,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+     106: pop
+     107: aload_0
+     108: aload_1
+     109: aload_3
+     110: fload         5
+     112: iload         4
+     114: invokevirtual #219                // Method spawnPulseWave:(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/LivingEntity;FI)V
+     117: aload         10
+     119: invokeinterface #222,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+     124: astore        11
+     126: aload         11
+     128: invokeinterface #226,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+     133: ifeq          205
+     136: aload         11
+     138: invokeinterface #232,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+     143: checkcast     #186                // class net/minecraft/world/entity/player/Player
+     146: astore        12
+     148: getstatic     #236                // Field net/neoforged/neoforge/common/NeoForge.EVENT_BUS:Lnet/neoforged/bus/api/IEventBus;
+     151: new           #242                // class io/redspace/ironsspellbooks/api/events/SpellHealEvent
+     154: dup
+     155: aload_3
+     156: aload         12
+     158: fload         8
+     160: aload_0
+     161: invokevirtual #244                // Method getSchoolType:()Lio/redspace/ironsspellbooks/api/spells/SchoolType;
+     164: invokespecial #248                // Method io/redspace/ironsspellbooks/api/events/SpellHealEvent."<init>":(Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/entity/LivingEntity;FLio/redspace/ironsspellbooks/api/spells/SchoolType;)V
+     167: invokeinterface #251,  2          // InterfaceMethod net/neoforged/bus/api/IEventBus.post:(Lnet/neoforged/bus/api/Event;)Lnet/neoforged/bus/api/Event;
+     172: pop
+     173: aload         12
+     175: fload         8
+     177: invokevirtual #257                // Method net/minecraft/world/entity/player/Player.heal:(F)V
+     180: aload         9
+     182: aload         12
+     184: invokedynamic #261,  0            // InvokeDynamic #1:accept:(Lnet/minecraft/world/entity/player/Player;)Ljava/util/function/Consumer;
+     189: invokevirtual #265                // Method java/util/Optional.ifPresent:(Ljava/util/function/Consumer;)V
+     192: aload_0
+     193: aload_1
+     194: aload_3
+     195: aload         12
+     197: iload         4
+     199: invokevirtual #269                // Method spawnPlayerPulse:(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/entity/player/Player;I)V
+     202: goto          126
+     205: getstatic     #273                // Field MELODY_PITCHES:[F
+     208: iload         4
+     210: getstatic     #273                // Field MELODY_PITCHES:[F
+     213: arraylength
+     214: invokestatic  #277                // Method java/lang/Math.floorMod:(II)I
+     217: faload
+     218: fstore        11
+     220: aload_1
+     221: aconst_null
+     222: aload_3
+     223: invokevirtual #280                // Method net/minecraft/world/entity/LivingEntity.getX:()D
+     226: aload_3
+     227: invokevirtual #284                // Method net/minecraft/world/entity/LivingEntity.getY:()D
+     230: aload_3
+     231: invokevirtual #287                // Method net/minecraft/world/entity/LivingEntity.getZ:()D
+     234: getstatic     #290                // Field net/minecraft/sounds/SoundEvents.NOTE_BLOCK_FLUTE:Lnet/minecraft/core/Holder$Reference;
+     237: invokevirtual #296                // Method net/minecraft/core/Holder$Reference.value:()Ljava/lang/Object;
+     240: checkcast     #301                // class net/minecraft/sounds/SoundEvent
+     243: getstatic     #303                // Field net/minecraft/sounds/SoundSource.PLAYERS:Lnet/minecraft/sounds/SoundSource;
+     246: ldc_w         #309                // float 0.9f
+     249: fload         11
+     251: invokevirtual #310                // Method net/minecraft/server/level/ServerLevel.playSound:(Lnet/minecraft/world/entity/player/Player;DDDLnet/minecraft/sounds/SoundEvent;Lnet/minecraft/sounds/SoundSource;FF)V
+     254: return
+
+  private boolean canReceiveLullaby(net.minecraft.world.entity.player.Player);
+    Code:
+       0: aload_1
+       1: invokevirtual #314                // Method net/minecraft/world/entity/player/Player.isAlive:()Z
+       4: ifeq          30
+       7: aload_1
+       8: invokevirtual #317                // Method net/minecraft/world/entity/player/Player.isSpectator:()Z
+      11: ifne          30
+      14: aload_1
+      15: invokevirtual #320                // Method net/minecraft/world/entity/player/Player.getHealth:()F
+      18: aload_1
+      19: invokevirtual #324                // Method net/minecraft/world/entity/player/Player.getMaxHealth:()F
+      22: fcmpg
+      23: ifge          30
+      26: iconst_1
+      27: goto          31
+      30: iconst_0
+      31: ireturn
+
+  private void spawnAuraParticles(net.minecraft.server.level.ServerLevel, net.minecraft.world.entity.LivingEntity, float, int);
+    Code:
+       0: iload         4
+       2: iconst_4
+       3: irem
+       4: ifeq          8
+       7: return
+       8: iload         4
+      10: i2d
+      11: ldc2_w        #327                // double 0.11d
+      14: dmul
+      15: dstore        5
+      17: dconst_1
+      18: iload         4
+      20: i2d
+      21: ldc2_w        #329                // double 0.22d
+      24: dmul
+      25: invokestatic  #331                // Method java/lang/Math.sin:(D)D
+      28: ldc2_w        #335                // double 0.018d
+      31: dmul
+      32: dadd
+      33: dstore        7
+      35: aload_0
+      36: aload_1
+      37: aload_2
+      38: fload_3
+      39: f2d
+      40: ldc2_w        #337                // double 0.96d
+      43: dmul
+      44: dload         7
+      46: dmul
+      47: dload         5
+      49: bipush        12
+      51: getstatic     #339                // Field MELODY_DUST:Lnet/minecraft/core/particles/DustParticleOptions;
+      54: ldc2_w        #343                // double 0.08d
+      57: invokevirtual #345                // Method spawnOrbit:(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/LivingEntity;DDILnet/minecraft/core/particles/ParticleOptions;D)V
+      60: aload_0
+      61: aload_1
+      62: aload_2
+      63: fload_3
+      64: f2d
+      65: ldc2_w        #349                // double 0.67d
+      68: dmul
+      69: dload         5
+      71: dneg
+      72: ldc2_w        #351                // double 1.35d
+      75: dmul
+      76: bipush        8
+      78: getstatic     #353                // Field COMFORT_DUST:Lnet/minecraft/core/particles/DustParticleOptions;
+      81: ldc2_w        #356                // double 0.13d
+      84: invokevirtual #345                // Method spawnOrbit:(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/LivingEntity;DDILnet/minecraft/core/particles/ParticleOptions;D)V
+      87: iconst_0
+      88: istore        9
+      90: iload         9
+      92: iconst_2
+      93: if_icmpge     200
+      96: dload         5
+      98: ldc2_w        #358                // double 1.8d
+     101: dmul
+     102: iload         9
+     104: i2d
+     105: ldc2_w        #360                // double 3.141592653589793d
+     108: dmul
+     109: dadd
+     110: dstore        10
+     112: ldc2_w        #362                // double 0.8d
+     115: iload         9
+     117: i2d
+     118: ldc2_w        #364                // double 0.18d
+     121: dmul
+     122: dadd
+     123: dstore        12
+     125: aload_2
+     126: invokevirtual #280                // Method net/minecraft/world/entity/LivingEntity.getX:()D
+     129: dload         10
+     131: invokestatic  #366                // Method java/lang/Math.cos:(D)D
+     134: dload         12
+     136: dmul
+     137: dadd
+     138: dstore        14
+     140: aload_2
+     141: invokevirtual #284                // Method net/minecraft/world/entity/LivingEntity.getY:()D
+     144: ldc2_w        #369                // double 0.65d
+     147: dadd
+     148: iload         9
+     150: i2d
+     151: ldc2_w        #371                // double 0.75d
+     154: dmul
+     155: dadd
+     156: dstore        16
+     158: aload_2
+     159: invokevirtual #287                // Method net/minecraft/world/entity/LivingEntity.getZ:()D
+     162: dload         10
+     164: invokestatic  #331                // Method java/lang/Math.sin:(D)D
+     167: dload         12
+     169: dmul
+     170: dadd
+     171: dstore        18
+     173: aload_1
+     174: invokestatic  #373                // Method com/somake/somakespells/compat/TunesCompat.getMusicalParticle:()Lnet/minecraft/core/particles/ParticleOptions;
+     177: dload         14
+     179: dload         16
+     181: dload         18
+     183: iconst_1
+     184: dconst_0
+     185: ldc2_w        #377                // double 0.025d
+     188: dconst_0
+     189: dconst_0
+     190: invokevirtual #379                // Method net/minecraft/server/level/ServerLevel.sendParticles:(Lnet/minecraft/core/particles/ParticleOptions;DDDIDDDD)I
+     193: pop
+     194: iinc          9, 1
+     197: goto          90
+     200: iload         4
+     202: bipush        8
+     204: irem
+     205: ifne          245
+     208: aload_1
+     209: getstatic     #383                // Field net/minecraft/core/particles/ParticleTypes.END_ROD:Lnet/minecraft/core/particles/SimpleParticleType;
+     212: aload_2
+     213: invokevirtual #280                // Method net/minecraft/world/entity/LivingEntity.getX:()D
+     216: aload_2
+     217: invokevirtual #284                // Method net/minecraft/world/entity/LivingEntity.getY:()D
+     220: ldc2_w        #389                // double 0.15d
+     223: dadd
+     224: aload_2
+     225: invokevirtual #287                // Method net/minecraft/world/entity/LivingEntity.getZ:()D
+     228: iconst_2
+     229: ldc2_w        #391                // double 0.28d
+     232: ldc2_w        #393                // double 0.04d
+     235: ldc2_w        #391                // double 0.28d
+     238: ldc2_w        #395                // double 0.015d
+     241: invokevirtual #379                // Method net/minecraft/server/level/ServerLevel.sendParticles:(Lnet/minecraft/core/particles/ParticleOptions;DDDIDDDD)I
+     244: pop
+     245: return
+
+  private void spawnOrbit(net.minecraft.server.level.ServerLevel, net.minecraft.world.entity.LivingEntity, double, double, int, net.minecraft.core.particles.ParticleOptions, double);
+    Code:
+       0: iconst_0
+       1: istore        11
+       3: iload         11
+       5: iload         7
+       7: if_icmpge     96
+      10: dload         5
+      12: ldc2_w        #397                // double 6.283185307179586d
+      15: iload         11
+      17: i2d
+      18: dmul
+      19: iload         7
+      21: i2d
+      22: ddiv
+      23: dadd
+      24: dstore        12
+      26: aload_2
+      27: invokevirtual #284                // Method net/minecraft/world/entity/LivingEntity.getY:()D
+      30: dload         9
+      32: dadd
+      33: dload         12
+      35: ldc2_w        #399                // double 3.0d
+      38: dmul
+      39: dload         5
+      41: dadd
+      42: invokestatic  #331                // Method java/lang/Math.sin:(D)D
+      45: ldc2_w        #377                // double 0.025d
+      48: dmul
+      49: dadd
+      50: dstore        14
+      52: aload_1
+      53: aload         8
+      55: aload_2
+      56: invokevirtual #280                // Method net/minecraft/world/entity/LivingEntity.getX:()D
+      59: dload         12
+      61: invokestatic  #366                // Method java/lang/Math.cos:(D)D
+      64: dload_3
+      65: dmul
+      66: dadd
+      67: dload         14
+      69: aload_2
+      70: invokevirtual #287                // Method net/minecraft/world/entity/LivingEntity.getZ:()D
+      73: dload         12
+      75: invokestatic  #331                // Method java/lang/Math.sin:(D)D
+      78: dload_3
+      79: dmul
+      80: dadd
+      81: iconst_1
+      82: dconst_0
+      83: dconst_0
+      84: dconst_0
+      85: dconst_0
+      86: invokevirtual #379                // Method net/minecraft/server/level/ServerLevel.sendParticles:(Lnet/minecraft/core/particles/ParticleOptions;DDDIDDDD)I
+      89: pop
+      90: iinc          11, 1
+      93: goto          3
+      96: return
+
+  private void spawnPulseWave(net.minecraft.server.level.ServerLevel, net.minecraft.world.entity.LivingEntity, float, int);
+    Code:
+       0: iload         4
+       2: iconst_1
+       3: iand
+       4: ifne          11
+       7: iconst_1
+       8: goto          12
+      11: iconst_0
+      12: istore        5
+      14: iload         5
+      16: ifeq          25
+      19: ldc_w         #401                // float 0.98f
+      22: goto          28
+      25: ldc_w         #402                // float 0.28f
+      28: fstore        6
+      30: iload         5
+      32: ifeq          41
+      35: ldc_w         #403                // float 0.78f
+      38: goto          44
+      41: ldc_w         #404                // float 0.94f
+      44: fstore        7
+      46: iload         5
+      48: ifeq          57
+      51: ldc_w         #405                // float 0.3f
+      54: goto          60
+      57: ldc_w         #406                // float 0.84f
+      60: fstore        8
+      62: aload_1
+      63: new           #407                // class io/redspace/ironsspellbooks/particle/BlastwaveParticleOptions
+      66: dup
+      67: fload         6
+      69: fload         7
+      71: fload         8
+      73: fload_3
+      74: ldc_w         #409                // float 0.95f
+      77: fmul
+      78: invokespecial #410                // Method io/redspace/ironsspellbooks/particle/BlastwaveParticleOptions."<init>":(FFFF)V
+      81: aload_2
+      82: invokevirtual #280                // Method net/minecraft/world/entity/LivingEntity.getX:()D
+      85: aload_2
+      86: invokevirtual #284                // Method net/minecraft/world/entity/LivingEntity.getY:()D
+      89: ldc2_w        #413                // double 0.07d
+      92: dadd
+      93: aload_2
+      94: invokevirtual #287                // Method net/minecraft/world/entity/LivingEntity.getZ:()D
+      97: iconst_1
+      98: dconst_0
+      99: dconst_0
+     100: dconst_0
+     101: dconst_0
+     102: invokevirtual #379                // Method net/minecraft/server/level/ServerLevel.sendParticles:(Lnet/minecraft/core/particles/ParticleOptions;DDDIDDDD)I
+     105: pop
+     106: iload         5
+     108: ifeq          117
+     111: getstatic     #415                // Field HEALING_DUST:Lnet/minecraft/core/particles/DustParticleOptions;
+     114: goto          120
+     117: getstatic     #339                // Field MELODY_DUST:Lnet/minecraft/core/particles/DustParticleOptions;
+     120: astore        9
+     122: iload         4
+     124: i2d
+     125: ldc2_w        #418                // double 0.37d
+     128: dmul
+     129: dstore        10
+     131: iconst_0
+     132: istore        12
+     134: iload         12
+     136: bipush        16
+     138: if_icmpge     299
+     141: dload         10
+     143: ldc2_w        #397                // double 6.283185307179586d
+     146: iload         12
+     148: i2d
+     149: dmul
+     150: ldc2_w        #420                // double 16.0d
+     153: ddiv
+     154: dadd
+     155: dstore        13
+     157: aload_2
+     158: invokevirtual #280                // Method net/minecraft/world/entity/LivingEntity.getX:()D
+     161: dload         13
+     163: invokestatic  #366                // Method java/lang/Math.cos:(D)D
+     166: fload_3
+     167: f2d
+     168: dmul
+     169: dadd
+     170: dstore        15
+     172: aload_2
+     173: invokevirtual #287                // Method net/minecraft/world/entity/LivingEntity.getZ:()D
+     176: dload         13
+     178: invokestatic  #331                // Method java/lang/Math.sin:(D)D
+     181: fload_3
+     182: f2d
+     183: dmul
+     184: dadd
+     185: dstore        17
+     187: aload_1
+     188: aload         9
+     190: dload         15
+     192: aload_2
+     193: invokevirtual #284                // Method net/minecraft/world/entity/LivingEntity.getY:()D
+     196: ldc2_w        #422                // double 0.12d
+     199: dadd
+     200: dload         17
+     202: iconst_1
+     203: dconst_0
+     204: ldc2_w        #377                // double 0.025d
+     207: dconst_0
+     208: dconst_0
+     209: invokevirtual #379                // Method net/minecraft/server/level/ServerLevel.sendParticles:(Lnet/minecraft/core/particles/ParticleOptions;DDDIDDDD)I
+     212: pop
+     213: iload         12
+     215: iconst_3
+     216: iand
+     217: ifne          293
+     220: fload_3
+     221: f2d
+     222: ldc2_w        #424                // double 0.72d
+     225: dmul
+     226: dstore        19
+     228: aload_1
+     229: invokestatic  #373                // Method com/somake/somakespells/compat/TunesCompat.getMusicalParticle:()Lnet/minecraft/core/particles/ParticleOptions;
+     232: aload_2
+     233: invokevirtual #280                // Method net/minecraft/world/entity/LivingEntity.getX:()D
+     236: dload         13
+     238: invokestatic  #366                // Method java/lang/Math.cos:(D)D
+     241: dload         19
+     243: dmul
+     244: dadd
+     245: aload_2
+     246: invokevirtual #284                // Method net/minecraft/world/entity/LivingEntity.getY:()D
+     249: ldc2_w        #391                // double 0.28d
+     252: dadd
+     253: aload_2
+     254: invokevirtual #287                // Method net/minecraft/world/entity/LivingEntity.getZ:()D
+     257: dload         13
+     259: invokestatic  #331                // Method java/lang/Math.sin:(D)D
+     262: dload         19
+     264: dmul
+     265: dadd
+     266: iconst_1
+     267: dload         13
+     269: invokestatic  #366                // Method java/lang/Math.cos:(D)D
+     272: ldc2_w        #377                // double 0.025d
+     275: dmul
+     276: ldc2_w        #426                // double 0.045d
+     279: dload         13
+     281: invokestatic  #331                // Method java/lang/Math.sin:(D)D
+     284: ldc2_w        #377                // double 0.025d
+     287: dmul
+     288: dconst_0
+     289: invokevirtual #379                // Method net/minecraft/server/level/ServerLevel.sendParticles:(Lnet/minecraft/core/particles/ParticleOptions;DDDIDDDD)I
+     292: pop
+     293: iinc          12, 1
+     296: goto          134
+     299: return
+
+  private void spawnPlayerPulse(net.minecraft.server.level.ServerLevel, net.minecraft.world.entity.LivingEntity, net.minecraft.world.entity.player.Player, int);
+    Code:
+       0: iload         4
+       2: i2d
+       3: ldc2_w        #369                // double 0.65d
+       6: dmul
+       7: aload_3
+       8: invokevirtual #428                // Method net/minecraft/world/entity/player/Player.getId:()I
+      11: i2d
+      12: ldc2_w        #431                // double 0.31d
+      15: dmul
+      16: dadd
+      17: dstore        5
+      19: ldc2_w        #433                // double 0.36d
+      22: aload_3
+      23: invokevirtual #435                // Method net/minecraft/world/entity/player/Player.getBbWidth:()F
+      26: f2d
+      27: ldc2_w        #424                // double 0.72d
+      30: dmul
+      31: invokestatic  #438                // Method java/lang/Math.max:(DD)D
+      34: dstore        7
+      36: iconst_0
+      37: istore        9
+      39: iload         9
+      41: bipush        8
+      43: if_icmpge     151
+      46: iload         9
+      48: i2d
+      49: ldc2_w        #441                // double 7.0d
+      52: ddiv
+      53: dstore        10
+      55: dload         5
+      57: dload         10
+      59: ldc2_w        #397                // double 6.283185307179586d
+      62: dmul
+      63: ldc2_w        #351                // double 1.35d
+      66: dmul
+      67: dadd
+      68: dstore        12
+      70: iload         9
+      72: iconst_1
+      73: iand
+      74: ifne          83
+      77: getstatic     #415                // Field HEALING_DUST:Lnet/minecraft/core/particles/DustParticleOptions;
+      80: goto          86
+      83: getstatic     #353                // Field COMFORT_DUST:Lnet/minecraft/core/particles/DustParticleOptions;
+      86: astore        14
+      88: aload_1
+      89: aload         14
+      91: aload_3
+      92: invokevirtual #443                // Method net/minecraft/world/entity/player/Player.getX:()D
+      95: dload         12
+      97: invokestatic  #366                // Method java/lang/Math.cos:(D)D
+     100: dload         7
+     102: dmul
+     103: dadd
+     104: aload_3
+     105: invokevirtual #444                // Method net/minecraft/world/entity/player/Player.getY:()D
+     108: ldc2_w        #364                // double 0.18d
+     111: dadd
+     112: dload         10
+     114: aload_3
+     115: invokevirtual #445                // Method net/minecraft/world/entity/player/Player.getBbHeight:()F
+     118: f2d
+     119: dmul
+     120: dadd
+     121: aload_3
+     122: invokevirtual #448                // Method net/minecraft/world/entity/player/Player.getZ:()D
+     125: dload         12
+     127: invokestatic  #331                // Method java/lang/Math.sin:(D)D
+     130: dload         7
+     132: dmul
+     133: dadd
+     134: iconst_1
+     135: dconst_0
+     136: ldc2_w        #377                // double 0.025d
+     139: dconst_0
+     140: dconst_0
+     141: invokevirtual #379                // Method net/minecraft/server/level/ServerLevel.sendParticles:(Lnet/minecraft/core/particles/ParticleOptions;DDDIDDDD)I
+     144: pop
+     145: iinc          9, 1
+     148: goto          39
+     151: aload_1
+     152: getstatic     #449                // Field net/minecraft/core/particles/ParticleTypes.HEART:Lnet/minecraft/core/particles/SimpleParticleType;
+     155: aload_3
+     156: invokevirtual #443                // Method net/minecraft/world/entity/player/Player.getX:()D
+     159: aload_3
+     160: invokevirtual #444                // Method net/minecraft/world/entity/player/Player.getY:()D
+     163: aload_3
+     164: invokevirtual #445                // Method net/minecraft/world/entity/player/Player.getBbHeight:()F
+     167: f2d
+     168: ldc2_w        #452                // double 0.82d
+     171: dmul
+     172: dadd
+     173: aload_3
+     174: invokevirtual #448                // Method net/minecraft/world/entity/player/Player.getZ:()D
+     177: iconst_2
+     178: ldc2_w        #391                // double 0.28d
+     181: ldc2_w        #364                // double 0.18d
+     184: ldc2_w        #391                // double 0.28d
+     187: ldc2_w        #377                // double 0.025d
+     190: invokevirtual #379                // Method net/minecraft/server/level/ServerLevel.sendParticles:(Lnet/minecraft/core/particles/ParticleOptions;DDDIDDDD)I
+     193: pop
+     194: aload_1
+     195: invokestatic  #373                // Method com/somake/somakespells/compat/TunesCompat.getMusicalParticle:()Lnet/minecraft/core/particles/ParticleOptions;
+     198: aload_3
+     199: invokevirtual #443                // Method net/minecraft/world/entity/player/Player.getX:()D
+     202: aload_3
+     203: invokevirtual #444                // Method net/minecraft/world/entity/player/Player.getY:()D
+     206: aload_3
+     207: invokevirtual #454                // Method net/minecraft/world/entity/player/Player.getEyeHeight:()F
+     210: f2d
+     211: dadd
+     212: aload_3
+     213: invokevirtual #448                // Method net/minecraft/world/entity/player/Player.getZ:()D
+     216: iconst_2
+     217: ldc2_w        #457                // double 0.34d
+     220: ldc2_w        #364                // double 0.18d
+     223: ldc2_w        #457                // double 0.34d
+     226: ldc2_w        #377                // double 0.025d
+     229: invokevirtual #379                // Method net/minecraft/server/level/ServerLevel.sendParticles:(Lnet/minecraft/core/particles/ParticleOptions;DDDIDDDD)I
+     232: pop
+     233: aload_1
+     234: getstatic     #459                // Field net/minecraft/core/particles/ParticleTypes.WHITE_ASH:Lnet/minecraft/core/particles/SimpleParticleType;
+     237: aload_3
+     238: invokevirtual #443                // Method net/minecraft/world/entity/player/Player.getX:()D
+     241: aload_3
+     242: invokevirtual #444                // Method net/minecraft/world/entity/player/Player.getY:()D
+     245: aload_3
+     246: invokevirtual #454                // Method net/minecraft/world/entity/player/Player.getEyeHeight:()F
+     249: f2d
+     250: dadd
+     251: ldc2_w        #364                // double 0.18d
+     254: dadd
+     255: aload_3
+     256: invokevirtual #448                // Method net/minecraft/world/entity/player/Player.getZ:()D
+     259: iconst_3
+     260: ldc2_w        #462                // double 0.3d
+     263: ldc2_w        #422                // double 0.12d
+     266: ldc2_w        #462                // double 0.3d
+     269: ldc2_w        #464                // double 0.008d
+     272: invokevirtual #379                // Method net/minecraft/server/level/ServerLevel.sendParticles:(Lnet/minecraft/core/particles/ParticleOptions;DDDIDDDD)I
+     275: pop
+     276: aload_3
+     277: aload_2
+     278: if_acmpeq     290
+     281: aload_0
+     282: aload_1
+     283: aload_2
+     284: aload_3
+     285: iload         4
+     287: invokevirtual #466                // Method spawnHealingRibbon:(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/entity/player/Player;I)V
+     290: return
+
+  private void spawnHealingRibbon(net.minecraft.server.level.ServerLevel, net.minecraft.world.entity.LivingEntity, net.minecraft.world.entity.player.Player, int);
+    Code:
+       0: aload_2
+       1: invokevirtual #469                // Method net/minecraft/world/entity/LivingEntity.position:()Lnet/minecraft/world/phys/Vec3;
+       4: dconst_0
+       5: aload_2
+       6: invokevirtual #473                // Method net/minecraft/world/entity/LivingEntity.getBbHeight:()F
+       9: f2d
+      10: ldc2_w        #474                // double 0.62d
+      13: dmul
+      14: dconst_0
+      15: invokevirtual #476                // Method net/minecraft/world/phys/Vec3.add:(DDD)Lnet/minecraft/world/phys/Vec3;
+      18: astore        5
+      20: aload_3
+      21: invokevirtual #481                // Method net/minecraft/world/entity/player/Player.position:()Lnet/minecraft/world/phys/Vec3;
+      24: dconst_0
+      25: aload_3
+      26: invokevirtual #445                // Method net/minecraft/world/entity/player/Player.getBbHeight:()F
+      29: f2d
+      30: ldc2_w        #482                // double 0.58d
+      33: dmul
+      34: dconst_0
+      35: invokevirtual #476                // Method net/minecraft/world/phys/Vec3.add:(DDD)Lnet/minecraft/world/phys/Vec3;
+      38: astore        6
+      40: aload         5
+      42: aload         6
+      44: invokevirtual #484                // Method net/minecraft/world/phys/Vec3.distanceTo:(Lnet/minecraft/world/phys/Vec3;)D
+      47: dstore        7
+      49: dload         7
+      51: ldc2_w        #488                // double 1.25d
+      54: dcmpg
+      55: ifge          59
+      58: return
+      59: bipush        8
+      61: iconst_4
+      62: dload         7
+      64: invokestatic  #490                // Method java/lang/Math.ceil:(D)D
+      67: d2i
+      68: invokestatic  #155                // Method java/lang/Math.max:(II)I
+      71: invokestatic  #493                // Method java/lang/Math.min:(II)I
+      74: istore        9
+      76: iconst_1
+      77: istore        10
+      79: iload         10
+      81: iload         9
+      83: if_icmpge     178
+      86: iload         10
+      88: i2d
+      89: iload         9
+      91: i2d
+      92: ddiv
+      93: dstore        11
+      95: aload         5
+      97: aload         6
+      99: dload         11
+     101: invokevirtual #496                // Method net/minecraft/world/phys/Vec3.lerp:(Lnet/minecraft/world/phys/Vec3;D)Lnet/minecraft/world/phys/Vec3;
+     104: dconst_0
+     105: ldc2_w        #360                // double 3.141592653589793d
+     108: dload         11
+     110: dmul
+     111: invokestatic  #331                // Method java/lang/Math.sin:(D)D
+     114: ldc2_w        #424                // double 0.72d
+     117: dmul
+     118: dconst_0
+     119: invokevirtual #476                // Method net/minecraft/world/phys/Vec3.add:(DDD)Lnet/minecraft/world/phys/Vec3;
+     122: astore        13
+     124: iload         10
+     126: iload         4
+     128: iadd
+     129: iconst_1
+     130: iand
+     131: ifne          140
+     134: getstatic     #339                // Field MELODY_DUST:Lnet/minecraft/core/particles/DustParticleOptions;
+     137: goto          143
+     140: getstatic     #415                // Field HEALING_DUST:Lnet/minecraft/core/particles/DustParticleOptions;
+     143: astore        14
+     145: aload_1
+     146: aload         14
+     148: aload         13
+     150: getfield      #500                // Field net/minecraft/world/phys/Vec3.x:D
+     153: aload         13
+     155: getfield      #504                // Field net/minecraft/world/phys/Vec3.y:D
+     158: aload         13
+     160: getfield      #507                // Field net/minecraft/world/phys/Vec3.z:D
+     163: iconst_1
+     164: dconst_0
+     165: dconst_0
+     166: dconst_0
+     167: dconst_0
+     168: invokevirtual #379                // Method net/minecraft/server/level/ServerLevel.sendParticles:(Lnet/minecraft/core/particles/ParticleOptions;DDDIDDDD)I
+     171: pop
+     172: iinc          10, 1
+     175: goto          79
+     178: return
+
+  private float getHealing(int, net.minecraft.world.entity.LivingEntity);
+    Code:
+       0: aload_0
+       1: iload_1
+       2: aload_2
+       3: invokevirtual #510                // Method getSpellPower:(ILnet/minecraft/world/entity/Entity;)F
+       6: ldc_w         #514                // float 0.25f
+       9: fmul
+      10: freturn
+
+  private float getRadius(int);
+    Code:
+       0: ldc_w         #515                // float 5.5f
+       3: iconst_0
+       4: iload_1
+       5: iconst_1
+       6: isub
+       7: invokestatic  #155                // Method java/lang/Math.max:(II)I
+      10: i2f
+      11: ldc_w         #516                // float 0.5f
+      14: fmul
+      15: fadd
+      16: freturn
+
+  private static void lambda$applyPulse$1(net.minecraft.world.entity.player.Player, net.minecraft.core.Holder$Reference);
+    Code:
+       0: aload_0
+       1: new           #517                // class net/minecraft/world/effect/MobEffectInstance
+       4: dup
+       5: aload_1
+       6: bipush        60
+       8: iconst_0
+       9: iconst_0
+      10: iconst_1
+      11: iconst_1
+      12: invokespecial #519                // Method net/minecraft/world/effect/MobEffectInstance."<init>":(Lnet/minecraft/core/Holder;IIZZZ)V
+      15: invokevirtual #522                // Method net/minecraft/world/entity/player/Player.addEffect:(Lnet/minecraft/world/effect/MobEffectInstance;)Z
+      18: pop
+      19: return
+
+  private boolean lambda$applyPulse$0(net.minecraft.world.entity.LivingEntity, double, net.minecraft.world.entity.player.Player);
+    Code:
+       0: aload_0
+       1: aload         4
+       3: invokevirtual #208                // Method canReceiveLullaby:(Lnet/minecraft/world/entity/player/Player;)Z
+       6: ifeq          24
+       9: aload         4
+      11: aload_1
+      12: invokevirtual #526                // Method net/minecraft/world/entity/player/Player.distanceToSqr:(Lnet/minecraft/world/entity/Entity;)D
+      15: dload_2
+      16: dcmpg
+      17: ifgt          24
+      20: iconst_1
+      21: goto          25
+      24: iconst_0
+      25: ireturn
+
+  static {};
+    Code:
+       0: new           #530                // class net/minecraft/core/particles/DustParticleOptions
+       3: dup
+       4: new           #532                // class org/joml/Vector3f
+       7: dup
+       8: ldc_w         #514                // float 0.25f
+      11: ldc_w         #534                // float 0.92f
+      14: ldc_w         #535                // float 0.82f
+      17: invokespecial #536                // Method org/joml/Vector3f."<init>":(FFF)V
+      20: ldc_w         #309                // float 0.9f
+      23: invokespecial #539                // Method net/minecraft/core/particles/DustParticleOptions."<init>":(Lorg/joml/Vector3f;F)V
+      26: putstatic     #339                // Field MELODY_DUST:Lnet/minecraft/core/particles/DustParticleOptions;
+      29: new           #530                // class net/minecraft/core/particles/DustParticleOptions
+      32: dup
+      33: new           #532                // class org/joml/Vector3f
+      36: dup
+      37: fconst_1
+      38: ldc_w         #403                // float 0.78f
+      41: ldc_w         #402                // float 0.28f
+      44: invokespecial #536                // Method org/joml/Vector3f."<init>":(FFF)V
+      47: ldc_w         #542                // float 0.85f
+      50: invokespecial #539                // Method net/minecraft/core/particles/DustParticleOptions."<init>":(Lorg/joml/Vector3f;F)V
+      53: putstatic     #415                // Field HEALING_DUST:Lnet/minecraft/core/particles/DustParticleOptions;
+      56: new           #530                // class net/minecraft/core/particles/DustParticleOptions
+      59: dup
+      60: new           #532                // class org/joml/Vector3f
+      63: dup
+      64: ldc_w         #543                // float 0.52f
+      67: ldc_w         #403                // float 0.78f
+      70: fconst_1
+      71: invokespecial #536                // Method org/joml/Vector3f."<init>":(FFF)V
+      74: ldc_w         #544                // float 0.75f
+      77: invokespecial #539                // Method net/minecraft/core/particles/DustParticleOptions."<init>":(Lorg/joml/Vector3f;F)V
+      80: putstatic     #353                // Field COMFORT_DUST:Lnet/minecraft/core/particles/DustParticleOptions;
+      83: bipush        8
+      85: newarray       float
+      87: dup
+      88: iconst_0
+      89: ldc_w         #545                // float 0.89f
+      92: fastore
+      93: dup
+      94: iconst_1
+      95: fconst_1
+      96: fastore
+      97: dup
+      98: iconst_2
+      99: ldc_w         #546                // float 1.12f
+     102: fastore
+     103: dup
+     104: iconst_3
+     105: fconst_1
+     106: fastore
+     107: dup
+     108: iconst_4
+     109: ldc_w         #547                // float 1.19f
+     112: fastore
+     113: dup
+     114: iconst_5
+     115: ldc_w         #546                // float 1.12f
+     118: fastore
+     119: dup
+     120: bipush        6
+     122: fconst_1
+     123: fastore
+     124: dup
+     125: bipush        7
+     127: ldc_w         #404                // float 0.94f
+     130: fastore
+     131: putstatic     #273                // Field MELODY_PITCHES:[F
+     134: return
+}

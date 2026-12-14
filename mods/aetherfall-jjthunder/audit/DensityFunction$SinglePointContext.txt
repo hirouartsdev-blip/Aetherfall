@@ -1,0 +1,13 @@
+Compiled from "SourceFile"
+public final class net.minecraft.world.level.levelgen.DensityFunction$SinglePointContext extends java.lang.Record implements net.minecraft.world.level.levelgen.DensityFunction$FunctionContext {
+  private final int blockX;
+  private final int blockY;
+  private final int blockZ;
+  public net.minecraft.world.level.levelgen.DensityFunction$SinglePointContext(int, int, int);
+  public final java.lang.String toString();
+  public final int hashCode();
+  public final boolean equals(java.lang.Object);
+  public int blockX();
+  public int blockY();
+  public int blockZ();
+}

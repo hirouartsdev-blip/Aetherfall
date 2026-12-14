@@ -1,0 +1,70 @@
+Compiled from "GluttonyEffect.java"
+public class io.redspace.ironsspellbooks.effect.GluttonyEffect extends io.redspace.ironsspellbooks.effect.MagicMobEffect {
+  public io.redspace.ironsspellbooks.effect.GluttonyEffect(net.minecraft.world.effect.MobEffectCategory, int);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: iload_2
+       3: invokespecial #1                  // Method io/redspace/ironsspellbooks/effect/MagicMobEffect."<init>":(Lnet/minecraft/world/effect/MobEffectCategory;I)V
+       6: return
+
+  public static void finishEating(net.neoforged.neoforge.event.entity.living.LivingEntityUseItemEvent$Finish);
+    Code:
+       0: aload_0
+       1: invokevirtual #7                  // Method net/neoforged/neoforge/event/entity/living/LivingEntityUseItemEvent$Finish.getEntity:()Lnet/minecraft/world/entity/LivingEntity;
+       4: astore_1
+       5: aload_1
+       6: getfield      #13                 // Field net/minecraft/world/entity/LivingEntity.level:Lnet/minecraft/world/level/Level;
+       9: getfield      #19                 // Field net/minecraft/world/level/Level.isClientSide:Z
+      12: ifne          95
+      15: aload_0
+      16: invokevirtual #25                 // Method net/neoforged/neoforge/event/entity/living/LivingEntityUseItemEvent$Finish.getItem:()Lnet/minecraft/world/item/ItemStack;
+      19: aload_1
+      20: invokevirtual #29                 // Method net/minecraft/world/item/ItemStack.getFoodProperties:(Lnet/minecraft/world/entity/LivingEntity;)Lnet/minecraft/world/food/FoodProperties;
+      23: astore_2
+      24: aload_2
+      25: ifnull        95
+      28: aload_1
+      29: getstatic     #35                 // Field io/redspace/ironsspellbooks/registries/MobEffectRegistry.GLUTTONY:Lnet/neoforged/neoforge/registries/DeferredHolder;
+      32: invokevirtual #41                 // Method net/minecraft/world/entity/LivingEntity.getEffect:(Lnet/minecraft/core/Holder;)Lnet/minecraft/world/effect/MobEffectInstance;
+      35: astore_3
+      36: aload_3
+      37: ifnull        95
+      40: aload_1
+      41: invokestatic  #45                 // Method io/redspace/ironsspellbooks/api/magic/MagicData.getPlayerMagicData:(Lnet/minecraft/world/entity/LivingEntity;)Lio/redspace/ironsspellbooks/api/magic/MagicData;
+      44: astore        4
+      46: aload         4
+      48: aload_2
+      49: invokevirtual #51                 // Method net/minecraft/world/food/FoodProperties.nutrition:()I
+      52: i2f
+      53: aload_3
+      54: invokevirtual #57                 // Method net/minecraft/world/effect/MobEffectInstance.getAmplifier:()I
+      57: invokestatic  #62                 // Method ratioForAmplifier:(I)F
+      60: fmul
+      61: invokevirtual #68                 // Method io/redspace/ironsspellbooks/api/magic/MagicData.addMana:(F)V
+      64: aload_1
+      65: instanceof    #72                 // class net/minecraft/server/level/ServerPlayer
+      68: ifeq          95
+      71: aload_1
+      72: checkcast     #72                 // class net/minecraft/server/level/ServerPlayer
+      75: astore        5
+      77: aload         5
+      79: new           #74                 // class io/redspace/ironsspellbooks/network/SyncManaPacket
+      82: dup
+      83: aload         4
+      85: invokespecial #76                 // Method io/redspace/ironsspellbooks/network/SyncManaPacket."<init>":(Lio/redspace/ironsspellbooks/api/magic/MagicData;)V
+      88: iconst_0
+      89: anewarray     #79                 // class net/minecraft/network/protocol/common/custom/CustomPacketPayload
+      92: invokestatic  #81                 // Method net/neoforged/neoforge/network/PacketDistributor.sendToPlayer:(Lnet/minecraft/server/level/ServerPlayer;Lnet/minecraft/network/protocol/common/custom/CustomPacketPayload;[Lnet/minecraft/network/protocol/common/custom/CustomPacketPayload;)V
+      95: return
+
+  public static float ratioForAmplifier(int);
+    Code:
+       0: iconst_4
+       1: iload_0
+       2: iadd
+       3: i2f
+       4: ldc           #87                 // float 0.5f
+       6: fmul
+       7: freturn
+}

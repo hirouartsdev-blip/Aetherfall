@@ -1,0 +1,29 @@
+[sustainedSpells]
+	enabled = true
+	#Base Ars mana per second; native recipe complexity increases maintenance, and native discounts still apply.
+	# Default: 3.0
+	# Range: 0.5 ~ 1000.0
+	wardManaPerSecond = 3.0
+	# Default: 5.0
+	# Range: 1.0 ~ 1000.0
+	healManaPerSecond = 5.0
+	# Default: 3.0
+	# Range: 1.0 ~ 8.0
+	baseWardRadius = 3.0
+	# Default: 1.0
+	# Range: 0.0 ~ 3.0
+	aoeRadiusStep = 1.0
+	#Additional mana per intercepted native attack damage point; minimum one per impact.
+	# Default: 0.65
+	# Range: 0.1 ~ 10.0
+	impactManaPerDamage = 0.65
+	# Default: 40.0
+	# Range: 1.0 ~ 1000.0
+	maximumImpactMana = 40.0
+	#Initial server ally raycast and maximum ongoing owner-to-target distance. Aim is not checked again.
+	# Default: 32.0
+	# Range: 4.0 ~ 32.0
+	targetRange = 32.0
+	# Default: 32
+	# Range: 1 ~ 128
+	maximumChannels = 32

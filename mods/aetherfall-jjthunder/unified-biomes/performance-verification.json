@@ -1,0 +1,17 @@
+{
+  "baseline_biomes_ms": 2100.4916000000003,
+  "patched_biomes_ms": 464.6135,
+  "baseline_total_ms": 3968.507066666667,
+  "patched_total_ms": 2143.156233333333,
+  "sample_size": 3,
+  "scope": "biomes, noise blocks and surface; excludes structures, carvers, decorations, lighting, networking and rendering",
+  "unchanged_sampled_biomes_and_heights": true,
+  "background_generation": "DH SURFACE_ONLY, radius 64, one worker at 0.5 duty",
+  "simulation_distance": 4,
+  "render_distance": 8,
+  "shader_and_resourcepacks": "preserved",
+  "visual_verification": "blocked: window capture timed out: timed out waiting on channel",
+  "server_deployment": "not created; architecture only",
+  "full_world_generation_latency": "not yet measured on patched client",
+  "installed_patch_sha256": "7c3a91411cad73c36a48aa61baae62220c4a40621542c446fafd4f599afd8965"
+}

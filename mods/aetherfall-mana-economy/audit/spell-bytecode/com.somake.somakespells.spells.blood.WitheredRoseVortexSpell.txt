@@ -1,0 +1,398 @@
+Compiled from "WitheredRoseVortexSpell.java"
+public class com.somake.somakespells.spells.blood.WitheredRoseVortexSpell extends io.redspace.ironsspellbooks.api.spells.AbstractSpell {
+  private static final double RANGE;
+
+  private final net.minecraft.resources.ResourceLocation spellId;
+
+  private final io.redspace.ironsspellbooks.api.config.DefaultConfig defaultConfig;
+
+  public com.somake.somakespells.spells.blood.WitheredRoseVortexSpell();
+    Code:
+       0: aload_0
+       1: invokespecial #1                  // Method io/redspace/ironsspellbooks/api/spells/AbstractSpell."<init>":()V
+       4: aload_0
+       5: ldc           #9                  // String somakespells
+       7: ldc           #11                 // String withered_rose_vortex
+       9: invokestatic  #13                 // Method net/minecraft/resources/ResourceLocation.fromNamespaceAndPath:(Ljava/lang/String;Ljava/lang/String;)Lnet/minecraft/resources/ResourceLocation;
+      12: putfield      #19                 // Field spellId:Lnet/minecraft/resources/ResourceLocation;
+      15: aload_0
+      16: new           #25                 // class io/redspace/ironsspellbooks/api/config/DefaultConfig
+      19: dup
+      20: invokespecial #27                 // Method io/redspace/ironsspellbooks/api/config/DefaultConfig."<init>":()V
+      23: getstatic     #28                 // Field io/redspace/ironsspellbooks/api/spells/SpellRarity.EPIC:Lio/redspace/ironsspellbooks/api/spells/SpellRarity;
+      26: invokevirtual #34                 // Method io/redspace/ironsspellbooks/api/config/DefaultConfig.setMinRarity:(Lio/redspace/ironsspellbooks/api/spells/SpellRarity;)Lio/redspace/ironsspellbooks/api/config/DefaultConfig;
+      29: getstatic     #38                 // Field io/redspace/ironsspellbooks/api/registry/SchoolRegistry.BLOOD_RESOURCE:Lnet/minecraft/resources/ResourceLocation;
+      32: invokevirtual #43                 // Method io/redspace/ironsspellbooks/api/config/DefaultConfig.setSchoolResource:(Lnet/minecraft/resources/ResourceLocation;)Lio/redspace/ironsspellbooks/api/config/DefaultConfig;
+      35: iconst_5
+      36: invokevirtual #47                 // Method io/redspace/ironsspellbooks/api/config/DefaultConfig.setMaxLevel:(I)Lio/redspace/ironsspellbooks/api/config/DefaultConfig;
+      39: ldc2_w        #51                 // double 24.0d
+      42: invokevirtual #53                 // Method io/redspace/ironsspellbooks/api/config/DefaultConfig.setCooldownSeconds:(D)Lio/redspace/ironsspellbooks/api/config/DefaultConfig;
+      45: invokevirtual #57                 // Method io/redspace/ironsspellbooks/api/config/DefaultConfig.build:()Lio/redspace/ironsspellbooks/api/config/DefaultConfig;
+      48: putfield      #61                 // Field defaultConfig:Lio/redspace/ironsspellbooks/api/config/DefaultConfig;
+      51: aload_0
+      52: bipush        70
+      54: putfield      #65                 // Field baseManaCost:I
+      57: aload_0
+      58: bipush        16
+      60: putfield      #69                 // Field manaCostPerLevel:I
+      63: aload_0
+      64: bipush        12
+      66: putfield      #72                 // Field baseSpellPower:I
+      69: aload_0
+      70: iconst_3
+      71: putfield      #75                 // Field spellPowerPerLevel:I
+      74: aload_0
+      75: bipush        28
+      77: putfield      #78                 // Field castTime:I
+      80: return
+
+  public io.redspace.ironsspellbooks.api.spells.CastType getCastType();
+    Code:
+       0: getstatic     #81                 // Field io/redspace/ironsspellbooks/api/spells/CastType.LONG:Lio/redspace/ironsspellbooks/api/spells/CastType;
+       3: areturn
+
+  public io.redspace.ironsspellbooks.api.config.DefaultConfig getDefaultConfig();
+    Code:
+       0: aload_0
+       1: getfield      #61                 // Field defaultConfig:Lio/redspace/ironsspellbooks/api/config/DefaultConfig;
+       4: areturn
+
+  public net.minecraft.resources.ResourceLocation getSpellResource();
+    Code:
+       0: aload_0
+       1: getfield      #19                 // Field spellId:Lnet/minecraft/resources/ResourceLocation;
+       4: areturn
+
+  public io.redspace.ironsspellbooks.api.util.AnimationHolder getCastStartAnimation();
+    Code:
+       0: getstatic     #87                 // Field io/redspace/ironsspellbooks/api/spells/SpellAnimations.ANIMATION_CHARGED_CAST:Lio/redspace/ironsspellbooks/api/util/AnimationHolder;
+       3: areturn
+
+  public java.util.Optional<net.minecraft.sounds.SoundEvent> getCastStartSound();
+    Code:
+       0: getstatic     #93                 // Field io/redspace/ironsspellbooks/registries/SoundRegistry.HEARTSTOP_CAST:Lnet/neoforged/neoforge/registries/DeferredHolder;
+       3: invokevirtual #99                 // Method net/neoforged/neoforge/registries/DeferredHolder.get:()Ljava/lang/Object;
+       6: checkcast     #105                // class net/minecraft/sounds/SoundEvent
+       9: invokestatic  #107                // Method java/util/Optional.of:(Ljava/lang/Object;)Ljava/util/Optional;
+      12: areturn
+
+  public java.util.Optional<net.minecraft.sounds.SoundEvent> getCastFinishSound();
+    Code:
+       0: getstatic     #113                // Field net/minecraft/sounds/SoundEvents.WITHER_SPAWN:Lnet/minecraft/sounds/SoundEvent;
+       3: invokestatic  #107                // Method java/util/Optional.of:(Ljava/lang/Object;)Ljava/util/Optional;
+       6: areturn
+
+  public boolean allowLooting();
+    Code:
+       0: getstatic     #119                // Field com/somake/somakespells/config/Config.DISABLE_WITHERED_ROSE_SPELLS_CRAFTING_AND_LOOTING:Lnet/neoforged/neoforge/common/ModConfigSpec$BooleanValue;
+       3: invokevirtual #125                // Method net/neoforged/neoforge/common/ModConfigSpec$BooleanValue.get:()Ljava/lang/Object;
+       6: checkcast     #128                // class java/lang/Boolean
+       9: invokevirtual #130                // Method java/lang/Boolean.booleanValue:()Z
+      12: ifne          19
+      15: iconst_1
+      16: goto          20
+      19: iconst_0
+      20: ireturn
+
+  public boolean allowCrafting();
+    Code:
+       0: getstatic     #119                // Field com/somake/somakespells/config/Config.DISABLE_WITHERED_ROSE_SPELLS_CRAFTING_AND_LOOTING:Lnet/neoforged/neoforge/common/ModConfigSpec$BooleanValue;
+       3: invokevirtual #125                // Method net/neoforged/neoforge/common/ModConfigSpec$BooleanValue.get:()Ljava/lang/Object;
+       6: checkcast     #128                // class java/lang/Boolean
+       9: invokevirtual #130                // Method java/lang/Boolean.booleanValue:()Z
+      12: ifne          19
+      15: iconst_1
+      16: goto          20
+      19: iconst_0
+      20: ireturn
+
+  public java.util.List<net.minecraft.network.chat.MutableComponent> getUniqueInfo(int, net.minecraft.world.entity.LivingEntity);
+    Code:
+       0: ldc           #134                // String ui.irons_spellbooks.damage
+       2: iconst_1
+       3: anewarray     #136                // class java/lang/Object
+       6: dup
+       7: iconst_0
+       8: aload_0
+       9: iload_1
+      10: aload_2
+      11: invokevirtual #138                // Method getDamagePerPulse:(ILnet/minecraft/world/entity/LivingEntity;)F
+      14: f2d
+      15: iconst_1
+      16: invokestatic  #142                // Method io/redspace/ironsspellbooks/api/util/Utils.stringTruncation:(DI)Ljava/lang/String;
+      19: aastore
+      20: invokestatic  #148                // InterfaceMethod net/minecraft/network/chat/Component.translatable:(Ljava/lang/String;[Ljava/lang/Object;)Lnet/minecraft/network/chat/MutableComponent;
+      23: ldc           #154                // String ui.irons_spellbooks.radius
+      25: iconst_1
+      26: anewarray     #136                // class java/lang/Object
+      29: dup
+      30: iconst_0
+      31: aload_0
+      32: iload_1
+      33: aload_2
+      34: invokevirtual #156                // Method getRadius:(ILnet/minecraft/world/entity/LivingEntity;)F
+      37: f2d
+      38: iconst_1
+      39: invokestatic  #142                // Method io/redspace/ironsspellbooks/api/util/Utils.stringTruncation:(DI)Ljava/lang/String;
+      42: aastore
+      43: invokestatic  #148                // InterfaceMethod net/minecraft/network/chat/Component.translatable:(Ljava/lang/String;[Ljava/lang/Object;)Lnet/minecraft/network/chat/MutableComponent;
+      46: ldc           #159                // String ui.irons_spellbooks.duration
+      48: iconst_1
+      49: anewarray     #136                // class java/lang/Object
+      52: dup
+      53: iconst_0
+      54: aload_0
+      55: iload_1
+      56: invokevirtual #161                // Method getLifetimeTicks:(I)I
+      59: i2f
+      60: ldc           #165                // float 20.0f
+      62: fdiv
+      63: f2d
+      64: iconst_1
+      65: invokestatic  #142                // Method io/redspace/ironsspellbooks/api/util/Utils.stringTruncation:(DI)Ljava/lang/String;
+      68: aastore
+      69: invokestatic  #148                // InterfaceMethod net/minecraft/network/chat/Component.translatable:(Ljava/lang/String;[Ljava/lang/Object;)Lnet/minecraft/network/chat/MutableComponent;
+      72: ldc           #166                // String ui.irons_spellbooks.effect_length
+      74: iconst_1
+      75: anewarray     #136                // class java/lang/Object
+      78: dup
+      79: iconst_0
+      80: aload_0
+      81: iload_1
+      82: invokevirtual #168                // Method getWitherDuration:(I)I
+      85: i2f
+      86: iconst_1
+      87: invokestatic  #171                // Method io/redspace/ironsspellbooks/api/util/Utils.timeFromTicks:(FI)Ljava/lang/String;
+      90: aastore
+      91: invokestatic  #148                // InterfaceMethod net/minecraft/network/chat/Component.translatable:(Ljava/lang/String;[Ljava/lang/Object;)Lnet/minecraft/network/chat/MutableComponent;
+      94: invokestatic  #175                // InterfaceMethod java/util/List.of:(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)Ljava/util/List;
+      97: areturn
+
+  public void onCast(net.minecraft.world.level.Level, int, net.minecraft.world.entity.LivingEntity, io.redspace.ironsspellbooks.api.spells.CastSource, io.redspace.ironsspellbooks.api.magic.MagicData);
+    Code:
+       0: aload_1
+       1: aload_3
+       2: aload_3
+       3: invokevirtual #180                // Method net/minecraft/world/entity/LivingEntity.getEyePosition:()Lnet/minecraft/world/phys/Vec3;
+       6: aload_3
+       7: invokevirtual #180                // Method net/minecraft/world/entity/LivingEntity.getEyePosition:()Lnet/minecraft/world/phys/Vec3;
+      10: aload_3
+      11: invokevirtual #186                // Method net/minecraft/world/entity/LivingEntity.getLookAngle:()Lnet/minecraft/world/phys/Vec3;
+      14: ldc2_w        #189                // double 28.0d
+      17: invokevirtual #191                // Method net/minecraft/world/phys/Vec3.scale:(D)Lnet/minecraft/world/phys/Vec3;
+      20: invokevirtual #197                // Method net/minecraft/world/phys/Vec3.add:(Lnet/minecraft/world/phys/Vec3;)Lnet/minecraft/world/phys/Vec3;
+      23: iconst_1
+      24: fconst_0
+      25: invokedynamic #201,  0            // InvokeDynamic #0:test:()Ljava/util/function/Predicate;
+      30: invokestatic  #205                // Method io/redspace/ironsspellbooks/api/util/Utils.raycastForEntity:(Lnet/minecraft/world/level/Level;Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/phys/Vec3;Lnet/minecraft/world/phys/Vec3;ZFLjava/util/function/Predicate;)Lnet/minecraft/world/phys/HitResult;
+      33: astore        6
+      35: aload         6
+      37: invokevirtual #209                // Method net/minecraft/world/phys/HitResult.getLocation:()Lnet/minecraft/world/phys/Vec3;
+      40: astore        7
+      42: aload_0
+      43: aload_1
+      44: aload         7
+      46: invokevirtual #214                // Method findGround:(Lnet/minecraft/world/level/Level;Lnet/minecraft/world/phys/Vec3;)D
+      49: dstore        8
+      51: new           #218                // class com/somake/somakespells/entity/WitheredRoseVortexEntity
+      54: dup
+      55: aload_1
+      56: aload_3
+      57: aload_0
+      58: iload_2
+      59: aload_3
+      60: invokevirtual #138                // Method getDamagePerPulse:(ILnet/minecraft/world/entity/LivingEntity;)F
+      63: aload_0
+      64: iload_2
+      65: aload_3
+      66: invokevirtual #156                // Method getRadius:(ILnet/minecraft/world/entity/LivingEntity;)F
+      69: aload_0
+      70: iload_2
+      71: invokevirtual #161                // Method getLifetimeTicks:(I)I
+      74: aload_0
+      75: iload_2
+      76: invokevirtual #168                // Method getWitherDuration:(I)I
+      79: aload_0
+      80: iload_2
+      81: invokevirtual #220                // Method getWitherAmplifier:(I)I
+      84: invokespecial #223                // Method com/somake/somakespells/entity/WitheredRoseVortexEntity."<init>":(Lnet/minecraft/world/level/Level;Lnet/minecraft/world/entity/LivingEntity;FFIII)V
+      87: astore        10
+      89: aload         10
+      91: aload         7
+      93: getfield      #226                // Field net/minecraft/world/phys/Vec3.x:D
+      96: dload         8
+      98: ldc2_w        #230                // double 0.04d
+     101: dadd
+     102: aload         7
+     104: getfield      #232                // Field net/minecraft/world/phys/Vec3.z:D
+     107: invokevirtual #235                // Method com/somake/somakespells/entity/WitheredRoseVortexEntity.setPos:(DDD)V
+     110: aload_1
+     111: aload         10
+     113: invokevirtual #239                // Method net/minecraft/world/level/Level.addFreshEntity:(Lnet/minecraft/world/entity/Entity;)Z
+     116: pop
+     117: aload_1
+     118: aconst_null
+     119: aload         7
+     121: getfield      #226                // Field net/minecraft/world/phys/Vec3.x:D
+     124: dload         8
+     126: aload         7
+     128: getfield      #232                // Field net/minecraft/world/phys/Vec3.z:D
+     131: getstatic     #245                // Field net/minecraft/sounds/SoundEvents.WITHER_HURT:Lnet/minecraft/sounds/SoundEvent;
+     134: getstatic     #248                // Field net/minecraft/sounds/SoundSource.PLAYERS:Lnet/minecraft/sounds/SoundSource;
+     137: ldc           #254                // float 1.15f
+     139: ldc           #255                // float 0.65f
+     141: invokevirtual #256                // Method net/minecraft/world/level/Level.playSound:(Lnet/minecraft/world/entity/player/Player;DDDLnet/minecraft/sounds/SoundEvent;Lnet/minecraft/sounds/SoundSource;FF)V
+     144: aload_0
+     145: aload_1
+     146: iload_2
+     147: aload_3
+     148: aload         4
+     150: aload         5
+     152: invokespecial #260                // Method io/redspace/ironsspellbooks/api/spells/AbstractSpell.onCast:(Lnet/minecraft/world/level/Level;ILnet/minecraft/world/entity/LivingEntity;Lio/redspace/ironsspellbooks/api/spells/CastSource;Lio/redspace/ironsspellbooks/api/magic/MagicData;)V
+     155: return
+
+  private double findGround(net.minecraft.world.level.Level, net.minecraft.world.phys.Vec3);
+    Code:
+       0: aload_2
+       1: getfield      #226                // Field net/minecraft/world/phys/Vec3.x:D
+       4: invokestatic  #264                // Method net/minecraft/util/Mth.floor:(D)I
+       7: istore_3
+       8: aload_2
+       9: getfield      #232                // Field net/minecraft/world/phys/Vec3.z:D
+      12: invokestatic  #264                // Method net/minecraft/util/Mth.floor:(D)I
+      15: istore        4
+      17: aload_2
+      18: getfield      #270                // Field net/minecraft/world/phys/Vec3.y:D
+      21: invokestatic  #264                // Method net/minecraft/util/Mth.floor:(D)I
+      24: iconst_2
+      25: iadd
+      26: istore        5
+      28: aload_1
+      29: invokevirtual #273                // Method net/minecraft/world/level/Level.getMinBuildHeight:()I
+      32: iconst_1
+      33: iadd
+      34: iload         5
+      36: bipush        12
+      38: isub
+      39: invokestatic  #277                // Method java/lang/Math.max:(II)I
+      42: istore        6
+      44: iload         5
+      46: istore        7
+      48: iload         7
+      50: iload         6
+      52: if_icmplt     109
+      55: aload_1
+      56: new           #283                // class net/minecraft/core/BlockPos
+      59: dup
+      60: iload_3
+      61: iload         7
+      63: iload         4
+      65: invokespecial #285                // Method net/minecraft/core/BlockPos."<init>":(III)V
+      68: invokevirtual #288                // Method net/minecraft/world/level/Level.getBlockState:(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/block/state/BlockState;
+      71: astore        8
+      73: aload         8
+      75: aload_1
+      76: new           #283                // class net/minecraft/core/BlockPos
+      79: dup
+      80: iload_3
+      81: iload         7
+      83: iload         4
+      85: invokespecial #285                // Method net/minecraft/core/BlockPos."<init>":(III)V
+      88: invokevirtual #292                // Method net/minecraft/world/level/block/state/BlockState.getCollisionShape:(Lnet/minecraft/world/level/BlockGetter;Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/phys/shapes/VoxelShape;
+      91: invokevirtual #298                // Method net/minecraft/world/phys/shapes/VoxelShape.isEmpty:()Z
+      94: ifne          103
+      97: iload         7
+      99: i2d
+     100: dconst_1
+     101: dadd
+     102: dreturn
+     103: iinc          7, -1
+     106: goto          48
+     109: aload_2
+     110: getfield      #270                // Field net/minecraft/world/phys/Vec3.y:D
+     113: dreturn
+
+  private float getDamagePerPulse(int, net.minecraft.world.entity.LivingEntity);
+    Code:
+       0: fconst_2
+       1: aload_0
+       2: iload_1
+       3: aload_2
+       4: invokevirtual #303                // Method getSpellPower:(ILnet/minecraft/world/entity/Entity;)F
+       7: ldc_w         #307                // float 0.34f
+      10: fmul
+      11: fadd
+      12: freturn
+
+  private float getRadius(int, net.minecraft.world.entity.LivingEntity);
+    Code:
+       0: aload_2
+       1: ifnonnull     8
+       4: fconst_1
+       5: goto          17
+       8: aload_0
+       9: invokevirtual #308                // Method getSchoolType:()Lio/redspace/ironsspellbooks/api/spells/SchoolType;
+      12: aload_2
+      13: invokevirtual #312                // Method io/redspace/ironsspellbooks/api/spells/SchoolType.getPowerFor:(Lnet/minecraft/world/entity/LivingEntity;)D
+      16: d2f
+      17: fstore_3
+      18: ldc_w         #318                // float 3.25f
+      21: iload_1
+      22: i2f
+      23: ldc_w         #319                // float 0.48f
+      26: fmul
+      27: fadd
+      28: fconst_0
+      29: fload_3
+      30: fconst_1
+      31: fsub
+      32: invokestatic  #320                // Method java/lang/Math.max:(FF)F
+      35: ldc           #255                // float 0.65f
+      37: fmul
+      38: fadd
+      39: ldc_w         #323                // float 4.0f
+      42: ldc_w         #324                // float 7.0f
+      45: invokestatic  #325                // Method net/minecraft/util/Mth.clamp:(FFF)F
+      48: freturn
+
+  private int getLifetimeTicks(int);
+    Code:
+       0: bipush        120
+       2: iload_1
+       3: iconst_1
+       4: iconst_5
+       5: invokestatic  #329                // Method net/minecraft/util/Mth.clamp:(III)I
+       8: iconst_1
+       9: isub
+      10: bipush        20
+      12: imul
+      13: iadd
+      14: ireturn
+
+  private int getWitherDuration(int);
+    Code:
+       0: bipush        50
+       2: iload_1
+       3: iconst_1
+       4: iconst_5
+       5: invokestatic  #329                // Method net/minecraft/util/Mth.clamp:(III)I
+       8: bipush        10
+      10: imul
+      11: iadd
+      12: ireturn
+
+  private int getWitherAmplifier(int);
+    Code:
+       0: iload_1
+       1: iconst_5
+       2: if_icmplt     9
+       5: iconst_1
+       6: goto          10
+       9: iconst_0
+      10: ireturn
+
+  private static boolean lambda$onCast$0(net.minecraft.world.entity.Entity);
+    Code:
+       0: iconst_0
+       1: ireturn
+}

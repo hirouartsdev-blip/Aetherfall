@@ -1,0 +1,44 @@
+[23:46:25] [Server thread/INFO] [de.ae.ex.sm.ExpeditionSmoke/]: [EXPEDITION_TEST] Dedicated void dimension loads
+[23:46:26] [Server thread/INFO] [de.ae.ex.sm.ExpeditionSmoke/]: [EXPEDITION_TEST] Future mod dungeon generation is suppressed in the Overworld
+[23:46:27] [Server thread/INFO] [de.ae.ex.sm.ExpeditionSmoke/]: [EXPEDITION_TEST] Native vanilla village generation still succeeds
+[23:46:30] [Server thread/INFO] [de.ae.ex.sm.ExpeditionSmoke/]: [EXPEDITION_TEST] Entrance has floor and headroom
+[23:46:30] [Server thread/INFO] [de.ae.ex.sm.ExpeditionSmoke/]: [EXPEDITION_TEST] Final area has floor and headroom
+[23:46:30] [Server thread/INFO] [de.ae.ex.sm.ExpeditionSmoke/]: [EXPEDITION_TEST] Exit belongs to native generator's final treasure area
+[23:46:30] [Server thread/INFO] [de.ae.ex.sm.ExpeditionSmoke/]: [EXPEDITION_TEST] One real-hour deadline begins at opening
+[23:46:30] [Server thread/INFO] [de.ae.ex.sm.ExpeditionSmoke/]: [EXPEDITION_TEST] Entrance and final exit are distinct
+[23:46:31] [Server thread/INFO] [de.ae.ex.sm.ExpeditionSmoke/]: [EXPEDITION_TEST] Outside dungeon is void
+[23:46:33] [Server thread/INFO] [de.ae.ex.sm.ExpeditionSmoke/]: [EXPEDITION_TEST] Exactly three linked portal entities exist
+[23:46:33] [Server thread/INFO] [de.ae.ex.sm.ExpeditionSmoke/]: [EXPEDITION_TEST] Default global limit rejects second expedition
+[23:46:33] [Server thread/INFO] [de.ae.ex.sm.ExpeditionSmoke/]: [EXPEDITION_TEST] One Overworld entry portal
+[23:46:33] [Server thread/INFO] [de.ae.ex.sm.ExpeditionSmoke/]: [EXPEDITION_TEST] First player enters the real dungeon
+[23:46:33] [Server thread/INFO] [de.ae.ex.sm.ExpeditionSmoke/]: [EXPEDITION_TEST] Second player enters the same instance
+[23:46:33] [Server thread/INFO] [de.ae.ex.sm.ExpeditionSmoke/]: [EXPEDITION_TEST] Raw connection teleports cannot cross instance boundaries
+[23:46:33] [Server thread/INFO] [de.ae.ex.sm.ExpeditionSmoke/]: [EXPEDITION_TEST] Relative-coordinate teleports cannot bypass instance boundaries
+[23:46:33] [Server thread/INFO] [de.ae.ex.sm.ExpeditionSmoke/]: [EXPEDITION_TEST] Unlinked dimension travel is blocked inside the expedition
+[23:46:33] [Server thread/INFO] [de.ae.ex.sm.ExpeditionSmoke/]: [EXPEDITION_TEST] Immediate portal loop is blocked
+[23:46:33] [Server thread/INFO] [de.ae.ex.sm.ExpeditionSmoke/]: [EXPEDITION_TEST] Water-walking artifact classified as rare
+[23:46:33] [Server thread/INFO] [de.ae.ex.sm.ExpeditionSmoke/]: [EXPEDITION_TEST] Preserved essence: irons_spellbooks:arcane_essence
+[23:46:33] [Server thread/INFO] [de.ae.ex.sm.ExpeditionSmoke/]: [EXPEDITION_TEST] Preserved essence: irons_spellbooks:cinder_essence
+[23:46:33] [Server thread/INFO] [de.ae.ex.sm.ExpeditionSmoke/]: [EXPEDITION_TEST] Native dungeon chests converted into Lootr personal chests (82)
+[23:46:33] [Server thread/INFO] [de.ae.ex.sm.ExpeditionSmoke/]: [EXPEDITION_TEST] Lootr creates distinct personal inventories for two players
+[23:46:33] [Server thread/INFO] [de.ae.ex.sm.ExpeditionSmoke/]: [EXPEDITION_TEST] Lootr final rewards share the five-unit cap: 5
+[23:46:33] [Server thread/INFO] [de.ae.ex.sm.ExpeditionSmoke/]: [EXPEDITION_TEST] A stack cannot exceed the global cap
+[23:46:33] [Server thread/INFO] [de.ae.ex.sm.ExpeditionSmoke/]: [EXPEDITION_TEST] Durable ledger prevents rollback after cache loss
+[23:46:33] [Server thread/INFO] [de.ae.ex.sm.ExpeditionSmoke/]: [EXPEDITION_TEST] Reopening Lootr returns the existing personal inventory
+[23:46:33] [Server thread/INFO] [de.ae.ex.sm.ExpeditionSmoke/]: [EXPEDITION_TEST] Player changes and loot generation do not reset the deadline
+[23:46:33] [Server thread/INFO] [de.ae.ex.sm.ExpeditionSmoke/]: [EXPEDITION_TEST] Test weapon has a real Apotheosis telepathic affix
+[23:46:33] [Server thread/INFO] [de.ae.ex.sm.ExpeditionSmoke/]: [EXPEDITION_TEST] Hard-coded rare drops appended by the last event listener still obey the cap
+[23:46:33] [Server thread/INFO] [de.ae.ex.sm.ExpeditionSmoke/]: [EXPEDITION_TEST] Telepathic drops reach the killer with basic loot preserved and no rare bypass
+[23:46:33] [Server thread/INFO] [de.ae.ex.sm.ExpeditionSmoke/]: [EXPEDITION_TEST] Expedition policy does not change normal-world rewards
+[23:46:33] [Server thread/INFO] [de.ae.ex.sm.ExpeditionSmoke/]: [EXPEDITION_TEST] Sixteen concurrent reservations cannot overrun five units
+[23:46:33] [Server thread/INFO] [de.ae.ex.sm.ExpeditionSmoke/]: [EXPEDITION_TEST] Scroll components respect the pack's configured spell level and rarity: wind_spellbooks:wind_jump level=1 quality=1
+[23:46:33] [Server thread/INFO] [de.ae.ex.sm.ExpeditionSmoke/]: [EXPEDITION_TEST] Real mythic Apotheosis gear requires higher difficulty
+[23:46:33] [Server thread/INFO] [de.ae.ex.sm.ExpeditionSmoke/]: [EXPEDITION_TEST] Nested rewards cannot bypass the unit cap; basic content keeps its slot
+[23:46:39] [Server thread/INFO] [de.ae.ex.sm.ExpeditionSmoke/]: [EXPEDITION_TEST] Entrance return portal works after walking away
+[23:46:39] [Server thread/INFO] [de.ae.ex.sm.ExpeditionSmoke/]: [EXPEDITION_TEST] Final return portal works after walking away
+[23:46:39] [Server thread/INFO] [de.ae.ex.sm.ExpeditionSmoke/]: [EXPEDITION_TEST] Both return to original Overworld
+[23:46:39] [Server thread/INFO] [de.ae.ex.sm.ExpeditionSmoke/]: [EXPEDITION_TEST] Both exits lead beside the SAME outside portal
+[23:46:39] [Server thread/INFO] [de.ae.ex.sm.ExpeditionSmoke/]: [EXPEDITION_TEST] Portal returns preserve deadline
+[23:46:45] [Server thread/INFO] [de.ae.ex.sm.ExpeditionSmoke/]: [EXPEDITION_TEST] Both players can reenter the SAME dungeon
+[23:46:45] [Server thread/INFO] [de.ae.ex.sm.ExpeditionSmoke/]: [EXPEDITION_TEST] Reentry resets neither time nor reward budget
+BUILD SUCCESSFUL in 1m 59s

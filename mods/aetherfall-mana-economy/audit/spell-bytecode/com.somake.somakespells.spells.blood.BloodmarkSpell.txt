@@ -1,0 +1,554 @@
+Compiled from "BloodmarkSpell.java"
+public class com.somake.somakespells.spells.blood.BloodmarkSpell extends io.redspace.ironsspellbooks.api.spells.AbstractSpell {
+  private static final int RECAST_WINDOW_TICKS;
+
+  private static final double MAX_MARK_DISTANCE;
+
+  private static final double MAX_MARK_DISTANCE_SQR;
+
+  private final net.minecraft.resources.ResourceLocation spellId;
+
+  private final io.redspace.ironsspellbooks.api.config.DefaultConfig defaultConfig;
+
+  public com.somake.somakespells.spells.blood.BloodmarkSpell();
+    Code:
+       0: aload_0
+       1: invokespecial #3                  // Method io/redspace/ironsspellbooks/api/spells/AbstractSpell."<init>":()V
+       4: aload_0
+       5: ldc           #11                 // String somakespells
+       7: ldc           #13                 // String bloodmark
+       9: invokestatic  #15                 // Method net/minecraft/resources/ResourceLocation.fromNamespaceAndPath:(Ljava/lang/String;Ljava/lang/String;)Lnet/minecraft/resources/ResourceLocation;
+      12: putfield      #21                 // Field spellId:Lnet/minecraft/resources/ResourceLocation;
+      15: aload_0
+      16: new           #25                 // class io/redspace/ironsspellbooks/api/config/DefaultConfig
+      19: dup
+      20: invokespecial #27                 // Method io/redspace/ironsspellbooks/api/config/DefaultConfig."<init>":()V
+      23: getstatic     #28                 // Field io/redspace/ironsspellbooks/api/spells/SpellRarity.EPIC:Lio/redspace/ironsspellbooks/api/spells/SpellRarity;
+      26: invokevirtual #34                 // Method io/redspace/ironsspellbooks/api/config/DefaultConfig.setMinRarity:(Lio/redspace/ironsspellbooks/api/spells/SpellRarity;)Lio/redspace/ironsspellbooks/api/config/DefaultConfig;
+      29: getstatic     #38                 // Field io/redspace/ironsspellbooks/api/registry/SchoolRegistry.BLOOD_RESOURCE:Lnet/minecraft/resources/ResourceLocation;
+      32: invokevirtual #43                 // Method io/redspace/ironsspellbooks/api/config/DefaultConfig.setSchoolResource:(Lnet/minecraft/resources/ResourceLocation;)Lio/redspace/ironsspellbooks/api/config/DefaultConfig;
+      35: iconst_5
+      36: invokevirtual #47                 // Method io/redspace/ironsspellbooks/api/config/DefaultConfig.setMaxLevel:(I)Lio/redspace/ironsspellbooks/api/config/DefaultConfig;
+      39: ldc2_w        #51                 // double 18.0d
+      42: invokevirtual #53                 // Method io/redspace/ironsspellbooks/api/config/DefaultConfig.setCooldownSeconds:(D)Lio/redspace/ironsspellbooks/api/config/DefaultConfig;
+      45: invokevirtual #57                 // Method io/redspace/ironsspellbooks/api/config/DefaultConfig.build:()Lio/redspace/ironsspellbooks/api/config/DefaultConfig;
+      48: putfield      #61                 // Field defaultConfig:Lio/redspace/ironsspellbooks/api/config/DefaultConfig;
+      51: aload_0
+      52: bipush        18
+      54: putfield      #65                 // Field baseManaCost:I
+      57: aload_0
+      58: iconst_4
+      59: putfield      #69                 // Field manaCostPerLevel:I
+      62: aload_0
+      63: iconst_1
+      64: putfield      #72                 // Field baseSpellPower:I
+      67: aload_0
+      68: iconst_0
+      69: putfield      #75                 // Field spellPowerPerLevel:I
+      72: aload_0
+      73: iconst_0
+      74: putfield      #78                 // Field castTime:I
+      77: return
+
+  public io.redspace.ironsspellbooks.api.spells.CastType getCastType();
+    Code:
+       0: getstatic     #81                 // Field io/redspace/ironsspellbooks/api/spells/CastType.INSTANT:Lio/redspace/ironsspellbooks/api/spells/CastType;
+       3: areturn
+
+  public io.redspace.ironsspellbooks.api.config.DefaultConfig getDefaultConfig();
+    Code:
+       0: aload_0
+       1: getfield      #61                 // Field defaultConfig:Lio/redspace/ironsspellbooks/api/config/DefaultConfig;
+       4: areturn
+
+  public net.minecraft.resources.ResourceLocation getSpellResource();
+    Code:
+       0: aload_0
+       1: getfield      #21                 // Field spellId:Lnet/minecraft/resources/ResourceLocation;
+       4: areturn
+
+  public boolean checkPreCastConditions(net.minecraft.world.level.Level, int, net.minecraft.world.entity.LivingEntity, io.redspace.ironsspellbooks.api.magic.MagicData);
+    Code:
+       0: aload_3
+       1: instanceof    #87                 // class net/minecraft/server/level/ServerPlayer
+       4: ifeq          20
+       7: aload_3
+       8: checkcast     #87                 // class net/minecraft/server/level/ServerPlayer
+      11: astore        5
+      13: aload_1
+      14: instanceof    #89                 // class net/minecraft/server/level/ServerLevel
+      17: ifne          22
+      20: iconst_1
+      21: ireturn
+      22: aload         4
+      24: invokevirtual #91                 // Method io/redspace/ironsspellbooks/api/magic/MagicData.getPlayerRecasts:()Lio/redspace/ironsspellbooks/capabilities/magic/PlayerRecasts;
+      27: aload_0
+      28: invokevirtual #97                 // Method getSpellId:()Ljava/lang/String;
+      31: invokevirtual #101                // Method io/redspace/ironsspellbooks/capabilities/magic/PlayerRecasts.hasRecastForSpell:(Ljava/lang/String;)Z
+      34: ifne          39
+      37: iconst_1
+      38: ireturn
+      39: aload         5
+      41: getstatic     #107                // Field com/somake/somakespells/registries/ModAttachments.BLOODMARK_RECAST:Lnet/neoforged/neoforge/registries/DeferredHolder;
+      44: invokevirtual #113                // Method net/neoforged/neoforge/registries/DeferredHolder.get:()Ljava/lang/Object;
+      47: checkcast     #119                // class net/neoforged/neoforge/attachment/AttachmentType
+      50: invokevirtual #121                // Method net/minecraft/server/level/ServerPlayer.getData:(Lnet/neoforged/neoforge/attachment/AttachmentType;)Ljava/lang/Object;
+      53: checkcast     #125                // class com/somake/somakespells/capabilities/BloodmarkRecastData
+      56: astore        6
+      58: aload         6
+      60: invokevirtual #127                // Method com/somake/somakespells/capabilities/BloodmarkRecastData.getPointCount:()I
+      63: ifle          74
+      66: aload         6
+      68: invokevirtual #131                // Method com/somake/somakespells/capabilities/BloodmarkRecastData.hasAllPoints:()Z
+      71: ifeq          76
+      74: iconst_1
+      75: ireturn
+      76: aload_0
+      77: aload_1
+      78: aload_3
+      79: invokevirtual #135                // Method getMarkedPoint:(Lnet/minecraft/world/level/Level;Lnet/minecraft/world/entity/LivingEntity;)Lnet/minecraft/world/phys/Vec3;
+      82: astore        7
+      84: aload_0
+      85: aload         6
+      87: aload         7
+      89: invokevirtual #139                // Method isWithinMarkDistance:(Lcom/somake/somakespells/capabilities/BloodmarkRecastData;Lnet/minecraft/world/phys/Vec3;)Z
+      92: ifeq          97
+      95: iconst_1
+      96: ireturn
+      97: aload_0
+      98: aload         5
+     100: invokevirtual #143                // Method showTooFarMessage:(Lnet/minecraft/server/level/ServerPlayer;)V
+     103: iconst_0
+     104: ireturn
+
+  public int getRecastCount(int, net.minecraft.world.entity.LivingEntity);
+    Code:
+       0: iconst_5
+       1: ireturn
+
+  public java.util.Optional<net.minecraft.sounds.SoundEvent> getCastStartSound();
+    Code:
+       0: getstatic     #147                // Field net/minecraft/sounds/SoundEvents.AMETHYST_BLOCK_CHIME:Lnet/minecraft/sounds/SoundEvent;
+       3: invokestatic  #153                // Method java/util/Optional.of:(Ljava/lang/Object;)Ljava/util/Optional;
+       6: areturn
+
+  public java.util.Optional<net.minecraft.sounds.SoundEvent> getCastFinishSound();
+    Code:
+       0: getstatic     #159                // Field net/minecraft/sounds/SoundEvents.ALLAY_AMBIENT_WITHOUT_ITEM:Lnet/minecraft/sounds/SoundEvent;
+       3: invokestatic  #153                // Method java/util/Optional.of:(Ljava/lang/Object;)Ljava/util/Optional;
+       6: areturn
+
+  public void onCast(net.minecraft.world.level.Level, int, net.minecraft.world.entity.LivingEntity, io.redspace.ironsspellbooks.api.spells.CastSource, io.redspace.ironsspellbooks.api.magic.MagicData);
+    Code:
+       0: aload_3
+       1: instanceof    #87                 // class net/minecraft/server/level/ServerPlayer
+       4: ifeq          29
+       7: aload_3
+       8: checkcast     #87                 // class net/minecraft/server/level/ServerPlayer
+      11: astore        6
+      13: aload_1
+      14: instanceof    #89                 // class net/minecraft/server/level/ServerLevel
+      17: ifeq          29
+      20: aload_1
+      21: checkcast     #89                 // class net/minecraft/server/level/ServerLevel
+      24: astore        7
+      26: goto          41
+      29: aload_0
+      30: aload_1
+      31: iload_2
+      32: aload_3
+      33: aload         4
+      35: aload         5
+      37: invokespecial #162                // Method io/redspace/ironsspellbooks/api/spells/AbstractSpell.onCast:(Lnet/minecraft/world/level/Level;ILnet/minecraft/world/entity/LivingEntity;Lio/redspace/ironsspellbooks/api/spells/CastSource;Lio/redspace/ironsspellbooks/api/magic/MagicData;)V
+      40: return
+      41: aload         6
+      43: getstatic     #107                // Field com/somake/somakespells/registries/ModAttachments.BLOODMARK_RECAST:Lnet/neoforged/neoforge/registries/DeferredHolder;
+      46: invokevirtual #113                // Method net/neoforged/neoforge/registries/DeferredHolder.get:()Ljava/lang/Object;
+      49: checkcast     #119                // class net/neoforged/neoforge/attachment/AttachmentType
+      52: invokevirtual #121                // Method net/minecraft/server/level/ServerPlayer.getData:(Lnet/neoforged/neoforge/attachment/AttachmentType;)Ljava/lang/Object;
+      55: checkcast     #125                // class com/somake/somakespells/capabilities/BloodmarkRecastData
+      58: astore        8
+      60: aload         5
+      62: invokevirtual #91                 // Method io/redspace/ironsspellbooks/api/magic/MagicData.getPlayerRecasts:()Lio/redspace/ironsspellbooks/capabilities/magic/PlayerRecasts;
+      65: aload_0
+      66: invokevirtual #97                 // Method getSpellId:()Ljava/lang/String;
+      69: invokevirtual #101                // Method io/redspace/ironsspellbooks/capabilities/magic/PlayerRecasts.hasRecastForSpell:(Ljava/lang/String;)Z
+      72: ifne          214
+      75: aload         8
+      77: invokevirtual #166                // Method com/somake/somakespells/capabilities/BloodmarkRecastData.clear:()V
+      80: aload         8
+      82: aload         7
+      84: invokevirtual #169                // Method net/minecraft/server/level/ServerLevel.getGameTime:()J
+      87: ldc2_w        #173                // long 140l
+      90: ladd
+      91: invokevirtual #175                // Method com/somake/somakespells/capabilities/BloodmarkRecastData.setExpiresAt:(J)V
+      94: aload         5
+      96: invokevirtual #91                 // Method io/redspace/ironsspellbooks/api/magic/MagicData.getPlayerRecasts:()Lio/redspace/ironsspellbooks/capabilities/magic/PlayerRecasts;
+      99: new           #179                // class io/redspace/ironsspellbooks/capabilities/magic/RecastInstance
+     102: dup
+     103: aload_0
+     104: invokevirtual #97                 // Method getSpellId:()Ljava/lang/String;
+     107: iload_2
+     108: aload_0
+     109: iload_2
+     110: aload_3
+     111: invokevirtual #181                // Method getRecastCount:(ILnet/minecraft/world/entity/LivingEntity;)I
+     114: sipush        140
+     117: aload         4
+     119: aconst_null
+     120: invokespecial #185                // Method io/redspace/ironsspellbooks/capabilities/magic/RecastInstance."<init>":(Ljava/lang/String;IIILio/redspace/ironsspellbooks/api/spells/CastSource;Lio/redspace/ironsspellbooks/api/spells/ICastDataSerializable;)V
+     123: aload         5
+     125: invokevirtual #188                // Method io/redspace/ironsspellbooks/capabilities/magic/PlayerRecasts.addRecast:(Lio/redspace/ironsspellbooks/capabilities/magic/RecastInstance;Lio/redspace/ironsspellbooks/api/magic/MagicData;)Z
+     128: pop
+     129: aload_0
+     130: aload_1
+     131: aload_3
+     132: invokevirtual #135                // Method getMarkedPoint:(Lnet/minecraft/world/level/Level;Lnet/minecraft/world/entity/LivingEntity;)Lnet/minecraft/world/phys/Vec3;
+     135: astore        9
+     137: aload         8
+     139: aload         9
+     141: invokevirtual #192                // Method com/somake/somakespells/capabilities/BloodmarkRecastData.addPoint:(Lnet/minecraft/world/phys/Vec3;)V
+     144: aload         7
+     146: new           #196                // class com/somake/somakespells/entity/BloodmarkMarkerEntity
+     149: dup
+     150: aload         7
+     152: aload         9
+     154: getfield      #198                // Field net/minecraft/world/phys/Vec3.x:D
+     157: aload         9
+     159: getfield      #204                // Field net/minecraft/world/phys/Vec3.y:D
+     162: aload         9
+     164: getfield      #207                // Field net/minecraft/world/phys/Vec3.z:D
+     167: bipush        40
+     169: aload         8
+     171: invokevirtual #210                // Method com/somake/somakespells/capabilities/BloodmarkRecastData.getExpiresAt:()J
+     174: aload         7
+     176: invokevirtual #169                // Method net/minecraft/server/level/ServerLevel.getGameTime:()J
+     179: lsub
+     180: l2i
+     181: invokestatic  #213                // Method java/lang/Math.max:(II)I
+     184: invokespecial #219                // Method com/somake/somakespells/entity/BloodmarkMarkerEntity."<init>":(Lnet/minecraft/world/level/Level;DDDI)V
+     187: invokevirtual #222                // Method net/minecraft/server/level/ServerLevel.addFreshEntity:(Lnet/minecraft/world/entity/Entity;)Z
+     190: pop
+     191: aload         6
+     193: ldc           #226                // String Bloodmark point 1/4 marked
+     195: invokestatic  #228                // InterfaceMethod net/minecraft/network/chat/Component.literal:(Ljava/lang/String;)Lnet/minecraft/network/chat/MutableComponent;
+     198: iconst_1
+     199: invokevirtual #234                // Method net/minecraft/server/level/ServerPlayer.displayClientMessage:(Lnet/minecraft/network/chat/Component;Z)V
+     202: aload_0
+     203: aload_1
+     204: iload_2
+     205: aload_3
+     206: aload         4
+     208: aload         5
+     210: invokespecial #162                // Method io/redspace/ironsspellbooks/api/spells/AbstractSpell.onCast:(Lnet/minecraft/world/level/Level;ILnet/minecraft/world/entity/LivingEntity;Lio/redspace/ironsspellbooks/api/spells/CastSource;Lio/redspace/ironsspellbooks/api/magic/MagicData;)V
+     213: return
+     214: aload         5
+     216: invokevirtual #91                 // Method io/redspace/ironsspellbooks/api/magic/MagicData.getPlayerRecasts:()Lio/redspace/ironsspellbooks/capabilities/magic/PlayerRecasts;
+     219: aload_0
+     220: invokevirtual #97                 // Method getSpellId:()Ljava/lang/String;
+     223: invokevirtual #238                // Method io/redspace/ironsspellbooks/capabilities/magic/PlayerRecasts.getRecastInstance:(Ljava/lang/String;)Lio/redspace/ironsspellbooks/capabilities/magic/RecastInstance;
+     226: astore        9
+     228: aload         9
+     230: ifnonnull     250
+     233: aload         8
+     235: invokevirtual #166                // Method com/somake/somakespells/capabilities/BloodmarkRecastData.clear:()V
+     238: aload_0
+     239: aload_1
+     240: iload_2
+     241: aload_3
+     242: aload         4
+     244: aload         5
+     246: invokespecial #162                // Method io/redspace/ironsspellbooks/api/spells/AbstractSpell.onCast:(Lnet/minecraft/world/level/Level;ILnet/minecraft/world/entity/LivingEntity;Lio/redspace/ironsspellbooks/api/spells/CastSource;Lio/redspace/ironsspellbooks/api/magic/MagicData;)V
+     249: return
+     250: aload         8
+     252: aload         7
+     254: invokevirtual #169                // Method net/minecraft/server/level/ServerLevel.getGameTime:()J
+     257: ldc2_w        #173                // long 140l
+     260: ladd
+     261: invokevirtual #175                // Method com/somake/somakespells/capabilities/BloodmarkRecastData.setExpiresAt:(J)V
+     264: aload         8
+     266: invokevirtual #131                // Method com/somake/somakespells/capabilities/BloodmarkRecastData.hasAllPoints:()Z
+     269: ifne          374
+     272: aload_0
+     273: aload_1
+     274: aload_3
+     275: invokevirtual #135                // Method getMarkedPoint:(Lnet/minecraft/world/level/Level;Lnet/minecraft/world/entity/LivingEntity;)Lnet/minecraft/world/phys/Vec3;
+     278: astore        10
+     280: aload_0
+     281: aload         8
+     283: aload         10
+     285: invokevirtual #139                // Method isWithinMarkDistance:(Lcom/somake/somakespells/capabilities/BloodmarkRecastData;Lnet/minecraft/world/phys/Vec3;)Z
+     288: ifne          298
+     291: aload_0
+     292: aload         6
+     294: invokevirtual #143                // Method showTooFarMessage:(Lnet/minecraft/server/level/ServerPlayer;)V
+     297: return
+     298: aload         8
+     300: aload         10
+     302: invokevirtual #192                // Method com/somake/somakespells/capabilities/BloodmarkRecastData.addPoint:(Lnet/minecraft/world/phys/Vec3;)V
+     305: aload         7
+     307: new           #196                // class com/somake/somakespells/entity/BloodmarkMarkerEntity
+     310: dup
+     311: aload         7
+     313: aload         10
+     315: getfield      #198                // Field net/minecraft/world/phys/Vec3.x:D
+     318: aload         10
+     320: getfield      #204                // Field net/minecraft/world/phys/Vec3.y:D
+     323: aload         10
+     325: getfield      #207                // Field net/minecraft/world/phys/Vec3.z:D
+     328: bipush        40
+     330: aload         8
+     332: invokevirtual #210                // Method com/somake/somakespells/capabilities/BloodmarkRecastData.getExpiresAt:()J
+     335: aload         7
+     337: invokevirtual #169                // Method net/minecraft/server/level/ServerLevel.getGameTime:()J
+     340: lsub
+     341: l2i
+     342: invokestatic  #213                // Method java/lang/Math.max:(II)I
+     345: invokespecial #219                // Method com/somake/somakespells/entity/BloodmarkMarkerEntity."<init>":(Lnet/minecraft/world/level/Level;DDDI)V
+     348: invokevirtual #222                // Method net/minecraft/server/level/ServerLevel.addFreshEntity:(Lnet/minecraft/world/entity/Entity;)Z
+     351: pop
+     352: aload         6
+     354: aload         8
+     356: invokevirtual #127                // Method com/somake/somakespells/capabilities/BloodmarkRecastData.getPointCount:()I
+     359: invokedynamic #242,  0            // InvokeDynamic #0:makeConcatWithConstants:(I)Ljava/lang/String;
+     364: invokestatic  #228                // InterfaceMethod net/minecraft/network/chat/Component.literal:(Ljava/lang/String;)Lnet/minecraft/network/chat/MutableComponent;
+     367: iconst_1
+     368: invokevirtual #234                // Method net/minecraft/server/level/ServerPlayer.displayClientMessage:(Lnet/minecraft/network/chat/Component;Z)V
+     371: goto          436
+     374: aload         8
+     376: invokevirtual #246                // Method com/somake/somakespells/capabilities/BloodmarkRecastData.getPoints:()Ljava/util/List;
+     379: astore        10
+     381: aload_0
+     382: iload_2
+     383: aload_3
+     384: invokevirtual #250                // Method getZoneDuration:(ILnet/minecraft/world/entity/LivingEntity;)I
+     387: istore        11
+     389: aload_0
+     390: iload_2
+     391: aload_3
+     392: invokevirtual #253                // Method getZoneDamage:(ILnet/minecraft/world/entity/LivingEntity;)F
+     395: fstore        12
+     397: aload         7
+     399: new           #257                // class com/somake/somakespells/entity/BloodmarkZoneEntity
+     402: dup
+     403: aload         7
+     405: aload_3
+     406: aload         10
+     408: iload         11
+     410: fload         12
+     412: invokespecial #259                // Method com/somake/somakespells/entity/BloodmarkZoneEntity."<init>":(Lnet/minecraft/world/level/Level;Lnet/minecraft/world/entity/LivingEntity;Ljava/util/List;IF)V
+     415: invokevirtual #222                // Method net/minecraft/server/level/ServerLevel.addFreshEntity:(Lnet/minecraft/world/entity/Entity;)Z
+     418: pop
+     419: aload         6
+     421: ldc_w         #262                // String Bloodmark connected
+     424: invokestatic  #228                // InterfaceMethod net/minecraft/network/chat/Component.literal:(Ljava/lang/String;)Lnet/minecraft/network/chat/MutableComponent;
+     427: iconst_1
+     428: invokevirtual #234                // Method net/minecraft/server/level/ServerPlayer.displayClientMessage:(Lnet/minecraft/network/chat/Component;Z)V
+     431: aload         8
+     433: invokevirtual #166                // Method com/somake/somakespells/capabilities/BloodmarkRecastData.clear:()V
+     436: aload_0
+     437: aload_1
+     438: iload_2
+     439: aload_3
+     440: aload         4
+     442: aload         5
+     444: invokespecial #162                // Method io/redspace/ironsspellbooks/api/spells/AbstractSpell.onCast:(Lnet/minecraft/world/level/Level;ILnet/minecraft/world/entity/LivingEntity;Lio/redspace/ironsspellbooks/api/spells/CastSource;Lio/redspace/ironsspellbooks/api/magic/MagicData;)V
+     447: return
+
+  private net.minecraft.world.phys.Vec3 getMarkedPoint(net.minecraft.world.level.Level, net.minecraft.world.entity.LivingEntity);
+    Code:
+       0: aload_2
+       1: invokevirtual #264                // Method net/minecraft/world/entity/LivingEntity.getX:()D
+       4: aload_2
+       5: invokevirtual #270                // Method net/minecraft/world/entity/LivingEntity.getBoundingBox:()Lnet/minecraft/world/phys/AABB;
+       8: getfield      #274                // Field net/minecraft/world/phys/AABB.minY:D
+      11: ldc2_w        #279                // double 0.2d
+      14: dsub
+      15: aload_2
+      16: invokevirtual #281                // Method net/minecraft/world/entity/LivingEntity.getZ:()D
+      19: invokestatic  #284                // Method net/minecraft/core/BlockPos.containing:(DDD)Lnet/minecraft/core/BlockPos;
+      22: astore_3
+      23: new           #199                // class net/minecraft/world/phys/Vec3
+      26: dup
+      27: aload_3
+      28: invokevirtual #290                // Method net/minecraft/core/BlockPos.getX:()I
+      31: i2d
+      32: ldc2_w        #292                // double 0.5d
+      35: dadd
+      36: aload_3
+      37: invokevirtual #294                // Method net/minecraft/core/BlockPos.getY:()I
+      40: i2d
+      41: ldc2_w        #297                // double 1.02d
+      44: dadd
+      45: aload_3
+      46: invokevirtual #299                // Method net/minecraft/core/BlockPos.getZ:()I
+      49: i2d
+      50: ldc2_w        #292                // double 0.5d
+      53: dadd
+      54: invokespecial #301                // Method net/minecraft/world/phys/Vec3."<init>":(DDD)V
+      57: areturn
+
+  public java.util.List<net.minecraft.network.chat.MutableComponent> getUniqueInfo(int, net.minecraft.world.entity.LivingEntity);
+    Code:
+       0: ldc_w         #304                // String ui.irons_spellbooks.damage
+       3: iconst_1
+       4: anewarray     #306                // class java/lang/Object
+       7: dup
+       8: iconst_0
+       9: aload_0
+      10: iload_1
+      11: aload_2
+      12: invokevirtual #253                // Method getZoneDamage:(ILnet/minecraft/world/entity/LivingEntity;)F
+      15: f2d
+      16: iconst_1
+      17: invokestatic  #308                // Method io/redspace/ironsspellbooks/api/util/Utils.stringTruncation:(DI)Ljava/lang/String;
+      20: aastore
+      21: invokestatic  #314                // InterfaceMethod net/minecraft/network/chat/Component.translatable:(Ljava/lang/String;[Ljava/lang/Object;)Lnet/minecraft/network/chat/MutableComponent;
+      24: ldc_w         #318                // String ui.irons_spellbooks.effect_length
+      27: iconst_1
+      28: anewarray     #306                // class java/lang/Object
+      31: dup
+      32: iconst_0
+      33: aload_0
+      34: iload_1
+      35: aload_2
+      36: invokevirtual #250                // Method getZoneDuration:(ILnet/minecraft/world/entity/LivingEntity;)I
+      39: i2f
+      40: iconst_1
+      41: invokestatic  #320                // Method io/redspace/ironsspellbooks/api/util/Utils.timeFromTicks:(FI)Ljava/lang/String;
+      44: aastore
+      45: invokestatic  #314                // InterfaceMethod net/minecraft/network/chat/Component.translatable:(Ljava/lang/String;[Ljava/lang/Object;)Lnet/minecraft/network/chat/MutableComponent;
+      48: invokestatic  #324                // InterfaceMethod java/util/List.of:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/util/List;
+      51: areturn
+
+  private int getZoneDuration(int, net.minecraft.world.entity.LivingEntity);
+    Code:
+       0: aload_2
+       1: ifnull        13
+       4: aload_0
+       5: iload_1
+       6: aload_2
+       7: invokevirtual #329                // Method getSpellPower:(ILnet/minecraft/world/entity/Entity;)F
+      10: goto          14
+      13: fconst_0
+      14: fstore_3
+      15: aload_2
+      16: ifnull        31
+      19: aload_0
+      20: invokevirtual #333                // Method getSchoolType:()Lio/redspace/ironsspellbooks/api/spells/SchoolType;
+      23: aload_2
+      24: invokevirtual #337                // Method io/redspace/ironsspellbooks/api/spells/SchoolType.getPowerFor:(Lnet/minecraft/world/entity/LivingEntity;)D
+      27: d2f
+      28: goto          32
+      31: fconst_1
+      32: fstore        4
+      34: sipush        160
+      37: iload_1
+      38: bipush        20
+      40: imul
+      41: iadd
+      42: fload_3
+      43: ldc_w         #343                // float 5.0f
+      46: fmul
+      47: fconst_0
+      48: fload         4
+      50: fconst_1
+      51: fsub
+      52: invokestatic  #344                // Method java/lang/Math.max:(FF)F
+      55: ldc_w         #347                // float 120.0f
+      58: fmul
+      59: fadd
+      60: invokestatic  #348                // Method java/lang/Math.round:(F)I
+      63: iadd
+      64: sipush        180
+      67: sipush        420
+      70: invokestatic  #352                // Method net/minecraft/util/Mth.clamp:(III)I
+      73: ireturn
+
+  private float getZoneDamage(int, net.minecraft.world.entity.LivingEntity);
+    Code:
+       0: aload_2
+       1: ifnull        13
+       4: aload_0
+       5: iload_1
+       6: aload_2
+       7: invokevirtual #329                // Method getSpellPower:(ILnet/minecraft/world/entity/Entity;)F
+      10: goto          14
+      13: fconst_0
+      14: fstore_3
+      15: aload_2
+      16: ifnull        31
+      19: aload_0
+      20: invokevirtual #333                // Method getSchoolType:()Lio/redspace/ironsspellbooks/api/spells/SchoolType;
+      23: aload_2
+      24: invokevirtual #337                // Method io/redspace/ironsspellbooks/api/spells/SchoolType.getPowerFor:(Lnet/minecraft/world/entity/LivingEntity;)D
+      27: d2f
+      28: goto          32
+      31: fconst_1
+      32: fstore        4
+      34: ldc_w         #358                // float 2.5f
+      37: iload_1
+      38: i2f
+      39: ldc_w         #359                // float 1.5f
+      42: fmul
+      43: fadd
+      44: fload_3
+      45: ldc_w         #360                // float 0.35f
+      48: fmul
+      49: fadd
+      50: fconst_0
+      51: fload         4
+      53: fconst_1
+      54: fsub
+      55: invokestatic  #344                // Method java/lang/Math.max:(FF)F
+      58: ldc_w         #361                // float 4.0f
+      61: fmul
+      62: fadd
+      63: freturn
+
+  private boolean isWithinMarkDistance(com.somake.somakespells.capabilities.BloodmarkRecastData, net.minecraft.world.phys.Vec3);
+    Code:
+       0: aload_1
+       1: invokevirtual #246                // Method com/somake/somakespells/capabilities/BloodmarkRecastData.getPoints:()Ljava/util/List;
+       4: astore_3
+       5: aload_3
+       6: invokeinterface #362,  1          // InterfaceMethod java/util/List.isEmpty:()Z
+      11: ifeq          16
+      14: iconst_1
+      15: ireturn
+      16: aload_3
+      17: aload_3
+      18: invokeinterface #365,  1          // InterfaceMethod java/util/List.size:()I
+      23: iconst_1
+      24: isub
+      25: invokeinterface #368,  2          // InterfaceMethod java/util/List.get:(I)Ljava/lang/Object;
+      30: checkcast     #199                // class net/minecraft/world/phys/Vec3
+      33: astore        4
+      35: aload_2
+      36: aload         4
+      38: invokevirtual #371                // Method net/minecraft/world/phys/Vec3.subtract:(Lnet/minecraft/world/phys/Vec3;)Lnet/minecraft/world/phys/Vec3;
+      41: invokevirtual #375                // Method net/minecraft/world/phys/Vec3.horizontalDistanceSqr:()D
+      44: ldc2_w        #378                // double 16384.0d
+      47: dcmpg
+      48: ifgt          55
+      51: iconst_1
+      52: goto          56
+      55: iconst_0
+      56: ireturn
+
+  private void showTooFarMessage(net.minecraft.server.level.ServerPlayer);
+    Code:
+       0: aload_1
+       1: ldc_w         #380                // String Bloodmark point is too far from the previous mark (max 128 blocks)
+       4: invokestatic  #228                // InterfaceMethod net/minecraft/network/chat/Component.literal:(Ljava/lang/String;)Lnet/minecraft/network/chat/MutableComponent;
+       7: getstatic     #382                // Field net/minecraft/ChatFormatting.RED:Lnet/minecraft/ChatFormatting;
+      10: invokevirtual #388                // Method net/minecraft/network/chat/MutableComponent.withStyle:(Lnet/minecraft/ChatFormatting;)Lnet/minecraft/network/chat/MutableComponent;
+      13: iconst_1
+      14: invokevirtual #234                // Method net/minecraft/server/level/ServerPlayer.displayClientMessage:(Lnet/minecraft/network/chat/Component;Z)V
+      17: return
+
+  public io.redspace.ironsspellbooks.api.util.AnimationHolder getCastStartAnimation();
+    Code:
+       0: getstatic     #394                // Field io/redspace/ironsspellbooks/api/spells/SpellAnimations.TOUCH_GROUND_ANIMATION:Lio/redspace/ironsspellbooks/api/util/AnimationHolder;
+       3: areturn
+}

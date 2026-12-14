@@ -1,0 +1,199 @@
+Compiled from "BiolithConfigManager.java"
+public class com.terraformersmc.biolith.impl.config.BiolithConfigManager {
+  private final java.nio.file.Path generalConfigPath;
+
+  private final java.nio.file.Path generalConfigBackupPath;
+
+  private com.terraformersmc.biolith.impl.config.BiolithGeneralConfig generalConfig;
+
+  private static final com.google.gson.Gson GSON;
+
+  public com.terraformersmc.biolith.impl.config.BiolithConfigManager();
+    Code:
+       0: aload_0
+       1: invokespecial #23                 // Method java/lang/Object."<init>":()V
+       4: getstatic     #29                 // Field com/terraformersmc/biolith/impl/platform/Services.PLATFORM:Lcom/terraformersmc/biolith/impl/platform/services/PlatformHelper;
+       7: invokeinterface #35,  1           // InterfaceMethod com/terraformersmc/biolith/impl/platform/services/PlatformHelper.getConfigDir:()Ljava/nio/file/Path;
+      12: ldc           #37                 // String biolith
+      14: invokeinterface #43,  2           // InterfaceMethod java/nio/file/Path.resolve:(Ljava/lang/String;)Ljava/nio/file/Path;
+      19: astore_1
+      20: aload_1
+      21: iconst_0
+      22: anewarray     #45                 // class java/nio/file/attribute/FileAttribute
+      25: invokestatic  #51                 // Method java/nio/file/Files.createDirectories:(Ljava/nio/file/Path;[Ljava/nio/file/attribute/FileAttribute;)Ljava/nio/file/Path;
+      28: pop
+      29: goto          51
+      32: astore_2
+      33: getstatic     #57                 // Field com/terraformersmc/biolith/impl/Biolith.LOGGER:Lorg/slf4j/Logger;
+      36: aload_1
+      37: invokestatic  #63                 // Method java/lang/String.valueOf:(Ljava/lang/Object;)Ljava/lang/String;
+      40: invokedynamic #75,  0             // InvokeDynamic #0:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+      45: aload_2
+      46: invokeinterface #81,  3           // InterfaceMethod org/slf4j/Logger.error:(Ljava/lang/String;Ljava/lang/Throwable;)V
+      51: aload_0
+      52: aload_1
+      53: ldc           #83                 // String general.json
+      55: invokeinterface #43,  2           // InterfaceMethod java/nio/file/Path.resolve:(Ljava/lang/String;)Ljava/nio/file/Path;
+      60: putfield      #85                 // Field generalConfigPath:Ljava/nio/file/Path;
+      63: aload_0
+      64: aload_1
+      65: ldc           #87                 // String general-invalid-syntax.json
+      67: invokeinterface #43,  2           // InterfaceMethod java/nio/file/Path.resolve:(Ljava/lang/String;)Ljava/nio/file/Path;
+      72: putfield      #89                 // Field generalConfigBackupPath:Ljava/nio/file/Path;
+      75: return
+    Exception table:
+       from    to  target type
+          20    29    32   Class java/io/IOException
+
+  private static <T> T loadConfig(java.nio.file.Path, T, java.lang.Class<T>, java.nio.file.Path);
+    Code:
+       0: aload_0
+       1: iconst_0
+       2: anewarray     #105                // class java/nio/file/LinkOption
+       5: invokestatic  #109                // Method java/nio/file/Files.exists:(Ljava/nio/file/Path;[Ljava/nio/file/LinkOption;)Z
+       8: ifne          38
+      11: aload_0
+      12: aload_1
+      13: invokestatic  #113                // Method saveConfig:(Ljava/nio/file/Path;Ljava/lang/Object;)Z
+      16: ifne          38
+      19: getstatic     #57                 // Field com/terraformersmc/biolith/impl/Biolith.LOGGER:Lorg/slf4j/Logger;
+      22: aload_0
+      23: invokestatic  #63                 // Method java/lang/String.valueOf:(Ljava/lang/Object;)Ljava/lang/String;
+      26: invokedynamic #116,  0            // InvokeDynamic #1:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+      31: invokeinterface #119,  2          // InterfaceMethod org/slf4j/Logger.error:(Ljava/lang/String;)V
+      36: aload_1
+      37: areturn
+      38: aload_0
+      39: invokestatic  #123                // Method java/nio/file/Files.readString:(Ljava/nio/file/Path;)Ljava/lang/String;
+      42: astore        4
+      44: goto          90
+      47: astore        5
+      49: getstatic     #57                 // Field com/terraformersmc/biolith/impl/Biolith.LOGGER:Lorg/slf4j/Logger;
+      52: aload_0
+      53: invokestatic  #63                 // Method java/lang/String.valueOf:(Ljava/lang/Object;)Ljava/lang/String;
+      56: invokedynamic #126,  0            // InvokeDynamic #2:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+      61: aload         5
+      63: invokeinterface #81,  3           // InterfaceMethod org/slf4j/Logger.error:(Ljava/lang/String;Ljava/lang/Throwable;)V
+      68: getstatic     #57                 // Field com/terraformersmc/biolith/impl/Biolith.LOGGER:Lorg/slf4j/Logger;
+      71: ldc           #128                // String This shouldn\'t happen under normal conditions, ensure that you have the correct permissions
+      73: invokeinterface #119,  2          // InterfaceMethod org/slf4j/Logger.error:(Ljava/lang/String;)V
+      78: getstatic     #57                 // Field com/terraformersmc/biolith/impl/Biolith.LOGGER:Lorg/slf4j/Logger;
+      81: ldc           #130                // String Reverting to default configuration
+      83: invokeinterface #119,  2          // InterfaceMethod org/slf4j/Logger.error:(Ljava/lang/String;)V
+      88: aload_1
+      89: areturn
+      90: getstatic     #132                // Field GSON:Lcom/google/gson/Gson;
+      93: aload         4
+      95: aload_2
+      96: invokevirtual #138                // Method com/google/gson/Gson.fromJson:(Ljava/lang/String;Ljava/lang/Class;)Ljava/lang/Object;
+      99: areturn
+     100: astore        5
+     102: getstatic     #57                 // Field com/terraformersmc/biolith/impl/Biolith.LOGGER:Lorg/slf4j/Logger;
+     105: aload_0
+     106: invokestatic  #63                 // Method java/lang/String.valueOf:(Ljava/lang/Object;)Ljava/lang/String;
+     109: invokedynamic #141,  0            // InvokeDynamic #3:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+     114: aload         5
+     116: invokeinterface #81,  3           // InterfaceMethod org/slf4j/Logger.error:(Ljava/lang/String;Ljava/lang/Throwable;)V
+     121: getstatic     #57                 // Field com/terraformersmc/biolith/impl/Biolith.LOGGER:Lorg/slf4j/Logger;
+     124: ldc           #143                // String Reverting to default configuration, ensure that your file has correct syntax
+     126: invokeinterface #119,  2          // InterfaceMethod org/slf4j/Logger.error:(Ljava/lang/String;)V
+     131: aload_0
+     132: aload_1
+     133: invokestatic  #113                // Method saveConfig:(Ljava/nio/file/Path;Ljava/lang/Object;)Z
+     136: pop
+     137: getstatic     #57                 // Field com/terraformersmc/biolith/impl/Biolith.LOGGER:Lorg/slf4j/Logger;
+     140: ldc           #145                // String In the future, consider using something like https://jsonchecker.com/ to check your syntax
+     142: invokeinterface #119,  2          // InterfaceMethod org/slf4j/Logger.error:(Ljava/lang/String;)V
+     147: getstatic     #57                 // Field com/terraformersmc/biolith/impl/Biolith.LOGGER:Lorg/slf4j/Logger;
+     150: aload_3
+     151: invokestatic  #63                 // Method java/lang/String.valueOf:(Ljava/lang/Object;)Ljava/lang/String;
+     154: invokedynamic #148,  0            // InvokeDynamic #4:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+     159: invokeinterface #119,  2          // InterfaceMethod org/slf4j/Logger.error:(Ljava/lang/String;)V
+     164: aload_3
+     165: aload         4
+     167: iconst_0
+     168: anewarray     #150                // class java/nio/file/OpenOption
+     171: invokestatic  #154                // Method java/nio/file/Files.writeString:(Ljava/nio/file/Path;Ljava/lang/CharSequence;[Ljava/nio/file/OpenOption;)Ljava/nio/file/Path;
+     174: pop
+     175: goto          209
+     178: astore        6
+     180: getstatic     #57                 // Field com/terraformersmc/biolith/impl/Biolith.LOGGER:Lorg/slf4j/Logger;
+     183: aload_3
+     184: invokestatic  #63                 // Method java/lang/String.valueOf:(Ljava/lang/Object;)Ljava/lang/String;
+     187: invokedynamic #159,  0            // InvokeDynamic #5:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+     192: aload         6
+     194: invokeinterface #81,  3           // InterfaceMethod org/slf4j/Logger.error:(Ljava/lang/String;Ljava/lang/Throwable;)V
+     199: getstatic     #57                 // Field com/terraformersmc/biolith/impl/Biolith.LOGGER:Lorg/slf4j/Logger;
+     202: ldc           #161                // String This shouldn\'t happen under normal conditions, ensure that you have the correct permissions and that your disk isn\'t full!
+     204: invokeinterface #119,  2          // InterfaceMethod org/slf4j/Logger.error:(Ljava/lang/String;)V
+     209: aload_1
+     210: areturn
+    Exception table:
+       from    to  target type
+          38    44    47   Class java/io/IOException
+          90    99   100   Class com/google/gson/JsonSyntaxException
+         164   175   178   Class java/io/IOException
+
+  private static <T> boolean saveConfig(java.nio.file.Path, T);
+    Code:
+       0: getstatic     #132                // Field GSON:Lcom/google/gson/Gson;
+       3: aload_1
+       4: invokevirtual #174                // Method com/google/gson/Gson.toJson:(Ljava/lang/Object;)Ljava/lang/String;
+       7: astore_2
+       8: aload_0
+       9: aload_2
+      10: iconst_0
+      11: anewarray     #150                // class java/nio/file/OpenOption
+      14: invokestatic  #154                // Method java/nio/file/Files.writeString:(Ljava/nio/file/Path;Ljava/lang/CharSequence;[Ljava/nio/file/OpenOption;)Ljava/nio/file/Path;
+      17: pop
+      18: iconst_1
+      19: ireturn
+      20: astore_3
+      21: getstatic     #57                 // Field com/terraformersmc/biolith/impl/Biolith.LOGGER:Lorg/slf4j/Logger;
+      24: aload_0
+      25: invokestatic  #63                 // Method java/lang/String.valueOf:(Ljava/lang/Object;)Ljava/lang/String;
+      28: invokedynamic #177,  0            // InvokeDynamic #6:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+      33: aload_3
+      34: invokeinterface #81,  3           // InterfaceMethod org/slf4j/Logger.error:(Ljava/lang/String;Ljava/lang/Throwable;)V
+      39: getstatic     #57                 // Field com/terraformersmc/biolith/impl/Biolith.LOGGER:Lorg/slf4j/Logger;
+      42: ldc           #161                // String This shouldn\'t happen under normal conditions, ensure that you have the correct permissions and that your disk isn\'t full!
+      44: invokeinterface #119,  2          // InterfaceMethod org/slf4j/Logger.error:(Ljava/lang/String;)V
+      49: iconst_0
+      50: ireturn
+    Exception table:
+       from    to  target type
+           8    19    20   Class java/io/IOException
+
+  public com.terraformersmc.biolith.impl.config.BiolithGeneralConfig getGeneralConfig();
+    Code:
+       0: aload_0
+       1: getfield      #182                // Field generalConfig:Lcom/terraformersmc/biolith/impl/config/BiolithGeneralConfig;
+       4: ifnonnull     34
+       7: aload_0
+       8: aload_0
+       9: getfield      #85                 // Field generalConfigPath:Ljava/nio/file/Path;
+      12: new           #184                // class com/terraformersmc/biolith/impl/config/BiolithGeneralConfig
+      15: dup
+      16: invokespecial #185                // Method com/terraformersmc/biolith/impl/config/BiolithGeneralConfig."<init>":()V
+      19: ldc           #184                // class com/terraformersmc/biolith/impl/config/BiolithGeneralConfig
+      21: aload_0
+      22: getfield      #89                 // Field generalConfigBackupPath:Ljava/nio/file/Path;
+      25: invokestatic  #187                // Method loadConfig:(Ljava/nio/file/Path;Ljava/lang/Object;Ljava/lang/Class;Ljava/nio/file/Path;)Ljava/lang/Object;
+      28: checkcast     #184                // class com/terraformersmc/biolith/impl/config/BiolithGeneralConfig
+      31: putfield      #182                // Field generalConfig:Lcom/terraformersmc/biolith/impl/config/BiolithGeneralConfig;
+      34: aload_0
+      35: getfield      #182                // Field generalConfig:Lcom/terraformersmc/biolith/impl/config/BiolithGeneralConfig;
+      38: areturn
+
+  static {};
+    Code:
+       0: new           #190                // class com/google/gson/GsonBuilder
+       3: dup
+       4: invokespecial #191                // Method com/google/gson/GsonBuilder."<init>":()V
+       7: getstatic     #197                // Field com/google/gson/FieldNamingPolicy.LOWER_CASE_WITH_UNDERSCORES:Lcom/google/gson/FieldNamingPolicy;
+      10: invokevirtual #201                // Method com/google/gson/GsonBuilder.setFieldNamingPolicy:(Lcom/google/gson/FieldNamingPolicy;)Lcom/google/gson/GsonBuilder;
+      13: invokevirtual #205                // Method com/google/gson/GsonBuilder.setPrettyPrinting:()Lcom/google/gson/GsonBuilder;
+      16: invokevirtual #209                // Method com/google/gson/GsonBuilder.create:()Lcom/google/gson/Gson;
+      19: putstatic     #132                // Field GSON:Lcom/google/gson/Gson;
+      22: return
+}
