@@ -218,9 +218,21 @@ public final class CaravanService {
             if (miss <= 0 || wantFrom.getOrDefault(k, 0) > 0) continue; // falta em casa também: não manda
             int spare = from.stockpile().count(k) - Math.max(KEEP, reserveFrom.getOrDefault(k, 0));
             int n = Math.min(room, Math.min(miss, spare));
-            if (n <= 0) continue;
-            out.merge(k, n, Integer::sum);
-            room -= n;
+            if (n > 0) {
+                out.merge(k, n, Integer::sum);
+                room -= n;
+                miss -= n;
+            }
+            // Falta carvão vegetal para as naves: carvão mineral serve igual (ShipSupply aceita os dois).
+            if (k.equals(dev.aetherfall.lwe.sim.economy.PortReserve.CHARCOAL) && miss > 0 && room > 0) {
+                Key coal = dev.aetherfall.lwe.sim.economy.PortReserve.COAL;
+                int coalSpare = from.stockpile().count(coal) - Math.max(KEEP, reserveFrom.getOrDefault(coal, 0));
+                int c = Math.min(room, Math.min(miss, coalSpare));
+                if (c > 0) {
+                    out.merge(coal, c, Integer::sum);
+                    room -= c;
+                }
+            }
         }
         // Comida para quem está com fome, sem deixar a casa abaixo da reserva.
         if (room > 0 && sim.reserveDays(to) < HUNGRY_DAYS && sim.reserveDays(from) > FOOD_KEEP_DAYS + 1) {

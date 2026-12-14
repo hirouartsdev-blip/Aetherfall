@@ -231,6 +231,7 @@ public final class LweServer {
         woodCandidates.values().forEach(m -> allNeeded.addAll(m.values()));
         // Reserva dos níveis (flechas, ferro...): também precisa de receita para a vila fabricar (item 3.7).
         for (var tier : dev.aetherfall.lwe.sim.settlement.SettlementTier.values()) allNeeded.addAll(tier.supplies().keySet());
+        allNeeded.add(dev.aetherfall.lwe.sim.economy.PortReserve.CHARCOAL); // carvão das naves (madeira na fornalha)
         MaterialBooks.Result mats = MaterialBooks.resolve(allNeeded, base, server.getRecipeManager(), server.registryAccess());
         java.util.Map<Key, java.util.Map<Key, Key>> woods = new java.util.LinkedHashMap<>();
         woodCandidates.forEach((log, pal) -> {
