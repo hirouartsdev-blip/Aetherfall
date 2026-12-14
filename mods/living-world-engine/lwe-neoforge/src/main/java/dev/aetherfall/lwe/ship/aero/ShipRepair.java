@@ -23,19 +23,21 @@ import java.util.UUID;
 /**
  * Reparo da nave: a tripulação que não está no timão nem no canhão conserta os blocos que faltam, comparando
  * a nave com o projeto guardado na montagem. Cada conserto leva tempo ({@code ships.repairSeconds}) e gasta
- * material de reparo; o tripulante tem de ir até o bloco, subindo pelo casco ou pelo balão se for preciso.
- * Nave caída (destroço) não é consertada.
+ * material de reparo. Como um jogador: o tripulante anda pelo convés até um lugar de onde o bloco está ao alcance
+ * da mão ({@link #REACH} blocos) e conserta dali. Não sobe voando: o que ninguém alcança do convés (o alto do
+ * balão, por baixo do casco) fica sem conserto até a nave ancorar. Nave caída (destroço) não é consertada.
  */
 final class ShipRepair {
     /** Blocos do projeto conferidos por chamada (a cada 5 ticks): a nave inteira em poucos segundos. */
     static final int SCAN_PER_CALL = 96;
-    /** Perto disso (ao quadrado) do ponto de trabalho, o tripulante está trabalhando. */
-    static final double AT_WORK = 0.25;
+    /** Alcance da mão, o mesmo do jogador no modo sobrevivência (dos olhos ao centro do bloco). */
+    static final double REACH = 4.5;
 
     static final class Job {
         final int index;
         final BlockPos stand;
         int progress;
+        int walking;
 
         Job(int index, BlockPos stand) {
             this.index = index;
@@ -70,7 +72,7 @@ final class ShipRepair {
      * verdadeiro quando está indo, trabalhando ou descendo de volta.
      */
     static boolean work(ServerLevel level, AeroShip ship, CivilianBody b, UUID who, BlockPos deckSpot) {
-        if (b.catching()) return true; // escorregou: termina de subir de volta antes de qualquer coisa
+        if (b.climbing()) b.setClimb(null); // nada de subir voando: quem ficou pendurado (versão antiga) volta a ter peso
         Job job = ship.jobs.get(who);
         if (job != null && !ship.damaged.contains(job.index)) {
             ship.jobs.remove(who);
@@ -80,28 +82,17 @@ final class ShipRepair {
             job = pick(level, ship, b);
             if (job != null) ship.jobs.put(who, job);
         }
-        if (job == null) {
-            // Nada a consertar: se está pendurado em algum lugar, desce até o convés e volta a andar.
-            if (b.climbing()) {
-                Vec3 back = ShipCrew.at(level, ship, deckSpot);
-                if (back == null) return true;
-                b.setDuty(back, null);
-                b.setClimb(back);
-                if (b.distanceToClimbSqr() < AT_WORK) b.setClimb(null);
-                return true;
-            }
-            return false;
-        }
+        if (job == null) return false;
 
-        Vec3 stand = ShipCrew.at(level, ship, job.stand);
         Vec3 target = ShipCrew.center(level, ship, ship.designPos.get(job.index));
-        if (stand == null || target == null) return true;
-        b.setDuty(stand, target);
-        b.setClimb(stand);
-        if (b.distanceToClimbSqr() > AT_WORK) {
+        if (target == null) return true;
+        // Anda pelo convés (pelo mapa da nave, como na folga) até o lugar de onde alcança o bloco.
+        if (!ShipLife.station(level, ship, b, job.stand, target)) {
             ship.status = b.getName().getString() + " indo consertar a nave";
+            if (++job.walking > 400) { ship.jobs.remove(who); job.walking = 0; } // 20 s sem chegar: escolhe outro
             return true;
         }
+        if (b.getEyePosition().distanceTo(target) > REACH + 0.5) return true; // ainda ajeitando o passo
         job.progress += 5;
         if (job.progress % 20 == 0) {
             b.triggerAnim("action", "attack");
@@ -139,9 +130,16 @@ final class ShipRepair {
         return true;
     }
 
-    /** O conserto mais importante que ninguém pegou: controles e motor, depois o balão, depois o resto. */
+    /**
+     * O conserto mais importante que ninguém pegou e que dá para alcançar do convés: controles e motor, depois o
+     * balão, depois o resto; entre os de mesma prioridade, o mais perto.
+     */
     @Nullable
     private static Job pick(ServerLevel level, AeroShip ship, CivilianBody b) {
+        ShipWalk.Grid g = ShipWalk.grid(level, ship, level.getGameTime());
+        var body = AeroShips.body(level, ship).orElse(null);
+        if (g == null || body == null) return null;
+        Vec3 me = body.logicalPose().transformPositionInverse(b.position());
         Set<Integer> taken = new HashSet<>();
         for (Job j : ship.jobs.values()) taken.add(j.index);
         Job best = null;
@@ -151,15 +149,28 @@ final class ShipRepair {
             BlockPos p = ship.designPos.get(i);
             BlockState have = level.getBlockState(p);
             if (!have.isAir() && !have.canBeReplaced()) continue; // outro bloco no lugar: não arranca
-            BlockPos stand = standFor(level, ship, p);
-            if (stand == null) continue;
-            Vec3 w = ShipCrew.center(level, ship, p);
-            double dist = w == null ? 1000 : w.distanceTo(b.position());
-            double score = priority(ship, i) * 1000 + dist;
+            BlockPos stand = reachFrom(g, p, me);
+            if (stand == null) continue; // ninguém alcança daqui do convés
+            double score = priority(ship, i) * 1000 + stand.distToCenterSqr(me.x, me.y, me.z);
             if (score < bestScore) {
                 bestScore = score;
                 best = new Job(i, stand);
             }
+        }
+        return best;
+    }
+
+    /** Lugar andável do convés de onde o bloco fica ao alcance da mão (o mais perto de quem vai), ou nulo. */
+    @Nullable
+    static BlockPos reachFrom(ShipWalk.Grid g, BlockPos p, Vec3 me) {
+        BlockPos best = null;
+        double bd = Double.MAX_VALUE;
+        for (BlockPos c : g.cells) {
+            if (c.equals(p) || c.above().equals(p)) continue; // não fica de pé dentro do buraco que vai tapar
+            double ex = c.getX() + 0.5 - (p.getX() + 0.5), ey = c.getY() + 1.62 - (p.getY() + 0.5), ez = c.getZ() + 0.5 - (p.getZ() + 0.5);
+            if (ex * ex + ey * ey + ez * ez > REACH * REACH) continue;
+            double d = c.distToCenterSqr(me.x, me.y, me.z);
+            if (d < bd) { bd = d; best = c; }
         }
         return best;
     }
@@ -183,21 +194,6 @@ final class ShipRepair {
         if (id.contains("propeller") || id.contains("bearing") || id.contains("redstone_link")) return 0;
         if (id.contains("envelope")) return 1;
         return 2;
-    }
-
-    /** Onde ficar para consertar: um espaço livre colado no bloco (de preferência em cima ou do lado). */
-    @Nullable
-    private static BlockPos standFor(ServerLevel level, AeroShip ship, BlockPos p) {
-        Direction[] order = {Direction.UP, Direction.NORTH, Direction.SOUTH, Direction.EAST, Direction.WEST, Direction.DOWN};
-        for (Direction d : order) {
-            BlockPos q = p.relative(d);
-            if (level.getBlockState(q).isAir() && level.getBlockState(q.above()).isAir()) return q;
-        }
-        for (Direction d : order) {
-            BlockPos q = p.relative(d);
-            if (level.getBlockState(q).isAir()) return q;
-        }
-        return null;
     }
 
     /** Teste do administrador: arranca {@code n} blocos ao acaso (nunca o timão nem o canhão). */

@@ -990,8 +990,9 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
             setXxa(0);
             // Ajuste fino: chega no ponto exato de lado, sem virar o corpo, respeitando colisão (rápido o bastante
             // para acompanhar a nave virando).
-            if (d2 > 0.0025) {
-                double len = Math.sqrt(d2), k = Math.min(len < 0.5 ? 0.12 : 0.4, len) / len;
+            // Só com o pé no chão e no passo de quem anda (como o jogador): sem chão embaixo, cai.
+            if (d2 > 0.0025 && onGround()) {
+                double len = Math.sqrt(d2), k = Math.min(len < 0.5 ? 0.12 : 0.2, len) / len;
                 move(net.minecraft.world.entity.MoverType.SELF,
                         new net.minecraft.world.phys.Vec3((dutyPost.x - getX()) * k, 0, (dutyPost.z - getZ()) * k));
             }

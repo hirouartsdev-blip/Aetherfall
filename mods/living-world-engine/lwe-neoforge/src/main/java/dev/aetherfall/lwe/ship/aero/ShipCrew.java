@@ -110,18 +110,6 @@ final class ShipCrew {
             Vec3 deckAt = at(level, ship, ship.post);
             boolean off = deckAt != null && !b.onRope() && !b.climbing() && (b.onGround() && onTerrain(level, b)
                     || b.position().distanceToSqr(deckAt) > 40 * 40 || b.getY() < deckAt.y - 6);
-            if (off && b.tickCount < 80 && !free.isEmpty()) {
-                // Corpo recém-criado (nave montada agora, servidor reiniciado) que escorregou na hora: a física da
-                // nave ainda estava assentando. Volta para o convés em vez de contar como queda.
-                Vec3 back = at(level, ship, free.get(Math.floorMod(id.hashCode(), free.size())));
-                if (back != null) {
-                    b.teleportTo(back.x, back.y, back.z);
-                    b.setDeltaMovement(Vec3.ZERO);
-                    b.fallDistance = 0;
-                    LivingWorld.LOG.info("Living World: nave {}: {} escorregou ao aparecer; volta para o convés", ship.id, b.getName().getString());
-                    continue;
-                }
-            }
             if (off && (b.onGround() && onTerrain(level, b) || b.position().distanceToSqr(deckAt) > 40 * 40)) {
                 ship.fallen.add(id);
                 b.setDuty(null, null);
