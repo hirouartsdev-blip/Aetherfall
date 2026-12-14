@@ -752,6 +752,16 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
         // Posto no convés: fica preso à nave e acompanha ela a cada tick (ver ShipFrame).
         this.dutyFrame = post == null ? null : dev.aetherfall.lwe.ship.aero.ShipFrame.capture(this, post);
         if (post != null) setActivity(Activity.WORK);
+        else {
+            // Sem posto (caiu da nave, foi dispensado): solta qualquer escalada e volta a ter peso. Quem estava se
+            // espremendo pelo convés ou subindo para consertar ficava sem gravidade e flutuava no ar quando a nave
+            // sumia de baixo dele (nave virando rápido ou servidor atrasado).
+            if (climbTarget != null) setClimb(null);
+            catching = false;
+            clinging = false;
+            noPhysics = false;
+            setNoGravity(false);
+        }
     }
 
     /**
