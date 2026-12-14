@@ -178,6 +178,12 @@ O dono não quer guerra toda hora. Regras para todo o sistema:
   **LGPL-3.0** (permite usar a API dele; não copiar código para dentro do nosso). É uma **versão
   personalizada do dono** ("hiro"): a classe do dragão tem campos `hiroHomePatrolCenter` e `hiroTamedMode`.
   **Perguntar ao dono o que essas mudanças fazem antes de depender delas.**
+- **Como pegar o jar:** na raiz do repositório,
+  `python3 -I docs/living-world-engine/ferramentas/baixar_mods_do_pack.py /tmp/mods IceAndFireCE`
+  (baixa do zip do pack no Google Drive, listado em `launcher-go/manifest.json`; testado em 2026-12-14). O
+  ambiente precisa liberar `drive.usercontent.google.com`. **O código-fonte da modificação não está no
+  repositório**: só o jar compilado. Dá para ler as classes com `javap`, mas o porquê das mudanças só o dono
+  sabe.
 - Depende de `uranus-2.4` (biblioteca dos mesmos autores). Também há `iceandfirexbettercombat`.
 - Criaturas (`iceandfire:`): `fire_dragon`, `ice_dragon`, `lightning_dragon`, `black_frost_dragon`,
   `troll`, `cyclops`, `hydra`, `gorgon`, `siren`, `sea_serpent`, `cockatrice`, `deathworm`, `amphithere`,
