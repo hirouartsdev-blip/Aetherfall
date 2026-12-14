@@ -32,6 +32,9 @@ public final class TestPlayers {
         };
         Connection connection = new Connection(PacketFlow.SERVERBOUND);
         new EmbeddedChannel(connection);
+        // Combina todos os canais dos mods com a conexão falsa (senão um mod do pack que manda dados ao jogador que
+        // entra, como o Accessories, derruba a entrada: "Payload ... may not be sent to the client").
+        net.neoforged.neoforge.network.registration.NetworkRegistry.configureMockConnection(connection);
         server.getPlayerList().placeNewPlayer(connection, p, cookie);
         p.teleportTo(level, at.x, at.y, at.z, 0, 0);
         p.getAbilities().invulnerable = true;
