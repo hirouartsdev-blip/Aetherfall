@@ -70,6 +70,8 @@ class CaravanTest {
         // 450 blocos a 90 por hora: umas 5 horas para ir e 5 para voltar.
         travel(p.w(), 200, 12_000);
         assertTrue(p.town().stockpile().count(COBBLE) >= 64, "a pedra chegou");
+        assertTrue(p.w().chronicle().book().entries().stream().anyMatch(x -> x.kind() == dev.aetherfall.lwe.sim.chronicle.NewsKind.TRADE_ROUTE),
+                "a rota nova entrou na crônica");
         assertTrue(events.stream().anyMatch(e -> e instanceof CaravanEvents.Arrived), "chegou");
         assertTrue(events.stream().anyMatch(e -> e instanceof CaravanEvents.Ended), "voltou para casa");
         assertTrue(p.w().caravans().book().all().isEmpty());

@@ -138,6 +138,7 @@ public final class WorldSim {
         scheduler.register("livingworld:caravan-council", 1000, 47, caravans::councilSlice);
         this.diplomacyService = new dev.aetherfall.lwe.sim.diplomacy.DiplomacyService(this, data.relations);
         scheduler.register("livingworld:diplomacy", 1000, 53, diplomacyService::slice);
+        new dev.aetherfall.lwe.sim.diplomacy.ChronicleBridge(this); // caravanas e diplomacia na crônica
         scheduler.register("livingworld:rumor-gc", SimTime.TICKS_PER_DAY, 101, (tick, budget) -> {
             data.rumors.collectGarbage();
             return true;

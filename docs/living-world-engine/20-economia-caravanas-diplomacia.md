@@ -184,6 +184,7 @@ entram em trégua no primeiro dia.
 
 ## Testes
 
+- A crônica (outra sessão) recebe: rota de caravana nova, caravana atacada, patrulha, refugiados, trégua, paz, aliança, tensão e conquista (`ChronicleBridge`).
 - Simulação (JUnit, `./gradlew :lwe-sim:test`): `DepotTest` (5), `CaravanTest` (6), `DiplomacyTest` (11), `ArrowTest` (1), `FishingEconomyTest` (2) e o
   `WarTest` ajustado (guerra declarada antes do ataque). Todos passam.
 - Dentro do jogo (GameTest, `./gradlew :lwe-neoforge:runGameTestServer`): `EconomyGameTests` — depósito com doação,

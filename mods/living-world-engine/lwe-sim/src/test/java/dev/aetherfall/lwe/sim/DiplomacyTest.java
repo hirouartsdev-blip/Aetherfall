@@ -103,6 +103,7 @@ class DiplomacyTest {
         assertTrue(events.stream().anyMatch(e -> e instanceof DiplomacyEvents.TruceAgreed));
         assertTrue(events.stream().anyMatch(e -> e instanceof DiplomacyEvents.TalksStarted));
         assertTrue(events.stream().anyMatch(e -> e instanceof DiplomacyEvents.PeaceMade));
+        assertTrue(w.chronicle().book().entries().stream().anyMatch(x -> x.text().contains("fizeram as pazes")), "a paz entrou na crônica");
         // Tempo mínimo de paz: mesmo com queixas novas, não há guerra nos dias seguintes (10 / 3 dias com intensidade 3).
         int peaceDay = day;
         for (int i = 0; i < 3; i++) w.diplomacyService().grieve(VILLAGER_LEAGUE, ILLAGER_EMPIRE, Motive.CARAVAN_ATTACKED, 35, day * DAY);
