@@ -163,7 +163,7 @@ class CombatTacticsTest {
         // Longe demais.
         assertFalse(ShieldSense.aimedAt(1, 0, 0, 40, 0, 0));
         var s = new ShieldSense.Sense(true, false, false, true, true, false);
-        assertTrue(ShieldSense.raise(s, false, false), "besta apontada: escudo, mesmo podendo bater");
+        assertTrue(ShieldSense.raise(s), "besta apontada: escudo, mesmo podendo bater");
     }
 
     @Test
@@ -179,11 +179,13 @@ class CombatTacticsTest {
     @Test
     void shieldComesDownToCounterAndStaysDownWhenAnAxeDisabledIt() {
         var close = new ShieldSense.Sense(false, false, true, false, true, false);
-        assertTrue(ShieldSense.raise(close, false, false), "inimigo vai bater e eu ainda não posso: escudo");
+        assertTrue(ShieldSense.raise(close), "inimigo vai bater e eu ainda não posso: escudo");
+        // Inimigo chegando mas ainda fora do alcance: segura o escudo (não baixa para um golpe que não alcança).
+        assertTrue(ShieldSense.raise(new ShieldSense.Sense(false, false, true, true, false, false)));
         var counter = new ShieldSense.Sense(false, false, true, true, true, false);
-        assertFalse(ShieldSense.raise(counter, true, true), "posso bater: baixa e contra-ataca");
+        assertFalse(ShieldSense.raise(counter), "posso bater: baixa e contra-ataca");
         var axed = new ShieldSense.Sense(true, true, true, false, true, true);
-        assertFalse(ShieldSense.raise(axed, true, true), "machado desligou o escudo");
+        assertFalse(ShieldSense.raise(axed), "machado desligou o escudo");
         // Vanilla: escudo cobre o golpe de frente, não o das costas.
         assertTrue(ShieldSense.covers(1, 0, -1, 0));
         assertFalse(ShieldSense.covers(1, 0, 1, 0));

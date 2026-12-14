@@ -1,0 +1,89 @@
+package dev.aetherfall.lwe.combat;
+
+import dev.aetherfall.lwe.entity.CivilianBody;
+import dev.aetherfall.lwe.sim.combat.CombatStyle;
+import dev.aetherfall.lwe.sim.combat.Formation;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.ai.memory.MemoryModuleType;
+import net.minecraft.world.entity.ai.memory.WalkTarget;
+import net.minecraft.world.phys.Vec3;
+import net.tslat.smartbrainlib.util.BrainUtils;
+import org.jetbrains.annotations.Nullable;
+
+/**
+ * Entrada do combate tático no corpo: o corpo chama {@link #tick} uma vez por tick e pergunta {@link #movesOnItsOwn}
+ * antes de correr atrás do alvo (quem está em formação, o besteiro e o Goblin no enxame andam pelo combate tático).
+ */
+public final class CombatBrain {
+    private CombatBrain() {}
+
+    public static void tick(CivilianBody b) {
+        if (!(b.level() instanceof ServerLevel level)) return;
+        CombatState st = b.combat;
+        if (!dev.aetherfall.lwe.core.LweConfig.COMBAT_TACTICS.get()) {
+            st.clearOrder();
+            ShieldReflex.tick(b, st);
+            return;
+        }
+        ShieldReflex.tick(b, st);
+        SquadArcher.tick(b, st, level);
+        var style = CombatRoles.style(b);
+        if (style == CombatStyle.SWARM) Brawlers.goblin(b, st, level);
+        else if (style == CombatStyle.BRUTE) Brawlers.ogre(b, st, level);
+        if (b.tickCount % 10 == 3 && b.getTarget() != null) dev.aetherfall.lwe.compat.SimplySwordsCompat.tick(b, level);
+        if (st.slot != null && !st.inFormation(level.getGameTime())) st.clearOrder();
+    }
+
+    /** O combate tático decide para onde este corpo anda agora (não corre direto para o alvo). */
+    public static boolean movesOnItsOwn(CivilianBody b) {
+        return goal(b) != null;
+    }
+
+    /** Para onde andar e com que pressa ({@code [x, y, z, velocidade]}), ou nulo para a luta comum. */
+    @Nullable
+    static double[] goal(CivilianBody b) {
+        if (!dev.aetherfall.lwe.core.LweConfig.COMBAT_TACTICS.get()) return null;
+        CombatState st = b.combat;
+        long now = b.level().getGameTime();
+        LivingEntity t = b.getTarget();
+        if (st.inFormation(now)) {
+            Vec3 s = st.slot;
+            double d = Math.sqrt(b.distanceToSqr(s));
+            // Na parede/roda, inimigo chegando perto do lugar (3 blocos): dá um passo, bate e volta. Mais longe que isso,
+            // não sai correndo atrás dele: segura a formação.
+            boolean fightingHere = t != null && t.isAlive() && t.distanceToSqr(s) < 3.2 * 3.2 && d < 2.5;
+            if (fightingHere && st.role != Formation.Role.RANGED) return null;
+            if (d < 0.6 && st.shape != Formation.WEDGE) return new double[] {s.x, s.y, s.z, 0}; // parado no lugar
+            float speed = st.shape == Formation.RETREAT ? 0.8f : d > 5 ? 1.25f : 1.0f;
+            return new double[] {s.x, s.y, s.z, speed};
+        }
+        if (t == null || !t.isAlive()) return null;
+        if (CombatRoles.ranged(b)) {
+            Vec3 keep = SquadArcher.keepDistance(b, t);
+            return keep == null ? new double[] {b.getX(), b.getY(), b.getZ(), 0} : new double[] {keep.x, keep.y, keep.z, 1.1};
+        }
+        if (CombatRoles.style(b) == CombatStyle.SWARM) {
+            Vec3 g = Brawlers.swarmGoal(b, t);
+            if (g != null) return new double[] {g.x, g.y, g.z, 1.25};
+        }
+        return null;
+    }
+
+    /** Põe o destino na memória do cérebro (usado pelo comportamento {@code TacticalMove}). */
+    public static void applyGoal(CivilianBody b) {
+        double[] g = goal(b);
+        if (g == null) return;
+        if (g[3] <= 0) {
+            BrainUtils.clearMemory(b, MemoryModuleType.WALK_TARGET);
+            b.getNavigation().stop();
+            // Parado no lugar: olha para onde a formação manda.
+            if (b.getTarget() == null && b.combat.inFormation(b.level().getGameTime())) {
+                b.setYHeadRot(b.combat.slotFace);
+                b.setYBodyRot(b.combat.slotFace);
+            }
+            return;
+        }
+        BrainUtils.setMemory(b, MemoryModuleType.WALK_TARGET, new WalkTarget(new Vec3(g[0], g[1], g[2]), (float) g[3], 0));
+    }
+}

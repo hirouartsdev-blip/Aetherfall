@@ -50,25 +50,24 @@ public final class ShieldSense {
         return cx * cx + cy * cy + cz * cz < radius * radius;
     }
 
-    /** O que o corpo enxerga neste tick. */
+    /**
+     * O que o corpo enxerga neste tick.
+     *
+     * @param meleeThreatClose inimigo de perto que vai bater (o disciplinado conta também quem está chegando)
+     * @param targetInReach    o próprio alvo está ao alcance do golpe agora
+     */
     public record Sense(boolean aimedAt, boolean projectile, boolean meleeThreatClose, boolean canStrike,
                         boolean targetInReach, boolean disabled) {}
 
-    /**
-     * Levantar ({@code true}) ou baixar o escudo.
-     *
-     * @param defensive estilo disciplinado (Villager): segura o escudo também enquanto espera o inimigo chegar
-     */
-    public static boolean raise(Sense s, boolean raisedNow, boolean defensive) {
+    /** Levantar ({@code true}) ou baixar o escudo. */
+    public static boolean raise(Sense s) {
         if (s.disabled()) return false;
         // Flecha vindo ou besta apontada: escudo na hora, mesmo que pudesse bater.
         if (s.projectile() || s.aimedAt()) return true;
         // Contra-ataque: pode bater e o alvo está ao alcance.
         if (s.canStrike() && s.targetInReach()) return false;
-        // Inimigo de perto e o golpe dele vem antes do meu.
-        if (s.meleeThreatClose()) return true;
-        // Esperando o inimigo chegar: o disciplinado segura o escudo; o agressivo baixa para avançar mais rápido.
-        return defensive && raisedNow && s.targetInReach();
+        // Inimigo de perto (ou chegando, para o disciplinado) e o meu golpe não está pronto ou não alcança.
+        return s.meleeThreatClose();
     }
 
     /**

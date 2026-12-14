@@ -62,6 +62,11 @@ public final class LweConfig {
     public static final ModConfigSpec.IntValue FOUNDING_PLAYER_MIN;
     public static final ModConfigSpec.IntValue FOUNDING_PLAYER_MAX;
     public static final ModConfigSpec.IntValue ENGAGE_LEASH;
+    // Combate tático (formações, escudo, bando Goblin, Ogro, Simply Swords)
+    public static final ModConfigSpec.BooleanValue COMBAT_TACTICS;
+    public static final ModConfigSpec.BooleanValue GOBLIN_LOOT;
+    public static final ModConfigSpec.BooleanValue SIMPLY_SWORDS_ARMS;
+    public static final ModConfigSpec.BooleanValue SIMPLY_SWORDS_ABILITIES;
 
     static {
         ModConfigSpec.Builder b = new ModConfigSpec.Builder();
@@ -182,6 +187,18 @@ public final class LweConfig {
                 .defineInRange("engageLeash", 192, 16, 1024);
         REPAIR_SECONDS = b.comment("Segundos de trabalho de um tripulante para consertar um bloco da nave.")
                 .defineInRange("repairSeconds", 5, 1, 300);
+        b.pop();
+
+        b.comment("Combate tático: formações de Villagers e Pillagers, escudo, bando Goblin e Ogro").push("combat");
+        COMBAT_TACTICS = b.comment("Grupos de 3+ Villagers ou Pillagers fazem formação (parede de escudos, roda, cerco, recuo);",
+                "besteiros atiram de trás; Goblins atacam em bando e fogem; Ogros fazem investida. Desligado: luta simples",
+                "(o escudo continua levantando).").define("tactics", true);
+        GOBLIN_LOOT = b.comment("Goblins lutadores catam do chão itens que ninguém jogou (cai de volta se o Goblin morrer).")
+                .define("goblinLoot", true);
+        SIMPLY_SWORDS_ARMS = b.comment("Com o Simply Swords instalado: veteranos e campeões usam armas dele, pela facção e pelo nível.")
+                .define("simplySwordsArms", true);
+        SIMPLY_SWORDS_ABILITIES = b.comment("Com o Simply Swords instalado: NPCs usam os efeitos e habilidades especiais das armas.")
+                .define("simplySwordsAbilities", true);
         b.pop();
 
         SPEC = b.build();

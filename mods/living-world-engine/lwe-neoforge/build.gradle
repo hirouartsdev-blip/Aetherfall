@@ -76,6 +76,8 @@ dependencies {
     compatJars 'maven.modrinth:curios:8lywiRts'
     // Naves no papel desenhadas de longe: API de render do Distant Horizons 3.3.x (LGPL; o pack usa 3.3.4-cubic).
     compatJars 'maven.modrinth:distanthorizons:9w34y8ai'
+    // Combate tático: Simply Swords 1.70.2 (a versão do Aetherfall). Só a API pública (armas e habilidades em NPCs).
+    compatJars 'maven.modrinth:bK3Ubu9p:nS0Yahr5'
 }
 // Mods do teste dos magos (só na pasta run-magic, nunca no jar do mod).
 configurations { magicMods { transitive = false } }

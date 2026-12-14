@@ -41,6 +41,9 @@ public final class LookoutArcher {
         int calm;             // ticks sem alvo
         boolean armed;        // trocou para a arma
         boolean gaveWeapon;   // a arma na mão esquerda fui eu que dei
+
+        /** Ticks puxando/carregando (0 = não está mirando): o escudo de quem é alvo levanta (combate tático). */
+        public int charge() { return charge; }
     }
 
     /** Este NPC é vigia: luneta na mão principal, ou trocou para a arma no meio da luta. */
