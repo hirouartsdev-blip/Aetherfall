@@ -98,6 +98,8 @@ public final class AeroShip {
     long alarmUntil;
     /** Desde quando (tick) a nave está sem tripulação e fora do mundo carregado; 0 = não está. */
     public long orphanSince;
+    /** Até quando o porto amigo não tinha o que faltava (bala): não insiste. */
+    transient long supplyDryUntil;
     /** Lado em que o capitão está virando (+1/-1), para não hesitar com o alvo bem atrás. */
     transient int turnDir;
     long lastWatch;
