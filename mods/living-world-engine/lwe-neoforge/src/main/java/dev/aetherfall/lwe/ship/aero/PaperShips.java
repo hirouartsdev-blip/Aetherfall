@@ -57,6 +57,7 @@ final class PaperShips {
             if ((now + s.id) % 20 != 0) continue;
             if (s.paper) fly(level, data, sim, s, now);
             else if (s.auto && s.state == AeroShip.State.CREWED && !stow(level, s, now, false)) keepLoaded(level, s);
+            if (!s.paper) forget(level, data, s, now);
         }
         if (sim != null && now % YARD_EVERY == 0) yard(level, data, sim, now);
         if (now % 40 == 0) sendFar(level, data);
@@ -154,6 +155,23 @@ final class PaperShips {
     /** Mantém o chão embaixo da nave física carregado até ela poder virar registro (antes, ela congelava). */
     private static final net.minecraft.server.level.TicketType<net.minecraft.world.level.ChunkPos> KEEP =
             net.minecraft.server.level.TicketType.create("lwe_ship", java.util.Comparator.comparingLong(net.minecraft.world.level.ChunkPos::toLong), 100);
+
+    /** Dias de jogo que uma nave sem ninguém e fora do mundo carregado ainda fica na lista. */
+    static final long FORGET = 3 * 24000L;
+
+    /**
+     * Nave sem tripulação e sem casco carregado há dias: sai da lista. O casco (se existe) fica onde está, como
+     * destroço que o jogador pode achar; ninguém mais cuida dele. Antes a lista crescia sem parar.
+     */
+    private static void forget(ServerLevel level, ShipsData data, AeroShip s, long now) {
+        boolean orphan = s.crew.isEmpty() && AeroShips.body(level, s).isEmpty();
+        if (!orphan) { if (s.orphanSince != 0) { s.orphanSince = 0; AeroShips.dirty(); } return; }
+        if (s.orphanSince == 0) { s.orphanSince = now; AeroShips.dirty(); return; }
+        if (now - s.orphanSince < FORGET) return;
+        data.ships.remove(s);
+        AeroShips.dirty();
+        LivingWorld.LOG.info("Living World: nave {} ({}) esquecida: sem tripulação e fora do mundo há {} dias", s.id, s.template, (now - s.orphanSince) / 24000);
+    }
 
     private static void keepLoaded(ServerLevel level, AeroShip s) {
         var body = AeroShips.body(level, s);
