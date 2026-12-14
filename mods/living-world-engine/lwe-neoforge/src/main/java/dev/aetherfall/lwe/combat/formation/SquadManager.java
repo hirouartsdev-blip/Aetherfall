@@ -312,6 +312,8 @@ public final class SquadManager {
             level.playSound(null, leader.getX(), leader.getY(), leader.getZ(), SoundEvents.GOAT_HORN_SOUND_VARIANTS.get(variant).value(),
                     leader.getSoundSource(), 2.0f, 1f);
         }
+        dev.aetherfall.lwe.LivingWorld.LOG.info("Living World: {} ({}) manda: {} [{}]", leader.getName().getString(),
+                pillager ? "Pillager" : "Villager", order, label(shape));
         Component msg = Component.literal(leader.getName().getString() + ": " + order).withStyle(pillager
                 ? net.minecraft.ChatFormatting.DARK_RED : net.minecraft.ChatFormatting.GOLD);
         for (ServerPlayer p : level.players()) if (p.distanceToSqr(leader) < 32 * 32) p.displayClientMessage(msg, true);

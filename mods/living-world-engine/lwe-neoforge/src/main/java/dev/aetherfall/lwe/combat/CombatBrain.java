@@ -47,8 +47,13 @@ public final class CombatBrain {
         CombatState st = b.combat;
         long now = b.level().getGameTime();
         LivingEntity t = b.getTarget();
+        // Atirador no alto (morro, muro) com o alvo ao alcance: fica lá em cima atirando, não desce para a formação.
+        if (CombatRoles.ranged(b) && t != null && t.isAlive() && b.getY() - t.getY() >= 1.5 && b.distanceToSqr(t) < 34 * 34)
+            return new double[] {b.getX(), b.getY(), b.getZ(), 0};
         if (st.inFormation(now)) {
             Vec3 s = st.slot;
+            // O lugar dele na formação é lá embaixo, mas ele já está no alto: fica e atira de cima.
+            if (st.role == Formation.Role.RANGED && b.getY() - s.y >= 1.5) return new double[] {b.getX(), b.getY(), b.getZ(), 0};
             double d = Math.sqrt(b.distanceToSqr(s));
             // Na parede/roda, inimigo chegando perto do lugar (3 blocos): dá um passo, bate e volta. Mais longe que isso,
             // não sai correndo atrás dele: segura a formação.

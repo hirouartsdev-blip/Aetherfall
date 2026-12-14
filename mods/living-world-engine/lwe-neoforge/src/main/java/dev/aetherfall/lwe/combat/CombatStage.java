@@ -69,8 +69,9 @@ public final class CombatStage {
     public static CivilianBody fighter(ServerLevel level, Settlement home, Key species, String job, Vec3 at, int veterancy,
                                        @org.jetbrains.annotations.Nullable Boolean crossbow) {
         Persona p = null;
+        String name = name(species, job);
         for (int tries = 0; tries < 40; tries++) {
-            p = sim().createPersona(job, species, home.faction(), DimensionKeys.location(level, at), level.getGameTime()).orElseThrow();
+            p = sim().createPersona(name, species, home.faction(), DimensionKeys.location(level, at), level.getGameTime()).orElseThrow();
             if (crossbow == null || CombatRoles.crossbowmanById(p.id(), species, job) == crossbow) break;
             sim().personas().remove(p.id());
         }
@@ -81,6 +82,22 @@ public final class CombatStage {
         bodies().pin(p.id());
         CivilianBody b = (CivilianBody) bodies().embodyAt(level, p, at).orElseThrow();
         return b;
+    }
+
+    private static int named;
+
+    /** Nome de quem luta na encenação (para a fala do líder e o registro). */
+    static String name(Key species, String job) {
+        String[] v = {"Bento", "Caio", "Davi", "Elias", "Fábio", "Gil", "Hugo", "Ivo"};
+        String[] p = {"Vorg", "Ragan", "Mordo", "Krell", "Sarn", "Dask", "Torv", "Hesk"};
+        String[] g = {"Grub", "Snik", "Zug", "Mik", "Rat", "Fizz", "Nob", "Gax"};
+        int i = named++ % 8;
+        return switch (species.path()) {
+            case "illager" -> (job.equals("scout") ? "Besteiro " : "Soldado ") + p[i];
+            case "goblin" -> g[i];
+            case "ogre" -> "Brutag";
+            default -> (job.equals("champion") ? "Capitão " : "Guarda ") + v[i];
+        };
     }
 
     /** Põe as civilizações das duas facções em guerra (guarda como estava para {@link #clear}). */
@@ -116,13 +133,46 @@ public final class CombatStage {
         int[] vvet = {12, 12, 4, 4, 0, 0};
         // Um besteiro (o último) e o resto de escudo.
         for (int i = 0; i < 6; i++)
-            vs.add(fighter(level, v, Key.lwe("villager"), vjobs[i], ground(level, center.x - 10 - (i % 2) * 2, center.z + (i / 2 - 1) * 2.5),
+            vs.add(fighter(level, v, Key.lwe("villager"), vjobs[i], ground(level, center.x - 11 - (i % 2) * 2, center.z + (i / 2 - 1) * 2.5),
                     vvet[i], i == 0 ? null : i == 5));
         String[] pjobs = {"soldier", "soldier", "soldier", "soldier", "scout", "scout"};
         int[] pvet = {12, 4, 4, 0, 0, 0};
         for (int i = 0; i < 6; i++)
-            ps.add(fighter(level, p, Key.lwe("illager"), pjobs[i], ground(level, center.x + 10 + (i % 2) * 2, center.z + (i / 2 - 1) * 2.5),
+            ps.add(fighter(level, p, Key.lwe("illager"), pjobs[i], ground(level, center.x + 11 + (i % 2) * 2, center.z + (i / 2 - 1) * 2.5),
                     pvet[i], i >= 4 ? null : false));
+        // Começam afastados (22 blocos, além do que os olhos deles alcançam) e já sabendo do inimigo: cada lado forma
+        // a linha e avança, em vez de se trombar de surpresa.
+        engageAll(vs, ps);
+        return List.of(new Side(v, vs), new Side(p, ps));
+    }
+
+    /**
+     * Batalha grande (pedido do dono): de cada lado 10 espadachins com escudo e 5 atiradores (Villager com arco,
+     * Pillager com besta). Começam a 24 blocos, em duas filas de espadas e os atiradores atrás.
+     */
+    public static List<Side> battle(ServerLevel level, Vec3 center) {
+        long now = level.getGameTime();
+        war(GUILD, LEGION, now);
+        Settlement v = camp(level, GUILD, center.add(-40, 0, 0), "Vila da Encenação", SettlementTier.VILLAGE);
+        Settlement p = camp(level, LEGION, center.add(40, 0, 0), "Posto da Encenação", SettlementTier.VILLAGE);
+        List<CivilianBody> vs = new ArrayList<>(), ps = new ArrayList<>();
+        for (int side = 0; side < 2; side++) {
+            int dir = side == 0 ? -1 : 1;
+            Settlement home = side == 0 ? v : p;
+            Key species = Key.lwe(side == 0 ? "villager" : "illager");
+            String sword = side == 0 ? "guard" : "soldier", shooter = side == 0 ? "guard" : "scout";
+            List<CivilianBody> out = side == 0 ? vs : ps;
+            for (int i = 0; i < 10; i++) {
+                double x = center.x + dir * (12 + (i / 5) * 2), z = center.z + (i % 5 - 2) * 2;
+                // O primeiro tem mais experiência: é o líder (patente maior), sem passar de Soldado (arma de uma mão).
+                out.add(fighter(level, home, species, sword, ground(level, x, z), i == 0 ? 5 : 0, false));
+            }
+            // Atiradores num pequeno morro atrás das espadas: atiram de cima, por cima da parede.
+            hill(level, center.x + dir * 18, center.z, dir);
+            for (int i = 0; i < 5; i++)
+                out.add(fighter(level, home, species, shooter, ground(level, center.x + dir * 18.5, center.z + (i - 2) * 2.5), 0, true));
+        }
+        engageAll(vs, ps);
         return List.of(new Side(v, vs), new Side(p, ps));
     }
 
@@ -134,11 +184,41 @@ public final class CombatStage {
         Settlement g = camp(level, CLAN, center.add(40, 0, 0), "Toca da Encenação", SettlementTier.VILLAGE);
         List<CivilianBody> vs = new ArrayList<>(), gs = new ArrayList<>();
         for (int i = 0; i < 4; i++)
-            vs.add(fighter(level, v, Key.lwe("villager"), "guard", ground(level, center.x - 8, center.z + (i - 1.5) * 2), 4, false));
+            vs.add(fighter(level, v, Key.lwe("villager"), "guard", ground(level, center.x - 6, center.z + (i - 1.5) * 2), 4, false));
         for (int i = 0; i < 6; i++)
-            gs.add(fighter(level, g, Key.lwe("goblin"), "warrior", ground(level, center.x + 9 + (i % 3), center.z + (i / 3 - 0.5) * 3), 0));
-        gs.add(fighter(level, g, Key.lwe("ogre"), "warrior", ground(level, center.x + 14, center.z), 4));
+            gs.add(fighter(level, g, Key.lwe("goblin"), "warrior", ground(level, center.x + 6 + (i % 3), center.z + (i / 3 - 0.5) * 3), 0));
+        gs.add(fighter(level, g, Key.lwe("ogre"), "warrior", ground(level, center.x + 10, center.z), 4));
         return List.of(new Side(v, vs), new Side(g, gs));
+    }
+
+    /** Blocos postos pela encenação (o {@link #clear} tira). */
+    private static final List<net.minecraft.core.BlockPos> placed = new ArrayList<>();
+
+    /**
+     * Morro pequeno de grama: topo de 3x13 a 2 blocos de altura, com um degrau de 1 bloco em volta (dá para subir
+     * e descer andando). {@code dir} é o lado do exército (-1 oeste, +1 leste).
+     */
+    static void hill(ServerLevel level, double cx, double cz, int dir) {
+        int x0 = (int) Math.floor(cx), z0 = (int) Math.floor(cz);
+        int y = (int) ground(level, cx, cz).y;
+        for (int dx = -3; dx <= 3; dx++)
+            for (int dz = -8; dz <= 8; dz++) {
+                boolean top = Math.abs(dx) <= 1 && Math.abs(dz) <= 6;
+                boolean step = Math.abs(dx) <= 2 && Math.abs(dz) <= 7;
+                int h = top ? 2 : step ? 1 : 0;
+                for (int k = 0; k < h; k++) {
+                    var pos = new net.minecraft.core.BlockPos(x0 + dx, y + k, z0 + dz);
+                    if (!level.getBlockState(pos).isAir()) continue;
+                    level.setBlockAndUpdate(pos, k == h - 1 ? net.minecraft.world.level.block.Blocks.GRASS_BLOCK.defaultBlockState()
+                            : net.minecraft.world.level.block.Blocks.DIRT.defaultBlockState());
+                    placed.add(pos);
+                }
+            }
+    }
+
+    static void engageAll(List<CivilianBody> a, List<CivilianBody> b) {
+        for (CivilianBody x : a) b.stream().min(java.util.Comparator.comparingDouble(x::distanceToSqr)).ifPresent(x::engage);
+        for (CivilianBody x : b) a.stream().min(java.util.Comparator.comparingDouble(x::distanceToSqr)).ifPresent(x::engage);
     }
 
     /** Apaga tudo o que foi encenado e devolve a diplomacia. */
@@ -151,6 +231,11 @@ public final class CombatStage {
             sim().personas().remove(p.id());
         }
         people.clear();
+        named = 0;
+        LweServer.get().map(l -> l.server().overworld()).ifPresent(level -> {
+            for (var pos : placed) level.setBlockAndUpdate(pos, net.minecraft.world.level.block.Blocks.AIR.defaultBlockState());
+        });
+        placed.clear();
         for (Settlement s : camps) sim().abandonSettlement(s);
         camps.clear();
         for (var e : saved.entrySet()) {
