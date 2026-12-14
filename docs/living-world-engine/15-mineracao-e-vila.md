@@ -468,3 +468,35 @@ Problemas achados e corrigidos:
 Resultado: "Covil Torto" terminou a 1ª casa (cabana de galhos, 2 camas) e começou a 2ª. "Ninho de
 Lama" está erguendo a 1ª. **Ainda lento:** a 2ª casa do Covil Torto ficou 2 dias parada esperando
 terra grossa e tronco de selva (só 1 coletor). O ritmo da coleta para obra é o próximo ajuste.
+
+### Rodadas 2 a 4 no pack (2026-12-13 e 14)
+
+Três povoados: "Ninho de Lama" e "Covil Torto" (Goblins) e "Posto Cinzento" (Pillagers, fundado com
+`/lwe found here livingworld:pillager_legion` no alto de uma montanha). Rodadas de 2 a 3 dias acelerados.
+
+Corrigido:
+1. **Lote ruim travava a obra para sempre.** Agora a obra muda de lote (até 40 tentativas, lotes já
+   recusados ficam marcados) e, se nenhum serve e ainda nada foi colocado, é desfeita: o material volta
+   ao estoque e a vila escolhe outra construção.
+2. **Plantação exigia tronco de carvalho** e por isso Goblins e Pillagers nunca viravam Aldeia. Nova
+   `lwe_ground_farm`: só terra arada, um rego de água e a lavoura, sem cerca nem tronco (pedido do dono).
+3. **Qualquer madeira.** A vila escolhe a madeira que mais tem (estoque mais a mata em volta). Se uma
+   obra fica parada sem a madeira dela, troca o que falta pela madeira que houver, quantas vezes
+   precisar; a parte já entregue fica como está (casa com madeira misturada é permitido).
+4. **Ingrediente "qualquer tronco"** das receitas sai da madeira da região, e a vila prefere a receita
+   cujo material ela consegue produzir.
+5. **Fundação em montanha:** agora a fundação exige que metade do terreno num raio de 28 blocos seja
+   seco e quase plano (desnível até 4), para caber as casas seguintes.
+6. Abóbora, melancia, pedras e minérios de mods contam como terreno natural; raízes e galhos dos
+   addons do Dynamic Trees são intocáveis como árvore.
+7. Estoque cheio joga fora o excedente em vez de travar a coleta.
+
+Resultado:
+- "Covil Torto" fez a roça no chão e **virou Aldeia** (10 moradores, procurando moradia para virar Vila).
+- "Ninho de Lama" mudou a casa travada de lote e já tem 147 de 153 blocos no mundo.
+- "Posto Cinzento" construiu a 1ª casa e manda grupos minerar, mas ficou preso na montanha (a 2ª casa
+  foi desfeita por falta de lote plano). Fundações novas já não aceitam esse terreno.
+
+Nave: a `starter_airship` com tripulação Goblin reabasteceu no Ninho de Lama e chegou ao ponto da
+missão de transporte, mas parou depois de ancorar ("ancora 19 blocos mais alto") e os passageiros não
+desceram em 10 minutos. Pendência da IA das naves ([14](14-pendencias-e-planos.md), item 1).

@@ -122,7 +122,7 @@ final class ShipLife {
             l.act = Act.STROLL;
         }
         boolean ok = plan(level, ship, g, b, l, now);
-        dev.aetherfall.lwe.LivingWorld.LOG.info("Living World: nave {}: {} {} ({} passos até {})", ship.id, b.getName().getString(),
+        dev.aetherfall.lwe.LivingWorld.LOG.debug("Living World: nave {}: {} {} ({} passos até {})", ship.id, b.getName().getString(),
                 switch (l.act) { case RAIL -> "vai olhar pela amurada"; case CHEST -> "vai mexer num baú"; case CHAT -> "vai conversar";
                     default -> "dá uma volta"; }, ok ? l.path.size() : -1, l.goal.toShortString());
         return ok ? l : null;
