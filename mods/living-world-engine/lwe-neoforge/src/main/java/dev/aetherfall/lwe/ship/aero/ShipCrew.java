@@ -32,6 +32,8 @@ import java.util.UUID;
  * Nada empurra a nave: o capitão só mexe nos controles; quem move é a física do Sable e do Aeronautics.
  */
 final class ShipCrew {
+    /** Distância em que o inimigo avistado põe a tripulação nos postos de combate. */
+    static final double BATTLE = 64;
     /** Ao chegar a menos disso (blocos, no plano) do posto o capitão está "no timão". */
     static final double AT_POST = 0.8;
     /** Ao alcance do timão: um capitão novo parava a 0,8x bloco do posto e ficava "indo para o timão" para sempre. */
@@ -154,6 +156,12 @@ final class ShipCrew {
         if (lookout != null) ShipLookout.tick(level, ship, body.get(), lookout, now);
         else if (!gunners.isEmpty()) ShipLookout.selfWatch(level, ship, body.get(), gunners.get(0), now);
         boolean alarm = now < ship.alarmUntil;
+        // Inimigo longe (um Illager lá no chão a 100 blocos): o vigia segue de olho, mas a tripulação não larga o conserto.
+        if (alarm && ship.alarmTarget != null) {
+            var foe0 = level.getEntity(ship.alarmTarget);
+            Vec3 h = at(level, ship, ship.helm);
+            if (foe0 == null || h != null && foe0.position().distanceToSqr(h) > BATTLE * BATTLE) alarm = false;
+        }
         reshuffleIdle(ship, now);
         for (int i = 0; i < gunners.size(); i++) {
             CivilianBody g = gunners.get(i);

@@ -56,9 +56,25 @@ final class PaperShips {
         for (AeroShip s : new ArrayList<>(data.ships)) {
             if ((now + s.id) % 20 != 0) continue;
             if (s.paper) fly(level, data, sim, s, now);
-            else if (s.auto && s.state == AeroShip.State.CREWED) stow(level, s, now, false);
+            else if (s.auto && s.state == AeroShip.State.CREWED && !stow(level, s, now, false)) keepLoaded(level, s);
         }
         if (sim != null && now % YARD_EVERY == 0) yard(level, data, sim, now);
+        if (now % 40 == 0) sendFar(level, data);
+        if (now % 200 == 0) dedupe(level, data);
+    }
+
+    /** Cada jogador recebe as naves no papel ao alcance de vista distante (o cliente com DH as desenha). */
+    private static void sendFar(ServerLevel level, ShipsData data) {
+        for (ServerPlayer pl : level.players()) {
+            List<dev.aetherfall.lwe.ship.far.FarShips.Far> l = new ArrayList<>();
+            for (AeroShip s : data.ships) {
+                if (!s.paper) continue;
+                double d = Math.hypot(s.paperPos.x - pl.getX(), s.paperPos.z - pl.getZ());
+                if (d < dev.aetherfall.lwe.ship.far.FarShips.RANGE)
+                    l.add(new dev.aetherfall.lwe.ship.far.FarShips.Far(s.id, s.template, (float) s.paperPos.x, (float) s.paperPos.y, (float) s.paperPos.z, s.paperYaw));
+            }
+            dev.aetherfall.lwe.ship.far.FarShips.send(pl, l);
+        }
     }
 
     // ------------------------------------------------------------------ nave → registro
@@ -87,12 +103,64 @@ final class PaperShips {
         s.fallen.clear();
         s.jobs.clear();
         s.damaged.clear();
-        SubLevelContainer.getContainer(level).removeSubLevel(sub, SubLevelRemovalReason.REMOVED);
+        // Tira junto o que está preso à nave por junta (o leme do airship é outro sub-level): sobrando sozinho, o
+        // Sable reclama "Sub-level dependency does not exist" toda vez que o chunk carrega.
+        // Só as partes que os blocos da própria nave criaram (o rolamento guarda o "SubLevelID" da peça que gira):
+        // a corrente de ligações do Sable também pega outra nave encostada ou presa por corda.
+        var container = SubLevelContainer.getContainer(level);
+        for (BlockPos dp : s.designPos) {
+            var be = level.getBlockEntity(dp);
+            if (be == null) continue;
+            var tag = be.saveWithoutMetadata(level.registryAccess());
+            if (!tag.hasUUID("SubLevelID")) continue;
+            var part = container.getSubLevel(tag.getUUID("SubLevelID"));
+            if (part != null && part != sub && !isShip(level, part)) container.removeSubLevel(part, SubLevelRemovalReason.REMOVED);
+        }
+        container.removeSubLevel(sub, SubLevelRemovalReason.REMOVED);
         s.paper = true;
         AeroShips.dirty();
         LivingWorld.LOG.info("Living World: nave {} longe dos jogadores: segue no papel em {} {} {} ({} blocos quebrados)",
                 s.id, (int) pos.x, (int) pos.y, (int) pos.z, s.paperBroken.size());
         return true;
+    }
+
+    /** O sub-level é o corpo de alguma nave conhecida? */
+    private static boolean isShip(ServerLevel level, Object sub) {
+        for (AeroShip o : AeroShips.all()) if (AeroShips.body(level, o).orElse(null) == sub) return true;
+        return false;
+    }
+
+    /**
+     * Dois registros apontando para o mesmo corpo (o de uma nave que perdeu o corpo e o plot foi reaproveitado): fica
+     * o mais novo; o antigo sai da lista e a tripulação dele volta a ser gente comum.
+     */
+    private static void dedupe(ServerLevel level, ShipsData data) {
+        java.util.Map<Object, AeroShip> owner = new java.util.HashMap<>();
+        for (AeroShip s : new ArrayList<>(data.ships)) {
+            if (s.paper) continue;
+            Object b = AeroShips.body(level, s).orElse(null);
+            if (b == null) continue;
+            AeroShip prev = owner.putIfAbsent(b, s);
+            if (prev == null) continue;
+            AeroShip old = prev.id < s.id ? prev : s;
+            owner.put(b, prev.id < s.id ? s : prev);
+            data.ships.remove(old);
+            LweServer.get().flatMap(LweServer::embodiment).ifPresent(e -> old.crew.forEach(e::unpin));
+            data.setDirty();
+            LivingWorld.LOG.warn("Living World: nave {} apontava para o corpo da nave {}; registro antigo removido", old.id, owner.get(b).id);
+        }
+    }
+
+    /** Mantém o chão embaixo da nave física carregado até ela poder virar registro (antes, ela congelava). */
+    private static final net.minecraft.server.level.TicketType<net.minecraft.world.level.ChunkPos> KEEP =
+            net.minecraft.server.level.TicketType.create("lwe_ship", java.util.Comparator.comparingLong(net.minecraft.world.level.ChunkPos::toLong), 100);
+
+    private static void keepLoaded(ServerLevel level, AeroShip s) {
+        AeroShips.body(level, s).ifPresent(b -> {
+            var p = b.logicalPose().position();
+            var cp = new net.minecraft.world.level.ChunkPos(BlockPos.containing(p.x(), p.y(), p.z()));
+            level.getChunkSource().addRegionTicket(KEEP, cp, 3, cp);
+        });
     }
 
     // ------------------------------------------------------------------ registro → nave
@@ -152,6 +220,17 @@ final class PaperShips {
         Key dim = DimensionKeys.dimension(level);
         Optional<Key> faction = ShipDirector.faction(sim, s);
 
+        // Nave física inimiga perto (está em combate ou com a corda, por isso não virou registro): este registro é
+        // montado para a luta acontecer de verdade, com canhões e tripulação.
+        if (faction.isPresent() && level.isLoaded(BlockPos.containing(s.paperPos)))
+            for (AeroShip o : data.ships) {
+                if (o.paper || o.state != AeroShip.State.CREWED) continue;
+                Optional<Key> of = ShipDirector.faction(sim, o);
+                var ob = AeroShips.body(level, o).orElse(null);
+                if (ob == null || of.isEmpty() || !ShipDirector.hostile(sim, faction.get(), of.get())) continue;
+                var op = ob.logicalPose().position();
+                if (Math.hypot(op.x() - s.paperPos.x, op.z() - s.paperPos.z) < FIGHT * 1.5 && unstow(level, s)) return;
+            }
         // Combate: outro registro inimigo perto. Cada um atira uma vez por segundo enquanto tiver bala.
         for (AeroShip o : data.ships) {
             if (o == s || !o.paper || faction.isEmpty() || o.paperPos.distanceTo(s.paperPos) > FIGHT) continue;
@@ -256,6 +335,7 @@ final class PaperShips {
                     for (UUID id : m.passengers) {
                         s.crew.remove(id);
                         sim.personas().get(id).ifPresent(p -> sim.movePersona(p, DimensionKeys.location(level, ground)));
+                        ShipDirector.settle(sim, dim, id, ground);
                     }
                     m.passengers.clear();
                     done = true;

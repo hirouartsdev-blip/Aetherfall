@@ -295,6 +295,8 @@ public final class ShipMission {
             LivingWorld.LOG.info("Living World: nave {} chama a tripulação de volta ({} ficam): {}", ship.id, stay.size(),
                     ShipRope.embark(level, ship, stay));
             m.passengers.removeAll(stay);
+            var simNow = dev.aetherfall.lwe.core.LweServer.get().flatMap(dev.aetherfall.lwe.core.LweServer::sim).orElse(null);
+            if (simNow != null) for (UUID id : stay) ShipDirector.settle(simNow, dev.aetherfall.lwe.world.DimensionKeys.dimension(level), id, m.stops.get(m.leg));
             AeroShips.dirty();
             return;
         }

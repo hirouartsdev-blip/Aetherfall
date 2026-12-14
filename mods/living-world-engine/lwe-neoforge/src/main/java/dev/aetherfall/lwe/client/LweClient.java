@@ -34,6 +34,7 @@ public final class LweClient {
     @SubscribeEvent
     public static void setup(net.neoforged.fml.event.lifecycle.FMLClientSetupEvent event) {
         event.enqueueWork(EmfCompat::register);
+        FarShipsClient.init();
     }
 
     /** Troca de pacote de texturas: as texturas montadas do guarda e do Campeão são refeitas. */

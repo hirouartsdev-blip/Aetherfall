@@ -671,6 +671,16 @@ public final class ShipRope {
             abort(level, ship, o, String.format(java.util.Locale.ROOT, "a nave não conseguiu descer (ainda a %.0f blocos da altura de ancorar)", err));
             return;
         }
+        // Quem vai no gancho não consegue parar exatamente na beirada (convés pequeno, gente no caminho): depois de
+        // 1 minuto, perto dela já serve; depois de 2, desiste da descida aqui (antes a nave ficava parada para sempre).
+        if (!o.riderAtEdge && !riderIsCaptain && o.timer > 1200) {
+            Vec3 edge = ShipCrew.at(level, ship, board(ship));
+            if (edge != null && Math.hypot(r.getX() - edge.x, r.getZ() - edge.z) < 1.2 && Math.abs(r.getY() - edge.y) < 1.0) o.riderAtEdge = true;
+            else if (o.timer > 2400) {
+                abort(level, ship, o, name(o.rider) + " não alcançou a portinhola");
+                return;
+            }
+        }
         if ((o.settle > 40 || o.timer > 6000) && (o.riderAtEdge || riderIsCaptain)) {
             o.phase = Phase.RIDER_TO_HOOK;
             o.timer = 0;

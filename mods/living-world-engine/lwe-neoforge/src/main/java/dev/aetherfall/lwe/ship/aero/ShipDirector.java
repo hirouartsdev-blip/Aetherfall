@@ -75,6 +75,25 @@ final class ShipDirector {
             m.leg = 1;
             LivingWorld.LOG.info("Living World: nave {} ({}) sai de {} para atacar {} ({})", ship.id, f.get(), home.name(), t.name(),
                     t.faction().map(Key::toString).orElse("?"));
+        } else if (rope && !friends.isEmpty() && home.residentList().size() >= 10 && level.random.nextFloat() < 0.3f) {
+            // Moradores que vão morar na vila amiga: embarcam como passageiros e descem lá pela corda.
+            Settlement t = friends.get(level.random.nextInt(Math.min(3, friends.size())));
+            m = new ShipMission(ShipMission.Kind.TRANSPORT);
+            m.stops.add(over(level, home, 0));
+            m.stops.add(over(level, t, 0));
+            List<UUID> taken = new ArrayList<>();
+            for (AeroShip o : AeroShips.all()) taken.addAll(o.crew);
+            for (UUID id : home.residentList()) {
+                if (m.passengers.size() >= 2) break;
+                if (taken.contains(id) || home.leader().map(id::equals).orElse(false)) continue;
+                if (sim.personas().get(id).map(Persona::alive).orElse(false)) m.passengers.add(id);
+            }
+            if (m.passengers.isEmpty()) m = null;
+            else {
+                ship.crew.addAll(m.passengers);
+                m.leg = 1;
+                LivingWorld.LOG.info("Living World: nave {} ({}) leva {} morador(es) de {} para morar em {}", ship.id, f.get(), m.passengers.size(), home.name(), t.name());
+            }
         } else if (rope && !friends.isEmpty()) {
             Settlement t = friends.get(level.random.nextInt(Math.min(3, friends.size())));
             m = new ShipMission(ShipMission.Kind.CARGO);
@@ -96,6 +115,16 @@ final class ShipDirector {
         int x = (int) Math.floor(s.center().x()), z = (int) Math.floor(s.center().z());
         int y = level.isLoaded(new net.minecraft.core.BlockPos(x, 64, z)) ? level.getHeight(Heightmap.Types.MOTION_BLOCKING, x, z) : (int) s.center().y();
         return new Vec3(s.center().x(), y + above, s.center().z());
+    }
+
+    /** Quem desceu numa vila passa a morar nela (sai da vila de antes). */
+    static void settle(WorldSim sim, Key dim, UUID id, Vec3 at) {
+        Settlement to = settlementAt(sim, dim, at.x, at.z);
+        if (to == null) return;
+        for (Settlement x : sim.communities().settlements())
+            if (x != to && x.residents().contains(id)) sim.communities().moveOut(x, id);
+        sim.communities().moveIn(to, id);
+        LweServer.get().ifPresent(LweServer::markDirty);
     }
 
     /** A facção da nave: a do capitão (ou do primeiro tripulante que tem uma). */
