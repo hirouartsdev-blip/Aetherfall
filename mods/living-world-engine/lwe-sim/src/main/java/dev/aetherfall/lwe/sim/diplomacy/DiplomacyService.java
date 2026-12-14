@@ -209,17 +209,19 @@ public final class DiplomacyService {
         List<Key> civs = new ArrayList<>(byCiv.keySet());
         for (int i = 0; i < civs.size(); i++) {
             for (int j = i + 1; j < civs.size(); j++) {
-                int overlaps = 0;
+                float w = 0;
                 for (Settlement x : byCiv.get(civs.get(i))) {
                     for (Settlement y : byCiv.get(civs.get(j))) {
                         if (!x.center().dimension().equals(y.center().dimension())) continue;
-                        if (x.center().horizontalDistance(y.center()) < x.radius() + y.radius() + 16) overlaps++;
+                        double reach = x.radius() + y.radius() + 16, d = x.center().horizontalDistance(y.center());
+                        // Quanto mais as terras se sobrepõem, mais a briga: de 2 (só encostam) a 10 por dia.
+                        if (d < reach) w += 2f + 8f * (float) ((reach - d) / reach);
                     }
                 }
-                if (overlaps == 0) continue;
+                if (w <= 0) continue;
                 Key a = civs.get(i), b = civs.get(j);
                 if (status(a, b) == DiplomaticStatus.ALLIED) continue;
-                float w = Math.min(6, 2f * overlaps);
+                w = Math.min(10, w);
                 // A queixa de território é renovada, não empilhada: troca a antiga pela nova.
                 RelationsBook.Bond bond = book.bond(a, b);
                 bond.grievances.removeIf(g -> g.motive() == Motive.TERRITORY);

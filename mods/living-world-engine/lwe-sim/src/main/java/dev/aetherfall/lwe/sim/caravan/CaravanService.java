@@ -167,7 +167,7 @@ public final class CaravanService {
             if (alive(o) == 0) continue;
             Map<Key, Integer> load = load(s, o);
             // Perto vale mais: a mesma carga para uma vila a 900 blocos conta como 70%.
-            float value = prices().value(load) * (float) (1 - 0.3 * dist / config.range());
+            float value = worth(load, o) * (float) (1 - 0.3 * dist / config.range());
             if (value > bestValue) {
                 bestValue = value;
                 best = o;
@@ -192,17 +192,29 @@ public final class CaravanService {
         return n;
     }
 
+    /** Quanto a carga vale para quem recebe: item que falta lá vale mais (preço com falta, até 3×). */
+    public float worth(Map<Key, Integer> load, Settlement to) {
+        float v = 0;
+        for (var e : load.entrySet()) {
+            int have = to.stockpile().count(e.getKey());
+            v += prices().price(e.getKey(), have, have + e.getValue()) * e.getValue();
+        }
+        return v;
+    }
+
     /** O que sobra em {@code from} e falta em {@code to}: material das obras e da reserva, e comida se o outro passa fome. */
     public Map<Key, Integer> load(Settlement from, Settlement to) {
         Map<Key, Integer> out = new LinkedHashMap<>();
+        // demandOf já dá o que FALTA de cada item (obra em andamento e reserva do nível).
         Map<Key, Integer> wantTo = sim.demandOf(to), wantFrom = sim.demandOf(from);
+        Map<Key, Integer> reserveFrom = sim.villages().suppliesFor(from);
         int room = config.maxItems();
         for (var e : wantTo.entrySet()) {
             if (room <= 0) break;
             Key k = e.getKey();
-            int miss = e.getValue() - to.stockpile().count(k);
-            if (miss <= 0) continue;
-            int spare = from.stockpile().count(k) - Math.max(KEEP, wantFrom.getOrDefault(k, 0));
+            int miss = e.getValue();
+            if (miss <= 0 || wantFrom.getOrDefault(k, 0) > 0) continue; // falta em casa também: não manda
+            int spare = from.stockpile().count(k) - Math.max(KEEP, reserveFrom.getOrDefault(k, 0));
             int n = Math.min(room, Math.min(miss, spare));
             if (n <= 0) continue;
             out.merge(k, n, Integer::sum);
