@@ -47,18 +47,20 @@ public final class Building {
             Codec.unboundedMap(Key.CODEC, Codec.INT).optionalFieldOf("delivered", Map.of()).forGetter(b -> b.delivered),
             Stage.CODEC.optionalFieldOf("stage", Stage.PLANNED).forGetter(Building::stage),
             Codec.LONG.optionalFieldOf("started_at", 0L).forGetter(Building::startedAt),
-            World.MAP_CODEC.forGetter(b -> new World(b.placed, b.blocked, b.wood, b.parked))
+            World.MAP_CODEC.forGetter(b -> new World(b.placed, b.blocked, b.wood, b.parked, b.progressSig, b.progressSince))
     ).apply(i, (id, plan, x, y, z, rot, sx, sz, steps, done, needed, delivered, stage, started, w) ->
             new Building(id, plan, x, y, z, rot, sx, sz, steps, done, needed, delivered, stage, started, w.placed(), w.blocked(), w.wood())
-                    .parked(w.parked())));
+                    .parked(w.parked()).progress(w.progressSig(), w.progressSince())));
 
     /** Campos do lado do mundo (no save ficam soltos, junto dos outros: o formato antigo continua valendo). */
-    private record World(int placed, String blocked, Optional<Key> wood, boolean parked) {
+    private record World(int placed, String blocked, Optional<Key> wood, boolean parked, long progressSig, long progressSince) {
         static final com.mojang.serialization.MapCodec<World> MAP_CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
                 Codec.INT.optionalFieldOf("placed", 0).forGetter(World::placed),
                 Codec.STRING.optionalFieldOf("blocked", "").forGetter(World::blocked),
                 Key.CODEC.optionalFieldOf("wood").forGetter(World::wood),
-                Codec.BOOL.optionalFieldOf("parked", false).forGetter(World::parked)
+                Codec.BOOL.optionalFieldOf("parked", false).forGetter(World::parked),
+                Codec.LONG.optionalFieldOf("progress_sig", NO_PROGRESS).forGetter(World::progressSig),
+                Codec.LONG.optionalFieldOf("progress_since", 0L).forGetter(World::progressSince)
         ).apply(i, World::new));
     }
 
@@ -142,6 +144,18 @@ public final class Building {
     public boolean parked() { return parked; }
     public Building parked(boolean v) { parked = v; return this; }
     public long startedAt() { return startedAt; }
+
+    /** Sem registro de progresso ainda (save antigo ou obra nova): a contagem de dias parados começa agora. */
+    public static final long NO_PROGRESS = Long.MIN_VALUE;
+    // Último "retrato" do progresso (passos + entregas) e desde quando ele não muda. Vai no save: sem isso, um
+    // servidor que reinicia todo dia nunca deixava a obra parada somar os dias para trocar de madeira (item 1.4).
+    private long progressSig = NO_PROGRESS;
+    private long progressSince;
+    public long progressSig() { return progressSig; }
+    public long progressSince() { return progressSince; }
+    public Building progress(long sig, long since) { progressSig = sig; progressSince = since; return this; }
+    /** Esquece a contagem (a obra trocou de madeira ou de lote): recomeça do zero na próxima olhada. */
+    public void resetProgress() { progressSig = NO_PROGRESS; progressSince = 0; }
     public Optional<Key> wood() { return wood; }
     public boolean sited() { return y != UNSITED; }
     public Map<Key, Integer> needed() { return needed; }

@@ -21,6 +21,15 @@ public final class WorldData {
     /** Versão atual do esquema. Ao mudar o formato, aumente e registre a migração em {@link #CODEC}. */
     public static final int SCHEMA = 1;
 
+    /** Justiça das vilas e perfil dos jogadores (mundo vivo), guardados juntos. */
+    record Law(dev.aetherfall.lwe.sim.justice.JusticeBook justice, dev.aetherfall.lwe.sim.talk.PlayerBook players) {}
+
+    private static final Codec<Law> LAW = RecordCodecBuilder.create(i -> i.group(
+            dev.aetherfall.lwe.sim.justice.JusticeBook.CODEC.optionalFieldOf("justice").forGetter(l -> java.util.Optional.of(l.justice())),
+            dev.aetherfall.lwe.sim.talk.PlayerBook.CODEC.optionalFieldOf("players").forGetter(l -> java.util.Optional.of(l.players()))
+    ).apply(i, (j, p) -> new Law(j.orElseGet(dev.aetherfall.lwe.sim.justice.JusticeBook::new),
+            p.orElseGet(dev.aetherfall.lwe.sim.talk.PlayerBook::new))));
+
     private static final Codec<WorldData> RAW = RecordCodecBuilder.create(i -> i.group(
             Codec.LONG.fieldOf("seed").forGetter(w -> w.seed),
             Persona.CODEC.listOf().optionalFieldOf("personas", List.of()).forGetter(w -> List.copyOf(w.personas.all())),
@@ -34,9 +43,11 @@ public final class WorldData {
             dev.aetherfall.lwe.sim.chronicle.Chronicle.CODEC.optionalFieldOf("chronicle").forGetter(w -> java.util.Optional.of(w.chronicle)),
             dev.aetherfall.lwe.sim.request.RequestBook.CODEC.optionalFieldOf("requests").forGetter(w -> java.util.Optional.of(w.requests)),
             dev.aetherfall.lwe.sim.explore.ExplorationBook.CODEC.optionalFieldOf("exploration").forGetter(w -> java.util.Optional.of(w.exploration)),
-            dev.aetherfall.lwe.sim.justice.JusticeBook.CODEC.optionalFieldOf("justice").forGetter(w -> java.util.Optional.of(w.justice)),
-            dev.aetherfall.lwe.sim.talk.PlayerBook.CODEC.optionalFieldOf("players").forGetter(w -> java.util.Optional.of(w.players))
-    ).apply(i, (seed, personas, comm, rumors, decrees, dipl, war, exp, trade, chron, req, explo, just, pl) -> {
+            dev.aetherfall.lwe.sim.caravan.CaravanBook.CODEC.optionalFieldOf("caravans").forGetter(w -> java.util.Optional.of(w.caravans)),
+            dev.aetherfall.lwe.sim.diplomacy.RelationsBook.CODEC.optionalFieldOf("relations").forGetter(w -> java.util.Optional.of(w.relations)),
+            // Multas e perfil dos jogadores juntos num campo só (o formato aceita no máximo 16 campos aqui).
+            LAW.optionalFieldOf("law").forGetter(w -> java.util.Optional.of(new Law(w.justice, w.players)))
+    ).apply(i, (seed, personas, comm, rumors, decrees, dipl, war, exp, trade, chron, req, explo, caravans, relations, law) -> {
         WorldData w = new WorldData(seed, comm.orElseGet(Communities::new), rumors.orElseGet(RumorBook::new),
                 new ArrayList<>(decrees), dipl.orElseGet(DiplomacyTable::new),
                 war.orElseGet(dev.aetherfall.lwe.sim.war.WarBook::new),
@@ -45,8 +56,12 @@ public final class WorldData {
         chron.ifPresent(c -> w.chronicle = c);
         req.ifPresent(r -> w.requests = r);
         explo.ifPresent(x -> w.exploration = x);
-        just.ifPresent(x -> w.justice = x);
-        pl.ifPresent(x -> w.players = x);
+        caravans.ifPresent(c -> w.caravans = c);
+        relations.ifPresent(r -> w.relations = r);
+        law.ifPresent(x -> {
+            w.justice = x.justice();
+            w.players = x.players();
+        });
         for (Persona p : personas) w.personas.restore(p);
         return w;
     }));
@@ -74,6 +89,9 @@ public final class WorldData {
     dev.aetherfall.lwe.sim.talk.PlayerBook players = new dev.aetherfall.lwe.sim.talk.PlayerBook();
 
     public dev.aetherfall.lwe.sim.talk.PlayerBook players() { return players; }
+    dev.aetherfall.lwe.sim.caravan.CaravanBook caravans = new dev.aetherfall.lwe.sim.caravan.CaravanBook();
+    dev.aetherfall.lwe.sim.diplomacy.RelationsBook relations = new dev.aetherfall.lwe.sim.diplomacy.RelationsBook();
+
 
     private WorldData(long seed, Communities communities, RumorBook rumors, List<Decree> decrees, DiplomacyTable diplomacy,
                       dev.aetherfall.lwe.sim.war.WarBook war, dev.aetherfall.lwe.sim.work.ExpeditionBook expeditions) {

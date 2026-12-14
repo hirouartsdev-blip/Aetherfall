@@ -92,6 +92,7 @@ public final class SettlementEconomy {
         int[] r = new int[12];
         building(buildings, stock, r, true);
         gathering(farm, stock, survey, demand, hungry, now, random, r);
+        fishing(stock, survey, random, r);
         crafting(farm, stock, demand, r);
         farming(farm, stock, residents, stocked, demand, now, random, r);
         husbandry(farm, stock, survey, hungry, now, random, r);
@@ -151,6 +152,32 @@ public final class SettlementEconomy {
             if (best.regrowthPerDay() > 0f) farm.oweFelling(best.item(), got);
             r[8] += got;
             if (got < n) return; // estoque cheio
+        }
+    }
+
+    // ------------------------------------------------------------------ pesca (item 3.6)
+
+    /** Peixe que o pescador tira, de 10 em 10: 7 bacalhaus e 3 salmões (como a pesca do jogo, sem tesouros). */
+    static final Key COD = new Key("minecraft", "cod"), SALMON = new Key("minecraft", "salmon");
+
+    /**
+     * Pescador longe dos jogadores: cada hora de trabalho rende peixe conforme a água que o levantamento achou (o
+     * coletável de peixe, {@code fish.json}). Sem água por perto, não pesca. Perto de um jogador, quem pesca é o corpo
+     * (Fisher), de verdade; aqui as horas dele também contam, como as do lavrador.
+     */
+    private void fishing(Stock stock, Survey survey, SplittableRandom random, int[] r) {
+        GatherDef fish = null;
+        for (GatherDef g : gatherables) if (g.item().equals(COD)) fish = g;
+        if (fish == null) return;
+        float avail = fish.availability(survey);
+        while (credits.getOrDefault(WorkKind.FISH, 0f) >= 1f) {
+            spend(WorkKind.FISH, 1f);
+            if (avail <= 0f || stock.freeSlots() <= RESERVED_SLOTS) continue;
+            int n = round(fish.perWorkerHour() * 1.5f * avail, random);
+            for (int i = 0; i < n; i++) {
+                Key k = random.nextInt(10) < 7 ? COD : SALMON;
+                r[8] += stock.in(k, 1, StockReason.PRODUCED);
+            }
         }
     }
 

@@ -38,6 +38,12 @@ final class ShipDirector {
     static final double RANGE = 900;
     /** Altura de cruzeiro sobre o chão no ataque (fora do alcance de flecha, dentro do da luneta). */
     static final int RAID_HEIGHT = 24;
+    /** Vila com menos moradores que isto não é alvo de saque aéreo. */
+    static final int RAID_MIN_PEOPLE = 5;
+    /** Dias entre dois saques aéreos à mesma vila. */
+    static final long RAID_REST = 3 * 24000L;
+    /** Até quando cada vila está fora da mira (tick do jogo). Não é salvo: depois de reiniciar, vale o sorteio. */
+    static final java.util.Map<java.util.UUID, Long> RAIDED = new java.util.HashMap<>();
 
     static void tick(ServerLevel level, AeroShip ship, long now) {
         if (!ship.auto || ship.mission != null || ship.escortOf >= 0 || ship.supply.active || ship.resume != null) return;
@@ -58,7 +64,10 @@ final class ShipDirector {
         for (Settlement s : sim.communities().settlements()) {
             if (s == home || s.abandoned() || !s.center().dimension().equals(dim) || s.faction().isEmpty()) continue;
             if (flat(home, s) > RANGE) continue;
-            if (hostile(sim, f.get(), s.faction().get())) enemies.add(s);
+            if (hostile(sim, f.get(), s.faction().get())) {
+                // Guerra rara: vila pequena não vale o saque, e a mesma vila só é saqueada de nave a cada 3 dias.
+                if (s.residentList().size() >= RAID_MIN_PEOPLE && now >= RAIDED.getOrDefault(s.id(), 0L)) enemies.add(s);
+            }
             else friends.add(s);
         }
         enemies.sort(Comparator.comparingDouble(s -> flat(home, s)));
@@ -70,6 +79,7 @@ final class ShipDirector {
         if (armed && !enemies.isEmpty() && level.random.nextFloat() < militarism) {
             Settlement t = enemies.get(0);
             m = new ShipMission(ShipMission.Kind.RAID);
+            RAIDED.put(t.id(), now + RAID_REST);
             m.stops.add(over(level, home, 30));
             m.stops.add(over(level, t, RAID_HEIGHT));
             m.leg = 1;
@@ -93,6 +103,7 @@ final class ShipDirector {
                 ship.crew.addAll(m.passengers);
                 m.leg = 1;
                 LivingWorld.LOG.info("Living World: nave {} ({}) leva {} morador(es) de {} para morar em {}", ship.id, f.get(), m.passengers.size(), home.name(), t.name());
+                ShipNews.tell(dev.aetherfall.lwe.sim.chronicle.NewsKind.MIGRANTS, home.id(), m.passengers.size() + " morador(es) de " + home.name() + " partiram de nave para morar em " + t.name() + ".");
             }
         } else if (rope && !friends.isEmpty()) {
             Settlement t = friends.get(level.random.nextInt(Math.min(3, friends.size())));

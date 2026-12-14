@@ -71,8 +71,12 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
     public static final byte HANDS_BOW = 5, HANDS_CROSSBOW = 6;
     /** Mãos à vontade segurando o que tem (vigia com a luneta baixada, andando). */
     public static final byte HANDS_REST = 7;
+    /** Lazer da vila ({@link dev.aetherfall.lwe.life.VillageLeisure}): sentado (banco, escada ou no chão) e conversando. */
+    public static final byte HANDS_SIT = 20, HANDS_TALK = 21;
     /** Vigia: luneta e arma de longe. */
     public final LookoutArcher.State archer = new LookoutArcher.State();
+    /** Combate tático: escudo, formação, bando Goblin, Ogro (ver pacote {@code combat}). Não vai no save. */
+    public final dev.aetherfall.lwe.combat.CombatState combat = new dev.aetherfall.lwe.combat.CombatState();
     /** Mago em luta (ver {@link dev.aetherfall.lwe.magic.MageCombat}). */
     private final dev.aetherfall.lwe.magic.MageCombat.State mage = new dev.aetherfall.lwe.magic.MageCombat.State();
     /** Magia que está lançando agora (id do Iron's), para o cliente tocar a animação. Vazio = nenhuma. */
@@ -99,6 +103,9 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
     static final RawAnimation CRANK = RawAnimation.begin().thenLoop("crank");
     static final RawAnimation HELM = RawAnimation.begin().thenLoop("helm");
     static final RawAnimation FISH = RawAnimation.begin().thenLoop("fish");
+    static final RawAnimation SIT = RawAnimation.begin().thenLoop("sit");
+    static final RawAnimation SIT_EAT = RawAnimation.begin().thenLoop("sit_eat");
+    static final RawAnimation TALK = RawAnimation.begin().thenLoop("talk");
 
     private final AnimatableInstanceCache geoCache = GeckoLibUtil.createInstanceCache(this);
     private int eatingTicks;
@@ -298,6 +305,14 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
         return entityData.get(HANDS);
     }
 
+    /** Solta as mãos se ainda estiverem em {@code kind} (levantar do banco, acabar a conversa). */
+    public void releaseHands(byte kind) {
+        if (entityData.get(HANDS) == kind) {
+            handsTicks = 0;
+            entityData.set(HANDS, (byte) 0);
+        }
+    }
+
     /** Curso máximo do timão (graus) que vira giro máximo dos braços. */
     public static final float HELM_MAX = 45f;
 
@@ -338,11 +353,19 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
         return net.minecraft.util.Mth.lerp(partial, helmGripPrev, helmGrip);
     }
 
+    private int lastWorkAt = -10_000;
+
+    /** Pôs um bloco de obra nos últimos 10 s (está trabalhando no canteiro, mesmo parado no lugar). */
+    public boolean workedRecently() {
+        return tickCount - lastWorkAt < 200;
+    }
+
     /** Item que o construtor segura enquanto põe blocos (some sozinho quando ele para). */
     private int workItemTicks;
 
     /** Segura {@code stack} na mão por alguns segundos (o bloco que está colocando). Nunca cai no chão. */
     public void holdForWork(net.minecraft.world.item.ItemStack stack) {
+        lastWorkAt = tickCount;
         if (!getMainHandItem().isEmpty() && workItemTicks <= 0) return; // já segura outra coisa (arma de guarda...)
         setItemSlot(net.minecraft.world.entity.EquipmentSlot.MAINHAND, stack);
         setDropChance(net.minecraft.world.entity.EquipmentSlot.MAINHAND, 0f);
@@ -376,6 +399,9 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
             else if (pose.equals("BLOCK") && getOffhandItem().is(net.minecraft.world.item.Items.SHIELD))
                 startUsingItem(net.minecraft.world.InteractionHand.OFF_HAND); // prévia: escudo levantado
             else if (pose.equals("CROSSBOW")) busyHands(HANDS_CROSSBOW, Integer.MAX_VALUE);
+            else if (pose.equals("SIT")) busyHands(HANDS_SIT, Integer.MAX_VALUE);
+            else if (pose.equals("SIT_EAT")) { busyHands(HANDS_SIT, Integer.MAX_VALUE); startEating(Integer.MAX_VALUE); }
+            else if (pose.equals("TALK")) busyHands(HANDS_TALK, Integer.MAX_VALUE);
             else for (Activity a : Activity.values()) if (a.name().equals(pose)) setActivity(a);
         }
     }
@@ -496,9 +522,12 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
             }
             if (t == LweEntities.VILLAGER_GUARD.get()) {
                 // Guarda Villager: a armadura é desenhada pelo modelo (cor do material); as peças vestidas protegem.
-                map.put(net.minecraft.world.entity.EquipmentSlot.MAINHAND, weapon(b, m, sword(m)));
+                // Atirador Villager: arco (o Pillager usa besta).
+                map.put(net.minecraft.world.entity.EquipmentSlot.MAINHAND, dev.aetherfall.lwe.combat.CombatRoles.crossbowman(b)
+                        ? net.minecraft.world.item.Items.BOW : weapon(b, m, sword(m)));
                 // Arma grande é de duas mãos: sem escudo.
-                if (!WeaponPool.large(map.get(net.minecraft.world.entity.EquipmentSlot.MAINHAND)))
+                if (!WeaponPool.large(map.get(net.minecraft.world.entity.EquipmentSlot.MAINHAND))
+                        && map.get(net.minecraft.world.entity.EquipmentSlot.MAINHAND) != net.minecraft.world.item.Items.BOW)
                     map.put(net.minecraft.world.entity.EquipmentSlot.OFFHAND, net.minecraft.world.item.Items.SHIELD);
                 for (var slot : List.of(net.minecraft.world.entity.EquipmentSlot.HEAD, net.minecraft.world.entity.EquipmentSlot.CHEST,
                         net.minecraft.world.entity.EquipmentSlot.LEGS, net.minecraft.world.entity.EquipmentSlot.FEET))
@@ -514,14 +543,17 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
             }
             map.put(net.minecraft.world.entity.EquipmentSlot.MAINHAND, weapon(b, m, sword(m)));
             map.put(net.minecraft.world.entity.EquipmentSlot.HEAD, armor(m, net.minecraft.world.entity.EquipmentSlot.HEAD));
+            if (dev.aetherfall.lwe.combat.CombatRoles.crossbowman(b))
+                map.put(net.minecraft.world.entity.EquipmentSlot.MAINHAND, net.minecraft.world.item.Items.CROSSBOW); // besteiro
             map.put(net.minecraft.world.entity.EquipmentSlot.CHEST, armor(m, net.minecraft.world.entity.EquipmentSlot.CHEST));
             if (m.ordinal() >= GearTier.Material.IRON.ordinal())
                 map.put(net.minecraft.world.entity.EquipmentSlot.FEET, armor(m, net.minecraft.world.entity.EquipmentSlot.FEET));
             if (m.ordinal() >= GearTier.Material.DIAMOND.ordinal())
                 map.put(net.minecraft.world.entity.EquipmentSlot.LEGS, armor(m, net.minecraft.world.entity.EquipmentSlot.LEGS));
-            // Guarda Villager (e quem tem corpo de gente, menos o Pillager e o Goblin): escudo na outra mão.
-            if (t != LweEntities.GOBLIN.get() && t != LweEntities.PILLAGER.get()
-                    && !WeaponPool.large(map.get(net.minecraft.world.entity.EquipmentSlot.MAINHAND)))
+            // Escudo na outra mão (quem tem corpo de gente, menos o Goblin; o Pillager também, pedido do dono para a
+            // parede de escudos). Arma grande e besta são de duas mãos.
+            var main = map.get(net.minecraft.world.entity.EquipmentSlot.MAINHAND);
+            if (t != LweEntities.GOBLIN.get() && main != net.minecraft.world.item.Items.CROSSBOW && !WeaponPool.large(main))
                 map.put(net.minecraft.world.entity.EquipmentSlot.OFFHAND, net.minecraft.world.item.Items.SHIELD);
             return new Kit(map, false);
         }
@@ -530,7 +562,12 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
         static net.minecraft.world.item.Item weapon(CivilianBody b, GearTier.Material m, net.minecraft.world.item.Item vanilla) {
             int vet = b.persona().map(dev.aetherfall.lwe.sim.persona.Persona::veterancy).orElse(0);
             java.util.UUID who = b.personaId().orElse(b.getUUID());
-            return WeaponPool.pick(who, WeaponPool.sizeFor(b, vet), m, vanilla);
+            var size = WeaponPool.sizeFor(b, vet);
+            // Veterano e Campeão com o Simply Swords instalado: arma dele, pela facção e pelo nível da vila.
+            int tier = b.persona().flatMap(p -> b.sim().flatMap(s -> s.homeOf(p))).map(h -> h.tier().ordinal()).orElse(2);
+            var ss = dev.aetherfall.lwe.compat.SimplySwordsCompat.weapon(b, m, size == WeaponPool.Size.LARGE, tier);
+            if (ss != null) return ss;
+            return WeaponPool.pick(who, size, m, vanilla);
         }
 
         static net.minecraft.world.item.Item sword(GearTier.Material m) {
@@ -575,7 +612,8 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
     private boolean retreating;
 
     public boolean retreating() {
-        return retreating;
+        // Goblin fugindo com o bando (combate tático) conta como recuo: não procura briga.
+        return retreating || combat.fleeing(level().getGameTime());
     }
 
     /**
@@ -583,13 +621,9 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
      * machuca). Baixa o escudo para bater de novo. Ninguém fica atrás do escudo para sempre: só no intervalo do golpe.
      */
     private void tickShield() {
-        boolean shield = getOffhandItem().is(net.minecraft.world.item.Items.SHIELD);
-        LivingEntity t = getTarget();
-        boolean cooling = net.tslat.smartbrainlib.util.BrainUtils.hasMemory(this,
-                net.minecraft.world.entity.ai.memory.MemoryModuleType.ATTACK_COOLING_DOWN);
-        boolean want = shield && !retreating && t != null && t.isAlive() && cooling && distanceToSqr(t) < 5 * 5;
-        if (want && !isUsingItem()) startUsingItem(net.minecraft.world.InteractionHand.OFF_HAND);
-        else if (!want && isUsingItem() && getUsedItemHand() == net.minecraft.world.InteractionHand.OFF_HAND) stopUsingItem();
+        // Escudo de verdade (combate tático): levanta contra besta mirando, flecha vindo e golpe de perto; baixa para
+        // contra-atacar; machado desliga por 5 s. Também cuida dos besteiros, do bando Goblin e do Ogro.
+        dev.aetherfall.lwe.combat.CombatBrain.tick(this);
     }
 
     /**
@@ -735,6 +769,8 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
         // Fora de luta, sara meio coração a cada 10 segundos (o mob comum não sara sozinho).
         if (tickCount % 200 == 0 && getHealth() < getMaxHealth() && getLastHurtByMobTimestamp() + 200 < tickCount
                 && getTarget() == null) heal(1f);
+        if (tickCount % 100 == 7 && level() instanceof net.minecraft.server.level.ServerLevel sl)
+            dev.aetherfall.lwe.life.IdleWatch.sample(this, sl.getGameTime());
         if (dutyPost != null) {
             tickDuty();
             return;
@@ -1066,9 +1102,13 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
         return BrainActivityGroup.fightTasks(
                 new InvalidateAttackTarget<CivilianBody>().invalidateIf((self, target) -> !target.isAlive() || self.distanceToSqr(target) > 24 * 24),
                 // O mago não corre para bater: fica a meia distância e lança magia (MageCombat).
+                // Combate tático: quem está em formação, o besteiro e o Goblin no enxame andam pelo TacticalMove.
+                new dev.aetherfall.lwe.combat.TacticalMove(),
                 new SetWalkTargetToAttackTarget<CivilianBody>().speedMod((self, target) -> 1.15f)
-                        .startCondition(b -> !dev.aetherfall.lwe.magic.MageCombat.isMage(b)),
-                new AnimatableMeleeAttack<CivilianBody>(6).startCondition(b -> !dev.aetherfall.lwe.magic.MageCombat.isMage(b)).whenStarting(e -> {
+                        .startCondition(b -> !dev.aetherfall.lwe.magic.MageCombat.isMage(b) && !dev.aetherfall.lwe.combat.CombatBrain.movesOnItsOwn(b)),
+                new AnimatableMeleeAttack<CivilianBody>(6).startCondition(b -> !dev.aetherfall.lwe.magic.MageCombat.isMage(b)
+                        && !dev.aetherfall.lwe.combat.CombatRoles.ranged(b)).whenStarting(e -> {
+                    dev.aetherfall.lwe.combat.ShieldReflex.onStrike(e); // ninguém golpeia de escudo levantado
                     e.triggerAnim("action", "attack");
                     e.swing(net.minecraft.world.InteractionHand.MAIN_HAND); // golpe do braço no corpo de jogador
                 }));
@@ -1081,6 +1121,8 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
     public boolean isThreat(LivingEntity e) {
         if (!e.isAlive()) return false;
         if (e instanceof CivilianBody other) return hostileTo(other);
+        // Feras do Ice and Fire: dragão e serpente são "animais" no jogo; acordados e soltos, são perigo para todos.
+        if (dev.aetherfall.lwe.beast.Beasts.family(e).isPresent()) return dev.aetherfall.lwe.beast.Beasts.isThreat(e);
         // Neutro (Enderman, Piglin zumbificado...) só é ameaça quando está bravo: provocar um Enderman
         // matava os moradores.
         if (e instanceof net.minecraft.world.entity.NeutralMob n && !n.isAngry()) return false;
@@ -1114,6 +1156,8 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
     public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
         controllers.add(new AnimationController<>(this, "main", 5, state -> {
             if (onRope()) return state.setAndContinue(CLIMB);
+            // Sentado no banco (ou no chão perto do fogo): come sentado também.
+            if (hands() == HANDS_SIT && !state.isMoving()) return state.setAndContinue(isEating() ? SIT_EAT : SIT);
             if (isEating()) return state.setAndContinue(EAT);
             // No timão a nave carrega o capitão (o corpo "anda" com ela): a pose de segurar vem antes da de andar.
             if (hands() == HANDS_HELM) return state.setAndContinue(HELM);
@@ -1122,6 +1166,7 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
                 return state.setAndContinue(getDeltaMovement().horizontalDistanceSqr() > 0.012 ? RUN : WALK);
             }
             if (a == Activity.SLEEP) return state.setAndContinue(SLEEP);
+            if (hands() == HANDS_TALK) return state.setAndContinue(TALK);
             // Nada de martelar no ar: a única pose de trabalho em laço é girar uma manivela que está girando.
             if (hands() == HANDS_CRANK) return state.setAndContinue(CRANK);
             if (hands() == HANDS_FISH) return state.setAndContinue(FISH);

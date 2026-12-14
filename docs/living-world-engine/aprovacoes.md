@@ -196,3 +196,27 @@ Resposta do dono depois das fotos: "Aprovado".
 | Campeão: forte e rápido o bastante para enfrentar o Ogro, 15% maior, capa vermelha | **Aprovado** |
 | Equipamento que evolui com a vila e com a experiência de cada um | Pedido do dono |
 | Goblin e Ogro | Pedido: "faz lá, der pra fazer com um nível de qualidade equivalente" |
+
+## Mana dos magos NPC (2026-12-14)
+
+Pergunta: o mago NPC deve recuperar mana tão devagar quanto o jogador com o Aetherfall Mana Economy (8 horas)?
+Resposta: "Não, eu não quero que um NPC leve 8 horas pra carregar mana no jogo, porque senão ele quase nunca vai ter
+mana [...] às vezes o NPC morre antes de carregar 100% da mana dele."
+
+| Item | Decisão |
+|---|---|
+| Recuperação de mana do mago NPC | **Rápida** (alguns pontos por segundo; mais rápida descansando e dormindo). A regra de 8 horas fica só como opção desligada na configuração |
+
+## Barreira arcana na cidade e dragão de facção (2026-12-14)
+
+Pergunta: usar o Totem da Barreira Arcana (Arcane Ward, mod do dono) na defesa mágica da cidade, com os magos abastecendo
+pela Transferência de Mana? Uma capital pode ter um dragão guardião (modo de patrulha do dragão domado "hiro")?
+Resposta: "Pode. E uma capitão pode ter também. E daria pra ver se dá pra implementar essa barreira mágica aí nas
+aeronaves também."
+
+| Item | Decisão |
+|---|---|
+| Totem da Barreira Arcana na cidade (9.4) | **Aprovado** |
+| Dragão guardião de capital (8.12), pelo `hiroTamedMode`/`hiroHomePatrolCenter` | **Aprovado** |
+| "uma capitão pode ter também" | A confirmar: capitão de nave com dragão? |
+| Barreira nas aeronaves | Pedido: estudar (a nave é da sessão das naves) |

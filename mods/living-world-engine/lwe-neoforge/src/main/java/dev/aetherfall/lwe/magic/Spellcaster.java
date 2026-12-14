@@ -25,6 +25,9 @@ public interface Spellcaster {
     /** Interrompe a magia em andamento (alvo sumiu, mago fugiu). */
     void cancel(CivilianBody mage, ServerLevel world);
 
+    /** Mana que a magia gasta nesse nível (9.1). */
+    default int manaCost(SpellInfo spell, int level) { return 20; }
+
     /** Espera, em ticks, até poder lançar a mesma magia de novo. */
     int cooldown(SpellInfo spell, int level);
 

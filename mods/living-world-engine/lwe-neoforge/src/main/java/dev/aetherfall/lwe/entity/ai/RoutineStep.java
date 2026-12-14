@@ -82,6 +82,14 @@ public class RoutineStep extends ExtendedBehaviour<CivilianBody> {
             expedition(body, level, sim, expedition.get(), gameTime);
             return;
         }
+        // Numa caravana ou patrulha: anda pela estrada até o destino e volta (área de economia, item 3.2).
+        var caravan = sim.caravans().of(p.id());
+        if (caravan.isPresent()) {
+            body.setActivity(Activity.WORK);
+            if (body.getTarget() != null) return;
+            caravan(body, level, sim, caravan.get(), gameTime);
+            return;
+        }
         Activity activity = sim.activityOf(p, gameTime);
         Optional<Settlement> home = sim.homeOf(p);
         // Alerta do vigia com a ameaça perto da vila: quem não luta corre para casa (para a cama, como de noite).
@@ -93,6 +101,8 @@ public class RoutineStep extends ExtendedBehaviour<CivilianBody> {
                 activity = Activity.SLEEP;
         }
         body.setActivity(activity);
+        // Saiu da folga e da refeição: levanta do banco e sai da roda de conversa.
+        if (activity != Activity.LEISURE && activity != Activity.EAT) dev.aetherfall.lwe.life.VillageLeisure.leave(body);
 
         Vec3 anchor = home.map(s -> new Vec3(s.center().x(), s.center().y(), s.center().z())).orElse(body.position());
         double radius = home.map(Settlement::radius).orElse(12);
@@ -118,7 +128,9 @@ public class RoutineStep extends ExtendedBehaviour<CivilianBody> {
                 else goTo(body, level, spot(p.id(), anchor, radius * 0.2, 1), 0.6f);
             }
             case EAT -> {
-                if (!body.isEating() && p.needs().hunger() > 0.1f && sim.eat(p, gameTime) > 0) {
+                // Na vila: todos comem juntos, sentados em volta da fogueira/centro (VillageLeisure).
+                if (home.isPresent()) dev.aetherfall.lwe.life.VillageLeisure.meal(body, level, sim, home.get(), p, gameTime);
+                else if (!body.isEating() && p.needs().hunger() > 0.1f && sim.eat(p, gameTime) > 0) {
                     body.getNavigation().stop();
                     body.startEating(80);
                 }
@@ -146,7 +158,9 @@ public class RoutineStep extends ExtendedBehaviour<CivilianBody> {
                 else potter(body, level, spot(p.id(), anchor, radius * 0.6, 2));
             }
             case LEISURE -> {
-                if (body.getRandom().nextBoolean()) walk(body, level, random(body, anchor, radius * 0.5), 0.5f);
+                // Folga de verdade (bug 18-1 e item 2.2): passear, sentar no banco, conversar em roda, ficar no fogo.
+                if (home.isPresent()) dev.aetherfall.lwe.life.VillageLeisure.leisure(body, level, sim, home.get(), p, gameTime);
+                else if (body.getRandom().nextBoolean()) walk(body, level, random(body, anchor, radius * 0.5), 0.5f);
             }
         }
     }
@@ -215,6 +229,43 @@ public class RoutineStep extends ExtendedBehaviour<CivilianBody> {
     }
 
     /** Ticks sem chegar 2 blocos mais perto da mina antes de desviar (30 s). */
+    /**
+     * Caravana: o carroceiro vai na frente em passo de carroça; a escolta anda atrás dele (ou sozinha até o destino se
+     * ele não tem corpo). Preso no caminho e ninguém vendo: acha outro caminho (como o grupo de mineração).
+     */
+    private static void caravan(CivilianBody body, ServerLevel level, WorldSim sim, dev.aetherfall.lwe.sim.caravan.Caravan c, long now) {
+        var dest = sim.caravans().objective(c).orElse(null);
+        if (dest == null) return;
+        Vec3 to = new Vec3(dest.x(), dest.y(), dest.z());
+        boolean driver = c.driver().isPresent() && c.driver().equals(body.personaId());
+        if (!driver && c.driver().isPresent()) {
+            var lead = dev.aetherfall.lwe.core.LweServer.get().flatMap(dev.aetherfall.lwe.core.LweServer::embodiment).flatMap(m -> m.body(c.driver().get())).orElse(null);
+            if (lead != null && lead.isAlive() && lead.distanceToSqr(body) < 48 * 48) {
+                // Escolta: atrás e do lado da carroça, olhando em volta.
+                Vec3 behind = lead.position().subtract(to.subtract(lead.position()).normalize().scale(3))
+                        .add(spot(body.personaId().orElse(new UUID(0, 0)), Vec3.ZERO, 4, 5));
+                if (behind.distanceToSqr(body.position()) > 9) walk(body, level, behind, 0.8f);
+                return;
+            }
+        }
+        Vec3 d = to.subtract(body.position());
+        double len = Math.sqrt(d.x * d.x + d.z * d.z);
+        if (len < 4) return;
+        long stalled = body.tripStalled(len, now);
+        if (stalled >= TRIP_STALL_TICKS && len > 24) {
+            body.resetTrip();
+            if (level.getNearestPlayer(body, 32) == null) hop(body, level, body.position().add(d.x / len * 24, 0, d.z / len * 24));
+            else {
+                double side = body.getRandom().nextBoolean() ? 1 : -1;
+                walk(body, level, body.position().add((d.x / len * 8) - d.z / len * 16 * side, 0,
+                        (d.z / len * 8) + d.x / len * 16 * side), 0.7f);
+            }
+            return;
+        }
+        Vec3 step = len <= 24 ? to : body.position().add(d.x / len * 24, 0, d.z / len * 24);
+        walk(body, level, step, driver ? 0.65f : 0.75f);
+    }
+
     static final long TRIP_STALL_TICKS = 600;
 
     /** Põe o corpo no chão de outro ponto, só se aquele chunk já estiver carregado e for seco. */
@@ -307,7 +358,11 @@ public class RoutineStep extends ExtendedBehaviour<CivilianBody> {
         int y = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, column.getX(), column.getZ());
         // Destino em cima d'água (lago, rio): não vai. Era assim que moradores entravam na água e ficavam boiando
         // (bug 18-2). O pescador não passa por aqui: ele escolhe a beira da água sozinho (Fisher).
-        if (!level.getFluidState(new BlockPos(column.getX(), y - 1, column.getZ())).isEmpty()) return;
+        if (!level.getFluidState(new BlockPos(column.getX(), y - 1, column.getZ())).isEmpty()) {
+            // Em vez de ficar parado, vai até o chão seco mais perto no caminho até lá.
+            dev.aetherfall.lwe.life.VillageLeisure.walk(body, level, target, speed);
+            return;
+        }
         BrainUtils.setMemory(body, MemoryModuleType.WALK_TARGET, new WalkTarget(new Vec3(target.x, y, target.z), speed, 1));
     }
 

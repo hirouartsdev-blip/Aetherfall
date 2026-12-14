@@ -56,7 +56,8 @@ final class PaperShips {
         for (AeroShip s : new ArrayList<>(data.ships)) {
             if ((now + s.id) % 20 != 0) continue;
             if (s.paper) fly(level, data, sim, s, now);
-            else if (s.auto && s.state == AeroShip.State.CREWED && !stow(level, s, now, false)) keepLoaded(level, s);
+            else if (s.auto && s.state == AeroShip.State.CREWED && aboard(s) && !stow(level, s, now, false)) keepLoaded(level, s);
+            if (!s.paper) forget(level, data, s, now);
         }
         if (sim != null && now % YARD_EVERY == 0) yard(level, data, sim, now);
         if (now % 40 == 0) sendFar(level, data);
@@ -84,10 +85,17 @@ final class PaperShips {
         if (!(body instanceof ServerSubLevel sub)) return false;
         var p = body.logicalPose().position();
         Vec3 pos = new Vec3(p.x(), p.y(), p.z());
-        if ((!force && (playerNear(level, pos, FAR) || s.crew.isEmpty() || now < s.restoreUntil)) || ShipRope.phase(s) != ShipRope.Phase.STOWED || !s.contracts.isEmpty()
-                || s.alarmUntil > now || s.supply.active || s.resume != null) return false;
+        if ((!force && (playerNear(level, pos, FAR) || s.crew.isEmpty() || now < s.restoreUntil)) || ShipRope.phase(s) != ShipRope.Phase.STOWED || !s.contracts.isEmpty())
+            return false;
+        // Combate, alarme ou reabastecimento em andamento: só segura a nave no mundo se alguém pode ver. Sem jogador
+        // perto, o resto acontece no papel (antes duas naves inimigas se viam, nenhuma virava papel e a outra voltava).
+        if (!force && (s.alarmUntil > now || s.supply.active || s.resume != null) && playerNear(level, pos, FAR * 2)) return false;
         s.paperPos = pos;
         s.paperYaw = (float) AeroShips.yaw(body, s);
+        // No papel o abastecimento e o combate são resumidos: o que estava em andamento termina aqui.
+        s.supply.active = false;
+        s.resume = null;
+        s.alarmUntil = 0;
         s.paperBroken.clear();
         for (int i = 0; i < s.designPos.size(); i++)
             if (level.getBlockState(s.designPos.get(i)).getBlock() != s.designState.get(i).getBlock()) s.paperBroken.add(i);
@@ -155,6 +163,58 @@ final class PaperShips {
     private static final net.minecraft.server.level.TicketType<net.minecraft.world.level.ChunkPos> KEEP =
             net.minecraft.server.level.TicketType.create("lwe_ship", java.util.Comparator.comparingLong(net.minecraft.world.level.ChunkPos::toLong), 100);
 
+    /** Dias de jogo que uma nave sem ninguém e fora do mundo carregado ainda fica na lista. */
+    static final long FORGET = 3 * 24000L;
+
+    /**
+     * Nave sem tripulação e sem casco carregado há dias: sai da lista. O casco (se existe) fica onde está, como
+     * destroço que o jogador pode achar; ninguém mais cuida dele. Antes a lista crescia sem parar.
+     */
+    private static void forget(ServerLevel level, ShipsData data, AeroShip s, long now) {
+        boolean orphan = !aboard(s) && AeroShips.body(level, s).isEmpty();
+        if (!orphan) { if (s.orphanSince != 0) { s.orphanSince = 0; AeroShips.dirty(); } return; }
+        if (s.orphanSince == 0) { s.orphanSince = now; AeroShips.dirty(); return; }
+        if (now - s.orphanSince < FORGET) return;
+        data.ships.remove(s);
+        AeroShips.dirty();
+        // Quem caiu e ficou em terra volta a ser morador comum (a nave não vem mais buscar).
+        var emb = LweServer.get().flatMap(LweServer::embodiment).orElse(null);
+        if (emb != null) for (UUID id : s.crew) emb.unpin(id);
+        if (!s.crew.isEmpty()) ShipNews.tell(dev.aetherfall.lwe.sim.chronicle.NewsKind.SHIP_LOST, s.home, "Uma nave de " + ShipNews.town(s.home) + " ficou abandonada; a tripulação voltou por terra.");
+        LivingWorld.LOG.info("Living World: nave {} ({}) esquecida: sem tripulação e fora do mundo há {} dias", s.id, s.template, (now - s.orphanSince) / 24000);
+    }
+
+    /** No papel, carvão para menos disto: vai reabastecer (1 carvão dura ~1 minuto de voo). */
+    static final int PAPER_COAL_LOW = 6;
+
+    /**
+     * Sem carvão longe de porto: a nave fica pairando. Depois de um dia assim a tripulação desiste, desce e volta
+     * a pé para casa; a nave some da lista e vira notícia.
+     */
+    private static void stranded(ServerLevel level, ShipsData data, @Nullable WorldSim sim, AeroShip s, long now) {
+        if (s.orphanSince == 0) { s.orphanSince = now; AeroShips.dirty(); return; }
+        if (now - s.orphanSince < 24000) return;
+        data.ships.remove(s);
+        AeroShips.dirty();
+        var emb = LweServer.get().flatMap(LweServer::embodiment).orElse(null);
+        if (emb != null) for (UUID id : s.crew) emb.unpin(id);
+        if (sim != null && s.home != null) {
+            Settlement home = sim.communities().settlements().stream().filter(x -> x.id().equals(s.home)).findFirst().orElse(null);
+            if (home != null) {
+                var loc = DimensionKeys.location(level, new Vec3(home.center().x(), home.center().y(), home.center().z()));
+                for (UUID id : s.crew) sim.personas().get(id).filter(Persona::alive).ifPresent(p -> sim.movePersona(p, loc));
+            }
+        }
+        LivingWorld.LOG.info("Living World: nave {} sem carvão longe de porto: a tripulação desistiu e voltou a pé", s.id);
+        ShipNews.tell(dev.aetherfall.lwe.sim.chronicle.NewsKind.SHIP_LOST, s.home, "Uma nave de " + ShipNews.town(s.home) + " ficou sem carvão no meio do caminho; a tripulação voltou a pé.");
+    }
+
+    /** Alguém da tripulação ainda está a bordo (não caiu nem ficou em terra)? */
+    static boolean aboard(AeroShip s) {
+        for (UUID id : s.crew) if (!s.fallen.contains(id)) return true;
+        return false;
+    }
+
     private static void keepLoaded(ServerLevel level, AeroShip s) {
         var body = AeroShips.body(level, s);
         if (body.isPresent()) {
@@ -216,11 +276,13 @@ final class PaperShips {
     // ------------------------------------------------------------------ voo no papel (1 vez por segundo)
 
     private static void fly(ServerLevel level, ShipsData data, @Nullable WorldSim sim, AeroShip s, long now) {
+        if (s.supply.active || s.resume != null) { s.supply.active = false; s.resume = null; } // registros antigos
         if (sim != null) s.crew.removeIf(id -> sim.personas().get(id).map(p -> !p.alive()).orElse(true));
         if (s.state != AeroShip.State.CREWED || s.crew.isEmpty()) {
             data.ships.remove(s);
             AeroShips.dirty();
             LivingWorld.LOG.info("Living World: nave {} sem tripulação no papel: perdida", s.id);
+            ShipNews.tell(dev.aetherfall.lwe.sim.chronicle.NewsKind.SHIP_LOST, s.home, "Uma nave de " + ShipNews.town(s.home) + " sumiu: a tripulação nunca voltou.");
             return;
         }
         if (playerNear(level, s.paperPos, NEAR) && level.isLoaded(BlockPos.containing(s.paperPos)) && unstow(level, s)) return;
@@ -237,7 +299,7 @@ final class PaperShips {
                 var ob = AeroShips.body(level, o).orElse(null);
                 if (ob == null || of.isEmpty() || !ShipDirector.hostile(sim, faction.get(), of.get())) continue;
                 var op = ob.logicalPose().position();
-                if (Math.hypot(op.x() - s.paperPos.x, op.z() - s.paperPos.z) < FIGHT * 1.5 && unstow(level, s)) return;
+                if (Math.hypot(op.x() - s.paperPos.x, op.z() - s.paperPos.z) < FIGHT * 1.5 && playerNear(level, s.paperPos, FAR * 2) && unstow(level, s)) return;
             }
         // Combate: outro registro inimigo perto. Cada um atira uma vez por segundo enquanto tiver bala.
         for (AeroShip o : data.ships) {
@@ -257,13 +319,13 @@ final class PaperShips {
 
         if (now >= s.paperRest) ShipDirector.tick(level, s, now);
         Settlement port = null;
-        boolean low = s.coal < ShipSupply.COAL_LOW || (s.paperGuns > 0 && s.ammo < ShipSupply.AMMO_LOW);
-        if (low && faction.isPresent() && (s.mission == null || s.mission.kind != ShipMission.Kind.RAID || s.mission.leg == 0)) {
-            port = ShipSupply.nearestFriendly(sim, faction.get(), dim, s.paperPos.x, s.paperPos.z, ShipSupply.SEARCH);
-            if (port != null && s.mission == null) s.target = ShipDirector.over(level, port, 30);
-        }
+        // Pouco carvão (ou bala, para quem tem canhão): desvia para o porto amigo mais perto, mesmo no meio da missão,
+        // e depois retoma. Porto que não tinha o item fica de lado por um dia (antes a nave esperava lá para sempre).
+        boolean dry = now < s.supplyDryUntil;
+        boolean low = s.coal < PAPER_COAL_LOW || (!dry && s.paperGuns > 0 && s.ammo < ShipSupply.AMMO_LOW);
+        if (low && faction.isPresent()) port = ShipSupply.nearestFriendly(sim, faction.get(), dim, s.paperPos.x, s.paperPos.z, ShipSupply.SEARCH);
 
-        Vec3 goal = s.target;
+        Vec3 goal = port != null ? ShipDirector.over(level, port, 30) : s.target;
         if (s.escortOf >= 0) {
             AeroShip lead = AeroShips.get(s.escortOf).orElse(null);
             Vec3 lp = lead == null ? null : lead.paper ? lead.paperPos : AeroShips.body(level, lead).map(b -> { var q = b.logicalPose().position(); return new Vec3(q.x(), q.y(), q.z()); }).orElse(null);
@@ -274,7 +336,8 @@ final class PaperShips {
         double dx = goal.x - s.paperPos.x, dz = goal.z - s.paperPos.z, d = Math.hypot(dx, dz);
         double cruise = goal.y + (s.mission != null && s.mission.kind == ShipMission.Kind.RAID ? 0 : 24);
         if (d > ARRIVE) {
-            if (s.coal <= 0) return; // sem carvão a hélice para: fica pairando
+            if (s.coal <= 0) { stranded(level, data, sim, s, now); return; } // sem carvão a hélice para: fica pairando
+            s.orphanSince = 0;
             double step = Math.min(d, Double.isNaN(s.cruise) ? SPEED : s.cruise);
             double dy = Math.max(-1, Math.min(1, cruise - s.paperPos.y));
             s.paperPos = s.paperPos.add(dx / d * step, dy, dz / d * step);
@@ -286,8 +349,15 @@ final class PaperShips {
         }
         if (s.escortOf >= 0) return;
         if (port != null && ShipDirector.settlementAt(sim, dim, s.paperPos.x, s.paperPos.z) == port) {
-            for (int i = 0; i < 40 && ShipSupply.batch(sim, port, s, s.supply, now) > 0; i++) {}
-            if (s.mission == null) s.target = null;
+            // Atracada no porto: tenta carregar (de minuto em minuto quando o porto estava sem). Sem carvão, espera aqui
+            // até a vila ter; sem bala, segue sem.
+            if (!dry || (now / 20) % 60 == 0)
+                for (int i = 0; i < 40 && ShipSupply.batch(sim, port, s, s.supply, now) > 0; i++) {}
+            if (!dry && (s.coal < PAPER_COAL_LOW || s.paperGuns > 0 && s.ammo < ShipSupply.AMMO_LOW)) {
+                s.supplyDryUntil = now + 24000;
+                LivingWorld.LOG.info("Living World: nave {} (no papel): {} está sem {}", s.id, port.name(), s.coal < PAPER_COAL_LOW ? "carvão; espera atracada" : "balas; segue sem");
+            }
+            if (s.mission == null && s.target != null && ShipDirector.settlementAt(sim, dim, s.target.x, s.target.z) == port) s.target = null;
             return;
         }
         arrive(level, sim, s, dim, now);
@@ -325,6 +395,7 @@ final class PaperShips {
                     s.ammo = Math.max(0, s.ammo - 6);
                     for (int k = level.random.nextInt(4); k > 0; k--) s.paperBroken.add(level.random.nextInt(Math.max(1, s.designPos.size() > 0 ? s.designPos.size() : 300)));
                     LivingWorld.LOG.info("Living World: nave {} (no papel) ataca {}: {} itens saqueados, {} mortos", s.id, here.name(), took, killed);
+                    ShipNews.tell(dev.aetherfall.lwe.sim.chronicle.NewsKind.RAID, here.id(), "Uma nave de " + ShipNews.town(s.home) + " desceu sobre " + here.name() + " e levou " + took + " coisas do estoque" + (killed > 0 ? "; " + killed + " morador(es) morreram." : "."));
                     m.leg = 0;
                 } else done = true;
             }
@@ -334,6 +405,7 @@ final class PaperShips {
                     int n = item == null ? 0 : sim.stockOut(home, item, Math.max(1, m.cargo), StockReason.TRADED, now);
                     if (n > 0) sim.stockIn(here, item, n, StockReason.TRADED, now);
                     LivingWorld.LOG.info("Living World: nave {} (no papel) entrega {} {} em {}", s.id, n, item == null ? "-" : item.path(), here.name());
+                    if (n > 0) ShipNews.tell(dev.aetherfall.lwe.sim.chronicle.NewsKind.TRADE_ROUTE, here.id(), "Chegou a " + here.name() + " uma nave de carga de " + ShipNews.town(s.home) + ".");
                     m.leg = 0;
                 } else done = true;
             }
@@ -376,6 +448,7 @@ final class PaperShips {
                 });
             data.ships.remove(o);
             LivingWorld.LOG.info("Living World: nave {} derrubada em combate no papel perto de {} {}", o.id, (int) o.paperPos.x, (int) o.paperPos.z);
+            ShipNews.tell(dev.aetherfall.lwe.sim.chronicle.NewsKind.SHIP_LOST, o.home, "Uma nave de " + ShipNews.town(o.home) + " foi derrubada em combate no céu.");
         }
         AeroShips.dirty();
     }
@@ -440,6 +513,7 @@ final class PaperShips {
             LweServer.get().ifPresent(LweServer::markDirty);
             LivingWorld.LOG.info("Living World: {} construiu a nave {} ({}); tripulação: {}", v.name(), s.id, template,
                     String.join(", ", crew.stream().map(Persona::name).toList()));
+            ShipNews.tell(dev.aetherfall.lwe.sim.chronicle.NewsKind.SHIP, v.id(), v.name() + " terminou uma nave nova no estaleiro; " + crew.size() + " moradores embarcaram nela.");
             return true;
         }
         return false;

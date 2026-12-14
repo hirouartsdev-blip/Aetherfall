@@ -98,13 +98,13 @@ comerciante novo, ruína reocupada, notícia de algo que aconteceu longe.
 
 | # | O que |
 |---|---|
-| 3.1 | **Depósito (E6d):** bloco físico com o estoque da vila. Jogador pode doar (gratidão) ou roubar (ressentimento, guardas reagem). |
-| 3.2 | **Caravanas terrestres** entre vilas da mesma facção e aliados: carroça ou animais de carga, escolta de guardas, rota pela estrada. Longe dos jogadores, viagem em números com chance de ataque por monstros/bandidos. |
-| 3.3 | **Caravana atacada:** sobreviventes contam quem atacou; a vila manda patrulha se tiver gente e o agressor estiver perto (nada mágico). |
-| 3.4 | **Preços que mudam:** item escasso fica caro, item sobrando fica barato. O comerciante da vila usa esses preços com o jogador. |
-| 3.5 | **Especialização:** vila de mina vende pedra/ferro, vila de fazenda vende comida, vila de madeira vende tábua. Rotas nascem da falta de um e sobra do outro. |
-| 3.6 | **Pescador na economia** (pedido da sessão dos guardas): pesca rende peixe longe dos jogadores; a vila escolhe pescadores sozinha. |
-| 3.7 | **Fabricar flechas** e munição de canhão no estoque (hoje vêm por comando). |
+| 3.1 | ✅ **Feito 2026-12-14** ([20](20-economia-caravanas-diplomacia.md)). **Depósito (E6d):** bloco físico com o estoque da vila. Jogador pode doar (gratidão) ou roubar (ressentimento, guardas reagem). |
+| 3.2 | ✅ **Feito 2026-12-14** ([20](20-economia-caravanas-diplomacia.md)); falta rodada no pack. **Caravanas terrestres** entre vilas da mesma facção e aliados: carroça ou animais de carga, escolta de guardas, rota pela estrada. Longe dos jogadores, viagem em números com chance de ataque por monstros/bandidos. |
+| 3.3 | ✅ **Feito 2026-12-14** ([20](20-economia-caravanas-diplomacia.md)). **Caravana atacada:** sobreviventes contam quem atacou; a vila manda patrulha se tiver gente e o agressor estiver perto (nada mágico). |
+| 3.4 | 🟡 **Em parte 2026-12-14**: preços com falta prontos e usados pelas caravanas; falta o comerciante usar com o jogador. **Preços que mudam:** item escasso fica caro, item sobrando fica barato. O comerciante da vila usa esses preços com o jogador. |
+| 3.5 | 🟡 **Em parte 2026-12-14**: as rotas de caravana já nascem da falta e da sobra. **Especialização:** vila de mina vende pedra/ferro, vila de fazenda vende comida, vila de madeira vende tábua. Rotas nascem da falta de um e sobra do outro. |
+| 3.6 | ✅ **Feito 2026-12-14** ([20](20-economia-caravanas-diplomacia.md)). **Pescador na economia** (pedido da sessão dos guardas): pesca rende peixe longe dos jogadores; a vila escolhe pescadores sozinha. |
+| 3.7 | ✅ **Flechas feitas 2026-12-14** ([20](20-economia-caravanas-diplomacia.md)); munição de canhão continua sendo pedregulho (2 por bala, ShipSupply). **Fabricar flechas** e munição de canhão no estoque (hoje vêm por comando). |
 | 3.8 | **Farmer's Delight** (está no pack; a lavoura de tomate já é reconhecida): cozinheiro faz pratos do mod (tomate, sopas, lanches) que alimentam mais; integração opcional por receita/tag, conferindo IDs no jar. |
 | 3.9 | **Create** (está no pack): vilas Villager e Goblin desenvolvidas montam oficinas com moinho e esteira (estrutura aprovada pelo dono), produzindo mais rápido. Começar só visual + bônus em números. |
 | 3.10 | Roubo de animal do cercado gera memória; terra cavada passa pelo estoque. |
@@ -123,12 +123,12 @@ O dono não quer guerra toda hora. Regras para todo o sistema:
 
 | # | O que |
 |---|---|
-| 4.1 | **Ciclo diplomático completo:** neutro → tensão → guerra → trégua → negociação → paz/aliança. Hoje existe o estado e a guerra começa num ataque; falta trégua, paz e aliança acontecerem sozinhas. |
-| 4.2 | **Mensageiros e emissários** físicos (já existe `Courier` para boatos): emissário vai à capital do outro propor trégua, comércio ou aliança. Matar o emissário é crime grave. |
-| 4.3 | **Território:** cada povoado reivindica uma área; sobreposição gera tensão. Mapa por comando. |
+| 4.1 | ✅ **Feito 2026-12-14** ([20](20-economia-caravanas-diplomacia.md)): motivo obrigatório, custo, cansaço, `war.intensity`, dias mínimos de paz. **Ciclo diplomático completo:** neutro → tensão → guerra → trégua → negociação → paz/aliança. Hoje existe o estado e a guerra começa num ataque; falta trégua, paz e aliança acontecerem sozinhas. |
+| 4.2 | ✅ **Feito 2026-12-14** ([20](20-economia-caravanas-diplomacia.md)): emissário anda até a capital; paz e aliança só quando ele chega; matá-lo = procurado. **Mensageiros e emissários** físicos (já existe `Courier` para boatos): emissário vai à capital do outro propor trégua, comércio ou aliança. Matar o emissário é crime grave. |
+| 4.3 | ✅ **Feito 2026-12-14** ([20](20-economia-caravanas-diplomacia.md)): tensão por sobreposição e `/lwe territory`. **Território:** cada povoado reivindica uma área; sobreposição gera tensão. Mapa por comando. |
 | 4.4 | **Cerco:** tropa acampa perto, corta suprimentos (caravanas não passam), a vila come a reserva; termina em rendição, assalto ou retirada. |
 | 4.5 | **Destruição e reconstrução:** construções danificadas (por números longe; por blocos perto, limitado e configurável) e a vila reconstrói depois. Nunca destruir construção do jogador sem config explícita. |
-| 4.6 | **Conquista:** vila vencida pode mudar de facção (moradores ficam com ressentimento) em vez de sumir. |
+| 4.6 | ✅ **Feito 2026-12-14** ([20](20-economia-caravanas-diplomacia.md)): muda de dono; quem não pode ficar vai a pé para outra vila. **Conquista:** vila vencida pode mudar de facção (moradores ficam com ressentimento) em vez de sumir. |
 | 4.7 | **Patrulhas e emboscadas** nas estradas; bandidos (facção sem terra) atacando caravanas. |
 | 4.8 | **Jogador na política:** ajudar uma facção na guerra muda a reputação nas duas; pode virar mercenário contratado (contrato já existe para naves). |
 
@@ -205,13 +205,13 @@ O dono não quer guerra toda hora. Regras para todo o sistema:
 
 | # | O que | Por quê |
 |---|---|---|
-| 8.1 | **Dragões como a maior ameaça natural.** Dragão perto de vila: moradores fogem para dentro, guardas atiram, sino toca. Longe dos jogadores, em números: chance de ataque de dragão a vilas perto de ninhos, com casas queimadas, mortos e estoque perdido. | Eventos grandes e raros que mudam o mundo sem guerra. |
-| 8.2 | **Reconstrução depois do dragão:** usar `ON_DRAGON_FIRE_BLOCK`/`ON_DRAGON_DAMAGE_BLOCK` para marcar construções danificadas; a vila repõe os blocos pela obra normal. | O jogador vê a vila queimada e depois reconstruída. |
-| 8.3 | **Crônica e boatos de dragão:** "um dragão de gelo atacou a Vila do Vale"; viajantes avisam o jogador. | Sensação de mundo vivo. |
+| 8.1 | ✅ **Feito** ([20](20-feras-e-mana.md)). **Dragões como a maior ameaça natural.** Dragão perto de vila: moradores fogem para dentro, guardas atiram, sino toca. Longe dos jogadores, em números: chance de ataque de dragão a vilas perto de ninhos, com casas queimadas, mortos e estoque perdido. | Eventos grandes e raros que mudam o mundo sem guerra. |
+| 8.2 | ✅ **Feito** ([20](20-feras-e-mana.md)). **Reconstrução depois do dragão:** usar `ON_DRAGON_FIRE_BLOCK`/`ON_DRAGON_DAMAGE_BLOCK` para marcar construções danificadas; a vila repõe os blocos pela obra normal. | O jogador vê a vila queimada e depois reconstruída. |
+| 8.3 | Em parte ([20](20-feras-e-mana.md)): evento `BeastEvents.Raided` pronto e boato de quem mata a fera; falta a crônica (sessão B) usar o evento. **Crônica e boatos de dragão:** "um dragão de gelo atacou a Vila do Vale"; viajantes avisam o jogador. | Sensação de mundo vivo. |
 | 8.4 | **Caçadas organizadas:** vila grande e militarista monta expedição contra dragão jovem ou troll que ameaça a região (só se tiver força; perdas reais). Sucesso traz escamas, ossos e sangue de dragão para o estoque. | Desenvolvimento com risco, não guerra entre povos. |
 | 8.5 | **Materiais do Ice and Fire na economia:** escama, osso de dragão, aço de dragão, prata e safira como itens raros; ferreiro de vila desenvolvida forja armas melhores com eles; comerciantes vendem caro. Conferir IDs dos itens no jar. | Progressão da vila (madeira → pedra → ferro → material de dragão). |
 | 8.6 | **Ninhos e cavernas como alvos de exploração:** expedições de mineração evitam ou procuram (com escolta) as cavernas de dragão pelo ouro do tesouro. | Usa estruturas que já existem no mundo. |
-| 8.7 | **Trolls, ciclopes, hidras, górgonas e família Dread** como ameaças instintivas (como zumbis), atacando caravanas e vilas próximas das estruturas deles. Dread: ameaça rara de "invasão de mortos" saindo das ruínas Dread. | Perigo que une facções (trégua contra ameaça comum). |
+| 8.7 | ✅ **Feito** ([20](20-feras-e-mana.md)), menos caravanas (ainda não existem). **Trolls, ciclopes, hidras, górgonas e família Dread** como ameaças instintivas (como zumbis), atacando caravanas e vilas próximas das estruturas deles. Dread: ameaça rara de "invasão de mortos" saindo das ruínas Dread. | Perigo que une facções (trégua contra ameaça comum). |
 | 8.8 | **Montarias:** hipogrifos como cavalaria aérea de elite de uma facção desenvolvida (ex.: Villagers), hipocampos para vilas costeiras. Começar só como unidade rara; checar se dá para um NPC montar sem o jogador (API de montaria do mod). | Variedade militar e visual. |
 | 8.9 | **Serpentes marinhas e sereias** atacando barcos e vilas costeiras; rotas de barco evitam ilhas de sereia. | Perigo no mar. |
 | 8.10 | **Fadas (pixies):** vila das fadas como vizinho neutro; roubam itens; magos Villager podem negociar com elas. | Detalhe de mundo. |
@@ -235,7 +235,7 @@ Iron's jogam poções.
 
 | # | O que |
 |---|---|
-| 9.1 | **Mana e custo real:** mago sem mana para e recua; mana volta com descanso. Conferir se a API de mob conjurador do Iron's já controla mana para NPC. |
+| 9.1 | ✅ **Feito** ([20](20-feras-e-mana.md)). **Mana e custo real:** mago sem mana para e recua; mana volta com descanso. Conferir se a API de mob conjurador do Iron's já controla mana para NPC. |
 | 9.2 | **Recursos de magia na economia:** essência arcana, pergaminhos, tinta; a vila precisa produzir ou comprar para formar magos e lançar magias fortes. IDs conferidos no jar. |
 | 9.3 | **Mesa de inscrição e biblioteca do Iron's** como construções funcionais da vila (se houver estrutura no pack; a torre de mago do Iron's já está no catálogo). |
 | 9.4 | **Defesa mágica da cidade:** mago na muralha com escudo, cura em guardas, ward em construção importante durante ataque. |
