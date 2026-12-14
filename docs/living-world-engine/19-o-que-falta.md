@@ -54,7 +54,7 @@ essa ordem: primeiro um mundo que cresce e muda; guerra só quando tem motivo, e
 A ideia: o jogador sai, volta dias depois e **percebe que o mundo mudou**: vila cresceu, estrada nova,
 comerciante novo, ruína reocupada, notícia de algo que aconteceu longe.
 
-### 2.1 Crônica do mundo (o mais importante para "sentir que acontece")
+### 2.1 Crônica do mundo (o mais importante para "sentir que acontece") — ✅ FEITO (2026-12-14, ver [20](20-mundo-vivo.md))
 - Registro de acontecimentos por povoado e por facção: fundação, nova construção, subiu de nível, fome,
   ataque, morte de um líder, nascimento, chegada de migrantes, rota comercial aberta, nave perdida.
 - **Jogador fica sabendo por boato**, não instantâneo: ao conversar com um NPC, ele conta 1 ou 2 notícias
@@ -72,7 +72,7 @@ comerciante novo, ruína reocupada, notícia de algo que aconteceu longe.
 - Nascimentos: crianças que crescem e ganham profissão (a população hoje cresce por chegada de moradores;
   falta família).
 
-### 2.3 Líderes e personalidade do povoado
+### 2.3 Líderes e personalidade do povoado — ✅ FEITO em parte ([20](20-mundo-vivo.md)): líder, rumo, sucessão na crônica; falta o rumo mudar a ordem das obras
 - Cada povoado com um líder (chefe Goblin, prefeito Villager, capitão Pillager) que é uma Persona.
 - O líder decide prioridades (crescer, armar, comerciar) conforme a personalidade dele.
 - Sucessão quando o líder morre: pode mudar o rumo da vila (vila pacífica vira militarista).
@@ -88,7 +88,7 @@ comerciante novo, ruína reocupada, notícia de algo que aconteceu longe.
 ### 2.5 Estações e clima (se fizer sentido com o pack)
 - Inverno: colheita menor, consumo maior, mais lenha. Verificar se o pack tem mod de estações antes.
 
-### 2.6 Expedições de exploração
+### 2.6 Expedições de exploração — ✅ FEITO ([20](20-mundo-vivo.md)); falta achar estruturas reais de outros mods
 - Grupos que saem para explorar, achar minério raro, ruínas, estruturas de outros mods, e voltam com
   notícia e recurso. Pode achar a base do jogador e lembrar dela.
 
@@ -138,11 +138,11 @@ O dono não quer guerra toda hora. Regras para todo o sistema:
 
 | # | O que |
 |---|---|
-| 5.1 | NPC que o jogador ajudou **reconhece e cumprimenta** (fala no chat ou balão), oferece desconto, avisa de perigo. |
-| 5.2 | NPC com rancor **recusa negociar**, foge ou chama guarda. Perdão lento com ações boas repetidas. |
-| 5.3 | **Pedidos do NPC ao jogador:** escoltar caravana, trazer material que falta na obra, matar monstro perto, resgatar mineiro preso. Recompensa e memória. É a forma mais direta de o jogador participar do desenvolvimento. |
+| 5.1 | ✅ em parte ([20](20-mundo-vivo.md): cumprimenta pelo nome; falta desconto e aviso de perigo). NPC que o jogador ajudou **reconhece e cumprimenta** (fala no chat ou balão), oferece desconto, avisa de perigo. |
+| 5.2 | ✅ em parte (recusa conversa e pedido, chama o guarda que avisa; perdão lento já existia; falta fugir). NPC com rancor **recusa negociar**, foge ou chama guarda. Perdão lento com ações boas repetidas. |
+| 5.3 | ✅ FEITO para comida, material e monstros ([20](20-mundo-vivo.md)); falta escolta (caravanas) e resgate. **Pedidos do NPC ao jogador:** escoltar caravana, trazer material que falta na obra, matar monstro perto, resgatar mineiro preso. Recompensa e memória. É a forma mais direta de o jogador participar do desenvolvimento. |
 | 5.4 | **Jogador como morador:** casa do jogador dentro da vila conta como parte dela; ele pode votar/ajudar o líder. |
-| 5.5 | Interface simples (tela ou livro) mostrando o que aquele NPC pensa do jogador, só para ele. |
+| 5.5 | ✅ FEITO (agachar + clicar mostra no chat). Interface simples (tela ou livro) mostrando o que aquele NPC pensa do jogador, só para ele. |
 
 ---
 
