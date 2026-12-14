@@ -67,3 +67,5 @@ Em 2026-12-12 você aprovou adotar as minhas recomendações para D1, D2, D4, D6
 ## Transparência: um incidente durante a pesquisa
 
 Para listar os modelos dos packs no GitHub, usei um comando (`git ls-tree -l`) que, para mostrar tamanhos, **baixou automaticamente cerca de 9 MB de arquivos do KayKit** para a pasta temporária. Interrompi o comando assim que percebi e **apaguei tudo**: nada foi aberto, convertido ou usado. Refiz a listagem só com os nomes dos arquivos (zero bytes de modelo) e confirmei isso pela contagem de objetos do git.
+
+**Tudo o que falta fazer:** [19-o-que-falta](19-o-que-falta.md).
