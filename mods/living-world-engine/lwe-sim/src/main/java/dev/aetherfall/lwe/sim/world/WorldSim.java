@@ -96,6 +96,10 @@ public final class WorldSim {
     private final VillageService villages = new VillageService(this);
     private final dev.aetherfall.lwe.sim.magic.MagicService magic = new dev.aetherfall.lwe.sim.magic.MagicService(this);
     private final TradeService trade = new TradeService(this);
+    private dev.aetherfall.lwe.sim.chronicle.ChronicleService chronicle;
+    private dev.aetherfall.lwe.sim.request.RequestService requests;
+    private dev.aetherfall.lwe.sim.explore.ExplorationService exploration;
+    private final dev.aetherfall.lwe.sim.leader.LeaderService leaders = new dev.aetherfall.lwe.sim.leader.LeaderService(this);
     /** Caravanas, patrulhas e diplomacia (área C: economia e diplomacia). */
     private final dev.aetherfall.lwe.sim.caravan.CaravanService caravans;
     private final dev.aetherfall.lwe.sim.diplomacy.DiplomacyService diplomacyService;
@@ -122,11 +126,18 @@ public final class WorldSim {
         this.mining = new MiningService(this, data.expeditions);
         scheduler.register("livingworld:mining-groups", 200, 19, mining::slice);
         scheduler.register("livingworld:mining-council", 1000, 23, mining::councilSlice);
+        this.chronicle = new dev.aetherfall.lwe.sim.chronicle.ChronicleService(this, data.chronicle);
+        scheduler.register("livingworld:chronicle", 600, 29, chronicle::slice);
+        this.requests = new dev.aetherfall.lwe.sim.request.RequestService(this, data.requests);
+        scheduler.register("livingworld:requests", 1200, 31, requests::slice);
+        scheduler.register("livingworld:leaders", 1200, 37, leaders::slice);
+        this.exploration = new dev.aetherfall.lwe.sim.explore.ExplorationService(this, data.exploration);
+        scheduler.register("livingworld:exploration", 1200, 41, exploration::slice);
         this.caravans = new dev.aetherfall.lwe.sim.caravan.CaravanService(this, data.caravans);
-        scheduler.register("livingworld:caravan-road", 200, 29, caravans::roadSlice);
-        scheduler.register("livingworld:caravan-council", 1000, 31, caravans::councilSlice);
+        scheduler.register("livingworld:caravan-road", 200, 43, caravans::roadSlice);
+        scheduler.register("livingworld:caravan-council", 1000, 47, caravans::councilSlice);
         this.diplomacyService = new dev.aetherfall.lwe.sim.diplomacy.DiplomacyService(this, data.relations);
-        scheduler.register("livingworld:diplomacy", 1000, 37, diplomacyService::slice);
+        scheduler.register("livingworld:diplomacy", 1000, 53, diplomacyService::slice);
         scheduler.register("livingworld:rumor-gc", SimTime.TICKS_PER_DAY, 101, (tick, budget) -> {
             data.rumors.collectGarbage();
             return true;
@@ -150,13 +161,22 @@ public final class WorldSim {
     public MiningService mining() { return mining; }
     public VillageService villages() { return villages; }
     public dev.aetherfall.lwe.sim.magic.MagicService magic() { return magic; }
+    /** Crônica do mundo: registrar acontecimentos e saber quem já ouviu falar deles. */
+    public dev.aetherfall.lwe.sim.chronicle.ChronicleService chronicle() { return chronicle; }
+    /** Pedidos dos NPCs aos jogadores. */
+    public dev.aetherfall.lwe.sim.request.RequestService requests() { return requests; }
+    /** Líderes dos povoados e o rumo que dão a eles. */
+    public dev.aetherfall.lwe.sim.leader.LeaderService leaders() { return leaders; }
+    /** Expedições de exploração. */
+    public dev.aetherfall.lwe.sim.explore.ExplorationService exploration() { return exploration; }
     public dev.aetherfall.lwe.sim.caravan.CaravanService caravans() { return caravans; }
     public dev.aetherfall.lwe.sim.diplomacy.DiplomacyService diplomacyService() { return diplomacyService; }
     /** Hora do relógio do mundo (dayTime do Minecraft) num tick. */
     public long dayTimeOf(long tick) { return dayTime.applyAsLong(tick); }
-    /** Se a Persona está fora de casa (numa tropa ou num grupo de mineração). */
+    /** Se a Persona está fora de casa (tropa, mineração, exploração, caravana). */
     public boolean isAway(UUID persona) {
-        return war.bandOf(persona).isPresent() || mining.of(persona).isPresent() || caravans.of(persona).isPresent();
+        return war.bandOf(persona).isPresent() || mining.of(persona).isPresent()
+                || exploration != null && exploration.away(persona) || caravans.of(persona).isPresent();
     }
     /** Se a Persona tem corpo no mundo agora. */
     public boolean isEmbodied(UUID persona) { return embodied.test(persona); }

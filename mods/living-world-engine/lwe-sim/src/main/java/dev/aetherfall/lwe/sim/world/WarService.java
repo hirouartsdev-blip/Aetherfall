@@ -169,7 +169,8 @@ public final class WarService {
         if (sim.reserveDays(home) < config.minReserveDays()) return Optional.empty();
         FactionValues values = home.faction().flatMap(sim.definitions()::faction).map(FactionDef::values).orElse(FactionValues.DEFAULT);
         Random random = random(home.id(), now);
-        if (random.nextFloat() > 0.2f + values.militarism() * 0.6f) return Optional.empty();
+        // O líder puxa a vontade de guerra para cima (chefe agressivo) ou para baixo (chefe pacífico).
+        if (random.nextFloat() > 0.2f + sim.leaders().militarism(home, values.militarism()) * 0.6f) return Optional.empty();
 
         List<Persona> sendable = sendable(home);
         if (sendable.size() < config.minFighters()) return Optional.empty();

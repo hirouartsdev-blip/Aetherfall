@@ -31,14 +31,20 @@ public final class WorldData {
             dev.aetherfall.lwe.sim.war.WarBook.CODEC.optionalFieldOf("war").forGetter(w -> java.util.Optional.of(w.war)),
             dev.aetherfall.lwe.sim.work.ExpeditionBook.CODEC.optionalFieldOf("expeditions").forGetter(w -> java.util.Optional.of(w.expeditions)),
             dev.aetherfall.lwe.sim.economy.TradeBook.CODEC.optionalFieldOf("trade").forGetter(w -> java.util.Optional.of(w.trade)),
+            dev.aetherfall.lwe.sim.chronicle.Chronicle.CODEC.optionalFieldOf("chronicle").forGetter(w -> java.util.Optional.of(w.chronicle)),
+            dev.aetherfall.lwe.sim.request.RequestBook.CODEC.optionalFieldOf("requests").forGetter(w -> java.util.Optional.of(w.requests)),
+            dev.aetherfall.lwe.sim.explore.ExplorationBook.CODEC.optionalFieldOf("exploration").forGetter(w -> java.util.Optional.of(w.exploration)),
             dev.aetherfall.lwe.sim.caravan.CaravanBook.CODEC.optionalFieldOf("caravans").forGetter(w -> java.util.Optional.of(w.caravans)),
             dev.aetherfall.lwe.sim.diplomacy.RelationsBook.CODEC.optionalFieldOf("relations").forGetter(w -> java.util.Optional.of(w.relations))
-    ).apply(i, (seed, personas, comm, rumors, decrees, dipl, war, exp, trade, caravans, relations) -> {
+    ).apply(i, (seed, personas, comm, rumors, decrees, dipl, war, exp, trade, chron, req, explo, caravans, relations) -> {
         WorldData w = new WorldData(seed, comm.orElseGet(Communities::new), rumors.orElseGet(RumorBook::new),
                 new ArrayList<>(decrees), dipl.orElseGet(DiplomacyTable::new),
                 war.orElseGet(dev.aetherfall.lwe.sim.war.WarBook::new),
                 exp.orElseGet(dev.aetherfall.lwe.sim.work.ExpeditionBook::new));
         trade.ifPresent(t -> w.trade = t);
+        chron.ifPresent(c -> w.chronicle = c);
+        req.ifPresent(r -> w.requests = r);
+        explo.ifPresent(x -> w.exploration = x);
         caravans.ifPresent(c -> w.caravans = c);
         relations.ifPresent(r -> w.relations = r);
         for (Persona p : personas) w.personas.restore(p);
@@ -56,6 +62,12 @@ public final class WorldData {
     final dev.aetherfall.lwe.sim.war.WarBook war;
     final dev.aetherfall.lwe.sim.work.ExpeditionBook expeditions;
     dev.aetherfall.lwe.sim.economy.TradeBook trade = new dev.aetherfall.lwe.sim.economy.TradeBook();
+    /** Crônica do mundo (campo novo e opcional no save: saves antigos começam com a crônica vazia). */
+    dev.aetherfall.lwe.sim.chronicle.Chronicle chronicle = new dev.aetherfall.lwe.sim.chronicle.Chronicle();
+    /** Pedidos dos NPCs aos jogadores (campo novo e opcional no save). */
+    dev.aetherfall.lwe.sim.request.RequestBook requests = new dev.aetherfall.lwe.sim.request.RequestBook();
+    /** Expedições de exploração e lugares conhecidos (campo novo e opcional no save). */
+    dev.aetherfall.lwe.sim.explore.ExplorationBook exploration = new dev.aetherfall.lwe.sim.explore.ExplorationBook();
     dev.aetherfall.lwe.sim.caravan.CaravanBook caravans = new dev.aetherfall.lwe.sim.caravan.CaravanBook();
     dev.aetherfall.lwe.sim.diplomacy.RelationsBook relations = new dev.aetherfall.lwe.sim.diplomacy.RelationsBook();
 
