@@ -821,7 +821,6 @@ public final class WorldSim {
 
     /** Dias sem avançar (nem receber material) antes de uma obra usável ir para o fim da fila. */
     public static final int PARK_AFTER_DAYS = 2;
-    private final Map<UUID, long[]> buildingProgress = new HashMap<>();
 
     /**
      * Uma vez por dia. Uma obra que já serve (paredes, piso, telhado, portas, camas) e está parada há
@@ -831,10 +830,10 @@ public final class WorldSim {
      */
     public void parkStalled(Settlement s, long now) {
         for (var b : s.buildings()) {
-            if (b.stage() == dev.aetherfall.lwe.sim.build.Building.Stage.DONE) { buildingProgress.remove(b.id()); continue; }
+            if (b.stage() == dev.aetherfall.lwe.sim.build.Building.Stage.DONE) continue;
             long sig = b.done() * 100_003L + b.delivered().values().stream().mapToLong(Integer::longValue).sum();
-            long[] last = buildingProgress.get(b.id());
-            if (last == null || last[0] != sig) { buildingProgress.put(b.id(), new long[] {sig, now}); last = buildingProgress.get(b.id()); }
+            // Relógio voltou para trás (mundo trocado, teste): recomeça a contagem em vez de esperar para sempre.
+            if (b.progressSig() != sig || b.progressSince() > now) b.progress(sig, now);
             if (b.parked()) {
                 SettlementEconomy econ = economyOf(s);
                 boolean ready = blueprints.expand(new LinkedHashMap<>(b.remaining()), k -> s.stockpile().count(k), econ::isRaw, here(s))
@@ -844,8 +843,8 @@ public final class WorldSim {
             }
             var plan = blueprints.plan(b.plan()).orElse(null);
             if (plan == null) continue;
-            boolean stalled = now - last[1] >= PARK_AFTER_DAYS * SimTime.TICKS_PER_DAY;
-            if (stalled && rewoodIfStuck(s, b, plan)) { buildingProgress.remove(b.id()); continue; }
+            boolean stalled = now - b.progressSince() >= PARK_AFTER_DAYS * SimTime.TICKS_PER_DAY;
+            if (stalled && rewoodIfStuck(s, b, plan)) { b.resetProgress(); continue; }
             if (!plan.usable(b)) continue;
             if (stalled) b.parked(true);
         }
@@ -969,7 +968,6 @@ public final class WorldSim {
         if (b.placed() == 0 && now >= 0) {
             b.delivered().forEach((k, n) -> { if (n > 0) stockIn(s, k, n, StockReason.RETURNED, now); });
             s.buildings().remove(b);
-            buildingProgress.remove(b.id());
             return false;
         }
         b.block(why + " e nenhum outro lote livre serve");
