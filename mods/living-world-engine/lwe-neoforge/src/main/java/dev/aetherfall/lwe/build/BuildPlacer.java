@@ -79,7 +79,7 @@ public final class BuildPlacer {
         for (int n = 0; n < all.size() && quota > 0; n++) {
             if (!budget.hasTime()) return false;
             Settlement s = all.get((cursor + n) % all.size());
-            for (Building b : s.buildings()) {
+            for (Building b : List.copyOf(s.buildings())) { // a obra sem lote bom pode ser desfeita no meio
                 if (quota <= 0 || !budget.hasTime()) break;
                 if (b.toPlace() <= 0) continue;
                 quota -= work(s, b, quota, budget);
@@ -101,9 +101,12 @@ public final class BuildPlacer {
             Site site = dug ? evaluateDugout(level, bp.get(), b.x(), b.z(), b.rotation()) : evaluate(level, bp.get(), b.x(), b.z(), b.rotation());
             if (!site.ok()) {
                 boolean moved = sim.relocate(s, b, (ox, oz, w, d, r) -> loaded(level, ox, oz, w, d)
-                        && (dug ? evaluateDugout(level, bp.get(), ox, oz, r) : evaluate(level, bp.get(), ox, oz, r)).ok(), site.why());
+                        && (dug ? evaluateDugout(level, bp.get(), ox, oz, r) : evaluate(level, bp.get(), ox, oz, r)).ok(), site.why(),
+                        level.getGameTime());
+                boolean gone = !s.buildings().contains(b);
                 LivingWorld.LOG.info("Living World: obra {} em {} — lote ruim ({}), {}", b.plan(), s.name(), site.why(),
-                        moved ? "mudou para " + b.x() + ", " + b.z() : "parada");
+                        moved ? "mudou para " + b.x() + ", " + b.z() : gone ? "desfeita: material de volta ao estoque, a vila escolhe outra" : "parada");
+                if (gone) LweServer.get().ifPresent(LweServer::markDirty);
                 return 0;
             }
             b.site(site.y());
@@ -515,7 +518,10 @@ public final class BuildPlacer {
         return st.is(BlockTags.DIRT) || st.is(BlockTags.SAND) || st.is(BlockTags.BASE_STONE_OVERWORLD)
                 || st.is(Blocks.GRAVEL) || st.is(Blocks.CLAY) || st.is(Blocks.SNOW_BLOCK) || st.is(BlockTags.TERRACOTTA)
                 || st.is(BlockTags.SMALL_FLOWERS) || st.is(Blocks.SWEET_BERRY_BUSH) || st.is(Blocks.SUGAR_CANE)
-                || st.is(BlockTags.CORAL_PLANTS) || st.is(Blocks.MOSS_BLOCK) || st.is(Blocks.MOSS_CARPET);
+                || st.is(BlockTags.CORAL_PLANTS) || st.is(Blocks.MOSS_BLOCK) || st.is(Blocks.MOSS_CARPET)
+                // Abóbora e melancia soltas nascem sozinhas; pedras e minérios de mods (ochrum do Create etc.) são terreno.
+                || st.is(Blocks.PUMPKIN) || st.is(Blocks.MELON)
+                || st.is(net.neoforged.neoforge.common.Tags.Blocks.STONES) || st.is(net.neoforged.neoforge.common.Tags.Blocks.ORES);
     }
 
     /** Tronco, folha, ou partes de árvore do Dynamic Trees: a obra nunca derruba árvore. */
@@ -526,8 +532,12 @@ public final class BuildPlacer {
         // Cogumelo gigante e as peças do Dynamic Trees sem tag (casca do tronco grosso, chapéu e talo de cogumelo).
         if (st.getBlock() instanceof net.minecraft.world.level.block.HugeMushroomBlock || st.is(Blocks.MUSHROOM_STEM)) return true;
         String ns = net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(st.getBlock()).getNamespace();
-        return ns.equals("dynamictrees") || ns.equals("dynamictreesplus");
+        return DT_NAMESPACES.contains(ns);
     }
+
+    /** O Dynamic Trees e os addons dele no Aetherfall (raízes, galhos e cascas sem tag ficam nesses nomes). */
+    private static final java.util.Set<String> DT_NAMESPACES = java.util.Set.of("dynamictrees", "dynamictreesplus", "dense_dynamictrees",
+            "dtbop", "dtterralith", "dtquark", "dtru", "dtnatures_spirit");
 
     /** Moita rasteira (folhas de arbusto do Dynamic Trees, sem tronco): é mato, não árvore. */
     static boolean undergrowth(BlockState st) {

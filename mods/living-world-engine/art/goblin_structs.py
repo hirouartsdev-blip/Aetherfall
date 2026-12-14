@@ -341,3 +341,14 @@ s.set(3, 1, 5, 'minecraft:barrel[facing=up]')
 s.set(1, 1, 1, 'minecraft:chest[facing=east,type=single]'); s.set(5, 1, 1, 'minecraft:crafting_table')
 s.set(3, 3, 3, 'minecraft:lantern[hanging=true]')
 s.save('goblin_cave_home')
+
+# 13) Roça no chão: terra arada com um rego de água no meio e a lavoura plantada. Sem cerca nem tronco em volta
+#     (pedido do dono, 2026-12-14). Serve aos Goblins, Ogros e Pillagers, que não têm carvalho na mata deles.
+s = S(9, 2, 9)
+s.box(0, 0, 0, 8, 0, 8, 'minecraft:farmland[moisture=7]')
+s.box(4, 0, 0, 4, 0, 8, 'minecraft:water[level=0]')
+for x in range(9):
+    if x == 4: continue
+    for z in range(9):
+        s.set(x, 1, z, 'minecraft:wheat[age=0]')
+s.save('ground_farm')

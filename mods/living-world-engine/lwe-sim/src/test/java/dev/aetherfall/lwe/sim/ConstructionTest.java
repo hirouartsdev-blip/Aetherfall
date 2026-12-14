@@ -296,4 +296,62 @@ class ConstructionTest {
         assertNull(out.get(dense));
         assertTrue(w.planBuilding(s, 0, new java.util.SplittableRandom(1)).isPresent(), "planeja a casa: " + w.nextBuildingStatus(s));
     }
+
+    /** Depósito cheio de pedregulho minerado: a vila joga a sobra fora e o tronco da obra volta a caber. */
+    @Test
+    void aFullStockpileThrowsAwaySurplusRockSoTheHouseCanGetLogs() {
+        WorldSim w = world(23, hut(2));
+        Settlement s = village(w, FOREST_BEACH);
+        int slots = s.stockpile().slots();
+        w.stockIn(s, COBBLE, slots * 64, dev.aetherfall.lwe.sim.economy.StockReason.ADMIN, 0);
+        assertEquals(slots, s.stockpile().usedSlots(), "cheio");
+        assertEquals(0, s.stockpile().room(LOG), "não cabe tronco");
+        int freed = w.makeRoom(s, 0);
+        assertTrue(freed > 0 && s.stockpile().room(LOG) > 0, "abriu espaço: " + freed);
+        assertTrue(s.stockpile().count(COBBLE) >= WorldSim.KEEP_EXTRA, "guardou um pouco de pedregulho");
+        assertEquals(s.stockpile().count(BREAD) > 0, true, "comida não sai");
+        assertEquals(0, w.makeRoom(s, 0), "com espaço, não joga mais nada fora");
+    }
+
+    @Test
+    void aBuildingWithNoGoodLotIsUndoneAndItsMaterialComesBack() {
+        WorldSim w = world(29, hut(2));
+        Settlement s = settlement(w, "Morro", MOSSFANG_CLAN, 0, 0);
+        s.setSurvey(FOREST_BEACH);
+        Key[] jobs = {BUILDER, BUILDER, FARMER, FARMER};
+        for (int i = 0; i < jobs.length; i++) assertTrue(w.assignProfession(resident(w, s, "m" + i, GOBLIN), jobs[i]));
+        w.foundingKit(s, BREAD, 12, 0);
+        for (int d = 0; d < 4 && s.buildings().isEmpty(); d++)
+            run(w, (long) d * SimTime.TICKS_PER_DAY + (d == 0 ? 0 : 1), (long) (d + 1) * SimTime.TICKS_PER_DAY);
+        assertFalse(s.buildings().isEmpty(), "planejaram a primeira casa");
+        Building b = s.buildings().get(0);
+        for (int day = 4; day < 9 && b.delivered().getOrDefault(PLANKS, 0) == 0; day++)
+            run(w, (long) day * SimTime.TICKS_PER_DAY + 1, (long) (day + 1) * SimTime.TICKS_PER_DAY);
+        int sent = b.delivered().getOrDefault(PLANKS, 0);
+        assertTrue(sent > 0, "chegou madeira ao canteiro");
+        int before = s.stockpile().count(PLANKS);
+        int bx = b.x(), bz = b.z(), bw = b.sizeX(), bd = b.sizeZ();
+        assertFalse(w.relocate(s, b, (ox, oz, ww, dd, r) -> false, "morro", 10 * SimTime.TICKS_PER_DAY));
+        assertFalse(s.buildings().contains(b), "a obra sem lote bom foi desfeita");
+        assertEquals(before + sent, s.stockpile().count(PLANKS), "a madeira entregue voltou ao estoque");
+        assertTrue(w.badLot(s, bx, bz, bw, bd), "o lote recusado fica marcado");
+        var again = w.planBuilding(s, 10 * SimTime.TICKS_PER_DAY, new java.util.SplittableRandom(3));
+        again.ifPresent(n -> assertFalse(n.overlaps(bx, bz, bw, bd, 0), "a obra nova não volta ao lote recusado"));
+    }
+
+    /** A bancada aceita tábua de qualquer madeira: sem carvalho na região, sai da tábua da madeira que existe. */
+    @Test
+    void aTagIngredientUsesTheWoodThatGrowsHere() {
+        Key oakLog = Key.of("minecraft", "oak_log"), oakPl = Key.of("minecraft", "oak_planks");
+        Key jLog = Key.of("minecraft", "jungle_log"), jPl = Key.of("minecraft", "jungle_planks");
+        Key table = Key.of("minecraft", "crafting_table");
+        List<CookRecipe> recipes = List.of(
+                new CookRecipe(Key.lwe("oak_planks"), List.of(new CookRecipe.Ingredient(List.of(oakLog), 1)), oakPl, 4, TABLE),
+                new CookRecipe(Key.lwe("jungle_planks"), List.of(new CookRecipe.Ingredient(List.of(jLog), 1)), jPl, 4, TABLE),
+                new CookRecipe(Key.lwe("table"), List.of(new CookRecipe.Ingredient(List.of(oakPl, jPl), 4)), table, 1, TABLE));
+        var bp = new Blueprints(List.of(hut(2)), recipes);
+        var out = bp.expand(Map.of(table, 1), k -> 0, k -> k.equals(oakLog) || k.equals(jLog), k -> k.equals(jLog));
+        assertEquals(1, out.get(jLog), "bancada da tábua da selva: " + out);
+        assertNull(out.get(oakLog), "nada de carvalho: " + out);
+    }
 }

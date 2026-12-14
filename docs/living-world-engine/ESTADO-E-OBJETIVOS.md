@@ -83,7 +83,7 @@ Um mundo vivo no Aetherfall. Civilizações existem sem o jogador: crescem, cons
 
 ## Metas
 
-1. **Meta 1 — vilas jogáveis (agora):** vilas de Villagers, Goblins/Ogros e Pillagers surgem sozinhas, crescem, constroem, mineram, se defendem e viram ruína quando morrem. Falta só o teste de crescimento no pack e as fotos.
+1. **Meta 1 — vilas jogáveis (agora):** vilas de Villagers, Goblins/Ogros e Pillagers surgem sozinhas, crescem, constroem, mineram, se defendem e viram ruína quando morrem. Testado no pack: acampamentos Goblin viram Aldeia, Pillagers fundam e constroem (veja [15](15-mineracao-e-vila.md), rodadas 2 a 4).
 2. **Meta 2 — naves com objetivos (IA das naves):** patrulha, caça, batalha tática, recuo, queda e destroços, gastando o estoque da facção.
 3. **Meta 3 — guerra completa:** cercos, destruição de construções, paz, trégua, patrulhas, emboscadas e caravanas atacadas.
 4. **Meta 4 — unidades novas (Fase 5):** Campeão (com a IA dos guardas), Pillager bombado, mecânico, estudioso, mago (Iron's Spells) e Golem.
@@ -92,7 +92,7 @@ Um mundo vivo no Aetherfall. Civilizações existem sem o jogador: crescem, cons
 ## O que falta (em ordem)
 
 Esta IA (vilas, construção, economia, guerra em terra):
-1. **Teste de crescimento no pack** num mundo novo (`lwe-civ`): aldeia Goblin e acampamento Pillager crescendo por alguns dias de jogo. Ainda não rodou (o teste no mundo antigo esbarrou em estruturas e água em todo lugar).
+1. **Crescimento longo no pack:** rodar uma semana de jogo seguida (as rodadas foram de 2 a 3 dias) para ver vila chegar a Vila e a troca de madeira numa obra parada.
 2. **Fotos das construções Goblin/Ogro** dentro do jogo, para o dono aprovar ou pedir mudanças.
 3. **Pescador na economia** (pedido da IA dos guardas): pesca render peixe longe dos jogadores, vila escolher pescadores sozinha, pescador ajudar na obra em aldeia pequena.
 4. **E6d — depósito:** bloco com o estoque da sociedade; roubar ou doar gera memória nos NPCs.
@@ -114,6 +114,8 @@ G1 guerra em terra ([14](14-guerra.md)); preparo do terreno ([11](11-construcoes
 
 ## Limitações conhecidas
 
+- A missão de transporte das naves para no ponto depois de ancorar no pack (IA das naves).
+- Não há adoção de vilas antigas nem uso dos Villagers/Pillagers do próprio jogo: aguardam decisão do dono.
 - O teste do pescador e do criador às vezes falha por acaso (teste instável; o código funciona).
 - Os testes dentro do jogo usam jogadores falsos; ainda não houve teste com jogador real.
 - FA+ Player e Fresh Moves servem só de referência visual (licença não permite copiar).

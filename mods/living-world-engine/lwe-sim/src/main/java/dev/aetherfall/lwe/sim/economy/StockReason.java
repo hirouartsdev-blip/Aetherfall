@@ -38,7 +38,9 @@ public enum StockReason {
     LOOT,
     ADMIN,
     /** Trocado com um comerciante de fora: entra o que ele vendeu, sai o que a vila deu em pagamento. */
-    TRADED;
+    TRADED,
+    /** Sobra de matéria-prima jogada fora para abrir espaço no depósito cheio (pedregulho de mais, terra...). */
+    DISCARDED;
 
     public static final Codec<StockReason> CODEC = Codecs.enumCodec(StockReason.class);
 }

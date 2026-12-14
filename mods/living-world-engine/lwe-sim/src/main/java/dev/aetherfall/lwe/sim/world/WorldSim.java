@@ -747,6 +747,7 @@ public final class WorldSim {
         if (!s.abandoned() && now / SimTime.TICKS_PER_DAY != (now - 1000) / SimTime.TICKS_PER_DAY) {
             villages.day(s, now, random);
             trade.day(s, now);
+            makeRoom(s, now);
             parkStalled(s, now);
             planBuilding(s, now, random);
             rebalanceJobs(s);
@@ -792,6 +793,32 @@ public final class WorldSim {
                 .map(Map.Entry::getKey);
     }
 
+    /** Quanto de cada matéria-prima a vila guarda além do que as obras pedem, quando o depósito enche. */
+    public static final int KEEP_EXTRA = 64;
+
+    /**
+     * Uma vez por dia: com o depósito cheio (ou quase), joga fora a sobra de matéria-prima coletada ou
+     * minerada (pedregulho de 9 pilhas, terra...), guardando o que as obras pedem mais {@link #KEEP_EXTRA}.
+     * Comida, sementes e o que foi fabricado não saem. Sem isso o tronco da obra não cabia e a vila parava
+     * (teste no pack: acampamento com 576 pedregulhos e 27/27 pilhas).
+     */
+    public int makeRoom(Settlement s, long now) {
+        var inv = s.stockpile();
+        if (inv.usedSlots() < inv.slots() - 2) return 0;
+        Map<Key, Integer> keep = new HashMap<>(demandOf(s));
+        int freed = 0;
+        List<Key> items = new ArrayList<>(inv.items());
+        items.sort(Comparator.comparingInt((Key k) -> -inv.count(k)).thenComparing(Key::toString));
+        for (Key k : items) {
+            GatherDef g = gatherables.stream().filter(x -> x.item().equals(k)).findFirst().orElse(null);
+            if (g == null) continue;
+            int over = inv.count(k) - keep.getOrDefault(k, 0) - Math.max(KEEP_EXTRA, g.stockTarget());
+            if (over <= 0) continue;
+            freed += stockOut(s, k, over, StockReason.DISCARDED, now);
+        }
+        return freed;
+    }
+
     /** Dias sem avançar (nem receber material) antes de uma obra usável ir para o fim da fila. */
     public static final int PARK_AFTER_DAYS = 2;
     private final Map<UUID, long[]> buildingProgress = new HashMap<>();
@@ -816,9 +843,65 @@ public final class WorldSim {
                 continue;
             }
             var plan = blueprints.plan(b.plan()).orElse(null);
-            if (plan == null || !plan.usable(b)) continue;
-            if (now - last[1] >= PARK_AFTER_DAYS * SimTime.TICKS_PER_DAY) b.parked(true);
+            if (plan == null) continue;
+            boolean stalled = now - last[1] >= PARK_AFTER_DAYS * SimTime.TICKS_PER_DAY;
+            if (stalled && rewoodIfStuck(s, b, plan)) { buildingProgress.remove(b.id()); continue; }
+            if (!plan.usable(b)) continue;
+            if (stalled) b.parked(true);
         }
+    }
+
+    /**
+     * Obra parada esperando tronco que não existe na região nem no estoque (a madeira dela acabou): o resto da obra
+     * passa para a madeira que a vila tiver, guardada ou em volta. Pode acontecer mais de uma vez: a casa sai com as
+     * madeiras que houver (pedido do dono, 2026-12-14: "eles podem usar o que tiver"). Teste no pack: a casa do
+     * Ninho de Lama ficou dias esperando 5 troncos de carvalho descascado numa taiga sem carvalho.
+     */
+    public boolean rewoodIfStuck(Settlement s, dev.aetherfall.lwe.sim.build.Building b, dev.aetherfall.lwe.sim.build.BuildingPlan plan) {
+        if (plan.def().asIs() || plan.def().wood().isPresent()) return false;
+        Key cur = b.wood().orElse(OAK_LOG);
+        SettlementEconomy econ = economyOf(s);
+        var need = blueprints.expand(new LinkedHashMap<>(b.remaining()), k -> s.stockpile().count(k), econ::isRaw, here(s));
+        boolean stuck = need.getOrDefault(cur, 0) > 0 && s.stockpile().count(cur) < need.get(cur) && !here(s).test(cur);
+        if (!stuck) return false;
+        Key target = null;
+        int best = 0;
+        for (Key w : woodChoices()) {
+            if (w.equals(cur)) continue;
+            int n = woodAmount(s, w);
+            if (n > best) { best = n; target = w; }
+        }
+        if (target == null) return false;
+        // Do que a obra usa agora para carvalho, e do carvalho para a madeira nova.
+        Map<Key, Key> map = new HashMap<>();
+        Map<Key, Key> back = new HashMap<>();
+        if (!cur.equals(OAK_LOG)) blueprints.palette(cur).forEach((oak, w) -> back.put(w, oak));
+        Map<Key, Key> fwd = target.equals(OAK_LOG) ? Map.of() : blueprints.palette(target);
+        for (Key k : b.remaining().keySet()) {
+            Key oak = back.getOrDefault(k, k);
+            Key to = fwd.getOrDefault(oak, oak);
+            if (!to.equals(k)) map.put(k, to);
+        }
+        b.rewood(target.equals(OAK_LOG) ? Optional.empty() : Optional.of(target), map);
+        return true;
+    }
+
+    static final Key OAK_LOG = Key.of("minecraft", "oak_log");
+
+    /** Troncos que as plantas sabem usar: o carvalho delas e os da paleta. */
+    private List<Key> woodChoices() {
+        List<Key> out = new ArrayList<>();
+        out.add(OAK_LOG);
+        out.addAll(blueprints.woods());
+        return out;
+    }
+
+    /** Quanto desta madeira a vila tem: guardada no estoque mais a que cresce em volta (perto e longe). */
+    private int woodAmount(Settlement s, Key log) {
+        int n = s.stockpile().count(log);
+        for (GatherDef g : gatherables)
+            if (g.item().equals(log) && g.regrowthPerDay() > 0f) n += s.survey().resource(g.id()) + s.survey().far(g.id());
+        return n;
     }
 
     /** Uma vez por dia: se não há obra, escolhe a próxima pela necessidade da aldeia. */
@@ -828,13 +911,13 @@ public final class WorldSim {
         int alive = (int) s.residentList().stream().filter(id -> data.personas.get(id).filter(Persona::alive).isPresent()).count();
         SettlementEconomy econ = economyOf(s);
         var b = dev.aetherfall.lwe.sim.build.SettlementPlanner.next(s, blueprints, alive, species.get(), regionalWood(s),
-                plan -> feasible(s, plan, econ), random, now);
+                plan -> feasible(s, plan, econ), random, now, (ox, oz, w, d, r) -> !badLot(s, ox, oz, w, d));
         b.ifPresent(x -> bus.publish(new SimEvents.BuildingPlanned(now, s.id(), x.id(), x.plan())));
         return b;
     }
 
     /**
-     * A madeira mais farta da região (pelo levantamento, perto e longe), se não for carvalho e se as
+     * A madeira mais farta da vila (levantamento perto e longe, mais a guardada no estoque), se não for carvalho e se as
      * construções souberem usá-la. Vazio: carvalho, como nas plantas.
      */
     public Optional<Key> regionalWood(Settlement s) {
@@ -842,7 +925,8 @@ public final class WorldSim {
         int bestN = 0;
         for (GatherDef g : gatherables) {
             if (g.regrowthPerDay() <= 0f) continue; // só madeira tem reposição limitada
-            int n = s.survey().resource(g.id()) + s.survey().far(g.id());
+            // A que cresce em volta e a que já está guardada: a vila usa o que tiver.
+            int n = s.survey().resource(g.id()) + s.survey().far(g.id()) + s.stockpile().count(g.item());
             if (n > bestN || (n == bestN && n > 0 && best != null && g.item().toString().compareTo(best.toString()) < 0)) {
                 best = g.item();
                 bestN = n;
@@ -858,12 +942,48 @@ public final class WorldSim {
      */
     public boolean relocate(Settlement s, dev.aetherfall.lwe.sim.build.Building b,
                             dev.aetherfall.lwe.sim.build.SettlementPlanner.LotCheck check, String why) {
+        return relocate(s, b, check, why, -1);
+    }
+
+    /**
+     * Como {@link #relocate(Settlement, dev.aetherfall.lwe.sim.build.Building,
+     * dev.aetherfall.lwe.sim.build.SettlementPlanner.LotCheck, String)}; sem lote bom e sem bloco no mundo,
+     * a obra é desfeita: o material entregue volta ao estoque e o lote fica marcado como ruim, para a vila
+     * escolher outra obra ou outro lugar no dia seguinte (teste no pack, 2026-12-14: obras paradas para sempre
+     * por árvore ou morro no lote).
+     */
+    public boolean relocate(Settlement s, dev.aetherfall.lwe.sim.build.Building b,
+                            dev.aetherfall.lwe.sim.build.SettlementPlanner.LotCheck check, String why, long now) {
         var plan = blueprints.plan(b.plan()).orElse(null);
         if (plan == null) return false;
+        List<int[]> bad = badLots.computeIfAbsent(s.id(), k -> new ArrayList<>());
+        bad.add(new int[] {b.x(), b.z(), b.sizeX(), b.sizeZ()});
         SplittableRandom random = new SplittableRandom(b.id().getLeastSignificantBits() ^ b.x() * 31L ^ b.z());
-        boolean moved = dev.aetherfall.lwe.sim.build.SettlementPlanner.relocate(s, b, plan, random, check);
-        if (!moved) b.block(why + " e nenhum outro lote livre serve");
-        return moved;
+        boolean moved = dev.aetherfall.lwe.sim.build.SettlementPlanner.relocate(s, b, plan, random, (ox, oz, w, d, r) -> {
+            if (badLot(s, ox, oz, w, d)) return false;
+            boolean ok = check.ok(ox, oz, w, d, r);
+            if (!ok) bad.add(new int[] {ox, oz, w, d});
+            return ok;
+        });
+        if (moved) return true;
+        if (b.placed() == 0 && now >= 0) {
+            b.delivered().forEach((k, n) -> { if (n > 0) stockIn(s, k, n, StockReason.RETURNED, now); });
+            s.buildings().remove(b);
+            buildingProgress.remove(b.id());
+            return false;
+        }
+        b.block(why + " e nenhum outro lote livre serve");
+        return false;
+    }
+
+    /** Lotes que o lado do jogo já recusou (árvore, morro, água), por vila. Só em memória: o terreno muda. */
+    private final Map<UUID, List<int[]>> badLots = new HashMap<>();
+
+    /** O lote cobre um lugar que o mundo já recusou? */
+    public boolean badLot(Settlement s, int ox, int oz, int w, int d) {
+        for (int[] l : badLots.getOrDefault(s.id(), List.of()))
+            if (ox < l[0] + l[2] && l[0] < ox + w && oz < l[1] + l[3] && l[1] < oz + d) return true;
+        return false;
     }
 
     /** Os materiais brutos da construção existem na região (ou já estão guardados)? */
@@ -920,9 +1040,9 @@ public final class WorldSim {
             else {
                 var local = blueprints.withWood(p, regionalWood(s));
                 Optional<String> m = missing(s, local, econ);
-                if (m.isPresent() && local != p) m = missing(s, p, econ);
-                if (m.isEmpty()) { ok++; continue; }
-                r = m.get();
+                Optional<String> oak = m.isPresent() && local != p ? missing(s, p, econ) : m;
+                if (m.isEmpty() || oak.isEmpty()) { ok++; continue; }
+                r = local != p ? "com a madeira da região: " + m.get() + " / de carvalho: " + oak.get() : m.get();
             }
             why.add(p.id().path() + ": " + r);
         }

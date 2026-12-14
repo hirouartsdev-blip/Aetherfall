@@ -86,7 +86,11 @@ public final class LweCommands {
                         .then(Commands.literal("list").executes(LweCommands::mineList))
                         .then(Commands.literal("send").executes(LweCommands::mineSend)))
                 .then(Commands.literal("found")
-                        .then(Commands.literal("here").executes(LweCommands::foundHere))
+                        .then(Commands.literal("here").executes(c -> foundHere(c, null))
+                                .then(Commands.argument("faction", ResourceLocationArgument.id())
+                                        .suggests((c, b) -> SharedSuggestionProvider.suggestResource(
+                                                LweServer.foundingDefinitions().stream().map(fd -> DimensionKeys.rl(fd.faction())), b))
+                                        .executes(c -> foundHere(c, ResourceLocationArgument.getId(c, "faction")))))
                         .then(Commands.literal("now").executes(LweCommands::foundNow)))
                 .then(Commands.literal("settlement")
                         .then(Commands.literal("create")
@@ -645,12 +649,15 @@ public final class LweCommands {
     }
 
     /** Tenta fundar um povoado exatamente aqui, com as mesmas regras do surgimento natural (menos a distância do jogador). */
-    private static int foundHere(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
+    private static int foundHere(CommandContext<CommandSourceStack> c, net.minecraft.resources.ResourceLocation faction) throws CommandSyntaxException {
         var founder = LweServer.get().flatMap(LweServer::founder).orElseThrow(() -> new SimpleCommandExceptionType(Component.literal("Simulação desligada")).create());
         BlockPos at = BlockPos.containing(c.getSource().getPosition());
         var why = dev.aetherfall.lwe.world.Founder.terrainWhyNot(c.getSource().getLevel(), at);
         if (why.isPresent()) throw new SimpleCommandExceptionType(Component.literal("Não dá para fundar aqui: " + why.get())).create();
-        var r = founder.tryAt(c.getSource().getLevel(), at, LweServer.foundingDefinitions(), now(c))
+        var defs = LweServer.foundingDefinitions().stream()
+                .filter(d -> faction == null || DimensionKeys.rl(d.faction()).equals(faction)).toList();
+        if (defs.isEmpty()) throw new SimpleCommandExceptionType(Component.literal("Nenhum povoado dessa facção para fundar")).create();
+        var r = founder.tryAt(c.getSource().getLevel(), at, defs, now(c))
                 .orElseThrow(() -> new SimpleCommandExceptionType(Component.literal("Não fundou: " + founder.lastReason())).create());
         c.getSource().sendSuccess(() -> Component.literal("Surgiu " + r.settlement().name() + " · " + dev.aetherfall.lwe.sim.settlement.Founding.describe(r.def())), true);
         return 1;

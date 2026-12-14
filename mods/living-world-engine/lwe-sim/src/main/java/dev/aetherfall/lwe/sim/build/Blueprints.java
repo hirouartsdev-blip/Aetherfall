@@ -81,9 +81,25 @@ public final class Blueprints {
                     java.util.function.Predicate<Key> available) {
         for (Key o : in.options()) if (have.applyAsInt(o) >= in.count()) return o;
         for (Key o : in.options()) if (raw.test(o) && available.test(o)) return o;
+        // Feito de outra coisa (tábua de qualquer madeira para a bancada): a opção que dá para fazer com o que
+        // existe na região. Sem isso a bancada pedia tábua de carvalho numa selva sem carvalho (teste no pack).
+        for (Key o : in.options()) if (!raw.test(o) && reachable(o, raw, available, 3)) return o;
         for (Key o : in.options()) if (raw.test(o)) return o;
         for (Key o : in.options()) if (byOutput.containsKey(o)) return o;
         return in.options().get(0);
+    }
+
+    /** Dá para chegar a {@code item} só com o que se coleta na região (até {@code depth} receitas)? */
+    private boolean reachable(Key item, java.util.function.Predicate<Key> raw, java.util.function.Predicate<Key> available, int depth) {
+        if (raw.test(item)) return available.test(item);
+        CookRecipe r = byOutput.get(item);
+        if (r == null || depth <= 0) return false;
+        for (CookRecipe.Ingredient in : r.inputs()) {
+            boolean any = false;
+            for (Key o : in.options()) if (reachable(o, raw, available, depth - 1)) { any = true; break; }
+            if (!any) return false;
+        }
+        return true;
     }
 
     private void expand(Key item, int amount, java.util.function.ToIntFunction<Key> have, java.util.function.Predicate<Key> raw,
