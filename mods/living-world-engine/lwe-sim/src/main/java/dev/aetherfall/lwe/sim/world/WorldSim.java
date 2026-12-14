@@ -747,6 +747,7 @@ public final class WorldSim {
         if (!s.abandoned() && now / SimTime.TICKS_PER_DAY != (now - 1000) / SimTime.TICKS_PER_DAY) {
             villages.day(s, now, random);
             trade.day(s, now);
+            makeRoom(s, now);
             parkStalled(s, now);
             planBuilding(s, now, random);
             rebalanceJobs(s);
@@ -790,6 +791,32 @@ public final class WorldSim {
         for (UUID id : s.residentList()) data.personas.get(id).filter(Persona::alive).ifPresent(p -> n.merge(p.species(), 1, Integer::sum));
         return n.entrySet().stream().max(Map.Entry.<Key, Integer>comparingByValue().thenComparing(e -> e.getKey().toString()))
                 .map(Map.Entry::getKey);
+    }
+
+    /** Quanto de cada matéria-prima a vila guarda além do que as obras pedem, quando o depósito enche. */
+    public static final int KEEP_EXTRA = 64;
+
+    /**
+     * Uma vez por dia: com o depósito cheio (ou quase), joga fora a sobra de matéria-prima coletada ou
+     * minerada (pedregulho de 9 pilhas, terra...), guardando o que as obras pedem mais {@link #KEEP_EXTRA}.
+     * Comida, sementes e o que foi fabricado não saem. Sem isso o tronco da obra não cabia e a vila parava
+     * (teste no pack: acampamento com 576 pedregulhos e 27/27 pilhas).
+     */
+    public int makeRoom(Settlement s, long now) {
+        var inv = s.stockpile();
+        if (inv.usedSlots() < inv.slots() - 2) return 0;
+        Map<Key, Integer> keep = new HashMap<>(demandOf(s));
+        int freed = 0;
+        List<Key> items = new ArrayList<>(inv.items());
+        items.sort(Comparator.comparingInt((Key k) -> -inv.count(k)).thenComparing(Key::toString));
+        for (Key k : items) {
+            GatherDef g = gatherables.stream().filter(x -> x.item().equals(k)).findFirst().orElse(null);
+            if (g == null) continue;
+            int over = inv.count(k) - keep.getOrDefault(k, 0) - Math.max(KEEP_EXTRA, g.stockTarget());
+            if (over <= 0) continue;
+            freed += stockOut(s, k, over, StockReason.DISCARDED, now);
+        }
+        return freed;
     }
 
     /** Dias sem avançar (nem receber material) antes de uma obra usável ir para o fim da fila. */

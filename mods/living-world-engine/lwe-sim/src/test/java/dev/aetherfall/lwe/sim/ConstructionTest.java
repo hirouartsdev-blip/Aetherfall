@@ -296,4 +296,20 @@ class ConstructionTest {
         assertNull(out.get(dense));
         assertTrue(w.planBuilding(s, 0, new java.util.SplittableRandom(1)).isPresent(), "planeja a casa: " + w.nextBuildingStatus(s));
     }
+
+    /** Depósito cheio de pedregulho minerado: a vila joga a sobra fora e o tronco da obra volta a caber. */
+    @Test
+    void aFullStockpileThrowsAwaySurplusRockSoTheHouseCanGetLogs() {
+        WorldSim w = world(23, hut(2));
+        Settlement s = village(w, FOREST_BEACH);
+        int slots = s.stockpile().slots();
+        w.stockIn(s, COBBLE, slots * 64, dev.aetherfall.lwe.sim.economy.StockReason.ADMIN, 0);
+        assertEquals(slots, s.stockpile().usedSlots(), "cheio");
+        assertEquals(0, s.stockpile().room(LOG), "não cabe tronco");
+        int freed = w.makeRoom(s, 0);
+        assertTrue(freed > 0 && s.stockpile().room(LOG) > 0, "abriu espaço: " + freed);
+        assertTrue(s.stockpile().count(COBBLE) >= WorldSim.KEEP_EXTRA, "guardou um pouco de pedregulho");
+        assertEquals(s.stockpile().count(BREAD) > 0, true, "comida não sai");
+        assertEquals(0, w.makeRoom(s, 0), "com espaço, não joga mais nada fora");
+    }
 }
