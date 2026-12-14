@@ -38,6 +38,14 @@ neoForge {
             gameDirectory = project.file('run-magic')
             systemProperty 'neoforge.enabledGameTestNamespaces', mod_id
         }
+        // GameTests com o Simply Swords (combate tático). Os jars vão em run-swords/mods (não estão no Maven):
+        // python3 -I docs/living-world-engine/ferramentas/baixar_mods_do_pack.py <repo>/mods/living-world-engine/lwe-neoforge/run-swords/mods <nome>
+        // para simplyswords, architectury, fzzy_config e kotlinforforge. ./gradlew :lwe-neoforge:runGameTestServerSwords
+        gameTestServerSwords {
+            type = 'gameTestServer'
+            gameDirectory = project.file('run-swords')
+            systemProperty 'neoforge.enabledGameTestNamespaces', mod_id
+        }
         configureEach {
             systemProperty 'forge.logging.markers', 'REGISTRIES'
             logLevel = org.slf4j.event.Level.INFO

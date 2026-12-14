@@ -315,4 +315,43 @@ public final class CombatGameTests {
             sc.done();
         });
     }
+
+    /**
+     * Com o Simply Swords: o Campeão de uma Cidade luta com uma arma única e o efeito dela roda quando ele bate (sem
+     * erro; se der erro, as habilidades se desligam e o teste falha). Sem o mod, passa direto.
+     */
+    @GameTest(template = "arena", timeoutTicks = 400, batch = "combat_championswieldauniquesimplyswordsweapon")
+    public static void championsWieldAUniqueSimplySwordsWeapon(GameTestHelper h) {
+        if (!dev.aetherfall.lwe.compat.SimplySwordsCompat.present()) {
+            h.succeed();
+            return;
+        }
+        Scene sc = Scene.of(h);
+        Settlement v = CombatStage.camp(h.getLevel(), CombatStage.GUILD, sc.at(16, 16), "Teste de combate", SettlementTier.TOWN);
+        CivilianBody champ = CombatStage.fighter(h.getLevel(), v, VILLAGER, "champion", sc.at(6, 16), 30, null);
+        CivilianBody vet = CombatStage.fighter(h.getLevel(), v, VILLAGER, "guard", sc.at(6, 20), 12, false);
+        Settlement p = CombatStage.camp(h.getLevel(), CombatStage.LEGION, sc.at(16, 16), "Teste de combate 2", SettlementTier.TOWN);
+        CivilianBody brute = CombatStage.fighter(h.getLevel(), p, ILLAGER, "soldier", sc.at(26, 4), 12, false);
+        Zombie z = sc.dummy(12, 16);
+        h.startSequence()
+                .thenWaitUntil(() -> {
+                    var id = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(champ.getMainHandItem().getItem());
+                    h.assertTrue(id.getNamespace().equals("simplyswords"), "Campeão sem arma do Simply Swords: " + id);
+                    h.assertTrue(java.util.List.of("stars_edge", "sunfire", "hearthflame", "frostfall").contains(id.getPath()),
+                            "Campeão Villager devia ter arma única nobre: " + id);
+                    var vid = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(vet.getMainHandItem().getItem()).getPath();
+                    h.assertTrue(vid.startsWith("diamond_"), "veterano numa Cidade: arma de diamante do Simply Swords: " + vid);
+                    var bid = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(brute.getMainHandItem().getItem()).getPath();
+                    h.assertTrue(java.util.List.of("greataxe", "greathammer", "scythe", "warglaive", "spear", "cutlass", "sai")
+                            .stream().anyMatch(bid::endsWith), "Pillager veterano devia ter arma bruta: " + bid);
+                    LivingWorld.LOG.info("Living World (teste): Campeão {}, veterano {}, Pillager {}", id, vid, bid);
+                })
+                .thenExecute(() -> champ.engage(z))
+                .thenWaitUntil(() -> h.assertTrue(z.getHealth() < 480, "o Campeão não bateu forte no zumbi: " + z.getHealth()))
+                .thenIdle(60)
+                .thenExecute(() -> h.assertTrue(dev.aetherfall.lwe.compat.SimplySwordsCompat.present(),
+                        "a habilidade da arma deu erro (ver o log) e foi desligada"))
+                .thenExecute(sc::done)
+                .thenSucceed();
+    }
 }
