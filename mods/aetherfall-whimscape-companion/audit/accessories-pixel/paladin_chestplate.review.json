@@ -1,0 +1,115 @@
+{
+  "name": "paladin_chestplate",
+  "sourceJar": "C:\\Users\\Alan\\curseforge\\minecraft\\Instances\\Aetherfall 2.0\\mods\\irons_spellbooks-1.21.1-3.16.3.jar",
+  "model": "assets/irons_spellbooks/geo/paladin_chestplate.geo.json",
+  "texture": "assets/irons_spellbooks/textures/models/armor/paladin_chestplate.png",
+  "modelPath": "assets/irons_spellbooks/geo/paladin_chestplate.geo.json",
+  "texturePath": "assets/irons_spellbooks/textures/models/armor/paladin_chestplate.png",
+  "logicalAtlasSize": [
+    64,
+    64
+  ],
+  "pngSize": [
+    64,
+    64
+  ],
+  "bones": 14,
+  "cubes": 12,
+  "faces": 72,
+  "modelSha256": "f533e7163fb341ac20b2c26baa9773ffae6b99c338c3458a7733a427d9f49050",
+  "textureSha256": "a16f4dcd8d2f5120a3dbfd9e9b2267a2afab52fd201db8df3f513556edd1733c",
+  "dyeBones": [],
+  "defaultDye": null,
+  "activeRoots": [
+    "armorBody",
+    "armorRightArm",
+    "armorLeftArm"
+  ],
+  "cape": null,
+  "capeIncludedInModelPreview": false,
+  "alphaHistogram": {
+    "0": 2355,
+    "255": 1741
+  },
+  "protection": {
+    "rule": "Keep original transparent texels transparent. Component rectangles are guides, not masks; preserve listed pixels, not all pixels inside the rectangles.",
+    "scope": "Front-facing head quads overlapping the neutral wearer head region. No claim of animated occlusion parity.",
+    "nativePngSize": [
+      64,
+      64
+    ],
+    "protectedPixelCount": 0,
+    "protectedPixelsXY": [],
+    "headFrontFaces": []
+  },
+  "runtimeTest": false,
+  "generation": {
+    "tool": "built-in image_gen.imagegen",
+    "sourceOutput": "C:\\Users\\Alan\\.codex\\generated_images\\01a165d2-9f96-7593-b01f-21d3e43659b2\\exec-a5e7d9b2-10d1-44c2-96ad-c194a19ea43e.png",
+    "raw": "D:\\ALTERA\u00c7\u00d5ES DE MODS\\mine magic\\aetherfall-whimscape-companion\\generated\\accessories-pixel\\paladin_chestplate-raw.png",
+    "rawSize": [
+      1254,
+      1254
+    ],
+    "native": "D:\\ALTERA\u00c7\u00d5ES DE MODS\\mine magic\\aetherfall-whimscape-companion\\generated\\accessories-pixel\\paladin_chestplate-native.png",
+    "final": "D:\\ALTERA\u00c7\u00d5ES DE MODS\\mine magic\\aetherfall-whimscape-companion\\generated\\accessories-pixel\\paladin_chestplate-final.png",
+    "resampling": "nearest, complete canvas; no crop/shift",
+    "artworkColorEdits": false
+  },
+  "nativeBeforeRestore": {
+    "sourceVisible": 1741,
+    "missingVisible": 16,
+    "addedVisible": 3,
+    "sourceBoundsXYXY": [
+      0,
+      0,
+      64,
+      64
+    ],
+    "candidateBoundsXYXY": [
+      0,
+      0,
+      64,
+      64
+    ],
+    "bestIntegerAlphaOffsets": [
+      {
+        "dx": 0,
+        "dy": 0,
+        "iou": 0.989105504587156
+      },
+      {
+        "dx": -1,
+        "dy": 0,
+        "iou": 0.8627238198589257
+      },
+      {
+        "dx": 1,
+        "dy": 0,
+        "iou": 0.8477564102564102
+      },
+      {
+        "dx": -2,
+        "dy": 0,
+        "iou": 0.7838405036726128
+      },
+      {
+        "dx": 0,
+        "dy": 1,
+        "iou": 0.7635342185903984
+      }
+    ]
+  },
+  "finalValidation": {
+    "nativeDimensionsEqual": true,
+    "alphaExact": true,
+    "missingVisible": 0,
+    "addedVisible": 0,
+    "changedVisibleRgbPixels": 1724,
+    "visibleUniqueRgbColors": 616,
+    "sourceRgbFallbackPixels": 16,
+    "sha256": "6f3b93b7f9e3abf53a3a18e7eec6ac635d1864f67a27c5d074776e6c58119404",
+    "runtimeTested": false,
+    "artReview": "pending visual review; metrics alone do not establish style fidelity or UV registration"
+  }
+}

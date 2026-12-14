@@ -1,0 +1,35 @@
+{
+  "status": "FROZEN_FOR_INTEGRATION",
+  "sourceCommit": "8eba8771b477a451d5ed3cfdffa94cfc16953433",
+  "baselineCommit": "bb58cb0",
+  "productionChanges": "One new common class and two added Entry lines",
+  "bootstrap": "COMMON NativeBookEditorTrigger.register; existing CLIENT Entry.register installs callback",
+  "files": [
+    {
+      "path": "INTEGRATION.txt",
+      "sha256": "44B9CDFAA36476C01A9769144E96532EC2FBC12F56B047020B9F6EB234F85594",
+      "bytes": 1421
+    },
+    {
+      "path": "NATIVE_BOOK_TRIGGER_HANDOFF.json",
+      "sha256": "FA98EB024D4D7DCCFF47A42C90C4D4C0310AEAB37CDA0C850A9CCB93A1EB2E5B",
+      "bytes": 4234
+    },
+    {
+      "path": "native-book-trigger.patch",
+      "sha256": "5AAB8988B93B1DF678238577E8415F30EECF2086CBE82F892DFE5F1AC56CDA0B",
+      "bytes": 3962
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/grimoire/NativeBookEditorTrigger.java",
+      "sha256": "2DACE5C6166F33BE2C970D0B90A68C707E0BC102081F7B8CC92951CF5935285B",
+      "bytes": 2487
+    }
+  ],
+  "compileJava": "PASS",
+  "jar": "PASS",
+  "seconds": 38,
+  "testsRun": false,
+  "minecraftRun": false,
+  "profileModified": false
+}

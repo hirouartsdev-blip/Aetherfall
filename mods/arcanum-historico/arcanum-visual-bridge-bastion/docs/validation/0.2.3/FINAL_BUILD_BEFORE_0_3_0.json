@@ -1,0 +1,39 @@
+{
+  "status": "RUNTIME_VALIDATED",
+  "version": "0.2.3",
+  "time": "2026-10-10T23:06:34.6350478-03:00",
+  "artifact": "D:\\ALTERAÇÕES DE MODS\\mine magic\\arcanum-visual-bridge\\build\\libs\\arcanum_visual_bridge-1.21.1-0.2.3.jar",
+  "sha256": "BDC9D25E9514B930F64C4140576629FB9E25CBC9441278F7660282D2185896D6",
+  "bytes": 169385,
+  "minecraft": "1.21.1",
+  "neoForge": "21.1.257",
+  "unitTests": [
+    {
+      "suite": "dev.arcanum.visualbridge.common.spell.HurricaneParametersTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "suite": "dev.arcanum.visualbridge.visual.SpellSemanticsTest",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "suite": "dev.arcanum.visualbridge.visual.SpellVisualRulesTest",
+      "tests": 14,
+      "failures": 0,
+      "errors": 0
+    }
+  ],
+  "testCount": 23.0,
+  "tornadoReport": "D:\\ALTERAÇÕES DE MODS\\mine magic\\arcanum-visual-bridge\\docs\\validation\\0.2.3\\tornado-final\\report.json",
+  "windReport": "D:\\ALTERAÇÕES DE MODS\\mine magic\\arcanum-visual-bridge\\docs\\validation\\0.2.3\\wind-current-profile\\report.json",
+  "runtimeValidated": true,
+  "installed": false,
+  "limits": [
+    "Editor UI, talent tree, origin, mana spirit and elemental hurricanes remain pending.",
+    "No baseline performance percentage or universal mod compatibility claim."
+  ]
+}

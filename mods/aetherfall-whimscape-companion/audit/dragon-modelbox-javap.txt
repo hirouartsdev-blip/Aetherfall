@@ -1,0 +1,423 @@
+Compiled from "BasicModelPart.java"
+public class com.iafenvoy.uranus.client.model.basic.BasicModelPart$ModelBox {
+  public final float posX1;
+
+  public final float posY1;
+
+  public final float posZ1;
+
+  public final float posX2;
+
+  public final float posY2;
+
+  public final float posZ2;
+
+  private final com.iafenvoy.uranus.client.model.basic.BasicModelPart$TexturedQuad[] quads;
+
+  public com.iafenvoy.uranus.client.model.basic.BasicModelPart$ModelBox(int, int, float, float, float, float, float, float, float, float, float, boolean, float, float);
+    Code:
+       0: aload_0
+       1: invokespecial #46                 // Method java/lang/Object."<init>":()V
+       4: aload_0
+       5: fload_3
+       6: putfield      #48                 // Field posX1:F
+       9: aload_0
+      10: fload         4
+      12: putfield      #50                 // Field posY1:F
+      15: aload_0
+      16: fload         5
+      18: putfield      #52                 // Field posZ1:F
+      21: aload_0
+      22: fload_3
+      23: fload         6
+      25: fadd
+      26: putfield      #54                 // Field posX2:F
+      29: aload_0
+      30: fload         4
+      32: fload         7
+      34: fadd
+      35: putfield      #56                 // Field posY2:F
+      38: aload_0
+      39: fload         5
+      41: fload         8
+      43: fadd
+      44: putfield      #58                 // Field posZ2:F
+      47: aload_0
+      48: bipush        6
+      50: anewarray     #14                 // class com/iafenvoy/uranus/client/model/basic/BasicModelPart$TexturedQuad
+      53: putfield      #60                 // Field quads:[Lcom/iafenvoy/uranus/client/model/basic/BasicModelPart$TexturedQuad;
+      56: fload_3
+      57: fload         6
+      59: fadd
+      60: fstore        15
+      62: fload         4
+      64: fload         7
+      66: fadd
+      67: fstore        16
+      69: fload         5
+      71: fload         8
+      73: fadd
+      74: fstore        17
+      76: fload_3
+      77: fload         9
+      79: fsub
+      80: fstore_3
+      81: fload         4
+      83: fload         10
+      85: fsub
+      86: fstore        4
+      88: fload         5
+      90: fload         11
+      92: fsub
+      93: fstore        5
+      95: fload         15
+      97: fload         9
+      99: fadd
+     100: fstore        15
+     102: fload         16
+     104: fload         10
+     106: fadd
+     107: fstore        16
+     109: fload         17
+     111: fload         11
+     113: fadd
+     114: fstore        17
+     116: iload         12
+     118: ifeq          131
+     121: fload         15
+     123: fstore        18
+     125: fload_3
+     126: fstore        15
+     128: fload         18
+     130: fstore_3
+     131: new           #17                 // class com/iafenvoy/uranus/client/model/basic/BasicModelPart$PositionTextureVertex
+     134: dup
+     135: fload_3
+     136: fload         4
+     138: fload         5
+     140: fconst_0
+     141: fconst_0
+     142: invokespecial #63                 // Method com/iafenvoy/uranus/client/model/basic/BasicModelPart$PositionTextureVertex."<init>":(FFFFF)V
+     145: astore        18
+     147: new           #17                 // class com/iafenvoy/uranus/client/model/basic/BasicModelPart$PositionTextureVertex
+     150: dup
+     151: fload         15
+     153: fload         4
+     155: fload         5
+     157: fconst_0
+     158: ldc           #64                 // float 8.0f
+     160: invokespecial #63                 // Method com/iafenvoy/uranus/client/model/basic/BasicModelPart$PositionTextureVertex."<init>":(FFFFF)V
+     163: astore        19
+     165: new           #17                 // class com/iafenvoy/uranus/client/model/basic/BasicModelPart$PositionTextureVertex
+     168: dup
+     169: fload         15
+     171: fload         16
+     173: fload         5
+     175: ldc           #64                 // float 8.0f
+     177: ldc           #64                 // float 8.0f
+     179: invokespecial #63                 // Method com/iafenvoy/uranus/client/model/basic/BasicModelPart$PositionTextureVertex."<init>":(FFFFF)V
+     182: astore        20
+     184: new           #17                 // class com/iafenvoy/uranus/client/model/basic/BasicModelPart$PositionTextureVertex
+     187: dup
+     188: fload_3
+     189: fload         16
+     191: fload         5
+     193: ldc           #64                 // float 8.0f
+     195: fconst_0
+     196: invokespecial #63                 // Method com/iafenvoy/uranus/client/model/basic/BasicModelPart$PositionTextureVertex."<init>":(FFFFF)V
+     199: astore        21
+     201: new           #17                 // class com/iafenvoy/uranus/client/model/basic/BasicModelPart$PositionTextureVertex
+     204: dup
+     205: fload_3
+     206: fload         4
+     208: fload         17
+     210: fconst_0
+     211: fconst_0
+     212: invokespecial #63                 // Method com/iafenvoy/uranus/client/model/basic/BasicModelPart$PositionTextureVertex."<init>":(FFFFF)V
+     215: astore        22
+     217: new           #17                 // class com/iafenvoy/uranus/client/model/basic/BasicModelPart$PositionTextureVertex
+     220: dup
+     221: fload         15
+     223: fload         4
+     225: fload         17
+     227: fconst_0
+     228: ldc           #64                 // float 8.0f
+     230: invokespecial #63                 // Method com/iafenvoy/uranus/client/model/basic/BasicModelPart$PositionTextureVertex."<init>":(FFFFF)V
+     233: astore        23
+     235: new           #17                 // class com/iafenvoy/uranus/client/model/basic/BasicModelPart$PositionTextureVertex
+     238: dup
+     239: fload         15
+     241: fload         16
+     243: fload         17
+     245: ldc           #64                 // float 8.0f
+     247: ldc           #64                 // float 8.0f
+     249: invokespecial #63                 // Method com/iafenvoy/uranus/client/model/basic/BasicModelPart$PositionTextureVertex."<init>":(FFFFF)V
+     252: astore        24
+     254: new           #17                 // class com/iafenvoy/uranus/client/model/basic/BasicModelPart$PositionTextureVertex
+     257: dup
+     258: fload_3
+     259: fload         16
+     261: fload         17
+     263: ldc           #64                 // float 8.0f
+     265: fconst_0
+     266: invokespecial #63                 // Method com/iafenvoy/uranus/client/model/basic/BasicModelPart$PositionTextureVertex."<init>":(FFFFF)V
+     269: astore        25
+     271: iload_1
+     272: i2f
+     273: fstore        26
+     275: iload_1
+     276: i2f
+     277: fload         8
+     279: fadd
+     280: fstore        27
+     282: iload_1
+     283: i2f
+     284: fload         8
+     286: fadd
+     287: fload         6
+     289: fadd
+     290: fstore        28
+     292: iload_1
+     293: i2f
+     294: fload         8
+     296: fadd
+     297: fload         6
+     299: fadd
+     300: fload         6
+     302: fadd
+     303: fstore        29
+     305: iload_1
+     306: i2f
+     307: fload         8
+     309: fadd
+     310: fload         6
+     312: fadd
+     313: fload         8
+     315: fadd
+     316: fstore        30
+     318: iload_1
+     319: i2f
+     320: fload         8
+     322: fadd
+     323: fload         6
+     325: fadd
+     326: fload         8
+     328: fadd
+     329: fload         6
+     331: fadd
+     332: fstore        31
+     334: iload_2
+     335: i2f
+     336: fstore        32
+     338: iload_2
+     339: i2f
+     340: fload         8
+     342: fadd
+     343: fstore        33
+     345: iload_2
+     346: i2f
+     347: fload         8
+     349: fadd
+     350: fload         7
+     352: fadd
+     353: fstore        34
+     355: aload_0
+     356: getfield      #60                 // Field quads:[Lcom/iafenvoy/uranus/client/model/basic/BasicModelPart$TexturedQuad;
+     359: iconst_0
+     360: new           #14                 // class com/iafenvoy/uranus/client/model/basic/BasicModelPart$TexturedQuad
+     363: dup
+     364: iconst_4
+     365: anewarray     #17                 // class com/iafenvoy/uranus/client/model/basic/BasicModelPart$PositionTextureVertex
+     368: dup
+     369: iconst_0
+     370: aload         23
+     372: aastore
+     373: dup
+     374: iconst_1
+     375: aload         19
+     377: aastore
+     378: dup
+     379: iconst_2
+     380: aload         20
+     382: aastore
+     383: dup
+     384: iconst_3
+     385: aload         24
+     387: aastore
+     388: fload         28
+     390: fload         33
+     392: fload         30
+     394: fload         34
+     396: fload         13
+     398: fload         14
+     400: iload         12
+     402: getstatic     #70                 // Field net/minecraft/core/Direction.EAST:Lnet/minecraft/core/Direction;
+     405: invokespecial #73                 // Method com/iafenvoy/uranus/client/model/basic/BasicModelPart$TexturedQuad."<init>":([Lcom/iafenvoy/uranus/client/model/basic/BasicModelPart$PositionTextureVertex;FFFFFFZLnet/minecraft/core/Direction;)V
+     408: aastore
+     409: aload_0
+     410: getfield      #60                 // Field quads:[Lcom/iafenvoy/uranus/client/model/basic/BasicModelPart$TexturedQuad;
+     413: iconst_1
+     414: new           #14                 // class com/iafenvoy/uranus/client/model/basic/BasicModelPart$TexturedQuad
+     417: dup
+     418: iconst_4
+     419: anewarray     #17                 // class com/iafenvoy/uranus/client/model/basic/BasicModelPart$PositionTextureVertex
+     422: dup
+     423: iconst_0
+     424: aload         18
+     426: aastore
+     427: dup
+     428: iconst_1
+     429: aload         22
+     431: aastore
+     432: dup
+     433: iconst_2
+     434: aload         25
+     436: aastore
+     437: dup
+     438: iconst_3
+     439: aload         21
+     441: aastore
+     442: fload         26
+     444: fload         33
+     446: fload         27
+     448: fload         34
+     450: fload         13
+     452: fload         14
+     454: iload         12
+     456: getstatic     #76                 // Field net/minecraft/core/Direction.WEST:Lnet/minecraft/core/Direction;
+     459: invokespecial #73                 // Method com/iafenvoy/uranus/client/model/basic/BasicModelPart$TexturedQuad."<init>":([Lcom/iafenvoy/uranus/client/model/basic/BasicModelPart$PositionTextureVertex;FFFFFFZLnet/minecraft/core/Direction;)V
+     462: aastore
+     463: aload_0
+     464: getfield      #60                 // Field quads:[Lcom/iafenvoy/uranus/client/model/basic/BasicModelPart$TexturedQuad;
+     467: iconst_2
+     468: new           #14                 // class com/iafenvoy/uranus/client/model/basic/BasicModelPart$TexturedQuad
+     471: dup
+     472: iconst_4
+     473: anewarray     #17                 // class com/iafenvoy/uranus/client/model/basic/BasicModelPart$PositionTextureVertex
+     476: dup
+     477: iconst_0
+     478: aload         23
+     480: aastore
+     481: dup
+     482: iconst_1
+     483: aload         22
+     485: aastore
+     486: dup
+     487: iconst_2
+     488: aload         18
+     490: aastore
+     491: dup
+     492: iconst_3
+     493: aload         19
+     495: aastore
+     496: fload         27
+     498: fload         32
+     500: fload         28
+     502: fload         33
+     504: fload         13
+     506: fload         14
+     508: iload         12
+     510: getstatic     #79                 // Field net/minecraft/core/Direction.DOWN:Lnet/minecraft/core/Direction;
+     513: invokespecial #73                 // Method com/iafenvoy/uranus/client/model/basic/BasicModelPart$TexturedQuad."<init>":([Lcom/iafenvoy/uranus/client/model/basic/BasicModelPart$PositionTextureVertex;FFFFFFZLnet/minecraft/core/Direction;)V
+     516: aastore
+     517: aload_0
+     518: getfield      #60                 // Field quads:[Lcom/iafenvoy/uranus/client/model/basic/BasicModelPart$TexturedQuad;
+     521: iconst_3
+     522: new           #14                 // class com/iafenvoy/uranus/client/model/basic/BasicModelPart$TexturedQuad
+     525: dup
+     526: iconst_4
+     527: anewarray     #17                 // class com/iafenvoy/uranus/client/model/basic/BasicModelPart$PositionTextureVertex
+     530: dup
+     531: iconst_0
+     532: aload         20
+     534: aastore
+     535: dup
+     536: iconst_1
+     537: aload         21
+     539: aastore
+     540: dup
+     541: iconst_2
+     542: aload         25
+     544: aastore
+     545: dup
+     546: iconst_3
+     547: aload         24
+     549: aastore
+     550: fload         28
+     552: fload         33
+     554: fload         29
+     556: fload         32
+     558: fload         13
+     560: fload         14
+     562: iload         12
+     564: getstatic     #82                 // Field net/minecraft/core/Direction.UP:Lnet/minecraft/core/Direction;
+     567: invokespecial #73                 // Method com/iafenvoy/uranus/client/model/basic/BasicModelPart$TexturedQuad."<init>":([Lcom/iafenvoy/uranus/client/model/basic/BasicModelPart$PositionTextureVertex;FFFFFFZLnet/minecraft/core/Direction;)V
+     570: aastore
+     571: aload_0
+     572: getfield      #60                 // Field quads:[Lcom/iafenvoy/uranus/client/model/basic/BasicModelPart$TexturedQuad;
+     575: iconst_4
+     576: new           #14                 // class com/iafenvoy/uranus/client/model/basic/BasicModelPart$TexturedQuad
+     579: dup
+     580: iconst_4
+     581: anewarray     #17                 // class com/iafenvoy/uranus/client/model/basic/BasicModelPart$PositionTextureVertex
+     584: dup
+     585: iconst_0
+     586: aload         19
+     588: aastore
+     589: dup
+     590: iconst_1
+     591: aload         18
+     593: aastore
+     594: dup
+     595: iconst_2
+     596: aload         21
+     598: aastore
+     599: dup
+     600: iconst_3
+     601: aload         20
+     603: aastore
+     604: fload         27
+     606: fload         33
+     608: fload         28
+     610: fload         34
+     612: fload         13
+     614: fload         14
+     616: iload         12
+     618: getstatic     #85                 // Field net/minecraft/core/Direction.NORTH:Lnet/minecraft/core/Direction;
+     621: invokespecial #73                 // Method com/iafenvoy/uranus/client/model/basic/BasicModelPart$TexturedQuad."<init>":([Lcom/iafenvoy/uranus/client/model/basic/BasicModelPart$PositionTextureVertex;FFFFFFZLnet/minecraft/core/Direction;)V
+     624: aastore
+     625: aload_0
+     626: getfield      #60                 // Field quads:[Lcom/iafenvoy/uranus/client/model/basic/BasicModelPart$TexturedQuad;
+     629: iconst_5
+     630: new           #14                 // class com/iafenvoy/uranus/client/model/basic/BasicModelPart$TexturedQuad
+     633: dup
+     634: iconst_4
+     635: anewarray     #17                 // class com/iafenvoy/uranus/client/model/basic/BasicModelPart$PositionTextureVertex
+     638: dup
+     639: iconst_0
+     640: aload         22
+     642: aastore
+     643: dup
+     644: iconst_1
+     645: aload         23
+     647: aastore
+     648: dup
+     649: iconst_2
+     650: aload         24
+     652: aastore
+     653: dup
+     654: iconst_3
+     655: aload         25
+     657: aastore
+     658: fload         30
+     660: fload         33
+     662: fload         31
+     664: fload         34
+     666: fload         13
+     668: fload         14
+     670: iload         12
+     672: getstatic     #88                 // Field net/minecraft/core/Direction.SOUTH:Lnet/minecraft/core/Direction;
+     675: invokespecial #73                 // Method com/iafenvoy/uranus/client/model/basic/BasicModelPart$TexturedQuad."<init>":([Lcom/iafenvoy/uranus/client/model/basic/BasicModelPart$PositionTextureVertex;FFFFFFZLnet/minecraft/core/Direction;)V
+     678: aastore
+     679: return
+}

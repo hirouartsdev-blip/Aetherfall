@@ -1,0 +1,3523 @@
+{
+  "meta": {
+    "format_version": "5.0",
+    "model_format": "free",
+    "box_uv": false
+  },
+  "name": "03_Espada_grande",
+  "model_identifier": "03_Espada_grande",
+  "resolution": {
+    "width": 64,
+    "height": 64
+  },
+  "elements": [
+    {
+      "uuid": "0240ec20-3e83-5703-a8fa-3402d2765b1d",
+      "name": "A_head_mesh",
+      "type": "cube",
+      "from": [
+        -4,
+        24,
+        12
+      ],
+      "to": [
+        4,
+        32,
+        20
+      ],
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "box_uv": false,
+      "faces": {
+        "north": {
+          "uv": [
+            8,
+            8,
+            16,
+            16
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            24,
+            8,
+            32,
+            16
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            0,
+            8,
+            8,
+            16
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            16,
+            8,
+            24,
+            16
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            8,
+            0,
+            16,
+            8
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            16,
+            0,
+            24,
+            8
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "uuid": "6717c174-5e1a-56c8-aefa-02eecbfd6c5a",
+      "name": "A_body_mesh",
+      "type": "cube",
+      "from": [
+        -4,
+        12,
+        14
+      ],
+      "to": [
+        4,
+        24,
+        18
+      ],
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "box_uv": false,
+      "faces": {
+        "north": {
+          "uv": [
+            20,
+            20,
+            28,
+            32
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            32,
+            20,
+            40,
+            32
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            16,
+            20,
+            20,
+            32
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            28,
+            20,
+            32,
+            32
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            20,
+            16,
+            28,
+            20
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            28,
+            16,
+            36,
+            20
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "uuid": "fabc9129-74b8-5601-b4e4-ca5815f689ad",
+      "name": "A_main_arm_mesh",
+      "type": "cube",
+      "from": [
+        4,
+        12,
+        14
+      ],
+      "to": [
+        8,
+        24,
+        18
+      ],
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "box_uv": false,
+      "faces": {
+        "north": {
+          "uv": [
+            44,
+            20,
+            48,
+            32
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            52,
+            20,
+            56,
+            32
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            40,
+            20,
+            44,
+            32
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            48,
+            20,
+            52,
+            32
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            44,
+            16,
+            48,
+            20
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            48,
+            16,
+            52,
+            20
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "uuid": "e72ad3e6-0113-558d-bdce-7d8c03580c54",
+      "name": "A_support_arm_mesh",
+      "type": "cube",
+      "from": [
+        -8,
+        12,
+        14
+      ],
+      "to": [
+        -4,
+        24,
+        18
+      ],
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "box_uv": false,
+      "faces": {
+        "north": {
+          "uv": [
+            36,
+            52,
+            40,
+            64
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            44,
+            52,
+            48,
+            64
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            32,
+            52,
+            36,
+            64
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            40,
+            52,
+            44,
+            64
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            36,
+            48,
+            40,
+            52
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            40,
+            48,
+            44,
+            52
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "uuid": "7c93506a-9a57-571f-b1e5-28ffe0baaf0b",
+      "name": "A_right_leg_mesh",
+      "type": "cube",
+      "from": [
+        0,
+        0,
+        14
+      ],
+      "to": [
+        4,
+        12,
+        18
+      ],
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "box_uv": false,
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            20,
+            8,
+            32
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            12,
+            20,
+            16,
+            32
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            0,
+            20,
+            4,
+            32
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            8,
+            20,
+            12,
+            32
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            4,
+            16,
+            8,
+            20
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            8,
+            16,
+            12,
+            20
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "uuid": "eb08b9d1-de1c-58c4-9ee3-58986489ee99",
+      "name": "A_left_leg_mesh",
+      "type": "cube",
+      "from": [
+        -4,
+        0,
+        14
+      ],
+      "to": [
+        0,
+        12,
+        18
+      ],
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "box_uv": false,
+      "faces": {
+        "north": {
+          "uv": [
+            20,
+            52,
+            24,
+            64
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            28,
+            52,
+            32,
+            64
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            16,
+            52,
+            20,
+            64
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            24,
+            52,
+            28,
+            64
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            20,
+            48,
+            24,
+            52
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            24,
+            48,
+            28,
+            52
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "uuid": "81caa434-9bd3-5b0c-bc51-87e9852f29ca",
+      "name": "A_weapon_mesh",
+      "type": "cube",
+      "from": [
+        -0.9500000000000002,
+        6.05,
+        15.7
+      ],
+      "to": [
+        26.25,
+        33.25,
+        16.3
+      ],
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "box_uv": false,
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            32,
+            32
+          ],
+          "texture": 1
+        },
+        "south": {
+          "uv": [
+            32,
+            0,
+            0,
+            32
+          ],
+          "texture": 1
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            32,
+            32
+          ],
+          "texture": 1
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            32,
+            32
+          ],
+          "texture": 1
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            32,
+            32
+          ],
+          "texture": 1
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            32,
+            32
+          ],
+          "texture": 1
+        }
+      }
+    },
+    {
+      "uuid": "f2ea3ab6-145d-5d72-b4ec-e45f4fdde9f8",
+      "name": "B_head_mesh",
+      "type": "cube",
+      "from": [
+        -4,
+        24,
+        -20
+      ],
+      "to": [
+        4,
+        32,
+        -12
+      ],
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "box_uv": false,
+      "faces": {
+        "north": {
+          "uv": [
+            8,
+            8,
+            16,
+            16
+          ],
+          "texture": 2
+        },
+        "south": {
+          "uv": [
+            24,
+            8,
+            32,
+            16
+          ],
+          "texture": 2
+        },
+        "east": {
+          "uv": [
+            0,
+            8,
+            8,
+            16
+          ],
+          "texture": 2
+        },
+        "west": {
+          "uv": [
+            16,
+            8,
+            24,
+            16
+          ],
+          "texture": 2
+        },
+        "up": {
+          "uv": [
+            8,
+            0,
+            16,
+            8
+          ],
+          "texture": 2
+        },
+        "down": {
+          "uv": [
+            16,
+            0,
+            24,
+            8
+          ],
+          "texture": 2
+        }
+      }
+    },
+    {
+      "uuid": "22467f68-5b6e-5985-bd46-0bf23ae468bc",
+      "name": "B_body_mesh",
+      "type": "cube",
+      "from": [
+        -4,
+        12,
+        -18
+      ],
+      "to": [
+        4,
+        24,
+        -14
+      ],
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "box_uv": false,
+      "faces": {
+        "north": {
+          "uv": [
+            20,
+            20,
+            28,
+            32
+          ],
+          "texture": 2
+        },
+        "south": {
+          "uv": [
+            32,
+            20,
+            40,
+            32
+          ],
+          "texture": 2
+        },
+        "east": {
+          "uv": [
+            16,
+            20,
+            20,
+            32
+          ],
+          "texture": 2
+        },
+        "west": {
+          "uv": [
+            28,
+            20,
+            32,
+            32
+          ],
+          "texture": 2
+        },
+        "up": {
+          "uv": [
+            20,
+            16,
+            28,
+            20
+          ],
+          "texture": 2
+        },
+        "down": {
+          "uv": [
+            28,
+            16,
+            36,
+            20
+          ],
+          "texture": 2
+        }
+      }
+    },
+    {
+      "uuid": "e42216a7-a3c2-5856-a017-9c362d1561af",
+      "name": "B_main_arm_mesh",
+      "type": "cube",
+      "from": [
+        4,
+        12,
+        -18
+      ],
+      "to": [
+        8,
+        24,
+        -14
+      ],
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "box_uv": false,
+      "faces": {
+        "north": {
+          "uv": [
+            44,
+            20,
+            48,
+            32
+          ],
+          "texture": 2
+        },
+        "south": {
+          "uv": [
+            52,
+            20,
+            56,
+            32
+          ],
+          "texture": 2
+        },
+        "east": {
+          "uv": [
+            40,
+            20,
+            44,
+            32
+          ],
+          "texture": 2
+        },
+        "west": {
+          "uv": [
+            48,
+            20,
+            52,
+            32
+          ],
+          "texture": 2
+        },
+        "up": {
+          "uv": [
+            44,
+            16,
+            48,
+            20
+          ],
+          "texture": 2
+        },
+        "down": {
+          "uv": [
+            48,
+            16,
+            52,
+            20
+          ],
+          "texture": 2
+        }
+      }
+    },
+    {
+      "uuid": "94a00e86-c8ff-59fc-94b7-a8c4511b4171",
+      "name": "B_support_arm_mesh",
+      "type": "cube",
+      "from": [
+        -8,
+        12,
+        -18
+      ],
+      "to": [
+        -4,
+        24,
+        -14
+      ],
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "box_uv": false,
+      "faces": {
+        "north": {
+          "uv": [
+            44,
+            20,
+            48,
+            32
+          ],
+          "texture": 2
+        },
+        "south": {
+          "uv": [
+            52,
+            20,
+            56,
+            32
+          ],
+          "texture": 2
+        },
+        "east": {
+          "uv": [
+            40,
+            20,
+            44,
+            32
+          ],
+          "texture": 2
+        },
+        "west": {
+          "uv": [
+            48,
+            20,
+            52,
+            32
+          ],
+          "texture": 2
+        },
+        "up": {
+          "uv": [
+            44,
+            16,
+            48,
+            20
+          ],
+          "texture": 2
+        },
+        "down": {
+          "uv": [
+            48,
+            16,
+            52,
+            20
+          ],
+          "texture": 2
+        }
+      }
+    },
+    {
+      "uuid": "99b045cc-d171-5118-9597-8ff444cfb1ca",
+      "name": "B_right_leg_mesh",
+      "type": "cube",
+      "from": [
+        0,
+        0,
+        -18
+      ],
+      "to": [
+        4,
+        12,
+        -14
+      ],
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "box_uv": false,
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            20,
+            8,
+            32
+          ],
+          "texture": 2
+        },
+        "south": {
+          "uv": [
+            12,
+            20,
+            16,
+            32
+          ],
+          "texture": 2
+        },
+        "east": {
+          "uv": [
+            0,
+            20,
+            4,
+            32
+          ],
+          "texture": 2
+        },
+        "west": {
+          "uv": [
+            8,
+            20,
+            12,
+            32
+          ],
+          "texture": 2
+        },
+        "up": {
+          "uv": [
+            4,
+            16,
+            8,
+            20
+          ],
+          "texture": 2
+        },
+        "down": {
+          "uv": [
+            8,
+            16,
+            12,
+            20
+          ],
+          "texture": 2
+        }
+      }
+    },
+    {
+      "uuid": "58f8191d-b6f5-52cc-a5aa-5090b96d8c91",
+      "name": "B_left_leg_mesh",
+      "type": "cube",
+      "from": [
+        -4,
+        0,
+        -18
+      ],
+      "to": [
+        0,
+        12,
+        -14
+      ],
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "box_uv": false,
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            20,
+            8,
+            32
+          ],
+          "texture": 2
+        },
+        "south": {
+          "uv": [
+            12,
+            20,
+            16,
+            32
+          ],
+          "texture": 2
+        },
+        "east": {
+          "uv": [
+            0,
+            20,
+            4,
+            32
+          ],
+          "texture": 2
+        },
+        "west": {
+          "uv": [
+            8,
+            20,
+            12,
+            32
+          ],
+          "texture": 2
+        },
+        "up": {
+          "uv": [
+            4,
+            16,
+            8,
+            20
+          ],
+          "texture": 2
+        },
+        "down": {
+          "uv": [
+            8,
+            16,
+            12,
+            20
+          ],
+          "texture": 2
+        }
+      }
+    },
+    {
+      "uuid": "ac71e5a1-8a99-51d9-890c-9b2ab909d4ba",
+      "name": "B_weapon_mesh",
+      "type": "cube",
+      "from": [
+        -0.9500000000000002,
+        6.05,
+        -16.3
+      ],
+      "to": [
+        26.25,
+        33.25,
+        -15.7
+      ],
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "box_uv": false,
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            32,
+            32
+          ],
+          "texture": 3
+        },
+        "south": {
+          "uv": [
+            32,
+            0,
+            0,
+            32
+          ],
+          "texture": 3
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            32,
+            32
+          ],
+          "texture": 3
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            32,
+            32
+          ],
+          "texture": 3
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            32,
+            32
+          ],
+          "texture": 3
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            32,
+            32
+          ],
+          "texture": 3
+        }
+      }
+    }
+  ],
+  "groups": [
+    {
+      "uuid": "7a87e590-3641-59c8-8bc8-4e4cedb09845",
+      "name": "A • JOGADOR",
+      "origin": [
+        0,
+        0,
+        16
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "export": true,
+      "visibility": true
+    },
+    {
+      "uuid": "34a660ca-609c-5e95-a783-0e606e3ddbb2",
+      "name": "head",
+      "origin": [
+        0,
+        24,
+        16
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "export": true,
+      "visibility": true
+    },
+    {
+      "uuid": "81e27eae-9db8-53f6-b0bb-2f60ed62890b",
+      "name": "body",
+      "origin": [
+        0,
+        24,
+        16
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "export": true,
+      "visibility": true
+    },
+    {
+      "uuid": "13a7cfe0-3a3e-5bd6-867f-69c1e37bfa16",
+      "name": "main_arm",
+      "origin": [
+        5,
+        22,
+        16
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "export": true,
+      "visibility": true
+    },
+    {
+      "uuid": "04c4a935-5b88-58a4-b2de-10038fced4b0",
+      "name": "support_arm",
+      "origin": [
+        -5,
+        22,
+        16
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "export": true,
+      "visibility": true
+    },
+    {
+      "uuid": "fcefae2d-9352-55fb-b031-be6085204f7b",
+      "name": "right_leg",
+      "origin": [
+        1.9,
+        12,
+        16
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "export": true,
+      "visibility": true
+    },
+    {
+      "uuid": "d461eeab-027c-5b5f-a00e-65e86d3b1671",
+      "name": "left_leg",
+      "origin": [
+        -1.9,
+        12,
+        16
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "export": true,
+      "visibility": true
+    },
+    {
+      "uuid": "8edc558d-0872-5381-8442-550b9623fc2c",
+      "name": "ARMA • mover e girar pelo cabo",
+      "origin": [
+        5,
+        12,
+        16
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "export": true,
+      "visibility": true
+    },
+    {
+      "uuid": "dd8ecdec-1dd0-5b47-b6b7-448e1c3c7960",
+      "name": "Visual da arma (preservar proporções)",
+      "origin": [
+        5,
+        12,
+        16
+      ],
+      "rotation": [
+        0,
+        0,
+        45
+      ],
+      "export": true,
+      "visibility": true
+    },
+    {
+      "uuid": "cf425338-f5fa-5e29-a207-55608dad633e",
+      "name": "B • OPONENTE",
+      "origin": [
+        0,
+        0,
+        -16
+      ],
+      "rotation": [
+        0,
+        180,
+        0
+      ],
+      "export": true,
+      "visibility": true
+    },
+    {
+      "uuid": "4346bb8c-ea92-5772-98b6-c0fb992163da",
+      "name": "head",
+      "origin": [
+        0,
+        24,
+        -16
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "export": true,
+      "visibility": true
+    },
+    {
+      "uuid": "46b48b38-fd1e-56a5-9e5b-8f173a567933",
+      "name": "body",
+      "origin": [
+        0,
+        24,
+        -16
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "export": true,
+      "visibility": true
+    },
+    {
+      "uuid": "31733c59-0cdf-559a-a21c-5cd40d032a78",
+      "name": "main_arm",
+      "origin": [
+        5,
+        22,
+        -16
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "export": true,
+      "visibility": true
+    },
+    {
+      "uuid": "8ac89502-b148-522a-b7f4-10701e35b9fe",
+      "name": "support_arm",
+      "origin": [
+        -5,
+        22,
+        -16
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "export": true,
+      "visibility": true
+    },
+    {
+      "uuid": "6f13a159-83e7-58a4-9411-d0d73014ef5e",
+      "name": "right_leg",
+      "origin": [
+        1.9,
+        12,
+        -16
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "export": true,
+      "visibility": true
+    },
+    {
+      "uuid": "c9d78a64-5f91-5d94-8674-94930411413a",
+      "name": "left_leg",
+      "origin": [
+        -1.9,
+        12,
+        -16
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "export": true,
+      "visibility": true
+    },
+    {
+      "uuid": "ef1a941a-811e-5ad0-a0aa-1cbb5eb46c19",
+      "name": "ARMA • mover e girar pelo cabo",
+      "origin": [
+        5,
+        12,
+        -16
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "export": true,
+      "visibility": true
+    },
+    {
+      "uuid": "a7eb6316-2a61-56e1-9623-e59671c969cf",
+      "name": "Visual da arma (preservar proporções)",
+      "origin": [
+        5,
+        12,
+        -16
+      ],
+      "rotation": [
+        0,
+        0,
+        45
+      ],
+      "export": true,
+      "visibility": true
+    }
+  ],
+  "outliner": [
+    {
+      "uuid": "7a87e590-3641-59c8-8bc8-4e4cedb09845",
+      "isOpen": true,
+      "children": [
+        {
+          "uuid": "34a660ca-609c-5e95-a783-0e606e3ddbb2",
+          "isOpen": true,
+          "children": [
+            "0240ec20-3e83-5703-a8fa-3402d2765b1d"
+          ]
+        },
+        {
+          "uuid": "81e27eae-9db8-53f6-b0bb-2f60ed62890b",
+          "isOpen": true,
+          "children": [
+            "6717c174-5e1a-56c8-aefa-02eecbfd6c5a"
+          ]
+        },
+        {
+          "uuid": "13a7cfe0-3a3e-5bd6-867f-69c1e37bfa16",
+          "isOpen": true,
+          "children": [
+            "fabc9129-74b8-5601-b4e4-ca5815f689ad",
+            {
+              "uuid": "8edc558d-0872-5381-8442-550b9623fc2c",
+              "isOpen": true,
+              "children": [
+                {
+                  "uuid": "dd8ecdec-1dd0-5b47-b6b7-448e1c3c7960",
+                  "isOpen": true,
+                  "children": [
+                    "81caa434-9bd3-5b0c-bc51-87e9852f29ca"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "uuid": "04c4a935-5b88-58a4-b2de-10038fced4b0",
+          "isOpen": true,
+          "children": [
+            "e72ad3e6-0113-558d-bdce-7d8c03580c54"
+          ]
+        },
+        {
+          "uuid": "fcefae2d-9352-55fb-b031-be6085204f7b",
+          "isOpen": true,
+          "children": [
+            "7c93506a-9a57-571f-b1e5-28ffe0baaf0b"
+          ]
+        },
+        {
+          "uuid": "d461eeab-027c-5b5f-a00e-65e86d3b1671",
+          "isOpen": true,
+          "children": [
+            "eb08b9d1-de1c-58c4-9ee3-58986489ee99"
+          ]
+        }
+      ]
+    },
+    {
+      "uuid": "cf425338-f5fa-5e29-a207-55608dad633e",
+      "isOpen": true,
+      "children": [
+        {
+          "uuid": "4346bb8c-ea92-5772-98b6-c0fb992163da",
+          "isOpen": true,
+          "children": [
+            "f2ea3ab6-145d-5d72-b4ec-e45f4fdde9f8"
+          ]
+        },
+        {
+          "uuid": "46b48b38-fd1e-56a5-9e5b-8f173a567933",
+          "isOpen": true,
+          "children": [
+            "22467f68-5b6e-5985-bd46-0bf23ae468bc"
+          ]
+        },
+        {
+          "uuid": "31733c59-0cdf-559a-a21c-5cd40d032a78",
+          "isOpen": true,
+          "children": [
+            "e42216a7-a3c2-5856-a017-9c362d1561af",
+            {
+              "uuid": "ef1a941a-811e-5ad0-a0aa-1cbb5eb46c19",
+              "isOpen": true,
+              "children": [
+                {
+                  "uuid": "a7eb6316-2a61-56e1-9623-e59671c969cf",
+                  "isOpen": true,
+                  "children": [
+                    "ac71e5a1-8a99-51d9-890c-9b2ab909d4ba"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "uuid": "8ac89502-b148-522a-b7f4-10701e35b9fe",
+          "isOpen": true,
+          "children": [
+            "94a00e86-c8ff-59fc-94b7-a8c4511b4171"
+          ]
+        },
+        {
+          "uuid": "6f13a159-83e7-58a4-9411-d0d73014ef5e",
+          "isOpen": true,
+          "children": [
+            "99b045cc-d171-5118-9597-8ff444cfb1ca"
+          ]
+        },
+        {
+          "uuid": "c9d78a64-5f91-5d94-8674-94930411413a",
+          "isOpen": true,
+          "children": [
+            "58f8191d-b6f5-52cc-a5aa-5090b96d8c91"
+          ]
+        }
+      ]
+    }
+  ],
+  "textures": [
+    {
+      "uuid": "e73874cf-ed6a-58b2-9274-704cf4aa54c3",
+      "name": "A_skin.png",
+      "id": "0",
+      "width": 64,
+      "height": 64,
+      "uv_width": 64,
+      "uv_height": 64,
+      "internal": true,
+      "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAMAAACdt4HsAAAAdVBMVEUAAAD///+3g2sAzMyzeV4KvLyqclkAr68ApKSbY0mUYD4ElZWPXj6QWT8FiIiBUzkAf38Denp2SzNVVVV3QjVSPYlqQDBKSkpGOqUAaGhBNZs/Pz86MYk3Nzc/KhVJJRAoKCg0JRIzJBFCHQorHg0mGgokGAjoejraAAAAAXRSTlMAQObYZgAAAtFJREFUeNrtlm132jAMhelKFWuOHdr1hYYkZcbz//+Ju5LjsXRwEujHcSNsOefc50gmEK+KYgyIEJtRq0sVw4AQwBN0DQBmudyTyl0OgDvgcz0g5iZcbuFyQAggxGFoXAO5+nKA7AFUN/m6GAB3BCM29QfU1MuN4kwyDhAIWASZgmZxye7HlEJAwC9XEhxikPvDot6jDLz+tib+qeshBC0D1FmAVpxiZFqviYjVldvQRuYB+vhxorsX4pc7Suz0VkgKCku+/5AYInp9JWIoaf0pCSTOAlJMjuvmu6s/np8PSJqaHW4KIC4BNA5+FuPh44Dv32HBTh7HX9DCX2UH9f1+X9b3xMDSfTeq3K+qyjARnQTs933/B8AO4pMAAvxsBbOABwDmKzjfgpEWPlfQtl273W47TG2L2UKVIWYyVc4NRlgrZJg2kCyOgO4I2ELWe1tVlgij5pDa1Q/A+/sG6REwGtsC8I+P3sAiA3IlWAm1G6sALE4DEI9QMUluxIXPZtQ7JPMEIG0IoYPE5I0C/AiwAmFmJ5cKi2kFCLgVJGV7YxQwtqAFERETY4CboCkAKrOHrJSNbSi5LJkyQgGII6CdAiw8Xso2xkquACMAlTYyqaBTo2CQQdZbhNEiNEMCv2diBUBTwNtbN+pNBZcyYLQiccPvCYBCmAD6HVw/xLqTdJe/DNTjYZMEHSHZZgBnAP8N6PudGHc9hBEA7Wnbep/3BSyMTPDmLVDE6qb/Ug9ZlYEqJKubbvqk2ZetvJOIiCW/5sChAMdEX6jgoSLoKxUYx4taKOeFti0v3Q1UXu2ieUBxdgBB+jpXgo7LAJ0A2iPAZjNiaQUFgKycB4rG/4OiI/DcecGJWC6Vm68AZkgrkJxhzUeDrMtagASgdqUwLd9ESABOASqdFjxE5UlABmnvap8BnDsvFL/YZwCnzwsK4ALgGcCJ8wLnTUCQTP/8Hn4DsAh5tPm8HxQAAAAASUVORK5CYII="
+    },
+    {
+      "uuid": "b00ea356-86c5-58db-920d-2318eb147d4f",
+      "name": "A_simplyswords_diamond_claymore.png",
+      "id": "1",
+      "width": 32,
+      "height": 32,
+      "uv_width": 32,
+      "uv_height": 32,
+      "internal": true,
+      "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAACXBIWXMAAA9hAAAPYQGoP6dpAAABbklEQVR42mNc8vcDA71BlpPbfxibkd4OAFk+bd8uMDtFw4C+DoBZ3n5qD0OlmQt9HYDN8jk3LjDSxQHIlnOoyDNctQoFWw6So7kD8FlOcwcQspymDiDGcpo5gFjLaeIAbJaD7AE6AKt6qjqAFJ9T3QHkWE41B5BrOVUcALJcdc1Uhh93HpJsOcUOoNRyihxADcvJdgC1LCfLAdS0HKsDYK0VYKrGMJTaluN0ADvQ8J9AS5AdQQvLsToAmyNoZTlOB8AcIeDtyPBq9koG7WOrGV7PX8MgmhhCVcuJcgAIfL95j0Guo4zqluN1AMwRsKj49ewV1S3H64Cllqr/5SU4GRZcZ2JgkxIDi9HCEVgdALLcwVCIYf72Jww1958yAluw4KwJcgi1HYHhAJjPD1x4C7YcWQ7kEGo7AsUB6D7HpgEWGlR3ADGW0wIw8tmbgX0kdf8qWICelsMdAMpqnw+dpkk2I+gADlUFeFd5IBwAADBOhrfrwLfeAAAAAElFTkSuQmCC"
+    },
+    {
+      "uuid": "aedfa464-58ce-5dd9-ae92-3426c0841264",
+      "name": "B_skin.png",
+      "id": "2",
+      "width": 64,
+      "height": 64,
+      "uv_width": 64,
+      "uv_height": 64,
+      "internal": true,
+      "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAMAAACdt4HsAAAAclBMVEUAAAAAzMyPj495nGVxlVtvlVxtlVtnkFYAr69ph1Z6d3cAqKgAnp5ae0gAmZlra2tXdUdOezZhYWFIdTJJcTVWScwAf39KaS0+aS07Yi9MTExGOqU2WiUAaGg4UiYAW1s/Pz86MYkwKHImIVsoKCgaGho5R/XAAAAAAXRSTlMAQObYZgAAAkJJREFUeNrtk2FzmzAMhpPNm+0akmjVqFRGEsPy///iXtnlml27laRfeWwswZ0eI3NsZkRFVWwUdHMrIqzKitKC3C4gVjhgOQLVOwQEAcvdAmViwZQiuKOFsj2J3i1gZWEVrAqEbxaIlkHMAni5QK15VRSpwTI/UFuYFnx/q2ZCQYyMEq5PSKWMJW8gZSv//av75rneqcJFxMqLemdiiq1zLraR6llimEtk2fdnpvZycfFyaeGScggkqKclLQjqWShG1RhR/XIKCEgWtCByLJs96tOTPiIROoogMhEvO0QWqf+AWqXdsQIEWfhP/AS/wXy//VXYji/Mz8N2G5iIPxYcC28EW0CsnxOwqnyqhTf/yQhy3/fjNE096Lru1CRl0dR0oGlSCAn5bteZYI7vCcYiGIYuhUa1CQH5kFIAVRbAHP8S9FeCoQhC2XgAKSDB8h9BroIMQc79aRhOwQwoqzkyTMt3Ke3m+CrIVWAxwzacTiZIRQBCgwyXgAgEtGAzk/tcdh6R2ETNkEyAOSCfBcykLjovyuy9j68CVPUAS4lWZB3AkQa8b1WlJMzqW9eykvhD9O8IkM1foR5Bg3wwlzlQJ967loQ0Ru+vD7EKMjJggnJsuKosYZpA2TsXiVnjdQvnsxVa+fm8B93QdbanlRUBkoBFWMk574RF/PUbPJ9R+OVhj/BsgnEap1xIoZsmyO1EcyYI0IFXQTz4+CoA+4f93uIPAMHYF3JTcyRokkmodbFVEo6HeNisrKysrKysrPyDP68WY0lh7YK7AAAAAElFTkSuQmCC"
+    },
+    {
+      "uuid": "a42b4b09-5a2f-5a2c-81a5-d5cb8740d913",
+      "name": "B_simplyswords_diamond_claymore.png",
+      "id": "3",
+      "width": 32,
+      "height": 32,
+      "uv_width": 32,
+      "uv_height": 32,
+      "internal": true,
+      "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAACXBIWXMAAA9hAAAPYQGoP6dpAAABbklEQVR42mNc8vcDA71BlpPbfxibkd4OAFk+bd8uMDtFw4C+DoBZ3n5qD0OlmQt9HYDN8jk3LjDSxQHIlnOoyDNctQoFWw6So7kD8FlOcwcQspymDiDGcpo5gFjLaeIAbJaD7AE6AKt6qjqAFJ9T3QHkWE41B5BrOVUcALJcdc1Uhh93HpJsOcUOoNRyihxADcvJdgC1LCfLAdS0HKsDYK0VYKrGMJTaluN0ADvQ8J9AS5AdQQvLsToAmyNoZTlOB8AcIeDtyPBq9koG7WOrGV7PX8MgmhhCVcuJcgAIfL95j0Guo4zqluN1AMwRsKj49ewV1S3H64Cllqr/5SU4GRZcZ2JgkxIDi9HCEVgdALLcwVCIYf72Jww1958yAluw4KwJcgi1HYHhAJjPD1x4C7YcWQ7kEGo7AsUB6D7HpgEWGlR3ADGW0wIw8tmbgX0kdf8qWICelsMdAMpqnw+dpkk2I+gADlUFeFd5IBwAADBOhrfrwLfeAAAAAElFTkSuQmCC"
+    }
+  ],
+  "animations": [
+    {
+      "uuid": "4436f7b3-dd03-5a9e-a03b-f72bb07327b5",
+      "name": "01 • CRUZAMENTO — ajustar os dois",
+      "loop": "loop",
+      "length": 1,
+      "snapping": 20,
+      "animators": {
+        "13a7cfe0-3a3e-5bd6-867f-69c1e37bfa16": {
+          "name": "main_arm",
+          "type": "bone",
+          "keyframes": [
+            {
+              "uuid": "5b8308e7-64b0-5af0-b542-cb0ccc1b775e",
+              "channel": "rotation",
+              "time": 0,
+              "interpolation": "linear",
+              "data_points": [
+                {
+                  "x": "65.89015",
+                  "y": "24.63719",
+                  "z": "-16.04282"
+                }
+              ]
+            }
+          ]
+        },
+        "04c4a935-5b88-58a4-b2de-10038fced4b0": {
+          "name": "support_arm",
+          "type": "bone",
+          "keyframes": [
+            {
+              "uuid": "c1fa5054-c38e-59e5-855b-97d19a1bc4ed",
+              "channel": "rotation",
+              "time": 0,
+              "interpolation": "linear",
+              "data_points": [
+                {
+                  "x": "57.29578",
+                  "y": "-32.65859",
+                  "z": "17.18873"
+                }
+              ]
+            }
+          ]
+        },
+        "81e27eae-9db8-53f6-b0bb-2f60ed62890b": {
+          "name": "body",
+          "type": "bone",
+          "keyframes": [
+            {
+              "uuid": "3c670dce-c01b-5ed9-9fbd-24a05ee5bfb9",
+              "channel": "rotation",
+              "time": 0,
+              "interpolation": "linear",
+              "data_points": [
+                {
+                  "x": "-7.44845",
+                  "y": "-0.0",
+                  "z": "0.0"
+                }
+              ]
+            }
+          ]
+        },
+        "fcefae2d-9352-55fb-b031-be6085204f7b": {
+          "name": "right_leg",
+          "type": "bone",
+          "keyframes": [
+            {
+              "uuid": "5b60d969-2554-5319-803f-e75ba29b7e20",
+              "channel": "rotation",
+              "time": 0,
+              "interpolation": "linear",
+              "data_points": [
+                {
+                  "x": "-8.59437",
+                  "y": "-0.0",
+                  "z": "0.0"
+                }
+              ]
+            }
+          ]
+        },
+        "d461eeab-027c-5b5f-a00e-65e86d3b1671": {
+          "name": "left_leg",
+          "type": "bone",
+          "keyframes": [
+            {
+              "uuid": "956071d9-f1e1-5be8-8708-723a7a5646af",
+              "channel": "rotation",
+              "time": 0,
+              "interpolation": "linear",
+              "data_points": [
+                {
+                  "x": "8.59437",
+                  "y": "-0.0",
+                  "z": "0.0"
+                }
+              ]
+            }
+          ]
+        },
+        "8edc558d-0872-5381-8442-550b9623fc2c": {
+          "name": "ARMA • mover e girar pelo cabo",
+          "type": "bone",
+          "keyframes": [
+            {
+              "uuid": "d4192322-f7e6-5916-8471-fdba173b8531",
+              "channel": "rotation",
+              "time": 0,
+              "interpolation": "linear",
+              "data_points": [
+                {
+                  "x": "-74.2021",
+                  "y": "27.89295",
+                  "z": "121.41405"
+                }
+              ]
+            }
+          ]
+        },
+        "31733c59-0cdf-559a-a21c-5cd40d032a78": {
+          "name": "main_arm",
+          "type": "bone",
+          "keyframes": [
+            {
+              "uuid": "d424ccd6-e502-513a-ae5d-5034cd52f920",
+              "channel": "rotation",
+              "time": 0,
+              "interpolation": "linear",
+              "data_points": [
+                {
+                  "x": "65.89015",
+                  "y": "24.63719",
+                  "z": "-16.04282"
+                }
+              ]
+            }
+          ]
+        },
+        "8ac89502-b148-522a-b7f4-10701e35b9fe": {
+          "name": "support_arm",
+          "type": "bone",
+          "keyframes": [
+            {
+              "uuid": "4c15fca5-b476-50be-b696-f96929ac4f63",
+              "channel": "rotation",
+              "time": 0,
+              "interpolation": "linear",
+              "data_points": [
+                {
+                  "x": "57.29578",
+                  "y": "-32.65859",
+                  "z": "17.18873"
+                }
+              ]
+            }
+          ]
+        },
+        "46b48b38-fd1e-56a5-9e5b-8f173a567933": {
+          "name": "body",
+          "type": "bone",
+          "keyframes": [
+            {
+              "uuid": "bf88f942-774e-544d-921d-ae1c19fe2f81",
+              "channel": "rotation",
+              "time": 0,
+              "interpolation": "linear",
+              "data_points": [
+                {
+                  "x": "-7.44845",
+                  "y": "-0.0",
+                  "z": "0.0"
+                }
+              ]
+            }
+          ]
+        },
+        "6f13a159-83e7-58a4-9411-d0d73014ef5e": {
+          "name": "right_leg",
+          "type": "bone",
+          "keyframes": [
+            {
+              "uuid": "c3179a46-8e83-5a77-b354-5cc8f5813ac2",
+              "channel": "rotation",
+              "time": 0,
+              "interpolation": "linear",
+              "data_points": [
+                {
+                  "x": "-8.59437",
+                  "y": "-0.0",
+                  "z": "0.0"
+                }
+              ]
+            }
+          ]
+        },
+        "c9d78a64-5f91-5d94-8674-94930411413a": {
+          "name": "left_leg",
+          "type": "bone",
+          "keyframes": [
+            {
+              "uuid": "37b03caa-8112-53ac-bbd9-5974f0b998d1",
+              "channel": "rotation",
+              "time": 0,
+              "interpolation": "linear",
+              "data_points": [
+                {
+                  "x": "8.59437",
+                  "y": "-0.0",
+                  "z": "0.0"
+                }
+              ]
+            }
+          ]
+        },
+        "ef1a941a-811e-5ad0-a0aa-1cbb5eb46c19": {
+          "name": "ARMA • mover e girar pelo cabo",
+          "type": "bone",
+          "keyframes": [
+            {
+              "uuid": "9949ddc8-d4f2-5574-afd1-78399f1634f7",
+              "channel": "rotation",
+              "time": 0,
+              "interpolation": "linear",
+              "data_points": [
+                {
+                  "x": "-74.2021",
+                  "y": "27.89295",
+                  "z": "121.41405"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "uuid": "5f656411-5f38-5a03-80b5-dffc68b7eef9",
+      "name": "02 • REPOUSO — como segura a arma",
+      "loop": "loop",
+      "length": 1,
+      "snapping": 20,
+      "animators": {
+        "13a7cfe0-3a3e-5bd6-867f-69c1e37bfa16": {
+          "name": "main_arm",
+          "type": "bone",
+          "keyframes": [
+            {
+              "uuid": "b93ce05a-1cd4-50b1-afe2-6abc4e773760",
+              "channel": "rotation",
+              "time": 0,
+              "interpolation": "linear",
+              "data_points": [
+                {
+                  "x": "105.99719",
+                  "y": "-2.86479",
+                  "z": "-6.87549"
+                }
+              ]
+            }
+          ]
+        },
+        "04c4a935-5b88-58a4-b2de-10038fced4b0": {
+          "name": "support_arm",
+          "type": "bone",
+          "keyframes": [
+            {
+              "uuid": "9111d416-8d3d-5f36-9ef0-33567a00e16c",
+              "channel": "rotation",
+              "time": 0,
+              "interpolation": "linear",
+              "data_points": [
+                {
+                  "x": "-4.58366",
+                  "y": "-0.0",
+                  "z": "2.29183"
+                }
+              ]
+            }
+          ]
+        },
+        "81e27eae-9db8-53f6-b0bb-2f60ed62890b": {
+          "name": "body",
+          "type": "bone",
+          "keyframes": [
+            {
+              "uuid": "158054fd-3b08-554c-9236-197e2667e5e5",
+              "channel": "rotation",
+              "time": 0,
+              "interpolation": "linear",
+              "data_points": [
+                {
+                  "x": "0",
+                  "y": "0",
+                  "z": "0"
+                }
+              ]
+            }
+          ]
+        },
+        "fcefae2d-9352-55fb-b031-be6085204f7b": {
+          "name": "right_leg",
+          "type": "bone",
+          "keyframes": [
+            {
+              "uuid": "4e2d8ad7-8454-5e09-b62c-331a34f316ab",
+              "channel": "rotation",
+              "time": 0,
+              "interpolation": "linear",
+              "data_points": [
+                {
+                  "x": "0",
+                  "y": "0",
+                  "z": "0"
+                }
+              ]
+            }
+          ]
+        },
+        "d461eeab-027c-5b5f-a00e-65e86d3b1671": {
+          "name": "left_leg",
+          "type": "bone",
+          "keyframes": [
+            {
+              "uuid": "ed6a6ea1-2c85-5464-82b5-61d6c4509fa2",
+              "channel": "rotation",
+              "time": 0,
+              "interpolation": "linear",
+              "data_points": [
+                {
+                  "x": "0",
+                  "y": "0",
+                  "z": "0"
+                }
+              ]
+            }
+          ]
+        },
+        "8edc558d-0872-5381-8442-550b9623fc2c": {
+          "name": "ARMA • mover e girar pelo cabo",
+          "type": "bone",
+          "keyframes": [
+            {
+              "uuid": "e2f63a34-6f95-5553-a26f-d2b2edc52a79",
+              "channel": "rotation",
+              "time": 0,
+              "interpolation": "linear",
+              "data_points": [
+                {
+                  "x": "-78.42861",
+                  "y": "-68.59391",
+                  "z": "70.27735"
+                }
+              ]
+            }
+          ]
+        },
+        "31733c59-0cdf-559a-a21c-5cd40d032a78": {
+          "name": "main_arm",
+          "type": "bone",
+          "keyframes": [
+            {
+              "uuid": "0d17e2f5-9997-5c64-a058-680754c2a30d",
+              "channel": "rotation",
+              "time": 0,
+              "interpolation": "linear",
+              "data_points": [
+                {
+                  "x": "105.99719",
+                  "y": "-2.86479",
+                  "z": "-6.87549"
+                }
+              ]
+            }
+          ]
+        },
+        "8ac89502-b148-522a-b7f4-10701e35b9fe": {
+          "name": "support_arm",
+          "type": "bone",
+          "keyframes": [
+            {
+              "uuid": "48ae37f6-5841-5586-92cd-4a70b76cdcce",
+              "channel": "rotation",
+              "time": 0,
+              "interpolation": "linear",
+              "data_points": [
+                {
+                  "x": "-4.58366",
+                  "y": "-0.0",
+                  "z": "2.29183"
+                }
+              ]
+            }
+          ]
+        },
+        "46b48b38-fd1e-56a5-9e5b-8f173a567933": {
+          "name": "body",
+          "type": "bone",
+          "keyframes": [
+            {
+              "uuid": "391ec616-624c-50d8-ae11-af766059c34f",
+              "channel": "rotation",
+              "time": 0,
+              "interpolation": "linear",
+              "data_points": [
+                {
+                  "x": "0",
+                  "y": "0",
+                  "z": "0"
+                }
+              ]
+            }
+          ]
+        },
+        "6f13a159-83e7-58a4-9411-d0d73014ef5e": {
+          "name": "right_leg",
+          "type": "bone",
+          "keyframes": [
+            {
+              "uuid": "ab14ac54-18cb-5f0f-8e8c-24fdc59ddb52",
+              "channel": "rotation",
+              "time": 0,
+              "interpolation": "linear",
+              "data_points": [
+                {
+                  "x": "0",
+                  "y": "0",
+                  "z": "0"
+                }
+              ]
+            }
+          ]
+        },
+        "c9d78a64-5f91-5d94-8674-94930411413a": {
+          "name": "left_leg",
+          "type": "bone",
+          "keyframes": [
+            {
+              "uuid": "5cf4f774-d638-5941-96fb-1e70042d5d34",
+              "channel": "rotation",
+              "time": 0,
+              "interpolation": "linear",
+              "data_points": [
+                {
+                  "x": "0",
+                  "y": "0",
+                  "z": "0"
+                }
+              ]
+            }
+          ]
+        },
+        "ef1a941a-811e-5ad0-a0aa-1cbb5eb46c19": {
+          "name": "ARMA • mover e girar pelo cabo",
+          "type": "bone",
+          "keyframes": [
+            {
+              "uuid": "7b5da10d-a33d-5c68-a865-2eede75bd3d5",
+              "channel": "rotation",
+              "time": 0,
+              "interpolation": "linear",
+              "data_points": [
+                {
+                  "x": "-78.42861",
+                  "y": "-68.59391",
+                  "z": "70.27735"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "uuid": "8dbbe357-f150-5fbc-9033-9446b38f50b7",
+      "name": "03 • BLOQUEIO / PARRY — referência",
+      "loop": "hold",
+      "length": 1,
+      "snapping": 20,
+      "animators": {
+        "13a7cfe0-3a3e-5bd6-867f-69c1e37bfa16": {
+          "name": "main_arm",
+          "type": "bone",
+          "keyframes": [
+            {
+              "uuid": "89db4ecd-bcaa-58c4-982d-4ecc63222460",
+              "channel": "rotation",
+              "time": 0,
+              "interpolation": "linear",
+              "data_points": [
+                {
+                  "x": "65.89015",
+                  "y": "24.63719",
+                  "z": "-16.04282"
+                }
+              ]
+            }
+          ]
+        },
+        "04c4a935-5b88-58a4-b2de-10038fced4b0": {
+          "name": "support_arm",
+          "type": "bone",
+          "keyframes": [
+            {
+              "uuid": "c62593d1-edfd-5f8f-86e0-313e57ec0d52",
+              "channel": "rotation",
+              "time": 0,
+              "interpolation": "linear",
+              "data_points": [
+                {
+                  "x": "57.29578",
+                  "y": "-32.65859",
+                  "z": "17.18873"
+                }
+              ]
+            }
+          ]
+        },
+        "81e27eae-9db8-53f6-b0bb-2f60ed62890b": {
+          "name": "body",
+          "type": "bone",
+          "keyframes": [
+            {
+              "uuid": "01414fc9-d5ba-587c-8107-ccdaf94f819f",
+              "channel": "rotation",
+              "time": 0,
+              "interpolation": "linear",
+              "data_points": [
+                {
+                  "x": "-7.44845",
+                  "y": "-0.0",
+                  "z": "0.0"
+                }
+              ]
+            }
+          ]
+        },
+        "fcefae2d-9352-55fb-b031-be6085204f7b": {
+          "name": "right_leg",
+          "type": "bone",
+          "keyframes": [
+            {
+              "uuid": "cf94b20f-7bbf-5fef-b273-3d2a96df7f84",
+              "channel": "rotation",
+              "time": 0,
+              "interpolation": "linear",
+              "data_points": [
+                {
+                  "x": "-8.59437",
+                  "y": "-0.0",
+                  "z": "0.0"
+                }
+              ]
+            }
+          ]
+        },
+        "d461eeab-027c-5b5f-a00e-65e86d3b1671": {
+          "name": "left_leg",
+          "type": "bone",
+          "keyframes": [
+            {
+              "uuid": "5e5b7bfa-41eb-58eb-8d82-39a01e14decd",
+              "channel": "rotation",
+              "time": 0,
+              "interpolation": "linear",
+              "data_points": [
+                {
+                  "x": "8.59437",
+                  "y": "-0.0",
+                  "z": "0.0"
+                }
+              ]
+            }
+          ]
+        },
+        "8edc558d-0872-5381-8442-550b9623fc2c": {
+          "name": "ARMA • mover e girar pelo cabo",
+          "type": "bone",
+          "keyframes": [
+            {
+              "uuid": "cf975ccf-097d-544b-a15e-d0dd9d20b35f",
+              "channel": "rotation",
+              "time": 0,
+              "interpolation": "linear",
+              "data_points": [
+                {
+                  "x": "-110.09684",
+                  "y": "-11.6358",
+                  "z": "117.66621"
+                }
+              ]
+            }
+          ]
+        },
+        "31733c59-0cdf-559a-a21c-5cd40d032a78": {
+          "name": "main_arm",
+          "type": "bone",
+          "keyframes": [
+            {
+              "uuid": "f51bad5c-fc3f-5279-b7bc-fc3e51920eef",
+              "channel": "rotation",
+              "time": 0,
+              "interpolation": "linear",
+              "data_points": [
+                {
+                  "x": "65.89015",
+                  "y": "24.63719",
+                  "z": "-16.04282"
+                }
+              ]
+            }
+          ]
+        },
+        "8ac89502-b148-522a-b7f4-10701e35b9fe": {
+          "name": "support_arm",
+          "type": "bone",
+          "keyframes": [
+            {
+              "uuid": "b961998f-7abd-5c8d-9f71-1a0979694c26",
+              "channel": "rotation",
+              "time": 0,
+              "interpolation": "linear",
+              "data_points": [
+                {
+                  "x": "57.29578",
+                  "y": "-32.65859",
+                  "z": "17.18873"
+                }
+              ]
+            }
+          ]
+        },
+        "46b48b38-fd1e-56a5-9e5b-8f173a567933": {
+          "name": "body",
+          "type": "bone",
+          "keyframes": [
+            {
+              "uuid": "55e56ab9-ba86-5bdd-98c0-bed57d9b69fb",
+              "channel": "rotation",
+              "time": 0,
+              "interpolation": "linear",
+              "data_points": [
+                {
+                  "x": "-7.44845",
+                  "y": "-0.0",
+                  "z": "0.0"
+                }
+              ]
+            }
+          ]
+        },
+        "6f13a159-83e7-58a4-9411-d0d73014ef5e": {
+          "name": "right_leg",
+          "type": "bone",
+          "keyframes": [
+            {
+              "uuid": "34281ed3-88fd-595e-bd62-0d5d36faf9be",
+              "channel": "rotation",
+              "time": 0,
+              "interpolation": "linear",
+              "data_points": [
+                {
+                  "x": "-8.59437",
+                  "y": "-0.0",
+                  "z": "0.0"
+                }
+              ]
+            }
+          ]
+        },
+        "c9d78a64-5f91-5d94-8674-94930411413a": {
+          "name": "left_leg",
+          "type": "bone",
+          "keyframes": [
+            {
+              "uuid": "b42db53f-1c76-5888-9281-9530486a1384",
+              "channel": "rotation",
+              "time": 0,
+              "interpolation": "linear",
+              "data_points": [
+                {
+                  "x": "8.59437",
+                  "y": "-0.0",
+                  "z": "0.0"
+                }
+              ]
+            }
+          ]
+        },
+        "ef1a941a-811e-5ad0-a0aa-1cbb5eb46c19": {
+          "name": "ARMA • mover e girar pelo cabo",
+          "type": "bone",
+          "keyframes": [
+            {
+              "uuid": "f54b568d-ec92-531e-af8d-27f5a854c747",
+              "channel": "rotation",
+              "time": 0,
+              "interpolation": "linear",
+              "data_points": [
+                {
+                  "x": "-110.09684",
+                  "y": "-11.6358",
+                  "z": "117.66621"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "uuid": "e1de499b-d14f-54af-88ae-3aacd268d52f",
+      "name": "04 • RECUO — perde a disputa",
+      "loop": "hold",
+      "length": 1,
+      "snapping": 20,
+      "animators": {
+        "13a7cfe0-3a3e-5bd6-867f-69c1e37bfa16": {
+          "name": "main_arm",
+          "type": "bone",
+          "keyframes": [
+            {
+              "uuid": "33642194-c0f7-5d0a-9fd3-868131b8e74a",
+              "channel": "rotation",
+              "time": 0,
+              "interpolation": "linear",
+              "data_points": [
+                {
+                  "x": "37.81521",
+                  "y": "13.75099",
+                  "z": "-52.71212"
+                }
+              ]
+            }
+          ]
+        },
+        "04c4a935-5b88-58a4-b2de-10038fced4b0": {
+          "name": "support_arm",
+          "type": "bone",
+          "keyframes": [
+            {
+              "uuid": "595b9b2a-ca6c-5fd1-aedb-db451722899f",
+              "channel": "rotation",
+              "time": 0,
+              "interpolation": "linear",
+              "data_points": [
+                {
+                  "x": "37.81521",
+                  "y": "-13.75099",
+                  "z": "52.71212"
+                }
+              ]
+            }
+          ]
+        },
+        "81e27eae-9db8-53f6-b0bb-2f60ed62890b": {
+          "name": "body",
+          "type": "bone",
+          "keyframes": [
+            {
+              "uuid": "dc79e367-566a-5471-8c53-7f798bb1b73d",
+              "channel": "rotation",
+              "time": 0,
+              "interpolation": "linear",
+              "data_points": [
+                {
+                  "x": "13.75099",
+                  "y": "-0.0",
+                  "z": "0.0"
+                }
+              ]
+            }
+          ]
+        },
+        "fcefae2d-9352-55fb-b031-be6085204f7b": {
+          "name": "right_leg",
+          "type": "bone",
+          "keyframes": [
+            {
+              "uuid": "66004339-f7af-588a-93db-dae4277aad95",
+              "channel": "rotation",
+              "time": 0,
+              "interpolation": "linear",
+              "data_points": [
+                {
+                  "x": "-8.59437",
+                  "y": "-0.0",
+                  "z": "0.0"
+                }
+              ]
+            }
+          ]
+        },
+        "d461eeab-027c-5b5f-a00e-65e86d3b1671": {
+          "name": "left_leg",
+          "type": "bone",
+          "keyframes": [
+            {
+              "uuid": "651fbee5-ae75-592d-ac8d-3f01d5e3015c",
+              "channel": "rotation",
+              "time": 0,
+              "interpolation": "linear",
+              "data_points": [
+                {
+                  "x": "8.59437",
+                  "y": "-0.0",
+                  "z": "0.0"
+                }
+              ]
+            }
+          ]
+        },
+        "8edc558d-0872-5381-8442-550b9623fc2c": {
+          "name": "ARMA • mover e girar pelo cabo",
+          "type": "bone",
+          "keyframes": [
+            {
+              "uuid": "5eac52e7-7cdd-557e-b028-01ba978f12a5",
+              "channel": "rotation",
+              "time": 0,
+              "interpolation": "linear",
+              "data_points": [
+                {
+                  "x": "-8.44892",
+                  "y": "-24.69843",
+                  "z": "129.92663"
+                }
+              ]
+            }
+          ]
+        },
+        "31733c59-0cdf-559a-a21c-5cd40d032a78": {
+          "name": "main_arm",
+          "type": "bone",
+          "keyframes": [
+            {
+              "uuid": "91f84b17-df77-5d5a-a985-61bef95820b5",
+              "channel": "rotation",
+              "time": 0,
+              "interpolation": "linear",
+              "data_points": [
+                {
+                  "x": "37.81521",
+                  "y": "13.75099",
+                  "z": "-52.71212"
+                }
+              ]
+            }
+          ]
+        },
+        "8ac89502-b148-522a-b7f4-10701e35b9fe": {
+          "name": "support_arm",
+          "type": "bone",
+          "keyframes": [
+            {
+              "uuid": "24cac229-5e66-5e59-bd5c-c26f41217ec4",
+              "channel": "rotation",
+              "time": 0,
+              "interpolation": "linear",
+              "data_points": [
+                {
+                  "x": "37.81521",
+                  "y": "-13.75099",
+                  "z": "52.71212"
+                }
+              ]
+            }
+          ]
+        },
+        "46b48b38-fd1e-56a5-9e5b-8f173a567933": {
+          "name": "body",
+          "type": "bone",
+          "keyframes": [
+            {
+              "uuid": "e07b59c2-0f82-54b9-88d7-4d0e1ad767f3",
+              "channel": "rotation",
+              "time": 0,
+              "interpolation": "linear",
+              "data_points": [
+                {
+                  "x": "13.75099",
+                  "y": "-0.0",
+                  "z": "0.0"
+                }
+              ]
+            }
+          ]
+        },
+        "6f13a159-83e7-58a4-9411-d0d73014ef5e": {
+          "name": "right_leg",
+          "type": "bone",
+          "keyframes": [
+            {
+              "uuid": "13e62504-bcfa-5cf5-b4b7-d401a918add7",
+              "channel": "rotation",
+              "time": 0,
+              "interpolation": "linear",
+              "data_points": [
+                {
+                  "x": "-8.59437",
+                  "y": "-0.0",
+                  "z": "0.0"
+                }
+              ]
+            }
+          ]
+        },
+        "c9d78a64-5f91-5d94-8674-94930411413a": {
+          "name": "left_leg",
+          "type": "bone",
+          "keyframes": [
+            {
+              "uuid": "8461cd4f-b0b3-543b-b667-4e7910681350",
+              "channel": "rotation",
+              "time": 0,
+              "interpolation": "linear",
+              "data_points": [
+                {
+                  "x": "8.59437",
+                  "y": "-0.0",
+                  "z": "0.0"
+                }
+              ]
+            }
+          ]
+        },
+        "ef1a941a-811e-5ad0-a0aa-1cbb5eb46c19": {
+          "name": "ARMA • mover e girar pelo cabo",
+          "type": "bone",
+          "keyframes": [
+            {
+              "uuid": "d4c4d24f-5b5b-5538-991f-3781c15f41b6",
+              "channel": "rotation",
+              "time": 0,
+              "interpolation": "linear",
+              "data_points": [
+                {
+                  "x": "-8.44892",
+                  "y": "-24.69843",
+                  "z": "129.92663"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "uuid": "1f022166-d43e-5d34-82b6-dbb517f52aaa",
+      "name": "05 • CARREGAR SALTO",
+      "loop": "hold",
+      "length": 1,
+      "snapping": 20,
+      "animators": {
+        "13a7cfe0-3a3e-5bd6-867f-69c1e37bfa16": {
+          "name": "main_arm",
+          "type": "bone",
+          "keyframes": [
+            {
+              "uuid": "f67363e8-581f-5092-bede-15c0f7f17df3",
+              "channel": "rotation",
+              "time": 0,
+              "interpolation": "linear",
+              "data_points": [
+                {
+                  "x": "151.83382",
+                  "y": "6.87549",
+                  "z": "20.62648"
+                }
+              ]
+            }
+          ]
+        },
+        "04c4a935-5b88-58a4-b2de-10038fced4b0": {
+          "name": "support_arm",
+          "type": "bone",
+          "keyframes": [
+            {
+              "uuid": "949a4e61-4079-5784-a155-8400341cb923",
+              "channel": "rotation",
+              "time": 0,
+              "interpolation": "linear",
+              "data_points": [
+                {
+                  "x": "147.82311",
+                  "y": "-6.87549",
+                  "z": "-20.62648"
+                }
+              ]
+            }
+          ]
+        },
+        "81e27eae-9db8-53f6-b0bb-2f60ed62890b": {
+          "name": "body",
+          "type": "bone",
+          "keyframes": [
+            {
+              "uuid": "c0a06dda-3aeb-5d33-9b49-f6ca31d7fb68",
+              "channel": "rotation",
+              "time": 0,
+              "interpolation": "linear",
+              "data_points": [
+                {
+                  "x": "6.87549",
+                  "y": "-0.0",
+                  "z": "0.0"
+                }
+              ]
+            }
+          ]
+        },
+        "fcefae2d-9352-55fb-b031-be6085204f7b": {
+          "name": "right_leg",
+          "type": "bone",
+          "keyframes": [
+            {
+              "uuid": "f2a56808-14d3-50a4-9205-6bb0f260614f",
+              "channel": "rotation",
+              "time": 0,
+              "interpolation": "linear",
+              "data_points": [
+                {
+                  "x": "-8.59437",
+                  "y": "-0.0",
+                  "z": "0.0"
+                }
+              ]
+            }
+          ]
+        },
+        "d461eeab-027c-5b5f-a00e-65e86d3b1671": {
+          "name": "left_leg",
+          "type": "bone",
+          "keyframes": [
+            {
+              "uuid": "8b11cdea-47f1-5883-b8be-dac5a99bee84",
+              "channel": "rotation",
+              "time": 0,
+              "interpolation": "linear",
+              "data_points": [
+                {
+                  "x": "8.59437",
+                  "y": "-0.0",
+                  "z": "0.0"
+                }
+              ]
+            }
+          ]
+        },
+        "8edc558d-0872-5381-8442-550b9623fc2c": {
+          "name": "ARMA • mover e girar pelo cabo",
+          "type": "bone",
+          "keyframes": [
+            {
+              "uuid": "203c0111-c536-5f94-adc1-45a8d2aa698a",
+              "channel": "rotation",
+              "time": 0,
+              "interpolation": "linear",
+              "data_points": [
+                {
+                  "x": "-94.70784",
+                  "y": "34.65599",
+                  "z": "108.68181"
+                }
+              ]
+            }
+          ]
+        },
+        "31733c59-0cdf-559a-a21c-5cd40d032a78": {
+          "name": "main_arm",
+          "type": "bone",
+          "keyframes": [
+            {
+              "uuid": "5342202d-8521-565c-879b-862d42020927",
+              "channel": "rotation",
+              "time": 0,
+              "interpolation": "linear",
+              "data_points": [
+                {
+                  "x": "151.83382",
+                  "y": "6.87549",
+                  "z": "20.62648"
+                }
+              ]
+            }
+          ]
+        },
+        "8ac89502-b148-522a-b7f4-10701e35b9fe": {
+          "name": "support_arm",
+          "type": "bone",
+          "keyframes": [
+            {
+              "uuid": "77ae78a5-789e-5b56-bbef-a7c6dac3540f",
+              "channel": "rotation",
+              "time": 0,
+              "interpolation": "linear",
+              "data_points": [
+                {
+                  "x": "147.82311",
+                  "y": "-6.87549",
+                  "z": "-20.62648"
+                }
+              ]
+            }
+          ]
+        },
+        "46b48b38-fd1e-56a5-9e5b-8f173a567933": {
+          "name": "body",
+          "type": "bone",
+          "keyframes": [
+            {
+              "uuid": "8f50bd24-e2f4-5b3e-a028-feaa10aa1e60",
+              "channel": "rotation",
+              "time": 0,
+              "interpolation": "linear",
+              "data_points": [
+                {
+                  "x": "6.87549",
+                  "y": "-0.0",
+                  "z": "0.0"
+                }
+              ]
+            }
+          ]
+        },
+        "6f13a159-83e7-58a4-9411-d0d73014ef5e": {
+          "name": "right_leg",
+          "type": "bone",
+          "keyframes": [
+            {
+              "uuid": "700d8c68-2070-519b-8a2a-6394ad8f896a",
+              "channel": "rotation",
+              "time": 0,
+              "interpolation": "linear",
+              "data_points": [
+                {
+                  "x": "-8.59437",
+                  "y": "-0.0",
+                  "z": "0.0"
+                }
+              ]
+            }
+          ]
+        },
+        "c9d78a64-5f91-5d94-8674-94930411413a": {
+          "name": "left_leg",
+          "type": "bone",
+          "keyframes": [
+            {
+              "uuid": "b74fb578-02ad-526c-befc-7fa5be891989",
+              "channel": "rotation",
+              "time": 0,
+              "interpolation": "linear",
+              "data_points": [
+                {
+                  "x": "8.59437",
+                  "y": "-0.0",
+                  "z": "0.0"
+                }
+              ]
+            }
+          ]
+        },
+        "ef1a941a-811e-5ad0-a0aa-1cbb5eb46c19": {
+          "name": "ARMA • mover e girar pelo cabo",
+          "type": "bone",
+          "keyframes": [
+            {
+              "uuid": "297c5906-58e4-5e03-b855-e01ef46863fb",
+              "channel": "rotation",
+              "time": 0,
+              "interpolation": "linear",
+              "data_points": [
+                {
+                  "x": "-94.70784",
+                  "y": "34.65599",
+                  "z": "108.68181"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "uuid": "5ef2f38e-c334-5e0e-b5cb-d0c86f009717",
+      "name": "06 • SUBIDA — arma levantada",
+      "loop": "loop",
+      "length": 1,
+      "snapping": 20,
+      "animators": {
+        "13a7cfe0-3a3e-5bd6-867f-69c1e37bfa16": {
+          "name": "main_arm",
+          "type": "bone",
+          "keyframes": [
+            {
+              "uuid": "462fa66a-d9c2-5084-b768-022ca995f326",
+              "channel": "rotation",
+              "time": 0,
+              "interpolation": "linear",
+              "data_points": [
+                {
+                  "x": "151.83382",
+                  "y": "6.87549",
+                  "z": "20.62648"
+                }
+              ]
+            }
+          ]
+        },
+        "04c4a935-5b88-58a4-b2de-10038fced4b0": {
+          "name": "support_arm",
+          "type": "bone",
+          "keyframes": [
+            {
+              "uuid": "ef081b44-072f-5bf0-878d-5c43bb17b295",
+              "channel": "rotation",
+              "time": 0,
+              "interpolation": "linear",
+              "data_points": [
+                {
+                  "x": "147.82311",
+                  "y": "-6.87549",
+                  "z": "-20.62648"
+                }
+              ]
+            }
+          ]
+        },
+        "81e27eae-9db8-53f6-b0bb-2f60ed62890b": {
+          "name": "body",
+          "type": "bone",
+          "keyframes": [
+            {
+              "uuid": "b192258d-4cdc-54d7-bff4-e88090ce6012",
+              "channel": "rotation",
+              "time": 0,
+              "interpolation": "linear",
+              "data_points": [
+                {
+                  "x": "11.45916",
+                  "y": "-0.0",
+                  "z": "0.0"
+                }
+              ]
+            }
+          ]
+        },
+        "fcefae2d-9352-55fb-b031-be6085204f7b": {
+          "name": "right_leg",
+          "type": "bone",
+          "keyframes": [
+            {
+              "uuid": "92c9cb56-7977-5a28-b744-98474f5ecc7f",
+              "channel": "rotation",
+              "time": 0,
+              "interpolation": "linear",
+              "data_points": [
+                {
+                  "x": "-38.96113",
+                  "y": "-0.0",
+                  "z": "0.0"
+                }
+              ]
+            }
+          ]
+        },
+        "d461eeab-027c-5b5f-a00e-65e86d3b1671": {
+          "name": "left_leg",
+          "type": "bone",
+          "keyframes": [
+            {
+              "uuid": "e298c526-bf1c-5403-a87f-4259a1881f38",
+              "channel": "rotation",
+              "time": 0,
+              "interpolation": "linear",
+              "data_points": [
+                {
+                  "x": "-27.50197",
+                  "y": "-0.0",
+                  "z": "0.0"
+                }
+              ]
+            }
+          ]
+        },
+        "8edc558d-0872-5381-8442-550b9623fc2c": {
+          "name": "ARMA • mover e girar pelo cabo",
+          "type": "bone",
+          "keyframes": [
+            {
+              "uuid": "d7643acb-7a2a-5ba7-83a6-1e5c1a1f5750",
+              "channel": "rotation",
+              "time": 0,
+              "interpolation": "linear",
+              "data_points": [
+                {
+                  "x": "-94.70784",
+                  "y": "34.65599",
+                  "z": "108.68181"
+                }
+              ]
+            }
+          ]
+        },
+        "31733c59-0cdf-559a-a21c-5cd40d032a78": {
+          "name": "main_arm",
+          "type": "bone",
+          "keyframes": [
+            {
+              "uuid": "9ecab1ae-3437-5244-8947-08b242e549f8",
+              "channel": "rotation",
+              "time": 0,
+              "interpolation": "linear",
+              "data_points": [
+                {
+                  "x": "151.83382",
+                  "y": "6.87549",
+                  "z": "20.62648"
+                }
+              ]
+            }
+          ]
+        },
+        "8ac89502-b148-522a-b7f4-10701e35b9fe": {
+          "name": "support_arm",
+          "type": "bone",
+          "keyframes": [
+            {
+              "uuid": "729ffc45-c0db-5ebd-9323-cfee5ee856ee",
+              "channel": "rotation",
+              "time": 0,
+              "interpolation": "linear",
+              "data_points": [
+                {
+                  "x": "147.82311",
+                  "y": "-6.87549",
+                  "z": "-20.62648"
+                }
+              ]
+            }
+          ]
+        },
+        "46b48b38-fd1e-56a5-9e5b-8f173a567933": {
+          "name": "body",
+          "type": "bone",
+          "keyframes": [
+            {
+              "uuid": "81911593-199e-5741-9d80-163cafe99486",
+              "channel": "rotation",
+              "time": 0,
+              "interpolation": "linear",
+              "data_points": [
+                {
+                  "x": "11.45916",
+                  "y": "-0.0",
+                  "z": "0.0"
+                }
+              ]
+            }
+          ]
+        },
+        "6f13a159-83e7-58a4-9411-d0d73014ef5e": {
+          "name": "right_leg",
+          "type": "bone",
+          "keyframes": [
+            {
+              "uuid": "cf7cd30a-31f5-58ff-ae03-c45836995ea1",
+              "channel": "rotation",
+              "time": 0,
+              "interpolation": "linear",
+              "data_points": [
+                {
+                  "x": "-38.96113",
+                  "y": "-0.0",
+                  "z": "0.0"
+                }
+              ]
+            }
+          ]
+        },
+        "c9d78a64-5f91-5d94-8674-94930411413a": {
+          "name": "left_leg",
+          "type": "bone",
+          "keyframes": [
+            {
+              "uuid": "bec80423-d87d-5afb-9b2d-91e88ab53001",
+              "channel": "rotation",
+              "time": 0,
+              "interpolation": "linear",
+              "data_points": [
+                {
+                  "x": "-27.50197",
+                  "y": "-0.0",
+                  "z": "0.0"
+                }
+              ]
+            }
+          ]
+        },
+        "ef1a941a-811e-5ad0-a0aa-1cbb5eb46c19": {
+          "name": "ARMA • mover e girar pelo cabo",
+          "type": "bone",
+          "keyframes": [
+            {
+              "uuid": "19315b58-c08d-5c2d-810a-4439a9763725",
+              "channel": "rotation",
+              "time": 0,
+              "interpolation": "linear",
+              "data_points": [
+                {
+                  "x": "-94.70784",
+                  "y": "34.65599",
+                  "z": "108.68181"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "uuid": "7d29cab3-ac03-56ce-ba48-4348d33bb300",
+      "name": "07 • MERGULHO — ataque para baixo",
+      "loop": "hold",
+      "length": 0.4,
+      "snapping": 20,
+      "animators": {
+        "13a7cfe0-3a3e-5bd6-867f-69c1e37bfa16": {
+          "name": "main_arm",
+          "type": "bone",
+          "keyframes": [
+            {
+              "uuid": "d683b0e3-b304-5394-9070-46f8ffa752e3",
+              "channel": "rotation",
+              "time": 0,
+              "interpolation": "linear",
+              "data_points": [
+                {
+                  "x": "29.79381",
+                  "y": "21.7724",
+                  "z": "-13.75099"
+                }
+              ]
+            }
+          ]
+        },
+        "04c4a935-5b88-58a4-b2de-10038fced4b0": {
+          "name": "support_arm",
+          "type": "bone",
+          "keyframes": [
+            {
+              "uuid": "3bf5539d-b042-529a-8e61-df9c05390100",
+              "channel": "rotation",
+              "time": 0,
+              "interpolation": "linear",
+              "data_points": [
+                {
+                  "x": "27.50197",
+                  "y": "-21.7724",
+                  "z": "13.75099"
+                }
+              ]
+            }
+          ]
+        },
+        "81e27eae-9db8-53f6-b0bb-2f60ed62890b": {
+          "name": "body",
+          "type": "bone",
+          "keyframes": [
+            {
+              "uuid": "5e64ca03-91e5-5288-bf68-4a904f308493",
+              "channel": "rotation",
+              "time": 0,
+              "interpolation": "linear",
+              "data_points": [
+                {
+                  "x": "-25.21014",
+                  "y": "-0.0",
+                  "z": "0.0"
+                }
+              ]
+            }
+          ]
+        },
+        "fcefae2d-9352-55fb-b031-be6085204f7b": {
+          "name": "right_leg",
+          "type": "bone",
+          "keyframes": [
+            {
+              "uuid": "88c75e26-5260-577f-9a20-f7e6aeed8eb5",
+              "channel": "rotation",
+              "time": 0,
+              "interpolation": "linear",
+              "data_points": [
+                {
+                  "x": "-52.71212",
+                  "y": "-0.0",
+                  "z": "0.0"
+                }
+              ]
+            }
+          ]
+        },
+        "d461eeab-027c-5b5f-a00e-65e86d3b1671": {
+          "name": "left_leg",
+          "type": "bone",
+          "keyframes": [
+            {
+              "uuid": "a4f2ee09-d726-55f3-8852-2f5344a528b9",
+              "channel": "rotation",
+              "time": 0,
+              "interpolation": "linear",
+              "data_points": [
+                {
+                  "x": "-41.25296",
+                  "y": "-0.0",
+                  "z": "0.0"
+                }
+              ]
+            }
+          ]
+        },
+        "8edc558d-0872-5381-8442-550b9623fc2c": {
+          "name": "ARMA • mover e girar pelo cabo",
+          "type": "bone",
+          "keyframes": [
+            {
+              "uuid": "4299afcd-038c-5151-b664-b742fb24f67a",
+              "channel": "rotation",
+              "time": 0,
+              "interpolation": "linear",
+              "data_points": [
+                {
+                  "x": "-122.17588",
+                  "y": "68.57088",
+                  "z": "82.77392"
+                }
+              ]
+            }
+          ]
+        },
+        "31733c59-0cdf-559a-a21c-5cd40d032a78": {
+          "name": "main_arm",
+          "type": "bone",
+          "keyframes": [
+            {
+              "uuid": "8c448656-4b23-5c88-9dce-3b3c49c3b7b0",
+              "channel": "rotation",
+              "time": 0,
+              "interpolation": "linear",
+              "data_points": [
+                {
+                  "x": "29.79381",
+                  "y": "21.7724",
+                  "z": "-13.75099"
+                }
+              ]
+            }
+          ]
+        },
+        "8ac89502-b148-522a-b7f4-10701e35b9fe": {
+          "name": "support_arm",
+          "type": "bone",
+          "keyframes": [
+            {
+              "uuid": "c4dadd0c-f816-5a88-87b6-6af04df5a61a",
+              "channel": "rotation",
+              "time": 0,
+              "interpolation": "linear",
+              "data_points": [
+                {
+                  "x": "27.50197",
+                  "y": "-21.7724",
+                  "z": "13.75099"
+                }
+              ]
+            }
+          ]
+        },
+        "46b48b38-fd1e-56a5-9e5b-8f173a567933": {
+          "name": "body",
+          "type": "bone",
+          "keyframes": [
+            {
+              "uuid": "704a309a-dbdf-587e-9c76-23b64b61cbfa",
+              "channel": "rotation",
+              "time": 0,
+              "interpolation": "linear",
+              "data_points": [
+                {
+                  "x": "-25.21014",
+                  "y": "-0.0",
+                  "z": "0.0"
+                }
+              ]
+            }
+          ]
+        },
+        "6f13a159-83e7-58a4-9411-d0d73014ef5e": {
+          "name": "right_leg",
+          "type": "bone",
+          "keyframes": [
+            {
+              "uuid": "71ca005b-66a5-5546-aebb-7ad488350dae",
+              "channel": "rotation",
+              "time": 0,
+              "interpolation": "linear",
+              "data_points": [
+                {
+                  "x": "-52.71212",
+                  "y": "-0.0",
+                  "z": "0.0"
+                }
+              ]
+            }
+          ]
+        },
+        "c9d78a64-5f91-5d94-8674-94930411413a": {
+          "name": "left_leg",
+          "type": "bone",
+          "keyframes": [
+            {
+              "uuid": "d41a3612-5a91-5e8c-99e2-3417166e203f",
+              "channel": "rotation",
+              "time": 0,
+              "interpolation": "linear",
+              "data_points": [
+                {
+                  "x": "-41.25296",
+                  "y": "-0.0",
+                  "z": "0.0"
+                }
+              ]
+            }
+          ]
+        },
+        "ef1a941a-811e-5ad0-a0aa-1cbb5eb46c19": {
+          "name": "ARMA • mover e girar pelo cabo",
+          "type": "bone",
+          "keyframes": [
+            {
+              "uuid": "9a29c40a-0691-5746-a945-1ba06573adad",
+              "channel": "rotation",
+              "time": 0,
+              "interpolation": "linear",
+              "data_points": [
+                {
+                  "x": "-122.17588",
+                  "y": "68.57088",
+                  "z": "82.77392"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "uuid": "31d6d952-3a66-512f-99a7-c56aacd0c553",
+      "name": "08 • POUSO — fim do impacto",
+      "loop": "hold",
+      "length": 0.6,
+      "snapping": 20,
+      "animators": {
+        "13a7cfe0-3a3e-5bd6-867f-69c1e37bfa16": {
+          "name": "main_arm",
+          "type": "bone",
+          "keyframes": [
+            {
+              "uuid": "8c08eb8e-7318-57e9-96d4-06a093eae06a",
+              "channel": "rotation",
+              "time": 0,
+              "interpolation": "linear",
+              "data_points": [
+                {
+                  "x": "29.79381",
+                  "y": "21.7724",
+                  "z": "-13.75099"
+                }
+              ]
+            }
+          ]
+        },
+        "04c4a935-5b88-58a4-b2de-10038fced4b0": {
+          "name": "support_arm",
+          "type": "bone",
+          "keyframes": [
+            {
+              "uuid": "f78faa5a-67a5-5f50-842c-81f0d6bddcec",
+              "channel": "rotation",
+              "time": 0,
+              "interpolation": "linear",
+              "data_points": [
+                {
+                  "x": "27.50197",
+                  "y": "-21.7724",
+                  "z": "13.75099"
+                }
+              ]
+            }
+          ]
+        },
+        "81e27eae-9db8-53f6-b0bb-2f60ed62890b": {
+          "name": "body",
+          "type": "bone",
+          "keyframes": [
+            {
+              "uuid": "2501a87f-599d-563d-b29c-4a0fdfe12953",
+              "channel": "rotation",
+              "time": 0,
+              "interpolation": "linear",
+              "data_points": [
+                {
+                  "x": "-25.21014",
+                  "y": "-0.0",
+                  "z": "0.0"
+                }
+              ]
+            }
+          ]
+        },
+        "fcefae2d-9352-55fb-b031-be6085204f7b": {
+          "name": "right_leg",
+          "type": "bone",
+          "keyframes": [
+            {
+              "uuid": "650f605f-3042-58b7-8f0c-ee0a17b47690",
+              "channel": "rotation",
+              "time": 0,
+              "interpolation": "linear",
+              "data_points": [
+                {
+                  "x": "-16.04282",
+                  "y": "-0.0",
+                  "z": "0.0"
+                }
+              ]
+            }
+          ]
+        },
+        "d461eeab-027c-5b5f-a00e-65e86d3b1671": {
+          "name": "left_leg",
+          "type": "bone",
+          "keyframes": [
+            {
+              "uuid": "f3f68728-5cca-541b-8bb6-b9e0999dc58e",
+              "channel": "rotation",
+              "time": 0,
+              "interpolation": "linear",
+              "data_points": [
+                {
+                  "x": "16.04282",
+                  "y": "-0.0",
+                  "z": "0.0"
+                }
+              ]
+            }
+          ]
+        },
+        "8edc558d-0872-5381-8442-550b9623fc2c": {
+          "name": "ARMA • mover e girar pelo cabo",
+          "type": "bone",
+          "keyframes": [
+            {
+              "uuid": "4379308c-43c9-5737-8789-078d7b37b2db",
+              "channel": "rotation",
+              "time": 0,
+              "interpolation": "linear",
+              "data_points": [
+                {
+                  "x": "-122.17588",
+                  "y": "68.57088",
+                  "z": "82.77392"
+                }
+              ]
+            }
+          ]
+        },
+        "31733c59-0cdf-559a-a21c-5cd40d032a78": {
+          "name": "main_arm",
+          "type": "bone",
+          "keyframes": [
+            {
+              "uuid": "735b8c54-68f9-5b71-a832-8621a0285019",
+              "channel": "rotation",
+              "time": 0,
+              "interpolation": "linear",
+              "data_points": [
+                {
+                  "x": "29.79381",
+                  "y": "21.7724",
+                  "z": "-13.75099"
+                }
+              ]
+            }
+          ]
+        },
+        "8ac89502-b148-522a-b7f4-10701e35b9fe": {
+          "name": "support_arm",
+          "type": "bone",
+          "keyframes": [
+            {
+              "uuid": "be2f62d9-5c1f-59a1-b201-69e9964f5964",
+              "channel": "rotation",
+              "time": 0,
+              "interpolation": "linear",
+              "data_points": [
+                {
+                  "x": "27.50197",
+                  "y": "-21.7724",
+                  "z": "13.75099"
+                }
+              ]
+            }
+          ]
+        },
+        "46b48b38-fd1e-56a5-9e5b-8f173a567933": {
+          "name": "body",
+          "type": "bone",
+          "keyframes": [
+            {
+              "uuid": "a42180ef-33da-5713-a2e1-4925bcc5862c",
+              "channel": "rotation",
+              "time": 0,
+              "interpolation": "linear",
+              "data_points": [
+                {
+                  "x": "-25.21014",
+                  "y": "-0.0",
+                  "z": "0.0"
+                }
+              ]
+            }
+          ]
+        },
+        "6f13a159-83e7-58a4-9411-d0d73014ef5e": {
+          "name": "right_leg",
+          "type": "bone",
+          "keyframes": [
+            {
+              "uuid": "d0fe1c0a-c07d-5650-b5cb-262273a2d645",
+              "channel": "rotation",
+              "time": 0,
+              "interpolation": "linear",
+              "data_points": [
+                {
+                  "x": "-16.04282",
+                  "y": "-0.0",
+                  "z": "0.0"
+                }
+              ]
+            }
+          ]
+        },
+        "c9d78a64-5f91-5d94-8674-94930411413a": {
+          "name": "left_leg",
+          "type": "bone",
+          "keyframes": [
+            {
+              "uuid": "b34739c7-311f-5952-98d0-67e9312f9850",
+              "channel": "rotation",
+              "time": 0,
+              "interpolation": "linear",
+              "data_points": [
+                {
+                  "x": "16.04282",
+                  "y": "-0.0",
+                  "z": "0.0"
+                }
+              ]
+            }
+          ]
+        },
+        "ef1a941a-811e-5ad0-a0aa-1cbb5eb46c19": {
+          "name": "ARMA • mover e girar pelo cabo",
+          "type": "bone",
+          "keyframes": [
+            {
+              "uuid": "049e6fb2-be39-5c21-a7a7-76b867760bf1",
+              "channel": "rotation",
+              "time": 0,
+              "interpolation": "linear",
+              "data_points": [
+                {
+                  "x": "-122.17588",
+                  "y": "68.57088",
+                  "z": "82.77392"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "animation_variable_placeholders": "",
+  "unhandled_root_fields": {}
+}

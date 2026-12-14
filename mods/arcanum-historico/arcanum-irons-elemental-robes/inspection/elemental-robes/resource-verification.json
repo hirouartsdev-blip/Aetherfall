@@ -1,0 +1,75 @@
+{
+  "ok": true,
+  "checks": 65755,
+  "errors": [],
+  "counts": {
+    "schools": 14,
+    "pieces": 56,
+    "geometries": 28,
+    "attunement_recipes": 56,
+    "recipe_unlocks": 56,
+    "equipped_badge_atlases": 14,
+    "inventory_badges": 14
+  },
+  "inventory_geometry": {
+    "normal_item_models": 56,
+    "accessory_dye_variants": 56,
+    "layer_pngs": 280,
+    "resolution": [
+      32,
+      32
+    ]
+  },
+  "accessories": {
+    "materials": 19,
+    "bone_count": 171,
+    "bones_per_school": {
+      "arcane": 16,
+      "earth": 12,
+      "fire": 12,
+      "gravity": 11,
+      "holy": 10,
+      "ice": 10,
+      "lightning": 10,
+      "nature": 17,
+      "necromancy": 11,
+      "summoning": 12,
+      "time": 12,
+      "void": 11,
+      "water": 15,
+      "wind": 12
+    }
+  },
+  "geometry_cube_counts": {
+    "arcane_robe_armor.geo.json": 119,
+    "arcane_robe_hat.geo.json": 68,
+    "earth_robe_armor.geo.json": 121,
+    "earth_robe_hat.geo.json": 69,
+    "fire_robe_armor.geo.json": 117,
+    "fire_robe_hat.geo.json": 65,
+    "gravity_robe_armor.geo.json": 115,
+    "gravity_robe_hat.geo.json": 76,
+    "holy_robe_armor.geo.json": 109,
+    "holy_robe_hat.geo.json": 78,
+    "ice_robe_armor.geo.json": 109,
+    "ice_robe_hat.geo.json": 73,
+    "lightning_robe_armor.geo.json": 112,
+    "lightning_robe_hat.geo.json": 69,
+    "nature_robe_armor.geo.json": 128,
+    "nature_robe_hat.geo.json": 82,
+    "necromancy_robe_armor.geo.json": 116,
+    "necromancy_robe_hat.geo.json": 68,
+    "summoning_robe_armor.geo.json": 118,
+    "summoning_robe_hat.geo.json": 70,
+    "time_robe_armor.geo.json": 117,
+    "time_robe_hat.geo.json": 64,
+    "void_robe_armor.geo.json": 111,
+    "void_robe_hat.geo.json": 76,
+    "water_robe_armor.geo.json": 116,
+    "water_robe_hat.geo.json": 82,
+    "wind_robe_armor.geo.json": 114,
+    "wind_robe_hat.geo.json": 94
+  },
+  "cloth_texture": "arcanum:textures/models/armor/elemental_tailoring.png",
+  "scope": "Static coverage, model chains, dependency references, UV bounds, hierarchy, alpha, recipe unlocks and real accessory material geometry."
+}

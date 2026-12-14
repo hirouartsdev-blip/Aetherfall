@@ -1,0 +1,17 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "arcanum:item/robes/time_boots_cloth",
+    "layer1": "arcanum:item/robes/time_boots_detail",
+    "layer2": "arcanum:item/robes/time_boots_fixed",
+    "layer3": "arcanum:item/robes/time_boots_accessories"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "arcanum:accessory_dyed": 1
+      },
+      "model": "arcanum:item/time_robe_boots_accessory_dyed"
+    }
+  ]
+}

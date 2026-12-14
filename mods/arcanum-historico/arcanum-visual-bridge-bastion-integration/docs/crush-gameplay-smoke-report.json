@@ -1,0 +1,68 @@
+{
+  "status": "PASS",
+  "time": "2026-10-11T17:19:47.960635800Z",
+  "world": "arcanum-crush-gameplay-smoke-219983f9-2f75-4a24-8575-b3957a48fe69",
+  "scope": "Ars SpellBook MethodProjectile + glyph_crush, native SpellResolver mana charge, actual projectile hit, delayed server damage, client MARK/FALL/IMPACT packet sequence and escape cancellation",
+  "fixture": "Two real Ars projectile casts in a newly created flat test world. The second target moves outside the ground mark after MARK and before FALL.",
+  "observations": {
+    "selectedResourcePacks": [
+      "vanilla",
+      "mod_resources"
+    ],
+    "firstCast": {
+      "resolverAccepted": true,
+      "manaCost": 40.0,
+      "manaAfter": 726.0,
+      "projectilesSpawned": 1,
+      "effect": "ars_nouveau:glyph_crush",
+      "manaBefore": 766.0,
+      "method": "ars_nouveau:glyph_projectile"
+    },
+    "primaryImpact": {
+      "arsDamageEvents": 1,
+      "healthBefore": 100.0,
+      "preEvents": 1,
+      "reactionTicks": 20,
+      "healthAfter": 97.0,
+      "serverAnvilImpactSounds": 1,
+      "clientPhases": [
+        "MARK",
+        "FALL",
+        "IMPACT"
+      ],
+      "nativeDamage": 3.0
+    },
+    "escapeCast": {
+      "resolverAccepted": true,
+      "manaBefore": 740.0,
+      "manaAfter": 700.0,
+      "manaCost": 40.0
+    },
+    "escape": {
+      "healthAfter": 100.0,
+      "movedOutOfMark": true,
+      "totalServerAnvilImpactSounds": 1,
+      "clientPhases": [
+        "MARK",
+        "CANCEL"
+      ],
+      "arsDamageEvents": 0,
+      "healthBefore": 100.0,
+      "preEvents": 1
+    },
+    "clientVisualCounters": {
+      "impactDelta": 1,
+      "fallCandidateDelta": 8,
+      "pendingCrushesAtEnd": 0
+    },
+    "manaChargedOncePerArsCast": true,
+    "castEvents": 2,
+    "effectMarkGameTimes": [
+      91,
+      127
+    ],
+    "manaPaidForPrimary": 40.0,
+    "manaPaidForEscape": 40.0
+  },
+  "failures": []
+}

@@ -1,0 +1,123 @@
+ARCANUM — AVALIAÇÃO DA FIREBALL NATIVA / 2026-10-11
+Escopo: avaliação factual, sem implementar ponte, alterar NEXT1.2/core/perfil,
+executar testes, Minecraft ou capturas. reference-next-v1.2 contém cópia de17
+fontes congelados para referência. Isto NÃO é uma entrega de código nativo.
+
+DECISÃO MAIS RECENTE DO DESIGNER
+Primeiro patch de irons_spellbooks:fireball conserva custo Iron configurado e
+fluxo original para BOOK/SCROLL. Não chamar executeNativeCast nem substituir
+AbstractSpell.castSpell por sua cópia. IDs arcanum:* mantêm fórmulas atuais.
+Dados do livro não são aplicados ao scroll. RGB é posse da frente de cor, não
+BookSpellTuning, afinidade ou escola. IDs nativo/Arcanum permanecem separados.
+
+ESTADO REAL DO NEXT1.2
+TuningCatalog reconhece só arcanum:fireball/crush/hurricane/fire_hurricane.
+TuningCastSnapshot.fireball() e construtor FireballTuning aceitam só IDArcanum.
+TuningService.editorBook prioriza ownbook namespacearcanum nas mãos, senão livro
+equipadoCurios0. O fallback equipado já aceita QUALQUER ISpellbook com componente
+ISpellContainer e até64slots; não requer Arcanum item. initializeBook preserva
+componentes existentes e só cria UUID do tuning se ausente.
+Adicionar ID ao catálogo sozinho não modifica a spell, entidade, custo ou renderer
+nativos e não atende ao comportamento de size/speed/range na conjuração real.
+
+MENOR EXTENSÃO BACKEND FUTURA — TRÊS FONTES
+1. TuningCatalog: constante NATIVE_FIREBALL_ID=irons_spellbooks:fireball;
+   isSupported/defaults/validate/descriptors usam FireballTuning para esse ID.
+   quote desse ID retorna base Iron configurada, sem aplicar fórmula Arcanum.
+   Se o contexto representar SCROLL que não consome mana, exibir consumo0,
+   conservando semântica nativa. TuningState.pages representa contexto do livro.
+2. TuningCastSnapshot: constructor/getter de famíliaFireball podem aceitar os
+   dois IDs, mantendo spellId real. Genericparameters já acomoda o mesmo mapa.
+   Não converter ID nativo em Arcanum nem tratar chaves como aliases salvos.
+3. TuningService: editorBook aceita ISpellbook nativo nas mãos (principal,
+   secundária, depoisCurios0), mantendo referência física/token/UUID/revisão.
+   A ponte nativa terá entry/lifecycle próprio para snapshot de parâmetros,
+   separado do despachante pago executeNativeCast dos IDsArcanum.
+   Não apontar nativecastSpell para o adaptador do piloto.
+BookSpellTuning/SpellParameters/data component/schema1/DTOs/stream codecs/rede
+NÃO precisam mudar. Savedmap já aceita ResourceLocation arbitrário e conserva
+IDs desconhecidos. Cada livro terá chave irons_spellbooks:fireball própria.
+Não herdar automaticamente dados arcanum:fireball nem reescrever slots/native
+container/itemComponents. Snapshotservernão temRGB; provider separado server.
+
+ENTRADA DO EDITOR EM GRIMÓRIO EXISTENTE
+GrimoireClientEntry.open/TuningNetwork.open não precisam novo DTO.
+O item próprio Arcanum é o único que hoje chama open por Shift+right; para livro
+nativo o integrador precisa gatilho genérico/hotkey ou interação correspondente,
+sem registrar outro grimório. Alterar só resolver servidor não cria botão/ação
+no item nativo. Sessão deve invalidar troca da mão/livro, como já acontece.
+Um livro segurado e um equipado podem ser diferentes: editor refere ao escolhido;
+conjuração BOOK refere ao equipadoCurios0. Não copiar configurações entre eles.
+
+CAST NATIVO: O QUE NÃO DUPLICAR
+AbstractSpell.attemptInitiateCast chama canBeCastedBy antes SpellPreCastEvent;
+o evento de precast não tem setter de preço. getManaCost(int) não recebe jogador,
+livro ou CastSource; uma ThreadLocal não modifica a classe nativa por si só.
+Com custo nativo intacto nesta primeira ponte, NÃO adicionar fórmula/costoverride
+de Arcanum, não escrever baseManaCost no singleton e não fazer débito ao iniciar.
+MagicData.initiateCast grava isCasting/ID/nível/source/duração. MagicManager conclui
+LONG/INSTANT e chama castSpell antes onServerCastComplete. LONG nativo não repete
+automaticamente a checagem de saldo no finish. Esta ponte conserva esse fluxo.
+AbstractSpell.castSpell publica SpellOnCastEvent UMA vez, depois chama setMana
+UMA vez conforme source/creative/recast e só então onCast; mantém cooldown/packets.
+Nunca publicar evento artificial para quote, chamar nativecastSpell duas vezes,
+rodar executeNativeCast em seguida, ou cobrar/remover/refund mana adicional.
+Se futuramente for exigida checagem extra de saldo, usar hook estreito no método
+original após evento/antesdébito, sem segunda publicação nem pipeline copiada;
+essa extensão está fora da primeira política nativa e exige contrato próprio.
+
+UMA ENTIDADE NATIVA, SEM CLONE
+FireballSpell.onCast cria MagicFireball uma vez, configura dano/raio, posiciona,
+shoot e world.addFreshEntity; super.onCast é áudio, não outro spawn.
+Hooks de parâmetros devem capturar snapshot do servidor antes addFreshEntity e
+configurar ESSA mesma entidade. Não registrar outra Fireball/book para cumprir
+o critério, nem gerar projétilArcanum além do nativeMagicFireball.
+O código nativo descarta o boolean addFreshEntity. Detectar spawnfalse exige
+interceptação estreita desse resultado; só evento de cast não comprova efeito.
+Size precisa refletir bbox/colisão/raio e renderer; speed nativo é1.15,
+lifetime padrão300ticks. Range precisa orçamento de distância independente
+de speed e teto de vida consistente; aumentar sóvelocity/TTL não satisfaz regra.
+Entitystate precisa sincronização por entidade para clientes/tracking/relog.
+CorRGB opcional deve vir de providerpersistente separado e capturaruma vez;
+ausência preserva visual nativo. Sem inferir cor da escola ou clientstate.
+
+CUSTO/HUD E LIMITES
+Quote do editor usa getManaCost real/configurado no nível resolvido pelo servidor;
+o preço exibido nativo pode ainda receber modificadores em SpellOnCastEvent,
+assim como já ocorre no Iron. Não simular eventos para prever efeitos externos.
+MagicData.setMana publica ChangeManaEvent cancelável/mutável e limita MAX_MANA;
+preservar método original mantém essas regras, inclusive mudanças externas.
+Não prometer preço congelado/atomicidade com addons arbitrários. Não introduzir
+refund ou débito compensatório para corrigir comportamento de outro listener.
+HUD/SpellWheel chamam getManaCost sem owner; com custo nativo intacto nesta ponte
+continuam mostrando a cotação nativa. Caso preço passe a depender de livro no
+futuro, precisam contexto explícito de jogador/livro/source e servidorautoritativo,
+sem cacheglobal por spell e sem cálculo falso com escola/afinidade/RGB.
+BOOKsnapshot não deve vazar para SCROLL/COMMAND/MOB/SWORD; nativosconservam
+custos/efeitos normais nas fontes que não usam o livro.
+
+DUPLICATA E COMPATIBILIDADE DOS MUNDOS
+Core0.4.0 já tem pilotoArcanum Fireball/grimório registrados. Ponte nativa nova
+precisa definir encerramento de aquisição/exposição ativa desses duplicados.
+Não simplesmente remover registros usados por itens/spells já salvos: isso pode
+transformar livros em itens ausentes ou nativeSpellContainer resolver IDs como none.
+Manter compatibilidade de IDs antigos (por exemplo ocultos/legados) ou migração
+explicitamente aprovada, com backup; nunca renomear dados silenciosamente.
+Fronteira dessa decisão é do integrador; o backend mantém ambas as chaves salvas.
+
+PAID-PHASE GUARD SEPARADO1.2.1
+IDsownArcanum terão mayApplyEffect(player,snapshot) para impedir onCast direto
+durante SpellOnCastEvent antes pagamento. Permit só rodeia callback legítimo,
+após débito/guard e limpo finally. Owncallbacks checam antes consumeEffect;
+negação não consome/rejeita o cast externo legítimo. Isto não habilita nativeID,
+não altera preço nativo e não substitui nativepipeline.
+
+EVIDÊNCIA LOCAL
+NEXT1.2: TuningCatalog,TuningCastSnapshot,TuningService,BookSpellTuning.
+Iron3.16.3 JAR e fontes locais confirmados em:
+references/irons-spells-n-spellbooks-1.21/src/main/java/io/redspace/ironsspellbooks/
+api/spells/AbstractSpell.java; api/magic/MagicData.java;
+capabilities/magic/MagicManager.java; spells/fire/FireballSpell.java;
+entity/spells/fireball/MagicFireball.java; gui/overlays/SpellWheelOverlay.java.
+Métodos críticos e spawnboolean também conferidos em bytecode3.16.3 pela revisão.
+Nenhum resultado de compilação/gameplay reivindicado para esta avaliação nativa.

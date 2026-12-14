@@ -1,0 +1,28 @@
+{
+  "id": "arcanum_visual_bridge:defence_health_percent_4",
+  "bonuses": [
+    {
+      "amount": 0.01,
+      "id": "arcanum_visual_bridge:defence_health_percent_4",
+      "operation": 1,
+      "attribute": "minecraft:generic.max_health",
+      "type": "skilltree:attribute"
+    }
+  ],
+  "requirements": [],
+  "directConnections": [
+    "arcanum_visual_bridge:defence_health_percent_3"
+  ],
+  "longConnections": [],
+  "oneWayConnections": [],
+  "tags": [],
+  "backgroundTexture": "skilltree:textures/icons/background/lesser.png",
+  "iconTexture": "minecraft:textures/item/golden_apple.png",
+  "borderTexture": "skilltree:textures/tooltip/lesser.png",
+  "positionX": -116.99,
+  "positionY": -139.42,
+  "buttonSize": 16,
+  "titleColor": "DB8F94",
+  "isStartingPoint": false,
+  "isAlwaysStartingPoint": false
+}

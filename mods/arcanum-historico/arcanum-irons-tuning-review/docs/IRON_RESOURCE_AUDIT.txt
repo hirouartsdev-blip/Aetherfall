@@ -1,0 +1,162 @@
+ARCANUM — AUDITORIA DE RECURSOS IRON'S
+Data: 2026-10-11
+Escopo: leitura do JAR instalado e referências locais; nenhuma imagem copiada ou criada.
+
+DEPENDÊNCIA AUDITADA
+D:\ALTERAÇÕES DE MODS\mine magic\arcanum-irons-tuning-review\local-mods\irons_spellbooks-1.21.1-3.16.3.jar
+SHA256: 13D644474DDBA4F8478B4CE68294687FD509C994B3F344A224142B102DBE6F73
+Fontes de referência: D:\ALTERAÇÕES DE MODS\mine magic\references\irons-spells-n-spellbooks-1.21\src\main\java\io\redspace\ironsspellbooks
+As referências explicam o comportamento; a presença dos arquivos e os pontos críticos do renderer/ícone foram conferidos no JAR 3.16.3.
+
+1. FIREBALL NATIVA — ARTE DISPONÍVEL NA DEPENDÊNCIA
+Spell ID: irons_spellbooks:fireball.
+Ícone: irons_spellbooks:textures/gui/spell_icons/fireball.png.
+Modelo: camada procedural irons_spellbooks:fireball_model#main, criada por FireballRenderer.createBodyLayer(); não depende de um arquivo .geo.json.
+Renderer: io.redspace.ironsspellbooks.entity.spells.fireball.FireballRenderer.
+Textura do corpo: irons_spellbooks:textures/entity/fireball/fireball_core.png.
+Animação da chama: irons_spellbooks:textures/entity/fireball/fire_0.png até fire_3.png; um frame a cada dois ticks.
+fire_4.png até fire_7.png também existem, mas não pertencem ao array ativo do renderer 3.16.3.
+Registro nativo: EntityRegistry.MAGIC_FIREBALL → FireballRenderer(context, 1.25f).
+Renderização nativa: corpo e chama FULL_BRIGHT, entityCutoutNoCull; camada de chama com escala adicional 1.15.
+
+Reutilização no piloto:
+- Referenciar os ResourceLocations acima mantém a arte fornecida pelo Iron's, sem duplicá-la sob assets/arcanum.
+- Uma entidade Arcanum própria precisa ter seu renderer registrado. O registro nativo não associa automaticamente novas entidades ao renderer Iron's.
+- O renderer nativo recebe escala fixa no construtor. O parâmetro size por entidade exige adaptação de renderização e sincronização da escala. Texturas/modelo novos não são necessários para isso.
+- Arte disponível não comprova renderização correta da nova entidade: este relatório não executou o jogo.
+
+2. PARTÍCULAS E SONS NATIVOS
+Trilha: ParticleHelper.FIERY_SMOKE → irons_spellbooks:fiery_smoke.
+Definição: assets/irons_spellbooks/particles/fiery_smoke.json; referencia texturas fiery_smoke_0 até fiery_smoke_9.
+Impacto: MagicFireball envia FieryExplosionParticlesPacket; ClientSpellCastHelper.handleClientboundFieryExplosion cria blastwave, fiery_smoke, embers, dragon_fire e spark.
+IDs: irons_spellbooks:blastwave, irons_spellbooks:fiery_smoke, irons_spellbooks:embers, irons_spellbooks:dragon_fire, irons_spellbooks:spark.
+Spark usa textura irons_spellbooks:zap e cor laranja via SparkParticleOptions.
+Som de preparo: irons_spellbooks:cast.fireball → assets/irons_spellbooks/sounds/fireball_start.ogg.
+Som de lançamento da escola FIRE: irons_spellbooks:cast.generic.fire → assets/irons_spellbooks/sounds/generic/fire_cast.ogg.
+Som de impacto: SoundEvents.GENERIC_EXPLODE, evento vanilla minecraft:entity.generic.explode; não é um áudio ausente do JAR Iron's.
+Som de equipar livro: irons_spellbooks:item.spell_book.equip → equip_spell_book_1.ogg, equip_spell_book_2.ogg, equip_spell_book_3.ogg.
+Animações do jogador LONG: IDs irons_spellbooks:long_cast e irons_spellbooks:long_cast_finish, fornecidos em assets/irons_spellbooks/player_animations/casting_animations.json.
+
+3. GRIMÓRIOS E GUI NATIVOS
+Exemplo reutilizável: modelo irons_spellbooks:item/iron_spell_book.
+Arquivo: assets/irons_spellbooks/models/item/iron_spell_book.json.
+O modelo usa neoforge:separate_transforms:
+- Corpo: parent irons_spellbooks:item/template_spell_book_model, textura irons_spellbooks:item/spell_book_models/iron_spell_book.
+- Inventário GUI: textura irons_spellbooks:item/iron_spell_book, parent minecraft:item/generated.
+- Perspectiva head: parent irons_spellbooks:item/template_spell_book_model_open; mesma textura do corpo.
+Templates closed/open: assets/irons_spellbooks/models/item/template_spell_book_model.json e template_spell_book_model_open.json.
+Os livros copper, gold, diamond, netherite, blaze, dragonskin, druidic, evoker, ice, rotten e villager têm modelos e texturas próprios no mesmo namespace.
+Os modelos spell_book, wimpy_spell_book e legendary_spell_book referenciam irons_spellbooks:item/temp_spellbook; são exemplos de imagem temporária e não identidade visual Arcanum.
+SpellBookCurioRenderer renderiza o modelo do ItemStack no contexto FIXED, no corpo do jogador; não define uma textura exclusiva adicional.
+
+GUI disponível:
+- irons_spellbooks:textures/gui/icons.png: atlas dos overlays de mana, cast bar, seleção, wheel e recast.
+- irons_spellbooks:textures/gui/inscription_table.png: InscriptionTableScreen.
+- irons_spellbooks:textures/gui/scroll_forge.png: ScrollForgeScreen.
+- irons_spellbooks:textures/gui/arcane_anvil.png: ArcaneAnvilScreen.
+- irons_spellbooks:textures/gui/eldritch_research_screen/window.png e spell_frame.png: EldritchResearchScreen.
+- irons_spellbooks:textures/gui/gui_vanilla.png: imagem JEI (JeiPlugin.RECIPE_GUI_VANILLA); não é uma tela nativa de grimório com sliders.
+O editor Arcanum precisa desenhar sua própria composição/tela. Pode usar os recursos nativos como referências diretas ou componentes vanilla, sem que exista uma textura pronta de grimório ajustável no Iron's.
+
+4. LACUNAS NO NAMESPACE ARCANUM
+CRÍTICO: AbstractSpell.getSpellIconResource() é final no JAR 3.16.3 e retorna a namespace do próprio spell ID + textures/gui/spell_icons/<spell name>.png.
+Logo, arcanum:fireball procura arcanum:textures/gui/spell_icons/fireball.png.
+O ícone nativo irons_spellbooks:textures/gui/spell_icons/fireball.png não é selecionado automaticamente.
+No início desta auditoria, não havia assets/arcanum/textures/gui/spell_icons/fireball.png nos novos diretórios tuning, spells ou grimoire-ui.
+Uma tela própria pode adotar fallback explícito ao ícone Iron's. Isso não corrige por si só o ícone dos overlays/wheel nativos, que chamam o método final acima.
+É necessário fornecer um recurso Arcanum resolvível ou implementar uma estratégia central de redirecionamento de recursos. Não copiar texturas nativas às cegas: esta auditoria só registra caminhos.
+
+Livro Arcanum:
+- Um novo item arcanum:<book_id> necessita modelo sob assets/arcanum/models/item/<book_id>.json; o ID definitivo do item é decisão do integrador.
+- Esse modelo pode referenciar parents/texturas Iron's diretamente. Uma imagem de capa própria só é necessária se o piloto exigir identidade Arcanum em vez do visual nativo.
+- Fundo decorativo próprio e novos ícones de sliders são opcionais se a tela usar desenho em código/widgets vanilla. Sua ausência não deve ser confundida com missing texture.
+
+5. EVIDÊNCIAS DE CÓDIGO
+Caminhos abaixo são relativos à raiz de fontes de referência informada no início:
+- api/spells/AbstractSpell.java:98-99 — ícone derivado de namespace; confirmação adicional javap do JAR: método public final.
+- entity/spells/fireball/FireballRenderer.java — MODEL_LAYER_LOCATION, BASE_TEXTURE, FIRE_TEXTURES, createBodyLayer, render.
+- setup/ClientSetup.java:263 e 363 — registro da camada e renderer Fireball; bytecode 3.16.3 confirmado.
+- spells/fire/FireballSpell.java — Fireball LONG, cast start sound FIREBALL_START, spawn MagicFireball.
+- entity/spells/fireball/MagicFireball.java — trilha FIERY_SMOKE, envio de partículas de impacto e GENERIC_EXPLODE.
+- player/ClientSpellCastHelper.java:210 — partículas de explosão.
+- registries/ParticleRegistry.java e util/ParticleHelper.java — IDs de partículas e aliases.
+- registries/SoundRegistry.java:52 e 184 — cast.fireball e cast.generic.fire; sounds.json instalado confirma os áudios.
+- api/spells/SpellAnimations.java — long_cast e long_cast_finish.
+- render/SpellBookCurioRenderer.java — modelo do ItemStack, contexto FIXED.
+- gui/overlays/*, gui/inscription_table/InscriptionTableScreen.java, gui/scroll_forge/ScrollForgeScreen.java, gui/arcane_anvil/ArcaneAnvilScreen.java e gui/EldritchResearchScreen.java — recursos de UI.
+
+PRESERVAÇÃO
+Nenhuma arte nativa extraída/copiada. Nenhum PNG novo. Nenhuma edição de código, configuração, perfil Minezinho, legados ou arcanum-art-set04. Nenhum teste executado.
+
+MANIFESTO DE PRESENÇA NO JAR
+Lista abaixo gerada por leitura de entradas ZIP; dimensões PNG lidas do cabeçalho IHDR, sem edição de pixels.
+PRESENTE | assets/irons_spellbooks/models/item/iron_spell_book.json | 803 bytes
+PRESENTE | assets/irons_spellbooks/models/item/legendary_spell_book.json | 111 bytes
+PRESENTE | assets/irons_spellbooks/models/item/spell_book.json | 111 bytes
+PRESENTE | assets/irons_spellbooks/models/item/template_spell_book_model_open.json | 9592 bytes
+PRESENTE | assets/irons_spellbooks/models/item/template_spell_book_model.json | 5963 bytes
+PRESENTE | assets/irons_spellbooks/models/item/wimpy_spell_book.json | 111 bytes
+PRESENTE | assets/irons_spellbooks/particles/blastwave.json | 321 bytes
+PRESENTE | assets/irons_spellbooks/particles/dragon_fire.json | 337 bytes
+PRESENTE | assets/irons_spellbooks/particles/embers.json | 220 bytes
+PRESENTE | assets/irons_spellbooks/particles/fiery_smoke.json | 415 bytes
+PRESENTE | assets/irons_spellbooks/particles/spark.json | 54 bytes
+PRESENTE | assets/irons_spellbooks/player_animations/casting_animations.json | 814395 bytes
+PRESENTE | assets/irons_spellbooks/sounds.json | 20051 bytes
+PRESENTE | assets/irons_spellbooks/sounds/equip_spell_book_1.ogg | 8841 bytes
+PRESENTE | assets/irons_spellbooks/sounds/equip_spell_book_2.ogg | 10874 bytes
+PRESENTE | assets/irons_spellbooks/sounds/equip_spell_book_3.ogg | 10228 bytes
+PRESENTE | assets/irons_spellbooks/sounds/fireball_start.ogg | 24391 bytes
+PRESENTE | assets/irons_spellbooks/sounds/generic/fire_cast.ogg | 17903 bytes
+PRESENTE | assets/irons_spellbooks/textures/entity/fireball/fire_0.png | 48 x 24 px; 383 bytes
+PRESENTE | assets/irons_spellbooks/textures/entity/fireball/fire_1.png | 48 x 24 px; 381 bytes
+PRESENTE | assets/irons_spellbooks/textures/entity/fireball/fire_2.png | 48 x 24 px; 399 bytes
+PRESENTE | assets/irons_spellbooks/textures/entity/fireball/fire_3.png | 48 x 24 px; 393 bytes
+PRESENTE | assets/irons_spellbooks/textures/entity/fireball/fire_4.png | 48 x 24 px; 1889 bytes
+PRESENTE | assets/irons_spellbooks/textures/entity/fireball/fire_5.png | 48 x 24 px; 1909 bytes
+PRESENTE | assets/irons_spellbooks/textures/entity/fireball/fire_6.png | 48 x 24 px; 1894 bytes
+PRESENTE | assets/irons_spellbooks/textures/entity/fireball/fire_7.png | 48 x 24 px; 1897 bytes
+PRESENTE | assets/irons_spellbooks/textures/entity/fireball/fireball_core.png | 48 x 24 px; 379 bytes
+PRESENTE | assets/irons_spellbooks/textures/gui/arcane_anvil.png | 256 x 256 px; 4851 bytes
+PRESENTE | assets/irons_spellbooks/textures/gui/eldritch_research_screen/spell_frame.png | 64 x 32 px; 3157 bytes
+PRESENTE | assets/irons_spellbooks/textures/gui/eldritch_research_screen/window.png | 256 x 256 px; 1578 bytes
+PRESENTE | assets/irons_spellbooks/textures/gui/gui_vanilla.png | 256 x 256 px; 9709 bytes
+PRESENTE | assets/irons_spellbooks/textures/gui/icons.png | 256 x 256 px; 9511 bytes
+PRESENTE | assets/irons_spellbooks/textures/gui/inscription_table.png | 256 x 256 px; 17362 bytes
+PRESENTE | assets/irons_spellbooks/textures/gui/scroll_forge.png | 256 x 256 px; 7469 bytes
+PRESENTE | assets/irons_spellbooks/textures/gui/spell_icons/fireball.png | 16 x 16 px; 3730 bytes
+PRESENTE | assets/irons_spellbooks/textures/item/iron_spell_book.png | 16 x 16 px; 427 bytes
+PRESENTE | assets/irons_spellbooks/textures/item/spell_book_models/iron_spell_book.png | 64 x 64 px; 396 bytes
+PRESENTE | assets/irons_spellbooks/textures/item/temp_spellbook.png | 16 x 16 px; 3196 bytes
+PRESENTE | assets/irons_spellbooks/textures/particle/blastwave_1.png | 64 x 64 px; 1869 bytes
+PRESENTE | assets/irons_spellbooks/textures/particle/blastwave_2.png | 64 x 64 px; 2016 bytes
+PRESENTE | assets/irons_spellbooks/textures/particle/blastwave_3.png | 64 x 64 px; 2066 bytes
+PRESENTE | assets/irons_spellbooks/textures/particle/blastwave_4.png | 64 x 64 px; 2009 bytes
+PRESENTE | assets/irons_spellbooks/textures/particle/blastwave_5.png | 64 x 64 px; 2026 bytes
+PRESENTE | assets/irons_spellbooks/textures/particle/blastwave_6.png | 64 x 64 px; 2050 bytes
+PRESENTE | assets/irons_spellbooks/textures/particle/blastwave_7.png | 64 x 64 px; 1964 bytes
+PRESENTE | assets/irons_spellbooks/textures/particle/blastwave_8.png | 64 x 64 px; 1822 bytes
+PRESENTE | assets/irons_spellbooks/textures/particle/dragon_fire_1.png | 16 x 16 px; 169 bytes
+PRESENTE | assets/irons_spellbooks/textures/particle/dragon_fire_2.png | 16 x 16 px; 187 bytes
+PRESENTE | assets/irons_spellbooks/textures/particle/dragon_fire_3.png | 16 x 16 px; 193 bytes
+PRESENTE | assets/irons_spellbooks/textures/particle/dragon_fire_4.png | 16 x 16 px; 189 bytes
+PRESENTE | assets/irons_spellbooks/textures/particle/dragon_fire_5.png | 16 x 16 px; 183 bytes
+PRESENTE | assets/irons_spellbooks/textures/particle/dragon_fire_6.png | 16 x 16 px; 174 bytes
+PRESENTE | assets/irons_spellbooks/textures/particle/dragon_fire_7.png | 16 x 16 px; 161 bytes
+PRESENTE | assets/irons_spellbooks/textures/particle/dragon_fire_8.png | 16 x 16 px; 151 bytes
+PRESENTE | assets/irons_spellbooks/textures/particle/fiery_smoke_0.png | 16 x 16 px; 195 bytes
+PRESENTE | assets/irons_spellbooks/textures/particle/fiery_smoke_1.png | 16 x 16 px; 204 bytes
+PRESENTE | assets/irons_spellbooks/textures/particle/fiery_smoke_2.png | 16 x 16 px; 227 bytes
+PRESENTE | assets/irons_spellbooks/textures/particle/fiery_smoke_3.png | 16 x 16 px; 237 bytes
+PRESENTE | assets/irons_spellbooks/textures/particle/fiery_smoke_4.png | 16 x 16 px; 246 bytes
+PRESENTE | assets/irons_spellbooks/textures/particle/fiery_smoke_5.png | 16 x 16 px; 229 bytes
+PRESENTE | assets/irons_spellbooks/textures/particle/fiery_smoke_6.png | 16 x 16 px; 233 bytes
+PRESENTE | assets/irons_spellbooks/textures/particle/fiery_smoke_7.png | 16 x 16 px; 214 bytes
+PRESENTE | assets/irons_spellbooks/textures/particle/fiery_smoke_8.png | 16 x 16 px; 195 bytes
+PRESENTE | assets/irons_spellbooks/textures/particle/fiery_smoke_9.png | 16 x 16 px; 166 bytes
+PRESENTE | assets/irons_spellbooks/textures/particle/zap.png | 16 x 16 px; 4445 bytes
+PRESENTE | io/redspace/ironsspellbooks/api/spells/AbstractSpell.class | 32136 bytes
+PRESENTE | io/redspace/ironsspellbooks/entity/spells/fireball/FireballRenderer.class | 6949 bytes
+PRESENTE | io/redspace/ironsspellbooks/entity/spells/fireball/MagicFireball.class | 9198 bytes
+PRESENTE | io/redspace/ironsspellbooks/setup/ClientSetup.class | 53443 bytes
+ANIMATION CONTENT | long_cast=True; long_cast_finish=True

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="dev.arcanum.visualbridge.common.spell.HurricaneFlowTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-10-11T20:48:25" hostname="DESKTOP-PUMUATE" time="0.065">
+  <properties/>
+  <testcase name="accelerationRemainsBoundedWithExternalMomentum()" classname="dev.arcanum.visualbridge.common.spell.HurricaneFlowTest" time="0.027"/>
+  <testcase name="outerBoundaryIsPermeableAndOutsideReceivesNoCorrection()" classname="dev.arcanum.visualbridge.common.spell.HurricaneFlowTest" time="0.017"/>
+  <testcase name="growingMovingFieldCanCarryOrdinaryTargetToExistingTopReleaseThreshold()" classname="dev.arcanum.visualbridge.common.spell.HurricaneFlowTest" time="0.011"/>
+  <testcase name="travellingFrameAddsForwardAirResponseWithoutAssigningVelocity()" classname="dev.arcanum.visualbridge.common.spell.HurricaneFlowTest" time="0.002"/>
+  <testcase name="heavierTargetReceivesLessLift()" classname="dev.arcanum.visualbridge.common.spell.HurricaneFlowTest" time="0.0"/>
+  <testcase name="attractsNearbyCreatureOutsideNarrowLowerCone()" classname="dev.arcanum.visualbridge.common.spell.HurricaneFlowTest" time="0.0"/>
+  <system-out><![CDATA[Approximate motion model: affected=152, maximumY=10,0337, maximumTopDwell=152
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

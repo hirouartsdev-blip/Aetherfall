@@ -1,0 +1,40 @@
+Compiled from "DyeableArmorRenderer.java"
+public class io.redspace.ironsspellbooks.entity.armor.DyeableArmorRenderer<T extends net.minecraft.world.item.Item & software.bernie.geckolib.animatable.GeoItem> extends io.redspace.ironsspellbooks.entity.armor.GenericCustomArmorRenderer<T> {
+  public io.redspace.ironsspellbooks.entity.armor.DyeableArmorRenderer(software.bernie.geckolib.model.GeoModel<T>);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: invokespecial #1                  // Method io/redspace/ironsspellbooks/entity/armor/GenericCustomArmorRenderer."<init>":(Lsoftware/bernie/geckolib/model/GeoModel;)V
+       5: return
+
+  public void renderCubesOfBone(com.mojang.blaze3d.vertex.PoseStack, software.bernie.geckolib.cache.object.GeoBone, com.mojang.blaze3d.vertex.VertexConsumer, int, int, int);
+    Code:
+       0: iconst_m1
+       1: istore        6
+       3: aload_2
+       4: invokevirtual #7                  // Method software/bernie/geckolib/cache/object/GeoBone.getName:()Ljava/lang/String;
+       7: ldc           #13                 // String dye
+       9: invokevirtual #15                 // Method java/lang/String.startsWith:(Ljava/lang/String;)Z
+      12: ifeq          41
+      15: aload_0
+      16: getfield      #21                 // Field currentStack:Lnet/minecraft/world/item/ItemStack;
+      19: ifnull        41
+      22: invokestatic  #27                 // Method net/minecraft/client/Minecraft.getInstance:()Lnet/minecraft/client/Minecraft;
+      25: invokevirtual #33                 // Method net/minecraft/client/Minecraft.getItemColors:()Lnet/minecraft/client/color/item/ItemColors;
+      28: aload_0
+      29: getfield      #21                 // Field currentStack:Lnet/minecraft/world/item/ItemStack;
+      32: iconst_0
+      33: invokevirtual #37                 // Method net/minecraft/client/color/item/ItemColors.getColor:(Lnet/minecraft/world/item/ItemStack;I)I
+      36: ldc           #43                 // int -16777216
+      38: ior
+      39: istore        6
+      41: aload_0
+      42: aload_1
+      43: aload_2
+      44: aload_3
+      45: iload         4
+      47: iload         5
+      49: iload         6
+      51: invokespecial #44                 // Method io/redspace/ironsspellbooks/entity/armor/GenericCustomArmorRenderer.renderCubesOfBone:(Lcom/mojang/blaze3d/vertex/PoseStack;Lsoftware/bernie/geckolib/cache/object/GeoBone;Lcom/mojang/blaze3d/vertex/VertexConsumer;III)V
+      54: return
+}

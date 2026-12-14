@@ -1,0 +1,114 @@
+ARCANUM IRON-ONLY — CONTRATO DE MAESTRIA/AFINIDADE v1
+
+Arquivo de revisão isolado. Nenhum perfil, UI, spell, controlador, código Ars,
+arquivo de arte ou nó PST foi alterado nesta frente.
+
+POSSE E ARQUIVOS
+src/main/java/dev/arcanum/irons/progression/CastUseLedger.java
+src/main/java/dev/arcanum/irons/progression/SpellMasteryData.java
+src/main/java/dev/arcanum/irons/progression/SpellMastery.java
+src/main/java/dev/arcanum/irons/progression/PstProgressionAccess.java
+src/test/java/dev/arcanum/irons/progression/CastUseLedgerTest.java
+docs/PROGRESSION_CONTRACT.txt
+
+CHAMADA DO DONO DO CAST
+boolean SpellMastery.recordSuccessfulUse(ServerPlayer player, UUID castId,
+    ResourceLocation spellId, ResourceLocation schoolId, int actualManaCost)
+
+Chamar uma vez após a execução ser aceita (spawn aceito no piloto Fireball) e
+após o débito nativo Iron ser confirmado. Não chamar para preview, cast cancelado,
+pedido de configuração, impacto, tick do projétil ou tentativa sem mana.
+
+castId deve ser gerado no servidor por conjuração. Reutilizar o mesmo UUID se
+mais de um callback descrever essa conjuração. Nunca aceitar castId/custo/XP
+fornecidos por pacote de cliente. O callback não altera mana, não calcula custo
+e não tem payload: só recebe o custo já realmente pago pelo fluxo de cast.
+
+Exemplo de IDs: spell arcanum_visual_bridge:fireball, escola irons_spellbooks:fire.
+A escola deve vir do registro nativo da spell (SchoolRegistry.FIRE_RESOURCE),
+não de inferência textual. Magic Arrow usa seu ID e sua escola nativa verificada.
+
+Retorno true significa uso novo registrado. Retorno false significa repetição
+do mesmo castId nos últimos 256 IDs daquele jogador, ou jogador espectador.
+Campos nulos e custo negativo são erros de contrato. Métodos do núcleo exigem
+a thread do servidor. Creative pode ter uso contado, mas nunca recebe XP aqui.
+
+PERSISTÊNCIA / CONTADORES
+SavedData no overworld: data/arcanum_visual_bridge_spell_mastery.dat.
+Schema NBT 1:
+  schema: int
+  players: lista de compounds
+    player: UUID
+    spells: lista de {id: ResourceLocation string, uses: long,
+                      paidUses: long, manaSpent: long}
+    schools: mesma forma, agrupada por escola nativa
+    recentCasts: lista de {cast: UUID}, ordem de aceitação, máximo 256
+
+Uso sem custo conta em uses, mas não em paidUses nem manaSpent.
+Contadores saturam em Long.MAX_VALUE. IDs inválidos são ignorados ao carregar,
+totais negativos são limitados a zero, paidUses é limitado a uses.
+SavedData acompanha UUID do jogador, preservando troca de dimensão, morte,
+substituição da entidade, relog e reinício do servidor. Nenhum cache estático
+de jogador/servidor e nenhum registro de listeners é necessário.
+
+LEITURA
+CastUseLedger.Usage SpellMastery.spellStats(ServerPlayer, ResourceLocation spellId)
+CastUseLedger.Usage SpellMastery.affinityStats(ServerPlayer, ResourceLocation schoolId)
+Usage contém successfulUses(), paidUses(), manaSpent().
+
+Afinidade aqui é estatística observada de uso por escola. Não é afinidade
+congênita, buff, rank, desconto, desbloqueio ou saldo de XP paralelo. Não há
+progressão automática de potência de spell nesta fatia.
+
+ADAPTER PST OPCIONAL
+PstProgressionAccess.Snapshot PstProgressionAccess.snapshot(ServerPlayer)
+Snapshot contém:
+  present() — mod skilltree presente
+  skillsReadable() — attachment/API de skills disponível
+  experienceExchangeEnabled() — configuração PST permite trocar XP por pontos
+  unspentSkillPoints() — pontos nativos lidos, sem mutação
+  learnedSkills() — lista imutável, distinta e ordenada de IDs realmente aprendidos
+  hasLearned(ResourceLocation) — consulta à lista acima
+
+PST ausente: present=false, restante indisponível/zero/lista vazia.
+PST presente com API/attachment quebrado: present=true, skillsReadable=false;
+o cast aceito e sua contagem continuam funcionando. Referências diretas PST
+existem só na classe interna InstalledPst, acessada após guard ModList skilltree.
+CompileOnly requerido: local-optional-mods/skilltree-1.21.1-1.0.3-arcanum.4.jar.
+
+Critério de XP: 1 ponto de XP VANILLA por conjuração nova com actualManaCost>0,
+jogador não Creative/não espectador, PST legível e troca de XP habilitada.
+Sem PST/troca habilitada, apenas os contadores persistentes são atualizados.
+Repetições não dão XP. A função não chama grantSkillPoints, grantSkill,
+learnSkill, não consome XP e não desbloqueia nós. A compra de pontos segue
+a interface/validação/configuração nativas PST.
+
+VERIFICAÇÃO DO CAMINHO EXISTENTE
+Fontes locais PST:
+  passive-skill-tree-runtime/src/main/java/daripher/skilltree/capability/skill/
+    PlayerSkillsProvider.java e IPlayerSkills.java
+  passive-skill-tree-runtime/src/main/java/daripher/skilltree/network/message/
+    GainSkillPointMessage.java
+  passive-skill-tree-runtime/src/main/java/daripher/skilltree/config/ServerConfig.java
+GainSkillPointMessage usa ExpHelper.getPlayerExp, giveExperiencePoints(-cost),
+grantSkillPoints(1) e SyncPlayerSkillsMessage. Não há API de XP de spell separada.
+Assinaturas usadas no adapter conferidas também no JAR .4 por javap.
+
+Os nós existentes arcanum_visual_bridge:school_fire_* e discovery_* foram
+observados na árvore antiga, mas usam atributos/glyph discovery da rota Ars.
+Não foram transformados em bônus ou desbloqueios Iron por nome. Seu eventual
+remapeamento requer pacote de dados/atributos aprovado com o dono da árvore.
+
+CHECAGENS PREPARADAS / PENDÊNCIAS
+2 testes puros preparados: dedup entre callbacks e após restore; uso grátis
+sem inflar mana paga; histórico limitado; saturação; rejeição de custo negativo.
+Esta frente não executou build/test/Minecraft; compilação/testes cabem ao root.
+Testes não demonstram integração em jogo nem disponibilidade runtime do PST.
+Pendente: dono da spell/cast conectar o callback após spawn e débito únicos;
+frontend/protocolo de consulta não faz parte deste escopo.
+
+LIMITE DE DEDUP
+A proteção é dos 256 últimos casts por jogador, persistida. Um ID mais antigo,
+já expirado dessa janela, será considerado novo se o servidor indevidamente
+o reenviar. O cast owner deve gerar um UUID novo por conjuração e não repetir
+callbacks antigos indefinidamente. Não existe um histórico ilimitado de IDs.

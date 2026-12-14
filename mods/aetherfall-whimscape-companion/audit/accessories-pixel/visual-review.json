@@ -1,0 +1,21 @@
+{
+  "scope": "Five Iron's Spells accessory atlases; artwork production and offline review only",
+  "status": "Prepared for parent art review; not installed or released",
+  "reviewedArtifacts": ["all-accessories-original-new.png", "all five native atlas comparison boards", "all five four-view model boards"],
+  "styleAssessment": "Native pixels read as flat square color clusters. No new rounded cloth, draped folds, photo texture, antialiasing at native pixel borders, or decorative motifs were observed. Source object identities and existing highlights remain recognizable. Infernal cloth regions have substantially fewer small broken clusters. Paladin retains original bright gold plates and checker chainmail.",
+  "styleLimit": "The prompt requests three flat tones per principal material. ImageGen introduces small numeric RGB variations: outputs are not literally three unique RGB values per material. No Python quantization, recoloring, or drawing was used to force that claim. Parent should decide whether the visual result satisfies the user's requested style.",
+  "registrationAssessment": "Full-canvas native export only. No crop, zoom, rotation, atlas rearrangement, or alignment correction. Source and pre-restoration candidate alpha bounds match for all five. Best alpha-mask integer translation is (0,0) for all five. Boots and both crowns match the source visible mask before restoration; Paladin and Infernal have small edge omissions repaired with source RGB.",
+  "technicalValidation": {
+    "allNativeDimensionsCorrect": true,
+    "allFinalAlphaExactOriginal": true,
+    "missingFinalVisiblePixels": 0,
+    "addedFinalVisiblePixels": 0,
+    "sourceRgbFallbackPixels": {"paladin_chestplate":16, "boots_of_speed":0, "infernal_sorcerer":19, "tarnished":0, "gold_crown":0},
+    "nativeDimensions": {"paladin_chestplate":[64,64], "boots_of_speed":[48,48], "infernal_sorcerer":[96,96], "tarnished":[96,96], "gold_crown":[96,96]}
+  },
+  "models": "Installed Iron's Spells 3.16.3 geometry and verified per-item active roots via preview/armor_catalog.py",
+  "postprocessing": "Nearest-neighbor native export plus previously authorized original alpha restoration only. No resculpting artwork or geometric repairs.",
+  "profileChanged": false,
+  "runtimeTested": false,
+  "limitations": "Static neutral software-rendered model review only; no in-game motion, lighting, or worn-player validation. Native atlas boards are the unlit art evidence; preview shading is renderer lighting."
+}

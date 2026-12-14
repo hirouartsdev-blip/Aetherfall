@@ -1,0 +1,121 @@
+{
+  "version": "0.3.5",
+  "status": "COMPILED_NOT_INSTALLED",
+  "baselineVersion": "0.3.4",
+  "baselineArtifactSha256": "27E892C2A61B74FC2E49C72D1161AA0D7DC4D73FDC1F665D1DBE52FCEF54E4BF",
+  "sourceSnapshot": "D:\\ALTERAÇÕES DE MODS\\mine magic\\arcanum-visual-bridge-bastion-integration",
+  "mechanicsSource": "arcanum-visual-bridge-bastion b574074e8dd65bfaf545affd407da25014e86f8e",
+  "visualSource": "arcanum-visual-bridge-bastion-visual frozen handoff",
+  "files": [
+    {
+      "path": "src/main/java/dev/arcanum/visualbridge/ArcanumVisualBridge.java",
+      "previousSha256": "30DD99908FC38167D7A2BF33B4023E48DC76AC08D66B193E47498BCE5DBF8E40",
+      "sha256": "2520F8167A36C04175A36E9E642003157620A44615E2175A17A2A4DA48C52BDE"
+    },
+    {
+      "path": "src/main/java/dev/arcanum/visualbridge/client/BastionPlateRenderer.java",
+      "previousSha256": null,
+      "sha256": "8AADA4C34C7F8B8948AF289EF43453CE2FBF8B3A68808A83B0395A7DEAE23E3D"
+    },
+    {
+      "path": "src/main/java/dev/arcanum/visualbridge/client/BastionVisuals.java",
+      "previousSha256": null,
+      "sha256": "3C1E881F95332A3B4E4D9FC50BD1CF3747D9F337141CF8C5CC0A9AC6ABB9A67E"
+    },
+    {
+      "path": "src/main/java/dev/arcanum/visualbridge/client/ClientBootstrap.java",
+      "previousSha256": "53874B20B0E4CA649A5A05338AB5D15551C2F1E160362871E0CD3AAAA8791651",
+      "sha256": "F168C2B078E5379704F10D70B7C5A4CAF6829FD40AEE4CEBEF1F26E23691F219"
+    },
+    {
+      "path": "src/main/java/dev/arcanum/visualbridge/common/BridgeEntities.java",
+      "previousSha256": null,
+      "sha256": "5A393AFB1F3CFBCB9883597C041D6A88AC23744B7F40693F445FB5E3EEEB309C"
+    },
+    {
+      "path": "src/main/java/dev/arcanum/visualbridge/common/entity/BastionPlateEntity.java",
+      "previousSha256": null,
+      "sha256": "9D737FB0583EAFC31CD7AFE944539BD03BCF2A949F3E12739CACDCC9C3657991"
+    },
+    {
+      "path": "src/main/java/dev/arcanum/visualbridge/common/spell/BridgeSpells.java",
+      "previousSha256": "5BA1AC406C3466B735A328A316DF668FA275CC173836432DB85F97D44430D291",
+      "sha256": "BB4F8A619EF334955DCE2C136D11825B85C9CE3D51220A4A7E1D1678F1C20F62"
+    },
+    {
+      "path": "src/main/java/dev/arcanum/visualbridge/common/spell/EffectGeomancy.java",
+      "previousSha256": "A103ACED5B719F65F567084E59EBA32948EC67659CEED133E1166C8407A0B9C5",
+      "sha256": "B83D0CF2710472307174ACEE11F3BF93767D6CAE714FE109DE2C60FBF24034D8"
+    },
+    {
+      "path": "src/main/java/dev/arcanum/visualbridge/common/spell/GeomancyRecipe.java",
+      "previousSha256": "96F570175246990B87E8E553018400D874724BB4C7B3EC4E2E113D38A1A050BC",
+      "sha256": "8D9727D037060CFB12485DF360BBC28F67B7872B3D8B390E5463AC8309F2901A"
+    },
+    {
+      "path": "src/main/java/dev/arcanum/visualbridge/server/BastionConfig.java",
+      "previousSha256": null,
+      "sha256": "1B8216C17F2D98285FC48C9B21126F2F0A6A365EC638F01E09CEDFBCBDAF3F48"
+    },
+    {
+      "path": "src/main/java/dev/arcanum/visualbridge/server/BastionController.java",
+      "previousSha256": null,
+      "sha256": "ACCACAA2EB474ABD596779901354BD04F76EA61D655B049C2A7C486CEA909773"
+    },
+    {
+      "path": "src/main/java/dev/arcanum/visualbridge/server/SpellPresetCommands.java",
+      "previousSha256": "AB0998CF020D242C87F6761EFED14E9AC552D00592F11C2BEC7F7DD311CB7A80",
+      "sha256": "D14B4FA7D55A5B61AC860940A0DD6D65F59644404ADCC8A2444837EB3702626E"
+    },
+    {
+      "path": "src/main/java/dev/arcanum/visualbridge/sustained/WardProjectileThreat.java",
+      "previousSha256": "8377A0C4A1491741CDF7AE42973B3B5B3F8925B6313464BAFE38D0ED2E76C5FF",
+      "sha256": "4FEE45E1CE45E5428E9D87ABEE9152D2A93A392F39E0BEBBD0B8CD86EB06187F"
+    },
+    {
+      "path": "src/main/java/dev/arcanum/visualbridge/visual/GlyphSemantics.java",
+      "previousSha256": "497EA266F50363AC4E587A9ADD8EE67FFED5F5F26777DB30D33D9DB5EBC2EBFB",
+      "sha256": "118F2F3B79B2DDE49A087304B6D21620267A77B6458DD2E9ACF57B5A6BCEA851"
+    },
+    {
+      "path": "src/main/resources/assets/arcanum_visual_bridge/lang/en_us.json",
+      "previousSha256": "57F4A3541CE66FA621F4767D6F855B1CE2D440BB85FE601E58BCB799D08D2106",
+      "sha256": "E62A7587BB6AAF22DE30CD8CBE6CB25EA4B1F50D009B04BE9831B13DADB77AB4"
+    },
+    {
+      "path": "src/main/resources/assets/arcanum_visual_bridge/lang/pt_br.json",
+      "previousSha256": "65B1D5E7A839EC8B3711AB72F874A67E0A852040C482C3BC9F2C2656B5CACA29",
+      "sha256": "11F55D8E2AE348D8AA349C41E087D4284A33DD53908181C736B99F1191D1F59A"
+    },
+    {
+      "path": "src/main/resources/assets/arcanum_visual_bridge/models/item/glyph_bastion.json",
+      "previousSha256": null,
+      "sha256": "7842C277EA82D491D4ABBC90381D52843380B9A9576CF7A0747A403C5C3228EF"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/recipe/glyph_bastion.json",
+      "previousSha256": null,
+      "sha256": "9D940FA7F24B337B6F16783D5818F84B1A45071BE6CE98ACA171B0F6C3AB5B20"
+    }
+  ],
+  "preservedBaselineFiles": 450,
+  "presets": [
+    "/arcanum testar geomancia",
+    "/arcanum testar set01",
+    "/arcanum testar visuais"
+  ],
+  "bastionRecipe": [
+    "ars_nouveau:glyph_underfoot",
+    "arcanum_visual_bridge:glyph_grounding",
+    "arcanum_visual_bridge:glyph_uplift",
+    "arcanum_visual_bridge:glyph_bastion",
+    "ars_nouveau:glyph_extend_time"
+  ],
+  "testsRunForThisDelivery": false,
+  "clientRunForThisDelivery": false,
+  "profileChanged": false,
+  "createdAtUtc": "2026-10-11T21:13:16.4426549Z",
+  "sha256": "B96806D2349DED0AD033D04A490624F5C69EC727F668E91B6FED94C9C25A36CE",
+  "artifactBytes": 664241,
+  "build": "assemble -x test --offline: SUCCESS"
+}

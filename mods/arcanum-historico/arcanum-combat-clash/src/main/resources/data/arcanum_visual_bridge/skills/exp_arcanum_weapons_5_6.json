@@ -1,0 +1,30 @@
+{
+  "id": "arcanum_visual_bridge:exp_arcanum_weapons_5_6",
+  "bonuses": [
+    {
+      "type": "skilltree:attribute",
+      "id": "arcanum_visual_bridge:exp_arcanum_weapons_5_6",
+      "attribute": "minecraft:generic.max_health",
+      "amount": 0.25,
+      "operation": 0
+    }
+  ],
+  "requirements": [],
+  "tags": [
+    "arcanum_expanded_tree"
+  ],
+  "iconTexture": "arcanum:textures/skill_tree/icons/health.png",
+  "titleColor": "DCA979",
+  "isStartingPoint": false,
+  "isAlwaysStartingPoint": false,
+  "borderTexture": "skilltree:textures/tooltip/lesser.png",
+  "positionX": -75.02,
+  "positionY": 77.69,
+  "backgroundTexture": "skilltree:textures/icons/background/lesser.png",
+  "buttonSize": 16,
+  "directConnections": [
+    "arcanum_visual_bridge:exp_arcanum_weapons_5_7"
+  ],
+  "longConnections": [],
+  "oneWayConnections": []
+}

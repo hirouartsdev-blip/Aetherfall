@@ -1,0 +1,9 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "dev.arcanum.irons.mixin.spellparticles",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": ["ServerLevelParticleManaMixin"],
+  "client": ["ParticleManaSnapshotMixin", "ParticleEngineManaColorMixin", "SpellClientCallbackColorMixin"],
+  "injectors": {"defaultRequire": 1}
+}
