@@ -91,6 +91,8 @@ Um mundo vivo no Aetherfall. Civilizações existem sem o jogador: crescem, cons
 
 ## O que falta (em ordem)
 
+**Lista completa e detalhada para a próxima IA: [19-o-que-falta](19-o-que-falta.md)** (fechar a v1, mundo vivo, economia, diplomacia, Ice and Fire, Iron's Spells).
+
 Esta IA (vilas, construção, economia, guerra em terra):
 1. **Crescimento longo no pack:** rodar uma semana de jogo seguida (as rodadas foram de 2 a 3 dias) para ver vila chegar a Vila e a troca de madeira numa obra parada.
 2. **Fotos das construções Goblin/Ogro** dentro do jogo, para o dono aprovar ou pedir mudanças.
