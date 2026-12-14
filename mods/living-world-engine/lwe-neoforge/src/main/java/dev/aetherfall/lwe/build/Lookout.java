@@ -69,6 +69,17 @@ public final class Lookout {
         });
     }
 
+    /**
+     * Alerta vindo de fora do vigia (fera grande vista perto da vila, ver {@code beast.BeastWorld}): a vila fica em
+     * alerta do mesmo jeito, com ou sem torre.
+     */
+    public static void raise(Settlement s, Vec3 at, long now) {
+        LweServer.get().flatMap(LweServer::lookout).ifPresent(l -> {
+            l.alertUntil.put(s.id(), now + ALERT_TICKS);
+            l.threatAt.put(s.id(), at);
+        });
+    }
+
     /** Onde a ameaça foi vista, enquanto dura o alerta (para o teste e o comando de info). */
     public Optional<Vec3> alertOf(Settlement s, long now) {
         Long until = alertUntil.get(s.id());

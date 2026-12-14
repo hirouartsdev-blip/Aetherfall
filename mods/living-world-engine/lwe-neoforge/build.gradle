@@ -38,6 +38,14 @@ neoForge {
             gameDirectory = project.file('run-magic')
             systemProperty 'neoforge.enabledGameTestNamespaces', mod_id
         }
+        // Os mesmos GameTests com o Ice and Fire instalado (dragões): ./gradlew :lwe-neoforge:runGameTestServerIaf -PlweModsDir=<pasta>
+        // A pasta precisa ter os jars do pack (IceAndFireCE, uranus, jupiter, architectury), baixados com
+        // docs/living-world-engine/ferramentas/baixar_mods_do_pack.py. Nada disso vai no jar do mod.
+        gameTestServerIaf {
+            type = 'gameTestServer'
+            gameDirectory = project.file('run-iaf')
+            systemProperty 'neoforge.enabledGameTestNamespaces', 'livingworld_iaf'
+        }
         configureEach {
             systemProperty 'forge.logging.markers', 'REGISTRIES'
             logLevel = org.slf4j.event.Level.INFO
@@ -90,6 +98,13 @@ var syncMagicMods = tasks.register('syncMagicMods', Sync) {
     into project.file('run-magic/mods')
 }
 tasks.matching { it.name == 'runGameTestServerMagic' }.configureEach { dependsOn syncMagicMods }
+var syncIafMods = tasks.register('syncIafMods', Sync) {
+    from(fileTree(project.findProperty('lweModsDir') ?: 'run-iaf/none') {
+        include 'IceAndFireCE-*.jar', 'uranus-*.jar', 'jupiter-*.jar', 'architectury-*.jar'
+    })
+    into project.file('run-iaf/mods')
+}
+tasks.matching { it.name == 'runGameTestServerIaf' }.configureEach { dependsOn syncIafMods }
 // Aeronautics, Simulated e o "companion" do Sable vêm dentro de outros jars (jar-in-jar): tira para fora.
 var extractCompatJars = tasks.register('extractCompatJars', Sync) {
     from(configurations.compatJars)

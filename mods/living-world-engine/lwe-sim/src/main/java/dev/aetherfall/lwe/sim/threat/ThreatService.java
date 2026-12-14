@@ -307,9 +307,22 @@ public final class ThreatService {
             }
             if (r.left.isEmpty()) {
                 book.repairs.remove(r);
-                sim.bus().publish(new BeastEvents.Rebuilt(now, s.id(), r.building));
+                if (r.since >= 0) sim.bus().publish(new BeastEvents.Rebuilt(now, s.id(), r.building)); // fiado não é obra nova
             }
         }
+    }
+
+    /**
+     * Bloco reposto no mundo sem o material no estoque (a vila não deixa a casa aberta esperando): fica devendo, e o
+     * material sai do estoque nos dias seguintes, quando houver ({@link #repairDay}).
+     */
+    public void owe(UUID settlement, UUID building, Key item, int n) {
+        for (ThreatBook.Repair r : book.repairs) {
+            if (r.since < 0 && r.building.equals(building)) { r.left.merge(item, n, Integer::sum); return; }
+        }
+        Map<Key, Integer> left = new HashMap<>();
+        left.put(item, n);
+        book.repairs.add(new ThreatBook.Repair(settlement, building, left, -1));
     }
 
     /** Construções desta vila ainda em conserto por ataque de fera. */
