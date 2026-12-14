@@ -123,7 +123,7 @@ public final class Lookout {
             guard.setClimb(high);
             guard.setOnRope(new Vec3(top.x, guard.getY(), top.z));
         } else {
-            guard.setDuty(base, top);              // anda até o pé da torre
+            guard.setDutyWalk(base, top);          // anda até o pé da torre pelo caminho (nada de atravessar o morro)
         }
         if (!onTop) spyglass(guard, false);
     }
