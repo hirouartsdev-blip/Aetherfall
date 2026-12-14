@@ -96,6 +96,8 @@ public final class AeroShip {
     @Nullable public BlockPos lookout;
     /** Até quando dura o alarme do vigia (tick do jogo) e quem ele avistou. */
     long alarmUntil;
+    /** Desde quando (tick) a nave está sem tripulação e fora do mundo carregado; 0 = não está. */
+    public long orphanSince;
     /** Lado em que o capitão está virando (+1/-1), para não hesitar com o alvo bem atrás. */
     transient int turnDir;
     long lastWatch;
@@ -332,6 +334,7 @@ public final class AeroShip {
         }
         t.put("cannons", cs);
         t.putInt("repair_stock", repairStock);
+        if (orphanSince > 0) t.putLong("orphan_since", orphanSince);
         // Fora do papel guarda a última posição vista: depois de reiniciar, a nave em serviço recarrega o chunk dali.
         t.putDouble("px", paperPos.x); t.putDouble("py", paperPos.y); t.putDouble("pz", paperPos.z);
         if (paper) {
@@ -426,6 +429,7 @@ public final class AeroShip {
         s.coal = t.getInt("coal");
         s.ammo = t.getInt("ammo");
         s.repairStock = t.getInt("repair_stock");
+        s.orphanSince = t.getLong("orphan_since");
         s.paper = t.getBoolean("paper");
         s.paperPos = new Vec3(t.getDouble("px"), t.getDouble("py"), t.getDouble("pz"));
         if (s.paper) {
