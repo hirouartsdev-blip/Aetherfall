@@ -75,6 +75,12 @@ public final class AeroShips {
     }
 
     /** Coloca o modelo, monta como nave do Sable e guarda onde ficaram os controles. */
+    /** Montagem falhou com o modelo já no mundo: tira os blocos, senão ficam flutuando como entulho. */
+    private static void clearBox(ServerLevel level, BoundingBox box) {
+        for (BlockPos p : BlockPos.betweenClosed(box.minX(), box.minY(), box.minZ(), box.maxX(), box.maxY(), box.maxZ()))
+            if (!level.getBlockState(p).isAir()) level.setBlock(p, net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(), Block.UPDATE_CLIENTS);
+    }
+
     public static AeroShip spawn(ServerLevel level, String template, BlockPos at, Rotation rotation) throws ShipException {
         return spawn(level, template, at, rotation, -1);
     }
@@ -94,6 +100,11 @@ public final class AeroShips {
         for (BlockPos p : BlockPos.betweenClosed(box.minX(), box.minY(), box.minZ(), box.maxX(), box.maxY(), box.maxZ()))
             if (!level.getBlockState(p).isAir()) throw new ShipException("o espaço da nave não está vazio em " + p.toShortString());
         t.placeInWorld(level, at, at, settings, level.random, Block.UPDATE_CLIENTS);
+        // Blocos a mais antes da troca de cor: pegam a cor da facção como o resto.
+        for (ShipLayout.Add a : layout.add()) {
+            BlockPos w = StructureTemplate.calculateRelativePosition(settings, a.pos()).offset(at);
+            if (level.getBlockState(w).isAir()) level.setBlock(w, a.state().rotate(rotation), Block.UPDATE_CLIENTS);
+        }
         if (!layout.recolor().isEmpty()) {
             for (BlockPos p : BlockPos.betweenClosed(box.minX(), box.minY(), box.minZ(), box.maxX(), box.maxY(), box.maxZ())) {
                 BlockState st = level.getBlockState(p);
@@ -103,10 +114,6 @@ public final class AeroShips {
                 if (nb == net.minecraft.world.level.block.Blocks.AIR) continue;
                 level.setBlock(p, nb.withPropertiesOf(st), Block.UPDATE_CLIENTS);
             }
-        }
-        for (ShipLayout.Add a : layout.add()) {
-            BlockPos w = StructureTemplate.calculateRelativePosition(settings, a.pos()).offset(at);
-            if (level.getBlockState(w).isAir()) level.setBlock(w, a.state().rotate(rotation), Block.UPDATE_CLIENTS);
         }
         for (BlockPos rel : layout.remove())
             level.setBlock(StructureTemplate.calculateRelativePosition(settings, rel).offset(at), net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(), Block.UPDATE_CLIENTS);
@@ -119,7 +126,7 @@ public final class AeroShips {
         }
 
         BlockPos helm = find(level, box, s -> is(s, "simulated:steering_wheel"));
-        if (helm == null) throw new ShipException("modelo sem timão");
+        if (helm == null) { clearBox(level, box); throw new ShipException("modelo sem timão"); }
         ShipLayout.HelmControls hc = layout.helmControls();
         java.util.function.Function<BlockPos, BlockPos> rel = p -> p == null ? null : StructureTemplate.calculateRelativePosition(settings, p).offset(at);
         BlockPos throttle = hc != null && hc.burner() != null ? rel.apply(hc.burner()) : find(level, box, s -> is(s, "simulated:throttle_lever"));
@@ -145,9 +152,10 @@ public final class AeroShips {
         try {
             sub = SubLevelAssemblyHelper.assembleBlocks(level, helm, blocks, BoundingBox3i.from(blocks));
         } catch (RuntimeException e) {
+            clearBox(level, box);
             throw new ShipException("o Sable recusou montar: " + e.getMessage());
         }
-        if (sub == null) throw new ShipException("o Sable não montou a nave");
+        if (sub == null) { clearBox(level, box); throw new ShipException("o Sable não montou a nave"); }
         if (data == null) throw new ShipException("servidor ainda iniciando");
         var pose = sub.logicalPose();
         // Posto do capitão: o lado para onde o timão está virado (onde um jogador fica para girá-lo).
