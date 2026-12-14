@@ -287,6 +287,9 @@ public final class RequestService {
             if (!witnesses.contains(p)) witnesses.add(p);
         }
         sim.witness(fact, witnesses, now);
+        // Quem pediu sente a ajuda como pessoal (foi a ele que o jogador atendeu).
+        sim.personas().get(r.giver()).filter(Persona::alive).ifPresent(g -> sim.remember(g,
+                Episode.witnessed(deed, who, Closeness.SELF, now, g.location(), intensity), now));
         String did = switch (r.kind()) {
             case FOOD -> "trouxe comida quando ela estava acabando";
             case SLAY -> "acabou com os monstros (" + r.what() + ") que rondavam o povoado";

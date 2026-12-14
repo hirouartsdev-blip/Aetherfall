@@ -145,6 +145,18 @@ public final class Talk {
         if (last != null && now - last < NEWS_GAP) return;
         lastNews.put(key, now);
         int max = 1 + (p.personality().get(dev.aetherfall.lwe.sim.civ.Trait.SOCIABILITY) > 0.5f ? 1 : 0);
+        for (var place : sim.exploration().book().placesOf(home.id())) {
+            String seenKey = "casa|" + home.id() + "|" + player.getUUID();
+            Long told0 = lastNews.get(seenKey);
+            if (place.owner().filter(player.getUUID()::equals).isPresent() && now - place.found() < 10 * SimTime.TICKS_PER_DAY
+                    && (told0 == null || now - told0 > SimTime.TICKS_PER_DAY)) {
+                lastNews.put(seenKey, now);
+                say(player, p, "Nossos exploradores passaram pela sua casa, ao "
+                        + dev.aetherfall.lwe.sim.explore.ExplorationService.direction(home.center(), place.at())
+                        + " daqui. Só olharam de longe, juro!");
+                break;
+            }
+        }
         List<ChronicleService.Telling> told = sim.chronicle().tell(home.id(), player.getUUID(), now, max);
         if (told.isEmpty()) {
             say(player, p, smallTalk(sim, home, now));

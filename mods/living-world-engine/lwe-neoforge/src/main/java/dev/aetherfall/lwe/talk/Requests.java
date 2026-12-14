@@ -164,12 +164,12 @@ public final class Requests {
         return Optional.ofNullable(best);
     }
 
-    private static void watch(WorldSim sim, ServerLevel level, Settlement s, long now) {
+    static void watch(WorldSim sim, ServerLevel level, Settlement s, long now) {
         int r = Math.min(WATCH_RADIUS_MAX, s.radius());
         var c = s.center();
         AABB box = new AABB(c.x() - r, c.y() - 24, c.z() - r, c.x() + r, c.y() + 32, c.z() + r);
         Map<EntityType<?>, Integer> count = new HashMap<>();
-        for (Mob m : level.getEntitiesOfClass(Mob.class, box, m -> m instanceof Enemy && m.isAlive() && !m.isPersistenceRequired())) {
+        for (Mob m : level.getEntitiesOfClass(Mob.class, box, m -> m instanceof Enemy && m.isAlive())) {
             count.merge(m.getType(), 1, Integer::sum);
         }
         EntityType<?> top = null;

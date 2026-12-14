@@ -14,6 +14,24 @@ import net.neoforged.neoforge.event.tick.ServerTickEvent;
 public final class TalkModule {
     private TalkModule() {}
 
+    static void landmarks(net.minecraft.server.MinecraftServer server) {
+        dev.aetherfall.lwe.core.LweServer.get().flatMap(dev.aetherfall.lwe.core.LweServer::sim).ifPresent(sim ->
+                sim.exploration().setLandmarks(() -> {
+                    java.util.List<dev.aetherfall.lwe.sim.explore.ExplorationService.Landmark> out = new java.util.ArrayList<>();
+                    for (ServerPlayer p : server.getPlayerList().getPlayers()) {
+                        var pos = p.getRespawnPosition();
+                        if (pos == null) continue;
+                        var level = server.getLevel(p.getRespawnDimension());
+                        if (level == null) continue;
+                        out.add(new dev.aetherfall.lwe.sim.explore.ExplorationService.Landmark("player_base",
+                                "a casa de " + p.getGameProfile().getName(),
+                                dev.aetherfall.lwe.world.DimensionKeys.location(level, net.minecraft.world.phys.Vec3.atCenterOf(pos)),
+                                java.util.Optional.of(p.getUUID())));
+                    }
+                    return out;
+                }));
+    }
+
     public static void register(IEventBus bus) {
         bus.addListener((PlayerInteractEvent.EntityInteract e) -> {
             if (e.getLevel().isClientSide() || !(e.getTarget() instanceof PersonaBody body)
@@ -29,6 +47,8 @@ public final class TalkModule {
         });
         bus.addListener((LivingDeathEvent e) -> Requests.onDeath(e));
         bus.addListener((ServerTickEvent.Post e) -> Requests.tick(e.getServer()));
+        // Casas dos jogadores (ponto de renascer: cama ou âncora) que os exploradores podem achar.
+        bus.addListener((net.neoforged.neoforge.event.server.ServerStartedEvent e) -> landmarks(e.getServer()));
         bus.addListener((ServerStoppedEvent e) -> {
             Talk.clear();
             Requests.clear();
