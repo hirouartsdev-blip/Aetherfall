@@ -31,14 +31,16 @@ public final class WorldData {
             dev.aetherfall.lwe.sim.war.WarBook.CODEC.optionalFieldOf("war").forGetter(w -> java.util.Optional.of(w.war)),
             dev.aetherfall.lwe.sim.work.ExpeditionBook.CODEC.optionalFieldOf("expeditions").forGetter(w -> java.util.Optional.of(w.expeditions)),
             dev.aetherfall.lwe.sim.economy.TradeBook.CODEC.optionalFieldOf("trade").forGetter(w -> java.util.Optional.of(w.trade)),
-            dev.aetherfall.lwe.sim.chronicle.Chronicle.CODEC.optionalFieldOf("chronicle").forGetter(w -> java.util.Optional.of(w.chronicle))
-    ).apply(i, (seed, personas, comm, rumors, decrees, dipl, war, exp, trade, chron) -> {
+            dev.aetherfall.lwe.sim.chronicle.Chronicle.CODEC.optionalFieldOf("chronicle").forGetter(w -> java.util.Optional.of(w.chronicle)),
+            dev.aetherfall.lwe.sim.request.RequestBook.CODEC.optionalFieldOf("requests").forGetter(w -> java.util.Optional.of(w.requests))
+    ).apply(i, (seed, personas, comm, rumors, decrees, dipl, war, exp, trade, chron, req) -> {
         WorldData w = new WorldData(seed, comm.orElseGet(Communities::new), rumors.orElseGet(RumorBook::new),
                 new ArrayList<>(decrees), dipl.orElseGet(DiplomacyTable::new),
                 war.orElseGet(dev.aetherfall.lwe.sim.war.WarBook::new),
                 exp.orElseGet(dev.aetherfall.lwe.sim.work.ExpeditionBook::new));
         trade.ifPresent(t -> w.trade = t);
         chron.ifPresent(c -> w.chronicle = c);
+        req.ifPresent(r -> w.requests = r);
         for (Persona p : personas) w.personas.restore(p);
         return w;
     }));
@@ -56,6 +58,8 @@ public final class WorldData {
     dev.aetherfall.lwe.sim.economy.TradeBook trade = new dev.aetherfall.lwe.sim.economy.TradeBook();
     /** Crônica do mundo (campo novo e opcional no save: saves antigos começam com a crônica vazia). */
     dev.aetherfall.lwe.sim.chronicle.Chronicle chronicle = new dev.aetherfall.lwe.sim.chronicle.Chronicle();
+    /** Pedidos dos NPCs aos jogadores (campo novo e opcional no save). */
+    dev.aetherfall.lwe.sim.request.RequestBook requests = new dev.aetherfall.lwe.sim.request.RequestBook();
 
     private WorldData(long seed, Communities communities, RumorBook rumors, List<Decree> decrees, DiplomacyTable diplomacy,
                       dev.aetherfall.lwe.sim.war.WarBook war, dev.aetherfall.lwe.sim.work.ExpeditionBook expeditions) {
