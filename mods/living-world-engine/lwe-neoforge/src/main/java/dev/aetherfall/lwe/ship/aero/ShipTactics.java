@@ -57,6 +57,8 @@ final class ShipTactics {
     static final double STANDOFF = 75, STANDOFF_OUT = 105;
     /** Distância da volta em torno do inimigo que o capitão procura. */
     static final double ORBIT = 50;
+    /** Com mago a bordo: perto o bastante para a magia (alcance de 56) chegar à outra amurada. */
+    static final double ORBIT_MAGE = 34;
     /** Tempo mínimo numa manobra antes de trocar (ticks), para não ficar indeciso. */
     static final int DWELL = 200;
     /** De quanto em quanto tempo o capitão reavalia a luta (ticks). */
@@ -170,7 +172,7 @@ final class ShipTactics {
                 }
                 // Tangente à volta, puxando para dentro quando está longe e para fora quando está perto demais.
                 // A distância-alvo da volta "respira" (fecha e abre) para a luta não virar um círculo parado.
-                double orbit = ORBIT + 10 * Math.sin(t / 25.0);
+                double orbit = (ship.mageAboard ? ORBIT_MAGE : ORBIT) + 10 * Math.sin(t / 25.0);
                 double pull = Mth.clamp((dist - orbit) * 2.0, -40, 40);
                 heading = bearing + ship.orbitSign * (90 - pull) + ship.jinkYaw;
                 wantY = Mth.clamp(foePos.y + 4, baseY - 15, baseY + 20) + 7 * Math.sin(t / 9.5) + ship.jinkY;

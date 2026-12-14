@@ -41,7 +41,9 @@ final class ShipDirector {
 
     static void tick(ServerLevel level, AeroShip ship, long now) {
         if (!ship.auto || ship.mission != null || ship.escortOf >= 0 || ship.supply.active || ship.resume != null) return;
-        if ((now + ship.id * 37L) % EVERY != 0) return;
+        // Chamado a cada 20 ticks (em now ≡ -id mod 20). Antes a conta era sobre "now" direto e só batia para naves
+        // de número múltiplo de 5: as outras nunca recebiam missão.
+        if ((now / 20 + ship.id * 37L) % (EVERY / 20) != 0) return;
         if (ShipRope.phase(ship) != ShipRope.Phase.STOWED || ship.crew.size() < 2) return;
         WorldSim sim = LweServer.get().flatMap(LweServer::sim).orElse(null);
         if (sim == null) return;

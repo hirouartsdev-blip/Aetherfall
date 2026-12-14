@@ -48,13 +48,70 @@ Sem eles o resto do mod funciona igual.
 | Aceleração 15 | sobe até ~254 e estabiliza |
 | Aceleração 9–10 | paira em ~124–130 |
 | Aceleração 0 | cai rápido |
-| Hélice ligada | 0,7–1,4 m/s |
+| Hélice ligada (só física) | 0,7–1,4 m/s |
+| Hélice com assistência (padrão 0,1/0,15) | 5–5,9 m/s em combate |
 | Timão ±45 | ~0,4°/s, raio de curva ~100 blocos |
 | Reinício do servidor | nave e tripulação voltam; o capitão retoma o destino |
 
 ## Limitações conhecidas
 
-- As naves são lentas e viram devagar (é a física do modelo, não um limite do mod).
-- Por enquanto só Goblins e Ogros tripulam (são os únicos corpos de NPC que existem).
+- Sem a hélice assistida as naves são lentas (arrasto do Sable/Aeronautics); a assistência dá o empurrão que falta.
 - Nave que sai da área carregada fica guardada pelo Sable e volta quando a área carrega. Longe dos jogadores ela não voa.
 - Encalhe num penhasco foi visto no teste (nave 2 em `towering_cliffs`); a regra de altura acima foi a correção.
+- Corrente quebrada não inclina a nave (a corrente não tem física no Aeronautics).
+- Goblins (Presa-de-Musgo) e comerciantes não são inimigos por padrão: não brigam entre si.
+
+## Combate aéreo — versão de lançamento (dez/2026)
+
+Tudo abaixo foi testado no servidor de teste (batalha 3×3, duelo de magos, timão destruído, reinício).
+
+### Altura
+- Viagem a ~45 blocos acima do terreno; combate nunca abaixo de 35 acima do chão. Quem cai de lá morre.
+- Nave recém-montada segura a queda por 45 s enquanto o balão esquenta (antes despencava até o mar).
+- Sem ninguém no timão (capitão morto ou longe), a nave **não cai**: o balão segura a altura e o tripulante mais
+  perto do timão assume.
+
+### Manobras (`ShipTactics`)
+- Compara a força dos dois lados (tripulação, canhões, munição, integridade; naves aliadas a até 150 blocos somam).
+- APPROACH → BROADSIDE (rodeia de costado a ~50 blocos, 34 com mago a bordo, mudando de distância e altura),
+  PURSUE (quem foge é perseguido; nave com canhão de proa vai reta atirando pela frente),
+  RETREAT/EVADE (foge; nave com canhão de popa atira para trás). Desvios aleatórios a cada 4–9 s.
+- Sem munição: recua. Nave escoltada (comércio) desvia enquanto a escolta luta.
+- Canhão de proa: `airship_pillager` e `airship_goblin`. Canhão de popa: `airship_villager` (comércio armado).
+
+### Canhões
+- Alcance 110 (`cannonRange`). Miram em partes da nave inimiga, sorteadas: balão 30%, correntes 25%,
+  motor/queimador/hélice 17%, casco o resto. Espalhamento cresce com a distância.
+- Contra pessoas só a até 35 blocos ou se estiverem em outra nave (ninguém gasta bala em quem caiu no mato).
+- Bala quebra o bloco atingido e até 3 vizinhos (30% cada).
+
+### Tripulação em combate
+- Longe do inimigo ou acabou de levar tiro: corre para um abrigo agachado do lado oposto; perto: besta na amurada.
+- Artilheiros vão para os canhões virados para o inimigo (reavaliado a cada 10 s).
+- Peça de comando arrancada (timão, aceleração, motor, queimador, alavanca ou **link de redstone** do queimador):
+  alguém conserta na hora, mesmo em combate; se ninguém sobra, o próprio capitão conserta. Com o timão destruído a
+  nave não vira.
+- **Mago a bordo** (`/lwe ship <id> mage`; evocador em nave illager): nunca vai para canhão ou vigia; fica na
+  amurada virada para o inimigo e lança a até 56 blocos. Sem Iron's Spells, arremessa poções (lentidão, veneno,
+  dano) com arco longo calculado. Com Iron's Spells, usa as magias dele.
+
+### Frotas
+- `/lwe ship <id> escort <líder>`: segue o líder e defende quando ele é atacado.
+- Exemplo de comboio: nave de comércio + 2 escoltas com mago contra 3 naves pillager.
+
+### Missões do diretor
+- `/lwe ship <id> auto on`: a cada 30 s, sem missão, a nave escolhe sozinha: RAID (ataca o povoado inimigo mais
+  perto, se tem canhão e munição; chance = militarismo da facção) ou CARGO (leva carga a um povoado amigo, se tem corda).
+
+### Persistência
+- Corda, quem está em terra e quem está na manivela ficam salvos no mundo; a nave volta amarrada após reiniciar.
+- Quem caiu da nave fica em terra e volta pela corda quando a nave ancora (anda até a corda se estiver a até 160 blocos).
+- Tripulante que escorrega ao aparecer (física assentando) volta para o convés em vez de contar como queda.
+
+### Comandos novos
+| Comando | Para que |
+|---|---|
+| `/lwe ship <id> mage` | embarca um mago (ou evocador) |
+| `/lwe ship <id> escort <líder>` | escolta |
+| `/lwe ship <id> auto on\|off` | diretor de missões |
+| `/lwe ship thrust <ganho> <máximo>` | ajusta a hélice assistida (padrão 0,1 e 0,15; volta ao padrão ao reiniciar) |

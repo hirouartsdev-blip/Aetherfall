@@ -168,6 +168,9 @@ final class ShipRepair {
     static boolean controlDown(ServerLevel level, AeroShip ship) {
         for (BlockPos p : new BlockPos[] {ship.helm, ship.throttle, ship.engine, ship.burner, ship.engineLever})
             if (p != null && level.getBlockState(p).isAir()) return true;
+        // O link de redstone leva o sinal da alavanca ao queimador: sem ele o balão esfria e a nave desce até o chão.
+        for (int i : ship.damaged)
+            if (BuiltInRegistries.BLOCK.getKey(ship.designState.get(i).getBlock()).getPath().contains("redstone_link")) return true;
         return false;
     }
 
@@ -177,7 +180,7 @@ final class ShipRepair {
         if (p.equals(ship.helm) || p.equals(ship.throttle) || p.equals(ship.engine) || p.equals(ship.burner) || p.equals(ship.engineLever)) return 0;
         for (AeroShip.Cannon c : ship.cannons) if (p.equals(c.pos)) return 0;
         String id = BuiltInRegistries.BLOCK.getKey(ship.designState.get(i).getBlock()).getPath();
-        if (id.contains("propeller") || id.contains("bearing")) return 0;
+        if (id.contains("propeller") || id.contains("bearing") || id.contains("redstone_link")) return 0;
         if (id.contains("envelope")) return 1;
         return 2;
     }

@@ -33,6 +33,8 @@ import java.util.UUID;
  */
 public final class MageCombat {
     static final double NEAR = 6, FAR = 14;
+    /** Alcance a bordo de nave: o de rodear de costado (50 blocos entre os cascos) com folga. */
+    public static final double ABOARD_RANGE = 56;
     /** Espera entre magias por grau (Aprendiz ... Arquimago). */
     static final int[] GAP = {50, 40, 30, 24, 18};
 
@@ -76,8 +78,8 @@ public final class MageCombat {
         position(b, target, d, ship != null);
         b.getLookControl().setLookAt(target, 30f, 30f);
         long now = level.getGameTime();
-        // A bordo de nave a luta é de longe (de amurada a amurada): até 40 blocos.
-        if (now < st.next || d > (ship != null ? 40 : FAR + 6) || !b.hasLineOfSight(target)) return;
+        // A bordo de nave a luta é de longe (de amurada a amurada): até 56 blocos.
+        if (now < st.next || d > (ship != null ? ABOARD_RANGE : FAR + 6) || !b.hasLineOfSight(target)) return;
 
         MagicService magic = sim.magic();
         Circle circle = magic.circle(p);
@@ -94,6 +96,8 @@ public final class MageCombat {
             st.ready.put(pick.id(), now + 40); // não deu agora (alvo fora do alcance da magia): tenta outra
             return;
         }
+        dev.aetherfall.lwe.LivingWorld.LOG.debug("Living World: {} lança {} em {} a {} blocos{}", b.getName().getString(), pick.id(),
+                aim.getName().getString(), Math.round(d), ship != null ? " (a bordo)" : "");
         st.casting = !builtin && dev.aetherfall.lwe.magic.Spellcaster.get() != null && b.isCastingSpell();
         st.castTarget = aim;
         st.ready.put(pick.id(), now + caster.cooldown(pick, lvl));

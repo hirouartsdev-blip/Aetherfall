@@ -56,7 +56,18 @@ public final class PotionCaster implements Spellcaster {
         double dy = target.getEyeY() - 1.1 - mage.getY();
         double dz = target.getZ() + target.getDeltaMovement().z - mage.getZ();
         double flat = Math.sqrt(dx * dx + dz * dz);
-        thrown.shoot(dx, dy + flat * 0.2, dz, 0.75f, 8f);
+        if (ShipLine.shipOf(mage) != null && flat > 10) {
+            // A bordo de nave: arremesso longo (de amurada a amurada, até uns 56 blocos), com a curva calculada
+            // como a de um canhão. O arremesso normal (0,75) não passava de 15 blocos e o mago nunca alcançava.
+            double v = 2.0, g = 0.05, x = flat * 1.15; // 1,15: o ar freia a poção no caminho
+            double disc = v * v * v * v - g * (g * x * x + 2 * dy * v * v);
+            double ang = disc < 0 ? Math.PI / 4 : Math.atan((v * v - Math.sqrt(disc)) / (g * x));
+            double t = flat / (v * Math.cos(ang));
+            dx += target.getDeltaMovement().x * t;
+            dz += target.getDeltaMovement().z * t;
+            flat = Math.sqrt(dx * dx + dz * dz);
+            thrown.shoot(dx, Math.tan(ang) * flat, dz, (float) v, 1.5f);
+        } else thrown.shoot(dx, dy + flat * 0.2, dz, 0.75f, 8f);
         world.playSound(null, mage.getX(), mage.getY(), mage.getZ(), SoundEvents.WITCH_THROW, mage.getSoundSource(), 1f, 0.8f + mage.getRandom().nextFloat() * 0.4f);
         world.addFreshEntity(thrown);
         mage.swing(net.minecraft.world.InteractionHand.MAIN_HAND);

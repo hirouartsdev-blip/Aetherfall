@@ -34,6 +34,8 @@ import java.util.UUID;
 final class ShipCrew {
     /** Ao chegar a menos disso (blocos, no plano) do posto o capitão está "no timão". */
     static final double AT_POST = 0.8;
+    /** Ao alcance do timão: um capitão novo parava a 0,8x bloco do posto e ficava "indo para o timão" para sempre. */
+    static final double HELM_REACH = 1.3;
     /** Ticks por carvão no motor portátil (o mesmo do carvão numa fornalha). */
     static final int COAL_TICKS = 1600;
     static final double ARRIVE = 16;
@@ -56,6 +58,7 @@ final class ShipCrew {
         List<CivilianBody> gunners = new ArrayList<>();
         List<UUID> gunnerIds = new ArrayList<>();
         List<CivilianBody> others = new ArrayList<>();
+        boolean mage = false;
         List<UUID> otherIds = new ArrayList<>();
         List<BlockPos> free = freeDeck(level, ship);
         promoteNearest(level, ship, sim, emb);
@@ -96,6 +99,8 @@ final class ShipCrew {
             }
             CivilianBody b = crewBody(level, ship, emb, p.get(), where);
             if (b == null) continue;
+            boolean isMage = dev.aetherfall.lwe.magic.MageCombat.isMage(b);
+            if (isMage) mage = true;
             // Banco do Create prende quem pisa nele (a tag create:ignore_seat evita; isto solta quem já sentou).
             if (b.getVehicle() instanceof com.simibubi.create.content.contraptions.actors.seat.SeatEntity) b.stopRiding();
             // Física de verdade: quem cai da nave cai (com dano) e fica em terra. Não sobe voando de volta; só volta
@@ -133,9 +138,9 @@ final class ShipCrew {
                 if (near) ship.life.remove(id);
                 if (near || ShipLife.station(level, ship, b, ship.post, overHelm(level, ship))) b.setDuty(bh, overHelm(level, ship));
                 hold(b, null);
-            } else if (lookout == null && ship.lookout != null) {
+            } else if (lookout == null && ship.lookout != null && !isMage) {
                 lookout = b;
-            } else if (gunners.size() < ship.cannons.size()) {
+            } else if (gunners.size() < ship.cannons.size() && !isMage) { // o mago luta com magia, não no canhão
                 gunners.add(b);
                 gunnerIds.add(id);
                 hold(b, null);
@@ -145,6 +150,7 @@ final class ShipCrew {
                 hold(b, null);
             }
         }
+        ship.mageAboard = mage;
         if (!dead.isEmpty()) {
             // Morto não volta: sai da tripulação (e libera a vaga).
             ship.crew.removeAll(dead);
@@ -225,7 +231,7 @@ final class ShipCrew {
         if (fixer < 0 && capId != null && ShipRepair.controlDown(level, ship) && ship.repairStock > 0
                 && ShipRepair.work(level, ship, captain, capId, ship.post)) fixing = ship.status;
         else if (captain.climbing()) captain.setClimb(null); // terminou o conserto: desce e volta para trás do timão
-        if (fixing != null || captain.distanceToPostSqr() > AT_POST * AT_POST) {
+        if (fixing != null || captain.distanceToPostSqr() > HELM_REACH * HELM_REACH) {
             // Regra 2: ninguém no timão = nave sem comando. A hélice para: sem ela a nave não sai voando sozinha.
             AeroShips.releaseHelm(level, ship);
             if (Boolean.TRUE.equals(AeroShips.engineLever(level, ship))) AeroShips.engineLever(level, ship, false);

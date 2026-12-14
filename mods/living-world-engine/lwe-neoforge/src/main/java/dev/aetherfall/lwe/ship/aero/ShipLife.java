@@ -422,7 +422,8 @@ final class ShipLife {
         if (at == null) return;
         b.setDuty(at, enemy.getEyePosition());
         b.setShiftKeyDown(false);
-        b.setTarget(enemy.distanceToSqr(b) < 40 * 40 ? enemy : null);
+        double r = dev.aetherfall.lwe.magic.MageCombat.ABOARD_RANGE;
+        b.setTarget(enemy.distanceToSqr(b) < r * r ? enemy : null);
     }
 
     /** Abrigo durante o combate: um lugar do convés do lado oposto ao inimigo, longe dos colegas; agachado. */
