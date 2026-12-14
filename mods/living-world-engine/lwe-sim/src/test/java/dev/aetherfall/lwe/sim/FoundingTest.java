@@ -46,6 +46,11 @@ class FoundingTest {
                 "outra vila a 100 blocos: perto demais");
         assertTrue(Founding.farFromSettlements(w.communities(), new Location(Location.OVERWORLD, 900, 70, 500), 300));
         assertEquals("Toca do Musgo 2", Founding.name(GOBLINS, w.communities(), new SplittableRandom(2)), "nome repetido ganha número");
+        // Teto por região (item 2.4): a vila em (500, 500) conta na região 0,0 de 1024 blocos e não na vizinha.
+        assertEquals(1, Founding.inRegion(w.communities(), new Location(Location.OVERWORLD, 10, 70, 1000), 1024));
+        assertEquals(0, Founding.inRegion(w.communities(), new Location(Location.OVERWORLD, -10, 70, 500), 1024));
+        assertEquals(0, Founding.inRegion(w.communities(), new Location(Key.of("minecraft", "the_nether"), 500, 70, 500), 1024),
+                "outra dimensão não conta");
     }
 
     @Test

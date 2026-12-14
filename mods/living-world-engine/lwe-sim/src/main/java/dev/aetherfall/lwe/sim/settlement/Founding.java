@@ -30,6 +30,21 @@ public final class Founding {
         return true;
     }
 
+    /**
+     * Quantos povoados (ruínas contam) já há na região de {@code regionSize} blocos de lado que contém {@code at}
+     * (item 2.4: teto por região, para o servidor não lotar onde os jogadores ficam). As regiões são uma grade fixa.
+     */
+    public static int inRegion(Communities c, Location at, int regionSize) {
+        long rx = Math.floorDiv((long) Math.floor(at.x()), regionSize), rz = Math.floorDiv((long) Math.floor(at.z()), regionSize);
+        int n = 0;
+        for (Settlement s : c.settlements()) {
+            if (!s.center().dimension().equals(at.dimension())) continue;
+            if (Math.floorDiv((long) Math.floor(s.center().x()), regionSize) == rx
+                    && Math.floorDiv((long) Math.floor(s.center().z()), regionSize) == rz) n++;
+        }
+        return n;
+    }
+
     /** Um tipo de povoado que serve para o bioma, sorteado pelo peso. Vazio: nenhum serve. */
     public static Optional<FoundingDef> pick(List<FoundingDef> defs, Predicate<String> biomeMatches, SplittableRandom random) {
         List<FoundingDef> ok = new ArrayList<>();

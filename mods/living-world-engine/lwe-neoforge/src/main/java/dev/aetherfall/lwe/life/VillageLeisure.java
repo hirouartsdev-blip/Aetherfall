@@ -1,0 +1,565 @@
+package dev.aetherfall.lwe.life;
+
+import dev.aetherfall.lwe.entity.CivilianBody;
+import dev.aetherfall.lwe.sim.civ.Trait;
+import dev.aetherfall.lwe.sim.life.Activity;
+import dev.aetherfall.lwe.sim.persona.Persona;
+import dev.aetherfall.lwe.sim.settlement.Settlement;
+import dev.aetherfall.lwe.sim.world.WorldSim;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.tags.BlockTags;
+import net.minecraft.world.entity.ai.memory.MemoryModuleType;
+import net.minecraft.world.entity.ai.memory.WalkTarget;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.CampfireBlock;
+import net.minecraft.world.level.block.SlabBlock;
+import net.minecraft.world.level.block.StairBlock;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.Half;
+import net.minecraft.world.level.block.state.properties.SlabType;
+import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
+import net.tslat.smartbrainlib.util.BrainUtils;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+import java.util.UUID;
+
+/**
+ * Lazer e refeição da vila com corpo (itens 1.6 e 2.2): em vez de ficar em pé num ponto, o morador passeia, senta num
+ * banco (escada ou laje das casas), conversa em roda com os vizinhos (balançando a mão e virando para quem fala) e
+ * junta-se em volta da fogueira ou do centro da vila. Na hora de comer, vai até a fogueira/centro e come sentado com os
+ * outros.
+ *
+ * <p>Tudo físico e perto do jogador: só anda por caminho de verdade (nada de teleporte; o último meio bloco até o
+ * assento é um encaixe, como quem senta). A conversa física conta como uma conversa da simulação: o boato passa de quem
+ * fala para quem ouve ({@link WorldSim#converse}), respeitando o limite diário de cada um.
+ *
+ * <p>Nada daqui vai para o save: bancos, fogueiras e rodas de conversa são achados de novo depois de reiniciar.
+ */
+public final class VillageLeisure {
+    private VillageLeisure() {}
+
+    /** O que o morador escolheu fazer neste minuto de folga. */
+    public enum Plan { STROLL, CHAT, SIT, FIRE }
+
+    /** Ticks que uma escolha dura (1 minuto de jogo real). */
+    static final long PLAN_TICKS = 1200;
+    /** Até onde procura alguém para conversar. */
+    static final double CHAT_RANGE = 16;
+    /** Uma roda tem no máximo 4 pessoas (mais que isso vira bagunça no caminho). */
+    static final int MAX_CIRCLE = 4;
+    /** Tempo de cada fala numa roda. */
+    static final long TURN_TICKS = 70;
+    /** Chegou (ao quadrado, no plano): a navegação para a até 1 bloco do destino, então 1,6 bloco já é "lá". */
+    static final double ARRIVED = 1.6 * 1.6;
+
+    // ------------------------------------------------------------------ lugares da vila
+
+    /** Bancos, fogueiras e caminhos de uma vila, achados aos poucos (uma faixa de colunas por chamada). */
+    static final class Places {
+        List<BlockPos> seats = new ArrayList<>(), fires = new ArrayList<>(), paths = new ArrayList<>();
+        final List<BlockPos> nSeats = new ArrayList<>(), nFires = new ArrayList<>(), nPaths = new ArrayList<>();
+        int cursor;
+        long finishedAt = Long.MIN_VALUE;
+    }
+
+    private static final Map<UUID, Places> PLACES = new HashMap<>();
+    /** Colunas olhadas por chamada (cada coluna, ~16 blocos de altura). */
+    static final int COLUMNS_PER_CALL = 96;
+    /** Depois de olhar a vila inteira, espera 2 minutos para olhar de novo (casas novas, bancos novos). */
+    static final long RESCAN_TICKS = 2400;
+
+    static Places places(ServerLevel level, Settlement s, long now) {
+        Places pl = PLACES.computeIfAbsent(s.id(), k -> new Places());
+        if (now - pl.finishedAt < RESCAN_TICKS && pl.finishedAt != Long.MIN_VALUE) return pl;
+        int r = Math.min(40, s.radius() + 4);
+        int side = 2 * r + 1, total = side * side;
+        int cx = (int) Math.floor(s.center().x()), cy = (int) Math.floor(s.center().y()), cz = (int) Math.floor(s.center().z());
+        BlockPos.MutableBlockPos m = new BlockPos.MutableBlockPos();
+        for (int n = 0; n < COLUMNS_PER_CALL && pl.cursor < total; n++, pl.cursor++) {
+            int x = cx - r + pl.cursor % side, z = cz - r + pl.cursor / side;
+            if (!level.hasChunk(x >> 4, z >> 4)) continue;
+            int top = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z);
+            for (int y = Math.max(cy - 8, top - 16); y <= Math.min(top, cy + 12); y++) {
+                m.set(x, y, z);
+                BlockState st = level.getBlockState(m);
+                if (st.isAir()) continue;
+                if (st.is(BlockTags.CAMPFIRES) && st.getValue(CampfireBlock.LIT) || st.is(Blocks.BELL)) pl.nFires.add(m.immutable());
+                else if (st.is(Blocks.DIRT_PATH) && y >= top - 1 && pl.nPaths.size() < 96) pl.nPaths.add(m.immutable());
+                else if (seat(level, m, st) != null && pl.nSeats.size() < 64) pl.nSeats.add(m.immutable());
+            }
+        }
+        if (pl.cursor >= total) {
+            pl.seats = new ArrayList<>(pl.nSeats);
+            pl.fires = new ArrayList<>(pl.nFires);
+            pl.paths = new ArrayList<>(pl.nPaths);
+            pl.nSeats.clear();
+            pl.nFires.clear();
+            pl.nPaths.clear();
+            pl.cursor = 0;
+            pl.finishedAt = now;
+        }
+        return pl;
+    }
+
+    /**
+     * Para onde a pessoa sentada olha, se {@code pos} é um assento: escada de baixo (encosto atrás) ou laje de baixo,
+     * com chão firme embaixo, duas de altura livres em cima e lugar para as pernas na frente. A beira do telhado não
+     * serve: a frente dela não tem chão.
+     */
+    @javax.annotation.Nullable
+    static Direction seat(ServerLevel level, BlockPos pos, BlockState st) {
+        Direction facing;
+        if (st.getBlock() instanceof StairBlock && st.getValue(StairBlock.HALF) == Half.BOTTOM) {
+            facing = st.getValue(StairBlock.FACING).getOpposite();
+        } else if (st.getBlock() instanceof SlabBlock && st.getValue(SlabBlock.TYPE) == SlabType.BOTTOM) {
+            facing = null; // laje: senta virado para onde houver lugar para as pernas
+        } else return null;
+        if (!level.getBlockState(pos.below()).isFaceSturdy(level, pos.below(), Direction.UP)) return null;
+        if (!free(level, pos.above()) || !free(level, pos.above(2))) return null;
+        for (Direction d : facing != null ? new Direction[] {facing} : Direction.Plane.HORIZONTAL.stream().toArray(Direction[]::new)) {
+            BlockPos front = pos.relative(d);
+            if (free(level, front) && free(level, front.above())
+                    && level.getBlockState(front.below()).isFaceSturdy(level, front.below(), Direction.UP)) return d;
+        }
+        return null;
+    }
+
+    private static boolean free(ServerLevel level, BlockPos p) {
+        return level.getBlockState(p).getCollisionShape(level, p).isEmpty() && level.getFluidState(p).isEmpty();
+    }
+
+    /** Ponto de encontro: a fogueira (ou sino) mais perto do centro; sem nenhum, o próprio centro. */
+    static Vec3 gathering(Settlement s, Places pl) {
+        Vec3 c = new Vec3(s.center().x(), s.center().y(), s.center().z());
+        BlockPos best = null;
+        double bd = Double.MAX_VALUE;
+        for (BlockPos f : pl.fires) {
+            double d = Vec3.atCenterOf(f).distanceToSqr(c);
+            if (d < bd) { bd = d; best = f; }
+        }
+        return best == null ? c : Vec3.atBottomCenterOf(best);
+    }
+
+    // ------------------------------------------------------------------ estado de cada um
+
+    /** Assento ocupado → quem está nele e até quando a reserva vale. */
+    private static final Map<BlockPos, Seat> TAKEN = new HashMap<>();
+    private record Seat(UUID who, long until) {}
+
+    /** Roda de conversa (2 a 4 pessoas). */
+    static final class Circle {
+        final List<UUID> members = new ArrayList<>();
+        Vec3 center;
+        long until, seed;
+        int lastTurn = -1;
+    }
+
+    private static final Map<UUID, Circle> CIRCLES = new HashMap<>();
+    private static final Map<UUID, Long> MEAL_START = new HashMap<>();
+
+    /** Limpa o que é velho (rodas acabadas, reservas vencidas). Barato: chamado a cada passo de lazer. */
+    private static void sweep(long now) {
+        TAKEN.values().removeIf(t -> t.until < now);
+        for (Iterator<Map.Entry<UUID, Circle>> it = CIRCLES.entrySet().iterator(); it.hasNext(); ) {
+            Circle c = it.next().getValue();
+            if (c.until < now || c.members.size() < 2) it.remove();
+        }
+        if (MEAL_START.size() > 512) MEAL_START.clear();
+        if (PLACES.size() > 256) PLACES.clear();
+    }
+
+    /** Saiu do lazer/refeição (foi trabalhar, dormir, fugir): levanta, larga o banco e sai da roda. */
+    public static void leave(CivilianBody body) {
+        body.releaseHands(CivilianBody.HANDS_SIT);
+        body.releaseHands(CivilianBody.HANDS_TALK);
+        UUID me = body.persona().map(Persona::id).orElse(null);
+        if (me == null) return;
+        TAKEN.values().removeIf(t -> t.who.equals(me));
+        Circle c = CIRCLES.remove(me);
+        if (c != null) c.members.remove(me);
+        MEAL_START.remove(me);
+    }
+
+    /** O que esta pessoa faz agora na folga (muda a cada minuto; quem é sociável conversa mais). */
+    static Plan plan(Persona p, long now, boolean hasFire) {
+        long slot = (now + (p.id().getLeastSignificantBits() & 0x3FF)) / PLAN_TICKS;
+        long h = p.id().getMostSignificantBits() * 0x9E3779B97F4A7C15L + slot * 0xC2B2AE3D27D4EB4FL;
+        h ^= h >>> 29;
+        double roll = (h & 0xFFFF) / 65536.0;
+        double social = p.personality().get(Trait.SOCIABILITY);
+        double chat = 0.2 + 0.3 * social, sit = 0.22, fire = hasFire ? 0.2 : 0.1;
+        if (roll < chat) return Plan.CHAT;
+        if (roll < chat + sit) return Plan.SIT;
+        if (roll < chat + sit + fire) return Plan.FIRE;
+        return Plan.STROLL;
+    }
+
+    // ------------------------------------------------------------------ lazer
+
+    /** Um passo de folga. Sempre faz alguma coisa visível. */
+    public static void leisure(CivilianBody body, ServerLevel level, WorldSim sim, Settlement home, Persona p, long now) {
+        sweep(now);
+        Places pl = places(level, home, now);
+        Circle mine = CIRCLES.get(p.id());
+        // Alguém chamou para conversar: vai (a roda manda mais que o plano do minuto).
+        if (mine != null && chat(body, level, sim, p, mine, now)) return;
+        Plan plan = plan(p, now, !pl.fires.isEmpty());
+        switch (plan) {
+            case CHAT -> {
+                Circle c = startCircle(body, level, sim, home, p, now);
+                if (c != null && chat(body, level, sim, p, c, now)) return;
+                gatherAround(body, level, home, pl, p, now, false);
+            }
+            case SIT -> {
+                if (!sit(body, level, pl, p, now, body.position(), 20)) groundSit(body, level, home, pl, p, now);
+            }
+            case FIRE -> gatherAround(body, level, home, pl, p, now, true);
+            case STROLL -> stroll(body, level, home, pl, p, now);
+        }
+    }
+
+    /** Refeição: vai até a fogueira/centro, senta (banco perto ou no chão, em roda) e come junto com os outros. */
+    public static void meal(CivilianBody body, ServerLevel level, WorldSim sim, Settlement home, Persona p, long now) {
+        sweep(now);
+        Places pl = places(level, home, now);
+        Vec3 spot = gathering(home, pl);
+        long started = MEAL_START.computeIfAbsent(p.id(), k -> now);
+        boolean hungry = p.needs().hunger() > 0.1f;
+        boolean seated = body.hands() == CivilianBody.HANDS_SIT && !body.getNavigation().isInProgress();
+        // Longe demais ou sem caminho: depois de 20 s come onde está (ninguém fica sem comer por causa do caminho).
+        boolean late = now - started > 400;
+        if (!seated && !late) {
+            body.releaseHands(CivilianBody.HANDS_TALK);
+            if (!sit(body, level, pl, p, now, spot, 7)) ringSit(body, level, spot, p, now, 2.6, 4.2);
+            if (body.hands() != CivilianBody.HANDS_SIT) return; // ainda indo
+        }
+        if (hungry && !body.isEating() && sim.eat(p, now) > 0) {
+            body.getNavigation().stop();
+            body.startEating(80);
+        } else if (!hungry && !body.isEating()) {
+            // Já comeu: fica um pouco de prosa com quem está do lado.
+            neighbourTalk(body, level, p, now, 5);
+        }
+    }
+
+    private static boolean chat(CivilianBody body, ServerLevel level, WorldSim sim, Persona p, Circle c, long now) {
+        int idx = c.members.indexOf(p.id());
+        if (idx < 0 || c.until < now) return false;
+        // Quem saiu da roda (foi trabalhar, longe, morreu) sai da lista; roda de um só acaba.
+        List<CivilianBody> bodies = new ArrayList<>();
+        for (Iterator<UUID> it = c.members.iterator(); it.hasNext(); ) {
+            UUID id = it.next();
+            CivilianBody b = id.equals(p.id()) ? body : find(level, body, id);
+            if (b == null || b.distanceToSqr(Vec3.atCenterOf(BlockPos.containing(c.center))) > 24 * 24) {
+                it.remove();
+                CIRCLES.remove(id);
+            } else bodies.add(b);
+        }
+        if (c.members.size() < 2) {
+            CIRCLES.remove(p.id());
+            body.releaseHands(CivilianBody.HANDS_TALK);
+            return false;
+        }
+        idx = c.members.indexOf(p.id());
+        double angle = (c.seed & 0xFF) / 256.0 * Math.PI * 2 + idx * Math.PI * 2 / c.members.size();
+        double radius = c.members.size() == 2 ? 0.9 : 1.3;
+        Vec3 stand = c.center.add(Math.cos(angle) * radius, 0, Math.sin(angle) * radius);
+        if (horizontalSqr(stand, body.position()) > ARRIVED) {
+            body.releaseHands(CivilianBody.HANDS_TALK);
+            walk(body, level, stand, 0.55f);
+            return true;
+        }
+        body.getNavigation().stop();
+        int turn = (int) ((now + c.seed) / TURN_TICKS);
+        int speaker = Math.floorMod(turn, c.members.size());
+        CivilianBody talker = bodies.get(Math.min(speaker, bodies.size() - 1));
+        if (talker == body) {
+            body.busyHands(CivilianBody.HANDS_TALK, 80);
+            // Olha para os outros, um por vez.
+            CivilianBody other = bodies.get((speaker + 1 + (int) ((now / 40) % Math.max(1, bodies.size() - 1))) % bodies.size());
+            if (other != body) body.getLookControl().setLookAt(other.getX(), other.getEyeY(), other.getZ());
+            // Cada fala nova passa um boato (a simulação decide qual, e respeita o limite do dia).
+            if (turn != c.lastTurn) {
+                c.lastTurn = turn;
+                for (CivilianBody b : bodies) if (b != body) b.persona().ifPresent(l -> sim.converse(p, l, now));
+            }
+        } else {
+            body.releaseHands(CivilianBody.HANDS_TALK);
+            body.getLookControl().setLookAt(talker.getX(), talker.getEyeY(), talker.getZ());
+        }
+        return true;
+    }
+
+    /** Chama alguém de folga por perto para conversar (ou entra numa roda que já existe). */
+    @javax.annotation.Nullable
+    private static Circle startCircle(CivilianBody body, ServerLevel level, WorldSim sim, Settlement home, Persona p, long now) {
+        Circle best = null;
+        CivilianBody partner = null;
+        double bd = Double.MAX_VALUE;
+        for (CivilianBody b : level.getEntitiesOfClass(CivilianBody.class, body.getBoundingBox().inflate(CHAT_RANGE, 4, CHAT_RANGE),
+                b -> b != body && b.isAlive() && b.getTarget() == null && !b.onDuty())) {
+            Persona o = b.persona().orElse(null);
+            if (o == null || !o.alive() || sim.homeOf(o).map(h -> !h.id().equals(home.id())).orElse(true)) continue;
+            Activity a = sim.activityOf(o, now);
+            if (a != Activity.LEISURE) continue;
+            double d = b.distanceToSqr(body);
+            Circle theirs = CIRCLES.get(o.id());
+            if (theirs != null) {
+                if (theirs.members.size() >= MAX_CIRCLE) continue;
+                if (d < bd) { bd = d; best = theirs; partner = null; }
+            } else if (b.hands() != CivilianBody.HANDS_SIT && d < bd) {
+                bd = d;
+                best = null;
+                partner = b;
+            }
+        }
+        if (best != null) {
+            best.members.add(p.id());
+            best.until = Math.max(best.until, now + 400);
+            CIRCLES.put(p.id(), best);
+            return best;
+        }
+        if (partner == null) return null;
+        UUID other = partner.persona().get().id();
+        Vec3 mid = body.position().add(partner.position()).scale(0.5);
+        Vec3 dry = dryGround(level, mid);
+        if (dry == null) return null;
+        Circle c = new Circle();
+        c.members.add(p.id());
+        c.members.add(other);
+        c.center = dry;
+        c.seed = p.id().getLeastSignificantBits() ^ now;
+        c.until = now + 600 + Math.floorMod(c.seed, 900);
+        CIRCLES.put(p.id(), c);
+        CIRCLES.put(other, c);
+        return c;
+    }
+
+    /** Senta num banco livre perto de {@code near} (até {@code range} blocos). Falso se não houver nenhum. */
+    private static boolean sit(CivilianBody body, ServerLevel level, Places pl, Persona p, long now, Vec3 near, double range) {
+        BlockPos mine = null;
+        for (var e : TAKEN.entrySet()) if (e.getValue().who.equals(p.id())) { mine = e.getKey(); break; }
+        if (mine == null) {
+            double bd = range * range;
+            for (BlockPos s : pl.seats) {
+                Seat t = TAKEN.get(s);
+                if (t != null && !t.who.equals(p.id())) continue;
+                double d = Vec3.atCenterOf(s).distanceToSqr(near);
+                if (d < bd) { bd = d; mine = s; }
+            }
+            if (mine == null) return false;
+        }
+        Direction face = seat(level, mine, level.getBlockState(mine));
+        if (face == null) { // o banco sumiu (quebrado, obra)
+            TAKEN.remove(mine);
+            pl.seats.remove(mine);
+            return false;
+        }
+        TAKEN.put(mine, new Seat(p.id(), now + 200));
+        Vec3 top = new Vec3(mine.getX() + 0.5, mine.getY() + 0.5, mine.getZ() + 0.5);
+        double d = horizontalSqr(top, body.position());
+        if (d > 1.6 * 1.6 || Math.abs(body.getY() - top.y) > 1.2) {
+            body.releaseHands(CivilianBody.HANDS_SIT);
+            BrainUtils.setMemory(body, MemoryModuleType.WALK_TARGET, new WalkTarget(Vec3.atBottomCenterOf(mine), 0.55f, 1));
+            return true;
+        }
+        // Chegou: o último passo é sentar (encaixa no assento, virado para a frente dele).
+        body.getNavigation().stop();
+        if (d > 0.05) body.moveTo(top.x, top.y, top.z, face.toYRot(), 0);
+        body.setYBodyRot(face.toYRot());
+        body.setYHeadRot(face.toYRot());
+        body.busyHands(CivilianBody.HANDS_SIT, 100);
+        neighbourTalk(body, level, p, now, 3);
+        return true;
+    }
+
+    /** Sem banco: senta no chão, numa roda em volta da fogueira/centro. */
+    private static void groundSit(CivilianBody body, ServerLevel level, Settlement home, Places pl, Persona p, long now) {
+        ringSit(body, level, gathering(home, pl), p, now, 3.0, 5.0);
+    }
+
+    private static void ringSit(CivilianBody body, ServerLevel level, Vec3 center, Persona p, long now, double rMin, double rMax) {
+        Vec3 spot = ringSpot(level, center, p, rMin, rMax);
+        if (spot == null) { stroll(body, level, null, null, p, now); return; }
+        if (horizontalSqr(spot, body.position()) > ARRIVED) {
+            body.releaseHands(CivilianBody.HANDS_SIT);
+            walk(body, level, spot, 0.55f);
+            return;
+        }
+        body.getNavigation().stop();
+        body.getLookControl().setLookAt(center.x, center.y + 0.5, center.z);
+        float yaw = (float) (Math.toDegrees(Math.atan2(center.z - body.getZ(), center.x - body.getX())) - 90);
+        body.setYBodyRot(yaw);
+        body.busyHands(CivilianBody.HANDS_SIT, 100);
+    }
+
+    /** Em pé em volta da fogueira (ou do centro), olhando o fogo; às vezes senta, às vezes puxa conversa. */
+    private static void gatherAround(CivilianBody body, ServerLevel level, Settlement home, Places pl, Persona p, long now, boolean maySit) {
+        Vec3 center = gathering(home, pl);
+        boolean sits = maySit && (p.id().getMostSignificantBits() & 1) == 0;
+        if (sits) { ringSit(body, level, center, p, now, 2.6, 4.5); return; }
+        Vec3 spot = ringSpot(level, center, p, 2.8, 5.0);
+        if (spot == null) { stroll(body, level, home, pl, p, now); return; }
+        if (horizontalSqr(spot, body.position()) > ARRIVED) {
+            body.releaseHands(CivilianBody.HANDS_TALK);
+            walk(body, level, spot, 0.55f);
+            return;
+        }
+        body.getNavigation().stop();
+        body.getLookControl().setLookAt(center.x, center.y + 0.6, center.z);
+        neighbourTalk(body, level, p, now, 4);
+    }
+
+    /** Fala com quem está do lado de vez em quando (gesto e olhar), sem montar roda. */
+    private static void neighbourTalk(CivilianBody body, ServerLevel level, Persona p, long now, double range) {
+        long beat = (now + (p.id().getLeastSignificantBits() & 0xFF)) / 90;
+        if (Math.floorMod(beat * 31 + p.id().hashCode(), 4) != 0) {
+            body.releaseHands(CivilianBody.HANDS_TALK);
+            return;
+        }
+        List<CivilianBody> near = level.getEntitiesOfClass(CivilianBody.class, body.getBoundingBox().inflate(range, 2, range),
+                b -> b != body && b.isAlive() && b.isAlly(body));
+        if (near.isEmpty()) return;
+        CivilianBody o = near.get(Math.floorMod((int) beat, near.size()));
+        body.getLookControl().setLookAt(o.getX(), o.getEyeY(), o.getZ());
+        if (body.hands() != CivilianBody.HANDS_SIT) body.busyHands(CivilianBody.HANDS_TALK, 80);
+    }
+
+    /** Passeio: pelas estradas da vila e entre as casas, devagar, com paradas para olhar em volta. */
+    private static void stroll(CivilianBody body, ServerLevel level, @javax.annotation.Nullable Settlement home,
+                               @javax.annotation.Nullable Places pl, Persona p, long now) {
+        body.releaseHands(CivilianBody.HANDS_SIT);
+        body.releaseHands(CivilianBody.HANDS_TALK);
+        if (body.getNavigation().isInProgress()) return;
+        if (body.getRandom().nextInt(3) == 0) return; // parada curta para olhar em volta
+        Vec3 to;
+        if (pl != null && !pl.paths.isEmpty() && body.getRandom().nextBoolean()) {
+            to = Vec3.atBottomCenterOf(pl.paths.get(body.getRandom().nextInt(pl.paths.size())).above());
+        } else {
+            Vec3 c = home == null ? body.position() : new Vec3(home.center().x(), home.center().y(), home.center().z());
+            double r = home == null ? 8 : Math.max(6, home.radius() * 0.7);
+            double a = body.getRandom().nextDouble() * Math.PI * 2, d = 3 + body.getRandom().nextDouble() * r;
+            to = c.add(Math.cos(a) * d, 0, Math.sin(a) * d);
+        }
+        walk(body, level, to, 0.5f);
+    }
+
+    // ------------------------------------------------------------------ andar
+
+    /**
+     * Anda até perto de {@code target} pelo chão seco. Se o ponto cair na água, tenta pontos próximos (indo na
+     * direção de quem anda); nenhum seco, não anda (e o passo seguinte escolhe outra coisa).
+     */
+    public static boolean walk(CivilianBody body, ServerLevel level, Vec3 target, float speed) {
+        Vec3 dry = dryGround(level, target);
+        if (dry == null) {
+            Vec3 from = body.position();
+            for (double f : new double[] {0.75, 0.5, 0.25}) {
+                dry = dryGround(level, from.add(target.subtract(from).scale(f)));
+                if (dry != null) break;
+            }
+        }
+        if (dry == null) return false;
+        BrainUtils.setMemory(body, MemoryModuleType.WALK_TARGET, new WalkTarget(dry, speed, 0));
+        return true;
+    }
+
+    /**
+     * O chão seco na coluna de {@code at} (ou num vizinho até 2 blocos), perto da altura pedida: dentro de casa vale o
+     * piso, não o telhado. Nulo se só houver água ou o chunk não estiver carregado (nunca carrega chunk).
+     */
+    @javax.annotation.Nullable
+    public static Vec3 dryGround(ServerLevel level, Vec3 at) {
+        BlockPos base = BlockPos.containing(at);
+        for (int ring = 0; ring <= 2; ring++) {
+            for (int dx = -ring; dx <= ring; dx++) {
+                for (int dz = -ring; dz <= ring; dz++) {
+                    if (Math.max(Math.abs(dx), Math.abs(dz)) != ring) continue;
+                    int x = base.getX() + dx, z = base.getZ() + dz;
+                    if (!level.hasChunk(x >> 4, z >> 4)) continue;
+                    Integer y = floor(level, x, base.getY(), z);
+                    if (y != null) return new Vec3(x + 0.5, y, z + 0.5);
+                }
+            }
+        }
+        return null;
+    }
+
+    /** Piso andável na coluna (x, z) perto de {@code y}: bloco firme embaixo, dois livres em cima, sem água. */
+    @javax.annotation.Nullable
+    private static Integer floor(ServerLevel level, int x, int y, int z) {
+        int top = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z);
+        BlockPos.MutableBlockPos m = new BlockPos.MutableBlockPos();
+        int from = Math.min(top, y + 3), to = Math.max(y - 4, level.getMinBuildHeight());
+        // Primeiro perto da altura pedida (piso da casa), depois a superfície.
+        for (int yy = from; yy >= to; yy--) if (standable(level, m, x, yy, z)) return yy;
+        if (top > from && standable(level, m, x, top, z)) return top;
+        return null;
+    }
+
+    private static boolean standable(ServerLevel level, BlockPos.MutableBlockPos m, int x, int y, int z) {
+        m.set(x, y - 1, z);
+        if (!level.getFluidState(m).isEmpty()) return false;
+        if (!level.getBlockState(m).isFaceSturdy(level, m, Direction.UP)) return false;
+        m.set(x, y, z);
+        if (!level.getFluidState(m).isEmpty() || !level.getBlockState(m).getCollisionShape(level, m).isEmpty()) return false;
+        m.set(x, y + 1, z);
+        return level.getFluidState(m).isEmpty() && level.getBlockState(m).getCollisionShape(level, m).isEmpty();
+    }
+
+    /** O lugar de cada um numa roda em volta de {@code center} (fixo por pessoa, para não brigarem pelo mesmo). */
+    @javax.annotation.Nullable
+    private static Vec3 ringSpot(ServerLevel level, Vec3 center, Persona p, double rMin, double rMax) {
+        long h = p.id().getMostSignificantBits() ^ p.id().getLeastSignificantBits() * 0x9E3779B97F4A7C15L;
+        for (int tryN = 0; tryN < 4; tryN++) {
+            double a = ((h >>> (tryN * 8)) & 0xFF) / 256.0 * Math.PI * 2;
+            double r = rMin + ((h >>> (32 + tryN * 4)) & 0xF) / 16.0 * (rMax - rMin);
+            Vec3 spot = dryGround(level, center.add(Math.cos(a) * r, 0, Math.sin(a) * r));
+            if (spot != null) return spot;
+        }
+        return null;
+    }
+
+    @javax.annotation.Nullable
+    private static CivilianBody find(ServerLevel level, CivilianBody near, UUID persona) {
+        for (CivilianBody b : level.getEntitiesOfClass(CivilianBody.class, new AABB(near.blockPosition()).inflate(32),
+                b -> b.isAlive() && b.persona().map(o -> o.id().equals(persona)).orElse(false))) return b;
+        return null;
+    }
+
+    private static double horizontalSqr(Vec3 a, Vec3 b) {
+        double dx = a.x - b.x, dz = a.z - b.z;
+        return dx * dx + dz * dz;
+    }
+
+    /** Para o diagnóstico de ociosos: está sentado ou conversando de propósito. */
+    public static boolean busy(CivilianBody b) {
+        return b.hands() == CivilianBody.HANDS_SIT || b.hands() == CivilianBody.HANDS_TALK
+                || b.persona().map(p -> CIRCLES.containsKey(p.id())).orElse(false);
+    }
+
+    /** Quantas rodas de conversa e bancos ocupados há agora (para /lwe diag). */
+    public static String summary() {
+        long circles = CIRCLES.values().stream().distinct().count();
+        return circles + " rodas de conversa, " + TAKEN.size() + " bancos ocupados";
+    }
+
+    /** Para testes: esquece tudo. */
+    public static void reset() {
+        PLACES.clear();
+        TAKEN.clear();
+        CIRCLES.clear();
+        MEAL_START.clear();
+    }
+
+    static Optional<Places> placesOf(UUID settlement) { return Optional.ofNullable(PLACES.get(settlement)); }
+}

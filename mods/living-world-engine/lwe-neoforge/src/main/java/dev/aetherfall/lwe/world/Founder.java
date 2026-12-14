@@ -87,6 +87,11 @@ public final class Founder {
             int min = LweConfig.FOUNDING_PLAYER_MIN.get(), max = Math.max(min + 1, LweConfig.FOUNDING_PLAYER_MAX.get());
             double d = min + random.nextDouble() * (max - min);
             BlockPos at = BlockPos.containing(who.getX() + Math.cos(a) * d, 0, who.getZ() + Math.sin(a) * d);
+            Location here = DimensionKeys.location(server.overworld(), net.minecraft.world.phys.Vec3.atBottomCenterOf(at));
+            if (Founding.inRegion(sim.communities(), here, LweConfig.FOUNDING_REGION_SIZE.get()) >= LweConfig.FOUNDING_MAX_PER_REGION.get()) {
+                lastReason = "região já tem " + LweConfig.FOUNDING_MAX_PER_REGION.get() + " povoados";
+                continue;
+            }
             Optional<Settlement> s = tryAt(server.overworld(), at, defs, now).map(Result::settlement);
             if (s.isPresent()) return s;
         }

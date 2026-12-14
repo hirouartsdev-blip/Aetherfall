@@ -101,6 +101,8 @@ public class RoutineStep extends ExtendedBehaviour<CivilianBody> {
                 activity = Activity.SLEEP;
         }
         body.setActivity(activity);
+        // Saiu da folga e da refeição: levanta do banco e sai da roda de conversa.
+        if (activity != Activity.LEISURE && activity != Activity.EAT) dev.aetherfall.lwe.life.VillageLeisure.leave(body);
 
         Vec3 anchor = home.map(s -> new Vec3(s.center().x(), s.center().y(), s.center().z())).orElse(body.position());
         double radius = home.map(Settlement::radius).orElse(12);
@@ -126,7 +128,9 @@ public class RoutineStep extends ExtendedBehaviour<CivilianBody> {
                 else goTo(body, level, spot(p.id(), anchor, radius * 0.2, 1), 0.6f);
             }
             case EAT -> {
-                if (!body.isEating() && p.needs().hunger() > 0.1f && sim.eat(p, gameTime) > 0) {
+                // Na vila: todos comem juntos, sentados em volta da fogueira/centro (VillageLeisure).
+                if (home.isPresent()) dev.aetherfall.lwe.life.VillageLeisure.meal(body, level, sim, home.get(), p, gameTime);
+                else if (!body.isEating() && p.needs().hunger() > 0.1f && sim.eat(p, gameTime) > 0) {
                     body.getNavigation().stop();
                     body.startEating(80);
                 }
@@ -154,7 +158,9 @@ public class RoutineStep extends ExtendedBehaviour<CivilianBody> {
                 else potter(body, level, spot(p.id(), anchor, radius * 0.6, 2));
             }
             case LEISURE -> {
-                if (body.getRandom().nextBoolean()) walk(body, level, random(body, anchor, radius * 0.5), 0.5f);
+                // Folga de verdade (bug 18-1 e item 2.2): passear, sentar no banco, conversar em roda, ficar no fogo.
+                if (home.isPresent()) dev.aetherfall.lwe.life.VillageLeisure.leisure(body, level, sim, home.get(), p, gameTime);
+                else if (body.getRandom().nextBoolean()) walk(body, level, random(body, anchor, radius * 0.5), 0.5f);
             }
         }
     }
@@ -352,7 +358,11 @@ public class RoutineStep extends ExtendedBehaviour<CivilianBody> {
         int y = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, column.getX(), column.getZ());
         // Destino em cima d'água (lago, rio): não vai. Era assim que moradores entravam na água e ficavam boiando
         // (bug 18-2). O pescador não passa por aqui: ele escolhe a beira da água sozinho (Fisher).
-        if (!level.getFluidState(new BlockPos(column.getX(), y - 1, column.getZ())).isEmpty()) return;
+        if (!level.getFluidState(new BlockPos(column.getX(), y - 1, column.getZ())).isEmpty()) {
+            // Em vez de ficar parado, vai até o chão seco mais perto no caminho até lá.
+            dev.aetherfall.lwe.life.VillageLeisure.walk(body, level, target, speed);
+            return;
+        }
         BrainUtils.setMemory(body, MemoryModuleType.WALK_TARGET, new WalkTarget(new Vec3(target.x, y, target.z), speed, 1));
     }
 

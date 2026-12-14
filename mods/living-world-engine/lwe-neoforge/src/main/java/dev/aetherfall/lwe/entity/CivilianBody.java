@@ -71,6 +71,8 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
     public static final byte HANDS_BOW = 5, HANDS_CROSSBOW = 6;
     /** Mãos à vontade segurando o que tem (vigia com a luneta baixada, andando). */
     public static final byte HANDS_REST = 7;
+    /** Lazer da vila ({@link dev.aetherfall.lwe.life.VillageLeisure}): sentado (banco, escada ou no chão) e conversando. */
+    public static final byte HANDS_SIT = 20, HANDS_TALK = 21;
     /** Vigia: luneta e arma de longe. */
     public final LookoutArcher.State archer = new LookoutArcher.State();
     /** Mago em luta (ver {@link dev.aetherfall.lwe.magic.MageCombat}). */
@@ -99,6 +101,9 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
     static final RawAnimation CRANK = RawAnimation.begin().thenLoop("crank");
     static final RawAnimation HELM = RawAnimation.begin().thenLoop("helm");
     static final RawAnimation FISH = RawAnimation.begin().thenLoop("fish");
+    static final RawAnimation SIT = RawAnimation.begin().thenLoop("sit");
+    static final RawAnimation SIT_EAT = RawAnimation.begin().thenLoop("sit_eat");
+    static final RawAnimation TALK = RawAnimation.begin().thenLoop("talk");
 
     private final AnimatableInstanceCache geoCache = GeckoLibUtil.createInstanceCache(this);
     private int eatingTicks;
@@ -298,6 +303,14 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
         return entityData.get(HANDS);
     }
 
+    /** Solta as mãos se ainda estiverem em {@code kind} (levantar do banco, acabar a conversa). */
+    public void releaseHands(byte kind) {
+        if (entityData.get(HANDS) == kind) {
+            handsTicks = 0;
+            entityData.set(HANDS, (byte) 0);
+        }
+    }
+
     /** Curso máximo do timão (graus) que vira giro máximo dos braços. */
     public static final float HELM_MAX = 45f;
 
@@ -338,11 +351,19 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
         return net.minecraft.util.Mth.lerp(partial, helmGripPrev, helmGrip);
     }
 
+    private int lastWorkAt = -10_000;
+
+    /** Pôs um bloco de obra nos últimos 10 s (está trabalhando no canteiro, mesmo parado no lugar). */
+    public boolean workedRecently() {
+        return tickCount - lastWorkAt < 200;
+    }
+
     /** Item que o construtor segura enquanto põe blocos (some sozinho quando ele para). */
     private int workItemTicks;
 
     /** Segura {@code stack} na mão por alguns segundos (o bloco que está colocando). Nunca cai no chão. */
     public void holdForWork(net.minecraft.world.item.ItemStack stack) {
+        lastWorkAt = tickCount;
         if (!getMainHandItem().isEmpty() && workItemTicks <= 0) return; // já segura outra coisa (arma de guarda...)
         setItemSlot(net.minecraft.world.entity.EquipmentSlot.MAINHAND, stack);
         setDropChance(net.minecraft.world.entity.EquipmentSlot.MAINHAND, 0f);
@@ -376,6 +397,9 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
             else if (pose.equals("BLOCK") && getOffhandItem().is(net.minecraft.world.item.Items.SHIELD))
                 startUsingItem(net.minecraft.world.InteractionHand.OFF_HAND); // prévia: escudo levantado
             else if (pose.equals("CROSSBOW")) busyHands(HANDS_CROSSBOW, Integer.MAX_VALUE);
+            else if (pose.equals("SIT")) busyHands(HANDS_SIT, Integer.MAX_VALUE);
+            else if (pose.equals("SIT_EAT")) { busyHands(HANDS_SIT, Integer.MAX_VALUE); startEating(Integer.MAX_VALUE); }
+            else if (pose.equals("TALK")) busyHands(HANDS_TALK, Integer.MAX_VALUE);
             else for (Activity a : Activity.values()) if (a.name().equals(pose)) setActivity(a);
         }
     }
@@ -735,6 +759,8 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
         // Fora de luta, sara meio coração a cada 10 segundos (o mob comum não sara sozinho).
         if (tickCount % 200 == 0 && getHealth() < getMaxHealth() && getLastHurtByMobTimestamp() + 200 < tickCount
                 && getTarget() == null) heal(1f);
+        if (tickCount % 100 == 7 && level() instanceof net.minecraft.server.level.ServerLevel sl)
+            dev.aetherfall.lwe.life.IdleWatch.sample(this, sl.getGameTime());
         if (dutyPost != null) {
             tickDuty();
             return;
@@ -1116,6 +1142,8 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
     public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
         controllers.add(new AnimationController<>(this, "main", 5, state -> {
             if (onRope()) return state.setAndContinue(CLIMB);
+            // Sentado no banco (ou no chão perto do fogo): come sentado também.
+            if (hands() == HANDS_SIT && !state.isMoving()) return state.setAndContinue(isEating() ? SIT_EAT : SIT);
             if (isEating()) return state.setAndContinue(EAT);
             // No timão a nave carrega o capitão (o corpo "anda" com ela): a pose de segurar vem antes da de andar.
             if (hands() == HANDS_HELM) return state.setAndContinue(HELM);
@@ -1124,6 +1152,7 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
                 return state.setAndContinue(getDeltaMovement().horizontalDistanceSqr() > 0.012 ? RUN : WALK);
             }
             if (a == Activity.SLEEP) return state.setAndContinue(SLEEP);
+            if (hands() == HANDS_TALK) return state.setAndContinue(TALK);
             // Nada de martelar no ar: a única pose de trabalho em laço é girar uma manivela que está girando.
             if (hands() == HANDS_CRANK) return state.setAndContinue(CRANK);
             if (hands() == HANDS_FISH) return state.setAndContinue(FISH);
