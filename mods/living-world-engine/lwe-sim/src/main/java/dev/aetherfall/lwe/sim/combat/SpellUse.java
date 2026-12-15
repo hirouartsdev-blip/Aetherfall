@@ -90,6 +90,10 @@ public final class SpellUse {
         String n = id.substring(id.indexOf(':') + 1);
         if (has(n, "pocket", "ender_chest", "portal", "recall", "telekinesis", "sight", "dig", "horse", "mount",
                 "invisib", "inventory", "bag", "storage")) return new Use(Kind.NEVER, 0, 0);
+        // Golem (Aether Golems): comandar, despertar e o núcleo só servem com golem próprio; quem cuida disso é a
+        // golemancia, não a escolha comum de magia.
+        if (n.startsWith("command_") || n.startsWith("awaken") || n.equals("golem_core")) return new Use(Kind.NEVER, 0, 0);
+        if (has(n, "levitat")) return new Use(Kind.CONTROL, 20, 0);
         if (has(n, "teleport", "_step", "blink", "wing", "dash", "leap")) return new Use(Kind.ESCAPE, 0, 0);
         if (has(n, "summon", "raise", "conjure", "minion")) return new Use(Kind.SUMMON, 0, 0);
         if (has(n, "heal", "bless", "regen", "fortif", "cure", "cleanse")) return new Use(Kind.ALLY_AREA, 0, 6);

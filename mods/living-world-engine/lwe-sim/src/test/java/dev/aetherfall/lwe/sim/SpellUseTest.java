@@ -75,4 +75,13 @@ class SpellUseTest {
         assertFalse(SpellUse.safe(fortify, MAGE, MAGE, List.of(), List.of()), "sem aliado perto não abençoa ninguém");
         assertTrue(SpellUse.safe(fortify, MAGE, MAGE, List.of(new P(3, 0, 0)), List.of()));
     }
+
+    @Test
+    void comandosDeGolemNaoEntramNaEscolhaComum() {
+        for (String id : List.of("aethergolems:command_walk", "aethergolems:command_attack", "aethergolems:command_hand",
+                "aethergolems:command_sleep", "aethergolems:awaken_golem", "aethergolems:awaken_nature_golem", "aethergolems:golem_core"))
+            assertEquals(Kind.NEVER, SpellUse.of(id).kind(), id);
+        assertEquals(Kind.CONTROL, SpellUse.of("aethergolems:levitate").kind());
+        assertNotEquals(Kind.NEVER, SpellUse.of("aethergolems:zoltraak").kind());
+    }
 }

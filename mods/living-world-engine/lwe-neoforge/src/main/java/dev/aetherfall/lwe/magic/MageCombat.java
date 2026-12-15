@@ -178,7 +178,10 @@ public final class MageCombat {
         if (tactics) dev.aetherfall.lwe.combat.SpellTactics.onCast(b, pick, aim, target, 40);
         // Círculo mágico do Aether Golems no NPC, como no jogador (combate tático).
         if (!builtin) dev.aetherfall.lwe.combat.SpellVisuals.cast(b, pick.id(), pick.school());
-        dev.aetherfall.lwe.LivingWorld.LOG.debug("Living World: {} lança {} em {} a {} blocos{}", b.getName().getString(), pick.id(),
+        if (dev.aetherfall.lwe.combat.CombatStage.active())
+            dev.aetherfall.lwe.LivingWorld.LOG.info("Living World: {} lança {} em {} a {} blocos", b.getName().getString(), pick.id(),
+                    aim.getName().getString(), Math.round(d));
+        else dev.aetherfall.lwe.LivingWorld.LOG.debug("Living World: {} lança {} em {} a {} blocos{}", b.getName().getString(), pick.id(),
                 aim.getName().getString(), Math.round(d), ship != null ? " (a bordo)" : "");
         st.casting = !builtin && dev.aetherfall.lwe.magic.Spellcaster.get() != null && b.isCastingSpell();
         st.castTarget = aim;

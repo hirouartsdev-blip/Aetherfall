@@ -342,6 +342,83 @@ public final class CombatStage {
         for (CivilianBody x : b) a.stream().min(java.util.Comparator.comparingDouble(x::distanceToSqr)).ifPresent(x::engage);
     }
 
+    /** Há encenação em curso (para o registro mostrar cada magia lançada). */
+    public static boolean active() {
+        return !people.isEmpty();
+    }
+
+    /**
+     * Arsenal (pedido do dono: conferir "todas as armas do Simply Swords e todas as magias do Iron's"): 6 Villagers de
+     * uma capital e 6 Pillagers de uma cidade, cada um com a arma que a patente e a vila dão (com o Simply Swords, as
+     * dele; as únicas vão para a elite), e 2 magos de cada lado que sabem todas as magias que fazem sentido para NPC.
+     * As duas vilas recebem bibliotecas "no papel" (prontas, sem prédio) para o teto de magia não barrar as raras.
+     * Encontro a 28 blocos; o registro mostra a arma de cada um e cada magia lançada.
+     */
+    public static List<Side> arsenal(ServerLevel level, Vec3 center) {
+        sweep(level, center);
+        lastCenter = center;
+        lastLevel = level;
+        long now = level.getGameTime();
+        war(GUILD, LEGION, now);
+        Settlement v = camp(level, GUILD, center.add(-40, 0, 0), "Capital da Encenação", SettlementTier.CAPITAL);
+        Settlement p = camp(level, LEGION, center.add(40, 0, 0), "Cidade da Encenação", SettlementTier.TOWN);
+        libraries(v, 4);
+        libraries(p, 4);
+        List<CivilianBody> vs = new ArrayList<>(), ps = new ArrayList<>();
+        String[] vjobs = {"champion", "guard", "guard", "guard", "guard", "guard"};
+        int[] vet = {20, 14, 10, 6, 3, 0};
+        for (int i = 0; i < 6; i++)
+            vs.add(fighter(level, v, Key.lwe("villager"), vjobs[i], ground(level, center.x - 14 - (i / 3) * 2, center.z + (i % 3 - 1) * 2.5), vet[i], i == 0 ? null : false));
+        for (int i = 0; i < 6; i++)
+            ps.add(fighter(level, p, Key.lwe("illager"), "soldier", ground(level, center.x + 14 + (i / 3) * 2, center.z + (i % 3 - 1) * 2.5), vet[i], false));
+        for (int i = 0; i < 2; i++) {
+            vs.add(scholar(level, v, true, ground(level, center.x - 22, center.z + (i == 0 ? -6 : 6))));
+            ps.add(scholar(level, p, false, ground(level, center.x + 22, center.z + (i == 0 ? -6 : 6))));
+        }
+        for (CivilianBody c : vs) order(c, dev.aetherfall.lwe.sim.combat.Posture.MEET);
+        for (CivilianBody c : ps) order(c, dev.aetherfall.lwe.sim.combat.Posture.MEET);
+        for (CivilianBody c : vs) logArms(c);
+        for (CivilianBody c : ps) logArms(c);
+        hold(level, vs, ps, 60);
+        return List.of(new Side(v, vs), new Side(p, ps));
+    }
+
+    /** Bibliotecas prontas "no papel" (sem prédio no mundo): só para o teto de magia da encenação. */
+    static void libraries(Settlement s, int n) {
+        var plan = sim().blueprints().plans().stream()
+                .filter(pl -> pl.def().function() == dev.aetherfall.lwe.sim.build.BuildingFunction.LIBRARY).findFirst().orElse(null);
+        if (plan == null) {
+            dev.aetherfall.lwe.LivingWorld.LOG.warn("Living World: encenação: nenhuma planta de biblioteca; magias raras ficam travadas");
+            return;
+        }
+        int x = (int) s.center().x(), y = (int) s.center().y(), z = (int) s.center().z();
+        for (int i = 0; i < n; i++)
+            s.buildings().add(new dev.aetherfall.lwe.sim.build.Building(UUID.randomUUID(), plan.id(), x + i * 20, y, z, 0, 4, 4, 1, 1,
+                    Map.of(), Map.of(), dev.aetherfall.lwe.sim.build.Building.Stage.DONE, 0, 1, ""));
+    }
+
+    /** Mago que sabe todas as magias que fazem sentido para NPC (Arquimago). */
+    static CivilianBody scholar(ServerLevel level, Settlement home, boolean villager, Vec3 at) {
+        CivilianBody b = fighter(level, home, Key.lwe(villager ? "villager" : "illager"), villager ? "mage" : "evoker", at, 0);
+        b.persona().ifPresent(p -> {
+            p.grimoire().addArcana(250);
+            int n = 0;
+            for (var spell : sim().magic().catalog())
+                if (dev.aetherfall.lwe.sim.combat.SpellUse.of(spell.id()).kind() != dev.aetherfall.lwe.sim.combat.SpellUse.Kind.NEVER
+                        && p.grimoire().learn(spell.id())) n++;
+            dev.aetherfall.lwe.LivingWorld.LOG.info("Living World: encenação: {} sabe {} magias ({} lança agora)", p.name(), n,
+                    sim().magic().usable(p).size());
+        });
+        b.equipNow();
+        return b;
+    }
+
+    static void logArms(CivilianBody c) {
+        dev.aetherfall.lwe.LivingWorld.LOG.info("Living World: encenação: {} com {} / {}", c.getName().getString(),
+                net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(c.getMainHandItem().getItem()),
+                net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(c.getOffhandItem().getItem()));
+    }
+
     /** Postura mandada na encenação, pela pessoa (o corpo pode ser trocado; a ordem fica). */
     private static final Map<java.util.UUID, dev.aetherfall.lwe.sim.combat.Posture> ORDERS = new HashMap<>();
 
