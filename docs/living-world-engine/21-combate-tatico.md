@@ -50,6 +50,22 @@ terreno não deixa (barranco, água), a formação se desfaz por 3 segundos e te
   blocos (por exemplo, os arqueiros no morro).
 - Atirador inimigo conta meio na conta de "em menos gente". Se só sobram atiradores, todos sobem neles.
 
+### Quem defende e quem ataca
+Toda batalha tem um lado que segura o lugar e um lado que vem. O grupo decide sozinho pelo lugar onde está:
+
+| Situação | O grupo faz |
+|---|---|
+| **Em casa** (dentro da própria vila) e o inimigo vem de fora | **Defende:** forma a parede (ou a tartaruga, debaixo de flechas) e **não anda**. Só luta quando o inimigo chega. Não sai para cercar ninguém longe da linha. O golem aliado vai na frente sozinho; a linha fica. |
+| **Na terra do inimigo** | **Ataca:** avança em formação até a linha de quem defende. |
+| **Longe de tudo** (uma patrulha topa com outra) ou na divisa | **Encontro:** os dois lados avançam. |
+
+- **A defesa sai para cima** quando o ataque quebra: o inimigo perdeu metade do que tinha e a vila tem o dobro dele,
+  ou só sobraram atiradores (eles não vêm, só atiram). Com muita gente desde o começo, a vila não sai correndo:
+  espera o ataque vir.
+- Contra 1 ou 2 inimigos (um bicho, um bandido) não há cerco: o grupo vai lá e resolve.
+- O líder grita: "Segurem a posição! Deixem eles virem!", "Avançar! Em formação!", "Eles quebraram! Atrás deles!".
+- Goblins e Ogros não usam isto: atacam do jeito deles (enxame e investida).
+
 ### Goblins e Ogros (sem formação, "desajeitados")
 - **Goblin, em bando:**
   - todos atacam o mesmo alvo, espalhados em volta dele (enxame);
@@ -93,11 +109,14 @@ terreno não deixa (barranco, água), a formação se desfaz por 3 segundos e te
   - Todos aparecem parados e armados; a luta começa em 3 segundos.
   - Outras cenas: `/lwe combat stage villagers` (6 contra 6) e `/lwe combat stage goblins` (8 Goblins e 2 Ogros
     contra 6 guardas e 2 arqueiros).
+  - `/lwe combat stage cerco`: a mesma batalha com magos, mas os Pillagers atacam a vila e os Villagers seguram a
+    posição. `/lwe combat stage ataque`: o contrário (a vila vai ao posto Pillager).
   - `/lwe combat stage clear` apaga tudo: lutadores, morros e a guerra encenada.
-- **Grupos lutando agora:** `/lwe combat squads` mostra cada grupo e a formação dele.
+- **Grupos lutando agora:** `/lwe combat squads` mostra cada grupo, a formação, se está defendendo, atacando ou em
+  encontro, e onde está.
 - **Testes automáticos:**
   - `./gradlew :lwe-sim:test` (regras das formações, do escudo, do bando e do Ogro);
-  - `./gradlew :lwe-neoforge:runGameTestServer`: 53 testes, todos passando. Os novos estão em
+  - `./gradlew :lwe-neoforge:runGameTestServer`: 57 testes, todos passando (um deles: a vila segura e os Pillagers vêm). Os novos estão em
     `combat/CombatGameTests.java`: escudo contra besta, flecha e machado; parede, roda e cerco; besteiro de longe;
     Goblins em enxame e fuga; investida e golpe em área do Ogro; armas sem o Simply Swords.
   - `./gradlew :lwe-neoforge:runGameTestServerSwords`: os mesmos testes com o Simply Swords instalado. Os jars vão

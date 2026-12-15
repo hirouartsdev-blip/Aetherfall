@@ -225,7 +225,7 @@ public final class CombatStage {
             for (int i = 0; i < 5; i++)
                 out.add(fighter(level, home, species, shooter, ground(level, center.x + dir * 31.5, center.z + (i - 2) * 2.5), 0, true));
             if (mages) out.add(mage(level, home, side == 0, ground(level, center.x + dir * 28.5, center.z + 6)));
-            for (CivilianBody c : out) c.combat.postureOrder = side == 0 ? villagers : pillagers;
+            for (CivilianBody c : out) order(c, side == 0 ? villagers : pillagers);
         }
         hold(level, vs, ps, 60);
         return List.of(new Side(v, vs), new Side(p, ps));
@@ -342,6 +342,21 @@ public final class CombatStage {
         for (CivilianBody x : b) a.stream().min(java.util.Comparator.comparingDouble(x::distanceToSqr)).ifPresent(x::engage);
     }
 
+    /** Postura mandada na encenação, pela pessoa (o corpo pode ser trocado; a ordem fica). */
+    private static final Map<java.util.UUID, dev.aetherfall.lwe.sim.combat.Posture> ORDERS = new HashMap<>();
+
+    public static void order(CivilianBody c, dev.aetherfall.lwe.sim.combat.Posture posture) {
+        c.combat.postureOrder = posture;
+        c.persona().ifPresent(p -> ORDERS.put(p.id(), posture));
+    }
+
+    /** A postura mandada para este lutador, se houver. */
+    @org.jetbrains.annotations.Nullable
+    public static dev.aetherfall.lwe.sim.combat.Posture orderOf(CivilianBody c) {
+        if (c.combat.postureOrder != null) return c.combat.postureOrder;
+        return ORDERS.isEmpty() ? null : c.persona().map(p -> ORDERS.get(p.id())).orElse(null);
+    }
+
     /** Apaga tudo o que foi encenado e devolve a diplomacia. */
     public static int clear(long now) {
         int n = people.size();
@@ -352,6 +367,7 @@ public final class CombatStage {
             sim().personas().remove(p.id());
         }
         people.clear();
+        ORDERS.clear();
         named = 0;
         startAt = -1;
         holdA = holdB = List.of();

@@ -368,8 +368,8 @@ public final class CombatGameTests {
         List<CivilianBody> vs = new ArrayList<>(), ps = new ArrayList<>();
         for (int i = 0; i < 4; i++) vs.add(sc.fighter(v, VILLAGER, "guard", 5, 11 + i * 3, false));
         for (int i = 0; i < 4; i++) ps.add(sc.fighter(p, ILLAGER, "soldier", 27, 11 + i * 3, false));
-        for (CivilianBody c : vs) c.combat.postureOrder = dev.aetherfall.lwe.sim.combat.Posture.DEFEND;
-        for (CivilianBody c : ps) c.combat.postureOrder = dev.aetherfall.lwe.sim.combat.Posture.ATTACK;
+        for (CivilianBody c : vs) CombatStage.order(c, dev.aetherfall.lwe.sim.combat.Posture.DEFEND);
+        for (CivilianBody c : ps) CombatStage.order(c, dev.aetherfall.lwe.sim.combat.Posture.ATTACK);
         double v0 = vs.stream().mapToDouble(CivilianBody::getX).average().orElse(0);
         double p0 = ps.stream().mapToDouble(CivilianBody::getX).average().orElse(0);
         h.runAfterDelay(20, () -> CombatStage.engageAll(vs, ps));

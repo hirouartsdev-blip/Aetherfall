@@ -218,13 +218,19 @@ public final class SquadManager {
         Formation wanted = memo.brokenUntil > now ? Formation.NONE : reserve ? Formation.LINE
                 : prey != null && !dev.aetherfall.lwe.combat.GolemSupport.isGolem(prey.target())
                         && (hold == null || prey.target().position().distanceTo(hold) <= Posture.DEFEND_REACH + 4) ? Formation.WEDGE : Tactics.choose(style, sit);
-        // Quem segura o lugar não sai para cercar ninguém longe da linha.
-        if (hold != null && wanted == Formation.WEDGE && nearest(threats, hold).position().distanceTo(hold) > Posture.DEFEND_REACH + 4) wanted = Formation.LINE;
+        // Quem segura o lugar não sai para cercar ninguém longe da linha (nem o mais perto, nem o alvo do cerco).
+        if (hold != null && wanted == Formation.WEDGE) {
+            LivingEntity aim = prey != null ? prey.target() : isolated != null ? isolated
+                    : leader.getTarget() != null && leader.getTarget().isAlive() ? leader.getTarget() : nearest(threats, hold);
+            if (rangedThreats == threats.size()) aim = nearest(threats, hold);
+            if (aim.position().distanceTo(hold) > Posture.DEFEND_REACH + 4 || nearest(threats, hold).position().distanceTo(hold) > Posture.DEFEND_REACH + 4)
+                wanted = Formation.LINE;
+        }
         Formation shape = Tactics.keep(memo.shape, wanted, (int) (now - memo.since));
         if (shape != memo.shape) {
             memo.since = now;
             memo.anchor = null;
-            announce(level, leader, style, shape);
+            announce(level, leader, style, shape, hold != null);
         }
         memo.shape = shape;
         if (shape == Formation.NONE) {
@@ -272,8 +278,9 @@ public final class SquadManager {
             }
             default -> facing = 0;
         }
-        if (reserve && shape == Formation.LINE) {
-            // Reserva: linha parada atrás do golem, virada para o inimigo.
+        if (reserve && shape == Formation.LINE && hold == null) {
+            // Reserva: linha parada atrás do golem, virada para o inimigo. (Quem defende não segue o golem: ele vai
+            // sozinho e a linha fica no lugar.)
             anchor = dev.aetherfall.lwe.combat.GolemSupport.behind(golem, threatMean, dev.aetherfall.lwe.combat.GolemSupport.BEHIND);
             facing = Math.atan2(threatMean.z - anchor.z, threatMean.x - anchor.x);
         }
@@ -385,8 +392,9 @@ public final class SquadManager {
      * inimigo = dentro de uma vila de facção hostil.
      */
     static Posture posture(ServerLevel level, List<CivilianBody> group, CivilianBody leader, dev.aetherfall.lwe.sim.id.Key faction, Vec3 at, int enemies) {
-        if (leader.combat.postureOrder != null) return leader.combat.postureOrder;
-        for (CivilianBody b : group) if (b.combat.postureOrder != null) return b.combat.postureOrder;
+        var ordered = dev.aetherfall.lwe.combat.CombatStage.orderOf(leader);
+        if (ordered != null) return ordered;
+        for (CivilianBody b : group) if ((ordered = dev.aetherfall.lwe.combat.CombatStage.orderOf(b)) != null) return ordered;
         var sim = leader.sim().orElse(null);
         if (sim == null) return Posture.MEET;
         var dim = dev.aetherfall.lwe.world.DimensionKeys.dimension(level);
@@ -484,16 +492,16 @@ public final class SquadManager {
         for (ServerPlayer p : level.players()) if (p.distanceToSqr(leader) < 48 * 48) p.displayClientMessage(msg, true);
     }
 
-    static void announce(ServerLevel level, CivilianBody leader, CombatStyle style, Formation shape) {
+    static void announce(ServerLevel level, CivilianBody leader, CombatStyle style, Formation shape, boolean holding) {
         if (shape == Formation.NONE) return;
         leader.swing(InteractionHand.MAIN_HAND);
         boolean pillager = style == CombatStyle.AGGRESSIVE;
         String order = switch (shape) {
-            case LINE -> pillager ? "Em linha! Besteiros, atirar!" : "Parede de escudos!";
+            case LINE -> holding ? "Parede de escudos! Ninguém sai da linha!" : pillager ? "Em linha! Besteiros, atirar!" : "Parede de escudos!";
             case RING -> pillager ? "Fechem a roda!" : "Em roda! Costas com costas!";
             case WEDGE -> pillager ? "Cerquem!" : "Cerquem ele!";
             case RETREAT -> pillager ? "Recuar, protejam os feridos!" : "Recuar em ordem! Cubram os feridos!";
-            case TESTUDO -> "Tartaruga! Escudos no alto, avançar!";
+            case TESTUDO -> holding ? "Tartaruga! Escudos no alto, ninguém sai!" : "Tartaruga! Escudos no alto, avançar!";
             default -> "";
         };
         if (pillager) level.playSound(null, leader.getX(), leader.getY(), leader.getZ(),
@@ -521,7 +529,8 @@ public final class SquadManager {
                 case ATTACK -> ", atacando";
                 case MEET -> ", encontro";
             };
-            out.add(String.format(java.util.Locale.ROOT, "%s: %d lutadores, %s%s%s", m.leaderName, m.size, label(m.shape), stance,
+            String where = m.anchor == null ? "" : String.format(java.util.Locale.ROOT, " em %.0f %.0f", m.anchor.x, m.anchor.z);
+            out.add(String.format(java.util.Locale.ROOT, "%s: %d lutadores, %s%s%s%s", m.leaderName, m.size, label(m.shape), stance, where,
                     m.brokenUntil > now ? " (terreno não deixa)" : ""));
         }
         return out;
