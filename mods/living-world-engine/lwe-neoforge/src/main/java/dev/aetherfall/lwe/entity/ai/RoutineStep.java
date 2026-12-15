@@ -91,6 +91,12 @@ public class RoutineStep extends ExtendedBehaviour<CivilianBody> {
             Vec3 to = new Vec3(moving.get().x(), moving.get().y(), moving.get().z());
             Vec3 d = to.subtract(body.position());
             double len = Math.sqrt(d.x * d.x + d.z * d.z);
+            long stalled = body.tripStalled(len, gameTime);
+            if (stalled >= TRIP_STALL_TICKS && len > 24 && dev.aetherfall.lwe.life.Sight.of(body).mayHop()) {
+                body.resetTrip(); // ninguém vendo e o caminho não anda: segue 24 blocos adiante
+                hop(body, level, body.position().add(d.x / len * 24, 0, d.z / len * 24));
+                return;
+            }
             if (!dev.aetherfall.lwe.life.VillageLeisure.walkToward(body, level, to, 0.75f))
                 walk(body, level, len <= 24 ? to : body.position().add(d.x / len * 24, 0, d.z / len * 24), 0.75f);
             return;
@@ -203,7 +209,7 @@ public class RoutineStep extends ExtendedBehaviour<CivilianBody> {
             long stalled = body.tripStalled(len, now);
             if (stalled >= TRIP_STALL_TICKS && len > 24) {
                 body.resetTrip();
-                if (level.getNearestPlayer(body, 32) == null) {
+                if (dev.aetherfall.lwe.life.Sight.of(body).mayHop()) {
                     // Ninguém vendo: o grupo achou outro caminho. Pula 24 blocos na direção da mina, no chão.
                     hop(body, level, body.position().add(d.x / len * 24, 0, d.z / len * 24));
                 } else {
@@ -277,11 +283,15 @@ public class RoutineStep extends ExtendedBehaviour<CivilianBody> {
         }
         Vec3 d = to.subtract(body.position());
         double len = Math.sqrt(d.x * d.x + d.z * d.z);
-        if (len < 4) return;
+        if (len < 4) {
+            // Mercador na banca da feira (vida da vila): oferece a mercadoria a quem passa.
+            if (sim.life().atFair(c)) dev.aetherfall.lwe.life.VillageLeisure.hawk(body, level, now);
+            return;
+        }
         long stalled = body.tripStalled(len, now);
         if (stalled >= TRIP_STALL_TICKS && len > 24) {
             body.resetTrip();
-            if (level.getNearestPlayer(body, 32) == null) hop(body, level, body.position().add(d.x / len * 24, 0, d.z / len * 24));
+            if (dev.aetherfall.lwe.life.Sight.of(body).mayHop()) hop(body, level, body.position().add(d.x / len * 24, 0, d.z / len * 24));
             else {
                 double side = body.getRandom().nextBoolean() ? 1 : -1;
                 walk(body, level, body.position().add((d.x / len * 8) - d.z / len * 16 * side, 0,

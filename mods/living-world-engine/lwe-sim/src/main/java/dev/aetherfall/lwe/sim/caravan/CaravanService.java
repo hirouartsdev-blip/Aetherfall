@@ -99,6 +99,8 @@ public final class CaravanService {
 
     /** Para onde o grupo anda agora: o destino (ou o lugar da emboscada) na ida, a vila na volta. */
     public Optional<Location> objective(Caravan c) {
+        // Na banca da feira: a praça da vila de destino (vida da vila).
+        if (sim.life().atFair(c)) return c.dest().flatMap(sim.communities()::settlement).map(Settlement::center);
         if (c.phase() == Caravan.Phase.RETURN) return sim.communities().settlement(c.home()).map(Settlement::center);
         return Optional.of(c.goal());
     }
@@ -407,6 +409,11 @@ public final class CaravanService {
         if (c.kind() == Caravan.Kind.TRADE && c.phase() == Caravan.Phase.OUTBOUND
                 && (dest.isEmpty() || dest.get().abandoned() || !friendly(home.get(), dest.get()))) {
             c.setPhase(Caravan.Phase.RETURN); // destino sumiu ou virou inimigo: volta com a carga
+        }
+        // Mercador da feira (vida da vila): já chegou e ainda é dia de feira; fica na praça até as 21h.
+        if (sim.life().holdAndMark(c, now)) {
+            c.setPosition(c.position(), now);
+            return;
         }
         Location to = objective(c).orElse(c.goal());
         boolean bodies = false;

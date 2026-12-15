@@ -49,6 +49,21 @@ Se o caminho for longo demais (20 s), come onde está: ninguém passa fome por c
 - **Festa** depois de casamento, de a vila subir de nível ou de colheita farta: igual à feira, e com alegria no ar
   (partículas de festa e notas musicais sobre a praça).
 
+### Mercador de fora na feira (resposta do dono, 2026-12-15)
+No dia de feira, a vila amiga mais perto manda **um mercador**: a caravana de comércio da sessão da economia, com o
+carroceiro e o **burro de carga com baú**. Ele chega antes das 15h, **monta banca na praça** (fica lá oferecendo a
+mercadoria a quem passa, com gesto de conversa) e **vai embora às 21h**. Uma caravana por feira, no máximo (a nave
+mercante da sessão das naves pode vir também: uma de cada). Se a viagem leva mais de 8 horas, sai na véspera. Se a
+vila amiga não tem nada útil para levar, não vem ninguém. O `/lwe settlement info` mostra "mercador de fora vindo".
+
+### Quando o morador pode "pular" (resposta do dono, 2026-12-15)
+Três níveis, decididos pela distância de visão do servidor, pela distância em que o jogo desenha o NPC e pela linha
+de visão (`life/Sight.java`):
+- **Jogador longe** (fora da distância de visão): viaja tranquilo, sem se preocupar com buraco ou parede.
+- **Jogador perto, mas sem ver o NPC** (longe demais para o cliente desenhar, ou atrás de morro/parede): pode aparecer
+  no lugar — sair do lago preso, passar o penhasco no caminho da mina, da caravana ou da mudança.
+- **Jogador vendo**: só anda pelo caminho, de verdade.
+
 ### Crescer e encolher (item 2.4)
 - **Fome**: vila com menos de meio dia de comida perde um morador por dia para a vila amiga (mesma facção, senão mesma
   civilização) mais perto, com cama e comida, até 2.000 blocos. Ele **vai andando** (com corpo perto de jogador, anda de
@@ -151,7 +166,7 @@ Eventos novos na simulação, para a crônica (sessão B) usar: `Funeral`, `Marr
 
 ## O que falta
 
-- Feira com **comerciantes de fora chegando de carroça** (combinar com a sessão das caravanas).
+- Feira: o mercador ainda não vende ao jogador pela banca (só troca com a vila).
 - Casamento: o casal ainda não escolhe uma casa só para os dois (dormem em qualquer cama da vila).
 - Crianças só aparecem menores; não há modelo próprio de criança.
 - Refugiados sem vila amiga por perto ficam onde estão (não fundam vila nova).

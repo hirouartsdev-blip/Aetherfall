@@ -83,6 +83,15 @@ public final class LifeBook {
         ).apply(i, Festival::new));
     }
 
+    /** Caravana de comércio que veio para a feira de uma vila num dia (fica na praça até o fim da tarde). */
+    public record Fair(UUID caravan, UUID settlement, long day) {
+        public static final Codec<Fair> CODEC = RecordCodecBuilder.create(i -> i.group(
+                Codecs.UUID_CODEC.fieldOf("caravan").forGetter(Fair::caravan),
+                Codecs.UUID_CODEC.fieldOf("settlement").forGetter(Fair::settlement),
+                Codec.LONG.fieldOf("day").forGetter(Fair::day)
+        ).apply(i, Fair::new));
+    }
+
     private record Mourning(UUID persona, long until) {
         static final Codec<Mourning> CODEC = RecordCodecBuilder.create(i -> i.group(
                 Codecs.UUID_CODEC.fieldOf("persona").forGetter(Mourning::persona),
@@ -97,8 +106,9 @@ public final class LifeBook {
             Migration.CODEC.listOf().optionalFieldOf("migrations", List.of()).forGetter(b -> List.copyOf(b.migrations.values())),
             Festival.CODEC.listOf().optionalFieldOf("festivals", List.of()).forGetter(b -> b.festivals),
             Mourning.CODEC.listOf().optionalFieldOf("mourning", List.of()).forGetter(b -> b.mourning.entrySet().stream()
-                    .map(e -> new Mourning(e.getKey(), e.getValue())).toList())
-    ).apply(i, (graves, couples, parents, migrations, festivals, mourning) -> {
+                    .map(e -> new Mourning(e.getKey(), e.getValue())).toList()),
+            Fair.CODEC.listOf().optionalFieldOf("fairs", List.of()).forGetter(b -> b.fairs)
+    ).apply(i, (graves, couples, parents, migrations, festivals, mourning, fairs) -> {
         LifeBook b = new LifeBook();
         b.graves.addAll(graves);
         b.couples.addAll(couples);
@@ -106,6 +116,7 @@ public final class LifeBook {
         migrations.forEach(m -> b.migrations.put(m.persona(), m));
         b.festivals.addAll(festivals);
         mourning.forEach(m -> b.mourning.put(m.persona(), m.until()));
+        b.fairs.addAll(fairs);
         return b;
     }));
 
@@ -115,6 +126,22 @@ public final class LifeBook {
     private final Map<UUID, Migration> migrations = new HashMap<>();
     private final List<Festival> festivals = new ArrayList<>();
     private final Map<UUID, Long> mourning = new HashMap<>();
+    private final List<Fair> fairs = new ArrayList<>();
+
+    // ------------------------------------------------------------------ feira
+
+    public boolean fairSent(UUID settlement, long day) {
+        return fairs.stream().anyMatch(f -> f.settlement().equals(settlement) && f.day() == day);
+    }
+
+    public void addFair(UUID caravan, UUID settlement, long day) {
+        fairs.add(new Fair(caravan, settlement, day));
+        if (fairs.size() > 128) fairs.remove(0);
+    }
+
+    public Optional<Fair> fairOf(UUID caravan) {
+        return fairs.stream().filter(f -> f.caravan().equals(caravan)).findFirst();
+    }
 
     // ------------------------------------------------------------------ túmulos
 

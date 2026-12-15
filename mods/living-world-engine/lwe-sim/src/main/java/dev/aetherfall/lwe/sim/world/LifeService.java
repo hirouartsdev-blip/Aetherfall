@@ -104,6 +104,7 @@ public final class LifeService {
         book().forgetOldMourning(now);
         growUp(s, now);
         if (s.abandoned()) return;
+        sendFairMerchants(s, now);
         if (sim.reserveDays(s) < HUNGRY_DAYS) { hungerMigration(s, now); return; }
         pairUp(s, now, random);
         birth(s, now, random);
@@ -273,14 +274,77 @@ public final class LifeService {
         if (!enabled || !e.attackersWon()) return;
         Settlement target = sim.communities().settlement(e.target()).orElse(null);
         if (target == null) return;
+        // Vila conquistada (mudou para a facção de quem atacou): quem não fica vira refugiado pela diplomacia
+        // (sessão da economia), não aqui, para ninguém sair duas vezes.
+        var attacker = sim.communities().settlement(e.home()).flatMap(Settlement::faction);
+        if (attacker.isPresent() && target.faction().equals(attacker)) return;
         List<Persona> left = alive(target);
         if (left.isEmpty() || left.size() > REFUGEE_BELOW) return;
         Optional<Settlement> to = refuge(target, false);
         if (to.isEmpty()) return;
-        for (Persona p : left) leave(p, target, to.get(), e.tick(), "refugiado");
+        for (Persona p : left) if (!sim.isAway(p.id())) leave(p, target, to.get(), e.tick(), "refugiado");
     }
 
     // ------------------------------------------------------------------ feira e festa
+
+    /** Até quando (hora do dia em ticks de jogo, 0 = 6h) o mercador fica na praça: 21h. */
+    public static final long FAIR_END = 15_000;
+
+    /**
+     * Mercador para a feira (pedido do dono): a vila amiga mais perto manda uma caravana de comércio (o carroceiro e o
+     * burro de carga) que chega antes das 15h, fica na praça até as 21h e volta. Uma por feira, no máximo. Sai no
+     * mesmo dia se a viagem leva até 8 horas; se leva mais (até 30), sai na véspera. Sem nada útil para levar, não vem.
+     */
+    void sendFairMerchants(Settlement s, long now) {
+        if (!sim.caravans().config().enabled()) return;
+        long today = SimTime.day(now);
+        for (long day = today; day <= today + 1; day++) {
+            if (!marketDay(s, day * SimTime.TICKS_PER_DAY) || book().fairSent(s.id(), day)) continue;
+            Settlement from = null;
+            double bd = sim.caravans().config().range();
+            for (Settlement o : sim.communities().settlements()) {
+                if (o == s || o.abandoned() || !o.center().dimension().equals(s.center().dimension())) continue;
+                if (!sim.caravans().friendly(o, s)) continue;
+                double d = o.center().horizontalDistance(s.center());
+                if (d < bd) { bd = d; from = o; }
+            }
+            if (from == null) continue;
+            double hours = bd / Math.max(1, sim.caravans().config().speedPerHour());
+            boolean go = day == today ? hours <= 8 : hours > 8 && hours <= 30;
+            if (!go) continue;
+            long fairDay = day;
+            Settlement origin = from;
+            sim.caravans().send(from, s, now).ifPresent(c -> {
+                book().addFair(c.id(), s.id(), fairDay);
+                sim.bus().publish(new SimEvents.FairMerchant(now, s.id(), origin.id(), c.id()));
+            });
+        }
+    }
+
+    /**
+     * A caravana da feira já chegou e ainda é dia de feira: fica na praça (não volta). Chamado pela caravana a cada
+     * passo; passado o fim da tarde, solta.
+     */
+    public boolean fairHold(dev.aetherfall.lwe.sim.caravan.Caravan c, long now) {
+        if (c.phase() != dev.aetherfall.lwe.sim.caravan.Caravan.Phase.RETURN) return false;
+        var f = book().fairOf(c.id());
+        return f.isPresent() && now < f.get().day() * SimTime.TICKS_PER_DAY + FAIR_END && SimTime.day(now) >= f.get().day();
+    }
+
+    /** O mercador está na banca agora (já chegou e a feira não acabou)? Para o corpo ficar na praça. */
+    public boolean atFair(dev.aetherfall.lwe.sim.caravan.Caravan c) {
+        return c.phase() == dev.aetherfall.lwe.sim.caravan.Caravan.Phase.RETURN && book().fairOf(c.id()).isPresent()
+                && holding.contains(c.id());
+    }
+
+    private final java.util.Set<UUID> holding = new java.util.HashSet<>();
+
+    /** Guarda quem está na banca (para {@link #atFair}, que o corpo consulta sem saber a hora). */
+    public boolean holdAndMark(dev.aetherfall.lwe.sim.caravan.Caravan c, long now) {
+        boolean h = fairHold(c, now);
+        if (h) holding.add(c.id()); else holding.remove(c.id());
+        return h;
+    }
 
     /** Dia de feira da vila: um por semana, cada vila no seu dia. */
     public boolean marketDay(Settlement s, long now) {
@@ -310,7 +374,7 @@ public final class LifeService {
         long kids = alive(s).stream().filter(p -> isChild(p, now)).count();
         out.add(couples + " casais, " + kids + " crianças, " + book().gravesOf(s.id()).size() + " túmulos");
         festival(s, now).ifPresent(f -> out.add("hoje é festa: " + f.why()));
-        if (marketDay(s, now)) out.add("hoje é dia de feira");
+        if (marketDay(s, now)) out.add("hoje é dia de feira" + (book().fairSent(s.id(), SimTime.day(now)) ? " (mercador de fora vindo)" : ""));
         long leaving = book().migrations().stream().filter(m -> m.from().equals(s.id())).count();
         long coming = book().migrations().stream().filter(m -> m.to().equals(s.id())).count();
         if (leaving + coming > 0) out.add(leaving + " saindo de mudança, " + coming + " chegando");

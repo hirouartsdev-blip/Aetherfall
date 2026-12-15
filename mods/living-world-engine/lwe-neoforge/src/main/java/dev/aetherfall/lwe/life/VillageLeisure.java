@@ -704,6 +704,18 @@ public final class VillageLeisure {
         return dx * dx + dz * dz;
     }
 
+    /** Mercador na banca da feira: vira para quem passa perto e oferece (gesto de conversa). */
+    public static void hawk(CivilianBody body, ServerLevel level, long now) {
+        body.getNavigation().stop();
+        List<net.minecraft.world.entity.LivingEntity> near = level.getEntitiesOfClass(net.minecraft.world.entity.LivingEntity.class,
+                body.getBoundingBox().inflate(6, 2, 6), e -> e != body && (e instanceof CivilianBody || e instanceof net.minecraft.world.entity.player.Player));
+        if (near.isEmpty()) { body.releaseHands(CivilianBody.HANDS_TALK); return; }
+        var o = near.get((int) Math.floorMod(now / 100, near.size()));
+        body.getLookControl().setLookAt(o.getX(), o.getEyeY(), o.getZ());
+        if ((now / 60) % 3 != 2) body.busyHands(CivilianBody.HANDS_TALK, 80);
+        else body.releaseHands(CivilianBody.HANDS_TALK);
+    }
+
     /** Para o diagnóstico de ociosos: está sentado ou conversando de propósito. */
     public static boolean busy(CivilianBody b) {
         return b.hands() == CivilianBody.HANDS_SIT || b.hands() == CivilianBody.HANDS_TALK

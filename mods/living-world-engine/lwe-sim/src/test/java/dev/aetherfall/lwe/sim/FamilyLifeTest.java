@@ -131,6 +131,36 @@ class FamilyLifeTest {
         assertEquals(2, markets, "feira uma vez por semana");
     }
 
+    /**
+     * Feira (pedido do dono): no dia de feira, a vila amiga manda um mercador (caravana com burro de carga); ele chega
+     * antes das 15h, fica na praça até as 21h e só então volta. Uma caravana por feira.
+     */
+    @Test
+    void aMerchantComesToTheFairStaysUntilEveningAndGoesHome() {
+        var p = CaravanTest.pair(11);
+        WorldSim w = p.w();
+        long day = 1;
+        while (!w.life().marketDay(p.town(), day * DAY)) day++;
+        long start = day * DAY;
+        List<SimEvents.FairMerchant> merchants = new ArrayList<>();
+        w.bus().subscribe(SimEvents.FairMerchant.class, merchants::add);
+        w.life().day(p.town(), start, new SplittableRandom(1));
+        assertEquals(1, merchants.size(), "um mercador saiu para a feira");
+        w.life().day(p.town(), start, new SplittableRandom(2));
+        assertEquals(1, merchants.size(), "só um por feira");
+        var c = w.caravans().book().all().iterator().next();
+        assertEquals(p.quarry().id(), c.home(), "veio da vila amiga");
+        // 450 blocos a 90 por hora: chega em umas 5 horas (antes das 15h, que é 9.000 ticks depois das 6h).
+        CaravanTest.travel(w, start + 200, start + 9000);
+        assertTrue(w.life().atFair(c), "chegou e está na banca antes das 15h");
+        var stall = c.position();
+        CaravanTest.travel(w, start + 9200, start + 14800);
+        assertTrue(w.life().atFair(c), "ainda na praça às 20h");
+        assertTrue(c.position().horizontalDistance(stall) < 1, "não saiu do lugar");
+        CaravanTest.travel(w, start + 15000, start + 26000);
+        assertFalse(w.caravans().book().all().contains(c), "depois das 21h voltou para casa");
+    }
+
     @Test
     void theLifeBookSurvivesSaveAndLoad() {
         LifeBook b = new LifeBook();

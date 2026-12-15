@@ -80,4 +80,7 @@ public final class SimEvents {
 
     /** Alguém saiu de mudança (fome ou refúgio) de uma vila para outra. */
     public record Migrated(long tick, UUID from, UUID to, UUID persona, String why) implements DomainEvent {}
+
+    /** Um mercador de outra vila saiu para a feira (chega antes das 15h e fica até as 21h). */
+    public record FairMerchant(long tick, UUID settlement, UUID from, UUID caravan) implements DomainEvent {}
 }

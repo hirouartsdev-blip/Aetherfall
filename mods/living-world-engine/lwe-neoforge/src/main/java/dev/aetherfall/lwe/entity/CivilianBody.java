@@ -714,9 +714,9 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
             getNavigation().moveTo(shore.x, shore.y, shore.z, 1.1);
         }
         // Preso num lago cercado de barrancos (rodadas no pack, 2026-12-15): depois de 60 s sem sair e sem ninguém
-        // vendo (32 blocos), sobe na margem, como o grupo de mineração faz. Com jogador perto, continua nadando.
+        // vendo (ver Sight), sobe na margem, como o grupo de mineração faz. Com jogador vendo, continua nadando.
         if (stuckWet >= 1200 && level() instanceof net.minecraft.server.level.ServerLevel sl
-                && sl.getNearestPlayer(getX(), getY(), getZ(), 32, false) == null) {
+                && dev.aetherfall.lwe.life.Sight.of(this).mayHop()) {
             net.minecraft.world.phys.Vec3 any = dev.aetherfall.lwe.life.VillageLeisure.nearestShore(sl, position(), 32);
             if (any != null) {
                 getNavigation().stop();
