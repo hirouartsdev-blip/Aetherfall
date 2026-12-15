@@ -12,6 +12,8 @@ public final class CombatState {
     // ---- escudo
     /** Machado desligou o escudo até este tick. */
     long shieldDisabledUntil;
+    /** Escudo no alto pelo menos até aqui (não fica subindo e descendo). */
+    long shieldUntil;
     /** Última vez que o reflexo olhou em volta (o resto do tempo usa o que viu). */
     boolean sawAim, sawProjectile, sawMelee;
     @Nullable LivingEntity shieldFacing;

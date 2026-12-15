@@ -83,6 +83,8 @@ public class RoutineStep extends ExtendedBehaviour<CivilianBody> {
             return;
         }
         Activity activity = sim.activityOf(p, gameTime);
+        // Lutando: não é hora de dormir (a luta manda; a rotina volta depois).
+        if (activity == Activity.SLEEP && dev.aetherfall.lwe.combat.CombatBrain.fighting(body)) activity = Activity.WORK;
         Optional<Settlement> home = sim.homeOf(p);
         // Alerta do vigia com a ameaça perto da vila: quem não luta corre para casa (para a cama, como de noite).
         if (activity != Activity.SLEEP && !body.isFighter() && home.isPresent()) {

@@ -21,6 +21,10 @@ public final class CombatBrain {
     public static void tick(CivilianBody b) {
         if (!(b.level() instanceof ServerLevel level)) return;
         CombatState st = b.combat;
+        // Em batalha ninguém está "dormindo": sem isso, o lutador parado na formação aparece sentado no chão (a pose
+        // de dormir sentado) e levanta toda vez que ergue o escudo.
+        if (fighting(b) && b.activity().orElse(null) == dev.aetherfall.lwe.sim.life.Activity.SLEEP)
+            b.setActivity(dev.aetherfall.lwe.sim.life.Activity.WORK);
         if (!dev.aetherfall.lwe.core.LweConfig.COMBAT_TACTICS.get()) {
             st.clearOrder();
             ShieldReflex.tick(b, st);
@@ -84,6 +88,12 @@ public final class CombatBrain {
     }
 
     /** Lutou há pouco: o alvo vale até 40 blocos (não larga o arqueiro no morro). */
+    /** Lutando agora: com alvo vivo, em formação ou numa batalha há pouco. */
+    public static boolean fighting(CivilianBody b) {
+        var t = b.getTarget();
+        return t != null && t.isAlive() || inBattle(b) || b.combat.inFormation(b.level().getGameTime());
+    }
+
     public static boolean inBattle(CivilianBody b) {
         return b.level().getGameTime() < b.combat.battleUntil;
     }
