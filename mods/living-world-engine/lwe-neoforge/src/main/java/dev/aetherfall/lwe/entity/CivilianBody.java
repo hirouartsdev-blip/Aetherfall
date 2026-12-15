@@ -203,7 +203,9 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
 
     /** Alvo que não vale manter: morto, longe, ou o NPC não luta (quem não luta foge, ver FleeDanger). */
     boolean staleTarget(LivingEntity t) {
-        return !t.isAlive() || distanceToSqr(t) > 24 * 24 || !isFighter();
+        // Atirador mira de mais longe; em batalha, ninguém larga o inimigo a 40 blocos (arqueiro no morro).
+        double leash = dev.aetherfall.lwe.combat.CombatBrain.inBattle(this) ? 40 : dev.aetherfall.lwe.combat.CombatRoles.ranged(this) ? 34 : 24;
+        return !t.isAlive() || distanceToSqr(t) > leash * leash || !isFighter();
     }
 
     /** Esquece o alvo de luta (no corpo e na memória do cérebro). */
@@ -430,6 +432,11 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
      * {@link GearTier}): a cada 2 segundos o corpo confere e troca as peças que mudaram. Quem deixa de ser armado
      * devolve tudo. Vigia com luneta na mão fica com a luneta (quem põe e tira é o posto de vigia).
      */
+    /** Põe arma e armadura agora (quem cria o corpo e precisa dele pronto na hora, como a luta encenada). */
+    public void equipNow() {
+        refreshArms();
+    }
+
     void refreshArms() {
         boolean armed = isFighter();
         var hp = getAttribute(Attributes.MAX_HEALTH);
@@ -748,7 +755,8 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
             LweServer.get().flatMap(LweServer::embodiment).ifPresent(m -> m.rebodyIfNeeded(sl, this));
             if (isRemoved()) return;
         }
-        if (tickCount % 40 == 0) refreshArms();
+        // Arma e armadura já no primeiro tick: ninguém aparece desarmado e se arma 2 s depois.
+        if (tickCount % 40 == 0 || tickCount == 1) refreshArms();
         if (tickCount % 10 == 0) tickRetreat();
         tickShield();
         if (tickCount % 20 == 0) tickLeaveWater();
@@ -1100,7 +1108,8 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
     @Override
     public BrainActivityGroup<? extends CivilianBody> getFightTasks() {
         return BrainActivityGroup.fightTasks(
-                new InvalidateAttackTarget<CivilianBody>().invalidateIf((self, target) -> !target.isAlive() || self.distanceToSqr(target) > 24 * 24),
+                new InvalidateAttackTarget<CivilianBody>().invalidateIf((self, target) -> !target.isAlive() || self.distanceToSqr(target)
+                        > (dev.aetherfall.lwe.combat.CombatBrain.inBattle(self) ? 40 * 40 : dev.aetherfall.lwe.combat.CombatRoles.ranged(self) ? 34 * 34 : 24 * 24)),
                 // O mago não corre para bater: fica a meia distância e lança magia (MageCombat).
                 // Combate tático: quem está em formação, o besteiro e o Goblin no enxame andam pelo TacticalMove.
                 new dev.aetherfall.lwe.combat.TacticalMove(),

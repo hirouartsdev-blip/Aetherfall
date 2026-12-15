@@ -23,6 +23,10 @@ public final class CombatState {
     public Formation.Role role = Formation.Role.MELEE;
     public long orderUntil;
     public boolean leader;
+    /** Vai pelo flanco (Pillager); {@link #flankDone}: já chegou e luta solto. */
+    public boolean flank, flankDone;
+    /** Lutou há pouco (até este tick): não esquece o inimigo a 40 blocos e vai atrás de quem sobrou. */
+    public long battleUntil;
 
     // ---- besteiro do grupo
     int charge;
@@ -56,6 +60,7 @@ public final class CombatState {
 
     public void clearOrder() {
         slot = null;
+        flank = false;
         shape = Formation.NONE;
         leader = false;
     }

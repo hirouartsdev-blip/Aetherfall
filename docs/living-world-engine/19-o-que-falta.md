@@ -171,6 +171,17 @@ O dono não quer guerra toda hora. Regras para todo o sistema:
 
 ---
 
+## 7b. Combate tático — ✅ FEITO (2026-12-15, ver [21](21-combate-tatico.md))
+
+- Escudo como o do jogador (contra besta mirando, flecha e golpe; machado desliga; escudo levantado deixa lento).
+- Formações de Villagers e Pillagers: parede de escudos, roda, tartaruga, cerco, flanco e recuo em ordem; atiradores
+  de longe, no alto e em fogo contra fogo.
+- Goblins em bando (enxame, fuga, provocação, catam itens) e Ogros brutos (investida, golpe em área).
+- Simply Swords opcional: armas por facção e patente, arma única do Campeão, habilidades nos NPCs.
+- Falta: teste com o pack inteiro; armas saindo do estoque da vila (economia); ver o efeito das armas únicas na tela.
+
+---
+
 ## 8. Integração com Ice and Fire (nova, grande)
 
 **O que tem no pack (conferido no jar em 2026-12-14):**
