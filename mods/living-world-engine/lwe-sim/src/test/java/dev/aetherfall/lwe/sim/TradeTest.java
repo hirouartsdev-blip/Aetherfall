@@ -73,6 +73,36 @@ class TradeTest {
         assertTrue(s.ledger().toString().length() >= 0);
     }
 
+    static final Key EMERALD = Key.of("minecraft", "emerald");
+
+    @Test
+    void theVillagePaysInEmeraldsFirstAndGoodsForTheRest() {
+        WorldSim w = world(11, tent(Optional.of(SettlementTier.VILLAGE)));
+        Settlement s = goblins(w, 0);
+        w.stockIn(s, EMERALD, 5, StockReason.ADMIN, 0); // guarda 2, pode gastar 3 (36 pontos)
+        Settlement m = merchants(w, 600);
+        var visit = w.traderVisit(s, 24000).orElseThrow();
+        // 22 pontos: 1 esmeralda (12) e 10 troncos.
+        assertEquals(1, visit.paid().getOrDefault(EMERALD, 0), "pagou primeiro em esmeralda: " + visit.paid());
+        assertEquals(4, s.stockpile().count(EMERALD));
+        assertEquals(90, s.stockpile().count(LOG), "o resto em troncos: " + visit.paid());
+        assertEquals(1, m.stockpile().count(EMERALD), "a esmeralda foi para a vila do comerciante");
+    }
+
+    @Test
+    void theTraderBuysSurplusWithEmeraldsFromHisVillage() {
+        WorldSim w = world(12, tent(Optional.of(SettlementTier.VILLAGE)));
+        Settlement s = goblins(w, 0);
+        Settlement m = merchants(w, 600);
+        w.stockIn(m, EMERALD, 10, StockReason.ADMIN, 0);
+        var visit = w.traderVisit(s, 24000).orElseThrow();
+        // Pagou 22 troncos; sobram 46 vendáveis (100 − 32 guardados − 22): 3 esmeraldas por 36 troncos.
+        assertEquals(3, s.stockpile().count(EMERALD), "vendeu sobras por esmeraldas: " + visit.bought());
+        assertEquals(42, s.stockpile().count(LOG));
+        assertEquals(7, m.stockpile().count(EMERALD));
+        assertEquals(58, m.stockpile().count(LOG), "22 do pagamento + 36 comprados");
+    }
+
     @Test
     void noTraderWithoutAMerchantVillageNearOrInPeace() {
         WorldSim w = world(2, tent(Optional.empty()));
