@@ -63,6 +63,8 @@ public final class LweConfig {
     public static final ModConfigSpec.IntValue FOUNDING_PLAYER_MAX;
     /** Teto de povoados por região (item 2.4). */
     public static final ModConfigSpec.IntValue FOUNDING_REGION_SIZE, FOUNDING_MAX_PER_REGION;
+    /** Vilas que já existiam no mundo entram no sistema. */
+    public static final ModConfigSpec.BooleanValue FOUNDING_ADOPT;
     /** Só para servidor de teste: comando /lwe testplayer. */
     public static final ModConfigSpec.BooleanValue DEBUG_TEST_PLAYERS;
     public static final ModConfigSpec.IntValue ENGAGE_LEASH;
@@ -101,6 +103,9 @@ public final class LweConfig {
         FOUNDING_MAX_PER_REGION = b.comment("Máximo de povoados (ruínas contam) numa região: o servidor não lota onde os jogadores ficam.",
                 "Povoados criados por comando também contam, mas o comando não é barrado.")
                 .defineInRange("maxPerRegion", 4, 1, 100);
+        FOUNDING_ADOPT = b.comment("Vilas que já existiam no mundo (geradas antes do mod) entram no sistema: viram povoados, os villagers",
+                        "ganham memória e profissão e continuam sendo eles mesmos (nada é quebrado nem duplicado).")
+                .define("adoptOldVillages", true);
         b.pop();
 
         b.comment("Guerra em terra entre assentamentos").push("war");

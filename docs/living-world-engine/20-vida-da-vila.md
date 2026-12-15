@@ -64,6 +64,28 @@ de visão (`life/Sight.java`):
   no lugar — sair do lago preso, passar o penhasco no caminho da mina, da caravana ou da mudança.
 - **Jogador vendo**: só anda pelo caminho, de verdade.
 
+### Vilas que já existiam no mundo (resposta do dono, 2026-12-15)
+Quando o mod entra num mundo que já existe, as vilas do Minecraft (e as de mods marcadas como vila) **entram no
+sistema** quando um jogador chega perto (`world/VillageAdopter.java`):
+- A vila vira um povoado com nome e facção (Villagers).
+- **Cada villager do jogo vira morador**: ganha memória, nome (o que ele já tinha, se tinha), facção e a profissão
+  mais parecida (fazendeiro → fazendeiro, pescador → pescador, pastor e curtidor → criador, açougueiro → cozinheiro,
+  armeiro/ferreiros → ferreiro, pedreiro → construtor, bibliotecário/cartógrafo/clérigo → comerciante; os outros →
+  coletor). **O próprio villager continua sendo o corpo dele**: as trocas, a casa e a cama de sempre. O mod não cria
+  outro corpo, então nada é duplicado.
+- **Nenhum bloco é mexido.** As camas das casas que o jogo gerou contam como camas da vila e as casas contam para o
+  nível. Obras novas só vão para terreno natural, nunca em cima das casas antigas.
+- A vila ganha a reserva de comida de um povoado recém-fundado.
+- Villager que morre vira morte na simulação (e túmulo); villager que nasce depois entra como morador. Villager
+  nativo não sai em grupo de mineração (o corpo dele é o do jogo, que fica na vila).
+- Vila sem ninguém (todos viraram zumbi) entra como ruína, que um grupo novo pode ocupar.
+- Desliga com `founding.adoptOldVillages = false`.
+
+Testado num mundo criado num servidor **sem mod nenhum** (Minecraft 1.21.1 puro, semente 12345, vila em -144, -832,
+5 villagers) e depois aberto com o mod: a vila virou "Trigal" com 5 moradores, 4 camas e 60 pães; continuaram 5
+villagers e nenhum corpo do mod; ao matar um villager, a Persona morreu e a vila ganhou 1 túmulo; depois de reiniciar,
+nada foi adotado de novo nem duplicado.
+
 ### Crescer e encolher (item 2.4)
 - **Fome**: vila com menos de meio dia de comida perde um morador por dia para a vila amiga (mesma facção, senão mesma
   civilização) mais perto, com cama e comida, até 2.000 blocos. Ele **vai andando** (com corpo perto de jogador, anda de

@@ -123,7 +123,9 @@ public final class MiningService {
         if (book.from(home.id()).isPresent()) return Optional.empty();
         List<Persona> free = new ArrayList<>();
         for (UUID id : home.residentList()) {
-            sim.personas().get(id).filter(Persona::alive).filter(p -> !sim.isAway(p.id())).ifPresent(free::add);
+            // Criança não minera; villager nativo (vila antiga adotada) tem o próprio corpo do jogo, que fica na vila.
+            sim.personas().get(id).filter(Persona::alive).filter(p -> !sim.isAway(p.id()))
+                    .filter(p -> !sim.life().isChild(p, now) && !sim.life().book().isNative(p.id())).ifPresent(free::add);
         }
         List<Persona> workers = new ArrayList<>();
         for (WorkKind kind : List.of(WorkKind.GATHER, WorkKind.HAUL)) {

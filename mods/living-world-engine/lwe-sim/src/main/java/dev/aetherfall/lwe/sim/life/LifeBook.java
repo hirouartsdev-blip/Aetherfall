@@ -92,6 +92,28 @@ public final class LifeBook {
         ).apply(i, Fair::new));
     }
 
+    /**
+     * Vila do Minecraft que já existia no mundo e entrou no sistema (adoção): a estrutura (pelo chunk onde ela começa),
+     * as camas e casas que ela já tinha. As casas não viram obra: continuam como o jogo as gerou.
+     */
+    public record Adopted(UUID settlement, long structure, int beds, int houses, long tick) {
+        public static final Codec<Adopted> CODEC = RecordCodecBuilder.create(i -> i.group(
+                Codecs.UUID_CODEC.fieldOf("settlement").forGetter(Adopted::settlement),
+                Codec.LONG.fieldOf("structure").forGetter(Adopted::structure),
+                Codec.INT.optionalFieldOf("beds", 0).forGetter(Adopted::beds),
+                Codec.INT.optionalFieldOf("houses", 0).forGetter(Adopted::houses),
+                Codec.LONG.optionalFieldOf("tick", 0L).forGetter(Adopted::tick)
+        ).apply(i, Adopted::new));
+    }
+
+    /** Morador nativo: a Persona cujo corpo é um villager do próprio jogo (não ganha corpo do mod: nada duplicado). */
+    public record Native(UUID persona, UUID entity) {
+        public static final Codec<Native> CODEC = RecordCodecBuilder.create(i -> i.group(
+                Codecs.UUID_CODEC.fieldOf("persona").forGetter(Native::persona),
+                Codecs.UUID_CODEC.fieldOf("entity").forGetter(Native::entity)
+        ).apply(i, Native::new));
+    }
+
     private record Mourning(UUID persona, long until) {
         static final Codec<Mourning> CODEC = RecordCodecBuilder.create(i -> i.group(
                 Codecs.UUID_CODEC.fieldOf("persona").forGetter(Mourning::persona),
@@ -107,8 +129,10 @@ public final class LifeBook {
             Festival.CODEC.listOf().optionalFieldOf("festivals", List.of()).forGetter(b -> b.festivals),
             Mourning.CODEC.listOf().optionalFieldOf("mourning", List.of()).forGetter(b -> b.mourning.entrySet().stream()
                     .map(e -> new Mourning(e.getKey(), e.getValue())).toList()),
-            Fair.CODEC.listOf().optionalFieldOf("fairs", List.of()).forGetter(b -> b.fairs)
-    ).apply(i, (graves, couples, parents, migrations, festivals, mourning, fairs) -> {
+            Fair.CODEC.listOf().optionalFieldOf("fairs", List.of()).forGetter(b -> b.fairs),
+            Adopted.CODEC.listOf().optionalFieldOf("adopted", List.of()).forGetter(b -> List.copyOf(b.adopted.values())),
+            Native.CODEC.listOf().optionalFieldOf("natives", List.of()).forGetter(b -> List.copyOf(b.natives.values()))
+    ).apply(i, (graves, couples, parents, migrations, festivals, mourning, fairs, adopted, natives) -> {
         LifeBook b = new LifeBook();
         b.graves.addAll(graves);
         b.couples.addAll(couples);
@@ -117,6 +141,8 @@ public final class LifeBook {
         b.festivals.addAll(festivals);
         mourning.forEach(m -> b.mourning.put(m.persona(), m.until()));
         b.fairs.addAll(fairs);
+        adopted.forEach(a -> b.adopted.put(a.settlement(), a));
+        natives.forEach(n -> { b.natives.put(n.persona(), n); b.nativeByEntity.put(n.entity(), n.persona()); });
         return b;
     }));
 
@@ -127,6 +153,43 @@ public final class LifeBook {
     private final List<Festival> festivals = new ArrayList<>();
     private final Map<UUID, Long> mourning = new HashMap<>();
     private final List<Fair> fairs = new ArrayList<>();
+    private final Map<UUID, Adopted> adopted = new HashMap<>();
+    private final Map<UUID, Native> natives = new HashMap<>();
+    private final Map<UUID, UUID> nativeByEntity = new HashMap<>();
+
+    // ------------------------------------------------------------------ vilas antigas adotadas
+
+    public java.util.Collection<Adopted> adopted() { return Collections.unmodifiableCollection(adopted.values()); }
+
+    public Optional<Adopted> adoptedOf(UUID settlement) { return Optional.ofNullable(adopted.get(settlement)); }
+
+    public boolean structureAdopted(long structure) {
+        return adopted.values().stream().anyMatch(a -> a.structure() == structure);
+    }
+
+    public void adopt(Adopted a) { adopted.put(a.settlement(), a); }
+
+    /** Camas a mais (achadas de novo, por exemplo quando o jogador põe cama numa casa da vila antiga). */
+    public void updateAdopted(UUID settlement, int beds, int houses) {
+        Adopted a = adopted.get(settlement);
+        if (a != null) adopted.put(settlement, new Adopted(settlement, a.structure(), beds, houses, a.tick()));
+    }
+
+    public void addNative(UUID persona, UUID entity) {
+        natives.put(persona, new Native(persona, entity));
+        nativeByEntity.put(entity, persona);
+    }
+
+    public boolean isNative(UUID persona) { return natives.containsKey(persona); }
+
+    public Optional<UUID> nativeEntity(UUID persona) { return Optional.ofNullable(natives.get(persona)).map(Native::entity); }
+
+    public Optional<UUID> personaOfEntity(UUID entity) { return Optional.ofNullable(nativeByEntity.get(entity)); }
+
+    public void forgetNative(UUID persona) {
+        Native n = natives.remove(persona);
+        if (n != null) nativeByEntity.remove(n.entity());
+    }
 
     // ------------------------------------------------------------------ feira
 

@@ -79,6 +79,7 @@ public final class LifeService {
             sim.bus().publish(new SimEvents.Funeral(now, s.id(), p.id(), p.name()));
         }
         book().forgetDead(p.id());
+        book().forgetNative(p.id());
     }
 
     /** Quem chora: o par, pais e filhos, e dois amigos (os de nome mais parecido com o dele na roda da vila). */

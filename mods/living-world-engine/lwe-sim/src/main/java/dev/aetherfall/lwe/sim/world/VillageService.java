@@ -84,6 +84,8 @@ public final class VillageService {
             done.add(p.def().function());
             if (p.def().function() == BuildingFunction.HOUSING) houses++;
         }
+        // Vila antiga adotada: as casas que o jogo já tinha gerado contam (ver LifeBook.Adopted).
+        houses += sim.life().book().adoptedOf(s.id()).map(a -> a.houses()).orElse(0);
         if (houses < tier.houses()) missing.add(houses + "/" + tier.houses() + " casas");
         // Um prédio que a espécie não sabe construir (nenhuma planta dela) não é cobrado: a vila não pode travar
         // num nível por falta de uma planta que não existe no servidor.
@@ -236,7 +238,7 @@ public final class VillageService {
             BuildingPlan p = sim.blueprints().plan(b.plan()).orElse(null);
             if (p != null && p.usable(b) && p.def().function() == BuildingFunction.HOUSING) beds += p.beds();
         }
-        return beds;
+        return beds + sim.life().book().adoptedOf(s.id()).map(a -> a.beds()).orElse(0); // casas da vila antiga
     }
 
     /** Chance de chegar alguém hoje: casa nova e vazia atrai gente mais depressa. */

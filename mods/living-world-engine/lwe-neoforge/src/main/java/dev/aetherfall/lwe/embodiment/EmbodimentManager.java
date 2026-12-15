@@ -64,7 +64,14 @@ public final class EmbodimentManager {
      */
     private static java.util.function.Predicate<UUID> placedElsewhere = id -> false;
 
-    public static void placedElsewhere(java.util.function.Predicate<UUID> test) { placedElsewhere = test; }
+    /**
+     * Junta mais uma regra de "o corpo desta Persona é posto por outro" (naves, villagers nativos de vila antiga...).
+     * Cada chamada soma à anterior: uma não apaga a outra.
+     */
+    public static synchronized void placedElsewhere(java.util.function.Predicate<UUID> test) {
+        java.util.function.Predicate<UUID> before = placedElsewhere;
+        placedElsewhere = id -> before.test(id) || test.test(id);
+    }
     private long spawned, despawned, unloaded, skippedUnloadedChunk;
 
     public EmbodimentManager(MinecraftServer server, WorldSim sim, BudgetScheduler scheduler) {

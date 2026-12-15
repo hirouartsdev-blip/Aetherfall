@@ -37,6 +37,9 @@ public final class TestPlayers {
         net.neoforged.neoforge.network.registration.NetworkRegistry.configureMockConnection(connection);
         server.getPlayerList().placeNewPlayer(connection, p, cookie);
         p.teleportTo(level, at.x, at.y, at.z, 0, 0);
+        // A conexão falsa não roda o tick de movimento do jogador: sem isto o mapa carregado continua em volta do
+        // ponto de nascimento, não de onde ele está (achado no teste da vila antiga, 2026-12-15).
+        level.getChunkSource().move(p);
         p.getAbilities().invulnerable = true;
         p.getAbilities().mayfly = true;
         p.getAbilities().flying = true;

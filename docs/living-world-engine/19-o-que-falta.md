@@ -279,7 +279,7 @@ Iron's jogam poções.
 
 ## 11. Decisões que só o dono pode tomar
 
-1. Vilas antigas do mapa entram no sistema quando o mod é instalado num mundo velho?
+1. ✅ Respondido (2026-12-15): sim, vilas antigas entram no sistema (feito, ver [20](20-vida-da-vila.md)).
 2. O mod passa a usar os Villagers e Pillagers do próprio jogo em vez de criar os dele?
 3. D3: Ogros próprios substituem os do Kings and Monsters?
 4. Naves sem munição: recuar ou abordar?

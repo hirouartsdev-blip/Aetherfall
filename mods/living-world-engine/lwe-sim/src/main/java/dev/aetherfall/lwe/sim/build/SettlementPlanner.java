@@ -32,7 +32,12 @@ public final class SettlementPlanner {
 
     /** A necessidade mais urgente, se houver. */
     public static Optional<Need> need(Settlement s, Blueprints bp, int residents, Key species) {
-        int beds = 0;
+        return need(s, bp, residents, species, 0);
+    }
+
+    /** {@code extraBeds}: camas que já existiam (casas de uma vila antiga adotada). */
+    public static Optional<Need> need(Settlement s, Blueprints bp, int residents, Key species, int extraBeds) {
+        int beds = extraBeds;
         boolean has[] = new boolean[BuildingFunction.values().length];
         for (Building b : s.buildings()) {
             BuildingPlan p = bp.plan(b.plan()).orElse(null);

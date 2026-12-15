@@ -161,6 +161,27 @@ class FamilyLifeTest {
         assertFalse(w.caravans().book().all().contains(c), "depois das 21h voltou para casa");
     }
 
+    /** Vila antiga adotada: as camas e casas que o jogo já tinha contam para a vila (e vão no save). */
+    @Test
+    void anAdoptedVillageCountsTheBedsAndHousesItAlreadyHad() {
+        WorldSim w = VillageTest.world(12);
+        Settlement s = village(w, 3, 0);
+        assertEquals(0, w.villages().beds(s));
+        w.life().book().adopt(new LifeBook.Adopted(s.id(), 42L, 7, 4, 0));
+        assertEquals(7, w.villages().beds(s), "as camas das casas antigas contam");
+        assertFalse(w.villages().check(s, dev.aetherfall.lwe.sim.settlement.SettlementTier.HAMLET).missing().stream()
+                .anyMatch(m -> m.contains("casas")), "as casas antigas contam para o nível");
+        UUID native0 = s.residentList().get(0), entity = UUID.randomUUID();
+        w.life().book().addNative(native0, entity);
+        var json = LifeBook.CODEC.encodeStart(JsonOps.INSTANCE, w.life().book()).getOrThrow();
+        LifeBook back = LifeBook.CODEC.parse(JsonOps.INSTANCE, json).getOrThrow();
+        assertTrue(back.structureAdopted(42L));
+        assertEquals(Optional.of(native0), back.personaOfEntity(entity), "o villager do jogo continua ligado à Persona");
+        // Nativo não vai minerar (o corpo dele é o villager do jogo, que não sai da vila).
+        w.killPersona(w.personas().get(native0).orElseThrow(), 10);
+        assertFalse(w.life().book().isNative(native0), "morreu: deixa de ser nativo");
+    }
+
     @Test
     void theLifeBookSurvivesSaveAndLoad() {
         LifeBook b = new LifeBook();

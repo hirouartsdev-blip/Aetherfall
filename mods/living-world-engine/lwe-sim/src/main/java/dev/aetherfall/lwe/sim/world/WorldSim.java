@@ -1069,7 +1069,8 @@ public final class WorldSim {
         Optional<Key> species = dominantSpecies(s);
         if (species.isEmpty()) return "ninguém vivo";
         int alive = (int) s.residentList().stream().filter(id -> data.personas.get(id).filter(Persona::alive).isPresent()).count();
-        var need = dev.aetherfall.lwe.sim.build.SettlementPlanner.need(s, blueprints, alive, species.get());
+        var need = dev.aetherfall.lwe.sim.build.SettlementPlanner.need(s, blueprints, alive, species.get(),
+                life.book().adoptedOf(s.id()).map(a -> a.beds()).orElse(0)); // camas das casas de vila antiga
         if (need.isEmpty()) return "nada a construir";
         var f = need.get().function();
         SettlementEconomy econ = economyOf(s);
