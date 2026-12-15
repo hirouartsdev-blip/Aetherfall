@@ -49,7 +49,7 @@ public final class WoodCutter {
     public static final float MAX_YOUNG_FRACTION = 0.30f;
     static final int TREES_PER_PASS = 2;
     /** Chunks vasculhados por inteiro (256 colunas) a cada passada, por assentamento. */
-    static final int CHUNKS_PER_SCAN = 3;
+    static final int CHUNKS_PER_SCAN = 1; // 3 dava picos de até 65 ms no pack (rodada de 2026-12-15)
     /** Árvores conhecidas guardadas por assentamento (as mais perto do centro ficam). */
     static final int MAX_KNOWN = 512;
     static final int CORE = 8;

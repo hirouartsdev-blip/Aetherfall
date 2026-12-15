@@ -662,11 +662,16 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
      * Ninguém fica boiando (bug 18-2): quem está na água há mais de 3 segundos sem estar pescando, numa corda ou montado
      * vai para o chão seco mais perto (até 8 blocos). Roda uma vez por segundo.
      */
+    /** Ticks seguidos na água sem conseguir sair (para o último recurso de {@link #tickLeaveWater}). */
+    private int stuckWet;
+
     private void tickLeaveWater() {
         if (!isInWater() || fishing != null || onRope() || getVehicle() != null) {
             wetTicks = 0;
+            stuckWet = 0;
             return;
         }
+        stuckWet += 20; // chamado uma vez por segundo
         if ((wetTicks += 20) < 60 || getNavigation().isInProgress() && wetTicks < 200) return;
         net.minecraft.core.BlockPos here = blockPosition(), best = null;
         double bestD = Double.MAX_VALUE;
@@ -690,6 +695,18 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
             net.tslat.smartbrainlib.util.BrainUtils.setMemory(this, net.minecraft.world.entity.ai.memory.MemoryModuleType.WALK_TARGET,
                     new net.minecraft.world.entity.ai.memory.WalkTarget(shore, 1.1f, 0));
             getNavigation().moveTo(shore.x, shore.y, shore.z, 1.1);
+        }
+        // Preso num lago cercado de barrancos (rodadas no pack, 2026-12-15): depois de 60 s sem sair e sem ninguém
+        // vendo (32 blocos), sobe na margem, como o grupo de mineração faz. Com jogador perto, continua nadando.
+        if (stuckWet >= 1200 && level() instanceof net.minecraft.server.level.ServerLevel sl
+                && sl.getNearestPlayer(getX(), getY(), getZ(), 32, false) == null) {
+            net.minecraft.world.phys.Vec3 any = dev.aetherfall.lwe.life.VillageLeisure.nearestShore(sl, position(), 32);
+            if (any != null) {
+                getNavigation().stop();
+                teleportTo(any.x, any.y, any.z);
+                dev.aetherfall.lwe.LivingWorld.LOG.debug("Living World: {} saiu do lago preso para a margem em {}", getName().getString(), any);
+            }
+            stuckWet = 0;
         }
         if (wetTicks >= 200) wetTicks = 60;
     }
