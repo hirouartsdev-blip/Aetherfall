@@ -94,6 +94,7 @@ public final class WorldSim {
     private final WarService war;
     private final MiningService mining;
     private final VillageService villages = new VillageService(this);
+    private final LifeService life = new LifeService(this);
     private final dev.aetherfall.lwe.sim.magic.MagicService magic = new dev.aetherfall.lwe.sim.magic.MagicService(this);
     private final TradeService trade = new TradeService(this);
 
@@ -141,10 +142,12 @@ public final class WorldSim {
     public WarService war() { return war; }
     public MiningService mining() { return mining; }
     public VillageService villages() { return villages; }
+    /** Família, túmulos, mudanças, feira e festas. */
+    public LifeService life() { return life; }
     public dev.aetherfall.lwe.sim.magic.MagicService magic() { return magic; }
     /** Se a Persona está fora de casa (numa tropa ou num grupo de mineração). */
     public boolean isAway(UUID persona) {
-        return war.bandOf(persona).isPresent() || mining.of(persona).isPresent();
+        return war.bandOf(persona).isPresent() || mining.of(persona).isPresent() || life.migrating(persona);
     }
     /** Se a Persona tem corpo no mundo agora. */
     public boolean isEmbodied(UUID persona) { return embodied.test(persona); }
@@ -189,6 +192,7 @@ public final class WorldSim {
 
     public void killPersona(Persona p, long now) {
         if (!p.alive()) return;
+        life.died(p, now);
         data.personas.kill(p);
         data.communities.forget(p.id());
         data.rumors.forgetPersona(p.id());
@@ -586,8 +590,9 @@ public final class WorldSim {
     }
 
     public Activity activityOf(Persona p, long now) {
-        return Routine.decide(scheduleOf(p), p.needs(), Routine.hourOf(dayTime.applyAsLong(now)),
-                Routine.personalShift(p.id()), hasFood(p));
+        int hour = Routine.hourOf(dayTime.applyAsLong(now));
+        Activity base = Routine.decide(scheduleOf(p), p.needs(), hour, Routine.personalShift(p.id()), hasFood(p));
+        return life.adjust(p, base, hour, now); // festa, feira, criança brincando
     }
 
     /**
@@ -744,7 +749,9 @@ public final class WorldSim {
         SettlementEconomy.Report r = econ.hour(s.farm(), s.buildings(), stockOf(s, now), s.survey(), demandOf(s), labor, alive,
                 dailyFoodPoints(), now, random);
         applyBuildings(s);
+        life.hour(now); // quem estava de mudança e chegou
         if (!s.abandoned() && now / SimTime.TICKS_PER_DAY != (now - 1000) / SimTime.TICKS_PER_DAY) {
+            life.day(s, now, random);
             villages.day(s, now, random);
             trade.day(s, now);
             makeRoom(s, now);

@@ -30,13 +30,15 @@ public final class WorldData {
             DiplomacyTable.CODEC.optionalFieldOf("diplomacy").forGetter(w -> java.util.Optional.of(w.diplomacy)),
             dev.aetherfall.lwe.sim.war.WarBook.CODEC.optionalFieldOf("war").forGetter(w -> java.util.Optional.of(w.war)),
             dev.aetherfall.lwe.sim.work.ExpeditionBook.CODEC.optionalFieldOf("expeditions").forGetter(w -> java.util.Optional.of(w.expeditions)),
-            dev.aetherfall.lwe.sim.economy.TradeBook.CODEC.optionalFieldOf("trade").forGetter(w -> java.util.Optional.of(w.trade))
-    ).apply(i, (seed, personas, comm, rumors, decrees, dipl, war, exp, trade) -> {
+            dev.aetherfall.lwe.sim.economy.TradeBook.CODEC.optionalFieldOf("trade").forGetter(w -> java.util.Optional.of(w.trade)),
+            dev.aetherfall.lwe.sim.life.LifeBook.CODEC.optionalFieldOf("life").forGetter(w -> java.util.Optional.of(w.life))
+    ).apply(i, (seed, personas, comm, rumors, decrees, dipl, war, exp, trade, life) -> {
         WorldData w = new WorldData(seed, comm.orElseGet(Communities::new), rumors.orElseGet(RumorBook::new),
                 new ArrayList<>(decrees), dipl.orElseGet(DiplomacyTable::new),
                 war.orElseGet(dev.aetherfall.lwe.sim.war.WarBook::new),
                 exp.orElseGet(dev.aetherfall.lwe.sim.work.ExpeditionBook::new));
         trade.ifPresent(t -> w.trade = t);
+        life.ifPresent(l -> w.life = l);
         for (Persona p : personas) w.personas.restore(p);
         return w;
     }));
@@ -52,6 +54,8 @@ public final class WorldData {
     final dev.aetherfall.lwe.sim.war.WarBook war;
     final dev.aetherfall.lwe.sim.work.ExpeditionBook expeditions;
     dev.aetherfall.lwe.sim.economy.TradeBook trade = new dev.aetherfall.lwe.sim.economy.TradeBook();
+    /** Túmulos, casais, filhos, mudanças e festas (vida da vila, itens 2.2 e 2.4). */
+    dev.aetherfall.lwe.sim.life.LifeBook life = new dev.aetherfall.lwe.sim.life.LifeBook();
 
     private WorldData(long seed, Communities communities, RumorBook rumors, List<Decree> decrees, DiplomacyTable diplomacy,
                       dev.aetherfall.lwe.sim.war.WarBook war, dev.aetherfall.lwe.sim.work.ExpeditionBook expeditions) {
