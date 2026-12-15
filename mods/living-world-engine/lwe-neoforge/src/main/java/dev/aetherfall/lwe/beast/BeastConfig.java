@@ -16,6 +16,8 @@ public final class BeastConfig {
     public static final ModConfigSpec.DoubleValue MAX_DEAD_SHARE;
     public static final ModConfigSpec.BooleanValue REBUILD;
     public static final ModConfigSpec.IntValue ALARM_RANGE;
+    public static final ModConfigSpec.DoubleValue SHIP_HUNT;
+    public static final ModConfigSpec.IntValue SHIP_REST_MINUTES;
     public static final ModConfigSpec.EnumValue<ManaRule> MAGE_MANA;
 
     /** Como a mana dos magos NPC volta. Padrão FAST (o dono não quer NPC levando 8 horas para recarregar). */
@@ -39,6 +41,11 @@ public final class BeastConfig {
                 .define("rebuild", true);
         ALARM_RANGE = b.comment("A quantos blocos além do raio da vila uma fera acordada faz tocar o sino.")
                 .defineInRange("alarmRange", 64, 8, 256);
+        SHIP_HUNT = b.comment("Chance, a cada 10 segundos, de um dragão selvagem crescido perto de uma nave tripulada mergulhar contra ela.",
+                        "0 = dragões nunca atacam naves sozinhos.")
+                .defineInRange("dragonsHuntShips", 0.2, 0.0, 1.0);
+        SHIP_REST_MINUTES = b.comment("Minutos de sossego de uma nave depois de um dragão atacá-la.")
+                .defineInRange("shipRestMinutes", 8, 0, 1440);
         b.pop();
         b.comment("Magos NPC (Iron's Spells).").push("mages");
         MAGE_MANA = b.comment("Como a mana dos magos volta. FAST (padrão, pedido do dono) = rápida, alguns pontos por segundo:",
@@ -66,6 +73,9 @@ public final class BeastConfig {
         dev.aetherfall.lwe.LivingWorld.LOG.info("Living World: mana dos magos {}", rule == dev.aetherfall.lwe.sim.magic.ManaPool.Rule.SCARCE
                 ? "na regra do jogador (8 horas para encher)" : "rápida");
     }
+
+    static double shipHuntChance() { return !SPEC.isLoaded() ? 0.2 : ENABLED.get() ? SHIP_HUNT.get() : 0; }
+    static long shipRestTicks() { return 20L * 60 * (SPEC.isLoaded() ? SHIP_REST_MINUTES.get() : 8); }
 
     static boolean enabled() { return !SPEC.isLoaded() || ENABLED.get(); }
     static boolean rebuild() { return !SPEC.isLoaded() || REBUILD.get(); }

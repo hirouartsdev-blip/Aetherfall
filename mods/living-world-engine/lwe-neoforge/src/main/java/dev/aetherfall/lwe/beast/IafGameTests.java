@@ -111,4 +111,60 @@ public final class IafGameTests {
         }
         h.succeed();
     }
+
+    @GameTest(template = "empty", timeoutTicks = 100)
+    public static void aFactionDragonPatrolsHomeAndFightsTheVillagesEnemy(GameTestHelper h) {
+        var sim = LweServer.get().flatMap(LweServer::sim).orElseThrow();
+        var bodies = LweServer.get().flatMap(LweServer::embodiment).orElseThrow();
+        var world = BeastWorld.get().orElseThrow();
+        Vec3 home = Vec3.atBottomCenterOf(h.absolutePos(new BlockPos(1, FLOOR, 1)));
+        Settlement s = new Settlement(UUID.randomUUID(), "Capital do dragão", Optional.of(Key.lwe("merchant_guild")),
+                DimensionKeys.location(h.getLevel(), home), 16, List.of(), Optional.empty());
+        sim.communities().addSettlement(s);
+        Persona p = sim.createPersona("Guarda", Key.lwe("villager"), s.faction(), DimensionKeys.location(h.getLevel(), home),
+                h.getLevel().getGameTime()).orElseThrow();
+        sim.moveIn(s, p);
+        bodies.pin(p.id());
+        CivilianBody villager = (CivilianBody) bodies.embody(h.getLevel(), p).orElseThrow();
+        long now = h.getLevel().getGameTime();
+        // Chocou há 8 dias: estágio 2.
+        var d = world.threats().giveDragon(s, "fire", "red", now, now - dev.aetherfall.lwe.sim.time.SimTime.daysToTicks(8));
+        net.minecraft.world.entity.Mob dragon = null;
+        var zombie = h.spawn(net.minecraft.world.entity.EntityType.ZOMBIE, new BlockPos(6, FLOOR, 6));
+        try {
+            FactionDragons.tick(h.getLevel(), s, d, now);
+            h.assertTrue(d.entity.isPresent(), "o dragão da vila não apareceu");
+            dragon = (net.minecraft.world.entity.Mob) h.getLevel().getEntity(d.entity.get());
+            h.assertTrue(dragon instanceof TamableAnimal t && t.isTame(), "o dragão da vila não é domado");
+            h.assertTrue(!villager.isThreat(dragon) && !Beasts.active(dragon), "o próprio dragão assusta a vila");
+            h.assertTrue(Integer.valueOf(1).equals(dragon.getClass().getField("hiroTamedMode").get(dragon)), "não está em patrulha");
+            h.assertTrue(DimensionKeys.blockPos(s.center()).equals(dragon.getClass().getField("hiroHomePatrolCenter").get(dragon)),
+                    "a patrulha não é na vila");
+            h.assertTrue(Beasts.power(dragon) >= 0.6f, "o dragão não cresceu para o estágio 2: " + Beasts.power(dragon));
+            dragon.setNoAi(true);
+            // O sino toca: o dragão vai para cima do inimigo.
+            long t = (now / 20 + 1) * 20;
+            dev.aetherfall.lwe.build.Lookout.raise(s, zombie.position(), t);
+            FactionDragons.tick(h.getLevel(), s, d, t);
+            h.assertTrue(dragon.getTarget() == zombie, "o dragão não atacou o inimigo da vila: " + dragon.getTarget());
+            // Morreu: a facção perde o dragão.
+            dragon.hurt(h.getLevel().damageSources().genericKill(), Float.MAX_VALUE);
+            if (dragon.isAlive() && !Boolean.TRUE.equals(dragon.getClass().getMethod("isModelDead").invoke(dragon))) dragon.kill();
+            FactionDragons.tick(h.getLevel(), s, d, t + 1);
+            h.assertTrue(d.dead, "a morte do dragão da vila não foi registrada (vivo " + dragon.isAlive() + ", vida " + dragon.getHealth()
+                    + ", removido " + dragon.getRemovalReason() + ", corpo " + dragon.getClass().getMethod("isModelDead").invoke(dragon) + ")");
+        } catch (ReflectiveOperationException ex) {
+            throw new AssertionError("API do Ice and Fire mudou: " + ex);
+        } finally {
+            if (dragon != null) dragon.discard();
+            zombie.discard();
+            bodies.unpin(p.id());
+            villager.discard();
+            sim.killPersona(p, 0);
+            sim.personas().remove(p.id());
+            world.threats().book().forgetSettlement(s.id());
+            sim.communities().removeSettlement(s.id());
+        }
+        h.succeed();
+    }
 }

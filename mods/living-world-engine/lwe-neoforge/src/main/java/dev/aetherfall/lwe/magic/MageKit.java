@@ -15,7 +15,7 @@ import java.util.Map;
 /**
  * Roupa e cajado do mago. Com o Iron's Spells, quem tem corpo de jogador (Villager, Pillager, humano) veste as roupas
  * de mago do Iron's: Aprendiz e Iniciado, a do mago andarilho; do grau Mago em diante, a da escola da primeira magia
- * que aprendeu. Goblin e Ogro só levam o cajado (as roupas do Iron's não servem no corpo deles). Sem o Iron's, o mago
+ * que aprendeu. O cajado sai de todos os instalados ({@link IronsStaffs}): mais raro com o grau, com a cara da escola. Goblin e Ogro só levam o cajado (as roupas do Iron's não servem no corpo deles). Sem o Iron's, o mago
  * leva uma vara de blaze e sem armadura.
  */
 public final class MageKit {
@@ -36,7 +36,10 @@ public final class MageKit {
         Circle circle = persona == null ? Circle.APPRENTICE : Circle.of(persona.grimoire().arcana());
         String school = persona == null ? "" : b.sim().flatMap(w -> persona.grimoire().spells().stream().findFirst()
                 .flatMap(id -> w.magic().spell(id))).map(s -> s.school()).orElse("");
-        Item staff = item(circle.ordinal() >= Circle.MASTER.ordinal() ? "irons_spellbooks:graybeard_staff" : "irons_spellbooks:artificer_cane");
+        // Todos os cajados instalados (Iron's e addons, como os do Arcanum), pelo grau e pela escola.
+        Item staff = persona != null && net.neoforged.fml.ModList.get().isLoaded("irons_spellbooks")
+                ? IronsStaffs.pick(persona.id(), circle, school) : null;
+        if (staff == null) staff = item(circle.ordinal() >= Circle.MASTER.ordinal() ? "irons_spellbooks:graybeard_staff" : "irons_spellbooks:artificer_cane");
         map.put(EquipmentSlot.MAINHAND, staff != null ? staff : Items.BLAZE_ROD);
         if (playerBody) {
             String robe = circle.ordinal() >= Circle.MAGE.ordinal() ? ROBES.getOrDefault(school, "wizard") : "wandering_magician";

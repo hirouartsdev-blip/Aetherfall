@@ -86,6 +86,8 @@ public final class MageCombat {
                 return;
             }
         }
+        // Mago golemante: desperta o Golem da Natureza (Aether Golems) e manda o golem atacar.
+        if (!st.casting && Golemancy.tick(b, level, sim)) return;
         if (target == null || !target.isAlive() || b.retreating()) return;
         Persona p = b.persona().orElse(null);
         if (p == null) return;

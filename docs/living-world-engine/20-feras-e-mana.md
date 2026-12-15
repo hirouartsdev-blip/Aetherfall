@@ -107,3 +107,82 @@ Aprovado pelo dono em 2026-12-14 ("Pode [...] o que você achar melhor, não est
 - **Falta:** na barreira ligada, um morador que ficou fora espera o fim do ataque (só um gancho no mod do dono deixaria
   moradores passarem; decidimos não mexer nele). Barreira nas naves: com a sessão das naves (o totem do dono é fixo no
   mundo e não acompanha a nave). Em números (longe do jogador), a barreira ainda não conta na defesa.
+
+## Cajados para todos os magos (pedido do dono, 2026-12-15)
+
+- O mago escolhe entre **todos os cajados instalados** do tipo do Iron's (`StaffItem`): os do Iron's (bengala do artífice,
+  Barba-Cinza, gelo, sangue, pirita, bastão do raio...) e os de addons, como os **15 cajados do Arcanum** do dono.
+- Raridade pelo grau: Aprendiz comum, Iniciado até incomum, Mago até raro, Mestre e Arquimago qualquer um. Entre os de
+  mesma raridade, um com a cara da escola (gelo → cajado de gelo/lua; fogo → pirita/sol/rubi...); senão um sorteado
+  pela pessoa (sempre o mesmo para ela). Cada cajado mantém os bônus dele.
+- Teste: `magesPickFromAllInstalledStaffs` (com o Iron's: 6 cajados, variedade e limite por grau conferidos). Com o
+  Arcanum instalado a lista cresce sozinha (não testado aqui: o Arcanum não estava na rodada de teste).
+
+## Mago golemante (Aether Golems do dono, pedido de 2026-12-15)
+
+- Na luta, um mago de grau Iniciado ou acima desperta o **Golem da Natureza** e manda o golem atacar o inimigo dele
+  (o mesmo que a magia "Golem: Atacar" faz). Um golem por vila de cada vez, no máximo um a cada 3 minutos.
+- Precisa da **Semente Ancestral**, como o jogador: do estoque, ou o mago faz pela receita do dono (muda + farinha de
+  osso + bagas brilhantes + esmeralda = 2 sementes) se a vila tiver tudo. Ritual de 2,5 s com círculo de esporos; o
+  golem brota entre o mago e o inimigo, serve ao mago e não ataca os aliados dele (regra do próprio mod).
+- **Duas versões do Aether Golems:** o jar do pack (`pack/mods/aethergolems-1.21.1-0.2.6.jar`, de 2026-12-09) é mais
+  antigo que o código-fonte que subiu (sem o golem que cresce, sem Zoltraak e Levitar). Com o jar do pack o golem nasce
+  grande (21 blocos); com a versão nova sai médio (~12 blocos, `SCALE` 0,55) para não esmagar a vila.
+- Magias de golem no grimório do mago não são mais sorteadas como ataque (despertar é do golemante; comandos e
+  levitar não são de luta).
+- **Testado** com o jar do pack + Iron's + Sable: `runGameTestServerGolem -PlweModsDir=<pasta com aethergolems-*.jar>`.
+  A semente é feita pela receita, o golem brota e a maga segura um cajado. **Instável:** passou em 3 de 4 rodadas; na
+  que falhou a maga não começou o ritual (o alvo dela estava vazio). Investigar.
+- **Não testado:** a versão nova do Aether Golems (código-fonte); o golem dentro de uma vila de verdade (se os golpes no
+  chão estragam casas, a reconstrução de 8.2 só conserta o que foi marcado por fera ou explosão).
+- **Falta:** a vila não tem de onde tirar bagas brilhantes e esmeralda sozinha (economia); golem de pedra (Totem da
+  Imortalidade) para Capital e Pillagers.
+
+## Dragão contra nave voadora (pedido do dono, 2026-12-15: "é o que eu mais quero ver")
+
+- **O dragão escolhe a nave:** a cada 10 s, um dragão selvagem, acordado e crescido (estágio 2 ou mais) a até 128 blocos
+  de uma nave tripulada pode mergulhar contra ela: mira num tripulante. Chance por vez `dragonsHuntShips` (padrão 0,2);
+  depois o mesmo dragão descansa 5 minutos e a nave fica em paz `shipRestMinutes` (padrão 8). Aviso no chat para quem
+  está perto ("Um dragão de fogo está atacando a nave!") e para os administradores.
+- **A nave reage sozinha:** dragão com alvo é inimigo; o vigia da nave dá o alarme, os canhoneiros atiram, os outros
+  pegam a besta e o capitão manobra (isso já existia nas naves; nada em `ship/aero` foi mudado).
+- **O sopro queima a nave:** a cada sopro (evento do Ice and Fire), a linha da boca do dragão até onde o sopro bateu é
+  conferida; bloco de nave no meio quebra como bala de canhão (até 3 em volta) e o dragão de fogo às vezes deixa fogo
+  no casco. A tripulação conserta com o material de reparo.
+- **Testado** com dragão e nave de verdade:
+  `./gradlew :lwe-neoforge:runGameTestServerDragonShip -PlweModsDir=<pasta com os jars do Ice and Fire>`
+  (Create, Create Aeronautics e Sable vêm do Modrinth). O dragão mira o marujo, vira inimigo da tripulação e o sopro
+  quebra o casco. **Não testado:** o sorteio automático do ataque (só o ataque em si) e a batalha inteira com o dragão
+  voando (a IA dele estava desligada no teste); falta ver no servidor com o pack.
+
+## Expedição ao tesouro do ninho de dragão (pedido do dono, 2026-12-15)
+
+- Uma vila forte (nível Vila ou maior, com pelo menos 6 lutadores) perto de um ninho ou caverna de dragão conhecido
+  (até 640 blocos) pode mandar uma expedição ao ouro dele. Rara: chance pequena por dia, 10 dias entre expedições da
+  mesma vila, e o tesouro de um ninho leva 20 dias para "juntar" de novo.
+- Vai metade dos lutadores (no máximo 10); a vila não fica sem guarda.
+- **Dragão em casa:** luta em números contra o dragão, que luta em casa (mais forte). Com 12 guardas contra um dragão
+  jovem, a vila vence cerca de metade das vezes. Derrota: metade ou mais da expedição morre, sem tesouro. Vitória: o
+  dragão morre, 16 a 64 barras de ouro, às vezes esmeraldas, e os troféus (osso e sangue de dragão).
+- **Ninho vazio:** só o ouro (16 a 48), com pouco risco.
+- Aviso para os administradores e evento `BeastEvents.ExpeditionReturned` para a crônica.
+- Hoje é só em números (longe do jogador); o grupo não aparece andando no mundo.
+
+## Dragão da facção (muito raro; aprovado pelo dono)
+
+- **Só por ovo:** depois de vencer o dragão do ninho, 15% de chance de achar um ovo inteiro (se a vila ainda não tem
+  dragão). O ovo choca em 7 dias na vila; o dragão cresce um estágio a cada 6 dias, até o estágio 4.
+- **Com jogador perto:** o dragão aparece domado (sem dono jogador), no tamanho do estágio, no modo de patrulha da
+  versão "hiro" do Ice and Fire (`hiroTamedMode = 1`, `hiroHomePatrolCenter` no centro da vila): ronda a vila e ataca
+  monstros sozinho. **Quando o sino toca**, parte para cima do inimigo da vila (soldado de outra facção, fera,
+  tripulação inimiga), que a patrulha do mod sozinha não ataca.
+- **Na guerra:** quando a tropa da vila está lutando no alvo, ele sai da ronda e ataca os moradores da vila atacada.
+- **Na defesa em números:** cada estágio vale uns 4 guardas contra ataques de fera.
+- Morreu: a facção perde o dragão (aviso para os administradores).
+- Comandos de teste: `/lwe beasts expedition <vila>` (força uma expedição), `/lwe beasts egg <vila>` (dá um dragão de
+  fogo já chocado).
+- **Testado:** simulação (`DragonHoardTest`: ninho vazio, derrota de grupo fraco, ovo raro que choca e cresce,
+  expedição rara e só de vila forte, save) e com o Ice and Fire de verdade (`IafGameTests`: o dragão aparece domado e
+  em patrulha na vila, não assusta ninguém, ataca o inimigo no alarme e a morte dele é registrada).
+- **Não testado:** o dragão na guerra (ir até a vila atacada) e a ronda dele no jogo com o pack; o ataque em números da
+  tropa ainda não conta a força do dragão (isso exige mexer na guerra, da outra sessão).

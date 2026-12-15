@@ -31,9 +31,9 @@ class BeastTest {
     static final Key PLANKS = Key.of("minecraft", "oak_planks");
     static final Key FIRE_DRAGON = Key.of("iceandfire", "fire_dragon");
 
-    record Fix(WorldSim w, Settlement s, ThreatService t, Building house) {}
+    public record Fix(WorldSim w, Settlement s, ThreatService t, Building house) {}
 
-    static Fix village(long seed, int guards, int farmers) {
+    public static Fix village(long seed, int guards, int farmers) {
         WorldSim w = WarTest.world(seed);
         Settlement s = settlement(w, "Vila do Vale", MERCHANT_GUILD, 0, 0);
         WarTest.people(w, s, VILLAGER, WarTest.GUARD, guards);
