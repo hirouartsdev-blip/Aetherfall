@@ -137,3 +137,20 @@ Aprovado pelo dono em 2026-12-14 ("Pode [...] o que você achar melhor, não est
   chão estragam casas, a reconstrução de 8.2 só conserta o que foi marcado por fera ou explosão).
 - **Falta:** a vila não tem de onde tirar bagas brilhantes e esmeralda sozinha (economia); golem de pedra (Totem da
   Imortalidade) para Capital e Pillagers.
+
+## Dragão contra nave voadora (pedido do dono, 2026-12-15: "é o que eu mais quero ver")
+
+- **O dragão escolhe a nave:** a cada 10 s, um dragão selvagem, acordado e crescido (estágio 2 ou mais) a até 128 blocos
+  de uma nave tripulada pode mergulhar contra ela: mira num tripulante. Chance por vez `dragonsHuntShips` (padrão 0,2);
+  depois o mesmo dragão descansa 5 minutos e a nave fica em paz `shipRestMinutes` (padrão 8). Aviso no chat para quem
+  está perto ("Um dragão de fogo está atacando a nave!") e para os administradores.
+- **A nave reage sozinha:** dragão com alvo é inimigo; o vigia da nave dá o alarme, os canhoneiros atiram, os outros
+  pegam a besta e o capitão manobra (isso já existia nas naves; nada em `ship/aero` foi mudado).
+- **O sopro queima a nave:** a cada sopro (evento do Ice and Fire), a linha da boca do dragão até onde o sopro bateu é
+  conferida; bloco de nave no meio quebra como bala de canhão (até 3 em volta) e o dragão de fogo às vezes deixa fogo
+  no casco. A tripulação conserta com o material de reparo.
+- **Testado** com dragão e nave de verdade:
+  `./gradlew :lwe-neoforge:runGameTestServerDragonShip -PlweModsDir=<pasta com os jars do Ice and Fire>`
+  (Create, Create Aeronautics e Sable vêm do Modrinth). O dragão mira o marujo, vira inimigo da tripulação e o sopro
+  quebra o casco. **Não testado:** o sorteio automático do ataque (só o ataque em si) e a batalha inteira com o dragão
+  voando (a IA dele estava desligada no teste); falta ver no servidor com o pack.

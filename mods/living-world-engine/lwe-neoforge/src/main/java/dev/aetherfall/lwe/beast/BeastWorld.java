@@ -153,7 +153,13 @@ public final class BeastWorld {
         if (sim == null) return;
         if (!hooked) { // uma vez só: o Ice and Fire não tem como desligar o ouvinte
             hooked = true;
-            IceAndFireCompat.listen((beast, x, y, z) -> get().ifPresent(w -> w.damaged(beast.level(), BlockPos.containing(x, y, z))));
+            IceAndFireCompat.listen((beast, x, y, z) -> get().ifPresent(w -> {
+                // Sopro que atravessa uma nave voadora queima a nave (DragonShips).
+                if (dev.aetherfall.lwe.compat.AeronauticsCompat.present() && beast instanceof LivingEntity le
+                        && beast.level() instanceof ServerLevel sl && Beasts.isDragon(le))
+                    DragonShips.breath(sl, le, new Vec3(x, y, z));
+                w.damaged(beast.level(), BlockPos.containing(x, y, z));
+            }));
         }
         BeastSavedData saved = server.overworld().getDataStorage().computeIfAbsent(BeastSavedData.factory(), BeastSavedData.NAME);
         instance = new BeastWorld(server, sim, saved);
@@ -172,6 +178,9 @@ public final class BeastWorld {
         if (!BeastConfig.enabled()) return true;
         var bodies = LweServer.get().flatMap(LweServer::embodiment).orElse(null);
         if (bodies == null) return true;
+        // Dragão contra nave voadora: a cada 10 segundos, algum dragão por perto pode mergulhar contra uma nave.
+        if (now % 200 == 100 && IceAndFireCompat.loaded() && dev.aetherfall.lwe.compat.AeronauticsCompat.present())
+            DragonShips.hunt(server, now);
         // Feras perto dos jogadores entram no registro (onde caçam), a cada 10 segundos.
         if (now % 200 == 0) {
             for (ServerPlayer p : server.getPlayerList().getPlayers()) {
