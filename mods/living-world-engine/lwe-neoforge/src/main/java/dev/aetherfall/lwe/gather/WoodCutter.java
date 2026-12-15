@@ -1,5 +1,6 @@
 package dev.aetherfall.lwe.gather;
 
+import dev.aetherfall.lwe.sim.id.Key;
 import dev.aetherfall.lwe.LivingWorld;
 import dev.aetherfall.lwe.core.LweConfig;
 import dev.aetherfall.lwe.core.LweServer;
@@ -66,6 +67,12 @@ public final class WoodCutter {
     /** Varredura incremental da área de coleta: as bases achadas ficam guardadas e são conferidas na hora de usar. */
     private static final class Scan {
         final Set<BlockPos> known = new LinkedHashSet<>();
+        /**
+         * Tronco de cada árvore já examinada. Examinar a árvore inteira é caro (as gigantes da selva têm centenas de
+         * blocos); sem isto, uma vila que precisa de uma madeira que não é a das árvores mais perto examinava as mesmas
+         * 8 árvores a cada passada (picos de 104 ms no pack, 2026-12-15).
+         */
+        final java.util.Map<BlockPos, Key> logOf = new java.util.HashMap<>();
         List<ChunkPos> order = List.of();
         int next;
         BlockPos center;
@@ -124,8 +131,17 @@ public final class WoodCutter {
         for (BlockPos base : bases) {
             if (++tries > 8) break;
             if (!Trees.loaded(level, base)) continue;
+            Key known = scan.logOf.get(base);
+            // Árvore já vista e de madeira que a vila não quer agora: pula sem examinar de novo (conta como tentativa
+            // só se ainda é madeira ali, para achar as outras mais longe).
+            if (known != null && !s.farm().fellDebt().containsKey(known)) {
+                if (!Trees.isWood(level.getBlockState(base))) { scan.known.remove(base); scan.logOf.remove(base); }
+                else tries--;
+                continue;
+            }
             Optional<Trees.Tree> tree = Trees.at(level, base);
-            if (tree.isEmpty()) { scan.known.remove(base); continue; }
+            if (tree.isEmpty()) { scan.known.remove(base); scan.logOf.remove(base); continue; }
+            scan.logOf.put(base, tree.get().log());
             if (!s.farm().fellDebt().containsKey(tree.get().log())) continue;
             Optional<CivilianBody> worker = gatherer(s, level);
             if (worker.isPresent()) {
@@ -186,6 +202,7 @@ public final class WoodCutter {
             scan.center = center;
             scan.reach = reach;
             scan.known.clear();
+            scan.logOf.clear();
             scan.order = chunksAround(center, reach);
             scan.next = 0;
         }
@@ -203,6 +220,7 @@ public final class WoodCutter {
             keep.sort(Comparator.comparingDouble(b -> b.distSqr(center)));
             scan.known.clear();
             scan.known.addAll(keep.subList(0, MAX_KNOWN));
+            scan.logOf.keySet().retainAll(scan.known);
         }
         return scan;
     }

@@ -127,6 +127,7 @@ public final class VillageLeisure {
         if (!free(level, pos.above()) || !free(level, pos.above(2))) return null;
         for (Direction d : facing != null ? new Direction[] {facing} : Direction.Plane.HORIZONTAL.stream().toArray(Direction[]::new)) {
             BlockPos front = pos.relative(d);
+            if (!level.hasChunk(front.getX() >> 4, front.getZ() >> 4)) continue; // nunca carregar chunk só para olhar
             if (free(level, front) && free(level, front.above())
                     && level.getBlockState(front.below()).isFaceSturdy(level, front.below(), Direction.UP)) return d;
         }
@@ -444,6 +445,7 @@ public final class VillageLeisure {
             }
             if (mine == null) return false;
         }
+        if (!level.hasChunk(mine.getX() >> 4, mine.getZ() >> 4)) return false;
         Direction face = seat(level, mine, level.getBlockState(mine));
         if (face == null) { // o banco sumiu (quebrado, obra)
             TAKEN.remove(mine);
