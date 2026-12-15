@@ -1,0 +1,416 @@
+{
+ "topic": "greet",
+ "lines": [
+  {
+   "text": "Salve, viajante. {vila} lhe dá as boas-vindas.",
+   "mood": [
+    "stranger"
+   ]
+  },
+  {
+   "text": "Hm? Não conheço {o_tratamento}. O que o traz a {vila}?",
+   "mood": [
+    "stranger"
+   ]
+  },
+  {
+   "text": "Bom dia, {tratamento}. Chegou de longe?",
+   "mood": [
+    "stranger"
+   ],
+   "time": [
+    "morning",
+    "day"
+   ]
+  },
+  {
+   "text": "Boa noite, {tratamento}. Não é hora boa de andar por aí, sabia?",
+   "mood": [
+    "stranger"
+   ],
+   "time": [
+    "night"
+   ]
+  },
+  {
+   "text": "Que chuva, hein? Entre debaixo do beiral, {tratamento}.",
+   "mood": [
+    "stranger"
+   ],
+   "weather": [
+    "rain"
+   ]
+  },
+  {
+   "text": "Rosto novo por aqui. Seja {bemvindo}, mas não mexa no que não é seu.",
+   "mood": [
+    "stranger"
+   ],
+   "traits": [
+    "cold"
+   ]
+  },
+  {
+   "text": "Ora, visita! Faz tempo que ninguém de fora aparece. Seja {bemvindo}!",
+   "mood": [
+    "stranger"
+   ],
+   "traits": [
+    "sociable"
+   ]
+  },
+  {
+   "text": "Ah... olá. Eu... estou ocupado. Precisa de alguma coisa?",
+   "mood": [
+    "stranger"
+   ],
+   "traits": [
+    "shy"
+   ]
+  },
+  {
+   "text": "Mais um aventureiro? Cuidado com as matas a norte, {tratamento}.",
+   "mood": [
+    "stranger"
+   ],
+   "profession": [
+    "guard",
+    "soldier"
+   ]
+  },
+  {
+   "text": "Se veio para negociar, fale com nosso comerciante. Se veio arranjar briga, fale comigo.",
+   "mood": [
+    "stranger"
+   ],
+   "profession": [
+    "guard",
+    "soldier",
+    "champion"
+   ]
+  },
+  {
+   "text": "Bem-vindo à nossa terra. Pise com cuidado nas plantações, por favor.",
+   "mood": [
+    "stranger"
+   ],
+   "profession": [
+    "farmer"
+   ]
+  },
+  {
+   "text": "Olá! Cuidado com a obra, tem tábua solta por todo lado.",
+   "mood": [
+    "stranger"
+   ],
+   "profession": [
+    "builder"
+   ],
+   "flags": [
+    "building"
+   ]
+  },
+  {
+   "text": "Grrk! Pele-lisa na aldeia! ...Tá bom, tá bom, pode passar. Mas Grak tá de olho.",
+   "mood": [
+    "stranger"
+   ],
+   "species": [
+    "goblin"
+   ]
+  },
+  {
+   "text": "Hehe, cheiro de forasteiro. Trouxe alguma coisa brilhante pra trocar?",
+   "mood": [
+    "stranger"
+   ],
+   "species": [
+    "goblin"
+   ]
+  },
+  {
+   "text": "OGRO VÊ VOCÊ. Ogro não conhece você. Ogro... diz oi.",
+   "mood": [
+    "stranger"
+   ],
+   "species": [
+    "ogre"
+   ]
+  },
+  {
+   "text": "Hmmm. Pequeno estranho. Não pisa no pé do ogro.",
+   "mood": [
+    "stranger"
+   ],
+   "species": [
+    "ogre"
+   ]
+  },
+  {
+   "text": "Um estranho no acampamento da Legião. Diga logo o que quer, antes que eu perca a paciência.",
+   "mood": [
+    "stranger"
+   ],
+   "species": [
+    "illager"
+   ]
+  },
+  {
+   "text": "Você não usa nossas cores. Fale com respeito, ou não fale.",
+   "mood": [
+    "stranger"
+   ],
+   "species": [
+    "illager"
+   ]
+  },
+  {
+   "text": "{o_tratamento} é {nome}, não é? Falam bem de {o_tratamento} por aqui. Seja {bemvindo} a {vila}!",
+   "mood": [
+    "friend"
+   ],
+   "flags": [
+    "heard"
+   ]
+  },
+  {
+   "text": "Já ouvi seu nome nas rodas da taverna, {tratamento} {nome}. Dizem que é gente boa.",
+   "mood": [
+    "friend"
+   ],
+   "flags": [
+    "heard"
+   ]
+  },
+  {
+   "text": "Então {o_tratamento} é {o} famos{o} {nome}! Minha prima me contou o que fez pela nossa gente.",
+   "mood": [
+    "friend"
+   ],
+   "flags": [
+    "heard"
+   ],
+   "traits": [
+    "sociable"
+   ]
+  },
+  {
+   "text": "Olá de novo, {tratamento}.",
+   "mood": [
+    "known"
+   ]
+  },
+  {
+   "text": "Ah, {o_tratamento} outra vez. Bom dia.",
+   "mood": [
+    "known"
+   ],
+   "time": [
+    "morning",
+    "day"
+   ]
+  },
+  {
+   "text": "Já nos vimos antes, não? Lembro desse rosto.",
+   "mood": [
+    "known"
+   ]
+  },
+  {
+   "text": "Voltou a {vila}? Ainda bem que o tempo firmou.",
+   "mood": [
+    "known"
+   ],
+   "weather": [
+    "clear"
+   ]
+  },
+  {
+   "text": "Olá, {tratamento}. Ainda acordado a esta hora?",
+   "mood": [
+    "known"
+   ],
+   "time": [
+    "night"
+   ]
+  },
+  {
+   "text": "Grak lembra de você! Você é o que não roubou nada. Bom, bom.",
+   "mood": [
+    "known"
+   ],
+   "species": [
+    "goblin"
+   ]
+  },
+  {
+   "text": "Ogro lembra cara. Cara amigo? Cara talvez amigo.",
+   "mood": [
+    "known"
+   ],
+   "species": [
+    "ogre"
+   ]
+  },
+  {
+   "text": "Você de novo. A Legião não esquece rostos.",
+   "mood": [
+    "known"
+   ],
+   "species": [
+    "illager"
+   ]
+  },
+  {
+   "text": "Ah, {nome}! Que bom ver {o_tratamento} de novo.",
+   "mood": [
+    "friend"
+   ]
+  },
+  {
+   "text": "{tratamento} {nome}! {amigo} de {vila}, seja {bemvindo}.",
+   "mood": [
+    "friend"
+   ]
+  },
+  {
+   "text": "Olha só quem voltou: {nome}! Ainda lembro da sua ajuda.",
+   "mood": [
+    "friend"
+   ]
+  },
+  {
+   "text": "{nome}, meu bom {amigo}! Sente-se, descanse um pouco.",
+   "mood": [
+    "friend"
+   ],
+   "traits": [
+    "kind"
+   ]
+  },
+  {
+   "text": "Bom dia, {tratamento} {nome}! O pão saiu quentinho agora há pouco, quer um pedaço?",
+   "mood": [
+    "friend"
+   ],
+   "time": [
+    "morning"
+   ],
+   "profession": [
+    "cook"
+   ]
+  },
+  {
+   "text": "{nome}! Se precisar de escolta, é só chamar. Devo essa a {o_tratamento}.",
+   "mood": [
+    "friend"
+   ],
+   "profession": [
+    "guard",
+    "soldier",
+    "champion"
+   ]
+  },
+  {
+   "text": "Ei, {nome}! As colheitas vão bem, graças a gente como {o_tratamento}.",
+   "mood": [
+    "friend"
+   ],
+   "profession": [
+    "farmer"
+   ]
+  },
+  {
+   "text": "AMIGO {nome}! Ogro feliz. Ogro abraça? ...Ogro não abraça. Ogro quebra coisa quando abraça.",
+   "mood": [
+    "friend"
+   ],
+   "species": [
+    "ogre"
+   ]
+  },
+  {
+   "text": "Hehehe! {nome}, {amigo} dos goblins! Grak guardou um cogumelo pra você. Não pergunta onde tava.",
+   "mood": [
+    "friend"
+   ],
+   "species": [
+    "goblin"
+   ]
+  },
+  {
+   "text": "{nome}. A Legião honra quem honra a Legião. Bem-vindo ao acampamento.",
+   "mood": [
+    "friend"
+   ],
+   "species": [
+    "illager"
+   ]
+  },
+  {
+   "text": "{nome}, que bom que veio. Com essa chuva, a vila fica parada e a gente sente falta de gente.",
+   "mood": [
+    "friend"
+   ],
+   "weather": [
+    "rain"
+   ]
+  },
+  {
+   "text": "Bom dia, {vizinho} {nome}!",
+   "mood": [
+    "neighbor"
+   ],
+   "time": [
+    "morning"
+   ]
+  },
+  {
+   "text": "Ah, {nome}! Como vai a casa?",
+   "mood": [
+    "neighbor"
+   ]
+  },
+  {
+   "text": "Olá, {vizinho}. Tudo certo por aí?",
+   "mood": [
+    "neighbor"
+   ]
+  },
+  {
+   "text": "{nome}! Vi a luz acesa na sua casa ontem à noite. Trabalhando até tarde?",
+   "mood": [
+    "neighbor"
+   ]
+  },
+  {
+   "text": "Boa noite, {vizinho}. Tranque bem a porta, ouvi uivos lá pra mata.",
+   "mood": [
+    "neighbor"
+   ],
+   "time": [
+    "night",
+    "evening"
+   ]
+  },
+  {
+   "text": "Que bom ter {o_tratamento} morando aqui, {nome}. A vila fica mais segura.",
+   "mood": [
+    "neighbor"
+   ],
+   "traits": [
+    "kind"
+   ]
+  },
+  {
+   "text": "{vizinho} {nome}! Se precisar de uma xícara de farinha, minha porta tá aberta.",
+   "mood": [
+    "neighbor"
+   ],
+   "profession": [
+    "cook",
+    "farmer"
+   ]
+  }
+ ]
+}

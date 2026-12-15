@@ -65,4 +65,22 @@ public final class SimEvents {
     /** Um comerciante de outra vila passou, vendeu e levou sobras como pagamento. */
     public record TraderVisited(long tick, UUID settlement, UUID from, java.util.Map<dev.aetherfall.lwe.sim.id.Key, Integer> bought,
                                 java.util.Map<dev.aetherfall.lwe.sim.id.Key, Integer> paid) implements DomainEvent {}
+
+    /** Um morador foi enterrado no cemitério da vila. */
+    public record Funeral(long tick, UUID settlement, UUID persona, String name) implements DomainEvent {}
+
+    /** Dois moradores passaram a viver juntos (há festa no dia seguinte). */
+    public record Married(long tick, UUID settlement, UUID a, UUID b) implements DomainEvent {}
+
+    /** Nasceu uma criança na vila. */
+    public record Born(long tick, UUID settlement, UUID child, UUID parentA, UUID parentB) implements DomainEvent {}
+
+    /** A criança cresceu e ganhou profissão. */
+    public record GrewUp(long tick, UUID settlement, UUID persona, dev.aetherfall.lwe.sim.id.Key profession) implements DomainEvent {}
+
+    /** Alguém saiu de mudança (fome ou refúgio) de uma vila para outra. */
+    public record Migrated(long tick, UUID from, UUID to, UUID persona, String why) implements DomainEvent {}
+
+    /** Um mercador de outra vila saiu para a feira (chega antes das 15h e fica até as 21h). */
+    public record FairMerchant(long tick, UUID settlement, UUID from, UUID caravan) implements DomainEvent {}
 }

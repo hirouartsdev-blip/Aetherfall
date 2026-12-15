@@ -41,3 +41,13 @@ Villagers sempre fazendo alguma coisa visível, como um villager normal:
 - nunca parados horas no mesmo lugar;
 - nunca dentro d'água;
 - nunca atravessando blocos.
+
+## Situação em 2026-12-15 (sessão das vilas)
+
+Corrigido, ver [20](20-vida-da-vila.md):
+1. Parados: a folga virou banco, roda de conversa, fogueira e passeio; o trabalho sem tarefa anda por chão andável; quem
+   fica 30 s parado sem motivo escolhe outro lugar. Fiscal: `/lwe diag idle`.
+2. Boiando: destino nunca na água; se o caminho todo é água, vai para a margem do outro lado; quem está na água procura
+   margem até 24 blocos. Caso real achado no pack: o grupo de mineração boiava parado num lago no caminho da mina.
+3. Atravessar o chão: o vigia agora anda pelo caminho até a torre (`setDutyWalk`); não havia outros `setDuty` de longe.
+4. Agrupados: cada um tem seu lugar na roda em volta da fogueira e nos bancos.

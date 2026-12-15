@@ -169,7 +169,8 @@ public final class WarService {
         if (sim.reserveDays(home) < config.minReserveDays()) return Optional.empty();
         FactionValues values = home.faction().flatMap(sim.definitions()::faction).map(FactionDef::values).orElse(FactionValues.DEFAULT);
         Random random = random(home.id(), now);
-        if (random.nextFloat() > 0.2f + values.militarism() * 0.6f) return Optional.empty();
+        // O líder puxa a vontade de guerra para cima (chefe agressivo) ou para baixo (chefe pacífico).
+        if (random.nextFloat() > 0.2f + sim.leaders().militarism(home, values.militarism()) * 0.6f) return Optional.empty();
 
         List<Persona> sendable = sendable(home);
         if (sendable.size() < config.minFighters()) return Optional.empty();
@@ -178,7 +179,8 @@ public final class WarService {
         Settlement best = null;
         float bestScore = 0;
         for (Settlement t : sim.communities().settlements()) {
-            if (t.id().equals(home.id()) || !hostile(home, t)) continue;
+            // Só em guerra declarada (com motivo) ou saque por fome contra povo hostil (diplomacia, item 4.1).
+            if (t.id().equals(home.id()) || !hostile(home, t) || !sim.diplomacyService().mayRaid(home, t)) continue;
             double dist = home.center().horizontalDistance(t.center());
             if (dist > config.scoutRange()) continue;
             if (defenders(t).isEmpty()) continue;
@@ -216,6 +218,10 @@ public final class WarService {
         if (book.bandFrom(home.id()).isPresent()) return Optional.empty();
         List<Persona> sendable = sendable(home);
         if (sendable.isEmpty()) return Optional.empty();
+        // Ordem direta: se ainda não há guerra, ela começa agora, com o motivo registrado.
+        Optional<Key> ca = civOf(home), cb = civOf(target);
+        if (ca.isPresent() && cb.isPresent() && !ca.get().equals(cb.get()))
+            sim.diplomacyService().declare(ca.get(), cb.get(), dev.aetherfall.lwe.sim.diplomacy.Motive.ADMIN, now);
         return Optional.of(launch(home, target, sendable, now));
     }
 
@@ -231,18 +237,8 @@ public final class WarService {
                 if (p.inventory().add(food, 1) == 1) sim.stockOut(home, food, 1, StockReason.WITHDRAWN, now);
             }
         }
-        declareWar(home, target, now);
         sim.bus().publish(new SimEvents.RaidLaunched(now, b.id(), home.id(), target.id(), members.size()));
         return b;
-    }
-
-    private void declareWar(Settlement a, Settlement b, long now) {
-        Optional<Key> ca = civOf(a), cb = civOf(b);
-        if (ca.isEmpty() || cb.isEmpty() || ca.get().equals(cb.get())) return;
-        DiplomacyTable.Relation r = sim.diplomacy().get(ca.get(), cb.get(), sim.definitions());
-        if (r.status() == DiplomaticStatus.WAR) return;
-        sim.diplomacy().set(ca.get(), cb.get(), DiplomaticStatus.WAR, Math.min(r.score(), -50f), now);
-        sim.bus().publish(new SimEvents.WarDeclared(now, ca.get(), cb.get()));
     }
 
     // ------------------------------------------------------------------ tropas em campo

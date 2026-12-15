@@ -73,6 +73,7 @@ public final class LweServer {
         this.roads = sim == null ? null : new dev.aetherfall.lwe.build.RoadBuilder(server, sim, scheduler);
         this.lookout = sim == null ? null : new dev.aetherfall.lwe.build.Lookout(server, sim, scheduler);
         this.woodCutter = sim == null ? null : new dev.aetherfall.lwe.gather.WoodCutter(server, sim, scheduler);
+        if (sim != null) new dev.aetherfall.lwe.life.GravePlacer(server, sim, scheduler); // cemitério da vila
         this.herder = sim == null ? null : new dev.aetherfall.lwe.gather.Herder(server, sim, scheduler);
         this.founder = sim == null ? null : new dev.aetherfall.lwe.world.Founder(server, sim, scheduler);
         if (sim != null) {
@@ -229,6 +230,9 @@ public final class LweServer {
         var woodCandidates = dev.aetherfall.lwe.build.WoodPalettes.itemCandidates(needed, logs);
         java.util.Set<Key> allNeeded = new java.util.HashSet<>(needed);
         woodCandidates.values().forEach(m -> allNeeded.addAll(m.values()));
+        // Reserva dos níveis (flechas, ferro...): também precisa de receita para a vila fabricar (item 3.7).
+        for (var tier : dev.aetherfall.lwe.sim.settlement.SettlementTier.values()) allNeeded.addAll(tier.supplies().keySet());
+        allNeeded.add(dev.aetherfall.lwe.sim.economy.PortReserve.CHARCOAL); // carvão das naves (madeira na fornalha)
         MaterialBooks.Result mats = MaterialBooks.resolve(allNeeded, base, server.getRecipeManager(), server.registryAccess());
         java.util.Map<Key, java.util.Map<Key, Key>> woods = new java.util.LinkedHashMap<>();
         woodCandidates.forEach((log, pal) -> {

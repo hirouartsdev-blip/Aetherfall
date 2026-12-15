@@ -101,8 +101,9 @@ public final class EmbodimentManager {
                 continue;
             }
             writeBack(body);
-            Player near = body.level().getNearestPlayer(body, keep);
-            if ((near == null || near.isSpectator()) && !pinned.contains(e.getKey())) {
+            // Mesma régua do surgimento (distância no chão, sem a altura): com 3D aqui, um jogador voando alto ou
+            // minerando fundo fazia o corpo nascer e sumir sem parar (rodada no pack: 8.910 corpos criados em 3 dias).
+            if (!playerWithin(body, keep) && !pinned.contains(e.getKey())) {
                 it.remove();
                 body.discard(); // onBodyRemoved já não acha o corpo no mapa: escrevemos antes
                 despawned++;
@@ -125,6 +126,17 @@ public final class EmbodimentManager {
             }
         }
         return true;
+    }
+
+    /** Algum jogador (que não é espectador) a até {@code dist} blocos no plano, no mesmo mundo. */
+    private static boolean playerWithin(PersonaBody body, double dist) {
+        double d2 = dist * dist;
+        for (Player p : body.level().players()) {
+            if (p.isSpectator()) continue;
+            double dx = p.getX() - body.getX(), dz = p.getZ() - body.getZ();
+            if (dx * dx + dz * dz <= d2) return true;
+        }
+        return false;
     }
 
     /** Mantém o corpo vivo sem jogador por perto (quem fixa é responsável por soltar). */
@@ -162,7 +174,7 @@ public final class EmbodimentManager {
         if (body == null) return Optional.empty();
         double y = p.location().y();
         // A posição de quem marchava em números é aproximada: o corpo aparece no chão daquele ponto.
-        if (sim.war().bandOf(p.id()).isPresent() || sim.mining().of(p.id()).isPresent()) {
+        if (sim.isAway(p.id())) { // tropa, mineração ou caravana
             y = level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING, pos.getX(), pos.getZ());
         }
         body.moveTo(p.location().x(), y, p.location().z(), level.random.nextFloat() * 360f, 0f);

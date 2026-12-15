@@ -111,9 +111,11 @@ public final class Trees {
                 if (dx == 0 && dy == 0 && dz == 0) continue;
                 BlockPos q = p.offset(dx, dy, dz);
                 if (wood.contains(q) || leaves.contains(q)) continue;
+                // Conferir ANTES de ler: ler um bloco de chunk descarregado o carrega (e até gera) na hora. Era isso
+                // que travava o servidor por segundos na rodada do pack (2026-12-15), quebrando a regra 16.
+                if (!loaded(level, q)) return Optional.empty();
                 BlockState s = level.getBlockState(q);
                 if (s.is(BlockTags.LOGS)) {
-                    if (!loaded(level, q)) return Optional.empty();
                     wood.add(q);
                     if (wood.size() > MAX_WOOD) return Optional.empty();
                     open.add(q);
@@ -128,7 +130,7 @@ public final class Trees {
         // Copa: folhas não persistentes a até 4 blocos da madeira (as que sumiriam sozinhas sem tronco).
         for (BlockPos w : wood) {
             for (BlockPos q : BlockPos.betweenClosed(w.offset(-4, -1, -4), w.offset(4, 4, 4))) {
-                if (leaves.contains(q)) continue;
+                if (leaves.contains(q) || !loaded(level, q)) continue;
                 BlockState s = level.getBlockState(q);
                 if (s.is(BlockTags.LEAVES) && s.hasProperty(LeavesBlock.PERSISTENT) && !s.getValue(LeavesBlock.PERSISTENT)
                         && s.hasProperty(LeavesBlock.DISTANCE)) leaves.add(q.immutable());
@@ -162,8 +164,8 @@ public final class Trees {
             for (Direction d : Direction.values()) {
                 BlockPos q = p.relative(d);
                 if (wood.contains(q) || q.getY() < base.getY()) continue;
+                if (!loaded(level, q)) return Optional.empty(); // antes de ler (ver vanilla)
                 if (!level.getBlockState(q).is(DT_BRANCHES)) continue;
-                if (!loaded(level, q)) return Optional.empty();
                 wood.add(q);
                 if (wood.size() > MAX_WOOD) return Optional.empty();
                 open.add(q);

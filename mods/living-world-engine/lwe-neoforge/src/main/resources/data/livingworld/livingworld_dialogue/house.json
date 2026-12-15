@@ -1,0 +1,52 @@
+{
+ "topic": "house",
+ "lines": [
+  {
+   "text": "{o_tratamento} é quem mora a {direcao} daqui, não é? Nossos exploradores viram sua casa: {casa}. Muito bonita!"
+  },
+  {
+   "text": "Ouvi dizer que {o_tratamento} tem uma casa a {direcao}. {casa}! Deve ser um lugar agradável."
+  },
+  {
+   "text": "Meu primo passou pela sua casa, a {direcao}. Disse que é {casa}. Fiquei com inveja!",
+   "traits": [
+    "sociable"
+   ]
+  },
+  {
+   "text": "Nossos batedores passaram pela sua casa a {direcao}. Só olharam de longe, juro!"
+  },
+  {
+   "text": "A casa a {direcao}, {casa}... é sua? Que trabalho bonito, {tratamento}.",
+   "profession": [
+    "builder"
+   ]
+  },
+  {
+   "text": "Pelo que disseram, sua casa é {casa}. Aguentaria um cerco? Pense numa muralha, {tratamento}.",
+   "profession": [
+    "guard",
+    "soldier",
+    "champion"
+   ]
+  },
+  {
+   "text": "Grak sabe onde você mora! A {direcao}! ...Grak não vai roubar nada. Só olhar. Olhar não é roubar.",
+   "species": [
+    "goblin"
+   ]
+  },
+  {
+   "text": "Ogro viu casa de {nome}. Casa {casa}. Ogro quer casa assim.",
+   "species": [
+    "ogre"
+   ]
+  },
+  {
+   "text": "A Legião sabe onde fica sua casa, {nome}. A {direcao}. Lembre-se disso.",
+   "species": [
+    "illager"
+   ]
+  }
+ ]
+}

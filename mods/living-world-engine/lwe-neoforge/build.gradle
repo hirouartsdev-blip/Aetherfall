@@ -46,6 +46,14 @@ neoForge {
             gameDirectory = project.file('run-iaf')
             systemProperty 'neoforge.enabledGameTestNamespaces', 'livingworld_iaf'
         }
+        // GameTests com o Simply Swords (combate tático). Os jars vão em run-swords/mods (não estão no Maven):
+        // python3 -I docs/living-world-engine/ferramentas/baixar_mods_do_pack.py <repo>/mods/living-world-engine/lwe-neoforge/run-swords/mods <nome>
+        // para simplyswords, architectury, fzzy_config e kotlinforforge. ./gradlew :lwe-neoforge:runGameTestServerSwords
+        gameTestServerSwords {
+            type = 'gameTestServer'
+            gameDirectory = project.file('run-swords')
+            systemProperty 'neoforge.enabledGameTestNamespaces', mod_id
+        }
         // Barreira Arcana do dono (arcane-ward 0.4.0 do pack) com o Iron's: ./gradlew :lwe-neoforge:runGameTestServerWard -PlweModsDir=<pasta>
         gameTestServerWard {
             type = 'gameTestServer'
@@ -96,6 +104,8 @@ dependencies {
     compatJars 'maven.modrinth:curios:8lywiRts'
     // Naves no papel desenhadas de longe: API de render do Distant Horizons 3.3.x (LGPL; o pack usa 3.3.4-cubic).
     compatJars 'maven.modrinth:distanthorizons:9w34y8ai'
+    // Combate tático: Simply Swords 1.70.2 (a versão do Aetherfall). Só a API pública (armas e habilidades em NPCs).
+    compatJars 'maven.modrinth:bK3Ubu9p:nS0Yahr5'
 }
 // Mods do teste dos magos (só na pasta run-magic, nunca no jar do mod).
 configurations { magicMods { transitive = false } }

@@ -53,8 +53,29 @@ public final class LweCommands {
 
     public static void register(CommandDispatcher<CommandSourceStack> d) {
         d.register(Commands.literal("lwe").requires(s -> s.hasPermission(2))
+                .then(Commands.literal("testplayer").requires(s -> s.hasPermission(4) && LweConfig.DEBUG_TEST_PLAYERS.get())
+                        .then(Commands.literal("add").then(Commands.argument("name", com.mojang.brigadier.arguments.StringArgumentType.word())
+                                .executes(c -> {
+                                    String n = com.mojang.brigadier.arguments.StringArgumentType.getString(c, "name");
+                                    TestPlayers.add(c.getSource().getServer(), c.getSource().getLevel(), n, c.getSource().getPosition());
+                                    c.getSource().sendSuccess(() -> Component.literal("Jogador de teste " + n + " entrou"), true);
+                                    return 1;
+                                })))
+                        .then(Commands.literal("remove").then(Commands.argument("name", com.mojang.brigadier.arguments.StringArgumentType.word())
+                                .executes(c -> {
+                                    String n = com.mojang.brigadier.arguments.StringArgumentType.getString(c, "name");
+                                    boolean ok = TestPlayers.remove(c.getSource().getServer(), n).isPresent();
+                                    c.getSource().sendSuccess(() -> Component.literal(ok ? n + " saiu" : "Não há " + n), true);
+                                    return ok ? 1 : 0;
+                                }))))
                 .then(Commands.literal("diag").executes(LweCommands::diag)
-                        .then(Commands.literal("reset").executes(LweCommands::diagReset)))
+                        .then(Commands.literal("reset").executes(LweCommands::diagReset))
+                        .then(Commands.literal("idle").executes(LweCommands::diagIdle)
+                                .then(Commands.literal("reset").executes(c -> {
+                                    dev.aetherfall.lwe.life.IdleWatch.reset();
+                                    c.getSource().sendSuccess(() -> Component.literal("Contagem de ociosos zerada"), true);
+                                    return 1;
+                                }))))
                 .then(Commands.literal("defs").executes(LweCommands::defs))
                 .then(Commands.literal("spawn")
                         .then(Commands.argument("species", ResourceLocationArgument.id())
@@ -91,6 +112,10 @@ public final class LweCommands {
                                         .suggests((c, b) -> SharedSuggestionProvider.suggestResource(
                                                 LweServer.foundingDefinitions().stream().map(fd -> DimensionKeys.rl(fd.faction())), b))
                                         .executes(c -> foundHere(c, ResourceLocationArgument.getId(c, "faction")))))
+                        .then(Commands.literal("near").then(Commands.argument("faction", ResourceLocationArgument.id())
+                                .suggests((c, b) -> SharedSuggestionProvider.suggestResource(
+                                        LweServer.foundingDefinitions().stream().map(fd -> DimensionKeys.rl(fd.faction())), b))
+                                .executes(c -> foundNear(c, ResourceLocationArgument.getId(c, "faction")))))
                         .then(Commands.literal("now").executes(LweCommands::foundNow)))
                 .then(Commands.literal("settlement")
                         .then(Commands.literal("create")
@@ -192,6 +217,12 @@ public final class LweCommands {
                     j.name(), j.calls(), j.avgMicros(), j.maxNanos() / 1e3, j.totalNanos() / 1e6, j.deferrals(), j.failures(),
                     j.lastError() == null ? "" : " (" + j.lastError() + ")")));
         }
+        return 1;
+    }
+
+    /** Moradores parados sem motivo ou na água (item 1.6). */
+    private static int diagIdle(CommandContext<CommandSourceStack> c) {
+        for (String line : dev.aetherfall.lwe.life.IdleWatch.report()) c.getSource().sendSystemMessage(Component.literal(line));
         return 1;
     }
 
@@ -481,6 +512,7 @@ public final class LweCommands {
                     + (s.tier().ordinal() < dev.aetherfall.lwe.sim.settlement.SettlementTier.HAMLET.ordinal() ? " (só visita a partir de Aldeia)" : "")));
         }
         src.sendSystemMessage(Component.literal("Próxima obra: " + sim.nextBuildingStatus(s)));
+        src.sendSystemMessage(Component.literal("Vida: " + String.join(" · ", sim.life().describe(s, src.getLevel().getGameTime()))));
         for (var b : s.buildings()) {
             src.sendSystemMessage(Component.literal(String.format(Locale.ROOT, "Obra %s · %s · %d/%d no papel · %d no mundo · lote %d, %s, %d%s",
                     b.plan().path(), b.stage().name().toLowerCase(Locale.ROOT), b.done(), b.steps(), b.placed(), b.x(),
@@ -661,6 +693,38 @@ public final class LweCommands {
                 .orElseThrow(() -> new SimpleCommandExceptionType(Component.literal("Não fundou: " + founder.lastReason())).create());
         c.getSource().sendSuccess(() -> Component.literal("Surgiu " + r.settlement().name() + " · " + dev.aetherfall.lwe.sim.settlement.Founding.describe(r.def())), true);
         return 1;
+    }
+
+    /**
+     * Procura sozinho um lugar bom (terreno plano e natural, carregado) até 96 blocos em volta e funda ali um povoado da
+     * facção. Diz o motivo mais comum quando nenhum serve. Não olha jogadores perto (é comando de administrador).
+     */
+    private static int foundNear(CommandContext<CommandSourceStack> c, net.minecraft.resources.ResourceLocation faction) throws CommandSyntaxException {
+        var founder = LweServer.get().flatMap(LweServer::founder).orElseThrow(() -> new SimpleCommandExceptionType(Component.literal("Simulação desligada")).create());
+        var defs = LweServer.foundingDefinitions().stream().filter(d -> DimensionKeys.rl(d.faction()).equals(faction)).toList();
+        if (defs.isEmpty()) throw new SimpleCommandExceptionType(Component.literal("Nenhum povoado dessa facção para fundar")).create();
+        var level = c.getSource().getLevel();
+        BlockPos origin = BlockPos.containing(c.getSource().getPosition());
+        java.util.Map<String, Integer> reasons = new java.util.HashMap<>();
+        java.util.SplittableRandom random = new java.util.SplittableRandom(origin.asLong() ^ now(c));
+        for (int i = 0; i < 48; i++) {
+            double a = random.nextDouble() * Math.PI * 2, d = random.nextDouble() * 96;
+            BlockPos col = BlockPos.containing(origin.getX() + Math.cos(a) * d, 0, origin.getZ() + Math.sin(a) * d);
+            if (!level.hasChunk(col.getX() >> 4, col.getZ() >> 4)) { reasons.merge("área não carregada", 1, Integer::sum); continue; }
+            var why = dev.aetherfall.lwe.world.Founder.terrainWhyNot(level, col);
+            if (why.isPresent()) { reasons.merge(why.get().replaceAll("Block\\{|\\}", ""), 1, Integer::sum); continue; }
+            var r = founder.tryAt(level, col, defs, now(c), true);
+            if (r.isPresent()) {
+                c.getSource().sendSuccess(() -> Component.literal("Surgiu " + r.get().settlement().name() + " em " + col.toShortString()
+                        + " · " + dev.aetherfall.lwe.sim.settlement.Founding.describe(r.get().def())), true);
+                return 1;
+            }
+            reasons.merge(founder.lastReason().replaceAll(":.*", ""), 1, Integer::sum);
+        }
+        String top = reasons.entrySet().stream().sorted(java.util.Map.Entry.<String, Integer>comparingByValue().reversed())
+                .limit(3).map(e -> e.getKey() + " (" + e.getValue() + "×)").collect(java.util.stream.Collectors.joining(", "));
+        c.getSource().sendFailure(Component.literal("Nenhum lugar serviu em 48 tentativas: " + top));
+        return 0;
     }
 
     /** Uma rodada do surgimento natural agora, perto de um jogador qualquer. */

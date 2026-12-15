@@ -141,6 +141,10 @@ final class VillagerPlayerRenderer extends HumanoidMobRenderer<CivilianBody, Pla
         // Dormindo sentado: o corpo desce até o chão (aqui o eixo Y aponta para baixo).
         if (e.activity().orElse(null) == dev.aetherfall.lwe.sim.life.Activity.SLEEP && e.hands() == 0
                 && e.getDeltaMovement().horizontalDistanceSqr() < 1e-4) pose.translate(0, 0.62 * k, 0);
+        // Sentado (banco ou chão): o quadril desce até o assento.
+        if (e.hands() == CivilianBody.HANDS_SIT && e.getDeltaMovement().horizontalDistanceSqr() < 1e-4)
+            pose.translate(0, 0.62 * k * (e.isChild() ? 0.6 : 1), 0);
+        if (e.isChild()) k *= 0.6f; // criança da vila
         pose.scale(k, k, k);
     }
 

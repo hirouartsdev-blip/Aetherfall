@@ -276,6 +276,39 @@ class ConstructionTest {
         assertFalse(fresh.parked(), "obra que ainda não dá para usar nunca vai para o fim da fila");
     }
 
+    /** Item 1.4: o tempo que a obra está parada vai no save; reiniciar o servidor todo dia não zera a contagem. */
+    @Test
+    void stalledDaysSurviveSaveAndLoad() {
+        BuildingPlan h = hut(2);
+        WorldSim w = world(41, new BuildingPlan(h.def(), 7, 5, 7, 120, h.materials(), h.stations(), 2, 27, Set.of(), 90));
+        Settlement s = settlement(w, "Reinicio", MOSSFANG_CLAN, 0, 0);
+        Building stuck = new Building(java.util.UUID.randomUUID(), Key.lwe("hut"), 0, 64, 0, 0, 7, 7, 120, 100,
+                Map.of(COBBLE, 40), Map.of(), Building.Stage.BUILDING, 0);
+        s.buildings().add(stuck);
+        long day = SimTime.TICKS_PER_DAY;
+        w.parkStalled(s, 0);
+        w.parkStalled(s, day);
+        assertFalse(stuck.parked(), "1 dia parada ainda não basta");
+
+        // "Reinicia": salva e carrega a vila, e um mundo novo (sem memória nenhuma) continua do save.
+        var json = Settlement.CODEC.encodeStart(com.mojang.serialization.JsonOps.INSTANCE, s).getOrThrow();
+        Settlement back = Settlement.CODEC.parse(com.mojang.serialization.JsonOps.INSTANCE, json).getOrThrow();
+        Building loaded = back.buildings().get(0);
+        assertEquals(stuck.progressSince(), loaded.progressSince(), "desde quando está parada veio do save");
+        assertEquals(stuck.progressSig(), loaded.progressSig());
+
+        WorldSim w2 = world(41, new BuildingPlan(h.def(), 7, 5, 7, 120, h.materials(), h.stations(), 2, 27, Set.of(), 90));
+        w2.parkStalled(back, WorldSim.PARK_AFTER_DAYS * day);
+        assertTrue(loaded.parked(), "o segundo dia somou com o primeiro, mesmo depois de reiniciar");
+
+        // Save antigo (sem os campos novos) carrega e a contagem começa na primeira olhada.
+        var old = json.getAsJsonObject().deepCopy();
+        old.getAsJsonArray("buildings").get(0).getAsJsonObject().remove("progress_sig");
+        old.getAsJsonArray("buildings").get(0).getAsJsonObject().remove("progress_since");
+        Settlement legacy = Settlement.CODEC.parse(com.mojang.serialization.JsonOps.INSTANCE, old).getOrThrow();
+        assertEquals(Building.NO_PROGRESS, legacy.buildings().get(0).progressSig(), "save antigo: sem contagem");
+    }
+
     /**
      * Pack real: a tábua de abeto aceita qualquer tronco da tag, e outro mod (Dense Trees) põe o tronco dele
      * na frente. A vila escolhe o tronco que existe na região, senão nunca começava casa nenhuma.

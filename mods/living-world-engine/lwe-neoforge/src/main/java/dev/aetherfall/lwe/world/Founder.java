@@ -87,6 +87,11 @@ public final class Founder {
             int min = LweConfig.FOUNDING_PLAYER_MIN.get(), max = Math.max(min + 1, LweConfig.FOUNDING_PLAYER_MAX.get());
             double d = min + random.nextDouble() * (max - min);
             BlockPos at = BlockPos.containing(who.getX() + Math.cos(a) * d, 0, who.getZ() + Math.sin(a) * d);
+            Location here = DimensionKeys.location(server.overworld(), net.minecraft.world.phys.Vec3.atBottomCenterOf(at));
+            if (Founding.inRegion(sim.communities(), here, LweConfig.FOUNDING_REGION_SIZE.get()) >= LweConfig.FOUNDING_MAX_PER_REGION.get()) {
+                lastReason = "região já tem " + LweConfig.FOUNDING_MAX_PER_REGION.get() + " povoados";
+                continue;
+            }
             Optional<Settlement> s = tryAt(server.overworld(), at, defs, now).map(Result::settlement);
             if (s.isPresent()) return s;
         }
@@ -150,7 +155,12 @@ public final class Founder {
 
     /** Tenta fundar exatamente aqui (comando de administrador também usa). */
     public Optional<Result> tryAt(ServerLevel level, BlockPos column, List<FoundingDef> defs, long now) {
-        Optional<String> why = whyNot(level, column);
+        return tryAt(level, column, defs, now, false);
+    }
+
+    /** {@code admin}: comando de administrador, que pode fundar perto de jogadores (o surgimento natural nunca). */
+    public Optional<Result> tryAt(ServerLevel level, BlockPos column, List<FoundingDef> defs, long now, boolean admin) {
+        Optional<String> why = admin ? adminWhyNot(level, column) : whyNot(level, column);
         if (why.isPresent()) { lastReason = why.get(); return Optional.empty(); }
         // O chão de verdade: desce por tronco e ar até a terra (numa floresta, a altura do mapa é a copa).
         BlockPos ground = new BlockPos(column.getX(), level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, column.getX(), column.getZ()) - 1, column.getZ());
@@ -195,6 +205,14 @@ public final class Founder {
         return terrainWhyNot(level, column);
     }
 
+    private Optional<String> adminWhyNot(ServerLevel level, BlockPos column) {
+        if (!level.hasChunk(column.getX() >> 4, column.getZ() >> 4)) return Optional.of("área não carregada");
+        Location here = DimensionKeys.location(level, net.minecraft.world.phys.Vec3.atBottomCenterOf(column));
+        if (!Founding.farFromSettlements(sim.communities(), here, LweConfig.FOUNDING_MIN_DISTANCE.get()))
+            return Optional.of("outra vila perto");
+        return terrainWhyNot(level, column);
+    }
+
     /** Só o terreno: carregado, natural em volta, chão firme e quase plano no meio. Vazio: serve. */
     public static Optional<String> terrainWhyNot(ServerLevel level, BlockPos column) {
         int cx = column.getX(), cz = column.getZ();
@@ -214,7 +232,7 @@ public final class Founder {
             BlockState above = level.getBlockState(ground.above());
             for (BlockState st : new BlockState[]{g, above}) {
                 if (st == g && (tree || wet)) continue;
-                if (st.isAir() || BuildPlacer.natural(st) || BuildPlacer.tree(st) || !st.getFluidState().isEmpty()) continue;
+                if (st.isAir() || BuildPlacer.natural(st) || BuildPlacer.tree(st) || !st.getFluidState().isEmpty() || wild(st)) continue;
                 if (manMade(st)) return Optional.of("construção em volta: " + st.getBlock());
                 odd++;
                 oddName = st.getBlock().toString();
@@ -255,6 +273,37 @@ public final class Founder {
     static final double ROOM_SHARE = 0.5;
 
     /** Bloco que só existe porque alguém o pôs: plantação, madeira trabalhada, porta, vidro, luz, baú e afins. */
+    /** Palavras de pedra bruta: laje, escada ou muro feitos delas podem ser terreno (rochedos do Terralith). */
+    private static final String[] RAW_STONE = {"stone", "cobble", "andesite", "diorite", "granite", "sandstone", "tuff",
+            "deepslate", "basalt", "blackstone", "calcite", "mud"};
+    private static final java.util.Set<net.minecraft.world.level.block.SoundType> PLANT_SOUNDS = java.util.Set.of(
+            net.minecraft.world.level.block.SoundType.GRASS, net.minecraft.world.level.block.SoundType.AZALEA,
+            net.minecraft.world.level.block.SoundType.FLOWERING_AZALEA, net.minecraft.world.level.block.SoundType.BIG_DRIPLEAF,
+            net.minecraft.world.level.block.SoundType.SMALL_DRIPLEAF, net.minecraft.world.level.block.SoundType.MOSS,
+            net.minecraft.world.level.block.SoundType.MOSS_CARPET, net.minecraft.world.level.block.SoundType.VINE,
+            net.minecraft.world.level.block.SoundType.HANGING_ROOTS, net.minecraft.world.level.block.SoundType.PINK_PETALS,
+            net.minecraft.world.level.block.SoundType.SPORE_BLOSSOM, net.minecraft.world.level.block.SoundType.CAVE_VINES);
+
+    /**
+     * Coisa do mundo que parece construção mas não é (rodada no pack, 2026-12-14: nenhum povoado conseguia nascer no
+     * planalto do Terralith nem no prado do Biomes O' Plenty): laje, escada e muro de pedra bruta dos rochedos, barro
+     * compactado do terreno e plantas de mods (pétala de trevo gigante etc., reconhecidas pelo som de planta).
+     * Tábua, tijolo, pedra polida e lavrada continuam sendo sinal de gente.
+     */
+    @SuppressWarnings("deprecation")
+    static boolean wild(BlockState st) {
+        if (st.hasBlockEntity()) return false;
+        if (st.is(net.minecraft.world.level.block.Blocks.PACKED_MUD)) return true;
+        if (PLANT_SOUNDS.contains(st.getSoundType()) && !st.is(BlockTags.WOOL_CARPETS)) return true;
+        if (st.is(BlockTags.SLABS) || st.is(BlockTags.STAIRS) || st.is(BlockTags.WALLS)) {
+            String path = net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(st.getBlock()).getPath();
+            if (path.contains("brick") || path.contains("polished") || path.contains("smooth") || path.contains("cut_")
+                    || path.contains("chiseled") || path.contains("tile")) return false;
+            for (String w : RAW_STONE) if (path.contains(w)) return true;
+        }
+        return false;
+    }
+
     static boolean manMade(BlockState st) {
         var b = st.getBlock();
         if (b instanceof net.minecraft.world.level.block.CropBlock || b instanceof net.minecraft.world.level.block.StemBlock

@@ -39,13 +39,13 @@ essa ordem: primeiro um mundo que cresce e muda; guerra só quando tem motivo, e
 |---|---|---|---|
 | 1.1 | **Missão de transporte das naves trava no pack.** A nave chega, mostra "ancora 19 blocos mais alto" e fica parada; os passageiros não descem. | `ship/aero/` (ciclo da corda e missão), doc [14](14-pendencias-e-planos.md) item 1 | No servidor com o pack, 2 passageiros descem pela corda, ficam na vila de destino e a nave volta. |
 | 1.2 | **Operação da corda não é salva** ao reiniciar o servidor. | `ship/aero/` | Reiniciar no meio da descida e a nave termina ou desfaz a operação sem perder ninguém. |
-| 1.3 | **Rodada longa no pack:** 7 dias de jogo seguidos com 3 povoados (Goblin, Pillager, Villager) sem reiniciar. As rodadas até agora foram de 2 a 3 dias. | `tick sprint` no servidor de teste | Alguém chega a Vila; uma obra parada troca de madeira sozinha; nenhum erro no log. |
-| 1.4 | **Progresso de obra se perde ao reiniciar** (`buildingProgress` é transitório). Uma obra parada nunca acumula os 2 dias para trocar de madeira se o servidor reinicia todo dia. | `WorldSim` (salvar o contador de dias parados na `Building`) | Teste: salvar, carregar e o contador continua. |
-| 1.5 | **Vilas surgem sozinhas** no mundo novo (fundação automática) só foi vista em teste curto. Conferir ritmo e lugares no pack. | `Founder` | Em 5 dias de jogo surgem 1 ou 2 povoados em lugares planos, longe de outras vilas. |
-| 1.6 | **Villagers parados, boiando ou atravessando o chão** ([18](18-bugs-da-vila-para-revisar.md)). Parte foi corrigida (morador sem tarefa anda e sai da água; "squeeze" desligado). Falta: trocar `setDuty` de longe por `setDutyWalk`, lazer virar passeio/conversa, destino nunca dentro d'água. | `entity/ai/RoutineStep.java`, `CivilianBody`, `gather/*` | Gravar 1 dia de vila: ninguém parado mais de 1 minuto sem motivo, ninguém na água. |
+| 1.3 | ✅ **Feito (2026-12-15, [20](20-vida-da-vila.md))**: 7 dias seguidos sem erro do mod + 2 rodadas depois das correções; nenhuma vila chegou a Aldeia ainda (falta plantação no Vau das Pedras). — **Rodada longa no pack:** 7 dias de jogo seguidos com 3 povoados (Goblin, Pillager, Villager) sem reiniciar. As rodadas até agora foram de 2 a 3 dias. | `tick sprint` no servidor de teste | Alguém chega a Vila; uma obra parada troca de madeira sozinha; nenhum erro no log. |
+| 1.4 | ✅ **Feito (2026-12-15, [20](20-vida-da-vila.md))** — **Progresso de obra se perde ao reiniciar** (`buildingProgress` é transitório). Uma obra parada nunca acumula os 2 dias para trocar de madeira se o servidor reinicia todo dia. | `WorldSim` (salvar o contador de dias parados na `Building`) | Teste: salvar, carregar e o contador continua. |
+| 1.5 | ✅ **Feito (2026-12-15)**: no pack um povoado Goblin surgiu sozinho a ~100 blocos do jogador; rochedos do Terralith e plantas de mods não bloqueiam mais. — **Vilas surgem sozinhas** no mundo novo (fundação automática) só foi vista em teste curto. Conferir ritmo e lugares no pack. | `Founder` | Em 5 dias de jogo surgem 1 ou 2 povoados em lugares planos, longe de outras vilas. |
+| 1.6 | ✅ **Feito (2026-12-15, [20](20-vida-da-vila.md))**: folga de verdade, nunca destino na água, rede de segurança de 30 s, fiscal `/lwe diag idle`. — **Villagers parados, boiando ou atravessando o chão** ([18](18-bugs-da-vila-para-revisar.md)). Parte foi corrigida (morador sem tarefa anda e sai da água; "squeeze" desligado). Falta: trocar `setDuty` de longe por `setDutyWalk`, lazer virar passeio/conversa, destino nunca dentro d'água. | `entity/ai/RoutineStep.java`, `CivilianBody`, `gather/*` | Gravar 1 dia de vila: ninguém parado mais de 1 minuto sem motivo, ninguém na água. |
 | 1.7 | **Teste com jogador de verdade** (cliente real, 2 ou mais jogadores). Até agora só jogador falso. | servidor de teste + clientes | Dois jogadores entram, veem a vila, conversam com NPC, ajudam/atacam e a memória funciona. |
-| 1.8 | **Medir desempenho** com 10 jogadores simulados, 20 povoados e 3 naves: tempo de tick, memória, rede. | `/lwe diag` (diagnóstico já existe) | Tick médio do mod abaixo de 5 ms; documento com os números. |
-| 1.9 | **Guia de instalação** para o servidor do dono: dependências (GeckoLib, SmartBrainLib), config, backup do save, comandos de admin. | `docs/` | Dono instala sozinho seguindo o guia. |
+| 1.8 | ⚠️ **Em parte (2026-12-15, [20](20-vida-da-vila.md#desempenho-item-18))**: 0,05 ms por tick com 3 jogadores e 4 vilas; falta medir 10 jogadores, 20 vilas e 3 naves. — **Medir desempenho** com 10 jogadores simulados, 20 povoados e 3 naves: tempo de tick, memória, rede. | `/lwe diag` (diagnóstico já existe) | Tick médio do mod abaixo de 5 ms; documento com os números. |
+| 1.9 | ✅ **Feito: [21](21-guia-de-instalacao.md)** — **Guia de instalação** para o servidor do dono: dependências (GeckoLib, SmartBrainLib), config, backup do save, comandos de admin. | `docs/` | Dono instala sozinho seguindo o guia. |
 
 ---
 
@@ -54,7 +54,7 @@ essa ordem: primeiro um mundo que cresce e muda; guerra só quando tem motivo, e
 A ideia: o jogador sai, volta dias depois e **percebe que o mundo mudou**: vila cresceu, estrada nova,
 comerciante novo, ruína reocupada, notícia de algo que aconteceu longe.
 
-### 2.1 Crônica do mundo (o mais importante para "sentir que acontece")
+### 2.1 Crônica do mundo (o mais importante para "sentir que acontece") — ✅ FEITO (2026-12-14, ver [20](20-mundo-vivo.md))
 - Registro de acontecimentos por povoado e por facção: fundação, nova construção, subiu de nível, fome,
   ataque, morte de um líder, nascimento, chegada de migrantes, rota comercial aberta, nave perdida.
 - **Jogador fica sabendo por boato**, não instantâneo: ao conversar com um NPC, ele conta 1 ou 2 notícias
@@ -64,6 +64,8 @@ comerciante novo, ruína reocupada, notícia de algo que aconteceu longe.
 - Pronto quando: depois de 5 dias de jogo, conversar com um NPC dá notícias reais de outras vilas.
 
 ### 2.2 Vida da vila visível
+> ✅ **Feito em 2026-12-15 ([20](20-vida-da-vila.md))**: bancos, rodas de conversa, refeição junto, crianças brincando, feira semanal, festas (casamento, nível novo, colheita), cemitério com lápide e luto, casais e nascimentos. Falta: comerciantes de fora de carroça na feira, casa própria do casal, ir ao templo.
+
 - Lazer de verdade: sentar em banco, conversar em dupla (balão ou animação), crianças brincando, refeição
   junto à mesa/fogueira, ir ao templo.
 - Feira semanal: um dia por semana o mercado enche, comerciantes de fora chegam com carroça.
@@ -72,13 +74,15 @@ comerciante novo, ruína reocupada, notícia de algo que aconteceu longe.
 - Nascimentos: crianças que crescem e ganham profissão (a população hoje cresce por chegada de moradores;
   falta família).
 
-### 2.3 Líderes e personalidade do povoado
+### 2.3 Líderes e personalidade do povoado — ✅ FEITO em parte ([20](20-mundo-vivo.md)): líder, rumo, sucessão na crônica; falta o rumo mudar a ordem das obras
 - Cada povoado com um líder (chefe Goblin, prefeito Villager, capitão Pillager) que é uma Persona.
 - O líder decide prioridades (crescer, armar, comerciar) conforme a personalidade dele.
 - Sucessão quando o líder morre: pode mudar o rumo da vila (vila pacífica vira militarista).
 - Jogador pode conhecer o líder; a opinião do líder pesa na reputação da vila inteira.
 
 ### 2.4 Crescimento e decadência
+> ✅ **Feito em 2026-12-15 ([20](20-vida-da-vila.md))**: migração por fome (a pé), refugiados depois de batalha perdida, teto de povoados por região. Falta: estradas entre vilas, refugiados sem vila amiga fundarem vila nova.
+
 - Vila sem comida perde gente (migram para vila vizinha da mesma facção, não somem).
 - Vila destruída gera **refugiados** que vão para outra vila ou fundam outra.
 - Ruínas são reocupadas (já existe) — mostrar na crônica.
@@ -88,7 +92,7 @@ comerciante novo, ruína reocupada, notícia de algo que aconteceu longe.
 ### 2.5 Estações e clima (se fizer sentido com o pack)
 - Inverno: colheita menor, consumo maior, mais lenha. Verificar se o pack tem mod de estações antes.
 
-### 2.6 Expedições de exploração
+### 2.6 Expedições de exploração — ✅ FEITO ([20](20-mundo-vivo.md)); falta achar estruturas reais de outros mods
 - Grupos que saem para explorar, achar minério raro, ruínas, estruturas de outros mods, e voltam com
   notícia e recurso. Pode achar a base do jogador e lembrar dela.
 
@@ -98,13 +102,13 @@ comerciante novo, ruína reocupada, notícia de algo que aconteceu longe.
 
 | # | O que |
 |---|---|
-| 3.1 | **Depósito (E6d):** bloco físico com o estoque da vila. Jogador pode doar (gratidão) ou roubar (ressentimento, guardas reagem). |
-| 3.2 | **Caravanas terrestres** entre vilas da mesma facção e aliados: carroça ou animais de carga, escolta de guardas, rota pela estrada. Longe dos jogadores, viagem em números com chance de ataque por monstros/bandidos. |
-| 3.3 | **Caravana atacada:** sobreviventes contam quem atacou; a vila manda patrulha se tiver gente e o agressor estiver perto (nada mágico). |
-| 3.4 | **Preços que mudam:** item escasso fica caro, item sobrando fica barato. O comerciante da vila usa esses preços com o jogador. |
-| 3.5 | **Especialização:** vila de mina vende pedra/ferro, vila de fazenda vende comida, vila de madeira vende tábua. Rotas nascem da falta de um e sobra do outro. |
-| 3.6 | **Pescador na economia** (pedido da sessão dos guardas): pesca rende peixe longe dos jogadores; a vila escolhe pescadores sozinha. |
-| 3.7 | **Fabricar flechas** e munição de canhão no estoque (hoje vêm por comando). |
+| 3.1 | ✅ **Feito 2026-12-14** ([20](20-economia-caravanas-diplomacia.md)). **Depósito (E6d):** bloco físico com o estoque da vila. Jogador pode doar (gratidão) ou roubar (ressentimento, guardas reagem). |
+| 3.2 | ✅ **Feito 2026-12-14** ([20](20-economia-caravanas-diplomacia.md)); falta rodada no pack. **Caravanas terrestres** entre vilas da mesma facção e aliados: carroça ou animais de carga, escolta de guardas, rota pela estrada. Longe dos jogadores, viagem em números com chance de ataque por monstros/bandidos. |
+| 3.3 | ✅ **Feito 2026-12-14** ([20](20-economia-caravanas-diplomacia.md)). **Caravana atacada:** sobreviventes contam quem atacou; a vila manda patrulha se tiver gente e o agressor estiver perto (nada mágico). |
+| 3.4 | 🟡 **Em parte 2026-12-14**: preços com falta prontos e usados pelas caravanas; falta o comerciante usar com o jogador. **Preços que mudam:** item escasso fica caro, item sobrando fica barato. O comerciante da vila usa esses preços com o jogador. |
+| 3.5 | 🟡 **Em parte 2026-12-14**: as rotas de caravana já nascem da falta e da sobra. **Especialização:** vila de mina vende pedra/ferro, vila de fazenda vende comida, vila de madeira vende tábua. Rotas nascem da falta de um e sobra do outro. |
+| 3.6 | ✅ **Feito 2026-12-14** ([20](20-economia-caravanas-diplomacia.md)). **Pescador na economia** (pedido da sessão dos guardas): pesca rende peixe longe dos jogadores; a vila escolhe pescadores sozinha. |
+| 3.7 | ✅ **Flechas feitas 2026-12-14** ([20](20-economia-caravanas-diplomacia.md)); munição de canhão continua sendo pedregulho (2 por bala, ShipSupply). **Fabricar flechas** e munição de canhão no estoque (hoje vêm por comando). |
 | 3.8 | **Farmer's Delight** (está no pack; a lavoura de tomate já é reconhecida): cozinheiro faz pratos do mod (tomate, sopas, lanches) que alimentam mais; integração opcional por receita/tag, conferindo IDs no jar. |
 | 3.9 | **Create** (está no pack): vilas Villager e Goblin desenvolvidas montam oficinas com moinho e esteira (estrutura aprovada pelo dono), produzindo mais rápido. Começar só visual + bônus em números. |
 | 3.10 | Roubo de animal do cercado gera memória; terra cavada passa pelo estoque. |
@@ -123,12 +127,12 @@ O dono não quer guerra toda hora. Regras para todo o sistema:
 
 | # | O que |
 |---|---|
-| 4.1 | **Ciclo diplomático completo:** neutro → tensão → guerra → trégua → negociação → paz/aliança. Hoje existe o estado e a guerra começa num ataque; falta trégua, paz e aliança acontecerem sozinhas. |
-| 4.2 | **Mensageiros e emissários** físicos (já existe `Courier` para boatos): emissário vai à capital do outro propor trégua, comércio ou aliança. Matar o emissário é crime grave. |
-| 4.3 | **Território:** cada povoado reivindica uma área; sobreposição gera tensão. Mapa por comando. |
+| 4.1 | ✅ **Feito 2026-12-14** ([20](20-economia-caravanas-diplomacia.md)): motivo obrigatório, custo, cansaço, `war.intensity`, dias mínimos de paz. **Ciclo diplomático completo:** neutro → tensão → guerra → trégua → negociação → paz/aliança. Hoje existe o estado e a guerra começa num ataque; falta trégua, paz e aliança acontecerem sozinhas. |
+| 4.2 | ✅ **Feito 2026-12-14** ([20](20-economia-caravanas-diplomacia.md)): emissário anda até a capital; paz e aliança só quando ele chega; matá-lo = procurado. **Mensageiros e emissários** físicos (já existe `Courier` para boatos): emissário vai à capital do outro propor trégua, comércio ou aliança. Matar o emissário é crime grave. |
+| 4.3 | ✅ **Feito 2026-12-14** ([20](20-economia-caravanas-diplomacia.md)): tensão por sobreposição e `/lwe territory`. **Território:** cada povoado reivindica uma área; sobreposição gera tensão. Mapa por comando. |
 | 4.4 | **Cerco:** tropa acampa perto, corta suprimentos (caravanas não passam), a vila come a reserva; termina em rendição, assalto ou retirada. |
 | 4.5 | **Destruição e reconstrução:** construções danificadas (por números longe; por blocos perto, limitado e configurável) e a vila reconstrói depois. Nunca destruir construção do jogador sem config explícita. |
-| 4.6 | **Conquista:** vila vencida pode mudar de facção (moradores ficam com ressentimento) em vez de sumir. |
+| 4.6 | ✅ **Feito 2026-12-14** ([20](20-economia-caravanas-diplomacia.md)): muda de dono; quem não pode ficar vai a pé para outra vila. **Conquista:** vila vencida pode mudar de facção (moradores ficam com ressentimento) em vez de sumir. |
 | 4.7 | **Patrulhas e emboscadas** nas estradas; bandidos (facção sem terra) atacando caravanas. |
 | 4.8 | **Jogador na política:** ajudar uma facção na guerra muda a reputação nas duas; pode virar mercenário contratado (contrato já existe para naves). |
 
@@ -138,11 +142,11 @@ O dono não quer guerra toda hora. Regras para todo o sistema:
 
 | # | O que |
 |---|---|
-| 5.1 | NPC que o jogador ajudou **reconhece e cumprimenta** (fala no chat ou balão), oferece desconto, avisa de perigo. |
-| 5.2 | NPC com rancor **recusa negociar**, foge ou chama guarda. Perdão lento com ações boas repetidas. |
-| 5.3 | **Pedidos do NPC ao jogador:** escoltar caravana, trazer material que falta na obra, matar monstro perto, resgatar mineiro preso. Recompensa e memória. É a forma mais direta de o jogador participar do desenvolvimento. |
-| 5.4 | **Jogador como morador:** casa do jogador dentro da vila conta como parte dela; ele pode votar/ajudar o líder. |
-| 5.5 | Interface simples (tela ou livro) mostrando o que aquele NPC pensa do jogador, só para ele. |
+| 5.1 | ✅ em parte ([20](20-mundo-vivo.md): cumprimenta pelo nome e avisa de perigo; falta desconto, que depende do comerciante da vila, seção 3). NPC que o jogador ajudou **reconhece e cumprimenta** (fala no chat ou balão), oferece desconto, avisa de perigo. |
+| 5.2 | ✅ FEITO ([20](20-mundo-vivo.md)): recusa conversa, foge com medo, guarda cobra multa (pagar/pechinchar/vou buscar/recusar), fora da lei é atacado, guardas vão cobrar na casa do jogador. NPC com rancor **recusa negociar**, foge ou chama guarda. Perdão lento com ações boas repetidas. |
+| 5.3 | ✅ FEITO para comida, material e monstros ([20](20-mundo-vivo.md)); falta escolta (caravanas) e resgate. **Pedidos do NPC ao jogador:** escoltar caravana, trazer material que falta na obra, matar monstro perto, resgatar mineiro preso. Recompensa e memória. É a forma mais direta de o jogador participar do desenvolvimento. |
+| 5.4 | ✅ em parte (`/vila morar`: vizinho, pedidos de qualquer morador; falta cama contar na vila e votar). **Jogador como morador:** casa do jogador dentro da vila conta como parte dela; ele pode votar/ajudar o líder. |
+| 5.5 | ✅ FEITO (agachar + clicar mostra no chat). Interface simples (tela ou livro) mostrando o que aquele NPC pensa do jogador, só para ele. |
 
 ---
 
@@ -168,6 +172,17 @@ O dono não quer guerra toda hora. Regras para todo o sistema:
 - Roupa própria para Goblin e Ogro magos.
 - Entrada de 2 portas dos Ogros nas construções novas (feito nas casas dos Ogros; conferir nas outras).
 - Decisão aberta D3: Ogros próprios substituem os do Kings and Monsters?
+
+---
+
+## 7b. Combate tático — ✅ FEITO (2026-12-15, ver [21](21-combate-tatico.md))
+
+- Escudo como o do jogador (contra besta mirando, flecha e golpe; machado desliga; escudo levantado deixa lento).
+- Formações de Villagers e Pillagers: parede de escudos, roda, tartaruga, cerco, flanco e recuo em ordem; atiradores
+  de longe, no alto e em fogo contra fogo.
+- Goblins em bando (enxame, fuga, provocação, catam itens) e Ogros brutos (investida, golpe em área).
+- Simply Swords opcional: armas por facção e patente, arma única do Campeão, habilidades nos NPCs.
+- Falta: teste com o pack inteiro; armas saindo do estoque da vila (economia); ver o efeito das armas únicas na tela.
 
 ---
 

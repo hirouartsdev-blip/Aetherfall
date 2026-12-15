@@ -36,6 +36,7 @@ public final class LivingWorld {
         container.registerConfig(ModConfig.Type.SERVER, dev.aetherfall.lwe.beast.BeastConfig.SPEC, "livingworld-beasts-server.toml");
         LweEntities.register(modBus);
         dev.aetherfall.lwe.block.LweBlocks.register(modBus);
+        dev.aetherfall.lwe.economy.EconomyHooks.register(modBus, container); // economia, caravanas e diplomacia
         modBus.addListener((ModConfigEvent.Reloading e) -> {
             if (e.getConfig().getSpec() == LweConfig.SPEC) LweServer.get().ifPresent(LweServer::reloadConfig);
         });
@@ -44,6 +45,10 @@ public final class LivingWorld {
         IEventBus bus = NeoForge.EVENT_BUS;
         bus.addListener((AddReloadListenerEvent e) -> e.addListener(new DefinitionsLoader()));
         bus.addListener((RegisterCommandsEvent e) -> LweCommands.register(e.getDispatcher()));
+        // Mundo vivo: conversa com os NPCs, pedidos ao jogador e a crônica.
+        dev.aetherfall.lwe.talk.TalkModule.register(bus);
+        // Combate tático: formações, escudo, besteiros, bando Goblin, Ogro e Simply Swords (opcional).
+        dev.aetherfall.lwe.combat.CombatEvents.register(bus);
         bus.addListener((net.neoforged.neoforge.event.entity.living.LivingDeathEvent e) -> {
             if (!e.getEntity().level().isClientSide())
                 dev.aetherfall.lwe.core.LweServer.get().flatMap(dev.aetherfall.lwe.core.LweServer::herder).ifPresent(h -> h.onDeath(e));
