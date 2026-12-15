@@ -82,6 +82,30 @@ class MiningTest {
         return t;
     }
 
+    /**
+     * Rodada de 7 dias no pack: o grupo com corpo não achava caminho até a mina (penhasco) e ficou a semana inteira na
+     * saída, segurando o construtor e o coletor. Agora, passado o triplo do tempo de caminhada, desiste daquela mina,
+     * volta e a vila escolhe outra.
+     */
+    @Test
+    void aGroupThatCannotReachTheMineGivesUpAndPicksAnother() {
+        Fixture f = village(9, 4, 0, site(60, 30, Map.of()), site(-80, 30, Map.of()));
+        f.w().setEmbodied(id -> true); // todos com corpo, e os corpos não saem do lugar
+        Expedition e = f.w().mining().plan(f.home(), 0).orElseThrow();
+        double first = e.site().x();
+        long t = 0;
+        for (int h = 0; h < 48 && e.phase() == Expedition.Phase.GO; h++) {
+            t += 1000;
+            f.w().mining().advance(t);
+        }
+        assertEquals(Expedition.Phase.RETURN, e.phase(), "desistiu de uma mina que não alcança");
+        t = runUntilDone(f.w(), e, t);
+        assertTrue(f.w().mining().book().get(e.id()).isEmpty(), "o grupo se desfez");
+        assertFalse(f.w().isAway(e.workers().get(0)), "o trabalhador voltou à vila");
+        Expedition next = f.w().mining().plan(f.home(), t).orElseThrow();
+        assertNotEquals(first, next.site().x(), 0.01, "a próxima vai para outra mina");
+    }
+
     @Test
     void sendsTwoOrThreeWorkersAndAnEscort() {
         Fixture f = village(1, 4, 2, site(60, 30, Map.of()));

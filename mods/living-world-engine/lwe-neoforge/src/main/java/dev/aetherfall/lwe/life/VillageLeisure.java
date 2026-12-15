@@ -579,21 +579,59 @@ public final class VillageLeisure {
         return null;
     }
 
-    /** A margem seca mais perto de quem está na água, olhando em anéis até {@code maxRadius} blocos. */
+    /**
+     * A margem seca mais perto de quem está na água, olhando em anéis até {@code maxRadius} blocos. Primeiro a margem
+     * baixa (no máximo 1 bloco acima da água, dá para sair nadando); só depois o alto de um barranco. No pack, o grupo de
+     * mineração ficava boiando ao lado de um barranco de 7 blocos porque a "margem" escolhida era o alto dele.
+     */
     @javax.annotation.Nullable
     public static Vec3 nearestShore(ServerLevel level, Vec3 at, int maxRadius) {
-        for (int r = 4; r <= maxRadius; r += 4) {
-            Vec3 best = null;
-            double bd = Double.MAX_VALUE;
-            int n = Math.max(8, r * 2);
-            for (int i = 0; i < n; i++) {
-                double a = i * Math.PI * 2 / n;
-                Vec3 dry = dryGround(level, at.add(Math.cos(a) * r, 0, Math.sin(a) * r));
-                if (dry != null && dry.distanceToSqr(at) < bd) { bd = dry.distanceToSqr(at); best = dry; }
+        for (boolean low : new boolean[] {true, false}) {
+            for (int r = 4; r <= maxRadius; r += 4) {
+                Vec3 best = null;
+                double bd = Double.MAX_VALUE;
+                int n = Math.max(8, r * 2);
+                for (int i = 0; i < n; i++) {
+                    double a = i * Math.PI * 2 / n;
+                    Vec3 dry = dryGround(level, at.add(Math.cos(a) * r, 0, Math.sin(a) * r));
+                    if (dry == null || low && dry.y > Math.floor(at.y) + 1.5) continue;
+                    if (dry.distanceToSqr(at) < bd) { bd = dry.distanceToSqr(at); best = dry; }
+                }
+                if (best != null) return best;
             }
-            if (best != null) return best;
         }
         return null;
+    }
+
+    /**
+     * Um passo de viagem (mina, mudança) que o caminho alcança de verdade: tenta reto e desviando para os lados
+     * (25°, 50°, 80°), com passos de 24, 16 e 10 blocos, e só vai para um que o pathfinding confirma. Em terreno
+     * acidentado (planaltos do Terralith) o passo reto caía num penhasco, o jogo apagava o destino e o grupo ficava
+     * parado na vila (rodada de 7 dias no pack). Nenhum serve: atravessa pela margem do outro lado, se houver água.
+     */
+    public static boolean walkToward(CivilianBody body, ServerLevel level, Vec3 to, float speed) {
+        Vec3 from = body.position();
+        double dx = to.x - from.x, dz = to.z - from.z, len = Math.sqrt(dx * dx + dz * dz);
+        if (len < 1.5) return false;
+        double base = Math.atan2(dz, dx);
+        for (double step : new double[] {24, 16, 10}) {
+            double st = Math.min(step, len);
+            for (double off : new double[] {0, 25, -25, 50, -50, 80, -80}) {
+                double a = base + Math.toRadians(off);
+                Vec3 dry = dryGround(level, new Vec3(from.x + Math.cos(a) * st, from.y, from.z + Math.sin(a) * st));
+                if (dry == null) continue;
+                var path = body.getNavigation().createPath(BlockPos.containing(dry), 0);
+                if (path != null && path.canReach()) {
+                    BrainUtils.setMemory(body, MemoryModuleType.WALK_TARGET, new WalkTarget(dry, speed, 0));
+                    return true;
+                }
+            }
+            if (st >= len) break;
+        }
+        Vec3 shore = farShore(level, from, to);
+        if (shore == null) return false;
+        BrainUtils.setMemory(body, MemoryModuleType.WALK_TARGET, new WalkTarget(shore, speed, 0));
+        return true;
     }
 
     /**

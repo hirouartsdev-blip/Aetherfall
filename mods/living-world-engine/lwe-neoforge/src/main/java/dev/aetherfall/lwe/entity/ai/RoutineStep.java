@@ -91,7 +91,8 @@ public class RoutineStep extends ExtendedBehaviour<CivilianBody> {
             Vec3 to = new Vec3(moving.get().x(), moving.get().y(), moving.get().z());
             Vec3 d = to.subtract(body.position());
             double len = Math.sqrt(d.x * d.x + d.z * d.z);
-            walk(body, level, len <= 24 ? to : body.position().add(d.x / len * 24, 0, d.z / len * 24), 0.75f);
+            if (!dev.aetherfall.lwe.life.VillageLeisure.walkToward(body, level, to, 0.75f))
+                walk(body, level, len <= 24 ? to : body.position().add(d.x / len * 24, 0, d.z / len * 24), 0.75f);
             return;
         }
         Activity activity = sim.activityOf(p, gameTime);
@@ -205,8 +206,11 @@ public class RoutineStep extends ExtendedBehaviour<CivilianBody> {
                 }
                 return;
             }
-            Vec3 step = len <= 24 ? to : body.position().add(d.x / len * 24, 0, d.z / len * 24);
-            walk(body, level, step, 0.8f);
+            // Passo que o caminho alcança de verdade (desvia de penhasco e lago); sem nenhum, o reto de antes.
+            if (!dev.aetherfall.lwe.life.VillageLeisure.walkToward(body, level, to, 0.8f)) {
+                Vec3 step = len <= 24 ? to : body.position().add(d.x / len * 24, 0, d.z / len * 24);
+                walk(body, level, step, 0.8f);
+            }
             return;
         }
         body.resetTrip();
@@ -253,7 +257,13 @@ public class RoutineStep extends ExtendedBehaviour<CivilianBody> {
         // Altura com folhas: sem elas o corpo podia aparecer dentro de uma copa e sufocar (vilarejo de teste 7).
         int y = level.getHeight(Heightmap.Types.MOTION_BLOCKING, column.getX(), column.getZ());
         BlockPos ground = new BlockPos(column.getX(), y - 1, column.getZ());
-        if (!level.getFluidState(ground).isEmpty()) return;
+        if (!level.getFluidState(ground).isEmpty()) {
+            // Ponto na água (lago no caminho da mina): pula para a margem seca mais perto dele, se houver.
+            Vec3 shore = dev.aetherfall.lwe.life.VillageLeisure.nearestShore(level, new Vec3(target.x, y, target.z), 24);
+            if (shore == null || shore.distanceToSqr(target) > 32 * 32) return;
+            hop(body, level, shore);
+            return;
+        }
         if (level.getBlockState(ground).is(net.minecraft.tags.BlockTags.LEAVES)) return; // em cima de árvore, não
         double ox = body.getX(), oy = body.getY(), oz = body.getZ();
         body.getNavigation().stop();
