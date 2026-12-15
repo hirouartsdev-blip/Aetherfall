@@ -733,6 +733,8 @@ public final class WorldSim {
         int people = (int) s.residentList().stream().filter(id -> data.personas.get(id).filter(Persona::alive).isPresent()).count();
         int need = (int) Math.ceil(people * days * dailyFoodPoints() / points);
         stockIn(s, provision, Math.max(64, need), StockReason.GATHERED, now);
+        // Um pequeno caixa para começar a comerciar (a moeda das vilas é a esmeralda).
+        stockIn(s, dev.aetherfall.lwe.sim.economy.Treasury.EMERALD, dev.aetherfall.lwe.sim.economy.Treasury.FOUNDING, StockReason.GATHERED, now);
     }
 
     /** Pontos de comida que um NPC come por dia (pão = 5). */

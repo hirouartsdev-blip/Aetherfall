@@ -59,6 +59,8 @@ final class ShipTactics {
     static final double ORBIT = 50;
     /** Com mago a bordo: perto o bastante para a magia (alcance de 56) chegar à outra amurada. */
     static final double ORBIT_MAGE = 34;
+    /** Coragem do capitão a partir da qual ele segue lutando só com os atiradores quando acaba a bala de canhão. */
+    static final float BOLD = 0.6f;
     /** Tempo mínimo numa manobra antes de trocar (ticks), para não ficar indeciso. */
     static final int DWELL = 200;
     /** De quanto em quanto tempo o capitão reavalia a luta (ticks). */
@@ -172,7 +174,8 @@ final class ShipTactics {
                 }
                 // Tangente à volta, puxando para dentro quando está longe e para fora quando está perto demais.
                 // A distância-alvo da volta "respira" (fecha e abre) para a luta não virar um círculo parado.
-                double orbit = (ship.mageAboard ? ORBIT_MAGE : ORBIT) + 10 * Math.sin(t / 25.0);
+                // Mago, ou luta só com bestas e arcos (sem bala de canhão): volta mais fechada, para eles alcançarem.
+                double orbit = (ship.mageAboard || ship.closeFight ? ORBIT_MAGE : ORBIT) + 10 * Math.sin(t / 25.0);
                 double pull = Mth.clamp((dist - orbit) * 2.0, -40, 40);
                 heading = bearing + ship.orbitSign * (90 - pull) + ship.jinkYaw;
                 wantY = Mth.clamp(foePos.y + 4, baseY - 15, baseY + 20) + 7 * Math.sin(t / 9.5) + ship.jinkY;
@@ -241,11 +244,27 @@ final class ShipTactics {
             }
             case APPROACH, BROADSIDE, PURSUE -> {
                 if (ship.ammo <= 0) {
-                    // Sem bala de canhão não adianta rodear: larga a luta e se afasta (só as bestas, de perto).
-                    say(ship, captain + ": acabou a munição dos canhões, sai da luta!");
+                    // Sem bala de canhão. Com atiradores a bordo (bestas, arcos, mago) e em vantagem, o capitão
+                    // corajoso ("lutar até não dar mais") chega perto e segue a luta com eles; o cauteloso ("vamos
+                    // voltar e abastecer") larga a luta. A coragem é o traço de personalidade do capitão.
+                    boolean bold = courage >= BOLD;
+                    if (ship.shootersAboard > 0 && bold && ratio >= 1.0) {
+                        if (!ship.closeFight) {
+                            ship.closeFight = true;
+                            say(ship, captain + ": acabou a bala dos canhões, mas temos " + ship.shootersAboard
+                                    + " atirador(es) e a vantagem (" + forces + "): chega perto, ninguém foge!");
+                        }
+                        if (ship.tactic == Tactic.APPROACH && dist < STANDOFF) switchTo(ship, Tactic.BROADSIDE, now, null);
+                        return;
+                    }
+                    ship.closeFight = false;
+                    say(ship, captain + (ship.shootersAboard > 0 && ratio >= 1.0
+                            ? ": acabou a munição dos canhões; vamos voltar e abastecer"
+                            : ": acabou a munição dos canhões" + (ship.shootersAboard == 0 ? " e não há atiradores" : ", e o inimigo é forte") + ", sai da luta!"));
                     switchTo(ship, Tactic.RETREAT, now, null);
                     return;
                 }
+                ship.closeFight = false;
             }
             default -> {}
         }

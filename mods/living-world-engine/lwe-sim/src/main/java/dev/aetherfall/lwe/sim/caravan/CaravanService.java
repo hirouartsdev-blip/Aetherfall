@@ -643,11 +643,18 @@ public final class CaravanService {
         }
         back.forEach(c::addCargo);
         float value = prices().value(delivered);
-        // Pagamento: o que sobra lá e falta aqui. Entre civilizações diferentes, até o valor entregue.
+        // Pagamento: primeiro em esmeraldas (a moeda das vilas), até o valor entregue; o que faltar, em mercadoria
+        // (o que sobra lá e falta aqui). Entre civilizações diferentes, nunca mais que o valor entregue.
         boolean kin = sameCiv(home, dest);
-        Map<Key, Integer> pay = load(dest, home);
-        float budget = kin ? Float.MAX_VALUE : value;
         Map<Key, Integer> paid = new LinkedHashMap<>();
+        int coins = dev.aetherfall.lwe.sim.economy.Treasury.withdraw(sim, dest, value, now);
+        if (coins > 0) {
+            // As esmeraldas voltam com a caravana (e podem ser perdidas numa emboscada, como o resto do pagamento).
+            paid.put(dev.aetherfall.lwe.sim.economy.Treasury.EMERALD, coins);
+            c.addPayment(dev.aetherfall.lwe.sim.economy.Treasury.EMERALD, coins);
+        }
+        Map<Key, Integer> pay = load(dest, home);
+        float budget = kin ? Float.MAX_VALUE : value - coins * dev.aetherfall.lwe.sim.economy.Treasury.VALUE;
         for (var e : pay.entrySet()) {
             if (budget <= 0.01f) break;
             float unit = Math.max(0.01f, prices().base(e.getKey()));

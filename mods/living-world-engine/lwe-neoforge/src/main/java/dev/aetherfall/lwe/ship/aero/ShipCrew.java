@@ -105,6 +105,7 @@ final class ShipCrew {
             if (b == null) continue;
             boolean isMage = dev.aetherfall.lwe.magic.MageCombat.isMage(b);
             if (isMage) mage = true;
+
             // Banco do Create prende quem pisa nele (a tag create:ignore_seat evita; isto solta quem já sentou).
             if (b.getVehicle() instanceof com.simibubi.create.content.contraptions.actors.seat.SeatEntity) b.stopRiding();
             // Física de verdade: quem cai da nave cai (com dano) e fica em terra. Não sobe voando de volta; só volta
@@ -143,6 +144,8 @@ final class ShipCrew {
             }
         }
         ship.mageAboard = mage;
+        // Atiradores: o mago e os tripulantes livres (sem timão, vigia ou canhão), que pegam a besta no alarme (ShipLife).
+        ship.shootersAboard = others.size() + (mage && others.stream().noneMatch(dev.aetherfall.lwe.magic.MageCombat::isMage) ? 1 : 0);
         if (!dead.isEmpty()) {
             // Morto não volta: sai da tripulação (e libera a vaga).
             ship.crew.removeAll(dead);

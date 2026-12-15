@@ -32,6 +32,19 @@ import java.util.UUID;
  * perdida e, com dragão, construções queimadas que a vila conserta nos dias seguintes pagando o material.
  */
 public final class ThreatService {
+    /** Dias de choco do ovo de dragão na vila. */
+    public static final int HATCH_DAYS = 7;
+    /** O dragão da facção cresce um estágio a cada tantos dias. */
+    public static final int DRAGON_GROWTH_DAYS = 6;
+    /** Alcance das expedições ao tesouro de dragão. */
+    public static final double EXPEDITION_RANGE = 640;
+    /** Dias entre duas expedições da mesma vila, e para o tesouro de um ninho voltar a juntar. */
+    public static final int EXPEDITION_REST_DAYS = 10, HOARD_REFILL_DAYS = 20;
+    /** Lutadores mínimos para a vila ousar ir. */
+    public static final int EXPEDITION_MIN_FIGHTERS = 6;
+    /** Chance de achar um ovo inteiro depois de vencer o dragão no ninho (muito raro, pedido do dono). */
+    public static final double EGG_CHANCE = 0.15;
+
     /** Raio em que uma fera vista é considerada a mesma de um covil já conhecido. */
     public static final double SAME_LAIR = 96;
 
@@ -41,6 +54,8 @@ public final class ThreatService {
     /** Último dia em que cada vila foi sorteada (não precisa ir para o save: o descanso entre ataques já protege). */
     private final Map<UUID, Long> rolled = new HashMap<>();
     private int cursor;
+    /** Último "agora" visto (para o estágio do dragão na defesa). */
+    private long lastNow;
 
     public ThreatService(WorldSim sim, ThreatBook book) {
         this.sim = sim;
@@ -127,6 +142,8 @@ public final class ThreatService {
             if (rolled.getOrDefault(s.id(), Long.MIN_VALUE) >= day) continue;
             rolled.put(s.id(), day);
             repairDay(s, now);
+            growDragon(s, now);
+            if (!s.abandoned() && !watched(s)) expeditionDay(s, now, new SplittableRandom(sim.data().seed() ^ s.id().hashCode() * 131L ^ day * 0x632BE59BD9B4E019L));
             if (!s.abandoned() && !watched(s)) roll(s, now, new SplittableRandom(sim.data().seed() ^ s.id().hashCode() * 31L ^ day * 0x9E3779B97F4A7C15L));
         }
         if (!all.isEmpty()) cursor = (cursor + 1) % all.size();
@@ -141,6 +158,7 @@ public final class ThreatService {
 
     /** Sorteia o ataque do dia. Devolve o ataque, se houve. */
     public Optional<ThreatBook.Raid> roll(Settlement s, long now, SplittableRandom rng) {
+        lastNow = now;
         if (s.residents().isEmpty()) return Optional.empty();
         long rest = SimTime.daysToTicks(config.villageRestDays());
         var last = book.lastRaidOn(s.id());
@@ -164,7 +182,9 @@ public final class ThreatService {
             if (k == BeastKind.DRAGON && sim.magic().isMage(p)) f *= 1.5f; // magia alcança quem voa
             d += f;
         }
-        return d + 0.5f * s.tier().ordinal(); // muro, torre, casas de pedra
+        // Dragão da própria facção defende a vila (cada estágio vale uns 4 guardas).
+        int stage = book.dragonOf(s.id()).map(fd -> fd.stage(lastNow)).orElse(0);
+        return d + 0.5f * s.tier().ordinal() + 4f * stage; // muro, torre, casas de pedra
     }
 
     /** O ataque em si (público para o comando de teste do administrador). */
@@ -266,6 +286,109 @@ public final class ThreatService {
             int count = Math.max(1, Math.round(n * Math.max(0.5f, l.power + 0.5f)));
             sim.stockIn(s, it, count, StockReason.LOOT, now);
         });
+    }
+
+    // ------------------------------------------------------------------ expedição ao tesouro do dragão
+
+    /**
+     * Uma vez por dia: uma vila forte (Vila ou maior, com pelo menos {@link #EXPEDITION_MIN_FIGHTERS} lutadores) perto de
+     * um ninho ou caverna de dragão conhecido pode mandar uma expedição ao ouro dele. Perigosa: com o dragão em casa é
+     * luta de verdade (em números); sem dragão, só o caminho e os bichos da caverna.
+     */
+    public Optional<ThreatBook.Expedition> expeditionDay(Settlement s, long now, SplittableRandom rng) {
+        lastNow = now;
+        if (config.frequency() <= 0 || s.tier().ordinal() < dev.aetherfall.lwe.sim.settlement.SettlementTier.VILLAGE.ordinal())
+            return Optional.empty();
+        for (int i = book.expeditions.size() - 1; i >= 0; i--) {
+            var e = book.expeditions.get(i);
+            if (e.settlement().equals(s.id())) {
+                if (now - e.tick() < SimTime.daysToTicks(EXPEDITION_REST_DAYS)) return Optional.empty();
+                break;
+            }
+        }
+        List<Persona> fighters = new ArrayList<>();
+        for (Persona p : sim.war().defenders(s)) if (sim.war().isFighter(p)) fighters.add(p);
+        if (fighters.size() < EXPEDITION_MIN_FIGHTERS) return Optional.empty();
+        ThreatBook.Lair hoard = null;
+        double best = EXPEDITION_RANGE;
+        for (ThreatBook.Lair l : book.lairs.values()) {
+            if (!l.family.equals("dragon") || l.structure.isEmpty()) continue;   // tesouro só nos ninhos e cavernas
+            if (l.looted >= 0 && now - l.looted < SimTime.daysToTicks(HOARD_REFILL_DAYS)) continue;
+            double d = l.where.horizontalDistance(s.center());
+            if (d < best) { best = d; hoard = l; }
+        }
+        if (hoard == null || rng.nextDouble() >= 0.06 * config.frequency()) return Optional.empty();
+        return Optional.of(expedition(s, hoard, fighters, now, rng));
+    }
+
+    /** A expedição em si (público para o comando de teste). */
+    public ThreatBook.Expedition expedition(Settlement s, ThreatBook.Lair hoard, List<Persona> fighters, long now, SplittableRandom rng) {
+        fighters = new ArrayList<>(fighters);
+        fighters.sort(java.util.Comparator.comparingDouble(p -> -sim.war().fighter(p).strength()));
+        // Vai metade dos lutadores (no máximo 10): a vila não fica sem guarda.
+        List<Persona> party = new ArrayList<>(fighters.subList(0, Math.min(10, Math.max(EXPEDITION_MIN_FIGHTERS / 2, fighters.size() / 2))));
+        float strength = 0;
+        for (Persona p : party) strength += sim.war().fighter(p).strength();
+        boolean fought = !hoard.cleared;
+        boolean won;
+        int dead = 0;
+        if (fought) {
+            float dragon = (float) (BeastKind.DRAGON.power() * Math.max(0.3f, hoard.power) * (0.8 + 0.5 * rng.nextDouble()));
+            won = strength * (0.7 + 0.6 * rng.nextDouble()) > dragon * 1.2f; // no ninho o dragão luta em casa
+            float edge = won ? Math.min(1f, dragon / Math.max(1f, strength)) : 1f;
+            dead = Math.min(party.size(), (int) Math.round(party.size() * (won ? 0.15 + 0.35 * edge * rng.nextDouble() : 0.5 + 0.5 * rng.nextDouble())));
+        } else {
+            won = true;
+            dead = rng.nextDouble() < 0.2 ? 1 : 0;                                  // caverna vazia: só os bichos do caminho
+        }
+        for (int i = 0; i < dead; i++) sim.killPersona(party.get(party.size() - 1 - i), now);
+        int gold = 0;
+        boolean egg = false;
+        if (won) {
+            gold = 16 + rng.nextInt(fought ? 49 : 33);
+            sim.stockIn(s, Key.of("minecraft", "gold_ingot"), gold, StockReason.LOOT, now);
+            if (rng.nextDouble() < 0.5) sim.stockIn(s, Key.of("minecraft", "emerald"), 2 + rng.nextInt(6), StockReason.LOOT, now);
+            hoard.looted = now;
+            if (fought) {
+                hoard.cleared = true;
+                hoard.power = 0;
+                trophies(s, hoard, now);
+                sim.bus().publish(new BeastEvents.Slain(now, hoard.id, hoard.family, s.id()));
+                // O ovo: muito raro, e só se a vila ainda não tem dragão.
+                if (rng.nextDouble() < EGG_CHANCE && book.dragonOf(s.id()).isEmpty()) {
+                    String variant = hoard.variant().orElse("fire");
+                    String color = switch (variant) { case "ice" -> "white"; case "lightning" -> "electric"; default -> "red"; };
+                    book.dragons.add(new ThreatBook.FactionDragon(s.id(), variant, color, now, now + SimTime.daysToTicks(HATCH_DAYS)));
+                    egg = true;
+                }
+            }
+        }
+        ThreatBook.Expedition e = new ThreatBook.Expedition(now, s.id(), s.name(), hoard.id, party.size(), fought, won, dead, gold, egg);
+        book.logExpedition(e);
+        sim.bus().publish(new BeastEvents.ExpeditionReturned(now, e));
+        return e;
+    }
+
+    /** O ovo choca depois de {@link #HATCH_DAYS} dias; o dragão morre se a vila acaba. */
+    void growDragon(Settlement s, long now) {
+        lastNow = now;
+        var d = book.dragonOf(s.id());
+        if (d.isEmpty()) return;
+        if (s.abandoned()) { d.get().dead = true; return; }
+        if (d.get().hatched(now) && d.get().hatched(now - SimTime.TICKS_PER_DAY) == false)
+            sim.bus().publish(new BeastEvents.DragonHatched(now, s.id(), d.get().variant));
+    }
+
+    /** Põe um dragão (ovo) na vila: usado pela expedição e pelo comando de teste do administrador. */
+    public ThreatBook.FactionDragon giveDragon(Settlement s, String variant, String color, long now, long hatch) {
+        ThreatBook.FactionDragon d = new ThreatBook.FactionDragon(s.id(), variant, color, now, hatch);
+        book.dragons.add(d);
+        return d;
+    }
+
+    /** O dragão da facção morreu (no mundo de verdade). */
+    public void dragonDied(UUID settlement) {
+        book.dragonOf(settlement).ifPresent(d -> d.dead = true);
     }
 
     // ------------------------------------------------------------------ conserto em números

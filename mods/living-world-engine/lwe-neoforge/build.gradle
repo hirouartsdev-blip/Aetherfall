@@ -60,6 +60,18 @@ neoForge {
             gameDirectory = project.file('run-ward')
             systemProperty 'neoforge.enabledGameTestNamespaces', 'livingworld_ward'
         }
+        // Golem da Natureza (Aether Golems do dono) com Iron's e Sable: ./gradlew :lwe-neoforge:runGameTestServerGolem -PlweModsDir=<pasta>
+        gameTestServerGolem {
+            type = 'gameTestServer'
+            gameDirectory = project.file('run-golem')
+            systemProperty 'neoforge.enabledGameTestNamespaces', 'livingworld_golem'
+        }
+        // Dragão contra nave: Ice and Fire + Create Aeronautics/Sable. ./gradlew :lwe-neoforge:runGameTestServerDragonShip -PlweModsDir=<pasta>
+        gameTestServerDragonShip {
+            type = 'gameTestServer'
+            gameDirectory = project.file('run-dragonship')
+            systemProperty 'neoforge.enabledGameTestNamespaces', 'livingworld_dragonship'
+        }
         configureEach {
             systemProperty 'forge.logging.markers', 'REGISTRIES'
             logLevel = org.slf4j.event.Level.INFO
@@ -127,6 +139,21 @@ var syncWardMods = tasks.register('syncWardMods', Sync) {
     into project.file('run-ward/mods')
 }
 tasks.matching { it.name == 'runGameTestServerWard' }.configureEach { dependsOn syncWardMods }
+var syncGolemMods = tasks.register('syncGolemMods', Sync) {
+    from(configurations.magicMods)
+    from(configurations.compatJars) { include 'sable-*.jar' }
+    from(fileTree(project.findProperty('lweModsDir') ?: 'run-golem/none') { include 'aethergolems-*.jar' })
+    into project.file('run-golem/mods')
+}
+tasks.matching { it.name == 'runGameTestServerGolem' }.configureEach { dependsOn syncGolemMods }
+var syncDragonShipMods = tasks.register('syncDragonShipMods', Sync) {
+    from(configurations.compatJars) { include 'create-*.jar', 'create-aeronautics-*.jar', 'sable-*.jar' }
+    from(fileTree(project.findProperty('lweModsDir') ?: 'run-dragonship/none') {
+        include 'IceAndFireCE-*.jar', 'uranus-*.jar', 'jupiter-*.jar', 'architectury-*.jar'
+    })
+    into project.file('run-dragonship/mods')
+}
+tasks.matching { it.name == 'runGameTestServerDragonShip' }.configureEach { dependsOn syncDragonShipMods }
 // Aeronautics, Simulated e o "companion" do Sable vêm dentro de outros jars (jar-in-jar): tira para fora.
 var extractCompatJars = tasks.register('extractCompatJars', Sync) {
     from(configurations.compatJars)

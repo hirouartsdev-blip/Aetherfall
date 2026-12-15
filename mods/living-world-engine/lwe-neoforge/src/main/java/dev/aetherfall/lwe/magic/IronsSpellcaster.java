@@ -57,7 +57,15 @@ final class IronsSpellcaster implements Spellcaster {
             Map.entry("irons_spellbooks:scapegoat", Role.UTILITY),
             Map.entry("irons_spellbooks:throw", Role.UTILITY),
             Map.entry("irons_spellbooks:gust", Role.ATTACK),
-            Map.entry("irons_spellbooks:black_hole", Role.ATTACK));
+            Map.entry("irons_spellbooks:black_hole", Role.ATTACK),
+            // Aether Golems (mod do dono): despertar é do mago golemante (Golemancy); comandos e levitar não são de luta.
+            Map.entry("aethergolems:awaken_golem", Role.UTILITY),
+            Map.entry("aethergolems:awaken_nature_golem", Role.UTILITY),
+            Map.entry("aethergolems:command_attack", Role.UTILITY),
+            Map.entry("aethergolems:command_walk", Role.UTILITY),
+            Map.entry("aethergolems:command_sleep", Role.UTILITY),
+            Map.entry("aethergolems:command_hand", Role.UTILITY),
+            Map.entry("aethergolems:levitate", Role.MOVE));
 
     private final Set<String> broken = new HashSet<>();
 
