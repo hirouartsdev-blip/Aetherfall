@@ -52,6 +52,12 @@ neoForge {
             gameDirectory = project.file('run-ward')
             systemProperty 'neoforge.enabledGameTestNamespaces', 'livingworld_ward'
         }
+        // Golem da Natureza (Aether Golems do dono) com Iron's e Sable: ./gradlew :lwe-neoforge:runGameTestServerGolem -PlweModsDir=<pasta>
+        gameTestServerGolem {
+            type = 'gameTestServer'
+            gameDirectory = project.file('run-golem')
+            systemProperty 'neoforge.enabledGameTestNamespaces', 'livingworld_golem'
+        }
         configureEach {
             systemProperty 'forge.logging.markers', 'REGISTRIES'
             logLevel = org.slf4j.event.Level.INFO
@@ -117,6 +123,13 @@ var syncWardMods = tasks.register('syncWardMods', Sync) {
     into project.file('run-ward/mods')
 }
 tasks.matching { it.name == 'runGameTestServerWard' }.configureEach { dependsOn syncWardMods }
+var syncGolemMods = tasks.register('syncGolemMods', Sync) {
+    from(configurations.magicMods)
+    from(configurations.compatJars) { include 'sable-*.jar' }
+    from(fileTree(project.findProperty('lweModsDir') ?: 'run-golem/none') { include 'aethergolems-*.jar' })
+    into project.file('run-golem/mods')
+}
+tasks.matching { it.name == 'runGameTestServerGolem' }.configureEach { dependsOn syncGolemMods }
 // Aeronautics, Simulated e o "companion" do Sable vêm dentro de outros jars (jar-in-jar): tira para fora.
 var extractCompatJars = tasks.register('extractCompatJars', Sync) {
     from(configurations.compatJars)

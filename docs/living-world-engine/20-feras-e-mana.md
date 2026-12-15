@@ -107,3 +107,33 @@ Aprovado pelo dono em 2026-12-14 ("Pode [...] o que você achar melhor, não est
 - **Falta:** na barreira ligada, um morador que ficou fora espera o fim do ataque (só um gancho no mod do dono deixaria
   moradores passarem; decidimos não mexer nele). Barreira nas naves: com a sessão das naves (o totem do dono é fixo no
   mundo e não acompanha a nave). Em números (longe do jogador), a barreira ainda não conta na defesa.
+
+## Cajados para todos os magos (pedido do dono, 2026-12-15)
+
+- O mago escolhe entre **todos os cajados instalados** do tipo do Iron's (`StaffItem`): os do Iron's (bengala do artífice,
+  Barba-Cinza, gelo, sangue, pirita, bastão do raio...) e os de addons, como os **15 cajados do Arcanum** do dono.
+- Raridade pelo grau: Aprendiz comum, Iniciado até incomum, Mago até raro, Mestre e Arquimago qualquer um. Entre os de
+  mesma raridade, um com a cara da escola (gelo → cajado de gelo/lua; fogo → pirita/sol/rubi...); senão um sorteado
+  pela pessoa (sempre o mesmo para ela). Cada cajado mantém os bônus dele.
+- Teste: `magesPickFromAllInstalledStaffs` (com o Iron's: 6 cajados, variedade e limite por grau conferidos). Com o
+  Arcanum instalado a lista cresce sozinha (não testado aqui: o Arcanum não estava na rodada de teste).
+
+## Mago golemante (Aether Golems do dono, pedido de 2026-12-15)
+
+- Na luta, um mago de grau Iniciado ou acima desperta o **Golem da Natureza** e manda o golem atacar o inimigo dele
+  (o mesmo que a magia "Golem: Atacar" faz). Um golem por vila de cada vez, no máximo um a cada 3 minutos.
+- Precisa da **Semente Ancestral**, como o jogador: do estoque, ou o mago faz pela receita do dono (muda + farinha de
+  osso + bagas brilhantes + esmeralda = 2 sementes) se a vila tiver tudo. Ritual de 2,5 s com círculo de esporos; o
+  golem brota entre o mago e o inimigo, serve ao mago e não ataca os aliados dele (regra do próprio mod).
+- **Duas versões do Aether Golems:** o jar do pack (`pack/mods/aethergolems-1.21.1-0.2.6.jar`, de 2026-12-09) é mais
+  antigo que o código-fonte que subiu (sem o golem que cresce, sem Zoltraak e Levitar). Com o jar do pack o golem nasce
+  grande (21 blocos); com a versão nova sai médio (~12 blocos, `SCALE` 0,55) para não esmagar a vila.
+- Magias de golem no grimório do mago não são mais sorteadas como ataque (despertar é do golemante; comandos e
+  levitar não são de luta).
+- **Testado** com o jar do pack + Iron's + Sable: `runGameTestServerGolem -PlweModsDir=<pasta com aethergolems-*.jar>`.
+  A semente é feita pela receita, o golem brota e a maga segura um cajado. **Instável:** passou em 3 de 4 rodadas; na
+  que falhou a maga não começou o ritual (o alvo dela estava vazio). Investigar.
+- **Não testado:** a versão nova do Aether Golems (código-fonte); o golem dentro de uma vila de verdade (se os golpes no
+  chão estragam casas, a reconstrução de 8.2 só conserta o que foi marcado por fera ou explosão).
+- **Falta:** a vila não tem de onde tirar bagas brilhantes e esmeralda sozinha (economia); golem de pedra (Totem da
+  Imortalidade) para Capital e Pillagers.
