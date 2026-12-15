@@ -68,6 +68,10 @@ public final class AeroShip {
     public transient long restoreUntil;
     /** Há um mago vivo a bordo: a nave rodeia o inimigo mais perto, ao alcance das magias. */
     transient boolean mageAboard;
+    /** Tripulantes que atiram de longe (besta, arco ou mago), contados a cada passo da tripulação. */
+    transient int shootersAboard;
+    /** Sem bala de canhão, seguindo a luta de perto com os atiradores (capitão corajoso e em vantagem). */
+    transient boolean closeFight;
     /** Destino em que a nave vai pousar (ver {@link ShipApproach}): o capitão desce em rampa e olha o caminho. */
     public transient Vec3 landTarget;
     /** Ajuste fino para ancorar: andar uns blocos só para a frente ou para trás, sem virar (null = nenhum). */
