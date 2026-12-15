@@ -112,6 +112,10 @@ public final class LweCommands {
                                         .suggests((c, b) -> SharedSuggestionProvider.suggestResource(
                                                 LweServer.foundingDefinitions().stream().map(fd -> DimensionKeys.rl(fd.faction())), b))
                                         .executes(c -> foundHere(c, ResourceLocationArgument.getId(c, "faction")))))
+                        .then(Commands.literal("near").then(Commands.argument("faction", ResourceLocationArgument.id())
+                                .suggests((c, b) -> SharedSuggestionProvider.suggestResource(
+                                        LweServer.foundingDefinitions().stream().map(fd -> DimensionKeys.rl(fd.faction())), b))
+                                .executes(c -> foundNear(c, ResourceLocationArgument.getId(c, "faction")))))
                         .then(Commands.literal("now").executes(LweCommands::foundNow)))
                 .then(Commands.literal("settlement")
                         .then(Commands.literal("create")
@@ -688,6 +692,38 @@ public final class LweCommands {
                 .orElseThrow(() -> new SimpleCommandExceptionType(Component.literal("Não fundou: " + founder.lastReason())).create());
         c.getSource().sendSuccess(() -> Component.literal("Surgiu " + r.settlement().name() + " · " + dev.aetherfall.lwe.sim.settlement.Founding.describe(r.def())), true);
         return 1;
+    }
+
+    /**
+     * Procura sozinho um lugar bom (terreno plano e natural, carregado) até 96 blocos em volta e funda ali um povoado da
+     * facção. Diz o motivo mais comum quando nenhum serve. Não olha jogadores perto (é comando de administrador).
+     */
+    private static int foundNear(CommandContext<CommandSourceStack> c, net.minecraft.resources.ResourceLocation faction) throws CommandSyntaxException {
+        var founder = LweServer.get().flatMap(LweServer::founder).orElseThrow(() -> new SimpleCommandExceptionType(Component.literal("Simulação desligada")).create());
+        var defs = LweServer.foundingDefinitions().stream().filter(d -> DimensionKeys.rl(d.faction()).equals(faction)).toList();
+        if (defs.isEmpty()) throw new SimpleCommandExceptionType(Component.literal("Nenhum povoado dessa facção para fundar")).create();
+        var level = c.getSource().getLevel();
+        BlockPos origin = BlockPos.containing(c.getSource().getPosition());
+        java.util.Map<String, Integer> reasons = new java.util.HashMap<>();
+        java.util.SplittableRandom random = new java.util.SplittableRandom(origin.asLong() ^ now(c));
+        for (int i = 0; i < 48; i++) {
+            double a = random.nextDouble() * Math.PI * 2, d = random.nextDouble() * 96;
+            BlockPos col = BlockPos.containing(origin.getX() + Math.cos(a) * d, 0, origin.getZ() + Math.sin(a) * d);
+            if (!level.hasChunk(col.getX() >> 4, col.getZ() >> 4)) { reasons.merge("área não carregada", 1, Integer::sum); continue; }
+            var why = dev.aetherfall.lwe.world.Founder.terrainWhyNot(level, col);
+            if (why.isPresent()) { reasons.merge(why.get().replaceAll("Block\\{|\\}", ""), 1, Integer::sum); continue; }
+            var r = founder.tryAt(level, col, defs, now(c), true);
+            if (r.isPresent()) {
+                c.getSource().sendSuccess(() -> Component.literal("Surgiu " + r.get().settlement().name() + " em " + col.toShortString()
+                        + " · " + dev.aetherfall.lwe.sim.settlement.Founding.describe(r.get().def())), true);
+                return 1;
+            }
+            reasons.merge(founder.lastReason().replaceAll(":.*", ""), 1, Integer::sum);
+        }
+        String top = reasons.entrySet().stream().sorted(java.util.Map.Entry.<String, Integer>comparingByValue().reversed())
+                .limit(3).map(e -> e.getKey() + " (" + e.getValue() + "×)").collect(java.util.stream.Collectors.joining(", "));
+        c.getSource().sendFailure(Component.literal("Nenhum lugar serviu em 48 tentativas: " + top));
+        return 0;
     }
 
     /** Uma rodada do surgimento natural agora, perto de um jogador qualquer. */

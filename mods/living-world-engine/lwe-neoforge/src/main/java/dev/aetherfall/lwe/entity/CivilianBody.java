@@ -674,7 +674,15 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
                 best = q.immutable();
             }
         }
-        if (best != null) getNavigation().moveTo(best.getX() + 0.5, best.getY(), best.getZ() + 0.5, 1.1);
+        net.minecraft.world.phys.Vec3 shore = best != null ? net.minecraft.world.phys.Vec3.atBottomCenterOf(best)
+                // Lago grande: a margem pode estar mais longe que 8 blocos (grupo de mineração boiando no pack).
+                : level() instanceof net.minecraft.server.level.ServerLevel sl ? dev.aetherfall.lwe.life.VillageLeisure.nearestShore(sl, position(), 24) : null;
+        if (shore != null) {
+            // Pela memória do cérebro: o MoveToWalkTarget não apaga o caminho até a margem no tick seguinte.
+            net.tslat.smartbrainlib.util.BrainUtils.setMemory(this, net.minecraft.world.entity.ai.memory.MemoryModuleType.WALK_TARGET,
+                    new net.minecraft.world.entity.ai.memory.WalkTarget(shore, 1.1f, 0));
+            getNavigation().moveTo(shore.x, shore.y, shore.z, 1.1);
+        }
         if (wetTicks >= 200) wetTicks = 60;
     }
 
