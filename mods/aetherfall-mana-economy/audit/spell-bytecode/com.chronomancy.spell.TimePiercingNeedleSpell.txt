@@ -1,0 +1,201 @@
+Compiled from "TimePiercingNeedleSpell.java"
+public final class com.chronomancy.spell.TimePiercingNeedleSpell extends io.redspace.ironsspellbooks.api.spells.AbstractSpell {
+  public static final int MAX_LEVEL;
+
+  private static final net.minecraft.resources.ResourceLocation ID;
+
+  private final io.redspace.ironsspellbooks.api.config.DefaultConfig config;
+
+  private static final int[] MANA_COST_BY_LEVEL;
+
+  public com.chronomancy.spell.TimePiercingNeedleSpell();
+    Code:
+       0: aload_0
+       1: invokespecial #1                  // Method io/redspace/ironsspellbooks/api/spells/AbstractSpell."<init>":()V
+       4: aload_0
+       5: new           #7                  // class io/redspace/ironsspellbooks/api/config/DefaultConfig
+       8: dup
+       9: invokespecial #9                  // Method io/redspace/ironsspellbooks/api/config/DefaultConfig."<init>":()V
+      12: getstatic     #10                 // Field io/redspace/ironsspellbooks/api/spells/SpellRarity.UNCOMMON:Lio/redspace/ironsspellbooks/api/spells/SpellRarity;
+      15: invokevirtual #16                 // Method io/redspace/ironsspellbooks/api/config/DefaultConfig.setMinRarity:(Lio/redspace/ironsspellbooks/api/spells/SpellRarity;)Lio/redspace/ironsspellbooks/api/config/DefaultConfig;
+      18: getstatic     #20                 // Field com/chronomancy/registry/ChronoSchools.CHRONOMANCY_RESOURCE:Lnet/minecraft/resources/ResourceLocation;
+      21: invokevirtual #26                 // Method io/redspace/ironsspellbooks/api/config/DefaultConfig.setSchoolResource:(Lnet/minecraft/resources/ResourceLocation;)Lio/redspace/ironsspellbooks/api/config/DefaultConfig;
+      24: iconst_5
+      25: invokevirtual #32                 // Method io/redspace/ironsspellbooks/api/config/DefaultConfig.setMaxLevel:(I)Lio/redspace/ironsspellbooks/api/config/DefaultConfig;
+      28: dconst_1
+      29: invokevirtual #36                 // Method io/redspace/ironsspellbooks/api/config/DefaultConfig.setCooldownSeconds:(D)Lio/redspace/ironsspellbooks/api/config/DefaultConfig;
+      32: invokevirtual #40                 // Method io/redspace/ironsspellbooks/api/config/DefaultConfig.build:()Lio/redspace/ironsspellbooks/api/config/DefaultConfig;
+      35: putfield      #44                 // Field config:Lio/redspace/ironsspellbooks/api/config/DefaultConfig;
+      38: aload_0
+      39: getstatic     #48                 // Field MANA_COST_BY_LEVEL:[I
+      42: iconst_0
+      43: iaload
+      44: putfield      #52                 // Field baseManaCost:I
+      47: aload_0
+      48: iconst_0
+      49: putfield      #56                 // Field manaCostPerLevel:I
+      52: aload_0
+      53: iconst_0
+      54: putfield      #59                 // Field castTime:I
+      57: return
+
+  public int getManaCost(int);
+    Code:
+       0: getstatic     #48                 // Field MANA_COST_BY_LEVEL:[I
+       3: iload_1
+       4: iconst_1
+       5: invokestatic  #62                 // Method java/lang/Math.max:(II)I
+       8: getstatic     #48                 // Field MANA_COST_BY_LEVEL:[I
+      11: arraylength
+      12: invokestatic  #68                 // Method java/lang/Math.min:(II)I
+      15: iconst_1
+      16: isub
+      17: iaload
+      18: istore_2
+      19: aload_0
+      20: getstatic     #71                 // Field io/redspace/ironsspellbooks/api/config/SpellConfigParameter.MANA_MULTIPLIER:Lio/redspace/ironsspellbooks/api/config/SpellConfigParameter;
+      23: invokestatic  #77                 // Method io/redspace/ironsspellbooks/api/config/SpellConfigManager.getSpellConfigValue:(Lio/redspace/ironsspellbooks/api/spells/AbstractSpell;Lio/redspace/ironsspellbooks/api/config/SpellConfigParameter;)Ljava/lang/Object;
+      26: checkcast     #83                 // class java/lang/Double
+      29: invokevirtual #85                 // Method java/lang/Double.doubleValue:()D
+      32: dstore_3
+      33: iload_2
+      34: i2d
+      35: dload_3
+      36: dmul
+      37: d2i
+      38: ireturn
+
+  public static int maxStacks(int);
+    Code:
+       0: bipush        8
+       2: iconst_0
+       3: iconst_4
+       4: iload_0
+       5: iconst_1
+       6: isub
+       7: invokestatic  #68                 // Method java/lang/Math.min:(II)I
+      10: invokestatic  #62                 // Method java/lang/Math.max:(II)I
+      13: iadd
+      14: ireturn
+
+  public static float collapseDamage(int, double);
+    Code:
+       0: iload_0
+       1: dload_1
+       2: invokestatic  #89                 // Method com/chronomancy/temporal/needle/NeedleCharge.damage:(ID)D
+       5: d2f
+       6: freturn
+
+  public net.minecraft.resources.ResourceLocation getSpellResource();
+    Code:
+       0: getstatic     #95                 // Field ID:Lnet/minecraft/resources/ResourceLocation;
+       3: areturn
+
+  public io.redspace.ironsspellbooks.api.config.DefaultConfig getDefaultConfig();
+    Code:
+       0: aload_0
+       1: getfield      #44                 // Field config:Lio/redspace/ironsspellbooks/api/config/DefaultConfig;
+       4: areturn
+
+  public io.redspace.ironsspellbooks.api.spells.CastType getCastType();
+    Code:
+       0: getstatic     #98                 // Field io/redspace/ironsspellbooks/api/spells/CastType.INSTANT:Lio/redspace/ironsspellbooks/api/spells/CastType;
+       3: areturn
+
+  public io.redspace.ironsspellbooks.api.util.AnimationHolder getCastStartAnimation();
+    Code:
+       0: getstatic     #104                // Field io/redspace/ironsspellbooks/api/spells/SpellAnimations.THROW_SINGLE_ITEM:Lio/redspace/ironsspellbooks/api/util/AnimationHolder;
+       3: areturn
+
+  public java.util.List<net.minecraft.network.chat.MutableComponent> getUniqueInfo(int, net.minecraft.world.entity.LivingEntity);
+    Code:
+       0: ldc           #110                // String spell.chronomancy.time_piercing_needle.charge
+       2: invokestatic  #112                // InterfaceMethod net/minecraft/network/chat/Component.translatable:(Ljava/lang/String;)Lnet/minecraft/network/chat/MutableComponent;
+       5: ldc           #118                // String spell.chronomancy.time_piercing_needle.stacks
+       7: iconst_1
+       8: anewarray     #120                // class java/lang/Object
+      11: dup
+      12: iconst_0
+      13: iload_1
+      14: invokestatic  #122                // Method maxStacks:(I)I
+      17: invokestatic  #126                // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+      20: aastore
+      21: invokestatic  #132                // InterfaceMethod net/minecraft/network/chat/Component.translatable:(Ljava/lang/String;[Ljava/lang/Object;)Lnet/minecraft/network/chat/MutableComponent;
+      24: ldc           #135                // String spell.chronomancy.time_piercing_needle.collapse_delay
+      26: invokestatic  #112                // InterfaceMethod net/minecraft/network/chat/Component.translatable:(Ljava/lang/String;)Lnet/minecraft/network/chat/MutableComponent;
+      29: ldc           #137                // String spell.chronomancy.time_piercing_needle.needle_delay
+      31: invokestatic  #112                // InterfaceMethod net/minecraft/network/chat/Component.translatable:(Ljava/lang/String;)Lnet/minecraft/network/chat/MutableComponent;
+      34: ldc           #139                // String spell.chronomancy.time_piercing_needle.damage
+      36: iconst_1
+      37: anewarray     #120                // class java/lang/Object
+      40: dup
+      41: iconst_0
+      42: getstatic     #141                // Field java/util/Locale.ROOT:Ljava/util/Locale;
+      45: ldc           #147                // String %.1f
+      47: iconst_1
+      48: anewarray     #120                // class java/lang/Object
+      51: dup
+      52: iconst_0
+      53: iload_1
+      54: invokestatic  #122                // Method maxStacks:(I)I
+      57: aload_0
+      58: aload_2
+      59: invokevirtual #149                // Method getEntityPowerMultiplier:(Lnet/minecraft/world/entity/LivingEntity;)F
+      62: f2d
+      63: invokestatic  #153                // Method collapseDamage:(ID)F
+      66: invokestatic  #157                // Method java/lang/Float.valueOf:(F)Ljava/lang/Float;
+      69: aastore
+      70: invokestatic  #162                // Method java/lang/String.format:(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+      73: aastore
+      74: invokestatic  #132                // InterfaceMethod net/minecraft/network/chat/Component.translatable:(Ljava/lang/String;[Ljava/lang/Object;)Lnet/minecraft/network/chat/MutableComponent;
+      77: invokestatic  #168                // InterfaceMethod java/util/List.of:(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)Ljava/util/List;
+      80: areturn
+
+  public void onCast(net.minecraft.world.level.Level, int, net.minecraft.world.entity.LivingEntity, io.redspace.ironsspellbooks.api.spells.CastSource, io.redspace.ironsspellbooks.api.magic.MagicData);
+    Code:
+       0: aload_1
+       1: getfield      #174                // Field net/minecraft/world/level/Level.isClientSide:Z
+       4: ifne          12
+       7: aload_3
+       8: iload_2
+       9: invokestatic  #180                // Method com/chronomancy/temporal/needle/TemporalNeedleManager.enqueue:(Lnet/minecraft/world/entity/LivingEntity;I)V
+      12: aload_0
+      13: aload_1
+      14: iload_2
+      15: aload_3
+      16: aload         4
+      18: aload         5
+      20: invokespecial #186                // Method io/redspace/ironsspellbooks/api/spells/AbstractSpell.onCast:(Lnet/minecraft/world/level/Level;ILnet/minecraft/world/entity/LivingEntity;Lio/redspace/ironsspellbooks/api/spells/CastSource;Lio/redspace/ironsspellbooks/api/magic/MagicData;)V
+      23: return
+
+  static {};
+    Code:
+       0: ldc           #192                // String chronomancy
+       2: ldc           #194                // String time_piercing_needle
+       4: invokestatic  #196                // Method net/minecraft/resources/ResourceLocation.fromNamespaceAndPath:(Ljava/lang/String;Ljava/lang/String;)Lnet/minecraft/resources/ResourceLocation;
+       7: putstatic     #95                 // Field ID:Lnet/minecraft/resources/ResourceLocation;
+      10: iconst_5
+      11: newarray       int
+      13: dup
+      14: iconst_0
+      15: bipush        25
+      17: iastore
+      18: dup
+      19: iconst_1
+      20: bipush        28
+      22: iastore
+      23: dup
+      24: iconst_2
+      25: bipush        32
+      27: iastore
+      28: dup
+      29: iconst_3
+      30: bipush        35
+      32: iastore
+      33: dup
+      34: iconst_4
+      35: bipush        39
+      37: iastore
+      38: putstatic     #48                 // Field MANA_COST_BY_LEVEL:[I
+      41: return
+}

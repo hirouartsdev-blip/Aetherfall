@@ -1,0 +1,780 @@
+Classfile jar:file:///D:/ALTERAÇÕES%20DE%20MODS/mine%20magic/aetherfall-animation-compat/staging/emf_compat_core_neoforge_1.21.1_2.3.2.jar!/strm/emfcompat/core/EMFCompatConfig.class
+  Last modified 1 de fev. de 1980; size 5108 bytes
+  SHA-256 checksum f76243648a9c384e1f83dc564eff9e76220014eb8c8af00f515a202f75b9c9b5
+  Compiled from "EMFCompatConfig.java"
+public final class strm.emfcompat.core.EMFCompatConfig
+  minor version: 0
+  major version: 65
+  flags: (0x0031) ACC_PUBLIC, ACC_FINAL, ACC_SUPER
+  this_class: #8                          // strm/emfcompat/core/EMFCompatConfig
+  super_class: #2                         // java/lang/Object
+  interfaces: 0, fields: 8, methods: 11, attributes: 1
+Constant pool:
+    #1 = Methodref          #2.#3         // java/lang/Object."<init>":()V
+    #2 = Class              #4            // java/lang/Object
+    #3 = NameAndType        #5:#6         // "<init>":()V
+    #4 = Utf8               java/lang/Object
+    #5 = Utf8               <init>
+    #6 = Utf8               ()V
+    #7 = Fieldref           #8.#9         // strm/emfcompat/core/EMFCompatConfig.configVersion:I
+    #8 = Class              #10           // strm/emfcompat/core/EMFCompatConfig
+    #9 = NameAndType        #11:#12       // configVersion:I
+   #10 = Utf8               strm/emfcompat/core/EMFCompatConfig
+   #11 = Utf8               configVersion
+   #12 = Utf8               I
+   #13 = Class              #14           // java/util/LinkedHashMap
+   #14 = Utf8               java/util/LinkedHashMap
+   #15 = Methodref          #13.#3        // java/util/LinkedHashMap."<init>":()V
+   #16 = Fieldref           #8.#17        // strm/emfcompat/core/EMFCompatConfig.booleans:Ljava/util/Map;
+   #17 = NameAndType        #18:#19       // booleans:Ljava/util/Map;
+   #18 = Utf8               booleans
+   #19 = Utf8               Ljava/util/Map;
+   #20 = Fieldref           #8.#21        // strm/emfcompat/core/EMFCompatConfig.numbers:Ljava/util/Map;
+   #21 = NameAndType        #22:#19       // numbers:Ljava/util/Map;
+   #22 = Utf8               numbers
+   #23 = Fieldref           #8.#24        // strm/emfcompat/core/EMFCompatConfig.instance:Lstrm/emfcompat/core/EMFCompatConfig;
+   #24 = NameAndType        #25:#26       // instance:Lstrm/emfcompat/core/EMFCompatConfig;
+   #25 = Utf8               instance
+   #26 = Utf8               Lstrm/emfcompat/core/EMFCompatConfig;
+   #27 = Methodref          #28.#29       // strm/emfcompat/core/EMFCompatCore.isCompatEnabled:()Z
+   #28 = Class              #30           // strm/emfcompat/core/EMFCompatCore
+   #29 = NameAndType        #31:#32       // isCompatEnabled:()Z
+   #30 = Utf8               strm/emfcompat/core/EMFCompatCore
+   #31 = Utf8               isCompatEnabled
+   #32 = Utf8               ()Z
+   #33 = String             #34           // .enabled
+   #34 = Utf8               .enabled
+   #35 = Methodref          #36.#37       // java/lang/String.endsWith:(Ljava/lang/String;)Z
+   #36 = Class              #38           // java/lang/String
+   #37 = NameAndType        #39:#40       // endsWith:(Ljava/lang/String;)Z
+   #38 = Utf8               java/lang/String
+   #39 = Utf8               endsWith
+   #40 = Utf8               (Ljava/lang/String;)Z
+   #41 = String             #42           // core.enabled
+   #42 = Utf8               core.enabled
+   #43 = Methodref          #36.#44       // java/lang/String.equals:(Ljava/lang/Object;)Z
+   #44 = NameAndType        #45:#46       // equals:(Ljava/lang/Object;)Z
+   #45 = Utf8               equals
+   #46 = Utf8               (Ljava/lang/Object;)Z
+   #47 = Methodref          #8.#48        // strm/emfcompat/core/EMFCompatConfig.getBooleanRaw:(Ljava/lang/String;Z)Z
+   #48 = NameAndType        #49:#50       // getBooleanRaw:(Ljava/lang/String;Z)Z
+   #49 = Utf8               getBooleanRaw
+   #50 = Utf8               (Ljava/lang/String;Z)Z
+   #51 = Methodref          #52.#53       // strm/emfcompat/core/ConfigRegistry.gateOf:(Ljava/lang/String;)Ljava/lang/String;
+   #52 = Class              #54           // strm/emfcompat/core/ConfigRegistry
+   #53 = NameAndType        #55:#56       // gateOf:(Ljava/lang/String;)Ljava/lang/String;
+   #54 = Utf8               strm/emfcompat/core/ConfigRegistry
+   #55 = Utf8               gateOf
+   #56 = Utf8               (Ljava/lang/String;)Ljava/lang/String;
+   #57 = Methodref          #52.#58       // strm/emfcompat/core/ConfigRegistry.defaultOf:(Ljava/lang/String;Z)Z
+   #58 = NameAndType        #59:#50       // defaultOf:(Ljava/lang/String;Z)Z
+   #59 = Utf8               defaultOf
+   #60 = Methodref          #8.#61        // strm/emfcompat/core/EMFCompatConfig.getBoolean:(Ljava/lang/String;Z)Z
+   #61 = NameAndType        #62:#50       // getBoolean:(Ljava/lang/String;Z)Z
+   #62 = Utf8               getBoolean
+   #63 = InterfaceMethodref #64.#65       // java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+   #64 = Class              #66           // java/util/Map
+   #65 = NameAndType        #67:#68       // get:(Ljava/lang/Object;)Ljava/lang/Object;
+   #66 = Utf8               java/util/Map
+   #67 = Utf8               get
+   #68 = Utf8               (Ljava/lang/Object;)Ljava/lang/Object;
+   #69 = Class              #70           // java/lang/Boolean
+   #70 = Utf8               java/lang/Boolean
+   #71 = Methodref          #69.#72       // java/lang/Boolean.booleanValue:()Z
+   #72 = NameAndType        #73:#32       // booleanValue:()Z
+   #73 = Utf8               booleanValue
+   #74 = Class              #75           // java/lang/Double
+   #75 = Utf8               java/lang/Double
+   #76 = Methodref          #74.#77       // java/lang/Double.doubleValue:()D
+   #77 = NameAndType        #78:#79       // doubleValue:()D
+   #78 = Utf8               doubleValue
+   #79 = Utf8               ()D
+   #80 = Methodref          #52.#81       // strm/emfcompat/core/ConfigRegistry.numberDefaultOf:(Ljava/lang/String;D)D
+   #81 = NameAndType        #82:#83       // numberDefaultOf:(Ljava/lang/String;D)D
+   #82 = Utf8               numberDefaultOf
+   #83 = Utf8               (Ljava/lang/String;D)D
+   #84 = Methodref          #74.#85       // java/lang/Double.valueOf:(D)Ljava/lang/Double;
+   #85 = NameAndType        #86:#87       // valueOf:(D)Ljava/lang/Double;
+   #86 = Utf8               valueOf
+   #87 = Utf8               (D)Ljava/lang/Double;
+   #88 = InterfaceMethodref #64.#89       // java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+   #89 = NameAndType        #90:#91       // put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+   #90 = Utf8               put
+   #91 = Utf8               (Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+   #92 = Methodref          #69.#93       // java/lang/Boolean.valueOf:(Z)Ljava/lang/Boolean;
+   #93 = NameAndType        #86:#94       // valueOf:(Z)Ljava/lang/Boolean;
+   #94 = Utf8               (Z)Ljava/lang/Boolean;
+   #95 = Methodref          #28.#96       // strm/emfcompat/core/EMFCompatCore.setCompatEnabled:(Z)V
+   #96 = NameAndType        #97:#98       // setCompatEnabled:(Z)V
+   #97 = Utf8               setCompatEnabled
+   #98 = Utf8               (Z)V
+   #99 = Fieldref           #8.#100       // strm/emfcompat/core/EMFCompatConfig.file:Ljava/io/File;
+  #100 = NameAndType        #101:#102     // file:Ljava/io/File;
+  #101 = Utf8               file
+  #102 = Utf8               Ljava/io/File;
+  #103 = Methodref          #8.#104       // strm/emfcompat/core/EMFCompatConfig.load:()V
+  #104 = NameAndType        #105:#6       // load:()V
+  #105 = Utf8               load
+  #106 = Methodref          #107.#108     // java/io/File.isFile:()Z
+  #107 = Class              #109          // java/io/File
+  #108 = NameAndType        #110:#32      // isFile:()Z
+  #109 = Utf8               java/io/File
+  #110 = Utf8               isFile
+  #111 = Methodref          #107.#112     // java/io/File.toPath:()Ljava/nio/file/Path;
+  #112 = NameAndType        #113:#114     // toPath:()Ljava/nio/file/Path;
+  #113 = Utf8               toPath
+  #114 = Utf8               ()Ljava/nio/file/Path;
+  #115 = Fieldref           #116.#117     // java/nio/charset/StandardCharsets.UTF_8:Ljava/nio/charset/Charset;
+  #116 = Class              #118          // java/nio/charset/StandardCharsets
+  #117 = NameAndType        #119:#120     // UTF_8:Ljava/nio/charset/Charset;
+  #118 = Utf8               java/nio/charset/StandardCharsets
+  #119 = Utf8               UTF_8
+  #120 = Utf8               Ljava/nio/charset/Charset;
+  #121 = Methodref          #122.#123     // java/nio/file/Files.newBufferedReader:(Ljava/nio/file/Path;Ljava/nio/charset/Charset;)Ljava/io/BufferedReader;
+  #122 = Class              #124          // java/nio/file/Files
+  #123 = NameAndType        #125:#126     // newBufferedReader:(Ljava/nio/file/Path;Ljava/nio/charset/Charset;)Ljava/io/BufferedReader;
+  #124 = Utf8               java/nio/file/Files
+  #125 = Utf8               newBufferedReader
+  #126 = Utf8               (Ljava/nio/file/Path;Ljava/nio/charset/Charset;)Ljava/io/BufferedReader;
+  #127 = Fieldref           #8.#128       // strm/emfcompat/core/EMFCompatConfig.GSON:Lcom/google/gson/Gson;
+  #128 = NameAndType        #129:#130     // GSON:Lcom/google/gson/Gson;
+  #129 = Utf8               GSON
+  #130 = Utf8               Lcom/google/gson/Gson;
+  #131 = Methodref          #132.#133     // com/google/gson/Gson.fromJson:(Ljava/io/Reader;Ljava/lang/Class;)Ljava/lang/Object;
+  #132 = Class              #134          // com/google/gson/Gson
+  #133 = NameAndType        #135:#136     // fromJson:(Ljava/io/Reader;Ljava/lang/Class;)Ljava/lang/Object;
+  #134 = Utf8               com/google/gson/Gson
+  #135 = Utf8               fromJson
+  #136 = Utf8               (Ljava/io/Reader;Ljava/lang/Class;)Ljava/lang/Object;
+  #137 = Methodref          #138.#139     // java/io/Reader.close:()V
+  #138 = Class              #140          // java/io/Reader
+  #139 = NameAndType        #141:#6       // close:()V
+  #140 = Utf8               java/io/Reader
+  #141 = Utf8               close
+  #142 = Class              #143          // java/lang/Throwable
+  #143 = Utf8               java/lang/Throwable
+  #144 = Methodref          #142.#145     // java/lang/Throwable.addSuppressed:(Ljava/lang/Throwable;)V
+  #145 = NameAndType        #146:#147     // addSuppressed:(Ljava/lang/Throwable;)V
+  #146 = Utf8               addSuppressed
+  #147 = Utf8               (Ljava/lang/Throwable;)V
+  #148 = Class              #149          // java/lang/Exception
+  #149 = Utf8               java/lang/Exception
+  #150 = Fieldref           #8.#151       // strm/emfcompat/core/EMFCompatConfig.LOGGER:Lorg/slf4j/Logger;
+  #151 = NameAndType        #152:#153     // LOGGER:Lorg/slf4j/Logger;
+  #152 = Utf8               LOGGER
+  #153 = Utf8               Lorg/slf4j/Logger;
+  #154 = String             #155          // [emf_compat] Failed to read config {}, using defaults
+  #155 = Utf8               [emf_compat] Failed to read config {}, using defaults
+  #156 = InterfaceMethodref #157.#158     // org/slf4j/Logger.warn:(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)V
+  #157 = Class              #159          // org/slf4j/Logger
+  #158 = NameAndType        #160:#161     // warn:(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)V
+  #159 = Utf8               org/slf4j/Logger
+  #160 = Utf8               warn
+  #161 = Utf8               (Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)V
+  #162 = Methodref          #8.#163       // strm/emfcompat/core/EMFCompatConfig.save:()V
+  #163 = NameAndType        #164:#6       // save:()V
+  #164 = Utf8               save
+  #165 = Methodref          #107.#166     // java/io/File.getParentFile:()Ljava/io/File;
+  #166 = NameAndType        #167:#168     // getParentFile:()Ljava/io/File;
+  #167 = Utf8               getParentFile
+  #168 = Utf8               ()Ljava/io/File;
+  #169 = Class              #170          // java/nio/file/attribute/FileAttribute
+  #170 = Utf8               java/nio/file/attribute/FileAttribute
+  #171 = Methodref          #122.#172     // java/nio/file/Files.createDirectories:(Ljava/nio/file/Path;[Ljava/nio/file/attribute/FileAttribute;)Ljava/nio/file/Path;
+  #172 = NameAndType        #173:#174     // createDirectories:(Ljava/nio/file/Path;[Ljava/nio/file/attribute/FileAttribute;)Ljava/nio/file/Path;
+  #173 = Utf8               createDirectories
+  #174 = Utf8               (Ljava/nio/file/Path;[Ljava/nio/file/attribute/FileAttribute;)Ljava/nio/file/Path;
+  #175 = Class              #176          // java/nio/file/OpenOption
+  #176 = Utf8               java/nio/file/OpenOption
+  #177 = Methodref          #122.#178     // java/nio/file/Files.newBufferedWriter:(Ljava/nio/file/Path;Ljava/nio/charset/Charset;[Ljava/nio/file/OpenOption;)Ljava/io/BufferedWriter;
+  #178 = NameAndType        #179:#180     // newBufferedWriter:(Ljava/nio/file/Path;Ljava/nio/charset/Charset;[Ljava/nio/file/OpenOption;)Ljava/io/BufferedWriter;
+  #179 = Utf8               newBufferedWriter
+  #180 = Utf8               (Ljava/nio/file/Path;Ljava/nio/charset/Charset;[Ljava/nio/file/OpenOption;)Ljava/io/BufferedWriter;
+  #181 = Methodref          #132.#182     // com/google/gson/Gson.toJson:(Ljava/lang/Object;Ljava/lang/Appendable;)V
+  #182 = NameAndType        #183:#184     // toJson:(Ljava/lang/Object;Ljava/lang/Appendable;)V
+  #183 = Utf8               toJson
+  #184 = Utf8               (Ljava/lang/Object;Ljava/lang/Appendable;)V
+  #185 = Methodref          #186.#139     // java/io/Writer.close:()V
+  #186 = Class              #187          // java/io/Writer
+  #187 = Utf8               java/io/Writer
+  #188 = String             #189          // [emf_compat] Failed to write config {}
+  #189 = Utf8               [emf_compat] Failed to write config {}
+  #190 = String             #191          // emf_compat
+  #191 = Utf8               emf_compat
+  #192 = Methodref          #193.#194     // org/slf4j/LoggerFactory.getLogger:(Ljava/lang/String;)Lorg/slf4j/Logger;
+  #193 = Class              #195          // org/slf4j/LoggerFactory
+  #194 = NameAndType        #196:#197     // getLogger:(Ljava/lang/String;)Lorg/slf4j/Logger;
+  #195 = Utf8               org/slf4j/LoggerFactory
+  #196 = Utf8               getLogger
+  #197 = Utf8               (Ljava/lang/String;)Lorg/slf4j/Logger;
+  #198 = Class              #199          // com/google/gson/GsonBuilder
+  #199 = Utf8               com/google/gson/GsonBuilder
+  #200 = Methodref          #198.#3       // com/google/gson/GsonBuilder."<init>":()V
+  #201 = Methodref          #198.#202     // com/google/gson/GsonBuilder.setPrettyPrinting:()Lcom/google/gson/GsonBuilder;
+  #202 = NameAndType        #203:#204     // setPrettyPrinting:()Lcom/google/gson/GsonBuilder;
+  #203 = Utf8               setPrettyPrinting
+  #204 = Utf8               ()Lcom/google/gson/GsonBuilder;
+  #205 = Methodref          #198.#206     // com/google/gson/GsonBuilder.create:()Lcom/google/gson/Gson;
+  #206 = NameAndType        #207:#208     // create:()Lcom/google/gson/Gson;
+  #207 = Utf8               create
+  #208 = Utf8               ()Lcom/google/gson/Gson;
+  #209 = Methodref          #8.#3         // strm/emfcompat/core/EMFCompatConfig."<init>":()V
+  #210 = Utf8               ENABLED_SUFFIX
+  #211 = Utf8               Ljava/lang/String;
+  #212 = Utf8               ConstantValue
+  #213 = Utf8               Signature
+  #214 = Utf8               Ljava/util/Map<Ljava/lang/String;Ljava/lang/Boolean;>;
+  #215 = Utf8               Ljava/util/Map<Ljava/lang/String;Ljava/lang/Double;>;
+  #216 = Utf8               Code
+  #217 = Utf8               LineNumberTable
+  #218 = Utf8               LocalVariableTable
+  #219 = Utf8               this
+  #220 = Utf8               ()Lstrm/emfcompat/core/EMFCompatConfig;
+  #221 = Utf8               key
+  #222 = Utf8               defaultValue
+  #223 = Utf8               Z
+  #224 = Utf8               gate
+  #225 = Utf8               StackMapTable
+  #226 = Utf8               v
+  #227 = Utf8               Ljava/lang/Boolean;
+  #228 = Utf8               getNumber
+  #229 = Utf8               D
+  #230 = Utf8               Ljava/lang/Double;
+  #231 = Utf8               setNumber
+  #232 = Utf8               (Ljava/lang/String;D)V
+  #233 = Utf8               value
+  #234 = Utf8               setBoolean
+  #235 = Utf8               (Ljava/lang/String;Z)V
+  #236 = Utf8               init
+  #237 = Utf8               (Ljava/io/File;)V
+  #238 = Utf8               configFile
+  #239 = Utf8               loaded
+  #240 = Utf8               reader
+  #241 = Utf8               Ljava/io/Reader;
+  #242 = Utf8               e
+  #243 = Utf8               Ljava/lang/Exception;
+  #244 = Utf8               writer
+  #245 = Utf8               Ljava/io/Writer;
+  #246 = Utf8               parent
+  #247 = Utf8               <clinit>
+  #248 = Utf8               SourceFile
+  #249 = Utf8               EMFCompatConfig.java
+{
+  private static final org.slf4j.Logger LOGGER;
+    descriptor: Lorg/slf4j/Logger;
+    flags: (0x001a) ACC_PRIVATE, ACC_STATIC, ACC_FINAL
+
+  private static final com.google.gson.Gson GSON;
+    descriptor: Lcom/google/gson/Gson;
+    flags: (0x001a) ACC_PRIVATE, ACC_STATIC, ACC_FINAL
+
+  private static final java.lang.String ENABLED_SUFFIX;
+    descriptor: Ljava/lang/String;
+    flags: (0x001a) ACC_PRIVATE, ACC_STATIC, ACC_FINAL
+    ConstantValue: String .enabled
+
+  public int configVersion;
+    descriptor: I
+    flags: (0x0001) ACC_PUBLIC
+
+  public java.util.Map<java.lang.String, java.lang.Boolean> booleans;
+    descriptor: Ljava/util/Map;
+    flags: (0x0001) ACC_PUBLIC
+    Signature: #214                         // Ljava/util/Map<Ljava/lang/String;Ljava/lang/Boolean;>;
+
+  public java.util.Map<java.lang.String, java.lang.Double> numbers;
+    descriptor: Ljava/util/Map;
+    flags: (0x0001) ACC_PUBLIC
+    Signature: #215                         // Ljava/util/Map<Ljava/lang/String;Ljava/lang/Double;>;
+
+  private static volatile strm.emfcompat.core.EMFCompatConfig instance;
+    descriptor: Lstrm/emfcompat/core/EMFCompatConfig;
+    flags: (0x004a) ACC_PRIVATE, ACC_STATIC, ACC_VOLATILE
+
+  private static java.io.File file;
+    descriptor: Ljava/io/File;
+    flags: (0x000a) ACC_PRIVATE, ACC_STATIC
+
+  private strm.emfcompat.core.EMFCompatConfig();
+    descriptor: ()V
+    flags: (0x0002) ACC_PRIVATE
+    Code:
+      stack=3, locals=1, args_size=1
+         0: aload_0
+         1: invokespecial #1                  // Method java/lang/Object."<init>":()V
+         4: aload_0
+         5: iconst_1
+         6: putfield      #7                  // Field configVersion:I
+         9: aload_0
+        10: new           #13                 // class java/util/LinkedHashMap
+        13: dup
+        14: invokespecial #15                 // Method java/util/LinkedHashMap."<init>":()V
+        17: putfield      #16                 // Field booleans:Ljava/util/Map;
+        20: aload_0
+        21: new           #13                 // class java/util/LinkedHashMap
+        24: dup
+        25: invokespecial #15                 // Method java/util/LinkedHashMap."<init>":()V
+        28: putfield      #20                 // Field numbers:Ljava/util/Map;
+        31: return
+      LineNumberTable:
+        line 45: 0
+        line 34: 4
+        line 37: 9
+        line 40: 20
+        line 46: 31
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      32     0  this   Lstrm/emfcompat/core/EMFCompatConfig;
+
+  public static strm.emfcompat.core.EMFCompatConfig get();
+    descriptor: ()Lstrm/emfcompat/core/EMFCompatConfig;
+    flags: (0x0009) ACC_PUBLIC, ACC_STATIC
+    Code:
+      stack=1, locals=0, args_size=0
+         0: getstatic     #23                 // Field instance:Lstrm/emfcompat/core/EMFCompatConfig;
+         3: areturn
+      LineNumberTable:
+        line 49: 0
+
+  public static boolean getBoolean(java.lang.String, boolean);
+    descriptor: (Ljava/lang/String;Z)Z
+    flags: (0x0009) ACC_PUBLIC, ACC_STATIC
+    Code:
+      stack=3, locals=3, args_size=2
+         0: invokestatic  #27                 // Method strm/emfcompat/core/EMFCompatCore.isCompatEnabled:()Z
+         3: ifne          26
+         6: aload_0
+         7: ldc           #33                 // String .enabled
+         9: invokevirtual #35                 // Method java/lang/String.endsWith:(Ljava/lang/String;)Z
+        12: ifeq          26
+        15: ldc           #41                 // String core.enabled
+        17: aload_0
+        18: invokevirtual #43                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+        21: ifne          26
+        24: iconst_0
+        25: ireturn
+        26: aload_0
+        27: iload_1
+        28: invokestatic  #47                 // Method getBooleanRaw:(Ljava/lang/String;Z)Z
+        31: ifne          36
+        34: iconst_0
+        35: ireturn
+        36: aload_0
+        37: invokestatic  #51                 // Method strm/emfcompat/core/ConfigRegistry.gateOf:(Ljava/lang/String;)Ljava/lang/String;
+        40: astore_2
+        41: aload_2
+        42: ifnull        57
+        45: aload_2
+        46: aload_2
+        47: iconst_1
+        48: invokestatic  #57                 // Method strm/emfcompat/core/ConfigRegistry.defaultOf:(Ljava/lang/String;Z)Z
+        51: invokestatic  #60                 // Method getBoolean:(Ljava/lang/String;Z)Z
+        54: ifeq          61
+        57: iconst_1
+        58: goto          62
+        61: iconst_0
+        62: ireturn
+      LineNumberTable:
+        line 66: 0
+        line 67: 9
+        line 68: 18
+        line 69: 24
+        line 71: 26
+        line 72: 34
+        line 74: 36
+        line 75: 41
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      63     0   key   Ljava/lang/String;
+            0      63     1 defaultValue   Z
+           41      22     2  gate   Ljava/lang/String;
+      StackMapTable: number_of_entries = 5
+        frame_type = 26 /* same */
+        frame_type = 9 /* same */
+        frame_type = 252 /* append */
+          offset_delta = 20
+          locals = [ class java/lang/String ]
+        frame_type = 3 /* same */
+        frame_type = 64 /* same_locals_1_stack_item */
+          stack = [ int ]
+
+  public static boolean getBooleanRaw(java.lang.String, boolean);
+    descriptor: (Ljava/lang/String;Z)Z
+    flags: (0x0009) ACC_PUBLIC, ACC_STATIC
+    Code:
+      stack=2, locals=3, args_size=2
+         0: getstatic     #23                 // Field instance:Lstrm/emfcompat/core/EMFCompatConfig;
+         3: getfield      #16                 // Field booleans:Ljava/util/Map;
+         6: aload_0
+         7: invokeinterface #63,  2           // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+        12: checkcast     #69                 // class java/lang/Boolean
+        15: astore_2
+        16: aload_2
+        17: ifnull        27
+        20: aload_2
+        21: invokevirtual #71                 // Method java/lang/Boolean.booleanValue:()Z
+        24: goto          28
+        27: iload_1
+        28: ireturn
+      LineNumberTable:
+        line 80: 0
+        line 81: 16
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      29     0   key   Ljava/lang/String;
+            0      29     1 defaultValue   Z
+           16      13     2     v   Ljava/lang/Boolean;
+      StackMapTable: number_of_entries = 2
+        frame_type = 252 /* append */
+          offset_delta = 27
+          locals = [ class java/lang/Boolean ]
+        frame_type = 64 /* same_locals_1_stack_item */
+          stack = [ int ]
+
+  public static double getNumber(java.lang.String, double);
+    descriptor: (Ljava/lang/String;D)D
+    flags: (0x0009) ACC_PUBLIC, ACC_STATIC
+    Code:
+      stack=3, locals=4, args_size=2
+         0: getstatic     #23                 // Field instance:Lstrm/emfcompat/core/EMFCompatConfig;
+         3: getfield      #20                 // Field numbers:Ljava/util/Map;
+         6: aload_0
+         7: invokeinterface #63,  2           // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+        12: checkcast     #74                 // class java/lang/Double
+        15: astore_3
+        16: aload_3
+        17: ifnull        27
+        20: aload_3
+        21: invokevirtual #76                 // Method java/lang/Double.doubleValue:()D
+        24: goto          32
+        27: aload_0
+        28: dload_1
+        29: invokestatic  #80                 // Method strm/emfcompat/core/ConfigRegistry.numberDefaultOf:(Ljava/lang/String;D)D
+        32: dreturn
+      LineNumberTable:
+        line 86: 0
+        line 87: 16
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      33     0   key   Ljava/lang/String;
+            0      33     1 defaultValue   D
+           16      17     3     v   Ljava/lang/Double;
+      StackMapTable: number_of_entries = 2
+        frame_type = 252 /* append */
+          offset_delta = 27
+          locals = [ class java/lang/Double ]
+        frame_type = 68 /* same_locals_1_stack_item */
+          stack = [ double ]
+
+  public static void setNumber(java.lang.String, double);
+    descriptor: (Ljava/lang/String;D)V
+    flags: (0x0009) ACC_PUBLIC, ACC_STATIC
+    Code:
+      stack=4, locals=3, args_size=2
+         0: getstatic     #23                 // Field instance:Lstrm/emfcompat/core/EMFCompatConfig;
+         3: getfield      #20                 // Field numbers:Ljava/util/Map;
+         6: aload_0
+         7: dload_1
+         8: invokestatic  #84                 // Method java/lang/Double.valueOf:(D)Ljava/lang/Double;
+        11: invokeinterface #88,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+        16: pop
+        17: return
+      LineNumberTable:
+        line 91: 0
+        line 92: 17
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      18     0   key   Ljava/lang/String;
+            0      18     1 value   D
+
+  public static void setBoolean(java.lang.String, boolean);
+    descriptor: (Ljava/lang/String;Z)V
+    flags: (0x0009) ACC_PUBLIC, ACC_STATIC
+    Code:
+      stack=3, locals=2, args_size=2
+         0: getstatic     #23                 // Field instance:Lstrm/emfcompat/core/EMFCompatConfig;
+         3: getfield      #16                 // Field booleans:Ljava/util/Map;
+         6: aload_0
+         7: iload_1
+         8: invokestatic  #92                 // Method java/lang/Boolean.valueOf:(Z)Ljava/lang/Boolean;
+        11: invokeinterface #88,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+        16: pop
+        17: ldc           #41                 // String core.enabled
+        19: aload_0
+        20: invokevirtual #43                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+        23: ifeq          30
+        26: iload_1
+        27: invokestatic  #95                 // Method strm/emfcompat/core/EMFCompatCore.setCompatEnabled:(Z)V
+        30: return
+      LineNumberTable:
+        line 95: 0
+        line 96: 17
+        line 97: 26
+        line 99: 30
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      31     0   key   Ljava/lang/String;
+            0      31     1 value   Z
+      StackMapTable: number_of_entries = 1
+        frame_type = 30 /* same */
+
+  public static void init(java.io.File);
+    descriptor: (Ljava/io/File;)V
+    flags: (0x0009) ACC_PUBLIC, ACC_STATIC
+    Code:
+      stack=1, locals=1, args_size=1
+         0: aload_0
+         1: putstatic     #99                 // Field file:Ljava/io/File;
+         4: invokestatic  #103                // Method load:()V
+         7: return
+      LineNumberTable:
+        line 103: 0
+        line 104: 4
+        line 105: 7
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0       8     0 configFile   Ljava/io/File;
+
+  public static void load();
+    descriptor: ()V
+    flags: (0x0009) ACC_PUBLIC, ACC_STATIC
+    Code:
+      stack=4, locals=3, args_size=0
+         0: getstatic     #99                 // Field file:Ljava/io/File;
+         3: ifnull        134
+         6: getstatic     #99                 // Field file:Ljava/io/File;
+         9: invokevirtual #106                // Method java/io/File.isFile:()Z
+        12: ifeq          134
+        15: getstatic     #99                 // Field file:Ljava/io/File;
+        18: invokevirtual #111                // Method java/io/File.toPath:()Ljava/nio/file/Path;
+        21: getstatic     #115                // Field java/nio/charset/StandardCharsets.UTF_8:Ljava/nio/charset/Charset;
+        24: invokestatic  #121                // Method java/nio/file/Files.newBufferedReader:(Ljava/nio/file/Path;Ljava/nio/charset/Charset;)Ljava/io/BufferedReader;
+        27: astore_0
+        28: getstatic     #127                // Field GSON:Lcom/google/gson/Gson;
+        31: aload_0
+        32: ldc           #8                  // class strm/emfcompat/core/EMFCompatConfig
+        34: invokevirtual #131                // Method com/google/gson/Gson.fromJson:(Ljava/io/Reader;Ljava/lang/Class;)Ljava/lang/Object;
+        37: checkcast     #8                  // class strm/emfcompat/core/EMFCompatConfig
+        40: astore_1
+        41: aload_1
+        42: ifnull        85
+        45: aload_1
+        46: getfield      #16                 // Field booleans:Ljava/util/Map;
+        49: ifnonnull     63
+        52: aload_1
+        53: new           #13                 // class java/util/LinkedHashMap
+        56: dup
+        57: invokespecial #15                 // Method java/util/LinkedHashMap."<init>":()V
+        60: putfield      #16                 // Field booleans:Ljava/util/Map;
+        63: aload_1
+        64: getfield      #20                 // Field numbers:Ljava/util/Map;
+        67: ifnonnull     81
+        70: aload_1
+        71: new           #13                 // class java/util/LinkedHashMap
+        74: dup
+        75: invokespecial #15                 // Method java/util/LinkedHashMap."<init>":()V
+        78: putfield      #20                 // Field numbers:Ljava/util/Map;
+        81: aload_1
+        82: putstatic     #23                 // Field instance:Lstrm/emfcompat/core/EMFCompatConfig;
+        85: aload_0
+        86: ifnull        116
+        89: aload_0
+        90: invokevirtual #137                // Method java/io/Reader.close:()V
+        93: goto          116
+        96: astore_1
+        97: aload_0
+        98: ifnull        114
+       101: aload_0
+       102: invokevirtual #137                // Method java/io/Reader.close:()V
+       105: goto          114
+       108: astore_2
+       109: aload_1
+       110: aload_2
+       111: invokevirtual #144                // Method java/lang/Throwable.addSuppressed:(Ljava/lang/Throwable;)V
+       114: aload_1
+       115: athrow
+       116: goto          134
+       119: astore_0
+       120: getstatic     #150                // Field LOGGER:Lorg/slf4j/Logger;
+       123: ldc           #154                // String [emf_compat] Failed to read config {}, using defaults
+       125: getstatic     #99                 // Field file:Ljava/io/File;
+       128: aload_0
+       129: invokeinterface #156,  4          // InterfaceMethod org/slf4j/Logger.warn:(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)V
+       134: ldc           #41                 // String core.enabled
+       136: iconst_1
+       137: invokestatic  #47                 // Method getBooleanRaw:(Ljava/lang/String;Z)Z
+       140: invokestatic  #95                 // Method strm/emfcompat/core/EMFCompatCore.setCompatEnabled:(Z)V
+       143: invokestatic  #162                // Method save:()V
+       146: return
+      Exception table:
+         from    to  target type
+            28    85    96   Class java/lang/Throwable
+           101   105   108   Class java/lang/Throwable
+            15   116   119   Class java/lang/Exception
+      LineNumberTable:
+        line 108: 0
+        line 109: 15
+        line 110: 28
+        line 111: 41
+        line 112: 45
+        line 113: 52
+        line 115: 63
+        line 116: 70
+        line 118: 81
+        line 120: 85
+        line 109: 96
+        line 122: 116
+        line 120: 119
+        line 121: 120
+        line 125: 134
+        line 126: 143
+        line 127: 146
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+           41      44     1 loaded   Lstrm/emfcompat/core/EMFCompatConfig;
+           28      88     0 reader   Ljava/io/Reader;
+          120      14     0     e   Ljava/lang/Exception;
+      StackMapTable: number_of_entries = 9
+        frame_type = 253 /* append */
+          offset_delta = 63
+          locals = [ class java/io/Reader, class strm/emfcompat/core/EMFCompatConfig ]
+        frame_type = 17 /* same */
+        frame_type = 250 /* chop */
+          offset_delta = 3
+        frame_type = 74 /* same_locals_1_stack_item */
+          stack = [ class java/lang/Throwable ]
+        frame_type = 255 /* full_frame */
+          offset_delta = 11
+          locals = [ class java/io/Reader, class java/lang/Throwable ]
+          stack = [ class java/lang/Throwable ]
+        frame_type = 5 /* same */
+        frame_type = 249 /* chop */
+          offset_delta = 1
+        frame_type = 66 /* same_locals_1_stack_item */
+          stack = [ class java/lang/Exception ]
+        frame_type = 14 /* same */
+
+  public static void save();
+    descriptor: ()V
+    flags: (0x0009) ACC_PUBLIC, ACC_STATIC
+    Code:
+      stack=4, locals=4, args_size=0
+         0: getstatic     #99                 // Field file:Ljava/io/File;
+         3: ifnonnull     7
+         6: return
+         7: getstatic     #99                 // Field file:Ljava/io/File;
+        10: invokevirtual #165                // Method java/io/File.getParentFile:()Ljava/io/File;
+        13: astore_0
+        14: aload_0
+        15: ifnull        30
+        18: aload_0
+        19: invokevirtual #111                // Method java/io/File.toPath:()Ljava/nio/file/Path;
+        22: iconst_0
+        23: anewarray     #169                // class java/nio/file/attribute/FileAttribute
+        26: invokestatic  #171                // Method java/nio/file/Files.createDirectories:(Ljava/nio/file/Path;[Ljava/nio/file/attribute/FileAttribute;)Ljava/nio/file/Path;
+        29: pop
+        30: getstatic     #99                 // Field file:Ljava/io/File;
+        33: invokevirtual #111                // Method java/io/File.toPath:()Ljava/nio/file/Path;
+        36: getstatic     #115                // Field java/nio/charset/StandardCharsets.UTF_8:Ljava/nio/charset/Charset;
+        39: iconst_0
+        40: anewarray     #175                // class java/nio/file/OpenOption
+        43: invokestatic  #177                // Method java/nio/file/Files.newBufferedWriter:(Ljava/nio/file/Path;Ljava/nio/charset/Charset;[Ljava/nio/file/OpenOption;)Ljava/io/BufferedWriter;
+        46: astore_1
+        47: getstatic     #127                // Field GSON:Lcom/google/gson/Gson;
+        50: getstatic     #23                 // Field instance:Lstrm/emfcompat/core/EMFCompatConfig;
+        53: aload_1
+        54: invokevirtual #181                // Method com/google/gson/Gson.toJson:(Ljava/lang/Object;Ljava/lang/Appendable;)V
+        57: aload_1
+        58: ifnull        88
+        61: aload_1
+        62: invokevirtual #185                // Method java/io/Writer.close:()V
+        65: goto          88
+        68: astore_2
+        69: aload_1
+        70: ifnull        86
+        73: aload_1
+        74: invokevirtual #185                // Method java/io/Writer.close:()V
+        77: goto          86
+        80: astore_3
+        81: aload_2
+        82: aload_3
+        83: invokevirtual #144                // Method java/lang/Throwable.addSuppressed:(Ljava/lang/Throwable;)V
+        86: aload_2
+        87: athrow
+        88: goto          106
+        91: astore_0
+        92: getstatic     #150                // Field LOGGER:Lorg/slf4j/Logger;
+        95: ldc           #188                // String [emf_compat] Failed to write config {}
+        97: getstatic     #99                 // Field file:Ljava/io/File;
+       100: aload_0
+       101: invokeinterface #156,  4          // InterfaceMethod org/slf4j/Logger.warn:(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)V
+       106: return
+      Exception table:
+         from    to  target type
+            47    57    68   Class java/lang/Throwable
+            73    77    80   Class java/lang/Throwable
+             7    88    91   Class java/lang/Exception
+      LineNumberTable:
+        line 130: 0
+        line 131: 6
+        line 134: 7
+        line 135: 14
+        line 136: 18
+        line 138: 30
+        line 139: 47
+        line 140: 57
+        line 138: 68
+        line 143: 88
+        line 141: 91
+        line 142: 92
+        line 144: 106
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+           47      41     1 writer   Ljava/io/Writer;
+           14      74     0 parent   Ljava/io/File;
+           92      14     0     e   Ljava/lang/Exception;
+      StackMapTable: number_of_entries = 8
+        frame_type = 7 /* same */
+        frame_type = 252 /* append */
+          offset_delta = 22
+          locals = [ class java/io/File ]
+        frame_type = 255 /* full_frame */
+          offset_delta = 37
+          locals = [ class java/io/File, class java/io/Writer ]
+          stack = [ class java/lang/Throwable ]
+        frame_type = 255 /* full_frame */
+          offset_delta = 11
+          locals = [ class java/io/File, class java/io/Writer, class java/lang/Throwable ]
+          stack = [ class java/lang/Throwable ]
+        frame_type = 5 /* same */
+        frame_type = 248 /* chop */
+          offset_delta = 1
+        frame_type = 66 /* same_locals_1_stack_item */
+          stack = [ class java/lang/Exception ]
+        frame_type = 14 /* same */
+
+  static {};
+    descriptor: ()V
+    flags: (0x0008) ACC_STATIC
+    Code:
+      stack=2, locals=0, args_size=0
+         0: ldc           #190                // String emf_compat
+         2: invokestatic  #192                // Method org/slf4j/LoggerFactory.getLogger:(Ljava/lang/String;)Lorg/slf4j/Logger;
+         5: putstatic     #150                // Field LOGGER:Lorg/slf4j/Logger;
+         8: new           #198                // class com/google/gson/GsonBuilder
+        11: dup
+        12: invokespecial #200                // Method com/google/gson/GsonBuilder."<init>":()V
+        15: invokevirtual #201                // Method com/google/gson/GsonBuilder.setPrettyPrinting:()Lcom/google/gson/GsonBuilder;
+        18: invokevirtual #205                // Method com/google/gson/GsonBuilder.create:()Lcom/google/gson/Gson;
+        21: putstatic     #127                // Field GSON:Lcom/google/gson/Gson;
+        24: new           #8                  // class strm/emfcompat/core/EMFCompatConfig
+        27: dup
+        28: invokespecial #209                // Method "<init>":()V
+        31: putstatic     #23                 // Field instance:Lstrm/emfcompat/core/EMFCompatConfig;
+        34: return
+      LineNumberTable:
+        line 27: 0
+        line 28: 8
+        line 42: 24
+}
+SourceFile: "EMFCompatConfig.java"

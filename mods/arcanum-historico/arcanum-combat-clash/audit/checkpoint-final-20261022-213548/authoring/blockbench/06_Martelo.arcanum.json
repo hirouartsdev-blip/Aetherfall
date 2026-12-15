@@ -1,0 +1,388 @@
+{
+  "version": 1,
+  "scene": "06_Martelo.bbmodel",
+  "style": "hammer",
+  "weapons": {
+    "A": "simplyswords:diamond_greathammer",
+    "B": "minecraft:diamond_sword"
+  },
+  "bones": {
+    "A": "a5acffc3-2ebe-5d8f-901a-774f775a0566",
+    "A_head": "03d0a7ff-d93b-52d1-8208-912ca3af0f6a",
+    "A_body": "5c350eb3-f764-5531-b3b1-dc50ed9fc24c",
+    "A_main_arm": "ab2f5e86-94b3-5ad9-aa3b-b5af91474cca",
+    "A_support_arm": "f1ba1908-7e70-5966-8aea-fc56add69fcf",
+    "A_right_leg": "459c96a4-01e2-5462-8910-368f9dd4d151",
+    "A_left_leg": "3ea709af-42da-5122-b2cb-9c1636a42940",
+    "A_weapon": "91de05c9-c213-5eed-bb78-da69c2c2162f",
+    "A_sprite": "fda1a77e-66b0-587c-87c6-b960c0fb96ef",
+    "B": "6767383a-4ce9-5596-8e3b-92f0ddfe00c2",
+    "B_head": "83c224bd-4a20-5f39-b51d-038a742bf16e",
+    "B_body": "be6dc30f-a4d6-5063-8cba-8d3794c0cfa9",
+    "B_main_arm": "496e1ea4-ef46-5223-9eea-40ab83343b55",
+    "B_support_arm": "5c39e703-b420-58ff-9099-15840b432294",
+    "B_right_leg": "040c5aff-f429-58bd-b16e-66734f054501",
+    "B_left_leg": "4ca9bc38-0642-5c1e-a350-07bd3849719b",
+    "B_weapon": "15da230a-6276-5ea5-8b65-5d55f4503b55",
+    "B_sprite": "f97ca3e7-b0fe-5c09-a98a-2120af29d8e5"
+  },
+  "bind": {
+    "A": {
+      "uuid": "a5acffc3-2ebe-5d8f-901a-774f775a0566",
+      "name": "A • JOGADOR",
+      "origin": [
+        0,
+        0,
+        16
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "export": true,
+      "visibility": true
+    },
+    "A_head": {
+      "uuid": "03d0a7ff-d93b-52d1-8208-912ca3af0f6a",
+      "name": "head",
+      "origin": [
+        0,
+        24,
+        16
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "export": true,
+      "visibility": true
+    },
+    "A_body": {
+      "uuid": "5c350eb3-f764-5531-b3b1-dc50ed9fc24c",
+      "name": "body",
+      "origin": [
+        0,
+        24,
+        16
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "export": true,
+      "visibility": true
+    },
+    "A_main_arm": {
+      "uuid": "ab2f5e86-94b3-5ad9-aa3b-b5af91474cca",
+      "name": "main_arm",
+      "origin": [
+        5,
+        22,
+        16
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "export": true,
+      "visibility": true
+    },
+    "A_support_arm": {
+      "uuid": "f1ba1908-7e70-5966-8aea-fc56add69fcf",
+      "name": "support_arm",
+      "origin": [
+        -5,
+        22,
+        16
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "export": true,
+      "visibility": true
+    },
+    "A_right_leg": {
+      "uuid": "459c96a4-01e2-5462-8910-368f9dd4d151",
+      "name": "right_leg",
+      "origin": [
+        1.9,
+        12,
+        16
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "export": true,
+      "visibility": true
+    },
+    "A_left_leg": {
+      "uuid": "3ea709af-42da-5122-b2cb-9c1636a42940",
+      "name": "left_leg",
+      "origin": [
+        -1.9,
+        12,
+        16
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "export": true,
+      "visibility": true
+    },
+    "A_weapon": {
+      "uuid": "91de05c9-c213-5eed-bb78-da69c2c2162f",
+      "name": "ARMA • mover e girar pelo cabo",
+      "origin": [
+        5,
+        12,
+        16
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "export": true,
+      "visibility": true
+    },
+    "A_sprite": {
+      "uuid": "fda1a77e-66b0-587c-87c6-b960c0fb96ef",
+      "name": "Martelo 3D original",
+      "origin": [
+        5,
+        12,
+        16
+      ],
+      "rotation": [
+        0,
+        0,
+        -45
+      ],
+      "export": true,
+      "visibility": true
+    },
+    "B": {
+      "uuid": "6767383a-4ce9-5596-8e3b-92f0ddfe00c2",
+      "name": "B • OPONENTE",
+      "origin": [
+        0,
+        0,
+        -16
+      ],
+      "rotation": [
+        0,
+        180,
+        0
+      ],
+      "export": true,
+      "visibility": true
+    },
+    "B_head": {
+      "uuid": "83c224bd-4a20-5f39-b51d-038a742bf16e",
+      "name": "head",
+      "origin": [
+        0,
+        24,
+        -16
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "export": true,
+      "visibility": true
+    },
+    "B_body": {
+      "uuid": "be6dc30f-a4d6-5063-8cba-8d3794c0cfa9",
+      "name": "body",
+      "origin": [
+        0,
+        24,
+        -16
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "export": true,
+      "visibility": true
+    },
+    "B_main_arm": {
+      "uuid": "496e1ea4-ef46-5223-9eea-40ab83343b55",
+      "name": "main_arm",
+      "origin": [
+        5,
+        22,
+        -16
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "export": true,
+      "visibility": true
+    },
+    "B_support_arm": {
+      "uuid": "5c39e703-b420-58ff-9099-15840b432294",
+      "name": "support_arm",
+      "origin": [
+        -5,
+        22,
+        -16
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "export": true,
+      "visibility": true
+    },
+    "B_right_leg": {
+      "uuid": "040c5aff-f429-58bd-b16e-66734f054501",
+      "name": "right_leg",
+      "origin": [
+        1.9,
+        12,
+        -16
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "export": true,
+      "visibility": true
+    },
+    "B_left_leg": {
+      "uuid": "4ca9bc38-0642-5c1e-a350-07bd3849719b",
+      "name": "left_leg",
+      "origin": [
+        -1.9,
+        12,
+        -16
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "export": true,
+      "visibility": true
+    },
+    "B_weapon": {
+      "uuid": "15da230a-6276-5ea5-8b65-5d55f4503b55",
+      "name": "ARMA • mover e girar pelo cabo",
+      "origin": [
+        5,
+        12,
+        -16
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "export": true,
+      "visibility": true
+    },
+    "B_sprite": {
+      "uuid": "f97ca3e7-b0fe-5c09-a98a-2120af29d8e5",
+      "name": "Visual da arma (preservar proporções)",
+      "origin": [
+        5,
+        12,
+        -16
+      ],
+      "rotation": [
+        0,
+        0,
+        45
+      ],
+      "export": true,
+      "visibility": true
+    }
+  },
+  "animations": {
+    "e7e11156-9415-5117-b758-52510295aee2": {
+      "label": "02 • REPOUSO — como segura a arma",
+      "key": "idle_hammer",
+      "roles": {
+        "A": "idle_hammer",
+        "B": "idle_hammer_opponent"
+      },
+      "length": 1
+    },
+    "afc88ee6-35a9-5880-80f9-e59e038e225e": {
+      "label": "03 • BLOQUEIO / PARRY — referência",
+      "key": "reference_guard_hammer",
+      "roles": {
+        "A": "reference_guard_hammer",
+        "B": "reference_guard_hammer_opponent"
+      },
+      "length": 1
+    },
+    "5a6520fe-f769-5420-ab0b-edcddbe0186a": {
+      "label": "04 • RECUO — perde a disputa",
+      "key": "stagger_hammer",
+      "roles": {
+        "A": "stagger_hammer",
+        "B": "stagger_hammer_opponent"
+      },
+      "length": 1
+    },
+    "8bb4dcde-f2a0-5f81-beb2-05613a4edc6b": {
+      "label": "05 • CARREGAR SALTO",
+      "key": "charge_hammer",
+      "roles": {
+        "A": "charge_hammer",
+        "B": "charge_hammer_opponent"
+      },
+      "length": 1
+    },
+    "3e41114d-eff5-5e64-a72b-892742bc665c": {
+      "label": "06 • SUBIDA — arma levantada",
+      "key": "rise_hammer",
+      "roles": {
+        "A": "rise_hammer",
+        "B": "rise_hammer_opponent"
+      },
+      "length": 1
+    },
+    "f4b08a69-c30e-5814-a7e8-2b962dcda643": {
+      "label": "07 • MERGULHO — ataque para baixo",
+      "key": "plunge_hammer",
+      "roles": {
+        "A": "plunge_hammer",
+        "B": "plunge_hammer_opponent"
+      },
+      "length": 0.4
+    },
+    "82ea8bad-e093-5c6f-833b-66cd57a4ec85": {
+      "label": "08 • POUSO — fim do impacto",
+      "key": "recovery_hammer",
+      "roles": {
+        "A": "recovery_hammer",
+        "B": "recovery_hammer_opponent"
+      },
+      "length": 0.6
+    }
+  },
+  "referenceOnly": false,
+  "unitsPerBlock": 16,
+  "initialCenterDistance": 2,
+  "guardReferenceOnly": true
+}

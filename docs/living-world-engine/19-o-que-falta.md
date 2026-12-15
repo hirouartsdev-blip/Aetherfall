@@ -216,13 +216,13 @@ O dono não quer guerra toda hora. Regras para todo o sistema:
 
 | # | O que | Por quê |
 |---|---|---|
-| 8.1 | **Dragões como a maior ameaça natural.** Dragão perto de vila: moradores fogem para dentro, guardas atiram, sino toca. Longe dos jogadores, em números: chance de ataque de dragão a vilas perto de ninhos, com casas queimadas, mortos e estoque perdido. | Eventos grandes e raros que mudam o mundo sem guerra. |
-| 8.2 | **Reconstrução depois do dragão:** usar `ON_DRAGON_FIRE_BLOCK`/`ON_DRAGON_DAMAGE_BLOCK` para marcar construções danificadas; a vila repõe os blocos pela obra normal. | O jogador vê a vila queimada e depois reconstruída. |
-| 8.3 | **Crônica e boatos de dragão:** "um dragão de gelo atacou a Vila do Vale"; viajantes avisam o jogador. | Sensação de mundo vivo. |
+| 8.1 | ✅ **Feito** ([20](20-feras-e-mana.md)). **Dragões como a maior ameaça natural.** Dragão perto de vila: moradores fogem para dentro, guardas atiram, sino toca. Longe dos jogadores, em números: chance de ataque de dragão a vilas perto de ninhos, com casas queimadas, mortos e estoque perdido. | Eventos grandes e raros que mudam o mundo sem guerra. |
+| 8.2 | ✅ **Feito** ([20](20-feras-e-mana.md)). **Reconstrução depois do dragão:** usar `ON_DRAGON_FIRE_BLOCK`/`ON_DRAGON_DAMAGE_BLOCK` para marcar construções danificadas; a vila repõe os blocos pela obra normal. | O jogador vê a vila queimada e depois reconstruída. |
+| 8.3 | Em parte ([20](20-feras-e-mana.md)): evento `BeastEvents.Raided` pronto e boato de quem mata a fera; falta a crônica (sessão B) usar o evento. **Crônica e boatos de dragão:** "um dragão de gelo atacou a Vila do Vale"; viajantes avisam o jogador. | Sensação de mundo vivo. |
 | 8.4 | **Caçadas organizadas:** vila grande e militarista monta expedição contra dragão jovem ou troll que ameaça a região (só se tiver força; perdas reais). Sucesso traz escamas, ossos e sangue de dragão para o estoque. | Desenvolvimento com risco, não guerra entre povos. |
 | 8.5 | **Materiais do Ice and Fire na economia:** escama, osso de dragão, aço de dragão, prata e safira como itens raros; ferreiro de vila desenvolvida forja armas melhores com eles; comerciantes vendem caro. Conferir IDs dos itens no jar. | Progressão da vila (madeira → pedra → ferro → material de dragão). |
 | 8.6 | **Ninhos e cavernas como alvos de exploração:** expedições de mineração evitam ou procuram (com escolta) as cavernas de dragão pelo ouro do tesouro. | Usa estruturas que já existem no mundo. |
-| 8.7 | **Trolls, ciclopes, hidras, górgonas e família Dread** como ameaças instintivas (como zumbis), atacando caravanas e vilas próximas das estruturas deles. Dread: ameaça rara de "invasão de mortos" saindo das ruínas Dread. | Perigo que une facções (trégua contra ameaça comum). |
+| 8.7 | ✅ **Feito** ([20](20-feras-e-mana.md)), menos caravanas (ainda não existem). **Trolls, ciclopes, hidras, górgonas e família Dread** como ameaças instintivas (como zumbis), atacando caravanas e vilas próximas das estruturas deles. Dread: ameaça rara de "invasão de mortos" saindo das ruínas Dread. | Perigo que une facções (trégua contra ameaça comum). |
 | 8.8 | **Montarias:** hipogrifos como cavalaria aérea de elite de uma facção desenvolvida (ex.: Villagers), hipocampos para vilas costeiras. Começar só como unidade rara; checar se dá para um NPC montar sem o jogador (API de montaria do mod). | Variedade militar e visual. |
 | 8.9 | **Serpentes marinhas e sereias** atacando barcos e vilas costeiras; rotas de barco evitam ilhas de sereia. | Perigo no mar. |
 | 8.10 | **Fadas (pixies):** vila das fadas como vizinho neutro; roubam itens; magos Villager podem negociar com elas. | Detalhe de mundo. |
@@ -246,10 +246,10 @@ Iron's jogam poções.
 
 | # | O que |
 |---|---|
-| 9.1 | **Mana e custo real:** mago sem mana para e recua; mana volta com descanso. Conferir se a API de mob conjurador do Iron's já controla mana para NPC. |
+| 9.1 | ✅ **Feito** ([20](20-feras-e-mana.md)). **Mana e custo real:** mago sem mana para e recua; mana volta com descanso. Conferir se a API de mob conjurador do Iron's já controla mana para NPC. |
 | 9.2 | **Recursos de magia na economia:** essência arcana, pergaminhos, tinta; a vila precisa produzir ou comprar para formar magos e lançar magias fortes. IDs conferidos no jar. |
 | 9.3 | **Mesa de inscrição e biblioteca do Iron's** como construções funcionais da vila (se houver estrutura no pack; a torre de mago do Iron's já está no catálogo). |
-| 9.4 | **Defesa mágica da cidade:** mago na muralha com escudo, cura em guardas, ward em construção importante durante ataque. |
+| 9.4 | ✅ **Feito em parte** ([20](20-feras-e-mana.md)): barreira arcana do dono na Cidade, abastecida pelos magos, sobe no ataque. Falta escudo/cura nos guardas e ward em construção. **Defesa mágica da cidade:** mago na muralha com escudo, cura em guardas, ward em construção importante durante ataque. |
 | 9.5 | **Pillager mago e Evocador** com escolas próprias (já há `evoker.json`); **Goblin xamã** com escolas da natureza/sangue. |
 | 9.6 | **Magos a bordo das naves** (sessão das naves): já não atiram através da própria nave; falta entrarem na tripulação. |
 | 9.7 | **Animação de magia** do jogador nos NPCs e roupa própria para Goblin/Ogro magos. |

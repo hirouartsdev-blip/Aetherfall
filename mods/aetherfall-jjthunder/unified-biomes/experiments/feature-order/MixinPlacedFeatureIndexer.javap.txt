@@ -1,0 +1,108 @@
+Compiled from "MixinPlacedFeatureIndexer.java"
+public class com.terraformersmc.biolith.impl.mixin.MixinPlacedFeatureIndexer {
+  private static final java.lang.ThreadLocal<java.lang.Boolean> BIOLITH_RECURSION;
+
+  public com.terraformersmc.biolith.impl.mixin.MixinPlacedFeatureIndexer();
+    Code:
+       0: aload_0
+       1: invokespecial #26                 // Method java/lang/Object."<init>":()V
+       4: return
+
+  private static <T> java.util.List<net.minecraft.world.level.biome.FeatureSorter$StepFeatureData> biolith$wrapFeatureIndexer(java.util.List<T>, java.util.function.Function<T, java.util.List<net.minecraft.core.HolderSet<net.minecraft.world.level.levelgen.placement.PlacedFeature>>>, boolean, com.llamalad7.mixinextras.injector.wrapoperation.Operation<java.util.List<net.minecraft.world.level.biome.FeatureSorter$StepFeatureData>>);
+    Code:
+       0: invokestatic  #46                 // Method com/terraformersmc/biolith/impl/Biolith.getConfigManager:()Lcom/terraformersmc/biolith/impl/config/BiolithConfigManager;
+       3: invokevirtual #52                 // Method com/terraformersmc/biolith/impl/config/BiolithConfigManager.getGeneralConfig:()Lcom/terraformersmc/biolith/impl/config/BiolithGeneralConfig;
+       6: invokevirtual #58                 // Method com/terraformersmc/biolith/impl/config/BiolithGeneralConfig.forceResilientFeatureIndexer:()Z
+       9: ifeq          32
+      12: getstatic     #62                 // Field com/terraformersmc/biolith/impl/Biolith.LOGGER:Lorg/slf4j/Logger;
+      15: ldc           #64                 // String Using Biolith\'s resilient feature indexer (force_resilient_feature_indexer = true).
+      17: invokeinterface #70,  2           // InterfaceMethod org/slf4j/Logger.info:(Ljava/lang/String;)V
+      22: aload_0
+      23: aload_1
+      24: invokestatic  #76                 // Method com/terraformersmc/biolith/impl/feature/ResilientPlacedFeatureIndexer.collectIndexedFeatures:(Ljava/util/List;Ljava/util/function/Function;)Ljava/util/List;
+      27: astore        4
+      29: goto          165
+      32: getstatic     #78                 // Field BIOLITH_RECURSION:Ljava/lang/ThreadLocal;
+      35: invokevirtual #84                 // Method java/lang/ThreadLocal.get:()Ljava/lang/Object;
+      38: checkcast     #86                 // class java/lang/Boolean
+      41: invokevirtual #89                 // Method java/lang/Boolean.booleanValue:()Z
+      44: ifeq          80
+      47: aload_3
+      48: iconst_3
+      49: anewarray     #4                  // class java/lang/Object
+      52: dup
+      53: iconst_0
+      54: aload_0
+      55: aastore
+      56: dup
+      57: iconst_1
+      58: aload_1
+      59: aastore
+      60: dup
+      61: iconst_2
+      62: iload_2
+      63: invokestatic  #93                 // Method java/lang/Boolean.valueOf:(Z)Ljava/lang/Boolean;
+      66: aastore
+      67: invokeinterface #99,  2           // InterfaceMethod com/llamalad7/mixinextras/injector/wrapoperation/Operation.call:([Ljava/lang/Object;)Ljava/lang/Object;
+      72: checkcast     #101                // class java/util/List
+      75: astore        4
+      77: goto          165
+      80: getstatic     #78                 // Field BIOLITH_RECURSION:Ljava/lang/ThreadLocal;
+      83: iconst_1
+      84: invokestatic  #93                 // Method java/lang/Boolean.valueOf:(Z)Ljava/lang/Boolean;
+      87: invokevirtual #105                // Method java/lang/ThreadLocal.set:(Ljava/lang/Object;)V
+      90: aload_3
+      91: iconst_3
+      92: anewarray     #4                  // class java/lang/Object
+      95: dup
+      96: iconst_0
+      97: aload_0
+      98: aastore
+      99: dup
+     100: iconst_1
+     101: aload_1
+     102: aastore
+     103: dup
+     104: iconst_2
+     105: iload_2
+     106: invokestatic  #93                 // Method java/lang/Boolean.valueOf:(Z)Ljava/lang/Boolean;
+     109: aastore
+     110: invokeinterface #99,  2           // InterfaceMethod com/llamalad7/mixinextras/injector/wrapoperation/Operation.call:([Ljava/lang/Object;)Ljava/lang/Object;
+     115: checkcast     #101                // class java/util/List
+     118: astore        4
+     120: goto          155
+     123: astore        5
+     125: getstatic     #62                 // Field com/terraformersmc/biolith/impl/Biolith.LOGGER:Lorg/slf4j/Logger;
+     128: aload         5
+     130: invokevirtual #109                // Method java/lang/IllegalStateException.getMessage:()Ljava/lang/String;
+     133: invokeinterface #112,  2          // InterfaceMethod org/slf4j/Logger.warn:(Ljava/lang/String;)V
+     138: getstatic     #62                 // Field com/terraformersmc/biolith/impl/Biolith.LOGGER:Lorg/slf4j/Logger;
+     141: ldc           #114                // String Vanilla feature indexer failed; retrying with Biolith\'s resilient feature indexer...
+     143: invokeinterface #112,  2          // InterfaceMethod org/slf4j/Logger.warn:(Ljava/lang/String;)V
+     148: aload_0
+     149: aload_1
+     150: invokestatic  #76                 // Method com/terraformersmc/biolith/impl/feature/ResilientPlacedFeatureIndexer.collectIndexedFeatures:(Ljava/util/List;Ljava/util/function/Function;)Ljava/util/List;
+     153: astore        4
+     155: getstatic     #78                 // Field BIOLITH_RECURSION:Ljava/lang/ThreadLocal;
+     158: iconst_0
+     159: invokestatic  #93                 // Method java/lang/Boolean.valueOf:(Z)Ljava/lang/Boolean;
+     162: invokevirtual #105                // Method java/lang/ThreadLocal.set:(Ljava/lang/Object;)V
+     165: aload         4
+     167: areturn
+    Exception table:
+       from    to  target type
+          90   120   123   Class java/lang/IllegalStateException
+
+  private static java.lang.Boolean lambda$static$0();
+    Code:
+       0: iconst_0
+       1: invokestatic  #93                 // Method java/lang/Boolean.valueOf:(Z)Ljava/lang/Boolean;
+       4: areturn
+
+  static {};
+    Code:
+       0: invokedynamic #143,  0            // InvokeDynamic #0:get:()Ljava/util/function/Supplier;
+       5: invokestatic  #147                // Method java/lang/ThreadLocal.withInitial:(Ljava/util/function/Supplier;)Ljava/lang/ThreadLocal;
+       8: putstatic     #78                 // Field BIOLITH_RECURSION:Ljava/lang/ThreadLocal;
+      11: return
+}

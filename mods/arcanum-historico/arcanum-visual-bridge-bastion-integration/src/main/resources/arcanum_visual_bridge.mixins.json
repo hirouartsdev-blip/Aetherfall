@@ -1,0 +1,9 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "dev.arcanum.visualbridge.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": ["ProjectileResolveParticlesMixin", "EmitterNetworkMixin"],
+  "client": ["client.ProjectileParticlesMixin", "client.SpellBookWindUseMixin", "client.SpellBookSustainedUseMixin", "client.SkillTreeSelectionScreenMixin", "client.SkillTreeSelectionButtonMixin"],
+  "injectors": { "defaultRequire": 1 }
+}

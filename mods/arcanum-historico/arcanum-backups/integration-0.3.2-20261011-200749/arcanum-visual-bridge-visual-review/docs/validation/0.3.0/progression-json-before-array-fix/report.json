@@ -1,0 +1,18 @@
+{
+  "status": "FAIL",
+  "time": "2026-10-11T02:38:44.486584500Z",
+  "world": "arcanum-progression-smoke-435af6fb-3430-483a-bc45-d7dcc109a111",
+  "scope": "Real integrated Minecraft 1.21.1 NeoForge/Ars/PST: native packets, XP purchase, graph/points/duplicate guards, actual mana/regen/cost, huge/zero mana, SavedData, native death/respawn, Allay rendering and reveal lifecycle",
+  "fixture": "Explicit birth reserves and native attribute modifiers are administrative test fixtures, not fixed amounts per birth category. One point is purchased through the native XP packet; remaining points are funded for coverage.",
+  "observations": {
+    "uuidIdentityAndSavedDataRoundTrip": true,
+    "godMaximumMana": 250000,
+    "godWithNativeMultiplier": 312500,
+    "permanentZeroWithNativeBonusesCastingAndPersistence": true,
+    "nativeXpPurchase": true,
+    "screenshots": 0
+  },
+  "failures": [
+    "java.lang.IllegalStateException: Missing synchronized native skill core_mana_5"
+  ]
+}

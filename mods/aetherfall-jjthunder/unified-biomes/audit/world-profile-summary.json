@@ -1,0 +1,279 @@
+{
+  "top_application_samples": [
+    [
+      "net/minecraft/world/level/levelgen/synth/ImprovedNoise.p",
+      695
+    ],
+    [
+      "net/minecraft/world/level/levelgen/synth/PerlinNoise.getValue",
+      237
+    ],
+    [
+      "com/logisticscraft/occlusionculling/cache/ArrayOcclusionCache.resetCache",
+      40
+    ],
+    [
+      "java.lang.invoke.LambdaForm$MH+0x0000000800203c00/1223240796.invoke",
+      18
+    ],
+    [
+      "net/minecraft/world/level/levelgen/Aquifer$NoiseBasedAquifer.computeSubstance",
+      15
+    ],
+    [
+      "net/minecraft/world/level/levelgen/DensityFunctions$Spline$Coordinate.apply",
+      14
+    ],
+    [
+      "net/minecraft/util/CubicSpline$Multipoint.apply",
+      10
+    ],
+    [
+      "net/minecraft/client/particle/ParticleEngine.render",
+      9
+    ],
+    [
+      "com/seibel/distanthorizons/core/util/threading/PriorityTaskPicker.startNextTask",
+      9
+    ],
+    [
+      "net/minecraft/world/level/biome/BiomeManager.getBiome",
+      9
+    ],
+    [
+      "net/minecraft/server/level/ServerChunkCache.getChunk",
+      8
+    ],
+    [
+      "traben/asm_generated/EMF_ASM_Parsed_80.eval",
+      7
+    ]
+  ],
+  "sampled_threads": [
+    [
+      "Worker-Main-2",
+      532
+    ],
+    [
+      "Worker-Main-5",
+      423
+    ],
+    [
+      "Render thread",
+      206
+    ],
+    [
+      "Server thread",
+      114
+    ],
+    [
+      "Worker-Main-1",
+      60
+    ],
+    [
+      "DH-Render Loader Thread[0]",
+      44
+    ],
+    [
+      "CullThread",
+      42
+    ],
+    [
+      "DH-ClientTickTimer",
+      14
+    ],
+    [
+      "Worker-Main-4",
+      12
+    ],
+    [
+      "Worker-Main-3",
+      11
+    ]
+  ],
+  "cpu_load_samples": [
+    {
+      "startTime": "2026-10-16T20:49:42.147410094-03:00",
+      "jvmUser": 0.4584288,
+      "jvmSystem": 0.010657946,
+      "machineTotal": 0.90538234
+    },
+    {
+      "startTime": "2026-10-16T20:49:43.171460991-03:00",
+      "jvmUser": 0.84465134,
+      "jvmSystem": 0.01715996,
+      "machineTotal": 1.0
+    },
+    {
+      "startTime": "2026-10-16T20:49:44.181457100-03:00",
+      "jvmUser": 0.730071,
+      "jvmSystem": 0.011527437,
+      "machineTotal": 0.9884838
+    },
+    {
+      "startTime": "2026-10-16T20:49:45.215098070-03:00",
+      "jvmUser": 0.60341805,
+      "jvmSystem": 0.011385246,
+      "machineTotal": 0.90683985
+    },
+    {
+      "startTime": "2026-10-16T20:49:46.227505487-03:00",
+      "jvmUser": 0.7125222,
+      "jvmSystem": 0.01536436,
+      "machineTotal": 0.8217389
+    },
+    {
+      "startTime": "2026-10-16T20:49:47.234837451-03:00",
+      "jvmUser": 0.5827536,
+      "jvmSystem": 0.019360585,
+      "machineTotal": 0.66051906
+    },
+    {
+      "startTime": "2026-10-16T20:49:48.239350426-03:00",
+      "jvmUser": 0.6256126,
+      "jvmSystem": 0.009714481,
+      "machineTotal": 0.70662254
+    },
+    {
+      "startTime": "2026-10-16T20:49:49.244601008-03:00",
+      "jvmUser": 0.5869632,
+      "jvmSystem": 0.013605107,
+      "machineTotal": 0.6618161
+    },
+    {
+      "startTime": "2026-10-16T20:49:50.250161644-03:00",
+      "jvmUser": 0.74966097,
+      "jvmSystem": 0.015537015,
+      "machineTotal": 0.80190283
+    },
+    {
+      "startTime": "2026-10-16T20:49:51.256354100-03:00",
+      "jvmUser": 0.6874711,
+      "jvmSystem": 0.011652052,
+      "machineTotal": 0.97477895
+    },
+    {
+      "startTime": "2026-10-16T20:49:52.575353870-03:00",
+      "jvmUser": 0.84449023,
+      "jvmSystem": 0.022223428,
+      "machineTotal": 0.97331166
+    },
+    {
+      "startTime": "2026-10-16T20:49:53.617288977-03:00",
+      "jvmUser": 0.91891426,
+      "jvmSystem": 0.011582953,
+      "machineTotal": 0.98077095
+    },
+    {
+      "startTime": "2026-10-16T20:49:54.695280278-03:00",
+      "jvmUser": 0.8888441,
+      "jvmSystem": 0.021121047,
+      "machineTotal": 1.0
+    },
+    {
+      "startTime": "2026-10-16T20:49:55.828212660-03:00",
+      "jvmUser": 0.83443636,
+      "jvmSystem": 0.028446695,
+      "machineTotal": 1.0
+    },
+    {
+      "startTime": "2026-10-16T20:49:56.874653740-03:00",
+      "jvmUser": 0.83426714,
+      "jvmSystem": 0.019078875,
+      "machineTotal": 1.0
+    },
+    {
+      "startTime": "2026-10-16T20:49:57.882607495-03:00",
+      "jvmUser": 0.75326663,
+      "jvmSystem": 0.013248408,
+      "machineTotal": 0.99241483
+    },
+    {
+      "startTime": "2026-10-16T20:49:58.888707728-03:00",
+      "jvmUser": 0.75413376,
+      "jvmSystem": 0.009718219,
+      "machineTotal": 0.9185286
+    },
+    {
+      "startTime": "2026-10-16T20:49:59.941294478-03:00",
+      "jvmUser": 0.63428956,
+      "jvmSystem": 0.01674078,
+      "machineTotal": 0.91257596
+    },
+    {
+      "startTime": "2026-10-16T20:50:00.993678737-03:00",
+      "jvmUser": 0.56844884,
+      "jvmSystem": 0.009602177,
+      "machineTotal": 0.95282173
+    },
+    {
+      "startTime": "2026-10-16T20:50:02.324612480-03:00",
+      "jvmUser": 0.6459171,
+      "jvmSystem": 0.014274411,
+      "machineTotal": 0.9891158
+    },
+    {
+      "startTime": "2026-10-16T20:50:04.067598961-03:00",
+      "jvmUser": 0.60788584,
+      "jvmSystem": 0.024739541,
+      "machineTotal": 0.99293154
+    },
+    {
+      "startTime": "2026-10-16T20:50:05.085931145-03:00",
+      "jvmUser": 0.63080585,
+      "jvmSystem": 0.014271625,
+      "machineTotal": 0.9302213
+    },
+    {
+      "startTime": "2026-10-16T20:50:06.092280410-03:00",
+      "jvmUser": 0.61927754,
+      "jvmSystem": 0.013462556,
+      "machineTotal": 0.6990911
+    },
+    {
+      "startTime": "2026-10-16T20:50:07.107061027-03:00",
+      "jvmUser": 0.72394997,
+      "jvmSystem": 0.02322834,
+      "machineTotal": 0.801017
+    },
+    {
+      "startTime": "2026-10-16T20:50:08.125195631-03:00",
+      "jvmUser": 0.8239925,
+      "jvmSystem": 0.02098129,
+      "machineTotal": 0.902438
+    },
+    {
+      "startTime": "2026-10-16T20:50:09.150339085-03:00",
+      "jvmUser": 0.79281884,
+      "jvmSystem": 0.032398846,
+      "machineTotal": 0.9333614
+    },
+    {
+      "startTime": "2026-10-16T20:50:10.161025166-03:00",
+      "jvmUser": 0.7599071,
+      "jvmSystem": 0.013500888,
+      "machineTotal": 0.82800674
+    },
+    {
+      "startTime": "2026-10-16T20:50:11.165354546-03:00",
+      "jvmUser": 0.75744,
+      "jvmSystem": 0.011682879,
+      "machineTotal": 0.79769784
+    }
+  ],
+  "gc_longest_pauses": [
+    "PT0.057462313S",
+    "PT0.03642874S",
+    "PT0.05724558S",
+    "PT0.091897371S",
+    "PT0.068740958S",
+    "PT0.049663836S",
+    "PT0.03818146S",
+    "PT0.05687011S",
+    "PT0.076073639S",
+    "PT0.03598131S",
+    "PT0.028752726S",
+    "PT0.051643343S"
+  ],
+  "scope": "30 seconds passive observation while playing; no synthetic workload"
+}

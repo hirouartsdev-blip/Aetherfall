@@ -1,0 +1,97 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev' version '2.0.141'
+}
+group = 'dev.minezinho'
+version = '1.21.1-0.2.2'
+base.archivesName = 'arcane-ward'
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+java.withSourcesJar()
+repositories {
+    mavenCentral()
+    maven { url = 'https://maven.blamejared.com'; content { includeGroup 'mezz.jei' } }
+}
+dependencies {
+    implementation fileTree(dir: 'local-mods', include: ['*.jar'])
+    compileOnly 'mezz.jei:jei-1.21.1-common-api:19.51.0.418'
+    testImplementation platform('org.junit:junit-bom:5.11.4')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+sourceSets {
+    smoke {
+        compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
+        runtimeClasspath += sourceSets.main.output + sourceSets.main.runtimeClasspath
+    }
+    jeiSmoke {
+        compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
+        runtimeClasspath += sourceSets.main.output + sourceSets.main.runtimeClasspath
+    }
+}
+neoForge {
+    version = '21.1.257'
+    mods {
+        arcane_ward { sourceSet sourceSets.main }
+        arcane_ward_smoke { sourceSet sourceSets.smoke }
+        arcane_ward_jei_smoke { sourceSet sourceSets.jeiSmoke }
+    }
+    runs {
+        server { server(); programArguments.addAll('--nogui'); gameDirectory = file('run-server'); loadedMods = [mods.arcane_ward] }
+        client { client(); gameDirectory = file('run-client'); loadedMods = [mods.arcane_ward] }
+        smoke {
+            server()
+            programArguments.addAll('--nogui')
+            gameDirectory = file('run-smoke')
+            systemProperty 'arcane_ward.selftest','true'
+            loadedMods = [mods.arcane_ward, mods.arcane_ward_smoke]
+        }
+        jeiClient {
+            client()
+            gameDirectory = file('run-jei-client')
+            programArguments.addAll('--quickPlaySingleplayer', 'world', '--width', '854', '--height', '480')
+            systemProperty 'arcane_ward.jei.selftest', 'true'
+            systemProperty 'arcane_ward.jei.hide', 'true'
+            systemProperty 'fml.earlyWindowControl', 'false'
+            loadedMods = [mods.arcane_ward, mods.arcane_ward_jei_smoke]
+        }
+    }
+}
+
+tasks.named('runJeiClient').configure {
+    doFirst {
+        if (fileTree('local-mods/_jei-test').matching { include 'jei-*.jar' }.isEmpty())
+            throw new GradleException('Place the full NeoForge JEI jar in local-mods/_jei-test for the isolated client check.')
+        copy { from 'local-mods/_jei-test'; include 'jei-*.jar'; into 'run-jei-client/mods' }
+        if (!file('run-jei-client/saves/world/level.dat').exists()) {
+            if (!file('run-smoke/world/level.dat').exists()) throw new GradleException('Run runSmoke before the JEI client check.')
+            copy { from 'run-smoke/world'; into 'run-jei-client/saves/world'; exclude 'session.lock' }
+        }
+        if (!file('run-jei-client/options.txt').exists()) {
+            file('run-jei-client/options.txt').text = 'lang:pt_br\nskipMultiplayerWarning:true\nonboardAccessibility:false\nrenderDistance:3\nsimulationDistance:5\nmaxFps:30\n'
+        }
+    }
+    doLast {
+        def report = file('run-jei-client/logs/latest.log')
+        if (!report.exists() || !report.getText('UTF-8').contains('[ARCANE_WARD_JEI_SMOKE] PASS ') || report.getText('UTF-8').contains('[ARCANE_WARD_JEI_SMOKE] FAIL '))
+            throw new GradleException('Arcane Ward JEI client checks failed; see run-jei-client/logs/latest.log')
+    }
+}
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
+tasks.named('test', Test) { useJUnitPlatform() }
+tasks.named('processResources', ProcessResources) {
+    inputs.property('version', project.version)
+    filesMatching('META-INF/neoforge.mods.toml') { expand(version: project.version) }
+}
+tasks.named('runSmoke').configure {
+    doFirst {
+        file('run-smoke').mkdirs()
+        if (!file('run-smoke/server.properties').exists()) {
+            copy { from 'scripts/smoke-server.properties'; into 'run-smoke'; rename { 'server.properties' } }
+        }
+    }
+    doLast {
+        def report = file('run-smoke/logs/latest.log')
+        if (!report.exists() || !report.getText('UTF-8').contains('[ARCANE_WARD_SMOKE] PASS ') || report.getText('UTF-8').contains('[ARCANE_WARD_SMOKE] FAIL '))
+            throw new GradleException('Arcane Ward runtime checks failed; see run-smoke/logs/latest.log')
+    }
+}

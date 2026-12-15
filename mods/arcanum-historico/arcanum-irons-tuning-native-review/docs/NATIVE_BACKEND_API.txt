@@ -1,0 +1,38 @@
+Arcanum tuning 1.3: minimal native Fireball backend contract
+
+Scope
+Changed only TuningCastSnapshot.java and TuningService.java in the isolated
+arcanum-irons-tuning-native-review. No old review, frozen delivery, core or profile
+was modified. No tests or build were run in this subtask.
+
+Separate spell identities
+arcanum:fireball and irons_spellbooks:fireball remain distinct map keys and snapshot
+spell IDs. No alias, migration or merging of their saved parameters occurs.
+TuningCastSnapshot.fireball() and its FireballTuning compatibility constructor
+accept either ID; all other typed accessors keep their original ID restrictions.
+TuningService.NATIVE_FIREBALL_ID exposes the native ID from TuningCatalog.
+
+Editor and book source
+editorBook accepts any valid ISpellbook in the main hand, then the off hand, then
+the equipped Curios spellbook0. Casting remains restricted to the equipped book.
+The existing validity checks, identity, schema, session and revision policy remain.
+Native scrolls do not use the book tuning backend and retain native untuned behavior.
+
+Native casting ownership
+The native bridge uses prepareCast/currentCast/validateFinish/clearCast only for
+snapshot lifecycle. It calls the original Iron's operation exactly once.
+It must not call executeNativeCast or openCostContext for native Fireball.
+executeNativeCast returns false immediately if either the snapshot spell ID or
+the actual spell resource is irons_spellbooks:fireball. This happens before
+COMMITTING ownership, event dispatch, payment, cost context or adapter cleanup;
+the rejection does not clear an active native snapshot.
+
+Native mana quote
+TuningCatalog owns the native quote branch. Native Fireball parameters use the
+Fireball validation shape while its quote retains the configured native base cost.
+Native cost/debit/body remain owned by the original Iron's implementation.
+The backend introduces no native adapter, second debit or parallel mana reserve.
+
+Own spells
+The existing own Fireball/Crush/Hurricane adapter and phase 1.2.1 effect permits
+remain unchanged. Native support does not grant an own-spell effect permit.

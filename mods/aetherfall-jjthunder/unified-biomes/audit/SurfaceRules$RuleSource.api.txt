@@ -1,0 +1,8 @@
+Compiled from "SourceFile"
+public interface net.minecraft.world.level.levelgen.SurfaceRules$RuleSource extends java.util.function.Function<net.minecraft.world.level.levelgen.SurfaceRules$Context, net.minecraft.world.level.levelgen.SurfaceRules$SurfaceRule> {
+  public static final com.mojang.serialization.Codec<net.minecraft.world.level.levelgen.SurfaceRules$RuleSource> CODEC;
+  public static com.mojang.serialization.MapCodec<? extends net.minecraft.world.level.levelgen.SurfaceRules$RuleSource> bootstrap(net.minecraft.core.Registry<com.mojang.serialization.MapCodec<? extends net.minecraft.world.level.levelgen.SurfaceRules$RuleSource>>);
+  public abstract net.minecraft.util.KeyDispatchDataCodec<? extends net.minecraft.world.level.levelgen.SurfaceRules$RuleSource> codec();
+  private static com.mojang.serialization.MapCodec lambda$static$0(net.minecraft.world.level.levelgen.SurfaceRules$RuleSource);
+  static {};
+}

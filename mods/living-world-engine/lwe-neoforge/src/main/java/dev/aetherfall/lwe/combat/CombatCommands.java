@@ -14,6 +14,8 @@ import net.minecraft.network.chat.Component;
  *   <li>{@code /lwe combat stage villagers} — 6 guardas Villager contra 6 Pillagers (2 besteiros), aqui na frente;</li>
  *   <li>{@code /lwe combat stage goblins} — bando Goblin e um Ogro contra 4 guardas Villager;</li>
  *   <li>{@code /lwe combat stage battle} — 10 espadachins com escudo e 5 atiradores de cada lado;</li>
+ *   <li>{@code /lwe combat stage magos} — a mesma batalha a 50 blocos, com um mago golemante (Villager) e um do
+ *       Zoltraak (Pillager);</li>
  *   <li>{@code /lwe combat stage clear} — apaga a encenação e devolve a diplomacia.</li>
  * </ul>
  * Só para mundo de teste: a encenação põe as facções em guerra até o {@code clear}.
@@ -28,6 +30,7 @@ public final class CombatCommands {
                         .then(Commands.literal("villagers").executes(c -> stage(c, false)))
                         .then(Commands.literal("goblins").executes(c -> stage(c, true)))
                         .then(Commands.literal("battle").executes(c -> stage(c, null)))
+                        .then(Commands.literal("magos").executes(CombatCommands::mages))
                         .then(Commands.literal("clear").executes(CombatCommands::clear)))));
     }
 
@@ -50,6 +53,17 @@ public final class CombatCommands {
         int n = sides.stream().mapToInt(s -> s.bodies().size()).sum();
         src.sendSuccess(() -> Component.literal("Encenação: " + n + " lutadores em " + (int) center.x + " " + (int) center.y + " "
                 + (int) center.z + ". Use /lwe combat stage clear para apagar."), true);
+        return n;
+    }
+
+    private static int mages(CommandContext<CommandSourceStack> c) {
+        var src = c.getSource();
+        var pos = src.getPosition();
+        double yaw = Math.toRadians(src.getRotation().y);
+        var center = CombatStage.ground(src.getLevel(), pos.x - Math.sin(yaw) * 16, pos.z + Math.cos(yaw) * 16);
+        var sides = CombatStage.battle(src.getLevel(), center, true);
+        int n = sides.stream().mapToInt(s -> s.bodies().size()).sum();
+        src.sendSuccess(() -> Component.literal("Encenação com magos: " + n + " lutadores. Use /lwe combat stage clear para apagar."), true);
         return n;
     }
 

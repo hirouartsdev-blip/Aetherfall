@@ -1,0 +1,45 @@
+{
+  "id": "arcanum_visual_bridge:core_efficiency_5",
+  "bonuses": [
+    {
+      "amount": 0.02,
+      "id": "arcanum_visual_bridge:core_efficiency_5",
+      "operation": 0,
+      "attribute": "arcanum_visual_bridge:mana_efficiency",
+      "type": "skilltree:attribute"
+    }
+  ],
+  "requirements": [
+    {
+      "logic": "AT_LEAST",
+      "required_value": 1,
+      "value_provider": {
+        "type": "skilltree:attribute_value",
+        "attribute": "arcanum_visual_bridge:mana_access"
+      },
+      "type": "skilltree:numeric_value"
+    }
+  ],
+  "directConnections": [
+    "arcanum_visual_bridge:core_efficiency_4"
+  ],
+  "longConnections": [],
+  "oneWayConnections": [],
+  "tags": [
+    "arcanum_mana_required"
+  ],
+  "backgroundTexture": "skilltree:textures/icons/background/notable.png",
+  "iconTexture": "minecraft:textures/item/paper.png",
+  "borderTexture": "skilltree:textures/tooltip/lesser.png",
+  "positionX": 193.99,
+  "positionY": -112.0,
+  "buttonSize": 20,
+  "titleColor": "9CABEB",
+  "isStartingPoint": false,
+  "isAlwaysStartingPoint": false,
+  "description": [
+    {
+      "translate": "arcanum_visual_bridge:core_efficiency_5.description"
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+modLoader = "javafml"
+loaderVersion = "[1,)"
+license = "MIT"
+accessTransformers = [  ]
+issueTrackerURL = "https://github.com/Apollounknowndev/RegionsUnexplored/issues"
+
+[dependencies]
+
+[[dependencies.regions_unexplored]]
+modId = "lithostitched"
+type = "required"
+versionRange = "[1.7.9,)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.regions_unexplored]]
+modId = "lithostitched"
+type = "required"
+versionRange = "[1.7.9,)"
+ordering = "NONE"
+side = "BOTH"
+
+[[mixins]]
+config = "regions_unexplored.mixins.json"
+
+[[mixins]]
+config = "regions_unexplored.neoforge.mixins.json"
+
+[[mods]]
+modId = "regions_unexplored"
+version = "0.6.2"
+displayName = "Regions Unexplored"
+description = "A stack of new biomes spread across the Overworld and Nether!"
+logoFile = "pack.png"
+displayURL = "https://modrinth.com/mod/regions-unexplored"
+credits = "Contributors: KelloVerra (Texture Artist), KirboSoftware, voidsongdragonfly"
+authors = "Apollo, UHQ_Games"
+modproperties = {  }

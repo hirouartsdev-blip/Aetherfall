@@ -1,0 +1,638 @@
+Compiled from "RitualFlameSpell.java"
+public class com.somake.somakespells.spells.fire.RitualFlameSpell extends io.redspace.ironsspellbooks.api.spells.AbstractSpell {
+  private static final double CAST_RANGE;
+
+  private final net.minecraft.resources.ResourceLocation spellId;
+
+  private final io.redspace.ironsspellbooks.api.config.DefaultConfig defaultConfig;
+
+  public com.somake.somakespells.spells.fire.RitualFlameSpell();
+    Code:
+       0: aload_0
+       1: invokespecial #1                  // Method io/redspace/ironsspellbooks/api/spells/AbstractSpell."<init>":()V
+       4: aload_0
+       5: ldc           #9                  // String somakespells
+       7: ldc           #11                 // String ritual_flame
+       9: invokestatic  #13                 // Method net/minecraft/resources/ResourceLocation.fromNamespaceAndPath:(Ljava/lang/String;Ljava/lang/String;)Lnet/minecraft/resources/ResourceLocation;
+      12: putfield      #19                 // Field spellId:Lnet/minecraft/resources/ResourceLocation;
+      15: aload_0
+      16: new           #25                 // class io/redspace/ironsspellbooks/api/config/DefaultConfig
+      19: dup
+      20: invokespecial #27                 // Method io/redspace/ironsspellbooks/api/config/DefaultConfig."<init>":()V
+      23: getstatic     #28                 // Field io/redspace/ironsspellbooks/api/spells/SpellRarity.COMMON:Lio/redspace/ironsspellbooks/api/spells/SpellRarity;
+      26: invokevirtual #34                 // Method io/redspace/ironsspellbooks/api/config/DefaultConfig.setMinRarity:(Lio/redspace/ironsspellbooks/api/spells/SpellRarity;)Lio/redspace/ironsspellbooks/api/config/DefaultConfig;
+      29: getstatic     #38                 // Field io/redspace/ironsspellbooks/api/registry/SchoolRegistry.FIRE_RESOURCE:Lnet/minecraft/resources/ResourceLocation;
+      32: invokevirtual #43                 // Method io/redspace/ironsspellbooks/api/config/DefaultConfig.setSchoolResource:(Lnet/minecraft/resources/ResourceLocation;)Lio/redspace/ironsspellbooks/api/config/DefaultConfig;
+      35: iconst_1
+      36: invokevirtual #47                 // Method io/redspace/ironsspellbooks/api/config/DefaultConfig.setMaxLevel:(I)Lio/redspace/ironsspellbooks/api/config/DefaultConfig;
+      39: ldc2_w        #51                 // double 2.0d
+      42: invokevirtual #53                 // Method io/redspace/ironsspellbooks/api/config/DefaultConfig.setCooldownSeconds:(D)Lio/redspace/ironsspellbooks/api/config/DefaultConfig;
+      45: invokevirtual #57                 // Method io/redspace/ironsspellbooks/api/config/DefaultConfig.build:()Lio/redspace/ironsspellbooks/api/config/DefaultConfig;
+      48: putfield      #61                 // Field defaultConfig:Lio/redspace/ironsspellbooks/api/config/DefaultConfig;
+      51: aload_0
+      52: bipush        8
+      54: putfield      #65                 // Field baseManaCost:I
+      57: aload_0
+      58: iconst_0
+      59: putfield      #69                 // Field manaCostPerLevel:I
+      62: aload_0
+      63: iconst_1
+      64: putfield      #72                 // Field baseSpellPower:I
+      67: aload_0
+      68: iconst_0
+      69: putfield      #75                 // Field spellPowerPerLevel:I
+      72: aload_0
+      73: iconst_0
+      74: putfield      #78                 // Field castTime:I
+      77: return
+
+  public io.redspace.ironsspellbooks.api.spells.CastType getCastType();
+    Code:
+       0: getstatic     #81                 // Field io/redspace/ironsspellbooks/api/spells/CastType.INSTANT:Lio/redspace/ironsspellbooks/api/spells/CastType;
+       3: areturn
+
+  public io.redspace.ironsspellbooks.api.config.DefaultConfig getDefaultConfig();
+    Code:
+       0: aload_0
+       1: getfield      #61                 // Field defaultConfig:Lio/redspace/ironsspellbooks/api/config/DefaultConfig;
+       4: areturn
+
+  public net.minecraft.resources.ResourceLocation getSpellResource();
+    Code:
+       0: aload_0
+       1: getfield      #19                 // Field spellId:Lnet/minecraft/resources/ResourceLocation;
+       4: areturn
+
+  public java.util.Optional<net.minecraft.sounds.SoundEvent> getCastStartSound();
+    Code:
+       0: getstatic     #87                 // Field net/minecraft/sounds/SoundEvents.BLAZE_SHOOT:Lnet/minecraft/sounds/SoundEvent;
+       3: invokestatic  #93                 // Method java/util/Optional.of:(Ljava/lang/Object;)Ljava/util/Optional;
+       6: areturn
+
+  public boolean checkPreCastConditions(net.minecraft.world.level.Level, int, net.minecraft.world.entity.LivingEntity, io.redspace.ironsspellbooks.api.magic.MagicData);
+    Code:
+       0: aload_1
+       1: instanceof    #99                 // class net/minecraft/server/level/ServerLevel
+       4: ifeq          29
+       7: aload_1
+       8: checkcast     #99                 // class net/minecraft/server/level/ServerLevel
+      11: astore        5
+      13: aload_3
+      14: instanceof    #101                // class net/minecraft/server/level/ServerPlayer
+      17: ifeq          29
+      20: aload_3
+      21: checkcast     #101                // class net/minecraft/server/level/ServerPlayer
+      24: astore        6
+      26: goto          31
+      29: iconst_1
+      30: ireturn
+      31: aload_0
+      32: aload_3
+      33: invokevirtual #103                // Method getActivationMode:(Lnet/minecraft/world/entity/LivingEntity;)Lcom/somake/somakespells/ritual/RitualElementalMode;
+      36: astore        7
+      38: aload_0
+      39: aload_1
+      40: aload_3
+      41: invokevirtual #107                // Method raycastBlazeEntity:(Lnet/minecraft/world/level/Level;Lnet/minecraft/world/entity/LivingEntity;)Lnet/minecraft/world/phys/EntityHitResult;
+      44: astore        8
+      46: aload         8
+      48: ifnull        96
+      51: aload         8
+      53: invokevirtual #111                // Method net/minecraft/world/phys/EntityHitResult.getEntity:()Lnet/minecraft/world/entity/Entity;
+      56: astore        10
+      58: aload         10
+      60: instanceof    #117                // class net/minecraft/world/entity/monster/Blaze
+      63: ifeq          96
+      66: aload         10
+      68: checkcast     #117                // class net/minecraft/world/entity/monster/Blaze
+      71: astore        9
+      73: aload_0
+      74: aload         9
+      76: aload         7
+      78: invokevirtual #119                // Method canTransformBlaze:(Lnet/minecraft/world/entity/monster/Blaze;Lcom/somake/somakespells/ritual/RitualElementalMode;)Z
+      81: ifeq          86
+      84: iconst_1
+      85: ireturn
+      86: aload_0
+      87: aload         6
+      89: ldc           #123                // String ui.somakespells.ritual_flame.invalid_target
+      91: invokevirtual #125                // Method showMessage:(Lnet/minecraft/server/level/ServerPlayer;Ljava/lang/String;)V
+      94: iconst_0
+      95: ireturn
+      96: aload_0
+      97: aload_1
+      98: aload_3
+      99: invokevirtual #129                // Method raycastBlock:(Lnet/minecraft/world/level/Level;Lnet/minecraft/world/entity/LivingEntity;)Lnet/minecraft/world/phys/BlockHitResult;
+     102: astore        9
+     104: aload         9
+     106: invokevirtual #133                // Method net/minecraft/world/phys/BlockHitResult.getType:()Lnet/minecraft/world/phys/HitResult$Type;
+     109: getstatic     #139                // Field net/minecraft/world/phys/HitResult$Type.BLOCK:Lnet/minecraft/world/phys/HitResult$Type;
+     112: if_acmpeq     125
+     115: aload_0
+     116: aload         6
+     118: ldc           #123                // String ui.somakespells.ritual_flame.invalid_target
+     120: invokevirtual #125                // Method showMessage:(Lnet/minecraft/server/level/ServerPlayer;Ljava/lang/String;)V
+     123: iconst_0
+     124: ireturn
+     125: aload         5
+     127: aload         9
+     129: invokevirtual #145                // Method net/minecraft/world/phys/BlockHitResult.getBlockPos:()Lnet/minecraft/core/BlockPos;
+     132: invokestatic  #149                // Method com/somake/somakespells/event/PedestalRitualHandler.getAltarRitualMode:(Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;)Lcom/somake/somakespells/ritual/RitualElementalMode;
+     135: astore        10
+     137: aload         10
+     139: getstatic     #155                // Field com/somake/somakespells/ritual/RitualElementalMode.SOUL_FIRE:Lcom/somake/somakespells/ritual/RitualElementalMode;
+     142: if_acmpeq     153
+     145: aload         10
+     147: getstatic     #161                // Field com/somake/somakespells/ritual/RitualElementalMode.INFERNAL_FIRE:Lcom/somake/somakespells/ritual/RitualElementalMode;
+     150: if_acmpne     153
+     153: getstatic     #164                // Field com/somake/somakespells/spells/fire/RitualFlameSpell$1.$SwitchMap$com$somake$somakespells$event$PedestalRitualHandler$RitualActivationResult:[I
+     156: aload         5
+     158: aload         9
+     160: invokevirtual #145                // Method net/minecraft/world/phys/BlockHitResult.getBlockPos:()Lnet/minecraft/core/BlockPos;
+     163: aload         7
+     165: invokestatic  #170                // Method com/somake/somakespells/event/PedestalRitualHandler.validateRitualActivation:(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/core/BlockPos;Lcom/somake/somakespells/ritual/RitualElementalMode;)Lcom/somake/somakespells/event/PedestalRitualHandler$RitualActivationResult;
+     168: invokevirtual #174                // Method com/somake/somakespells/event/PedestalRitualHandler$RitualActivationResult.ordinal:()I
+     171: iaload
+     172: tableswitch   { // 1 to 4
+
+                     1: 204
+
+                     2: 208
+
+                     3: 220
+
+                     4: 232
+               default: 244
+          }
+     204: iconst_1
+     205: goto          253
+     208: aload_0
+     209: aload         6
+     211: ldc           #180                // String ui.somakespells.ritual_flame.already_active
+     213: invokevirtual #125                // Method showMessage:(Lnet/minecraft/server/level/ServerPlayer;Ljava/lang/String;)V
+     216: iconst_0
+     217: goto          253
+     220: aload_0
+     221: aload         6
+     223: aload         10
+     225: invokevirtual #182                // Method showWrongModeMessage:(Lnet/minecraft/server/level/ServerPlayer;Lcom/somake/somakespells/ritual/RitualElementalMode;)V
+     228: iconst_0
+     229: goto          253
+     232: aload_0
+     233: aload         6
+     235: ldc           #186                // String ui.somakespells.ritual_flame.no_recipe
+     237: invokevirtual #125                // Method showMessage:(Lnet/minecraft/server/level/ServerPlayer;Ljava/lang/String;)V
+     240: iconst_0
+     241: goto          253
+     244: aload_0
+     245: aload         6
+     247: ldc           #123                // String ui.somakespells.ritual_flame.invalid_target
+     249: invokevirtual #125                // Method showMessage:(Lnet/minecraft/server/level/ServerPlayer;Ljava/lang/String;)V
+     252: iconst_0
+     253: ireturn
+
+  public void onCast(net.minecraft.world.level.Level, int, net.minecraft.world.entity.LivingEntity, io.redspace.ironsspellbooks.api.spells.CastSource, io.redspace.ironsspellbooks.api.magic.MagicData);
+    Code:
+       0: aload_1
+       1: instanceof    #99                 // class net/minecraft/server/level/ServerLevel
+       4: ifeq          265
+       7: aload_1
+       8: checkcast     #99                 // class net/minecraft/server/level/ServerLevel
+      11: astore        6
+      13: aload_0
+      14: aload_3
+      15: invokevirtual #103                // Method getActivationMode:(Lnet/minecraft/world/entity/LivingEntity;)Lcom/somake/somakespells/ritual/RitualElementalMode;
+      18: astore        7
+      20: aload_0
+      21: aload_1
+      22: aload_3
+      23: invokevirtual #107                // Method raycastBlazeEntity:(Lnet/minecraft/world/level/Level;Lnet/minecraft/world/entity/LivingEntity;)Lnet/minecraft/world/phys/EntityHitResult;
+      26: astore        8
+      28: aload         8
+      30: ifnull        105
+      33: aload         8
+      35: invokevirtual #111                // Method net/minecraft/world/phys/EntityHitResult.getEntity:()Lnet/minecraft/world/entity/Entity;
+      38: astore        10
+      40: aload         10
+      42: instanceof    #117                // class net/minecraft/world/entity/monster/Blaze
+      45: ifeq          105
+      48: aload         10
+      50: checkcast     #117                // class net/minecraft/world/entity/monster/Blaze
+      53: astore        9
+      55: aload_0
+      56: aload         6
+      58: aload         9
+      60: aload         7
+      62: aload_3
+      63: invokevirtual #188                // Method transformBlaze:(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/monster/Blaze;Lcom/somake/somakespells/ritual/RitualElementalMode;Lnet/minecraft/world/entity/LivingEntity;)Z
+      66: ifeq          83
+      69: aload_0
+      70: aload_1
+      71: iload_2
+      72: aload_3
+      73: aload         4
+      75: aload         5
+      77: invokespecial #192                // Method io/redspace/ironsspellbooks/api/spells/AbstractSpell.onCast:(Lnet/minecraft/world/level/Level;ILnet/minecraft/world/entity/LivingEntity;Lio/redspace/ironsspellbooks/api/spells/CastSource;Lio/redspace/ironsspellbooks/api/magic/MagicData;)V
+      80: goto          104
+      83: aload_3
+      84: instanceof    #101                // class net/minecraft/server/level/ServerPlayer
+      87: ifeq          104
+      90: aload_3
+      91: checkcast     #101                // class net/minecraft/server/level/ServerPlayer
+      94: astore        10
+      96: aload_0
+      97: aload         10
+      99: ldc           #123                // String ui.somakespells.ritual_flame.invalid_target
+     101: invokevirtual #125                // Method showMessage:(Lnet/minecraft/server/level/ServerPlayer;Ljava/lang/String;)V
+     104: return
+     105: aload_0
+     106: aload_1
+     107: aload_3
+     108: invokevirtual #129                // Method raycastBlock:(Lnet/minecraft/world/level/Level;Lnet/minecraft/world/entity/LivingEntity;)Lnet/minecraft/world/phys/BlockHitResult;
+     111: astore        9
+     113: aload         9
+     115: invokevirtual #133                // Method net/minecraft/world/phys/BlockHitResult.getType:()Lnet/minecraft/world/phys/HitResult$Type;
+     118: getstatic     #139                // Field net/minecraft/world/phys/HitResult$Type.BLOCK:Lnet/minecraft/world/phys/HitResult$Type;
+     121: if_acmpne     265
+     124: aload         6
+     126: aload         9
+     128: invokevirtual #145                // Method net/minecraft/world/phys/BlockHitResult.getBlockPos:()Lnet/minecraft/core/BlockPos;
+     131: invokestatic  #149                // Method com/somake/somakespells/event/PedestalRitualHandler.getAltarRitualMode:(Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;)Lcom/somake/somakespells/ritual/RitualElementalMode;
+     134: astore        10
+     136: aload         10
+     138: getstatic     #155                // Field com/somake/somakespells/ritual/RitualElementalMode.SOUL_FIRE:Lcom/somake/somakespells/ritual/RitualElementalMode;
+     141: if_acmpeq     152
+     144: aload         10
+     146: getstatic     #161                // Field com/somake/somakespells/ritual/RitualElementalMode.INFERNAL_FIRE:Lcom/somake/somakespells/ritual/RitualElementalMode;
+     149: if_acmpne     152
+     152: aload         6
+     154: aload         9
+     156: invokevirtual #145                // Method net/minecraft/world/phys/BlockHitResult.getBlockPos:()Lnet/minecraft/core/BlockPos;
+     159: aload         7
+     161: invokestatic  #196                // Method com/somake/somakespells/event/PedestalRitualHandler.tryStartRitual:(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/core/BlockPos;Lcom/somake/somakespells/ritual/RitualElementalMode;)Lcom/somake/somakespells/event/PedestalRitualHandler$RitualActivationResult;
+     164: astore        11
+     166: aload_3
+     167: instanceof    #101                // class net/minecraft/server/level/ServerPlayer
+     170: ifeq          265
+     173: aload_3
+     174: checkcast     #101                // class net/minecraft/server/level/ServerPlayer
+     177: astore        12
+     179: aload         11
+     181: getstatic     #199                // Field com/somake/somakespells/event/PedestalRitualHandler$RitualActivationResult.STARTED:Lcom/somake/somakespells/event/PedestalRitualHandler$RitualActivationResult;
+     184: if_acmpeq     265
+     187: getstatic     #164                // Field com/somake/somakespells/spells/fire/RitualFlameSpell$1.$SwitchMap$com$somake$somakespells$event$PedestalRitualHandler$RitualActivationResult:[I
+     190: aload         11
+     192: invokevirtual #174                // Method com/somake/somakespells/event/PedestalRitualHandler$RitualActivationResult.ordinal:()I
+     195: iaload
+     196: tableswitch   { // 2 to 4
+
+                     2: 224
+
+                     3: 235
+
+                     4: 246
+               default: 257
+          }
+     224: aload_0
+     225: aload         12
+     227: ldc           #180                // String ui.somakespells.ritual_flame.already_active
+     229: invokevirtual #125                // Method showMessage:(Lnet/minecraft/server/level/ServerPlayer;Ljava/lang/String;)V
+     232: goto          265
+     235: aload_0
+     236: aload         12
+     238: aload         10
+     240: invokevirtual #182                // Method showWrongModeMessage:(Lnet/minecraft/server/level/ServerPlayer;Lcom/somake/somakespells/ritual/RitualElementalMode;)V
+     243: goto          265
+     246: aload_0
+     247: aload         12
+     249: ldc           #186                // String ui.somakespells.ritual_flame.no_recipe
+     251: invokevirtual #125                // Method showMessage:(Lnet/minecraft/server/level/ServerPlayer;Ljava/lang/String;)V
+     254: goto          265
+     257: aload_0
+     258: aload         12
+     260: ldc           #123                // String ui.somakespells.ritual_flame.invalid_target
+     262: invokevirtual #125                // Method showMessage:(Lnet/minecraft/server/level/ServerPlayer;Ljava/lang/String;)V
+     265: aload_0
+     266: aload_1
+     267: iload_2
+     268: aload_3
+     269: aload         4
+     271: aload         5
+     273: invokespecial #192                // Method io/redspace/ironsspellbooks/api/spells/AbstractSpell.onCast:(Lnet/minecraft/world/level/Level;ILnet/minecraft/world/entity/LivingEntity;Lio/redspace/ironsspellbooks/api/spells/CastSource;Lio/redspace/ironsspellbooks/api/magic/MagicData;)V
+     276: return
+
+  private net.minecraft.world.phys.BlockHitResult raycastBlock(net.minecraft.world.level.Level, net.minecraft.world.entity.LivingEntity);
+    Code:
+       0: aload_2
+       1: invokevirtual #203                // Method net/minecraft/world/entity/LivingEntity.getEyePosition:()Lnet/minecraft/world/phys/Vec3;
+       4: astore_3
+       5: aload_3
+       6: aload_2
+       7: invokevirtual #209                // Method net/minecraft/world/entity/LivingEntity.getLookAngle:()Lnet/minecraft/world/phys/Vec3;
+      10: ldc2_w        #212                // double 32.0d
+      13: invokevirtual #214                // Method net/minecraft/world/phys/Vec3.scale:(D)Lnet/minecraft/world/phys/Vec3;
+      16: invokevirtual #220                // Method net/minecraft/world/phys/Vec3.add:(Lnet/minecraft/world/phys/Vec3;)Lnet/minecraft/world/phys/Vec3;
+      19: astore        4
+      21: aload_1
+      22: new           #224                // class net/minecraft/world/level/ClipContext
+      25: dup
+      26: aload_3
+      27: aload         4
+      29: getstatic     #226                // Field net/minecraft/world/level/ClipContext$Block.COLLIDER:Lnet/minecraft/world/level/ClipContext$Block;
+      32: getstatic     #232                // Field net/minecraft/world/level/ClipContext$Fluid.NONE:Lnet/minecraft/world/level/ClipContext$Fluid;
+      35: aload_2
+      36: invokespecial #238                // Method net/minecraft/world/level/ClipContext."<init>":(Lnet/minecraft/world/phys/Vec3;Lnet/minecraft/world/phys/Vec3;Lnet/minecraft/world/level/ClipContext$Block;Lnet/minecraft/world/level/ClipContext$Fluid;Lnet/minecraft/world/entity/Entity;)V
+      39: invokevirtual #241                // Method net/minecraft/world/level/Level.clip:(Lnet/minecraft/world/level/ClipContext;)Lnet/minecraft/world/phys/BlockHitResult;
+      42: areturn
+
+  private net.minecraft.world.phys.EntityHitResult raycastBlazeEntity(net.minecraft.world.level.Level, net.minecraft.world.entity.LivingEntity);
+    Code:
+       0: aload_2
+       1: invokevirtual #203                // Method net/minecraft/world/entity/LivingEntity.getEyePosition:()Lnet/minecraft/world/phys/Vec3;
+       4: astore_3
+       5: aload_3
+       6: aload_2
+       7: invokevirtual #209                // Method net/minecraft/world/entity/LivingEntity.getLookAngle:()Lnet/minecraft/world/phys/Vec3;
+      10: ldc2_w        #212                // double 32.0d
+      13: invokevirtual #214                // Method net/minecraft/world/phys/Vec3.scale:(D)Lnet/minecraft/world/phys/Vec3;
+      16: invokevirtual #220                // Method net/minecraft/world/phys/Vec3.add:(Lnet/minecraft/world/phys/Vec3;)Lnet/minecraft/world/phys/Vec3;
+      19: astore        4
+      21: new           #247                // class net/minecraft/world/phys/AABB
+      24: dup
+      25: aload_3
+      26: aload         4
+      28: invokespecial #249                // Method net/minecraft/world/phys/AABB."<init>":(Lnet/minecraft/world/phys/Vec3;Lnet/minecraft/world/phys/Vec3;)V
+      31: dconst_1
+      32: invokevirtual #252                // Method net/minecraft/world/phys/AABB.inflate:(D)Lnet/minecraft/world/phys/AABB;
+      35: astore        5
+      37: aload_1
+      38: aload_2
+      39: aload_3
+      40: aload         4
+      42: aload         5
+      44: aload_0
+      45: invokedynamic #256,  0            // InvokeDynamic #0:test:(Lcom/somake/somakespells/spells/fire/RitualFlameSpell;)Ljava/util/function/Predicate;
+      50: invokestatic  #260                // Method net/minecraft/world/entity/projectile/ProjectileUtil.getEntityHitResult:(Lnet/minecraft/world/level/Level;Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/phys/Vec3;Lnet/minecraft/world/phys/Vec3;Lnet/minecraft/world/phys/AABB;Ljava/util/function/Predicate;)Lnet/minecraft/world/phys/EntityHitResult;
+      53: areturn
+
+  private boolean isRitualBlazeTarget(net.minecraft.world.entity.Entity);
+    Code:
+       0: aload_1
+       1: instanceof    #117                // class net/minecraft/world/entity/monster/Blaze
+       4: ifeq          25
+       7: aload_1
+       8: invokevirtual #266                // Method net/minecraft/world/entity/Entity.isAlive:()Z
+      11: ifeq          25
+      14: aload_1
+      15: invokevirtual #272                // Method net/minecraft/world/entity/Entity.isSpectator:()Z
+      18: ifne          25
+      21: iconst_1
+      22: goto          26
+      25: iconst_0
+      26: ireturn
+
+  private boolean canTransformBlaze(net.minecraft.world.entity.monster.Blaze, com.somake.somakespells.ritual.RitualElementalMode);
+    Code:
+       0: aload_2
+       1: getstatic     #155                // Field com/somake/somakespells/ritual/RitualElementalMode.SOUL_FIRE:Lcom/somake/somakespells/ritual/RitualElementalMode;
+       4: if_acmpne     23
+       7: aload_1
+       8: invokevirtual #275                // Method net/minecraft/world/entity/monster/Blaze.getType:()Lnet/minecraft/world/entity/EntityType;
+      11: getstatic     #278                // Field net/minecraft/world/entity/EntityType.BLAZE:Lnet/minecraft/world/entity/EntityType;
+      14: if_acmpne     21
+      17: iconst_1
+      18: goto          22
+      21: iconst_0
+      22: ireturn
+      23: aload_2
+      24: getstatic     #161                // Field com/somake/somakespells/ritual/RitualElementalMode.INFERNAL_FIRE:Lcom/somake/somakespells/ritual/RitualElementalMode;
+      27: if_acmpne     49
+      30: aload_1
+      31: invokevirtual #275                // Method net/minecraft/world/entity/monster/Blaze.getType:()Lnet/minecraft/world/entity/EntityType;
+      34: getstatic     #284                // Field com/somake/somakespells/registries/ModEntityTypes.SOUL_BLAZE:Lnet/neoforged/neoforge/registries/DeferredHolder;
+      37: invokevirtual #290                // Method net/neoforged/neoforge/registries/DeferredHolder.get:()Ljava/lang/Object;
+      40: if_acmpne     47
+      43: iconst_1
+      44: goto          48
+      47: iconst_0
+      48: ireturn
+      49: iconst_0
+      50: ireturn
+
+  private boolean transformBlaze(net.minecraft.server.level.ServerLevel, net.minecraft.world.entity.monster.Blaze, com.somake.somakespells.ritual.RitualElementalMode, net.minecraft.world.entity.LivingEntity);
+    Code:
+       0: aload_3
+       1: getstatic     #155                // Field com/somake/somakespells/ritual/RitualElementalMode.SOUL_FIRE:Lcom/somake/somakespells/ritual/RitualElementalMode;
+       4: if_acmpne     35
+       7: aload_2
+       8: invokevirtual #275                // Method net/minecraft/world/entity/monster/Blaze.getType:()Lnet/minecraft/world/entity/EntityType;
+      11: getstatic     #278                // Field net/minecraft/world/entity/EntityType.BLAZE:Lnet/minecraft/world/entity/EntityType;
+      14: if_acmpne     35
+      17: aload_1
+      18: aload_2
+      19: invokestatic  #296                // Method com/somake/somakespells/entity/ElementalBlazeEntity.transformToSoulBlaze:(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/monster/Blaze;)Lcom/somake/somakespells/entity/ElementalBlazeEntity$SoulBlazeEntity;
+      22: pop
+      23: aload_0
+      24: aload_1
+      25: aload_2
+      26: invokevirtual #302                // Method net/minecraft/world/entity/monster/Blaze.position:()Lnet/minecraft/world/phys/Vec3;
+      29: aload_3
+      30: invokevirtual #305                // Method emitTransformationEffects:(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/phys/Vec3;Lcom/somake/somakespells/ritual/RitualElementalMode;)V
+      33: iconst_1
+      34: ireturn
+      35: aload_3
+      36: getstatic     #161                // Field com/somake/somakespells/ritual/RitualElementalMode.INFERNAL_FIRE:Lcom/somake/somakespells/ritual/RitualElementalMode;
+      39: if_acmpne     74
+      42: aload_2
+      43: instanceof    #309                // class com/somake/somakespells/entity/ElementalBlazeEntity$SoulBlazeEntity
+      46: ifeq          74
+      49: aload_2
+      50: checkcast     #309                // class com/somake/somakespells/entity/ElementalBlazeEntity$SoulBlazeEntity
+      53: astore        5
+      55: aload_1
+      56: aload         5
+      58: invokestatic  #311                // Method com/somake/somakespells/entity/ElementalBlazeEntity.transformToInfernalBlaze:(Lnet/minecraft/server/level/ServerLevel;Lcom/somake/somakespells/entity/ElementalBlazeEntity$SoulBlazeEntity;)Lcom/somake/somakespells/entity/ElementalBlazeEntity$InfernalBlazeEntity;
+      61: pop
+      62: aload_0
+      63: aload_1
+      64: aload_2
+      65: invokevirtual #302                // Method net/minecraft/world/entity/monster/Blaze.position:()Lnet/minecraft/world/phys/Vec3;
+      68: aload_3
+      69: invokevirtual #305                // Method emitTransformationEffects:(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/phys/Vec3;Lcom/somake/somakespells/ritual/RitualElementalMode;)V
+      72: iconst_1
+      73: ireturn
+      74: iconst_0
+      75: ireturn
+
+  private void emitTransformationEffects(net.minecraft.server.level.ServerLevel, net.minecraft.world.phys.Vec3, com.somake.somakespells.ritual.RitualElementalMode);
+    Code:
+       0: getstatic     #315                // Field com/somake/somakespells/spells/fire/RitualFlameSpell$1.$SwitchMap$com$somake$somakespells$ritual$RitualElementalMode:[I
+       3: aload_3
+       4: invokevirtual #318                // Method com/somake/somakespells/ritual/RitualElementalMode.ordinal:()I
+       7: iaload
+       8: lookupswitch  { // 2
+
+                     1: 36
+
+                     2: 146
+               default: 270
+          }
+      36: aload_1
+      37: getstatic     #319                // Field net/minecraft/core/particles/ParticleTypes.SOUL_FIRE_FLAME:Lnet/minecraft/core/particles/SimpleParticleType;
+      40: aload_2
+      41: getfield      #325                // Field net/minecraft/world/phys/Vec3.x:D
+      44: aload_2
+      45: getfield      #329                // Field net/minecraft/world/phys/Vec3.y:D
+      48: ldc2_w        #332                // double 0.9d
+      51: dadd
+      52: aload_2
+      53: getfield      #334                // Field net/minecraft/world/phys/Vec3.z:D
+      56: bipush        40
+      58: ldc2_w        #337                // double 0.35d
+      61: ldc2_w        #339                // double 0.45d
+      64: ldc2_w        #337                // double 0.35d
+      67: ldc2_w        #341                // double 0.01d
+      70: invokevirtual #343                // Method net/minecraft/server/level/ServerLevel.sendParticles:(Lnet/minecraft/core/particles/ParticleOptions;DDDIDDDD)I
+      73: pop
+      74: aload_1
+      75: getstatic     #347                // Field com/somake/somakespells/registries/ModParticles.SOUL_FIRE:Lnet/neoforged/neoforge/registries/DeferredHolder;
+      78: invokevirtual #290                // Method net/neoforged/neoforge/registries/DeferredHolder.get:()Ljava/lang/Object;
+      81: checkcast     #351                // class net/minecraft/core/particles/SimpleParticleType
+      84: aload_2
+      85: getfield      #325                // Field net/minecraft/world/phys/Vec3.x:D
+      88: aload_2
+      89: getfield      #329                // Field net/minecraft/world/phys/Vec3.y:D
+      92: ldc2_w        #332                // double 0.9d
+      95: dadd
+      96: aload_2
+      97: getfield      #334                // Field net/minecraft/world/phys/Vec3.z:D
+     100: bipush        20
+     102: ldc2_w        #353                // double 0.25d
+     105: ldc2_w        #337                // double 0.35d
+     108: ldc2_w        #353                // double 0.25d
+     111: dconst_0
+     112: invokevirtual #343                // Method net/minecraft/server/level/ServerLevel.sendParticles:(Lnet/minecraft/core/particles/ParticleOptions;DDDIDDDD)I
+     115: pop
+     116: aload_1
+     117: aconst_null
+     118: aload_2
+     119: getfield      #325                // Field net/minecraft/world/phys/Vec3.x:D
+     122: aload_2
+     123: getfield      #329                // Field net/minecraft/world/phys/Vec3.y:D
+     126: aload_2
+     127: getfield      #334                // Field net/minecraft/world/phys/Vec3.z:D
+     130: getstatic     #355                // Field net/minecraft/sounds/SoundEvents.SOUL_ESCAPE:Lnet/minecraft/core/Holder$Reference;
+     133: getstatic     #359                // Field net/minecraft/sounds/SoundSource.HOSTILE:Lnet/minecraft/sounds/SoundSource;
+     136: fconst_1
+     137: ldc_w         #365                // float 0.95f
+     140: invokevirtual #366                // Method net/minecraft/server/level/ServerLevel.playSound:(Lnet/minecraft/world/entity/player/Player;DDDLnet/minecraft/core/Holder;Lnet/minecraft/sounds/SoundSource;FF)V
+     143: goto          270
+     146: aload_1
+     147: getstatic     #347                // Field com/somake/somakespells/registries/ModParticles.SOUL_FIRE:Lnet/neoforged/neoforge/registries/DeferredHolder;
+     150: invokevirtual #290                // Method net/neoforged/neoforge/registries/DeferredHolder.get:()Ljava/lang/Object;
+     153: checkcast     #351                // class net/minecraft/core/particles/SimpleParticleType
+     156: invokestatic  #370                // Method com/somake/somakespells/registries/ModParticles.infernalFireFlameOr:(Lnet/minecraft/core/particles/SimpleParticleType;)Lnet/minecraft/core/particles/SimpleParticleType;
+     159: aload_2
+     160: getfield      #325                // Field net/minecraft/world/phys/Vec3.x:D
+     163: aload_2
+     164: getfield      #329                // Field net/minecraft/world/phys/Vec3.y:D
+     167: ldc2_w        #332                // double 0.9d
+     170: dadd
+     171: aload_2
+     172: getfield      #334                // Field net/minecraft/world/phys/Vec3.z:D
+     175: bipush        40
+     177: ldc2_w        #337                // double 0.35d
+     180: ldc2_w        #339                // double 0.45d
+     183: ldc2_w        #337                // double 0.35d
+     186: ldc2_w        #341                // double 0.01d
+     189: invokevirtual #343                // Method net/minecraft/server/level/ServerLevel.sendParticles:(Lnet/minecraft/core/particles/ParticleOptions;DDDIDDDD)I
+     192: pop
+     193: aload_1
+     194: getstatic     #374                // Field com/somake/somakespells/registries/ModParticles.SOUL_FIRE_LAVA:Lnet/neoforged/neoforge/registries/DeferredHolder;
+     197: invokevirtual #290                // Method net/neoforged/neoforge/registries/DeferredHolder.get:()Ljava/lang/Object;
+     200: checkcast     #351                // class net/minecraft/core/particles/SimpleParticleType
+     203: invokestatic  #377                // Method com/somake/somakespells/registries/ModParticles.infernalFireLavaOr:(Lnet/minecraft/core/particles/SimpleParticleType;)Lnet/minecraft/core/particles/SimpleParticleType;
+     206: aload_2
+     207: getfield      #325                // Field net/minecraft/world/phys/Vec3.x:D
+     210: aload_2
+     211: getfield      #329                // Field net/minecraft/world/phys/Vec3.y:D
+     214: ldc2_w        #332                // double 0.9d
+     217: dadd
+     218: aload_2
+     219: getfield      #334                // Field net/minecraft/world/phys/Vec3.z:D
+     222: bipush        16
+     224: ldc2_w        #380                // double 0.2d
+     227: ldc2_w        #380                // double 0.2d
+     230: ldc2_w        #380                // double 0.2d
+     233: dconst_0
+     234: invokevirtual #343                // Method net/minecraft/server/level/ServerLevel.sendParticles:(Lnet/minecraft/core/particles/ParticleOptions;DDDIDDDD)I
+     237: pop
+     238: aload_1
+     239: aconst_null
+     240: aload_2
+     241: getfield      #325                // Field net/minecraft/world/phys/Vec3.x:D
+     244: aload_2
+     245: getfield      #329                // Field net/minecraft/world/phys/Vec3.y:D
+     248: aload_2
+     249: getfield      #334                // Field net/minecraft/world/phys/Vec3.z:D
+     252: getstatic     #87                 // Field net/minecraft/sounds/SoundEvents.BLAZE_SHOOT:Lnet/minecraft/sounds/SoundEvent;
+     255: getstatic     #359                // Field net/minecraft/sounds/SoundSource.HOSTILE:Lnet/minecraft/sounds/SoundSource;
+     258: ldc_w         #382                // float 1.2f
+     261: ldc_w         #383                // float 0.75f
+     264: invokevirtual #384                // Method net/minecraft/server/level/ServerLevel.playSound:(Lnet/minecraft/world/entity/player/Player;DDDLnet/minecraft/sounds/SoundEvent;Lnet/minecraft/sounds/SoundSource;FF)V
+     267: goto          270
+     270: return
+
+  private void showMessage(net.minecraft.server.level.ServerPlayer, java.lang.String);
+    Code:
+       0: aload_1
+       1: aload_2
+       2: invokestatic  #387                // InterfaceMethod net/minecraft/network/chat/Component.translatable:(Ljava/lang/String;)Lnet/minecraft/network/chat/MutableComponent;
+       5: getstatic     #393                // Field net/minecraft/ChatFormatting.RED:Lnet/minecraft/ChatFormatting;
+       8: invokevirtual #399                // Method net/minecraft/network/chat/MutableComponent.withStyle:(Lnet/minecraft/ChatFormatting;)Lnet/minecraft/network/chat/MutableComponent;
+      11: iconst_1
+      12: invokevirtual #405                // Method net/minecraft/server/level/ServerPlayer.displayClientMessage:(Lnet/minecraft/network/chat/Component;Z)V
+      15: return
+
+  private void showWrongModeMessage(net.minecraft.server.level.ServerPlayer, com.somake.somakespells.ritual.RitualElementalMode);
+    Code:
+       0: getstatic     #315                // Field com/somake/somakespells/spells/fire/RitualFlameSpell$1.$SwitchMap$com$somake$somakespells$ritual$RitualElementalMode:[I
+       3: aload_2
+       4: invokevirtual #318                // Method com/somake/somakespells/ritual/RitualElementalMode.ordinal:()I
+       7: iaload
+       8: lookupswitch  { // 2
+
+                     1: 36
+
+                     2: 47
+               default: 58
+          }
+      36: aload_0
+      37: aload_1
+      38: ldc_w         #409                // String ui.somakespells.ritual_flame.requires_soul_fire
+      41: invokevirtual #125                // Method showMessage:(Lnet/minecraft/server/level/ServerPlayer;Ljava/lang/String;)V
+      44: goto          65
+      47: aload_0
+      48: aload_1
+      49: ldc_w         #411                // String ui.somakespells.ritual_flame.requires_infernal_fire
+      52: invokevirtual #125                // Method showMessage:(Lnet/minecraft/server/level/ServerPlayer;Ljava/lang/String;)V
+      55: goto          65
+      58: aload_0
+      59: aload_1
+      60: ldc           #123                // String ui.somakespells.ritual_flame.invalid_target
+      62: invokevirtual #125                // Method showMessage:(Lnet/minecraft/server/level/ServerPlayer;Ljava/lang/String;)V
+      65: return
+
+  private com.somake.somakespells.ritual.RitualElementalMode getActivationMode(net.minecraft.world.entity.LivingEntity);
+    Code:
+       0: aload_1
+       1: aload_0
+       2: invokestatic  #413                // Method com/somake/somakespells/util/FireElementContext.resolveForSpell:(Lnet/minecraft/world/entity/LivingEntity;Lio/redspace/ironsspellbooks/api/spells/AbstractSpell;)Lcom/somake/somakespells/util/FireElementContext;
+       5: invokevirtual #419                // Method com/somake/somakespells/util/FireElementContext.mode:()Lcom/somake/somakespells/ritual/RitualElementalMode;
+       8: areturn
+
+  public io.redspace.ironsspellbooks.api.util.AnimationHolder getCastStartAnimation();
+    Code:
+       0: getstatic     #423                // Field io/redspace/ironsspellbooks/api/spells/SpellAnimations.ANIMATION_INSTANT_CAST:Lio/redspace/ironsspellbooks/api/util/AnimationHolder;
+       3: areturn
+}

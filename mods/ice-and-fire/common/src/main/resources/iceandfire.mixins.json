@@ -1,0 +1,25 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.iafenvoy.iceandfire.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "ChunkRegionMixin",
+    "LivingEntityMixin",
+    "MobEntityMixin"
+  ],
+  "client": [
+    "CameraAccessor",
+    "EntityLookMixin",
+    "GameRendererMixin",
+    "InGameHudMixin",
+    "LivingEntityRendererMixin",
+    "PlayerEntityRendererMixin",
+    "RotatingCubeMapRendererMixin",
+    "TitleScreenMixin",
+    "WorldRendererMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

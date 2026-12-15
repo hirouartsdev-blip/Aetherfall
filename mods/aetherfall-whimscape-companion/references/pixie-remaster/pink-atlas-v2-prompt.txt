@@ -1,0 +1,13 @@
+PAINT Image1 exactly in-place. It is a blank Minecraft UV TEXTURE ATLAS, NOT a character silhouette. Image2 is only the desired character colors, face and low resolution pixel art style; DO NOT use Image2 layout. Image1 has SEVEN SEPARATED ISLANDS. KEEP EACH ISLAND EXACTLY IN PLACE and KEEP ALL EMPTY GAPS. Output full transparent2048x1024, logical128x64, big16x16pixelclusters, no antialiasing. Copy the cute chestnut-haired female fairy mage appearance fromImage2, dusty rose clothing with ivory/gold trim and brown boots. Simple flat Whimscape-like pixelart, no realistic fabricshading.
+
+Image1 UV islands, coordinates on logical128x64:
+1. HEAD atx0..31,y0..15. StandardMinecraft8x8head cross. Top/bottomx8..23,y0..7. Face stripx0..31,y8..15. FRONT FACE ONLY x8..15,y8..15: friendly teal eyes and smallmouth, tan skin, brownbangs. Sides/backhair.
+2. BODY atx0..23,y24..39. Standard8x12x4cube. Frontx4..11,y28..39. Dustyrose mage shirt withivorycollar goldclasp andbeltbottom. Backx16..23,y28..39. The body STOPS aty39. Absolutely no legs or skirt below thisisland.
+3. ARM atx32..45,y24..39. Frontx36..38,y28..39. Rose sleeve8rows, ivorycuff1row, tanhand3rows. This is ONLYone armcubemap, NOT a secondtorso. Sidesx32..35 and39..42 backx43..45. Top/bottomx36..41,y24..27.
+4. LEG atx56..71,y24..39. Frontx60..63,y28..39. Ivorycoveredlegs withbrownboots last4rows. Thisislandmustshowboots, NOT a shirt. Top/bottomx60..67,y24..27.
+5. HAIR overlay atx80..111,y32..47: standard8cubeheadcross. Frontx88..95,y40..47. Chestnutbobhair withgoldhairclip. Leave originalfrontopeningtransparent EXACTLY matchingguide. All sides/back onlyhair, neveranotherface.
+6. SKIRT atx0..27,y48..60: full9x8x5cube. Frontx5..13,y53..60, backx19..27,y53..60; sidesx0..4 and14..18. Top/bottomx5..22,y48..52. Rosekneelengthmagerobe, simple2-3flattones, mutedgold/ivorybottomhem, noextraislands.
+7. UPPERwingpair atx48..63,y0..15. Two individualverticalsinglepetalwingfaces8x16 each; identicalpetal frontandback, fillrect buttrimcorners totransparency. Paleivorypink withroseoutline andtwothinpixelveins. NOT an entire4-wing butterfly percell.
+8. LOWERwingpair atx80..91,y0..11. Two smallerindividualpetals6x12each, samecolors.
+
+ALL OTHER PIXELS TRANSPARENT. Never fill the gaps between islands. Do not add a body/character below an island or relocate hair/boots. Hair opening transparent. Body/head/limb/skirtslots opaque rightuptoboundary. Crisp lowresolution squarepixels, largeflatcolorfields, no gradients, no softcorners, no highfrequencydetail. Entire128x64canvas retained, no cropping or centering.

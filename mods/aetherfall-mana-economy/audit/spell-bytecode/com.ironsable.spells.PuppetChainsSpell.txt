@@ -1,0 +1,93 @@
+Compiled from "PuppetChainsSpell.java"
+public class com.ironsable.spells.PuppetChainsSpell extends io.redspace.ironsspellbooks.api.spells.AbstractSpell {
+  private static final net.minecraft.resources.ResourceLocation SPELL_ID;
+
+  private final io.redspace.ironsspellbooks.api.config.DefaultConfig defaultConfig;
+
+  public com.ironsable.spells.PuppetChainsSpell();
+    Code:
+       0: aload_0
+       1: invokespecial #1                  // Method io/redspace/ironsspellbooks/api/spells/AbstractSpell."<init>":()V
+       4: aload_0
+       5: new           #7                  // class io/redspace/ironsspellbooks/api/config/DefaultConfig
+       8: dup
+       9: invokespecial #9                  // Method io/redspace/ironsspellbooks/api/config/DefaultConfig."<init>":()V
+      12: getstatic     #10                 // Field io/redspace/ironsspellbooks/api/spells/SpellRarity.EPIC:Lio/redspace/ironsspellbooks/api/spells/SpellRarity;
+      15: invokevirtual #16                 // Method io/redspace/ironsspellbooks/api/config/DefaultConfig.setMinRarity:(Lio/redspace/ironsspellbooks/api/spells/SpellRarity;)Lio/redspace/ironsspellbooks/api/config/DefaultConfig;
+      18: getstatic     #20                 // Field io/redspace/ironsspellbooks/api/registry/SchoolRegistry.EVOCATION_RESOURCE:Lnet/minecraft/resources/ResourceLocation;
+      21: invokevirtual #26                 // Method io/redspace/ironsspellbooks/api/config/DefaultConfig.setSchoolResource:(Lnet/minecraft/resources/ResourceLocation;)Lio/redspace/ironsspellbooks/api/config/DefaultConfig;
+      24: iconst_5
+      25: invokevirtual #30                 // Method io/redspace/ironsspellbooks/api/config/DefaultConfig.setMaxLevel:(I)Lio/redspace/ironsspellbooks/api/config/DefaultConfig;
+      28: ldc2_w        #34                 // double 30.0d
+      31: invokevirtual #36                 // Method io/redspace/ironsspellbooks/api/config/DefaultConfig.setCooldownSeconds:(D)Lio/redspace/ironsspellbooks/api/config/DefaultConfig;
+      34: invokevirtual #40                 // Method io/redspace/ironsspellbooks/api/config/DefaultConfig.build:()Lio/redspace/ironsspellbooks/api/config/DefaultConfig;
+      37: putfield      #44                 // Field defaultConfig:Lio/redspace/ironsspellbooks/api/config/DefaultConfig;
+      40: aload_0
+      41: bipush        50
+      43: putfield      #50                 // Field baseManaCost:I
+      46: aload_0
+      47: bipush        8
+      49: putfield      #54                 // Field manaCostPerLevel:I
+      52: aload_0
+      53: bipush        6
+      55: putfield      #57                 // Field baseSpellPower:I
+      58: aload_0
+      59: iconst_1
+      60: putfield      #60                 // Field spellPowerPerLevel:I
+      63: aload_0
+      64: iconst_1
+      65: invokestatic  #63                 // Method com/ironsable/core/ChainRules.castTicks:(I)I
+      68: putfield      #69                 // Field castTime:I
+      71: return
+
+  public net.minecraft.resources.ResourceLocation getSpellResource();
+    Code:
+       0: getstatic     #72                 // Field SPELL_ID:Lnet/minecraft/resources/ResourceLocation;
+       3: areturn
+
+  public io.redspace.ironsspellbooks.api.config.DefaultConfig getDefaultConfig();
+    Code:
+       0: aload_0
+       1: getfield      #44                 // Field defaultConfig:Lio/redspace/ironsspellbooks/api/config/DefaultConfig;
+       4: areturn
+
+  public io.redspace.ironsspellbooks.api.spells.CastType getCastType();
+    Code:
+       0: getstatic     #75                 // Field io/redspace/ironsspellbooks/api/spells/CastType.CONTINUOUS:Lio/redspace/ironsspellbooks/api/spells/CastType;
+       3: areturn
+
+  public int getCastTime(int);
+    Code:
+       0: iload_1
+       1: invokestatic  #63                 // Method com/ironsable/core/ChainRules.castTicks:(I)I
+       4: ireturn
+
+  public void onServerCastTick(net.minecraft.world.level.Level, int, net.minecraft.world.entity.LivingEntity, io.redspace.ironsspellbooks.api.magic.MagicData);
+    Code:
+       0: aload_1
+       1: instanceof    #81                 // class net/minecraft/server/level/ServerLevel
+       4: ifeq          22
+       7: aload_1
+       8: checkcast     #81                 // class net/minecraft/server/level/ServerLevel
+      11: astore        5
+      13: aload         5
+      15: iload_2
+      16: aload_3
+      17: aload         4
+      19: invokestatic  #83                 // Method com/ironsable/spells/PuppetChains.castTick:(Lnet/minecraft/server/level/ServerLevel;ILnet/minecraft/world/entity/LivingEntity;Lio/redspace/ironsspellbooks/api/magic/MagicData;)V
+      22: aload_0
+      23: aload_1
+      24: iload_2
+      25: aload_3
+      26: aload         4
+      28: invokespecial #89                 // Method io/redspace/ironsspellbooks/api/spells/AbstractSpell.onServerCastTick:(Lnet/minecraft/world/level/Level;ILnet/minecraft/world/entity/LivingEntity;Lio/redspace/ironsspellbooks/api/magic/MagicData;)V
+      31: return
+
+  static {};
+    Code:
+       0: ldc           #95                 // String ironsable
+       2: ldc           #97                 // String puppet_chains
+       4: invokestatic  #99                 // Method net/minecraft/resources/ResourceLocation.fromNamespaceAndPath:(Ljava/lang/String;Ljava/lang/String;)Lnet/minecraft/resources/ResourceLocation;
+       7: putstatic     #72                 // Field SPELL_ID:Lnet/minecraft/resources/ResourceLocation;
+      10: return
+}

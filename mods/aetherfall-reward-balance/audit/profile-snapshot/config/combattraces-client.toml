@@ -1,0 +1,90 @@
+enable_trails = true
+#Replace Better Combat's authored slash particles while Combat Traces can capture the attack.
+#Disable to show both effects. Disabling Combat Traces trails restores Better Combat's particles.
+replace_better_combat_trails = true
+enable_impacts = true
+#Draw hit flashes over their targets, including embedded/back-facing contacts.
+impact_depth_priority = true
+enable_particles = true
+enable_elemental_effects = true
+enable_material_effects = true
+critical_modifier = true
+first_person_trails = true
+third_person_trails = true
+other_player_trails = true
+debug_rendering = false
+# Default: 2
+# Range: 0 ~ 2
+trail_quality = 2
+# Default: 24
+# Range: 4 ~ 64
+trail_sample_count = 24
+# Default: 1.0
+# Range: 0.1 ~ 3.0
+trail_lifetime_multiplier = 1.0
+# Default: 1.0
+# Range: 0.1 ~ 3.0
+impact_scale = 1.0
+# Default: 1.0
+# Range: 0.1 ~ 3.0
+impact_lifetime_multiplier = 1.0
+# Default: 1.0
+# Range: 0.0 ~ 3.0
+particle_multiplier = 1.0
+# Default: 64.0
+# Range: 8.0 ~ 128.0
+render_distance = 64.0
+# Default: 24.0
+# Range: 4.0 ~ 64.0
+full_quality_distance = 24.0
+# Default: 48.0
+# Range: 4.0 ~ 96.0
+trail_distance = 48.0
+# Default: 0.4
+# Range: 0.0 ~ 0.8
+first_person_opacity = 0.4
+# Default: 1.0
+# Range: 0.1 ~ 1.5
+first_person_width_multiplier = 1.0
+# Default: 0.3
+# Range: 0.0 ~ 1.0
+first_person_particle_multiplier = 0.3
+# Default: 0.018
+# Range: 0.001 ~ 0.2
+minimum_sample_distance = 0.018
+# Default: 0.16
+# Range: 0.02 ~ 1.0
+maximum_sample_distance = 0.16
+# Default: 5.0
+# Range: 1.0 ~ 12.0
+discontinuity_distance = 5.0
+#Minimum measured endpoint speed in blocks/second to start a strike trail.
+#A started trail continues through strike deceleration, then fades normally.
+#Base and elemental layers share the gate. Set to 0 to disable only the speed gate.
+# Default: 4.0
+# Range: 0.0 ~ 100.0
+trail_velocity_threshold = 4.0
+# Default: 6
+# Range: 1 ~ 12
+max_subdivisions_per_frame = 6
+# Default: 64
+# Range: 1 ~ 256
+max_simultaneous_trails = 64
+# Default: 1536
+# Range: 32 ~ 8192
+max_trail_samples_total = 1536
+# Default: 96
+# Range: 1 ~ 256
+max_active_impacts = 96
+# Default: 24
+# Range: 0 ~ 128
+max_particles_per_frame = 24
+# Default: 200
+# Range: 0 ~ 2000
+max_particles_per_second = 200
+# Default: 12
+# Range: 0 ~ 32
+max_accent_particles_per_impact = 12
+# Default: 2
+# Range: 0 ~ 4
+max_element_layers = 2

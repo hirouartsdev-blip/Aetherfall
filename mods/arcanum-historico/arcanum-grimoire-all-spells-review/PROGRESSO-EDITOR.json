@@ -1,0 +1,19 @@
+{
+  "updatedAt": "2026-10-12T12:29:15.2563399-03:00",
+  "status": "implementando",
+  "baseline": "BASELINE-SHA256.json",
+  "source": "arcanum-irons-next-integration",
+  "editableConfirmed": [
+    "irons_spellbooks:fireball",
+    "irons_spellbooks:portal"
+  ],
+  "newBackendUnderValidation": [
+    "Iron scalar getters",
+    "15 addon spells",
+    "native cast lifecycle",
+    "legacy fireball migration"
+  ],
+  "tests": [],
+  "pending": "Build, server runtime, 126-ID coverage audit, targeted integration manifest",
+  "profileInstalled": false
+}

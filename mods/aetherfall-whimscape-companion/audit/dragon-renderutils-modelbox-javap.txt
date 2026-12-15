@@ -1,0 +1,420 @@
+Compiled from "TabulaModelRenderUtils.java"
+public class com.iafenvoy.uranus.client.model.TabulaModelRenderUtils$ModelBox {
+  public final com.iafenvoy.uranus.client.model.TabulaModelRenderUtils$TexturedQuad[] quads;
+
+  public final float posX1;
+
+  public final float posY1;
+
+  public final float posZ1;
+
+  public final float posX2;
+
+  public final float posY2;
+
+  public final float posZ2;
+
+  public com.iafenvoy.uranus.client.model.TabulaModelRenderUtils$ModelBox(int, int, float, float, float, float, float, float, float, float, float, boolean, float, float);
+    Code:
+       0: aload_0
+       1: invokespecial #42                 // Method java/lang/Object."<init>":()V
+       4: aload_0
+       5: fload_3
+       6: putfield      #44                 // Field posX1:F
+       9: aload_0
+      10: fload         4
+      12: putfield      #46                 // Field posY1:F
+      15: aload_0
+      16: fload         5
+      18: putfield      #48                 // Field posZ1:F
+      21: aload_0
+      22: fload_3
+      23: fload         6
+      25: fadd
+      26: putfield      #50                 // Field posX2:F
+      29: aload_0
+      30: fload         4
+      32: fload         7
+      34: fadd
+      35: putfield      #52                 // Field posY2:F
+      38: aload_0
+      39: fload         5
+      41: fload         8
+      43: fadd
+      44: putfield      #54                 // Field posZ2:F
+      47: aload_0
+      48: bipush        6
+      50: anewarray     #10                 // class com/iafenvoy/uranus/client/model/TabulaModelRenderUtils$TexturedQuad
+      53: putfield      #56                 // Field quads:[Lcom/iafenvoy/uranus/client/model/TabulaModelRenderUtils$TexturedQuad;
+      56: aload_0
+      57: getfield      #50                 // Field posX2:F
+      60: fstore        15
+      62: aload_0
+      63: getfield      #52                 // Field posY2:F
+      66: fstore        16
+      68: aload_0
+      69: getfield      #54                 // Field posZ2:F
+      72: fstore        17
+      74: fload_3
+      75: fload         9
+      77: fsub
+      78: fstore_3
+      79: fload         4
+      81: fload         10
+      83: fsub
+      84: fstore        4
+      86: fload         5
+      88: fload         11
+      90: fsub
+      91: fstore        5
+      93: fload         15
+      95: fload         9
+      97: fadd
+      98: fstore        15
+     100: fload         16
+     102: fload         10
+     104: fadd
+     105: fstore        16
+     107: fload         17
+     109: fload         11
+     111: fadd
+     112: fstore        17
+     114: iload         12
+     116: ifeq          129
+     119: fload         15
+     121: fstore        18
+     123: fload_3
+     124: fstore        15
+     126: fload         18
+     128: fstore_3
+     129: new           #13                 // class com/iafenvoy/uranus/client/model/TabulaModelRenderUtils$PositionTextureVertex
+     132: dup
+     133: fload_3
+     134: fload         4
+     136: fload         5
+     138: fconst_0
+     139: fconst_0
+     140: invokespecial #59                 // Method com/iafenvoy/uranus/client/model/TabulaModelRenderUtils$PositionTextureVertex."<init>":(FFFFF)V
+     143: astore        18
+     145: new           #13                 // class com/iafenvoy/uranus/client/model/TabulaModelRenderUtils$PositionTextureVertex
+     148: dup
+     149: fload         15
+     151: fload         4
+     153: fload         5
+     155: fconst_0
+     156: ldc           #60                 // float 8.0f
+     158: invokespecial #59                 // Method com/iafenvoy/uranus/client/model/TabulaModelRenderUtils$PositionTextureVertex."<init>":(FFFFF)V
+     161: astore        19
+     163: new           #13                 // class com/iafenvoy/uranus/client/model/TabulaModelRenderUtils$PositionTextureVertex
+     166: dup
+     167: fload         15
+     169: fload         16
+     171: fload         5
+     173: ldc           #60                 // float 8.0f
+     175: ldc           #60                 // float 8.0f
+     177: invokespecial #59                 // Method com/iafenvoy/uranus/client/model/TabulaModelRenderUtils$PositionTextureVertex."<init>":(FFFFF)V
+     180: astore        20
+     182: new           #13                 // class com/iafenvoy/uranus/client/model/TabulaModelRenderUtils$PositionTextureVertex
+     185: dup
+     186: fload_3
+     187: fload         16
+     189: fload         5
+     191: ldc           #60                 // float 8.0f
+     193: fconst_0
+     194: invokespecial #59                 // Method com/iafenvoy/uranus/client/model/TabulaModelRenderUtils$PositionTextureVertex."<init>":(FFFFF)V
+     197: astore        21
+     199: new           #13                 // class com/iafenvoy/uranus/client/model/TabulaModelRenderUtils$PositionTextureVertex
+     202: dup
+     203: fload_3
+     204: fload         4
+     206: fload         17
+     208: fconst_0
+     209: fconst_0
+     210: invokespecial #59                 // Method com/iafenvoy/uranus/client/model/TabulaModelRenderUtils$PositionTextureVertex."<init>":(FFFFF)V
+     213: astore        22
+     215: new           #13                 // class com/iafenvoy/uranus/client/model/TabulaModelRenderUtils$PositionTextureVertex
+     218: dup
+     219: fload         15
+     221: fload         4
+     223: fload         17
+     225: fconst_0
+     226: ldc           #60                 // float 8.0f
+     228: invokespecial #59                 // Method com/iafenvoy/uranus/client/model/TabulaModelRenderUtils$PositionTextureVertex."<init>":(FFFFF)V
+     231: astore        23
+     233: new           #13                 // class com/iafenvoy/uranus/client/model/TabulaModelRenderUtils$PositionTextureVertex
+     236: dup
+     237: fload         15
+     239: fload         16
+     241: fload         17
+     243: ldc           #60                 // float 8.0f
+     245: ldc           #60                 // float 8.0f
+     247: invokespecial #59                 // Method com/iafenvoy/uranus/client/model/TabulaModelRenderUtils$PositionTextureVertex."<init>":(FFFFF)V
+     250: astore        24
+     252: new           #13                 // class com/iafenvoy/uranus/client/model/TabulaModelRenderUtils$PositionTextureVertex
+     255: dup
+     256: fload_3
+     257: fload         16
+     259: fload         17
+     261: ldc           #60                 // float 8.0f
+     263: fconst_0
+     264: invokespecial #59                 // Method com/iafenvoy/uranus/client/model/TabulaModelRenderUtils$PositionTextureVertex."<init>":(FFFFF)V
+     267: astore        25
+     269: iload_1
+     270: i2f
+     271: fstore        26
+     273: iload_1
+     274: i2f
+     275: fload         8
+     277: fadd
+     278: fstore        27
+     280: iload_1
+     281: i2f
+     282: fload         8
+     284: fadd
+     285: fload         6
+     287: fadd
+     288: fstore        28
+     290: iload_1
+     291: i2f
+     292: fload         8
+     294: fadd
+     295: fload         6
+     297: fadd
+     298: fload         6
+     300: fadd
+     301: fstore        29
+     303: iload_1
+     304: i2f
+     305: fload         8
+     307: fadd
+     308: fload         6
+     310: fadd
+     311: fload         8
+     313: fadd
+     314: fstore        30
+     316: iload_1
+     317: i2f
+     318: fload         8
+     320: fadd
+     321: fload         6
+     323: fadd
+     324: fload         8
+     326: fadd
+     327: fload         6
+     329: fadd
+     330: fstore        31
+     332: iload_2
+     333: i2f
+     334: fstore        32
+     336: iload_2
+     337: i2f
+     338: fload         8
+     340: fadd
+     341: fstore        33
+     343: iload_2
+     344: i2f
+     345: fload         8
+     347: fadd
+     348: fload         7
+     350: fadd
+     351: fstore        34
+     353: aload_0
+     354: getfield      #56                 // Field quads:[Lcom/iafenvoy/uranus/client/model/TabulaModelRenderUtils$TexturedQuad;
+     357: iconst_2
+     358: new           #10                 // class com/iafenvoy/uranus/client/model/TabulaModelRenderUtils$TexturedQuad
+     361: dup
+     362: iconst_4
+     363: anewarray     #13                 // class com/iafenvoy/uranus/client/model/TabulaModelRenderUtils$PositionTextureVertex
+     366: dup
+     367: iconst_0
+     368: aload         23
+     370: aastore
+     371: dup
+     372: iconst_1
+     373: aload         22
+     375: aastore
+     376: dup
+     377: iconst_2
+     378: aload         18
+     380: aastore
+     381: dup
+     382: iconst_3
+     383: aload         19
+     385: aastore
+     386: fload         27
+     388: fload         32
+     390: fload         28
+     392: fload         33
+     394: fload         13
+     396: fload         14
+     398: iload         12
+     400: getstatic     #66                 // Field net/minecraft/core/Direction.DOWN:Lnet/minecraft/core/Direction;
+     403: invokespecial #69                 // Method com/iafenvoy/uranus/client/model/TabulaModelRenderUtils$TexturedQuad."<init>":([Lcom/iafenvoy/uranus/client/model/TabulaModelRenderUtils$PositionTextureVertex;FFFFFFZLnet/minecraft/core/Direction;)V
+     406: aastore
+     407: aload_0
+     408: getfield      #56                 // Field quads:[Lcom/iafenvoy/uranus/client/model/TabulaModelRenderUtils$TexturedQuad;
+     411: iconst_3
+     412: new           #10                 // class com/iafenvoy/uranus/client/model/TabulaModelRenderUtils$TexturedQuad
+     415: dup
+     416: iconst_4
+     417: anewarray     #13                 // class com/iafenvoy/uranus/client/model/TabulaModelRenderUtils$PositionTextureVertex
+     420: dup
+     421: iconst_0
+     422: aload         20
+     424: aastore
+     425: dup
+     426: iconst_1
+     427: aload         21
+     429: aastore
+     430: dup
+     431: iconst_2
+     432: aload         25
+     434: aastore
+     435: dup
+     436: iconst_3
+     437: aload         24
+     439: aastore
+     440: fload         28
+     442: fload         33
+     444: fload         29
+     446: fload         32
+     448: fload         13
+     450: fload         14
+     452: iload         12
+     454: getstatic     #72                 // Field net/minecraft/core/Direction.UP:Lnet/minecraft/core/Direction;
+     457: invokespecial #69                 // Method com/iafenvoy/uranus/client/model/TabulaModelRenderUtils$TexturedQuad."<init>":([Lcom/iafenvoy/uranus/client/model/TabulaModelRenderUtils$PositionTextureVertex;FFFFFFZLnet/minecraft/core/Direction;)V
+     460: aastore
+     461: aload_0
+     462: getfield      #56                 // Field quads:[Lcom/iafenvoy/uranus/client/model/TabulaModelRenderUtils$TexturedQuad;
+     465: iconst_1
+     466: new           #10                 // class com/iafenvoy/uranus/client/model/TabulaModelRenderUtils$TexturedQuad
+     469: dup
+     470: iconst_4
+     471: anewarray     #13                 // class com/iafenvoy/uranus/client/model/TabulaModelRenderUtils$PositionTextureVertex
+     474: dup
+     475: iconst_0
+     476: aload         18
+     478: aastore
+     479: dup
+     480: iconst_1
+     481: aload         22
+     483: aastore
+     484: dup
+     485: iconst_2
+     486: aload         25
+     488: aastore
+     489: dup
+     490: iconst_3
+     491: aload         21
+     493: aastore
+     494: fload         26
+     496: fload         33
+     498: fload         27
+     500: fload         34
+     502: fload         13
+     504: fload         14
+     506: iload         12
+     508: getstatic     #75                 // Field net/minecraft/core/Direction.WEST:Lnet/minecraft/core/Direction;
+     511: invokespecial #69                 // Method com/iafenvoy/uranus/client/model/TabulaModelRenderUtils$TexturedQuad."<init>":([Lcom/iafenvoy/uranus/client/model/TabulaModelRenderUtils$PositionTextureVertex;FFFFFFZLnet/minecraft/core/Direction;)V
+     514: aastore
+     515: aload_0
+     516: getfield      #56                 // Field quads:[Lcom/iafenvoy/uranus/client/model/TabulaModelRenderUtils$TexturedQuad;
+     519: iconst_4
+     520: new           #10                 // class com/iafenvoy/uranus/client/model/TabulaModelRenderUtils$TexturedQuad
+     523: dup
+     524: iconst_4
+     525: anewarray     #13                 // class com/iafenvoy/uranus/client/model/TabulaModelRenderUtils$PositionTextureVertex
+     528: dup
+     529: iconst_0
+     530: aload         19
+     532: aastore
+     533: dup
+     534: iconst_1
+     535: aload         18
+     537: aastore
+     538: dup
+     539: iconst_2
+     540: aload         21
+     542: aastore
+     543: dup
+     544: iconst_3
+     545: aload         20
+     547: aastore
+     548: fload         27
+     550: fload         33
+     552: fload         28
+     554: fload         34
+     556: fload         13
+     558: fload         14
+     560: iload         12
+     562: getstatic     #78                 // Field net/minecraft/core/Direction.NORTH:Lnet/minecraft/core/Direction;
+     565: invokespecial #69                 // Method com/iafenvoy/uranus/client/model/TabulaModelRenderUtils$TexturedQuad."<init>":([Lcom/iafenvoy/uranus/client/model/TabulaModelRenderUtils$PositionTextureVertex;FFFFFFZLnet/minecraft/core/Direction;)V
+     568: aastore
+     569: aload_0
+     570: getfield      #56                 // Field quads:[Lcom/iafenvoy/uranus/client/model/TabulaModelRenderUtils$TexturedQuad;
+     573: iconst_0
+     574: new           #10                 // class com/iafenvoy/uranus/client/model/TabulaModelRenderUtils$TexturedQuad
+     577: dup
+     578: iconst_4
+     579: anewarray     #13                 // class com/iafenvoy/uranus/client/model/TabulaModelRenderUtils$PositionTextureVertex
+     582: dup
+     583: iconst_0
+     584: aload         23
+     586: aastore
+     587: dup
+     588: iconst_1
+     589: aload         19
+     591: aastore
+     592: dup
+     593: iconst_2
+     594: aload         20
+     596: aastore
+     597: dup
+     598: iconst_3
+     599: aload         24
+     601: aastore
+     602: fload         28
+     604: fload         33
+     606: fload         30
+     608: fload         34
+     610: fload         13
+     612: fload         14
+     614: iload         12
+     616: getstatic     #81                 // Field net/minecraft/core/Direction.EAST:Lnet/minecraft/core/Direction;
+     619: invokespecial #69                 // Method com/iafenvoy/uranus/client/model/TabulaModelRenderUtils$TexturedQuad."<init>":([Lcom/iafenvoy/uranus/client/model/TabulaModelRenderUtils$PositionTextureVertex;FFFFFFZLnet/minecraft/core/Direction;)V
+     622: aastore
+     623: aload_0
+     624: getfield      #56                 // Field quads:[Lcom/iafenvoy/uranus/client/model/TabulaModelRenderUtils$TexturedQuad;
+     627: iconst_5
+     628: new           #10                 // class com/iafenvoy/uranus/client/model/TabulaModelRenderUtils$TexturedQuad
+     631: dup
+     632: iconst_4
+     633: anewarray     #13                 // class com/iafenvoy/uranus/client/model/TabulaModelRenderUtils$PositionTextureVertex
+     636: dup
+     637: iconst_0
+     638: aload         22
+     640: aastore
+     641: dup
+     642: iconst_1
+     643: aload         23
+     645: aastore
+     646: dup
+     647: iconst_2
+     648: aload         24
+     650: aastore
+     651: dup
+     652: iconst_3
+     653: aload         25
+     655: aastore
+     656: fload         30
+     658: fload         33
+     660: fload         31
+     662: fload         34
+     664: fload         13
+     666: fload         14
+     668: iload         12
+     670: getstatic     #84                 // Field net/minecraft/core/Direction.SOUTH:Lnet/minecraft/core/Direction;
+     673: invokespecial #69                 // Method com/iafenvoy/uranus/client/model/TabulaModelRenderUtils$TexturedQuad."<init>":([Lcom/iafenvoy/uranus/client/model/TabulaModelRenderUtils$PositionTextureVertex;FFFFFFZLnet/minecraft/core/Direction;)V
+     676: aastore
+     677: return
+}

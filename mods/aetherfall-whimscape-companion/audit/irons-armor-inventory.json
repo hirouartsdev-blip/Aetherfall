@@ -1,0 +1,2627 @@
+{
+  "installed_jar": "C:\\Users\\Alan\\curseforge\\minecraft\\Instances\\Aetherfall 2.0\\mods\\irons_spellbooks-1.21.1-3.16.3.jar",
+  "jar_sha256": "13d644474ddba4f8478b4ce68294687fd509c994b3f344a224142b102dbe6f73",
+  "full_suit_count": 12,
+  "registered_items_in_full_suits": 49,
+  "single_slot_accessory_count": 5,
+  "active_wearable_atlas_count": 17,
+  "cape_atlas_count": 2,
+  "extracted_armor_png_count": 21,
+  "unused_or_unproven_armor_pngs": [
+    "bone_crown.png",
+    "test_layer_1.png"
+  ],
+  "distinct_icon_png_count": 62,
+  "full_suits": [
+    "pyromancer",
+    "cryomancer",
+    "electromancer",
+    "archevoker",
+    "priest",
+    "shadowwalker",
+    "cultist",
+    "plagued",
+    "wandering_magician",
+    "pumpkin",
+    "netherite_mage",
+    "wizard"
+  ],
+  "full_suits_already_in_installed_companion": [
+    "pyromancer"
+  ],
+  "full_suits_not_in_installed_companion": [
+    "cryomancer",
+    "electromancer",
+    "archevoker",
+    "priest",
+    "shadowwalker",
+    "cultist",
+    "plagued",
+    "wandering_magician",
+    "pumpkin",
+    "netherite_mage",
+    "wizard"
+  ],
+  "remaining_full_suits_after_pyromancer_and_approved_local_cryomancer": [
+    "electromancer",
+    "archevoker",
+    "priest",
+    "shadowwalker",
+    "cultist",
+    "plagued",
+    "wandering_magician",
+    "pumpkin",
+    "netherite_mage",
+    "wizard"
+  ],
+  "installed_companion_snapshot": [
+    {
+      "file": "C:\\Users\\Alan\\curseforge\\minecraft\\Instances\\Aetherfall 2.0\\resourcepacks\\Aetherfall-Whimscape-Companion-0.1.0-mc1.21.1.zip",
+      "sha256": "9a51af39bd9f5955e7106420a05f702eb31dfaa879c1a36a59d5c653e6ee9901",
+      "active": true,
+      "irons_assets": [
+        "assets/irons_spellbooks/textures/models/armor/pyromancer.png"
+      ]
+    }
+  ],
+  "wearables": [
+    {
+      "family": "pyromancer",
+      "classification": "full_suit",
+      "slots": [
+        "HEAD",
+        "CHEST",
+        "LEGS",
+        "FEET"
+      ],
+      "runtime_model_class": "PyromancerArmorModel",
+      "runtime_evidence": [
+        "irons-runtime-PyromancerArmorModel.txt"
+      ],
+      "wearable_texture": {
+        "resource": "assets/irons_spellbooks/textures/models/armor/pyromancer.png",
+        "dimensions": [
+          96,
+          96
+        ],
+        "sha256": "207e6c36e227a6fbf8dd47acffca703158753f9f29b212fac1b71f54412a5161",
+        "alpha_histogram": {
+          "255": 1944,
+          "0": 7272
+        },
+        "bytes": 1368
+      },
+      "geo": {
+        "resource": "assets/irons_spellbooks/geo/pyromancer_armor.geo.json",
+        "logical_atlas": [
+          96,
+          96
+        ],
+        "bones": 18,
+        "cubes": 19,
+        "dye_bones": []
+      },
+      "item_models": [
+        {
+          "item_id": "irons_spellbooks:pyromancer_helmet",
+          "root_model": "assets/irons_spellbooks/models/item/pyromancer_helmet.json",
+          "models": [
+            "assets/irons_spellbooks/models/item/pyromancer_helmet.json"
+          ],
+          "textures": [
+            {
+              "model": "assets/irons_spellbooks/models/item/pyromancer_helmet.json",
+              "layer": "layer0",
+              "resource": "assets/irons_spellbooks/textures/item/pyromancer_helmet.png"
+            }
+          ]
+        },
+        {
+          "item_id": "irons_spellbooks:pyromancer_chestplate",
+          "root_model": "assets/irons_spellbooks/models/item/pyromancer_chestplate.json",
+          "models": [
+            "assets/irons_spellbooks/models/item/pyromancer_chestplate.json"
+          ],
+          "textures": [
+            {
+              "model": "assets/irons_spellbooks/models/item/pyromancer_chestplate.json",
+              "layer": "layer0",
+              "resource": "assets/irons_spellbooks/textures/item/pyromancer_chestplate.png"
+            }
+          ]
+        },
+        {
+          "item_id": "irons_spellbooks:pyromancer_leggings",
+          "root_model": "assets/irons_spellbooks/models/item/pyromancer_leggings.json",
+          "models": [
+            "assets/irons_spellbooks/models/item/pyromancer_leggings.json"
+          ],
+          "textures": [
+            {
+              "model": "assets/irons_spellbooks/models/item/pyromancer_leggings.json",
+              "layer": "layer0",
+              "resource": "assets/irons_spellbooks/textures/item/pyromancer_leggings.png"
+            }
+          ]
+        },
+        {
+          "item_id": "irons_spellbooks:pyromancer_boots",
+          "root_model": "assets/irons_spellbooks/models/item/pyromancer_boots.json",
+          "models": [
+            "assets/irons_spellbooks/models/item/pyromancer_boots.json"
+          ],
+          "textures": [
+            {
+              "model": "assets/irons_spellbooks/models/item/pyromancer_boots.json",
+              "layer": "layer0",
+              "resource": "assets/irons_spellbooks/textures/item/pyromancer_boots.png"
+            }
+          ]
+        }
+      ],
+      "original_reference": "D:\\ALTERAÇÕES DE MODS\\mine magic\\aetherfall-whimscape-companion\\references\\irons-armor\\pyromancer.png",
+      "generator_guide": "D:\\ALTERAÇÕES DE MODS\\mine magic\\aetherfall-whimscape-companion\\references\\irons-armor\\pyromancer.guide.png",
+      "original_alpha_mask": "D:\\ALTERAÇÕES DE MODS\\mine magic\\aetherfall-whimscape-companion\\references\\irons-armor\\pyromancer.alpha.png",
+      "in_installed_companion": true,
+      "in_installed_companion_file": "Aetherfall-Whimscape-Companion-0.1.0-mc1.21.1.zip",
+      "separate_textures_required_for_matching_set": [
+        "assets/irons_spellbooks/textures/models/armor/pyromancer_cape.png"
+      ],
+      "cape": {
+        "resource": "assets/irons_spellbooks/textures/models/armor/pyromancer_cape.png",
+        "dimensions": [
+          64,
+          32
+        ],
+        "sha256": "e5f1167a7fb37fae6ec4282f565676d52fedc010c10e3957916548d53832555c",
+        "alpha_histogram": {
+          "0": 1752,
+          "255": 296
+        },
+        "bytes": 450,
+        "enabled_by": "CHEST item implementing IArmorCapeProvider",
+        "runtime_evidence": "irons-runtime-ArmorCapeLayer.txt",
+        "mesh": {
+          "origin": [
+            -5,
+            0,
+            -1
+          ],
+          "dimensions": [
+            10,
+            16,
+            1
+          ],
+          "uv": [
+            0,
+            0
+          ],
+          "layer_size": [
+            64,
+            64
+          ],
+          "uv_scale": [
+            1,
+            0.5
+          ],
+          "effective_atlas": [
+            64,
+            32
+          ]
+        }
+      }
+    },
+    {
+      "family": "cryomancer",
+      "classification": "full_suit",
+      "slots": [
+        "HEAD",
+        "CHEST",
+        "LEGS",
+        "FEET"
+      ],
+      "runtime_model_class": "CryomancerArmorModel",
+      "runtime_evidence": [
+        "irons-runtime-CryomancerArmorModel.txt"
+      ],
+      "wearable_texture": {
+        "resource": "assets/irons_spellbooks/textures/models/armor/cryomancer.png",
+        "dimensions": [
+          96,
+          96
+        ],
+        "sha256": "5ccc8d4f05fb1d684c7169923daa6f0b5e55d91c6665e5f960734ae08a5cbf8d",
+        "alpha_histogram": {
+          "0": 6688,
+          "255": 2528
+        },
+        "bytes": 9179
+      },
+      "geo": {
+        "resource": "assets/irons_spellbooks/geo/cryomancer_armor.geo.json",
+        "logical_atlas": [
+          96,
+          96
+        ],
+        "bones": 16,
+        "cubes": 19,
+        "dye_bones": []
+      },
+      "item_models": [
+        {
+          "item_id": "irons_spellbooks:cryomancer_helmet",
+          "root_model": "assets/irons_spellbooks/models/item/cryomancer_helmet.json",
+          "models": [
+            "assets/irons_spellbooks/models/item/cryomancer_helmet.json"
+          ],
+          "textures": [
+            {
+              "model": "assets/irons_spellbooks/models/item/cryomancer_helmet.json",
+              "layer": "layer0",
+              "resource": "assets/irons_spellbooks/textures/item/cryomancer_helmet.png"
+            }
+          ]
+        },
+        {
+          "item_id": "irons_spellbooks:cryomancer_chestplate",
+          "root_model": "assets/irons_spellbooks/models/item/cryomancer_chestplate.json",
+          "models": [
+            "assets/irons_spellbooks/models/item/cryomancer_chestplate.json"
+          ],
+          "textures": [
+            {
+              "model": "assets/irons_spellbooks/models/item/cryomancer_chestplate.json",
+              "layer": "layer0",
+              "resource": "assets/irons_spellbooks/textures/item/cryomancer_chestplate.png"
+            }
+          ]
+        },
+        {
+          "item_id": "irons_spellbooks:cryomancer_leggings",
+          "root_model": "assets/irons_spellbooks/models/item/cryomancer_leggings.json",
+          "models": [
+            "assets/irons_spellbooks/models/item/cryomancer_leggings.json"
+          ],
+          "textures": [
+            {
+              "model": "assets/irons_spellbooks/models/item/cryomancer_leggings.json",
+              "layer": "layer0",
+              "resource": "assets/irons_spellbooks/textures/item/cryomancer_leggings.png"
+            }
+          ]
+        },
+        {
+          "item_id": "irons_spellbooks:cryomancer_boots",
+          "root_model": "assets/irons_spellbooks/models/item/cryomancer_boots.json",
+          "models": [
+            "assets/irons_spellbooks/models/item/cryomancer_boots.json"
+          ],
+          "textures": [
+            {
+              "model": "assets/irons_spellbooks/models/item/cryomancer_boots.json",
+              "layer": "layer0",
+              "resource": "assets/irons_spellbooks/textures/item/cryomancer_boots.png"
+            }
+          ]
+        }
+      ],
+      "original_reference": "D:\\ALTERAÇÕES DE MODS\\mine magic\\aetherfall-whimscape-companion\\references\\irons-armor\\cryomancer.png",
+      "generator_guide": "D:\\ALTERAÇÕES DE MODS\\mine magic\\aetherfall-whimscape-companion\\references\\irons-armor\\cryomancer.guide.png",
+      "original_alpha_mask": "D:\\ALTERAÇÕES DE MODS\\mine magic\\aetherfall-whimscape-companion\\references\\irons-armor\\cryomancer.alpha.png",
+      "in_installed_companion": false,
+      "in_installed_companion_file": null,
+      "separate_textures_required_for_matching_set": []
+    },
+    {
+      "family": "electromancer",
+      "classification": "full_suit",
+      "slots": [
+        "HEAD",
+        "CHEST",
+        "LEGS",
+        "FEET"
+      ],
+      "runtime_model_class": "ElectromancerArmorModel",
+      "runtime_evidence": [
+        "irons-runtime-ElectromancerArmorModel.txt"
+      ],
+      "wearable_texture": {
+        "resource": "assets/irons_spellbooks/textures/models/armor/electromancer.png",
+        "dimensions": [
+          96,
+          96
+        ],
+        "sha256": "751bd79048c1bfd8870c30c250367e4b0923d64957fe1e55ef3ad17eb0397840",
+        "alpha_histogram": {
+          "0": 7614,
+          "255": 1602
+        },
+        "bytes": 6997
+      },
+      "geo": {
+        "resource": "assets/irons_spellbooks/geo/electromancer_armor.geo.json",
+        "logical_atlas": [
+          96,
+          96
+        ],
+        "bones": 15,
+        "cubes": 16,
+        "dye_bones": []
+      },
+      "item_models": [
+        {
+          "item_id": "irons_spellbooks:electromancer_helmet",
+          "root_model": "assets/irons_spellbooks/models/item/electromancer_helmet.json",
+          "models": [
+            "assets/irons_spellbooks/models/item/electromancer_helmet.json"
+          ],
+          "textures": [
+            {
+              "model": "assets/irons_spellbooks/models/item/electromancer_helmet.json",
+              "layer": "layer0",
+              "resource": "assets/irons_spellbooks/textures/item/electromancer_helmet.png"
+            }
+          ]
+        },
+        {
+          "item_id": "irons_spellbooks:electromancer_chestplate",
+          "root_model": "assets/irons_spellbooks/models/item/electromancer_chestplate.json",
+          "models": [
+            "assets/irons_spellbooks/models/item/electromancer_chestplate.json"
+          ],
+          "textures": [
+            {
+              "model": "assets/irons_spellbooks/models/item/electromancer_chestplate.json",
+              "layer": "layer0",
+              "resource": "assets/irons_spellbooks/textures/item/electromancer_chestplate.png"
+            }
+          ]
+        },
+        {
+          "item_id": "irons_spellbooks:electromancer_leggings",
+          "root_model": "assets/irons_spellbooks/models/item/electromancer_leggings.json",
+          "models": [
+            "assets/irons_spellbooks/models/item/electromancer_leggings.json"
+          ],
+          "textures": [
+            {
+              "model": "assets/irons_spellbooks/models/item/electromancer_leggings.json",
+              "layer": "layer0",
+              "resource": "assets/irons_spellbooks/textures/item/electromancer_leggings.png"
+            }
+          ]
+        },
+        {
+          "item_id": "irons_spellbooks:electromancer_boots",
+          "root_model": "assets/irons_spellbooks/models/item/electromancer_boots.json",
+          "models": [
+            "assets/irons_spellbooks/models/item/electromancer_boots.json"
+          ],
+          "textures": [
+            {
+              "model": "assets/irons_spellbooks/models/item/electromancer_boots.json",
+              "layer": "layer0",
+              "resource": "assets/irons_spellbooks/textures/item/electromancer_boots.png"
+            }
+          ]
+        }
+      ],
+      "original_reference": "D:\\ALTERAÇÕES DE MODS\\mine magic\\aetherfall-whimscape-companion\\references\\irons-armor\\electromancer.png",
+      "generator_guide": "D:\\ALTERAÇÕES DE MODS\\mine magic\\aetherfall-whimscape-companion\\references\\irons-armor\\electromancer.guide.png",
+      "original_alpha_mask": "D:\\ALTERAÇÕES DE MODS\\mine magic\\aetherfall-whimscape-companion\\references\\irons-armor\\electromancer.alpha.png",
+      "in_installed_companion": false,
+      "in_installed_companion_file": null,
+      "separate_textures_required_for_matching_set": [
+        "assets/irons_spellbooks/textures/models/armor/electromancer_cape.png"
+      ],
+      "cape": {
+        "resource": "assets/irons_spellbooks/textures/models/armor/electromancer_cape.png",
+        "dimensions": [
+          64,
+          32
+        ],
+        "sha256": "b0f39babc828e69089100e54a04a08459a961dc39080b9d2a9a2289c2f0d64e2",
+        "alpha_histogram": {
+          "255": 396,
+          "0": 1652
+        },
+        "bytes": 322,
+        "enabled_by": "CHEST item implementing IArmorCapeProvider",
+        "runtime_evidence": "irons-runtime-ArmorCapeLayer.txt",
+        "mesh": {
+          "origin": [
+            -5,
+            0,
+            -1
+          ],
+          "dimensions": [
+            10,
+            16,
+            1
+          ],
+          "uv": [
+            0,
+            0
+          ],
+          "layer_size": [
+            64,
+            64
+          ],
+          "uv_scale": [
+            1,
+            0.5
+          ],
+          "effective_atlas": [
+            64,
+            32
+          ]
+        }
+      }
+    },
+    {
+      "family": "archevoker",
+      "classification": "full_suit",
+      "slots": [
+        "HEAD",
+        "CHEST",
+        "LEGS",
+        "FEET"
+      ],
+      "runtime_model_class": "ArchevokerArmorModel",
+      "runtime_evidence": [
+        "irons-runtime-ArchevokerArmorModel.txt"
+      ],
+      "wearable_texture": {
+        "resource": "assets/irons_spellbooks/textures/models/armor/archevoker.png",
+        "dimensions": [
+          96,
+          96
+        ],
+        "sha256": "59ba886299e29792f506030ba979b90e798cd6ec6697461667265de63a34f6c6",
+        "alpha_histogram": {
+          "0": 6701,
+          "255": 2515
+        },
+        "bytes": 8452
+      },
+      "geo": {
+        "resource": "assets/irons_spellbooks/geo/archevoker_armor.geo.json",
+        "logical_atlas": [
+          96,
+          96
+        ],
+        "bones": 18,
+        "cubes": 19,
+        "dye_bones": []
+      },
+      "item_models": [
+        {
+          "item_id": "irons_spellbooks:archevoker_helmet",
+          "root_model": "assets/irons_spellbooks/models/item/archevoker_helmet.json",
+          "models": [
+            "assets/irons_spellbooks/models/item/archevoker_helmet.json"
+          ],
+          "textures": [
+            {
+              "model": "assets/irons_spellbooks/models/item/archevoker_helmet.json",
+              "layer": "layer0",
+              "resource": "assets/irons_spellbooks/textures/item/archevoker_helmet.png"
+            }
+          ]
+        },
+        {
+          "item_id": "irons_spellbooks:archevoker_chestplate",
+          "root_model": "assets/irons_spellbooks/models/item/archevoker_chestplate.json",
+          "models": [
+            "assets/irons_spellbooks/models/item/archevoker_chestplate.json"
+          ],
+          "textures": [
+            {
+              "model": "assets/irons_spellbooks/models/item/archevoker_chestplate.json",
+              "layer": "layer0",
+              "resource": "assets/irons_spellbooks/textures/item/archevoker_chestplate.png"
+            }
+          ]
+        },
+        {
+          "item_id": "irons_spellbooks:archevoker_leggings",
+          "root_model": "assets/irons_spellbooks/models/item/archevoker_leggings.json",
+          "models": [
+            "assets/irons_spellbooks/models/item/archevoker_leggings.json"
+          ],
+          "textures": [
+            {
+              "model": "assets/irons_spellbooks/models/item/archevoker_leggings.json",
+              "layer": "layer0",
+              "resource": "assets/irons_spellbooks/textures/item/archevoker_leggings.png"
+            }
+          ]
+        },
+        {
+          "item_id": "irons_spellbooks:archevoker_boots",
+          "root_model": "assets/irons_spellbooks/models/item/archevoker_boots.json",
+          "models": [
+            "assets/irons_spellbooks/models/item/archevoker_boots.json"
+          ],
+          "textures": [
+            {
+              "model": "assets/irons_spellbooks/models/item/archevoker_boots.json",
+              "layer": "layer0",
+              "resource": "assets/irons_spellbooks/textures/item/archevoker_boots.png"
+            }
+          ]
+        }
+      ],
+      "original_reference": "D:\\ALTERAÇÕES DE MODS\\mine magic\\aetherfall-whimscape-companion\\references\\irons-armor\\archevoker.png",
+      "generator_guide": "D:\\ALTERAÇÕES DE MODS\\mine magic\\aetherfall-whimscape-companion\\references\\irons-armor\\archevoker.guide.png",
+      "original_alpha_mask": "D:\\ALTERAÇÕES DE MODS\\mine magic\\aetherfall-whimscape-companion\\references\\irons-armor\\archevoker.alpha.png",
+      "in_installed_companion": false,
+      "in_installed_companion_file": null,
+      "separate_textures_required_for_matching_set": []
+    },
+    {
+      "family": "priest",
+      "classification": "full_suit",
+      "slots": [
+        "HEAD",
+        "CHEST",
+        "LEGS",
+        "FEET"
+      ],
+      "runtime_model_class": "PriestArmorModel",
+      "runtime_evidence": [
+        "irons-runtime-PriestArmorModel.txt"
+      ],
+      "wearable_texture": {
+        "resource": "assets/irons_spellbooks/textures/models/armor/priest.png",
+        "dimensions": [
+          96,
+          96
+        ],
+        "sha256": "cd88360a933abd32f6137185f2ed9748a86e4f6cc98e77f8eb38277f87aee982",
+        "alpha_histogram": {
+          "0": 7313,
+          "255": 1903
+        },
+        "bytes": 1302
+      },
+      "geo": {
+        "resource": "assets/irons_spellbooks/geo/priest_armor.geo.json",
+        "logical_atlas": [
+          96,
+          96
+        ],
+        "bones": 16,
+        "cubes": 17,
+        "dye_bones": []
+      },
+      "item_models": [
+        {
+          "item_id": "irons_spellbooks:priest_helmet",
+          "root_model": "assets/irons_spellbooks/models/item/priest_helmet.json",
+          "models": [
+            "assets/irons_spellbooks/models/item/priest_helmet.json"
+          ],
+          "textures": [
+            {
+              "model": "assets/irons_spellbooks/models/item/priest_helmet.json",
+              "layer": "layer0",
+              "resource": "assets/irons_spellbooks/textures/item/priest_helmet.png"
+            }
+          ]
+        },
+        {
+          "item_id": "irons_spellbooks:priest_chestplate",
+          "root_model": "assets/irons_spellbooks/models/item/priest_chestplate.json",
+          "models": [
+            "assets/irons_spellbooks/models/item/priest_chestplate.json"
+          ],
+          "textures": [
+            {
+              "model": "assets/irons_spellbooks/models/item/priest_chestplate.json",
+              "layer": "layer0",
+              "resource": "assets/irons_spellbooks/textures/item/priest_chestplate.png"
+            }
+          ]
+        },
+        {
+          "item_id": "irons_spellbooks:priest_leggings",
+          "root_model": "assets/irons_spellbooks/models/item/priest_leggings.json",
+          "models": [
+            "assets/irons_spellbooks/models/item/priest_leggings.json"
+          ],
+          "textures": [
+            {
+              "model": "assets/irons_spellbooks/models/item/priest_leggings.json",
+              "layer": "layer0",
+              "resource": "assets/irons_spellbooks/textures/item/priest_leggings.png"
+            }
+          ]
+        },
+        {
+          "item_id": "irons_spellbooks:priest_boots",
+          "root_model": "assets/irons_spellbooks/models/item/priest_boots.json",
+          "models": [
+            "assets/irons_spellbooks/models/item/priest_boots.json"
+          ],
+          "textures": [
+            {
+              "model": "assets/irons_spellbooks/models/item/priest_boots.json",
+              "layer": "layer0",
+              "resource": "assets/irons_spellbooks/textures/item/priest_boots.png"
+            }
+          ]
+        }
+      ],
+      "original_reference": "D:\\ALTERAÇÕES DE MODS\\mine magic\\aetherfall-whimscape-companion\\references\\irons-armor\\priest.png",
+      "generator_guide": "D:\\ALTERAÇÕES DE MODS\\mine magic\\aetherfall-whimscape-companion\\references\\irons-armor\\priest.guide.png",
+      "original_alpha_mask": "D:\\ALTERAÇÕES DE MODS\\mine magic\\aetherfall-whimscape-companion\\references\\irons-armor\\priest.alpha.png",
+      "in_installed_companion": false,
+      "in_installed_companion_file": null,
+      "separate_textures_required_for_matching_set": [],
+      "special_bones": [
+        {
+          "bone": "altArmorHood",
+          "slot": "HEAD",
+          "follow": "head",
+          "offset": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "family": "shadowwalker",
+      "classification": "full_suit",
+      "slots": [
+        "HEAD",
+        "CHEST",
+        "LEGS",
+        "FEET"
+      ],
+      "runtime_model_class": "ShadowwalkerArmorModel",
+      "runtime_evidence": [
+        "irons-runtime-ShadowwalkerArmorModel.txt"
+      ],
+      "wearable_texture": {
+        "resource": "assets/irons_spellbooks/textures/models/armor/shadowwalker.png",
+        "dimensions": [
+          96,
+          96
+        ],
+        "sha256": "3cff24b9482f965ce321abe3053c72871379ab988c39fe866e316c27d5666434",
+        "alpha_histogram": {
+          "0": 5761,
+          "255": 3455
+        },
+        "bytes": 1828
+      },
+      "geo": {
+        "resource": "assets/irons_spellbooks/geo/shadowwalker_armor.geo.json",
+        "logical_atlas": [
+          96,
+          96
+        ],
+        "bones": 18,
+        "cubes": 25,
+        "dye_bones": []
+      },
+      "item_models": [
+        {
+          "item_id": "irons_spellbooks:shadowwalker_helmet",
+          "root_model": "assets/irons_spellbooks/models/item/shadowwalker_helmet.json",
+          "models": [
+            "assets/irons_spellbooks/models/item/shadowwalker_helmet.json"
+          ],
+          "textures": [
+            {
+              "model": "assets/irons_spellbooks/models/item/shadowwalker_helmet.json",
+              "layer": "layer0",
+              "resource": "assets/irons_spellbooks/textures/item/shadowwalker_helmet.png"
+            }
+          ]
+        },
+        {
+          "item_id": "irons_spellbooks:shadowwalker_chestplate",
+          "root_model": "assets/irons_spellbooks/models/item/shadowwalker_chestplate.json",
+          "models": [
+            "assets/irons_spellbooks/models/item/shadowwalker_chestplate.json"
+          ],
+          "textures": [
+            {
+              "model": "assets/irons_spellbooks/models/item/shadowwalker_chestplate.json",
+              "layer": "layer0",
+              "resource": "assets/irons_spellbooks/textures/item/shadowwalker_chestplate.png"
+            }
+          ]
+        },
+        {
+          "item_id": "irons_spellbooks:shadowwalker_leggings",
+          "root_model": "assets/irons_spellbooks/models/item/shadowwalker_leggings.json",
+          "models": [
+            "assets/irons_spellbooks/models/item/shadowwalker_leggings.json"
+          ],
+          "textures": [
+            {
+              "model": "assets/irons_spellbooks/models/item/shadowwalker_leggings.json",
+              "layer": "layer0",
+              "resource": "assets/irons_spellbooks/textures/item/shadowwalker_leggings.png"
+            }
+          ]
+        },
+        {
+          "item_id": "irons_spellbooks:shadowwalker_boots",
+          "root_model": "assets/irons_spellbooks/models/item/shadowwalker_boots.json",
+          "models": [
+            "assets/irons_spellbooks/models/item/shadowwalker_boots.json"
+          ],
+          "textures": [
+            {
+              "model": "assets/irons_spellbooks/models/item/shadowwalker_boots.json",
+              "layer": "layer0",
+              "resource": "assets/irons_spellbooks/textures/item/shadowwalker_boots.png"
+            }
+          ]
+        }
+      ],
+      "original_reference": "D:\\ALTERAÇÕES DE MODS\\mine magic\\aetherfall-whimscape-companion\\references\\irons-armor\\shadowwalker.png",
+      "generator_guide": "D:\\ALTERAÇÕES DE MODS\\mine magic\\aetherfall-whimscape-companion\\references\\irons-armor\\shadowwalker.guide.png",
+      "original_alpha_mask": "D:\\ALTERAÇÕES DE MODS\\mine magic\\aetherfall-whimscape-companion\\references\\irons-armor\\shadowwalker.alpha.png",
+      "in_installed_companion": false,
+      "in_installed_companion_file": null,
+      "separate_textures_required_for_matching_set": []
+    },
+    {
+      "family": "cultist",
+      "classification": "full_suit",
+      "slots": [
+        "HEAD",
+        "CHEST",
+        "LEGS",
+        "FEET"
+      ],
+      "runtime_model_class": "CultistArmorModel",
+      "runtime_evidence": [
+        "irons-runtime-CultistArmorModel.txt"
+      ],
+      "wearable_texture": {
+        "resource": "assets/irons_spellbooks/textures/models/armor/cultist.png",
+        "dimensions": [
+          96,
+          96
+        ],
+        "sha256": "28cd6845e27fc97528cd13e6fc760c68ecad241d1b1b7f90048161c86a58d65b",
+        "alpha_histogram": {
+          "0": 7737,
+          "255": 1479
+        },
+        "bytes": 8259
+      },
+      "geo": {
+        "resource": "assets/irons_spellbooks/geo/cultist_armor.geo.json",
+        "logical_atlas": [
+          96,
+          96
+        ],
+        "bones": 16,
+        "cubes": 16,
+        "dye_bones": []
+      },
+      "item_models": [
+        {
+          "item_id": "irons_spellbooks:cultist_helmet",
+          "root_model": "assets/irons_spellbooks/models/item/cultist_helmet.json",
+          "models": [
+            "assets/irons_spellbooks/models/item/cultist_helmet.json"
+          ],
+          "textures": [
+            {
+              "model": "assets/irons_spellbooks/models/item/cultist_helmet.json",
+              "layer": "layer0",
+              "resource": "assets/irons_spellbooks/textures/item/cultist_helmet.png"
+            }
+          ]
+        },
+        {
+          "item_id": "irons_spellbooks:cultist_chestplate",
+          "root_model": "assets/irons_spellbooks/models/item/cultist_chestplate.json",
+          "models": [
+            "assets/irons_spellbooks/models/item/cultist_chestplate.json"
+          ],
+          "textures": [
+            {
+              "model": "assets/irons_spellbooks/models/item/cultist_chestplate.json",
+              "layer": "layer0",
+              "resource": "assets/irons_spellbooks/textures/item/cultist_chestplate.png"
+            }
+          ]
+        },
+        {
+          "item_id": "irons_spellbooks:cultist_leggings",
+          "root_model": "assets/irons_spellbooks/models/item/cultist_leggings.json",
+          "models": [
+            "assets/irons_spellbooks/models/item/cultist_leggings.json"
+          ],
+          "textures": [
+            {
+              "model": "assets/irons_spellbooks/models/item/cultist_leggings.json",
+              "layer": "layer0",
+              "resource": "assets/irons_spellbooks/textures/item/cultist_leggings.png"
+            }
+          ]
+        },
+        {
+          "item_id": "irons_spellbooks:cultist_boots",
+          "root_model": "assets/irons_spellbooks/models/item/cultist_boots.json",
+          "models": [
+            "assets/irons_spellbooks/models/item/cultist_boots.json"
+          ],
+          "textures": [
+            {
+              "model": "assets/irons_spellbooks/models/item/cultist_boots.json",
+              "layer": "layer0",
+              "resource": "assets/irons_spellbooks/textures/item/cultist_boots.png"
+            }
+          ]
+        }
+      ],
+      "original_reference": "D:\\ALTERAÇÕES DE MODS\\mine magic\\aetherfall-whimscape-companion\\references\\irons-armor\\cultist.png",
+      "generator_guide": "D:\\ALTERAÇÕES DE MODS\\mine magic\\aetherfall-whimscape-companion\\references\\irons-armor\\cultist.guide.png",
+      "original_alpha_mask": "D:\\ALTERAÇÕES DE MODS\\mine magic\\aetherfall-whimscape-companion\\references\\irons-armor\\cultist.alpha.png",
+      "in_installed_companion": false,
+      "in_installed_companion_file": null,
+      "separate_textures_required_for_matching_set": []
+    },
+    {
+      "family": "plagued",
+      "classification": "full_suit",
+      "slots": [
+        "HEAD",
+        "CHEST",
+        "LEGS",
+        "FEET"
+      ],
+      "runtime_model_class": "PlaguedArmorModel",
+      "runtime_evidence": [
+        "irons-runtime-PlaguedArmorModel.txt"
+      ],
+      "wearable_texture": {
+        "resource": "assets/irons_spellbooks/textures/models/armor/plagued.png",
+        "dimensions": [
+          96,
+          96
+        ],
+        "sha256": "270dc315cc390b8df2e33dbf18f0a402fa85034224dd08e5edbbf0fa8d411523",
+        "alpha_histogram": {
+          "0": 7213,
+          "255": 2003
+        },
+        "bytes": 10162
+      },
+      "geo": {
+        "resource": "assets/irons_spellbooks/geo/plagued_armor.geo.json",
+        "logical_atlas": [
+          96,
+          96
+        ],
+        "bones": 20,
+        "cubes": 23,
+        "dye_bones": []
+      },
+      "item_models": [
+        {
+          "item_id": "irons_spellbooks:plagued_helmet",
+          "root_model": "assets/irons_spellbooks/models/item/plagued_helmet.json",
+          "models": [
+            "assets/irons_spellbooks/models/item/plagued_helmet.json"
+          ],
+          "textures": [
+            {
+              "model": "assets/irons_spellbooks/models/item/plagued_helmet.json",
+              "layer": "layer0",
+              "resource": "assets/irons_spellbooks/textures/item/plagued_helmet.png"
+            }
+          ]
+        },
+        {
+          "item_id": "irons_spellbooks:plagued_chestplate",
+          "root_model": "assets/irons_spellbooks/models/item/plagued_chestplate.json",
+          "models": [
+            "assets/irons_spellbooks/models/item/plagued_chestplate.json"
+          ],
+          "textures": [
+            {
+              "model": "assets/irons_spellbooks/models/item/plagued_chestplate.json",
+              "layer": "layer0",
+              "resource": "assets/irons_spellbooks/textures/item/plagued_chestplate.png"
+            }
+          ]
+        },
+        {
+          "item_id": "irons_spellbooks:plagued_leggings",
+          "root_model": "assets/irons_spellbooks/models/item/plagued_leggings.json",
+          "models": [
+            "assets/irons_spellbooks/models/item/plagued_leggings.json"
+          ],
+          "textures": [
+            {
+              "model": "assets/irons_spellbooks/models/item/plagued_leggings.json",
+              "layer": "layer0",
+              "resource": "assets/irons_spellbooks/textures/item/plagued_leggings.png"
+            }
+          ]
+        },
+        {
+          "item_id": "irons_spellbooks:plagued_boots",
+          "root_model": "assets/irons_spellbooks/models/item/plagued_boots.json",
+          "models": [
+            "assets/irons_spellbooks/models/item/plagued_boots.json"
+          ],
+          "textures": [
+            {
+              "model": "assets/irons_spellbooks/models/item/plagued_boots.json",
+              "layer": "layer0",
+              "resource": "assets/irons_spellbooks/textures/item/plagued_boots.png"
+            }
+          ]
+        }
+      ],
+      "original_reference": "D:\\ALTERAÇÕES DE MODS\\mine magic\\aetherfall-whimscape-companion\\references\\irons-armor\\plagued.png",
+      "generator_guide": "D:\\ALTERAÇÕES DE MODS\\mine magic\\aetherfall-whimscape-companion\\references\\irons-armor\\plagued.guide.png",
+      "original_alpha_mask": "D:\\ALTERAÇÕES DE MODS\\mine magic\\aetherfall-whimscape-companion\\references\\irons-armor\\plagued.alpha.png",
+      "in_installed_companion": false,
+      "in_installed_companion_file": null,
+      "separate_textures_required_for_matching_set": []
+    },
+    {
+      "family": "wandering_magician",
+      "classification": "full_suit",
+      "slots": [
+        "HEAD",
+        "CHEST",
+        "LEGS",
+        "FEET"
+      ],
+      "runtime_model_class": "WanderingMagicianModel",
+      "runtime_evidence": [
+        "irons-runtime-WanderingMagicianModel.txt"
+      ],
+      "wearable_texture": {
+        "resource": "assets/irons_spellbooks/textures/models/armor/wandering_magician.png",
+        "dimensions": [
+          96,
+          96
+        ],
+        "sha256": "8950319bdbe20ff86a29238a35f9a53a3063a11a61ce08021cb7e52916b57145",
+        "alpha_histogram": {
+          "0": 7776,
+          "255": 1440
+        },
+        "bytes": 4774
+      },
+      "geo": {
+        "resource": "assets/irons_spellbooks/geo/wandering_magician_armor.geo.json",
+        "logical_atlas": [
+          96,
+          96
+        ],
+        "bones": 16,
+        "cubes": 12,
+        "dye_bones": []
+      },
+      "item_models": [
+        {
+          "item_id": "irons_spellbooks:wandering_magician_helmet",
+          "root_model": "assets/irons_spellbooks/models/item/wandering_magician_helmet.json",
+          "models": [
+            "assets/irons_spellbooks/models/item/wandering_magician_helmet.json"
+          ],
+          "textures": [
+            {
+              "model": "assets/irons_spellbooks/models/item/wandering_magician_helmet.json",
+              "layer": "layer0",
+              "resource": "assets/irons_spellbooks/textures/item/wandering_magician_helmet.png"
+            }
+          ]
+        },
+        {
+          "item_id": "irons_spellbooks:wandering_magician_chestplate",
+          "root_model": "assets/irons_spellbooks/models/item/wandering_magician_chestplate.json",
+          "models": [
+            "assets/irons_spellbooks/models/item/wandering_magician_chestplate.json"
+          ],
+          "textures": [
+            {
+              "model": "assets/irons_spellbooks/models/item/wandering_magician_chestplate.json",
+              "layer": "layer0",
+              "resource": "assets/irons_spellbooks/textures/item/wandering_magician_chestplate.png"
+            }
+          ]
+        },
+        {
+          "item_id": "irons_spellbooks:wandering_magician_leggings",
+          "root_model": "assets/irons_spellbooks/models/item/wandering_magician_leggings.json",
+          "models": [
+            "assets/irons_spellbooks/models/item/wandering_magician_leggings.json"
+          ],
+          "textures": [
+            {
+              "model": "assets/irons_spellbooks/models/item/wandering_magician_leggings.json",
+              "layer": "layer0",
+              "resource": "assets/irons_spellbooks/textures/item/wandering_magician_leggings.png"
+            }
+          ]
+        },
+        {
+          "item_id": "irons_spellbooks:wandering_magician_boots",
+          "root_model": "assets/irons_spellbooks/models/item/wandering_magician_boots.json",
+          "models": [
+            "assets/irons_spellbooks/models/item/wandering_magician_boots.json"
+          ],
+          "textures": [
+            {
+              "model": "assets/irons_spellbooks/models/item/wandering_magician_boots.json",
+              "layer": "layer0",
+              "resource": "assets/irons_spellbooks/textures/item/wandering_magician_boots.png"
+            }
+          ]
+        }
+      ],
+      "original_reference": "D:\\ALTERAÇÕES DE MODS\\mine magic\\aetherfall-whimscape-companion\\references\\irons-armor\\wandering_magician.png",
+      "generator_guide": "D:\\ALTERAÇÕES DE MODS\\mine magic\\aetherfall-whimscape-companion\\references\\irons-armor\\wandering_magician.guide.png",
+      "original_alpha_mask": "D:\\ALTERAÇÕES DE MODS\\mine magic\\aetherfall-whimscape-companion\\references\\irons-armor\\wandering_magician.alpha.png",
+      "in_installed_companion": false,
+      "in_installed_companion_file": null,
+      "separate_textures_required_for_matching_set": []
+    },
+    {
+      "family": "pumpkin",
+      "classification": "full_suit",
+      "slots": [
+        "HEAD",
+        "CHEST",
+        "LEGS",
+        "FEET"
+      ],
+      "runtime_model_class": "PumpkinArmorModel",
+      "runtime_evidence": [
+        "irons-runtime-PumpkinArmorModel.txt"
+      ],
+      "wearable_texture": {
+        "resource": "assets/irons_spellbooks/textures/models/armor/pumpkin.png",
+        "dimensions": [
+          96,
+          96
+        ],
+        "sha256": "30211019599ed6bae72a4443c79add623bdc5c5fc3ace4c5f70b80bfdc5014e8",
+        "alpha_histogram": {
+          "0": 6217,
+          "255": 2999
+        },
+        "bytes": 10366
+      },
+      "geo": {
+        "resource": "assets/irons_spellbooks/geo/pumpkin_armor.geo.json",
+        "logical_atlas": [
+          96,
+          96
+        ],
+        "bones": 23,
+        "cubes": 28,
+        "dye_bones": []
+      },
+      "item_models": [
+        {
+          "item_id": "irons_spellbooks:pumpkin_helmet",
+          "root_model": "assets/irons_spellbooks/models/item/pumpkin_helmet.json",
+          "models": [
+            "assets/irons_spellbooks/models/item/pumpkin_helmet.json"
+          ],
+          "textures": [
+            {
+              "model": "assets/irons_spellbooks/models/item/pumpkin_helmet.json",
+              "layer": "layer0",
+              "resource": "assets/irons_spellbooks/textures/item/pumpkin_helmet.png"
+            }
+          ]
+        },
+        {
+          "item_id": "irons_spellbooks:pumpkin_chestplate",
+          "root_model": "assets/irons_spellbooks/models/item/pumpkin_chestplate.json",
+          "models": [
+            "assets/irons_spellbooks/models/item/pumpkin_chestplate.json"
+          ],
+          "textures": [
+            {
+              "model": "assets/irons_spellbooks/models/item/pumpkin_chestplate.json",
+              "layer": "layer0",
+              "resource": "assets/irons_spellbooks/textures/item/pumpkin_chestplate.png"
+            }
+          ]
+        },
+        {
+          "item_id": "irons_spellbooks:pumpkin_leggings",
+          "root_model": "assets/irons_spellbooks/models/item/pumpkin_leggings.json",
+          "models": [
+            "assets/irons_spellbooks/models/item/pumpkin_leggings.json"
+          ],
+          "textures": [
+            {
+              "model": "assets/irons_spellbooks/models/item/pumpkin_leggings.json",
+              "layer": "layer0",
+              "resource": "assets/irons_spellbooks/textures/item/pumpkin_leggings.png"
+            }
+          ]
+        },
+        {
+          "item_id": "irons_spellbooks:pumpkin_boots",
+          "root_model": "assets/irons_spellbooks/models/item/pumpkin_boots.json",
+          "models": [
+            "assets/irons_spellbooks/models/item/pumpkin_boots.json"
+          ],
+          "textures": [
+            {
+              "model": "assets/irons_spellbooks/models/item/pumpkin_boots.json",
+              "layer": "layer0",
+              "resource": "assets/irons_spellbooks/textures/item/pumpkin_boots.png"
+            }
+          ]
+        }
+      ],
+      "original_reference": "D:\\ALTERAÇÕES DE MODS\\mine magic\\aetherfall-whimscape-companion\\references\\irons-armor\\pumpkin.png",
+      "generator_guide": "D:\\ALTERAÇÕES DE MODS\\mine magic\\aetherfall-whimscape-companion\\references\\irons-armor\\pumpkin.guide.png",
+      "original_alpha_mask": "D:\\ALTERAÇÕES DE MODS\\mine magic\\aetherfall-whimscape-companion\\references\\irons-armor\\pumpkin.alpha.png",
+      "in_installed_companion": false,
+      "in_installed_companion_file": null,
+      "separate_textures_required_for_matching_set": [],
+      "special_bones": [
+        {
+          "bone": "armorBodyHeadLayer",
+          "slot": "CHEST",
+          "follow": "head"
+        }
+      ]
+    },
+    {
+      "family": "netherite_mage",
+      "classification": "full_suit",
+      "slots": [
+        "HEAD",
+        "CHEST",
+        "LEGS",
+        "FEET"
+      ],
+      "runtime_model_class": "NetheriteMageArmorModel",
+      "runtime_evidence": [
+        "irons-runtime-NetheriteMageArmorModel.txt"
+      ],
+      "wearable_texture": {
+        "resource": "assets/irons_spellbooks/textures/models/armor/netherite.png",
+        "dimensions": [
+          96,
+          96
+        ],
+        "sha256": "fad6c4f7825aa9fe6fa6dc9d3093cb6cc6485f2c67e1ae23b33a222b15f83fae",
+        "alpha_histogram": {
+          "0": 7556,
+          "255": 1660
+        },
+        "bytes": 1383
+      },
+      "geo": {
+        "resource": "assets/irons_spellbooks/geo/netherite_armor.geo.json",
+        "logical_atlas": [
+          96,
+          96
+        ],
+        "bones": 24,
+        "cubes": 30,
+        "dye_bones": [
+          "dyeHat",
+          "dyehat_1",
+          "dyehat_2",
+          "dyeArmorBody",
+          "dyeArmorLeftArm",
+          "dyeArmorRightArm",
+          "dyeArmorLeftLeg",
+          "dyeArmorRightLeg"
+        ]
+      },
+      "item_models": [
+        {
+          "item_id": "irons_spellbooks:netherite_mage_helmet",
+          "root_model": "assets/irons_spellbooks/models/item/netherite_mage_helmet.json",
+          "models": [
+            "assets/irons_spellbooks/models/item/netherite_mage_helmet.json"
+          ],
+          "textures": [
+            {
+              "model": "assets/irons_spellbooks/models/item/netherite_mage_helmet.json",
+              "layer": "layer0",
+              "resource": "assets/irons_spellbooks/textures/item/netherite_mage_helmet.png"
+            },
+            {
+              "model": "assets/irons_spellbooks/models/item/netherite_mage_helmet.json",
+              "layer": "layer1",
+              "resource": "assets/irons_spellbooks/textures/item/netherite_mage_helmet_overlay.png"
+            }
+          ]
+        },
+        {
+          "item_id": "irons_spellbooks:netherite_mage_chestplate",
+          "root_model": "assets/irons_spellbooks/models/item/netherite_mage_chestplate.json",
+          "models": [
+            "assets/irons_spellbooks/models/item/netherite_mage_chestplate.json"
+          ],
+          "textures": [
+            {
+              "model": "assets/irons_spellbooks/models/item/netherite_mage_chestplate.json",
+              "layer": "layer0",
+              "resource": "assets/irons_spellbooks/textures/item/netherite_mage_chestplate.png"
+            },
+            {
+              "model": "assets/irons_spellbooks/models/item/netherite_mage_chestplate.json",
+              "layer": "layer1",
+              "resource": "assets/irons_spellbooks/textures/item/netherite_mage_chestplate_overlay.png"
+            }
+          ]
+        },
+        {
+          "item_id": "irons_spellbooks:netherite_mage_leggings",
+          "root_model": "assets/irons_spellbooks/models/item/netherite_mage_leggings.json",
+          "models": [
+            "assets/irons_spellbooks/models/item/netherite_mage_leggings.json"
+          ],
+          "textures": [
+            {
+              "model": "assets/irons_spellbooks/models/item/netherite_mage_leggings.json",
+              "layer": "layer0",
+              "resource": "assets/irons_spellbooks/textures/item/netherite_mage_leggings.png"
+            },
+            {
+              "model": "assets/irons_spellbooks/models/item/netherite_mage_leggings.json",
+              "layer": "layer1",
+              "resource": "assets/irons_spellbooks/textures/item/netherite_mage_leggings_overlay.png"
+            }
+          ]
+        },
+        {
+          "item_id": "irons_spellbooks:netherite_mage_boots",
+          "root_model": "assets/irons_spellbooks/models/item/netherite_mage_boots.json",
+          "models": [
+            "assets/irons_spellbooks/models/item/netherite_mage_boots.json"
+          ],
+          "textures": [
+            {
+              "model": "assets/irons_spellbooks/models/item/netherite_mage_boots.json",
+              "layer": "layer0",
+              "resource": "assets/irons_spellbooks/textures/item/netherite_mage_boots.png"
+            },
+            {
+              "model": "assets/irons_spellbooks/models/item/netherite_mage_boots.json",
+              "layer": "layer1",
+              "resource": "assets/irons_spellbooks/textures/item/netherite_mage_boots_overlay.png"
+            }
+          ]
+        }
+      ],
+      "original_reference": "D:\\ALTERAÇÕES DE MODS\\mine magic\\aetherfall-whimscape-companion\\references\\irons-armor\\netherite.png",
+      "generator_guide": "D:\\ALTERAÇÕES DE MODS\\mine magic\\aetherfall-whimscape-companion\\references\\irons-armor\\netherite.guide.png",
+      "original_alpha_mask": "D:\\ALTERAÇÕES DE MODS\\mine magic\\aetherfall-whimscape-companion\\references\\irons-armor\\netherite.alpha.png",
+      "in_installed_companion": false,
+      "in_installed_companion_file": null,
+      "separate_textures_required_for_matching_set": [],
+      "dye": {
+        "renderer": "DyeableArmorRenderer",
+        "bone_prefix": "dye",
+        "tint": "ItemColors.getColor(currentStack,0), RGB multiplied with atlas; opaque alpha forced",
+        "default_rgb": "#8c4141",
+        "item_icon_tint_layer": 0,
+        "item_icon_overlay_layer": 1,
+        "runtime_evidence": [
+          "irons-runtime-DyeableArmorRenderer.txt",
+          "irons-runtime-ClientSetup.txt"
+        ]
+      }
+    },
+    {
+      "family": "wizard",
+      "classification": "full_suit",
+      "slots": [
+        "HEAD",
+        "CHEST",
+        "LEGS",
+        "FEET"
+      ],
+      "runtime_model_class": "GenericArmorModel(\"wizard\")",
+      "runtime_evidence": [
+        "irons-runtime-WizardArmorItem.txt",
+        "irons-runtime-GenericArmorModel.txt"
+      ],
+      "wearable_texture": {
+        "resource": "assets/irons_spellbooks/textures/models/armor/wizard.png",
+        "dimensions": [
+          96,
+          96
+        ],
+        "sha256": "3cb71e14a26cee15ea310fcd4937b5ab20ba09a81574acb04021f3a8b4d3efc3",
+        "alpha_histogram": {
+          "0": 6202,
+          "255": 3014
+        },
+        "bytes": 1553
+      },
+      "geo": {
+        "resource": "assets/irons_spellbooks/geo/wizard_armor.geo.json",
+        "logical_atlas": [
+          96,
+          96
+        ],
+        "bones": 25,
+        "cubes": 23,
+        "dye_bones": [
+          "dyeHead",
+          "dyeHood",
+          "dyeBody",
+          "dyeArmorLeggingTorsoLayer",
+          "dyeRightArm",
+          "dyeLeftArm",
+          "dyeLeftLeg",
+          "dyeLeftBoot",
+          "dyeRightLeg",
+          "dyeRightBoot"
+        ]
+      },
+      "item_models": [
+        {
+          "item_id": "irons_spellbooks:wizard_helmet",
+          "root_model": "assets/irons_spellbooks/models/item/wizard_helmet.json",
+          "models": [
+            "assets/irons_spellbooks/models/item/wizard_helmet.json",
+            "assets/irons_spellbooks/models/item/wizard_helmet_hat.json"
+          ],
+          "textures": [
+            {
+              "model": "assets/irons_spellbooks/models/item/wizard_helmet.json",
+              "layer": "layer0",
+              "resource": "assets/irons_spellbooks/textures/item/wizard_helmet_hood.png"
+            },
+            {
+              "model": "assets/irons_spellbooks/models/item/wizard_helmet_hat.json",
+              "layer": "layer0",
+              "resource": "assets/irons_spellbooks/textures/item/wizard_helmet_hat.png"
+            },
+            {
+              "model": "assets/irons_spellbooks/models/item/wizard_helmet_hat.json",
+              "layer": "layer1",
+              "resource": "assets/irons_spellbooks/textures/item/wizard_helmet_hat_overlay.png"
+            }
+          ]
+        },
+        {
+          "item_id": "irons_spellbooks:wizard_chestplate",
+          "root_model": "assets/irons_spellbooks/models/item/wizard_chestplate.json",
+          "models": [
+            "assets/irons_spellbooks/models/item/wizard_chestplate.json"
+          ],
+          "textures": [
+            {
+              "model": "assets/irons_spellbooks/models/item/wizard_chestplate.json",
+              "layer": "layer0",
+              "resource": "assets/irons_spellbooks/textures/item/wizard_chestplate.png"
+            },
+            {
+              "model": "assets/irons_spellbooks/models/item/wizard_chestplate.json",
+              "layer": "layer1",
+              "resource": "assets/irons_spellbooks/textures/item/wizard_chestplate_overlay.png"
+            }
+          ]
+        },
+        {
+          "item_id": "irons_spellbooks:wizard_leggings",
+          "root_model": "assets/irons_spellbooks/models/item/wizard_leggings.json",
+          "models": [
+            "assets/irons_spellbooks/models/item/wizard_leggings.json"
+          ],
+          "textures": [
+            {
+              "model": "assets/irons_spellbooks/models/item/wizard_leggings.json",
+              "layer": "layer0",
+              "resource": "assets/irons_spellbooks/textures/item/wizard_leggings.png"
+            },
+            {
+              "model": "assets/irons_spellbooks/models/item/wizard_leggings.json",
+              "layer": "layer1",
+              "resource": "assets/irons_spellbooks/textures/item/wizard_leggings_overlay.png"
+            }
+          ]
+        },
+        {
+          "item_id": "irons_spellbooks:wizard_boots",
+          "root_model": "assets/irons_spellbooks/models/item/wizard_boots.json",
+          "models": [
+            "assets/irons_spellbooks/models/item/wizard_boots.json"
+          ],
+          "textures": [
+            {
+              "model": "assets/irons_spellbooks/models/item/wizard_boots.json",
+              "layer": "layer0",
+              "resource": "assets/irons_spellbooks/textures/item/wizard_boots.png"
+            },
+            {
+              "model": "assets/irons_spellbooks/models/item/wizard_boots.json",
+              "layer": "layer1",
+              "resource": "assets/irons_spellbooks/textures/item/wizard_boots_overlay.png"
+            }
+          ]
+        },
+        {
+          "item_id": "irons_spellbooks:wizard_hat",
+          "root_model": "assets/irons_spellbooks/models/item/wizard_hat.json",
+          "models": [
+            "assets/irons_spellbooks/models/item/wizard_hat.json"
+          ],
+          "textures": [
+            {
+              "model": "assets/irons_spellbooks/models/item/wizard_hat.json",
+              "layer": "layer0",
+              "resource": "assets/irons_spellbooks/textures/item/wizard_helmet_hat.png"
+            },
+            {
+              "model": "assets/irons_spellbooks/models/item/wizard_hat.json",
+              "layer": "layer1",
+              "resource": "assets/irons_spellbooks/textures/item/wizard_helmet_hat_overlay.png"
+            }
+          ]
+        }
+      ],
+      "original_reference": "D:\\ALTERAÇÕES DE MODS\\mine magic\\aetherfall-whimscape-companion\\references\\irons-armor\\wizard.png",
+      "generator_guide": "D:\\ALTERAÇÕES DE MODS\\mine magic\\aetherfall-whimscape-companion\\references\\irons-armor\\wizard.guide.png",
+      "original_alpha_mask": "D:\\ALTERAÇÕES DE MODS\\mine magic\\aetherfall-whimscape-companion\\references\\irons-armor\\wizard.alpha.png",
+      "in_installed_companion": false,
+      "in_installed_companion_file": null,
+      "separate_textures_required_for_matching_set": [],
+      "dye": {
+        "renderer": "DyeableArmorRenderer",
+        "bone_prefix": "dye",
+        "tint": "ItemColors.getColor(currentStack,0), RGB multiplied with atlas; opaque alpha forced",
+        "default_rgb": "#b8e5f3",
+        "item_icon_tint_layer": 0,
+        "item_icon_overlay_layer": 1,
+        "runtime_evidence": [
+          "irons-runtime-DyeableArmorRenderer.txt",
+          "irons-runtime-ClientSetup.txt"
+        ]
+      },
+      "model_variants": [
+        {
+          "component": "irons_spellbooks:clothing_variant",
+          "value": "hat",
+          "model": "assets/irons_spellbooks/geo/wizard_armor_hat.geo.json",
+          "texture": "assets/irons_spellbooks/textures/models/armor/wizard.png",
+          "also_registered_item": "irons_spellbooks:wizard_hat"
+        }
+      ]
+    },
+    {
+      "family": "paladin_chestplate",
+      "classification": "single_slot_accessory",
+      "slots": [
+        "CHEST"
+      ],
+      "runtime_model_class": "PaladinArmorModel",
+      "runtime_evidence": [
+        "irons-runtime-PaladinArmorModel.txt"
+      ],
+      "wearable_texture": {
+        "resource": "assets/irons_spellbooks/textures/models/armor/paladin_chestplate.png",
+        "dimensions": [
+          64,
+          64
+        ],
+        "sha256": "a16f4dcd8d2f5120a3dbfd9e9b2267a2afab52fd201db8df3f513556edd1733c",
+        "alpha_histogram": {
+          "0": 2355,
+          "255": 1741
+        },
+        "bytes": 910
+      },
+      "geo": {
+        "resource": "assets/irons_spellbooks/geo/paladin_chestplate.geo.json",
+        "logical_atlas": [
+          64,
+          64
+        ],
+        "bones": 14,
+        "cubes": 12,
+        "dye_bones": []
+      },
+      "item_models": [
+        {
+          "item_id": "irons_spellbooks:paladin_chestplate",
+          "root_model": "assets/irons_spellbooks/models/item/paladin_chestplate.json",
+          "models": [
+            "assets/irons_spellbooks/models/item/paladin_chestplate.json"
+          ],
+          "textures": [
+            {
+              "model": "assets/irons_spellbooks/models/item/paladin_chestplate.json",
+              "layer": "layer0",
+              "resource": "assets/irons_spellbooks/textures/item/paladin_chestplate.png"
+            }
+          ]
+        }
+      ],
+      "original_reference": "D:\\ALTERAÇÕES DE MODS\\mine magic\\aetherfall-whimscape-companion\\references\\irons-armor\\paladin_chestplate.png",
+      "generator_guide": "D:\\ALTERAÇÕES DE MODS\\mine magic\\aetherfall-whimscape-companion\\references\\irons-armor\\paladin_chestplate.guide.png",
+      "original_alpha_mask": "D:\\ALTERAÇÕES DE MODS\\mine magic\\aetherfall-whimscape-companion\\references\\irons-armor\\paladin_chestplate.alpha.png",
+      "in_installed_companion": false,
+      "in_installed_companion_file": null,
+      "separate_textures_required_for_matching_set": []
+    },
+    {
+      "family": "speed_boots",
+      "classification": "single_slot_accessory",
+      "slots": [
+        "FEET"
+      ],
+      "runtime_model_class": "BootsOfSpeedArmorModel",
+      "runtime_evidence": [
+        "irons-runtime-BootsOfSpeedArmorModel.txt"
+      ],
+      "wearable_texture": {
+        "resource": "assets/irons_spellbooks/textures/models/armor/boots_of_speed.png",
+        "dimensions": [
+          48,
+          48
+        ],
+        "sha256": "250f4577b0722ce6c9b17bb796f0b37cc78fad44cc1f87dca529ee21ad1a8d23",
+        "alpha_histogram": {
+          "0": 1674,
+          "255": 630
+        },
+        "bytes": 528
+      },
+      "geo": {
+        "resource": "assets/irons_spellbooks/geo/boots_of_speed.geo.json",
+        "logical_atlas": [
+          48,
+          48
+        ],
+        "bones": 14,
+        "cubes": 6,
+        "dye_bones": []
+      },
+      "item_models": [
+        {
+          "item_id": "irons_spellbooks:speed_boots",
+          "root_model": "assets/irons_spellbooks/models/item/speed_boots.json",
+          "models": [
+            "assets/irons_spellbooks/models/item/speed_boots.json"
+          ],
+          "textures": [
+            {
+              "model": "assets/irons_spellbooks/models/item/speed_boots.json",
+              "layer": "layer0",
+              "resource": "assets/irons_spellbooks/textures/item/speed_boots.png"
+            }
+          ]
+        }
+      ],
+      "original_reference": "D:\\ALTERAÇÕES DE MODS\\mine magic\\aetherfall-whimscape-companion\\references\\irons-armor\\boots_of_speed.png",
+      "generator_guide": "D:\\ALTERAÇÕES DE MODS\\mine magic\\aetherfall-whimscape-companion\\references\\irons-armor\\boots_of_speed.guide.png",
+      "original_alpha_mask": "D:\\ALTERAÇÕES DE MODS\\mine magic\\aetherfall-whimscape-companion\\references\\irons-armor\\boots_of_speed.alpha.png",
+      "in_installed_companion": false,
+      "in_installed_companion_file": null,
+      "separate_textures_required_for_matching_set": []
+    },
+    {
+      "family": "infernal_sorcerer_chestplate",
+      "classification": "single_slot_accessory",
+      "slots": [
+        "CHEST"
+      ],
+      "runtime_model_class": "InfernalSorcererArmorModel",
+      "runtime_evidence": [
+        "irons-runtime-InfernalSorcererArmorModel.txt"
+      ],
+      "wearable_texture": {
+        "resource": "assets/irons_spellbooks/textures/models/armor/infernal_sorcerer.png",
+        "dimensions": [
+          96,
+          96
+        ],
+        "sha256": "6ef695658e1231886aa9b494d55819df71f2afa826cf5b7297de34d1ff46ad88",
+        "alpha_histogram": {
+          "0": 7029,
+          "255": 2187
+        },
+        "bytes": 1369
+      },
+      "geo": {
+        "resource": "assets/irons_spellbooks/geo/infernal_sorcerer.geo.json",
+        "logical_atlas": [
+          96,
+          96
+        ],
+        "bones": 14,
+        "cubes": 11,
+        "dye_bones": []
+      },
+      "item_models": [
+        {
+          "item_id": "irons_spellbooks:infernal_sorcerer_chestplate",
+          "root_model": "assets/irons_spellbooks/models/item/infernal_sorcerer_chestplate.json",
+          "models": [
+            "assets/irons_spellbooks/models/item/infernal_sorcerer_chestplate.json"
+          ],
+          "textures": [
+            {
+              "model": "assets/irons_spellbooks/models/item/infernal_sorcerer_chestplate.json",
+              "layer": "layer0",
+              "resource": "assets/irons_spellbooks/textures/item/infernal_sorcerer_chestplate.png"
+            }
+          ]
+        }
+      ],
+      "original_reference": "D:\\ALTERAÇÕES DE MODS\\mine magic\\aetherfall-whimscape-companion\\references\\irons-armor\\infernal_sorcerer.png",
+      "generator_guide": "D:\\ALTERAÇÕES DE MODS\\mine magic\\aetherfall-whimscape-companion\\references\\irons-armor\\infernal_sorcerer.guide.png",
+      "original_alpha_mask": "D:\\ALTERAÇÕES DE MODS\\mine magic\\aetherfall-whimscape-companion\\references\\irons-armor\\infernal_sorcerer.alpha.png",
+      "in_installed_companion": false,
+      "in_installed_companion_file": null,
+      "separate_textures_required_for_matching_set": []
+    },
+    {
+      "family": "tarnished_helmet",
+      "classification": "single_slot_accessory",
+      "slots": [
+        "HEAD"
+      ],
+      "runtime_model_class": "TarnishedCrownModel",
+      "runtime_evidence": [
+        "irons-runtime-TarnishedCrownModel.txt"
+      ],
+      "wearable_texture": {
+        "resource": "assets/irons_spellbooks/textures/models/armor/tarnished.png",
+        "dimensions": [
+          96,
+          96
+        ],
+        "sha256": "27752724d95ca2465b031a970a71e5aef5076809e0761dd3a715eb2c1b0d75cc",
+        "alpha_histogram": {
+          "0": 9125,
+          "255": 91
+        },
+        "bytes": 4187
+      },
+      "geo": {
+        "resource": "assets/irons_spellbooks/geo/tarnished_armor.geo.json",
+        "logical_atlas": [
+          96,
+          96
+        ],
+        "bones": 15,
+        "cubes": 15,
+        "dye_bones": []
+      },
+      "item_models": [
+        {
+          "item_id": "irons_spellbooks:tarnished_helmet",
+          "root_model": "assets/irons_spellbooks/models/item/tarnished_helmet.json",
+          "models": [
+            "assets/irons_spellbooks/models/item/tarnished_helmet.json"
+          ],
+          "textures": [
+            {
+              "model": "assets/irons_spellbooks/models/item/tarnished_helmet.json",
+              "layer": "layer0",
+              "resource": "assets/irons_spellbooks/textures/item/tarnished_crown.png"
+            }
+          ]
+        }
+      ],
+      "original_reference": "D:\\ALTERAÇÕES DE MODS\\mine magic\\aetherfall-whimscape-companion\\references\\irons-armor\\tarnished.png",
+      "generator_guide": "D:\\ALTERAÇÕES DE MODS\\mine magic\\aetherfall-whimscape-companion\\references\\irons-armor\\tarnished.guide.png",
+      "original_alpha_mask": "D:\\ALTERAÇÕES DE MODS\\mine magic\\aetherfall-whimscape-companion\\references\\irons-armor\\tarnished.alpha.png",
+      "in_installed_companion": false,
+      "in_installed_companion_file": null,
+      "separate_textures_required_for_matching_set": []
+    },
+    {
+      "family": "gold_crown",
+      "classification": "single_slot_accessory",
+      "slots": [
+        "HEAD"
+      ],
+      "runtime_model_class": "GoldCrownModel",
+      "runtime_evidence": [
+        "irons-runtime-GoldCrownModel.txt"
+      ],
+      "wearable_texture": {
+        "resource": "assets/irons_spellbooks/textures/models/armor/gold_crown.png",
+        "dimensions": [
+          96,
+          96
+        ],
+        "sha256": "b207e477b0b7ac50a639c7ba186cfbc908836ad5aa6ec267239cd2ecb6685dab",
+        "alpha_histogram": {
+          "0": 9161,
+          "255": 55
+        },
+        "bytes": 4474
+      },
+      "geo": {
+        "resource": "assets/irons_spellbooks/geo/tarnished_armor.geo.json",
+        "logical_atlas": [
+          96,
+          96
+        ],
+        "bones": 15,
+        "cubes": 15,
+        "dye_bones": []
+      },
+      "item_models": [
+        {
+          "item_id": "irons_spellbooks:gold_crown",
+          "root_model": "assets/irons_spellbooks/models/item/gold_crown.json",
+          "models": [
+            "assets/irons_spellbooks/models/item/gold_crown.json"
+          ],
+          "textures": [
+            {
+              "model": "assets/irons_spellbooks/models/item/gold_crown.json",
+              "layer": "layer0",
+              "resource": "assets/irons_spellbooks/textures/item/gold_crown.png"
+            }
+          ]
+        }
+      ],
+      "original_reference": "D:\\ALTERAÇÕES DE MODS\\mine magic\\aetherfall-whimscape-companion\\references\\irons-armor\\gold_crown.png",
+      "generator_guide": "D:\\ALTERAÇÕES DE MODS\\mine magic\\aetherfall-whimscape-companion\\references\\irons-armor\\gold_crown.guide.png",
+      "original_alpha_mask": "D:\\ALTERAÇÕES DE MODS\\mine magic\\aetherfall-whimscape-companion\\references\\irons-armor\\gold_crown.alpha.png",
+      "in_installed_companion": false,
+      "in_installed_companion_file": null,
+      "separate_textures_required_for_matching_set": []
+    }
+  ],
+  "icon_assets": [
+    {
+      "resource": "assets/irons_spellbooks/textures/item/pyromancer_helmet.png",
+      "dimensions": [
+        16,
+        16
+      ],
+      "sha256": "313dc636d56cb493452234b0206166228e9604a391bafe119e9ce2f7a7d919d8",
+      "alpha_histogram": {
+        "0": 137,
+        "255": 119
+      },
+      "bytes": 6756
+    },
+    {
+      "resource": "assets/irons_spellbooks/textures/item/pyromancer_chestplate.png",
+      "dimensions": [
+        16,
+        16
+      ],
+      "sha256": "50edf3682d7d6ca3d316d8010cb5e4ba4282f1800da73b7297d62754ab7eb485",
+      "alpha_histogram": {
+        "0": 82,
+        "255": 174
+      },
+      "bytes": 4515
+    },
+    {
+      "resource": "assets/irons_spellbooks/textures/item/pyromancer_leggings.png",
+      "dimensions": [
+        16,
+        16
+      ],
+      "sha256": "bf8b87da188851f4473c80e375fbfb2014211b9e4d70d077f31876c1f0231602",
+      "alpha_histogram": {
+        "0": 160,
+        "255": 96
+      },
+      "bytes": 4466
+    },
+    {
+      "resource": "assets/irons_spellbooks/textures/item/pyromancer_boots.png",
+      "dimensions": [
+        16,
+        16
+      ],
+      "sha256": "56eda5aedd88ec6cd1d69012640efdae8446960b032f9e6417003fda1bc2d389",
+      "alpha_histogram": {
+        "0": 180,
+        "1": 2,
+        "255": 74
+      },
+      "bytes": 4476
+    },
+    {
+      "resource": "assets/irons_spellbooks/textures/item/cryomancer_helmet.png",
+      "dimensions": [
+        16,
+        16
+      ],
+      "sha256": "1ef6020aaf7045682ecb5ba5e482114aff3a7002d337f58185b1ee260df11b23",
+      "alpha_histogram": {
+        "0": 168,
+        "255": 88
+      },
+      "bytes": 5400
+    },
+    {
+      "resource": "assets/irons_spellbooks/textures/item/cryomancer_chestplate.png",
+      "dimensions": [
+        16,
+        16
+      ],
+      "sha256": "1bd8c5f6cb30bcf661144de0651ca901eb4d65925999e5cbadeabfdb2883242b",
+      "alpha_histogram": {
+        "0": 87,
+        "255": 169
+      },
+      "bytes": 5491
+    },
+    {
+      "resource": "assets/irons_spellbooks/textures/item/cryomancer_leggings.png",
+      "dimensions": [
+        16,
+        16
+      ],
+      "sha256": "980c03b6694e7802418d4d8b2c4b61b3d540a5345b4d21954cf8a025e547bbc0",
+      "alpha_histogram": {
+        "0": 160,
+        "255": 96
+      },
+      "bytes": 5315
+    },
+    {
+      "resource": "assets/irons_spellbooks/textures/item/cryomancer_boots.png",
+      "dimensions": [
+        16,
+        16
+      ],
+      "sha256": "a0363a5a3565100b372abde6f88520e65097d1487169687b63bc99485bf4cac6",
+      "alpha_histogram": {
+        "0": 184,
+        "1": 2,
+        "255": 70
+      },
+      "bytes": 5311
+    },
+    {
+      "resource": "assets/irons_spellbooks/textures/item/electromancer_helmet.png",
+      "dimensions": [
+        16,
+        16
+      ],
+      "sha256": "66cb1358d8a4c40190140bc17d8a048f8a4ae9ca945b59ef61a71ad2bc542dc2",
+      "alpha_histogram": {
+        "0": 137,
+        "255": 119
+      },
+      "bytes": 6079
+    },
+    {
+      "resource": "assets/irons_spellbooks/textures/item/electromancer_chestplate.png",
+      "dimensions": [
+        16,
+        16
+      ],
+      "sha256": "46daf00331475f9b6cb756f401d9a5507bb3d88c9943b4565d0bfb5002842fd7",
+      "alpha_histogram": {
+        "0": 122,
+        "255": 134
+      },
+      "bytes": 5763
+    },
+    {
+      "resource": "assets/irons_spellbooks/textures/item/electromancer_leggings.png",
+      "dimensions": [
+        16,
+        16
+      ],
+      "sha256": "8690009cee00920441711e823232eb9d604619a1a02dc48a6da5eb01d3323c10",
+      "alpha_histogram": {
+        "0": 160,
+        "255": 96
+      },
+      "bytes": 4489
+    },
+    {
+      "resource": "assets/irons_spellbooks/textures/item/electromancer_boots.png",
+      "dimensions": [
+        16,
+        16
+      ],
+      "sha256": "80b564fbf09503f967371747e8588c37aa39c80f63df6ba563e590dfdc3ac855",
+      "alpha_histogram": {
+        "0": 180,
+        "1": 2,
+        "255": 74
+      },
+      "bytes": 4476
+    },
+    {
+      "resource": "assets/irons_spellbooks/textures/item/archevoker_helmet.png",
+      "dimensions": [
+        16,
+        16
+      ],
+      "sha256": "9a8315c8d3645ff44608be51144e1c90e750882b0479da0b217ff8d25ff98d42",
+      "alpha_histogram": {
+        "0": 117,
+        "255": 139
+      },
+      "bytes": 5831
+    },
+    {
+      "resource": "assets/irons_spellbooks/textures/item/archevoker_chestplate.png",
+      "dimensions": [
+        16,
+        16
+      ],
+      "sha256": "6fcc6439cc8e2ec79086e8c3dfcb6ccb1a83697f271ecdadbfdd22e39013e707",
+      "alpha_histogram": {
+        "0": 118,
+        "255": 138
+      },
+      "bytes": 5524
+    },
+    {
+      "resource": "assets/irons_spellbooks/textures/item/archevoker_leggings.png",
+      "dimensions": [
+        16,
+        16
+      ],
+      "sha256": "6048a02685cb199efd3118f5d83b90fafb28c19e9203a3970c3ae804c709f114",
+      "alpha_histogram": {
+        "0": 160,
+        "255": 96
+      },
+      "bytes": 4481
+    },
+    {
+      "resource": "assets/irons_spellbooks/textures/item/archevoker_boots.png",
+      "dimensions": [
+        16,
+        16
+      ],
+      "sha256": "7f824b3d3c91137155766484bb3841a704d4b7174470a8f92b10421bc72a9f0a",
+      "alpha_histogram": {
+        "0": 180,
+        "1": 1,
+        "2": 1,
+        "255": 74
+      },
+      "bytes": 4447
+    },
+    {
+      "resource": "assets/irons_spellbooks/textures/item/priest_helmet.png",
+      "dimensions": [
+        16,
+        16
+      ],
+      "sha256": "411a50c996a6c15a49358f5efca0cd2d9b3092f5c3327625acaf503b9d0ab23b",
+      "alpha_histogram": {
+        "0": 142,
+        "255": 114
+      },
+      "bytes": 353
+    },
+    {
+      "resource": "assets/irons_spellbooks/textures/item/priest_chestplate.png",
+      "dimensions": [
+        16,
+        16
+      ],
+      "sha256": "917bb49452dcf913919d79a1b15edbfd25a92e568271b27a43cb149341c7cff8",
+      "alpha_histogram": {
+        "0": 82,
+        "255": 174
+      },
+      "bytes": 564
+    },
+    {
+      "resource": "assets/irons_spellbooks/textures/item/priest_leggings.png",
+      "dimensions": [
+        16,
+        16
+      ],
+      "sha256": "ef45241d1f6bee1a28d6c06fb3ab7501bdca0bd6c69a1c01e528e84805887396",
+      "alpha_histogram": {
+        "0": 139,
+        "255": 117
+      },
+      "bytes": 397
+    },
+    {
+      "resource": "assets/irons_spellbooks/textures/item/priest_boots.png",
+      "dimensions": [
+        16,
+        16
+      ],
+      "sha256": "cdc91b2071fe4c4d1bfd755b931f9e03ae36be519a4d9f095f4927789e71f1d7",
+      "alpha_histogram": {
+        "0": 176,
+        "255": 80
+      },
+      "bytes": 355
+    },
+    {
+      "resource": "assets/irons_spellbooks/textures/item/shadowwalker_helmet.png",
+      "dimensions": [
+        16,
+        16
+      ],
+      "sha256": "3ae22b7dc762bf239d69a994fc6da79611895f873f14bdabedd0f2460d6285c7",
+      "alpha_histogram": {
+        "0": 164,
+        "255": 92
+      },
+      "bytes": 240
+    },
+    {
+      "resource": "assets/irons_spellbooks/textures/item/shadowwalker_chestplate.png",
+      "dimensions": [
+        16,
+        16
+      ],
+      "sha256": "17c6b50f198d205d8fab73b6698e3e6dcbf2f4624097b7f2785f119c17f3eeca",
+      "alpha_histogram": {
+        "0": 82,
+        "255": 174
+      },
+      "bytes": 302
+    },
+    {
+      "resource": "assets/irons_spellbooks/textures/item/shadowwalker_leggings.png",
+      "dimensions": [
+        16,
+        16
+      ],
+      "sha256": "694c8bd77105b43ae7d78ec1671d0ed9e36ae7e1348d719289ff197b28512818",
+      "alpha_histogram": {
+        "0": 160,
+        "255": 96
+      },
+      "bytes": 256
+    },
+    {
+      "resource": "assets/irons_spellbooks/textures/item/shadowwalker_boots.png",
+      "dimensions": [
+        16,
+        16
+      ],
+      "sha256": "a7d65f666a8802f82c428a0268f494ef9da4fbb8df596321d62756d73b1d1e9f",
+      "alpha_histogram": {
+        "0": 184,
+        "1": 2,
+        "255": 70
+      },
+      "bytes": 236
+    },
+    {
+      "resource": "assets/irons_spellbooks/textures/item/cultist_helmet.png",
+      "dimensions": [
+        16,
+        16
+      ],
+      "sha256": "dcd4635c0fa83af13d95ebb3a3795ad13796f4dbbd77fa64f46cb632eea9ae06",
+      "alpha_histogram": {
+        "0": 168,
+        "255": 88
+      },
+      "bytes": 5388
+    },
+    {
+      "resource": "assets/irons_spellbooks/textures/item/cultist_chestplate.png",
+      "dimensions": [
+        16,
+        16
+      ],
+      "sha256": "91352808acafd1e28b794b004489ac7d94d9d5b4264cf78f4d0b66041a2f550a",
+      "alpha_histogram": {
+        "0": 114,
+        "255": 142
+      },
+      "bytes": 5588
+    },
+    {
+      "resource": "assets/irons_spellbooks/textures/item/cultist_leggings.png",
+      "dimensions": [
+        16,
+        16
+      ],
+      "sha256": "c3546ba8d1799332674d617d05a66d3542f20f5e0a149d1b086abb0d24386d42",
+      "alpha_histogram": {
+        "0": 156,
+        "255": 100
+      },
+      "bytes": 4978
+    },
+    {
+      "resource": "assets/irons_spellbooks/textures/item/cultist_boots.png",
+      "dimensions": [
+        16,
+        16
+      ],
+      "sha256": "bc24cf5df30a651e7bc95a5c0c676787161dcaa9b7402025da1ea3706dc187bf",
+      "alpha_histogram": {
+        "0": 180,
+        "1": 2,
+        "255": 74
+      },
+      "bytes": 4972
+    },
+    {
+      "resource": "assets/irons_spellbooks/textures/item/plagued_helmet.png",
+      "dimensions": [
+        16,
+        16
+      ],
+      "sha256": "528c8d83f828e0424e43e80dda416e152503af41ec71e272c098e7478fa27747",
+      "alpha_histogram": {
+        "0": 168,
+        "255": 88
+      },
+      "bytes": 5407
+    },
+    {
+      "resource": "assets/irons_spellbooks/textures/item/plagued_chestplate.png",
+      "dimensions": [
+        16,
+        16
+      ],
+      "sha256": "b45a87f4adbd4e28d37bd3fb8769358aa3caaa4248bca1ca772263ed239f134a",
+      "alpha_histogram": {
+        "0": 141,
+        "255": 115
+      },
+      "bytes": 5467
+    },
+    {
+      "resource": "assets/irons_spellbooks/textures/item/plagued_leggings.png",
+      "dimensions": [
+        16,
+        16
+      ],
+      "sha256": "ebb71c7a15e5586943d8f3c588cd3f844c7b480beada23c92eff49f4653e0a2b",
+      "alpha_histogram": {
+        "0": 160,
+        "255": 96
+      },
+      "bytes": 5326
+    },
+    {
+      "resource": "assets/irons_spellbooks/textures/item/plagued_boots.png",
+      "dimensions": [
+        16,
+        16
+      ],
+      "sha256": "5217b7923c2a2b0ea3415e72336b2e7e918e4f2c37725e267d8a0e1fe414201c",
+      "alpha_histogram": {
+        "0": 180,
+        "1": 2,
+        "255": 74
+      },
+      "bytes": 5317
+    },
+    {
+      "resource": "assets/irons_spellbooks/textures/item/wandering_magician_helmet.png",
+      "dimensions": [
+        16,
+        16
+      ],
+      "sha256": "75d33d9b24b67fb6017b59b95983ef1ff9f4cac46e332bced47d30546bfdcc4b",
+      "alpha_histogram": {
+        "0": 168,
+        "255": 88
+      },
+      "bytes": 4493
+    },
+    {
+      "resource": "assets/irons_spellbooks/textures/item/wandering_magician_chestplate.png",
+      "dimensions": [
+        16,
+        16
+      ],
+      "sha256": "4bb590704c06768bec6eea8f97dd8ce3db06d42bb2d26930640cb41863d86ea9",
+      "alpha_histogram": {
+        "0": 136,
+        "255": 120
+      },
+      "bytes": 5751
+    },
+    {
+      "resource": "assets/irons_spellbooks/textures/item/wandering_magician_leggings.png",
+      "dimensions": [
+        16,
+        16
+      ],
+      "sha256": "e9bcce2c201c1eff62f2ea0a4e903e38ff49839ae94fe230b28a675d7d66e215",
+      "alpha_histogram": {
+        "0": 160,
+        "255": 96
+      },
+      "bytes": 4463
+    },
+    {
+      "resource": "assets/irons_spellbooks/textures/item/wandering_magician_boots.png",
+      "dimensions": [
+        16,
+        16
+      ],
+      "sha256": "ac5f9b365b2f268fa67b8f91d73fef6aa5e6df0199d257ff1072769ca186f537",
+      "alpha_histogram": {
+        "0": 220,
+        "255": 36
+      },
+      "bytes": 4424
+    },
+    {
+      "resource": "assets/irons_spellbooks/textures/item/pumpkin_helmet.png",
+      "dimensions": [
+        16,
+        16
+      ],
+      "sha256": "2721f3d84ce4d3323c52e1aeb18cd7e7b0ed566d6d05efdb69d40fdd8808662d",
+      "alpha_histogram": {
+        "0": 111,
+        "255": 145
+      },
+      "bytes": 5383
+    },
+    {
+      "resource": "assets/irons_spellbooks/textures/item/pumpkin_chestplate.png",
+      "dimensions": [
+        16,
+        16
+      ],
+      "sha256": "fed78ee8da447aac0dcca340553da18c9c2844220b1cfd494d2222944bad1c4b",
+      "alpha_histogram": {
+        "0": 136,
+        "255": 120
+      },
+      "bytes": 5348
+    },
+    {
+      "resource": "assets/irons_spellbooks/textures/item/pumpkin_leggings.png",
+      "dimensions": [
+        16,
+        16
+      ],
+      "sha256": "5062d77778e97559480e09826ec749bc37acbf14c804c2418f5fd081cda49b54",
+      "alpha_histogram": {
+        "0": 160,
+        "255": 96
+      },
+      "bytes": 5311
+    },
+    {
+      "resource": "assets/irons_spellbooks/textures/item/pumpkin_boots.png",
+      "dimensions": [
+        16,
+        16
+      ],
+      "sha256": "0e0246049e4e899f62e8d93d3d1232ffdc8432e9122e2da60f99f192589fa13e",
+      "alpha_histogram": {
+        "0": 180,
+        "1": 2,
+        "255": 74
+      },
+      "bytes": 5301
+    },
+    {
+      "resource": "assets/irons_spellbooks/textures/item/netherite_mage_helmet.png",
+      "dimensions": [
+        16,
+        16
+      ],
+      "sha256": "40a3819e684b0a8be432722334615c62fcfd0f6f1dcb52ab64411297de92b97b",
+      "alpha_histogram": {
+        "0": 193,
+        "255": 63
+      },
+      "bytes": 222
+    },
+    {
+      "resource": "assets/irons_spellbooks/textures/item/netherite_mage_helmet_overlay.png",
+      "dimensions": [
+        16,
+        16
+      ],
+      "sha256": "13698294b3b72cce8dfd3925807d4b0e5b2821c1056a2c012b8f7e5a7a43ece5",
+      "alpha_histogram": {
+        "0": 176,
+        "255": 80
+      },
+      "bytes": 263
+    },
+    {
+      "resource": "assets/irons_spellbooks/textures/item/netherite_mage_chestplate.png",
+      "dimensions": [
+        16,
+        16
+      ],
+      "sha256": "c0de8183cad96ff9637f8f6ac7592a495c30cbe64987180604a757f4b809a6cf",
+      "alpha_histogram": {
+        "0": 214,
+        "255": 42
+      },
+      "bytes": 196
+    },
+    {
+      "resource": "assets/irons_spellbooks/textures/item/netherite_mage_chestplate_overlay.png",
+      "dimensions": [
+        16,
+        16
+      ],
+      "sha256": "5f97b9db42d1c2f41eba84ba9dc66a79acfa27d10e0faa03ee2e1c9aac5de39e",
+      "alpha_histogram": {
+        "0": 144,
+        "255": 112
+      },
+      "bytes": 256
+    },
+    {
+      "resource": "assets/irons_spellbooks/textures/item/netherite_mage_leggings.png",
+      "dimensions": [
+        16,
+        16
+      ],
+      "sha256": "8cf9b81302518330a8b780167244686ef59c5fe7a53cab7f1ba7a66f666858dc",
+      "alpha_histogram": {
+        "0": 209,
+        "255": 47
+      },
+      "bytes": 211
+    },
+    {
+      "resource": "assets/irons_spellbooks/textures/item/netherite_mage_leggings_overlay.png",
+      "dimensions": [
+        16,
+        16
+      ],
+      "sha256": "2055e51e98e5e4f32385079591be040b38ee30bd4b8c9b72bd59447f2aa031be",
+      "alpha_histogram": {
+        "0": 177,
+        "255": 79
+      },
+      "bytes": 233
+    },
+    {
+      "resource": "assets/irons_spellbooks/textures/item/netherite_mage_boots.png",
+      "dimensions": [
+        16,
+        16
+      ],
+      "sha256": "ce9511038ae2bfbaa1db150dedbba78da5bf3b3d26a2ea2de3035ccb17b47ad9",
+      "alpha_histogram": {
+        "0": 242,
+        "255": 14
+      },
+      "bytes": 170
+    },
+    {
+      "resource": "assets/irons_spellbooks/textures/item/netherite_mage_boots_overlay.png",
+      "dimensions": [
+        16,
+        16
+      ],
+      "sha256": "bc9dc370dc47ce729809be5c1c1de6553bf1abcb71433f036287a1a793322ac7",
+      "alpha_histogram": {
+        "0": 186,
+        "255": 70
+      },
+      "bytes": 239
+    },
+    {
+      "resource": "assets/irons_spellbooks/textures/item/wizard_helmet_hood.png",
+      "dimensions": [
+        16,
+        16
+      ],
+      "sha256": "dab58b8051f59e6265b79b2243e54d4f5278efbcbe8253143a70c86a7b8ecf11",
+      "alpha_histogram": {
+        "0": 168,
+        "255": 88
+      },
+      "bytes": 226
+    },
+    {
+      "resource": "assets/irons_spellbooks/textures/item/wizard_helmet_hat.png",
+      "dimensions": [
+        16,
+        16
+      ],
+      "sha256": "707e864eff8aa488398755ab0ad7144a22d9be5289e6717343d7f8dc080b5216",
+      "alpha_histogram": {
+        "0": 152,
+        "255": 104
+      },
+      "bytes": 251
+    },
+    {
+      "resource": "assets/irons_spellbooks/textures/item/wizard_helmet_hat_overlay.png",
+      "dimensions": [
+        16,
+        16
+      ],
+      "sha256": "8f262161660202d81d1451e15739c4aa82c215f44acb10e3ad8cbdaeb930d79b",
+      "alpha_histogram": {
+        "0": 241,
+        "255": 15
+      },
+      "bytes": 167
+    },
+    {
+      "resource": "assets/irons_spellbooks/textures/item/wizard_chestplate.png",
+      "dimensions": [
+        16,
+        16
+      ],
+      "sha256": "b5f460724f3998ff59069809fbc07a63c98c46e6b32506f95543ccd6e26206ad",
+      "alpha_histogram": {
+        "0": 139,
+        "255": 117
+      },
+      "bytes": 268
+    },
+    {
+      "resource": "assets/irons_spellbooks/textures/item/wizard_chestplate_overlay.png",
+      "dimensions": [
+        16,
+        16
+      ],
+      "sha256": "700a68d34e43a2152174fcc374d7b6c33fea40841487b85b92b0de02b89ae755",
+      "alpha_histogram": {
+        "0": 190,
+        "255": 66
+      },
+      "bytes": 234
+    },
+    {
+      "resource": "assets/irons_spellbooks/textures/item/wizard_leggings.png",
+      "dimensions": [
+        16,
+        16
+      ],
+      "sha256": "c74672287fafaf05c3b4e58b305cc1c02d9a11629d1dace8ae209af1b70875da",
+      "alpha_histogram": {
+        "0": 160,
+        "255": 96
+      },
+      "bytes": 237
+    },
+    {
+      "resource": "assets/irons_spellbooks/textures/item/wizard_leggings_overlay.png",
+      "dimensions": [
+        16,
+        16
+      ],
+      "sha256": "092caf92a4e4a26d9943ce140c78db218f43ebca3120bf2de436b5a410f7d6fc",
+      "alpha_histogram": {
+        "0": 234,
+        "255": 22
+      },
+      "bytes": 181
+    },
+    {
+      "resource": "assets/irons_spellbooks/textures/item/wizard_boots.png",
+      "dimensions": [
+        16,
+        16
+      ],
+      "sha256": "7ba4c3a4d9a65a871e507f0422701018256e9bc5e3a576096c74abcbeb4f1265",
+      "alpha_histogram": {
+        "0": 214,
+        "255": 42
+      },
+      "bytes": 195
+    },
+    {
+      "resource": "assets/irons_spellbooks/textures/item/wizard_boots_overlay.png",
+      "dimensions": [
+        16,
+        16
+      ],
+      "sha256": "e7038d61278e10d8e50405b6014f34c950726a241c08b555a8b4bdd8c8e12339",
+      "alpha_histogram": {
+        "0": 208,
+        "255": 48
+      },
+      "bytes": 196
+    },
+    {
+      "resource": "assets/irons_spellbooks/textures/item/paladin_chestplate.png",
+      "dimensions": [
+        16,
+        16
+      ],
+      "sha256": "d658e460643d1611dfab07f677bf309567403f57c434e907165981bfae885836",
+      "alpha_histogram": {
+        "0": 78,
+        "255": 178
+      },
+      "bytes": 281
+    },
+    {
+      "resource": "assets/irons_spellbooks/textures/item/speed_boots.png",
+      "dimensions": [
+        16,
+        16
+      ],
+      "sha256": "154f5971b92fe7733008ae30323a925bb3c3934e95589474d4e368f868a250d2",
+      "alpha_histogram": {
+        "0": 156,
+        "255": 100
+      },
+      "bytes": 268
+    },
+    {
+      "resource": "assets/irons_spellbooks/textures/item/infernal_sorcerer_chestplate.png",
+      "dimensions": [
+        16,
+        16
+      ],
+      "sha256": "0ea929d7e6356afc9e4769189ba5d6768fd9ca3d2eb62ce9e9fa386f87e02390",
+      "alpha_histogram": {
+        "0": 58,
+        "255": 198
+      },
+      "bytes": 327
+    },
+    {
+      "resource": "assets/irons_spellbooks/textures/item/tarnished_crown.png",
+      "dimensions": [
+        16,
+        16
+      ],
+      "sha256": "37377d9e527dd0aeca752a49b8f1953960aebfd6626bcae1398b06919d0c3647",
+      "alpha_histogram": {
+        "0": 206,
+        "255": 50
+      },
+      "bytes": 2141
+    },
+    {
+      "resource": "assets/irons_spellbooks/textures/item/gold_crown.png",
+      "dimensions": [
+        16,
+        16
+      ],
+      "sha256": "fed91e271d5998525b3314a8db7a1e2570f4ad57d9d8c0bfa66fe90da9764031",
+      "alpha_histogram": {
+        "0": 206,
+        "255": 50
+      },
+      "bytes": 2442
+    }
+  ],
+  "excluded_models": [
+    {
+      "resource": "geo/battlemage_armor.geo.json",
+      "reason": "No installed wearable renderer references this resource; netherite_mage uses netherite_armor instead."
+    },
+    {
+      "resource": "geo/armor_stand.geo.json",
+      "reason": "Entity model, not a wearable armor renderer."
+    },
+    {
+      "resource": "geo/vanilla_armor.geo.json",
+      "reason": "No literal model reference found in installed wearable classes."
+    }
+  ],
+  "limits": [
+    "Read-only static inventory; no in-game test.",
+    "The gray or neutral dye portions must remain compatible with runtime tint; tint is not a separate wearable PNG.",
+    "Replacing body atlases does not recolor inventory icons, capes, or similar-looking mob/entity skins.",
+    "bone_crown.png and test_layer_1.png have no references in installed class literals and no corresponding registered wearable; excluded from active work.",
+    "Generator guides are exact 12x nearest enlargement, alpha-zero pixels filled magenta; native masks preserve original alpha."
+  ]
+}

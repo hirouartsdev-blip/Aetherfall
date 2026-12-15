@@ -1,0 +1,153 @@
+Compiled from "ElasticTetherSpell.java"
+public class com.ironsable.spells.ElasticTetherSpell extends io.redspace.ironsspellbooks.api.spells.AbstractSpell {
+  private static final net.minecraft.resources.ResourceLocation SPELL_ID;
+
+  private static final int DURATION_TICKS;
+
+  private static final int SELECTION_TICKS;
+
+  private static final double BASE_REACH;
+
+  private static final double REACH_PER_LEVEL;
+
+  private static final double COOLDOWN_SECONDS;
+
+  private final io.redspace.ironsspellbooks.api.config.DefaultConfig defaultConfig;
+
+  public com.ironsable.spells.ElasticTetherSpell();
+    Code:
+       0: aload_0
+       1: invokespecial #1                  // Method io/redspace/ironsspellbooks/api/spells/AbstractSpell."<init>":()V
+       4: aload_0
+       5: new           #7                  // class io/redspace/ironsspellbooks/api/config/DefaultConfig
+       8: dup
+       9: invokespecial #9                  // Method io/redspace/ironsspellbooks/api/config/DefaultConfig."<init>":()V
+      12: getstatic     #10                 // Field io/redspace/ironsspellbooks/api/spells/SpellRarity.RARE:Lio/redspace/ironsspellbooks/api/spells/SpellRarity;
+      15: invokevirtual #16                 // Method io/redspace/ironsspellbooks/api/config/DefaultConfig.setMinRarity:(Lio/redspace/ironsspellbooks/api/spells/SpellRarity;)Lio/redspace/ironsspellbooks/api/config/DefaultConfig;
+      18: getstatic     #20                 // Field io/redspace/ironsspellbooks/api/registry/SchoolRegistry.ENDER_RESOURCE:Lnet/minecraft/resources/ResourceLocation;
+      21: invokevirtual #26                 // Method io/redspace/ironsspellbooks/api/config/DefaultConfig.setSchoolResource:(Lnet/minecraft/resources/ResourceLocation;)Lio/redspace/ironsspellbooks/api/config/DefaultConfig;
+      24: bipush        6
+      26: invokevirtual #30                 // Method io/redspace/ironsspellbooks/api/config/DefaultConfig.setMaxLevel:(I)Lio/redspace/ironsspellbooks/api/config/DefaultConfig;
+      29: ldc2_w        #36                 // double 1.5d
+      32: invokevirtual #38                 // Method io/redspace/ironsspellbooks/api/config/DefaultConfig.setCooldownSeconds:(D)Lio/redspace/ironsspellbooks/api/config/DefaultConfig;
+      35: invokevirtual #42                 // Method io/redspace/ironsspellbooks/api/config/DefaultConfig.build:()Lio/redspace/ironsspellbooks/api/config/DefaultConfig;
+      38: putfield      #46                 // Field defaultConfig:Lio/redspace/ironsspellbooks/api/config/DefaultConfig;
+      41: aload_0
+      42: iconst_3
+      43: putfield      #50                 // Field manaCostPerLevel:I
+      46: aload_0
+      47: bipush        7
+      49: putfield      #54                 // Field baseSpellPower:I
+      52: aload_0
+      53: iconst_2
+      54: putfield      #57                 // Field spellPowerPerLevel:I
+      57: aload_0
+      58: iconst_0
+      59: putfield      #60                 // Field castTime:I
+      62: aload_0
+      63: bipush        22
+      65: putfield      #63                 // Field baseManaCost:I
+      68: return
+
+  public net.minecraft.resources.ResourceLocation getSpellResource();
+    Code:
+       0: getstatic     #66                 // Field SPELL_ID:Lnet/minecraft/resources/ResourceLocation;
+       3: areturn
+
+  public io.redspace.ironsspellbooks.api.config.DefaultConfig getDefaultConfig();
+    Code:
+       0: aload_0
+       1: getfield      #46                 // Field defaultConfig:Lio/redspace/ironsspellbooks/api/config/DefaultConfig;
+       4: areturn
+
+  public io.redspace.ironsspellbooks.api.spells.CastType getCastType();
+    Code:
+       0: getstatic     #69                 // Field io/redspace/ironsspellbooks/api/spells/CastType.INSTANT:Lio/redspace/ironsspellbooks/api/spells/CastType;
+       3: areturn
+
+  public void onCast(net.minecraft.world.level.Level, int, net.minecraft.world.entity.LivingEntity, io.redspace.ironsspellbooks.api.spells.CastSource, io.redspace.ironsspellbooks.api.magic.MagicData);
+    Code:
+       0: aload_1
+       1: instanceof    #75                 // class net/minecraft/server/level/ServerLevel
+       4: ifeq          35
+       7: aload_1
+       8: checkcast     #75                 // class net/minecraft/server/level/ServerLevel
+      11: astore        6
+      13: aload_3
+      14: invokestatic  #77                 // Method com/ironsable/spells/GlueBonds.isLinked:(Lnet/minecraft/world/entity/LivingEntity;)Z
+      17: ifeq          27
+      20: aload_3
+      21: invokestatic  #83                 // Method com/ironsable/spells/GlueBonds.cut:(Lnet/minecraft/world/entity/LivingEntity;)V
+      24: goto          35
+      27: aload_0
+      28: aload         6
+      30: aload_3
+      31: iload_2
+      32: invokevirtual #87                 // Method aimAndStick:(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/LivingEntity;I)V
+      35: aload_0
+      36: aload_1
+      37: iload_2
+      38: aload_3
+      39: aload         4
+      41: aload         5
+      43: invokespecial #91                 // Method io/redspace/ironsspellbooks/api/spells/AbstractSpell.onCast:(Lnet/minecraft/world/level/Level;ILnet/minecraft/world/entity/LivingEntity;Lio/redspace/ironsspellbooks/api/spells/CastSource;Lio/redspace/ironsspellbooks/api/magic/MagicData;)V
+      46: return
+
+  private void aimAndStick(net.minecraft.server.level.ServerLevel, net.minecraft.world.entity.LivingEntity, int);
+    Code:
+       0: ldc2_w        #95                 // double 60.0d
+       3: ldc2_w        #97                 // double 20.0d
+       6: iload_3
+       7: iconst_1
+       8: isub
+       9: i2d
+      10: dmul
+      11: dadd
+      12: dstore        4
+      14: aload_1
+      15: aload_2
+      16: dload         4
+      18: iconst_1
+      19: invokestatic  #99                 // Method com/ironsable/spells/SpellAim.pick:(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/LivingEntity;DZ)Lcom/ironsable/spells/SpellAim$Target;
+      22: astore        6
+      24: aload         6
+      26: invokevirtual #105                // Method com/ironsable/spells/SpellAim$Target.isSolid:()Z
+      29: ifne          33
+      32: return
+      33: aload         6
+      35: invokevirtual #111                // Method com/ironsable/spells/SpellAim$Target.body:()Ldev/ryanhcode/sable/sublevel/ServerSubLevel;
+      38: ifnonnull     52
+      41: aload         6
+      43: invokevirtual #115                // Method com/ironsable/spells/SpellAim$Target.point:()Lnet/minecraft/world/phys/Vec3;
+      46: invokestatic  #119                // Method com/ironsable/spells/GlueBonds$Anchor.onWorld:(Lnet/minecraft/world/phys/Vec3;)Lcom/ironsable/spells/GlueBonds$Anchor;
+      49: goto          65
+      52: aload         6
+      54: invokevirtual #111                // Method com/ironsable/spells/SpellAim$Target.body:()Ldev/ryanhcode/sable/sublevel/ServerSubLevel;
+      57: aload         6
+      59: invokevirtual #115                // Method com/ironsable/spells/SpellAim$Target.point:()Lnet/minecraft/world/phys/Vec3;
+      62: invokestatic  #125                // Method com/ironsable/spells/GlueBonds$Anchor.onBody:(Ldev/ryanhcode/sable/sublevel/ServerSubLevel;Lnet/minecraft/world/phys/Vec3;)Lcom/ironsable/spells/GlueBonds$Anchor;
+      65: astore        7
+      67: aload_2
+      68: invokestatic  #129                // Method com/ironsable/spells/GlueBonds.hasSelection:(Lnet/minecraft/world/entity/LivingEntity;)Z
+      71: ifeq          87
+      74: aload_2
+      75: aload         7
+      77: sipush        160
+      80: invokestatic  #132                // Method com/ironsable/spells/GlueBonds.link:(Lnet/minecraft/world/entity/LivingEntity;Lcom/ironsable/spells/GlueBonds$Anchor;I)Z
+      83: pop
+      84: goto          97
+      87: aload_1
+      88: aload_2
+      89: aload         7
+      91: sipush        400
+      94: invokestatic  #136                // Method com/ironsable/spells/GlueBonds.select:(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/LivingEntity;Lcom/ironsable/spells/GlueBonds$Anchor;I)V
+      97: return
+
+  static {};
+    Code:
+       0: ldc           #142                // String ironsable
+       2: ldc           #144                // String elastic_tether
+       4: invokestatic  #146                // Method net/minecraft/resources/ResourceLocation.fromNamespaceAndPath:(Ljava/lang/String;Ljava/lang/String;)Lnet/minecraft/resources/ResourceLocation;
+       7: putstatic     #66                 // Field SPELL_ID:Lnet/minecraft/resources/ResourceLocation;
+      10: return
+}

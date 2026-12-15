@@ -1,0 +1,28 @@
+# Default: 8
+# Range: 4 ~ 40
+warning_ticks = 8
+# Default: 4
+# Range: 3 ~ 20
+step_ticks = 4
+# Default: 2
+# Range: 1 ~ 8
+max_active_per_caster = 2
+# Default: 12.0
+# Range: 2.0 ~ 20.0
+maximum_path_blocks = 12.0
+# Default: 2.5
+# Range: 1.0 ~ 4.0
+maximum_spire_height = 2.5
+# Default: 2.5
+# Range: 0.5 ~ 4.0
+maximum_attack_radius = 2.5
+# Default: 5.0
+# Range: 0.0 ~ 20.0
+base_damage = 5.0
+# Default: 2.0
+# Range: 0.0 ~ 10.0
+damage_per_amplify = 2.0
+#Caps base spell damage before the native Ars equipment/perk and damage-event pipeline.
+# Default: 15.0
+# Range: 0.0 ~ 40.0
+maximum_base_damage = 15.0

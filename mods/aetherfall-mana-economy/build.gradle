@@ -1,0 +1,49 @@
+plugins { id 'java-library'; id 'net.neoforged.moddev' version '2.0.141' }
+group='dev.aetherfall'
+version='1.21.1-0.1.0'
+base.archivesName='aetherfall-mana-economy'
+java.toolchain.languageVersion=JavaLanguageVersion.of(21)
+java.withSourcesJar()
+repositories { mavenCentral() }
+dependencies {
+    implementation fileTree(dir:providers.gradleProperty('modDepsDir').getOrElse('local-mods'),include:['*.jar'])
+    testImplementation platform('org.junit:junit-bom:5.11.4')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testImplementation 'com.google.code.gson:gson:2.10.1'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+sourceSets {
+    smoke { compileClasspath+=sourceSets.main.output+sourceSets.main.compileClasspath;runtimeClasspath+=sourceSets.main.output+sourceSets.main.runtimeClasspath }
+    clientcheck { compileClasspath+=sourceSets.main.output+sourceSets.main.compileClasspath;runtimeClasspath+=sourceSets.main.output+sourceSets.main.runtimeClasspath }
+}
+neoForge {
+    version='21.1.259'
+    mods { aetherfall_mana { sourceSet sourceSets.main };aetherfall_mana_smoke { sourceSet sourceSets.smoke };aetherfall_mana_clientcheck { sourceSet sourceSets.clientcheck } }
+    runs {
+        smoke { server();gameDirectory=file('run-smoke');programArguments.addAll('--nogui');jvmArgument '-Xmx8G';systemProperty 'aetherfall.mana.baseline',providers.gradleProperty('baseline').getOrElse('false');systemProperty 'aetherfall.mana.testMode','true';loadedMods=[mods.aetherfall_mana,mods.aetherfall_mana_smoke] }
+        client { client();gameDirectory=file('run-client');loadedMods=[mods.aetherfall_mana] }
+        clientCheck { client();gameDirectory=file('run-client-check');jvmArgument '-Xmx8G';programArguments.addAll('--width','640','--height','480','--quickPlaySingleplayer','world');systemProperty 'fml.earlyWindowControl','false';loadedMods=[mods.aetherfall_mana,mods.aetherfall_mana_clientcheck] }
+    }
+}
+tasks.named('runClientCheck').configure {
+    doFirst {
+        file('run-client-check').mkdirs();delete file('run-client-check/CLIENT-PASS.txt'),file('run-client-check/CLIENT-FAIL.txt')
+        if(!file('run-client-check/saves/world/level.dat').exists())copy {from 'run-smoke/world';into 'run-client-check/saves/world';exclude 'session.lock'}
+        if(!file('run-client-check/config').exists())copy {from 'run-smoke/config';into 'run-client-check/config'}
+        file('run-client-check/options.txt').text='lang:pt_br\nonboardAccessibility:false\nguiScale:2\nmaxFps:30\nrenderDistance:2\nsimulationDistance:5\npauseOnLostFocus:false\n'
+    }
+    doLast {if(!file('run-client-check/CLIENT-PASS.txt').exists())throw new GradleException('Client acceptance did not pass; inspect run-client-check/CLIENT-FAIL.txt and logs/latest.log')}
+}
+tasks.withType(JavaCompile).configureEach { options.encoding='UTF-8' }
+tasks.named('test',Test) { useJUnitPlatform() }
+tasks.named('processResources',ProcessResources) { inputs.property('version',project.version);filesMatching('META-INF/neoforge.mods.toml') { expand(version:project.version) } }
+tasks.named('runSmoke').configure {
+    doFirst {
+        file('run-smoke').mkdirs();file('run-smoke/eula.txt').text='eula=true\n'
+        delete file('run-smoke/MANA-FAIL.txt'),file('run-smoke/MANA-BASELINE-PASS.txt'),file('run-smoke/MANA-PASS.txt')
+        file('run-smoke/server.properties').text='server-ip=127.0.0.1\nserver-port=25583\nonline-mode=false\nlevel-type=minecraft:flat\ngenerate-structures=false\nview-distance=2\nsimulation-distance=2\nspawn-protection=0\n'
+        if(!file('run-smoke/config').exists())copy {from 'C:/Users/Alan/curseforge/minecraft/Instances/Aetherfall 2.0/config';into 'run-smoke/config'}
+        if(!file('run-smoke/defaultconfigs').exists())copy {from 'C:/Users/Alan/curseforge/minecraft/Instances/Aetherfall 2.0/defaultconfigs';into 'run-smoke/defaultconfigs'}
+    }
+    doLast {if(file('run-smoke/MANA-FAIL.txt').exists()||!(file('run-smoke/MANA-PASS.txt').exists()||file('run-smoke/MANA-BASELINE-PASS.txt').exists()))throw new GradleException('Mana isolated checks did not pass; inspect run-smoke/MANA-FAIL.txt and logs/latest.log')}
+}

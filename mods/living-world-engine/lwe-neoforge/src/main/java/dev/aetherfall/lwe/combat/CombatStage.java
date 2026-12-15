@@ -152,6 +152,15 @@ public final class CombatStage {
      * Pillager com besta). Começam a 24 blocos, em duas filas de espadas e os atiradores atrás.
      */
     public static List<Side> battle(ServerLevel level, Vec3 center) {
+        return battle(level, center, false);
+    }
+
+    /**
+     * A mesma batalha, com os exércitos a 50 blocos (eles se enxergam até 70 em campo aberto). Com {@code mages}, um
+     * mago de cada lado: o Villager é golemante (desperta o Golem da Natureza do Aether Golems) e o Pillager lança o
+     * Zoltraak (raio do Aether Golems). Precisa do Iron's Spells e do Aether Golems; sem eles, os magos usam o que têm.
+     */
+    public static List<Side> battle(ServerLevel level, Vec3 center, boolean mages) {
         long now = level.getGameTime();
         war(GUILD, LEGION, now);
         Settlement v = camp(level, GUILD, center.add(-40, 0, 0), "Vila da Encenação", SettlementTier.VILLAGE);
@@ -164,14 +173,15 @@ public final class CombatStage {
             String sword = side == 0 ? "guard" : "soldier", shooter = side == 0 ? "guard" : "scout";
             List<CivilianBody> out = side == 0 ? vs : ps;
             for (int i = 0; i < 10; i++) {
-                double x = center.x + dir * (12 + (i / 5) * 2), z = center.z + (i % 5 - 2) * 2;
+                double x = center.x + dir * (25 + (i / 5) * 2), z = center.z + (i % 5 - 2) * 2;
                 // O primeiro tem mais experiência: é o líder (patente maior), sem passar de Soldado (arma de uma mão).
                 out.add(fighter(level, home, species, sword, ground(level, x, z), i == 0 ? 5 : 0, false));
             }
             // Atiradores num pequeno morro atrás das espadas: atiram de cima, por cima da parede.
-            hill(level, center.x + dir * 18, center.z, dir);
+            hill(level, center.x + dir * 31, center.z, dir);
             for (int i = 0; i < 5; i++)
-                out.add(fighter(level, home, species, shooter, ground(level, center.x + dir * 18.5, center.z + (i - 2) * 2.5), 0, true));
+                out.add(fighter(level, home, species, shooter, ground(level, center.x + dir * 31.5, center.z + (i - 2) * 2.5), 0, true));
+            if (mages) out.add(mage(level, home, side == 0, ground(level, center.x + dir * 28.5, center.z + 6)));
         }
         hold(level, vs, ps, 60);
         return List.of(new Side(v, vs), new Side(p, ps));
@@ -199,6 +209,22 @@ public final class CombatStage {
         gs.add(fighter(level, g, Key.lwe("ogre"), "warrior", ground(level, center.x + 15, center.z + 3), 4));
         hold(level, vs, gs, 60);
         return List.of(new Side(v, vs), new Side(g, gs));
+    }
+
+    /**
+     * Mago da encenação, grau Mago (arcana 50). Villager: golemante, com 2 Sementes Ancestrais no estoque da vila.
+     * Pillager (evocador): sabe o Zoltraak.
+     */
+    static CivilianBody mage(ServerLevel level, Settlement home, boolean golemancer, Vec3 at) {
+        Key species = Key.lwe(golemancer ? "villager" : "illager");
+        CivilianBody b = fighter(level, home, species, golemancer ? "mage" : "evoker", at, 0);
+        b.persona().ifPresent(p -> {
+            p.grimoire().addArcana(50);
+            if (golemancer) home.stockpile().add(Key.of("aethergolems", "ancient_seed"), 2);
+            else p.grimoire().learn("aethergolems:zoltraak");
+        });
+        b.equipNow();
+        return b;
     }
 
     /** Blocos postos pela encenação (o {@link #clear} tira). */

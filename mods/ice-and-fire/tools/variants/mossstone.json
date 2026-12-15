@@ -1,0 +1,471 @@
+{
+    "id":  "mossstone",
+    "name":  "Dragão Ancião da Selva",
+    "base":  "fire",
+    "baseColor":  "gray",
+    "palette":  [
+                    [
+                        0,
+                        60,
+                        60,
+                        54
+                    ],
+                    [
+                        0.35,
+                        104,
+                        102,
+                        92
+                    ],
+                    [
+                        0.7,
+                        150,
+                        146,
+                        134
+                    ],
+                    [
+                        1,
+                        196,
+                        192,
+                        178
+                    ]
+                ],
+    "contrast":  1.0,
+    "speckle":  "000000",
+    "speckleDensity":  0,
+    "groove":  {
+                   "deep":  "1E2A16",
+                   "edge":  "4A5A34",
+                   "threshold":  0.12,
+                   "strength":  0.55
+               },
+    "mossOverlay":  {
+                        "sprite":  "moss_block",
+                        "coverage":  0.55
+                    },
+    "addonPalette":  [
+                         [
+                             0,
+                             60,
+                             60,
+                             54
+                         ],
+                         [
+                             1,
+                             150,
+                             146,
+                             134
+                         ]
+                     ],
+    "hide":  [
+
+             ],
+    "addons":  [
+                   {
+                       "name":  "rootsNeck2A",
+                       "parent":  "Neck2",
+                       "pos":  [
+                                   0.8,
+                                   2.3,
+                                   -2
+                               ],
+                       "off":  [
+                                   0,
+                                   0,
+                                   -1.5
+                               ],
+                       "dim":  [
+                                   0,
+                                   6,
+                                   3
+                               ],
+                       "rot":  [
+                                   0,
+                                   45,
+                                   0
+                               ],
+                       "sprite":  "hanging_roots",
+                       "uv":  [
+                                  0,
+                                  0
+                              ]
+                   },
+                   {
+                       "name":  "rootsNeck2B",
+                       "parent":  "Neck2",
+                       "pos":  [
+                                   -0.8,
+                                   2.3,
+                                   -1
+                               ],
+                       "off":  [
+                                   0,
+                                   0,
+                                   -1.5
+                               ],
+                       "dim":  [
+                                   0,
+                                   6,
+                                   3
+                               ],
+                       "rot":  [
+                                   0,
+                                   -45,
+                                   0
+                               ],
+                       "sprite":  "hanging_roots",
+                       "uv":  [
+                                  6,
+                                  0
+                              ]
+                   },
+                   {
+                       "name":  "rootsNeck3A",
+                       "parent":  "Neck3",
+                       "pos":  [
+                                   0,
+                                   2.4,
+                                   -4
+                               ],
+                       "off":  [
+                                   0,
+                                   0,
+                                   -1.5
+                               ],
+                       "dim":  [
+                                   0,
+                                   5,
+                                   3
+                               ],
+                       "rot":  [
+                                   0,
+                                   45,
+                                   0
+                               ],
+                       "sprite":  "hanging_roots",
+                       "uv":  [
+                                  12,
+                                  0
+                              ]
+                   },
+                   {
+                       "name":  "rootsNeck3B",
+                       "parent":  "Neck3",
+                       "pos":  [
+                                   0,
+                                   2.4,
+                                   -4
+                               ],
+                       "off":  [
+                                   0,
+                                   0,
+                                   -1.5
+                               ],
+                       "dim":  [
+                                   0,
+                                   5,
+                                   3
+                               ],
+                       "rot":  [
+                                   0,
+                                   -45,
+                                   0
+                               ],
+                       "sprite":  "hanging_roots",
+                       "uv":  [
+                                  18,
+                                  0
+                              ]
+                   },
+                   {
+                       "name":  "rootsJawA",
+                       "parent":  "Jaw",
+                       "pos":  [
+                                   0,
+                                   0.6,
+                                   -3
+                               ],
+                       "off":  [
+                                   0,
+                                   0,
+                                   -1
+                               ],
+                       "dim":  [
+                                   0,
+                                   4,
+                                   2
+                               ],
+                       "rot":  [
+                                   0,
+                                   45,
+                                   0
+                               ],
+                       "sprite":  "hanging_roots",
+                       "uv":  [
+                                  24,
+                                  0
+                              ]
+                   },
+                   {
+                       "name":  "rootsJawB",
+                       "parent":  "Jaw",
+                       "pos":  [
+                                   0,
+                                   0.6,
+                                   -3
+                               ],
+                       "off":  [
+                                   0,
+                                   0,
+                                   -1
+                               ],
+                       "dim":  [
+                                   0,
+                                   4,
+                                   2
+                               ],
+                       "rot":  [
+                                   0,
+                                   -45,
+                                   0
+                               ],
+                       "sprite":  "hanging_roots",
+                       "uv":  [
+                                  28,
+                                  0
+                              ]
+                   },
+                   {
+                       "name":  "rootsBelly",
+                       "parent":  "BodyLower",
+                       "pos":  [
+                                   -2.5,
+                                   4.5,
+                                   2
+                               ],
+                       "off":  [
+                                   0,
+                                   0,
+                                   -1.5
+                               ],
+                       "dim":  [
+                                   0,
+                                   4,
+                                   3
+                               ],
+                       "rot":  [
+                                   0,
+                                   -45,
+                                   0
+                               ],
+                       "sprite":  "hanging_roots",
+                       "uv":  [
+                                  32,
+                                  0
+                              ]
+                   },
+                   {
+                       "name":  "azaleaBack",
+                       "parent":  "BodyUpper",
+                       "pos":  [
+                                   0.8,
+                                   -1.8,
+                                   4.5
+                               ],
+                       "off":  [
+                                   -1.5,
+                                   -2,
+                                   -1.5
+                               ],
+                       "dim":  [
+                                   3,
+                                   2,
+                                   3
+                               ],
+                       "rot":  [
+                                   0,
+                                   15,
+                                   0
+                               ],
+                       "sprite":  "flowering_azalea_leaves",
+                       "uv":  [
+                                  38,
+                                  0
+                              ]
+                   },
+                   {
+                       "name":  "azaleaNeck",
+                       "parent":  "Neck1",
+                       "pos":  [
+                                   0,
+                                   -2,
+                                   -3
+                               ],
+                       "off":  [
+                                   -1,
+                                   -2,
+                                   -1
+                               ],
+                       "dim":  [
+                                   2,
+                                   2,
+                                   2
+                               ],
+                       "rot":  [
+                                   0,
+                                   0,
+                                   0
+                               ],
+                       "sprite":  "azalea_leaves",
+                       "uv":  [
+                                  50,
+                                  0
+                              ]
+                   },
+                   {
+                       "name":  "azaleaTail",
+                       "parent":  "Tail1",
+                       "pos":  [
+                                   0,
+                                   -2,
+                                   3.5
+                               ],
+                       "off":  [
+                                   -1,
+                                   -2,
+                                   -1.5
+                               ],
+                       "dim":  [
+                                   2,
+                                   2,
+                                   3
+                               ],
+                       "rot":  [
+                                   0,
+                                   0,
+                                   0
+                               ],
+                       "sprite":  "azalea_leaves",
+                       "uv":  [
+                                  0,
+                                  9
+                              ]
+                   },
+                   {
+                       "name":  "petalsBack",
+                       "parent":  "BodyLower",
+                       "pos":  [
+                                   -0.8,
+                                   -1.56,
+                                   3
+                               ],
+                       "off":  [
+                                   -2,
+                                   0,
+                                   -2
+                               ],
+                       "dim":  [
+                                   4,
+                                   0,
+                                   4
+                               ],
+                       "rot":  [
+                                   0,
+                                   20,
+                                   0
+                               ],
+                       "sprite":  "pink_petals",
+                       "uv":  [
+                                  10,
+                                  9
+                              ]
+                   },
+                   {
+                       "name":  "petalsNeck",
+                       "parent":  "Neck1",
+                       "pos":  [
+                                   0.3,
+                                   -2.06,
+                                   -2.5
+                               ],
+                       "off":  [
+                                   -1.5,
+                                   0,
+                                   -1.5
+                               ],
+                       "dim":  [
+                                   3,
+                                   0,
+                                   3
+                               ],
+                       "rot":  [
+                                   0,
+                                   -30,
+                                   0
+                               ],
+                       "sprite":  "pink_petals",
+                       "uv":  [
+                                  26,
+                                  9
+                              ]
+                   },
+                   {
+                       "name":  "rootsChestA",
+                       "parent":  "BodyUpper",
+                       "pos":  [
+                                   0,
+                                   5.2,
+                                   1.5
+                               ],
+                       "off":  [
+                                   0,
+                                   0,
+                                   -1
+                               ],
+                       "dim":  [
+                                   0,
+                                   3,
+                                   2
+                               ],
+                       "rot":  [
+                                   0,
+                                   45,
+                                   0
+                               ],
+                       "sprite":  "hanging_roots",
+                       "uv":  [
+                                  38,
+                                  9
+                              ]
+                   },
+                   {
+                       "name":  "rootsChestB",
+                       "parent":  "BodyUpper",
+                       "pos":  [
+                                   0,
+                                   5.2,
+                                   1.5
+                               ],
+                       "off":  [
+                                   0,
+                                   0,
+                                   -1
+                               ],
+                       "dim":  [
+                                   0,
+                                   3,
+                                   2
+                               ],
+                       "rot":  [
+                                   0,
+                                   -45,
+                                   0
+                               ],
+                       "sprite":  "hanging_roots",
+                       "uv":  [
+                                  42,
+                                  9
+                              ]
+                   }
+               ],
+    "addonTextureSize":  64
+}

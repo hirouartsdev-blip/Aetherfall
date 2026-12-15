@@ -1,0 +1,31 @@
+{
+  "id": "arcanum_visual_bridge:agility_landing_1",
+  "bonuses": [
+    {
+      "operation": 1,
+      "damage_condition": {
+        "type": "skilltree:fall"
+      },
+      "amount": -0.02,
+      "type": "skilltree:damage_taken"
+    }
+  ],
+  "requirements": [],
+  "directConnections": [
+    "arcanum_visual_bridge:exp_arcanum_agility_5_3",
+    "arcanum_visual_bridge:exp_arcanum_agility_5_6",
+    "arcanum_visual_bridge:exp_arcanum_agility_5_8"
+  ],
+  "longConnections": [],
+  "oneWayConnections": [],
+  "tags": [],
+  "backgroundTexture": "skilltree:textures/icons/background/lesser.png",
+  "iconTexture": "arcanum:textures/skill_tree/icons/stability.png",
+  "borderTexture": "skilltree:textures/tooltip/lesser.png",
+  "positionX": -81.41,
+  "positionY": 47.0,
+  "buttonSize": 16,
+  "titleColor": "C9C77E",
+  "isStartingPoint": false,
+  "isAlwaysStartingPoint": false
+}

@@ -1,0 +1,1036 @@
+{
+  "format": "uranus-box-parts-v1",
+  "textureSize": [
+    128,
+    64
+  ],
+  "coordinateConvention": "Java model units: local translation, y down; Euler Z then Y then X; scaleChildren=true on body.",
+  "source": "D:\\ALTERA\u00c7\u00d5ES DE MODS\\mine magic\\aetherfall-fairy-remaster\\src\\main\\java\\dev\\aetherfall\\fairy\\client\\FairyGeometry.java",
+  "sourceSha256": "c427cb4343f469dcc5ff1b6c35e95fd177f290186b2de4d4e0c449a0e32daef3",
+  "parts": [
+    {
+      "name": "body",
+      "parent": null,
+      "position": [
+        0.0,
+        16.0,
+        0.0
+      ],
+      "rotationRadians": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.5,
+        0.5,
+        0.5
+      ],
+      "mirror": false,
+      "cubes": [
+        {
+          "origin": [
+            -4.0,
+            -12.0,
+            -2.0
+          ],
+          "size": [
+            8.0,
+            12.0,
+            4.0
+          ],
+          "inflate": 0.0,
+          "uv": [
+            0.0,
+            24.0
+          ]
+        }
+      ],
+      "uv": [
+        0.0,
+        24.0
+      ]
+    },
+    {
+      "name": "head",
+      "parent": "body",
+      "position": [
+        0.0,
+        -12.0,
+        0.0
+      ],
+      "rotationRadians": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "mirror": false,
+      "cubes": [
+        {
+          "origin": [
+            -4.0,
+            -8.0,
+            -4.0
+          ],
+          "size": [
+            8.0,
+            8.0,
+            8.0
+          ],
+          "inflate": 0.0,
+          "uv": [
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "uv": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "hair",
+      "parent": "head",
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotationRadians": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "mirror": false,
+      "cubes": [
+        {
+          "origin": [
+            -4.0,
+            -8.0,
+            -4.0
+          ],
+          "size": [
+            8.0,
+            8.0,
+            8.0
+          ],
+          "inflate": 0.25,
+          "uv": [
+            80.0,
+            32.0
+          ]
+        }
+      ],
+      "uv": [
+        80.0,
+        32.0
+      ]
+    },
+    {
+      "name": "neck",
+      "parent": "body",
+      "position": [
+        0.0,
+        -12.0,
+        0.0
+      ],
+      "rotationRadians": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "mirror": false,
+      "cubes": [],
+      "uv": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "rightArm",
+      "parent": "body",
+      "position": [
+        -5.5,
+        -10.0,
+        0.0
+      ],
+      "rotationRadians": [
+        0,
+        0,
+        0.08
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "mirror": false,
+      "cubes": [
+        {
+          "origin": [
+            -1.5,
+            -2.0,
+            -2.0
+          ],
+          "size": [
+            3.0,
+            12.0,
+            4.0
+          ],
+          "inflate": 0.0,
+          "uv": [
+            32.0,
+            24.0
+          ]
+        }
+      ],
+      "uv": [
+        32.0,
+        24.0
+      ]
+    },
+    {
+      "name": "leftArm",
+      "parent": "body",
+      "position": [
+        5.5,
+        -10.0,
+        0.0
+      ],
+      "rotationRadians": [
+        0,
+        0,
+        -0.08
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "mirror": true,
+      "cubes": [
+        {
+          "origin": [
+            -1.5,
+            -2.0,
+            -2.0
+          ],
+          "size": [
+            3.0,
+            12.0,
+            4.0
+          ],
+          "inflate": 0.0,
+          "uv": [
+            32.0,
+            24.0
+          ]
+        }
+      ],
+      "uv": [
+        32.0,
+        24.0
+      ]
+    },
+    {
+      "name": "rightLeg",
+      "parent": "body",
+      "position": [
+        -2.0,
+        0.0,
+        0.0
+      ],
+      "rotationRadians": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "mirror": false,
+      "cubes": [
+        {
+          "origin": [
+            -2.0,
+            0.0,
+            -2.0
+          ],
+          "size": [
+            4.0,
+            12.0,
+            4.0
+          ],
+          "inflate": 0.0,
+          "uv": [
+            56.0,
+            24.0
+          ]
+        }
+      ],
+      "uv": [
+        56.0,
+        24.0
+      ]
+    },
+    {
+      "name": "leftLeg",
+      "parent": "body",
+      "position": [
+        2.0,
+        0.0,
+        0.0
+      ],
+      "rotationRadians": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "mirror": true,
+      "cubes": [
+        {
+          "origin": [
+            -2.0,
+            0.0,
+            -2.0
+          ],
+          "size": [
+            4.0,
+            12.0,
+            4.0
+          ],
+          "inflate": 0.0,
+          "uv": [
+            56.0,
+            24.0
+          ]
+        }
+      ],
+      "uv": [
+        56.0,
+        24.0
+      ]
+    },
+    {
+      "name": "dress",
+      "parent": "body",
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotationRadians": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "mirror": false,
+      "cubes": [
+        {
+          "origin": [
+            -4.5,
+            0.0,
+            -2.5
+          ],
+          "size": [
+            9.0,
+            8.0,
+            5.0
+          ],
+          "inflate": 0.0,
+          "uv": [
+            0.0,
+            48.0
+          ]
+        }
+      ],
+      "uv": [
+        0.0,
+        48.0
+      ]
+    },
+    {
+      "name": "rightWing",
+      "parent": "body",
+      "position": [
+        -2.0,
+        -9.0,
+        2.0
+      ],
+      "rotationRadians": [
+        0.5235988,
+        -0.2617994,
+        1.7453293
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "mirror": false,
+      "cubes": [
+        {
+          "origin": [
+            -4.0,
+            -1,
+            0
+          ],
+          "size": [
+            8.0,
+            16.0,
+            0
+          ],
+          "inflate": 0,
+          "uv": [
+            48.0,
+            0.0
+          ]
+        }
+      ],
+      "uv": [
+        48.0,
+        0.0
+      ]
+    },
+    {
+      "name": "leftWing",
+      "parent": "body",
+      "position": [
+        2.0,
+        -9.0,
+        2.0
+      ],
+      "rotationRadians": [
+        0.5235988,
+        0.2617994,
+        -1.7453293
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "mirror": true,
+      "cubes": [
+        {
+          "origin": [
+            -4.0,
+            -1,
+            0
+          ],
+          "size": [
+            8.0,
+            16.0,
+            0
+          ],
+          "inflate": 0,
+          "uv": [
+            48.0,
+            0.0
+          ]
+        }
+      ],
+      "uv": [
+        48.0,
+        0.0
+      ]
+    },
+    {
+      "name": "rightWing2",
+      "parent": "body",
+      "position": [
+        -2.0,
+        -6.0,
+        2.0
+      ],
+      "rotationRadians": [
+        0.5235988,
+        -0.2617994,
+        1.0471976
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "mirror": false,
+      "cubes": [
+        {
+          "origin": [
+            -3.0,
+            -1,
+            0
+          ],
+          "size": [
+            6.0,
+            12.0,
+            0
+          ],
+          "inflate": 0,
+          "uv": [
+            80.0,
+            0.0
+          ]
+        }
+      ],
+      "uv": [
+        80.0,
+        0.0
+      ]
+    },
+    {
+      "name": "leftWing2",
+      "parent": "body",
+      "position": [
+        2.0,
+        -6.0,
+        2.0
+      ],
+      "rotationRadians": [
+        0.5235988,
+        0.2617994,
+        -1.0471976
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "mirror": true,
+      "cubes": [
+        {
+          "origin": [
+            -3.0,
+            -1,
+            0
+          ],
+          "size": [
+            6.0,
+            12.0,
+            0
+          ],
+          "inflate": 0,
+          "uv": [
+            80.0,
+            0.0
+          ]
+        }
+      ],
+      "uv": [
+        80.0,
+        0.0
+      ]
+    }
+  ],
+  "nativeFields": [
+    "body",
+    "dress",
+    "head",
+    "leftArm",
+    "leftLeg",
+    "leftWing",
+    "leftWing2",
+    "neck",
+    "rightArm",
+    "rightLeg",
+    "rightWing",
+    "rightWing2"
+  ],
+  "nativeEntityRenderScale": 0.55,
+  "runtimeTest": false,
+  "faceUvMapping": {
+    "sourceSize": [
+      1774,
+      887
+    ],
+    "sourceSha256": "a2b51910e0ac007d4ead73342d4b89563daf14ef84f78186182c33ebc3297ebb",
+    "rectangleConvention": "[left,top,right,bottom] source pixels; preserve native face orientation",
+    "parts": {
+      "head": {
+        "north": [
+          111,
+          111,
+          333,
+          222
+        ],
+        "south": [
+          333,
+          111,
+          444,
+          222
+        ],
+        "east": [
+          0,
+          111,
+          110,
+          222
+        ],
+        "west": [
+          0,
+          111,
+          110,
+          222
+        ],
+        "top": [
+          111,
+          0,
+          333,
+          110
+        ],
+        "bottom": [
+          111,
+          111,
+          333,
+          222
+        ]
+      },
+      "body": {
+        "north": [
+          111,
+          387,
+          223,
+          553
+        ],
+        "south": [
+          111,
+          387,
+          223,
+          553
+        ],
+        "east": [
+          22,
+          388,
+          76,
+          553
+        ],
+        "west": [
+          22,
+          388,
+          76,
+          553
+        ],
+        "top": [
+          60,
+          335,
+          111,
+          385
+        ],
+        "bottom": [
+          116,
+          488,
+          222,
+          507
+        ]
+      },
+      "hair": {
+        "north": [
+          1650,
+          800,
+          1651,
+          801
+        ],
+        "south": [
+          335,
+          112,
+          442,
+          220
+        ],
+        "east": [
+          335,
+          112,
+          442,
+          220
+        ],
+        "west": [
+          335,
+          112,
+          442,
+          220
+        ],
+        "top": [
+          112,
+          1,
+          221,
+          109
+        ],
+        "bottom": [
+          1650,
+          800,
+          1651,
+          801
+        ]
+      },
+      "leftArm": {
+        "north": [
+          431,
+          389,
+          481,
+          550
+        ],
+        "south": [
+          431,
+          389,
+          481,
+          550
+        ],
+        "east": [
+          431,
+          389,
+          481,
+          550
+        ],
+        "west": [
+          431,
+          389,
+          481,
+          550
+        ],
+        "top": [
+          435,
+          390,
+          480,
+          438
+        ],
+        "bottom": [
+          435,
+          528,
+          480,
+          550
+        ]
+      },
+      "rightArm": {
+        "north": [
+          431,
+          389,
+          481,
+          550
+        ],
+        "south": [
+          431,
+          389,
+          481,
+          550
+        ],
+        "east": [
+          431,
+          389,
+          481,
+          550
+        ],
+        "west": [
+          431,
+          389,
+          481,
+          550
+        ],
+        "top": [
+          435,
+          390,
+          480,
+          438
+        ],
+        "bottom": [
+          435,
+          528,
+          480,
+          550
+        ]
+      },
+      "leftLeg": {
+        "north": [
+          787,
+          388,
+          839,
+          567
+        ],
+        "south": [
+          787,
+          388,
+          839,
+          567
+        ],
+        "east": [
+          787,
+          388,
+          839,
+          567
+        ],
+        "west": [
+          787,
+          388,
+          839,
+          567
+        ],
+        "top": [
+          788,
+          333,
+          839,
+          382
+        ],
+        "bottom": [
+          790,
+          540,
+          838,
+          566
+        ]
+      },
+      "rightLeg": {
+        "north": [
+          787,
+          388,
+          839,
+          567
+        ],
+        "south": [
+          787,
+          388,
+          839,
+          567
+        ],
+        "east": [
+          787,
+          388,
+          839,
+          567
+        ],
+        "west": [
+          787,
+          388,
+          839,
+          567
+        ],
+        "top": [
+          788,
+          333,
+          839,
+          382
+        ],
+        "bottom": [
+          790,
+          540,
+          838,
+          566
+        ]
+      },
+      "dress": {
+        "north": [
+          81,
+          723,
+          225,
+          851
+        ],
+        "south": [
+          304,
+          723,
+          443,
+          851
+        ],
+        "east": [
+          1,
+          724,
+          79,
+          851
+        ],
+        "west": [
+          1,
+          724,
+          79,
+          851
+        ],
+        "top": [
+          83,
+          666,
+          225,
+          718
+        ],
+        "bottom": [
+          227,
+          666,
+          320,
+          718
+        ]
+      },
+      "leftWing": {
+        "north": [
+          884,
+          266,
+          1085,
+          14
+        ],
+        "south": [
+          1085,
+          266,
+          884,
+          14
+        ],
+        "east": [
+          884,
+          266,
+          1085,
+          14
+        ],
+        "west": [
+          884,
+          266,
+          1085,
+          14
+        ],
+        "top": [
+          884,
+          266,
+          1085,
+          14
+        ],
+        "bottom": [
+          884,
+          266,
+          1085,
+          14
+        ]
+      },
+      "rightWing": {
+        "north": [
+          884,
+          266,
+          1085,
+          14
+        ],
+        "south": [
+          1085,
+          266,
+          884,
+          14
+        ],
+        "east": [
+          884,
+          266,
+          1085,
+          14
+        ],
+        "west": [
+          884,
+          266,
+          1085,
+          14
+        ],
+        "top": [
+          884,
+          266,
+          1085,
+          14
+        ],
+        "bottom": [
+          884,
+          266,
+          1085,
+          14
+        ]
+      },
+      "leftWing2": {
+        "north": [
+          924,
+          435,
+          1085,
+          252
+        ],
+        "south": [
+          1085,
+          435,
+          924,
+          252
+        ],
+        "east": [
+          924,
+          435,
+          1085,
+          252
+        ],
+        "west": [
+          924,
+          435,
+          1085,
+          252
+        ],
+        "top": [
+          924,
+          435,
+          1085,
+          252
+        ],
+        "bottom": [
+          924,
+          435,
+          1085,
+          252
+        ]
+      },
+      "rightWing2": {
+        "north": [
+          924,
+          435,
+          1085,
+          252
+        ],
+        "south": [
+          1085,
+          435,
+          924,
+          252
+        ],
+        "east": [
+          924,
+          435,
+          1085,
+          252
+        ],
+        "west": [
+          924,
+          435,
+          1085,
+          252
+        ],
+        "top": [
+          924,
+          435,
+          1085,
+          252
+        ],
+        "bottom": [
+          924,
+          435,
+          1085,
+          252
+        ]
+      }
+    }
+  },
+  "faceUvMappingSha256": "27210e0b6c40190352ef4db3189213796171505e036d08231a5782846d2c1d3c"
+}

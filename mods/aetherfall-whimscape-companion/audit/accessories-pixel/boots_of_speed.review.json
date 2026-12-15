@@ -1,0 +1,114 @@
+{
+  "name": "boots_of_speed",
+  "sourceJar": "C:\\Users\\Alan\\curseforge\\minecraft\\Instances\\Aetherfall 2.0\\mods\\irons_spellbooks-1.21.1-3.16.3.jar",
+  "model": "assets/irons_spellbooks/geo/boots_of_speed.geo.json",
+  "texture": "assets/irons_spellbooks/textures/models/armor/boots_of_speed.png",
+  "modelPath": "assets/irons_spellbooks/geo/boots_of_speed.geo.json",
+  "texturePath": "assets/irons_spellbooks/textures/models/armor/boots_of_speed.png",
+  "logicalAtlasSize": [
+    48,
+    48
+  ],
+  "pngSize": [
+    48,
+    48
+  ],
+  "bones": 14,
+  "cubes": 6,
+  "faces": 36,
+  "modelSha256": "2a7aee3fa509fba811b96ed5ebd5c98408bc5e885d9a723b50701eeb5ca89438",
+  "textureSha256": "250f4577b0722ce6c9b17bb796f0b37cc78fad44cc1f87dca529ee21ad1a8d23",
+  "dyeBones": [],
+  "defaultDye": null,
+  "activeRoots": [
+    "armorRightBoot",
+    "armorLeftBoot"
+  ],
+  "cape": null,
+  "capeIncludedInModelPreview": false,
+  "alphaHistogram": {
+    "0": 1674,
+    "255": 630
+  },
+  "protection": {
+    "rule": "Keep original transparent texels transparent. Component rectangles are guides, not masks; preserve listed pixels, not all pixels inside the rectangles.",
+    "scope": "Front-facing head quads overlapping the neutral wearer head region. No claim of animated occlusion parity.",
+    "nativePngSize": [
+      48,
+      48
+    ],
+    "protectedPixelCount": 0,
+    "protectedPixelsXY": [],
+    "headFrontFaces": []
+  },
+  "runtimeTest": false,
+  "generation": {
+    "tool": "built-in image_gen.imagegen",
+    "sourceOutput": "C:\\Users\\Alan\\.codex\\generated_images\\01a165d2-9f96-7593-b01f-21d3e43659b2\\exec-72409904-35be-44f8-93af-41b2cc310fd2.png",
+    "raw": "D:\\ALTERA\u00c7\u00d5ES DE MODS\\mine magic\\aetherfall-whimscape-companion\\generated\\accessories-pixel\\boots_of_speed-raw.png",
+    "rawSize": [
+      1254,
+      1254
+    ],
+    "native": "D:\\ALTERA\u00c7\u00d5ES DE MODS\\mine magic\\aetherfall-whimscape-companion\\generated\\accessories-pixel\\boots_of_speed-native.png",
+    "final": "D:\\ALTERA\u00c7\u00d5ES DE MODS\\mine magic\\aetherfall-whimscape-companion\\generated\\accessories-pixel\\boots_of_speed-final.png",
+    "resampling": "nearest, complete canvas; no crop/shift",
+    "artworkColorEdits": false
+  },
+  "nativeBeforeRestore": {
+    "sourceVisible": 630,
+    "missingVisible": 0,
+    "addedVisible": 0,
+    "sourceBoundsXYXY": [
+      0,
+      0,
+      48,
+      48
+    ],
+    "candidateBoundsXYXY": [
+      0,
+      0,
+      48,
+      48
+    ],
+    "bestIntegerAlphaOffsets": [
+      {
+        "dx": 0,
+        "dy": 0,
+        "iou": 1.0
+      },
+      {
+        "dx": -1,
+        "dy": 0,
+        "iou": 0.8467261904761905
+      },
+      {
+        "dx": 1,
+        "dy": 0,
+        "iou": 0.8246376811594203
+      },
+      {
+        "dx": -2,
+        "dy": 0,
+        "iou": 0.7670043415340086
+      },
+      {
+        "dx": 2,
+        "dy": 0,
+        "iou": 0.728021978021978
+      }
+    ]
+  },
+  "finalValidation": {
+    "nativeDimensionsEqual": true,
+    "alphaExact": true,
+    "missingVisible": 0,
+    "addedVisible": 0,
+    "changedVisibleRgbPixels": 630,
+    "visibleUniqueRgbColors": 265,
+    "sourceRgbFallbackPixels": 0,
+    "sha256": "c6ce958b5cf3232aec642330c77f53e84d80e358d4bb8f3e1923775db4cab3d1",
+    "runtimeTested": false,
+    "artReview": "pending visual review; metrics alone do not establish style fidelity or UV registration"
+  }
+}

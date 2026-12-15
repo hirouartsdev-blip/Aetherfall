@@ -1,0 +1,58 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "arcanum:item/robes/ice_chestplate_cloth",
+    "layer1": "arcanum:item/robes/ice_chestplate_detail",
+    "layer2": "arcanum:item/robes/ice_chestplate_fixed",
+    "layer3": "arcanum:item/robes/ice_chestplate_accessories"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "arcanum:main_dyed": 1
+      },
+      "model": "arcanum:item/ice_robe_chestplate_dyed_1"
+    },
+    {
+      "predicate": {
+        "arcanum:detail_dyed": 1
+      },
+      "model": "arcanum:item/ice_robe_chestplate_dyed_2"
+    },
+    {
+      "predicate": {
+        "arcanum:main_dyed": 1,
+        "arcanum:detail_dyed": 1
+      },
+      "model": "arcanum:item/ice_robe_chestplate_dyed_3"
+    },
+    {
+      "predicate": {
+        "arcanum:accessory_dyed": 1
+      },
+      "model": "arcanum:item/ice_robe_chestplate_accessory_dyed"
+    },
+    {
+      "predicate": {
+        "arcanum:main_dyed": 1,
+        "arcanum:accessory_dyed": 1
+      },
+      "model": "arcanum:item/ice_robe_chestplate_dyed_5"
+    },
+    {
+      "predicate": {
+        "arcanum:detail_dyed": 1,
+        "arcanum:accessory_dyed": 1
+      },
+      "model": "arcanum:item/ice_robe_chestplate_dyed_6"
+    },
+    {
+      "predicate": {
+        "arcanum:main_dyed": 1,
+        "arcanum:detail_dyed": 1,
+        "arcanum:accessory_dyed": 1
+      },
+      "model": "arcanum:item/ice_robe_chestplate_dyed_7"
+    }
+  ]
+}

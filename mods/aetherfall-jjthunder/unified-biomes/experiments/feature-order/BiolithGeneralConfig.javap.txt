@@ -1,0 +1,117 @@
+Compiled from "BiolithGeneralConfig.java"
+public class com.terraformersmc.biolith.impl.config.BiolithGeneralConfig {
+  private boolean enableCommands;
+
+  private boolean forceResilientFeatureIndexer;
+
+  private int overworldReplacementScale;
+
+  private int netherReplacementScale;
+
+  private int endReplacementScale;
+
+  public com.terraformersmc.biolith.impl.config.BiolithGeneralConfig();
+    Code:
+       0: aload_0
+       1: invokespecial #16                 // Method java/lang/Object."<init>":()V
+       4: aload_0
+       5: iconst_1
+       6: putfield      #18                 // Field enableCommands:Z
+       9: aload_0
+      10: iconst_0
+      11: putfield      #20                 // Field forceResilientFeatureIndexer:Z
+      14: aload_0
+      15: iconst_4
+      16: putfield      #22                 // Field overworldReplacementScale:I
+      19: aload_0
+      20: iconst_2
+      21: putfield      #24                 // Field netherReplacementScale:I
+      24: aload_0
+      25: iconst_1
+      26: putfield      #26                 // Field endReplacementScale:I
+      29: return
+
+  public boolean areCommandsEnabled();
+    Code:
+       0: aload_0
+       1: getfield      #18                 // Field enableCommands:Z
+       4: ireturn
+
+  public boolean forceResilientFeatureIndexer();
+    Code:
+       0: aload_0
+       1: getfield      #20                 // Field forceResilientFeatureIndexer:Z
+       4: ireturn
+
+  public int getOverworldReplacementScale();
+    Code:
+       0: aload_0
+       1: getfield      #22                 // Field overworldReplacementScale:I
+       4: iconst_1
+       5: if_icmplt     17
+       8: aload_0
+       9: getfield      #22                 // Field overworldReplacementScale:I
+      12: bipush        16
+      14: if_icmple     41
+      17: getstatic     #38                 // Field com/terraformersmc/biolith/impl/Biolith.LOGGER:Lorg/slf4j/Logger;
+      20: ldc           #40                 // String Biolith Overworld replacement noise scale is out of range; clamping to [1,16]...
+      22: invokeinterface #46,  2           // InterfaceMethod org/slf4j/Logger.warn:(Ljava/lang/String;)V
+      27: aload_0
+      28: aload_0
+      29: getfield      #22                 // Field overworldReplacementScale:I
+      32: iconst_1
+      33: bipush        16
+      35: invokestatic  #52                 // Method net/minecraft/util/Mth.clamp:(III)I
+      38: putfield      #22                 // Field overworldReplacementScale:I
+      41: aload_0
+      42: getfield      #22                 // Field overworldReplacementScale:I
+      45: ireturn
+
+  public int getNetherReplacementScale();
+    Code:
+       0: aload_0
+       1: getfield      #24                 // Field netherReplacementScale:I
+       4: iconst_1
+       5: if_icmplt     17
+       8: aload_0
+       9: getfield      #24                 // Field netherReplacementScale:I
+      12: bipush        16
+      14: if_icmple     41
+      17: getstatic     #38                 // Field com/terraformersmc/biolith/impl/Biolith.LOGGER:Lorg/slf4j/Logger;
+      20: ldc           #55                 // String Biolith Nether replacement noise scale is out of range; clamping to [1,16]...
+      22: invokeinterface #46,  2           // InterfaceMethod org/slf4j/Logger.warn:(Ljava/lang/String;)V
+      27: aload_0
+      28: aload_0
+      29: getfield      #24                 // Field netherReplacementScale:I
+      32: iconst_1
+      33: bipush        16
+      35: invokestatic  #52                 // Method net/minecraft/util/Mth.clamp:(III)I
+      38: putfield      #24                 // Field netherReplacementScale:I
+      41: aload_0
+      42: getfield      #24                 // Field netherReplacementScale:I
+      45: ireturn
+
+  public int getEndReplacementScale();
+    Code:
+       0: aload_0
+       1: getfield      #26                 // Field endReplacementScale:I
+       4: iconst_1
+       5: if_icmplt     17
+       8: aload_0
+       9: getfield      #26                 // Field endReplacementScale:I
+      12: bipush        16
+      14: if_icmple     41
+      17: getstatic     #38                 // Field com/terraformersmc/biolith/impl/Biolith.LOGGER:Lorg/slf4j/Logger;
+      20: ldc           #58                 // String Biolith End replacement noise scale is out of range; clamping to [1,16]...
+      22: invokeinterface #46,  2           // InterfaceMethod org/slf4j/Logger.warn:(Ljava/lang/String;)V
+      27: aload_0
+      28: aload_0
+      29: getfield      #26                 // Field endReplacementScale:I
+      32: iconst_1
+      33: bipush        16
+      35: invokestatic  #52                 // Method net/minecraft/util/Mth.clamp:(III)I
+      38: putfield      #26                 // Field endReplacementScale:I
+      41: aload_0
+      42: getfield      #26                 // Field endReplacementScale:I
+      45: ireturn
+}

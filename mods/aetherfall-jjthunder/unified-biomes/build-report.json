@@ -1,0 +1,2061 @@
+{
+  "artifact": "D:\\ALTERA\u00c7\u00d5ES DE MODS\\mine magic\\aetherfall-jjthunder\\unified-biomes\\build\\aetherfall-unified-world-1.21.1-0.2.1.jar",
+  "artifact_sha256": "7c3a91411cad73c36a48aa61baae62220c4a40621542c446fafd4f599afd8965",
+  "sources": [
+    {
+      "file": "BiomesOPlenty-neoforge-1.21.1-21.1.0.14.jar",
+      "mod_ids": [
+        "biomesoplenty"
+      ],
+      "sha256": "99e4edeacfd7c9b0992144988df4f190dcb7955a7cc1e7323715505b3579bc9b"
+    },
+    {
+      "file": "Terralith_1.21.x_v2.6.2.jar",
+      "mod_ids": [
+        "terralith"
+      ],
+      "sha256": "d38bd304897731b42f6c013cdc07e082e74411e80c74aabcee385251beb3b546"
+    },
+    {
+      "file": "regions-unexplored-0.6.2-neoforge-21.1.jar",
+      "mod_ids": [
+        "regions_unexplored"
+      ],
+      "sha256": "ccf32ed714f2724f54406b9e02a8d6f94d87dc5c72397bc39b3d6ed8f32412ea"
+    },
+    {
+      "file": "natures_spirit-2.2.5-1.21.1.jar",
+      "mod_ids": [
+        "natures_spirit"
+      ],
+      "sha256": "d6dcc323e389c2687bacec1457d677ef69be0f1d32ce08d448242c479e57b074"
+    },
+    {
+      "file": "dynamictrees-neoforge-1.21.1-1.7.2.jar",
+      "mod_ids": [
+        "dynamictrees"
+      ],
+      "sha256": "ef94737b99e68a0b489b56f901fcc71a3ac8e7a16e3a22ac8413c5f66df566f0"
+    },
+    {
+      "file": "DynamicTreesPlus-neoforge-1.21.1-1.3.2.jar",
+      "mod_ids": [
+        "dynamictreesplus"
+      ],
+      "sha256": "90d0404b3d312bdac8b1133b2ea296e1204d4660937dd37227083ce8ebb91bbf"
+    },
+    {
+      "file": "DenseTrees-1.21.1-8.2.0.jar",
+      "mod_ids": [
+        "densetrees"
+      ],
+      "sha256": "3cfa95c12fd555e7c01b43f60664a83e2ea237fff65ab5ff1c3ed9c77d6a208b"
+    },
+    {
+      "file": "DynamicTrees-DenseTrees-1.21.1-1.1.1.jar",
+      "mod_ids": [
+        "dense_dynamictrees"
+      ],
+      "sha256": "a1fe8cab8fa9f846257966f8daf281b4d086720e5029f02b89eaa2595efe1006"
+    },
+    {
+      "file": "dtbop-3.4.0.jar",
+      "mod_ids": [
+        "dtbop"
+      ],
+      "sha256": "a4daa50c3bcd78258ce2b4cb56d435c61c8e5ac2a66ff046facc83fe3a485da9"
+    },
+    {
+      "file": "dtru-1.1.2.jar",
+      "mod_ids": [
+        "dtru"
+      ],
+      "sha256": "cef23d6845196d9a35553eb025c49b1b5528df135d4dc619c0505ac14f668ea4"
+    },
+    {
+      "file": "dtterralith-1.3.0.jar",
+      "mod_ids": [
+        "dtterralith"
+      ],
+      "sha256": "a4e043b1c81b2a3a915c46339aedfd22e0364329283e75b6345bc8945c78a607"
+    },
+    {
+      "file": "Dynamic Trees for Nature's Spirit-1.21.1-neoforge-1.3.jar",
+      "mod_ids": [
+        "dtnatures_spirit"
+      ],
+      "sha256": "565b8cd4bb82afa23ce823e49665188621bbdd53139ed854f4772ca18b01d7e8"
+    },
+    {
+      "file": "dtquark-2.6.1.jar",
+      "mod_ids": [
+        "dtquark"
+      ],
+      "sha256": "f0fdb4762ff45fbc9edb24871595ebd13c1567084e07db8396daa78eaaf53fe2"
+    }
+  ],
+  "internal_mod_ids": [
+    "biomesoplenty",
+    "terralith",
+    "regions_unexplored",
+    "natures_spirit",
+    "dynamictrees",
+    "dynamictreesplus",
+    "densetrees",
+    "dense_dynamictrees",
+    "dtbop",
+    "dtru",
+    "dtterralith",
+    "dtnatures_spirit",
+    "dtquark",
+    "aetherfall_jjthunder"
+  ],
+  "palette_sizes": {
+    "alpine": 34,
+    "savanna": 23,
+    "forest": 38,
+    "meadow": 52,
+    "tropical": 15,
+    "wetland": 12,
+    "coast": 6,
+    "cold": 36,
+    "desert": 18,
+    "fungal": 2,
+    "conifer": 18,
+    "badlands": 8,
+    "cave": 16,
+    "ocean": 2
+  },
+  "resource_collisions": [
+    {
+      "path": "data/c/tags/worldgen/biome/has_wolf_variant/ashen.json",
+      "source": "Terralith_1.21.x_v2.6.2.jar"
+    },
+    {
+      "path": "data/c/tags/worldgen/biome/has_wolf_variant/black.json",
+      "source": "Terralith_1.21.x_v2.6.2.jar"
+    },
+    {
+      "path": "data/c/tags/worldgen/biome/has_wolf_variant/chestnut.json",
+      "source": "Terralith_1.21.x_v2.6.2.jar"
+    },
+    {
+      "path": "data/c/tags/worldgen/biome/has_wolf_variant/pale.json",
+      "source": "Terralith_1.21.x_v2.6.2.jar"
+    },
+    {
+      "path": "data/c/tags/worldgen/biome/has_wolf_variant/rusty.json",
+      "source": "Terralith_1.21.x_v2.6.2.jar"
+    },
+    {
+      "path": "data/c/tags/worldgen/biome/has_wolf_variant/snowy.json",
+      "source": "Terralith_1.21.x_v2.6.2.jar"
+    },
+    {
+      "path": "data/c/tags/worldgen/biome/has_wolf_variant/spotted.json",
+      "source": "Terralith_1.21.x_v2.6.2.jar"
+    },
+    {
+      "path": "data/c/tags/worldgen/biome/has_wolf_variant/striped.json",
+      "source": "Terralith_1.21.x_v2.6.2.jar"
+    },
+    {
+      "path": "data/c/tags/worldgen/biome/has_wolf_variant/woods.json",
+      "source": "Terralith_1.21.x_v2.6.2.jar"
+    },
+    {
+      "path": "data/c/tags/worldgen/biome/is_aquatic.json",
+      "source": "Terralith_1.21.x_v2.6.2.jar"
+    },
+    {
+      "path": "data/c/tags/worldgen/biome/is_cave.json",
+      "source": "Terralith_1.21.x_v2.6.2.jar"
+    },
+    {
+      "path": "data/c/tags/worldgen/biome/is_cold/overworld.json",
+      "source": "Terralith_1.21.x_v2.6.2.jar"
+    },
+    {
+      "path": "data/c/tags/worldgen/biome/is_dense_vegetation/overworld.json",
+      "source": "Terralith_1.21.x_v2.6.2.jar"
+    },
+    {
+      "path": "data/c/tags/worldgen/biome/is_desert.json",
+      "source": "Terralith_1.21.x_v2.6.2.jar"
+    },
+    {
+      "path": "data/c/tags/worldgen/biome/is_dry/overworld.json",
+      "source": "Terralith_1.21.x_v2.6.2.jar"
+    },
+    {
+      "path": "data/c/tags/worldgen/biome/is_hot/overworld.json",
+      "source": "Terralith_1.21.x_v2.6.2.jar"
+    },
+    {
+      "path": "data/c/tags/worldgen/biome/is_lush.json",
+      "source": "Terralith_1.21.x_v2.6.2.jar"
+    },
+    {
+      "path": "data/c/tags/worldgen/biome/is_magical.json",
+      "source": "Terralith_1.21.x_v2.6.2.jar"
+    },
+    {
+      "path": "data/c/tags/worldgen/biome/is_mountain.json",
+      "source": "Terralith_1.21.x_v2.6.2.jar"
+    },
+    {
+      "path": "data/c/tags/worldgen/biome/is_mushroom.json",
+      "source": "Terralith_1.21.x_v2.6.2.jar"
+    },
+    {
+      "path": "data/c/tags/worldgen/biome/is_plains.json",
+      "source": "Terralith_1.21.x_v2.6.2.jar"
+    },
+    {
+      "path": "data/c/tags/worldgen/biome/is_plateau.json",
+      "source": "Terralith_1.21.x_v2.6.2.jar"
+    },
+    {
+      "path": "data/c/tags/worldgen/biome/is_rare.json",
+      "source": "Terralith_1.21.x_v2.6.2.jar"
+    },
+    {
+      "path": "data/c/tags/worldgen/biome/is_sandy.json",
+      "source": "Terralith_1.21.x_v2.6.2.jar"
+    },
+    {
+      "path": "data/c/tags/worldgen/biome/is_snowy.json",
+      "source": "Terralith_1.21.x_v2.6.2.jar"
+    },
+    {
+      "path": "data/c/tags/worldgen/biome/is_sparse_vegetation/overworld.json",
+      "source": "Terralith_1.21.x_v2.6.2.jar"
+    },
+    {
+      "path": "data/c/tags/worldgen/biome/is_spooky.json",
+      "source": "Terralith_1.21.x_v2.6.2.jar"
+    },
+    {
+      "path": "data/c/tags/worldgen/biome/is_swamp.json",
+      "source": "Terralith_1.21.x_v2.6.2.jar"
+    },
+    {
+      "path": "data/c/tags/worldgen/biome/is_tree/coniferous.json",
+      "source": "Terralith_1.21.x_v2.6.2.jar"
+    },
+    {
+      "path": "data/c/tags/worldgen/biome/is_underground.json",
+      "source": "Terralith_1.21.x_v2.6.2.jar"
+    },
+    {
+      "path": "data/c/tags/worldgen/biome/is_wasteland.json",
+      "source": "Terralith_1.21.x_v2.6.2.jar"
+    },
+    {
+      "path": "data/c/tags/worldgen/biome/is_wet/overworld.json",
+      "source": "Terralith_1.21.x_v2.6.2.jar"
+    },
+    {
+      "path": "data/minecraft/tags/block/animals_spawnable_on.json",
+      "source": "Terralith_1.21.x_v2.6.2.jar"
+    },
+    {
+      "path": "data/minecraft/tags/block/overworld_carver_replaceables.json",
+      "source": "Terralith_1.21.x_v2.6.2.jar"
+    },
+    {
+      "path": "data/minecraft/tags/worldgen/biome/allows_surface_slime_spawns.json",
+      "source": "Terralith_1.21.x_v2.6.2.jar"
+    },
+    {
+      "path": "data/minecraft/tags/worldgen/biome/has_closer_water_fog.json",
+      "source": "Terralith_1.21.x_v2.6.2.jar"
+    },
+    {
+      "path": "data/minecraft/tags/worldgen/biome/has_structure/igloo.json",
+      "source": "Terralith_1.21.x_v2.6.2.jar"
+    },
+    {
+      "path": "data/minecraft/tags/worldgen/biome/has_structure/jungle_temple.json",
+      "source": "Terralith_1.21.x_v2.6.2.jar"
+    },
+    {
+      "path": "data/minecraft/tags/worldgen/biome/has_structure/mineshaft.json",
+      "source": "Terralith_1.21.x_v2.6.2.jar"
+    },
+    {
+      "path": "data/minecraft/tags/worldgen/biome/has_structure/pillager_outpost.json",
+      "source": "Terralith_1.21.x_v2.6.2.jar"
+    },
+    {
+      "path": "data/minecraft/tags/worldgen/biome/has_structure/ruined_portal_desert.json",
+      "source": "Terralith_1.21.x_v2.6.2.jar"
+    },
+    {
+      "path": "data/minecraft/tags/worldgen/biome/has_structure/ruined_portal_mountain.json",
+      "source": "Terralith_1.21.x_v2.6.2.jar"
+    },
+    {
+      "path": "data/minecraft/tags/worldgen/biome/has_structure/ruined_portal_standard.json",
+      "source": "Terralith_1.21.x_v2.6.2.jar"
+    },
+    {
+      "path": "data/minecraft/tags/worldgen/biome/has_structure/ruined_portal_swamp.json",
+      "source": "Terralith_1.21.x_v2.6.2.jar"
+    },
+    {
+      "path": "data/minecraft/tags/worldgen/biome/has_structure/swamp_hut.json",
+      "source": "Terralith_1.21.x_v2.6.2.jar"
+    },
+    {
+      "path": "data/minecraft/tags/worldgen/biome/has_structure/trail_ruins.json",
+      "source": "Terralith_1.21.x_v2.6.2.jar"
+    },
+    {
+      "path": "data/minecraft/tags/worldgen/biome/has_structure/trial_chambers.json",
+      "source": "Terralith_1.21.x_v2.6.2.jar"
+    },
+    {
+      "path": "data/minecraft/tags/worldgen/biome/has_structure/village_desert.json",
+      "source": "Terralith_1.21.x_v2.6.2.jar"
+    },
+    {
+      "path": "data/minecraft/tags/worldgen/biome/has_structure/village_plains.json",
+      "source": "Terralith_1.21.x_v2.6.2.jar"
+    },
+    {
+      "path": "data/minecraft/tags/worldgen/biome/has_structure/village_savanna.json",
+      "source": "Terralith_1.21.x_v2.6.2.jar"
+    },
+    {
+      "path": "data/minecraft/tags/worldgen/biome/has_structure/village_snowy.json",
+      "source": "Terralith_1.21.x_v2.6.2.jar"
+    },
+    {
+      "path": "data/minecraft/tags/worldgen/biome/has_structure/village_taiga.json",
+      "source": "Terralith_1.21.x_v2.6.2.jar"
+    },
+    {
+      "path": "data/minecraft/tags/worldgen/biome/has_structure/woodland_mansion.json",
+      "source": "Terralith_1.21.x_v2.6.2.jar"
+    },
+    {
+      "path": "data/minecraft/tags/worldgen/biome/increased_fire_burnout.json",
+      "source": "Terralith_1.21.x_v2.6.2.jar"
+    },
+    {
+      "path": "data/minecraft/tags/worldgen/biome/is_beach.json",
+      "source": "Terralith_1.21.x_v2.6.2.jar"
+    },
+    {
+      "path": "data/minecraft/tags/worldgen/biome/is_forest.json",
+      "source": "Terralith_1.21.x_v2.6.2.jar"
+    },
+    {
+      "path": "data/minecraft/tags/worldgen/biome/is_hill.json",
+      "source": "Terralith_1.21.x_v2.6.2.jar"
+    },
+    {
+      "path": "data/minecraft/tags/worldgen/biome/is_jungle.json",
+      "source": "Terralith_1.21.x_v2.6.2.jar"
+    },
+    {
+      "path": "data/minecraft/tags/worldgen/biome/is_mountain.json",
+      "source": "Terralith_1.21.x_v2.6.2.jar"
+    },
+    {
+      "path": "data/minecraft/tags/worldgen/biome/is_overworld.json",
+      "source": "Terralith_1.21.x_v2.6.2.jar"
+    },
+    {
+      "path": "data/minecraft/tags/worldgen/biome/is_savanna.json",
+      "source": "Terralith_1.21.x_v2.6.2.jar"
+    },
+    {
+      "path": "data/minecraft/tags/worldgen/biome/is_taiga.json",
+      "source": "Terralith_1.21.x_v2.6.2.jar"
+    },
+    {
+      "path": "data/minecraft/tags/worldgen/biome/mineshaft_blocking.json",
+      "source": "Terralith_1.21.x_v2.6.2.jar"
+    },
+    {
+      "path": "data/minecraft/tags/worldgen/biome/snow_golem_melts.json",
+      "source": "Terralith_1.21.x_v2.6.2.jar"
+    },
+    {
+      "path": "data/minecraft/tags/worldgen/biome/spawns_cold_variant_frogs.json",
+      "source": "Terralith_1.21.x_v2.6.2.jar"
+    },
+    {
+      "path": "data/minecraft/tags/worldgen/biome/spawns_gold_rabbits.json",
+      "source": "Terralith_1.21.x_v2.6.2.jar"
+    },
+    {
+      "path": "data/minecraft/tags/worldgen/biome/spawns_snow_foxes.json",
+      "source": "Terralith_1.21.x_v2.6.2.jar"
+    },
+    {
+      "path": "data/minecraft/tags/worldgen/biome/spawns_warm_variant_frogs.json",
+      "source": "Terralith_1.21.x_v2.6.2.jar"
+    },
+    {
+      "path": "data/minecraft/tags/worldgen/biome/spawns_white_rabbits.json",
+      "source": "Terralith_1.21.x_v2.6.2.jar"
+    },
+    {
+      "path": "data/minecraft/tags/worldgen/biome/stronghold_biased_to.json",
+      "source": "Terralith_1.21.x_v2.6.2.jar"
+    },
+    {
+      "path": "data/minecraft/tags/worldgen/biome/water_on_map_outlines.json",
+      "source": "Terralith_1.21.x_v2.6.2.jar"
+    },
+    {
+      "path": "data/minecraft/tags/worldgen/biome/without_patrol_spawns.json",
+      "source": "Terralith_1.21.x_v2.6.2.jar"
+    },
+    {
+      "path": "data/minecraft/tags/worldgen/biome/without_zombie_sieges.json",
+      "source": "Terralith_1.21.x_v2.6.2.jar"
+    },
+    {
+      "path": "data/sereneseasons/tags/worldgen/biome/blacklisted_biomes.json",
+      "source": "Terralith_1.21.x_v2.6.2.jar"
+    },
+    {
+      "path": "pack.mcmeta",
+      "source": "Terralith_1.21.x_v2.6.2.jar"
+    },
+    {
+      "path": ".cache/103d9f3f36b01595f1aa5172191e60eff02e6924",
+      "source": "regions-unexplored-0.6.2-neoforge-21.1.jar"
+    },
+    {
+      "path": ".cache/59eb3dbb5f86130e09b3c62d89b9525ee01cf52d",
+      "source": "regions-unexplored-0.6.2-neoforge-21.1.jar"
+    },
+    {
+      "path": ".cache/9fb1092f32d4fcbf9e061ffd718d4ec689c6c95e",
+      "source": "regions-unexplored-0.6.2-neoforge-21.1.jar"
+    },
+    {
+      "path": "data/c/tags/block/fence_gates/wooden.json",
+      "source": "regions-unexplored-0.6.2-neoforge-21.1.jar"
+    },
+    {
+      "path": "data/c/tags/block/fences/wooden.json",
+      "source": "regions-unexplored-0.6.2-neoforge-21.1.jar"
+    },
+    {
+      "path": "data/c/tags/block/stripped_logs.json",
+      "source": "regions-unexplored-0.6.2-neoforge-21.1.jar"
+    },
+    {
+      "path": "data/c/tags/block/stripped_woods.json",
+      "source": "regions-unexplored-0.6.2-neoforge-21.1.jar"
+    },
+    {
+      "path": "data/c/tags/item/fence_gates/wooden.json",
+      "source": "regions-unexplored-0.6.2-neoforge-21.1.jar"
+    },
+    {
+      "path": "data/c/tags/item/fences/wooden.json",
+      "source": "regions-unexplored-0.6.2-neoforge-21.1.jar"
+    },
+    {
+      "path": "data/c/tags/item/mushrooms.json",
+      "source": "regions-unexplored-0.6.2-neoforge-21.1.jar"
+    },
+    {
+      "path": "data/c/tags/item/stripped_logs.json",
+      "source": "regions-unexplored-0.6.2-neoforge-21.1.jar"
+    },
+    {
+      "path": "data/c/tags/item/stripped_woods.json",
+      "source": "regions-unexplored-0.6.2-neoforge-21.1.jar"
+    },
+    {
+      "path": "data/c/tags/worldgen/biome/has_wolf_variant/ashen.json",
+      "source": "regions-unexplored-0.6.2-neoforge-21.1.jar"
+    },
+    {
+      "path": "data/c/tags/worldgen/biome/has_wolf_variant/black.json",
+      "source": "regions-unexplored-0.6.2-neoforge-21.1.jar"
+    },
+    {
+      "path": "data/c/tags/worldgen/biome/has_wolf_variant/chestnut.json",
+      "source": "regions-unexplored-0.6.2-neoforge-21.1.jar"
+    },
+    {
+      "path": "data/c/tags/worldgen/biome/has_wolf_variant/pale.json",
+      "source": "regions-unexplored-0.6.2-neoforge-21.1.jar"
+    },
+    {
+      "path": "data/c/tags/worldgen/biome/has_wolf_variant/rusty.json",
+      "source": "regions-unexplored-0.6.2-neoforge-21.1.jar"
+    },
+    {
+      "path": "data/c/tags/worldgen/biome/has_wolf_variant/snowy.json",
+      "source": "regions-unexplored-0.6.2-neoforge-21.1.jar"
+    },
+    {
+      "path": "data/c/tags/worldgen/biome/has_wolf_variant/spotted.json",
+      "source": "regions-unexplored-0.6.2-neoforge-21.1.jar"
+    },
+    {
+      "path": "data/c/tags/worldgen/biome/has_wolf_variant/striped.json",
+      "source": "regions-unexplored-0.6.2-neoforge-21.1.jar"
+    },
+    {
+      "path": "data/c/tags/worldgen/biome/has_wolf_variant/woods.json",
+      "source": "regions-unexplored-0.6.2-neoforge-21.1.jar"
+    },
+    {
+      "path": "data/c/tags/worldgen/biome/is_birch_forest.json",
+      "source": "regions-unexplored-0.6.2-neoforge-21.1.jar"
+    },
+    {
+      "path": "data/c/tags/worldgen/biome/is_cave.json",
+      "source": "regions-unexplored-0.6.2-neoforge-21.1.jar"
+    },
+    {
+      "path": "data/c/tags/worldgen/biome/is_cold/overworld.json",
+      "source": "regions-unexplored-0.6.2-neoforge-21.1.jar"
+    },
+    {
+      "path": "data/c/tags/worldgen/biome/is_dead.json",
+      "source": "regions-unexplored-0.6.2-neoforge-21.1.jar"
+    },
+    {
+      "path": "data/c/tags/worldgen/biome/is_dense_vegetation/overworld.json",
+      "source": "regions-unexplored-0.6.2-neoforge-21.1.jar"
+    },
+    {
+      "path": "data/c/tags/worldgen/biome/is_desert.json",
+      "source": "regions-unexplored-0.6.2-neoforge-21.1.jar"
+    },
+    {
+      "path": "data/c/tags/worldgen/biome/is_dry/nether.json",
+      "source": "regions-unexplored-0.6.2-neoforge-21.1.jar"
+    },
+    {
+      "path": "data/c/tags/worldgen/biome/is_dry/overworld.json",
+      "source": "regions-unexplored-0.6.2-neoforge-21.1.jar"
+    },
+    {
+      "path": "data/c/tags/worldgen/biome/is_floral.json",
+      "source": "regions-unexplored-0.6.2-neoforge-21.1.jar"
+    },
+    {
+      "path": "data/c/tags/worldgen/biome/is_flower_forest.json",
+      "source": "regions-unexplored-0.6.2-neoforge-21.1.jar"
+    },
+    {
+      "path": "data/c/tags/worldgen/biome/is_hot/nether.json",
+      "source": "regions-unexplored-0.6.2-neoforge-21.1.jar"
+    },
+    {
+      "path": "data/c/tags/worldgen/biome/is_hot/overworld.json",
+      "source": "regions-unexplored-0.6.2-neoforge-21.1.jar"
+    },
+    {
+      "path": "data/c/tags/worldgen/biome/is_icy.json",
+      "source": "regions-unexplored-0.6.2-neoforge-21.1.jar"
+    },
+    {
+      "path": "data/c/tags/worldgen/biome/is_lush.json",
+      "source": "regions-unexplored-0.6.2-neoforge-21.1.jar"
+    },
+    {
+      "path": "data/c/tags/worldgen/biome/is_magical.json",
+      "source": "regions-unexplored-0.6.2-neoforge-21.1.jar"
+    },
+    {
+      "path": "data/c/tags/worldgen/biome/is_mountain/peak.json",
+      "source": "regions-unexplored-0.6.2-neoforge-21.1.jar"
+    },
+    {
+      "path": "data/c/tags/worldgen/biome/is_mountain/slope.json",
+      "source": "regions-unexplored-0.6.2-neoforge-21.1.jar"
+    },
+    {
+      "path": "data/c/tags/worldgen/biome/is_mushroom.json",
+      "source": "regions-unexplored-0.6.2-neoforge-21.1.jar"
+    },
+    {
+      "path": "data/c/tags/worldgen/biome/is_old_growth.json",
+      "source": "regions-unexplored-0.6.2-neoforge-21.1.jar"
+    },
+    {
+      "path": "data/c/tags/worldgen/biome/is_plains.json",
+      "source": "regions-unexplored-0.6.2-neoforge-21.1.jar"
+    },
+    {
+      "path": "data/c/tags/worldgen/biome/is_plateau.json",
+      "source": "regions-unexplored-0.6.2-neoforge-21.1.jar"
+    },
+    {
+      "path": "data/c/tags/worldgen/biome/is_rare.json",
+      "source": "regions-unexplored-0.6.2-neoforge-21.1.jar"
+    },
+    {
+      "path": "data/c/tags/worldgen/biome/is_sandy.json",
+      "source": "regions-unexplored-0.6.2-neoforge-21.1.jar"
+    },
+    {
+      "path": "data/c/tags/worldgen/biome/is_snowy.json",
+      "source": "regions-unexplored-0.6.2-neoforge-21.1.jar"
+    },
+    {
+      "path": "data/c/tags/worldgen/biome/is_sparse_vegetation/overworld.json",
+      "source": "regions-unexplored-0.6.2-neoforge-21.1.jar"
+    },
+    {
+      "path": "data/c/tags/worldgen/biome/is_spooky.json",
+      "source": "regions-unexplored-0.6.2-neoforge-21.1.jar"
+    },
+    {
+      "path": "data/c/tags/worldgen/biome/is_stony_shores.json",
+      "source": "regions-unexplored-0.6.2-neoforge-21.1.jar"
+    },
+    {
+      "path": "data/c/tags/worldgen/biome/is_swamp.json",
+      "source": "regions-unexplored-0.6.2-neoforge-21.1.jar"
+    },
+    {
+      "path": "data/c/tags/worldgen/biome/is_temperate/overworld.json",
+      "source": "regions-unexplored-0.6.2-neoforge-21.1.jar"
+    },
+    {
+      "path": "data/c/tags/worldgen/biome/is_tree/coniferous.json",
+      "source": "regions-unexplored-0.6.2-neoforge-21.1.jar"
+    },
+    {
+      "path": "data/c/tags/worldgen/biome/is_tree/deciduous.json",
+      "source": "regions-unexplored-0.6.2-neoforge-21.1.jar"
+    },
+    {
+      "path": "data/c/tags/worldgen/biome/is_tree/jungle.json",
+      "source": "regions-unexplored-0.6.2-neoforge-21.1.jar"
+    },
+    {
+      "path": "data/c/tags/worldgen/biome/is_tree/savanna.json",
+      "source": "regions-unexplored-0.6.2-neoforge-21.1.jar"
+    },
+    {
+      "path": "data/c/tags/worldgen/biome/is_wasteland.json",
+      "source": "regions-unexplored-0.6.2-neoforge-21.1.jar"
+    },
+    {
+      "path": "data/c/tags/worldgen/biome/is_wet/overworld.json",
+      "source": "regions-unexplored-0.6.2-neoforge-21.1.jar"
+    },
+    {
+      "path": "data/c/tags/worldgen/biome/is_windswept.json",
+      "source": "regions-unexplored-0.6.2-neoforge-21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/block/animals_spawnable_on.json",
+      "source": "regions-unexplored-0.6.2-neoforge-21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/block/armadillo_spawnable_on.json",
+      "source": "regions-unexplored-0.6.2-neoforge-21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/block/ceiling_hanging_signs.json",
+      "source": "regions-unexplored-0.6.2-neoforge-21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/block/climbable.json",
+      "source": "regions-unexplored-0.6.2-neoforge-21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/block/crystal_sound_blocks.json",
+      "source": "regions-unexplored-0.6.2-neoforge-21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/block/dirt.json",
+      "source": "regions-unexplored-0.6.2-neoforge-21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/block/dragon_immune.json",
+      "source": "regions-unexplored-0.6.2-neoforge-21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/block/dripstone_replaceable_blocks.json",
+      "source": "regions-unexplored-0.6.2-neoforge-21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/block/enderman_holdable.json",
+      "source": "regions-unexplored-0.6.2-neoforge-21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/block/fence_gates.json",
+      "source": "regions-unexplored-0.6.2-neoforge-21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/block/flower_pots.json",
+      "source": "regions-unexplored-0.6.2-neoforge-21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/block/flowers.json",
+      "source": "regions-unexplored-0.6.2-neoforge-21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/block/frog_prefer_jump_to.json",
+      "source": "regions-unexplored-0.6.2-neoforge-21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/block/frogs_spawnable_on.json",
+      "source": "regions-unexplored-0.6.2-neoforge-21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/block/inside_step_sound_blocks.json",
+      "source": "regions-unexplored-0.6.2-neoforge-21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/block/leaves.json",
+      "source": "regions-unexplored-0.6.2-neoforge-21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/block/logs.json",
+      "source": "regions-unexplored-0.6.2-neoforge-21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/block/logs_that_burn.json",
+      "source": "regions-unexplored-0.6.2-neoforge-21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/block/mineable/axe.json",
+      "source": "regions-unexplored-0.6.2-neoforge-21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/block/mineable/hoe.json",
+      "source": "regions-unexplored-0.6.2-neoforge-21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/block/mineable/pickaxe.json",
+      "source": "regions-unexplored-0.6.2-neoforge-21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/block/mineable/shovel.json",
+      "source": "regions-unexplored-0.6.2-neoforge-21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/block/mushroom_grow_block.json",
+      "source": "regions-unexplored-0.6.2-neoforge-21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/block/nylium.json",
+      "source": "regions-unexplored-0.6.2-neoforge-21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/block/overworld_carver_replaceables.json",
+      "source": "regions-unexplored-0.6.2-neoforge-21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/block/overworld_natural_logs.json",
+      "source": "regions-unexplored-0.6.2-neoforge-21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/block/planks.json",
+      "source": "regions-unexplored-0.6.2-neoforge-21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/block/replaceable.json",
+      "source": "regions-unexplored-0.6.2-neoforge-21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/block/replaceable_by_trees.json",
+      "source": "regions-unexplored-0.6.2-neoforge-21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/block/saplings.json",
+      "source": "regions-unexplored-0.6.2-neoforge-21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/block/slabs.json",
+      "source": "regions-unexplored-0.6.2-neoforge-21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/block/small_flowers.json",
+      "source": "regions-unexplored-0.6.2-neoforge-21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/block/stairs.json",
+      "source": "regions-unexplored-0.6.2-neoforge-21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/block/standing_signs.json",
+      "source": "regions-unexplored-0.6.2-neoforge-21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/block/tall_flowers.json",
+      "source": "regions-unexplored-0.6.2-neoforge-21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/block/valid_spawn.json",
+      "source": "regions-unexplored-0.6.2-neoforge-21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/block/wall_hanging_signs.json",
+      "source": "regions-unexplored-0.6.2-neoforge-21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/block/wall_signs.json",
+      "source": "regions-unexplored-0.6.2-neoforge-21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/block/wooden_buttons.json",
+      "source": "regions-unexplored-0.6.2-neoforge-21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/block/wooden_doors.json",
+      "source": "regions-unexplored-0.6.2-neoforge-21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/block/wooden_fences.json",
+      "source": "regions-unexplored-0.6.2-neoforge-21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/block/wooden_pressure_plates.json",
+      "source": "regions-unexplored-0.6.2-neoforge-21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/block/wooden_slabs.json",
+      "source": "regions-unexplored-0.6.2-neoforge-21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/block/wooden_stairs.json",
+      "source": "regions-unexplored-0.6.2-neoforge-21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/block/wooden_trapdoors.json",
+      "source": "regions-unexplored-0.6.2-neoforge-21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/item/boats.json",
+      "source": "regions-unexplored-0.6.2-neoforge-21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/item/chest_boats.json",
+      "source": "regions-unexplored-0.6.2-neoforge-21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/item/flowers.json",
+      "source": "regions-unexplored-0.6.2-neoforge-21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/item/hanging_signs.json",
+      "source": "regions-unexplored-0.6.2-neoforge-21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/item/leaves.json",
+      "source": "regions-unexplored-0.6.2-neoforge-21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/item/logs.json",
+      "source": "regions-unexplored-0.6.2-neoforge-21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/item/logs_that_burn.json",
+      "source": "regions-unexplored-0.6.2-neoforge-21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/item/non_flammable_wood.json",
+      "source": "regions-unexplored-0.6.2-neoforge-21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/item/planks.json",
+      "source": "regions-unexplored-0.6.2-neoforge-21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/item/saplings.json",
+      "source": "regions-unexplored-0.6.2-neoforge-21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/item/signs.json",
+      "source": "regions-unexplored-0.6.2-neoforge-21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/item/slabs.json",
+      "source": "regions-unexplored-0.6.2-neoforge-21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/item/small_flowers.json",
+      "source": "regions-unexplored-0.6.2-neoforge-21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/item/stairs.json",
+      "source": "regions-unexplored-0.6.2-neoforge-21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/item/tall_flowers.json",
+      "source": "regions-unexplored-0.6.2-neoforge-21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/item/trim_materials.json",
+      "source": "regions-unexplored-0.6.2-neoforge-21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/item/wooden_buttons.json",
+      "source": "regions-unexplored-0.6.2-neoforge-21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/item/wooden_doors.json",
+      "source": "regions-unexplored-0.6.2-neoforge-21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/item/wooden_fences.json",
+      "source": "regions-unexplored-0.6.2-neoforge-21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/item/wooden_pressure_plates.json",
+      "source": "regions-unexplored-0.6.2-neoforge-21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/item/wooden_slabs.json",
+      "source": "regions-unexplored-0.6.2-neoforge-21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/item/wooden_stairs.json",
+      "source": "regions-unexplored-0.6.2-neoforge-21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/item/wooden_trapdoors.json",
+      "source": "regions-unexplored-0.6.2-neoforge-21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/worldgen/biome/allows_surface_slime_spawns.json",
+      "source": "regions-unexplored-0.6.2-neoforge-21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/worldgen/biome/allows_tropical_fish_spawns_at_any_height.json",
+      "source": "regions-unexplored-0.6.2-neoforge-21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/worldgen/biome/has_closer_water_fog.json",
+      "source": "regions-unexplored-0.6.2-neoforge-21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/worldgen/biome/has_structure/bastion_remnant.json",
+      "source": "regions-unexplored-0.6.2-neoforge-21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/worldgen/biome/has_structure/desert_pyramid.json",
+      "source": "regions-unexplored-0.6.2-neoforge-21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/worldgen/biome/has_structure/igloo.json",
+      "source": "regions-unexplored-0.6.2-neoforge-21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/worldgen/biome/has_structure/jungle_temple.json",
+      "source": "regions-unexplored-0.6.2-neoforge-21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/worldgen/biome/has_structure/mineshaft.json",
+      "source": "regions-unexplored-0.6.2-neoforge-21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/worldgen/biome/has_structure/ocean_ruin_warm.json",
+      "source": "regions-unexplored-0.6.2-neoforge-21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/worldgen/biome/has_structure/pillager_outpost.json",
+      "source": "regions-unexplored-0.6.2-neoforge-21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/worldgen/biome/has_structure/ruined_portal_desert.json",
+      "source": "regions-unexplored-0.6.2-neoforge-21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/worldgen/biome/has_structure/ruined_portal_jungle.json",
+      "source": "regions-unexplored-0.6.2-neoforge-21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/worldgen/biome/has_structure/ruined_portal_mountain.json",
+      "source": "regions-unexplored-0.6.2-neoforge-21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/worldgen/biome/has_structure/ruined_portal_standard.json",
+      "source": "regions-unexplored-0.6.2-neoforge-21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/worldgen/biome/has_structure/ruined_portal_swamp.json",
+      "source": "regions-unexplored-0.6.2-neoforge-21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/worldgen/biome/has_structure/swamp_hut.json",
+      "source": "regions-unexplored-0.6.2-neoforge-21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/worldgen/biome/has_structure/trial_chambers.json",
+      "source": "regions-unexplored-0.6.2-neoforge-21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/worldgen/biome/has_structure/village_desert.json",
+      "source": "regions-unexplored-0.6.2-neoforge-21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/worldgen/biome/has_structure/village_plains.json",
+      "source": "regions-unexplored-0.6.2-neoforge-21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/worldgen/biome/has_structure/village_savanna.json",
+      "source": "regions-unexplored-0.6.2-neoforge-21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/worldgen/biome/has_structure/village_snowy.json",
+      "source": "regions-unexplored-0.6.2-neoforge-21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/worldgen/biome/has_structure/village_taiga.json",
+      "source": "regions-unexplored-0.6.2-neoforge-21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/worldgen/biome/has_structure/woodland_mansion.json",
+      "source": "regions-unexplored-0.6.2-neoforge-21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/worldgen/biome/increased_fire_burnout.json",
+      "source": "regions-unexplored-0.6.2-neoforge-21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/worldgen/biome/is_badlands.json",
+      "source": "regions-unexplored-0.6.2-neoforge-21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/worldgen/biome/is_beach.json",
+      "source": "regions-unexplored-0.6.2-neoforge-21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/worldgen/biome/is_deep_ocean.json",
+      "source": "regions-unexplored-0.6.2-neoforge-21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/worldgen/biome/is_forest.json",
+      "source": "regions-unexplored-0.6.2-neoforge-21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/worldgen/biome/is_hill.json",
+      "source": "regions-unexplored-0.6.2-neoforge-21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/worldgen/biome/is_jungle.json",
+      "source": "regions-unexplored-0.6.2-neoforge-21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/worldgen/biome/is_mountain.json",
+      "source": "regions-unexplored-0.6.2-neoforge-21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/worldgen/biome/is_nether.json",
+      "source": "regions-unexplored-0.6.2-neoforge-21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/worldgen/biome/is_overworld.json",
+      "source": "regions-unexplored-0.6.2-neoforge-21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/worldgen/biome/is_river.json",
+      "source": "regions-unexplored-0.6.2-neoforge-21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/worldgen/biome/is_savanna.json",
+      "source": "regions-unexplored-0.6.2-neoforge-21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/worldgen/biome/is_taiga.json",
+      "source": "regions-unexplored-0.6.2-neoforge-21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/worldgen/biome/mineshaft_blocking.json",
+      "source": "regions-unexplored-0.6.2-neoforge-21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/worldgen/biome/produces_corals_from_bonemeal.json",
+      "source": "regions-unexplored-0.6.2-neoforge-21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/worldgen/biome/snow_golem_melts.json",
+      "source": "regions-unexplored-0.6.2-neoforge-21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/worldgen/biome/spawns_cold_variant_frogs.json",
+      "source": "regions-unexplored-0.6.2-neoforge-21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/worldgen/biome/spawns_gold_rabbits.json",
+      "source": "regions-unexplored-0.6.2-neoforge-21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/worldgen/biome/spawns_snow_foxes.json",
+      "source": "regions-unexplored-0.6.2-neoforge-21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/worldgen/biome/spawns_warm_variant_frogs.json",
+      "source": "regions-unexplored-0.6.2-neoforge-21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/worldgen/biome/spawns_white_rabbits.json",
+      "source": "regions-unexplored-0.6.2-neoforge-21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/worldgen/biome/stronghold_biased_to.json",
+      "source": "regions-unexplored-0.6.2-neoforge-21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/worldgen/biome/water_on_map_outlines.json",
+      "source": "regions-unexplored-0.6.2-neoforge-21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/worldgen/biome/without_patrol_spawns.json",
+      "source": "regions-unexplored-0.6.2-neoforge-21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/worldgen/biome/without_wandering_trader_spawns.json",
+      "source": "regions-unexplored-0.6.2-neoforge-21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/worldgen/biome/without_zombie_sieges.json",
+      "source": "regions-unexplored-0.6.2-neoforge-21.1.jar"
+    },
+    {
+      "path": "data/neoforge/data_maps/item/compostables.json",
+      "source": "regions-unexplored-0.6.2-neoforge-21.1.jar"
+    },
+    {
+      "path": "pack.mcmeta",
+      "source": "regions-unexplored-0.6.2-neoforge-21.1.jar"
+    },
+    {
+      "path": "pack.png",
+      "source": "regions-unexplored-0.6.2-neoforge-21.1.jar"
+    },
+    {
+      "path": "data/neoforge/data_maps/item/compostables.json",
+      "source": "natures_spirit-2.2.5-1.21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/worldgen/biome/water_on_map_outlines.json",
+      "source": "natures_spirit-2.2.5-1.21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/worldgen/biome/spawns_warm_variant_frogs.json",
+      "source": "natures_spirit-2.2.5-1.21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/worldgen/biome/stronghold_biased_to.json",
+      "source": "natures_spirit-2.2.5-1.21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/worldgen/biome/spawns_cold_variant_frogs.json",
+      "source": "natures_spirit-2.2.5-1.21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/worldgen/biome/spawns_white_rabbits.json",
+      "source": "natures_spirit-2.2.5-1.21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/worldgen/biome/spawns_gold_rabbits.json",
+      "source": "natures_spirit-2.2.5-1.21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/worldgen/biome/has_closer_water_fog.json",
+      "source": "natures_spirit-2.2.5-1.21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/worldgen/biome/snow_golem_melts.json",
+      "source": "natures_spirit-2.2.5-1.21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/worldgen/biome/allows_surface_slime_spawns.json",
+      "source": "natures_spirit-2.2.5-1.21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/worldgen/biome/is_forest.json",
+      "source": "natures_spirit-2.2.5-1.21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/worldgen/biome/is_jungle.json",
+      "source": "natures_spirit-2.2.5-1.21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/worldgen/biome/spawns_snow_foxes.json",
+      "source": "natures_spirit-2.2.5-1.21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/worldgen/biome/is_savanna.json",
+      "source": "natures_spirit-2.2.5-1.21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/worldgen/biome/has_structure/ruined_portal_desert.json",
+      "source": "natures_spirit-2.2.5-1.21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/worldgen/biome/has_structure/ruined_portal_standard.json",
+      "source": "natures_spirit-2.2.5-1.21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/worldgen/biome/has_structure/ruined_portal_jungle.json",
+      "source": "natures_spirit-2.2.5-1.21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/worldgen/biome/has_structure/ruined_portal_swamp.json",
+      "source": "natures_spirit-2.2.5-1.21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/worldgen/biome/is_overworld.json",
+      "source": "natures_spirit-2.2.5-1.21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/worldgen/biome/is_beach.json",
+      "source": "natures_spirit-2.2.5-1.21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/worldgen/biome/is_mountain.json",
+      "source": "natures_spirit-2.2.5-1.21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/item/wooden_fences.json",
+      "source": "natures_spirit-2.2.5-1.21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/item/smelts_to_glass.json",
+      "source": "natures_spirit-2.2.5-1.21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/item/sand.json",
+      "source": "natures_spirit-2.2.5-1.21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/item/planks.json",
+      "source": "natures_spirit-2.2.5-1.21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/item/tall_flowers.json",
+      "source": "natures_spirit-2.2.5-1.21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/item/wooden_buttons.json",
+      "source": "natures_spirit-2.2.5-1.21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/item/saplings.json",
+      "source": "natures_spirit-2.2.5-1.21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/item/logs_that_burn.json",
+      "source": "natures_spirit-2.2.5-1.21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/item/stone_tool_materials.json",
+      "source": "natures_spirit-2.2.5-1.21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/item/stairs.json",
+      "source": "natures_spirit-2.2.5-1.21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/item/small_flowers.json",
+      "source": "natures_spirit-2.2.5-1.21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/item/slabs.json",
+      "source": "natures_spirit-2.2.5-1.21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/item/boats.json",
+      "source": "natures_spirit-2.2.5-1.21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/item/fence_gates.json",
+      "source": "natures_spirit-2.2.5-1.21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/item/wooden_slabs.json",
+      "source": "natures_spirit-2.2.5-1.21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/item/redstone_ores.json",
+      "source": "natures_spirit-2.2.5-1.21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/item/dirt.json",
+      "source": "natures_spirit-2.2.5-1.21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/item/chest_boats.json",
+      "source": "natures_spirit-2.2.5-1.21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/item/hanging_signs.json",
+      "source": "natures_spirit-2.2.5-1.21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/item/leaves.json",
+      "source": "natures_spirit-2.2.5-1.21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/item/walls.json",
+      "source": "natures_spirit-2.2.5-1.21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/item/wooden_doors.json",
+      "source": "natures_spirit-2.2.5-1.21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/item/stone_crafting_materials.json",
+      "source": "natures_spirit-2.2.5-1.21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/item/wooden_trapdoors.json",
+      "source": "natures_spirit-2.2.5-1.21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/item/wooden_pressure_plates.json",
+      "source": "natures_spirit-2.2.5-1.21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/item/signs.json",
+      "source": "natures_spirit-2.2.5-1.21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/item/wooden_stairs.json",
+      "source": "natures_spirit-2.2.5-1.21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/block/base_stone_overworld.json",
+      "source": "natures_spirit-2.2.5-1.21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/block/wooden_fences.json",
+      "source": "natures_spirit-2.2.5-1.21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/block/mineable/shovel.json",
+      "source": "natures_spirit-2.2.5-1.21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/block/mineable/pickaxe.json",
+      "source": "natures_spirit-2.2.5-1.21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/block/mineable/hoe.json",
+      "source": "natures_spirit-2.2.5-1.21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/block/mineable/axe.json",
+      "source": "natures_spirit-2.2.5-1.21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/block/smelts_to_glass.json",
+      "source": "natures_spirit-2.2.5-1.21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/block/sand.json",
+      "source": "natures_spirit-2.2.5-1.21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/block/climbable.json",
+      "source": "natures_spirit-2.2.5-1.21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/block/planks.json",
+      "source": "natures_spirit-2.2.5-1.21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/block/replaceable.json",
+      "source": "natures_spirit-2.2.5-1.21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/block/tall_flowers.json",
+      "source": "natures_spirit-2.2.5-1.21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/block/wall_hanging_signs.json",
+      "source": "natures_spirit-2.2.5-1.21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/block/wooden_buttons.json",
+      "source": "natures_spirit-2.2.5-1.21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/block/standing_signs.json",
+      "source": "natures_spirit-2.2.5-1.21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/block/saplings.json",
+      "source": "natures_spirit-2.2.5-1.21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/block/bee_growables.json",
+      "source": "natures_spirit-2.2.5-1.21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/block/logs_that_burn.json",
+      "source": "natures_spirit-2.2.5-1.21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/block/sword_efficient.json",
+      "source": "natures_spirit-2.2.5-1.21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/block/stairs.json",
+      "source": "natures_spirit-2.2.5-1.21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/block/enderman_holdable.json",
+      "source": "natures_spirit-2.2.5-1.21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/block/flower_pots.json",
+      "source": "natures_spirit-2.2.5-1.21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/block/ceiling_hanging_signs.json",
+      "source": "natures_spirit-2.2.5-1.21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/block/overworld_natural_logs.json",
+      "source": "natures_spirit-2.2.5-1.21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/block/small_flowers.json",
+      "source": "natures_spirit-2.2.5-1.21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/block/replaceable_by_trees.json",
+      "source": "natures_spirit-2.2.5-1.21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/block/slabs.json",
+      "source": "natures_spirit-2.2.5-1.21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/block/fence_gates.json",
+      "source": "natures_spirit-2.2.5-1.21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/block/wooden_slabs.json",
+      "source": "natures_spirit-2.2.5-1.21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/block/overworld_carver_replaceables.json",
+      "source": "natures_spirit-2.2.5-1.21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/block/flowers.json",
+      "source": "natures_spirit-2.2.5-1.21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/block/dirt.json",
+      "source": "natures_spirit-2.2.5-1.21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/block/leaves.json",
+      "source": "natures_spirit-2.2.5-1.21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/block/walls.json",
+      "source": "natures_spirit-2.2.5-1.21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/block/wooden_doors.json",
+      "source": "natures_spirit-2.2.5-1.21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/block/wooden_trapdoors.json",
+      "source": "natures_spirit-2.2.5-1.21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/block/wall_signs.json",
+      "source": "natures_spirit-2.2.5-1.21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/block/wooden_pressure_plates.json",
+      "source": "natures_spirit-2.2.5-1.21.1.jar"
+    },
+    {
+      "path": "data/minecraft/tags/block/wooden_stairs.json",
+      "source": "natures_spirit-2.2.5-1.21.1.jar"
+    },
+    {
+      "path": "data/minecraft/wolf_variant/woods.json",
+      "source": "natures_spirit-2.2.5-1.21.1.jar"
+    },
+    {
+      "path": "data/minecraft/wolf_variant/striped.json",
+      "source": "natures_spirit-2.2.5-1.21.1.jar"
+    },
+    {
+      "path": "data/minecraft/wolf_variant/ashen.json",
+      "source": "natures_spirit-2.2.5-1.21.1.jar"
+    },
+    {
+      "path": "data/c/tags/worldgen/biome/is_plains.json",
+      "source": "natures_spirit-2.2.5-1.21.1.jar"
+    },
+    {
+      "path": "data/c/tags/worldgen/biome/is_dry/overworld.json",
+      "source": "natures_spirit-2.2.5-1.21.1.jar"
+    },
+    {
+      "path": "data/c/tags/worldgen/biome/is_floral.json",
+      "source": "natures_spirit-2.2.5-1.21.1.jar"
+    },
+    {
+      "path": "data/c/tags/worldgen/biome/is_swamp.json",
+      "source": "natures_spirit-2.2.5-1.21.1.jar"
+    },
+    {
+      "path": "data/c/tags/worldgen/biome/is_dense_vegetation/overworld.json",
+      "source": "natures_spirit-2.2.5-1.21.1.jar"
+    },
+    {
+      "path": "data/c/tags/worldgen/biome/is_desert.json",
+      "source": "natures_spirit-2.2.5-1.21.1.jar"
+    },
+    {
+      "path": "data/c/tags/worldgen/biome/is_cold/overworld.json",
+      "source": "natures_spirit-2.2.5-1.21.1.jar"
+    },
+    {
+      "path": "data/c/tags/worldgen/biome/is_snowy.json",
+      "source": "natures_spirit-2.2.5-1.21.1.jar"
+    },
+    {
+      "path": "data/c/tags/worldgen/biome/is_forest.json",
+      "source": "natures_spirit-2.2.5-1.21.1.jar"
+    },
+    {
+      "path": "data/c/tags/worldgen/biome/is_sparse_vegetation/overworld.json",
+      "source": "natures_spirit-2.2.5-1.21.1.jar"
+    },
+    {
+      "path": "data/c/tags/worldgen/biome/is_hot/overworld.json",
+      "source": "natures_spirit-2.2.5-1.21.1.jar"
+    },
+    {
+      "path": "data/c/tags/worldgen/biome/is_savanna.json",
+      "source": "natures_spirit-2.2.5-1.21.1.jar"
+    },
+    {
+      "path": "data/c/tags/worldgen/biome/is_wet/overworld.json",
+      "source": "natures_spirit-2.2.5-1.21.1.jar"
+    },
+    {
+      "path": "data/c/tags/worldgen/biome/is_beach.json",
+      "source": "natures_spirit-2.2.5-1.21.1.jar"
+    },
+    {
+      "path": "data/c/tags/worldgen/biome/is_mountain.json",
+      "source": "natures_spirit-2.2.5-1.21.1.jar"
+    },
+    {
+      "path": "data/c/tags/item/stripped_logs.json",
+      "source": "natures_spirit-2.2.5-1.21.1.jar"
+    },
+    {
+      "path": "data/c/tags/block/stripped_logs.json",
+      "source": "natures_spirit-2.2.5-1.21.1.jar"
+    },
+    {
+      "path": "pack.mcmeta",
+      "source": "natures_spirit-2.2.5-1.21.1.jar"
+    },
+    {
+      "path": ".cache/59eb3dbb5f86130e09b3c62d89b9525ee01cf52d",
+      "source": "dynamictrees-neoforge-1.21.1-1.7.2.jar"
+    },
+    {
+      "path": "assets/minecraft/atlases/blocks.json",
+      "source": "dynamictrees-neoforge-1.21.1-1.7.2.jar"
+    },
+    {
+      "path": "data/minecraft/tags/block/enderman_holdable.json",
+      "source": "dynamictrees-neoforge-1.21.1-1.7.2.jar"
+    },
+    {
+      "path": "data/minecraft/tags/block/flower_pots.json",
+      "source": "dynamictrees-neoforge-1.21.1-1.7.2.jar"
+    },
+    {
+      "path": "data/minecraft/tags/block/hoglin_repellents.json",
+      "source": "dynamictrees-neoforge-1.21.1-1.7.2.jar"
+    },
+    {
+      "path": "data/minecraft/tags/block/leaves.json",
+      "source": "dynamictrees-neoforge-1.21.1-1.7.2.jar"
+    },
+    {
+      "path": "data/minecraft/tags/block/logs.json",
+      "source": "dynamictrees-neoforge-1.21.1-1.7.2.jar"
+    },
+    {
+      "path": "data/minecraft/tags/block/logs_that_burn.json",
+      "source": "dynamictrees-neoforge-1.21.1-1.7.2.jar"
+    },
+    {
+      "path": "data/minecraft/tags/block/mineable/axe.json",
+      "source": "dynamictrees-neoforge-1.21.1-1.7.2.jar"
+    },
+    {
+      "path": "data/minecraft/tags/block/saplings.json",
+      "source": "dynamictrees-neoforge-1.21.1-1.7.2.jar"
+    },
+    {
+      "path": "data/minecraft/tags/block/snow_layer_can_survive_on.json",
+      "source": "dynamictrees-neoforge-1.21.1-1.7.2.jar"
+    },
+    {
+      "path": "data/minecraft/tags/block/wart_blocks.json",
+      "source": "dynamictrees-neoforge-1.21.1-1.7.2.jar"
+    },
+    {
+      "path": "data/minecraft/tags/item/saplings.json",
+      "source": "dynamictrees-neoforge-1.21.1-1.7.2.jar"
+    },
+    {
+      "path": "pack.mcmeta",
+      "source": "dynamictrees-neoforge-1.21.1-1.7.2.jar"
+    },
+    {
+      "path": ".cache/59eb3dbb5f86130e09b3c62d89b9525ee01cf52d",
+      "source": "DynamicTreesPlus-neoforge-1.21.1-1.3.2.jar"
+    },
+    {
+      "path": "data/dynamictrees/tags/block/branches_that_burn.json",
+      "source": "DynamicTreesPlus-neoforge-1.21.1-1.3.2.jar"
+    },
+    {
+      "path": "data/dynamictrees/tags/block/fungus_branches.json",
+      "source": "DynamicTreesPlus-neoforge-1.21.1-1.3.2.jar"
+    },
+    {
+      "path": "data/dynamictrees/tags/block/fungus_caps.json",
+      "source": "DynamicTreesPlus-neoforge-1.21.1-1.3.2.jar"
+    },
+    {
+      "path": "data/dynamictrees/tags/block/rooty_soil.json",
+      "source": "DynamicTreesPlus-neoforge-1.21.1-1.3.2.jar"
+    },
+    {
+      "path": "data/dynamictrees/tags/block/saplings.json",
+      "source": "DynamicTreesPlus-neoforge-1.21.1-1.3.2.jar"
+    },
+    {
+      "path": "data/dynamictrees/tags/item/branches_that_burn.json",
+      "source": "DynamicTreesPlus-neoforge-1.21.1-1.3.2.jar"
+    },
+    {
+      "path": "data/dynamictrees/tags/item/fungus_branches.json",
+      "source": "DynamicTreesPlus-neoforge-1.21.1-1.3.2.jar"
+    },
+    {
+      "path": "data/dynamictrees/tags/item/fungus_caps.json",
+      "source": "DynamicTreesPlus-neoforge-1.21.1-1.3.2.jar"
+    },
+    {
+      "path": "data/dynamictrees/tags/item/seeds.json",
+      "source": "DynamicTreesPlus-neoforge-1.21.1-1.3.2.jar"
+    },
+    {
+      "path": "logo.png",
+      "source": "DynamicTreesPlus-neoforge-1.21.1-1.3.2.jar"
+    },
+    {
+      "path": "pack.mcmeta",
+      "source": "DynamicTreesPlus-neoforge-1.21.1-1.3.2.jar"
+    },
+    {
+      "path": ".cache/59eb3dbb5f86130e09b3c62d89b9525ee01cf52d",
+      "source": "DenseTrees-1.21.1-8.2.0.jar"
+    },
+    {
+      "path": ".cache/103d9f3f36b01595f1aa5172191e60eff02e6924",
+      "source": "DenseTrees-1.21.1-8.2.0.jar"
+    },
+    {
+      "path": ".cache/9fb1092f32d4fcbf9e061ffd718d4ec689c6c95e",
+      "source": "DenseTrees-1.21.1-8.2.0.jar"
+    },
+    {
+      "path": "data/minecraft/tags/item/logs.json",
+      "source": "DenseTrees-1.21.1-8.2.0.jar"
+    },
+    {
+      "path": "data/minecraft/tags/item/non_flammable_wood.json",
+      "source": "DenseTrees-1.21.1-8.2.0.jar"
+    },
+    {
+      "path": "data/minecraft/tags/block/logs_that_burn.json",
+      "source": "DenseTrees-1.21.1-8.2.0.jar"
+    },
+    {
+      "path": "data/minecraft/tags/block/logs.json",
+      "source": "DenseTrees-1.21.1-8.2.0.jar"
+    },
+    {
+      "path": "data/minecraft/tags/block/mineable/axe.json",
+      "source": "DenseTrees-1.21.1-8.2.0.jar"
+    },
+    {
+      "path": "data/c/tags/item/foods/fruit.json",
+      "source": "DynamicTrees-DenseTrees-1.21.1-1.1.1.jar"
+    },
+    {
+      "path": "data/dynamictrees/tags/block/branches_that_burn.json",
+      "source": "DynamicTrees-DenseTrees-1.21.1-1.1.1.jar"
+    },
+    {
+      "path": "data/dynamictrees/tags/block/fungus_branches.json",
+      "source": "DynamicTrees-DenseTrees-1.21.1-1.1.1.jar"
+    },
+    {
+      "path": "data/dynamictrees/tags/block/fungus_caps.json",
+      "source": "DynamicTrees-DenseTrees-1.21.1-1.1.1.jar"
+    },
+    {
+      "path": "data/dynamictrees/tags/block/leaves.json",
+      "source": "DynamicTrees-DenseTrees-1.21.1-1.1.1.jar"
+    },
+    {
+      "path": "data/dynamictrees/tags/block/roots.json",
+      "source": "DynamicTrees-DenseTrees-1.21.1-1.1.1.jar"
+    },
+    {
+      "path": "data/dynamictrees/tags/block/saplings.json",
+      "source": "DynamicTrees-DenseTrees-1.21.1-1.1.1.jar"
+    },
+    {
+      "path": "data/dynamictrees/tags/block/wart_blocks.json",
+      "source": "DynamicTrees-DenseTrees-1.21.1-1.1.1.jar"
+    },
+    {
+      "path": "data/dynamictrees/tags/item/branches_that_burn.json",
+      "source": "DynamicTrees-DenseTrees-1.21.1-1.1.1.jar"
+    },
+    {
+      "path": "data/dynamictrees/tags/item/fungus_branches.json",
+      "source": "DynamicTrees-DenseTrees-1.21.1-1.1.1.jar"
+    },
+    {
+      "path": "data/dynamictrees/tags/item/fungus_caps.json",
+      "source": "DynamicTrees-DenseTrees-1.21.1-1.1.1.jar"
+    },
+    {
+      "path": "data/dynamictrees/tags/item/seeds.json",
+      "source": "DynamicTrees-DenseTrees-1.21.1-1.1.1.jar"
+    },
+    {
+      "path": "data/neoforge/data_maps/item/compostables.json",
+      "source": "DynamicTrees-DenseTrees-1.21.1-1.1.1.jar"
+    },
+    {
+      "path": "logo.png",
+      "source": "DynamicTrees-DenseTrees-1.21.1-1.1.1.jar"
+    },
+    {
+      "path": "pack.mcmeta",
+      "source": "DynamicTrees-DenseTrees-1.21.1-1.1.1.jar"
+    },
+    {
+      "path": ".cache/59eb3dbb5f86130e09b3c62d89b9525ee01cf52d",
+      "source": "dtbop-3.4.0.jar"
+    },
+    {
+      "path": "assets/minecraft/atlases/blocks.json",
+      "source": "dtbop-3.4.0.jar"
+    },
+    {
+      "path": "data/dynamictrees/tags/block/branches.json",
+      "source": "dtbop-3.4.0.jar"
+    },
+    {
+      "path": "data/dynamictrees/tags/block/branches_that_burn.json",
+      "source": "dtbop-3.4.0.jar"
+    },
+    {
+      "path": "data/dynamictrees/tags/block/fungus_caps.json",
+      "source": "dtbop-3.4.0.jar"
+    },
+    {
+      "path": "data/dynamictrees/tags/block/leaves.json",
+      "source": "dtbop-3.4.0.jar"
+    },
+    {
+      "path": "data/dynamictrees/tags/block/rooty_soil.json",
+      "source": "dtbop-3.4.0.jar"
+    },
+    {
+      "path": "data/dynamictrees/tags/block/saplings.json",
+      "source": "dtbop-3.4.0.jar"
+    },
+    {
+      "path": "data/dynamictrees/tags/block/stripped_branches.json",
+      "source": "dtbop-3.4.0.jar"
+    },
+    {
+      "path": "data/dynamictrees/tags/block/stripped_branches_that_burn.json",
+      "source": "dtbop-3.4.0.jar"
+    },
+    {
+      "path": "data/dynamictrees/tags/item/branches.json",
+      "source": "dtbop-3.4.0.jar"
+    },
+    {
+      "path": "data/dynamictrees/tags/item/branches_that_burn.json",
+      "source": "dtbop-3.4.0.jar"
+    },
+    {
+      "path": "data/dynamictrees/tags/item/fungus_caps.json",
+      "source": "dtbop-3.4.0.jar"
+    },
+    {
+      "path": "data/dynamictrees/tags/item/seeds.json",
+      "source": "dtbop-3.4.0.jar"
+    },
+    {
+      "path": "data/dynamictrees/tags/worldgen/biome/is_bee_nest_uncommon.json",
+      "source": "dtbop-3.4.0.jar"
+    },
+    {
+      "path": "pack.mcmeta",
+      "source": "dtbop-3.4.0.jar"
+    },
+    {
+      "path": "trees/dynamictrees/families/dark_oak.json",
+      "source": "dtbop-3.4.0.jar"
+    },
+    {
+      "path": "trees/dynamictrees/species/dark_oak.json",
+      "source": "dtbop-3.4.0.jar"
+    },
+    {
+      "path": ".cache/59eb3dbb5f86130e09b3c62d89b9525ee01cf52d",
+      "source": "dtru-1.1.2.jar"
+    },
+    {
+      "path": "assets/minecraft/atlases/blocks.json",
+      "source": "dtru-1.1.2.jar"
+    },
+    {
+      "path": "data/dynamictrees/tags/block/branches.json",
+      "source": "dtru-1.1.2.jar"
+    },
+    {
+      "path": "data/dynamictrees/tags/block/branches_that_burn.json",
+      "source": "dtru-1.1.2.jar"
+    },
+    {
+      "path": "data/dynamictrees/tags/block/foliage.json",
+      "source": "dtru-1.1.2.jar"
+    },
+    {
+      "path": "data/dynamictrees/tags/block/fungus_branches.json",
+      "source": "dtru-1.1.2.jar"
+    },
+    {
+      "path": "data/dynamictrees/tags/block/fungus_caps.json",
+      "source": "dtru-1.1.2.jar"
+    },
+    {
+      "path": "data/dynamictrees/tags/block/leaves.json",
+      "source": "dtru-1.1.2.jar"
+    },
+    {
+      "path": "data/dynamictrees/tags/block/rooty_soil.json",
+      "source": "dtru-1.1.2.jar"
+    },
+    {
+      "path": "data/dynamictrees/tags/block/saplings.json",
+      "source": "dtru-1.1.2.jar"
+    },
+    {
+      "path": "data/dynamictrees/tags/block/stripped_branches.json",
+      "source": "dtru-1.1.2.jar"
+    },
+    {
+      "path": "data/dynamictrees/tags/block/stripped_branches_that_burn.json",
+      "source": "dtru-1.1.2.jar"
+    },
+    {
+      "path": "data/dynamictrees/tags/block/stripped_fungus_branches.json",
+      "source": "dtru-1.1.2.jar"
+    },
+    {
+      "path": "data/dynamictrees/tags/item/branches.json",
+      "source": "dtru-1.1.2.jar"
+    },
+    {
+      "path": "data/dynamictrees/tags/item/branches_that_burn.json",
+      "source": "dtru-1.1.2.jar"
+    },
+    {
+      "path": "data/dynamictrees/tags/item/fungus_branches.json",
+      "source": "dtru-1.1.2.jar"
+    },
+    {
+      "path": "data/dynamictrees/tags/item/fungus_caps.json",
+      "source": "dtru-1.1.2.jar"
+    },
+    {
+      "path": "data/dynamictrees/tags/item/seeds.json",
+      "source": "dtru-1.1.2.jar"
+    },
+    {
+      "path": "pack.mcmeta",
+      "source": "dtru-1.1.2.jar"
+    },
+    {
+      "path": ".cache/59eb3dbb5f86130e09b3c62d89b9525ee01cf52d",
+      "source": "dtterralith-1.3.0.jar"
+    },
+    {
+      "path": "assets/minecraft/atlases/blocks.json",
+      "source": "dtterralith-1.3.0.jar"
+    },
+    {
+      "path": "data/dynamictrees/tags/block/branches_that_burn.json",
+      "source": "dtterralith-1.3.0.jar"
+    },
+    {
+      "path": "data/dynamictrees/tags/block/leaves.json",
+      "source": "dtterralith-1.3.0.jar"
+    },
+    {
+      "path": "data/dynamictrees/tags/block/saplings.json",
+      "source": "dtterralith-1.3.0.jar"
+    },
+    {
+      "path": "data/dynamictrees/tags/item/branches_that_burn.json",
+      "source": "dtterralith-1.3.0.jar"
+    },
+    {
+      "path": "data/dynamictrees/tags/item/seeds.json",
+      "source": "dtterralith-1.3.0.jar"
+    },
+    {
+      "path": "pack.mcmeta",
+      "source": "dtterralith-1.3.0.jar"
+    },
+    {
+      "path": "trees/dynamictrees/families/acacia.json",
+      "source": "dtterralith-1.3.0.jar"
+    },
+    {
+      "path": "trees/dynamictrees/families/dark_oak.json",
+      "source": "dtterralith-1.3.0.jar"
+    },
+    {
+      "path": "trees/dynamictrees/families/oak.json",
+      "source": "dtterralith-1.3.0.jar"
+    },
+    {
+      "path": "trees/dynamictrees/families/spruce.json",
+      "source": "dtterralith-1.3.0.jar"
+    },
+    {
+      "path": "trees/dynamictrees/species/cherry.json",
+      "source": "dtterralith-1.3.0.jar"
+    },
+    {
+      "path": "trees/dynamictrees/species/mega_spruce.json",
+      "source": "dtterralith-1.3.0.jar"
+    },
+    {
+      "path": "data/dynamictrees/tags/block/branches_that_burn.json",
+      "source": "Dynamic Trees for Nature's Spirit-1.21.1-neoforge-1.3.jar"
+    },
+    {
+      "path": "data/dynamictrees/tags/block/leaves.json",
+      "source": "Dynamic Trees for Nature's Spirit-1.21.1-neoforge-1.3.jar"
+    },
+    {
+      "path": "data/dynamictrees/tags/block/rooty_soil.json",
+      "source": "Dynamic Trees for Nature's Spirit-1.21.1-neoforge-1.3.jar"
+    },
+    {
+      "path": "data/dynamictrees/tags/block/saplings.json",
+      "source": "Dynamic Trees for Nature's Spirit-1.21.1-neoforge-1.3.jar"
+    },
+    {
+      "path": "data/dynamictrees/tags/block/stripped_branches_that_burn.json",
+      "source": "Dynamic Trees for Nature's Spirit-1.21.1-neoforge-1.3.jar"
+    },
+    {
+      "path": "data/dynamictrees/tags/item/branches_that_burn.json",
+      "source": "Dynamic Trees for Nature's Spirit-1.21.1-neoforge-1.3.jar"
+    },
+    {
+      "path": "data/dynamictrees/tags/item/seeds.json",
+      "source": "Dynamic Trees for Nature's Spirit-1.21.1-neoforge-1.3.jar"
+    },
+    {
+      "path": "pack.mcmeta",
+      "source": "Dynamic Trees for Nature's Spirit-1.21.1-neoforge-1.3.jar"
+    },
+    {
+      "path": ".cache/59eb3dbb5f86130e09b3c62d89b9525ee01cf52d",
+      "source": "dtquark-2.6.1.jar"
+    },
+    {
+      "path": "assets/minecraft/atlases/blocks.json",
+      "source": "dtquark-2.6.1.jar"
+    },
+    {
+      "path": "data/dynamictrees/tags/block/branches_that_burn.json",
+      "source": "dtquark-2.6.1.jar"
+    },
+    {
+      "path": "data/dynamictrees/tags/block/fungus_branches.json",
+      "source": "dtquark-2.6.1.jar"
+    },
+    {
+      "path": "data/dynamictrees/tags/block/fungus_caps.json",
+      "source": "dtquark-2.6.1.jar"
+    },
+    {
+      "path": "data/dynamictrees/tags/block/leaves.json",
+      "source": "dtquark-2.6.1.jar"
+    },
+    {
+      "path": "data/dynamictrees/tags/block/saplings.json",
+      "source": "dtquark-2.6.1.jar"
+    },
+    {
+      "path": "data/dynamictrees/tags/block/stripped_branches_that_burn.json",
+      "source": "dtquark-2.6.1.jar"
+    },
+    {
+      "path": "data/dynamictrees/tags/item/branches_that_burn.json",
+      "source": "dtquark-2.6.1.jar"
+    },
+    {
+      "path": "data/dynamictrees/tags/item/fungus_branches.json",
+      "source": "dtquark-2.6.1.jar"
+    },
+    {
+      "path": "data/dynamictrees/tags/item/fungus_caps.json",
+      "source": "dtquark-2.6.1.jar"
+    },
+    {
+      "path": "data/dynamictrees/tags/item/seeds.json",
+      "source": "dtquark-2.6.1.jar"
+    },
+    {
+      "path": "pack.mcmeta",
+      "source": "dtquark-2.6.1.jar"
+    },
+    {
+      "path": "trees/dynamictrees/species/azalea.json",
+      "source": "dtquark-2.6.1.jar"
+    }
+  ],
+  "status": "installed; modded registry, recipes, trees, biome ordering, sampled relief and river passed; full client visual test pending",
+  "distribution": "One installable artifact, original component identities preserved internally; not a from-scratch rewrite"
+}

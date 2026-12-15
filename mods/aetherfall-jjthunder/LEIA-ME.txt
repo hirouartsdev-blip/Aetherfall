@@ -1,0 +1,87 @@
+AETHERFALL UNIFIED WORLD — integração local 0.2.1
+Minecraft 1.21.1 / NeoForge 21.1.259
+
+INSTALADO NO PERFIL
+C:\Users\Alan\curseforge\minecraft\Instances\Aetherfall - JJThunder
+
+O perfil original Aetherfall 2.0 não foi alterado nesta integração.
+
+CONTEÚDO
+Relevo e rios da adaptação local do JJThunder To The Max 0.9.0.
+Conteúdo de Biomes O' Plenty, Terralith, Regions Unexplored e Nature's Spirit.
+Dynamic Trees, Dynamic Trees Plus, Dense Trees e suas integrações com os
+quatro mods de biomas e Quark.
+
+Um único arquivo instalável reúne esses componentes:
+mods\aetherfall-unified-world-1.21.1-0.2.1.jar
+
+Os componentes e identificadores originais permanecem dentro do arquivo:
+isso preserva referências de texturas, blocos, receitas e compatibilidades.
+Eles ainda podem aparecer separadamente na lista de mods do jogo.
+É uma integração do conteúdo original com código novo de geração coordenada;
+não é uma reescrita independente dos projetos dos autores.
+GlitchCore, TerraBlender, Lithostitched e Quark/Zeta permanecem no perfil.
+Não adicionar novamente os arquivos separados dos componentes incorporados.
+
+GERAÇÃO
+Uma fonte de biomas distribui os biomas incorporados sobre o relevo JJThunder.
+Os rios, rios congelados e picos vulcânicos originais são preservados.
+Os geradores concorrentes de regiões do Overworld de BOP e Nature's Spirit
+foram desativados; suas definições de conteúdo e outras dimensões permanecem.
+As superfícies dos biomas foram integradas sem substituir o relevo JJThunder.
+Os climas próprios dos 293 biomas incorporados foram preservados.
+
+COMO TESTAR
+Abrir o perfil Aetherfall - JJThunder e criar um NOVO MUNDO normal.
+Seed de referência do vídeo: -3598614849250764633
+O relevo vem da adaptação 1.21.1; árvores e biomas diferem do vídeo por projeto.
+O shader e os resource packs já configurados no perfil foram preservados.
+As regiões já geradas de mundos existentes não são reconstruídas pelo mod.
+
+VALIDAÇÃO
+Carregamento real com NeoForge e os componentes da integração: aprovado.
+Registros de blocos, 272 espécies de árvores e receitas: carregados.
+338 biomas possíveis; 168 encontrados em 16.641 amostras de posição.
+Ordenação das decorações dos biomas: sem ciclos no teste.
+Três alturas de referência e um rio de referência iguais à adaptação JJThunder.
+Arquivos de conteúdo e fontes de atlas das texturas: preservados.
+Dependências obrigatórias do perfil: presentes.
+Arquivo instalado: SHA-256 7c3a91411cad73c36a48aa61baae62220c4a40621542c446fafd4f599afd8965
+
+LIMITAÇÃO ATUAL
+A renderização no cliente, a geração completa de chunks decorados e uma sessão
+de jogo com todos os demais mods do perfil ainda não foram verificadas.
+Os testes automatizados não garantem ausência de todo conflito em jogo.
+
+BACKUP E RELATÓRIO
+unified-world-backups\20261016-203827
+UNIFIED-WORLD-VERIFICATION.json
+
+Uso privado local. Autoria, créditos e licenças dos projetos originais foram
+mantidos no arquivo integrado. Esta não é uma versão oficial desses projetos.
+
+ATUALIZAÇÃO DE DESEMPENHO
+Correção do recálculo de clima: mesma seleção de biomas, com cache por célula.
+Em três chunks de teste: média de biomas de 2,10 s para 0,46 s; biomas +
+blocos de ruído + superfície de 3,97 s para 2,14 s. Não são tempos completos
+por chunk: estruturas, cavernas, árvores, iluminação e renderização ficam fora.
+DH agora usa SURFACE_ONLY, alcance 64 chunks, um trabalhador com carga 50%.
+Isso evita a segunda passagem que construía chunks completos distantes.
+Representação distante aproximada: árvores e detalhes não gerados podem faltar
+até a região receber dados completos. O terreno próximo continua completo.
+Distância de renderização 8; simulação 4. Shader e resource packs preservados.
+Backup das configurações: performance-fix-backups\20261016-203238.
+Relatório: PERFORMANCE-VERIFICATION.json.
+
+ARQUITETURA PARA ENTRADA RÁPIDA EM UM FUTURO SERVIDOR
+Preparar previamente uma região inicial com chunks completos e dados LOD.
+Cliente recebe primeiro a região próxima e uma representação distante leve.
+Manter dados LOD em cache e sincronizar alterações quando jogadores constroem.
+DH precisa estar no cliente e no servidor para enviar paisagens distantes.
+Preparar chunks e preparar dados LOD são trabalhos diferentes: ambos precisam
+estar prontos antes da entrada para evitar transferir o custo ao jogador.
+Um agendador novo por direção da câmera ainda não foi implementado.
+Se for necessário, priorizar proximidade e movimento, depois campo de visão,
+com margem lateral para girar a câmera; não omitir permanentemente regiões
+fora da câmera. Nunca substituir os blocos reais por uma casca no servidor.
+Nenhum servidor foi criado ou publicado nesta tarefa.

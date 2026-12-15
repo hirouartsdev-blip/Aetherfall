@@ -1,0 +1,697 @@
+{
+  "result": "FAIL",
+  "assertions": 1185,
+  "getter_controls_exercised": 151,
+  "actual_cast_cases": 20,
+  "scope": "Transformed native getters, frozen caster scope, actual effects/projectiles/heal/summon attributes; central lifecycle and remaining inline utility/raycast tests owned by integrator.",
+  "cases": [
+    {
+      "case": "irons_spellbooks:acid_orb/effect_radius/transformed-getter",
+      "result": "PASS"
+    },
+    {
+      "case": "irons_spellbooks:acid_orb/effect_duration/transformed-getter",
+      "result": "PASS"
+    },
+    {
+      "case": "irons_spellbooks:acid_orb/effect_intensity/transformed-getter",
+      "result": "PASS"
+    },
+    {
+      "case": "irons_spellbooks:acupuncture/needle_count/transformed-getter",
+      "result": "PASS"
+    },
+    {
+      "case": "irons_spellbooks:acupuncture/damage/transformed-getter",
+      "result": "PASS"
+    },
+    {
+      "case": "irons_spellbooks:angel_wing/flight_duration/transformed-getter",
+      "result": "PASS"
+    },
+    {
+      "case": "irons_spellbooks:arcane_shackle/chain_health/transformed-getter",
+      "result": "PASS"
+    },
+    {
+      "case": "irons_spellbooks:arcane_shackle/chain_duration/transformed-getter",
+      "result": "PASS"
+    },
+    {
+      "case": "irons_spellbooks:arcane_shackle/leash_radius/transformed-getter",
+      "result": "PASS"
+    },
+    {
+      "case": "irons_spellbooks:arrow_volley/row_count/transformed-getter",
+      "result": "PASS"
+    },
+    {
+      "case": "irons_spellbooks:arrow_volley/damage/transformed-getter",
+      "result": "PASS"
+    },
+    {
+      "case": "irons_spellbooks:arrow_volley/arrows_per_row/transformed-getter",
+      "result": "PASS"
+    },
+    {
+      "case": "irons_spellbooks:ascension/damage/transformed-getter",
+      "result": "PASS"
+    },
+    {
+      "case": "irons_spellbooks:ball_lightning/damage/transformed-getter",
+      "result": "PASS"
+    },
+    {
+      "case": "irons_spellbooks:black_hole/field_radius/transformed-getter",
+      "result": "PASS"
+    },
+    {
+      "case": "irons_spellbooks:black_hole/damage/transformed-getter",
+      "result": "PASS"
+    },
+    {
+      "case": "irons_spellbooks:blaze_storm/damage/transformed-getter",
+      "result": "PASS"
+    },
+    {
+      "case": "irons_spellbooks:blight/effect_duration/transformed-getter",
+      "result": "PASS"
+    },
+    {
+      "case": "irons_spellbooks:blight/effect_intensity/transformed-getter",
+      "result": "PASS"
+    },
+    {
+      "case": "irons_spellbooks:blizzard/field_radius/transformed-getter",
+      "result": "PASS"
+    },
+    {
+      "case": "irons_spellbooks:blizzard/field_duration/transformed-getter",
+      "result": "PASS"
+    },
+    {
+      "case": "irons_spellbooks:blood_needles/damage/transformed-getter",
+      "result": "PASS"
+    },
+    {
+      "case": "irons_spellbooks:blood_step/teleport_distance/transformed-getter",
+      "result": "PASS"
+    },
+    {
+      "case": "irons_spellbooks:burning_dash/damage/transformed-getter",
+      "result": "FAIL",
+      "error": "java.lang.RuntimeException: Attempted to load class net/minecraft/client/multiplayer/ClientLevel for invalid dist DEDICATED_SERVER"
+    },
+    {
+      "case": "irons_spellbooks:chain_creeper/head_count/transformed-getter",
+      "result": "PASS"
+    },
+    {
+      "case": "irons_spellbooks:chain_creeper/damage/transformed-getter",
+      "result": "PASS"
+    },
+    {
+      "case": "irons_spellbooks:chain_lightning/damage/transformed-getter",
+      "result": "PASS"
+    },
+    {
+      "case": "irons_spellbooks:chain_lightning/connection_count/transformed-getter",
+      "result": "PASS"
+    },
+    {
+      "case": "irons_spellbooks:chain_lightning/connection_range/transformed-getter",
+      "result": "PASS"
+    },
+    {
+      "case": "irons_spellbooks:charge/effect_duration/transformed-getter",
+      "result": "PASS"
+    },
+    {
+      "case": "irons_spellbooks:cloud_of_regeneration/healing/transformed-getter",
+      "result": "PASS"
+    },
+    {
+      "case": "irons_spellbooks:cone_of_cold/damage/transformed-getter",
+      "result": "PASS"
+    },
+    {
+      "case": "irons_spellbooks:devour/damage/transformed-getter",
+      "result": "PASS"
+    },
+    {
+      "case": "irons_spellbooks:devour/health_bonus/transformed-getter",
+      "result": "PASS"
+    },
+    {
+      "case": "irons_spellbooks:divine_smite/damage/transformed-getter",
+      "result": "PASS"
+    },
+    {
+      "case": "irons_spellbooks:dragon_breath/damage/transformed-getter",
+      "result": "PASS"
+    },
+    {
+      "case": "irons_spellbooks:earthquake/effect_radius/transformed-getter",
+      "result": "PASS"
+    },
+    {
+      "case": "irons_spellbooks:earthquake/damage/transformed-getter",
+      "result": "PASS"
+    },
+    {
+      "case": "irons_spellbooks:earthquake/slowness_intensity/transformed-getter",
+      "result": "PASS"
+    },
+    {
+      "case": "irons_spellbooks:echoing_strikes/echo_count/transformed-getter",
+      "result": "PASS"
+    },
+    {
+      "case": "irons_spellbooks:eldritch_blast/beam_range/transformed-getter",
+      "result": "PASS"
+    },
+    {
+      "case": "irons_spellbooks:eldritch_blast/damage/transformed-getter",
+      "result": "PASS"
+    },
+    {
+      "case": "irons_spellbooks:eldritch_blast/cast_count/transformed-getter",
+      "result": "PASS"
+    },
+    {
+      "case": "irons_spellbooks:electrocute/damage/transformed-getter",
+      "result": "PASS"
+    },
+    {
+      "case": "irons_spellbooks:fang_strike/fang_count/transformed-getter",
+      "result": "PASS"
+    },
+    {
+      "case": "irons_spellbooks:fang_strike/damage/transformed-getter",
+      "result": "PASS"
+    },
+    {
+      "case": "irons_spellbooks:fang_swirl/placement_range/transformed-getter",
+      "result": "PASS"
+    },
+    {
+      "case": "irons_spellbooks:fang_swirl/field_radius/transformed-getter",
+      "result": "PASS"
+    },
+    {
+      "case": "irons_spellbooks:fang_swirl/field_duration/transformed-getter",
+      "result": "PASS"
+    },
+    {
+      "case": "irons_spellbooks:fang_swirl/damage/transformed-getter",
+      "result": "PASS"
+    },
+    {
+      "case": "irons_spellbooks:fang_ward/ring_count/transformed-getter",
+      "result": "PASS"
+    },
+    {
+      "case": "irons_spellbooks:fang_ward/damage/transformed-getter",
+      "result": "PASS"
+    },
+    {
+      "case": "irons_spellbooks:fire_arrow/damage/transformed-getter",
+      "result": "PASS"
+    },
+    {
+      "case": "irons_spellbooks:fire_arrow/explosion_radius/transformed-getter",
+      "result": "PASS"
+    },
+    {
+      "case": "irons_spellbooks:fire_breath/damage/transformed-getter",
+      "result": "PASS"
+    },
+    {
+      "case": "irons_spellbooks:firebolt/damage/transformed-getter",
+      "result": "PASS"
+    },
+    {
+      "case": "irons_spellbooks:firecracker/travel_range/transformed-getter",
+      "result": "PASS"
+    },
+    {
+      "case": "irons_spellbooks:firecracker/damage/transformed-getter",
+      "result": "PASS"
+    },
+    {
+      "case": "irons_spellbooks:firefly_swarm/damage/transformed-getter",
+      "result": "PASS"
+    },
+    {
+      "case": "irons_spellbooks:flaming_barrage/cast_count/transformed-getter",
+      "result": "PASS"
+    },
+    {
+      "case": "irons_spellbooks:flaming_barrage/damage/transformed-getter",
+      "result": "PASS"
+    },
+    {
+      "case": "irons_spellbooks:flaming_strike/damage/transformed-getter",
+      "result": "PASS"
+    },
+    {
+      "case": "irons_spellbooks:frost_step/teleport_distance/transformed-getter",
+      "result": "PASS"
+    },
+    {
+      "case": "irons_spellbooks:frost_step/damage/transformed-getter",
+      "result": "PASS"
+    },
+    {
+      "case": "irons_spellbooks:frostwave/effect_radius/transformed-getter",
+      "result": "PASS"
+    },
+    {
+      "case": "irons_spellbooks:frostwave/effect_duration/transformed-getter",
+      "result": "PASS"
+    },
+    {
+      "case": "irons_spellbooks:gravity_fissure/field_radius/transformed-getter",
+      "result": "PASS"
+    },
+    {
+      "case": "irons_spellbooks:gravity_fissure/field_duration/transformed-getter",
+      "result": "PASS"
+    },
+    {
+      "case": "irons_spellbooks:guiding_bolt/damage/transformed-getter",
+      "result": "PASS"
+    },
+    {
+      "case": "irons_spellbooks:gust/travel_range/transformed-getter",
+      "result": "PASS"
+    },
+    {
+      "case": "irons_spellbooks:gust/push_strength/transformed-getter",
+      "result": "PASS"
+    },
+    {
+      "case": "irons_spellbooks:haste/effect_duration/transformed-getter",
+      "result": "PASS"
+    },
+    {
+      "case": "irons_spellbooks:haste/effect_intensity/transformed-getter",
+      "result": "PASS"
+    },
+    {
+      "case": "irons_spellbooks:healing_circle/healing/transformed-getter",
+      "result": "PASS"
+    },
+    {
+      "case": "irons_spellbooks:healing_circle/healing_radius/transformed-getter",
+      "result": "PASS"
+    },
+    {
+      "case": "irons_spellbooks:healing_circle/field_duration/transformed-getter",
+      "result": "PASS"
+    },
+    {
+      "case": "irons_spellbooks:heat_surge/effect_radius/transformed-getter",
+      "result": "PASS"
+    },
+    {
+      "case": "irons_spellbooks:heat_surge/effect_duration/transformed-getter",
+      "result": "PASS"
+    },
+    {
+      "case": "irons_spellbooks:heat_surge/effect_intensity/transformed-getter",
+      "result": "PASS"
+    },
+    {
+      "case": "irons_spellbooks:ice_block/damage/transformed-getter",
+      "result": "PASS"
+    },
+    {
+      "case": "irons_spellbooks:ice_spikes/spike_count/transformed-getter",
+      "result": "PASS"
+    },
+    {
+      "case": "irons_spellbooks:ice_spikes/damage/transformed-getter",
+      "result": "PASS"
+    },
+    {
+      "case": "irons_spellbooks:ice_tomb/tomb_duration/transformed-getter",
+      "result": "PASS"
+    },
+    {
+      "case": "irons_spellbooks:ice_tomb/healing/transformed-getter",
+      "result": "PASS"
+    },
+    {
+      "case": "irons_spellbooks:icicle/damage/transformed-getter",
+      "result": "PASS"
+    },
+    {
+      "case": "irons_spellbooks:invisibility/effect_duration/transformed-getter",
+      "result": "PASS"
+    },
+    {
+      "case": "irons_spellbooks:lob_creeper/damage/transformed-getter",
+      "result": "PASS"
+    },
+    {
+      "case": "irons_spellbooks:magic_missile/damage/transformed-getter",
+      "result": "PASS"
+    },
+    {
+      "case": "irons_spellbooks:magma_bomb/damage/transformed-getter",
+      "result": "PASS"
+    },
+    {
+      "case": "irons_spellbooks:magma_bomb/field_radius/transformed-getter",
+      "result": "PASS"
+    },
+    {
+      "case": "irons_spellbooks:magma_bomb/field_damage/transformed-getter",
+      "result": "PASS"
+    },
+    {
+      "case": "irons_spellbooks:oakskin/effect_intensity/transformed-getter",
+      "result": "PASS"
+    },
+    {
+      "case": "irons_spellbooks:pocket_dimension/cast_time/transformed-getter",
+      "result": "FAIL",
+      "error": "java.lang.AssertionError: real bound result cast_time 0.5 expected\u003d20.0 actual\u003d40.0"
+    },
+    {
+      "case": "irons_spellbooks:pocket_dimension/cooldown/transformed-getter",
+      "result": "PASS"
+    },
+    {
+      "case": "irons_spellbooks:poison_arrow/arrow_damage/transformed-getter",
+      "result": "PASS"
+    },
+    {
+      "case": "irons_spellbooks:poison_arrow/poison_damage/transformed-getter",
+      "result": "PASS"
+    },
+    {
+      "case": "irons_spellbooks:poison_breath/damage/transformed-getter",
+      "result": "PASS"
+    },
+    {
+      "case": "irons_spellbooks:poison_splash/damage/transformed-getter",
+      "result": "PASS"
+    },
+    {
+      "case": "irons_spellbooks:poison_splash/poison_duration/transformed-getter",
+      "result": "PASS"
+    },
+    {
+      "case": "irons_spellbooks:raise_dead/summon_count/transformed-getter",
+      "result": "PASS"
+    },
+    {
+      "case": "irons_spellbooks:raise_hell/pillar_count/transformed-getter",
+      "result": "PASS"
+    },
+    {
+      "case": "irons_spellbooks:raise_hell/pillar_radius/transformed-getter",
+      "result": "PASS"
+    },
+    {
+      "case": "irons_spellbooks:raise_hell/damage/transformed-getter",
+      "result": "PASS"
+    },
+    {
+      "case": "irons_spellbooks:ray_of_frost/beam_range/transformed-getter",
+      "result": "PASS"
+    },
+    {
+      "case": "irons_spellbooks:ray_of_frost/damage/transformed-getter",
+      "result": "PASS"
+    },
+    {
+      "case": "irons_spellbooks:ray_of_frost/freeze_duration/transformed-getter",
+      "result": "PASS"
+    },
+    {
+      "case": "irons_spellbooks:ray_of_siphoning/pulse_damage/transformed-getter",
+      "result": "PASS"
+    },
+    {
+      "case": "irons_spellbooks:recall/cast_time/transformed-getter",
+      "result": "FAIL",
+      "error": "java.lang.AssertionError: real bound result cast_time 0.5 expected\u003d40.0 actual\u003d80.0"
+    },
+    {
+      "case": "irons_spellbooks:recall/cooldown/transformed-getter",
+      "result": "PASS"
+    },
+    {
+      "case": "irons_spellbooks:root/root_duration/transformed-getter",
+      "result": "PASS"
+    },
+    {
+      "case": "irons_spellbooks:root/root_health/transformed-getter",
+      "result": "PASS"
+    },
+    {
+      "case": "irons_spellbooks:sacrifice/damage/transformed-getter",
+      "result": "PASS"
+    },
+    {
+      "case": "irons_spellbooks:scapegoat/placement_range/transformed-getter",
+      "result": "PASS"
+    },
+    {
+      "case": "irons_spellbooks:scapegoat/summon_health/transformed-getter",
+      "result": "PASS"
+    },
+    {
+      "case": "irons_spellbooks:scorch/damage/transformed-getter",
+      "result": "PASS"
+    },
+    {
+      "case": "irons_spellbooks:scorch/field_radius/transformed-getter",
+      "result": "PASS"
+    },
+    {
+      "case": "irons_spellbooks:sculk_tentacles/damage/transformed-getter",
+      "result": "PASS"
+    },
+    {
+      "case": "irons_spellbooks:sculk_tentacles/ring_count/transformed-getter",
+      "result": "PASS"
+    },
+    {
+      "case": "irons_spellbooks:shadow_slash/damage/transformed-getter",
+      "result": "PASS"
+    },
+    {
+      "case": "irons_spellbooks:shield/shield_health/transformed-getter",
+      "result": "PASS"
+    },
+    {
+      "case": "irons_spellbooks:shockwave/effect_radius/transformed-getter",
+      "result": "PASS"
+    },
+    {
+      "case": "irons_spellbooks:shockwave/damage/transformed-getter",
+      "result": "PASS"
+    },
+    {
+      "case": "irons_spellbooks:slow/effect_duration/transformed-getter",
+      "result": "PASS"
+    },
+    {
+      "case": "irons_spellbooks:slow/effect_intensity/transformed-getter",
+      "result": "PASS"
+    },
+    {
+      "case": "irons_spellbooks:snowball/effect_radius/transformed-getter",
+      "result": "PASS"
+    },
+    {
+      "case": "irons_spellbooks:snowball/effect_duration/transformed-getter",
+      "result": "PASS"
+    },
+    {
+      "case": "irons_spellbooks:sonic_boom/beam_range/transformed-getter",
+      "result": "PASS"
+    },
+    {
+      "case": "irons_spellbooks:sonic_boom/damage/transformed-getter",
+      "result": "PASS"
+    },
+    {
+      "case": "irons_spellbooks:spectral_hammer/mining_depth/transformed-getter",
+      "result": "PASS"
+    },
+    {
+      "case": "irons_spellbooks:spectral_hammer/mining_radius/transformed-getter",
+      "result": "PASS"
+    },
+    {
+      "case": "irons_spellbooks:starfall/damage/transformed-getter",
+      "result": "PASS"
+    },
+    {
+      "case": "irons_spellbooks:starfall/target_radius/transformed-getter",
+      "result": "PASS"
+    },
+    {
+      "case": "irons_spellbooks:stomp/travel_range/transformed-getter",
+      "result": "PASS"
+    },
+    {
+      "case": "irons_spellbooks:stomp/damage/transformed-getter",
+      "result": "PASS"
+    },
+    {
+      "case": "irons_spellbooks:summon_ender_chest/cast_time/transformed-getter",
+      "result": "FAIL",
+      "error": "java.lang.AssertionError: real bound result cast_time 0.5 expected\u003d0.0 actual\u003d1.0"
+    },
+    {
+      "case": "irons_spellbooks:summon_ender_chest/cooldown/transformed-getter",
+      "result": "PASS"
+    },
+    {
+      "case": "irons_spellbooks:summon_polar_bear/summon_health/transformed-getter",
+      "result": "PASS"
+    },
+    {
+      "case": "irons_spellbooks:summon_polar_bear/summon_damage/transformed-getter",
+      "result": "PASS"
+    },
+    {
+      "case": "irons_spellbooks:summon_swords/health_bonus/transformed-getter",
+      "result": "PASS"
+    },
+    {
+      "case": "irons_spellbooks:summon_swords/damage_bonus/transformed-getter",
+      "result": "PASS"
+    },
+    {
+      "case": "irons_spellbooks:summon_vex/summon_count/transformed-getter",
+      "result": "PASS"
+    },
+    {
+      "case": "irons_spellbooks:sunbeam/damage/transformed-getter",
+      "result": "PASS"
+    },
+    {
+      "case": "irons_spellbooks:telekinesis/grab_range/transformed-getter",
+      "result": "PASS"
+    },
+    {
+      "case": "irons_spellbooks:teleport/teleport_distance/transformed-getter",
+      "result": "PASS"
+    },
+    {
+      "case": "irons_spellbooks:throw/damage/transformed-getter",
+      "result": "PASS"
+    },
+    {
+      "case": "irons_spellbooks:thunderstorm/effect_duration/transformed-getter",
+      "result": "PASS"
+    },
+    {
+      "case": "irons_spellbooks:thunderstorm/effect_intensity/transformed-getter",
+      "result": "PASS"
+    },
+    {
+      "case": "irons_spellbooks:volt_strike/damage/transformed-getter",
+      "result": "PASS"
+    },
+    {
+      "case": "irons_spellbooks:wall_of_fire/wall_length/transformed-getter",
+      "result": "PASS"
+    },
+    {
+      "case": "irons_spellbooks:wall_of_fire/damage/transformed-getter",
+      "result": "PASS"
+    },
+    {
+      "case": "irons_spellbooks:wither_skull/damage/transformed-getter",
+      "result": "PASS"
+    },
+    {
+      "case": "abyssal_shroud/effect_duration/actual-effect",
+      "result": "PASS"
+    },
+    {
+      "case": "evasion/effect_duration/actual-effect",
+      "result": "PASS"
+    },
+    {
+      "case": "frostbite/effect_duration/actual-effect",
+      "result": "PASS"
+    },
+    {
+      "case": "gluttony/effect_duration/actual-effect",
+      "result": "PASS"
+    },
+    {
+      "case": "heartstop/effect_duration/actual-effect",
+      "result": "PASS"
+    },
+    {
+      "case": "oakskin/effect_duration/actual-effect",
+      "result": "PASS"
+    },
+    {
+      "case": "planar_sight/effect_duration/actual-effect",
+      "result": "PASS"
+    },
+    {
+      "case": "spider_aspect/effect_duration/actual-effect",
+      "result": "PASS"
+    },
+    {
+      "case": "echoing_strikes/effect_duration/actual-effect",
+      "result": "PASS"
+    },
+    {
+      "case": "blood_slash/damage/actual-projectile",
+      "result": "PASS"
+    },
+    {
+      "case": "lightning_lance/damage/actual-projectile",
+      "result": "PASS"
+    },
+    {
+      "case": "magic_arrow/damage/actual-projectile",
+      "result": "PASS"
+    },
+    {
+      "case": "magic_missile/damage/actual-projectile",
+      "result": "PASS"
+    },
+    {
+      "case": "firebolt/damage/actual-projectile",
+      "result": "PASS"
+    },
+    {
+      "case": "blood_needles/needle_count/actual-entities",
+      "result": "PASS"
+    },
+    {
+      "case": "heal/healing/actual-health",
+      "result": "PASS"
+    },
+    {
+      "case": "greater_heal/healing/actual-health",
+      "result": "PASS"
+    },
+    {
+      "case": "summon_horse/horse_power/actual-attributes",
+      "result": "PASS"
+    },
+    {
+      "case": "raise_dead/summon_count/actual-summons",
+      "result": "PASS"
+    },
+    {
+      "case": "summon_vex/summon_count/actual-summons",
+      "result": "PASS"
+    }
+  ]
+}

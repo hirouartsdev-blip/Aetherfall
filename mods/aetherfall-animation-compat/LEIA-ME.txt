@@ -1,0 +1,73 @@
+Compatibilidade de animações — Aetherfall 2.0
+Instalada em 16/10/2026
+
+Perfil: C:\Users\Alan\curseforge\minecraft\Instances\Aetherfall 2.0
+Minecraft 1.21.1 / NeoForge 21.1.259
+
+O conflito
+O FA+Player v1.1 anima um modelo personalizado pelo Entity Model Features.
+Seu player.jem escreve as posições e rotações dos braços e do corpo, sem
+reconhecer os golpes do Better Combat como uma ação especial. As poses dos
+golpes podem ser sobrescritas enquanto a rotação externa do personagem
+continua, produzindo o aspecto rígido descrito.
+
+O Punchy já tinha um adaptador que o oculta durante golpes do Better Combat
+em primeira pessoa e o devolve ao terminar. Esse adaptador não resolve a
+sobrescrita do modelo FA+Player em terceira pessoa.
+
+Integração instalada
+- EMF Compat: Core 2.3.2, compilação NeoForge 1.21.1.
+- EMF Compat: Better Combat 2.1.1, compilação NeoForge 1.21.1.
+- config/emf_compat.json: integração global, transições suaves, correção de
+  agachamento, sincronização dos braços com o tronco, passos dos golpes,
+  posturas de armas e suporte a animações do Spell Engine habilitados.
+- config/bettercombat/client.json5: somente isShowingArmsInFirstPerson foi
+  alterado de false para true. Isso permite mostrar os braços do Better
+  Combat nos golpes enquanto o adaptador existente oculta o Punchy.
+
+Foi usado o projeto de compatibilidade já mantido pelo autor, que suporta
+explicitamente o FA Player Extension. Não foi necessário alterar os pacotes
+originais nem criar um mod novo com a mesma função.
+
+O FA+Player mantém a prioridade que já tinha. Fresh Moves continua desativado.
+A opção nativa bettercombatCompat do Punchy continua false para que o
+adaptador existente faça a passagem de controle para o Better Combat.
+options.txt, configurações do Punchy, EMF/ETF e Iris não foram modificados.
+
+Verificações realizadas
+- Integridade SHA-512 dos dois arquivos comparada à publicação oficial.
+- Integridade dos arquivos JAR, versões do loader e do Minecraft.
+- Dependências: EMF >=3.3.2, Better Combat >=2.3.0 e Core >=2.3.0 atendidas.
+- Assinaturas dos pontos de integração comparadas ao EMF 3.3.11,
+  Better Combat 2.4.0 e Player Animator 2.0.4 instalados.
+- Configuração final e preservação dos arquivos existentes conferidas.
+- Teste visual ainda pendente: o Minecraft estava aberto durante a instalação.
+
+Para ativar e conferir
+1. Salve o mundo, feche completamente o Minecraft e abra este perfil novamente.
+   Recarregar texturas com F3+T não carrega os novos mods.
+2. Em F5, observe o personagem parado e andando sem item na mão.
+3. Faça golpes com espada de uma mão, arma de duas mãos e com duas armas.
+   Confira golpes parado, andando e agachado; braços devem acompanhar a arma
+   e o tronco deve continuar conectado à animação.
+4. Em primeira pessoa, confira golpes e o retorno às mãos do Punchy ao parar.
+5. Confira também o uso de arco/besta e a conjuração que você costuma usar.
+   Esses testes verificam que as integrações existentes continuam funcionando.
+
+Backup e reversão
+A pasta exata do backup está registrada em installation.json.
+Ela fica dentro de animation-compat-backups no perfil e contém os arquivos
+anteriores, o registro da instalação e revert.ps1.
+Com o jogo fechado, o script de reversão move os arquivos adicionados para
+uma quarentena no backup e restaura somente a opção dos braços do Better
+Combat. Ele preserva os demais ajustes desse arquivo e não modifica shaders.
+
+Fontes
+https://modrinth.com/mod/emf-compat-better-combat/version/XMKvaKv8
+https://modrinth.com/mod/emf-compat-core/version/ai1LOVRO
+https://github.com/victorkozhokin/emf-compat
+
+Detalhes verificáveis
+installation.json — arquivos instalados, versões, hashes e backup.
+verification.json — resultado das verificações da instalação.
+audit/emf-compat-static-audit.json — inspeção dos pontos de integração.

@@ -1,0 +1,326 @@
+{
+  "version": 1,
+  "scene": "08_Soco_no_chao.bbmodel",
+  "style": "fist",
+  "unarmed": true,
+  "weapons": {
+    "A": "minecraft:air",
+    "B": "minecraft:air"
+  },
+  "referenceItems": [
+    "runic_arsenal:iron_cestus",
+    "somakespells:copper_glove"
+  ],
+  "notes": "Mãos nativas sem item fictício. A geometria própria de luvas/cestus fica com o mod de origem.",
+  "bones": {
+    "A": "b63e6b86-6395-5054-82ce-3f96c70d7825",
+    "A_head": "8b154d1e-8b23-5344-bf3d-32888eae936a",
+    "A_body": "0f1db1e5-8651-5649-9e0d-aa1ca3c1d0ef",
+    "A_main_arm": "ade2bfde-7d40-5595-8758-80b9a2848eb5",
+    "A_support_arm": "2a204b6f-166c-5957-b78c-0fdd3074c41d",
+    "A_right_leg": "65b94fab-81d5-562c-a2c2-2acf797ce009",
+    "A_left_leg": "b7f385cd-af70-522a-8aad-cbaecc45199a",
+    "B": "431b31fb-14bb-5eab-b801-fe99f329356a",
+    "B_head": "caafa2d5-5d15-55c3-94fa-5562033611ca",
+    "B_body": "8b461545-bb6e-5749-86f0-59d03e574402",
+    "B_main_arm": "afdaa5be-3baa-543d-828d-e413a648caf7",
+    "B_support_arm": "ca8a3dbb-0514-5b53-8024-0318351f480e",
+    "B_right_leg": "29541fee-1993-5b64-91af-39989e74e4b4",
+    "B_left_leg": "616a9983-e3d7-5a8f-a3ea-8c34b5a11c90"
+  },
+  "bind": {
+    "A": {
+      "uuid": "b63e6b86-6395-5054-82ce-3f96c70d7825",
+      "name": "A • JOGADOR",
+      "origin": [
+        0,
+        0,
+        16
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "export": true,
+      "visibility": true
+    },
+    "A_head": {
+      "uuid": "8b154d1e-8b23-5344-bf3d-32888eae936a",
+      "name": "head",
+      "origin": [
+        0,
+        24,
+        16
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "export": true,
+      "visibility": true
+    },
+    "A_body": {
+      "uuid": "0f1db1e5-8651-5649-9e0d-aa1ca3c1d0ef",
+      "name": "body",
+      "origin": [
+        0,
+        24,
+        16
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "export": true,
+      "visibility": true
+    },
+    "A_main_arm": {
+      "uuid": "ade2bfde-7d40-5595-8758-80b9a2848eb5",
+      "name": "main_arm",
+      "origin": [
+        5,
+        22,
+        16
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "export": true,
+      "visibility": true
+    },
+    "A_support_arm": {
+      "uuid": "2a204b6f-166c-5957-b78c-0fdd3074c41d",
+      "name": "support_arm",
+      "origin": [
+        -5,
+        22,
+        16
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "export": true,
+      "visibility": true
+    },
+    "A_right_leg": {
+      "uuid": "65b94fab-81d5-562c-a2c2-2acf797ce009",
+      "name": "right_leg",
+      "origin": [
+        1.9,
+        12,
+        16
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "export": true,
+      "visibility": true
+    },
+    "A_left_leg": {
+      "uuid": "b7f385cd-af70-522a-8aad-cbaecc45199a",
+      "name": "left_leg",
+      "origin": [
+        -1.9,
+        12,
+        16
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "export": true,
+      "visibility": true
+    },
+    "B": {
+      "uuid": "431b31fb-14bb-5eab-b801-fe99f329356a",
+      "name": "B • OPONENTE",
+      "origin": [
+        0,
+        0,
+        -16
+      ],
+      "rotation": [
+        0,
+        180,
+        0
+      ],
+      "export": true,
+      "visibility": true
+    },
+    "B_head": {
+      "uuid": "caafa2d5-5d15-55c3-94fa-5562033611ca",
+      "name": "head",
+      "origin": [
+        0,
+        24,
+        -16
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "export": true,
+      "visibility": true
+    },
+    "B_body": {
+      "uuid": "8b461545-bb6e-5749-86f0-59d03e574402",
+      "name": "body",
+      "origin": [
+        0,
+        24,
+        -16
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "export": true,
+      "visibility": true
+    },
+    "B_main_arm": {
+      "uuid": "afdaa5be-3baa-543d-828d-e413a648caf7",
+      "name": "main_arm",
+      "origin": [
+        5,
+        22,
+        -16
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "export": true,
+      "visibility": true
+    },
+    "B_support_arm": {
+      "uuid": "ca8a3dbb-0514-5b53-8024-0318351f480e",
+      "name": "support_arm",
+      "origin": [
+        -5,
+        22,
+        -16
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "export": true,
+      "visibility": true
+    },
+    "B_right_leg": {
+      "uuid": "29541fee-1993-5b64-91af-39989e74e4b4",
+      "name": "right_leg",
+      "origin": [
+        1.9,
+        12,
+        -16
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "export": true,
+      "visibility": true
+    },
+    "B_left_leg": {
+      "uuid": "616a9983-e3d7-5a8f-a3ea-8c34b5a11c90",
+      "name": "left_leg",
+      "origin": [
+        -1.9,
+        12,
+        -16
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "export": true,
+      "visibility": true
+    }
+  },
+  "animations": {
+    "ebb8b3d4-9487-5652-a7e6-8baee344fe29": {
+      "label": "02 • REPOUSO — punhos prontos",
+      "key": "idle_fist",
+      "roles": {
+        "A": "idle_fist",
+        "B": "idle_fist_opponent"
+      },
+      "length": 1
+    },
+    "d1a47112-f3ad-5575-b9e5-7a0a4e687c70": {
+      "label": "03 • BLOQUEIO / PARRY — referência",
+      "key": "reference_guard_fist",
+      "roles": {
+        "A": "reference_guard_fist",
+        "B": "reference_guard_fist_opponent"
+      },
+      "length": 1
+    },
+    "1c071baa-14a9-551b-a381-384f7b425da7": {
+      "label": "04 • RECUO — reação ao impacto",
+      "key": "stagger_fist",
+      "roles": {
+        "A": "stagger_fist",
+        "B": "stagger_fist_opponent"
+      },
+      "length": 1
+    },
+    "c5311d1a-97a4-5b2c-b773-c582bf161da1": {
+      "label": "05 • CARREGAR SALTO — preparar o punho",
+      "key": "charge_fist",
+      "roles": {
+        "A": "charge_fist",
+        "B": "charge_fist_opponent"
+      },
+      "length": 1
+    },
+    "fecf18d5-dddc-5d4c-a10a-2e7b15f0b098": {
+      "label": "06 • SUBIDA — punho erguido",
+      "key": "rise_fist",
+      "roles": {
+        "A": "rise_fist",
+        "B": "rise_fist_opponent"
+      },
+      "length": 1
+    },
+    "8ba256c2-a904-53bc-aef4-42b59cee66c9": {
+      "label": "07 • MERGULHO — soco para baixo",
+      "key": "plunge_fist",
+      "roles": {
+        "A": "plunge_fist",
+        "B": "plunge_fist_opponent"
+      },
+      "length": 0.4
+    },
+    "5aae41b4-ba7a-5785-913b-4680cd0bee17": {
+      "label": "08 • POUSO — fim do soco",
+      "key": "recovery_fist",
+      "roles": {
+        "A": "recovery_fist",
+        "B": "recovery_fist_opponent"
+      },
+      "length": 0.6
+    }
+  },
+  "referenceOnly": false,
+  "unitsPerBlock": 16,
+  "initialCenterDistance": 2,
+  "guardReferenceOnly": true
+}

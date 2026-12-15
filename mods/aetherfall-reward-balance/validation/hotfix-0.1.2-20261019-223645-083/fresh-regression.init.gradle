@@ -1,0 +1,15 @@
+allprojects {
+    afterEvaluate { project ->
+        if (project.extensions.findByName('neoForge') != null) {
+            def runtimeDirectory = project.providers.gradleProperty('freshRuntimeDirectory').orNull
+            if (runtimeDirectory == null) throw new GradleException('freshRuntimeDirectory is required')
+            project.neoForge.runs.server.gameDirectory = project.file(runtimeDirectory)
+            // Load the copied release JAR from this isolated mods directory.
+            // Disable the development source-mod registration for this run.
+            project.neoForge.runs.server.loadedMods.set([])
+            project.neoForge.runs.server.jvmArgument '-Daetherfall.rewards.testMode=true'
+            project.neoForge.runs.server.jvmArgument '-Daetherfall.rewards.validate=true'
+            project.neoForge.runs.server.jvmArgument '-Daetherfall.rewards.freshRegression=true'
+        }
+    }
+}

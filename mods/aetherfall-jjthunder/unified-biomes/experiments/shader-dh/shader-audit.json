@@ -1,0 +1,116 @@
+{
+  "created_at": "2026-10-16T20:44:56.781355-03:00",
+  "profile_mutated": false,
+  "packs": [
+    {
+      "file": "BSL_v10.1.1.zip",
+      "sha256": "131ca6b56b100e60577ffdb0dd51bfab2ee6e334564eeee324e5422026891668",
+      "dh_entrypoints": [
+        "shaders/world-1/dh_terrain.fsh",
+        "shaders/world-1/dh_terrain.vsh",
+        "shaders/world-1/dh_water.fsh",
+        "shaders/world-1/dh_water.vsh",
+        "shaders/world0/dh_terrain.fsh",
+        "shaders/world0/dh_terrain.vsh",
+        "shaders/world0/dh_water.fsh",
+        "shaders/world0/dh_water.vsh",
+        "shaders/world1/dh_terrain.fsh",
+        "shaders/world1/dh_terrain.vsh",
+        "shaders/world1/dh_water.fsh",
+        "shaders/world1/dh_water.vsh"
+      ],
+      "dh_entrypoint_count": 12,
+      "missing_include_targets": []
+    },
+    {
+      "file": "BSL_v10.1.1 + Clrwl_1.0.5.zip",
+      "sha256": "470149b7ffa292a715abc27ecfdd3cffb6a4ccd4b69c221f82fe3ffd3a6bc3fa",
+      "dh_entrypoints": [
+        "shaders/world-1/dh_terrain.fsh",
+        "shaders/world-1/dh_terrain.vsh",
+        "shaders/world-1/dh_water.fsh",
+        "shaders/world-1/dh_water.vsh",
+        "shaders/world0/dh_terrain.fsh",
+        "shaders/world0/dh_terrain.vsh",
+        "shaders/world0/dh_water.fsh",
+        "shaders/world0/dh_water.vsh",
+        "shaders/world1/dh_terrain.fsh",
+        "shaders/world1/dh_terrain.vsh",
+        "shaders/world1/dh_water.fsh",
+        "shaders/world1/dh_water.vsh"
+      ],
+      "dh_entrypoint_count": 12,
+      "missing_include_targets": []
+    },
+    {
+      "file": "GhibliMeadow-Shader-0.1.1-mc1.21.1.zip",
+      "sha256": "6771733f0b4877f2cfb0477fd2ddd62f3b0851d83a7d83aa20a30661863dd8b6",
+      "dh_entrypoints": [],
+      "dh_entrypoint_count": 0,
+      "missing_include_targets": []
+    }
+  ],
+  "colorwheel_comparison": {
+    "added": [
+      "shaders/colorwheel.properties",
+      "shaders/program/clrwl_gbuffers.glsl",
+      "shaders/program/clrwl_gbuffers_translucent.glsl",
+      "shaders/program/clrwl_shadow.glsl",
+      "shaders/world-1/clrwl_gbuffers.fsh",
+      "shaders/world-1/clrwl_gbuffers.vsh",
+      "shaders/world-1/clrwl_gbuffers_translucent.fsh",
+      "shaders/world-1/clrwl_gbuffers_translucent.vsh",
+      "shaders/world-1/clrwl_shadow.fsh",
+      "shaders/world-1/clrwl_shadow.vsh",
+      "shaders/world0/clrwl_gbuffers.fsh",
+      "shaders/world0/clrwl_gbuffers.vsh",
+      "shaders/world0/clrwl_gbuffers_translucent.fsh",
+      "shaders/world0/clrwl_gbuffers_translucent.vsh",
+      "shaders/world0/clrwl_shadow.fsh",
+      "shaders/world0/clrwl_shadow.vsh",
+      "shaders/world1/clrwl_gbuffers.fsh",
+      "shaders/world1/clrwl_gbuffers.vsh",
+      "shaders/world1/clrwl_gbuffers_translucent.fsh",
+      "shaders/world1/clrwl_gbuffers_translucent.vsh",
+      "shaders/world1/clrwl_shadow.fsh",
+      "shaders/world1/clrwl_shadow.vsh"
+    ],
+    "changed": [],
+    "removed": []
+  },
+  "archived_log": "2026-10-16-1.log.gz",
+  "evidence": [
+    "[16Oct2026 20:15:50.236] [Render thread/INFO] [Iris/]: Using shaderpack: GhibliMeadow-Shader-0.1.1-mc1.21.1.zip",
+    "[16Oct2026 20:16:09.821] [Render thread/WARN] [Iris/]: No DH shader found in this pack.",
+    "[16Oct2026 20:22:56.681] [Render thread/WARN] [Iris/]: No DH shader found in this pack.",
+    "[16Oct2026 20:26:17.231] [Render thread/INFO] [Iris/]: Using shaderpack: BSL_v10.1.1 + Clrwl_1.0.5.zip",
+    "[16Oct2026 20:26:21.873] [Render thread/ERROR] [Veil/]: Unsupported Uniform Type: bool",
+    "[16Oct2026 20:26:21.982] [Render thread/ERROR] [Veil/]: Unsupported Uniform Type: bool",
+    "[16Oct2026 20:26:22.091] [Render thread/ERROR] [Veil/]: Unsupported Uniform Type: bool",
+    "[16Oct2026 20:26:22.201] [Render thread/ERROR] [Veil/]: Unsupported Uniform Type: bool",
+    "[16Oct2026 20:26:22.316] [Render thread/ERROR] [Veil/]: Unsupported Uniform Type: bool",
+    "[16Oct2026 20:26:22.414] [Render thread/ERROR] [Veil/]: Unsupported Uniform Type: bool",
+    "[16Oct2026 20:26:22.509] [Render thread/ERROR] [Veil/]: Unsupported Uniform Type: bool",
+    "[16Oct2026 20:26:22.606] [Render thread/ERROR] [Veil/]: Unsupported Uniform Type: bool",
+    "[16Oct2026 20:26:29.232] [Render thread/ERROR] [top.leonx.irisveil.IrisVeilCompat/]: IrisVeilCompat: failed to create Iris shader for 'aeronautics:levitite/levitite'",
+    "java.lang.IllegalArgumentException: Missing fully processed shaderpack fragment source",
+    "[16Oct2026 20:26:29.348] [Render thread/ERROR] [top.leonx.irisveil.IrisVeilCompat/]: IrisVeilCompat: failed to create Iris shader for 'aeronautics:levitite/levitite'",
+    "java.lang.IllegalArgumentException: Missing fully processed shaderpack fragment source",
+    "[16Oct2026 20:26:29.365] [Render thread/ERROR] [top.leonx.irisveil.IrisVeilCompat/]: IrisVeilCompat: failed to create Iris shader for 'aeronautics:levitite/levitite'",
+    "java.lang.IllegalArgumentException: Missing fully processed shaderpack fragment source"
+  ],
+  "conclusions": {
+    "current_bsl_combo_has_dh_support": true,
+    "current_bsl_combo_preserves_all_original_bsl_files": true,
+    "no_dh_warning_belongs_to_earlier_ghibli_pack": true,
+    "iris_veil_levitite_error_is_separate_from_dh_world_generation": true,
+    "bsl_shader_code_patch_justified": false,
+    "gpu_runtime_visual_validation": "pending"
+  },
+  "sources": [
+    "https://github.com/IrisShaders/docs/blob/main/src/content/docs/current/Reference/Mod%20Support/distant_horizons.mdx",
+    "https://github.com/djefrey/Colorwheel",
+    "https://modrinth.com/mod/colorwheel",
+    "https://github.com/leon-o/iris-veil-compat/releases"
+  ]
+}

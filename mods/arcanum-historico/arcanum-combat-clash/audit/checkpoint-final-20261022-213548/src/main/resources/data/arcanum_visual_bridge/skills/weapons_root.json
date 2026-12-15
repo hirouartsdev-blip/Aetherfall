@@ -1,0 +1,34 @@
+{
+  "id": "arcanum_visual_bridge:weapons_root",
+  "bonuses": [
+    {
+      "amount": 0.25,
+      "id": "arcanum_visual_bridge:weapons_root",
+      "operation": 0,
+      "attribute": "minecraft:generic.attack_damage",
+      "type": "skilltree:attribute"
+    }
+  ],
+  "requirements": [],
+  "directConnections": [
+    "arcanum_visual_bridge:core_strength_1",
+    "arcanum_visual_bridge:core_strength_2",
+    "arcanum_visual_bridge:core_strength_3",
+    "arcanum_visual_bridge:core_strength_4",
+    "arcanum_visual_bridge:core_strength_5",
+    "arcanum_visual_bridge:weapon_sword_1",
+    "arcanum_visual_bridge:armed_guard_unlock"
+  ],
+  "longConnections": [],
+  "oneWayConnections": [],
+  "tags": [],
+  "backgroundTexture": "skilltree:textures/icons/background/class.png",
+  "iconTexture": "arcanum:textures/skill_tree/icons/attack.png",
+  "borderTexture": "skilltree:textures/tooltip/lesser.png",
+  "positionX": 0,
+  "positionY": 0,
+  "buttonSize": 32,
+  "titleColor": "DCA979",
+  "isStartingPoint": true,
+  "isAlwaysStartingPoint": false
+}

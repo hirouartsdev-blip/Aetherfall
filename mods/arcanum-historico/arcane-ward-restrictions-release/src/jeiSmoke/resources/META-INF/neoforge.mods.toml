@@ -1,0 +1,20 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="All Rights Reserved"
+[[mods]]
+modId="arcane_ward_jei_smoke"
+version="1.0"
+displayName="Arcane Ward Development JEI Checks"
+description="Developer-only isolated client recipe checks. Excluded from the production jar."
+[[dependencies.arcane_ward_jei_smoke]]
+modId="arcane_ward"
+type="required"
+versionRange="[0,)"
+ordering="AFTER"
+side="CLIENT"
+[[dependencies.arcane_ward_jei_smoke]]
+modId="jei"
+type="required"
+versionRange="[19.51,)"
+ordering="AFTER"
+side="CLIENT"

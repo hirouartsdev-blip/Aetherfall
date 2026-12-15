@@ -1,0 +1,303 @@
+Compiled from "TimelessBookCasting.java"
+public final class com.chronomancy.item.TimelessBookCasting {
+  public static final int SPEED;
+
+  public static final int MANA_FACTOR;
+
+  private static final java.util.Set<java.lang.String> EXCLUDED;
+
+  private static final int BURST_GRACE;
+
+  private static final java.util.Map<java.util.UUID, com.chronomancy.item.TimelessBookCasting$Burst> BURSTS;
+
+  private com.chronomancy.item.TimelessBookCasting();
+    Code:
+       0: aload_0
+       1: invokespecial #1                  // Method java/lang/Object."<init>":()V
+       4: return
+
+  public static boolean accelerates(io.redspace.ironsspellbooks.api.spells.AbstractSpell);
+    Code:
+       0: aload_0
+       1: ifnull        33
+       4: aload_0
+       5: invokevirtual #7                  // Method io/redspace/ironsspellbooks/api/spells/AbstractSpell.getCastType:()Lio/redspace/ironsspellbooks/api/spells/CastType;
+       8: getstatic     #13                 // Field io/redspace/ironsspellbooks/api/spells/CastType.CONTINUOUS:Lio/redspace/ironsspellbooks/api/spells/CastType;
+      11: if_acmpne     33
+      14: getstatic     #19                 // Field EXCLUDED:Ljava/util/Set;
+      17: aload_0
+      18: invokevirtual #25                 // Method io/redspace/ironsspellbooks/api/spells/AbstractSpell.getSpellId:()Ljava/lang/String;
+      21: invokeinterface #29,  2           // InterfaceMethod java/util/Set.contains:(Ljava/lang/Object;)Z
+      26: ifne          33
+      29: iconst_1
+      30: goto          34
+      33: iconst_0
+      34: ireturn
+
+  public static void onServerTick(net.neoforged.neoforge.event.tick.ServerTickEvent$Post);
+    Code:
+       0: aload_0
+       1: invokevirtual #35                 // Method net/neoforged/neoforge/event/tick/ServerTickEvent$Post.getServer:()Lnet/minecraft/server/MinecraftServer;
+       4: invokevirtual #41                 // Method net/minecraft/server/MinecraftServer.getPlayerList:()Lnet/minecraft/server/players/PlayerList;
+       7: invokevirtual #47                 // Method net/minecraft/server/players/PlayerList.getPlayers:()Ljava/util/List;
+      10: invokeinterface #53,  1           // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+      15: astore_1
+      16: aload_1
+      17: invokeinterface #59,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+      22: ifeq          43
+      25: aload_1
+      26: invokeinterface #65,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      31: checkcast     #69                 // class net/minecraft/server/level/ServerPlayer
+      34: astore_2
+      35: aload_2
+      36: iconst_4
+      37: invokestatic  #71                 // Method accelerate:(Lnet/minecraft/server/level/ServerPlayer;I)V
+      40: goto          16
+      43: getstatic     #75                 // Field BURSTS:Ljava/util/Map;
+      46: invokeinterface #79,  1           // InterfaceMethod java/util/Map.isEmpty:()Z
+      51: ifne          82
+      54: aload_0
+      55: invokevirtual #35                 // Method net/neoforged/neoforge/event/tick/ServerTickEvent$Post.getServer:()Lnet/minecraft/server/MinecraftServer;
+      58: invokevirtual #84                 // Method net/minecraft/server/MinecraftServer.getTickCount:()I
+      61: istore_1
+      62: getstatic     #75                 // Field BURSTS:Ljava/util/Map;
+      65: invokeinterface #88,  1           // InterfaceMethod java/util/Map.values:()Ljava/util/Collection;
+      70: iload_1
+      71: invokedynamic #92,  0             // InvokeDynamic #0:test:(I)Ljava/util/function/Predicate;
+      76: invokeinterface #96,  2           // InterfaceMethod java/util/Collection.removeIf:(Ljava/util/function/Predicate;)Z
+      81: pop
+      82: return
+
+  public static void onSpellCast(io.redspace.ironsspellbooks.api.events.SpellOnCastEvent);
+    Code:
+       0: aload_0
+       1: invokevirtual #102                // Method io/redspace/ironsspellbooks/api/events/SpellOnCastEvent.getEntity:()Lnet/minecraft/world/entity/player/Player;
+       4: astore_2
+       5: aload_2
+       6: instanceof    #69                 // class net/minecraft/server/level/ServerPlayer
+       9: ifeq          27
+      12: aload_2
+      13: checkcast     #69                 // class net/minecraft/server/level/ServerPlayer
+      16: astore_1
+      17: aload_0
+      18: invokevirtual #108                // Method io/redspace/ironsspellbooks/api/events/SpellOnCastEvent.getCastSource:()Lio/redspace/ironsspellbooks/api/spells/CastSource;
+      21: invokevirtual #112                // Method io/redspace/ironsspellbooks/api/spells/CastSource.consumesMana:()Z
+      24: ifne          28
+      27: return
+      28: aload_0
+      29: invokevirtual #117                // Method io/redspace/ironsspellbooks/api/events/SpellOnCastEvent.getSpellId:()Ljava/lang/String;
+      32: invokestatic  #118                // Method io/redspace/ironsspellbooks/api/registry/SpellRegistry.getSpell:(Ljava/lang/String;)Lio/redspace/ironsspellbooks/api/spells/AbstractSpell;
+      35: invokestatic  #124                // Method accelerates:(Lio/redspace/ironsspellbooks/api/spells/AbstractSpell;)Z
+      38: ifeq          58
+      41: aload_1
+      42: invokestatic  #128                // Method com/chronomancy/item/ChronoCurioEvents.wearsTimelessBook:(Lnet/minecraft/world/entity/LivingEntity;)Z
+      45: ifeq          58
+      48: aload_0
+      49: aload_0
+      50: invokevirtual #134                // Method io/redspace/ironsspellbooks/api/events/SpellOnCastEvent.getManaCost:()I
+      53: iconst_2
+      54: imul
+      55: invokevirtual #137                // Method io/redspace/ironsspellbooks/api/events/SpellOnCastEvent.setManaCost:(I)V
+      58: return
+
+  public static void onStop(net.neoforged.neoforge.event.server.ServerStoppingEvent);
+    Code:
+       0: getstatic     #75                 // Field BURSTS:Ljava/util/Map;
+       3: invokeinterface #141,  1          // InterfaceMethod java/util/Map.clear:()V
+       8: return
+
+  public static boolean isBurst(net.minecraft.world.entity.LivingEntity, io.redspace.ironsspellbooks.api.spells.AbstractSpell);
+    Code:
+       0: getstatic     #75                 // Field BURSTS:Ljava/util/Map;
+       3: aload_0
+       4: invokevirtual #144                // Method net/minecraft/world/entity/LivingEntity.getUUID:()Ljava/util/UUID;
+       7: invokeinterface #150,  2          // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+      12: checkcast     #154                // class com/chronomancy/item/TimelessBookCasting$Burst
+      15: astore_2
+      16: aload_2
+      17: ifnull        53
+      20: aload_2
+      21: invokevirtual #156                // Method com/chronomancy/item/TimelessBookCasting$Burst.spell:()Lio/redspace/ironsspellbooks/api/spells/AbstractSpell;
+      24: aload_1
+      25: if_acmpne     53
+      28: aload_0
+      29: invokevirtual #160                // Method net/minecraft/world/entity/LivingEntity.getServer:()Lnet/minecraft/server/MinecraftServer;
+      32: ifnull        53
+      35: aload_0
+      36: invokevirtual #160                // Method net/minecraft/world/entity/LivingEntity.getServer:()Lnet/minecraft/server/MinecraftServer;
+      39: invokevirtual #84                 // Method net/minecraft/server/MinecraftServer.getTickCount:()I
+      42: aload_2
+      43: invokevirtual #161                // Method com/chronomancy/item/TimelessBookCasting$Burst.until:()I
+      46: if_icmpgt     53
+      49: iconst_1
+      50: goto          54
+      53: iconst_0
+      54: ireturn
+
+  public static void accelerate(net.minecraft.server.level.ServerPlayer, int);
+    Code:
+       0: aload_0
+       1: invokestatic  #164                // Method io/redspace/ironsspellbooks/api/magic/MagicData.getPlayerMagicData:(Lnet/minecraft/world/entity/LivingEntity;)Lio/redspace/ironsspellbooks/api/magic/MagicData;
+       4: astore_2
+       5: aload_2
+       6: invokevirtual #170                // Method io/redspace/ironsspellbooks/api/magic/MagicData.isCasting:()Z
+       9: ifne          13
+      12: return
+      13: aload_2
+      14: invokevirtual #173                // Method io/redspace/ironsspellbooks/api/magic/MagicData.getCastingSpellId:()Ljava/lang/String;
+      17: invokestatic  #118                // Method io/redspace/ironsspellbooks/api/registry/SpellRegistry.getSpell:(Ljava/lang/String;)Lio/redspace/ironsspellbooks/api/spells/AbstractSpell;
+      20: astore_3
+      21: aload_3
+      22: invokestatic  #124                // Method accelerates:(Lio/redspace/ironsspellbooks/api/spells/AbstractSpell;)Z
+      25: ifeq          35
+      28: aload_0
+      29: invokestatic  #128                // Method com/chronomancy/item/ChronoCurioEvents.wearsTimelessBook:(Lnet/minecraft/world/entity/LivingEntity;)Z
+      32: ifne          36
+      35: return
+      36: getstatic     #75                 // Field BURSTS:Ljava/util/Map;
+      39: aload_0
+      40: invokevirtual #176                // Method net/minecraft/server/level/ServerPlayer.getUUID:()Ljava/util/UUID;
+      43: new           #154                // class com/chronomancy/item/TimelessBookCasting$Burst
+      46: dup
+      47: aload_3
+      48: aload_0
+      49: getfield      #177                // Field net/minecraft/server/level/ServerPlayer.server:Lnet/minecraft/server/MinecraftServer;
+      52: invokevirtual #84                 // Method net/minecraft/server/MinecraftServer.getTickCount:()I
+      55: iconst_3
+      56: iadd
+      57: invokespecial #181                // Method com/chronomancy/item/TimelessBookCasting$Burst."<init>":(Lio/redspace/ironsspellbooks/api/spells/AbstractSpell;I)V
+      60: invokeinterface #184,  3          // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+      65: pop
+      66: aload_0
+      67: iload_1
+      68: invokestatic  #188                // Method advance:(Lnet/minecraft/server/level/ServerPlayer;I)V
+      71: return
+
+  public static void advance(net.minecraft.server.level.ServerPlayer, int);
+    Code:
+       0: aload_0
+       1: invokestatic  #164                // Method io/redspace/ironsspellbooks/api/magic/MagicData.getPlayerMagicData:(Lnet/minecraft/world/entity/LivingEntity;)Lio/redspace/ironsspellbooks/api/magic/MagicData;
+       4: astore_2
+       5: aload_2
+       6: invokevirtual #170                // Method io/redspace/ironsspellbooks/api/magic/MagicData.isCasting:()Z
+       9: ifne          13
+      12: return
+      13: aload_2
+      14: invokevirtual #173                // Method io/redspace/ironsspellbooks/api/magic/MagicData.getCastingSpellId:()Ljava/lang/String;
+      17: astore_3
+      18: aload_3
+      19: invokestatic  #118                // Method io/redspace/ironsspellbooks/api/registry/SpellRegistry.getSpell:(Ljava/lang/String;)Lio/redspace/ironsspellbooks/api/spells/AbstractSpell;
+      22: astore        4
+      24: aload         4
+      26: invokevirtual #7                  // Method io/redspace/ironsspellbooks/api/spells/AbstractSpell.getCastType:()Lio/redspace/ironsspellbooks/api/spells/CastType;
+      29: getstatic     #13                 // Field io/redspace/ironsspellbooks/api/spells/CastType.CONTINUOUS:Lio/redspace/ironsspellbooks/api/spells/CastType;
+      32: if_acmpeq     36
+      35: return
+      36: aload_0
+      37: invokevirtual #191                // Method net/minecraft/server/level/ServerPlayer.level:()Lnet/minecraft/world/level/Level;
+      40: astore        5
+      42: iconst_0
+      43: istore        6
+      45: iload         6
+      47: iload_1
+      48: if_icmpge     206
+      51: aload_2
+      52: invokevirtual #170                // Method io/redspace/ironsspellbooks/api/magic/MagicData.isCasting:()Z
+      55: ifeq          206
+      58: aload_3
+      59: aload_2
+      60: invokevirtual #173                // Method io/redspace/ironsspellbooks/api/magic/MagicData.getCastingSpellId:()Ljava/lang/String;
+      63: invokevirtual #195                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+      66: ifeq          206
+      69: aload_2
+      70: invokevirtual #200                // Method io/redspace/ironsspellbooks/api/magic/MagicData.getCastingSpellLevel:()I
+      73: istore        7
+      75: aload_2
+      76: invokevirtual #203                // Method io/redspace/ironsspellbooks/api/magic/MagicData.getCastSource:()Lio/redspace/ironsspellbooks/api/spells/CastSource;
+      79: astore        8
+      81: aload_2
+      82: invokevirtual #204                // Method io/redspace/ironsspellbooks/api/magic/MagicData.getCastDurationRemaining:()I
+      85: istore        9
+      87: iload         9
+      89: bipush        10
+      91: irem
+      92: ifne          178
+      95: iload         9
+      97: ifle          128
+     100: aload         8
+     102: invokevirtual #112                // Method io/redspace/ironsspellbooks/api/spells/CastSource.consumesMana:()Z
+     105: ifeq          132
+     108: aload_2
+     109: invokevirtual #209                // Method io/redspace/ironsspellbooks/api/magic/MagicData.getMana:()F
+     112: aload         4
+     114: iload         7
+     116: invokevirtual #213                // Method io/redspace/ironsspellbooks/api/spells/AbstractSpell.getManaCost:(I)I
+     119: iconst_2
+     120: imul
+     121: i2f
+     122: fsub
+     123: fconst_0
+     124: fcmpg
+     125: ifge          132
+     128: iconst_1
+     129: goto          133
+     132: iconst_0
+     133: istore        10
+     135: aload         4
+     137: aload         5
+     139: iload         7
+     141: aload_0
+     142: aload         8
+     144: iload         10
+     146: invokevirtual #216                // Method io/redspace/ironsspellbooks/api/spells/AbstractSpell.castSpell:(Lnet/minecraft/world/level/Level;ILnet/minecraft/server/level/ServerPlayer;Lio/redspace/ironsspellbooks/api/spells/CastSource;Z)V
+     149: iload         10
+     151: ifeq          178
+     154: aload         8
+     156: getstatic     #220                // Field io/redspace/ironsspellbooks/api/spells/CastSource.SCROLL:Lio/redspace/ironsspellbooks/api/spells/CastSource;
+     159: if_acmpne     166
+     162: aload_0
+     163: invokestatic  #224                // Method io/redspace/ironsspellbooks/item/Scroll.attemptRemoveScrollAfterCast:(Lnet/minecraft/server/level/ServerPlayer;)V
+     166: aload         4
+     168: aload         5
+     170: iload         7
+     172: aload_0
+     173: aload_2
+     174: iconst_0
+     175: invokevirtual #230                // Method io/redspace/ironsspellbooks/api/spells/AbstractSpell.onServerCastComplete:(Lnet/minecraft/world/level/Level;ILnet/minecraft/world/entity/LivingEntity;Lio/redspace/ironsspellbooks/api/magic/MagicData;Z)V
+     178: aload_2
+     179: invokevirtual #234                // Method io/redspace/ironsspellbooks/api/magic/MagicData.handleCastDuration:()V
+     182: aload_2
+     183: invokevirtual #170                // Method io/redspace/ironsspellbooks/api/magic/MagicData.isCasting:()Z
+     186: ifeq          200
+     189: aload         4
+     191: aload         5
+     193: iload         7
+     195: aload_0
+     196: aload_2
+     197: invokevirtual #237                // Method io/redspace/ironsspellbooks/api/spells/AbstractSpell.onServerCastTick:(Lnet/minecraft/world/level/Level;ILnet/minecraft/world/entity/LivingEntity;Lio/redspace/ironsspellbooks/api/magic/MagicData;)V
+     200: iinc          6, 1
+     203: goto          45
+     206: return
+
+  private static boolean lambda$onServerTick$0(int, com.chronomancy.item.TimelessBookCasting$Burst);
+    Code:
+       0: iload_0
+       1: aload_1
+       2: invokevirtual #161                // Method com/chronomancy/item/TimelessBookCasting$Burst.until:()I
+       5: if_icmple     12
+       8: iconst_1
+       9: goto          13
+      12: iconst_0
+      13: ireturn
+
+  static {};
+    Code:
+       0: ldc           #241                // String irons_spellbooks:telekinesis
+       2: invokestatic  #243                // InterfaceMethod java/util/Set.of:(Ljava/lang/Object;)Ljava/util/Set;
+       5: putstatic     #19                 // Field EXCLUDED:Ljava/util/Set;
+       8: new           #247                // class java/util/HashMap
+      11: dup
+      12: invokespecial #249                // Method java/util/HashMap."<init>":()V
+      15: putstatic     #75                 // Field BURSTS:Ljava/util/Map;
+      18: return
+}

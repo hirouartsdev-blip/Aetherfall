@@ -1,0 +1,128 @@
+{
+  "result": "FAIL",
+  "time": "2026-10-10T23:37:57.103887Z",
+  "world": "arcanum-dragon-ecology-smoke-87dc50b9-1732-4766-8a29-4b21821778c9",
+  "cases": [
+    {
+      "name": "hatch_once_wild",
+      "data": {
+        "hatchlingUuid": "a1c64bad-5bdb-45a7-a1bf-902ce7955b12"
+      },
+      "maximumCount": 1,
+      "maximumHeight": 0.0,
+      "maximumMove": 0.0,
+      "sawTarget": false,
+      "completed": true,
+      "captureReady": true,
+      "captureRequested": true,
+      "screenshot": "screenshots/dragon-ecology-hatch_once_wild.png"
+    },
+    {
+      "name": "egg_pickup_identity",
+      "data": {
+        "eggUuid": "756bc626-43ba-4c37-b685-4d4ee1fce437"
+      },
+      "maximumCount": 0,
+      "maximumHeight": 0.0,
+      "maximumMove": 0.0,
+      "sawTarget": false,
+      "completed": true,
+      "captureReady": true,
+      "captureRequested": true,
+      "screenshot": "screenshots/dragon-ecology-egg_pickup_identity.png"
+    },
+    {
+      "name": "walking_jump_trail",
+      "data": {
+        "input": "normal forward key plus normal jump key; no per-tick teleport or velocity override",
+        "walkDistance": 7.325445287849131,
+        "jumpHeight": 1.252203340253729,
+        "parentActuallyTargetedThief": true
+      },
+      "maximumCount": 0,
+      "maximumHeight": 82.25220334025373,
+      "maximumMove": 0.0,
+      "sawTarget": true,
+      "completed": true,
+      "captureReady": true,
+      "captureRequested": true,
+      "screenshot": "screenshots/dragon-ecology-walking_jump_trail.png"
+    },
+    {
+      "name": "broken_trail_teleport",
+      "data": {
+        "teleportDistance": 101.19288512538814,
+        "lastKnownTrail": "(0.5, 81.0, 8.825445287849131)",
+        "abandonedAndExpired": true
+      },
+      "maximumCount": 0,
+      "maximumHeight": 0.0,
+      "maximumMove": 0.0,
+      "sawTarget": false,
+      "completed": true,
+      "captureReady": true,
+      "captureRequested": true,
+      "screenshot": "screenshots/dragon-ecology-broken_trail_teleport.png"
+    },
+    {
+      "name": "treasure_real_transport",
+      "data": {
+        "sourceAmount": 8,
+        "realItemUuids": [
+          "87fa184f-c568-4911-85fe-4a010b314594"
+        ],
+        "carrierTravel": 51.765907020533625,
+        "remainingValuables": 8
+      },
+      "maximumCount": 0,
+      "maximumHeight": 0.0,
+      "maximumMove": 51.765907020533625,
+      "sawTarget": false,
+      "completed": true,
+      "captureReady": true,
+      "captureRequested": true,
+      "screenshot": "screenshots/dragon-ecology-treasure_real_transport.png"
+    },
+    {
+      "name": "adult_death_no_egg",
+      "data": {
+        "femaleSpecies": [
+          "fire",
+          "ice",
+          "lightning"
+        ],
+        "actualLootRolls": 192
+      },
+      "maximumCount": 0,
+      "maximumHeight": 0.0,
+      "maximumMove": 0.0,
+      "sawTarget": false,
+      "completed": true,
+      "captureReady": true,
+      "captureRequested": true,
+      "screenshot": "screenshots/dragon-ecology-adult_death_no_egg.png"
+    },
+    {
+      "name": "twelve_dragons_mspt",
+      "data": {
+        "fixture": "12 real fire dragons, AI enabled, loaded arena, real invulnerable prey; at least 40 client/server warmup ticks +220 measured ticks",
+        "samples": 220,
+        "medianMspt": 10.2312,
+        "p95Mspt": 23.283,
+        "maximumMspt": 49.5538,
+        "baselineComparison": "none; no percentage improvement claimed"
+      },
+      "maximumCount": 0,
+      "maximumHeight": 0.0,
+      "maximumMove": 0.0,
+      "sawTarget": false,
+      "completed": true,
+      "captureReady": true,
+      "captureRequested": true,
+      "screenshot": "screenshots/dragon-ecology-twelve_dragons_mspt.png"
+    }
+  ],
+  "failures": [
+    "Real carried item detached from moving dragon"
+  ]
+}

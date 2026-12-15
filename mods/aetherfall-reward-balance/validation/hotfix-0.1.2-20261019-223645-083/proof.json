@@ -1,0 +1,79 @@
+{
+  "status": "PASS",
+  "checks": 43,
+  "candidateSha256": "a36d44ce39c6d9c4e84adf148fef142687b62748feb38646ec323b2c742fb976",
+  "isolatedCandidateSha256": "a36d44ce39c6d9c4e84adf148fef142687b62748feb38646ec323b2c742fb976",
+  "exactInstalledLootr": {
+    "sha256": "5c74de4709d1c13b25880fdd241a89d5d9f331346d20edc76f80ccd4d99dc66c",
+    "file": "lootr-neoforge-1.21.1-1.11.38.127.jar"
+  },
+  "runRoot": "D:\\ALTERAÇÕES DE MODS\\mine magic\\aetherfall-reward-balance\\test-instance\\hotfix-0.1.2-20261019-223645-083",
+  "mode": "NeoForge 21.1.259 dedicated development server forgeserverdev, copied exact release JAR, loadedMods empty",
+  "compatibleTestSnapshotModCount": 212,
+  "classOrigin": [
+    "[61.005s][info][class,load] dev.aetherfall.rewards.RewardPolicy source: union:/V:/test-instance/hotfix-0.1.2-20261019-223645-083/server/mods/aetherfall-reward-balance-1.21.1-0.1.2.jar%23342!/",
+    "[61.058s][info][class,load] dev.aetherfall.rewards.RewardEngine source: union:/V:/test-instance/hotfix-0.1.2-20261019-223645-083/server/mods/aetherfall-reward-balance-1.21.1-0.1.2.jar%23342!/",
+    "[64.763s][info][class,load] dev.aetherfall.rewards.FreshContainerRegression source: union:/V:/test-instance/hotfix-0.1.2-20261019-223645-083/server/mods/aetherfall-reward-balance-1.21.1-0.1.2.jar%23342!/",
+    "[64.764s][info][class,load] dev.aetherfall.rewards.FillAccounting source: union:/V:/test-instance/hotfix-0.1.2-20261019-223645-083/server/mods/aetherfall-reward-balance-1.21.1-0.1.2.jar%23342!/"
+  ],
+  "shutdown": {
+    "listener25629After": 0,
+    "allDimensionsSaved": true,
+    "javaProcessesAfter": 0,
+    "temporaryAliasRemoved": true,
+    "exitCode": 0
+  },
+  "limits": [
+    "Isolated NeoForge dedicated development target with source mod registration disabled; final release JAR is proven class origin.",
+    "Existing compatible dedicated test snapshot; only Lootr exact version/hash checked against current production.",
+    "Fresh artificial flat world and test datapack; no production world opened, copied or used.",
+    "Two simulated ServerPlayer identities; no connected graphical clients.",
+    "Targeted recursion and fresh-container regression; does not prove all current-profile gameplay or recovery of the original world."
+  ],
+  "files": [
+    {
+      "sha256": "abc53bda2664c67bbc2bf05265d88154821c608f74aea62bb606cd98b4f9bc1a",
+      "file": "classload.log"
+    },
+    {
+      "sha256": "d3db78e9ba3745859a5f1cf3762d53b6792cebf89c7055acf2b9ad0265ef42e7",
+      "file": "console.log"
+    },
+    {
+      "sha256": "e06f473676e9e04396ba12c20dc398baf9484e1259279bed70b497380311b092",
+      "file": "exit.json"
+    },
+    {
+      "sha256": "30ef48e27588230485a514f80df94810ba7fda692942524c416795f06a796806",
+      "file": "fresh-container-regression.json"
+    },
+    {
+      "sha256": "01ad8a572863239732e8e80ea0ccbb71a294b513b565e09b1526b932db7c86ab",
+      "file": "fresh-regression.init.gradle"
+    },
+    {
+      "sha256": "f3fe85a4c2fb4316aae73a980ce405829cc4cb00e49d1728df6f6e03eb331366",
+      "file": "last-run.json"
+    },
+    {
+      "sha256": "7c95e14ba92eec2b59916589a4db0d18c1fd5db33ebabae333450059d7d8e140",
+      "file": "launch.json"
+    },
+    {
+      "sha256": "451afffee5f583b37b8c7a151a09ff12458a10bcb5a79b65d1f1fc1fdd1c499d",
+      "file": "manifest.json"
+    },
+    {
+      "sha256": "49206154f2b55db669922ee530a9774ab895fb63e72e1a08fc93d130d0545be0",
+      "file": "serverLegacyClasspath.txt"
+    },
+    {
+      "sha256": "8d6bcfe87a6cef224108d78cfa181aa649d224c2b1031804ab175a7d9ec8ac0d",
+      "file": "serverRunProgramArgs.txt"
+    },
+    {
+      "sha256": "7ce1a73c99595e125f972c84a71a8cdb12b0fd418812210e2fb71116d4656356",
+      "file": "serverRunVmArgs.txt"
+    }
+  ]
+}

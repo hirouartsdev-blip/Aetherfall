@@ -29,7 +29,8 @@ import java.util.Set;
  * passo é o mesmo que os magos do próprio Iron's seguem (olhar o alvo, {@code checkPreCastConditions},
  * {@code onServerPreCast}, um tick por vez com {@code onServerCastTick}, e {@code onCast} no fim da magia longa ou a cada
  * 10 ticks da contínua). Os dados de magia do mago vêm do próprio Iron's ({@link MagicData#getPlayerMagicData}, que
- * serve para qualquer criatura). Mana não é gasta: quem segura o mago é o tempo de espera de cada magia.
+ * serve para qualquer criatura). A mana é nossa ({@code ManaPool}, em {@link MageCombat}): cada magia custa o que o
+ * Iron's cobra do jogador ({@link #manaCost}).
  *
  * <p>Uma magia que dá erro ao ser lançada por um NPC é desligada para os magos até o servidor reiniciar (fica no log).
  */
@@ -56,7 +57,15 @@ final class IronsSpellcaster implements Spellcaster {
             Map.entry("irons_spellbooks:scapegoat", Role.UTILITY),
             Map.entry("irons_spellbooks:throw", Role.UTILITY),
             Map.entry("irons_spellbooks:gust", Role.ATTACK),
-            Map.entry("irons_spellbooks:black_hole", Role.ATTACK));
+            Map.entry("irons_spellbooks:black_hole", Role.ATTACK),
+            // Aether Golems (mod do dono): despertar é do mago golemante (Golemancy); comandos e levitar não são de luta.
+            Map.entry("aethergolems:awaken_golem", Role.UTILITY),
+            Map.entry("aethergolems:awaken_nature_golem", Role.UTILITY),
+            Map.entry("aethergolems:command_attack", Role.UTILITY),
+            Map.entry("aethergolems:command_walk", Role.UTILITY),
+            Map.entry("aethergolems:command_sleep", Role.UTILITY),
+            Map.entry("aethergolems:command_hand", Role.UTILITY),
+            Map.entry("aethergolems:levitate", Role.MOVE));
 
     private final Set<String> broken = new HashSet<>();
 
@@ -177,6 +186,18 @@ final class IronsSpellcaster implements Spellcaster {
         spell.onServerCastComplete(world, lvl, mage, md, cancelled);
         md.resetCastingState();
         mage.setCastingSpell("");
+    }
+
+    /** O custo de mana do próprio Iron's (o mesmo que o jogador paga). */
+    @Override
+    public int manaCost(SpellInfo info, int level) {
+        AbstractSpell spell = spell(info.id());
+        if (spell == null) return 20;
+        try {
+            return Math.max(0, spell.getManaCost(Math.max(spell.getMinLevel(), Math.min(level, spell.getMaxLevel()))));
+        } catch (RuntimeException e) {
+            return 20;
+        }
     }
 
     @Override

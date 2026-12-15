@@ -1,0 +1,16 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "dev.arcanum.irons.nativeportal.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "PortalLifecycleMixin",
+    "PortalSpellSizeMixin",
+    "PortalPairDataMixin",
+    "PortalEntitySizeMixin"
+  ],
+  "client": [
+    "PortalSizeRendererMixin"
+  ],
+  "injectors": { "defaultRequire": 1 }
+}

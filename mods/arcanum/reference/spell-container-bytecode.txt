@@ -1,0 +1,844 @@
+Compiled from "SpellContainer.java"
+public class io.redspace.ironsspellbooks.capabilities.magic.SpellContainer implements io.redspace.ironsspellbooks.api.spells.ISpellContainer {
+  public static final java.lang.String SPELL_SLOT_CONTAINER;
+
+  public static final java.lang.String SPELL_DATA;
+
+  public static final java.lang.String MAX_SLOTS;
+
+  public static final java.lang.String MUST_EQUIP;
+
+  public static final java.lang.String IMPROVED;
+
+  public static final java.lang.String SPELL_WHEEL;
+
+  public static final java.lang.String SLOT_INDEX;
+
+  public static final java.lang.String SPELL_ID;
+
+  public static final java.lang.String SPELL_LEVEL;
+
+  public static final java.lang.String SPELL_LOCKED;
+
+  io.redspace.ironsspellbooks.api.spells.SpellSlot[] slots;
+
+  int maxSpells;
+
+  int activeSlots;
+
+  boolean spellWheel;
+
+  boolean mustEquip;
+
+  boolean improved;
+
+  public static final com.mojang.serialization.Codec<io.redspace.ironsspellbooks.api.spells.SpellSlot> SPELL_SLOT_CODEC;
+
+  public static final com.mojang.serialization.Codec<io.redspace.ironsspellbooks.api.spells.ISpellContainer> CODEC;
+
+  public static final net.minecraft.network.codec.StreamCodec<net.minecraft.network.FriendlyByteBuf, io.redspace.ironsspellbooks.api.spells.ISpellContainer> STREAM_CODEC;
+
+  public boolean equals(java.lang.Object);
+    Code:
+       0: aload_1
+       1: aload_0
+       2: if_acmpeq     86
+       5: aload_1
+       6: instanceof    #1                  // class io/redspace/ironsspellbooks/capabilities/magic/SpellContainer
+       9: ifeq          90
+      12: aload_1
+      13: checkcast     #1                  // class io/redspace/ironsspellbooks/capabilities/magic/SpellContainer
+      16: astore_2
+      17: aload_2
+      18: getfield      #3                  // Field slots:[Lio/redspace/ironsspellbooks/api/spells/SpellSlot;
+      21: aload_0
+      22: getfield      #3                  // Field slots:[Lio/redspace/ironsspellbooks/api/spells/SpellSlot;
+      25: invokestatic  #7                  // Method java/util/Arrays.equals:([Ljava/lang/Object;[Ljava/lang/Object;)Z
+      28: ifeq          90
+      31: aload_0
+      32: getfield      #13                 // Field maxSpells:I
+      35: aload_2
+      36: getfield      #13                 // Field maxSpells:I
+      39: if_icmpne     90
+      42: aload_0
+      43: getfield      #17                 // Field activeSlots:I
+      46: aload_2
+      47: getfield      #17                 // Field activeSlots:I
+      50: if_icmpne     90
+      53: aload_0
+      54: getfield      #20                 // Field spellWheel:Z
+      57: aload_2
+      58: getfield      #20                 // Field spellWheel:Z
+      61: if_icmpne     90
+      64: aload_0
+      65: getfield      #24                 // Field mustEquip:Z
+      68: aload_2
+      69: getfield      #24                 // Field mustEquip:Z
+      72: if_icmpne     90
+      75: aload_0
+      76: getfield      #27                 // Field improved:Z
+      79: aload_2
+      80: getfield      #27                 // Field improved:Z
+      83: if_icmpne     90
+      86: iconst_1
+      87: goto          91
+      90: iconst_0
+      91: ireturn
+
+  public int hashCode();
+    Code:
+       0: aload_0
+       1: getfield      #3                  // Field slots:[Lio/redspace/ironsspellbooks/api/spells/SpellSlot;
+       4: invokestatic  #30                 // Method java/util/Arrays.hashCode:([Ljava/lang/Object;)I
+       7: istore_1
+       8: iload_1
+       9: bipush        31
+      11: imul
+      12: aload_0
+      13: getfield      #13                 // Field maxSpells:I
+      16: iadd
+      17: bipush        31
+      19: imul
+      20: aload_0
+      21: getfield      #17                 // Field activeSlots:I
+      24: iadd
+      25: istore_1
+      26: iload_1
+      27: sipush        1000
+      30: imul
+      31: istore_1
+      32: iload_1
+      33: aload_0
+      34: getfield      #20                 // Field spellWheel:Z
+      37: ifeq          45
+      40: bipush        100
+      42: goto          46
+      45: iconst_0
+      46: iadd
+      47: istore_1
+      48: iload_1
+      49: aload_0
+      50: getfield      #24                 // Field mustEquip:Z
+      53: ifeq          61
+      56: bipush        10
+      58: goto          62
+      61: iconst_0
+      62: iadd
+      63: istore_1
+      64: iload_1
+      65: aload_0
+      66: getfield      #27                 // Field improved:Z
+      69: ifeq          76
+      72: iconst_1
+      73: goto          77
+      76: iconst_0
+      77: iadd
+      78: istore_1
+      79: iload_1
+      80: ireturn
+
+  public io.redspace.ironsspellbooks.capabilities.magic.SpellContainer();
+    Code:
+       0: aload_0
+       1: invokespecial #34                 // Method java/lang/Object."<init>":()V
+       4: aload_0
+       5: iconst_0
+       6: putfield      #13                 // Field maxSpells:I
+       9: aload_0
+      10: iconst_0
+      11: putfield      #17                 // Field activeSlots:I
+      14: aload_0
+      15: iconst_0
+      16: putfield      #20                 // Field spellWheel:Z
+      19: aload_0
+      20: iconst_1
+      21: putfield      #24                 // Field mustEquip:Z
+      24: aload_0
+      25: iconst_0
+      26: putfield      #27                 // Field improved:Z
+      29: return
+
+  public io.redspace.ironsspellbooks.capabilities.magic.SpellContainer(int, boolean, boolean);
+    Code:
+       0: aload_0
+       1: iload_1
+       2: iload_2
+       3: iload_3
+       4: iconst_0
+       5: invokespecial #40                 // Method "<init>":(IZZZ)V
+       8: return
+
+  public io.redspace.ironsspellbooks.capabilities.magic.SpellContainer(int, boolean, boolean, boolean);
+    Code:
+       0: aload_0
+       1: invokespecial #34                 // Method java/lang/Object."<init>":()V
+       4: aload_0
+       5: iconst_0
+       6: putfield      #13                 // Field maxSpells:I
+       9: aload_0
+      10: iconst_0
+      11: putfield      #17                 // Field activeSlots:I
+      14: aload_0
+      15: iconst_0
+      16: putfield      #20                 // Field spellWheel:Z
+      19: aload_0
+      20: iconst_1
+      21: putfield      #24                 // Field mustEquip:Z
+      24: aload_0
+      25: iconst_0
+      26: putfield      #27                 // Field improved:Z
+      29: aload_0
+      30: iload_1
+      31: putfield      #13                 // Field maxSpells:I
+      34: aload_0
+      35: aload_0
+      36: getfield      #13                 // Field maxSpells:I
+      39: anewarray     #43                 // class io/redspace/ironsspellbooks/api/spells/SpellSlot
+      42: putfield      #3                  // Field slots:[Lio/redspace/ironsspellbooks/api/spells/SpellSlot;
+      45: aload_0
+      46: iload_2
+      47: putfield      #20                 // Field spellWheel:Z
+      50: aload_0
+      51: iload_3
+      52: putfield      #24                 // Field mustEquip:Z
+      55: aload_0
+      56: iload         4
+      58: putfield      #27                 // Field improved:Z
+      61: return
+
+  public io.redspace.ironsspellbooks.capabilities.magic.SpellContainer(int, boolean, boolean, boolean, io.redspace.ironsspellbooks.api.spells.SpellSlot[]);
+    Code:
+       0: aload_0
+       1: invokespecial #34                 // Method java/lang/Object."<init>":()V
+       4: aload_0
+       5: iconst_0
+       6: putfield      #13                 // Field maxSpells:I
+       9: aload_0
+      10: iconst_0
+      11: putfield      #17                 // Field activeSlots:I
+      14: aload_0
+      15: iconst_0
+      16: putfield      #20                 // Field spellWheel:Z
+      19: aload_0
+      20: iconst_1
+      21: putfield      #24                 // Field mustEquip:Z
+      24: aload_0
+      25: iconst_0
+      26: putfield      #27                 // Field improved:Z
+      29: aload_0
+      30: iload_1
+      31: putfield      #13                 // Field maxSpells:I
+      34: aload_0
+      35: aload         5
+      37: putfield      #3                  // Field slots:[Lio/redspace/ironsspellbooks/api/spells/SpellSlot;
+      40: aload_0
+      41: iload_2
+      42: putfield      #20                 // Field spellWheel:Z
+      45: aload_0
+      46: iload_3
+      47: putfield      #24                 // Field mustEquip:Z
+      50: aload_0
+      51: iload         4
+      53: putfield      #27                 // Field improved:Z
+      56: aload_0
+      57: aload         5
+      59: invokestatic  #45                 // Method java/util/Arrays.stream:([Ljava/lang/Object;)Ljava/util/stream/Stream;
+      62: invokedynamic #49,  0             // InvokeDynamic #0:test:()Ljava/util/function/Predicate;
+      67: invokeinterface #53,  2           // InterfaceMethod java/util/stream/Stream.filter:(Ljava/util/function/Predicate;)Ljava/util/stream/Stream;
+      72: invokeinterface #59,  1           // InterfaceMethod java/util/stream/Stream.toList:()Ljava/util/List;
+      77: invokeinterface #63,  1           // InterfaceMethod java/util/List.size:()I
+      82: putfield      #17                 // Field activeSlots:I
+      85: return
+
+  public int getMaxSpellCount();
+    Code:
+       0: aload_0
+       1: getfield      #13                 // Field maxSpells:I
+       4: ireturn
+
+  public int getActiveSpellCount();
+    Code:
+       0: aload_0
+       1: getfield      #17                 // Field activeSlots:I
+       4: ireturn
+
+  public boolean isEmpty();
+    Code:
+       0: aload_0
+       1: getfield      #17                 // Field activeSlots:I
+       4: ifne          11
+       7: iconst_1
+       8: goto          12
+      11: iconst_0
+      12: ireturn
+
+  public io.redspace.ironsspellbooks.api.spells.SpellSlot[] getAllSpells();
+    Code:
+       0: aload_0
+       1: getfield      #13                 // Field maxSpells:I
+       4: anewarray     #43                 // class io/redspace/ironsspellbooks/api/spells/SpellSlot
+       7: astore_1
+       8: aload_0
+       9: getfield      #13                 // Field maxSpells:I
+      12: ifle          30
+      15: aload_0
+      16: getfield      #3                  // Field slots:[Lio/redspace/ironsspellbooks/api/spells/SpellSlot;
+      19: iconst_0
+      20: aload_1
+      21: iconst_0
+      22: aload_0
+      23: getfield      #3                  // Field slots:[Lio/redspace/ironsspellbooks/api/spells/SpellSlot;
+      26: arraylength
+      27: invokestatic  #69                 // Method java/lang/System.arraycopy:(Ljava/lang/Object;ILjava/lang/Object;II)V
+      30: aload_1
+      31: areturn
+
+  public java.util.List<io.redspace.ironsspellbooks.api.spells.SpellSlot> getActiveSpells();
+    Code:
+       0: aload_0
+       1: getfield      #3                  // Field slots:[Lio/redspace/ironsspellbooks/api/spells/SpellSlot;
+       4: invokestatic  #45                 // Method java/util/Arrays.stream:([Ljava/lang/Object;)Ljava/util/stream/Stream;
+       7: invokedynamic #49,  0             // InvokeDynamic #0:test:()Ljava/util/function/Predicate;
+      12: invokeinterface #53,  2           // InterfaceMethod java/util/stream/Stream.filter:(Ljava/util/function/Predicate;)Ljava/util/stream/Stream;
+      17: invokestatic  #75                 // Method java/util/stream/Collectors.toList:()Ljava/util/stream/Collector;
+      20: invokeinterface #80,  2           // InterfaceMethod java/util/stream/Stream.collect:(Ljava/util/stream/Collector;)Ljava/lang/Object;
+      25: checkcast     #64                 // class java/util/List
+      28: areturn
+
+  public int getNextAvailableIndex();
+    Code:
+       0: aload_0
+       1: getfield      #3                  // Field slots:[Lio/redspace/ironsspellbooks/api/spells/SpellSlot;
+       4: aconst_null
+       5: invokestatic  #84                 // Method org/apache/commons/lang3/ArrayUtils.indexOf:([Ljava/lang/Object;Ljava/lang/Object;)I
+       8: ireturn
+
+  public boolean mustEquip();
+    Code:
+       0: aload_0
+       1: getfield      #24                 // Field mustEquip:Z
+       4: ireturn
+
+  public boolean isImproved();
+    Code:
+       0: aload_0
+       1: getfield      #27                 // Field improved:Z
+       4: ireturn
+
+  public boolean isSpellWheel();
+    Code:
+       0: aload_0
+       1: getfield      #20                 // Field spellWheel:Z
+       4: ireturn
+
+  public io.redspace.ironsspellbooks.api.spells.SpellData getSpellAtIndex(int);
+    Code:
+       0: iload_1
+       1: iflt          33
+       4: iload_1
+       5: aload_0
+       6: getfield      #13                 // Field maxSpells:I
+       9: if_icmpge     33
+      12: aload_0
+      13: getfield      #3                  // Field slots:[Lio/redspace/ironsspellbooks/api/spells/SpellSlot;
+      16: iload_1
+      17: aaload
+      18: astore_2
+      19: aload_2
+      20: ifnull        33
+      23: aload_0
+      24: getfield      #3                  // Field slots:[Lio/redspace/ironsspellbooks/api/spells/SpellSlot;
+      27: iload_1
+      28: aaload
+      29: invokevirtual #90                 // Method io/redspace/ironsspellbooks/api/spells/SpellSlot.spellData:()Lio/redspace/ironsspellbooks/api/spells/SpellData;
+      32: areturn
+      33: getstatic     #94                 // Field io/redspace/ironsspellbooks/api/spells/SpellData.EMPTY:Lio/redspace/ironsspellbooks/api/spells/SpellData;
+      36: areturn
+
+  public int getIndexForSpell(io.redspace.ironsspellbooks.api.spells.AbstractSpell);
+    Code:
+       0: iconst_0
+       1: istore_2
+       2: iload_2
+       3: aload_0
+       4: getfield      #13                 // Field maxSpells:I
+       7: if_icmpge     40
+      10: aload_0
+      11: getfield      #3                  // Field slots:[Lio/redspace/ironsspellbooks/api/spells/SpellSlot;
+      14: iload_2
+      15: aaload
+      16: astore_3
+      17: aload_3
+      18: ifnull        34
+      21: aload_3
+      22: invokevirtual #100                // Method io/redspace/ironsspellbooks/api/spells/SpellSlot.getSpell:()Lio/redspace/ironsspellbooks/api/spells/AbstractSpell;
+      25: aload_1
+      26: invokevirtual #104                // Method io/redspace/ironsspellbooks/api/spells/AbstractSpell.equals:(Ljava/lang/Object;)Z
+      29: ifeq          34
+      32: iload_2
+      33: ireturn
+      34: iinc          2, 1
+      37: goto          2
+      40: iconst_m1
+      41: ireturn
+
+  public io.redspace.ironsspellbooks.api.spells.ISpellContainerMutable mutableCopy();
+    Code:
+       0: new           #109                // class io/redspace/ironsspellbooks/capabilities/magic/SpellContainer$Mutable
+       3: dup
+       4: aload_0
+       5: aload_0
+       6: invokespecial #111                // Method io/redspace/ironsspellbooks/capabilities/magic/SpellContainer$Mutable."<init>":(Lio/redspace/ironsspellbooks/capabilities/magic/SpellContainer;Lio/redspace/ironsspellbooks/capabilities/magic/SpellContainer;)V
+       9: areturn
+
+  private static io.redspace.ironsspellbooks.api.spells.ISpellContainer lambda$static$7(net.minecraft.network.FriendlyByteBuf);
+    Code:
+       0: aload_0
+       1: invokevirtual #114                // Method net/minecraft/network/FriendlyByteBuf.readInt:()I
+       4: istore_1
+       5: aload_0
+       6: invokevirtual #119                // Method net/minecraft/network/FriendlyByteBuf.readBoolean:()Z
+       9: istore_2
+      10: aload_0
+      11: invokevirtual #119                // Method net/minecraft/network/FriendlyByteBuf.readBoolean:()Z
+      14: istore_3
+      15: aload_0
+      16: invokevirtual #119                // Method net/minecraft/network/FriendlyByteBuf.readBoolean:()Z
+      19: istore        4
+      21: aload_0
+      22: invokevirtual #114                // Method net/minecraft/network/FriendlyByteBuf.readInt:()I
+      25: istore        5
+      27: new           #1                  // class io/redspace/ironsspellbooks/capabilities/magic/SpellContainer
+      30: dup
+      31: iload_1
+      32: iload_2
+      33: iload_3
+      34: iload         4
+      36: invokespecial #40                 // Method "<init>":(IZZZ)V
+      39: astore        6
+      41: iconst_0
+      42: istore        7
+      44: iload         7
+      46: iload         5
+      48: if_icmpge     87
+      51: new           #43                 // class io/redspace/ironsspellbooks/api/spells/SpellSlot
+      54: dup
+      55: aload_0
+      56: invokestatic  #123                // Method io/redspace/ironsspellbooks/api/spells/SpellData.readFromBuffer:(Lnet/minecraft/network/FriendlyByteBuf;)Lio/redspace/ironsspellbooks/api/spells/SpellData;
+      59: aload_0
+      60: invokevirtual #114                // Method net/minecraft/network/FriendlyByteBuf.readInt:()I
+      63: invokespecial #127                // Method io/redspace/ironsspellbooks/api/spells/SpellSlot."<init>":(Lio/redspace/ironsspellbooks/api/spells/SpellData;I)V
+      66: astore        8
+      68: aload         6
+      70: getfield      #3                  // Field slots:[Lio/redspace/ironsspellbooks/api/spells/SpellSlot;
+      73: aload         8
+      75: invokevirtual #130                // Method io/redspace/ironsspellbooks/api/spells/SpellSlot.index:()I
+      78: aload         8
+      80: aastore
+      81: iinc          7, 1
+      84: goto          44
+      87: aload         6
+      89: iload         5
+      91: putfield      #17                 // Field activeSlots:I
+      94: aload         6
+      96: areturn
+
+  private static void lambda$static$6(net.minecraft.network.FriendlyByteBuf, io.redspace.ironsspellbooks.api.spells.ISpellContainer);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: invokeinterface #133,  1          // InterfaceMethod io/redspace/ironsspellbooks/api/spells/ISpellContainer.getMaxSpellCount:()I
+       7: invokevirtual #138                // Method net/minecraft/network/FriendlyByteBuf.writeInt:(I)Lnet/minecraft/network/FriendlyByteBuf;
+      10: pop
+      11: aload_0
+      12: aload_1
+      13: invokeinterface #142,  1          // InterfaceMethod io/redspace/ironsspellbooks/api/spells/ISpellContainer.isSpellWheel:()Z
+      18: invokevirtual #145                // Method net/minecraft/network/FriendlyByteBuf.writeBoolean:(Z)Lnet/minecraft/network/FriendlyByteBuf;
+      21: pop
+      22: aload_0
+      23: aload_1
+      24: invokeinterface #149,  1          // InterfaceMethod io/redspace/ironsspellbooks/api/spells/ISpellContainer.mustEquip:()Z
+      29: invokevirtual #145                // Method net/minecraft/network/FriendlyByteBuf.writeBoolean:(Z)Lnet/minecraft/network/FriendlyByteBuf;
+      32: pop
+      33: aload_0
+      34: aload_1
+      35: invokeinterface #151,  1          // InterfaceMethod io/redspace/ironsspellbooks/api/spells/ISpellContainer.isImproved:()Z
+      40: invokevirtual #145                // Method net/minecraft/network/FriendlyByteBuf.writeBoolean:(Z)Lnet/minecraft/network/FriendlyByteBuf;
+      43: pop
+      44: aload_1
+      45: invokeinterface #154,  1          // InterfaceMethod io/redspace/ironsspellbooks/api/spells/ISpellContainer.getActiveSpells:()Ljava/util/List;
+      50: astore_2
+      51: aload_2
+      52: invokeinterface #63,  1           // InterfaceMethod java/util/List.size:()I
+      57: istore_3
+      58: aload_0
+      59: iload_3
+      60: invokevirtual #138                // Method net/minecraft/network/FriendlyByteBuf.writeInt:(I)Lnet/minecraft/network/FriendlyByteBuf;
+      63: pop
+      64: iconst_0
+      65: istore        4
+      67: iload         4
+      69: iload_3
+      70: if_icmpge     111
+      73: aload_2
+      74: iload         4
+      76: invokeinterface #157,  2          // InterfaceMethod java/util/List.get:(I)Ljava/lang/Object;
+      81: checkcast     #43                 // class io/redspace/ironsspellbooks/api/spells/SpellSlot
+      84: astore        5
+      86: aload_0
+      87: aload         5
+      89: invokevirtual #90                 // Method io/redspace/ironsspellbooks/api/spells/SpellSlot.spellData:()Lio/redspace/ironsspellbooks/api/spells/SpellData;
+      92: invokestatic  #161                // Method io/redspace/ironsspellbooks/api/spells/SpellData.writeToBuffer:(Lnet/minecraft/network/FriendlyByteBuf;Lio/redspace/ironsspellbooks/api/spells/SpellData;)V
+      95: aload_0
+      96: aload         5
+      98: invokevirtual #130                // Method io/redspace/ironsspellbooks/api/spells/SpellSlot.index:()I
+     101: invokevirtual #138                // Method net/minecraft/network/FriendlyByteBuf.writeInt:(I)Lnet/minecraft/network/FriendlyByteBuf;
+     104: pop
+     105: iinc          4, 1
+     108: goto          67
+     111: return
+
+  private static com.mojang.datafixers.kinds.App lambda$static$5(com.mojang.serialization.codecs.RecordCodecBuilder$Instance);
+    Code:
+       0: aload_0
+       1: getstatic     #165                // Field com/mojang/serialization/Codec.INT:Lcom/mojang/serialization/codecs/PrimitiveCodec;
+       4: ldc           #171                // String maxSpells
+       6: invokeinterface #172,  2          // InterfaceMethod com/mojang/serialization/codecs/PrimitiveCodec.fieldOf:(Ljava/lang/String;)Lcom/mojang/serialization/MapCodec;
+      11: invokedynamic #178,  0            // InvokeDynamic #1:apply:()Ljava/util/function/Function;
+      16: invokevirtual #182                // Method com/mojang/serialization/MapCodec.forGetter:(Ljava/util/function/Function;)Lcom/mojang/serialization/codecs/RecordCodecBuilder;
+      19: getstatic     #188                // Field com/mojang/serialization/Codec.BOOL:Lcom/mojang/serialization/codecs/PrimitiveCodec;
+      22: ldc           #191                // String spellWheel
+      24: invokeinterface #172,  2          // InterfaceMethod com/mojang/serialization/codecs/PrimitiveCodec.fieldOf:(Ljava/lang/String;)Lcom/mojang/serialization/MapCodec;
+      29: invokedynamic #192,  0            // InvokeDynamic #2:apply:()Ljava/util/function/Function;
+      34: invokevirtual #182                // Method com/mojang/serialization/MapCodec.forGetter:(Ljava/util/function/Function;)Lcom/mojang/serialization/codecs/RecordCodecBuilder;
+      37: getstatic     #188                // Field com/mojang/serialization/Codec.BOOL:Lcom/mojang/serialization/codecs/PrimitiveCodec;
+      40: ldc           #193                // String mustEquip
+      42: invokeinterface #172,  2          // InterfaceMethod com/mojang/serialization/codecs/PrimitiveCodec.fieldOf:(Ljava/lang/String;)Lcom/mojang/serialization/MapCodec;
+      47: invokedynamic #194,  0            // InvokeDynamic #3:apply:()Ljava/util/function/Function;
+      52: invokevirtual #182                // Method com/mojang/serialization/MapCodec.forGetter:(Ljava/util/function/Function;)Lcom/mojang/serialization/codecs/RecordCodecBuilder;
+      55: getstatic     #188                // Field com/mojang/serialization/Codec.BOOL:Lcom/mojang/serialization/codecs/PrimitiveCodec;
+      58: ldc           #195                // String improved
+      60: iconst_0
+      61: invokestatic  #196                // Method java/lang/Boolean.valueOf:(Z)Ljava/lang/Boolean;
+      64: invokeinterface #202,  3          // InterfaceMethod com/mojang/serialization/codecs/PrimitiveCodec.optionalFieldOf:(Ljava/lang/String;Ljava/lang/Object;)Lcom/mojang/serialization/MapCodec;
+      69: invokedynamic #206,  0            // InvokeDynamic #4:apply:()Ljava/util/function/Function;
+      74: invokevirtual #182                // Method com/mojang/serialization/MapCodec.forGetter:(Ljava/util/function/Function;)Lcom/mojang/serialization/codecs/RecordCodecBuilder;
+      77: getstatic     #207                // Field SPELL_SLOT_CODEC:Lcom/mojang/serialization/Codec;
+      80: invokestatic  #211                // InterfaceMethod com/mojang/serialization/Codec.list:(Lcom/mojang/serialization/Codec;)Lcom/mojang/serialization/Codec;
+      83: ldc           #215                // String data
+      85: invokeinterface #217,  2          // InterfaceMethod com/mojang/serialization/Codec.fieldOf:(Ljava/lang/String;)Lcom/mojang/serialization/MapCodec;
+      90: invokedynamic #218,  0            // InvokeDynamic #5:apply:()Ljava/util/function/Function;
+      95: invokevirtual #182                // Method com/mojang/serialization/MapCodec.forGetter:(Ljava/util/function/Function;)Lcom/mojang/serialization/codecs/RecordCodecBuilder;
+      98: invokevirtual #219                // Method com/mojang/serialization/codecs/RecordCodecBuilder$Instance.group:(Lcom/mojang/datafixers/kinds/App;Lcom/mojang/datafixers/kinds/App;Lcom/mojang/datafixers/kinds/App;Lcom/mojang/datafixers/kinds/App;Lcom/mojang/datafixers/kinds/App;)Lcom/mojang/datafixers/Products$P5;
+     101: aload_0
+     102: invokedynamic #225,  0            // InvokeDynamic #6:apply:()Lcom/mojang/datafixers/util/Function5;
+     107: invokevirtual #228                // Method com/mojang/datafixers/Products$P5.apply:(Lcom/mojang/datafixers/kinds/Applicative;Lcom/mojang/datafixers/util/Function5;)Lcom/mojang/datafixers/kinds/App;
+     110: areturn
+
+  private static io.redspace.ironsspellbooks.api.spells.ISpellContainer lambda$static$4(java.lang.Integer, java.lang.Boolean, java.lang.Boolean, java.lang.Boolean, java.util.List);
+    Code:
+       0: new           #1                  // class io/redspace/ironsspellbooks/capabilities/magic/SpellContainer
+       3: dup
+       4: aload_0
+       5: invokevirtual #233                // Method java/lang/Integer.intValue:()I
+       8: aload_1
+       9: invokevirtual #238                // Method java/lang/Boolean.booleanValue:()Z
+      12: aload_2
+      13: invokevirtual #238                // Method java/lang/Boolean.booleanValue:()Z
+      16: aload_3
+      17: invokevirtual #238                // Method java/lang/Boolean.booleanValue:()Z
+      20: invokespecial #40                 // Method "<init>":(IZZZ)V
+      23: astore        5
+      25: aload         4
+      27: aload         5
+      29: invokedynamic #241,  0            // InvokeDynamic #7:accept:(Lio/redspace/ironsspellbooks/capabilities/magic/SpellContainer;)Ljava/util/function/Consumer;
+      34: invokeinterface #245,  2          // InterfaceMethod java/util/List.forEach:(Ljava/util/function/Consumer;)V
+      39: aload         5
+      41: aload         4
+      43: invokeinterface #63,  1           // InterfaceMethod java/util/List.size:()I
+      48: putfield      #17                 // Field activeSlots:I
+      51: aload         5
+      53: areturn
+
+  private static void lambda$static$3(io.redspace.ironsspellbooks.capabilities.magic.SpellContainer, io.redspace.ironsspellbooks.api.spells.SpellSlot);
+    Code:
+       0: aload_0
+       1: getfield      #3                  // Field slots:[Lio/redspace/ironsspellbooks/api/spells/SpellSlot;
+       4: aload_1
+       5: invokevirtual #130                // Method io/redspace/ironsspellbooks/api/spells/SpellSlot.index:()I
+       8: aload_1
+       9: aastore
+      10: return
+
+  private static com.mojang.datafixers.kinds.App lambda$static$2(com.mojang.serialization.codecs.RecordCodecBuilder$Instance);
+    Code:
+       0: aload_0
+       1: getstatic     #249                // Field net/minecraft/resources/ResourceLocation.CODEC:Lcom/mojang/serialization/Codec;
+       4: ldc           #254                // String id
+       6: invokeinterface #217,  2          // InterfaceMethod com/mojang/serialization/Codec.fieldOf:(Ljava/lang/String;)Lcom/mojang/serialization/MapCodec;
+      11: invokedynamic #256,  0            // InvokeDynamic #8:apply:()Ljava/util/function/Function;
+      16: invokevirtual #182                // Method com/mojang/serialization/MapCodec.forGetter:(Ljava/util/function/Function;)Lcom/mojang/serialization/codecs/RecordCodecBuilder;
+      19: getstatic     #165                // Field com/mojang/serialization/Codec.INT:Lcom/mojang/serialization/codecs/PrimitiveCodec;
+      22: ldc_w         #257                // String index
+      25: invokeinterface #172,  2          // InterfaceMethod com/mojang/serialization/codecs/PrimitiveCodec.fieldOf:(Ljava/lang/String;)Lcom/mojang/serialization/MapCodec;
+      30: invokedynamic #258,  0            // InvokeDynamic #9:apply:()Ljava/util/function/Function;
+      35: invokevirtual #182                // Method com/mojang/serialization/MapCodec.forGetter:(Ljava/util/function/Function;)Lcom/mojang/serialization/codecs/RecordCodecBuilder;
+      38: getstatic     #165                // Field com/mojang/serialization/Codec.INT:Lcom/mojang/serialization/codecs/PrimitiveCodec;
+      41: ldc_w         #259                // String level
+      44: invokeinterface #172,  2          // InterfaceMethod com/mojang/serialization/codecs/PrimitiveCodec.fieldOf:(Ljava/lang/String;)Lcom/mojang/serialization/MapCodec;
+      49: invokedynamic #261,  0            // InvokeDynamic #10:apply:()Ljava/util/function/Function;
+      54: invokevirtual #182                // Method com/mojang/serialization/MapCodec.forGetter:(Ljava/util/function/Function;)Lcom/mojang/serialization/codecs/RecordCodecBuilder;
+      57: getstatic     #188                // Field com/mojang/serialization/Codec.BOOL:Lcom/mojang/serialization/codecs/PrimitiveCodec;
+      60: ldc_w         #262                // String locked
+      63: iconst_0
+      64: invokestatic  #196                // Method java/lang/Boolean.valueOf:(Z)Ljava/lang/Boolean;
+      67: invokeinterface #202,  3          // InterfaceMethod com/mojang/serialization/codecs/PrimitiveCodec.optionalFieldOf:(Ljava/lang/String;Ljava/lang/Object;)Lcom/mojang/serialization/MapCodec;
+      72: invokedynamic #264,  0            // InvokeDynamic #11:apply:()Ljava/util/function/Function;
+      77: invokevirtual #182                // Method com/mojang/serialization/MapCodec.forGetter:(Ljava/util/function/Function;)Lcom/mojang/serialization/codecs/RecordCodecBuilder;
+      80: invokevirtual #265                // Method com/mojang/serialization/codecs/RecordCodecBuilder$Instance.group:(Lcom/mojang/datafixers/kinds/App;Lcom/mojang/datafixers/kinds/App;Lcom/mojang/datafixers/kinds/App;Lcom/mojang/datafixers/kinds/App;)Lcom/mojang/datafixers/Products$P4;
+      83: aload_0
+      84: invokedynamic #268,  0            // InvokeDynamic #12:apply:()Lcom/mojang/datafixers/util/Function4;
+      89: invokevirtual #271                // Method com/mojang/datafixers/Products$P4.apply:(Lcom/mojang/datafixers/kinds/Applicative;Lcom/mojang/datafixers/util/Function4;)Lcom/mojang/datafixers/kinds/App;
+      92: areturn
+
+  private static io.redspace.ironsspellbooks.api.spells.SpellSlot lambda$static$1(net.minecraft.resources.ResourceLocation, java.lang.Integer, java.lang.Integer, java.lang.Boolean);
+    Code:
+       0: new           #95                 // class io/redspace/ironsspellbooks/api/spells/SpellData
+       3: dup
+       4: aload_0
+       5: aload_2
+       6: invokevirtual #233                // Method java/lang/Integer.intValue:()I
+       9: aload_3
+      10: invokevirtual #238                // Method java/lang/Boolean.booleanValue:()Z
+      13: invokespecial #276                // Method io/redspace/ironsspellbooks/api/spells/SpellData."<init>":(Lnet/minecraft/resources/ResourceLocation;IZ)V
+      16: aload_1
+      17: invokevirtual #233                // Method java/lang/Integer.intValue:()I
+      20: invokestatic  #279                // Method io/redspace/ironsspellbooks/api/spells/SpellSlot.of:(Lio/redspace/ironsspellbooks/api/spells/SpellData;I)Lio/redspace/ironsspellbooks/api/spells/SpellSlot;
+      23: areturn
+
+  private static net.minecraft.resources.ResourceLocation lambda$static$0(io.redspace.ironsspellbooks.api.spells.SpellSlot);
+    Code:
+       0: aload_0
+       1: invokevirtual #100                // Method io/redspace/ironsspellbooks/api/spells/SpellSlot.getSpell:()Lio/redspace/ironsspellbooks/api/spells/AbstractSpell;
+       4: invokevirtual #283                // Method io/redspace/ironsspellbooks/api/spells/AbstractSpell.getSpellResource:()Lnet/minecraft/resources/ResourceLocation;
+       7: areturn
+
+  static {};
+    Code:
+       0: invokedynamic #287,  0            // InvokeDynamic #13:apply:()Ljava/util/function/Function;
+       5: invokestatic  #288                // Method com/mojang/serialization/codecs/RecordCodecBuilder.create:(Ljava/util/function/Function;)Lcom/mojang/serialization/Codec;
+       8: putstatic     #207                // Field SPELL_SLOT_CODEC:Lcom/mojang/serialization/Codec;
+      11: invokedynamic #294,  0            // InvokeDynamic #14:apply:()Ljava/util/function/Function;
+      16: invokestatic  #288                // Method com/mojang/serialization/codecs/RecordCodecBuilder.create:(Ljava/util/function/Function;)Lcom/mojang/serialization/Codec;
+      19: putstatic     #295                // Field CODEC:Lcom/mojang/serialization/Codec;
+      22: invokedynamic #296,  0            // InvokeDynamic #15:encode:()Lnet/minecraft/network/codec/StreamEncoder;
+      27: invokedynamic #300,  0            // InvokeDynamic #16:decode:()Lnet/minecraft/network/codec/StreamDecoder;
+      32: invokestatic  #304                // InterfaceMethod net/minecraft/network/codec/StreamCodec.of:(Lnet/minecraft/network/codec/StreamEncoder;Lnet/minecraft/network/codec/StreamDecoder;)Lnet/minecraft/network/codec/StreamCodec;
+      35: putstatic     #309                // Field STREAM_CODEC:Lnet/minecraft/network/codec/StreamCodec;
+      38: return
+}
+Compiled from "SpellContainer.java"
+public class io.redspace.ironsspellbooks.capabilities.magic.SpellContainer$Mutable extends io.redspace.ironsspellbooks.capabilities.magic.SpellContainer implements io.redspace.ironsspellbooks.api.spells.ISpellContainerMutable {
+  public io.redspace.ironsspellbooks.capabilities.magic.SpellContainer$Mutable(io.redspace.ironsspellbooks.capabilities.magic.SpellContainer, io.redspace.ironsspellbooks.capabilities.magic.SpellContainer);
+    Code:
+       0: aload_0
+       1: invokespecial #1                  // Method io/redspace/ironsspellbooks/capabilities/magic/SpellContainer."<init>":()V
+       4: aload_0
+       5: aload_2
+       6: getfield      #7                  // Field io/redspace/ironsspellbooks/capabilities/magic/SpellContainer.maxSpells:I
+       9: putfield      #11                 // Field maxSpells:I
+      12: aload_0
+      13: aload_2
+      14: getfield      #14                 // Field io/redspace/ironsspellbooks/capabilities/magic/SpellContainer.activeSlots:I
+      17: putfield      #17                 // Field activeSlots:I
+      20: aload_0
+      21: aload_2
+      22: getfield      #18                 // Field io/redspace/ironsspellbooks/capabilities/magic/SpellContainer.spellWheel:Z
+      25: putfield      #22                 // Field spellWheel:Z
+      28: aload_0
+      29: aload_2
+      30: getfield      #23                 // Field io/redspace/ironsspellbooks/capabilities/magic/SpellContainer.mustEquip:Z
+      33: putfield      #26                 // Field mustEquip:Z
+      36: aload_0
+      37: aload_2
+      38: getfield      #27                 // Field io/redspace/ironsspellbooks/capabilities/magic/SpellContainer.improved:Z
+      41: putfield      #30                 // Field improved:Z
+      44: aload_0
+      45: aload_2
+      46: getfield      #31                 // Field io/redspace/ironsspellbooks/capabilities/magic/SpellContainer.slots:[Lio/redspace/ironsspellbooks/api/spells/SpellSlot;
+      49: aload_2
+      50: getfield      #31                 // Field io/redspace/ironsspellbooks/capabilities/magic/SpellContainer.slots:[Lio/redspace/ironsspellbooks/api/spells/SpellSlot;
+      53: arraylength
+      54: invokestatic  #35                 // Method java/util/Arrays.copyOf:([Ljava/lang/Object;I)[Ljava/lang/Object;
+      57: checkcast     #41                 // class "[Lio/redspace/ironsspellbooks/api/spells/SpellSlot;"
+      60: putfield      #42                 // Field slots:[Lio/redspace/ironsspellbooks/api/spells/SpellSlot;
+      63: return
+
+  public void setMaxSpellCount(int);
+    Code:
+       0: aload_0
+       1: iload_1
+       2: putfield      #11                 // Field maxSpells:I
+       5: aload_0
+       6: aload_0
+       7: getfield      #42                 // Field slots:[Lio/redspace/ironsspellbooks/api/spells/SpellSlot;
+      10: iload_1
+      11: invokestatic  #35                 // Method java/util/Arrays.copyOf:([Ljava/lang/Object;I)[Ljava/lang/Object;
+      14: checkcast     #41                 // class "[Lio/redspace/ironsspellbooks/api/spells/SpellSlot;"
+      17: putfield      #42                 // Field slots:[Lio/redspace/ironsspellbooks/api/spells/SpellSlot;
+      20: return
+
+  public void setImproved(boolean);
+    Code:
+       0: aload_0
+       1: iload_1
+       2: putfield      #30                 // Field improved:Z
+       5: return
+
+  public boolean addSpellAtIndex(io.redspace.ironsspellbooks.api.spells.AbstractSpell, int, int, boolean);
+    Code:
+       0: iload_3
+       1: iconst_m1
+       2: if_icmple     76
+       5: iload_3
+       6: aload_0
+       7: getfield      #11                 // Field maxSpells:I
+      10: if_icmpge     76
+      13: aload_0
+      14: getfield      #42                 // Field slots:[Lio/redspace/ironsspellbooks/api/spells/SpellSlot;
+      17: iload_3
+      18: aaload
+      19: ifnonnull     76
+      22: aload_0
+      23: getfield      #42                 // Field slots:[Lio/redspace/ironsspellbooks/api/spells/SpellSlot;
+      26: invokestatic  #43                 // Method java/util/Arrays.stream:([Ljava/lang/Object;)Ljava/util/stream/Stream;
+      29: aload_1
+      30: invokedynamic #47,  0             // InvokeDynamic #0:test:(Lio/redspace/ironsspellbooks/api/spells/AbstractSpell;)Ljava/util/function/Predicate;
+      35: invokeinterface #51,  2           // InterfaceMethod java/util/stream/Stream.noneMatch:(Ljava/util/function/Predicate;)Z
+      40: ifeq          76
+      43: aload_0
+      44: getfield      #42                 // Field slots:[Lio/redspace/ironsspellbooks/api/spells/SpellSlot;
+      47: iload_3
+      48: new           #57                 // class io/redspace/ironsspellbooks/api/spells/SpellData
+      51: dup
+      52: aload_1
+      53: iload_2
+      54: iload         4
+      56: invokespecial #59                 // Method io/redspace/ironsspellbooks/api/spells/SpellData."<init>":(Lio/redspace/ironsspellbooks/api/spells/AbstractSpell;IZ)V
+      59: iload_3
+      60: invokestatic  #62                 // Method io/redspace/ironsspellbooks/api/spells/SpellSlot.of:(Lio/redspace/ironsspellbooks/api/spells/SpellData;I)Lio/redspace/ironsspellbooks/api/spells/SpellSlot;
+      63: aastore
+      64: aload_0
+      65: dup
+      66: getfield      #17                 // Field activeSlots:I
+      69: iconst_1
+      70: iadd
+      71: putfield      #17                 // Field activeSlots:I
+      74: iconst_1
+      75: ireturn
+      76: iconst_0
+      77: ireturn
+
+  public boolean addSpell(io.redspace.ironsspellbooks.api.spells.AbstractSpell, int, boolean);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: iload_2
+       3: aload_0
+       4: invokevirtual #68                 // Method getNextAvailableIndex:()I
+       7: iload_3
+       8: invokevirtual #72                 // Method addSpellAtIndex:(Lio/redspace/ironsspellbooks/api/spells/AbstractSpell;IIZ)Z
+      11: ireturn
+
+  public boolean removeSpellAtIndex(int);
+    Code:
+       0: iload_1
+       1: iconst_m1
+       2: if_icmple     41
+       5: iload_1
+       6: aload_0
+       7: getfield      #11                 // Field maxSpells:I
+      10: if_icmpge     41
+      13: aload_0
+      14: getfield      #42                 // Field slots:[Lio/redspace/ironsspellbooks/api/spells/SpellSlot;
+      17: iload_1
+      18: aaload
+      19: ifnull        41
+      22: aload_0
+      23: getfield      #42                 // Field slots:[Lio/redspace/ironsspellbooks/api/spells/SpellSlot;
+      26: iload_1
+      27: aconst_null
+      28: aastore
+      29: aload_0
+      30: dup
+      31: getfield      #17                 // Field activeSlots:I
+      34: iconst_1
+      35: isub
+      36: putfield      #17                 // Field activeSlots:I
+      39: iconst_1
+      40: ireturn
+      41: iconst_0
+      42: ireturn
+
+  public boolean removeSpell(io.redspace.ironsspellbooks.api.spells.AbstractSpell);
+    Code:
+       0: aload_1
+       1: ifnonnull     6
+       4: iconst_0
+       5: ireturn
+       6: iconst_0
+       7: istore_2
+       8: iload_2
+       9: aload_0
+      10: getfield      #11                 // Field maxSpells:I
+      13: if_icmpge     44
+      16: aload_0
+      17: getfield      #42                 // Field slots:[Lio/redspace/ironsspellbooks/api/spells/SpellSlot;
+      20: iload_2
+      21: aaload
+      22: astore_3
+      23: aload_3
+      24: ifnull        44
+      27: aload_1
+      28: aload_3
+      29: invokevirtual #76                 // Method io/redspace/ironsspellbooks/api/spells/SpellSlot.getSpell:()Lio/redspace/ironsspellbooks/api/spells/AbstractSpell;
+      32: invokevirtual #80                 // Method io/redspace/ironsspellbooks/api/spells/AbstractSpell.equals:(Ljava/lang/Object;)Z
+      35: ifeq          44
+      38: aload_0
+      39: iload_2
+      40: invokevirtual #86                 // Method removeSpellAtIndex:(I)Z
+      43: ireturn
+      44: iconst_0
+      45: ireturn
+
+  public io.redspace.ironsspellbooks.api.spells.ISpellContainer toImmutable();
+    Code:
+       0: new           #2                  // class io/redspace/ironsspellbooks/capabilities/magic/SpellContainer
+       3: dup
+       4: aload_0
+       5: getfield      #11                 // Field maxSpells:I
+       8: aload_0
+       9: getfield      #22                 // Field spellWheel:Z
+      12: aload_0
+      13: getfield      #26                 // Field mustEquip:Z
+      16: aload_0
+      17: getfield      #30                 // Field improved:Z
+      20: aload_0
+      21: getfield      #42                 // Field slots:[Lio/redspace/ironsspellbooks/api/spells/SpellSlot;
+      24: invokespecial #90                 // Method io/redspace/ironsspellbooks/capabilities/magic/SpellContainer."<init>":(IZZZ[Lio/redspace/ironsspellbooks/api/spells/SpellSlot;)V
+      27: areturn
+
+  private static boolean lambda$addSpellAtIndex$0(io.redspace.ironsspellbooks.api.spells.AbstractSpell, io.redspace.ironsspellbooks.api.spells.SpellSlot);
+    Code:
+       0: aload_1
+       1: ifnull        19
+       4: aload_1
+       5: invokevirtual #76                 // Method io/redspace/ironsspellbooks/api/spells/SpellSlot.getSpell:()Lio/redspace/ironsspellbooks/api/spells/AbstractSpell;
+       8: aload_0
+       9: invokevirtual #80                 // Method io/redspace/ironsspellbooks/api/spells/AbstractSpell.equals:(Ljava/lang/Object;)Z
+      12: ifeq          19
+      15: iconst_1
+      16: goto          20
+      19: iconst_0
+      20: ireturn
+}

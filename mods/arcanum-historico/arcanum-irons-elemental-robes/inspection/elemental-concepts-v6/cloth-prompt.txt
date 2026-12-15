@@ -1,0 +1,26 @@
+Use case: stylized-concept
+Asset type: PRODUCTION 2D PIXEL TEXTURE ATLAS for Minecraft armor, not a concept poster, not characters.
+Reference image: use the Natureza/Gelo/Vento concept ONLY to guide material colors and hand-painted Minecraft cloth folds.
+Output one PERFECTLY SQUARE image, exact regular 4x4 grid of sixteen seamless abutting square tiles. Tile boundaries exactly at25%,50%,75% width and height. No spacing, no gridlines, no frames, no labels, no objects outside tiles. Fully opaque. FLAT FRONT VIEW texture surfaces. Logical resolution128x128, each tile32x32 handplaced pixels enlarged nearest neighbor. Visible chunky low-res pixel CLUSTERS with crisp edges, no smooth gradients, no artificial light bloom, no antialiasing or photographic texture, no random-noise or checkerboard. 5-7 coherent shades per material. Purposeful clothfold light and dark ramps, matching reference's rich textures but restrained and game-ready. All four rows distinct as specified.
+Rows left to right:
+ROW1 NATURE:
+tile0 forest/moss-green main robe panel with broad shaded vertical folds and a 4-pixel-wide warm ivory/gold stitched border running down the RIGHT EDGE ONLY. Rest green. Green shadows and olive highlights.
+tile1 warm ivory linen inner sleeve with broad subtle cloth folds, a dark green cuff stripe only across bottom4pixels.
+tile2 moss green hat cloth with broad diagonal folded-fabric pixel shading, seamless-looking, no border or motifs.
+tile3 elegant vertical green TABARD panel framed on left and right by warm ivory strips, one simple pale green leaf diamond motif in center, brown-green shadows.
+ROW2 ICE:
+tile0 blue main robe panel, deep cool blue shadows, icy blue highlights in broad folded stripes, white 4pixel border RIGHT EDGE ONLY.
+tile1 dark desaturated navy-blue inner robe cloth with deliberate subdued vertical folds.
+tile2 blue wizard hat cloth with broad diagonal blue pixel folds, subtle ice glints, no border or icons.
+tile3 dark blue TABARD panel bordered both sides by ivory/pale-blue strips, one simple white snowflake motif center, no glow.
+ROW3 WIND:
+tile0 ivory-white robe panel with pale blue-gray folds, a desaturated blue-gray 4pixel border on RIGHT EDGE ONLY.
+tile1 pale blue soft inner fabric with gentle broad fold shading.
+tile2 ivory hat fabric with blue-gray fold shadows and clean offwhite highlights.
+tile3 ivory SCARF panel with one simple blue angular border/lozenge and pale blue broad fold shading, a blue narrow line at the bottom.
+ROW4 SHARED:
+tile0 dark rich brown leather with irregular broad color patches and a subtle stitch line near right edge, enough contrast to look like leather but no buckle shape.
+tile1 muted warm GOLD metal surface, a few broad stepped facets and bright highlights, no round object.
+tile2 pale SILVER BLUE metal surface with restrained blocky reflections, no object outline.
+tile3 deep charcoal navy trouser fabric with readable medium blue-gray fold highlights, no decorative trim.
+No transparent areas on this atlas. Everything is texture that fills its complete32x32tile. Do not draw clothes on mannequins. No extraneous accessories. Precise4x4grid is crucial for correct UV placement.

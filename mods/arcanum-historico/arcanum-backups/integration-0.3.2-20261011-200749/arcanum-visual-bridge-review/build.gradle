@@ -1,0 +1,200 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev' version '2.0.141'
+}
+
+group = 'dev.arcanum'
+version = "${minecraft_version}-${mod_version}"
+base.archivesName = 'arcanum_visual_bridge'
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+java.withSourcesJar()
+
+sourceSets {
+    smoke {
+        compileClasspath += sourceSets.main.output
+        runtimeClasspath += sourceSets.main.output
+    }
+}
+configurations {
+    smokeImplementation.extendsFrom implementation
+    smokeRuntimeOnly.extendsFrom runtimeOnly
+    smokeCompileOnly.extendsFrom compileOnly
+}
+
+repositories { mavenCentral() }
+// Compile the optional physics adapters normally while exercising their absence
+// in a development runtime. Original dependency JARs stay in place.
+def withoutOptionalPhysics = providers.gradleProperty('withoutOptionalPhysics').getOrElse('false').toBoolean()
+def physicsRuntimeJar = { File jar ->
+    def name = jar.name.toLowerCase(Locale.ROOT)
+    name.startsWith('sable-') || name.startsWith('sablecompanion-') ||
+            name.startsWith('sable-companion-') || name.startsWith('create-aeronautics') ||
+            name.startsWith('aeronautics-')
+}
+dependencies {
+    // Local, original runtime JARs. These are dependencies, never embedded in the addon.
+    def localJars = fileTree(dir: 'local-mods', include: ['*.jar']).files
+    implementation files(localJars.findAll { !withoutOptionalPhysics || !physicsRuntimeJar(it) })
+    if (withoutOptionalPhysics) compileOnly files(localJars.findAll { physicsRuntimeJar(it) })
+    compileOnly fileTree(dir: 'local-optional-mods', include: ['*.jar'])
+    runtimeOnly files(fileTree(dir: 'local-optional-mods', include: ['*.jar']).files.findAll {
+        !withoutOptionalPhysics || !physicsRuntimeJar(it)
+    })
+    // Sable's own nested dependencies are needed to compile its optional adapter.
+    // The original Sable JAR supplies these at runtime; they are never shaded.
+    compileOnly fileTree(dir: 'local-libraries', include: ['*.jar'])
+    // Optional compatibility smoke: read the profile's original JARs in an isolated world.
+    // Never run against its saves or package these files into the addon.
+    def profileMods = providers.gradleProperty('profileMods').orNull
+    if (profileMods != null) {
+        def localNames = fileTree('local-mods').matching { include '*.jar' }.files*.name as Set
+        runtimeOnly files(fileTree(profileMods).matching { include '*.jar' }.files.findAll {
+            !localNames.contains(it.name) && !it.name.startsWith('arcanum_visual_bridge') &&
+                    (!withoutOptionalPhysics || !physicsRuntimeJar(it))
+        })
+    }
+    testImplementation platform('org.junit:junit-bom:5.11.4')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+neoForge {
+    version = project.neo_version
+    addModdingDependenciesTo(sourceSets.smoke)
+    runs {
+        client {
+            client()
+            gameDirectory = file('runs/client')
+            programArguments.addAll('--width', '1280', '--height', '720')
+        }
+        server {
+            server()
+            gameDirectory = file('runs/server')
+            programArgument '--nogui'
+        }
+        visualSmoke {
+            client()
+            sourceSet = sourceSets.smoke
+            gameDirectory = file('runs/visual-smoke')
+            systemProperty 'arcanum.smoke', 'true'
+            programArguments.addAll('--width', '1280', '--height', '720')
+        }
+        elementalSmokePlain {
+            client()
+            sourceSet = sourceSets.smoke
+            gameDirectory = file('runs/visual-smoke')
+            systemProperty 'arcanum.smoke', 'true'
+            systemProperty 'arcanum.visualShader', 'false'
+            jvmArgument '-Xmx4G'
+            programArguments.addAll('--width', '1280', '--height', '720')
+        }
+        elementalSmokeShader {
+            client()
+            sourceSet = sourceSets.smoke
+            gameDirectory = file('runs/visual-smoke')
+            systemProperty 'arcanum.smoke', 'true'
+            systemProperty 'arcanum.visualShader', 'true'
+            jvmArgument '-Xmx4G'
+            programArguments.addAll('--width', '1280', '--height', '720')
+        }
+        windSmoke {
+            client()
+            sourceSet = sourceSets.smoke
+            gameDirectory = file('runs/visual-smoke')
+            systemProperty 'arcanum.smoke', 'true'
+            systemProperty 'arcanum.windSmoke', 'true'
+            systemProperty 'arcanum.windExhaustSmoke', 'true'
+            systemProperty 'arcanum.windTiltSmoke', providers.gradleProperty('windTilt').getOrElse('false')
+            jvmArgument '-Xmx4G'
+            programArguments.addAll('--width', '1280', '--height', '720')
+        }
+        dragonFireSmoke {
+            client()
+            sourceSet = sourceSets.smoke
+            gameDirectory = file('runs/visual-smoke')
+            systemProperty 'arcanum.smoke', 'true'
+            systemProperty 'arcanum.dragonFireSmoke', 'true'
+            jvmArgument '-Xmx4G'
+            programArguments.addAll('--width', '1280', '--height', '720')
+        }
+        dragonEcologySmoke {
+            client()
+            sourceSet = sourceSets.smoke
+            gameDirectory = file('runs/visual-smoke')
+            systemProperty 'arcanum.smoke', 'true'
+            systemProperty 'arcanum.dragonEcologySmoke', 'true'
+            jvmArgument '-Xmx4G'
+            programArguments.addAll('--width', '1280', '--height', '720')
+        }
+        tornadoSmoke {
+            client()
+            sourceSet = sourceSets.smoke
+            gameDirectory = file('runs/visual-smoke')
+            systemProperty 'arcanum.smoke', 'true'
+            systemProperty 'arcanum.tornadoSmoke', 'true'
+            jvmArgument '-Xmx4G'
+            programArguments.addAll('--width', '1280', '--height', '720')
+        }
+        crushGameplaySmoke {
+            client()
+            sourceSet = sourceSets.smoke
+            gameDirectory = file('runs/visual-smoke')
+            systemProperty 'arcanum.smoke', 'true'
+            systemProperty 'arcanum.crushGameplaySmoke', 'true'
+            jvmArgument '-Xmx4G'
+            programArguments.addAll('--width', '1280', '--height', '720')
+        }
+        hurricaneFireGameplaySmoke {
+            client()
+            sourceSet = sourceSets.smoke
+            gameDirectory = file('runs/visual-smoke')
+            systemProperty 'arcanum.smoke', 'true'
+            systemProperty 'arcanum.hurricaneFireGameplaySmoke', 'true'
+            jvmArgument '-Xmx4G'
+            programArguments.addAll('--width', '1280', '--height', '720')
+        }
+        progressionSmoke {
+            client()
+            sourceSet = sourceSets.smoke
+            gameDirectory = file('runs/visual-smoke')
+            systemProperty 'arcanum.smoke', 'true'
+            systemProperty 'arcanum.progressionSmoke', 'true'
+            jvmArgument '-Xmx4G'
+            programArguments.addAll('--width', '1280', '--height', '720')
+        }
+        sustainedSmoke {
+            client()
+            sourceSet = sourceSets.smoke
+            gameDirectory = file('runs/visual-smoke')
+            systemProperty 'arcanum.smoke', 'true'
+            systemProperty 'arcanum.sustainedSmoke', 'true'
+            jvmArgument '-Xmx4G'
+            programArguments.addAll('--width', '1280', '--height', '720')
+        }
+        temporalSmoke {
+            client()
+            sourceSet = sourceSets.smoke
+            gameDirectory = file('runs/visual-smoke')
+            systemProperty 'arcanum.smoke', 'true'
+            systemProperty 'arcanum.temporalSmoke', 'true'
+            jvmArgument '-Xmx4G'
+            programArguments.addAll('--width', '1280', '--height', '720')
+        }
+        configureEach { logLevel = org.slf4j.event.Level.INFO }
+    }
+    mods {
+        arcanum_visual_bridge { sourceSet sourceSets.main }
+        arcanum_visual_bridge_smoke { sourceSet sourceSets.smoke }
+    }
+}
+
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
+tasks.named('test', Test) { useJUnitPlatform() }
+tasks.named('processResources', ProcessResources) {
+    inputs.property('version', project.version)
+    filesMatching('META-INF/neoforge.mods.toml') { expand(version: project.version) }
+}
+tasks.named('jar', Jar) {
+    manifest.attributes('Implementation-Title': 'Arcanum Visual Bridge',
+            'Implementation-Version': project.version)
+}

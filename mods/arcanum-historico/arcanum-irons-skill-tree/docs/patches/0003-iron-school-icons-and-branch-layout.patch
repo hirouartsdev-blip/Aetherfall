@@ -1,0 +1,504 @@
+diff --git a/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/school_arcane_discovery_1.json b/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/school_arcane_discovery_1.json
+--- a/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/school_arcane_discovery_1.json
++++ b/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/school_arcane_discovery_1.json
+@@ -32,7 +32,7 @@
+   "backgroundTexture": "skilltree:textures/icons/background/notable.png",
+   "iconTexture": "minecraft:textures/item/enchanted_book.png",
+   "borderTexture": "skilltree:textures/tooltip/lesser.png",
+-  "positionX": 94,
++  "positionX": -94,
+   "positionY": -140,
+   "buttonSize": 20,
+   "titleColor": "B7A1EA",
+diff --git a/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/school_arcane_discovery_3.json b/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/school_arcane_discovery_3.json
+--- a/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/school_arcane_discovery_3.json
++++ b/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/school_arcane_discovery_3.json
+@@ -32,7 +32,7 @@
+   "backgroundTexture": "skilltree:textures/icons/background/notable.png",
+   "iconTexture": "minecraft:textures/item/enchanted_book.png",
+   "borderTexture": "skilltree:textures/tooltip/lesser.png",
+-  "positionX": 94,
++  "positionX": -94,
+   "positionY": -392,
+   "buttonSize": 20,
+   "titleColor": "B7A1EA",
+diff --git a/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/school_arcane_root.json b/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/school_arcane_root.json
+--- a/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/school_arcane_root.json
++++ b/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/school_arcane_root.json
+@@ -27,7 +27,7 @@
+     "arcanum_mana_required"
+   ],
+   "backgroundTexture": "skilltree:textures/icons/background/class.png",
+-  "iconTexture": "minecraft:textures/item/enchanted_book.png",
++  "iconTexture": "irons_spellbooks:textures/gui/spell_icons/magic_missile.png",
+   "borderTexture": "skilltree:textures/tooltip/lesser.png",
+   "positionX": 0,
+   "positionY": 0,
+diff --git a/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/school_earth_discovery_1.json b/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/school_earth_discovery_1.json
+--- a/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/school_earth_discovery_1.json
++++ b/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/school_earth_discovery_1.json
+@@ -32,7 +32,7 @@
+   "backgroundTexture": "skilltree:textures/icons/background/notable.png",
+   "iconTexture": "minecraft:textures/item/enchanted_book.png",
+   "borderTexture": "skilltree:textures/tooltip/lesser.png",
+-  "positionX": 94,
++  "positionX": -94,
+   "positionY": -140,
+   "buttonSize": 20,
+   "titleColor": "BD9671",
+diff --git a/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/school_earth_discovery_3.json b/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/school_earth_discovery_3.json
+--- a/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/school_earth_discovery_3.json
++++ b/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/school_earth_discovery_3.json
+@@ -32,7 +32,7 @@
+   "backgroundTexture": "skilltree:textures/icons/background/notable.png",
+   "iconTexture": "minecraft:textures/item/enchanted_book.png",
+   "borderTexture": "skilltree:textures/tooltip/lesser.png",
+-  "positionX": 94,
++  "positionX": -94,
+   "positionY": -392,
+   "buttonSize": 20,
+   "titleColor": "BD9671",
+diff --git a/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/school_earth_root.json b/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/school_earth_root.json
+--- a/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/school_earth_root.json
++++ b/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/school_earth_root.json
+@@ -27,7 +27,7 @@
+     "arcanum_mana_required"
+   ],
+   "backgroundTexture": "skilltree:textures/icons/background/class.png",
+-  "iconTexture": "minecraft:textures/item/clay_ball.png",
++  "iconTexture": "irons_spellbooks:textures/gui/spell_icons/earthquake.png",
+   "borderTexture": "skilltree:textures/tooltip/lesser.png",
+   "positionX": 0,
+   "positionY": 0,
+diff --git a/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/school_fire_discovery_1.json b/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/school_fire_discovery_1.json
+--- a/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/school_fire_discovery_1.json
++++ b/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/school_fire_discovery_1.json
+@@ -32,7 +32,7 @@
+   "backgroundTexture": "skilltree:textures/icons/background/notable.png",
+   "iconTexture": "minecraft:textures/item/enchanted_book.png",
+   "borderTexture": "skilltree:textures/tooltip/lesser.png",
+-  "positionX": 94,
++  "positionX": -94,
+   "positionY": -140,
+   "buttonSize": 20,
+   "titleColor": "E57357",
+diff --git a/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/school_fire_discovery_3.json b/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/school_fire_discovery_3.json
+--- a/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/school_fire_discovery_3.json
++++ b/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/school_fire_discovery_3.json
+@@ -32,7 +32,7 @@
+   "backgroundTexture": "skilltree:textures/icons/background/notable.png",
+   "iconTexture": "minecraft:textures/item/enchanted_book.png",
+   "borderTexture": "skilltree:textures/tooltip/lesser.png",
+-  "positionX": 94,
++  "positionX": -94,
+   "positionY": -392,
+   "buttonSize": 20,
+   "titleColor": "E57357",
+diff --git a/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/school_fire_root.json b/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/school_fire_root.json
+--- a/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/school_fire_root.json
++++ b/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/school_fire_root.json
+@@ -27,7 +27,7 @@
+     "arcanum_mana_required"
+   ],
+   "backgroundTexture": "skilltree:textures/icons/background/class.png",
+-  "iconTexture": "minecraft:textures/item/fire_charge.png",
++  "iconTexture": "irons_spellbooks:textures/gui/spell_icons/fireball.png",
+   "borderTexture": "skilltree:textures/tooltip/lesser.png",
+   "positionX": 0,
+   "positionY": 0,
+diff --git a/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/school_gravity_discovery_1.json b/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/school_gravity_discovery_1.json
+--- a/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/school_gravity_discovery_1.json
++++ b/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/school_gravity_discovery_1.json
+@@ -32,7 +32,7 @@
+   "backgroundTexture": "skilltree:textures/icons/background/notable.png",
+   "iconTexture": "minecraft:textures/item/enchanted_book.png",
+   "borderTexture": "skilltree:textures/tooltip/lesser.png",
+-  "positionX": 94,
++  "positionX": -94,
+   "positionY": -140,
+   "buttonSize": 20,
+   "titleColor": "9F9BAD",
+diff --git a/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/school_gravity_discovery_3.json b/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/school_gravity_discovery_3.json
+--- a/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/school_gravity_discovery_3.json
++++ b/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/school_gravity_discovery_3.json
+@@ -32,7 +32,7 @@
+   "backgroundTexture": "skilltree:textures/icons/background/notable.png",
+   "iconTexture": "minecraft:textures/item/enchanted_book.png",
+   "borderTexture": "skilltree:textures/tooltip/lesser.png",
+-  "positionX": 94,
++  "positionX": -94,
+   "positionY": -392,
+   "buttonSize": 20,
+   "titleColor": "9F9BAD",
+diff --git a/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/school_gravity_root.json b/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/school_gravity_root.json
+--- a/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/school_gravity_root.json
++++ b/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/school_gravity_root.json
+@@ -27,7 +27,7 @@
+     "arcanum_mana_required"
+   ],
+   "backgroundTexture": "skilltree:textures/icons/background/class.png",
+-  "iconTexture": "minecraft:textures/item/black_dye.png",
++  "iconTexture": "irons_spellbooks:textures/gui/spell_icons/black_hole.png",
+   "borderTexture": "skilltree:textures/tooltip/lesser.png",
+   "positionX": 0,
+   "positionY": 0,
+diff --git a/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/school_holy_discovery_1.json b/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/school_holy_discovery_1.json
+--- a/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/school_holy_discovery_1.json
++++ b/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/school_holy_discovery_1.json
+@@ -32,7 +32,7 @@
+   "backgroundTexture": "skilltree:textures/icons/background/notable.png",
+   "iconTexture": "minecraft:textures/item/enchanted_book.png",
+   "borderTexture": "skilltree:textures/tooltip/lesser.png",
+-  "positionX": 94,
++  "positionX": -94,
+   "positionY": -140,
+   "buttonSize": 20,
+   "titleColor": "E4CF77",
+diff --git a/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/school_holy_discovery_3.json b/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/school_holy_discovery_3.json
+--- a/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/school_holy_discovery_3.json
++++ b/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/school_holy_discovery_3.json
+@@ -32,7 +32,7 @@
+   "backgroundTexture": "skilltree:textures/icons/background/notable.png",
+   "iconTexture": "minecraft:textures/item/enchanted_book.png",
+   "borderTexture": "skilltree:textures/tooltip/lesser.png",
+-  "positionX": 94,
++  "positionX": -94,
+   "positionY": -392,
+   "buttonSize": 20,
+   "titleColor": "E4CF77",
+diff --git a/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/school_holy_root.json b/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/school_holy_root.json
+--- a/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/school_holy_root.json
++++ b/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/school_holy_root.json
+@@ -27,7 +27,7 @@
+     "arcanum_mana_required"
+   ],
+   "backgroundTexture": "skilltree:textures/icons/background/class.png",
+-  "iconTexture": "minecraft:textures/item/golden_apple.png",
++  "iconTexture": "irons_spellbooks:textures/gui/spell_icons/heal.png",
+   "borderTexture": "skilltree:textures/tooltip/lesser.png",
+   "positionX": 0,
+   "positionY": 0,
+diff --git a/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/school_ice_discovery_1.json b/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/school_ice_discovery_1.json
+--- a/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/school_ice_discovery_1.json
++++ b/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/school_ice_discovery_1.json
+@@ -32,7 +32,7 @@
+   "backgroundTexture": "skilltree:textures/icons/background/notable.png",
+   "iconTexture": "minecraft:textures/item/enchanted_book.png",
+   "borderTexture": "skilltree:textures/tooltip/lesser.png",
+-  "positionX": 94,
++  "positionX": -94,
+   "positionY": -140,
+   "buttonSize": 20,
+   "titleColor": "83CFF3",
+diff --git a/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/school_ice_discovery_3.json b/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/school_ice_discovery_3.json
+--- a/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/school_ice_discovery_3.json
++++ b/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/school_ice_discovery_3.json
+@@ -32,7 +32,7 @@
+   "backgroundTexture": "skilltree:textures/icons/background/notable.png",
+   "iconTexture": "minecraft:textures/item/enchanted_book.png",
+   "borderTexture": "skilltree:textures/tooltip/lesser.png",
+-  "positionX": 94,
++  "positionX": -94,
+   "positionY": -392,
+   "buttonSize": 20,
+   "titleColor": "83CFF3",
+diff --git a/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/school_ice_root.json b/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/school_ice_root.json
+--- a/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/school_ice_root.json
++++ b/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/school_ice_root.json
+@@ -27,7 +27,7 @@
+     "arcanum_mana_required"
+   ],
+   "backgroundTexture": "skilltree:textures/icons/background/class.png",
+-  "iconTexture": "minecraft:textures/block/blue_ice.png",
++  "iconTexture": "irons_spellbooks:textures/gui/spell_icons/blizzard.png",
+   "borderTexture": "skilltree:textures/tooltip/lesser.png",
+   "positionX": 0,
+   "positionY": 0,
+diff --git a/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/school_lightning_discovery_1.json b/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/school_lightning_discovery_1.json
+--- a/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/school_lightning_discovery_1.json
++++ b/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/school_lightning_discovery_1.json
+@@ -32,7 +32,7 @@
+   "backgroundTexture": "skilltree:textures/icons/background/notable.png",
+   "iconTexture": "minecraft:textures/item/enchanted_book.png",
+   "borderTexture": "skilltree:textures/tooltip/lesser.png",
+-  "positionX": 94,
++  "positionX": -94,
+   "positionY": -140,
+   "buttonSize": 20,
+   "titleColor": "E5DC6D",
+diff --git a/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/school_lightning_discovery_3.json b/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/school_lightning_discovery_3.json
+--- a/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/school_lightning_discovery_3.json
++++ b/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/school_lightning_discovery_3.json
+@@ -32,7 +32,7 @@
+   "backgroundTexture": "skilltree:textures/icons/background/notable.png",
+   "iconTexture": "minecraft:textures/item/enchanted_book.png",
+   "borderTexture": "skilltree:textures/tooltip/lesser.png",
+-  "positionX": 94,
++  "positionX": -94,
+   "positionY": -392,
+   "buttonSize": 20,
+   "titleColor": "E5DC6D",
+diff --git a/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/school_lightning_root.json b/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/school_lightning_root.json
+--- a/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/school_lightning_root.json
++++ b/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/school_lightning_root.json
+@@ -27,7 +27,7 @@
+     "arcanum_mana_required"
+   ],
+   "backgroundTexture": "skilltree:textures/icons/background/class.png",
+-  "iconTexture": "minecraft:textures/item/trident.png",
++  "iconTexture": "irons_spellbooks:textures/gui/spell_icons/lightning_bolt.png",
+   "borderTexture": "skilltree:textures/tooltip/lesser.png",
+   "positionX": 0,
+   "positionY": 0,
+diff --git a/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/school_nature_discovery_1.json b/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/school_nature_discovery_1.json
+--- a/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/school_nature_discovery_1.json
++++ b/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/school_nature_discovery_1.json
+@@ -32,7 +32,7 @@
+   "backgroundTexture": "skilltree:textures/icons/background/notable.png",
+   "iconTexture": "minecraft:textures/item/enchanted_book.png",
+   "borderTexture": "skilltree:textures/tooltip/lesser.png",
+-  "positionX": 94,
++  "positionX": -94,
+   "positionY": -140,
+   "buttonSize": 20,
+   "titleColor": "88BD70",
+diff --git a/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/school_nature_discovery_3.json b/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/school_nature_discovery_3.json
+--- a/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/school_nature_discovery_3.json
++++ b/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/school_nature_discovery_3.json
+@@ -32,7 +32,7 @@
+   "backgroundTexture": "skilltree:textures/icons/background/notable.png",
+   "iconTexture": "minecraft:textures/item/enchanted_book.png",
+   "borderTexture": "skilltree:textures/tooltip/lesser.png",
+-  "positionX": 94,
++  "positionX": -94,
+   "positionY": -392,
+   "buttonSize": 20,
+   "titleColor": "88BD70",
+diff --git a/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/school_nature_root.json b/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/school_nature_root.json
+--- a/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/school_nature_root.json
++++ b/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/school_nature_root.json
+@@ -27,7 +27,7 @@
+     "arcanum_mana_required"
+   ],
+   "backgroundTexture": "skilltree:textures/icons/background/class.png",
+-  "iconTexture": "minecraft:textures/item/wheat_seeds.png",
++  "iconTexture": "irons_spellbooks:textures/gui/spell_icons/oakskin.png",
+   "borderTexture": "skilltree:textures/tooltip/lesser.png",
+   "positionX": 0,
+   "positionY": 0,
+diff --git a/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/school_necromancy_discovery_1.json b/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/school_necromancy_discovery_1.json
+--- a/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/school_necromancy_discovery_1.json
++++ b/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/school_necromancy_discovery_1.json
+@@ -32,7 +32,7 @@
+   "backgroundTexture": "skilltree:textures/icons/background/notable.png",
+   "iconTexture": "minecraft:textures/item/enchanted_book.png",
+   "borderTexture": "skilltree:textures/tooltip/lesser.png",
+-  "positionX": 94,
++  "positionX": -94,
+   "positionY": -140,
+   "buttonSize": 20,
+   "titleColor": "C4C2B1",
+diff --git a/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/school_necromancy_discovery_3.json b/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/school_necromancy_discovery_3.json
+--- a/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/school_necromancy_discovery_3.json
++++ b/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/school_necromancy_discovery_3.json
+@@ -32,7 +32,7 @@
+   "backgroundTexture": "skilltree:textures/icons/background/notable.png",
+   "iconTexture": "minecraft:textures/item/enchanted_book.png",
+   "borderTexture": "skilltree:textures/tooltip/lesser.png",
+-  "positionX": 94,
++  "positionX": -94,
+   "positionY": -392,
+   "buttonSize": 20,
+   "titleColor": "C4C2B1",
+diff --git a/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/school_necromancy_root.json b/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/school_necromancy_root.json
+--- a/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/school_necromancy_root.json
++++ b/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/school_necromancy_root.json
+@@ -27,7 +27,7 @@
+     "arcanum_mana_required"
+   ],
+   "backgroundTexture": "skilltree:textures/icons/background/class.png",
+-  "iconTexture": "minecraft:textures/item/bone.png",
++  "iconTexture": "irons_spellbooks:textures/gui/spell_icons/raise_dead.png",
+   "borderTexture": "skilltree:textures/tooltip/lesser.png",
+   "positionX": 0,
+   "positionY": 0,
+diff --git a/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/school_summoning_discovery_1.json b/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/school_summoning_discovery_1.json
+--- a/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/school_summoning_discovery_1.json
++++ b/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/school_summoning_discovery_1.json
+@@ -32,7 +32,7 @@
+   "backgroundTexture": "skilltree:textures/icons/background/notable.png",
+   "iconTexture": "minecraft:textures/item/enchanted_book.png",
+   "borderTexture": "skilltree:textures/tooltip/lesser.png",
+-  "positionX": 94,
++  "positionX": -94,
+   "positionY": -140,
+   "buttonSize": 20,
+   "titleColor": "A5D19C",
+diff --git a/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/school_summoning_discovery_3.json b/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/school_summoning_discovery_3.json
+--- a/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/school_summoning_discovery_3.json
++++ b/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/school_summoning_discovery_3.json
+@@ -32,7 +32,7 @@
+   "backgroundTexture": "skilltree:textures/icons/background/notable.png",
+   "iconTexture": "minecraft:textures/item/enchanted_book.png",
+   "borderTexture": "skilltree:textures/tooltip/lesser.png",
+-  "positionX": 94,
++  "positionX": -94,
+   "positionY": -392,
+   "buttonSize": 20,
+   "titleColor": "A5D19C",
+diff --git a/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/school_summoning_root.json b/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/school_summoning_root.json
+--- a/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/school_summoning_root.json
++++ b/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/school_summoning_root.json
+@@ -27,7 +27,7 @@
+     "arcanum_mana_required"
+   ],
+   "backgroundTexture": "skilltree:textures/icons/background/class.png",
+-  "iconTexture": "minecraft:textures/item/egg.png",
++  "iconTexture": "irons_spellbooks:textures/gui/spell_icons/summon_ender_chest.png",
+   "borderTexture": "skilltree:textures/tooltip/lesser.png",
+   "positionX": 0,
+   "positionY": 0,
+diff --git a/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/school_time_discovery_1.json b/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/school_time_discovery_1.json
+--- a/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/school_time_discovery_1.json
++++ b/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/school_time_discovery_1.json
+@@ -32,7 +32,7 @@
+   "backgroundTexture": "skilltree:textures/icons/background/notable.png",
+   "iconTexture": "minecraft:textures/item/enchanted_book.png",
+   "borderTexture": "skilltree:textures/tooltip/lesser.png",
+-  "positionX": 94,
++  "positionX": -94,
+   "positionY": -140,
+   "buttonSize": 20,
+   "titleColor": "DABCF1",
+diff --git a/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/school_time_discovery_3.json b/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/school_time_discovery_3.json
+--- a/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/school_time_discovery_3.json
++++ b/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/school_time_discovery_3.json
+@@ -32,7 +32,7 @@
+   "backgroundTexture": "skilltree:textures/icons/background/notable.png",
+   "iconTexture": "minecraft:textures/item/enchanted_book.png",
+   "borderTexture": "skilltree:textures/tooltip/lesser.png",
+-  "positionX": 94,
++  "positionX": -94,
+   "positionY": -392,
+   "buttonSize": 20,
+   "titleColor": "DABCF1",
+diff --git a/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/school_time_root.json b/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/school_time_root.json
+--- a/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/school_time_root.json
++++ b/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/school_time_root.json
+@@ -27,7 +27,7 @@
+     "arcanum_mana_required"
+   ],
+   "backgroundTexture": "skilltree:textures/icons/background/class.png",
+-  "iconTexture": "minecraft:textures/item/clock_00.png",
++  "iconTexture": "irons_spellbooks:textures/gui/spell_icons/recall.png",
+   "borderTexture": "skilltree:textures/tooltip/lesser.png",
+   "positionX": 0,
+   "positionY": 0,
+diff --git a/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/school_void_discovery_1.json b/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/school_void_discovery_1.json
+--- a/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/school_void_discovery_1.json
++++ b/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/school_void_discovery_1.json
+@@ -32,7 +32,7 @@
+   "backgroundTexture": "skilltree:textures/icons/background/notable.png",
+   "iconTexture": "minecraft:textures/item/enchanted_book.png",
+   "borderTexture": "skilltree:textures/tooltip/lesser.png",
+-  "positionX": 94,
++  "positionX": -94,
+   "positionY": -140,
+   "buttonSize": 20,
+   "titleColor": "B994DD",
+diff --git a/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/school_void_discovery_3.json b/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/school_void_discovery_3.json
+--- a/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/school_void_discovery_3.json
++++ b/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/school_void_discovery_3.json
+@@ -32,7 +32,7 @@
+   "backgroundTexture": "skilltree:textures/icons/background/notable.png",
+   "iconTexture": "minecraft:textures/item/enchanted_book.png",
+   "borderTexture": "skilltree:textures/tooltip/lesser.png",
+-  "positionX": 94,
++  "positionX": -94,
+   "positionY": -392,
+   "buttonSize": 20,
+   "titleColor": "B994DD",
+diff --git a/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/school_void_root.json b/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/school_void_root.json
+--- a/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/school_void_root.json
++++ b/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/school_void_root.json
+@@ -27,7 +27,7 @@
+     "arcanum_mana_required"
+   ],
+   "backgroundTexture": "skilltree:textures/icons/background/class.png",
+-  "iconTexture": "minecraft:textures/item/ender_pearl.png",
++  "iconTexture": "irons_spellbooks:textures/gui/spell_icons/eldritch_blast.png",
+   "borderTexture": "skilltree:textures/tooltip/lesser.png",
+   "positionX": 0,
+   "positionY": 0,
+diff --git a/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/school_water_discovery_1.json b/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/school_water_discovery_1.json
+--- a/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/school_water_discovery_1.json
++++ b/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/school_water_discovery_1.json
+@@ -32,7 +32,7 @@
+   "backgroundTexture": "skilltree:textures/icons/background/notable.png",
+   "iconTexture": "minecraft:textures/item/enchanted_book.png",
+   "borderTexture": "skilltree:textures/tooltip/lesser.png",
+-  "positionX": 94,
++  "positionX": -94,
+   "positionY": -140,
+   "buttonSize": 20,
+   "titleColor": "64ACDD",
+diff --git a/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/school_water_discovery_3.json b/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/school_water_discovery_3.json
+--- a/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/school_water_discovery_3.json
++++ b/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/school_water_discovery_3.json
+@@ -32,7 +32,7 @@
+   "backgroundTexture": "skilltree:textures/icons/background/notable.png",
+   "iconTexture": "minecraft:textures/item/enchanted_book.png",
+   "borderTexture": "skilltree:textures/tooltip/lesser.png",
+-  "positionX": 94,
++  "positionX": -94,
+   "positionY": -392,
+   "buttonSize": 20,
+   "titleColor": "64ACDD",
+diff --git a/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/school_wind_discovery_1.json b/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/school_wind_discovery_1.json
+--- a/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/school_wind_discovery_1.json
++++ b/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/school_wind_discovery_1.json
+@@ -32,7 +32,7 @@
+   "backgroundTexture": "skilltree:textures/icons/background/notable.png",
+   "iconTexture": "minecraft:textures/item/enchanted_book.png",
+   "borderTexture": "skilltree:textures/tooltip/lesser.png",
+-  "positionX": 94,
++  "positionX": -94,
+   "positionY": -140,
+   "buttonSize": 20,
+   "titleColor": "D7E6EF",
+diff --git a/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/school_wind_discovery_3.json b/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/school_wind_discovery_3.json
+--- a/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/school_wind_discovery_3.json
++++ b/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/school_wind_discovery_3.json
+@@ -32,7 +32,7 @@
+   "backgroundTexture": "skilltree:textures/icons/background/notable.png",
+   "iconTexture": "minecraft:textures/item/enchanted_book.png",
+   "borderTexture": "skilltree:textures/tooltip/lesser.png",
+-  "positionX": 94,
++  "positionX": -94,
+   "positionY": -392,
+   "buttonSize": 20,
+   "titleColor": "D7E6EF",
+diff --git a/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/school_wind_root.json b/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/school_wind_root.json
+--- a/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/school_wind_root.json
++++ b/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/school_wind_root.json
+@@ -27,7 +27,7 @@
+     "arcanum_mana_required"
+   ],
+   "backgroundTexture": "skilltree:textures/icons/background/class.png",
+-  "iconTexture": "minecraft:textures/item/feather.png",
++  "iconTexture": "irons_spellbooks:textures/gui/spell_icons/gust.png",
+   "borderTexture": "skilltree:textures/tooltip/lesser.png",
+   "positionX": 0,
+   "positionY": 0,
+diff --git a/passive-skill-tree-runtime/src/main/java/daripher/skilltree/client/widget/SkillTreeSelectionButton.java b/passive-skill-tree-runtime/src/main/java/daripher/skilltree/client/widget/SkillTreeSelectionButton.java
+--- a/passive-skill-tree-runtime/src/main/java/daripher/skilltree/client/widget/SkillTreeSelectionButton.java
++++ b/passive-skill-tree-runtime/src/main/java/daripher/skilltree/client/widget/SkillTreeSelectionButton.java
+@@ -21,7 +21,7 @@
+             Map.entry("arcanum_core", new TreeIcon("minecraft:golden_apple", 0xDB8F94)),
+             Map.entry("arcanum_agility", new TreeIcon("minecraft:leather_boots", 0xC9C77E)),
+             Map.entry("arcanum_weapons", new TreeIcon("minecraft:iron_sword", 0xDCA979)),
+-            Map.entry("arcanum_schools", new TreeIcon("ars_nouveau:source_gem", 0x9CABEB)),
++            Map.entry("arcanum_schools", new TreeIcon("irons_spellbooks:iron_spell_book", 0x9CABEB)),
+             Map.entry("arcanum_wind_control", new TreeIcon("minecraft:feather", 0xBDE0E4)),
+             Map.entry("arcanum_element_fire", new TreeIcon("minecraft:fire_charge", 0xE57357)),
+             Map.entry("arcanum_element_ice", new TreeIcon("minecraft:blue_ice", 0x83CFF3)),

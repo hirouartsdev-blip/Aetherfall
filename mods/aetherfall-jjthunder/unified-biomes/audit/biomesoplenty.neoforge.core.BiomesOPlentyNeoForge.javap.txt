@@ -1,0 +1,55 @@
+Compiled from "BiomesOPlentyNeoForge.java"
+public class biomesoplenty.neoforge.core.BiomesOPlentyNeoForge {
+  public static final net.neoforged.neoforge.registries.DeferredRegister<net.neoforged.neoforge.fluids.FluidType> FORGE_FLUID_REGISTER;
+
+  public biomesoplenty.neoforge.core.BiomesOPlentyNeoForge(net.neoforged.bus.api.IEventBus);
+    Code:
+       0: aload_0
+       1: invokespecial #1                  // Method java/lang/Object."<init>":()V
+       4: aload_1
+       5: aload_0
+       6: invokedynamic #7,  0              // InvokeDynamic #0:accept:(Lbiomesoplenty/neoforge/core/BiomesOPlentyNeoForge;)Ljava/util/function/Consumer;
+      11: invokeinterface #11,  2           // InterfaceMethod net/neoforged/bus/api/IEventBus.addListener:(Ljava/util/function/Consumer;)V
+      16: aload_1
+      17: aload_0
+      18: invokedynamic #17,  0             // InvokeDynamic #1:accept:(Lbiomesoplenty/neoforge/core/BiomesOPlentyNeoForge;)Ljava/util/function/Consumer;
+      23: invokeinterface #11,  2           // InterfaceMethod net/neoforged/bus/api/IEventBus.addListener:(Ljava/util/function/Consumer;)V
+      28: getstatic     #18                 // Field FORGE_FLUID_REGISTER:Lnet/neoforged/neoforge/registries/DeferredRegister;
+      31: aload_1
+      32: invokevirtual #24                 // Method net/neoforged/neoforge/registries/DeferredRegister.register:(Lnet/neoforged/bus/api/IEventBus;)V
+      35: invokestatic  #30                 // Method biomesoplenty/core/BiomesOPlenty.init:()V
+      38: aload_1
+      39: invokestatic  #35                 // Method glitchcore/neoforge/GlitchCoreNeoForge.prepareModEventHandlers:(Lnet/neoforged/bus/api/IEventBus;)V
+      42: invokestatic  #40                 // Method biomesoplenty/neoforge/init/ModFluidTypes.setup:()V
+      45: return
+
+  private void commonSetup(net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent);
+    Code:
+       0: aload_1
+       1: invokedynamic #45,  0             // InvokeDynamic #2:run:()Ljava/lang/Runnable;
+       6: invokevirtual #49                 // Method net/neoforged/fml/event/lifecycle/FMLCommonSetupEvent.enqueueWork:(Ljava/lang/Runnable;)Ljava/util/concurrent/CompletableFuture;
+       9: pop
+      10: return
+
+  private void clientSetup(net.neoforged.fml.event.lifecycle.FMLClientSetupEvent);
+    Code:
+       0: aload_1
+       1: invokedynamic #55,  0             // InvokeDynamic #3:run:()Ljava/lang/Runnable;
+       6: invokevirtual #56                 // Method net/neoforged/fml/event/lifecycle/FMLClientSetupEvent.enqueueWork:(Ljava/lang/Runnable;)Ljava/util/concurrent/CompletableFuture;
+       9: pop
+      10: return
+
+  private static void lambda$commonSetup$0();
+    Code:
+       0: invokestatic  #59                 // Method biomesoplenty/core/BiomesOPlenty.setupTerraBlender:()V
+       3: invokestatic  #62                 // Method biomesoplenty/neoforge/init/ModFluidTypes.registerFluidInteractions:()V
+       6: return
+
+  static {};
+    Code:
+       0: getstatic     #65                 // Field net/neoforged/neoforge/registries/NeoForgeRegistries$Keys.FLUID_TYPES:Lnet/minecraft/resources/ResourceKey;
+       3: ldc           #71                 // String biomesoplenty
+       5: invokestatic  #73                 // Method net/neoforged/neoforge/registries/DeferredRegister.create:(Lnet/minecraft/resources/ResourceKey;Ljava/lang/String;)Lnet/neoforged/neoforge/registries/DeferredRegister;
+       8: putstatic     #18                 // Field FORGE_FLUID_REGISTER:Lnet/neoforged/neoforge/registries/DeferredRegister;
+      11: return
+}

@@ -1,0 +1,55 @@
+{
+  "status": "INSTALLED",
+  "version": "0.3.0",
+  "time": "2026-10-11T00:18:33.0312723-03:00",
+  "artifact": "D:\\ALTERAÇÕES DE MODS\\mine magic\\arcanum-visual-bridge\\build\\libs\\arcanum_visual_bridge-1.21.1-0.3.0.jar",
+  "sha256": "6841C38A5E0D835972F07C2273DD995CCEBA017F8C8C89A221914AA5D7295E15",
+  "bytes": 266547,
+  "minecraft": "1.21.1",
+  "neoForge": "21.1.257",
+  "unitTests": [
+    {
+      "suite": "dev.arcanum.visualbridge.common.spell.HurricaneParametersTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "suite": "dev.arcanum.visualbridge.progression.ManaRulesTest",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "suite": "dev.arcanum.visualbridge.visual.SpellSemanticsTest",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "suite": "dev.arcanum.visualbridge.visual.SpellVisualRulesTest",
+      "tests": 14,
+      "failures": 0,
+      "errors": 0
+    }
+  ],
+  "testCount": 28,
+  "runtimeManifest": "D:\\ALTERAÇÕES DE MODS\\mine magic\\arcanum-visual-bridge\\docs\\validation\\0.3.0\\runtime-manifest.json",
+  "runtimeValidated": true,
+  "installed": true,
+  "talentArtifact": "D:\\ALTERAÇÕES DE MODS\\mine magic\\arcanum-visual-bridge\\local-optional-mods\\skilltree-1.21.1-1.0.3-arcanum.3.jar",
+  "talentSha256": "3F98A14E2F855E0116059DC9C0B637F9D395287857612518EB77B007C9AD65DE",
+  "limits": [
+    "Real integrated server and client; dedicated multiplayer not validated.",
+    "Physics was tested before four presentation-only class changes; the final build passed native progression and rendering.",
+    "81 native talent nodes in this stage; advanced editor, 150/250-node expansion, new grimoires and elemental hurricanes remain future work.",
+    "HUD configuration was verified against native source and exact file mutation; no new HUD screenshot.",
+    "No universal mod compatibility or baseline performance percentage claim."
+  ],
+  "installedArtifact": "C:\\Users\\Alan\\curseforge\\minecraft\\Instances\\Minezinho\\mods\\arcanum_visual_bridge-1.21.1-0.3.0.jar",
+  "installedTalentArtifact": "C:\\Users\\Alan\\curseforge\\minecraft\\Instances\\Minezinho\\mods\\skilltree-1.21.1-1.0.3-arcanum.3.jar",
+  "installationBackup": "C:\\Users\\Alan\\curseforge\\minecraft\\Instances\\Minezinho\\arcanum-backups\\20261011-001836-632",
+  "unchangedExistingMods": 123,
+  "installedAt": "2026-10-11T00:18:37.0249208-03:00",
+  "manaHudConfig": "C:\\Users\\Alan\\curseforge\\minecraft\\Instances\\Minezinho\\config\\irons_spellbooks-client.toml"
+}

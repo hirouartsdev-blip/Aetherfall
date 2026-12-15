@@ -1,0 +1,96 @@
+ARCANUM — BACKEND NEXT 1.2
+Base congelada core0.4.0/tuning1.1.1; Minecraft1.21.1, NeoForge21.1.257, Iron3.16.3.
+Implementação isolada, sem alterar core instalado, perfil, Ars ou Iron originais.
+Sem testes, execução de Minecraft ou capturas nesta rodada.
+
+DELTA PARA INTEGRAÇÃO
+Novos: CrushTuning,CrushManaCost,HurricaneTuning,TuningCatalog,TuningSpellAccess.
+Alterados: TuningCastSnapshot,TuningService.
+Os outros10 fontes do pacote tuning permanecem idênticos ao backend1.1.1.
+Fireball e seus cálculos/dados persistidos permanecem iguais.
+Copiar só estes7 arquivos para o módulo central e fazer compilação conjunta com
+as novas spells. JAR desta cópia é biblioteca de prova; não instalar no perfil.
+
+CATÁLOGO DE TUNING — NÃO É CATÁLOGO PST/SELEÇÃO DO GRIMÓRIO
+arcanum:fireball — size/speed/range, mesmos limites e fórmula existentes.
+arcanum:crush — size .5..2, range .5..3; passo .1; defaults1; sem speed.
+CustoCrush = ceil(baseIronMana*(.5+.5*size²*range)), décimos inteiros exatos.
+arcanum:hurricane e arcanum:fire_hurricane — size/speed .5..2, range .5..3,
+passo .1, defaults1; mesma fórmula Fireball com BASE PRÓPRIA de cada spell.
+Bases aprovadas pelo designer: Crush40,Hurricane40,FireHurricane60.
+São defaults das spells/config nativa, nunca constantes no backend.
+Config/nível efetivo Iron continuam sendo fornecidos pelo servidor.
+Crushbase40: defaults40, mínimo23, máximo260. Hbase40: mínimo22,máximo500.
+FireHbase60: mínimo32,máximo750. Zero nativo resulta0; saturaçãoint preservada.
+TuningCatalog: isSupported(id),defaults(id),validate(id,params),descriptors(id),
+quote(id,base,params),effectiveSaved(id,bookTuning). validate retorna canônico.
+IDs desconhecidos ficam somente leitura e seus dados salvos sobrevivem.
+Dados conhecidos inválidos caem em defaults em memória; não são regravados.
+
+SNAPSHOT GENÉRICO, COMPATIBILIDADE FIREBALL
+TuningCastSnapshot(UUIDcastId,UUIDplayerId,UUIDbookId,intrevision,
+ResourceLocationspellId,intlevel,SpellParametersparameters,intmanaCost).
+Constructor valida e canoniza os parâmetros conforme ID.
+Constructor anterior com FireballTuning continua aceito para arcanum:fireball.
+parameters() expõe mapa imutável; fireball() sóFireball; crush() sóCrush;
+hurricane() cobre Hurricane e FireHurricane. Tipo errado é rejeitado.
+openCostContext() é o mesmo helper existente, sem mutar singleton ou debitar.
+O snapshot não tem RGB, escola/afinidade inventada ou storagePST.
+
+CAST — ASSINATURAS MANTIDAS
+TuningService.prepareCast(player,spellId,effectiveLevel,baseManaIron)->snapshot.
+currentCast(player),validateFinish(player,snapshot),
+executeNativeCast(spell,world,player,snapshot,CastSource,triggerCooldown),
+clearCast(player,snapshot),rejectEffect(player,snapshot),consumeRejectedFinish(player).
+Resolver snapshot/controller antes de chamar super.attemptInitiateCast em contexto.
+getManaCost(level) consulta IronManaCostContext com fallback super.getManaCost.
+Finish tuned chama executeNativeCast EM VEZ DE super.castSpell; não debitar à parte.
+onCast aplica parâmetros da própria spell e chama rejectEffect em falha de spawn.
+onServerCastComplete consome rejeição UMA vez e encaminha cancelled||rejected,
+sem Utils.serverSideCancelCast no finish. Cleanup permanece idempotente.
+CrushLONG12t e FireballLONG nativo exigem preparo concluído; HurricaneINSTANT0t
+preserva guard isCasting/ID/nível/CastSource durante a conclusão nativa.
+Campo criado e pago tem vida própria; absorver fogo não é segunda conjuração.
+
+GUARDAS/PAGAMENTO CONSERVADOS
+Uma publicação SpellOnCastEvent; preço/nível congelados devem continuar iguais.
+Uma chamada nativa setMana+SyncManaPacket, com saldo real conferido depois.
+Revalidar book/cast antes e depois do evento e depois do pagamento.
+Reentrada bloqueada, recast pré-existente não suportado neste pacote.
+Listener externo que cancelar/mudar saldo impede o efeito. Débito parcial/extra
+externo não tem rollback atômico pela API Iron, sem refund ou segundo pagamento.
+Exceção de onCast/falha de spawn após pagamento conserva esse limite nativo.
+
+PONTE OPCIONAL DE UNLOCKS — AUTORIZAÇÃO NOVA DO USUÁRIO
+TuningSpellAccess.registerUnlockedLevelResolver(UnlockedLevelResolver).
+Interface método unlockedLevel(ServerPlayer,ResourceLocation)->OptionalInt.
+Registrar uma vez no setup pelo módulo de unlocks; default é OptionalInt.empty().
+Retornar NÍVEL BASE autorizado do servidor, nunca nível efetivo/dado do cliente.
+Frente skilltree confirmou derivação apenas dos nós realmente aprendidos,
+condições verdadeiras e grant_spell válido; não usar fake slot PST como autoridade.
+resolve(player,book,id)->SpellData/null dá prioridade ao slot REAL; senão consulta
+resolver e valida spell registrada e nível1..maxLevel. Não injeta slot no livro.
+prepareCast e finish reconsultam e exigem autorização/nível ainda válidos.
+Mesmo por unlock, cast exige grimório válido equipadoCurios0, sua referência,
+bookId/revision/schema suportado e demais guardas nativas. Livro cheio não bloqueia
+esse fallback. Nenhum storagePST/catálogo paginado foi criado pelo backend.
+Cast granted usa parâmetros já presentes porID no livro ou defaults; esta fatia
+não cria edição de tuning de unlock-only pela tela de slots.
+
+REDE/LIVROS/UI NÃO MUDAM
+Data component schema1,BookSpellTuning,SpellParameters,request/state codecs,
+TuningNetwork e TuningBackend inalterados. Registro TuningBackend.register(modBus).
+OPEN continua ownbook na mão principal/secundária, senãoCurios0; sessão prende
+token/referência física/UUID/revisão. Páginas continuam lista completa de slots reais.
+PREVIEW/SAVE só aceitam IDsupported realmente contido no livro; usam descriptors
+específicos. SAVE preserva dados de outras spells; não altera slots/unlocks.
+Novas páginas editarão2camposCrush ou3camposH; UIgenérica sem fórmula própria.
+Catálogo de unlocks futuro usa payload próprio com cursor/requestId/revisão de
+consulta e não sobrescreve tuningpages/ACKs/revision/bookId/sessionToken.
+
+ARTE/INTEGRAÇÃO
+Não usar Fireball como fallback de Crush/Furacões. Ícone nativeAbstractSpell final
+exige caminho assets/arcanum/textures/gui/spell_icons/{crush,hurricane,fire_hurricane}.png
+ou resolução explícita correspondente. Auditoria de arte existente é sóleitura.
+Integração é única escritora do core/perfil e decide registro das próprias spells.
+Biblioteca compilada aqui não comprova gameplay/cliente/server dedicado/multiplayer.

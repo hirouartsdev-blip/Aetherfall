@@ -30,7 +30,10 @@ public final class CombatBrain {
         SquadArcher.tick(b, st, level);
         long now = level.getGameTime();
         if (b.getTarget() != null && b.getTarget().isAlive()) st.battleUntil = now + 400;
-        else if (b.tickCount % 20 == 11 && now < st.battleUntil && b.isFighter() && !b.retreating()) mopUp(b, level);
+        else if (b.tickCount % 20 == 11 && b.isFighter() && !b.retreating() && !b.onDuty()) {
+            if (now < st.battleUntil) mopUp(b, level);
+            else spotArmy(b, level);
+        }
         if (now >= st.battleUntil) st.flankDone = false;
         var style = CombatRoles.style(b);
         if (style == CombatStyle.SWARM) Brawlers.goblin(b, st, level);
@@ -45,11 +48,34 @@ public final class CombatBrain {
      */
     static void mopUp(CivilianBody b, ServerLevel level) {
         LivingEntity best = null;
-        double bestD = 40 * 40;
-        for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, b.getBoundingBox().inflate(40, 12, 40),
+        double bestD = SIGHT * SIGHT;
+        for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, b.getBoundingBox().inflate(SIGHT, 16, SIGHT),
                 e -> e != b && e.isAlive() && b.isThreat(e))) {
             double d = e.distanceToSqr(b);
-            if (d < bestD) {
+            if (d < bestD && (d < 24 * 24 || b.hasLineOfSight(e))) {
+                bestD = d;
+                best = e;
+            }
+        }
+        if (best != null) b.engage(best);
+    }
+
+    /** Até onde um lutador enxerga um exército inimigo em campo aberto (pedido do dono: 70 blocos). */
+    public static final double SIGHT = 70;
+
+    /**
+     * Olho de soldado: um exército de facção inimiga (NPCs, não monstros) à vista em campo aberto, até {@link #SIGHT}
+     * blocos, é notado mesmo longe; os olhos comuns do corpo só vão até 16. Monstros continuam com os olhos comuns
+     * (senão o guarda largaria a vila atrás de zumbi longe).
+     */
+    static void spotArmy(CivilianBody b, ServerLevel level) {
+        if (b.tickCount % 40 != 11) return;
+        CivilianBody best = null;
+        double bestD = SIGHT * SIGHT;
+        for (CivilianBody e : level.getEntitiesOfClass(CivilianBody.class, b.getBoundingBox().inflate(SIGHT, 16, SIGHT),
+                e -> e.isAlive() && e.isFighter() && b.hostileTo(e))) {
+            double d = e.distanceToSqr(b);
+            if (d < bestD && b.hasLineOfSight(e)) {
                 bestD = d;
                 best = e;
             }

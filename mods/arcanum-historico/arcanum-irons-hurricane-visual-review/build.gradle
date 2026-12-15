@@ -1,0 +1,54 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev' version '2.0.141'
+}
+
+group = 'dev.arcanum'
+version = "${minecraft_version}-${mod_version}"
+base.archivesName = 'arcanum'
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+java.withSourcesJar()
+repositories { mavenCentral() }
+dependencies {
+    // Original installed mods are external dependencies; never bundled in Arcanum.
+    implementation fileTree(dir: 'local-mods', include: ['*.jar'])
+}
+neoForge {
+    version = project.neo_version
+    runs {
+        dedicated {
+            server()
+            gameDirectory = file('runs/dedicated-0.4.1')
+            programArgument '--nogui'
+            systemProperty 'arcanum.startupProbe', providers.gradleProperty('startupProbe').getOrElse('false')
+        }
+        client {
+            client()
+            gameDirectory = file('runs/client-0.4.1')
+            programArguments.addAll('--width', '1280', '--height', '720')
+            systemProperty 'arcanum.startupProbe', providers.gradleProperty('startupProbe').getOrElse('false')
+        }
+    }
+    mods { arcanum { sourceSet sourceSets.main } }
+}
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
+// The executable acceptance checks use Minecraft NBT and the same mapped classes as the mod.
+sourceSets.test.compileClasspath += sourceSets.main.compileClasspath
+sourceSets.test.runtimeClasspath += sourceSets.main.compileClasspath
+tasks.register('p0FamiliarAcceptance', JavaExec) {
+    dependsOn tasks.named('testClasses')
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'dev.arcanum.irons.manafamiliar.ManaFamiliarAcceptance'
+}
+tasks.register('p0TrailAcceptance', JavaExec) {
+    dependsOn tasks.named('testClasses')
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'dev.arcanum.irons.client.color.ManaFireballTrailColorAcceptance'
+}
+tasks.named('processResources', ProcessResources) {
+    inputs.property('version', project.version)
+    filesMatching('META-INF/neoforge.mods.toml') { expand(version: project.version) }
+}
+tasks.named('jar', Jar) {
+    manifest.attributes('Implementation-Title': 'Arcanum', 'Implementation-Version': project.version)
+}

@@ -1,0 +1,75 @@
+[17:12:59] [Server thread/INFO] [de.ae.ex.sm.ExpeditionSmoke/]: [EXPEDITION_TEST] Dedicated void dimension loads
+[17:13:00] [Server thread/INFO] [de.ae.ex.sm.ExpeditionSmoke/]: [EXPEDITION_TEST] Reward-balance native fresh-container recursion regression passed
+[17:13:01] [Server thread/INFO] [de.ae.ex.sm.ExpeditionSmoke/]: [EXPEDITION_TEST] Future mod dungeon generation is suppressed in the Overworld
+[17:13:01] [Server thread/INFO] [de.ae.ex.sm.ExpeditionSmoke/]: [EXPEDITION_TEST] Native vanilla village generation still succeeds
+[17:13:01] [Server thread/INFO] [de.ae.ex.sm.ExpeditionSmoke/]: [EXPEDITION_TEST] Manual command exposes its preparation portal immediately
+[17:13:01] [Server thread/INFO] [de.ae.ex.sm.ExpeditionSmoke/]: [EXPEDITION_TEST] Preparation creates exactly one outside portal, with no premature return portals
+[17:13:01] [Server thread/INFO] [de.ae.ex.sm.ExpeditionSmoke/]: [EXPEDITION_TEST] Manual portal appears at the recorded command coordinates
+[17:13:01] [Server thread/INFO] [de.ae.ex.sm.ExpeditionSmoke/]: [EXPEDITION_TEST] Preparation portal has stable identity and a visible non-ready status
+[17:13:01] [Server thread/INFO] [de.ae.ex.sm.ExpeditionSmoke/]: [EXPEDITION_TEST] Preparation does not consume the dungeon's one-hour exploration deadline
+[17:13:01] [Server thread/INFO] [de.ae.ex.sm.ExpeditionSmoke/]: [EXPEDITION_TEST] Repeating the manual command reuses the same expedition without another plan or region
+[17:13:01] [Server thread/INFO] [de.ae.ex.sm.ExpeditionSmoke/]: [EXPEDITION_TEST] Repeating the manual command preserves the same single portal entity
+[17:13:01] [Server thread/INFO] [de.ae.ex.sm.ExpeditionSmoke/]: [EXPEDITION_TEST] Touching a preparation portal cannot teleport into an unfinished dungeon
+[17:13:01] [Server thread/INFO] [de.ae.ex.sm.ExpeditionSmoke/]: [EXPEDITION_TEST] Rejected preparation entry creates no visitor assignment or extra online actor
+[17:13:01] [Server thread/INFO] [de.ae.ex.sm.ExpeditionSmoke/]: [EXPEDITION_TEST] Saved preparation retains the portal identity, coordinates, and closed destination
+[17:13:01] [Server thread/INFO] [de.ae.ex.sm.ExpeditionSmoke/]: [EXPEDITION_TEST] Queued retry starts before any dungeon blocks or destination exist
+[17:13:01] [Server thread/INFO] [de.ae.ex.sm.ExpeditionSmoke/]: [EXPEDITION_TEST] Repeating during closure queues one retry on the existing expedition
+[17:13:01] [Server thread/INFO] [de.ae.ex.sm.ExpeditionSmoke/]: [EXPEDITION_TEST] Queued retry retains one closed outside portal
+[17:13:01] [Server thread/INFO] [de.ae.ex.sm.ExpeditionSmoke/]: [EXPEDITION_TEST] Unplanned closure finishes before exactly one replacement expedition is created
+[17:13:01] [Server thread/INFO] [de.ae.ex.sm.ExpeditionSmoke/]: [EXPEDITION_TEST] Queued replacement receives a fresh identity and remains closed without consuming its deadline
+[17:13:01] [Server thread/INFO] [de.ae.ex.sm.ExpeditionSmoke/]: [EXPEDITION_TEST] Finished attempt leaves no stale outside portal
+[17:13:01] [Server thread/INFO] [de.ae.ex.sm.ExpeditionSmoke/]: [EXPEDITION_TEST] Manual command exposes its preparation portal immediately
+[17:13:01] [Server thread/INFO] [de.ae.ex.sm.ExpeditionSmoke/]: [EXPEDITION_TEST] Preparation creates exactly one outside portal, with no premature return portals
+[17:13:01] [Server thread/INFO] [de.ae.ex.sm.ExpeditionSmoke/]: [EXPEDITION_TEST] Manual portal appears at the recorded command coordinates
+[17:13:01] [Server thread/INFO] [de.ae.ex.sm.ExpeditionSmoke/]: [EXPEDITION_TEST] Preparation portal has stable identity and a visible non-ready status
+[17:13:01] [Server thread/INFO] [de.ae.ex.sm.ExpeditionSmoke/]: [EXPEDITION_TEST] Preparation does not consume the dungeon's one-hour exploration deadline
+[17:13:01] [Server thread/INFO] [de.ae.ex.sm.ExpeditionSmoke/]: [EXPEDITION_TEST] Repeating the manual command reuses the same expedition without another plan or region
+[17:13:01] [Server thread/INFO] [de.ae.ex.sm.ExpeditionSmoke/]: [EXPEDITION_TEST] Repeating the manual command preserves the same single portal entity
+[17:13:01] [Server thread/INFO] [de.ae.ex.sm.ExpeditionSmoke/]: [EXPEDITION_TEST] Touching a preparation portal cannot teleport into an unfinished dungeon
+[17:13:01] [Server thread/INFO] [de.ae.ex.sm.ExpeditionSmoke/]: [EXPEDITION_TEST] Rejected preparation entry creates no visitor assignment or extra online actor
+[17:13:01] [Server thread/INFO] [de.ae.ex.sm.ExpeditionSmoke/]: [EXPEDITION_TEST] Saved preparation retains the portal identity, coordinates, and closed destination
+[17:13:24] [Server thread/INFO] [de.ae.ex.sm.ExpeditionSmoke/]: [EXPEDITION_TEST] Ready manual dungeon has exactly three linked portals
+[17:13:24] [Server thread/INFO] [de.ae.ex.sm.ExpeditionSmoke/]: [EXPEDITION_TEST] Opening activates the original outside portal without replacing its identity
+[17:13:24] [Server thread/INFO] [de.ae.ex.sm.ExpeditionSmoke/]: [EXPEDITION_TEST] Opened portal replaces preparation text with the live exploration deadline
+[17:13:24] [Server thread/INFO] [de.ae.ex.sm.ExpeditionSmoke/]: [EXPEDITION_TEST] Ready dungeon has one entrance and both distinct return portal roles
+[17:13:24] [Server thread/INFO] [de.ae.ex.sm.ExpeditionSmoke/]: [EXPEDITION_TEST] Entrance has floor and headroom
+[17:13:24] [Server thread/INFO] [de.ae.ex.sm.ExpeditionSmoke/]: [EXPEDITION_TEST] Final area has floor and headroom
+[17:13:24] [Server thread/INFO] [de.ae.ex.sm.ExpeditionSmoke/]: [EXPEDITION_TEST] Exit belongs to native generator's final treasure area
+[17:13:24] [Server thread/INFO] [de.ae.ex.sm.ExpeditionSmoke/]: [EXPEDITION_TEST] One real-hour deadline begins at opening
+[17:13:24] [Server thread/INFO] [de.ae.ex.sm.ExpeditionSmoke/]: [EXPEDITION_TEST] Entrance and final exit are distinct
+[17:13:24] [Server thread/INFO] [de.ae.ex.sm.ExpeditionSmoke/]: [EXPEDITION_TEST] Outside dungeon is void
+[17:13:26] [Server thread/INFO] [de.ae.ex.sm.ExpeditionSmoke/]: [EXPEDITION_TEST] Exactly three linked portal entities exist
+[17:13:26] [Server thread/INFO] [de.ae.ex.sm.ExpeditionSmoke/]: [EXPEDITION_TEST] Default global limit rejects second expedition
+[17:13:26] [Server thread/INFO] [de.ae.ex.sm.ExpeditionSmoke/]: [EXPEDITION_TEST] One Overworld entry portal
+[17:13:27] [Server thread/INFO] [de.ae.ex.sm.ExpeditionSmoke/]: [EXPEDITION_TEST] First player enters the real dungeon
+[17:13:27] [Server thread/INFO] [de.ae.ex.sm.ExpeditionSmoke/]: [EXPEDITION_TEST] Second player enters the same instance
+[17:13:27] [Server thread/INFO] [de.ae.ex.sm.ExpeditionSmoke/]: [EXPEDITION_TEST] Raw connection teleports cannot cross instance boundaries
+[17:13:27] [Server thread/INFO] [de.ae.ex.sm.ExpeditionSmoke/]: [EXPEDITION_TEST] Relative-coordinate teleports cannot bypass instance boundaries
+[17:13:27] [Server thread/INFO] [de.ae.ex.sm.ExpeditionSmoke/]: [EXPEDITION_TEST] Unlinked dimension travel is blocked inside the expedition
+[17:13:27] [Server thread/INFO] [de.ae.ex.sm.ExpeditionSmoke/]: [EXPEDITION_TEST] Immediate portal loop is blocked
+[17:13:27] [Server thread/INFO] [de.ae.ex.sm.ExpeditionSmoke/]: [EXPEDITION_TEST] Water-walking artifact classified as rare
+[17:13:27] [Server thread/INFO] [de.ae.ex.sm.ExpeditionSmoke/]: [EXPEDITION_TEST] Preserved essence: irons_spellbooks:arcane_essence
+[17:13:27] [Server thread/INFO] [de.ae.ex.sm.ExpeditionSmoke/]: [EXPEDITION_TEST] Preserved essence: irons_spellbooks:cinder_essence
+[17:13:27] [Server thread/INFO] [de.ae.ex.sm.ExpeditionSmoke/]: [EXPEDITION_TEST] Native dungeon chests converted into Lootr personal chests (419)
+[17:13:27] [Server thread/INFO] [de.ae.ex.sm.ExpeditionSmoke/]: [EXPEDITION_TEST] Lootr creates distinct personal inventories for two players
+[17:13:27] [Server thread/INFO] [de.ae.ex.sm.ExpeditionSmoke/]: [EXPEDITION_TEST] Lootr final rewards share the five-unit cap: 2
+[17:13:27] [Server thread/INFO] [de.ae.ex.sm.ExpeditionSmoke/]: [EXPEDITION_TEST] A stack cannot exceed the global cap
+[17:13:27] [Server thread/INFO] [de.ae.ex.sm.ExpeditionSmoke/]: [EXPEDITION_TEST] Durable ledger prevents rollback after cache loss
+[17:13:27] [Server thread/INFO] [de.ae.ex.sm.ExpeditionSmoke/]: [EXPEDITION_TEST] Reopening Lootr returns the existing personal inventory
+[17:13:27] [Server thread/INFO] [de.ae.ex.sm.ExpeditionSmoke/]: [EXPEDITION_TEST] Player changes and loot generation do not reset the deadline
+[17:13:27] [Server thread/INFO] [de.ae.ex.sm.ExpeditionSmoke/]: [EXPEDITION_TEST] Test weapon has a real Apotheosis telepathic affix
+[17:13:27] [Server thread/INFO] [de.ae.ex.sm.ExpeditionSmoke/]: [EXPEDITION_TEST] Hard-coded rare drops appended by the last event listener still obey the cap
+[17:13:27] [Server thread/INFO] [de.ae.ex.sm.ExpeditionSmoke/]: [EXPEDITION_TEST] Telepathic drops reach the killer with basic loot preserved and no rare bypass
+[17:13:27] [Server thread/INFO] [de.ae.ex.sm.ExpeditionSmoke/]: [EXPEDITION_TEST] Expedition policy does not change normal-world rewards
+[17:13:27] [Server thread/INFO] [de.ae.ex.sm.ExpeditionSmoke/]: [EXPEDITION_TEST] Sixteen concurrent reservations cannot overrun five units
+[17:13:27] [Server thread/INFO] [de.ae.ex.sm.ExpeditionSmoke/]: [EXPEDITION_TEST] Scroll components respect the pack's configured spell level and rarity: wind_spellbooks:wind_jump level=1 quality=1
+[17:13:27] [Server thread/INFO] [de.ae.ex.sm.ExpeditionSmoke/]: [EXPEDITION_TEST] Real mythic Apotheosis gear requires higher difficulty
+[17:13:27] [Server thread/INFO] [de.ae.ex.sm.ExpeditionSmoke/]: [EXPEDITION_TEST] Nested rewards cannot bypass the unit cap; basic content keeps its slot
+[17:13:32] [Server thread/INFO] [de.ae.ex.sm.ExpeditionSmoke/]: [EXPEDITION_TEST] Entrance return portal works after walking away
+[17:13:32] [Server thread/INFO] [de.ae.ex.sm.ExpeditionSmoke/]: [EXPEDITION_TEST] Final return portal works after walking away
+[17:13:32] [Server thread/INFO] [de.ae.ex.sm.ExpeditionSmoke/]: [EXPEDITION_TEST] Both return to original Overworld
+[17:13:32] [Server thread/INFO] [de.ae.ex.sm.ExpeditionSmoke/]: [EXPEDITION_TEST] Both exits lead beside the SAME outside portal
+[17:13:32] [Server thread/INFO] [de.ae.ex.sm.ExpeditionSmoke/]: [EXPEDITION_TEST] Portal returns preserve deadline
+[17:13:38] [Server thread/INFO] [de.ae.ex.sm.ExpeditionSmoke/]: [EXPEDITION_TEST] Both players can reenter the SAME dungeon
+[17:13:38] [Server thread/INFO] [de.ae.ex.sm.ExpeditionSmoke/]: [EXPEDITION_TEST] Reentry resets neither time nor reward budget
+BUILD SUCCESSFUL in 2m 11s

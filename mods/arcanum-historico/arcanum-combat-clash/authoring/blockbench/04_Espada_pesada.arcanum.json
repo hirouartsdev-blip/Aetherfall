@@ -1,0 +1,397 @@
+{
+  "version": 1,
+  "scene": "04_Espada_pesada.bbmodel",
+  "style": "heavy_sword",
+  "weapons": {
+    "A": "simplyswords:brimstone_claymore",
+    "B": "simplyswords:brimstone_claymore"
+  },
+  "bones": {
+    "A": "870cf0c2-638f-5248-a56a-31c2784307e3",
+    "A_head": "9ab17d34-c00d-5218-af63-051a8478492a",
+    "A_body": "ac0a2a51-179b-5e24-ae30-363c75f98442",
+    "A_main_arm": "b51d3281-87fb-5dc7-908b-cc97b6e6ee02",
+    "A_support_arm": "d4df7124-4a38-54d0-ba2c-0f66b434c462",
+    "A_right_leg": "c4d6503d-c385-547c-87da-beb48ffecb3e",
+    "A_left_leg": "c9a9a49f-d3e0-5ee3-b690-54f0964bd537",
+    "A_weapon": "1995e725-c730-585c-9f7d-386dbeef2188",
+    "A_sprite": "4061ee96-aacd-5dde-8b06-76c14c19b85d",
+    "B": "24345dd0-33a6-5f6f-8d69-f5b07f93049e",
+    "B_head": "1f3edf55-137f-5bc9-8623-cb1b74401e4d",
+    "B_body": "61acf181-b3a1-50d9-b384-3df175caa1eb",
+    "B_main_arm": "b430c24d-442f-58a7-a6e6-88e9936f4a51",
+    "B_support_arm": "24756295-406e-5523-95ac-41d7b43efa03",
+    "B_right_leg": "27261134-f77d-5dc3-85f5-c79e15d2aa6c",
+    "B_left_leg": "fd4f9cc3-e857-5d2c-a98e-b619d3c282be",
+    "B_weapon": "f8caceb4-5bfe-5b33-bf56-758606a5453d",
+    "B_sprite": "a3e1bd19-9974-5c3a-96dc-68b2a37c03c1"
+  },
+  "bind": {
+    "A": {
+      "uuid": "870cf0c2-638f-5248-a56a-31c2784307e3",
+      "name": "A • JOGADOR",
+      "origin": [
+        0,
+        0,
+        16
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "export": true,
+      "visibility": true
+    },
+    "A_head": {
+      "uuid": "9ab17d34-c00d-5218-af63-051a8478492a",
+      "name": "head",
+      "origin": [
+        0,
+        24,
+        16
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "export": true,
+      "visibility": true
+    },
+    "A_body": {
+      "uuid": "ac0a2a51-179b-5e24-ae30-363c75f98442",
+      "name": "body",
+      "origin": [
+        0,
+        24,
+        16
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "export": true,
+      "visibility": true
+    },
+    "A_main_arm": {
+      "uuid": "b51d3281-87fb-5dc7-908b-cc97b6e6ee02",
+      "name": "main_arm",
+      "origin": [
+        5,
+        22,
+        16
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "export": true,
+      "visibility": true
+    },
+    "A_support_arm": {
+      "uuid": "d4df7124-4a38-54d0-ba2c-0f66b434c462",
+      "name": "support_arm",
+      "origin": [
+        -5,
+        22,
+        16
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "export": true,
+      "visibility": true
+    },
+    "A_right_leg": {
+      "uuid": "c4d6503d-c385-547c-87da-beb48ffecb3e",
+      "name": "right_leg",
+      "origin": [
+        1.9,
+        12,
+        16
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "export": true,
+      "visibility": true
+    },
+    "A_left_leg": {
+      "uuid": "c9a9a49f-d3e0-5ee3-b690-54f0964bd537",
+      "name": "left_leg",
+      "origin": [
+        -1.9,
+        12,
+        16
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "export": true,
+      "visibility": true
+    },
+    "A_weapon": {
+      "uuid": "1995e725-c730-585c-9f7d-386dbeef2188",
+      "name": "ARMA • mover e girar pelo cabo",
+      "origin": [
+        5,
+        12,
+        16
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "export": true,
+      "visibility": true
+    },
+    "A_sprite": {
+      "uuid": "4061ee96-aacd-5dde-8b06-76c14c19b85d",
+      "name": "Visual da arma (preservar proporções)",
+      "origin": [
+        5,
+        12,
+        16
+      ],
+      "rotation": [
+        0,
+        0,
+        45
+      ],
+      "export": true,
+      "visibility": true
+    },
+    "B": {
+      "uuid": "24345dd0-33a6-5f6f-8d69-f5b07f93049e",
+      "name": "B • OPONENTE",
+      "origin": [
+        0,
+        0,
+        -16
+      ],
+      "rotation": [
+        0,
+        180,
+        0
+      ],
+      "export": true,
+      "visibility": true
+    },
+    "B_head": {
+      "uuid": "1f3edf55-137f-5bc9-8623-cb1b74401e4d",
+      "name": "head",
+      "origin": [
+        0,
+        24,
+        -16
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "export": true,
+      "visibility": true
+    },
+    "B_body": {
+      "uuid": "61acf181-b3a1-50d9-b384-3df175caa1eb",
+      "name": "body",
+      "origin": [
+        0,
+        24,
+        -16
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "export": true,
+      "visibility": true
+    },
+    "B_main_arm": {
+      "uuid": "b430c24d-442f-58a7-a6e6-88e9936f4a51",
+      "name": "main_arm",
+      "origin": [
+        5,
+        22,
+        -16
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "export": true,
+      "visibility": true
+    },
+    "B_support_arm": {
+      "uuid": "24756295-406e-5523-95ac-41d7b43efa03",
+      "name": "support_arm",
+      "origin": [
+        -5,
+        22,
+        -16
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "export": true,
+      "visibility": true
+    },
+    "B_right_leg": {
+      "uuid": "27261134-f77d-5dc3-85f5-c79e15d2aa6c",
+      "name": "right_leg",
+      "origin": [
+        1.9,
+        12,
+        -16
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "export": true,
+      "visibility": true
+    },
+    "B_left_leg": {
+      "uuid": "fd4f9cc3-e857-5d2c-a98e-b619d3c282be",
+      "name": "left_leg",
+      "origin": [
+        -1.9,
+        12,
+        -16
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "export": true,
+      "visibility": true
+    },
+    "B_weapon": {
+      "uuid": "f8caceb4-5bfe-5b33-bf56-758606a5453d",
+      "name": "ARMA • mover e girar pelo cabo",
+      "origin": [
+        5,
+        12,
+        -16
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "export": true,
+      "visibility": true
+    },
+    "B_sprite": {
+      "uuid": "a3e1bd19-9974-5c3a-96dc-68b2a37c03c1",
+      "name": "Visual da arma (preservar proporções)",
+      "origin": [
+        5,
+        12,
+        -16
+      ],
+      "rotation": [
+        0,
+        0,
+        45
+      ],
+      "export": true,
+      "visibility": true
+    }
+  },
+  "animations": {
+    "53f68abd-8b5d-55c1-b4ac-afcfd62ece6e": {
+      "label": "01 • CRUZAMENTO — ajustar os dois",
+      "key": "lock_heavy_sword",
+      "roles": {
+        "A": "lock_heavy_sword",
+        "B": "lock_heavy_sword_opponent"
+      },
+      "length": 1
+    },
+    "f8a38a6b-b60b-5e7e-972b-b77c71d3264e": {
+      "label": "02 • REPOUSO — como segura a arma",
+      "key": "idle_heavy_sword",
+      "roles": {
+        "A": "idle_heavy_sword",
+        "B": "idle_heavy_sword_opponent"
+      },
+      "length": 1
+    },
+    "11273c6d-0748-5672-979c-e463a728b5ee": {
+      "label": "03 • BLOQUEIO / PARRY — referência",
+      "key": "reference_guard_heavy_sword",
+      "roles": {
+        "A": "reference_guard_heavy_sword",
+        "B": "reference_guard_heavy_sword_opponent"
+      },
+      "length": 1
+    },
+    "02df2166-f341-5309-984e-f0d7b86afdbf": {
+      "label": "04 • RECUO — perde a disputa",
+      "key": "stagger_heavy_sword",
+      "roles": {
+        "A": "stagger_heavy_sword",
+        "B": "stagger_heavy_sword_opponent"
+      },
+      "length": 1
+    },
+    "cbab01a4-d7a2-57d4-b133-a5567761b671": {
+      "label": "05 • CARREGAR SALTO",
+      "key": "charge_heavy_sword",
+      "roles": {
+        "A": "charge_heavy_sword",
+        "B": "charge_heavy_sword_opponent"
+      },
+      "length": 1
+    },
+    "100a077f-c547-580b-a872-ff5b5e1a24b9": {
+      "label": "06 • SUBIDA — arma levantada",
+      "key": "rise_heavy_sword",
+      "roles": {
+        "A": "rise_heavy_sword",
+        "B": "rise_heavy_sword_opponent"
+      },
+      "length": 1
+    },
+    "8ecfebbd-d54b-5400-9763-cdd228ee1b8c": {
+      "label": "07 • MERGULHO — ataque para baixo",
+      "key": "plunge_heavy_sword",
+      "roles": {
+        "A": "plunge_heavy_sword",
+        "B": "plunge_heavy_sword_opponent"
+      },
+      "length": 0.4
+    },
+    "68e1eb9c-77c0-58cf-9514-63d3da8af228": {
+      "label": "08 • POUSO — fim do impacto",
+      "key": "recovery_heavy_sword",
+      "roles": {
+        "A": "recovery_heavy_sword",
+        "B": "recovery_heavy_sword_opponent"
+      },
+      "length": 0.6
+    }
+  },
+  "referenceOnly": false,
+  "unitsPerBlock": 16,
+  "initialCenterDistance": 2,
+  "guardReferenceOnly": true
+}

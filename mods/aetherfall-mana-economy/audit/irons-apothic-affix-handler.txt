@@ -1,0 +1,891 @@
+Compiled from "AffixEventHandler.java"
+public class dev.muon.irons_apothic.affix.AffixEventHandler {
+  public dev.muon.irons_apothic.affix.AffixEventHandler();
+    Code:
+       0: aload_0
+       1: invokespecial #1                  // Method java/lang/Object."<init>":()V
+       4: return
+
+  public static void register();
+    Code:
+       0: getstatic     #7                  // Field net/neoforged/neoforge/common/NeoForge.EVENT_BUS:Lnet/neoforged/bus/api/IEventBus;
+       3: new           #13                 // class dev/muon/irons_apothic/affix/AffixEventHandler
+       6: dup
+       7: invokespecial #15                 // Method "<init>":()V
+      10: invokeinterface #16,  2           // InterfaceMethod net/neoforged/bus/api/IEventBus.register:(Ljava/lang/Object;)V
+      15: return
+
+  public void dropsLowest(net.neoforged.neoforge.event.entity.living.LivingDropsEvent);
+    Code:
+       0: aload_1
+       1: invokevirtual #22                 // Method net/neoforged/neoforge/event/entity/living/LivingDropsEvent.getSource:()Lnet/minecraft/world/damagesource/DamageSource;
+       4: astore_2
+       5: aload_2
+       6: invokevirtual #28                 // Method net/minecraft/world/damagesource/DamageSource.getDirectEntity:()Lnet/minecraft/world/entity/Entity;
+       9: astore_3
+      10: aload_2
+      11: invokevirtual #34                 // Method net/minecraft/world/damagesource/DamageSource.getEntity:()Lnet/minecraft/world/entity/Entity;
+      14: astore        4
+      16: iconst_0
+      17: istore        5
+      19: aconst_null
+      20: astore        6
+      22: aload_3
+      23: instanceof    #37                 // class net/minecraft/world/entity/projectile/Projectile
+      26: ifeq          90
+      29: aload_3
+      30: checkcast     #37                 // class net/minecraft/world/entity/projectile/Projectile
+      33: astore        8
+      35: aload         8
+      37: invokevirtual #39                 // Method net/minecraft/world/entity/projectile/Projectile.getOwner:()Lnet/minecraft/world/entity/Entity;
+      40: ifnull        90
+      43: aload         8
+      45: invokestatic  #42                 // Method dev/shadowsoffire/apotheosis/affix/AffixHelper.getSourceWeapon:(Lnet/minecraft/world/entity/Entity;)Lnet/minecraft/world/item/ItemStack;
+      48: astore        7
+      50: aload         7
+      52: invokevirtual #48                 // Method net/minecraft/world/item/ItemStack.isEmpty:()Z
+      55: ifne          90
+      58: aload         7
+      60: invokestatic  #54                 // Method dev/shadowsoffire/apotheosis/affix/AffixHelper.streamAffixes:(Lnet/minecraft/world/item/ItemStack;)Ljava/util/stream/Stream;
+      63: invokedynamic #58,  0             // InvokeDynamic #0:test:()Ljava/util/function/Predicate;
+      68: invokeinterface #62,  2           // InterfaceMethod java/util/stream/Stream.anyMatch:(Ljava/util/function/Predicate;)Z
+      73: istore        5
+      75: iload         5
+      77: ifeq          90
+      80: aload         8
+      82: invokevirtual #39                 // Method net/minecraft/world/entity/projectile/Projectile.getOwner:()Lnet/minecraft/world/entity/Entity;
+      85: invokevirtual #68                 // Method net/minecraft/world/entity/Entity.position:()Lnet/minecraft/world/phys/Vec3;
+      88: astore        6
+      90: iload         5
+      92: ifne          146
+      95: aload         4
+      97: instanceof    #74                 // class net/minecraft/world/entity/LivingEntity
+     100: ifeq          146
+     103: aload         4
+     105: checkcast     #74                 // class net/minecraft/world/entity/LivingEntity
+     108: astore        8
+     110: aload         8
+     112: invokevirtual #76                 // Method net/minecraft/world/entity/LivingEntity.getMainHandItem:()Lnet/minecraft/world/item/ItemStack;
+     115: astore        7
+     117: aload         7
+     119: invokestatic  #54                 // Method dev/shadowsoffire/apotheosis/affix/AffixHelper.streamAffixes:(Lnet/minecraft/world/item/ItemStack;)Ljava/util/stream/Stream;
+     122: invokedynamic #58,  0             // InvokeDynamic #0:test:()Ljava/util/function/Predicate;
+     127: invokeinterface #62,  2           // InterfaceMethod java/util/stream/Stream.anyMatch:(Ljava/util/function/Predicate;)Z
+     132: istore        5
+     134: iload         5
+     136: ifeq          146
+     139: aload         8
+     141: invokevirtual #80                 // Method net/minecraft/world/entity/LivingEntity.position:()Lnet/minecraft/world/phys/Vec3;
+     144: astore        6
+     146: iload         5
+     148: ifeq          218
+     151: aload         6
+     153: ifnull        218
+     156: aload_1
+     157: invokevirtual #81                 // Method net/neoforged/neoforge/event/entity/living/LivingDropsEvent.getDrops:()Ljava/util/Collection;
+     160: invokeinterface #85,  1           // InterfaceMethod java/util/Collection.iterator:()Ljava/util/Iterator;
+     165: astore        8
+     167: aload         8
+     169: invokeinterface #91,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+     174: ifeq          218
+     177: aload         8
+     179: invokeinterface #96,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+     184: checkcast     #100                // class net/minecraft/world/entity/item/ItemEntity
+     187: astore        9
+     189: aload         9
+     191: aload         6
+     193: getfield      #102                // Field net/minecraft/world/phys/Vec3.x:D
+     196: aload         6
+     198: getfield      #108                // Field net/minecraft/world/phys/Vec3.y:D
+     201: aload         6
+     203: getfield      #111                // Field net/minecraft/world/phys/Vec3.z:D
+     206: invokevirtual #114                // Method net/minecraft/world/entity/item/ItemEntity.setPos:(DDD)V
+     209: aload         9
+     211: iconst_0
+     212: invokevirtual #118                // Method net/minecraft/world/entity/item/ItemEntity.setPickUpDelay:(I)V
+     215: goto          167
+     218: return
+
+  public void hookSpellDamageAffix(io.redspace.ironsspellbooks.api.events.SpellDamageEvent);
+    Code:
+       0: aload_1
+       1: invokevirtual #122                // Method io/redspace/ironsspellbooks/api/events/SpellDamageEvent.getEntity:()Lnet/minecraft/world/entity/LivingEntity;
+       4: invokevirtual #127                // Method net/minecraft/world/entity/LivingEntity.level:()Lnet/minecraft/world/level/Level;
+       7: invokevirtual #131                // Method net/minecraft/world/level/Level.isClientSide:()Z
+      10: ifeq          14
+      13: return
+      14: aload_1
+      15: invokevirtual #136                // Method io/redspace/ironsspellbooks/api/events/SpellDamageEvent.getSpellDamageSource:()Lio/redspace/ironsspellbooks/damage/SpellDamageSource;
+      18: invokevirtual #140                // Method io/redspace/ironsspellbooks/damage/SpellDamageSource.getEntity:()Lnet/minecraft/world/entity/Entity;
+      21: astore        4
+      23: aload         4
+      25: instanceof    #74                 // class net/minecraft/world/entity/LivingEntity
+      28: ifeq          41
+      31: aload         4
+      33: checkcast     #74                 // class net/minecraft/world/entity/LivingEntity
+      36: astore_3
+      37: aload_3
+      38: goto          42
+      41: aconst_null
+      42: astore_2
+      43: aload_2
+      44: ifnonnull     48
+      47: return
+      48: aload_0
+      49: aload_2
+      50: aload_1
+      51: invokevirtual #122                // Method io/redspace/ironsspellbooks/api/events/SpellDamageEvent.getEntity:()Lnet/minecraft/world/entity/LivingEntity;
+      54: invokevirtual #143                // Method processSpellDamageAffixes:(Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/entity/LivingEntity;)V
+      57: return
+
+  private void processSpellDamageAffixes(net.minecraft.world.entity.LivingEntity, net.minecraft.world.entity.LivingEntity);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: aload_2
+       3: aload_1
+       4: invokedynamic #147,  0            // InvokeDynamic #1:accept:(Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/entity/LivingEntity;)Ljava/util/function/Consumer;
+       9: invokevirtual #151                // Method forAllSlots:(Lnet/minecraft/world/entity/LivingEntity;Ljava/util/function/Consumer;)V
+      12: return
+
+  public void hookSpellHealAffix(io.redspace.ironsspellbooks.api.events.SpellHealEvent);
+    Code:
+       0: aload_1
+       1: invokevirtual #155                // Method io/redspace/ironsspellbooks/api/events/SpellHealEvent.getEntity:()Lnet/minecraft/world/entity/LivingEntity;
+       4: invokevirtual #127                // Method net/minecraft/world/entity/LivingEntity.level:()Lnet/minecraft/world/level/Level;
+       7: invokevirtual #131                // Method net/minecraft/world/level/Level.isClientSide:()Z
+      10: ifeq          14
+      13: return
+      14: aload_1
+      15: invokevirtual #155                // Method io/redspace/ironsspellbooks/api/events/SpellHealEvent.getEntity:()Lnet/minecraft/world/entity/LivingEntity;
+      18: astore_2
+      19: aload_0
+      20: aload_2
+      21: aload_1
+      22: invokevirtual #158                // Method io/redspace/ironsspellbooks/api/events/SpellHealEvent.getTargetEntity:()Lnet/minecraft/world/entity/LivingEntity;
+      25: invokevirtual #161                // Method processSpellHealAffixes:(Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/entity/LivingEntity;)V
+      28: return
+
+  private void processSpellHealAffixes(net.minecraft.world.entity.LivingEntity, net.minecraft.world.entity.LivingEntity);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: aload_2
+       3: aload_1
+       4: invokedynamic #164,  0            // InvokeDynamic #2:accept:(Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/entity/LivingEntity;)Ljava/util/function/Consumer;
+       9: invokevirtual #151                // Method forAllSlots:(Lnet/minecraft/world/entity/LivingEntity;Ljava/util/function/Consumer;)V
+      12: return
+
+  public void onChangeMana(io.redspace.ironsspellbooks.api.events.ChangeManaEvent);
+    Code:
+       0: aload_1
+       1: invokevirtual #165                // Method io/redspace/ironsspellbooks/api/events/ChangeManaEvent.getEntity:()Lnet/minecraft/world/entity/player/Player;
+       4: invokevirtual #170                // Method net/minecraft/world/entity/player/Player.level:()Lnet/minecraft/world/level/Level;
+       7: invokevirtual #131                // Method net/minecraft/world/level/Level.isClientSide:()Z
+      10: ifeq          14
+      13: return
+      14: aload_1
+      15: invokevirtual #165                // Method io/redspace/ironsspellbooks/api/events/ChangeManaEvent.getEntity:()Lnet/minecraft/world/entity/player/Player;
+      18: astore_2
+      19: aload_1
+      20: invokevirtual #173                // Method io/redspace/ironsspellbooks/api/events/ChangeManaEvent.getMagicData:()Lio/redspace/ironsspellbooks/api/magic/MagicData;
+      23: astore_3
+      24: aload_3
+      25: invokevirtual #177                // Method io/redspace/ironsspellbooks/api/magic/MagicData.getCastingSpell:()Lio/redspace/ironsspellbooks/api/spells/SpellData;
+      28: astore        4
+      30: aload         4
+      32: ifnull        47
+      35: aload_1
+      36: invokevirtual #183                // Method io/redspace/ironsspellbooks/api/events/ChangeManaEvent.getNewMana:()F
+      39: aload_1
+      40: invokevirtual #187                // Method io/redspace/ironsspellbooks/api/events/ChangeManaEvent.getOldMana:()F
+      43: fcmpl
+      44: iflt          48
+      47: return
+      48: aload         4
+      50: invokevirtual #190                // Method io/redspace/ironsspellbooks/api/spells/SpellData.getSpell:()Lio/redspace/ironsspellbooks/api/spells/AbstractSpell;
+      53: astore        5
+      55: aload         5
+      57: ifnonnull     61
+      60: return
+      61: aload         5
+      63: invokevirtual #196                // Method io/redspace/ironsspellbooks/api/spells/AbstractSpell.getSchoolType:()Lio/redspace/ironsspellbooks/api/spells/SchoolType;
+      66: astore        6
+      68: fconst_0
+      69: fstore        7
+      71: aload_2
+      72: invokevirtual #202                // Method net/minecraft/world/entity/player/Player.getAllSlots:()Ljava/lang/Iterable;
+      75: invokeinterface #206,  1          // InterfaceMethod java/lang/Iterable.iterator:()Ljava/util/Iterator;
+      80: astore        8
+      82: aload         8
+      84: invokeinterface #91,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+      89: ifeq          120
+      92: aload         8
+      94: invokeinterface #96,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      99: checkcast     #49                 // class net/minecraft/world/item/ItemStack
+     102: astore        9
+     104: fload         7
+     106: aload_0
+     107: aload         9
+     109: aload         6
+     111: invokevirtual #209                // Method getManaCostReduction:(Lnet/minecraft/world/item/ItemStack;Lio/redspace/ironsspellbooks/api/spells/SchoolType;)F
+     114: fadd
+     115: fstore        7
+     117: goto          82
+     120: aload_2
+     121: invokestatic  #213                // Method top/theillusivec4/curios/api/CuriosApi.getCuriosInventory:(Lnet/minecraft/world/entity/LivingEntity;)Ljava/util/Optional;
+     124: aload_0
+     125: aload         6
+     127: invokedynamic #219,  0            // InvokeDynamic #3:apply:(Ldev/muon/irons_apothic/affix/AffixEventHandler;Lio/redspace/ironsspellbooks/api/spells/SchoolType;)Ljava/util/function/Function;
+     132: invokevirtual #223                // Method java/util/Optional.map:(Ljava/util/function/Function;)Ljava/util/Optional;
+     135: fconst_0
+     136: invokestatic  #229                // Method java/lang/Float.valueOf:(F)Ljava/lang/Float;
+     139: invokevirtual #235                // Method java/util/Optional.orElse:(Ljava/lang/Object;)Ljava/lang/Object;
+     142: checkcast     #230                // class java/lang/Float
+     145: invokevirtual #239                // Method java/lang/Float.floatValue:()F
+     148: fstore        8
+     150: fload         7
+     152: fload         8
+     154: fadd
+     155: fstore        7
+     157: fload         7
+     159: fconst_0
+     160: fcmpl
+     161: ifle          204
+     164: aload_1
+     165: invokevirtual #187                // Method io/redspace/ironsspellbooks/api/events/ChangeManaEvent.getOldMana:()F
+     168: aload_1
+     169: invokevirtual #183                // Method io/redspace/ironsspellbooks/api/events/ChangeManaEvent.getNewMana:()F
+     172: fsub
+     173: fstore        9
+     175: fload         9
+     177: fconst_1
+     178: fload         7
+     180: ldc           #242                // float 0.9f
+     182: invokestatic  #243                // Method java/lang/Math.min:(FF)F
+     185: fsub
+     186: fmul
+     187: fstore        10
+     189: aload_1
+     190: invokevirtual #187                // Method io/redspace/ironsspellbooks/api/events/ChangeManaEvent.getOldMana:()F
+     193: fload         10
+     195: fsub
+     196: fstore        11
+     198: aload_1
+     199: fload         11
+     201: invokevirtual #249                // Method io/redspace/ironsspellbooks/api/events/ChangeManaEvent.setNewMana:(F)V
+     204: return
+
+  private float getManaCostReduction(net.minecraft.world.item.ItemStack, io.redspace.ironsspellbooks.api.spells.SchoolType);
+    Code:
+       0: fconst_0
+       1: fstore_3
+       2: aload_1
+       3: invokestatic  #253                // Method dev/shadowsoffire/apotheosis/affix/AffixHelper.getAffixes:(Lnet/minecraft/world/item/ItemStack;)Ljava/util/Map;
+       6: astore        4
+       8: aload         4
+      10: invokeinterface #257,  1          // InterfaceMethod java/util/Map.values:()Ljava/util/Collection;
+      15: invokeinterface #85,  1           // InterfaceMethod java/util/Collection.iterator:()Ljava/util/Iterator;
+      20: astore        5
+      22: aload         5
+      24: invokeinterface #91,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+      29: ifeq          143
+      32: aload         5
+      34: invokeinterface #96,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      39: checkcast     #262                // class dev/shadowsoffire/apotheosis/affix/AffixInstance
+      42: astore        6
+      44: aload         6
+      46: invokevirtual #264                // Method dev/shadowsoffire/apotheosis/affix/AffixInstance.isValid:()Z
+      49: ifeq          140
+      52: aload         6
+      54: invokevirtual #267                // Method dev/shadowsoffire/apotheosis/affix/AffixInstance.affix:()Ldev/shadowsoffire/placebo/reload/DynamicHolder;
+      57: invokevirtual #271                // Method dev/shadowsoffire/placebo/reload/DynamicHolder.isBound:()Z
+      60: ifeq          140
+      63: aload         6
+      65: invokevirtual #276                // Method dev/shadowsoffire/apotheosis/affix/AffixInstance.getAffix:()Ldev/shadowsoffire/apotheosis/affix/Affix;
+      68: astore        7
+      70: aload         7
+      72: instanceof    #280                // class dev/muon/irons_apothic/affix/ManaCostAffix
+      75: ifeq          140
+      78: aload         7
+      80: checkcast     #280                // class dev/muon/irons_apothic/affix/ManaCostAffix
+      83: astore        8
+      85: aload         8
+      87: invokevirtual #282                // Method dev/muon/irons_apothic/affix/ManaCostAffix.getSchools:()Ljava/util/Optional;
+      90: invokestatic  #286                // InterfaceMethod java/util/Set.of:()Ljava/util/Set;
+      93: invokevirtual #235                // Method java/util/Optional.orElse:(Ljava/lang/Object;)Ljava/lang/Object;
+      96: checkcast     #287                // class java/util/Set
+      99: astore        9
+     101: aload         9
+     103: invokeinterface #292,  1          // InterfaceMethod java/util/Set.isEmpty:()Z
+     108: ifne          122
+     111: aload         9
+     113: aload_2
+     114: invokeinterface #293,  2          // InterfaceMethod java/util/Set.contains:(Ljava/lang/Object;)Z
+     119: ifeq          140
+     122: fload_3
+     123: aload         8
+     125: aload         6
+     127: invokevirtual #297                // Method dev/shadowsoffire/apotheosis/affix/AffixInstance.getRarity:()Ldev/shadowsoffire/apotheosis/loot/LootRarity;
+     130: aload         6
+     132: invokevirtual #301                // Method dev/shadowsoffire/apotheosis/affix/AffixInstance.level:()F
+     135: invokevirtual #303                // Method dev/muon/irons_apothic/affix/ManaCostAffix.getReductionPercent:(Ldev/shadowsoffire/apotheosis/loot/LootRarity;F)F
+     138: fadd
+     139: fstore_3
+     140: goto          22
+     143: fload_3
+     144: freturn
+
+  public void onSpellLevel(io.redspace.ironsspellbooks.api.events.ModifySpellLevelEvent);
+    Code:
+       0: aload_1
+       1: invokevirtual #307                // Method io/redspace/ironsspellbooks/api/events/ModifySpellLevelEvent.getEntity:()Lnet/minecraft/world/entity/LivingEntity;
+       4: astore_2
+       5: aload_2
+       6: instanceof    #74                 // class net/minecraft/world/entity/LivingEntity
+       9: ifeq          17
+      12: aload_2
+      13: astore_3
+      14: goto          18
+      17: return
+      18: aload_1
+      19: invokevirtual #310                // Method io/redspace/ironsspellbooks/api/events/ModifySpellLevelEvent.getSpell:()Lio/redspace/ironsspellbooks/api/spells/AbstractSpell;
+      22: astore        4
+      24: aload         4
+      26: invokevirtual #196                // Method io/redspace/ironsspellbooks/api/spells/AbstractSpell.getSchoolType:()Lio/redspace/ironsspellbooks/api/spells/SchoolType;
+      29: astore        5
+      31: iconst_0
+      32: istore        6
+      34: aload_3
+      35: invokevirtual #311                // Method net/minecraft/world/entity/LivingEntity.getAllSlots:()Ljava/lang/Iterable;
+      38: invokeinterface #206,  1          // InterfaceMethod java/lang/Iterable.iterator:()Ljava/util/Iterator;
+      43: astore        7
+      45: aload         7
+      47: invokeinterface #91,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+      52: ifeq          83
+      55: aload         7
+      57: invokeinterface #96,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      62: checkcast     #49                 // class net/minecraft/world/item/ItemStack
+      65: astore        8
+      67: iload         6
+      69: aload_0
+      70: aload         8
+      72: aload         5
+      74: invokevirtual #312                // Method getSpellLevelBonus:(Lnet/minecraft/world/item/ItemStack;Lio/redspace/ironsspellbooks/api/spells/SchoolType;)I
+      77: iadd
+      78: istore        6
+      80: goto          45
+      83: aload_3
+      84: invokestatic  #213                // Method top/theillusivec4/curios/api/CuriosApi.getCuriosInventory:(Lnet/minecraft/world/entity/LivingEntity;)Ljava/util/Optional;
+      87: aload_0
+      88: aload         5
+      90: invokedynamic #316,  0            // InvokeDynamic #4:apply:(Ldev/muon/irons_apothic/affix/AffixEventHandler;Lio/redspace/ironsspellbooks/api/spells/SchoolType;)Ljava/util/function/Function;
+      95: invokevirtual #223                // Method java/util/Optional.map:(Ljava/util/function/Function;)Ljava/util/Optional;
+      98: iconst_0
+      99: invokestatic  #317                // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+     102: invokevirtual #235                // Method java/util/Optional.orElse:(Ljava/lang/Object;)Ljava/lang/Object;
+     105: checkcast     #318                // class java/lang/Integer
+     108: invokevirtual #322                // Method java/lang/Integer.intValue:()I
+     111: istore        7
+     113: iload         6
+     115: iload         7
+     117: iadd
+     118: istore        6
+     120: iload         6
+     122: ifle          131
+     125: aload_1
+     126: iload         6
+     128: invokevirtual #326                // Method io/redspace/ironsspellbooks/api/events/ModifySpellLevelEvent.addLevels:(I)V
+     131: return
+
+  private int getSpellLevelBonus(net.minecraft.world.item.ItemStack, io.redspace.ironsspellbooks.api.spells.SchoolType);
+    Code:
+       0: iconst_0
+       1: istore_3
+       2: aload_1
+       3: invokestatic  #253                // Method dev/shadowsoffire/apotheosis/affix/AffixHelper.getAffixes:(Lnet/minecraft/world/item/ItemStack;)Ljava/util/Map;
+       6: astore        4
+       8: aload         4
+      10: invokeinterface #257,  1          // InterfaceMethod java/util/Map.values:()Ljava/util/Collection;
+      15: invokeinterface #85,  1           // InterfaceMethod java/util/Collection.iterator:()Ljava/util/Iterator;
+      20: astore        5
+      22: aload         5
+      24: invokeinterface #91,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+      29: ifeq          143
+      32: aload         5
+      34: invokeinterface #96,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      39: checkcast     #262                // class dev/shadowsoffire/apotheosis/affix/AffixInstance
+      42: astore        6
+      44: aload         6
+      46: invokevirtual #264                // Method dev/shadowsoffire/apotheosis/affix/AffixInstance.isValid:()Z
+      49: ifeq          140
+      52: aload         6
+      54: invokevirtual #267                // Method dev/shadowsoffire/apotheosis/affix/AffixInstance.affix:()Ldev/shadowsoffire/placebo/reload/DynamicHolder;
+      57: invokevirtual #271                // Method dev/shadowsoffire/placebo/reload/DynamicHolder.isBound:()Z
+      60: ifeq          140
+      63: aload         6
+      65: invokevirtual #276                // Method dev/shadowsoffire/apotheosis/affix/AffixInstance.getAffix:()Ldev/shadowsoffire/apotheosis/affix/Affix;
+      68: astore        7
+      70: aload         7
+      72: instanceof    #329                // class dev/muon/irons_apothic/affix/SpellLevelAffix
+      75: ifeq          140
+      78: aload         7
+      80: checkcast     #329                // class dev/muon/irons_apothic/affix/SpellLevelAffix
+      83: astore        8
+      85: aload         8
+      87: invokevirtual #331                // Method dev/muon/irons_apothic/affix/SpellLevelAffix.getSchools:()Ljava/util/Optional;
+      90: invokestatic  #286                // InterfaceMethod java/util/Set.of:()Ljava/util/Set;
+      93: invokevirtual #235                // Method java/util/Optional.orElse:(Ljava/lang/Object;)Ljava/lang/Object;
+      96: checkcast     #287                // class java/util/Set
+      99: astore        9
+     101: aload         9
+     103: invokeinterface #292,  1          // InterfaceMethod java/util/Set.isEmpty:()Z
+     108: ifne          122
+     111: aload         9
+     113: aload_2
+     114: invokeinterface #293,  2          // InterfaceMethod java/util/Set.contains:(Ljava/lang/Object;)Z
+     119: ifeq          140
+     122: iload_3
+     123: aload         8
+     125: aload         6
+     127: invokevirtual #297                // Method dev/shadowsoffire/apotheosis/affix/AffixInstance.getRarity:()Ldev/shadowsoffire/apotheosis/loot/LootRarity;
+     130: aload         6
+     132: invokevirtual #301                // Method dev/shadowsoffire/apotheosis/affix/AffixInstance.level:()F
+     135: invokevirtual #332                // Method dev/muon/irons_apothic/affix/SpellLevelAffix.getBonusLevel:(Ldev/shadowsoffire/apotheosis/loot/LootRarity;F)I
+     138: iadd
+     139: istore_3
+     140: goto          22
+     143: iload_3
+     144: ireturn
+
+  private void forAllSlots(net.minecraft.world.entity.LivingEntity, java.util.function.Consumer<net.minecraft.world.item.ItemStack>);
+    Code:
+       0: aload_1
+       1: invokevirtual #311                // Method net/minecraft/world/entity/LivingEntity.getAllSlots:()Ljava/lang/Iterable;
+       4: invokeinterface #206,  1          // InterfaceMethod java/lang/Iterable.iterator:()Ljava/util/Iterator;
+       9: astore_3
+      10: aload_3
+      11: invokeinterface #91,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+      16: ifeq          41
+      19: aload_3
+      20: invokeinterface #96,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      25: checkcast     #49                 // class net/minecraft/world/item/ItemStack
+      28: astore        4
+      30: aload_2
+      31: aload         4
+      33: invokeinterface #336,  2          // InterfaceMethod java/util/function/Consumer.accept:(Ljava/lang/Object;)V
+      38: goto          10
+      41: aload_1
+      42: invokestatic  #213                // Method top/theillusivec4/curios/api/CuriosApi.getCuriosInventory:(Lnet/minecraft/world/entity/LivingEntity;)Ljava/util/Optional;
+      45: aload_2
+      46: invokedynamic #340,  0            // InvokeDynamic #5:accept:(Ljava/util/function/Consumer;)Ljava/util/function/Consumer;
+      51: invokevirtual #343                // Method java/util/Optional.ifPresent:(Ljava/util/function/Consumer;)V
+      54: return
+
+  private static void lambda$forAllSlots$13(java.util.function.Consumer, top.theillusivec4.curios.api.type.capability.ICuriosItemHandler);
+    Code:
+       0: aload_1
+       1: invokedynamic #347,  0            // InvokeDynamic #6:test:()Ljava/util/function/Predicate;
+       6: invokeinterface #348,  2          // InterfaceMethod top/theillusivec4/curios/api/type/capability/ICuriosItemHandler.findCurios:(Ljava/util/function/Predicate;)Ljava/util/List;
+      11: invokeinterface #354,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+      16: astore_2
+      17: aload_2
+      18: invokeinterface #91,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+      23: ifeq          49
+      26: aload_2
+      27: invokeinterface #96,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      32: checkcast     #357                // class top/theillusivec4/curios/api/SlotResult
+      35: astore_3
+      36: aload_0
+      37: aload_3
+      38: invokevirtual #359                // Method top/theillusivec4/curios/api/SlotResult.stack:()Lnet/minecraft/world/item/ItemStack;
+      41: invokeinterface #336,  2          // InterfaceMethod java/util/function/Consumer.accept:(Ljava/lang/Object;)V
+      46: goto          17
+      49: return
+
+  private static boolean lambda$forAllSlots$12(net.minecraft.world.item.ItemStack);
+    Code:
+       0: aload_0
+       1: invokevirtual #48                 // Method net/minecraft/world/item/ItemStack.isEmpty:()Z
+       4: ifne          11
+       7: iconst_1
+       8: goto          12
+      11: iconst_0
+      12: ireturn
+
+  private java.lang.Integer lambda$onSpellLevel$11(io.redspace.ironsspellbooks.api.spells.SchoolType, top.theillusivec4.curios.api.type.capability.ICuriosItemHandler);
+    Code:
+       0: iconst_0
+       1: istore_3
+       2: aload_2
+       3: invokedynamic #362,  0            // InvokeDynamic #7:test:()Ljava/util/function/Predicate;
+       8: invokeinterface #348,  2          // InterfaceMethod top/theillusivec4/curios/api/type/capability/ICuriosItemHandler.findCurios:(Ljava/util/function/Predicate;)Ljava/util/List;
+      13: invokeinterface #354,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+      18: astore        4
+      20: aload         4
+      22: invokeinterface #91,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+      27: ifeq          58
+      30: aload         4
+      32: invokeinterface #96,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      37: checkcast     #357                // class top/theillusivec4/curios/api/SlotResult
+      40: astore        5
+      42: iload_3
+      43: aload_0
+      44: aload         5
+      46: invokevirtual #359                // Method top/theillusivec4/curios/api/SlotResult.stack:()Lnet/minecraft/world/item/ItemStack;
+      49: aload_1
+      50: invokevirtual #312                // Method getSpellLevelBonus:(Lnet/minecraft/world/item/ItemStack;Lio/redspace/ironsspellbooks/api/spells/SchoolType;)I
+      53: iadd
+      54: istore_3
+      55: goto          20
+      58: iload_3
+      59: invokestatic  #317                // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+      62: areturn
+
+  private static boolean lambda$onSpellLevel$10(net.minecraft.world.item.ItemStack);
+    Code:
+       0: aload_0
+       1: invokevirtual #48                 // Method net/minecraft/world/item/ItemStack.isEmpty:()Z
+       4: ifne          11
+       7: iconst_1
+       8: goto          12
+      11: iconst_0
+      12: ireturn
+
+  private java.lang.Float lambda$onChangeMana$9(io.redspace.ironsspellbooks.api.spells.SchoolType, top.theillusivec4.curios.api.type.capability.ICuriosItemHandler);
+    Code:
+       0: fconst_0
+       1: fstore_3
+       2: aload_2
+       3: invokedynamic #363,  0            // InvokeDynamic #8:test:()Ljava/util/function/Predicate;
+       8: invokeinterface #348,  2          // InterfaceMethod top/theillusivec4/curios/api/type/capability/ICuriosItemHandler.findCurios:(Ljava/util/function/Predicate;)Ljava/util/List;
+      13: invokeinterface #354,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+      18: astore        4
+      20: aload         4
+      22: invokeinterface #91,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+      27: ifeq          58
+      30: aload         4
+      32: invokeinterface #96,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      37: checkcast     #357                // class top/theillusivec4/curios/api/SlotResult
+      40: astore        5
+      42: fload_3
+      43: aload_0
+      44: aload         5
+      46: invokevirtual #359                // Method top/theillusivec4/curios/api/SlotResult.stack:()Lnet/minecraft/world/item/ItemStack;
+      49: aload_1
+      50: invokevirtual #209                // Method getManaCostReduction:(Lnet/minecraft/world/item/ItemStack;Lio/redspace/ironsspellbooks/api/spells/SchoolType;)F
+      53: fadd
+      54: fstore_3
+      55: goto          20
+      58: fload_3
+      59: invokestatic  #229                // Method java/lang/Float.valueOf:(F)Ljava/lang/Float;
+      62: areturn
+
+  private static boolean lambda$onChangeMana$8(net.minecraft.world.item.ItemStack);
+    Code:
+       0: aload_0
+       1: invokevirtual #48                 // Method net/minecraft/world/item/ItemStack.isEmpty:()Z
+       4: ifne          11
+       7: iconst_1
+       8: goto          12
+      11: iconst_0
+      12: ireturn
+
+  private static void lambda$processSpellHealAffixes$7(net.minecraft.world.entity.LivingEntity, net.minecraft.world.entity.LivingEntity, net.minecraft.world.item.ItemStack);
+    Code:
+       0: aload_2
+       1: invokestatic  #54                 // Method dev/shadowsoffire/apotheosis/affix/AffixHelper.streamAffixes:(Lnet/minecraft/world/item/ItemStack;)Ljava/util/stream/Stream;
+       4: aload_0
+       5: aload_1
+       6: invokedynamic #364,  0            // InvokeDynamic #9:accept:(Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/entity/LivingEntity;)Ljava/util/function/Consumer;
+      11: invokeinterface #365,  2          // InterfaceMethod java/util/stream/Stream.forEach:(Ljava/util/function/Consumer;)V
+      16: return
+
+  private static void lambda$processSpellHealAffixes$6(net.minecraft.world.entity.LivingEntity, net.minecraft.world.entity.LivingEntity, dev.shadowsoffire.apotheosis.affix.AffixInstance);
+    Code:
+       0: aload_2
+       1: invokevirtual #276                // Method dev/shadowsoffire/apotheosis/affix/AffixInstance.getAffix:()Ldev/shadowsoffire/apotheosis/affix/Affix;
+       4: dup
+       5: invokestatic  #368                // Method java/util/Objects.requireNonNull:(Ljava/lang/Object;)Ljava/lang/Object;
+       8: pop
+       9: astore_3
+      10: iconst_0
+      11: istore        4
+      13: aload_3
+      14: iload         4
+      16: invokedynamic #373,  0            // InvokeDynamic #10:typeSwitch:(Ljava/lang/Object;I)I
+      21: tableswitch   { // 0 to 2
+                     0: 48
+                     1: 96
+                     2: 155
+               default: 214
+          }
+      48: aload_3
+      49: checkcast     #377                // class dev/muon/irons_apothic/affix/SpellEffectAffix
+      52: astore        5
+      54: aload         5
+      56: getfield      #379                // Field dev/muon/irons_apothic/affix/SpellEffectAffix.target:Ldev/muon/irons_apothic/affix/SpellEffectAffix$SpellTarget;
+      59: getstatic     #383                // Field dev/muon/irons_apothic/affix/SpellEffectAffix$SpellTarget.SPELL_HEAL_TARGET:Ldev/muon/irons_apothic/affix/SpellEffectAffix$SpellTarget;
+      62: if_acmpne     75
+      65: aload         5
+      67: aload_0
+      68: aload_2
+      69: invokevirtual #388                // Method dev/muon/irons_apothic/affix/SpellEffectAffix.applyEffectInternal:(Lnet/minecraft/world/entity/LivingEntity;Ldev/shadowsoffire/apotheosis/affix/AffixInstance;)V
+      72: goto          217
+      75: aload         5
+      77: getfield      #379                // Field dev/muon/irons_apothic/affix/SpellEffectAffix.target:Ldev/muon/irons_apothic/affix/SpellEffectAffix$SpellTarget;
+      80: getstatic     #392                // Field dev/muon/irons_apothic/affix/SpellEffectAffix$SpellTarget.SPELL_HEAL_SELF:Ldev/muon/irons_apothic/affix/SpellEffectAffix$SpellTarget;
+      83: if_acmpne     217
+      86: aload         5
+      88: aload_1
+      89: aload_2
+      90: invokevirtual #388                // Method dev/muon/irons_apothic/affix/SpellEffectAffix.applyEffectInternal:(Lnet/minecraft/world/entity/LivingEntity;Ldev/shadowsoffire/apotheosis/affix/AffixInstance;)V
+      93: goto          217
+      96: aload_3
+      97: checkcast     #395                // class dev/muon/irons_apothic/affix/SpellTriggerAffix
+     100: astore        6
+     102: aload         6
+     104: getfield      #397                // Field dev/muon/irons_apothic/affix/SpellTriggerAffix.trigger:Ldev/muon/irons_apothic/affix/SpellTriggerAffix$TriggerType;
+     107: getstatic     #401                // Field dev/muon/irons_apothic/affix/SpellTriggerAffix$TriggerType.SPELL_HEAL:Ldev/muon/irons_apothic/affix/SpellTriggerAffix$TriggerType;
+     110: if_acmpeq     119
+     113: iconst_2
+     114: istore        4
+     116: goto          13
+     119: aload         6
+     121: getfield      #406                // Field dev/muon/irons_apothic/affix/SpellTriggerAffix.target:Ljava/util/Optional;
+     124: aload_1
+     125: aload_0
+     126: invokedynamic #409,  0            // InvokeDynamic #11:apply:(Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/entity/LivingEntity;)Ljava/util/function/Function;
+     131: invokevirtual #223                // Method java/util/Optional.map:(Ljava/util/function/Function;)Ljava/util/Optional;
+     134: aload_0
+     135: invokevirtual #235                // Method java/util/Optional.orElse:(Ljava/lang/Object;)Ljava/lang/Object;
+     138: checkcast     #74                 // class net/minecraft/world/entity/LivingEntity
+     141: astore        7
+     143: aload         6
+     145: aload_1
+     146: aload         7
+     148: aload_2
+     149: invokevirtual #412                // Method dev/muon/irons_apothic/affix/SpellTriggerAffix.triggerSpell:(Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/entity/LivingEntity;Ldev/shadowsoffire/apotheosis/affix/AffixInstance;)V
+     152: goto          217
+     155: aload_3
+     156: checkcast     #416                // class dev/muon/irons_apothic/affix/ImbuedSpellTriggerAffix
+     159: astore        7
+     161: aload         7
+     163: getfield      #418                // Field dev/muon/irons_apothic/affix/ImbuedSpellTriggerAffix.trigger:Ldev/muon/irons_apothic/affix/SpellTriggerAffix$TriggerType;
+     166: getstatic     #401                // Field dev/muon/irons_apothic/affix/SpellTriggerAffix$TriggerType.SPELL_HEAL:Ldev/muon/irons_apothic/affix/SpellTriggerAffix$TriggerType;
+     169: if_acmpeq     178
+     172: iconst_3
+     173: istore        4
+     175: goto          13
+     178: aload         7
+     180: getfield      #419                // Field dev/muon/irons_apothic/affix/ImbuedSpellTriggerAffix.target:Ljava/util/Optional;
+     183: aload_1
+     184: aload_0
+     185: invokedynamic #420,  0            // InvokeDynamic #12:apply:(Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/entity/LivingEntity;)Ljava/util/function/Function;
+     190: invokevirtual #223                // Method java/util/Optional.map:(Ljava/util/function/Function;)Ljava/util/Optional;
+     193: aload_0
+     194: invokevirtual #235                // Method java/util/Optional.orElse:(Ljava/lang/Object;)Ljava/lang/Object;
+     197: checkcast     #74                 // class net/minecraft/world/entity/LivingEntity
+     200: astore        8
+     202: aload         7
+     204: aload_1
+     205: aload         8
+     207: aload_2
+     208: invokevirtual #421                // Method dev/muon/irons_apothic/affix/ImbuedSpellTriggerAffix.triggerSpell:(Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/entity/LivingEntity;Ldev/shadowsoffire/apotheosis/affix/AffixInstance;)V
+     211: goto          217
+     214: goto          217
+     217: return
+
+  private static net.minecraft.world.entity.LivingEntity lambda$processSpellHealAffixes$5(net.minecraft.world.entity.LivingEntity, net.minecraft.world.entity.LivingEntity, dev.muon.irons_apothic.affix.SpellTriggerAffix$TargetType);
+    Code:
+       0: getstatic     #422                // Field dev/muon/irons_apothic/affix/AffixEventHandler$1.$SwitchMap$dev$muon$irons_apothic$affix$SpellTriggerAffix$TargetType:[I
+       3: aload_2
+       4: invokevirtual #428                // Method dev/muon/irons_apothic/affix/SpellTriggerAffix$TargetType.ordinal:()I
+       7: iaload
+       8: lookupswitch  { // 2
+                     1: 46
+                     2: 50
+               default: 36
+          }
+      36: new           #433                // class java/lang/MatchException
+      39: dup
+      40: aconst_null
+      41: aconst_null
+      42: invokespecial #435                // Method java/lang/MatchException."<init>":(Ljava/lang/String;Ljava/lang/Throwable;)V
+      45: athrow
+      46: aload_0
+      47: goto          51
+      50: aload_1
+      51: areturn
+
+  private static net.minecraft.world.entity.LivingEntity lambda$processSpellHealAffixes$4(net.minecraft.world.entity.LivingEntity, net.minecraft.world.entity.LivingEntity, dev.muon.irons_apothic.affix.SpellTriggerAffix$TargetType);
+    Code:
+       0: getstatic     #422                // Field dev/muon/irons_apothic/affix/AffixEventHandler$1.$SwitchMap$dev$muon$irons_apothic$affix$SpellTriggerAffix$TargetType:[I
+       3: aload_2
+       4: invokevirtual #428                // Method dev/muon/irons_apothic/affix/SpellTriggerAffix$TargetType.ordinal:()I
+       7: iaload
+       8: lookupswitch  { // 2
+                     1: 46
+                     2: 50
+               default: 36
+          }
+      36: new           #433                // class java/lang/MatchException
+      39: dup
+      40: aconst_null
+      41: aconst_null
+      42: invokespecial #435                // Method java/lang/MatchException."<init>":(Ljava/lang/String;Ljava/lang/Throwable;)V
+      45: athrow
+      46: aload_0
+      47: goto          51
+      50: aload_1
+      51: areturn
+
+  private static void lambda$processSpellDamageAffixes$3(net.minecraft.world.entity.LivingEntity, net.minecraft.world.entity.LivingEntity, net.minecraft.world.item.ItemStack);
+    Code:
+       0: aload_2
+       1: invokestatic  #54                 // Method dev/shadowsoffire/apotheosis/affix/AffixHelper.streamAffixes:(Lnet/minecraft/world/item/ItemStack;)Ljava/util/stream/Stream;
+       4: aload_0
+       5: aload_1
+       6: invokedynamic #438,  0            // InvokeDynamic #13:accept:(Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/entity/LivingEntity;)Ljava/util/function/Consumer;
+      11: invokeinterface #365,  2          // InterfaceMethod java/util/stream/Stream.forEach:(Ljava/util/function/Consumer;)V
+      16: return
+
+  private static void lambda$processSpellDamageAffixes$2(net.minecraft.world.entity.LivingEntity, net.minecraft.world.entity.LivingEntity, dev.shadowsoffire.apotheosis.affix.AffixInstance);
+    Code:
+       0: aload_2
+       1: invokevirtual #276                // Method dev/shadowsoffire/apotheosis/affix/AffixInstance.getAffix:()Ldev/shadowsoffire/apotheosis/affix/Affix;
+       4: dup
+       5: invokestatic  #368                // Method java/util/Objects.requireNonNull:(Ljava/lang/Object;)Ljava/lang/Object;
+       8: pop
+       9: astore_3
+      10: iconst_0
+      11: istore        4
+      13: aload_3
+      14: iload         4
+      16: invokedynamic #373,  0            // InvokeDynamic #10:typeSwitch:(Ljava/lang/Object;I)I
+      21: tableswitch   { // 0 to 2
+                     0: 48
+                     1: 96
+                     2: 155
+               default: 214
+          }
+      48: aload_3
+      49: checkcast     #377                // class dev/muon/irons_apothic/affix/SpellEffectAffix
+      52: astore        5
+      54: aload         5
+      56: getfield      #379                // Field dev/muon/irons_apothic/affix/SpellEffectAffix.target:Ldev/muon/irons_apothic/affix/SpellEffectAffix$SpellTarget;
+      59: getstatic     #439                // Field dev/muon/irons_apothic/affix/SpellEffectAffix$SpellTarget.SPELL_DAMAGE_TARGET:Ldev/muon/irons_apothic/affix/SpellEffectAffix$SpellTarget;
+      62: if_acmpne     75
+      65: aload         5
+      67: aload_0
+      68: aload_2
+      69: invokevirtual #388                // Method dev/muon/irons_apothic/affix/SpellEffectAffix.applyEffectInternal:(Lnet/minecraft/world/entity/LivingEntity;Ldev/shadowsoffire/apotheosis/affix/AffixInstance;)V
+      72: goto          217
+      75: aload         5
+      77: getfield      #379                // Field dev/muon/irons_apothic/affix/SpellEffectAffix.target:Ldev/muon/irons_apothic/affix/SpellEffectAffix$SpellTarget;
+      80: getstatic     #442                // Field dev/muon/irons_apothic/affix/SpellEffectAffix$SpellTarget.SPELL_DAMAGE_SELF:Ldev/muon/irons_apothic/affix/SpellEffectAffix$SpellTarget;
+      83: if_acmpne     217
+      86: aload         5
+      88: aload_1
+      89: aload_2
+      90: invokevirtual #388                // Method dev/muon/irons_apothic/affix/SpellEffectAffix.applyEffectInternal:(Lnet/minecraft/world/entity/LivingEntity;Ldev/shadowsoffire/apotheosis/affix/AffixInstance;)V
+      93: goto          217
+      96: aload_3
+      97: checkcast     #395                // class dev/muon/irons_apothic/affix/SpellTriggerAffix
+     100: astore        6
+     102: aload         6
+     104: getfield      #397                // Field dev/muon/irons_apothic/affix/SpellTriggerAffix.trigger:Ldev/muon/irons_apothic/affix/SpellTriggerAffix$TriggerType;
+     107: getstatic     #445                // Field dev/muon/irons_apothic/affix/SpellTriggerAffix$TriggerType.SPELL_DAMAGE:Ldev/muon/irons_apothic/affix/SpellTriggerAffix$TriggerType;
+     110: if_acmpeq     119
+     113: iconst_2
+     114: istore        4
+     116: goto          13
+     119: aload         6
+     121: getfield      #406                // Field dev/muon/irons_apothic/affix/SpellTriggerAffix.target:Ljava/util/Optional;
+     124: aload_1
+     125: aload_0
+     126: invokedynamic #448,  0            // InvokeDynamic #14:apply:(Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/entity/LivingEntity;)Ljava/util/function/Function;
+     131: invokevirtual #223                // Method java/util/Optional.map:(Ljava/util/function/Function;)Ljava/util/Optional;
+     134: aload_0
+     135: invokevirtual #235                // Method java/util/Optional.orElse:(Ljava/lang/Object;)Ljava/lang/Object;
+     138: checkcast     #74                 // class net/minecraft/world/entity/LivingEntity
+     141: astore        7
+     143: aload         6
+     145: aload_1
+     146: aload         7
+     148: aload_2
+     149: invokevirtual #412                // Method dev/muon/irons_apothic/affix/SpellTriggerAffix.triggerSpell:(Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/entity/LivingEntity;Ldev/shadowsoffire/apotheosis/affix/AffixInstance;)V
+     152: goto          217
+     155: aload_3
+     156: checkcast     #416                // class dev/muon/irons_apothic/affix/ImbuedSpellTriggerAffix
+     159: astore        7
+     161: aload         7
+     163: getfield      #418                // Field dev/muon/irons_apothic/affix/ImbuedSpellTriggerAffix.trigger:Ldev/muon/irons_apothic/affix/SpellTriggerAffix$TriggerType;
+     166: getstatic     #445                // Field dev/muon/irons_apothic/affix/SpellTriggerAffix$TriggerType.SPELL_DAMAGE:Ldev/muon/irons_apothic/affix/SpellTriggerAffix$TriggerType;
+     169: if_acmpeq     178
+     172: iconst_3
+     173: istore        4
+     175: goto          13
+     178: aload         7
+     180: getfield      #419                // Field dev/muon/irons_apothic/affix/ImbuedSpellTriggerAffix.target:Ljava/util/Optional;
+     183: aload_1
+     184: aload_0
+     185: invokedynamic #449,  0            // InvokeDynamic #15:apply:(Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/entity/LivingEntity;)Ljava/util/function/Function;
+     190: invokevirtual #223                // Method java/util/Optional.map:(Ljava/util/function/Function;)Ljava/util/Optional;
+     193: aload_0
+     194: invokevirtual #235                // Method java/util/Optional.orElse:(Ljava/lang/Object;)Ljava/lang/Object;
+     197: checkcast     #74                 // class net/minecraft/world/entity/LivingEntity
+     200: astore        8
+     202: aload         7
+     204: aload_1
+     205: aload         8
+     207: aload_2
+     208: invokevirtual #421                // Method dev/muon/irons_apothic/affix/ImbuedSpellTriggerAffix.triggerSpell:(Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/entity/LivingEntity;Ldev/shadowsoffire/apotheosis/affix/AffixInstance;)V
+     211: goto          217
+     214: goto          217
+     217: return
+
+  private static net.minecraft.world.entity.LivingEntity lambda$processSpellDamageAffixes$1(net.minecraft.world.entity.LivingEntity, net.minecraft.world.entity.LivingEntity, dev.muon.irons_apothic.affix.SpellTriggerAffix$TargetType);
+    Code:
+       0: getstatic     #422                // Field dev/muon/irons_apothic/affix/AffixEventHandler$1.$SwitchMap$dev$muon$irons_apothic$affix$SpellTriggerAffix$TargetType:[I
+       3: aload_2
+       4: invokevirtual #428                // Method dev/muon/irons_apothic/affix/SpellTriggerAffix$TargetType.ordinal:()I
+       7: iaload
+       8: lookupswitch  { // 2
+                     1: 46
+                     2: 50
+               default: 36
+          }
+      36: new           #433                // class java/lang/MatchException
+      39: dup
+      40: aconst_null
+      41: aconst_null
+      42: invokespecial #435                // Method java/lang/MatchException."<init>":(Ljava/lang/String;Ljava/lang/Throwable;)V
+      45: athrow
+      46: aload_0
+      47: goto          51
+      50: aload_1
+      51: areturn
+
+  private static net.minecraft.world.entity.LivingEntity lambda$processSpellDamageAffixes$0(net.minecraft.world.entity.LivingEntity, net.minecraft.world.entity.LivingEntity, dev.muon.irons_apothic.affix.SpellTriggerAffix$TargetType);
+    Code:
+       0: getstatic     #422                // Field dev/muon/irons_apothic/affix/AffixEventHandler$1.$SwitchMap$dev$muon$irons_apothic$affix$SpellTriggerAffix$TargetType:[I
+       3: aload_2
+       4: invokevirtual #428                // Method dev/muon/irons_apothic/affix/SpellTriggerAffix$TargetType.ordinal:()I
+       7: iaload
+       8: lookupswitch  { // 2
+                     1: 46
+                     2: 50
+               default: 36
+          }
+      36: new           #433                // class java/lang/MatchException
+      39: dup
+      40: aconst_null
+      41: aconst_null
+      42: invokespecial #435                // Method java/lang/MatchException."<init>":(Ljava/lang/String;Ljava/lang/Throwable;)V
+      45: athrow
+      46: aload_0
+      47: goto          51
+      50: aload_1
+      51: areturn
+}

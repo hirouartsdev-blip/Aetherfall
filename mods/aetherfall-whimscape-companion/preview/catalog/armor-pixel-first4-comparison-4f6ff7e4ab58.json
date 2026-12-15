@@ -1,0 +1,57 @@
+{
+  "comparison": "D:\\ALTERA\u00c7\u00d5ES DE MODS\\mine magic\\aetherfall-whimscape-companion\\preview\\catalog\\armor-pixel-first4-comparison-4f6ff7e4ab58.png",
+  "models": [
+    {
+      "family": "electromancer",
+      "label": "Eletromante",
+      "candidate": "D:\\ALTERA\u00c7\u00d5ES DE MODS\\mine magic\\aetherfall-whimscape-companion\\generated\\armor-pixel\\electromancer-final.png",
+      "sha256": "ff17d0c0e6819182b619fcfdc3aa1cc4ac0f7054c26d201f2f82f83e07a3ea9b",
+      "exactSourceAlpha": true,
+      "visibleRGBCount": 738,
+      "top14ColorCoverage": 0.12234706616729088,
+      "manualVisualAssessment": "Flat blue-violet masses, angular stepped shadows and copper accents; closer to approved Pyromancer.",
+      "userArtApprovalRecorded": false
+    },
+    {
+      "family": "archevoker",
+      "label": "Arqui-invocador",
+      "candidate": "D:\\ALTERA\u00c7\u00d5ES DE MODS\\mine magic\\aetherfall-whimscape-companion\\generated\\armor-pixel\\archevoker-final.png",
+      "sha256": "175e21848dbe4e636032f609bade31796cf6dbe339059216bc237f1961a0f802",
+      "exactSourceAlpha": true,
+      "visibleRGBCount": 604,
+      "top14ColorCoverage": 0.3204771371769384,
+      "manualVisualAssessment": "Large violet-black flat masses and restrained gold trim; no realistic rounded drapery observed.",
+      "userArtApprovalRecorded": false
+    },
+    {
+      "family": "priest",
+      "label": "Sacerdote",
+      "candidate": "D:\\ALTERA\u00c7\u00d5ES DE MODS\\mine magic\\aetherfall-whimscape-companion\\generated\\armor-pixel\\priest-final.png",
+      "sha256": "d51f7615f79bef73a578e977aa5be95ad3714bc7c94ade4b38b433d6d3ccb0dc",
+      "exactSourceAlpha": true,
+      "visibleRGBCount": 645,
+      "top14ColorCoverage": 0.29689963215974774,
+      "manualVisualAssessment": "Broad cream/gold planes and blocky stepped shadows; mask volume comes from native geometry. No realistic folds observed.",
+      "userArtApprovalRecorded": false
+    },
+    {
+      "family": "shadowwalker",
+      "label": "Andarilho das Sombras",
+      "candidate": "D:\\ALTERA\u00c7\u00d5ES DE MODS\\mine magic\\aetherfall-whimscape-companion\\generated\\armor-pixel\\shadowwalker-final.png",
+      "sha256": "2dcbf5c6c7f90d9e992937448478a2b6a8cd788ad87ce67a968d436c3a57875d",
+      "exactSourceAlpha": true,
+      "visibleRGBCount": 777,
+      "top14ColorCoverage": 0.22489146164978294,
+      "manualVisualAssessment": "Simplified purple cloth with existing segmented straps preserved. Busy silhouette belongs to native model; no smooth realistic folds observed.",
+      "userArtApprovalRecorded": false
+    }
+  ],
+  "references": [
+    "generated/pyromancer-final.png",
+    "references/whim-diamond.png"
+  ],
+  "visualConclusion": "New candidates use flat masses and stepped shadows comparable to approved Pyromancer, avoiding the rejected realistic cloth treatment.",
+  "paletteQualification": "Literal 14-color requirement is not met: generated atlases retain many subtle RGB variations. Approved Pyromancer has779 visible RGB colors; actual Whimscape diamond reference has14. Do not claim exact14-color authoring.",
+  "runtimeTest": false,
+  "geometryChanged": false
+}

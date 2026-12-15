@@ -1,0 +1,123 @@
+Compiled from "RegionsUnexploredNeoClient.java"
+public class net.regions_unexplored.RegionsUnexploredNeoClient {
+  public net.regions_unexplored.RegionsUnexploredNeoClient(net.neoforged.fml.ModContainer, net.neoforged.bus.api.IEventBus);
+    Code:
+       0: aload_0
+       1: invokespecial #38                 // Method java/lang/Object."<init>":()V
+       4: aload_2
+       5: invokedynamic #59,  0             // InvokeDynamic #0:accept:()Ljava/util/function/Consumer;
+      10: invokeinterface #65,  2           // InterfaceMethod net/neoforged/bus/api/IEventBus.addListener:(Ljava/util/function/Consumer;)V
+      15: aload_2
+      16: invokedynamic #72,  0             // InvokeDynamic #1:accept:()Ljava/util/function/Consumer;
+      21: invokeinterface #65,  2           // InterfaceMethod net/neoforged/bus/api/IEventBus.addListener:(Ljava/util/function/Consumer;)V
+      26: aload_2
+      27: invokedynamic #81,  0             // InvokeDynamic #2:accept:()Ljava/util/function/Consumer;
+      32: invokeinterface #65,  2           // InterfaceMethod net/neoforged/bus/api/IEventBus.addListener:(Ljava/util/function/Consumer;)V
+      37: aload_2
+      38: invokedynamic #88,  0             // InvokeDynamic #3:accept:()Ljava/util/function/Consumer;
+      43: invokeinterface #65,  2           // InterfaceMethod net/neoforged/bus/api/IEventBus.addListener:(Ljava/util/function/Consumer;)V
+      48: aload_2
+      49: invokedynamic #95,  0             // InvokeDynamic #4:accept:()Ljava/util/function/Consumer;
+      54: invokeinterface #65,  2           // InterfaceMethod net/neoforged/bus/api/IEventBus.addListener:(Ljava/util/function/Consumer;)V
+      59: aload_1
+      60: ldc           #97                 // class net/neoforged/neoforge/client/gui/IConfigScreenFactory
+      62: invokedynamic #107,  0            // InvokeDynamic #5:createScreen:()Lnet/neoforged/neoforge/client/gui/IConfigScreenFactory;
+      67: invokevirtual #113                // Method net/neoforged/fml/ModContainer.registerExtensionPoint:(Ljava/lang/Class;Lnet/neoforged/fml/IExtensionPoint;)V
+      70: return
+
+  private static void fixRUGrassParticles(net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent);
+    Code:
+       0: aload_0
+       1: new           #13                 // class net/regions_unexplored/RegionsUnexploredNeoClient$1
+       4: dup
+       5: invokespecial #119                // Method net/regions_unexplored/RegionsUnexploredNeoClient$1."<init>":()V
+       8: iconst_2
+       9: anewarray     #121                // class net/minecraft/world/level/block/Block
+      12: dup
+      13: iconst_0
+      14: getstatic     #127                // Field net/regions_unexplored/registry/RUBlocks.PEAT_GRASS_BLOCK:Ljava/util/function/Supplier;
+      17: invokeinterface #133,  1          // InterfaceMethod java/util/function/Supplier.get:()Ljava/lang/Object;
+      22: checkcast     #121                // class net/minecraft/world/level/block/Block
+      25: aastore
+      26: dup
+      27: iconst_1
+      28: getstatic     #136                // Field net/regions_unexplored/registry/RUBlocks.SILT_GRASS_BLOCK:Ljava/util/function/Supplier;
+      31: invokeinterface #133,  1          // InterfaceMethod java/util/function/Supplier.get:()Ljava/lang/Object;
+      36: checkcast     #121                // class net/minecraft/world/level/block/Block
+      39: aastore
+      40: invokevirtual #142                // Method net/neoforged/neoforge/client/extensions/common/RegisterClientExtensionsEvent.registerBlock:(Lnet/neoforged/neoforge/client/extensions/common/IClientBlockExtensions;[Lnet/minecraft/world/level/block/Block;)V
+      43: return
+
+  private static void addToVanillaCreativeModeTabs(net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent);
+    Code:
+       0: aload_0
+       1: invokestatic  #147                // Method getVanillaCreativeModeTabAdder:(Lnet/neoforged/neoforge/event/BuildCreativeModeTabContentsEvent;)Ljava/util/function/BiConsumer;
+       4: astore_1
+       5: aload_0
+       6: invokevirtual #153                // Method net/neoforged/neoforge/event/BuildCreativeModeTabContentsEvent.getTabKey:()Lnet/minecraft/resources/ResourceKey;
+       9: getstatic     #159                // Field net/minecraft/world/item/CreativeModeTabs.BUILDING_BLOCKS:Lnet/minecraft/resources/ResourceKey;
+      12: invokevirtual #163                // Method java/lang/Object.equals:(Ljava/lang/Object;)Z
+      15: ifeq          25
+      18: aload_1
+      19: invokestatic  #169                // InterfaceMethod net/regions_unexplored/registry/RUCreativeModeTabs.addToBuildingBlocks:(Ljava/util/function/BiConsumer;)V
+      22: goto          102
+      25: aload_0
+      26: invokevirtual #153                // Method net/neoforged/neoforge/event/BuildCreativeModeTabContentsEvent.getTabKey:()Lnet/minecraft/resources/ResourceKey;
+      29: getstatic     #174                // Field net/minecraft/world/item/CreativeModeTabs.COLORED_BLOCKS:Lnet/minecraft/resources/ResourceKey;
+      32: invokevirtual #163                // Method java/lang/Object.equals:(Ljava/lang/Object;)Z
+      35: ifeq          45
+      38: aload_1
+      39: invokestatic  #177                // InterfaceMethod net/regions_unexplored/registry/RUCreativeModeTabs.addToColoredBlocks:(Ljava/util/function/BiConsumer;)V
+      42: goto          102
+      45: aload_0
+      46: invokevirtual #153                // Method net/neoforged/neoforge/event/BuildCreativeModeTabContentsEvent.getTabKey:()Lnet/minecraft/resources/ResourceKey;
+      49: getstatic     #180                // Field net/minecraft/world/item/CreativeModeTabs.FUNCTIONAL_BLOCKS:Lnet/minecraft/resources/ResourceKey;
+      52: invokevirtual #163                // Method java/lang/Object.equals:(Ljava/lang/Object;)Z
+      55: ifeq          65
+      58: aload_1
+      59: invokestatic  #183                // InterfaceMethod net/regions_unexplored/registry/RUCreativeModeTabs.addToFunctionalBlocks:(Ljava/util/function/BiConsumer;)V
+      62: goto          102
+      65: aload_0
+      66: invokevirtual #153                // Method net/neoforged/neoforge/event/BuildCreativeModeTabContentsEvent.getTabKey:()Lnet/minecraft/resources/ResourceKey;
+      69: getstatic     #186                // Field net/minecraft/world/item/CreativeModeTabs.TOOLS_AND_UTILITIES:Lnet/minecraft/resources/ResourceKey;
+      72: invokevirtual #163                // Method java/lang/Object.equals:(Ljava/lang/Object;)Z
+      75: ifeq          85
+      78: aload_1
+      79: invokestatic  #189                // InterfaceMethod net/regions_unexplored/registry/RUCreativeModeTabs.addToToolsAndUtilities:(Ljava/util/function/BiConsumer;)V
+      82: goto          102
+      85: aload_0
+      86: invokevirtual #153                // Method net/neoforged/neoforge/event/BuildCreativeModeTabContentsEvent.getTabKey:()Lnet/minecraft/resources/ResourceKey;
+      89: getstatic     #192                // Field net/minecraft/world/item/CreativeModeTabs.FOOD_AND_DRINKS:Lnet/minecraft/resources/ResourceKey;
+      92: invokevirtual #163                // Method java/lang/Object.equals:(Ljava/lang/Object;)Z
+      95: ifeq          102
+      98: aload_1
+      99: invokestatic  #195                // InterfaceMethod net/regions_unexplored/registry/RUCreativeModeTabs.addToFoodAndDrinks:(Ljava/util/function/BiConsumer;)V
+     102: return
+
+  private static java.util.function.BiConsumer<net.minecraft.world.level.ItemLike, net.minecraft.world.level.ItemLike> getVanillaCreativeModeTabAdder(net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent);
+    Code:
+       0: aload_0
+       1: invokedynamic #211,  0            // InvokeDynamic #6:accept:(Lnet/neoforged/neoforge/event/BuildCreativeModeTabContentsEvent;)Ljava/util/function/BiConsumer;
+       6: areturn
+
+  private static void lambda$getVanillaCreativeModeTabAdder$0(net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent, net.minecraft.world.level.ItemLike, net.minecraft.world.level.ItemLike);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: invokeinterface #219,  1          // InterfaceMethod net/minecraft/world/level/ItemLike.asItem:()Lnet/minecraft/world/item/Item;
+       7: invokevirtual #225                // Method net/minecraft/world/item/Item.getDefaultInstance:()Lnet/minecraft/world/item/ItemStack;
+      10: aload_2
+      11: invokeinterface #219,  1          // InterfaceMethod net/minecraft/world/level/ItemLike.asItem:()Lnet/minecraft/world/item/Item;
+      16: invokevirtual #225                // Method net/minecraft/world/item/Item.getDefaultInstance:()Lnet/minecraft/world/item/ItemStack;
+      19: getstatic     #229                // Field net/minecraft/world/item/CreativeModeTab$TabVisibility.PARENT_TAB_ONLY:Lnet/minecraft/world/item/CreativeModeTab$TabVisibility;
+      22: invokevirtual #233                // Method net/neoforged/neoforge/event/BuildCreativeModeTabContentsEvent.insertAfter:(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/item/CreativeModeTab$TabVisibility;)V
+      25: return
+
+  private static net.minecraft.client.gui.screens.Screen lambda$new$0(net.neoforged.fml.ModContainer, net.minecraft.client.gui.screens.Screen);
+    Code:
+       0: new           #238                // class net/regions_unexplored/client/gui/RUConfigScreen
+       3: dup
+       4: aload_1
+       5: invokespecial #241                // Method net/regions_unexplored/client/gui/RUConfigScreen."<init>":(Lnet/minecraft/client/gui/screens/Screen;)V
+       8: areturn
+}

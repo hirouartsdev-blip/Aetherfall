@@ -1,0 +1,116 @@
+Compiled from "TabulaModelRenderUtils.java"
+public class com.iafenvoy.uranus.client.model.TabulaModelRenderUtils$TexturedQuad {
+  public final com.iafenvoy.uranus.client.model.TabulaModelRenderUtils$PositionTextureVertex[] vertexPositions;
+
+  public final org.joml.Vector3f normal;
+
+  public com.iafenvoy.uranus.client.model.TabulaModelRenderUtils$TexturedQuad(com.iafenvoy.uranus.client.model.TabulaModelRenderUtils$PositionTextureVertex[], float, float, float, float, float, float, boolean, net.minecraft.core.Direction);
+    Code:
+       0: aload_0
+       1: invokespecial #29                 // Method java/lang/Object."<init>":()V
+       4: aload_0
+       5: aload_1
+       6: putfield      #31                 // Field vertexPositions:[Lcom/iafenvoy/uranus/client/model/TabulaModelRenderUtils$PositionTextureVertex;
+       9: aload_1
+      10: iconst_0
+      11: aload_1
+      12: iconst_0
+      13: aaload
+      14: fload         4
+      16: fload         6
+      18: fdiv
+      19: fload_3
+      20: fload         7
+      22: fdiv
+      23: invokevirtual #35                 // Method com/iafenvoy/uranus/client/model/TabulaModelRenderUtils$PositionTextureVertex.setTextureUV:(FF)Lcom/iafenvoy/uranus/client/model/TabulaModelRenderUtils$PositionTextureVertex;
+      26: aastore
+      27: aload_1
+      28: iconst_1
+      29: aload_1
+      30: iconst_1
+      31: aaload
+      32: fload_2
+      33: fload         6
+      35: fdiv
+      36: fload_3
+      37: fload         7
+      39: fdiv
+      40: invokevirtual #35                 // Method com/iafenvoy/uranus/client/model/TabulaModelRenderUtils$PositionTextureVertex.setTextureUV:(FF)Lcom/iafenvoy/uranus/client/model/TabulaModelRenderUtils$PositionTextureVertex;
+      43: aastore
+      44: aload_1
+      45: iconst_2
+      46: aload_1
+      47: iconst_2
+      48: aaload
+      49: fload_2
+      50: fload         6
+      52: fdiv
+      53: fload         5
+      55: fload         7
+      57: fdiv
+      58: invokevirtual #35                 // Method com/iafenvoy/uranus/client/model/TabulaModelRenderUtils$PositionTextureVertex.setTextureUV:(FF)Lcom/iafenvoy/uranus/client/model/TabulaModelRenderUtils$PositionTextureVertex;
+      61: aastore
+      62: aload_1
+      63: iconst_3
+      64: aload_1
+      65: iconst_3
+      66: aaload
+      67: fload         4
+      69: fload         6
+      71: fdiv
+      72: fload         5
+      74: fload         7
+      76: fdiv
+      77: invokevirtual #35                 // Method com/iafenvoy/uranus/client/model/TabulaModelRenderUtils$PositionTextureVertex.setTextureUV:(FF)Lcom/iafenvoy/uranus/client/model/TabulaModelRenderUtils$PositionTextureVertex;
+      80: aastore
+      81: iload         8
+      83: ifeq          138
+      86: aload_1
+      87: arraylength
+      88: istore        10
+      90: iconst_0
+      91: istore        11
+      93: iload         11
+      95: iload         10
+      97: iconst_2
+      98: idiv
+      99: if_icmpge     138
+     102: aload_1
+     103: iload         11
+     105: aaload
+     106: astore        12
+     108: aload_1
+     109: iload         11
+     111: aload_1
+     112: iload         10
+     114: iconst_1
+     115: isub
+     116: iload         11
+     118: isub
+     119: aaload
+     120: aastore
+     121: aload_1
+     122: iload         10
+     124: iconst_1
+     125: isub
+     126: iload         11
+     128: isub
+     129: aload         12
+     131: aastore
+     132: iinc          11, 1
+     135: goto          93
+     138: aload_0
+     139: aload         9
+     141: invokevirtual #42                 // Method net/minecraft/core/Direction.step:()Lorg/joml/Vector3f;
+     144: putfield      #44                 // Field normal:Lorg/joml/Vector3f;
+     147: iload         8
+     149: ifeq          164
+     152: aload_0
+     153: getfield      #44                 // Field normal:Lorg/joml/Vector3f;
+     156: ldc           #45                 // float -1.0f
+     158: fconst_1
+     159: fconst_1
+     160: invokevirtual #51                 // Method org/joml/Vector3f.mul:(FFF)Lorg/joml/Vector3f;
+     163: pop
+     164: return
+}

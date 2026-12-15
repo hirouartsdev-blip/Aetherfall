@@ -41,7 +41,7 @@ import java.util.WeakHashMap;
  * também não.
  */
 public final class SquadManager {
-    static final double LINK = 10, SCAN = 40;
+    static final double LINK = 10, SCAN = 70;
     static final int PERIOD = 10, ORDER_TICKS = 25;
 
     /** O que cada grupo lembra entre uma conta e outra (pelo líder). */

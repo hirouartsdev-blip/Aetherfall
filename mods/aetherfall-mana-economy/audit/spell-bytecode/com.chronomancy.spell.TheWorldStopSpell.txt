@@ -1,0 +1,184 @@
+Compiled from "TheWorldStopSpell.java"
+public class com.chronomancy.spell.TheWorldStopSpell extends io.redspace.ironsspellbooks.api.spells.AbstractSpell {
+  public static final java.lang.String SPELL_ID;
+
+  private static final net.minecraft.resources.ResourceLocation SPELL_RESOURCE;
+
+  public static final double BASE_DURATION_SECONDS;
+
+  public static final double SECONDS_PER_TEN_PCT_SPELL_POWER;
+
+  private final io.redspace.ironsspellbooks.api.config.DefaultConfig defaultConfig;
+
+  public static int computeDurationTicks(net.minecraft.world.entity.LivingEntity);
+    Code:
+       0: ldc2_w        #3                  // double 6.0d
+       3: dstore_1
+       4: aload_0
+       5: ifnull        35
+       8: aload_0
+       9: invokestatic  #5                  // Method com/chronomancy/registry/ChronoSchools.totalSpellPower:(Lnet/minecraft/world/entity/LivingEntity;)D
+      12: dstore_3
+      13: dconst_0
+      14: dload_3
+      15: dconst_1
+      16: dsub
+      17: invokestatic  #11                 // Method java/lang/Math.max:(DD)D
+      20: dstore        5
+      22: dload_1
+      23: dload         5
+      25: ldc2_w        #17                 // double 0.1d
+      28: ddiv
+      29: ldc2_w        #19                 // double 0.2d
+      32: dmul
+      33: dadd
+      34: dstore_1
+      35: iconst_1
+      36: dload_1
+      37: ldc2_w        #21                 // double 20.0d
+      40: dmul
+      41: invokestatic  #23                 // Method java/lang/Math.round:(D)J
+      44: l2i
+      45: invokestatic  #27                 // Method java/lang/Math.max:(II)I
+      48: ireturn
+
+  public com.chronomancy.spell.TheWorldStopSpell();
+    Code:
+       0: aload_0
+       1: invokespecial #30                 // Method io/redspace/ironsspellbooks/api/spells/AbstractSpell."<init>":()V
+       4: aload_0
+       5: new           #36                 // class io/redspace/ironsspellbooks/api/config/DefaultConfig
+       8: dup
+       9: invokespecial #38                 // Method io/redspace/ironsspellbooks/api/config/DefaultConfig."<init>":()V
+      12: getstatic     #39                 // Field io/redspace/ironsspellbooks/api/spells/SpellRarity.LEGENDARY:Lio/redspace/ironsspellbooks/api/spells/SpellRarity;
+      15: invokevirtual #45                 // Method io/redspace/ironsspellbooks/api/config/DefaultConfig.setMinRarity:(Lio/redspace/ironsspellbooks/api/spells/SpellRarity;)Lio/redspace/ironsspellbooks/api/config/DefaultConfig;
+      18: getstatic     #49                 // Field com/chronomancy/registry/ChronoSchools.CHRONOMANCY_RESOURCE:Lnet/minecraft/resources/ResourceLocation;
+      21: invokevirtual #53                 // Method io/redspace/ironsspellbooks/api/config/DefaultConfig.setSchoolResource:(Lnet/minecraft/resources/ResourceLocation;)Lio/redspace/ironsspellbooks/api/config/DefaultConfig;
+      24: iconst_1
+      25: invokevirtual #57                 // Method io/redspace/ironsspellbooks/api/config/DefaultConfig.setMaxLevel:(I)Lio/redspace/ironsspellbooks/api/config/DefaultConfig;
+      28: ldc2_w        #61                 // double 180.0d
+      31: invokevirtual #63                 // Method io/redspace/ironsspellbooks/api/config/DefaultConfig.setCooldownSeconds:(D)Lio/redspace/ironsspellbooks/api/config/DefaultConfig;
+      34: invokevirtual #67                 // Method io/redspace/ironsspellbooks/api/config/DefaultConfig.build:()Lio/redspace/ironsspellbooks/api/config/DefaultConfig;
+      37: putfield      #71                 // Field defaultConfig:Lio/redspace/ironsspellbooks/api/config/DefaultConfig;
+      40: aload_0
+      41: sipush        1200
+      44: putfield      #75                 // Field baseManaCost:I
+      47: aload_0
+      48: iconst_0
+      49: putfield      #79                 // Field manaCostPerLevel:I
+      52: aload_0
+      53: iconst_0
+      54: putfield      #82                 // Field baseSpellPower:I
+      57: aload_0
+      58: iconst_0
+      59: putfield      #85                 // Field spellPowerPerLevel:I
+      62: aload_0
+      63: bipush        40
+      65: putfield      #88                 // Field castTime:I
+      68: return
+
+  public io.redspace.ironsspellbooks.api.spells.CastType getCastType();
+    Code:
+       0: getstatic     #91                 // Field io/redspace/ironsspellbooks/api/spells/CastType.LONG:Lio/redspace/ironsspellbooks/api/spells/CastType;
+       3: areturn
+
+  public io.redspace.ironsspellbooks.api.util.AnimationHolder getCastStartAnimation();
+    Code:
+       0: getstatic     #97                 // Field io/redspace/ironsspellbooks/api/spells/SpellAnimations.PREPARE_CROSS_ARMS:Lio/redspace/ironsspellbooks/api/util/AnimationHolder;
+       3: areturn
+
+  public io.redspace.ironsspellbooks.api.util.AnimationHolder getCastFinishAnimation();
+    Code:
+       0: getstatic     #103                // Field io/redspace/ironsspellbooks/api/spells/SpellAnimations.CAST_T_POSE:Lio/redspace/ironsspellbooks/api/util/AnimationHolder;
+       3: areturn
+
+  public io.redspace.ironsspellbooks.api.config.DefaultConfig getDefaultConfig();
+    Code:
+       0: aload_0
+       1: getfield      #71                 // Field defaultConfig:Lio/redspace/ironsspellbooks/api/config/DefaultConfig;
+       4: areturn
+
+  public net.minecraft.resources.ResourceLocation getSpellResource();
+    Code:
+       0: getstatic     #106                // Field SPELL_RESOURCE:Lnet/minecraft/resources/ResourceLocation;
+       3: areturn
+
+  public java.util.List<net.minecraft.network.chat.MutableComponent> getUniqueInfo(int, net.minecraft.world.entity.LivingEntity);
+    Code:
+       0: ldc           #109                // String spell.chronomancy.the_world_stop.duration
+       2: iconst_1
+       3: anewarray     #111                // class java/lang/Object
+       6: dup
+       7: iconst_0
+       8: aload_2
+       9: invokestatic  #113                // Method computeDurationTicks:(Lnet/minecraft/world/entity/LivingEntity;)I
+      12: bipush        20
+      14: idiv
+      15: invokedynamic #117,  0            // InvokeDynamic #0:makeConcatWithConstants:(I)Ljava/lang/String;
+      20: aastore
+      21: invokestatic  #121                // InterfaceMethod net/minecraft/network/chat/Component.translatable:(Ljava/lang/String;[Ljava/lang/Object;)Lnet/minecraft/network/chat/MutableComponent;
+      24: ldc           #127                // String spell.chronomancy.the_world_stop.mana_cost
+      26: iconst_1
+      27: anewarray     #111                // class java/lang/Object
+      30: dup
+      31: iconst_0
+      32: aload_0
+      33: iload_1
+      34: invokevirtual #129                // Method getManaCost:(I)I
+      37: invokestatic  #133                // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+      40: aastore
+      41: invokestatic  #121                // InterfaceMethod net/minecraft/network/chat/Component.translatable:(Ljava/lang/String;[Ljava/lang/Object;)Lnet/minecraft/network/chat/MutableComponent;
+      44: ldc           #139                // String spell.chronomancy.the_world_stop.global
+      46: invokestatic  #141                // InterfaceMethod net/minecraft/network/chat/Component.translatable:(Ljava/lang/String;)Lnet/minecraft/network/chat/MutableComponent;
+      49: ldc           #144                // String spell.chronomancy.the_world_stop.potions
+      51: invokestatic  #141                // InterfaceMethod net/minecraft/network/chat/Component.translatable:(Ljava/lang/String;)Lnet/minecraft/network/chat/MutableComponent;
+      54: invokestatic  #146                // InterfaceMethod java/util/List.of:(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)Ljava/util/List;
+      57: areturn
+
+  public void onCast(net.minecraft.world.level.Level, int, net.minecraft.world.entity.LivingEntity, io.redspace.ironsspellbooks.api.spells.CastSource, io.redspace.ironsspellbooks.api.magic.MagicData);
+    Code:
+       0: aload_1
+       1: getfield      #152                // Field net/minecraft/world/level/Level.isClientSide:Z
+       4: ifne          62
+       7: aload_3
+       8: instanceof    #158                // class net/minecraft/server/level/ServerPlayer
+      11: ifeq          62
+      14: aload_3
+      15: checkcast     #158                // class net/minecraft/server/level/ServerPlayer
+      18: astore        6
+      20: aload         6
+      22: invokevirtual #160                // Method net/minecraft/server/level/ServerPlayer.isAlive:()Z
+      25: ifeq          62
+      28: aload_3
+      29: invokestatic  #113                // Method computeDurationTicks:(Lnet/minecraft/world/entity/LivingEntity;)I
+      32: istore        7
+      34: aload         6
+      36: aload_0
+      37: aload         4
+      39: iload         7
+      41: invokestatic  #164                // Method com/chronomancy/temporal/worldstop/GlobalTimeStopManager.tryStart:(Lnet/minecraft/server/level/ServerPlayer;Lio/redspace/ironsspellbooks/api/spells/AbstractSpell;Lio/redspace/ironsspellbooks/api/spells/CastSource;I)Z
+      44: istore        8
+      46: iload         8
+      48: ifne          62
+      51: aload         6
+      53: ldc           #170                // String spell.chronomancy.the_world_stop.already_stopped
+      55: invokestatic  #141                // InterfaceMethod net/minecraft/network/chat/Component.translatable:(Ljava/lang/String;)Lnet/minecraft/network/chat/MutableComponent;
+      58: iconst_1
+      59: invokevirtual #172                // Method net/minecraft/server/level/ServerPlayer.displayClientMessage:(Lnet/minecraft/network/chat/Component;Z)V
+      62: aload_0
+      63: aload_1
+      64: iload_2
+      65: aload_3
+      66: aload         4
+      68: aload         5
+      70: invokespecial #176                // Method io/redspace/ironsspellbooks/api/spells/AbstractSpell.onCast:(Lnet/minecraft/world/level/Level;ILnet/minecraft/world/entity/LivingEntity;Lio/redspace/ironsspellbooks/api/spells/CastSource;Lio/redspace/ironsspellbooks/api/magic/MagicData;)V
+      73: return
+
+  static {};
+    Code:
+       0: ldc           #182                // String chronomancy
+       2: ldc           #184                // String the_world_stop
+       4: invokestatic  #186                // Method net/minecraft/resources/ResourceLocation.fromNamespaceAndPath:(Ljava/lang/String;Ljava/lang/String;)Lnet/minecraft/resources/ResourceLocation;
+       7: putstatic     #106                // Field SPELL_RESOURCE:Lnet/minecraft/resources/ResourceLocation;
+      10: return
+}

@@ -1,0 +1,156 @@
+[
+  {
+    "class": "com.chronomancy.item.ChronoCurioEvents",
+    "jar": "chronomancy-1.0.3.jar",
+    "calls": [
+      "384: invokevirtual #582                // Method io/redspace/ironsspellbooks/api/magic/MagicData.setMana:(F)V"
+    ]
+  },
+  {
+    "class": "com.chronomancy.item.GeminatedRingEvents",
+    "jar": "chronomancy-1.0.3.jar",
+    "calls": [
+      "76: invokevirtual #57                 // Method io/redspace/ironsspellbooks/api/events/SpellOnCastEvent.getManaCost:()I"
+    ]
+  },
+  {
+    "class": "com.chronomancy.item.TimelessBookCasting",
+    "jar": "chronomancy-1.0.3.jar",
+    "calls": [
+      "50: invokevirtual #134                // Method io/redspace/ironsspellbooks/api/events/SpellOnCastEvent.getManaCost:()I",
+      "116: invokevirtual #213                // Method io/redspace/ironsspellbooks/api/spells/AbstractSpell.getManaCost:(I)I"
+    ]
+  },
+  {
+    "class": "com.chronomancy.mixin.PersonalTimeMagicManagerMixin",
+    "jar": "chronomancy-1.0.3.jar",
+    "calls": []
+  },
+  {
+    "class": "com.chronomancy.spell.AcceleratedZoneSpell",
+    "jar": "chronomancy-1.0.3.jar",
+    "calls": []
+  },
+  {
+    "class": "com.chronomancy.spell.RewindSpell",
+    "jar": "chronomancy-1.0.3.jar",
+    "calls": []
+  },
+  {
+    "class": "com.chronomancy.spell.TemporalStasisBeamSpell",
+    "jar": "chronomancy-1.0.3.jar",
+    "calls": []
+  },
+  {
+    "class": "com.chronomancy.spell.TheWorldStopSpell",
+    "jar": "chronomancy-1.0.3.jar",
+    "calls": []
+  },
+  {
+    "class": "com.chronomancy.spell.TimeDilationFieldSpell",
+    "jar": "chronomancy-1.0.3.jar",
+    "calls": []
+  },
+  {
+    "class": "com.chronomancy.spell.TimePiercingNeedleSpell",
+    "jar": "chronomancy-1.0.3.jar",
+    "calls": []
+  },
+  {
+    "class": "com.chronomancy.temporal.PersonalTimeMana",
+    "jar": "chronomancy-1.0.3.jar",
+    "calls": []
+  },
+  {
+    "class": "net.veroxuniverse.crystal_chronicles.item.curios.PrismaticSchoolRing",
+    "jar": "crystal_chronicles-0.1.4-alpha.jar",
+    "calls": [
+      "43: invokevirtual #396                // Method io/redspace/ironsspellbooks/api/magic/MagicData.setMana:(F)V"
+    ]
+  },
+  {
+    "class": "io.redspace.ironsspellbooks.api.magic.MagicData",
+    "jar": "irons_spellbooks-1.21.1-3.16.3.jar",
+    "calls": []
+  },
+  {
+    "class": "io.redspace.ironsspellbooks.api.spells.AbstractSpell",
+    "jar": "irons_spellbooks-1.21.1-3.16.3.jar",
+    "calls": [
+      "103: invokevirtual #481                // Method io/redspace/ironsspellbooks/api/events/SpellOnCastEvent.getManaCost:()I",
+      "118: invokevirtual #487                // Method io/redspace/ironsspellbooks/api/magic/MagicData.setMana:(F)V"
+    ]
+  },
+  {
+    "class": "io.redspace.ironsspellbooks.capabilities.magic.MagicManager",
+    "jar": "irons_spellbooks-1.21.1-3.16.3.jar",
+    "calls": [
+      "public static final int MANA_REGEN_TICKS;",
+      "24: getstatic     #25                 // Field io/redspace/ironsspellbooks/api/registry/AttributeRegistry.MANA_REGEN:Lnet/neoforged/neoforge/registries/DeferredHolder;",
+      "41: getstatic     #29                 // Field io/redspace/ironsspellbooks/config/ServerConfigs.MANA_REGEN_MULTIPLIER:Lnet/neoforged/neoforge/common/ModConfigSpec$ConfigValue;",
+      "70: invokevirtual #52                 // Method io/redspace/ironsspellbooks/api/magic/MagicData.setMana:(F)V",
+      "201: invokevirtual #283                // Method io/redspace/ironsspellbooks/api/spells/AbstractSpell.getManaCost:(I)I"
+    ]
+  },
+  {
+    "class": "io.redspace.ironsspellbooks.command.ManaCommand",
+    "jar": "irons_spellbooks-1.21.1-3.16.3.jar",
+    "calls": [
+      "25: invokevirtual #149                // Method io/redspace/ironsspellbooks/api/magic/MagicData.setMana:(F)V"
+    ]
+  },
+  {
+    "class": "io.redspace.ironsspellbooks.effect.GluttonyEffect",
+    "jar": "irons_spellbooks-1.21.1-3.16.3.jar",
+    "calls": [
+      "61: invokevirtual #68                 // Method io/redspace/ironsspellbooks/api/magic/MagicData.addMana:(F)V"
+    ]
+  },
+  {
+    "class": "io.redspace.ironsspellbooks.effect.InstantManaEffect",
+    "jar": "irons_spellbooks-1.21.1-3.16.3.jar",
+    "calls": [
+      "53: invokevirtual #67                 // Method io/redspace/ironsspellbooks/api/magic/MagicData.setMana:(F)V"
+    ]
+  },
+  {
+    "class": "io.redspace.ironsspellbooks.network.SyncManaPacket",
+    "jar": "irons_spellbooks-1.21.1-3.16.3.jar",
+    "calls": [
+      "4: invokestatic  #47                 // Method io/redspace/ironsspellbooks/player/ClientMagicData.setMana:(I)V"
+    ]
+  },
+  {
+    "class": "io.redspace.ironsspellbooks.player.ClientMagicData",
+    "jar": "irons_spellbooks-1.21.1-3.16.3.jar",
+    "calls": [
+      "5: invokevirtual #106                // Method io/redspace/ironsspellbooks/api/magic/MagicData.setMana:(F)V"
+    ]
+  },
+  {
+    "class": "io.redspace.ironsspellbooks.player.ClientSpellCastHelper",
+    "jar": "irons_spellbooks-1.21.1-3.16.3.jar",
+    "calls": []
+  },
+  {
+    "class": "io.redspace.ironsspellbooks.player.ServerPlayerEvents",
+    "jar": "irons_spellbooks-1.21.1-3.16.3.jar",
+    "calls": [
+      "185: invokevirtual #135                // Method io/redspace/ironsspellbooks/api/spells/AbstractSpell.getManaCost:(I)I",
+      "102: invokevirtual #713                // Method io/redspace/ironsspellbooks/api/magic/MagicData.setMana:(F)V"
+    ]
+  },
+  {
+    "class": "io.redspace.ironsspellbooks.spells.holy.CloudOfRegenerationSpell",
+    "jar": "irons_spellbooks-1.21.1-3.16.3.jar",
+    "calls": []
+  },
+  {
+    "class": "com.somake.somakespells.entity.RedEchoEntity",
+    "jar": "somakespells-1.0.9-fix.jar",
+    "calls": [
+      "81: invokevirtual #125                // Method io/redspace/ironsspellbooks/api/magic/MagicData.setMana:(F)V",
+      "75: getstatic     #182                // Field io/redspace/ironsspellbooks/api/registry/AttributeRegistry.MANA_REGEN:Lnet/neoforged/neoforge/registries/DeferredHolder;"
+    ]
+  }
+]

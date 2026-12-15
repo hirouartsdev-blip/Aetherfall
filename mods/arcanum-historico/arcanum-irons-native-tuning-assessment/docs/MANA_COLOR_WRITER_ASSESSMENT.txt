@@ -1,0 +1,109 @@
+ARCANUM — ESCRITA SERVER-SIDE DO RGB PESSOAL
+Data: 2026-10-11
+ATUALIZAÇÃO: a proposta de comandos manuais abaixo foi substituída pela direção humana de cor pessoal automática usando a paleta já existente. Consultar AUTO_COLOR_INTEGRATION.txt; este relatório permanece como histórico da auditoria anterior.
+Escopo: leitura. O dono da frente mana-color implementa os ajustes; o backend de tuning não deve se tornar dono do RGB.
+
+CONCLUSÃO
+O novo módulo já tem getter, setter e remoção persistentes por UUID. Na fonte examinada, não há entrada funcional de comando/UI/payload que chame esses setters em produção. O único consumidor conectado é a leitura feita no spawn da Fireball nativa.
+Um jogador sem RGB salvo/importado recebe OptionalInt.empty(): seu efeito fica com o visual nativo, sem cor pessoal inventada.
+Não foi encontrado provedor pessoal alternativo baseado em afinidade no Iron core ou skill-tree atual. Cores de escola do Iron são atributos da escola, não o RGB pessoal do jogador.
+
+1. API REAL EXISTENTE
+Arquivo:
+D:\ALTERAÇÕES DE MODS\mine magic\arcanum-irons-mana-color\src\main\java\dev\arcanum\irons\manacolor\ManaColorProfileStore.java
+Classe: dev.arcanum.irons.manacolor.ManaColorProfileStore extends SavedData implements ManaColorSource.
+
+public static ManaColorProfileStore get(MinecraftServer server) — linha 31
+- store do overworld, SavedData ID arcanum_mana_colors;
+- executa importLegacyColorOnce(server) antes de retornar.
+
+public OptionalInt colorFor(UUID casterId) — linha 38
+- UUID nulo ou não registrado retorna vazio;
+- não inicializa cor, não lê afinidade, não sorteia.
+
+public void setColor(UUID playerId, int rgb) — linha 45
+- rejeita UUID nulo;
+- ManaColorCache.checkRgb rejeita qualquer bit fora de 24-bit RGB;
+- grava colors[playerId] e chama setDirty().
+
+public void clearColor(UUID playerId) — linha 51
+- remove a cor e chama setDirty() quando uma entrada foi removida;
+- não cria cor substituta.
+
+Contrato de leitura:
+D:\ALTERAÇÕES DE MODS\mine magic\arcanum-irons-mana-color\src\main\java\dev\arcanum\irons\manacolor\ManaColorSource.java
+OptionalInt colorFor(UUID casterId).
+
+Validação:
+D:\ALTERAÇÕES DE MODS\mine magic\arcanum-irons-mana-color\src\main\java\dev\arcanum\irons\manacolor\ManaColorCache.java:32
+Aceita 0x000000 até 0xFFFFFF inclusive. Rejeita ARGB e valores negativos. Não converter entrada inválida com & 0xFFFFFF.
+
+2. WRITER MÍNIMO PROPOSTO — NÃO IMPLEMENTADO NESTA AUDITORIA
+O dono mana-color pode acrescentar um comando próprio, registrado no RegisterCommandsEvent pelo integrador:
+/arcanum cor_mana definir <hex>
+/arcanum cor_mana limpar
+/arcanum cor_mana consultar
+
+<hex> é uma escolha humana explícita de seis dígitos RGB, por exemplo FF85CC. Validar a sintaxe e o intervalo antes de gravar; não usar cor de escola, afinidade ou um sorteio como substituto.
+Definir usa exclusivamente o jogador da conexão/CommandSourceStack.getPlayerOrException(), obtendo player.getUUID() no servidor. Não aceitar um UUID de destinatário enviado pelo cliente para essa rota pessoal.
+Gravação concreta mínima:
+ManaColorProfileStore.get(player.getServer()).setColor(player.getUUID(), rgb);
+Remoção concreta mínima:
+ManaColorProfileStore.get(player.getServer()).clearColor(player.getUUID());
+Essas chamadas devem ocorrer na thread principal do servidor. Um handler de rede opcional deve usar context.enqueueWork e a identidade de context.player().
+O store já chama setDirty(); não é preciso criar um segundo SavedData, reserva de mana, escritor de NBT manual ou writer no backend.
+
+O comando é a menor entrada completa para jogadores novos e usuários que só possuem scroll, sem exigir um grimório ajustável. Uma UI futura pode usar o mesmo serviço do dono mana-color. Se houver payload, transmitir apenas SET/CLEAR + RGB validado; a identidade vem do servidor. Confirmação de estado ao usuário só após aceitar a gravação.
+API pública opcional para conectar um futuro perfil oficial: applyPersonalColor(ServerPlayer player, int rgb) / clearPersonalColor(ServerPlayer player), delegando aos métodos existentes. Essa API não atribui uma cor por conta própria.
+
+3. BOOK + SCROLL NATIVOS — HOOK EXISTENTE
+Arquivo:
+D:\ALTERAÇÕES DE MODS\mine magic\arcanum-irons-mana-color\src\main\java\dev\arcanum\irons\mixin\manacolor\NativeFireballSpellManaColorMixin.java:40
+O redirect de FireballSpell.onCast lê ManaColorProfileStore pelo UUID real do caster e captura o RGB antes de addFreshEntity.
+Exige MagicFireball exata, tipo nativo MAGIC_FIREBALL, owner == caster e ServerLevel; não filtra CastSource e não lê tuning do livro.
+Portanto o mesmo ponto atende a Fireball nativa lançada por livro e scroll, desde que a entrada do jogador exista no store e os mixins estejam integrados/registrados.
+O setter proposto deve mudar lançamentos futuros. Projéteis já lançados preservam seu snapshot por conjuração.
+
+Sincronização existente:
+D:\ALTERAÇÕES DE MODS\mine magic\arcanum-irons-mana-color\src\main\java\dev\arcanum\irons\mixin\manacolor\AbstractMagicProjectileManaColorMixin.java
+- writeSpawnData/readSpawnData acrescentam presença + UUID do owner + RGB;
+- addAdditionalSaveData/readAdditionalSaveData armazenam ArcanumManaCastColor no NBT da entidade;
+- entrada inválida ou ausência de snapshot remove a cor opcional, preservando o visual nativo.
+Não é necessário mandar um preço, uma cor por escola ou um lookup de jogador local para a renderização desse projétil: seu snapshot já acompanha a entidade.
+ManaColorCache é uma classe de cache; nenhum payload de perfil ou bootstrap que a alimenta foi encontrado no módulo examinado. Não confundir sua existência com uma entrada de edição funcional.
+
+4. BUG CONCRETO NA IMPORTAÇÃO LEGADA
+ManaColorProfileStore.importLegacyColorOnce lê NbtIo.readCompressed(legacyFile, ...), depois chama importLegacyColorFields(oldRoot) diretamente. importLegacyColorFields procura players no compound recebido.
+Um arquivo SavedData legado real foi lido sem alterar seu conteúdo:
+D:\ALTERAÇÕES DE MODS\mine magic\arcanum-visual-bridge\runs\visual-smoke\saves\arcanum-progression-smoke-68189935-7e53-4ab3-aa8e-4323678d55c9\data\arcanum_mana_origins.dat
+Cabeçalho observado: root NBT CompoundTag (tipo 10, nome vazio); primeiro filho CompoundTag (tipo 10) chamado data. Os campos do SavedData estão dentro desse envelope data.
+Assim, na forma atual, um .dat nativo encapsulado não apresenta players na raiz externa: a importação fica vazia e, mesmo assim, legacyColorImported é marcado true.
+
+Correção mínima do dono: passar oldRoot.getCompound("data") quando data for um compound, aceitando também o formato sem envelope para compatibilidade. Importar somente UUID + color válido; putIfAbsent já preserva escolhas novas existentes.
+Se uma versão defeituosa já salvou legacyColorImported=true, só corrigir a leitura não provoca nova tentativa nesse mundo. O dono precisa tratar a versão da migração/estado de importação com preservação das cores já escolhidas; não resetar o perfil inteiro nem inventar uma cor faltante.
+
+5. O QUE EXISTE NO LEGADO / O QUE NÃO EXISTE NO NOVO CORE
+Legado:
+D:\ALTERAÇÕES DE MODS\mine magic\arcanum-visual-bridge\src\main\java\dev\arcanum\visualbridge\progression\ManaOrigin.java
+O record possui color e affinity separados. roll escolhe os dois separadamente; isso não autoriza recriar uma identidade aleatória no novo módulo.
+D:\ALTERAÇÕES DE MODS\mine magic\arcanum-visual-bridge\src\main\java\dev\arcanum\visualbridge\progression\ManaOrigins.java
+SavedData arcanum_mana_origins persiste player, color, affinity e outros campos. É dependente de Ars para criar novos perfis.
+D:\ALTERAÇÕES DE MODS\mine magic\arcanum-visual-bridge\src\main\java\dev\arcanum\visualbridge\progression\DebugController.java:46
+Uma seleção humana de swatch (DebugActionPayload action 1) atualiza ManaOrigin.color. A entrada exige operador com a bússola antiga, depende de Ars e não chama o novo ManaColorProfileStore.
+D:\ALTERAÇÕES DE MODS\mine magic\arcanum-visual-bridge\src\main\java\dev\arcanum\visualbridge\client\DebugScreen.java:75
+Botões existentes enviam índices da paleta antiga; não são uma UI migrada no core Iron.
+
+Novo core auditado:
+D:\ALTERAÇÕES DE MODS\mine magic\arcanum-irons-core\src\main\java\dev\arcanum\irons\command\ArcanumCommands.java
+Registra apenas arcanum testar fireball na fonte examinada. Não contém definição/remoção/consulta de RGB.
+Não foram encontrados callers de produção de ManaColorProfileStore.setColor ou clearColor em src/main dos novos módulos examinados; os exemplos de setColor encontrados estão no arquivo de teste do módulo e não alimentam jogadores reais.
+SchoolType.getTargetingColor e cores de texto em SchoolRegistry do Iron descrevem escolas. Não são um perfil RGB pessoal por UUID.
+
+PRIORIDADE PARA O DONO
+1. Corrigir o envelope da migração e preservar entradas novas.
+2. Conectar a entrada humana SET/CLEAR ao setter existente no servidor.
+3. Integrar registro do comando e mixins pelo dono do core.
+4. Declarar sem ambiguidade: fonte de cor é perfil pessoal persistente/importado ou escolha explícita. Sem fonte, snapshot ausente e visual nativo.
+
+LIMITES
+Somente este relatório foi escrito. Nenhum módulo estrangeiro/core/perfil foi editado. Nenhum teste, build ou jogo executado. A leitura comprova o caminho de código e o formato do arquivo antigo; não comprova funcionamento dentro do Minecraft.

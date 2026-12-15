@@ -33,6 +33,7 @@ public final class LivingWorld {
 
     public LivingWorld(IEventBus modBus, ModContainer container) {
         container.registerConfig(ModConfig.Type.SERVER, LweConfig.SPEC);
+        container.registerConfig(ModConfig.Type.SERVER, dev.aetherfall.lwe.beast.BeastConfig.SPEC, "livingworld-beasts-server.toml");
         LweEntities.register(modBus);
         dev.aetherfall.lwe.block.LweBlocks.register(modBus);
         modBus.addListener((ModConfigEvent.Reloading e) -> {
@@ -67,6 +68,7 @@ public final class LivingWorld {
             bus.addListener((ServerStoppedEvent e) -> dev.aetherfall.lwe.ship.aero.AeroShips.clear());
         }
         bus.addListener((ServerStartingEvent e) -> LweServer.start(e.getServer()));
+        dev.aetherfall.lwe.beast.BeastWorld.init(bus); // feras do Ice and Fire (opcional)
         // Depois de um /reload (jogador nulo) as receitas novas já estão no servidor.
         bus.addListener((OnDatapackSyncEvent e) -> {
             if (e.getPlayer() == null) LweServer.get().ifPresent(LweServer::rebuildFoodBook);

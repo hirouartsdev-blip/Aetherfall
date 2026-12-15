@@ -1,0 +1,571 @@
+{
+  "format_version": "1.12.0",
+  "minecraft:geometry": [
+    {
+      "description": {
+        "identifier": "geometry.arcanum.lightning_robe_hat",
+        "texture_width": 96,
+        "texture_height": 96,
+        "visible_bounds_width": 3,
+        "visible_bounds_height": 6,
+        "visible_bounds_offset": [
+          0,
+          2.25,
+          0
+        ]
+      },
+      "bones": [
+        {
+          "name": "bipedHead",
+          "pivot": [
+            0,
+            24,
+            0
+          ]
+        },
+        {
+          "name": "armorHead",
+          "parent": "bipedHead",
+          "pivot": [
+            0,
+            24,
+            0
+          ]
+        },
+        {
+          "name": "dyeHat1",
+          "parent": "armorHead",
+          "pivot": [
+            0,
+            30.5,
+            -5
+          ],
+          "rotation": [
+            -5,
+            0,
+            7
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -8.0,
+                30.5,
+                -8.0
+              ],
+              "size": [
+                16,
+                0,
+                16
+              ],
+              "inflate": 0.001,
+              "uv": {
+                "up": {
+                  "uv": [
+                    60,
+                    78
+                  ],
+                  "uv_size": [
+                    18,
+                    18
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    78,
+                    96
+                  ],
+                  "uv_size": [
+                    18,
+                    -18
+                  ]
+                }
+              }
+            },
+            {
+              "origin": [
+                -5,
+                30.5,
+                -5
+              ],
+              "size": [
+                10,
+                4,
+                10
+              ],
+              "uv": [
+                56,
+                64
+              ]
+            }
+          ]
+        },
+        {
+          "name": "belt",
+          "parent": "dyeHat1",
+          "pivot": [
+            0,
+            30.5,
+            5
+          ],
+          "rotation": [
+            -2.5,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -5,
+                30.75,
+                -5
+              ],
+              "size": [
+                10,
+                3,
+                10
+              ],
+              "inflate": 0.25,
+              "uv": [
+                56,
+                51
+              ]
+            }
+          ]
+        },
+        {
+          "name": "dyeHat2",
+          "parent": "dyeHat1",
+          "pivot": [
+            0,
+            34.5,
+            -3.5
+          ],
+          "rotation": [
+            -5,
+            0,
+            14
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -3,
+                34.5,
+                -3.5
+              ],
+              "size": [
+                6,
+                6,
+                7
+              ],
+              "uv": {
+                "east": {
+                  "uv": [
+                    37,
+                    68
+                  ],
+                  "uv_size": [
+                    7,
+                    6
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    50,
+                    68
+                  ],
+                  "uv_size": [
+                    7,
+                    6
+                  ]
+                },
+                "north": {
+                  "uv": [
+                    44,
+                    68
+                  ],
+                  "uv_size": [
+                    6,
+                    6
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    57,
+                    68
+                  ],
+                  "uv_size": [
+                    6,
+                    6
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    44,
+                    61
+                  ],
+                  "uv_size": [
+                    6,
+                    7
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    50,
+                    68
+                  ],
+                  "uv_size": [
+                    6,
+                    -7
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "dyeHat3",
+          "parent": "dyeHat2",
+          "pivot": [
+            0,
+            40.5,
+            -2
+          ],
+          "rotation": [
+            -14,
+            0,
+            18
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -2,
+                40.5,
+                -2
+              ],
+              "size": [
+                4,
+                5,
+                4
+              ],
+              "uv": {
+                "east": {
+                  "uv": [
+                    44,
+                    90
+                  ],
+                  "uv_size": [
+                    4,
+                    6
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    52,
+                    90
+                  ],
+                  "uv_size": [
+                    4,
+                    6
+                  ]
+                },
+                "north": {
+                  "uv": [
+                    48,
+                    90
+                  ],
+                  "uv_size": [
+                    4,
+                    6
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    56,
+                    90
+                  ],
+                  "uv_size": [
+                    4,
+                    6
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    48,
+                    86
+                  ],
+                  "uv_size": [
+                    4,
+                    4
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    52,
+                    90
+                  ],
+                  "uv_size": [
+                    4,
+                    -4
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "elementAccessory.gold.NativeBoltPin",
+          "parent": "dyeHat1",
+          "pivot": [
+            0,
+            24,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -0.8,
+                32,
+                -5.9
+              ],
+              "size": [
+                0.5,
+                2,
+                0.3
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    96,
+                    96
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    96,
+                    96
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    96,
+                    96
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    96,
+                    96
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    96,
+                    96
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    96,
+                    96
+                  ]
+                }
+              },
+              "rotation": [
+                0,
+                0,
+                20
+              ],
+              "pivot": [
+                -0.8,
+                32,
+                -5.9
+              ]
+            },
+            {
+              "origin": [
+                -0.6,
+                31.7,
+                -5.95
+              ],
+              "size": [
+                1.6,
+                0.5,
+                0.3
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    96,
+                    96
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    96,
+                    96
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    96,
+                    96
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    96,
+                    96
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    96,
+                    96
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    96,
+                    96
+                  ]
+                }
+              }
+            },
+            {
+              "origin": [
+                0.4,
+                30.3,
+                -5.9
+              ],
+              "size": [
+                0.5,
+                2,
+                0.3
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    96,
+                    96
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    96,
+                    96
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    96,
+                    96
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    96,
+                    96
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    96,
+                    96
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    96,
+                    96
+                  ]
+                }
+              },
+              "rotation": [
+                0,
+                0,
+                20
+              ],
+              "pivot": [
+                0.4,
+                30.3,
+                -5.9
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
