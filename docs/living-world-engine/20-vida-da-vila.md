@@ -84,6 +84,36 @@ acelerado (~30 ticks por segundo).
 - 3 Pillagers do Forte Negro morreram juntos numa explosão de creeper logo depois da fundação (à noite).
 - A troca de madeira não chegou a ser necessária: havia carvalho-escuro na região; faltava quem cortasse.
 
+## Rodadas 2 e 3 (3 dias + 1,5 dia, com as correções)
+
+- Vau das Pedras terminou a primeira casa, a do pescador ficou em 318/323 e a casa média chegou a 216/530; formou o
+  primeiro **casal**, teve **dia de feira** e **festa de colheita farta**. Para virar Aldeia só falta a plantação.
+- Forte Negro passou de 0 para 128/153 na casa (o grupo agora desiste de minas sem caminho).
+- Parados sem motivo: 3 casos em 1,5 dia (antes ~12 por dia). Na água: 7 casos (antes ~20 por dia).
+- Achado e corrigido: corpos nasciam e sumiam sem parar (8.910 em 3 dias) porque o surgimento media a distância no
+  chão e a remoção media em 3D (jogador voando alto ou minerando fundo). Agora as duas usam a mesma régua: 11 corpos
+  criados num dia.
+- Achado e corrigido: o corte de árvores **carregava chunks** ao examinar uma árvore cuja copa passava para um
+  chunk descarregado (travamento de até 6,5 s). Agora confere antes de ler, e não reexamina árvores de madeira que a
+  vila não quer.
+
+## Desempenho (item 1.8)
+
+Medido em 2026-12-15 no servidor com o pack inteiro (248 mods, 4 núcleos), 3 jogadores de teste, 4 povoados, 27 NPCs,
+1 dia de jogo acelerado (`/lwe diag`):
+
+| O quê | Número |
+|---|---|
+| Tempo médio do mod por tick | **0,05 ms** (meta: abaixo de 5 ms) |
+| Pior tick do mod | 65 ms (uma vez, ao derrubar uma árvore grande) |
+| Corte de árvores | 0,48 ms por chamada (antes 4,7 ms) |
+| Corpos (NPCs perto de jogador) | 0,08 ms por chamada |
+| Levantamento da região | 1,5 ms por chamada, 281 chamadas no dia |
+| Save do mod | 4,6 ms, 9 KB |
+
+Ainda não medido: 10 jogadores reais, 20 povoados e 3 naves ao mesmo tempo (a máquina de teste tem 4 núcleos e o
+pack sozinho já fica no limite com 3 jogadores gerando terreno).
+
 ## Comandos novos (administrador)
 
 | Comando | O que faz |
