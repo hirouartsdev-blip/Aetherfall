@@ -33,14 +33,14 @@ Tudo que o mod guarda fica dentro do mundo:
 | Onde | O que é |
 |---|---|
 | `<mundo>/data/livingworld.dat` | NPCs, memórias, boatos, vilas, obras, estoques, guerras |
-| `<mundo>/serverconfig/livingworld-server.toml` | configuração deste mundo |
+| `config/livingworld-server.toml` (pasta do servidor) | configuração |
 
 Para voltar o teste do zero, apague o mundo de teste. Para guardar um momento, copie a pasta do mundo
 com o servidor desligado.
 
 ## 3. Configuração para 10 jogadores
 
-O arquivo `<mundo>/serverconfig/livingworld-server.toml` aparece na primeira vez que o mundo liga.
+O arquivo `config/livingworld-server.toml` (na pasta do servidor, não na do mundo) aparece na primeira vez que o servidor liga.
 Os valores padrão já foram pensados para até 10 jogadores. Os mais importantes:
 
 | Seção · opção | Padrão | O que faz |
