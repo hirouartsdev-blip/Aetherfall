@@ -27,6 +27,11 @@ public final class CombatState {
     public boolean flank, flankDone;
     /** Lutou há pouco (até este tick): não esquece o inimigo a 40 blocos e vai atrás de quem sobrou. */
     public long battleUntil;
+    /**
+     * Postura mandada (encenação: "esta vila defende, aquele bando ataca"). Sem ela, o grupo decide pelo lugar: em
+     * casa defende, na terra do inimigo ataca, longe de tudo é encontro.
+     */
+    @Nullable public dev.aetherfall.lwe.sim.combat.Posture postureOrder;
 
     // ---- besteiro do grupo
     int charge, recover;
@@ -44,6 +49,9 @@ public final class CombatState {
     @Nullable public String aimPart;
     public Vec3 aimError = Vec3.ZERO;
     public int castTicks, chargeWanted = -1;
+    /** Mago: última bênção/cura em aliado; aliado escolhido para o reforço desta magia. */
+    public long lastSupport = -10_000;
+    @Nullable public LivingEntity supportAim;
 
     // ---- Ogro
     long lastCharge = -10_000;

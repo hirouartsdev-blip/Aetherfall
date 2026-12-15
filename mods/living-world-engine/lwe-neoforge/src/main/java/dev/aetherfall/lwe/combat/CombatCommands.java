@@ -16,6 +16,8 @@ import net.minecraft.network.chat.Component;
  *   <li>{@code /lwe combat stage battle} — 10 espadachins com escudo e 5 atiradores de cada lado;</li>
  *   <li>{@code /lwe combat stage magos} — a mesma batalha a 50 blocos, com um mago golemante (Villager) e um do
  *       Zoltraak (Pillager);</li>
+ *   <li>{@code /lwe combat stage cerco} — a mesma batalha, mas os Pillagers atacam a vila: os Villagers seguram a
+ *   posição e esperam; {@code ataque} — o contrário (os Villagers vão ao posto Pillager);</li>
  *   <li>{@code /lwe combat stage clear} — apaga a encenação e devolve a diplomacia.</li>
  * </ul>
  * Só para mundo de teste: a encenação põe as facções em guerra até o {@code clear}.
@@ -31,6 +33,8 @@ public final class CombatCommands {
                         .then(Commands.literal("goblins").executes(c -> stage(c, true)))
                         .then(Commands.literal("battle").executes(c -> stage(c, null)))
                         .then(Commands.literal("magos").executes(CombatCommands::mages))
+                        .then(Commands.literal("cerco").executes(c -> siege(c, dev.aetherfall.lwe.sim.combat.Posture.DEFEND)))
+                        .then(Commands.literal("ataque").executes(c -> siege(c, dev.aetherfall.lwe.sim.combat.Posture.ATTACK)))
                         .then(Commands.literal("clear").executes(CombatCommands::clear)))));
     }
 
@@ -64,6 +68,20 @@ public final class CombatCommands {
         var sides = CombatStage.battle(src.getLevel(), center, true);
         int n = sides.stream().mapToInt(s -> s.bodies().size()).sum();
         src.sendSuccess(() -> Component.literal("Encenação com magos: " + n + " lutadores. Use /lwe combat stage clear para apagar."), true);
+        return n;
+    }
+
+    /** Cerco (a vila defende) ou ataque (a vila vai ao posto Pillager); com os magos. */
+    private static int siege(CommandContext<CommandSourceStack> c, dev.aetherfall.lwe.sim.combat.Posture villagers) {
+        var src = c.getSource();
+        var pos = src.getPosition();
+        double yaw = Math.toRadians(src.getRotation().y);
+        var center = CombatStage.ground(src.getLevel(), pos.x - Math.sin(yaw) * 16, pos.z + Math.cos(yaw) * 16);
+        var sides = CombatStage.battle(src.getLevel(), center, true, villagers);
+        int n = sides.stream().mapToInt(s -> s.bodies().size()).sum();
+        String who = villagers == dev.aetherfall.lwe.sim.combat.Posture.DEFEND ? "os Pillagers atacam, a vila defende"
+                : "a vila ataca, o posto Pillager defende";
+        src.sendSuccess(() -> Component.literal("Encenação (" + who + "): " + n + " lutadores. Use /lwe combat stage clear para apagar."), true);
         return n;
     }
 

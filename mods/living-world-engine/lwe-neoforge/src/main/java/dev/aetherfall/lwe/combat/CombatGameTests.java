@@ -337,8 +337,9 @@ public final class CombatGameTests {
                 .thenWaitUntil(() -> {
                     var id = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(champ.getMainHandItem().getItem());
                     h.assertTrue(id.getNamespace().equals("simplyswords"), "Campeão sem arma do Simply Swords: " + id);
-                    h.assertTrue(java.util.List.of("stars_edge", "sunfire", "hearthflame", "frostfall").contains(id.getPath()),
-                            "Campeão Villager devia ter arma única nobre: " + id);
+                    h.assertTrue(!id.getPath().matches("^(iron|gold|diamond|netherite|runic)_.*")
+                            && dev.aetherfall.lwe.compat.SimplySwordsCompat.DARK.stream().noneMatch(id.getPath()::contains),
+                            "Campeão Villager devia ter arma única de luz/fogo/gelo/tempestade: " + id);
                     var vid = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(vet.getMainHandItem().getItem()).getPath();
                     h.assertTrue(vid.startsWith("diamond_"), "veterano numa Cidade: arma de diamante do Simply Swords: " + vid);
                     var bid = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(brute.getMainHandItem().getItem()).getPath();
@@ -353,5 +354,37 @@ public final class CombatGameTests {
                         "a habilidade da arma deu erro (ver o log) e foi desligada"))
                 .thenExecute(sc::done)
                 .thenSucceed();
+    }
+
+    /**
+     * Cerco: os Pillagers atacam, a vila defende. Os Villagers formam a parede e ficam no lugar; os Pillagers é que
+     * andam até eles.
+     */
+    @GameTest(template = "arena", timeoutTicks = 500, batch = "combat_thevillageholdswhilepillagerscome")
+    public static void theVillageHoldsWhilePillagersCome(GameTestHelper h) {
+        Scene sc = Scene.of(h);
+        CombatStage.war(CombatStage.GUILD, CombatStage.LEGION, h.getLevel().getGameTime());
+        Settlement v = sc.camp(CombatStage.GUILD), p = sc.camp(CombatStage.LEGION);
+        List<CivilianBody> vs = new ArrayList<>(), ps = new ArrayList<>();
+        for (int i = 0; i < 4; i++) vs.add(sc.fighter(v, VILLAGER, "guard", 5, 11 + i * 3, false));
+        for (int i = 0; i < 4; i++) ps.add(sc.fighter(p, ILLAGER, "soldier", 27, 11 + i * 3, false));
+        for (CivilianBody c : vs) c.combat.postureOrder = dev.aetherfall.lwe.sim.combat.Posture.DEFEND;
+        for (CivilianBody c : ps) c.combat.postureOrder = dev.aetherfall.lwe.sim.combat.Posture.ATTACK;
+        double v0 = vs.stream().mapToDouble(CivilianBody::getX).average().orElse(0);
+        double p0 = ps.stream().mapToDouble(CivilianBody::getX).average().orElse(0);
+        h.runAfterDelay(20, () -> CombatStage.engageAll(vs, ps));
+        double[] worst = {0};
+        h.succeedWhen(() -> {
+            double vx = vs.stream().filter(CivilianBody::isAlive).mapToDouble(CivilianBody::getX).average().orElse(v0);
+            double px = ps.stream().filter(CivilianBody::isAlive).mapToDouble(CivilianBody::getX).average().orElse(p0);
+            // A vila não saiu do lugar (nunca mais que 3 blocos à frente de onde estava; uma vez fora, o teste falha).
+            worst[0] = Math.max(worst[0], vx - v0);
+            h.assertTrue(worst[0] <= 3, "a vila saiu da posição: " + worst[0]);
+            h.assertTrue(vs.stream().anyMatch(c -> c.combat.shape == Formation.LINE || c.combat.shape == Formation.TESTUDO),
+                    "a vila não formou: " + vs.stream().map(c -> c.combat.shape.name()).toList());
+            // Os Pillagers andaram até a vila.
+            h.assertTrue(p0 - px > 10, "os Pillagers não vieram: andaram " + (p0 - px));
+            sc.done();
+        });
     }
 }

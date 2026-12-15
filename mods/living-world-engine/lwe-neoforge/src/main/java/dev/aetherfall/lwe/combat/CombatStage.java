@@ -187,6 +187,20 @@ public final class CombatStage {
      * Zoltraak (raio do Aether Golems). Precisa do Iron's Spells e do Aether Golems; sem eles, os magos usam o que têm.
      */
     public static List<Side> battle(ServerLevel level, Vec3 center, boolean mages) {
+        return battle(level, center, mages, dev.aetherfall.lwe.sim.combat.Posture.MEET);
+    }
+
+    /**
+     * A batalha com postura: {@code villagers} é o que os Villagers fazem; os Pillagers fazem o contrário. DEFEND: a vila
+     * segura a posição e os Pillagers vêm (cerco); ATTACK: os Villagers vão ao posto Pillager; MEET: encontro, os dois
+     * avançam.
+     */
+    public static List<Side> battle(ServerLevel level, Vec3 center, boolean mages, dev.aetherfall.lwe.sim.combat.Posture villagers) {
+        var pillagers = switch (villagers) {
+            case DEFEND -> dev.aetherfall.lwe.sim.combat.Posture.ATTACK;
+            case ATTACK -> dev.aetherfall.lwe.sim.combat.Posture.DEFEND;
+            case MEET -> dev.aetherfall.lwe.sim.combat.Posture.MEET;
+        };
         sweep(level, center);
         lastCenter = center;
         lastLevel = level;
@@ -211,6 +225,7 @@ public final class CombatStage {
             for (int i = 0; i < 5; i++)
                 out.add(fighter(level, home, species, shooter, ground(level, center.x + dir * 31.5, center.z + (i - 2) * 2.5), 0, true));
             if (mages) out.add(mage(level, home, side == 0, ground(level, center.x + dir * 28.5, center.z + 6)));
+            for (CivilianBody c : out) c.combat.postureOrder = side == 0 ? villagers : pillagers;
         }
         hold(level, vs, ps, 60);
         return List.of(new Side(v, vs), new Side(p, ps));

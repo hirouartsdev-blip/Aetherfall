@@ -5,6 +5,7 @@ import dev.aetherfall.lwe.combat.CombatState;
 import dev.aetherfall.lwe.entity.CivilianBody;
 import dev.aetherfall.lwe.sim.combat.CombatStyle;
 import dev.aetherfall.lwe.sim.combat.Formation;
+import dev.aetherfall.lwe.sim.combat.Posture;
 import dev.aetherfall.lwe.sim.combat.Tactics;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -54,8 +55,16 @@ public final class SquadManager {
         String leaderName = "";
         /** Esperando atrás do golem aliado. */
         boolean reserve;
+        /** Última zona de magia e última presa avisadas (para o líder gritar uma vez só). */
+        @Nullable Object zoneSeen, preySeen;
         /** Passaram pelo golem: a reserva luta pelo menos até aqui (sem ficar trocando de ordem). */
         long passedUntil;
+        /** Defende, ataca ou é encontro; {@link #hold}: onde a defesa segura; {@link #sally}: a defesa saiu para cima. */
+        @Nullable Posture posture;
+        @Nullable Vec3 hold;
+        boolean sally;
+        /** O maior peso de inimigos visto nesta postura (para saber quando o ataque quebrou). */
+        double enemyPeak;
     }
 
     private static final Map<ServerLevel, Map<UUID, Memo>> MEMOS = new WeakHashMap<>();
@@ -168,7 +177,49 @@ public final class SquadManager {
             memo.reserve = reserve;
             memo.anchor = null;
         }
-        Formation wanted = memo.brokenUntil > now ? Formation.NONE : reserve ? Formation.LINE : Tactics.choose(style, sit);
+        // Magos do grupo: presa marcada (preso, gelado, lento) → todos nela; magia de área para cair perto do inimigo →
+        // a linha espera (não avança para dentro dela).
+        var faction = leader.persona().flatMap(p -> p.faction()).orElseThrow();
+        dev.aetherfall.lwe.combat.MagicZones.Prey prey = dev.aetherfall.lwe.combat.MagicZones.prey(level, faction);
+        if (prey != null && prey.target().distanceToSqr(c0) > SCAN * SCAN) prey = null;
+        if (prey != null && prey != memo.preySeen) {
+            memo.preySeen = prey;
+            shout(level, leader, style == CombatStyle.AGGRESSIVE, "Ele está preso! Todos nele!");
+        }
+        dev.aetherfall.lwe.combat.MagicZones.Zone zoneAhead = dev.aetherfall.lwe.combat.MagicZones.near(level, faction, threatMean, 6);
+        if (zoneAhead != null && zoneAhead != memo.zoneSeen && !reserve) {
+            memo.zoneSeen = zoneAhead;
+            shout(level, leader, style == CombatStyle.AGGRESSIVE, "Esperem a magia cair!");
+        }
+        // Defende, ataca ou encontro. Quem defende forma no lugar e espera; sai para cima quando o ataque quebra.
+        Posture posture = posture(level, group, leader, faction, c0, threats.size());
+        int enemyMelee = threats.size() - rangedThreats;
+        double weight = Posture.weight(enemyMelee, rangedThreats);
+        if (posture != memo.posture) {
+            if (memo.posture != null || posture != Posture.MEET)
+                shout(level, leader, style == CombatStyle.AGGRESSIVE, switch (posture) {
+                    case DEFEND -> "Segurem a posição! Deixem eles virem!";
+                    case ATTACK -> "Avançar! Em formação!";
+                    case MEET -> "Formem! Vamos ao encontro deles!";
+                });
+            memo.posture = posture;
+            memo.sally = false;
+            memo.enemyPeak = 0;
+            memo.hold = posture == Posture.DEFEND ? c0 : null;
+            memo.anchor = null;
+        }
+        memo.enemyPeak = Math.max(memo.enemyPeak, weight);
+        if (posture == Posture.DEFEND && !memo.sally && Posture.sally(group.size(), enemyMelee, rangedThreats, memo.enemyPeak)) {
+            memo.sally = true;
+            memo.anchor = null;
+            shout(level, leader, style == CombatStyle.AGGRESSIVE, "Eles quebraram! Atrás deles!");
+        }
+        final Vec3 hold = posture == Posture.DEFEND && !memo.sally ? memo.hold : null;
+        Formation wanted = memo.brokenUntil > now ? Formation.NONE : reserve ? Formation.LINE
+                : prey != null && !dev.aetherfall.lwe.combat.GolemSupport.isGolem(prey.target())
+                        && (hold == null || prey.target().position().distanceTo(hold) <= Posture.DEFEND_REACH + 4) ? Formation.WEDGE : Tactics.choose(style, sit);
+        // Quem segura o lugar não sai para cercar ninguém longe da linha.
+        if (hold != null && wanted == Formation.WEDGE && nearest(threats, hold).position().distanceTo(hold) > Posture.DEFEND_REACH + 4) wanted = Formation.LINE;
         Formation shape = Tactics.keep(memo.shape, wanted, (int) (now - memo.since));
         if (shape != memo.shape) {
             memo.since = now;
@@ -181,18 +232,19 @@ public final class SquadManager {
             return;
         }
         // Ponto e frente da formação.
-        LivingEntity focus = isolated != null ? isolated : leader.getTarget() != null && leader.getTarget().isAlive() ? leader.getTarget()
+        final dev.aetherfall.lwe.combat.MagicZones.Prey preyNow = prey;
+        LivingEntity focus = preyNow != null ? preyNow.target() : isolated != null ? isolated : leader.getTarget() != null && leader.getTarget().isAlive() ? leader.getTarget()
                 : nearest(threats, center);
         // Só sobraram atiradores: o cerco vai no atirador mais perto.
         if (shape == Formation.WEDGE && rangedThreats == threats.size()) focus = nearest(threats, center);
-        Vec3 anchor = memo.anchor != null ? memo.anchor : center;
+        Vec3 anchor = hold != null ? hold : memo.anchor != null ? memo.anchor : center;
         double facing;
         switch (shape) {
             case LINE -> {
                 // A parede anda devagar até o inimigo (até 3 blocos dele) e para: quem chega bate no escudo.
                 LivingEntity near = nearest(threats, anchor);
                 Vec3 to = near.position().subtract(anchor).multiply(1, 0, 1);
-                double d = to.length(), step = style == CombatStyle.DISCIPLINED ? 0.5 : 0.9;
+                double d = to.length(), step = zoneAhead != null || hold != null ? 0 : style == CombatStyle.DISCIPLINED ? 0.5 : 0.9; // espera a magia / segura
                 if (d > 3.0) anchor = anchor.add(to.normalize().scale(Math.min(step, d - 3.0)));
                 facing = Math.atan2(threatMean.z - anchor.z, threatMean.x - anchor.x);
             }
@@ -202,7 +254,7 @@ public final class SquadManager {
                 LivingEntity near = nearest(threats, anchor);
                 Vec3 to = near.position().subtract(anchor).multiply(1, 0, 1);
                 double d = to.length();
-                if (d > 3.0) anchor = anchor.add(to.normalize().scale(Math.min(0.35, d - 3.0)));
+                if (d > 3.0 && hold == null) anchor = anchor.add(to.normalize().scale(Math.min(0.35, d - 3.0)));
                 facing = Math.atan2(threatMean.z - anchor.z, threatMean.x - anchor.x);
             }
             case WEDGE -> {
@@ -257,7 +309,7 @@ public final class SquadManager {
         // Flanco (Pillager em linha): os das pontas da linha dão a volta e batem de lado.
         java.util.Set<CivilianBody> flank = new java.util.HashSet<>();
         int melee = (int) roles.stream().filter(r -> r == Formation.Role.SHIELD || r == Formation.Role.MELEE).count();
-        int nFlank = reserve ? 0 : Tactics.flankers(style, shape, melee);
+        int nFlank = reserve || hold != null ? 0 : Tactics.flankers(style, shape, melee);
         if (nFlank > 0) {
             double sx = -Math.sin(facing), sz = Math.cos(facing);
             final Vec3 a0 = anchor;
@@ -326,6 +378,36 @@ public final class SquadManager {
             if (t != null && t != b.getTarget() && (b.getTarget() == null || !b.getTarget().isAlive()
                     || shape == Formation.WEDGE || t.distanceToSqr(from) + 4 < b.getTarget().distanceToSqr(from))) b.engage(t);
         }
+    }
+
+    /**
+     * Postura do grupo: a mandada (encenação) ou pelo lugar. Em casa = dentro de uma vila da sua facção; na terra do
+     * inimigo = dentro de uma vila de facção hostil.
+     */
+    static Posture posture(ServerLevel level, List<CivilianBody> group, CivilianBody leader, dev.aetherfall.lwe.sim.id.Key faction, Vec3 at, int enemies) {
+        if (leader.combat.postureOrder != null) return leader.combat.postureOrder;
+        for (CivilianBody b : group) if (b.combat.postureOrder != null) return b.combat.postureOrder;
+        var sim = leader.sim().orElse(null);
+        if (sim == null) return Posture.MEET;
+        var dim = dev.aetherfall.lwe.world.DimensionKeys.dimension(level);
+        boolean own = false, enemy = false;
+        for (var s : sim.communities().settlements()) {
+            if (s.abandoned() || s.faction().isEmpty() || !s.center().dimension().equals(dim)) continue;
+            double dx = s.center().x() - at.x, dz = s.center().z() - at.z;
+            if (dx * dx + dz * dz > (s.radius() + 16.0) * (s.radius() + 16.0)) continue;
+            if (s.faction().get().equals(faction)) own = true;
+            else if (hostile(sim, faction, s.faction().get())) enemy = true;
+        }
+        return Posture.of(own, enemy, enemies);
+    }
+
+    static boolean hostile(dev.aetherfall.lwe.sim.world.WorldSim sim, dev.aetherfall.lwe.sim.id.Key a, dev.aetherfall.lwe.sim.id.Key b) {
+        if (a.equals(b)) return false;
+        var defs = sim.definitions();
+        var ca = defs.faction(a).flatMap(dev.aetherfall.lwe.sim.civ.FactionDef::civilization);
+        var cb = defs.faction(b).flatMap(dev.aetherfall.lwe.sim.civ.FactionDef::civilization);
+        if (ca.isEmpty() || cb.isEmpty() || ca.get().equals(cb.get())) return false;
+        return sim.diplomacy().get(ca.get(), cb.get(), defs).status().isHostile();
     }
 
     /** Inimigo que luta de longe (arco, besta, atirador do grupo, esqueleto...). */
@@ -434,7 +516,12 @@ public final class SquadManager {
         long now = level.getGameTime();
         for (Memo m : MEMOS.getOrDefault(level, Map.of()).values()) {
             if (now - m.seen > 40) continue;
-            out.add(String.format(java.util.Locale.ROOT, "%s: %d lutadores, %s%s", m.leaderName, m.size, label(m.shape),
+            String stance = m.posture == null ? "" : switch (m.posture) {
+                case DEFEND -> m.sally ? ", defesa saiu para cima" : ", defendendo";
+                case ATTACK -> ", atacando";
+                case MEET -> ", encontro";
+            };
+            out.add(String.format(java.util.Locale.ROOT, "%s: %d lutadores, %s%s%s", m.leaderName, m.size, label(m.shape), stance,
                     m.brokenUntil > now ? " (terreno não deixa)" : ""));
         }
         return out;
