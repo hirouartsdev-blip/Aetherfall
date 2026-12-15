@@ -29,7 +29,7 @@ public final class CombatState {
     public long battleUntil;
 
     // ---- besteiro do grupo
-    int charge;
+    int charge, recover;
 
     // ---- Goblin
     int bandPeak;

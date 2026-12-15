@@ -172,6 +172,8 @@ public final class MageCombat {
             return;
         }
         st.mana.pay(circle, caster.manaCost(pick, lvl));
+        // Círculo mágico do Aether Golems no NPC, como no jogador (combate tático).
+        if (!builtin) dev.aetherfall.lwe.combat.SpellVisuals.cast(b, pick.id(), pick.school());
         dev.aetherfall.lwe.LivingWorld.LOG.debug("Living World: {} lança {} em {} a {} blocos{}", b.getName().getString(), pick.id(),
                 aim.getName().getString(), Math.round(d), ship != null ? " (a bordo)" : "");
         st.casting = !builtin && dev.aetherfall.lwe.magic.Spellcaster.get() != null && b.isCastingSpell();
