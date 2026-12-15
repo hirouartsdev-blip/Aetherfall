@@ -440,6 +440,22 @@ final class PaperShips {
                     done = true;
                 } else m.leg++;
             }
+            case TRADE -> {
+                if (m.fairUntil > 0) {
+                    // Mercador da feira longe dos jogadores: vende na feira (mercadoria de casa vai para a vila) e volta.
+                    if (m.leg == 1 && here != null && home != null && here != home) {
+                        Key item = home.stockpile().first(x -> home.stockpile().count(x) >= 16);
+                        int n = item == null ? 0 : sim.stockOut(home, item, 8, StockReason.TRADED, now);
+                        if (n > 0) sim.stockIn(here, item, n, StockReason.TRADED, now);
+                        LivingWorld.LOG.info("Living World: nave {} (no papel) vende na feira de {}: {} {}", s.id, here.name(), n, item == null ? "-" : item.path());
+                        ShipNews.tell(dev.aetherfall.lwe.sim.chronicle.NewsKind.TRADE_ROUTE, here.id(), "A nave mercante de " + ShipNews.town(s.home) + " passou a tarde na feira de " + here.name() + ".");
+                        m.leg = 0;
+                    } else done = true;
+                } else {
+                    m.leg = (m.leg + 1) % m.stops.size();
+                    if (m.leg == 0) m.trips++;
+                }
+            }
             default -> { // patrulha e mercador: só seguem a rota
                 m.leg = (m.leg + 1) % m.stops.size();
                 if (m.leg == 0) m.trips++;

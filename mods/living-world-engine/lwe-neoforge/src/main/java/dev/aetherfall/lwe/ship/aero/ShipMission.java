@@ -58,6 +58,8 @@ public final class ShipMission {
     static final double TRADE_SINK = 1.0;
     /** Já mandou descer pela corda nesta parada. */
     boolean unloading;
+    /** Mercador indo para a feira de uma vila amiga: fica lá até este tick (fim da feira) e depois volta para casa. 0 = não. */
+    public long fairUntil;
 
     ShipMission(Kind kind) {
         this.kind = kind;
@@ -181,6 +183,12 @@ public final class ShipMission {
         }
     }
 
+    /** Parada do mercador: na feira, a tarde inteira (até o fim dela); nas outras paradas, o tempo de sempre. */
+    private static long fairDock(ShipMission m, int here, long now) {
+        if (m.fairUntil > 0 && here == 1) return Math.max(now + TRADE_TICKS, m.fairUntil);
+        return now + TRADE_TICKS;
+    }
+
     private static void arrive(ServerLevel level, AeroShip ship, ShipMission m, long now) {
         int here = m.leg;
         LivingWorld.LOG.info("Living World: nave {} chegou ao ponto {} ({})", ship.id, here + 1, m.kind);
@@ -211,16 +219,24 @@ public final class ShipMission {
             AeroShips.dirty();
             return;
         }
+        // Mercador da feira de volta em casa: acabou a viagem; o diretor escolhe a próxima ordem.
+        if (m.kind == Kind.TRADE && m.fairUntil > 0 && here == 0 && m.trips > 1) {
+            LivingWorld.LOG.info("Living World: nave {} voltou da feira", ship.id);
+            ship.mission = null;
+            ship.target = null;
+            AeroShips.dirty();
+            return;
+        }
         if (m.kind == Kind.TRADE && rope) {
             // Mercador com corda: a nave desce devagar e amarra, o mercador desce para vender em terra.
-            m.dockUntil = now + TRADE_TICKS;
+            m.dockUntil = fairDock(m, here, now);
             m.unloading = false;
             if (here == 0) m.cargo = ShipTrade.STOCK;
             ship.target = null;
             ShipTrade.arrived(level, ship);
         } else if (m.kind == Kind.TRADE) {
             // Mercador sem corda: desce até pairar baixo sobre a vila, abre a venda e espera os fregueses.
-            m.dockUntil = now + TRADE_TICKS;
+            m.dockUntil = fairDock(m, here, now);
             m.unloading = true;
             if (here == 0) m.cargo = ShipTrade.STOCK; // reabastece na base
             ship.target = null;
@@ -360,6 +376,7 @@ public final class ShipMission {
         t.putInt("leg", leg);
         t.putInt("cargo", cargo);
         t.putInt("trips", trips);
+        if (fairUntil > 0) t.putLong("fair_until", fairUntil);
         ListTag ps = new ListTag();
         for (UUID id : passengers) ps.add(NbtUtils.createUUID(id));
         t.put("passengers", ps);
@@ -382,6 +399,7 @@ public final class ShipMission {
         m.leg = m.stops.isEmpty() ? 0 : Math.floorMod(t.getInt("leg"), m.stops.size());
         m.cargo = t.getInt("cargo");
         m.trips = t.getInt("trips");
+        m.fairUntil = t.getLong("fair_until");
         for (Tag e : t.getList("passengers", Tag.TAG_INT_ARRAY)) m.passengers.add(NbtUtils.loadUUID(e));
         // Parada interrompida pelo salvamento: recomeça o trecho (a corda não é salva).
         return m;

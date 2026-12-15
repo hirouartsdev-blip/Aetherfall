@@ -292,6 +292,15 @@ aconteceram sozinhas.
 - Nave sem munição: recuar ou abordar? (decisão do dono).
 - Barreira Arcana acompanhando a nave (depende de uma mudança no mod do dono; doc 20-feras-e-mana).
 
+### Naves mercantes na feira (dez/2026)
+
+No dia de feira de uma vila amiga (LifeService.marketDay), de manhã (antes das 15h), uma nave da facção pode sair
+como mercador (`ShipDirector.fairToday`, 80% de chance; uma nave por feira por dia). Ela vende ao jogador como o
+mercador de sempre (ShipTrade), fica parada até as 21h e volta para casa, onde a missão acaba. Longe dos jogadores
+(no papel) leva 8 itens do estoque de casa para a vila da feira. Os dois casos viram notícia na crônica. Testado no
+papel (7 dias acelerados: a nave do Covil Torto foi à feira da Vila do Vale); falta ver uma nave física na feira com
+o jogador olhando. Comerciantes com burros de carga ficam com a sessão das vilas.
+
 ### Silhueta das naves distantes (dez/2026)
 
 Antes a nave no papel aparecia no DH como duas caixas (balão e casco). Agora o servidor manda ao jogador, uma vez
