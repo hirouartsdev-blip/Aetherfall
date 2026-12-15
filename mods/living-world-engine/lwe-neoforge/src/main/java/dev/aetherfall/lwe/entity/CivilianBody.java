@@ -1104,6 +1104,8 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
     public boolean isThreat(LivingEntity e) {
         if (!e.isAlive()) return false;
         if (e instanceof CivilianBody other) return hostileTo(other);
+        // Golem do Aether Golems: inimigo se quem o despertou é de facção inimiga (combate tático).
+        if (dev.aetherfall.lwe.combat.GolemSupport.isGolem(e)) return dev.aetherfall.lwe.combat.GolemSupport.hostile(this, e);
         // Feras do Ice and Fire: dragão e serpente são "animais" no jogo; acordados e soltos, são perigo para todos.
         if (dev.aetherfall.lwe.beast.Beasts.family(e).isPresent()) return dev.aetherfall.lwe.beast.Beasts.isThreat(e);
         // Neutro (Enderman, Piglin zumbificado...) só é ameaça quando está bravo: provocar um Enderman

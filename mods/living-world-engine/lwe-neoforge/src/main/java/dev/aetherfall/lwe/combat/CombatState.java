@@ -38,6 +38,9 @@ public final class CombatState {
     @Nullable public net.minecraft.world.entity.item.ItemEntity lootTarget;
     public boolean carriesLoot;
 
+    // ---- mago contra golem: número do tiro (pernas, braços, núcleo)
+    public int golemShot;
+
     // ---- Ogro
     long lastCharge = -10_000;
     int chargeTicks;

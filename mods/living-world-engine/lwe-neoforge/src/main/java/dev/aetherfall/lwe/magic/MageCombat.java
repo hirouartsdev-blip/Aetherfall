@@ -74,8 +74,21 @@ public final class MageCombat {
             }
             return;
         }
+        // Golem inimigo por perto: é o alvo do mago (o maior perigo); o raio mira nas juntas dele (combate tático).
+        if (b.tickCount % 20 == 7 && !st.casting && (target == null || !dev.aetherfall.lwe.combat.GolemSupport.isGolem(target))) {
+            for (LivingEntity g : level.getEntitiesOfClass(LivingEntity.class, b.getBoundingBox().inflate(40, 24, 40),
+                    dev.aetherfall.lwe.combat.GolemSupport::isGolem)) {
+                if (dev.aetherfall.lwe.combat.GolemSupport.hostile(b, g)) {
+                    b.engage(g);
+                    target = g;
+                    break;
+                }
+            }
+        }
         if (st.casting) {
             if (target != null && !target.isAlive()) target = null;
+            if (target != null && dev.aetherfall.lwe.combat.GolemSupport.isGolem(target))
+                dev.aetherfall.lwe.combat.GolemSupport.aimAtPart(b, target, b.combat.golemShot);
             st.casting = caster.tick(b, level, st.castTarget == b ? b : target);
             if (st.casting && st.castTarget != b && target == null) {
                 caster.cancel(b, level);
@@ -99,7 +112,8 @@ public final class MageCombat {
         if (p == null) return;
         double d = Math.sqrt(b.distanceToSqr(target));
         UUID ship = ShipLine.shipOf(b);
-        position(b, target, d, ship != null);
+        // Todos os magos mantêm distância (combate tático); a bordo, o jeito antigo.
+        if (ship != null || !dev.aetherfall.lwe.combat.MageSpacing.position(b, target)) position(b, target, d, ship != null);
         b.getLookControl().setLookAt(target, 30f, 30f);
         long now = level.getGameTime();
         // A bordo de nave a luta é de longe (de amurada a amurada): até 56 blocos.
@@ -130,6 +144,11 @@ public final class MageCombat {
             dev.aetherfall.lwe.combat.FireLine.sidestep(b, target);
             st.next = now + 15;
             return;
+        }
+        // Contra golem: o raio sai para onde o mago olha; mira na parte da vez (pernas, braços, núcleo).
+        if (pick.role() == Role.ATTACK && dev.aetherfall.lwe.combat.GolemSupport.isGolem(target)) {
+            String part = dev.aetherfall.lwe.combat.GolemSupport.aimAtPart(b, target, ++b.combat.golemShot);
+            if (part != null) dev.aetherfall.lwe.LivingWorld.LOG.info("Living World: {} mira no golem: {}", b.getName().getString(), part);
         }
         int lvl = builtin ? 1 + circle.ordinal() / 2 : magic.levelOf(p, pick);
         LivingEntity aim = pick.role() == Role.ATTACK ? target : b;

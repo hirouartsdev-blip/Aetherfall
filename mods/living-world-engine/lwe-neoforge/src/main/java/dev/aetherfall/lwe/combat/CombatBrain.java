@@ -50,7 +50,7 @@ public final class CombatBrain {
         LivingEntity best = null;
         double bestD = SIGHT * SIGHT;
         for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, b.getBoundingBox().inflate(SIGHT, 16, SIGHT),
-                e -> e != b && e.isAlive() && b.isThreat(e))) {
+                e -> e != b && e.isAlive() && b.isThreat(e) && !GolemSupport.meleeSkips(b, e))) {
             double d = e.distanceToSqr(b);
             if (d < bestD && (d < 24 * 24 || b.hasLineOfSight(e))) {
                 bestD = d;
@@ -100,6 +100,9 @@ public final class CombatBrain {
         CombatState st = b.combat;
         long now = b.level().getGameTime();
         LivingEntity t = b.getTarget();
+        // Ninguém fica embaixo do golem aliado: sai do espaço dele primeiro.
+        Vec3 clear = GolemSupport.awayFromFriendly(b);
+        if (clear != null) return new double[] {clear.x, clear.y, clear.z, 1.2};
         // Atirador no alto (morro, muro) com o alvo ao alcance: fica lá em cima atirando, não desce para a formação.
         if (CombatRoles.ranged(b) && t != null && t.isAlive() && b.getY() - t.getY() >= 1.5 && b.distanceToSqr(t) < 34 * 34)
             return new double[] {b.getX(), b.getY(), b.getZ(), 0};

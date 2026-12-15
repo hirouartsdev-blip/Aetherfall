@@ -52,6 +52,8 @@ public final class SquadManager {
         double facing;
         int size;
         String leaderName = "";
+        /** Esperando atrás do golem aliado. */
+        boolean reserve;
     }
 
     private static final Map<ServerLevel, Map<UUID, Memo>> MEMOS = new WeakHashMap<>();
@@ -144,7 +146,26 @@ public final class SquadManager {
         boolean contact = false;
         for (CivilianBody b : group) for (LivingEntity t : threats) if (!shooter(t) && t.distanceToSqr(b) < 4 * 4) contact = true;
         var sit = new Tactics.Situation(group.size(), hp, bearings, isolated != null, rangedThreats, contact);
-        Formation wanted = memo.brokenUntil > now ? Formation.NONE : Tactics.choose(style, sit);
+        // Golem aliado em campo: ele vai na frente e o grupo espera de reserva atrás dele. Se o inimigo passa pelo golem
+        // (chega perto do grupo, ou fica mais perto do grupo que o golem), a reserva luta; se o golem cai, avança.
+        LivingEntity golem = dev.aetherfall.lwe.combat.GolemSupport.friendlyGolem(leader, SCAN);
+        boolean passed = false;
+        if (golem != null) for (LivingEntity t : threats) {
+            if (dev.aetherfall.lwe.combat.GolemSupport.isGolem(t)) continue;
+            double dt = t.position().distanceToSqr(c0);
+            if (dt < 10 * 10 || dt < golem.position().distanceToSqr(c0)) {
+                passed = true;
+                break;
+            }
+        }
+        boolean reserve = golem != null && !passed;
+        if (reserve != memo.reserve) {
+            shout(level, leader, style == CombatStyle.AGGRESSIVE, reserve ? "Deixem o golem ir na frente! Segurem a linha!"
+                    : golem == null ? "O golem caiu! Avançar!" : "Passaram pelo golem! Atacar!");
+            memo.reserve = reserve;
+            memo.anchor = null;
+        }
+        Formation wanted = memo.brokenUntil > now ? Formation.NONE : reserve ? Formation.LINE : Tactics.choose(style, sit);
         Formation shape = Tactics.keep(memo.shape, wanted, (int) (now - memo.since));
         if (shape != memo.shape) {
             memo.since = now;
@@ -196,6 +217,11 @@ public final class SquadManager {
             }
             default -> facing = 0;
         }
+        if (reserve && shape == Formation.LINE) {
+            // Reserva: linha parada atrás do golem, virada para o inimigo.
+            anchor = dev.aetherfall.lwe.combat.GolemSupport.behind(golem, threatMean, dev.aetherfall.lwe.combat.GolemSupport.BEHIND);
+            facing = Math.atan2(threatMean.z - anchor.z, threatMean.x - anchor.x);
+        }
         memo.anchor = anchor;
         memo.facing = facing;
         // Lugares: cada um pega o mais perto do seu papel.
@@ -228,7 +254,7 @@ public final class SquadManager {
         // Flanco (Pillager em linha): os das pontas da linha dão a volta e batem de lado.
         java.util.Set<CivilianBody> flank = new java.util.HashSet<>();
         int melee = (int) roles.stream().filter(r -> r == Formation.Role.SHIELD || r == Formation.Role.MELEE).count();
-        int nFlank = Tactics.flankers(style, shape, melee);
+        int nFlank = reserve ? 0 : Tactics.flankers(style, shape, melee);
         if (nFlank > 0) {
             double sx = -Math.sin(facing), sz = Math.cos(facing);
             final Vec3 a0 = anchor;
@@ -281,12 +307,19 @@ public final class SquadManager {
             // besteiro, o mais perto que ele enxerga.
             Vec3 from = spots[i] != null ? spots[i] : b.position();
             LivingEntity t;
-            if (shape == Formation.WEDGE && s.role() != Formation.Role.RANGED) t = focus;
+            List<LivingEntity> soldiers = threats.stream().filter(x -> !dev.aetherfall.lwe.combat.GolemSupport.isGolem(x)).toList();
+            if (soldiers.isEmpty()) soldiers = threats;
+            if (shape == Formation.WEDGE && s.role() != Formation.Role.RANGED && !dev.aetherfall.lwe.combat.GolemSupport.isGolem(focus)) t = focus;
             else if (s.role() == Formation.Role.RANGED) {
                 t = Tactics.counterBattery(rangedIndex++, enemyShooters.size()) ? nearestVisible(b, enemyShooters) : null;
                 if (t == null) t = nearestVisible(b, threats);
             }
-            else t = nearest(threats, from);
+            else t = nearest(soldiers, from);
+            // De espada contra o golem, não: troca para um soldado.
+            if (b.getTarget() != null && dev.aetherfall.lwe.combat.GolemSupport.meleeSkips(b, b.getTarget()) && t != null && !dev.aetherfall.lwe.combat.GolemSupport.isGolem(t)) {
+                b.engage(t);
+                continue;
+            }
             if (t != null && t != b.getTarget() && (b.getTarget() == null || !b.getTarget().isAlive()
                     || shape == Formation.WEDGE || t.distanceToSqr(from) + 4 < b.getTarget().distanceToSqr(from))) b.engage(t);
         }
@@ -356,6 +389,16 @@ public final class SquadManager {
     }
 
     /** O líder grita a ordem: som de corneta e a frase para quem está perto. */
+    /** O líder grita uma ordem fora das formações (golem na frente, golem caiu...). */
+    static void shout(ServerLevel level, CivilianBody leader, boolean pillager, String order) {
+        leader.swing(InteractionHand.MAIN_HAND);
+        dev.aetherfall.lwe.LivingWorld.LOG.info("Living World: {} ({}) manda: {}", leader.getName().getString(),
+                pillager ? "Pillager" : "Villager", order);
+        Component msg = Component.literal(leader.getName().getString() + ": " + order).withStyle(pillager
+                ? net.minecraft.ChatFormatting.DARK_RED : net.minecraft.ChatFormatting.GOLD);
+        for (ServerPlayer p : level.players()) if (p.distanceToSqr(leader) < 48 * 48) p.displayClientMessage(msg, true);
+    }
+
     static void announce(ServerLevel level, CivilianBody leader, CombatStyle style, Formation shape) {
         if (shape == Formation.NONE) return;
         leader.swing(InteractionHand.MAIN_HAND);
