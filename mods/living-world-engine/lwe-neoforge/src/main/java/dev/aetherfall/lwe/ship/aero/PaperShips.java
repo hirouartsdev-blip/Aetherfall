@@ -71,8 +71,9 @@ final class PaperShips {
             for (AeroShip s : data.ships) {
                 if (!s.paper) continue;
                 double d = Math.hypot(s.paperPos.x - pl.getX(), s.paperPos.z - pl.getZ());
-                if (d < dev.aetherfall.lwe.ship.far.FarShips.RANGE)
-                    l.add(new dev.aetherfall.lwe.ship.far.FarShips.Far(s.id, s.template, (float) s.paperPos.x, (float) s.paperPos.y, (float) s.paperPos.z, s.paperYaw));
+                if (d >= dev.aetherfall.lwe.ship.far.FarShips.RANGE) continue;
+                dev.aetherfall.lwe.ship.far.FarShapes.ensure(level, pl, s.template);
+                l.add(new dev.aetherfall.lwe.ship.far.FarShips.Far(s.id, s.template, (float) s.paperPos.x, (float) s.paperPos.y, (float) s.paperPos.z, s.paperYaw));
             }
             dev.aetherfall.lwe.ship.far.FarShips.send(pl, l);
         }
@@ -241,14 +242,29 @@ final class PaperShips {
         }
         BlockPos at = BlockPos.containing(s.paperPos).offset(-8, -4, -8);
         AeroShip n = null;
-        for (int dy = 0; dy <= 36 && n == null; dy += 12) {
-            try {
-                n = AeroShips.spawn(level, s.template, at.above(dy), best, s.id);
-            } catch (AeroShips.ShipException e) {
-                LivingWorld.LOG.debug("Living World: nave {} não volta em {}: {}", s.id, at.above(dy), e.getMessage());
+        // Procura espaço livre: subindo e, se preciso, um pouco para os lados (casas, morro e árvores perto do porto).
+        String why = null;
+        outer:
+        for (int dy = 0; dy <= 48; dy += 8)
+            for (int[] side : new int[][]{{0, 0}, {12, 0}, {-12, 0}, {0, 12}, {0, -12}}) {
+                BlockPos tryAt = at.offset(side[0], dy, side[1]);
+                if (tryAt.getY() + 24 > level.getMaxBuildHeight()) break outer;
+                try {
+                    n = AeroShips.spawn(level, s.template, tryAt, best, s.id);
+                    break outer;
+                } catch (AeroShips.ShipException e) {
+                    why = e.getMessage();
+                    if (why != null && why.contains("não está carregada")) break outer; // esperar o chão carregar
+                }
             }
+        if (n == null) {
+            if (level.getGameTime() >= s.unstowLogAt) {
+                LivingWorld.LOG.info("Living World: nave {} ({}) não conseguiu voltar ao mundo perto do jogador em {} {} {}: {}",
+                        s.id, s.template, (int) s.paperPos.x, (int) s.paperPos.y, (int) s.paperPos.z, why);
+                s.unstowLogAt = level.getGameTime() + 1200;
+            }
+            return false;
         }
-        if (n == null) return false;
         n.crew.addAll(s.crew);
         // Perto do jogador a vila pode ter dado corpo a um tripulante no chão (onde a Persona estava): esse corpo some
         // e ele aparece no convés. Antes o corpo do chão era reaproveitado e contava como "caiu da nave".
@@ -285,7 +301,10 @@ final class PaperShips {
             ShipNews.tell(dev.aetherfall.lwe.sim.chronicle.NewsKind.SHIP_LOST, s.home, "Uma nave de " + ShipNews.town(s.home) + " sumiu: a tripulação nunca voltou.");
             return;
         }
-        if (playerNear(level, s.paperPos, NEAR) && level.isLoaded(BlockPos.containing(s.paperPos)) && unstow(level, s)) return;
+        if (playerNear(level, s.paperPos, NEAR) && level.isLoaded(BlockPos.containing(s.paperPos)) && now >= s.unstowRetry) {
+            if (unstow(level, s)) return;
+            s.unstowRetry = now + 100; // não tenta montar a cada tick: 5 s até a próxima
+        }
         if (sim == null) return;
         Key dim = DimensionKeys.dimension(level);
         Optional<Key> faction = ShipDirector.faction(sim, s);

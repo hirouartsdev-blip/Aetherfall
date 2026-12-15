@@ -7,6 +7,6 @@ public final class FarShipsClient {
     private FarShipsClient() {}
 
     public static void init() {
-        if (net.neoforged.fml.ModList.get().isLoaded("distanthorizons")) FarShips.clientSink = FarShipsDh::update;
+        if (net.neoforged.fml.ModList.get().isLoaded("distanthorizons")) { FarShips.clientSink = FarShipsDh::update; dev.aetherfall.lwe.ship.far.FarShapes.clientSink = FarShipsDh::shape; }
     }
 }

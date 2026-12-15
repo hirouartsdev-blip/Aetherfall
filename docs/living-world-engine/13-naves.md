@@ -291,3 +291,20 @@ aconteceram sozinhas.
 - Facções construindo Starter e Akis sozinhas (hoje o estaleiro só faz o airship da facção).
 - Nave sem munição: recuar ou abordar? (decisão do dono).
 - Barreira Arcana acompanhando a nave (depende de uma mudança no mod do dono; doc 20-feras-e-mana).
+
+### Silhueta das naves distantes (dez/2026)
+
+Antes a nave no papel aparecia no DH como duas caixas (balão e casco). Agora o servidor manda ao jogador, uma vez
+por modelo, a forma de verdade da nave (`ship/far/FarShapes`): todos os blocos do modelo com as cores da facção,
+os blocos a mais do layout e os canhões. O cliente (`client/FarShipsDh`) gira a forma no rumo da nave (de 5 em 5
+graus perto, 10 a meia distância, 22 no horizonte), amostra numa grade e junta vizinhos da mesma cor em caixas:
+
+| Distância | Detalhe |
+|---|---|
+| até 384 blocos | bloco a bloco |
+| até 1024 | células de 2 blocos |
+| além | células de 4 blocos |
+
+Entre um pacote e outro (2 s) a nave desliza em vez de pular. Volta ao mundo perto do jogador: tenta mais alturas e
+um pouco para os lados se o lugar estiver ocupado, espera 5 s entre tentativas e diz no log por que não conseguiu.
+Espectador não conta como jogador perto (a câmera de teste não monta naves), por isso de espectador se vê a silhueta.
