@@ -63,6 +63,12 @@ public final class SquadManager {
         @Nullable Posture posture;
         @Nullable Vec3 hold;
         boolean sally;
+        /** O inimigo chegou perto: a defesa vai para cima dele (não fica presa no lugar). */
+        boolean closing;
+        /** Para onde a defesa olha enquanto espera (só muda se o inimigo vier de outro lado). */
+        double holdFacing = Double.NaN;
+        /** Distância média de cada um até o seu lugar (para ver se a formação está firme). */
+        double off;
         /** O maior peso de inimigos visto nesta postura (para saber quando o ataque quebrou). */
         double enemyPeak;
     }
@@ -171,8 +177,10 @@ public final class SquadManager {
         }
         if (passed) memo.passedUntil = now + 200;
         boolean reserve = golem != null && now >= memo.passedUntil;
+        // (Esperando na defesa, a linha não sai do lugar de qualquer jeito: o líder não fica gritando sobre o golem.)
+        boolean waiting = memo.posture == Posture.DEFEND && !memo.sally && !memo.closing;
         if (reserve != memo.reserve) {
-            shout(level, leader, style == CombatStyle.AGGRESSIVE, reserve ? "Deixem o golem ir na frente! Segurem a linha!"
+            if (!waiting) shout(level, leader, style == CombatStyle.AGGRESSIVE, reserve ? "Deixem o golem ir na frente! Segurem a linha!"
                     : golem == null ? "O golem caiu! Avançar!" : "Passaram pelo golem! Atacar!");
             memo.reserve = reserve;
             memo.anchor = null;
@@ -204,6 +212,8 @@ public final class SquadManager {
                 });
             memo.posture = posture;
             memo.sally = false;
+            memo.closing = false;
+            memo.holdFacing = Double.NaN;
             memo.enemyPeak = 0;
             memo.hold = posture == Posture.DEFEND ? c0 : null;
             memo.anchor = null;
@@ -214,11 +224,23 @@ public final class SquadManager {
             memo.anchor = null;
             shout(level, leader, style == CombatStyle.AGGRESSIVE, "Eles quebraram! Atrás deles!");
         }
-        final Vec3 hold = posture == Posture.DEFEND && !memo.sally ? memo.hold : null;
+        // O inimigo de perto chegou (a uns 12 blocos da linha): agora sim, a defesa vai para cima. Atirador lá longe não
+        // puxa ninguém para fora.
+        if (posture == Posture.DEFEND && !memo.sally && !memo.closing && memo.hold != null) {
+            for (LivingEntity t : threats)
+                if (!shooter(t) && t.position().distanceTo(memo.hold) <= Posture.CHARGE_AT) {
+                    memo.closing = true;
+                    memo.anchor = null;
+                    shout(level, leader, style == CombatStyle.AGGRESSIVE, "Agora! Pra cima deles!");
+                    break;
+                }
+        }
+        final Vec3 hold = posture == Posture.DEFEND && !memo.sally && !memo.closing ? memo.hold : null;
         Formation wanted = memo.brokenUntil > now ? Formation.NONE : reserve ? Formation.LINE
                 : prey != null && !dev.aetherfall.lwe.combat.GolemSupport.isGolem(prey.target())
                         && (hold == null || prey.target().position().distanceTo(hold) <= Posture.DEFEND_REACH + 4) ? Formation.WEDGE : Tactics.choose(style, sit);
-        // Quem segura o lugar não sai para cercar ninguém longe da linha (nem o mais perto, nem o alvo do cerco).
+        // Esperando: parede de escudos simples (sem ficar trocando de formação), e ninguém sai para cercar longe.
+        if (hold != null && wanted == Formation.TESTUDO) wanted = Formation.LINE;
         if (hold != null && wanted == Formation.WEDGE) {
             LivingEntity aim = prey != null ? prey.target() : isolated != null ? isolated
                     : leader.getTarget() != null && leader.getTarget().isAlive() ? leader.getTarget() : nearest(threats, hold);
@@ -284,8 +306,18 @@ public final class SquadManager {
             anchor = dev.aetherfall.lwe.combat.GolemSupport.behind(golem, threatMean, dev.aetherfall.lwe.combat.GolemSupport.BEHIND);
             facing = Math.atan2(threatMean.z - anchor.z, threatMean.x - anchor.x);
         }
+        if (hold != null && shape == Formation.LINE) {
+            // Esperando: a linha olha sempre para o mesmo lado; só vira se o inimigo vier de outro lado (45 graus).
+            double diff = Double.isNaN(memo.holdFacing) ? Math.PI : Math.abs(Math.atan2(Math.sin(facing - memo.holdFacing), Math.cos(facing - memo.holdFacing)));
+            if (diff > Math.PI / 4) memo.holdFacing = facing;
+            facing = memo.holdFacing;
+        }
         memo.anchor = anchor;
         memo.facing = facing;
+        double off = 0;
+        int counted = 0;
+        for (CivilianBody b : group) if (b.combat.slot != null) { off += Math.sqrt(b.distanceToSqr(b.combat.slot)); counted++; }
+        memo.off = counted == 0 ? 0 : off / counted;
         // Lugares: cada um pega o mais perto do seu papel.
         boolean cover = shape == Formation.RETREAT || shape == Formation.RING;
         List<Formation.Role> roles = new ArrayList<>();
@@ -525,11 +557,11 @@ public final class SquadManager {
         for (Memo m : MEMOS.getOrDefault(level, Map.of()).values()) {
             if (now - m.seen > 40) continue;
             String stance = m.posture == null ? "" : switch (m.posture) {
-                case DEFEND -> m.sally ? ", defesa saiu para cima" : ", defendendo";
+                case DEFEND -> m.sally ? ", defesa saiu para cima" : m.closing ? ", defesa foi para cima" : ", defendendo";
                 case ATTACK -> ", atacando";
                 case MEET -> ", encontro";
             };
-            String where = m.anchor == null ? "" : String.format(java.util.Locale.ROOT, " em %.0f %.0f", m.anchor.x, m.anchor.z);
+            String where = m.anchor == null ? "" : String.format(java.util.Locale.ROOT, " em %.0f %.0f, fora do lugar %.1f", m.anchor.x, m.anchor.z, m.off);
             out.add(String.format(java.util.Locale.ROOT, "%s: %d lutadores, %s%s%s%s", m.leaderName, m.size, label(m.shape), stance, where,
                     m.brokenUntil > now ? " (terreno não deixa)" : ""));
         }

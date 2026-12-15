@@ -357,8 +357,8 @@ public final class CombatGameTests {
     }
 
     /**
-     * Cerco: os Pillagers atacam, a vila defende. Os Villagers formam a parede e ficam no lugar; os Pillagers é que
-     * andam até eles.
+     * Cerco: os Pillagers atacam, a vila defende. Os Villagers formam a parede e esperam no lugar; os Pillagers é que
+     * andam até eles (quando chegam perto, a vila vai para cima).
      */
     @GameTest(template = "arena", timeoutTicks = 500, batch = "combat_thevillageholdswhilepillagerscome")
     public static void theVillageHoldsWhilePillagersCome(GameTestHelper h) {
@@ -377,9 +377,10 @@ public final class CombatGameTests {
         h.succeedWhen(() -> {
             double vx = vs.stream().filter(CivilianBody::isAlive).mapToDouble(CivilianBody::getX).average().orElse(v0);
             double px = ps.stream().filter(CivilianBody::isAlive).mapToDouble(CivilianBody::getX).average().orElse(p0);
-            // A vila não saiu do lugar (nunca mais que 3 blocos à frente de onde estava; uma vez fora, o teste falha).
-            worst[0] = Math.max(worst[0], vx - v0);
-            h.assertTrue(worst[0] <= 3, "a vila saiu da posição: " + worst[0]);
+            // Enquanto os Pillagers estão longe, a vila espera no lugar (nunca mais que 3 blocos à frente).
+            double gap = ps.stream().filter(CivilianBody::isAlive).mapToDouble(c -> c.getX() - v0).min().orElse(99);
+            if (gap > dev.aetherfall.lwe.sim.combat.Posture.CHARGE_AT + 3) worst[0] = Math.max(worst[0], vx - v0);
+            h.assertTrue(worst[0] <= 3, "a vila saiu da posição antes da hora: " + worst[0]);
             h.assertTrue(vs.stream().anyMatch(c -> c.combat.shape == Formation.LINE || c.combat.shape == Formation.TESTUDO),
                     "a vila não formou: " + vs.stream().map(c -> c.combat.shape.name()).toList());
             // Os Pillagers andaram até a vila.

@@ -55,7 +55,7 @@ Toda batalha tem um lado que segura o lugar e um lado que vem. O grupo decide so
 
 | Situação | O grupo faz |
 |---|---|
-| **Em casa** (dentro da própria vila) e o inimigo vem de fora | **Defende:** forma a parede (ou a tartaruga, debaixo de flechas) e **não anda**. Só luta quando o inimigo chega. Não sai para cercar ninguém longe da linha. O golem aliado vai na frente sozinho; a linha fica. |
+| **Em casa** (dentro da própria vila) e o inimigo vem de fora | **Defende:** forma a parede de escudos e **espera**, virada para o inimigo. Não sai para cercar ninguém longe. O golem aliado vai na frente sozinho; a linha fica. **Quando o inimigo de corpo a corpo chega a uns 12 blocos, a vila vai para cima** ("Agora! Pra cima deles!") e luta normalmente. Arqueiro atirando de longe não puxa a vila para fora. |
 | **Na terra do inimigo** | **Ataca:** avança em formação até a linha de quem defende. |
 | **Longe de tudo** (uma patrulha topa com outra) ou na divisa | **Encontro:** os dois lados avançam. |
 

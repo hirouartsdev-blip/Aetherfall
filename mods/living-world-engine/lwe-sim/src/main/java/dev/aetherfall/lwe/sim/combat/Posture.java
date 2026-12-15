@@ -44,6 +44,12 @@ public enum Posture {
         return enemyMelee + enemyRanged * 0.5;
     }
 
+    /**
+     * Quem defende espera o inimigo vir; quando o de corpo a corpo chega a este tanto da linha, vai para cima dele
+     * (não fica preso no lugar).
+     */
+    public static final double CHARGE_AT = 12;
+
     /** Quem defende só cerca um inimigo sozinho se ele já chegou perto (até este tanto da linha). */
     public static final double DEFEND_REACH = 8;
 }
