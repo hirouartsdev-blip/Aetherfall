@@ -509,7 +509,7 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
                 map.put(net.minecraft.world.entity.EquipmentSlot.MAINHAND, dev.aetherfall.lwe.combat.CombatRoles.crossbowman(b)
                         ? net.minecraft.world.item.Items.BOW : weapon(b, m, sword(m)));
                 // Arma grande é de duas mãos: sem escudo.
-                if (!WeaponPool.large(map.get(net.minecraft.world.entity.EquipmentSlot.MAINHAND))
+                if (!(WeaponPool.large(map.get(net.minecraft.world.entity.EquipmentSlot.MAINHAND)) || dev.aetherfall.lwe.compat.SimplySwordsCompat.twoHanded(map.get(net.minecraft.world.entity.EquipmentSlot.MAINHAND)))
                         && map.get(net.minecraft.world.entity.EquipmentSlot.MAINHAND) != net.minecraft.world.item.Items.BOW)
                     map.put(net.minecraft.world.entity.EquipmentSlot.OFFHAND, net.minecraft.world.item.Items.SHIELD);
                 for (var slot : List.of(net.minecraft.world.entity.EquipmentSlot.HEAD, net.minecraft.world.entity.EquipmentSlot.CHEST,
@@ -536,7 +536,7 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
             // Escudo na outra mão (quem tem corpo de gente, menos o Goblin; o Pillager também, pedido do dono para a
             // parede de escudos). Arma grande e besta são de duas mãos.
             var main = map.get(net.minecraft.world.entity.EquipmentSlot.MAINHAND);
-            if (t != LweEntities.GOBLIN.get() && main != net.minecraft.world.item.Items.CROSSBOW && !WeaponPool.large(main))
+            if (t != LweEntities.GOBLIN.get() && main != net.minecraft.world.item.Items.CROSSBOW && !WeaponPool.large(main) && !dev.aetherfall.lwe.compat.SimplySwordsCompat.twoHanded(main))
                 map.put(net.minecraft.world.entity.EquipmentSlot.OFFHAND, net.minecraft.world.item.Items.SHIELD);
             return new Kit(map, false);
         }

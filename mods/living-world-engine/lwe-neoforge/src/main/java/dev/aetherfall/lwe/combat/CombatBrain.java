@@ -100,6 +100,14 @@ public final class CombatBrain {
         CombatState st = b.combat;
         long now = b.level().getGameTime();
         LivingEntity t = b.getTarget();
+        // Magia de área do nosso mago vai cair aqui: sai da zona, para o lado de onde veio (busca cobertura).
+        MagicZones.Zone zone = MagicZones.inside(b);
+        if (zone != null && !dev.aetherfall.lwe.magic.MageCombat.isMage(b)) {
+            Vec3 out = b.position().subtract(zone.center()).multiply(1, 0, 1);
+            if (out.lengthSqr() < 1e-3) out = new Vec3(1, 0, 0);
+            Vec3 safe = zone.center().add(out.normalize().scale(zone.radius() + 2.5));
+            return new double[] {safe.x, b.getY(), safe.z, 1.35};
+        }
         // Ninguém fica embaixo do golem aliado: sai do espaço dele primeiro.
         Vec3 clear = GolemSupport.awayFromFriendly(b);
         if (clear != null) return new double[] {clear.x, clear.y, clear.z, 1.2};

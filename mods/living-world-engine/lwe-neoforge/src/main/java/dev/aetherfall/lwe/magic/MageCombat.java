@@ -147,7 +147,10 @@ public final class MageCombat {
             if (st.mana.exhaust()) exhausted(b, level);
             return;
         }
-        SpellInfo pick = choose(b, st, affordable, target, now, ship != null);
+        // Combate tático: escolha pela forma de cada magia, sem ferir aliados (SpellTactics); a bordo e com poções, a antiga.
+        boolean tactics = !builtin && ship == null && dev.aetherfall.lwe.combat.SpellTactics.enabled();
+        SpellInfo pick = tactics ? dev.aetherfall.lwe.combat.SpellTactics.choose(b, affordable, target,
+                id -> st.ready.getOrDefault(id, 0L) <= now, now - st.summonedAt <= 600) : choose(b, st, affordable, target, now, ship != null);
         if (pick == null) return;
         if (pick.role() == Role.ATTACK && ship != null
                 && ShipLine.blockedByOwn(level, b.getEyePosition(), target.getEyePosition(), ship)) return;
@@ -166,12 +169,13 @@ public final class MageCombat {
                     b.getName().getString(), b.combat.chargeWanted * 100 / 60, dev.aetherfall.lwe.combat.GolemSupport.isGolem(target) ? part : target.getName().getString());
         } else b.combat.chargeWanted = -1;
         int lvl = builtin ? 1 + circle.ordinal() / 2 : magic.levelOf(p, pick);
-        LivingEntity aim = pick.role() == Role.ATTACK ? target : b;
+        LivingEntity aim = tactics ? dev.aetherfall.lwe.combat.SpellTactics.aim(b, pick, target) : pick.role() == Role.ATTACK ? target : b;
         if (!caster.begin(b, level, pick, lvl, aim)) {
             st.ready.put(pick.id(), now + 40); // não deu agora (alvo fora do alcance da magia): tenta outra
             return;
         }
         st.mana.pay(circle, caster.manaCost(pick, lvl));
+        if (tactics) dev.aetherfall.lwe.combat.SpellTactics.onCast(b, pick, aim, target, 40);
         // Círculo mágico do Aether Golems no NPC, como no jogador (combate tático).
         if (!builtin) dev.aetherfall.lwe.combat.SpellVisuals.cast(b, pick.id(), pick.school());
         dev.aetherfall.lwe.LivingWorld.LOG.debug("Living World: {} lança {} em {} a {} blocos{}", b.getName().getString(), pick.id(),
