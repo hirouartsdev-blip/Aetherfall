@@ -42,8 +42,8 @@ public final class MageSpacing {
             if (away.lengthSqr() < 1e-3) away = new Vec3(1, 0, 0);
             to = b.position().add(away.normalize().scale(8));
         } else if (to == null) {
-            double d = b.distanceTo(target);
-            if (d > MAX || !b.hasLineOfSight(target)) to = target.position().add(b.position().subtract(target.position()).normalize().scale(MAX - 2));
+            double d = Math.sqrt(Math.pow(target.getX() - b.getX(), 2) + Math.pow(target.getZ() - b.getZ(), 2)); // pelo chão
+            if (d > MAX || !b.hasLineOfSight(target) && !GolemSupport.isGolem(target)) to = target.position().add(b.position().subtract(target.position()).normalize().scale(MAX - 2));
             else if (d < MIN) to = target.position().add(b.position().subtract(target.position()).multiply(1, 0, 1).normalize().scale(MIN + 2));
         }
         if (to != null) b.getNavigation().moveTo(to.x, to.y, to.z, close != null ? 1.25 : 1.05);

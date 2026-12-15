@@ -54,6 +54,8 @@ public final class SquadManager {
         String leaderName = "";
         /** Esperando atrás do golem aliado. */
         boolean reserve;
+        /** Passaram pelo golem: a reserva luta pelo menos até aqui (sem ficar trocando de ordem). */
+        long passedUntil;
     }
 
     private static final Map<ServerLevel, Map<UUID, Memo>> MEMOS = new WeakHashMap<>();
@@ -158,7 +160,8 @@ public final class SquadManager {
                 break;
             }
         }
-        boolean reserve = golem != null && !passed;
+        if (passed) memo.passedUntil = now + 200;
+        boolean reserve = golem != null && now >= memo.passedUntil;
         if (reserve != memo.reserve) {
             shout(level, leader, style == CombatStyle.AGGRESSIVE, reserve ? "Deixem o golem ir na frente! Segurem a linha!"
                     : golem == null ? "O golem caiu! Avançar!" : "Passaram pelo golem! Atacar!");

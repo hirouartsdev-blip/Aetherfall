@@ -117,7 +117,12 @@ public final class MageCombat {
         b.getLookControl().setLookAt(target, 30f, 30f);
         long now = level.getGameTime();
         // A bordo de nave a luta é de longe (de amurada a amurada): até 56 blocos.
-        if (now < st.next || d > (ship != null ? ABOARD_RANGE : FAR + 6) || !b.hasLineOfSight(target)) return;
+        // Alcance pelo chão (o núcleo do golem fica no alto); com o combate tático o mago fica a 14–20 e lança até 26.
+        double flat = Math.sqrt(Math.pow(target.getX() - b.getX(), 2) + Math.pow(target.getZ() - b.getZ(), 2));
+        double reach = dev.aetherfall.lwe.core.LweConfig.COMBAT_TACTICS.get() ? dev.aetherfall.lwe.combat.MageSpacing.MAX + 6 : FAR + 6;
+        // O núcleo do golem fica dentro do corpo dele: contra golem basta enxergar o golem (não o núcleo).
+        boolean sees = b.hasLineOfSight(target) || dev.aetherfall.lwe.combat.GolemSupport.isGolem(target);
+        if (now < st.next || (ship != null ? d > ABOARD_RANGE : flat > reach) || !sees) return;
 
         MagicService magic = sim.magic();
         Circle circle = magic.circle(p);
