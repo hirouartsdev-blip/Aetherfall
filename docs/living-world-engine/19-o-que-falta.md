@@ -40,12 +40,12 @@ essa ordem: primeiro um mundo que cresce e muda; guerra só quando tem motivo, e
 | 1.1 | **Missão de transporte das naves trava no pack.** A nave chega, mostra "ancora 19 blocos mais alto" e fica parada; os passageiros não descem. | `ship/aero/` (ciclo da corda e missão), doc [14](14-pendencias-e-planos.md) item 1 | No servidor com o pack, 2 passageiros descem pela corda, ficam na vila de destino e a nave volta. |
 | 1.2 | **Operação da corda não é salva** ao reiniciar o servidor. | `ship/aero/` | Reiniciar no meio da descida e a nave termina ou desfaz a operação sem perder ninguém. |
 | 1.3 | **Rodada longa no pack:** 7 dias de jogo seguidos com 3 povoados (Goblin, Pillager, Villager) sem reiniciar. As rodadas até agora foram de 2 a 3 dias. | `tick sprint` no servidor de teste | Alguém chega a Vila; uma obra parada troca de madeira sozinha; nenhum erro no log. |
-| 1.4 | **Progresso de obra se perde ao reiniciar** (`buildingProgress` é transitório). Uma obra parada nunca acumula os 2 dias para trocar de madeira se o servidor reinicia todo dia. | `WorldSim` (salvar o contador de dias parados na `Building`) | Teste: salvar, carregar e o contador continua. |
-| 1.5 | **Vilas surgem sozinhas** no mundo novo (fundação automática) só foi vista em teste curto. Conferir ritmo e lugares no pack. | `Founder` | Em 5 dias de jogo surgem 1 ou 2 povoados em lugares planos, longe de outras vilas. |
-| 1.6 | **Villagers parados, boiando ou atravessando o chão** ([18](18-bugs-da-vila-para-revisar.md)). Parte foi corrigida (morador sem tarefa anda e sai da água; "squeeze" desligado). Falta: trocar `setDuty` de longe por `setDutyWalk`, lazer virar passeio/conversa, destino nunca dentro d'água. | `entity/ai/RoutineStep.java`, `CivilianBody`, `gather/*` | Gravar 1 dia de vila: ninguém parado mais de 1 minuto sem motivo, ninguém na água. |
+| 1.4 | ✅ **Feito (2026-12-15, [20](20-vida-da-vila.md))** — **Progresso de obra se perde ao reiniciar** (`buildingProgress` é transitório). Uma obra parada nunca acumula os 2 dias para trocar de madeira se o servidor reinicia todo dia. | `WorldSim` (salvar o contador de dias parados na `Building`) | Teste: salvar, carregar e o contador continua. |
+| 1.5 | ✅ **Feito (2026-12-15)**: no pack um povoado Goblin surgiu sozinho a ~100 blocos do jogador; rochedos do Terralith e plantas de mods não bloqueiam mais. — **Vilas surgem sozinhas** no mundo novo (fundação automática) só foi vista em teste curto. Conferir ritmo e lugares no pack. | `Founder` | Em 5 dias de jogo surgem 1 ou 2 povoados em lugares planos, longe de outras vilas. |
+| 1.6 | ✅ **Feito (2026-12-15, [20](20-vida-da-vila.md))**: folga de verdade, nunca destino na água, rede de segurança de 30 s, fiscal `/lwe diag idle`. — **Villagers parados, boiando ou atravessando o chão** ([18](18-bugs-da-vila-para-revisar.md)). Parte foi corrigida (morador sem tarefa anda e sai da água; "squeeze" desligado). Falta: trocar `setDuty` de longe por `setDutyWalk`, lazer virar passeio/conversa, destino nunca dentro d'água. | `entity/ai/RoutineStep.java`, `CivilianBody`, `gather/*` | Gravar 1 dia de vila: ninguém parado mais de 1 minuto sem motivo, ninguém na água. |
 | 1.7 | **Teste com jogador de verdade** (cliente real, 2 ou mais jogadores). Até agora só jogador falso. | servidor de teste + clientes | Dois jogadores entram, veem a vila, conversam com NPC, ajudam/atacam e a memória funciona. |
 | 1.8 | **Medir desempenho** com 10 jogadores simulados, 20 povoados e 3 naves: tempo de tick, memória, rede. | `/lwe diag` (diagnóstico já existe) | Tick médio do mod abaixo de 5 ms; documento com os números. |
-| 1.9 | **Guia de instalação** para o servidor do dono: dependências (GeckoLib, SmartBrainLib), config, backup do save, comandos de admin. | `docs/` | Dono instala sozinho seguindo o guia. |
+| 1.9 | ✅ **Feito: [21](21-guia-de-instalacao.md)** — **Guia de instalação** para o servidor do dono: dependências (GeckoLib, SmartBrainLib), config, backup do save, comandos de admin. | `docs/` | Dono instala sozinho seguindo o guia. |
 
 ---
 
@@ -64,6 +64,8 @@ comerciante novo, ruína reocupada, notícia de algo que aconteceu longe.
 - Pronto quando: depois de 5 dias de jogo, conversar com um NPC dá notícias reais de outras vilas.
 
 ### 2.2 Vida da vila visível
+> ✅ **Feito em 2026-12-15 ([20](20-vida-da-vila.md))**: bancos, rodas de conversa, refeição junto, crianças brincando, feira semanal, festas (casamento, nível novo, colheita), cemitério com lápide e luto, casais e nascimentos. Falta: comerciantes de fora de carroça na feira, casa própria do casal, ir ao templo.
+
 - Lazer de verdade: sentar em banco, conversar em dupla (balão ou animação), crianças brincando, refeição
   junto à mesa/fogueira, ir ao templo.
 - Feira semanal: um dia por semana o mercado enche, comerciantes de fora chegam com carroça.
@@ -79,6 +81,8 @@ comerciante novo, ruína reocupada, notícia de algo que aconteceu longe.
 - Jogador pode conhecer o líder; a opinião do líder pesa na reputação da vila inteira.
 
 ### 2.4 Crescimento e decadência
+> ✅ **Feito em 2026-12-15 ([20](20-vida-da-vila.md))**: migração por fome (a pé), refugiados depois de batalha perdida, teto de povoados por região. Falta: estradas entre vilas, refugiados sem vila amiga fundarem vila nova.
+
 - Vila sem comida perde gente (migram para vila vizinha da mesma facção, não somem).
 - Vila destruída gera **refugiados** que vão para outra vila ou fundam outra.
 - Ruínas são reocupadas (já existe) — mostrar na crônica.
