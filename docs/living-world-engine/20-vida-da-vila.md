@@ -67,6 +67,23 @@ Conferido no pack: um povoado Goblin surgiu sozinho a ~100 blocos de um jogador.
 O tempo que uma obra está parada vai no save: a troca de madeira depois de 2 dias acontece mesmo se o servidor
 reinicia todo dia.
 
+## Rodada de 7 dias no pack (item 1.3, 2026-12-15)
+
+Servidor com os 248 mods, 3 jogadores de teste, 4 povoados: Covil Torto e Brejo das Presas (Goblins, o segundo surgiu
+sozinho), Forte Negro (Pillagers) e Vau das Pedras (Villagers). 7 dias de jogo seguidos (gametime 74.507 a 244.420),
+acelerado (~30 ticks por segundo).
+
+- **Nenhum erro do Living World no log** em 7 dias.
+- **Problema grave achado:** em terreno acidentado, o grupo de mineração não saía da vila (o passo reto caía num
+  penhasco e o jogo apagava o destino) ou caía num lago ao lado de um barranco de 7 blocos e ficava boiando. O grupo
+  nunca desistia e segurava o construtor e o coletor: o Forte Negro passou a semana sem coletar nem construir, e o Vau
+  das Pedras ficou sem pedra para terminar a casa. Corrigido: o passo da viagem é conferido pelo pathfinding (desvia de
+  penhasco e lago), quem está na água sai pela margem baixa, e o grupo **desiste da mina** passado o triplo do tempo de
+  caminhada e a vila escolhe outra.
+- Vau das Pedras chegou a 307/323 blocos na casa do pescador e 111/153 na segunda casa (parado por pedra).
+- 3 Pillagers do Forte Negro morreram juntos numa explosão de creeper logo depois da fundação (à noite).
+- A troca de madeira não chegou a ser necessária: havia carvalho-escuro na região; faltava quem cortasse.
+
 ## Comandos novos (administrador)
 
 | Comando | O que faz |
