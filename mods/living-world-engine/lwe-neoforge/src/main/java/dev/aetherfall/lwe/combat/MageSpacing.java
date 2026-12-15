@@ -8,10 +8,11 @@ import net.minecraft.world.phys.Vec3;
 /**
  * Mago longe da briga (pedido do dono: "todos os magos devem tentar manter distância"). O mago fica a
  * {@link #MIN}–{@link #MAX} blocos do alvo e recua se qualquer inimigo chegar a menos de {@link #DANGER}. Com golem aliado
- * em campo, fica atrás do golem, longe do espaço dele.
+ * em campo, fica atrás do golem, longe do espaço dele. Com a parede de escudos dos seus por perto, nunca passa da linha:
+ * fica pelo menos {@link #BEHIND_LINE} blocos atrás dela (a linha protege o mago, não o contrário).
  */
 public final class MageSpacing {
-    public static final double DANGER = 10, MIN = 14, MAX = 20;
+    public static final double DANGER = 10, MIN = 14, MAX = 20, BEHIND_LINE = 4;
 
     private MageSpacing() {}
 
@@ -45,6 +46,14 @@ public final class MageSpacing {
             double d = Math.sqrt(Math.pow(target.getX() - b.getX(), 2) + Math.pow(target.getZ() - b.getZ(), 2)); // pelo chão
             if (d > MAX || !b.hasLineOfSight(target) && !GolemSupport.isGolem(target)) to = target.position().add(b.position().subtract(target.position()).normalize().scale(MAX - 2));
             else if (d < MIN) to = target.position().add(b.position().subtract(target.position()).multiply(1, 0, 1).normalize().scale(MIN + 2));
+        }
+        // Atrás da parede de escudos dos seus (menos se o perigo já está atrás dela: aí foge para onde der).
+        var line = dev.aetherfall.lwe.combat.formation.SquadManager.lineOf(b, 30);
+        if (line != null && (close == null || line.ahead(close.position()) > 0)) {
+            Vec3 want = to != null ? to : b.position();
+            Vec3 safe = line.behind(want, BEHIND_LINE);
+            if (safe != want) to = safe;
+            if (to != null && to.distanceToSqr(b.position()) < 1.5 * 1.5) to = null;
         }
         if (to != null) b.getNavigation().moveTo(to.x, to.y, to.z, close != null ? 1.25 : 1.05);
         else if (b.getNavigation().isInProgress()) b.getNavigation().stop();

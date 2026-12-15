@@ -53,6 +53,8 @@ public final class SquadManager {
         double facing;
         int size;
         String leaderName = "";
+        /** Facção do grupo (para o mago achar a linha dos seus). */
+        @Nullable dev.aetherfall.lwe.sim.id.Key faction;
         /** Esperando atrás do golem aliado. */
         boolean reserve;
         /** Última zona de magia e última presa avisadas (para o líder gritar uma vez só). */
@@ -188,6 +190,7 @@ public final class SquadManager {
         // Magos do grupo: presa marcada (preso, gelado, lento) → todos nela; magia de área para cair perto do inimigo →
         // a linha espera (não avança para dentro dela).
         var faction = leader.persona().flatMap(p -> p.faction()).orElseThrow();
+        memo.faction = faction;
         dev.aetherfall.lwe.combat.MagicZones.Prey prey = dev.aetherfall.lwe.combat.MagicZones.prey(level, faction);
         if (prey != null && prey.target().distanceToSqr(c0) > SCAN * SCAN) prey = null;
         if (prey != null && prey != memo.preySeen) {
@@ -417,6 +420,45 @@ public final class SquadManager {
             if (t != null && t != b.getTarget() && (b.getTarget() == null || !b.getTarget().isAlive()
                     || shape == Formation.WEDGE || t.distanceToSqr(from) + 4 < b.getTarget().distanceToSqr(from))) b.engage(t);
         }
+    }
+
+    /** A linha de um grupo: o meio dela e para onde ela olha (radianos, no chão). */
+    public record Line(Vec3 anchor, double facing) {
+        /** Quanto o ponto está à frente da linha (negativo: atrás). */
+        public double ahead(Vec3 p) {
+            return (p.x - anchor.x) * Math.cos(facing) + (p.z - anchor.z) * Math.sin(facing);
+        }
+
+        /** O ponto puxado para trás da linha, a pelo menos {@code behind} blocos (de lado fica onde estava). */
+        public Vec3 behind(Vec3 p, double behind) {
+            double a = ahead(p);
+            if (a <= -behind) return p;
+            double k = a + behind;
+            return new Vec3(p.x - Math.cos(facing) * k, p.y, p.z - Math.sin(facing) * k);
+        }
+    }
+
+    /**
+     * A parede de escudos (ou tartaruga, ou recuo) dos aliados deste corpo mais perto dele, até {@code range} blocos.
+     * O mago usa para ficar atrás dela.
+     */
+    @Nullable
+    public static Line lineOf(CivilianBody b, double range) {
+        var faction = b.persona().flatMap(p -> p.faction()).orElse(null);
+        if (faction == null || !(b.level() instanceof ServerLevel level)) return null;
+        long now = level.getGameTime();
+        Line best = null;
+        double bd = range * range;
+        for (Memo m : MEMOS.getOrDefault(level, Map.of()).values()) {
+            if (now - m.seen > 30 || m.anchor == null || !faction.equals(m.faction)) continue;
+            if (m.shape != Formation.LINE && m.shape != Formation.TESTUDO && m.shape != Formation.RETREAT) continue;
+            double d = m.anchor.distanceToSqr(b.position());
+            if (d < bd) {
+                bd = d;
+                best = new Line(m.anchor, m.facing);
+            }
+        }
+        return best;
     }
 
     /**
