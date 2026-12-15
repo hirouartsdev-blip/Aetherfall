@@ -94,10 +94,10 @@ public final class CombatStage {
         String[] g = {"Grub", "Snik", "Zug", "Mik", "Rat", "Fizz", "Nob", "Gax"};
         int i = named++ % 8;
         return switch (species.path()) {
-            case "illager" -> (job.equals("scout") ? "Besteiro " : "Soldado ") + p[i];
+            case "illager" -> (job.equals("scout") ? "Besteiro " : job.equals("evoker") ? "Evocador " : "Soldado ") + p[i];
             case "goblin" -> g[i];
             case "ogre" -> "Brutag";
-            default -> (job.equals("champion") ? "Capitão " : "Guarda ") + v[i];
+            default -> (job.equals("champion") ? "Capitão " : job.equals("mage") ? "Mago " : "Guarda ") + v[i];
         };
     }
 
