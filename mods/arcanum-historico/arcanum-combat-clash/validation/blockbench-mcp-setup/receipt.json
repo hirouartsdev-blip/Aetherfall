@@ -1,0 +1,55 @@
+{
+  "created": "2026-10-22T20:43:56.867943",
+  "pluginUrl": "https://jasonjgardner.github.io/blockbench-mcp-plugin/mcp.js",
+  "pluginVersion": "1.10.1",
+  "pluginSha256": "b9632bb5d1bbf30f043efb20de749e630ccaf8b3cfc3d2ba859aa53394572783",
+  "configBackup": "C:\\Users\\Alan\\.codex\\backups\\blockbench-mcp-20261022-204356\\config.toml.before",
+  "configBeforeSha256": "7909d672547631a7fe0af68b62ceb9ad1dbe837262a336e3cf334eb657841c72",
+  "previousServerNames": [
+    "node_repl",
+    "blender_lab",
+    "unity_anklebreaker"
+  ],
+  "endpoint": "http://127.0.0.1:3000/bb-mcp",
+  "status": "installed-and-connected",
+  "otherConfigUnchanged": true,
+  "configuredServer": {
+    "url": "http://127.0.0.1:3000/bb-mcp"
+  },
+  "configAfterSha256": "070eec982e15164c22ea7a66b79adf840d4303a24cf44c14acf9687fd3cc95de",
+  "nativeInstallPrompt": "Você quer permitir que essa extensão faça alterações no seu computador? Apenas carregue extensões de pessoas em quem você confia.",
+  "networkPermission": "requireNativeModule(net): required local server permission",
+  "lastUiAttempt": {
+    "status": "not-installed-ui-input-blocked",
+    "captureErrors": [
+      "FrameArrived timed out: timed out waiting on channel",
+      "window capture timed out: timed out waiting on channel"
+    ],
+    "inputError": "user input was detected in this window; call get_window_state before continuing",
+    "listenerVerified": false,
+    "userAskedToPauseEditing": true,
+    "time": "2026-10-22T21:03:22.1421722-03:00"
+  },
+  "latestRecovery": {
+    "userConfirmedWindowIdle": true,
+    "nodeKernelReset": true,
+    "appNotClosed": true,
+    "sceneNotModified": true,
+    "activationRecovery": "FrameArrived timed out: timed out waiting on channel",
+    "accessibilityRead": "PASS",
+    "keyboardOrRaise": "user input was detected in this window; call get_window_state before continuing",
+    "listenerVerified": false,
+    "time": "2026-10-22T21:16:01.3149293-03:00"
+  },
+  "verifiedConnection": {
+    "serverName": "Blockbench MCP",
+    "version": "1.10.1",
+    "toolCount": 109,
+    "endpoint": "http://127.0.0.1:3000/bb-mcp",
+    "toolsList": "tools-list.json",
+    "projectRead": "PASS",
+    "appScreenshot": "PASS",
+    "sceneEditsDuringInstall": false,
+    "time": "2026-10-22T21:28:11.6247229-03:00"
+  }
+}

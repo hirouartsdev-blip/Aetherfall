@@ -1,0 +1,46 @@
+{
+  "name": "paladin_chestplate",
+  "sourceJar": "C:\\Users\\Alan\\curseforge\\minecraft\\Instances\\Aetherfall 2.0\\mods\\irons_spellbooks-1.21.1-3.16.3.jar",
+  "model": "assets/irons_spellbooks/geo/paladin_chestplate.geo.json",
+  "texture": "assets/irons_spellbooks/textures/models/armor/paladin_chestplate.png",
+  "modelPath": "assets/irons_spellbooks/geo/paladin_chestplate.geo.json",
+  "texturePath": "assets/irons_spellbooks/textures/models/armor/paladin_chestplate.png",
+  "logicalAtlasSize": [
+    64,
+    64
+  ],
+  "pngSize": [
+    64,
+    64
+  ],
+  "bones": 14,
+  "cubes": 12,
+  "faces": 72,
+  "modelSha256": "f533e7163fb341ac20b2c26baa9773ffae6b99c338c3458a7733a427d9f49050",
+  "textureSha256": "a16f4dcd8d2f5120a3dbfd9e9b2267a2afab52fd201db8df3f513556edd1733c",
+  "dyeBones": [],
+  "defaultDye": null,
+  "activeRoots": [
+    "armorBody",
+    "armorRightArm",
+    "armorLeftArm"
+  ],
+  "cape": null,
+  "capeIncludedInModelPreview": false,
+  "alphaHistogram": {
+    "0": 2355,
+    "255": 1741
+  },
+  "protection": {
+    "rule": "Keep original transparent texels transparent. Component rectangles are guides, not masks; preserve listed pixels, not all pixels inside the rectangles.",
+    "scope": "Front-facing head quads overlapping the neutral wearer head region. No claim of animated occlusion parity.",
+    "nativePngSize": [
+      64,
+      64
+    ],
+    "protectedPixelCount": 0,
+    "protectedPixelsXY": [],
+    "headFrontFaces": []
+  },
+  "runtimeTest": false
+}

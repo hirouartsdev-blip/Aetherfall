@@ -19,7 +19,7 @@ import net.minecraft.world.phys.Vec3;
  */
 public final class SquadArcher {
     static final int LOAD = 30, BOW_DRAW = 22;
-    static final double RANGE = 22, KEEP_MIN = 6, KEEP_MAX = 14;
+    static final double RANGE = 32, KEEP_MIN = 14, KEEP_MAX = 24;
 
     private SquadArcher() {}
 
@@ -59,20 +59,44 @@ public final class SquadArcher {
         ItemStack weapon = b.getMainHandItem();
         AbstractArrow arrow = ProjectileUtil.getMobArrow(b, new ItemStack(Items.ARROW), 1f, weapon);
         arrow.pickup = AbstractArrow.Pickup.DISALLOWED;
-        double dx = t.getX() - b.getX(), dy = t.getY(0.3333) - arrow.getY(), dz = t.getZ() - b.getZ();
+        double dx = t.getX() - b.getX(), dy = t.getY(0.5) - arrow.getY(), dz = t.getZ() - b.getZ();
         double flat = Math.sqrt(dx * dx + dz * dz);
-        float speed = crossbow ? 3.0f : 1.6f;
-        double arc = crossbow ? 0.06 : 0.2;
-        if (lob) {
-            // Por cima dos companheiros: mais devagar e mais alto, a flecha cai em cima do alvo.
-            speed = crossbow ? 1.7f : 1.4f;
-            arc = 0.45;
-        }
-        arrow.shoot(dx, dy + flat * arc, dz, speed, crossbow ? 3f : 6f);
+        // Arco puxado inteiro (como o jogador) e besta: flecha rápida. A mira conta a queda da flecha.
+        float speed = crossbow ? 3.15f : 2.8f;
+        double pitch = aim(flat, dy, speed, lob);
+        double h = Math.cos(pitch);
+        arrow.shoot(dx / flat * h, Math.sin(pitch), dz / flat * h, speed, crossbow ? 2f : 3.5f);
         b.swing(InteractionHand.MAIN_HAND);
         level.playSound(null, b.getX(), b.getY(), b.getZ(), crossbow ? SoundEvents.CROSSBOW_SHOOT : SoundEvents.ARROW_SHOOT,
                 b.getSoundSource(), 1f, 1f / (b.getRandom().nextFloat() * 0.4f + 0.8f));
         level.addFreshEntity(arrow);
+    }
+
+    /**
+     * Ângulo de tiro (radianos) para a flecha cair no alvo a {@code flat} blocos e {@code dy} de altura, simulando a
+     * queda (0,05 por tick) e o freio do ar (0,99) do Minecraft. {@code lob}: o ângulo alto (por cima dos amigos).
+     */
+    static double aim(double flat, double dy, float speed, boolean lob) {
+        double best = Math.atan2(dy, flat), bestErr = Double.MAX_VALUE;
+        for (int i = -10; i <= 70; i++) {
+            double a = Math.toRadians(i);
+            if (lob && i < 25) continue;
+            double vx = Math.cos(a) * speed, vy = Math.sin(a) * speed, x = 0, y = 0;
+            for (int t = 0; t < 100 && x < flat; t++) {
+                x += vx;
+                y += vy;
+                vx *= 0.99;
+                vy = vy * 0.99 - 0.05;
+            }
+            if (x < flat) continue;      // não alcança
+            double err = Math.abs(y - dy);
+            if (err < bestErr) {
+                bestErr = err;
+                best = a;
+                if (!lob && err < 0.5) break; // o ângulo mais baixo que acerta
+            }
+        }
+        return best;
     }
 
     /** Onde o besteiro sem formação fica: a meia distância do alvo, do lado dele. */

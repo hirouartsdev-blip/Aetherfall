@@ -1,0 +1,334 @@
+Compiled from "ClientMagicData.java"
+public class io.redspace.ironsspellbooks.player.ClientMagicData {
+  private static final io.redspace.ironsspellbooks.api.magic.MagicData playerMagicData;
+
+  private static final java.util.Set<java.util.UUID> activeSummons;
+
+  private static final java.util.HashMap<java.lang.Integer, io.redspace.ironsspellbooks.capabilities.magic.SyncedSpellData> playerSyncedDataLookup;
+
+  private static final io.redspace.ironsspellbooks.capabilities.magic.SyncedSpellData emptySyncedData;
+
+  static io.redspace.ironsspellbooks.api.magic.SpellSelectionManager spellSelectionManager;
+
+  private static io.redspace.ironsspellbooks.capabilities.magic.ClientSpellTargetingData spellTargetingData;
+
+  public io.redspace.ironsspellbooks.player.ClientMagicData();
+    Code:
+       0: aload_0
+       1: invokespecial #3                  // Method java/lang/Object."<init>":()V
+       4: return
+
+  public static io.redspace.ironsspellbooks.api.magic.SpellSelectionManager getSpellSelectionManager();
+    Code:
+       0: getstatic     #9                  // Field spellSelectionManager:Lio/redspace/ironsspellbooks/api/magic/SpellSelectionManager;
+       3: ifnonnull     25
+       6: invokestatic  #15                 // Method io/redspace/ironsspellbooks/util/MinecraftInstanceHelper.getPlayer:()Lnet/minecraft/world/entity/player/Player;
+       9: astore_0
+      10: aload_0
+      11: ifnull        25
+      14: new           #21                 // class io/redspace/ironsspellbooks/api/magic/SpellSelectionManager
+      17: dup
+      18: aload_0
+      19: invokespecial #23                 // Method io/redspace/ironsspellbooks/api/magic/SpellSelectionManager."<init>":(Lnet/minecraft/world/entity/player/Player;)V
+      22: putstatic     #9                  // Field spellSelectionManager:Lio/redspace/ironsspellbooks/api/magic/SpellSelectionManager;
+      25: getstatic     #9                  // Field spellSelectionManager:Lio/redspace/ironsspellbooks/api/magic/SpellSelectionManager;
+      28: areturn
+
+  public static void updateSpellSelectionManager(net.minecraft.server.level.ServerPlayer);
+    Code:
+       0: new           #21                 // class io/redspace/ironsspellbooks/api/magic/SpellSelectionManager
+       3: dup
+       4: aload_0
+       5: invokespecial #23                 // Method io/redspace/ironsspellbooks/api/magic/SpellSelectionManager."<init>":(Lnet/minecraft/world/entity/player/Player;)V
+       8: putstatic     #9                  // Field spellSelectionManager:Lio/redspace/ironsspellbooks/api/magic/SpellSelectionManager;
+      11: return
+
+  public static void updateSpellSelectionManager();
+    Code:
+       0: invokestatic  #26                 // Method net/minecraft/client/Minecraft.getInstance:()Lnet/minecraft/client/Minecraft;
+       3: getfield      #32                 // Field net/minecraft/client/Minecraft.player:Lnet/minecraft/client/player/LocalPlayer;
+       6: astore_0
+       7: aload_0
+       8: ifnull        27
+      11: new           #21                 // class io/redspace/ironsspellbooks/api/magic/SpellSelectionManager
+      14: dup
+      15: invokestatic  #26                 // Method net/minecraft/client/Minecraft.getInstance:()Lnet/minecraft/client/Minecraft;
+      18: getfield      #32                 // Field net/minecraft/client/Minecraft.player:Lnet/minecraft/client/player/LocalPlayer;
+      21: invokespecial #23                 // Method io/redspace/ironsspellbooks/api/magic/SpellSelectionManager."<init>":(Lnet/minecraft/world/entity/player/Player;)V
+      24: putstatic     #9                  // Field spellSelectionManager:Lio/redspace/ironsspellbooks/api/magic/SpellSelectionManager;
+      27: return
+
+  public static void setTargetingData(io.redspace.ironsspellbooks.capabilities.magic.ClientSpellTargetingData);
+    Code:
+       0: aload_0
+       1: putstatic     #36                 // Field spellTargetingData:Lio/redspace/ironsspellbooks/capabilities/magic/ClientSpellTargetingData;
+       4: return
+
+  public static io.redspace.ironsspellbooks.capabilities.magic.ClientSpellTargetingData getTargetingData();
+    Code:
+       0: getstatic     #36                 // Field spellTargetingData:Lio/redspace/ironsspellbooks/capabilities/magic/ClientSpellTargetingData;
+       3: ifnonnull     16
+       6: new           #40                 // class io/redspace/ironsspellbooks/capabilities/magic/ClientSpellTargetingData
+       9: dup
+      10: invokespecial #42                 // Method io/redspace/ironsspellbooks/capabilities/magic/ClientSpellTargetingData."<init>":()V
+      13: invokestatic  #43                 // Method setTargetingData:(Lio/redspace/ironsspellbooks/capabilities/magic/ClientSpellTargetingData;)V
+      16: getstatic     #36                 // Field spellTargetingData:Lio/redspace/ironsspellbooks/capabilities/magic/ClientSpellTargetingData;
+      19: areturn
+
+  public static void resetTargetingData();
+    Code:
+       0: aconst_null
+       1: putstatic     #36                 // Field spellTargetingData:Lio/redspace/ironsspellbooks/capabilities/magic/ClientSpellTargetingData;
+       4: return
+
+  public static io.redspace.ironsspellbooks.capabilities.magic.PlayerCooldowns getCooldowns();
+    Code:
+       0: getstatic     #47                 // Field playerMagicData:Lio/redspace/ironsspellbooks/api/magic/MagicData;
+       3: invokevirtual #51                 // Method io/redspace/ironsspellbooks/api/magic/MagicData.getPlayerCooldowns:()Lio/redspace/ironsspellbooks/capabilities/magic/PlayerCooldowns;
+       6: areturn
+
+  public static io.redspace.ironsspellbooks.capabilities.magic.PlayerRecasts getRecasts();
+    Code:
+       0: getstatic     #47                 // Field playerMagicData:Lio/redspace/ironsspellbooks/api/magic/MagicData;
+       3: invokevirtual #57                 // Method io/redspace/ironsspellbooks/api/magic/MagicData.getPlayerRecasts:()Lio/redspace/ironsspellbooks/capabilities/magic/PlayerRecasts;
+       6: areturn
+
+  public static void cacheClientSummons();
+    Code:
+       0: invokestatic  #61                 // Method getRecasts:()Lio/redspace/ironsspellbooks/capabilities/magic/PlayerRecasts;
+       3: astore_0
+       4: getstatic     #64                 // Field activeSummons:Ljava/util/Set;
+       7: invokeinterface #68,  1           // InterfaceMethod java/util/Set.clear:()V
+      12: aload_0
+      13: invokevirtual #73                 // Method io/redspace/ironsspellbooks/capabilities/magic/PlayerRecasts.getActiveRecasts:()Ljava/util/List;
+      16: invokedynamic #79,  0             // InvokeDynamic #0:accept:()Ljava/util/function/Consumer;
+      21: invokeinterface #83,  2           // InterfaceMethod java/util/List.forEach:(Ljava/util/function/Consumer;)V
+      26: return
+
+  public static void setRecasts(io.redspace.ironsspellbooks.capabilities.magic.PlayerRecasts);
+    Code:
+       0: getstatic     #47                 // Field playerMagicData:Lio/redspace/ironsspellbooks/api/magic/MagicData;
+       3: aload_0
+       4: invokevirtual #89                 // Method io/redspace/ironsspellbooks/api/magic/MagicData.setPlayerRecasts:(Lio/redspace/ironsspellbooks/capabilities/magic/PlayerRecasts;)V
+       7: invokestatic  #93                 // Method cacheClientSummons:()V
+      10: return
+
+  public static java.util.Set<java.util.UUID> getActiveSummons();
+    Code:
+       0: getstatic     #64                 // Field activeSummons:Ljava/util/Set;
+       3: areturn
+
+  public static float getCooldownPercent(io.redspace.ironsspellbooks.api.spells.AbstractSpell);
+    Code:
+       0: getstatic     #47                 // Field playerMagicData:Lio/redspace/ironsspellbooks/api/magic/MagicData;
+       3: invokevirtual #51                 // Method io/redspace/ironsspellbooks/api/magic/MagicData.getPlayerCooldowns:()Lio/redspace/ironsspellbooks/capabilities/magic/PlayerCooldowns;
+       6: aload_0
+       7: invokevirtual #96                 // Method io/redspace/ironsspellbooks/capabilities/magic/PlayerCooldowns.getCooldownPercent:(Lio/redspace/ironsspellbooks/api/spells/AbstractSpell;)F
+      10: freturn
+
+  public static int getPlayerMana();
+    Code:
+       0: getstatic     #47                 // Field playerMagicData:Lio/redspace/ironsspellbooks/api/magic/MagicData;
+       3: invokevirtual #102                // Method io/redspace/ironsspellbooks/api/magic/MagicData.getMana:()F
+       6: f2i
+       7: ireturn
+
+  public static void setMana(int);
+    Code:
+       0: getstatic     #47                 // Field playerMagicData:Lio/redspace/ironsspellbooks/api/magic/MagicData;
+       3: iload_0
+       4: i2f
+       5: invokevirtual #106                // Method io/redspace/ironsspellbooks/api/magic/MagicData.setMana:(F)V
+       8: return
+
+  public static io.redspace.ironsspellbooks.api.spells.CastType getCastType();
+    Code:
+       0: getstatic     #47                 // Field playerMagicData:Lio/redspace/ironsspellbooks/api/magic/MagicData;
+       3: invokevirtual #110                // Method io/redspace/ironsspellbooks/api/magic/MagicData.getCastType:()Lio/redspace/ironsspellbooks/api/spells/CastType;
+       6: areturn
+
+  public static java.lang.String getCastingSpellId();
+    Code:
+       0: getstatic     #47                 // Field playerMagicData:Lio/redspace/ironsspellbooks/api/magic/MagicData;
+       3: invokevirtual #114                // Method io/redspace/ironsspellbooks/api/magic/MagicData.getCastingSpellId:()Ljava/lang/String;
+       6: areturn
+
+  public static int getCastingSpellLevel();
+    Code:
+       0: getstatic     #47                 // Field playerMagicData:Lio/redspace/ironsspellbooks/api/magic/MagicData;
+       3: invokevirtual #118                // Method io/redspace/ironsspellbooks/api/magic/MagicData.getCastingSpellLevel:()I
+       6: ireturn
+
+  public static int getCastDurationRemaining();
+    Code:
+       0: getstatic     #47                 // Field playerMagicData:Lio/redspace/ironsspellbooks/api/magic/MagicData;
+       3: invokevirtual #122                // Method io/redspace/ironsspellbooks/api/magic/MagicData.getCastDurationRemaining:()I
+       6: ireturn
+
+  public static int getCastDuration();
+    Code:
+       0: getstatic     #47                 // Field playerMagicData:Lio/redspace/ironsspellbooks/api/magic/MagicData;
+       3: invokevirtual #125                // Method io/redspace/ironsspellbooks/api/magic/MagicData.getCastDuration:()I
+       6: ireturn
+
+  public static boolean isCasting();
+    Code:
+       0: getstatic     #47                 // Field playerMagicData:Lio/redspace/ironsspellbooks/api/magic/MagicData;
+       3: invokevirtual #128                // Method io/redspace/ironsspellbooks/api/magic/MagicData.isCasting:()Z
+       6: ireturn
+
+  public static void handleCastDuration();
+    Code:
+       0: getstatic     #47                 // Field playerMagicData:Lio/redspace/ironsspellbooks/api/magic/MagicData;
+       3: invokevirtual #132                // Method io/redspace/ironsspellbooks/api/magic/MagicData.handleCastDuration:()V
+       6: return
+
+  public static float getCastCompletionPercent();
+    Code:
+       0: getstatic     #47                 // Field playerMagicData:Lio/redspace/ironsspellbooks/api/magic/MagicData;
+       3: invokevirtual #135                // Method io/redspace/ironsspellbooks/api/magic/MagicData.getCastCompletionPercent:()F
+       6: freturn
+
+  public static void setClientCastState(java.lang.String, int, int, io.redspace.ironsspellbooks.api.spells.CastSource, java.lang.String);
+    Code:
+       0: getstatic     #47                 // Field playerMagicData:Lio/redspace/ironsspellbooks/api/magic/MagicData;
+       3: aload_0
+       4: invokestatic  #138                // Method io/redspace/ironsspellbooks/api/registry/SpellRegistry.getSpell:(Ljava/lang/String;)Lio/redspace/ironsspellbooks/api/spells/AbstractSpell;
+       7: iload_1
+       8: iload_2
+       9: aload_3
+      10: aload         4
+      12: invokevirtual #144                // Method io/redspace/ironsspellbooks/api/magic/MagicData.initiateCast:(Lio/redspace/ironsspellbooks/api/spells/AbstractSpell;IILio/redspace/ironsspellbooks/api/spells/CastSource;Ljava/lang/String;)V
+      15: return
+
+  public static void resetClientCastState(java.util.UUID);
+    Code:
+       0: invokestatic  #26                 // Method net/minecraft/client/Minecraft.getInstance:()Lnet/minecraft/client/Minecraft;
+       3: getfield      #32                 // Field net/minecraft/client/Minecraft.player:Lnet/minecraft/client/player/LocalPlayer;
+       6: invokevirtual #148                // Method net/minecraft/client/player/LocalPlayer.getUUID:()Ljava/util/UUID;
+       9: aload_0
+      10: invokevirtual #154                // Method java/util/UUID.equals:(Ljava/lang/Object;)Z
+      13: ifeq          25
+      16: getstatic     #47                 // Field playerMagicData:Lio/redspace/ironsspellbooks/api/magic/MagicData;
+      19: invokevirtual #160                // Method io/redspace/ironsspellbooks/api/magic/MagicData.resetCastingState:()V
+      22: invokestatic  #163                // Method resetTargetingData:()V
+      25: invokestatic  #26                 // Method net/minecraft/client/Minecraft.getInstance:()Lnet/minecraft/client/Minecraft;
+      28: getfield      #32                 // Field net/minecraft/client/Minecraft.player:Lnet/minecraft/client/player/LocalPlayer;
+      31: ifnull        71
+      34: invokestatic  #26                 // Method net/minecraft/client/Minecraft.getInstance:()Lnet/minecraft/client/Minecraft;
+      37: getfield      #32                 // Field net/minecraft/client/Minecraft.player:Lnet/minecraft/client/player/LocalPlayer;
+      40: invokevirtual #166                // Method net/minecraft/client/player/LocalPlayer.isUsingItem:()Z
+      43: ifeq          71
+      46: invokestatic  #26                 // Method net/minecraft/client/Minecraft.getInstance:()Lnet/minecraft/client/Minecraft;
+      49: getfield      #32                 // Field net/minecraft/client/Minecraft.player:Lnet/minecraft/client/player/LocalPlayer;
+      52: invokevirtual #148                // Method net/minecraft/client/player/LocalPlayer.getUUID:()Ljava/util/UUID;
+      55: aload_0
+      56: invokevirtual #154                // Method java/util/UUID.equals:(Ljava/lang/Object;)Z
+      59: ifeq          71
+      62: invokestatic  #26                 // Method net/minecraft/client/Minecraft.getInstance:()Lnet/minecraft/client/Minecraft;
+      65: getfield      #32                 // Field net/minecraft/client/Minecraft.player:Lnet/minecraft/client/player/LocalPlayer;
+      68: invokevirtual #169                // Method net/minecraft/client/player/LocalPlayer.stopUsingItem:()V
+      71: return
+
+  public static io.redspace.ironsspellbooks.capabilities.magic.SyncedSpellData getSyncedSpellData(net.minecraft.world.entity.LivingEntity);
+    Code:
+       0: aload_0
+       1: instanceof    #172                // class net/minecraft/world/entity/player/Player
+       4: ifeq          27
+       7: getstatic     #174                // Field playerSyncedDataLookup:Ljava/util/HashMap;
+      10: aload_0
+      11: invokevirtual #178                // Method net/minecraft/world/entity/LivingEntity.getId:()I
+      14: invokestatic  #183                // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+      17: getstatic     #189                // Field emptySyncedData:Lio/redspace/ironsspellbooks/capabilities/magic/SyncedSpellData;
+      20: invokevirtual #193                // Method java/util/HashMap.getOrDefault:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+      23: checkcast     #199                // class io/redspace/ironsspellbooks/capabilities/magic/SyncedSpellData
+      26: areturn
+      27: aload_0
+      28: instanceof    #201                // class io/redspace/ironsspellbooks/api/entity/IMagicEntity
+      31: ifeq          49
+      34: aload_0
+      35: checkcast     #201                // class io/redspace/ironsspellbooks/api/entity/IMagicEntity
+      38: astore_1
+      39: aload_1
+      40: invokeinterface #203,  1          // InterfaceMethod io/redspace/ironsspellbooks/api/entity/IMagicEntity.getMagicData:()Lio/redspace/ironsspellbooks/api/magic/MagicData;
+      45: invokevirtual #207                // Method io/redspace/ironsspellbooks/api/magic/MagicData.getSyncedData:()Lio/redspace/ironsspellbooks/capabilities/magic/SyncedSpellData;
+      48: areturn
+      49: new           #199                // class io/redspace/ironsspellbooks/capabilities/magic/SyncedSpellData
+      52: dup
+      53: aconst_null
+      54: invokespecial #211                // Method io/redspace/ironsspellbooks/capabilities/magic/SyncedSpellData."<init>":(Lnet/minecraft/world/entity/LivingEntity;)V
+      57: areturn
+
+  public static void handlePlayerSyncedData(io.redspace.ironsspellbooks.capabilities.magic.SyncedSpellData);
+    Code:
+       0: getstatic     #174                // Field playerSyncedDataLookup:Ljava/util/HashMap;
+       3: aload_0
+       4: invokevirtual #214                // Method io/redspace/ironsspellbooks/capabilities/magic/SyncedSpellData.getServerPlayerId:()I
+       7: invokestatic  #183                // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+      10: aload_0
+      11: invokevirtual #217                // Method java/util/HashMap.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+      14: pop
+      15: return
+
+  public static void handleAbstractCastingMobSyncedData(int, io.redspace.ironsspellbooks.capabilities.magic.SyncedSpellData);
+    Code:
+       0: invokestatic  #26                 // Method net/minecraft/client/Minecraft.getInstance:()Lnet/minecraft/client/Minecraft;
+       3: getfield      #220                // Field net/minecraft/client/Minecraft.level:Lnet/minecraft/client/multiplayer/ClientLevel;
+       6: astore_2
+       7: aload_2
+       8: ifnonnull     12
+      11: return
+      12: aload_2
+      13: iload_0
+      14: invokevirtual #224                // Method net/minecraft/client/multiplayer/ClientLevel.getEntity:(I)Lnet/minecraft/world/entity/Entity;
+      17: astore_3
+      18: aload_3
+      19: instanceof    #201                // class io/redspace/ironsspellbooks/api/entity/IMagicEntity
+      22: ifeq          39
+      25: aload_3
+      26: checkcast     #201                // class io/redspace/ironsspellbooks/api/entity/IMagicEntity
+      29: astore        4
+      31: aload         4
+      33: aload_1
+      34: invokeinterface #230,  2          // InterfaceMethod io/redspace/ironsspellbooks/api/entity/IMagicEntity.setSyncedSpellData:(Lio/redspace/ironsspellbooks/capabilities/magic/SyncedSpellData;)V
+      39: return
+
+  private static void lambda$cacheClientSummons$0(io.redspace.ironsspellbooks.capabilities.magic.RecastInstance);
+    Code:
+       0: aload_0
+       1: invokevirtual #234                // Method io/redspace/ironsspellbooks/capabilities/magic/RecastInstance.getCastData:()Lio/redspace/ironsspellbooks/api/spells/ICastDataSerializable;
+       4: astore_2
+       5: aload_2
+       6: instanceof    #240                // class io/redspace/ironsspellbooks/capabilities/magic/SummonedEntitiesCastData
+       9: ifeq          30
+      12: aload_2
+      13: checkcast     #240                // class io/redspace/ironsspellbooks/capabilities/magic/SummonedEntitiesCastData
+      16: astore_1
+      17: getstatic     #64                 // Field activeSummons:Ljava/util/Set;
+      20: aload_1
+      21: invokevirtual #242                // Method io/redspace/ironsspellbooks/capabilities/magic/SummonedEntitiesCastData.getSummons:()Ljava/util/Set;
+      24: invokeinterface #246,  2          // InterfaceMethod java/util/Set.addAll:(Ljava/util/Collection;)Z
+      29: pop
+      30: return
+
+  static {};
+    Code:
+       0: new           #52                 // class io/redspace/ironsspellbooks/api/magic/MagicData
+       3: dup
+       4: invokespecial #250                // Method io/redspace/ironsspellbooks/api/magic/MagicData."<init>":()V
+       7: putstatic     #47                 // Field playerMagicData:Lio/redspace/ironsspellbooks/api/magic/MagicData;
+      10: new           #251                // class java/util/HashSet
+      13: dup
+      14: invokespecial #253                // Method java/util/HashSet."<init>":()V
+      17: putstatic     #64                 // Field activeSummons:Ljava/util/Set;
+      20: new           #194                // class java/util/HashMap
+      23: dup
+      24: invokespecial #254                // Method java/util/HashMap."<init>":()V
+      27: putstatic     #174                // Field playerSyncedDataLookup:Ljava/util/HashMap;
+      30: new           #199                // class io/redspace/ironsspellbooks/capabilities/magic/SyncedSpellData
+      33: dup
+      34: sipush        -999
+      37: invokespecial #255                // Method io/redspace/ironsspellbooks/capabilities/magic/SyncedSpellData."<init>":(I)V
+      40: putstatic     #189                // Field emptySyncedData:Lio/redspace/ironsspellbooks/capabilities/magic/SyncedSpellData;
+      43: return
+}

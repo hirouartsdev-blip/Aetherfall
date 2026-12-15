@@ -1,0 +1,47 @@
+modLoader = "javafml"
+loaderVersion = "[1,)"
+license = "MIT"
+accessTransformers = [  ]
+issueTrackerURL = "https://github.com/Stardust-Labs-MC/Terralith/issues"
+
+[dependencies]
+
+[[dependencies.terralith]]
+modId = "lithostitched"
+type = "required"
+versionRange = "[1.7.7,)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.terralith]]
+modId = "lithostitched"
+type = "required"
+versionRange = "[1.7.7,)"
+ordering = "NONE"
+side = "BOTH"
+
+[[mixins]]
+config = "terralith.mixins.json"
+
+[[mods]]
+modId = "terralith"
+version = "2.6.2"
+displayName = "Terralith"
+description = "Explore almost 100 new biomes consisting of both realism and light fantasy, using just Vanilla blocks. Complete with several immersive structures to compliment the overhauled terrain."
+logoFile = "pack.png"
+displayURL = "https://www.stardustlabs.net/"
+authors = "Starmute, catter1, Apollo, TheKingWhale"
+
+[mods.modproperties]
+
+[mods.modproperties.modmenu]
+
+[mods.modproperties.modmenu.links]
+"modmenu.curseforge" = "https://www.curseforge.com/minecraft/mc-mods/terralith"
+"modmenu.discord" = "https://discord.gg/stardustlabs"
+"modmenu.kofi" = "https://ko-fi.com/stardustlabs"
+"modmenu.modrinth" = "https://modrinth.com/mod/terralith"
+"modmenu.patreon" = "https://www.patreon.com/stardustlabs"
+"modmenu.twitter" = "https://twitter.com/StardustLabs"
+"modmenu.wiki" = "https://stardustlabs.miraheze.org/"
+"modmenu.youtube" = "https://www.youtube.com/@stardustlabs"

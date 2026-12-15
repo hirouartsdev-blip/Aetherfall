@@ -1,0 +1,382 @@
+{
+  "schema_version": 1,
+  "release_version": "0.2.0",
+  "profile": "C:\\Users\\Alan\\curseforge\\minecraft\\Instances\\Aetherfall 2.0",
+  "minecraft": "1.21.1",
+  "neoforge": "21.1.259",
+  "pack_format": 34,
+  "pack_name": "Aetherfall-Whimscape-Companion-0.2.0-mc1.21.1.zip",
+  "replace": {
+    "pack_name": "Aetherfall-Whimscape-Companion-0.1.0-mc1.21.1.zip",
+    "sha256": "9a51af39bd9f5955e7106420a05f702eb31dfaa879c1a36a59d5c653e6ee9901"
+  },
+  "description": "Aetherfall Companion 0.2.0 | Iron's: 12 trajes, 5 pecas avulsas e 2 capas. Pixel art inspirado em Whimscape.",
+  "coverage_note": "Visual vestido dos 12 conjuntos registrados de Iron's Spells3.16.3, incluindo variante Wizard Hat; 5 pecas avulsas e2capas.19atlas. Icones de inventario, dragões e armaduras de outros mods ainda originais.",
+  "assets": [
+    {
+      "id": "pyromancer",
+      "archive_path": "assets/irons_spellbooks/textures/models/armor/pyromancer.png",
+      "source": "generated/pyromancer-final.png",
+      "sha256": "85af70fd4abce1226832eb0e668402f0bd2e93b607a10746808c975447458389",
+      "size": [
+        96,
+        96
+      ],
+      "approved": true,
+      "approval_note": "Preserve the previously approved and installed 0.1.0 Pyromancer bytes.",
+      "validation": {
+        "kind": "preserve_installed"
+      }
+    },
+    {
+      "id": "cryomancer-ivory",
+      "archive_path": "assets/irons_spellbooks/textures/models/armor/cryomancer.png",
+      "source": "generated/cryomancer-ivory-review.png",
+      "sha256": "29cd6fa773c094809f610f7e1e5457358d55e802d1c5354e9c934e9c5197fb71",
+      "size": [
+        96,
+        96
+      ],
+      "approved": true,
+      "approval_note": "User approved the ivory proposal after rejecting the strong blue trial; exact original cutouts were explicitly authorized.",
+      "validation": {
+        "kind": "exact_alpha",
+        "original": "references/iron-cryomancer.png",
+        "original_sha256": "5ccc8d4f05fb1d684c7169923daa6f0b5e55d91c6665e5f960734ae08a5cbf8d",
+        "protected_rects": [
+          [
+            44,
+            8,
+            52,
+            16
+          ]
+        ]
+      }
+    },
+    {
+      "id": "electromancer",
+      "archive_path": "assets/irons_spellbooks/textures/models/armor/electromancer.png",
+      "source": "generated/armor-pixel/electromancer-final.png",
+      "sha256": "ff17d0c0e6819182b619fcfdc3aa1cc4ac0f7054c26d201f2f82f83e07a3ea9b",
+      "size": [
+        96,
+        96
+      ],
+      "approved": true,
+      "approval_note": "Production-reviewed by root and peer against approved Pyromancer and installed Whimscape references, within user-requested redraw. Not a separate user aesthetic sign-off.",
+      "user_visual_approval": false,
+      "validation": {
+        "kind": "exact_alpha",
+        "original": "references/irons-armor/electromancer.png",
+        "original_sha256": "751bd79048c1bfd8870c30c250367e4b0923d64957fe1e55ef3ad17eb0397840",
+        "protected_rects": []
+      }
+    },
+    {
+      "id": "archevoker",
+      "archive_path": "assets/irons_spellbooks/textures/models/armor/archevoker.png",
+      "source": "generated/armor-pixel/archevoker-final.png",
+      "sha256": "175e21848dbe4e636032f609bade31796cf6dbe339059216bc237f1961a0f802",
+      "size": [
+        96,
+        96
+      ],
+      "approved": true,
+      "approval_note": "Production-reviewed by root and peer against approved Pyromancer and installed Whimscape references, within user-requested redraw. Not a separate user aesthetic sign-off.",
+      "user_visual_approval": false,
+      "validation": {
+        "kind": "exact_alpha",
+        "original": "references/irons-armor/archevoker.png",
+        "original_sha256": "59ba886299e29792f506030ba979b90e798cd6ec6697461667265de63a34f6c6",
+        "protected_rects": []
+      }
+    },
+    {
+      "id": "priest",
+      "archive_path": "assets/irons_spellbooks/textures/models/armor/priest.png",
+      "source": "generated/armor-pixel/priest-final.png",
+      "sha256": "d51f7615f79bef73a578e977aa5be95ad3714bc7c94ade4b38b433d6d3ccb0dc",
+      "size": [
+        96,
+        96
+      ],
+      "approved": true,
+      "approval_note": "Production-reviewed by root and peer against approved Pyromancer and installed Whimscape references, within user-requested redraw. Not a separate user aesthetic sign-off.",
+      "user_visual_approval": false,
+      "validation": {
+        "kind": "exact_alpha",
+        "original": "references/irons-armor/priest.png",
+        "original_sha256": "cd88360a933abd32f6137185f2ed9748a86e4f6cc98e77f8eb38277f87aee982",
+        "protected_rects": []
+      }
+    },
+    {
+      "id": "shadowwalker",
+      "archive_path": "assets/irons_spellbooks/textures/models/armor/shadowwalker.png",
+      "source": "generated/armor-pixel/shadowwalker-final.png",
+      "sha256": "2dcbf5c6c7f90d9e992937448478a2b6a8cd788ad87ce67a968d436c3a57875d",
+      "size": [
+        96,
+        96
+      ],
+      "approved": true,
+      "approval_note": "Production-reviewed by root and peer against approved Pyromancer and installed Whimscape references, within user-requested redraw. Not a separate user aesthetic sign-off.",
+      "user_visual_approval": false,
+      "validation": {
+        "kind": "exact_alpha",
+        "original": "references/irons-armor/shadowwalker.png",
+        "original_sha256": "3cff24b9482f965ce321abe3053c72871379ab988c39fe866e316c27d5666434",
+        "protected_rects": []
+      }
+    },
+    {
+      "id": "cultist",
+      "archive_path": "assets/irons_spellbooks/textures/models/armor/cultist.png",
+      "source": "generated/armor-pixel/cultist-final.png",
+      "sha256": "13e54024dcdae42717856f246fd6445ac0b9191433a6acc87a6aa850bca318de",
+      "size": [
+        96,
+        96
+      ],
+      "approved": true,
+      "approval_note": "Production-reviewed by root and peer against approved Pyromancer and installed Whimscape references, within user-requested redraw. Not a separate user aesthetic sign-off.",
+      "user_visual_approval": false,
+      "validation": {
+        "kind": "exact_alpha",
+        "original": "references/irons-armor/cultist.png",
+        "original_sha256": "28cd6845e27fc97528cd13e6fc760c68ecad241d1b1b7f90048161c86a58d65b",
+        "protected_rects": []
+      }
+    },
+    {
+      "id": "plagued",
+      "archive_path": "assets/irons_spellbooks/textures/models/armor/plagued.png",
+      "source": "generated/armor-pixel/plagued-final.png",
+      "sha256": "4a0cdbbc7fce4e0bcd3bc425be58a845564ff4941dbf34bb326a82898c410bc7",
+      "size": [
+        96,
+        96
+      ],
+      "approved": true,
+      "approval_note": "Production-reviewed by root and peer against approved Pyromancer and installed Whimscape references, within user-requested redraw. Not a separate user aesthetic sign-off.",
+      "user_visual_approval": false,
+      "validation": {
+        "kind": "exact_alpha",
+        "original": "references/irons-armor/plagued.png",
+        "original_sha256": "270dc315cc390b8df2e33dbf18f0a402fa85034224dd08e5edbbf0fa8d411523",
+        "protected_rects": []
+      }
+    },
+    {
+      "id": "wandering_magician",
+      "archive_path": "assets/irons_spellbooks/textures/models/armor/wandering_magician.png",
+      "source": "generated/armor-pixel/wandering_magician-final.png",
+      "sha256": "2051ffd16739632aa7929c903f2a4e415cacacd77d1694abaee9d3288258c4cd",
+      "size": [
+        96,
+        96
+      ],
+      "approved": true,
+      "approval_note": "Production-reviewed by root and peer against approved Pyromancer and installed Whimscape references, within user-requested redraw. Not a separate user aesthetic sign-off.",
+      "user_visual_approval": false,
+      "validation": {
+        "kind": "exact_alpha",
+        "original": "references/irons-armor/wandering_magician.png",
+        "original_sha256": "8950319bdbe20ff86a29238a35f9a53a3063a11a61ce08021cb7e52916b57145",
+        "protected_rects": []
+      }
+    },
+    {
+      "id": "pumpkin",
+      "archive_path": "assets/irons_spellbooks/textures/models/armor/pumpkin.png",
+      "source": "generated/armor-pixel/pumpkin-final.png",
+      "sha256": "161822b8bf61a63dfb431b8fb837d12ec3ad16e3fa111b17e2bb031719d6fe79",
+      "size": [
+        96,
+        96
+      ],
+      "approved": true,
+      "approval_note": "Production-reviewed by root and peer against approved Pyromancer and installed Whimscape references, within user-requested redraw. Not a separate user aesthetic sign-off.",
+      "user_visual_approval": false,
+      "validation": {
+        "kind": "exact_alpha",
+        "original": "references/irons-armor/pumpkin.png",
+        "original_sha256": "30211019599ed6bae72a4443c79add623bdc5c5fc3ace4c5f70b80bfdc5014e8",
+        "protected_rects": []
+      }
+    },
+    {
+      "id": "wizard",
+      "archive_path": "assets/irons_spellbooks/textures/models/armor/wizard.png",
+      "source": "generated/armor-pixel/wizard-final.png",
+      "sha256": "f46181720b368c8b77e2ecf6d40eb4872f365e5019e1ce4ef5f55327bea26755",
+      "size": [
+        96,
+        96
+      ],
+      "approved": true,
+      "approval_note": "Production-reviewed by root and peer against approved Pyromancer and installed Whimscape references, within user-requested redraw. Not a separate user aesthetic sign-off.",
+      "user_visual_approval": false,
+      "validation": {
+        "kind": "exact_alpha",
+        "original": "references/irons-armor/wizard.png",
+        "original_sha256": "3cb71e14a26cee15ea310fcd4937b5ab20ba09a81574acb04021f3a8b4d3efc3",
+        "protected_rects": []
+      }
+    },
+    {
+      "id": "netherite",
+      "archive_path": "assets/irons_spellbooks/textures/models/armor/netherite.png",
+      "source": "generated/armor-pixel/netherite-v3-final.png",
+      "sha256": "88276ff82f68e527177408d9bbeb52c9ee72448fd47dcff5b81d1015c6299e7d",
+      "size": [
+        96,
+        96
+      ],
+      "approved": true,
+      "approval_note": "Production-reviewed by root and peer against approved Pyromancer and installed Whimscape references, within user-requested redraw. Not a separate user aesthetic sign-off.",
+      "user_visual_approval": false,
+      "validation": {
+        "kind": "exact_alpha",
+        "original": "references/irons-armor/netherite.png",
+        "original_sha256": "fad6c4f7825aa9fe6fa6dc9d3093cb6cc6485f2c67e1ae23b33a222b15f83fae",
+        "protected_rects": []
+      }
+    },
+    {
+      "id": "paladin_chestplate",
+      "archive_path": "assets/irons_spellbooks/textures/models/armor/paladin_chestplate.png",
+      "source": "generated/accessories-pixel/paladin_chestplate-final.png",
+      "sha256": "6f3b93b7f9e3abf53a3a18e7eec6ac635d1864f67a27c5d074776e6c58119404",
+      "size": [
+        64,
+        64
+      ],
+      "approved": true,
+      "approval_note": "Production-reviewed by root and peer against approved Pyromancer and installed Whimscape references, within user-requested redraw. Not a separate user aesthetic sign-off.",
+      "user_visual_approval": false,
+      "validation": {
+        "kind": "exact_alpha",
+        "original": "references/irons-armor/paladin_chestplate.png",
+        "original_sha256": "a16f4dcd8d2f5120a3dbfd9e9b2267a2afab52fd201db8df3f513556edd1733c",
+        "protected_rects": []
+      }
+    },
+    {
+      "id": "boots_of_speed",
+      "archive_path": "assets/irons_spellbooks/textures/models/armor/boots_of_speed.png",
+      "source": "generated/accessories-pixel/boots_of_speed-final.png",
+      "sha256": "c6ce958b5cf3232aec642330c77f53e84d80e358d4bb8f3e1923775db4cab3d1",
+      "size": [
+        48,
+        48
+      ],
+      "approved": true,
+      "approval_note": "Production-reviewed by root and peer against approved Pyromancer and installed Whimscape references, within user-requested redraw. Not a separate user aesthetic sign-off.",
+      "user_visual_approval": false,
+      "validation": {
+        "kind": "exact_alpha",
+        "original": "references/irons-armor/boots_of_speed.png",
+        "original_sha256": "250f4577b0722ce6c9b17bb796f0b37cc78fad44cc1f87dca529ee21ad1a8d23",
+        "protected_rects": []
+      }
+    },
+    {
+      "id": "infernal_sorcerer",
+      "archive_path": "assets/irons_spellbooks/textures/models/armor/infernal_sorcerer.png",
+      "source": "generated/accessories-pixel/infernal_sorcerer-final.png",
+      "sha256": "fe8bbd9f3c6500b15ddfc5723d59972976ae32fed6e677daa32828d03e3e7d7b",
+      "size": [
+        96,
+        96
+      ],
+      "approved": true,
+      "approval_note": "Production-reviewed by root and peer against approved Pyromancer and installed Whimscape references, within user-requested redraw. Not a separate user aesthetic sign-off.",
+      "user_visual_approval": false,
+      "validation": {
+        "kind": "exact_alpha",
+        "original": "references/irons-armor/infernal_sorcerer.png",
+        "original_sha256": "6ef695658e1231886aa9b494d55819df71f2afa826cf5b7297de34d1ff46ad88",
+        "protected_rects": []
+      }
+    },
+    {
+      "id": "tarnished",
+      "archive_path": "assets/irons_spellbooks/textures/models/armor/tarnished.png",
+      "source": "generated/accessories-pixel/tarnished-final.png",
+      "sha256": "0d1e8185ce8790fbcebf9cbdc19261a00ca9cc71b78b522a335cb1cd2333eba6",
+      "size": [
+        96,
+        96
+      ],
+      "approved": true,
+      "approval_note": "Production-reviewed by root and peer against approved Pyromancer and installed Whimscape references, within user-requested redraw. Not a separate user aesthetic sign-off.",
+      "user_visual_approval": false,
+      "validation": {
+        "kind": "exact_alpha",
+        "original": "references/irons-armor/tarnished.png",
+        "original_sha256": "27752724d95ca2465b031a970a71e5aef5076809e0761dd3a715eb2c1b0d75cc",
+        "protected_rects": []
+      }
+    },
+    {
+      "id": "gold_crown",
+      "archive_path": "assets/irons_spellbooks/textures/models/armor/gold_crown.png",
+      "source": "generated/accessories-pixel/gold_crown-final.png",
+      "sha256": "238f8b9623effc8bc5c4ada151160411fb9397fb562d68b824a10b0142577536",
+      "size": [
+        96,
+        96
+      ],
+      "approved": true,
+      "approval_note": "Production-reviewed by root and peer against approved Pyromancer and installed Whimscape references, within user-requested redraw. Not a separate user aesthetic sign-off.",
+      "user_visual_approval": false,
+      "validation": {
+        "kind": "exact_alpha",
+        "original": "references/irons-armor/gold_crown.png",
+        "original_sha256": "b207e477b0b7ac50a639c7ba186cfbc908836ad5aa6ec267239cd2ecb6685dab",
+        "protected_rects": []
+      }
+    },
+    {
+      "id": "pyromancer_cape",
+      "archive_path": "assets/irons_spellbooks/textures/models/armor/pyromancer_cape.png",
+      "source": "generated/capes-pixel/pyromancer_cape-final.png",
+      "sha256": "8031d7c0b7c631753bad9c78f2be788413005654544713f66e70167390f6e9a8",
+      "size": [
+        64,
+        32
+      ],
+      "approved": true,
+      "approval_note": "Production-reviewed by root and peer against approved Pyromancer and installed Whimscape references, within user-requested redraw. Not a separate user aesthetic sign-off.",
+      "user_visual_approval": false,
+      "validation": {
+        "kind": "exact_alpha",
+        "original": "references/irons-armor/pyromancer_cape.png",
+        "original_sha256": "e5f1167a7fb37fae6ec4282f565676d52fedc010c10e3957916548d53832555c",
+        "protected_rects": []
+      }
+    },
+    {
+      "id": "electromancer_cape",
+      "archive_path": "assets/irons_spellbooks/textures/models/armor/electromancer_cape.png",
+      "source": "generated/capes-pixel/electromancer_cape-final.png",
+      "sha256": "a31397ed4de2b56e23010dfa756da3b96807d1606a7317b91c13ac6a0b1504e9",
+      "size": [
+        64,
+        32
+      ],
+      "approved": true,
+      "approval_note": "Production-reviewed by root and peer against approved Pyromancer and installed Whimscape references, within user-requested redraw. Not a separate user aesthetic sign-off.",
+      "user_visual_approval": false,
+      "validation": {
+        "kind": "exact_alpha",
+        "original": "references/irons-armor/electromancer_cape.png",
+        "original_sha256": "b0f39babc828e69089100e54a04a08459a961dc39080b9d2a9a2289c2f0d64e2",
+        "protected_rects": []
+      }
+    }
+  ],
+  "review_basis": "Latest flat pixel redraw after explicit user rejection of realistic cloth shading. Earlier armor-batch images and first red Netherite candidate excluded.",
+  "runtime_tested": false
+}

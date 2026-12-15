@@ -1,0 +1,32 @@
+{
+  "read_only_profile": true,
+  "runtime_or_benchmark_started": false,
+  "versions": {
+    "alexscaves": "2.0.10",
+    "distanthorizons": "3.3.3",
+    "minecraft": "1.21.1"
+  },
+  "current_visual_flags": {
+    "cave_maps_visible_in_third_person": true,
+    "screen_shaking": true,
+    "emissive_block_models": true,
+    "nuclear_bomb_flash": true,
+    "biome_ambient_light": true,
+    "biome_ambient_light_coloring": true,
+    "biome_sky_overrides": true,
+    "biome_sky_fog_overrides": true,
+    "ambersol_shines": true,
+    "radiation_glow_effect": true,
+    "subterranodon_indicator_x": 22,
+    "subterranodon_indicator_y": 6,
+    "sugar_rush_saturation_effect": true
+  },
+  "warning_is_presence_check_only": true,
+  "warning_does_not_check_flags_or_failed_render": true,
+  "color_light_update_automatically_skipped_with_dh": true,
+  "sky_cancellation_conditional": "biomeSkyOverrides && (acSkyOverrideAmount>0 || primordialBossAmount>0)",
+  "dh_render_hook": "renderChunkLayer(solid)->ClientApi.renderLods; translucent->renderDeferredLodsForShaders, not renderSky",
+  "fog_config_alias_bug": "biomeWaterFogOverrides and biomeSkyFogOverrides both defined with TOML path visuals.biome_sky_fog_overrides; biome_water_fog_overrides only used as translation key",
+  "conclusion": "Possible localized shader/sky/fog conflicts, but warning alone is not a diagnosis and does not demonstrate missing chunks or world-generation failure.",
+  "changes_applied": []
+}

@@ -49,13 +49,16 @@ public final class ShieldReflex {
         // O disciplinado (Villager) e quem está na parede de escudos seguram o escudo esperando o inimigo chegar.
         boolean defensive = CombatRoles.style(b) == CombatStyle.DISCIPLINED
                 || st.inFormation(now) && st.role == Formation.Role.SHIELD && st.shape != Formation.WEDGE;
+        // Na tartaruga, o escudo fica sempre no alto.
+        boolean testudo = st.inFormation(now) && st.shape == Formation.TESTUDO && st.role == Formation.Role.SHIELD;
         boolean nearTarget = t != null && t.isAlive() && b.distanceToSqr(t) < 5 * 5;
         // Perigo de perto: alguém colado (3,5 blocos); o disciplinado conta também o alvo chegando (5 blocos); o
         // agressivo só quando o próprio golpe está recarregando.
-        boolean close = st.sawMelee || (defensive ? nearTarget : inReach && !canStrike);
+        boolean close = testudo || st.sawMelee || (defensive ? nearTarget : inReach && !canStrike);
         var sense = new ShieldSense.Sense(st.sawAim, st.sawProjectile, close, canStrike, inReach, disabled);
         boolean raised = b.isUsingItem() && b.getUsedItemHand() == InteractionHand.OFF_HAND;
         boolean want = ShieldSense.raise(sense);
+        slow(b, want);
         if (want) {
             if (!raised) b.startUsingItem(InteractionHand.OFF_HAND);
             LivingEntity face = st.shieldFacing != null && st.shieldFacing.isAlive() ? st.shieldFacing : t;
@@ -70,7 +73,21 @@ public final class ShieldReflex {
         } else lower(b);
     }
 
+    private static final net.minecraft.resources.ResourceLocation SHIELD_WALK =
+            net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(dev.aetherfall.lwe.LivingWorld.MOD_ID, "shield_walk");
+
+    /** Escudo levantado: anda devagar, como o jogador defendendo. */
+    static void slow(CivilianBody b, boolean raised) {
+        var speed = b.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED);
+        if (speed == null) return;
+        boolean has = speed.hasModifier(SHIELD_WALK);
+        if (raised && !has) speed.addTransientModifier(new net.minecraft.world.entity.ai.attributes.AttributeModifier(SHIELD_WALK,
+                dev.aetherfall.lwe.sim.combat.Tactics.SHIELD_WALK - 1, net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
+        else if (!raised && has) speed.removeModifier(SHIELD_WALK);
+    }
+
     static void lower(CivilianBody b) {
+        slow(b, false);
         if (b.isUsingItem() && b.getUsedItemHand() == InteractionHand.OFF_HAND && b.getUseItem().is(net.minecraft.world.item.Items.SHIELD))
             b.stopUsingItem();
     }

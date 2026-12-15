@@ -1,0 +1,57 @@
+Fire Dragon stage 3 — production review
+
+RECOMMENDATION: keep generated/firedragon-stage3-candidate.png as WIP.
+The texture is structurally loadable at native 512x256, but it changes actual mesh
+alpha contours and has no matching sleeping/blinking texture set. This is not a
+claim of a game crash. The offline rendering remains visually coherent while
+showing fuller wing membranes and altered edge coverage.
+
+Installed model:
+- IceAndFireCE-neoforge-2.0-beta.16-hiro-opt.1.jar
+- Runtime base resource: assets/iceandfire/models/tabula/firedragon/firedragon_ground.tbl
+- TBL is a ZIP containing model.json and texture.png.
+- Logical atlas 256x128; actual red texture 512x256, so each logical UV unit is 2 pixels.
+- 104 hierarchical cuboids/planes, 576 nondegenerate quads, 22,280 used atlas pixels.
+- The model resource matches the local ice-and-fire-optimized source byte for byte.
+- Ground, male, female, sleeping and flight1–6 all have the same per-part geometry
+  dimensions, texture offsets and mirror flags. Pose rotations/positions differ.
+
+Exact offline export:
+- dragon-ground-model.json: model.json extracted unchanged from the installed TBL.
+- dragon-ground-mesh.json: transformed quads, original model units (Y down), UVs
+  normalized to the full atlas with origin at its top-left.
+- dragon-uv-parts.json: each named piece, dimensions, offset, pivot, UV and rotation.
+- Rotation composition matches installed Uranus 2.4 bytecode: T * Rz * Ry * Rx.
+- Texture mirror swaps X endpoints and reverses the textured-quad winding.
+- TabulaModel.createBox hardcodes zero inflation; it does not apply authored cube
+  mcScale/opacity/hidden/scale while creating these boxes.
+- Java bytecode dumps in dragon-*-javap.txt are the implementation evidence.
+
+Candidate comparison (alpha > 25, the offline renderer's cutout):
+- V1 nearest-sampled to 512x256: +1,046 visible / -0 visible pixels in actual UVs;
+  wing membrane UVs +900 / -0.
+- Stage3 candidate V2 native512x256: +2,464 / -680 in actual UVs;
+  wing membrane UVs +2,353 / -140.
+- At alpha > 127, V2 is +2,315 / -1,109 used UV pixels and +2,230 / -177 membrane pixels.
+- Counts are atlas texels, not screen-space pixels; overlapping UVs are unioned
+  for totals, while per-part counts overlap intentionally.
+
+Linked runtime textures (confirmed installed DragonTextureProvider bytecode):
+- red_1.png through red_5.png map to age stages (<25, 25–49, 50–74, 75–99, >=100 days).
+- red_STAGE_sleeping.png replaces the entire body while sleeping AND blinking,
+  and for a nonskeletal dead dragon. A body-only replacement visibly reverts on blink.
+- red_STAGE_eyes.png is a separate emissive-eye overlay, enabled only awake,
+  living, not blinking and not petrified.
+- male_red.png is an additional translucent male overlay when not skeletal.
+- Stage3 original body/sleep differ in 21 pixels. Other stages differ in 11–31
+  pixels; body alpha also differs between stages by 41–191 texels relative to stage3.
+  Do not assume one generated stage3 atlas is an authored replacement for all ages.
+
+Preview:
+- dragon-model-comparison.png shows installed original versus V2 on ground and
+  flight3 poses, using unedited source/candidate textures and exact exported quads.
+- This is a static CPU preview with nearest sampling, two-sided alpha cutout and
+  simple diagnostic lighting. It omits eyes/male overlays, Minecraft shaders,
+  live animation, dynamic age articulation, runtime resource loading and gameplay.
+
+No profile files, installed models, source textures or candidate textures were modified.

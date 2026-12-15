@@ -1,0 +1,59 @@
+plugins { id 'java-library'; id 'net.neoforged.moddev' version '2.0.141' }
+group='dev.aetherfall'
+version='1.21.1-0.1.4'
+base.archivesName='aetherfall-expeditions'
+java.toolchain.languageVersion=JavaLanguageVersion.of(21)
+java.withSourcesJar()
+repositories { mavenCentral() }
+dependencies {
+    implementation fileTree(dir:providers.gradleProperty('modDepsDir').getOrElse('local-mods'),include:['*.jar'])
+    testImplementation platform('org.junit:junit-bom:5.11.4')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+sourceSets {
+    smoke { compileClasspath+=sourceSets.main.output+sourceSets.main.compileClasspath; runtimeClasspath+=sourceSets.main.output+sourceSets.main.runtimeClasspath }
+    visual { compileClasspath+=sourceSets.main.output+sourceSets.main.compileClasspath; runtimeClasspath+=sourceSets.main.output+sourceSets.main.runtimeClasspath }
+}
+neoForge {
+    version='21.1.259'
+    mods { aetherfall_expeditions { sourceSet sourceSets.main }; aetherfall_expeditions_smoke { sourceSet sourceSets.smoke }; aetherfall_expeditions_visual { sourceSet sourceSets.visual } }
+    runs {
+        smoke { server(); gameDirectory=file('run-smoke'); programArguments.addAll('--nogui');if(providers.gradleProperty('debrisOnly').isPresent())jvmArgument '-Daetherfall.expeditions.debrisOnly=true';if(providers.gradleProperty('beamSceneOnly').isPresent())jvmArgument '-Daetherfall.expeditions.beamSceneOnly=true';loadedMods=[mods.aetherfall_expeditions,mods.aetherfall_expeditions_smoke] }
+        fullSmoke { server(); gameDirectory=file('run-full'); programArguments.addAll('--nogui'); jvmArgument '-Xmx8G';if(providers.gradleProperty('debrisOnly').isPresent())jvmArgument '-Daetherfall.expeditions.debrisOnly=true';loadedMods=[mods.aetherfall_expeditions,mods.aetherfall_expeditions_smoke] }
+        client { client(); gameDirectory=file('run-client'); loadedMods=[mods.aetherfall_expeditions] }
+        visual { client(); gameDirectory=file('run-visual-beacon-native'); jvmArgument '-Xmx8G'; programArguments.addAll('--width','1440','--height','900','--quickPlaySingleplayer','world');systemProperty 'fml.earlyWindowControl','false'; loadedMods=[mods.aetherfall_expeditions,mods.aetherfall_expeditions_visual] }
+    }
+}
+tasks.named('runVisual').configure {
+    doFirst {
+        file('run-visual-beacon-native/saves').mkdirs()
+        if(!file('run-visual-beacon-native/saves/world/level.dat').exists())copy {from 'run-smoke/world'; into 'run-visual-beacon-native/saves/world';exclude 'session.lock'}
+        file('run-visual-beacon-native/options.txt').text='lang:pt_br\nonboardAccessibility:false\nguiScale:2\nmaxFps:30\nrenderDistance:14\nsimulationDistance:5\nfov:0.0\npauseOnLostFocus:false\n'
+        delete file('run-visual-beacon-native/VISUAL-PASS.txt'),file('run-visual-beacon-native/VISUAL-FAIL.txt')
+    }
+    doLast {if(!file('run-visual-beacon-native/VISUAL-PASS.txt').exists()||file('run-visual-beacon-native/VISUAL-FAIL.txt').exists())throw new GradleException('Visual check failed; inspect run-visual-beacon-native/logs/latest.log')}
+}
+tasks.named('runFullSmoke').configure {
+    doFirst {
+        if(!(providers.gradleProperty('modDepsDir').getOrElse('local-mods') in ['full-mods','server-mods']))throw new GradleException('Use -PmodDepsDir=server-mods for dedicated full pack verification.')
+        file('run-full').mkdirs();file('run-full/eula.txt').text='eula=true\n';delete file('run-full/EXPEDITION-PASS.txt')
+        file('run-full/server.properties').text='server-ip=127.0.0.1\nserver-port=25580\nonline-mode=false\nlevel-type=minecraft:flat\ngenerator-settings={"layers":[{"block":"minecraft:bedrock","height":1},{"block":"minecraft:dirt","height":2},{"block":"minecraft:grass_block","height":1}],"biome":"minecraft:plains"}\ngenerate-structures=false\nview-distance=3\nsimulation-distance=3\nspawn-protection=0\n'
+        if(!file('run-full/config').exists())copy {from 'C:/Users/Alan/curseforge/minecraft/Instances/Aetherfall 2.0/config';into 'run-full/config'}
+        if(!file('run-full/defaultconfigs').exists())copy {from 'C:/Users/Alan/curseforge/minecraft/Instances/Aetherfall 2.0/defaultconfigs';into 'run-full/defaultconfigs'}
+    }
+    doLast {if(!file('run-full/EXPEDITION-PASS.txt').exists())throw new GradleException('Full pack verification did not pass; inspect run-full/logs/latest.log')}
+}
+tasks.withType(JavaCompile).configureEach { options.encoding='UTF-8' }
+tasks.named('test',Test) { useJUnitPlatform() }
+tasks.named('processResources',ProcessResources) { inputs.property('version',project.version); filesMatching('META-INF/neoforge.mods.toml') { expand(version:project.version) } }
+tasks.named('runSmoke').configure {
+    doFirst {
+        file('run-smoke').mkdirs()
+        file('run-smoke/eula.txt').text='eula=true\n'
+        delete file('run-smoke/EXPEDITION-PASS.txt')
+        file('run-smoke/server.properties').text='server-ip=127.0.0.1\nserver-port=25579\nonline-mode=false\nlevel-type=minecraft:flat\ngenerator-settings={"layers":[{"block":"minecraft:bedrock","height":1},{"block":"minecraft:dirt","height":2},{"block":"minecraft:grass_block","height":1}],"biome":"minecraft:plains"}\ngenerate-structures=false\nview-distance=3\nsimulation-distance=3\nmax-players=1\nspawn-protection=0\n'
+    }
+    doLast { if(!file('run-smoke/EXPEDITION-PASS.txt').exists())throw new GradleException('Expedition smoke did not pass; inspect run-smoke/logs/latest.log') }
+}
+

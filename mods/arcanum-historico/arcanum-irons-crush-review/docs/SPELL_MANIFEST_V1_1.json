@@ -1,0 +1,62 @@
+{
+  "commit": "25e1f573ddd808b94798246f9713332019b0324f",
+  "branch": "pilot-irons-fireball",
+  "ownSourceCount": 9,
+  "requiredBackend": "1.1.1",
+  "deltaAgainstV1": [
+    "src/main/java/dev/arcanum/irons/spells/ArcanumFireballSpell.java",
+    "src/main/java/dev/arcanum/irons/spells/FireballPreparation.java"
+  ],
+  "assembleOffline": "PASS 42s initial, PASS 28s guards, PASS 16s backend1.1.1, PASS 12s final muzzle",
+  "tests": "Not executed this round",
+  "minecraft": "Not executed",
+  "minezinho": "Not modified",
+  "backendCompiledSnapshot": "D3C9C740397EC34234E39A37BBF8BE4EFED1DFDDFD013B6D2F908B9E0B29FA5A",
+  "files": [
+    {
+      "path": "src/main/java/dev/arcanum/irons/spells/ArcanumEntities.java",
+      "sha256": "E1B83298328DAFF7F3B8398C7A52059A745DE77D3979BAB69990CCAE9F0AD149",
+      "bytes": 1129
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/spells/ArcanumFireballEntity.java",
+      "sha256": "34DCD21DD7BC63A6064F3D8CE766E54453E87ACEE6D95636DCCCD40F784E10F2",
+      "bytes": 12622
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/spells/ArcanumFireballSpell.java",
+      "sha256": "13FF72F884CE2076C0AEF6BE6291FC9A47138A64BBC251111A33180565E28942",
+      "bytes": 7039
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/spells/ArcanumSpellRegistry.java",
+      "sha256": "D4D1B4234E76D21DFD4F3B578330DDE672D73009B4F63DAEABF68F34A2225C59",
+      "bytes": 1155
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/spells/client/ArcanumFireballRenderer.java",
+      "sha256": "DD3DE37C116D16F9C967DC6FB568D2D05BFBAC2F92194C4DF5C6CB2238CE20A1",
+      "bytes": 2210
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/spells/client/ArcanumSpellClient.java",
+      "sha256": "0C0F9EB6A023BB074B5EC36F57E797837DC3143D6A9C0E4A4B0F25D9572294E8",
+      "bytes": 664
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/spells/FireballCastController.java",
+      "sha256": "5F66232C6943CB4D9665FCDEC4930F5819D47F4948552A65EF81F654EBF7C2A5",
+      "bytes": 2856
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/spells/FireballMotion.java",
+      "sha256": "B0601A68C04CBE047D31AE312592D8E5DBED9865665298E980847D7B62747DC9",
+      "bytes": 1784
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/spells/FireballPreparation.java",
+      "sha256": "2D742C5B2767194DDD5FB3F3A63E796974B31BDA48197F2156FF828735CD723D",
+      "bytes": 2019
+    }
+  ]
+}

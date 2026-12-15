@@ -1,0 +1,106 @@
+{
+  "commit": "40eabc6e52796aee64d5ade74f24ac3e13037e27",
+  "branch": "port-irons-crush",
+  "baseline": "39a1aaf",
+  "ownJavaFiles": 13,
+  "newCrushJavaFiles": 10,
+  "requiredBackend": "NEXT 1.2.1",
+  "backendServiceHash": "43CFFD2C59B12F7E57E367D2B32112BCC53D57130B27E1D42CC09BC53EED56A1",
+  "build": "assemble --offline PASS34s, PASS17s guards, PASS21s paid-permit final",
+  "tests": "Not run per batch directive",
+  "minecraft": "Not run",
+  "minezinho": "Not changed by this review",
+  "reviewJar": "Compilation evidence only; integrate delta and assign release version centrally",
+  "files": [
+    {
+      "path": "docs/CRUSH_HANDOFF.md",
+      "sha256": "EF6D62126ECCF7362B01133AD4C34910824A745ACB39D8E796F69DB9FF582D02",
+      "bytes": 7912,
+      "integration": "ADD owned file"
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/spells/ArcanumEntities.java",
+      "sha256": "EF176B2368C71B5EACFE0D627DC3C9C5D00E809D7378A9BB4D64A433E8505FDD",
+      "bytes": 1569,
+      "integration": "MERGE selective hunks, do not replace shared file"
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/spells/ArcanumFireballSpell.java",
+      "sha256": "5AE2DF71F66C472152402B33389BE6E6ED21F9E8811B2419E1ADF30596E475A0",
+      "bytes": 7758,
+      "integration": "MERGE selective hunks, do not replace shared file"
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/spells/ArcanumSpellRegistry.java",
+      "sha256": "117F4179BAA58A19872FC0D563628202E0A4159DD41A365DEEA987734EDE63D4",
+      "bytes": 1587,
+      "integration": "MERGE selective hunks, do not replace shared file"
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/spells/crush/ArcanumCrushEntity.java",
+      "sha256": "B1B5B187CB1A44BA7979CA2485022A6DFD2CD618CF921E548D888C2BCF61DEBB",
+      "bytes": 13662,
+      "integration": "ADD owned file"
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/spells/crush/ArcanumCrushSpell.java",
+      "sha256": "032A35DF146A47E1572E8255667AF58AF1A9EE095AB0C4C4088403CB61E59942",
+      "bytes": 11128,
+      "integration": "ADD owned file"
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/spells/crush/client/ArcanumCrushRenderer.java",
+      "sha256": "61810EDD8A9C52C01C76120D0175545709CEC573DC0ED3251B55CDE5EAFF74C3",
+      "bytes": 3196,
+      "integration": "ADD owned file"
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/spells/crush/client/CrushHammerMesh.java",
+      "sha256": "1EEC79ACD1C52C7E2CA8B423DD1ACAACE2EACBFB36375A8AE1FDE0AC9A3C013B",
+      "bytes": 7746,
+      "integration": "ADD owned file"
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/spells/crush/client/CrushSpellClient.java",
+      "sha256": "AD0B9C1E6B8BC17BC1E3F9DD2B7C18B594F13AB8A219A631624858F85EE5C13A",
+      "bytes": 761,
+      "integration": "ADD owned file"
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/spells/crush/CrushCastController.java",
+      "sha256": "1CCC8501FFFD723BA7AF3154E46A6390945D00D0FD0186C86F85B0DACCE170F0",
+      "bytes": 3598,
+      "integration": "ADD owned file"
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/spells/crush/CrushImpact.java",
+      "sha256": "F5492E29F3630D60C84FA50A1F8CF9961C4A89023CD92043ED4CEB0853B25F45",
+      "bytes": 664,
+      "integration": "ADD owned file"
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/spells/crush/CrushRules.java",
+      "sha256": "8EAD960C0A3838ED95C508C21281BA76E064CC120E92C1187CF93CCA40796FC7",
+      "bytes": 1392,
+      "integration": "ADD owned file"
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/spells/crush/CrushSpellConfig.java",
+      "sha256": "EA5C7C2F4634FBA4FC1B76644BB6F47BA702FF5E4FEF76954DF7A4FC2B0FBC58",
+      "bytes": 2706,
+      "integration": "ADD owned file"
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/spells/crush/CrushTargeting.java",
+      "sha256": "F630184EDF4E76269551FC7A162C0200F4DE31FEC110F8AA3B9C68E22B5BCADD",
+      "bytes": 3143,
+      "integration": "ADD owned file"
+    },
+    {
+      "path": "src/main/resources/assets/arcanum/textures/gui/spell_icons/crush.png",
+      "sha256": "F5D4ED430D2D27340D5A8580D13BD0C06ABBC84BA7B9CBC26968BB9C3D78980E",
+      "bytes": 238,
+      "integration": "ADD owned file"
+    }
+  ]
+}

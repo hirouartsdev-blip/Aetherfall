@@ -1,0 +1,37 @@
+Arcanum — Set04 / Geomancia de Fratura
+Entrega de arte original: 11/10/2026
+
+PNG RGBA, 16×16, alpha 0/255, cantos transparentes. Os desenhos-base foram
+gerados com image_gen integrado; os pixels foram reduzidos, ajustados e
+limitados à paleta mineral em finalização local. Nenhuma textura Ars ou Iron’s
+foi copiada. Os prompts completos estão em prompts.json e os hashes em
+manifest.json. A folha de contato inclui ampliação e amostras de 16/19 pixels.
+
+PASTA PARA INTEGRAÇÃO
+assets/arcanum_visual_bridge/textures/item/
+
+ARQUIVOS
+glyph_grounding.png — Fundação / Grounding: âncora quadrada e raízes minerais.
+glyph_fault.png — Fratura / Fault: caminho horizontal de fissura com pulso.
+glyph_uplift.png — Erguimento / Uplift: estratos e sinais de elevação.
+glyph_fracture.png — Ruptura / Fracture: pedra dividida e fragmentos de pressão.
+glyph_stone_spires.png — Espinhos de Pedra / Stone Spires: três pontas de basalto.
+glyph_bastion.png — Bastião / Bastion: placas espessas em meia-lua.
+
+PALETA
+Contorno azul-carvão, basalto cinza, xisto/oliva e realces de ocre/arenito.
+As silhuetas diferenciam controles e ações sem depender apenas de cor.
+
+CONSUMO PELOS MODELOS
+Para cada glifo registrado, o integrador pode ligar textures.layer0 ao valor
+texture listado em manifest.json; por exemplo:
+arcanum_visual_bridge:item/glyph_grounding
+Os nomes correspondem aos seis IDs da ficha design-arcanum/SET04_REVISADO.md.
+Os cinco primeiros são prioritários para Fenda de Basalto e Dentes do Abismo.
+A arte de Bastião está pronta; registro, colisão e disponibilidade são etapa futura.
+
+ESTADO DESTA ENTREGA
+Os assets foram entregues separadamente. Este trabalho não alterou modelos
+compartilhados, Java, JARs ou o perfil Minezinho. Não comprova integração em
+0.3.3 nem valida a aparência dentro do Minecraft. A revisão em jogo permanece
+centralizada na coordenação do projeto.

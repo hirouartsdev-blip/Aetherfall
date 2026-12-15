@@ -1,0 +1,40 @@
+{
+  "id": "arcanum_visual_bridge:exp_arcanum_element_summoning_6_4",
+  "bonuses": [
+    {
+      "type": "skilltree:attribute",
+      "id": "arcanum_visual_bridge:exp_arcanum_element_summoning_6_4",
+      "attribute": "irons_spellbooks:spell_resist",
+      "amount": 0.005,
+      "operation": 0
+    }
+  ],
+  "requirements": [
+    {
+      "logic": "AT_LEAST",
+      "required_value": 1,
+      "value_provider": {
+        "type": "skilltree:attribute_value",
+        "attribute": "arcanum_visual_bridge:mana_access"
+      },
+      "type": "skilltree:numeric_value"
+    }
+  ],
+  "tags": [
+    "arcanum_expanded_tree"
+  ],
+  "iconTexture": "arcanum:textures/skill_tree/icons/magic_resist.png",
+  "titleColor": "A5D19C",
+  "isStartingPoint": false,
+  "isAlwaysStartingPoint": false,
+  "borderTexture": "skilltree:textures/tooltip/lesser.png",
+  "positionX": -161.08,
+  "positionY": -93.0,
+  "backgroundTexture": "skilltree:textures/icons/background/lesser.png",
+  "buttonSize": 16,
+  "directConnections": [
+    "arcanum_visual_bridge:exp_arcanum_element_summoning_6_5"
+  ],
+  "longConnections": [],
+  "oneWayConnections": []
+}

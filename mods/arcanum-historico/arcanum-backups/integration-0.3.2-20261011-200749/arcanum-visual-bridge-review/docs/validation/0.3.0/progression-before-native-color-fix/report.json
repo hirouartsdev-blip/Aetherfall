@@ -1,0 +1,35 @@
+{
+  "status": "PASS",
+  "time": "2026-10-11T02:53:30.797900600Z",
+  "world": "arcanum-progression-smoke-28c2ea23-0012-417f-bc9c-d2927e5ef74d",
+  "scope": "Real integrated Minecraft 1.21.1 NeoForge/Ars/PST: native packets, XP purchase, graph/points/duplicate guards, actual mana/regen/cost, huge/zero mana, SavedData, native death/respawn, Allay rendering and reveal lifecycle",
+  "fixture": "Explicit birth reserves and native attribute modifiers are administrative test fixtures, not fixed amounts per birth category. One point is purchased through the native XP packet; remaining points are funded for coverage.",
+  "observations": {
+    "uuidIdentityAndSavedDataRoundTrip": true,
+    "godMaximumMana": 250000,
+    "godWithNativeMultiplier": 312500,
+    "permanentZeroWithNativeBonusesCastingAndPersistence": true,
+    "nativeXpPurchase": true,
+    "nativeLearningGraphInsufficientPointsDuplicateAndPersistence": true,
+    "manaBeforeAfter": [
+      120,
+      145
+    ],
+    "regenBeforeAfter": [
+      5.0,
+      5.3
+    ],
+    "realFireCostBeforeAfter": [
+      24,
+      23
+    ],
+    "spiritOwnerFacingAfterRotation": 0.9996845809573777,
+    "spiritRenderedWithoutEntityAndHiddenPreferenceRestored": true,
+    "actualDeathRespawnOriginAndNativeTalents": true,
+    "permanentZeroBlocksNativeMagicTalentsIncludingCreativeAllowsPhysical": true,
+    "nativeArcanumNodes": 81,
+    "nativeResetRemovedModifiers": true,
+    "screenshots": 4
+  },
+  "failures": []
+}

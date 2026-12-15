@@ -1,0 +1,27 @@
+{
+  "source_size": [
+    1254,
+    1254
+  ],
+  "output_size": [
+    96,
+    96
+  ],
+  "transforms": [
+    "grayscale mode conversion",
+    "nearest-neighbor downsample",
+    "five-tone palette conversion without dithering",
+    "opaque RGBA encoding"
+  ],
+  "grayscale_palette": [
+    160,
+    185,
+    210,
+    235,
+    255
+  ],
+  "source_sha256": "c19a8385e8a942ea95b3cf182cf7d3e6c4811d09795e3468ba952ccd8a5c7896",
+  "output_sha256": "2debd039a801a61a6a2238e29150d0fdd039eb87a5678676b69406cb1ccf9d6c",
+  "prompt": "docs/TAILORING_TEXTURE_PROMPT.txt",
+  "generator": "built-in image_gen"
+}

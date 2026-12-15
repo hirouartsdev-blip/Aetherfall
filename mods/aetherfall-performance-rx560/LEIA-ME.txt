@@ -1,0 +1,57 @@
+OTIMIZACAO AETHERFALL 2.0 - RX 560 / RYZEN 5 3500 / 16 GB
+
+Estado: CORRIGIDO E REAPLICADO em 18/10/2026, 17:41. Validacao estatica aprovada.
+Selecao de FA+Player, Whimscape e BSL restaurada diretamente nos arquivos.
+O jogo nao foi aberto para aplicar esta correcao.
+Perfil: C:\Users\Alan\curseforge\minecraft\Instances\Aetherfall 2.0
+
+Configuracao aplicada:
+- Memoria propria do perfil: 8192 MB (8 GB), sem novos argumentos Java.
+- BSL v10.1.1 + Clrwl 1.0.5 selecionado e habilitado.
+- Sombras 1024, distancia 128 (menor distancia aceita por esse BSL).
+- Reflexos de ceu e brilho, sem SSR completo; nuvens leves de skybox.
+- AO, shafts, filtro de sombras, PBR/parallax, DOF, motion blur e TAA desligados.
+- FXAA e luz da mao do BSL mantidos.
+- DH: raio configurado de 50 chunks; qualidade horizontal/vertical MEDIUM;
+  resolucao maxima TWO_BLOCKS, biome blending 0 e transicao SINGLE_PASS.
+- DH: 2 tarefas com proporcao de execucao 0.5. O terreno novo demora mais
+  para preencher; o plano de geracao anterior foi preservado.
+- Distancia normal 6 chunks, simulacao 6, particulas reduzidas.
+  A simulacao menor tambem reduz o alcance de atividade de entidades/fazendas.
+- Luzes dinamicas FAST; luz pessoal fornecida pelo BSL. Ao desligar shaders,
+  a luz pessoal deve ser reativada em sodiumdynamiclights.self se desejada.
+- Acustica preservada com menos raios/reflexoes (16/2).
+- Uma fonte duplicada de folhas do Particular foi desligada; FallingLeaves ficou ativo.
+- FA+Player e Whimscape, sua ordem, atalhos e limite de 60 FPS preservados.
+
+Preservacao e evidencias:
+- Sete arquivos de configuracao corrigidos nesta reaplicacao.
+- 732 arquivos de mods, texturas, shaders e outras configuracoes conferidos
+  por SHA-256 permaneceram iguais.
+- Nenhum mundo ou banco de LOD foi escrito pela otimizacao.
+- plan.json: ajustes exatos; verification.json: resultado da verificacao;
+  run.json: hashes anteriores/posteriores e inventario preservado.
+- O ZIP BSL foi verificado e todas as 20 opcoes usadas existem nessa versao.
+- Teste de FPS e compilacao do shader em jogo NAO realizados. O computador
+  desta sessao tem i7-7700/GTX 1050 Ti, diferente do hardware alvo.
+
+Proximo uso:
+Reabra o CurseForge antes da proxima inicializacao para recarregar os dados
+do perfil. Confira que a memoria propria aparece como 8192 MB. Depois entre
+no mundo e aguarde o DH formar/carregar a paisagem distante. Nao ha FPS
+minimo garantido; a resolucao de tela foi preservada.
+
+Backup desta instalacao:
+C:\Users\Alan\curseforge\minecraft\Instances\Aetherfall 2.0\performance-backups\20261018-174134-rx560
+
+Restauracao:
+Com Minecraft fechado, execute revert.ps1, nesta pasta ou no backup acima.
+O script confere os hashes e restaura os sete arquivos anteriores. Se o jogo
+ou o launcher ja os tiver regravado, ele para sem restaurar para preservar
+alteracoes novas; nesse caso, use o backup para uma restauracao seletiva.
+
+Fontes consultadas:
+Configuracoes e codigo do BSL instalado, bytecode do DH 3.3.3 e comentarios
+dos mods instalados. Paginas oficiais de referencia:
+https://www.curseforge.com/minecraft/shaders/bsl-shaders
+https://www.curseforge.com/minecraft/mc-mods/distant-horizons

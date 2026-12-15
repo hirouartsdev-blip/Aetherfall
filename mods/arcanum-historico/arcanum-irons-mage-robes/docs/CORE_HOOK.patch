@@ -1,0 +1,23 @@
+diff --git a/src/main/java/dev/arcanum/irons/ArcanumCore.java b/src/main/java/dev/arcanum/irons/ArcanumCore.java
+--- a/src/main/java/dev/arcanum/irons/ArcanumCore.java
++++ b/src/main/java/dev/arcanum/irons/ArcanumCore.java
+@@ -1,8 +1,9 @@
+ package dev.arcanum.irons;
+ 
+ import dev.arcanum.irons.client.ArcanumClient;
+ import dev.arcanum.irons.command.ArcanumCommands;
+ import dev.arcanum.irons.item.ArcanumItems;
+ import dev.arcanum.irons.spells.ArcanumEntities;
+ import dev.arcanum.irons.spells.ArcanumSpellRegistry;
++import dev.arcanum.irons.robes.MageRobesModule;
+ import dev.arcanum.irons.tuning.TuningBackend;
+@@ -20,7 +21,8 @@
+         ArcanumItems.register(modBus);
+         ArcanumEntities.register(modBus);
+         ArcanumSpellRegistry.register(modBus);
++        MageRobesModule.register(modBus);
+         TuningBackend.register(modBus);
+         NeoForge.EVENT_BUS.addListener(ArcanumCommands::register);
+         if (FMLEnvironment.dist == Dist.CLIENT) ArcanumClient.register(modBus);
+     }
+

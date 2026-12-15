@@ -209,4 +209,46 @@ class CombatTacticsTest {
         assertFalse(Tactics.ogreCharges(20, 1000, 0), "longe demais");
         assertFalse(Tactics.ogreCharges(8, 1000, 950), "investida ainda recarregando");
     }
+
+    @Test
+    void villagersUnderArrowsCloseATortoiseAndPillagersCharge() {
+        double[] b = {0, Math.toRadians(10), Math.toRadians(20), Math.toRadians(5)};
+        var underFire = new Tactics.Situation(8, 1f, b, false, 3, false);
+        assertEquals(Formation.TESTUDO, Tactics.choose(CombatStyle.DISCIPLINED, underFire));
+        assertNotEquals(Formation.TESTUDO, Tactics.choose(CombatStyle.AGGRESSIVE, underFire));
+        // Chegou no inimigo: desfaz a tartaruga.
+        var contact = new Tactics.Situation(8, 1f, b, false, 3, true);
+        assertEquals(Formation.LINE, Tactics.choose(CombatStyle.DISCIPLINED, contact));
+        assertEquals(Formation.LINE, Tactics.keep(Formation.TESTUDO, Formation.LINE, 1), "tartaruga desfaz na hora do choque");
+    }
+
+    @Test
+    void theTortoiseKeepsShieldsOutsideAndTheRestInside() {
+        List<Role> roles = List.of(Role.SHIELD, Role.SHIELD, Role.SHIELD, Role.SHIELD, Role.SHIELD, Role.MELEE, Role.RANGED);
+        var slots = Formation.TESTUDO.slots(roles, 0);
+        for (var s : slots) {
+            double r = Math.hypot(s.dx(), s.dz());
+            if (s.role() == Role.SHIELD) assertTrue(r >= 1.6 - 1e-9 && r < 2.0, "escudo fora da borda: " + r);
+            else assertTrue(r < 1.2, "sem escudo devia ir no meio: " + r);
+        }
+    }
+
+    @Test
+    void pillagersSendAFlankAndHalfTheArchersShootBack() {
+        assertEquals(3, Tactics.flankers(CombatStyle.AGGRESSIVE, Formation.LINE, 9));
+        assertEquals(0, Tactics.flankers(CombatStyle.DISCIPLINED, Formation.LINE, 9));
+        assertEquals(0, Tactics.flankers(CombatStyle.AGGRESSIVE, Formation.LINE, 4));
+        assertTrue(Tactics.counterBattery(0, 3));
+        assertFalse(Tactics.counterBattery(1, 3));
+        assertFalse(Tactics.counterBattery(0, 0));
+    }
+
+    @Test
+    void whenOnlyArchersAreLeftTheSurvivorsChargeThem() {
+        double[] b = {0, Math.toRadians(5), Math.toRadians(10), Math.toRadians(15), Math.toRadians(20)};
+        // 3 Pillagers contra 5 arqueiros no morro: antes recuavam ("em muito menos gente"); agora sobem neles.
+        var s = new Tactics.Situation(3, 0.8f, b, false, 5, false);
+        assertEquals(Formation.WEDGE, Tactics.choose(CombatStyle.AGGRESSIVE, s));
+        assertEquals(Formation.WEDGE, Tactics.choose(CombatStyle.DISCIPLINED, s));
+    }
 }

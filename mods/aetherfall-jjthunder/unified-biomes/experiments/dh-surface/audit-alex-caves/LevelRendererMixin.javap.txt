@@ -1,0 +1,846 @@
+Compiled from "LevelRendererMixin.java"
+public abstract class com.github.alexmodguy.alexscaves.mixin.client.LevelRendererMixin {
+  private net.minecraft.client.multiplayer.ClientLevel level;
+
+  private int ticks;
+
+  private int aclastCameraChunkX;
+
+  private int aclastCameraChunkY;
+
+  private int aclastCameraChunkZ;
+
+  private net.minecraft.client.renderer.ViewArea viewArea;
+
+  private net.minecraft.client.Minecraft minecraft;
+
+  private com.mojang.blaze3d.vertex.VertexBuffer skyBuffer;
+
+  private static net.minecraft.resources.ResourceLocation SUN_LOCATION;
+
+  private static net.minecraft.resources.ResourceLocation MOON_LOCATION;
+
+  private com.mojang.blaze3d.vertex.VertexBuffer starBuffer;
+
+  private com.mojang.blaze3d.vertex.VertexBuffer darkBuffer;
+
+  public com.github.alexmodguy.alexscaves.mixin.client.LevelRendererMixin();
+    Code:
+       0: aload_0
+       1: invokespecial #1                  // Method java/lang/Object."<init>":()V
+       4: return
+
+  protected abstract void renderEndSky(com.mojang.blaze3d.vertex.PoseStack);
+
+  protected abstract boolean doesMobEffectBlockSky(net.minecraft.client.Camera);
+
+  private void ac_setupRender(net.minecraft.client.Camera, net.minecraft.client.renderer.culling.Frustum, boolean, boolean, org.spongepowered.asm.mixin.injection.callback.CallbackInfo);
+    Code:
+       0: invokestatic  #7                  // Method net/minecraft/client/Minecraft.getInstance:()Lnet/minecraft/client/Minecraft;
+       3: getfield      #13                 // Field net/minecraft/client/Minecraft.cameraEntity:Lnet/minecraft/world/entity/Entity;
+       6: ifnull        134
+       9: invokestatic  #7                  // Method net/minecraft/client/Minecraft.getInstance:()Lnet/minecraft/client/Minecraft;
+      12: getfield      #13                 // Field net/minecraft/client/Minecraft.cameraEntity:Lnet/minecraft/world/entity/Entity;
+      15: invokestatic  #7                  // Method net/minecraft/client/Minecraft.getInstance:()Lnet/minecraft/client/Minecraft;
+      18: getfield      #17                 // Field net/minecraft/client/Minecraft.player:Lnet/minecraft/client/player/LocalPlayer;
+      21: if_acmpeq     134
+      24: invokestatic  #7                  // Method net/minecraft/client/Minecraft.getInstance:()Lnet/minecraft/client/Minecraft;
+      27: getfield      #13                 // Field net/minecraft/client/Minecraft.cameraEntity:Lnet/minecraft/world/entity/Entity;
+      30: invokevirtual #21                 // Method net/minecraft/world/entity/Entity.getX:()D
+      33: dstore        6
+      35: invokestatic  #7                  // Method net/minecraft/client/Minecraft.getInstance:()Lnet/minecraft/client/Minecraft;
+      38: getfield      #13                 // Field net/minecraft/client/Minecraft.cameraEntity:Lnet/minecraft/world/entity/Entity;
+      41: invokevirtual #27                 // Method net/minecraft/world/entity/Entity.getY:()D
+      44: dstore        8
+      46: invokestatic  #7                  // Method net/minecraft/client/Minecraft.getInstance:()Lnet/minecraft/client/Minecraft;
+      49: getfield      #13                 // Field net/minecraft/client/Minecraft.cameraEntity:Lnet/minecraft/world/entity/Entity;
+      52: invokevirtual #30                 // Method net/minecraft/world/entity/Entity.getZ:()D
+      55: dstore        10
+      57: dload         6
+      59: invokestatic  #33                 // Method net/minecraft/core/SectionPos.posToSectionCoord:(D)I
+      62: istore        12
+      64: dload         8
+      66: invokestatic  #33                 // Method net/minecraft/core/SectionPos.posToSectionCoord:(D)I
+      69: istore        13
+      71: dload         10
+      73: invokestatic  #33                 // Method net/minecraft/core/SectionPos.posToSectionCoord:(D)I
+      76: istore        14
+      78: aload_0
+      79: getfield      #39                 // Field aclastCameraChunkX:I
+      82: iload         12
+      84: if_icmpne     105
+      87: aload_0
+      88: getfield      #45                 // Field aclastCameraChunkY:I
+      91: iload         13
+      93: if_icmpne     105
+      96: aload_0
+      97: getfield      #48                 // Field aclastCameraChunkZ:I
+     100: iload         14
+     102: if_icmpeq     134
+     105: aload_0
+     106: iload         12
+     108: putfield      #39                 // Field aclastCameraChunkX:I
+     111: aload_0
+     112: iload         13
+     114: putfield      #45                 // Field aclastCameraChunkY:I
+     117: aload_0
+     118: iload         14
+     120: putfield      #48                 // Field aclastCameraChunkZ:I
+     123: aload_0
+     124: getfield      #51                 // Field viewArea:Lnet/minecraft/client/renderer/ViewArea;
+     127: dload         6
+     129: dload         10
+     131: invokevirtual #55                 // Method net/minecraft/client/renderer/ViewArea.repositionCamera:(DD)V
+     134: return
+
+  private void ac_renderSky(org.joml.Matrix4f, org.joml.Matrix4f, float, net.minecraft.client.Camera, boolean, java.lang.Runnable, org.spongepowered.asm.mixin.injection.callback.CallbackInfo);
+    Code:
+       0: getstatic     #61                 // Field com/github/alexmodguy/alexscaves/client/ClientProxy.acSkyOverrideAmount:F
+       3: fstore        8
+       5: getstatic     #67                 // Field com/github/alexmodguy/alexscaves/AlexsCaves.PROXY:Lcom/github/alexmodguy/alexscaves/server/CommonProxy;
+       8: fload_3
+       9: invokevirtual #73                 // Method com/github/alexmodguy/alexscaves/server/CommonProxy.getPrimordialBossActiveAmount:(F)F
+      12: fstore        9
+      14: getstatic     #79                 // Field com/github/alexmodguy/alexscaves/AlexsCaves.CLIENT_CONFIG:Lcom/github/alexmodguy/alexscaves/client/config/ACClientConfig;
+      17: getfield      #83                 // Field com/github/alexmodguy/alexscaves/client/config/ACClientConfig.biomeSkyOverrides:Lnet/neoforged/neoforge/common/ModConfigSpec$BooleanValue;
+      20: invokevirtual #89                 // Method net/neoforged/neoforge/common/ModConfigSpec$BooleanValue.get:()Ljava/lang/Object;
+      23: checkcast     #95                 // class java/lang/Boolean
+      26: invokevirtual #97                 // Method java/lang/Boolean.booleanValue:()Z
+      29: ifeq          46
+      32: fload         8
+      34: fconst_0
+      35: fcmpg
+      36: ifgt          47
+      39: fload         9
+      41: fconst_0
+      42: fcmpg
+      43: ifgt          47
+      46: return
+      47: aload         7
+      49: invokevirtual #101                // Method org/spongepowered/asm/mixin/injection/callback/CallbackInfo.cancel:()V
+      52: new           #106                // class com/mojang/blaze3d/vertex/PoseStack
+      55: dup
+      56: invokespecial #108                // Method com/mojang/blaze3d/vertex/PoseStack."<init>":()V
+      59: astore        10
+      61: aload         10
+      63: aload_1
+      64: invokevirtual #109                // Method com/mojang/blaze3d/vertex/PoseStack.mulPose:(Lorg/joml/Matrix4f;)V
+      67: aload_0
+      68: getfield      #113                // Field level:Lnet/minecraft/client/multiplayer/ClientLevel;
+      71: invokevirtual #117                // Method net/minecraft/client/multiplayer/ClientLevel.effects:()Lnet/minecraft/client/renderer/DimensionSpecialEffects;
+      74: aload_0
+      75: getfield      #113                // Field level:Lnet/minecraft/client/multiplayer/ClientLevel;
+      78: aload_0
+      79: getfield      #123                // Field ticks:I
+      82: fload_3
+      83: aload_1
+      84: aload         4
+      86: aload_2
+      87: iload         5
+      89: aload         6
+      91: invokevirtual #126                // Method net/minecraft/client/renderer/DimensionSpecialEffects.renderSky:(Lnet/minecraft/client/multiplayer/ClientLevel;IFLorg/joml/Matrix4f;Lnet/minecraft/client/Camera;Lorg/joml/Matrix4f;ZLjava/lang/Runnable;)Z
+      94: ifeq          98
+      97: return
+      98: aload         6
+     100: invokeinterface #132,  1          // InterfaceMethod java/lang/Runnable.run:()V
+     105: iload         5
+     107: ifne          1262
+     110: aload         4
+     112: invokevirtual #137                // Method net/minecraft/client/Camera.getFluidInCamera:()Lnet/minecraft/world/level/material/FogType;
+     115: astore        11
+     117: aload         11
+     119: getstatic     #143                // Field net/minecraft/world/level/material/FogType.POWDER_SNOW:Lnet/minecraft/world/level/material/FogType;
+     122: if_acmpeq     1262
+     125: aload         11
+     127: getstatic     #149                // Field net/minecraft/world/level/material/FogType.LAVA:Lnet/minecraft/world/level/material/FogType;
+     130: if_acmpeq     1262
+     133: aload_0
+     134: aload         4
+     136: invokevirtual #152                // Method doesMobEffectBlockSky:(Lnet/minecraft/client/Camera;)Z
+     139: ifne          1262
+     142: aload_0
+     143: getfield      #156                // Field minecraft:Lnet/minecraft/client/Minecraft;
+     146: getfield      #160                // Field net/minecraft/client/Minecraft.level:Lnet/minecraft/client/multiplayer/ClientLevel;
+     149: invokevirtual #117                // Method net/minecraft/client/multiplayer/ClientLevel.effects:()Lnet/minecraft/client/renderer/DimensionSpecialEffects;
+     152: invokevirtual #161                // Method net/minecraft/client/renderer/DimensionSpecialEffects.skyType:()Lnet/minecraft/client/renderer/DimensionSpecialEffects$SkyType;
+     155: getstatic     #165                // Field net/minecraft/client/renderer/DimensionSpecialEffects$SkyType.END:Lnet/minecraft/client/renderer/DimensionSpecialEffects$SkyType;
+     158: if_acmpne     170
+     161: aload_0
+     162: aload         10
+     164: invokevirtual #171                // Method renderEndSky:(Lcom/mojang/blaze3d/vertex/PoseStack;)V
+     167: goto          1262
+     170: aload_0
+     171: getfield      #156                // Field minecraft:Lnet/minecraft/client/Minecraft;
+     174: getfield      #160                // Field net/minecraft/client/Minecraft.level:Lnet/minecraft/client/multiplayer/ClientLevel;
+     177: invokevirtual #117                // Method net/minecraft/client/multiplayer/ClientLevel.effects:()Lnet/minecraft/client/renderer/DimensionSpecialEffects;
+     180: invokevirtual #161                // Method net/minecraft/client/renderer/DimensionSpecialEffects.skyType:()Lnet/minecraft/client/renderer/DimensionSpecialEffects$SkyType;
+     183: getstatic     #175                // Field net/minecraft/client/renderer/DimensionSpecialEffects$SkyType.NORMAL:Lnet/minecraft/client/renderer/DimensionSpecialEffects$SkyType;
+     186: if_acmpne     1262
+     189: aload_0
+     190: getfield      #113                // Field level:Lnet/minecraft/client/multiplayer/ClientLevel;
+     193: aload_0
+     194: getfield      #156                // Field minecraft:Lnet/minecraft/client/Minecraft;
+     197: getfield      #178                // Field net/minecraft/client/Minecraft.gameRenderer:Lnet/minecraft/client/renderer/GameRenderer;
+     200: invokevirtual #182                // Method net/minecraft/client/renderer/GameRenderer.getMainCamera:()Lnet/minecraft/client/Camera;
+     203: invokevirtual #188                // Method net/minecraft/client/Camera.getPosition:()Lnet/minecraft/world/phys/Vec3;
+     206: fload_3
+     207: invokevirtual #192                // Method net/minecraft/client/multiplayer/ClientLevel.getSkyColor:(Lnet/minecraft/world/phys/Vec3;F)Lnet/minecraft/world/phys/Vec3;
+     210: astore        12
+     212: aload         12
+     214: fload_3
+     215: invokestatic  #196                // Method com/github/alexmodguy/alexscaves/client/ClientProxy.processSkyColor:(Lnet/minecraft/world/phys/Vec3;F)Lnet/minecraft/world/phys/Vec3;
+     218: astore        12
+     220: aload         12
+     222: getfield      #199                // Field net/minecraft/world/phys/Vec3.x:D
+     225: d2f
+     226: fstore        13
+     228: aload         12
+     230: getfield      #205                // Field net/minecraft/world/phys/Vec3.y:D
+     233: d2f
+     234: fstore        14
+     236: aload         12
+     238: getfield      #208                // Field net/minecraft/world/phys/Vec3.z:D
+     241: d2f
+     242: fstore        15
+     244: invokestatic  #211                // Method net/minecraft/client/renderer/FogRenderer.levelFogColor:()V
+     247: iconst_0
+     248: invokestatic  #216                // Method com/mojang/blaze3d/systems/RenderSystem.depthMask:(Z)V
+     251: fload         13
+     253: fload         14
+     255: fload         15
+     257: fconst_1
+     258: invokestatic  #222                // Method com/mojang/blaze3d/systems/RenderSystem.setShaderColor:(FFFF)V
+     261: invokestatic  #226                // Method com/mojang/blaze3d/systems/RenderSystem.getShader:()Lnet/minecraft/client/renderer/ShaderInstance;
+     264: astore        16
+     266: aload_0
+     267: getfield      #230                // Field skyBuffer:Lcom/mojang/blaze3d/vertex/VertexBuffer;
+     270: invokevirtual #234                // Method com/mojang/blaze3d/vertex/VertexBuffer.bind:()V
+     273: aload_0
+     274: getfield      #230                // Field skyBuffer:Lcom/mojang/blaze3d/vertex/VertexBuffer;
+     277: aload_1
+     278: aload_2
+     279: aload         16
+     281: invokevirtual #239                // Method com/mojang/blaze3d/vertex/VertexBuffer.drawWithShader:(Lorg/joml/Matrix4f;Lorg/joml/Matrix4f;Lnet/minecraft/client/renderer/ShaderInstance;)V
+     284: invokestatic  #243                // Method com/mojang/blaze3d/vertex/VertexBuffer.unbind:()V
+     287: invokestatic  #246                // Method com/mojang/blaze3d/systems/RenderSystem.enableBlend:()V
+     290: aload_0
+     291: getfield      #113                // Field level:Lnet/minecraft/client/multiplayer/ClientLevel;
+     294: invokevirtual #117                // Method net/minecraft/client/multiplayer/ClientLevel.effects:()Lnet/minecraft/client/renderer/DimensionSpecialEffects;
+     297: aload_0
+     298: getfield      #113                // Field level:Lnet/minecraft/client/multiplayer/ClientLevel;
+     301: fload_3
+     302: invokevirtual #249                // Method net/minecraft/client/multiplayer/ClientLevel.getTimeOfDay:(F)F
+     305: fload_3
+     306: invokevirtual #252                // Method net/minecraft/client/renderer/DimensionSpecialEffects.getSunriseColor:(FF)[F
+     309: astore        17
+     311: aload         17
+     313: ifnull        354
+     316: aload         17
+     318: arraylength
+     319: iconst_4
+     320: if_icmplt     354
+     323: getstatic     #79                 // Field com/github/alexmodguy/alexscaves/AlexsCaves.CLIENT_CONFIG:Lcom/github/alexmodguy/alexscaves/client/config/ACClientConfig;
+     326: getfield      #83                 // Field com/github/alexmodguy/alexscaves/client/config/ACClientConfig.biomeSkyOverrides:Lnet/neoforged/neoforge/common/ModConfigSpec$BooleanValue;
+     329: invokevirtual #89                 // Method net/neoforged/neoforge/common/ModConfigSpec$BooleanValue.get:()Ljava/lang/Object;
+     332: checkcast     #95                 // class java/lang/Boolean
+     335: invokevirtual #97                 // Method java/lang/Boolean.booleanValue:()Z
+     338: ifeq          354
+     341: aload         17
+     343: iconst_3
+     344: aload         17
+     346: iconst_3
+     347: faload
+     348: fconst_1
+     349: fload         8
+     351: fsub
+     352: fmul
+     353: fastore
+     354: aload         17
+     356: ifnull        631
+     359: invokedynamic #256,  0            // InvokeDynamic #0:get:()Ljava/util/function/Supplier;
+     364: invokestatic  #259                // Method com/mojang/blaze3d/systems/RenderSystem.setShader:(Ljava/util/function/Supplier;)V
+     367: fconst_1
+     368: fconst_1
+     369: fconst_1
+     370: fconst_1
+     371: invokestatic  #222                // Method com/mojang/blaze3d/systems/RenderSystem.setShaderColor:(FFFF)V
+     374: aload         10
+     376: invokevirtual #263                // Method com/mojang/blaze3d/vertex/PoseStack.pushPose:()V
+     379: aload         10
+     381: getstatic     #266                // Field com/mojang/math/Axis.XP:Lcom/mojang/math/Axis;
+     384: ldc_w         #272                // float 90.0f
+     387: invokeinterface #273,  2          // InterfaceMethod com/mojang/math/Axis.rotationDegrees:(F)Lorg/joml/Quaternionf;
+     392: invokevirtual #277                // Method com/mojang/blaze3d/vertex/PoseStack.mulPose:(Lorg/joml/Quaternionf;)V
+     395: aload_0
+     396: getfield      #113                // Field level:Lnet/minecraft/client/multiplayer/ClientLevel;
+     399: fload_3
+     400: invokevirtual #280                // Method net/minecraft/client/multiplayer/ClientLevel.getSunAngle:(F)F
+     403: invokestatic  #283                // Method net/minecraft/util/Mth.sin:(F)F
+     406: fconst_0
+     407: fcmpg
+     408: ifge          417
+     411: ldc_w         #288                // float 180.0f
+     414: goto          418
+     417: fconst_0
+     418: fstore        18
+     420: aload         10
+     422: getstatic     #289                // Field com/mojang/math/Axis.ZP:Lcom/mojang/math/Axis;
+     425: fload         18
+     427: invokeinterface #273,  2          // InterfaceMethod com/mojang/math/Axis.rotationDegrees:(F)Lorg/joml/Quaternionf;
+     432: invokevirtual #277                // Method com/mojang/blaze3d/vertex/PoseStack.mulPose:(Lorg/joml/Quaternionf;)V
+     435: aload         10
+     437: getstatic     #289                // Field com/mojang/math/Axis.ZP:Lcom/mojang/math/Axis;
+     440: ldc_w         #272                // float 90.0f
+     443: invokeinterface #273,  2          // InterfaceMethod com/mojang/math/Axis.rotationDegrees:(F)Lorg/joml/Quaternionf;
+     448: invokevirtual #277                // Method com/mojang/blaze3d/vertex/PoseStack.mulPose:(Lorg/joml/Quaternionf;)V
+     451: aload         17
+     453: iconst_0
+     454: faload
+     455: fstore        19
+     457: aload         17
+     459: iconst_1
+     460: faload
+     461: fstore        20
+     463: aload         17
+     465: iconst_2
+     466: faload
+     467: fstore        21
+     469: aload         10
+     471: invokevirtual #292                // Method com/mojang/blaze3d/vertex/PoseStack.last:()Lcom/mojang/blaze3d/vertex/PoseStack$Pose;
+     474: invokevirtual #296                // Method com/mojang/blaze3d/vertex/PoseStack$Pose.pose:()Lorg/joml/Matrix4f;
+     477: astore        22
+     479: invokestatic  #302                // Method com/mojang/blaze3d/vertex/Tesselator.getInstance:()Lcom/mojang/blaze3d/vertex/Tesselator;
+     482: getstatic     #307                // Field com/mojang/blaze3d/vertex/VertexFormat$Mode.TRIANGLE_FAN:Lcom/mojang/blaze3d/vertex/VertexFormat$Mode;
+     485: getstatic     #313                // Field com/mojang/blaze3d/vertex/DefaultVertexFormat.POSITION_COLOR:Lcom/mojang/blaze3d/vertex/VertexFormat;
+     488: invokevirtual #319                // Method com/mojang/blaze3d/vertex/Tesselator.begin:(Lcom/mojang/blaze3d/vertex/VertexFormat$Mode;Lcom/mojang/blaze3d/vertex/VertexFormat;)Lcom/mojang/blaze3d/vertex/BufferBuilder;
+     491: astore        23
+     493: aload         23
+     495: aload         22
+     497: fconst_0
+     498: ldc_w         #323                // float 100.0f
+     501: fconst_0
+     502: invokevirtual #324                // Method com/mojang/blaze3d/vertex/BufferBuilder.addVertex:(Lorg/joml/Matrix4f;FFF)Lcom/mojang/blaze3d/vertex/VertexConsumer;
+     505: fload         19
+     507: fload         20
+     509: fload         21
+     511: aload         17
+     513: iconst_3
+     514: faload
+     515: invokeinterface #330,  5          // InterfaceMethod com/mojang/blaze3d/vertex/VertexConsumer.setColor:(FFFF)Lcom/mojang/blaze3d/vertex/VertexConsumer;
+     520: pop
+     521: bipush        16
+     523: istore        24
+     525: iconst_0
+     526: istore        25
+     528: iload         25
+     530: bipush        16
+     532: if_icmpgt     618
+     535: iload         25
+     537: i2f
+     538: ldc_w         #338                // float 6.2831855f
+     541: fmul
+     542: ldc_w         #339                // float 16.0f
+     545: fdiv
+     546: fstore        26
+     548: fload         26
+     550: invokestatic  #283                // Method net/minecraft/util/Mth.sin:(F)F
+     553: fstore        27
+     555: fload         26
+     557: invokestatic  #340                // Method net/minecraft/util/Mth.cos:(F)F
+     560: fstore        28
+     562: aload         23
+     564: aload         22
+     566: fload         27
+     568: ldc_w         #343                // float 120.0f
+     571: fmul
+     572: fload         28
+     574: ldc_w         #343                // float 120.0f
+     577: fmul
+     578: fload         28
+     580: fneg
+     581: ldc_w         #344                // float 40.0f
+     584: fmul
+     585: aload         17
+     587: iconst_3
+     588: faload
+     589: fmul
+     590: invokevirtual #324                // Method com/mojang/blaze3d/vertex/BufferBuilder.addVertex:(Lorg/joml/Matrix4f;FFF)Lcom/mojang/blaze3d/vertex/VertexConsumer;
+     593: aload         17
+     595: iconst_0
+     596: faload
+     597: aload         17
+     599: iconst_1
+     600: faload
+     601: aload         17
+     603: iconst_2
+     604: faload
+     605: fconst_0
+     606: invokeinterface #330,  5          // InterfaceMethod com/mojang/blaze3d/vertex/VertexConsumer.setColor:(FFFF)Lcom/mojang/blaze3d/vertex/VertexConsumer;
+     611: pop
+     612: iinc          25, 1
+     615: goto          528
+     618: aload         23
+     620: invokevirtual #345                // Method com/mojang/blaze3d/vertex/BufferBuilder.buildOrThrow:()Lcom/mojang/blaze3d/vertex/MeshData;
+     623: invokestatic  #349                // Method com/mojang/blaze3d/vertex/BufferUploader.drawWithShader:(Lcom/mojang/blaze3d/vertex/MeshData;)V
+     626: aload         10
+     628: invokevirtual #354                // Method com/mojang/blaze3d/vertex/PoseStack.popPose:()V
+     631: getstatic     #357                // Field com/mojang/blaze3d/platform/GlStateManager$SourceFactor.SRC_ALPHA:Lcom/mojang/blaze3d/platform/GlStateManager$SourceFactor;
+     634: getstatic     #363                // Field com/mojang/blaze3d/platform/GlStateManager$DestFactor.ONE:Lcom/mojang/blaze3d/platform/GlStateManager$DestFactor;
+     637: getstatic     #369                // Field com/mojang/blaze3d/platform/GlStateManager$SourceFactor.ONE:Lcom/mojang/blaze3d/platform/GlStateManager$SourceFactor;
+     640: getstatic     #371                // Field com/mojang/blaze3d/platform/GlStateManager$DestFactor.ZERO:Lcom/mojang/blaze3d/platform/GlStateManager$DestFactor;
+     643: invokestatic  #374                // Method com/mojang/blaze3d/systems/RenderSystem.blendFuncSeparate:(Lcom/mojang/blaze3d/platform/GlStateManager$SourceFactor;Lcom/mojang/blaze3d/platform/GlStateManager$DestFactor;Lcom/mojang/blaze3d/platform/GlStateManager$SourceFactor;Lcom/mojang/blaze3d/platform/GlStateManager$DestFactor;)V
+     646: aload         10
+     648: invokevirtual #263                // Method com/mojang/blaze3d/vertex/PoseStack.pushPose:()V
+     651: aload_0
+     652: getfield      #113                // Field level:Lnet/minecraft/client/multiplayer/ClientLevel;
+     655: fload_3
+     656: invokevirtual #378                // Method net/minecraft/client/multiplayer/ClientLevel.getRainLevel:(F)F
+     659: fstore        18
+     661: fload         8
+     663: fload         18
+     665: invokestatic  #381                // Method java/lang/Math.max:(FF)F
+     668: fstore        18
+     670: fconst_1
+     671: fload         18
+     673: fsub
+     674: fstore        19
+     676: fconst_1
+     677: fconst_1
+     678: fconst_1
+     679: fload         19
+     681: invokestatic  #222                // Method com/mojang/blaze3d/systems/RenderSystem.setShaderColor:(FFFF)V
+     684: aload         10
+     686: getstatic     #385                // Field com/mojang/math/Axis.YP:Lcom/mojang/math/Axis;
+     689: ldc_w         #388                // float -90.0f
+     692: invokeinterface #273,  2          // InterfaceMethod com/mojang/math/Axis.rotationDegrees:(F)Lorg/joml/Quaternionf;
+     697: invokevirtual #277                // Method com/mojang/blaze3d/vertex/PoseStack.mulPose:(Lorg/joml/Quaternionf;)V
+     700: aload         10
+     702: getstatic     #266                // Field com/mojang/math/Axis.XP:Lcom/mojang/math/Axis;
+     705: aload_0
+     706: getfield      #113                // Field level:Lnet/minecraft/client/multiplayer/ClientLevel;
+     709: fload_3
+     710: invokevirtual #249                // Method net/minecraft/client/multiplayer/ClientLevel.getTimeOfDay:(F)F
+     713: ldc_w         #389                // float 360.0f
+     716: fmul
+     717: invokeinterface #273,  2          // InterfaceMethod com/mojang/math/Axis.rotationDegrees:(F)Lorg/joml/Quaternionf;
+     722: invokevirtual #277                // Method com/mojang/blaze3d/vertex/PoseStack.mulPose:(Lorg/joml/Quaternionf;)V
+     725: aload         10
+     727: invokevirtual #292                // Method com/mojang/blaze3d/vertex/PoseStack.last:()Lcom/mojang/blaze3d/vertex/PoseStack$Pose;
+     730: invokevirtual #296                // Method com/mojang/blaze3d/vertex/PoseStack$Pose.pose:()Lorg/joml/Matrix4f;
+     733: astore        20
+     735: ldc_w         #390                // float 30.0f
+     738: fstore        21
+     740: invokedynamic #391,  0            // InvokeDynamic #1:get:()Ljava/util/function/Supplier;
+     745: invokestatic  #259                // Method com/mojang/blaze3d/systems/RenderSystem.setShader:(Ljava/util/function/Supplier;)V
+     748: iconst_0
+     749: getstatic     #392                // Field SUN_LOCATION:Lnet/minecraft/resources/ResourceLocation;
+     752: invokestatic  #396                // Method com/mojang/blaze3d/systems/RenderSystem.setShaderTexture:(ILnet/minecraft/resources/ResourceLocation;)V
+     755: invokestatic  #302                // Method com/mojang/blaze3d/vertex/Tesselator.getInstance:()Lcom/mojang/blaze3d/vertex/Tesselator;
+     758: getstatic     #400                // Field com/mojang/blaze3d/vertex/VertexFormat$Mode.QUADS:Lcom/mojang/blaze3d/vertex/VertexFormat$Mode;
+     761: getstatic     #403                // Field com/mojang/blaze3d/vertex/DefaultVertexFormat.POSITION_TEX:Lcom/mojang/blaze3d/vertex/VertexFormat;
+     764: invokevirtual #319                // Method com/mojang/blaze3d/vertex/Tesselator.begin:(Lcom/mojang/blaze3d/vertex/VertexFormat$Mode;Lcom/mojang/blaze3d/vertex/VertexFormat;)Lcom/mojang/blaze3d/vertex/BufferBuilder;
+     767: astore        22
+     769: aload         22
+     771: aload         20
+     773: fload         21
+     775: fneg
+     776: ldc_w         #323                // float 100.0f
+     779: fload         21
+     781: fneg
+     782: invokevirtual #324                // Method com/mojang/blaze3d/vertex/BufferBuilder.addVertex:(Lorg/joml/Matrix4f;FFF)Lcom/mojang/blaze3d/vertex/VertexConsumer;
+     785: fconst_0
+     786: fconst_0
+     787: invokeinterface #406,  3          // InterfaceMethod com/mojang/blaze3d/vertex/VertexConsumer.setUv:(FF)Lcom/mojang/blaze3d/vertex/VertexConsumer;
+     792: pop
+     793: aload         22
+     795: aload         20
+     797: fload         21
+     799: ldc_w         #323                // float 100.0f
+     802: fload         21
+     804: fneg
+     805: invokevirtual #324                // Method com/mojang/blaze3d/vertex/BufferBuilder.addVertex:(Lorg/joml/Matrix4f;FFF)Lcom/mojang/blaze3d/vertex/VertexConsumer;
+     808: fconst_1
+     809: fconst_0
+     810: invokeinterface #406,  3          // InterfaceMethod com/mojang/blaze3d/vertex/VertexConsumer.setUv:(FF)Lcom/mojang/blaze3d/vertex/VertexConsumer;
+     815: pop
+     816: aload         22
+     818: aload         20
+     820: fload         21
+     822: ldc_w         #323                // float 100.0f
+     825: fload         21
+     827: invokevirtual #324                // Method com/mojang/blaze3d/vertex/BufferBuilder.addVertex:(Lorg/joml/Matrix4f;FFF)Lcom/mojang/blaze3d/vertex/VertexConsumer;
+     830: fconst_1
+     831: fconst_1
+     832: invokeinterface #406,  3          // InterfaceMethod com/mojang/blaze3d/vertex/VertexConsumer.setUv:(FF)Lcom/mojang/blaze3d/vertex/VertexConsumer;
+     837: pop
+     838: aload         22
+     840: aload         20
+     842: fload         21
+     844: fneg
+     845: ldc_w         #323                // float 100.0f
+     848: fload         21
+     850: invokevirtual #324                // Method com/mojang/blaze3d/vertex/BufferBuilder.addVertex:(Lorg/joml/Matrix4f;FFF)Lcom/mojang/blaze3d/vertex/VertexConsumer;
+     853: fconst_0
+     854: fconst_1
+     855: invokeinterface #406,  3          // InterfaceMethod com/mojang/blaze3d/vertex/VertexConsumer.setUv:(FF)Lcom/mojang/blaze3d/vertex/VertexConsumer;
+     860: pop
+     861: aload         22
+     863: invokevirtual #345                // Method com/mojang/blaze3d/vertex/BufferBuilder.buildOrThrow:()Lcom/mojang/blaze3d/vertex/MeshData;
+     866: invokestatic  #349                // Method com/mojang/blaze3d/vertex/BufferUploader.drawWithShader:(Lcom/mojang/blaze3d/vertex/MeshData;)V
+     869: ldc_w         #410                // float 20.0f
+     872: fstore        21
+     874: iconst_0
+     875: getstatic     #411                // Field MOON_LOCATION:Lnet/minecraft/resources/ResourceLocation;
+     878: invokestatic  #396                // Method com/mojang/blaze3d/systems/RenderSystem.setShaderTexture:(ILnet/minecraft/resources/ResourceLocation;)V
+     881: aload_0
+     882: getfield      #113                // Field level:Lnet/minecraft/client/multiplayer/ClientLevel;
+     885: invokevirtual #414                // Method net/minecraft/client/multiplayer/ClientLevel.getMoonPhase:()I
+     888: istore        23
+     890: iload         23
+     892: iconst_4
+     893: irem
+     894: istore        24
+     896: iload         23
+     898: iconst_4
+     899: idiv
+     900: iconst_2
+     901: irem
+     902: istore        25
+     904: iload         24
+     906: iconst_0
+     907: iadd
+     908: i2f
+     909: ldc_w         #418                // float 4.0f
+     912: fdiv
+     913: fstore        26
+     915: iload         25
+     917: iconst_0
+     918: iadd
+     919: i2f
+     920: fconst_2
+     921: fdiv
+     922: fstore        27
+     924: iload         24
+     926: iconst_1
+     927: iadd
+     928: i2f
+     929: ldc_w         #418                // float 4.0f
+     932: fdiv
+     933: fstore        28
+     935: iload         25
+     937: iconst_1
+     938: iadd
+     939: i2f
+     940: fconst_2
+     941: fdiv
+     942: fstore        29
+     944: invokestatic  #302                // Method com/mojang/blaze3d/vertex/Tesselator.getInstance:()Lcom/mojang/blaze3d/vertex/Tesselator;
+     947: getstatic     #400                // Field com/mojang/blaze3d/vertex/VertexFormat$Mode.QUADS:Lcom/mojang/blaze3d/vertex/VertexFormat$Mode;
+     950: getstatic     #403                // Field com/mojang/blaze3d/vertex/DefaultVertexFormat.POSITION_TEX:Lcom/mojang/blaze3d/vertex/VertexFormat;
+     953: invokevirtual #319                // Method com/mojang/blaze3d/vertex/Tesselator.begin:(Lcom/mojang/blaze3d/vertex/VertexFormat$Mode;Lcom/mojang/blaze3d/vertex/VertexFormat;)Lcom/mojang/blaze3d/vertex/BufferBuilder;
+     956: astore        30
+     958: aload         30
+     960: aload         20
+     962: fload         21
+     964: fneg
+     965: ldc_w         #419                // float -100.0f
+     968: fload         21
+     970: invokevirtual #324                // Method com/mojang/blaze3d/vertex/BufferBuilder.addVertex:(Lorg/joml/Matrix4f;FFF)Lcom/mojang/blaze3d/vertex/VertexConsumer;
+     973: fload         28
+     975: fload         29
+     977: invokeinterface #406,  3          // InterfaceMethod com/mojang/blaze3d/vertex/VertexConsumer.setUv:(FF)Lcom/mojang/blaze3d/vertex/VertexConsumer;
+     982: pop
+     983: aload         30
+     985: aload         20
+     987: fload         21
+     989: ldc_w         #419                // float -100.0f
+     992: fload         21
+     994: invokevirtual #324                // Method com/mojang/blaze3d/vertex/BufferBuilder.addVertex:(Lorg/joml/Matrix4f;FFF)Lcom/mojang/blaze3d/vertex/VertexConsumer;
+     997: fload         26
+     999: fload         29
+    1001: invokeinterface #406,  3          // InterfaceMethod com/mojang/blaze3d/vertex/VertexConsumer.setUv:(FF)Lcom/mojang/blaze3d/vertex/VertexConsumer;
+    1006: pop
+    1007: aload         30
+    1009: aload         20
+    1011: fload         21
+    1013: ldc_w         #419                // float -100.0f
+    1016: fload         21
+    1018: fneg
+    1019: invokevirtual #324                // Method com/mojang/blaze3d/vertex/BufferBuilder.addVertex:(Lorg/joml/Matrix4f;FFF)Lcom/mojang/blaze3d/vertex/VertexConsumer;
+    1022: fload         26
+    1024: fload         27
+    1026: invokeinterface #406,  3          // InterfaceMethod com/mojang/blaze3d/vertex/VertexConsumer.setUv:(FF)Lcom/mojang/blaze3d/vertex/VertexConsumer;
+    1031: pop
+    1032: aload         30
+    1034: aload         20
+    1036: fload         21
+    1038: fneg
+    1039: ldc_w         #419                // float -100.0f
+    1042: fload         21
+    1044: fneg
+    1045: invokevirtual #324                // Method com/mojang/blaze3d/vertex/BufferBuilder.addVertex:(Lorg/joml/Matrix4f;FFF)Lcom/mojang/blaze3d/vertex/VertexConsumer;
+    1048: fload         28
+    1050: fload         27
+    1052: invokeinterface #406,  3          // InterfaceMethod com/mojang/blaze3d/vertex/VertexConsumer.setUv:(FF)Lcom/mojang/blaze3d/vertex/VertexConsumer;
+    1057: pop
+    1058: aload         30
+    1060: invokevirtual #345                // Method com/mojang/blaze3d/vertex/BufferBuilder.buildOrThrow:()Lcom/mojang/blaze3d/vertex/MeshData;
+    1063: invokestatic  #349                // Method com/mojang/blaze3d/vertex/BufferUploader.drawWithShader:(Lcom/mojang/blaze3d/vertex/MeshData;)V
+    1066: aload_0
+    1067: getfield      #113                // Field level:Lnet/minecraft/client/multiplayer/ClientLevel;
+    1070: fload_3
+    1071: invokevirtual #420                // Method net/minecraft/client/multiplayer/ClientLevel.getStarBrightness:(F)F
+    1074: fload         19
+    1076: fmul
+    1077: fstore        31
+    1079: fload         31
+    1081: fconst_0
+    1082: fcmpl
+    1083: ifle          1136
+    1086: fload         31
+    1088: fload         31
+    1090: fload         31
+    1092: fload         31
+    1094: invokestatic  #222                // Method com/mojang/blaze3d/systems/RenderSystem.setShaderColor:(FFFF)V
+    1097: invokestatic  #423                // Method net/minecraft/client/renderer/FogRenderer.setupNoFog:()V
+    1100: aload_0
+    1101: getfield      #426                // Field starBuffer:Lcom/mojang/blaze3d/vertex/VertexBuffer;
+    1104: invokevirtual #234                // Method com/mojang/blaze3d/vertex/VertexBuffer.bind:()V
+    1107: aload_0
+    1108: getfield      #426                // Field starBuffer:Lcom/mojang/blaze3d/vertex/VertexBuffer;
+    1111: aload         10
+    1113: invokevirtual #292                // Method com/mojang/blaze3d/vertex/PoseStack.last:()Lcom/mojang/blaze3d/vertex/PoseStack$Pose;
+    1116: invokevirtual #296                // Method com/mojang/blaze3d/vertex/PoseStack$Pose.pose:()Lorg/joml/Matrix4f;
+    1119: aload_2
+    1120: invokestatic  #429                // Method net/minecraft/client/renderer/GameRenderer.getPositionShader:()Lnet/minecraft/client/renderer/ShaderInstance;
+    1123: invokevirtual #239                // Method com/mojang/blaze3d/vertex/VertexBuffer.drawWithShader:(Lorg/joml/Matrix4f;Lorg/joml/Matrix4f;Lnet/minecraft/client/renderer/ShaderInstance;)V
+    1126: invokestatic  #243                // Method com/mojang/blaze3d/vertex/VertexBuffer.unbind:()V
+    1129: aload         6
+    1131: invokeinterface #132,  1          // InterfaceMethod java/lang/Runnable.run:()V
+    1136: fconst_1
+    1137: fconst_1
+    1138: fconst_1
+    1139: fconst_1
+    1140: invokestatic  #222                // Method com/mojang/blaze3d/systems/RenderSystem.setShaderColor:(FFFF)V
+    1143: invokestatic  #432                // Method com/mojang/blaze3d/systems/RenderSystem.disableBlend:()V
+    1146: invokestatic  #435                // Method com/mojang/blaze3d/systems/RenderSystem.defaultBlendFunc:()V
+    1149: aload         10
+    1151: invokevirtual #354                // Method com/mojang/blaze3d/vertex/PoseStack.popPose:()V
+    1154: fconst_0
+    1155: fconst_0
+    1156: fconst_0
+    1157: fconst_1
+    1158: invokestatic  #222                // Method com/mojang/blaze3d/systems/RenderSystem.setShaderColor:(FFFF)V
+    1161: aload_0
+    1162: getfield      #113                // Field level:Lnet/minecraft/client/multiplayer/ClientLevel;
+    1165: invokevirtual #438                // Method net/minecraft/client/multiplayer/ClientLevel.getLevelData:()Lnet/minecraft/client/multiplayer/ClientLevel$ClientLevelData;
+    1168: aload_0
+    1169: getfield      #113                // Field level:Lnet/minecraft/client/multiplayer/ClientLevel;
+    1172: invokevirtual #442                // Method net/minecraft/client/multiplayer/ClientLevel$ClientLevelData.getHorizonHeight:(Lnet/minecraft/world/level/LevelHeightAccessor;)D
+    1175: dstore        32
+    1177: aload_0
+    1178: getfield      #156                // Field minecraft:Lnet/minecraft/client/Minecraft;
+    1181: getfield      #17                 // Field net/minecraft/client/Minecraft.player:Lnet/minecraft/client/player/LocalPlayer;
+    1184: fload_3
+    1185: invokevirtual #448                // Method net/minecraft/client/player/LocalPlayer.getEyePosition:(F)Lnet/minecraft/world/phys/Vec3;
+    1188: getfield      #205                // Field net/minecraft/world/phys/Vec3.y:D
+    1191: dload         32
+    1193: dsub
+    1194: dstore        34
+    1196: dload         34
+    1198: dconst_0
+    1199: dcmpg
+    1200: ifge          1251
+    1203: aload         10
+    1205: invokevirtual #263                // Method com/mojang/blaze3d/vertex/PoseStack.pushPose:()V
+    1208: aload         10
+    1210: fconst_0
+    1211: ldc_w         #454                // float 12.0f
+    1214: fconst_0
+    1215: invokevirtual #455                // Method com/mojang/blaze3d/vertex/PoseStack.translate:(FFF)V
+    1218: aload_0
+    1219: getfield      #459                // Field darkBuffer:Lcom/mojang/blaze3d/vertex/VertexBuffer;
+    1222: invokevirtual #234                // Method com/mojang/blaze3d/vertex/VertexBuffer.bind:()V
+    1225: aload_0
+    1226: getfield      #459                // Field darkBuffer:Lcom/mojang/blaze3d/vertex/VertexBuffer;
+    1229: aload         10
+    1231: invokevirtual #292                // Method com/mojang/blaze3d/vertex/PoseStack.last:()Lcom/mojang/blaze3d/vertex/PoseStack$Pose;
+    1234: invokevirtual #296                // Method com/mojang/blaze3d/vertex/PoseStack$Pose.pose:()Lorg/joml/Matrix4f;
+    1237: aload_2
+    1238: aload         16
+    1240: invokevirtual #239                // Method com/mojang/blaze3d/vertex/VertexBuffer.drawWithShader:(Lorg/joml/Matrix4f;Lorg/joml/Matrix4f;Lnet/minecraft/client/renderer/ShaderInstance;)V
+    1243: invokestatic  #243                // Method com/mojang/blaze3d/vertex/VertexBuffer.unbind:()V
+    1246: aload         10
+    1248: invokevirtual #354                // Method com/mojang/blaze3d/vertex/PoseStack.popPose:()V
+    1251: fconst_1
+    1252: fconst_1
+    1253: fconst_1
+    1254: fconst_1
+    1255: invokestatic  #222                // Method com/mojang/blaze3d/systems/RenderSystem.setShaderColor:(FFFF)V
+    1258: iconst_1
+    1259: invokestatic  #216                // Method com/mojang/blaze3d/systems/RenderSystem.depthMask:(Z)V
+    1262: return
+
+  private static void ac_getLightColor(net.minecraft.world.level.BlockAndTintGetter, net.minecraft.world.level.block.state.BlockState, net.minecraft.core.BlockPos, org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable<java.lang.Integer>);
+    Code:
+       0: aload_1
+       1: invokevirtual #462                // Method net/minecraft/world/level/block/state/BlockState.getBlock:()Lnet/minecraft/world/level/block/Block;
+       4: instanceof    #468                // class com/github/alexmodguy/alexscaves/server/block/EnergizedGalenaBlock
+       7: ifeq          72
+      10: aload_0
+      11: getstatic     #470                // Field net/minecraft/world/level/LightLayer.SKY:Lnet/minecraft/world/level/LightLayer;
+      14: aload_2
+      15: invokeinterface #476,  3          // InterfaceMethod net/minecraft/world/level/BlockAndTintGetter.getBrightness:(Lnet/minecraft/world/level/LightLayer;Lnet/minecraft/core/BlockPos;)I
+      20: istore        4
+      22: aload_0
+      23: getstatic     #482                // Field net/minecraft/world/level/LightLayer.BLOCK:Lnet/minecraft/world/level/LightLayer;
+      26: aload_2
+      27: invokeinterface #476,  3          // InterfaceMethod net/minecraft/world/level/BlockAndTintGetter.getBrightness:(Lnet/minecraft/world/level/LightLayer;Lnet/minecraft/core/BlockPos;)I
+      32: istore        5
+      34: aload_1
+      35: aload_0
+      36: aload_2
+      37: invokevirtual #485                // Method net/minecraft/world/level/block/state/BlockState.getLightEmission:(Lnet/minecraft/world/level/BlockGetter;Lnet/minecraft/core/BlockPos;)I
+      40: iconst_1
+      41: isub
+      42: istore        6
+      44: iload         5
+      46: iload         6
+      48: if_icmpge     55
+      51: iload         6
+      53: istore        5
+      55: aload_3
+      56: iload         4
+      58: bipush        20
+      60: ishl
+      61: iload         5
+      63: iconst_4
+      64: ishl
+      65: ior
+      66: invokestatic  #489                // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+      69: invokevirtual #495                // Method org/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable.setReturnValue:(Ljava/lang/Object;)V
+      72: return
+
+  private void ac_renderLevel(net.minecraft.client.DeltaTracker, boolean, net.minecraft.client.Camera, net.minecraft.client.renderer.GameRenderer, net.minecraft.client.renderer.LightTexture, org.joml.Matrix4f, org.joml.Matrix4f, org.spongepowered.asm.mixin.injection.callback.CallbackInfo);
+    Code:
+       0: aload_1
+       1: iconst_0
+       2: invokeinterface #501,  2          // InterfaceMethod net/minecraft/client/DeltaTracker.getGameTimeDeltaPartialTick:(Z)F
+       7: fstore        9
+       9: invokestatic  #7                  // Method net/minecraft/client/Minecraft.getInstance:()Lnet/minecraft/client/Minecraft;
+      12: getfield      #13                 // Field net/minecraft/client/Minecraft.cameraEntity:Lnet/minecraft/world/entity/Entity;
+      15: astore        10
+      17: aload         10
+      19: ifnull        207
+      22: aload         10
+      24: invokevirtual #507                // Method net/minecraft/world/entity/Entity.isPassenger:()Z
+      27: ifeq          207
+      30: aload         10
+      32: invokevirtual #510                // Method net/minecraft/world/entity/Entity.getVehicle:()Lnet/minecraft/world/entity/Entity;
+      35: astore        12
+      37: aload         12
+      39: instanceof    #514                // class com/github/alexmodguy/alexscaves/server/entity/item/SubmarineEntity
+      42: ifeq          207
+      45: aload         12
+      47: checkcast     #514                // class com/github/alexmodguy/alexscaves/server/entity/item/SubmarineEntity
+      50: astore        11
+      52: aload         11
+      54: invokestatic  #516                // Method com/github/alexmodguy/alexscaves/client/render/entity/SubmarineRenderer.isFirstPersonFloodlightsMode:(Lcom/github/alexmodguy/alexscaves/server/entity/item/SubmarineEntity;)Z
+      57: ifeq          207
+      60: new           #106                // class com/mojang/blaze3d/vertex/PoseStack
+      63: dup
+      64: invokespecial #108                // Method com/mojang/blaze3d/vertex/PoseStack."<init>":()V
+      67: astore        12
+      69: aload         12
+      71: aload         6
+      73: invokevirtual #109                // Method com/mojang/blaze3d/vertex/PoseStack.mulPose:(Lorg/joml/Matrix4f;)V
+      76: aload_3
+      77: invokevirtual #188                // Method net/minecraft/client/Camera.getPosition:()Lnet/minecraft/world/phys/Vec3;
+      80: astore        13
+      82: fload         9
+      84: f2d
+      85: aload         11
+      87: getfield      #522                // Field com/github/alexmodguy/alexscaves/server/entity/item/SubmarineEntity.xOld:D
+      90: aload         11
+      92: invokevirtual #525                // Method com/github/alexmodguy/alexscaves/server/entity/item/SubmarineEntity.getX:()D
+      95: invokestatic  #526                // Method net/minecraft/util/Mth.lerp:(DDD)D
+      98: aload         13
+     100: getfield      #199                // Field net/minecraft/world/phys/Vec3.x:D
+     103: dsub
+     104: dstore        14
+     106: fload         9
+     108: f2d
+     109: aload         11
+     111: getfield      #530                // Field com/github/alexmodguy/alexscaves/server/entity/item/SubmarineEntity.yOld:D
+     114: aload         11
+     116: invokevirtual #533                // Method com/github/alexmodguy/alexscaves/server/entity/item/SubmarineEntity.getY:()D
+     119: invokestatic  #526                // Method net/minecraft/util/Mth.lerp:(DDD)D
+     122: aload         13
+     124: getfield      #205                // Field net/minecraft/world/phys/Vec3.y:D
+     127: dsub
+     128: dstore        16
+     130: fload         9
+     132: f2d
+     133: aload         11
+     135: getfield      #534                // Field com/github/alexmodguy/alexscaves/server/entity/item/SubmarineEntity.zOld:D
+     138: aload         11
+     140: invokevirtual #537                // Method com/github/alexmodguy/alexscaves/server/entity/item/SubmarineEntity.getZ:()D
+     143: invokestatic  #526                // Method net/minecraft/util/Mth.lerp:(DDD)D
+     146: aload         13
+     148: getfield      #208                // Field net/minecraft/world/phys/Vec3.z:D
+     151: dsub
+     152: dstore        18
+     154: aload         12
+     156: invokevirtual #263                // Method com/mojang/blaze3d/vertex/PoseStack.pushPose:()V
+     159: aload         12
+     161: dload         14
+     163: dload         16
+     165: dload         18
+     167: invokevirtual #538                // Method com/mojang/blaze3d/vertex/PoseStack.translate:(DDD)V
+     170: aload         11
+     172: fload         9
+     174: aload         12
+     176: aload_0
+     177: getfield      #156                // Field minecraft:Lnet/minecraft/client/Minecraft;
+     180: invokevirtual #541                // Method net/minecraft/client/Minecraft.renderBuffers:()Lnet/minecraft/client/renderer/RenderBuffers;
+     183: invokevirtual #545                // Method net/minecraft/client/renderer/RenderBuffers.bufferSource:()Lnet/minecraft/client/renderer/MultiBufferSource$BufferSource;
+     186: invokestatic  #551                // Method com/github/alexmodguy/alexscaves/client/render/entity/SubmarineRenderer.renderSubFirstPerson:(Lcom/github/alexmodguy/alexscaves/server/entity/item/SubmarineEntity;FLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;)V
+     189: aload_0
+     190: getfield      #156                // Field minecraft:Lnet/minecraft/client/Minecraft;
+     193: invokevirtual #541                // Method net/minecraft/client/Minecraft.renderBuffers:()Lnet/minecraft/client/renderer/RenderBuffers;
+     196: invokevirtual #545                // Method net/minecraft/client/renderer/RenderBuffers.bufferSource:()Lnet/minecraft/client/renderer/MultiBufferSource$BufferSource;
+     199: invokevirtual #555                // Method net/minecraft/client/renderer/MultiBufferSource$BufferSource.endBatch:()V
+     202: aload         12
+     204: invokevirtual #354                // Method com/mojang/blaze3d/vertex/PoseStack.popPose:()V
+     207: invokestatic  #7                  // Method net/minecraft/client/Minecraft.getInstance:()Lnet/minecraft/client/Minecraft;
+     210: invokevirtual #560                // Method net/minecraft/client/Minecraft.getCameraEntity:()Lnet/minecraft/world/entity/Entity;
+     213: astore        12
+     215: aload         12
+     217: instanceof    #563                // class net/minecraft/world/entity/LivingEntity
+     220: ifeq          286
+     223: aload         12
+     225: checkcast     #563                // class net/minecraft/world/entity/LivingEntity
+     228: astore        11
+     230: aload         11
+     232: getstatic     #565                // Field com/github/alexmodguy/alexscaves/server/potion/ACEffectRegistry.BUBBLED:Lnet/neoforged/neoforge/registries/DeferredHolder;
+     235: invokevirtual #571                // Method net/minecraft/world/entity/LivingEntity.hasEffect:(Lnet/minecraft/core/Holder;)Z
+     238: ifeq          286
+     241: invokestatic  #7                  // Method net/minecraft/client/Minecraft.getInstance:()Lnet/minecraft/client/Minecraft;
+     244: getfield      #575                // Field net/minecraft/client/Minecraft.options:Lnet/minecraft/client/Options;
+     247: invokevirtual #579                // Method net/minecraft/client/Options.getCameraType:()Lnet/minecraft/client/CameraType;
+     250: invokevirtual #585                // Method net/minecraft/client/CameraType.isFirstPerson:()Z
+     253: ifeq          286
+     256: new           #106                // class com/mojang/blaze3d/vertex/PoseStack
+     259: dup
+     260: invokespecial #108                // Method com/mojang/blaze3d/vertex/PoseStack."<init>":()V
+     263: astore        12
+     265: invokestatic  #7                  // Method net/minecraft/client/Minecraft.getInstance:()Lnet/minecraft/client/Minecraft;
+     268: invokevirtual #541                // Method net/minecraft/client/Minecraft.renderBuffers:()Lnet/minecraft/client/renderer/RenderBuffers;
+     271: invokevirtual #545                // Method net/minecraft/client/renderer/RenderBuffers.bufferSource:()Lnet/minecraft/client/renderer/MultiBufferSource$BufferSource;
+     274: astore        13
+     276: aload         12
+     278: invokestatic  #590                // Method com/github/alexmodguy/alexscaves/client/render/entity/layer/ACPotionEffectLayer.renderBubbledFirstPerson:(Lcom/mojang/blaze3d/vertex/PoseStack;)V
+     281: aload         13
+     283: invokevirtual #555                // Method net/minecraft/client/renderer/MultiBufferSource$BufferSource.endBatch:()V
+     286: return
+}

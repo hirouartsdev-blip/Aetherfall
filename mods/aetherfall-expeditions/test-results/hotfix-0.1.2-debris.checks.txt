@@ -1,0 +1,31 @@
+[17:41:53] [Server thread/INFO] [de.ae.ex.sm.ExpeditionSmoke/]: [EXPEDITION_TEST] Debris regression has a real expedition dimension
+[17:41:53] [Server thread/INFO] [de.ae.ex.sm.ExpeditionSmoke/]: [EXPEDITION_TEST] Legacy preparation food can exist before its instance record is restored
+[17:41:53] [Server thread/INFO] [de.ae.ex.sm.ExpeditionSmoke/]: [EXPEDITION_TEST] Preparation rejects ownerless generated minecraft:potato
+[17:41:53] [Server thread/INFO] [de.ae.ex.sm.ExpeditionSmoke/]: [EXPEDITION_TEST] Rejected preparation drop is never admitted to the level
+[17:41:53] [Server thread/INFO] [de.ae.ex.sm.ExpeditionSmoke/]: [EXPEDITION_TEST] Preparation rejects ownerless generated minecraft:carrot
+[17:41:53] [Server thread/INFO] [de.ae.ex.sm.ExpeditionSmoke/]: [EXPEDITION_TEST] Rejected preparation drop is never admitted to the level
+[17:41:53] [Server thread/INFO] [de.ae.ex.sm.ExpeditionSmoke/]: [EXPEDITION_TEST] Preparation rejects ownerless generated minecraft:wheat_seeds
+[17:41:53] [Server thread/INFO] [de.ae.ex.sm.ExpeditionSmoke/]: [EXPEDITION_TEST] Rejected preparation drop is never admitted to the level
+[17:41:53] [Server thread/INFO] [de.ae.ex.sm.ExpeditionSmoke/]: [EXPEDITION_TEST] Preparation rejects ownerless generated minecraft:beetroot_seeds
+[17:41:53] [Server thread/INFO] [de.ae.ex.sm.ExpeditionSmoke/]: [EXPEDITION_TEST] Rejected preparation drop is never admitted to the level
+[17:41:53] [Server thread/INFO] [de.ae.ex.sm.ExpeditionSmoke/]: [EXPEDITION_TEST] Preparation preserves food reserved for an offline player
+[17:41:53] [Server thread/INFO] [de.ae.ex.sm.ExpeditionSmoke/]: [EXPEDITION_TEST] Preparation preserves food with a saved offline thrower UUID
+[17:42:00] [Server thread/INFO] [de.ae.ex.sm.ExpeditionSmoke/]: [EXPEDITION_TEST] Legacy ownerless preparation food is discarded instead of exported to the outside portal
+[17:42:00] [Server thread/INFO] [de.ae.ex.sm.ExpeditionSmoke/]: [EXPEDITION_TEST] Owned preparation item returns intact without an online owner
+[17:42:00] [Server thread/INFO] [de.ae.ex.sm.ExpeditionSmoke/]: [EXPEDITION_TEST] Owned preparation item has no remaining copy in the cleaned dungeon
+[17:42:00] [Server thread/INFO] [de.ae.ex.sm.ExpeditionSmoke/]: [EXPEDITION_TEST] Owned preparation item returns intact without an online owner
+[17:42:00] [Server thread/INFO] [de.ae.ex.sm.ExpeditionSmoke/]: [EXPEDITION_TEST] Owned preparation item has no remaining copy in the cleaned dungeon
+[17:42:01] [Server thread/INFO] [de.ae.ex.sm.ExpeditionSmoke/]: [EXPEDITION_TEST] Opened dungeon accepts ordinary minecraft:potato
+[17:42:01] [Server thread/INFO] [de.ae.ex.sm.ExpeditionSmoke/]: [EXPEDITION_TEST] Opened dungeon accepts ordinary minecraft:carrot
+[17:42:01] [Server thread/INFO] [de.ae.ex.sm.ExpeditionSmoke/]: [EXPEDITION_TEST] Opened dungeon accepts ordinary minecraft:wheat_seeds
+[17:42:01] [Server thread/INFO] [de.ae.ex.sm.ExpeditionSmoke/]: [EXPEDITION_TEST] Opened dungeon accepts ordinary minecraft:beetroot_seeds
+[17:42:08] [Server thread/INFO] [de.ae.ex.sm.ExpeditionSmoke/]: [EXPEDITION_TEST] Opened-expedition food returns intact without an online owner
+[17:42:08] [Server thread/INFO] [de.ae.ex.sm.ExpeditionSmoke/]: [EXPEDITION_TEST] Opened-expedition food has no remaining copy in the cleaned dungeon
+[17:42:08] [Server thread/INFO] [de.ae.ex.sm.ExpeditionSmoke/]: [EXPEDITION_TEST] Opened-expedition food returns intact without an online owner
+[17:42:08] [Server thread/INFO] [de.ae.ex.sm.ExpeditionSmoke/]: [EXPEDITION_TEST] Opened-expedition food has no remaining copy in the cleaned dungeon
+[17:42:08] [Server thread/INFO] [de.ae.ex.sm.ExpeditionSmoke/]: [EXPEDITION_TEST] Opened-expedition food returns intact without an online owner
+[17:42:08] [Server thread/INFO] [de.ae.ex.sm.ExpeditionSmoke/]: [EXPEDITION_TEST] Opened-expedition food has no remaining copy in the cleaned dungeon
+[17:42:08] [Server thread/INFO] [de.ae.ex.sm.ExpeditionSmoke/]: [EXPEDITION_TEST] Opened-expedition food returns intact without an online owner
+[17:42:08] [Server thread/INFO] [de.ae.ex.sm.ExpeditionSmoke/]: [EXPEDITION_TEST] Opened-expedition food has no remaining copy in the cleaned dungeon
+[17:42:08] [Server thread/INFO] [de.ae.ex.sm.ExpeditionSmoke/]: [EXPEDITION_TEST] Preparation debris cleanup preserves offline ownership and normal post-opening recovery
+BUILD SUCCESSFUL in 2m 14s

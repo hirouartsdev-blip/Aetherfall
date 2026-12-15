@@ -1,0 +1,289 @@
+{
+  "status": "PROPOSAL_ONLY",
+  "dateLocal": "2026-10-11",
+  "purpose": "Catálogo de magias desbloqueadas e ordem persistente por jogador, sem depender de slots físicos do grimório.",
+  "implementedByThisProposal": false,
+  "validation": {
+    "method": "Leitura de fontes locais públicas; nenhuma execução de teste, build ou Minecraft.",
+    "uiCheckoutHeadObserved": "89b976b5251b3c39734d4e9dbb44a7f205ed9739",
+    "pstAddonGitHead": "Não disponível: arcanum-irons-skill-tree não é um checkout Git próprio.",
+    "backendInspected": "NEXT 1.2 e delivery/backend-v1.3 em arcanum-irons-tuning-native-review. O SPI de unlocks permanece escalar em ambos."
+  },
+  "evidence": [
+    {
+      "path": "arcanum-irons-skill-tree/src/main/java/dev/arcanum/irons/skilltree/PstUnlockedSpellLevelResolver.java",
+      "line": 33,
+      "existingApi": "resolve(ServerPlayer, ResourceLocation): OptionalInt",
+      "behavior": "Lê somente nós PST aprendidos do servidor, resolve definição atual pelo ID, avalia playerCondition, valida spell registrada/enabled e nível configurado; deduplica uma spell consultada pelo maior nível base ativo."
+    },
+    {
+      "path": "arcanum-irons-skill-tree/src/main/java/dev/arcanum/irons/skilltree/ArcanumIronsSkillTreeMod.java",
+      "line": 12,
+      "existingApi": "TuningSpellAccess.registerUnlockedLevelResolver(PstUnlockedSpellLevelResolver::resolve)",
+      "behavior": "Registra acesso escalar uma vez; não fornece catálogo, ordenação, revisão, sessão ou protocolo paginado."
+    },
+    {
+      "path": "passive-skill-tree-runtime/src/main/java/daripher/skilltree/capability/skill/PlayerSkillsProvider.java",
+      "line": 25,
+      "existingApi": "PLAYER_SKILLS attachment serializable com copyOnDeath; get(Player): IPlayerSkills",
+      "behavior": "Persistência existente pertence aos nós e pontos PST do jogador."
+    },
+    {
+      "path": "passive-skill-tree-runtime/src/main/java/daripher/skilltree/capability/skill/PlayerSkills.java",
+      "line": 81,
+      "existingApi": "serializeNBT/deserializeNBT; getPlayerSkills; learnSkill/grantSkill/resetTree",
+      "behavior": "Salva TreeVersion, Points, TreeReset e lista Skills de IDs de nós. Não possui uma ordem deduplicada de magias nem revisão monotônica dessa ordem. A ordem da lista de nós não é uma API de ordem de spells."
+    },
+    {
+      "path": "passive-skill-tree-runtime/src/main/java/daripher/skilltree/network/message/SyncPlayerSkillsMessage.java",
+      "line": 42,
+      "existingApi": "SyncPlayerSkillsMessage(Player)",
+      "behavior": "Envia IDs de nós aprendidos e pontos. Não contém requestId, contexto, revisão de catálogo, cursor ou ACK de ordenação; a réplica do cliente não autoriza casts."
+    },
+    {
+      "path": "arcanum-irons-tuning-native-review/delivery/backend-v1.3/src/main/java/dev/arcanum/irons/tuning/TuningSpellAccess.java",
+      "line": 16,
+      "existingApi": "UnlockedLevelResolver.unlockedLevel(ServerPlayer, ResourceLocation): OptionalInt; registerUnlockedLevelResolver; resolve(ServerPlayer, ItemStack, ResourceLocation): SpellData/null",
+      "behavior": "Slot real tem prioridade; fallback consulta uma spell por ID. Não enumera desbloqueios nem persiste ordem."
+    },
+    {
+      "path": "arcanum-irons-tuning-native-review/delivery/backend-v1.3/src/main/java/dev/arcanum/irons/tuning/TuningService.java",
+      "line": 79,
+      "existingApi": "OPEN/PREVIEW/SAVE/CLOSE do tuning de livro",
+      "behavior": "PREVIEW/SAVE exigem findSpell no livro físico. state.pages permanece lista de slots reais; desbloqueio sem slot não pode ser editado por esse SAVE."
+    }
+  ],
+  "verifiedMissingApis": [
+    "Enumeração de todas as spells derivadas dos nós aprendidos por jogador.",
+    "Distinção entre desbloqueio aprendido persistente e autorização atualmente ativa por condição.",
+    "Revisão de catálogo que invalide paginação quando grants, condições, níveis, registry ou datapack mudarem.",
+    "Storage de ordem de spells por UUID de jogador com revisão própria e sobrevivência a relog, death clone e mudança de dimensão.",
+    "Operação de reorder validada no servidor e ACK correlacionado por requestId.",
+    "Protocolo contextual paginado, deduplicado e independente de TuningStatePayload.pages.",
+    "Integração da ordem lógica ao seletor e ao casting nativo Iron, caso essa ordem deva governar também os controles nativos.",
+    "Read-only server knowledge state NOT_TREE_MANAGED/TREE_UNKNOWN/TREE_KNOWN; locked/editable and empty OptionalInt do not supply it"
+  ],
+  "authority": {
+    "player": "Derivado de IPayloadContext no servidor. C2S não contém UUID de outro jogador.",
+    "unlocks": "Nós aprendidos persistidos em PST mais definição atual do servidor e condições avaliadas no servidor.",
+    "cast": "Resolver escalar de acesso é reconsultado no cast. Uma entrada de catálogo, cursor, nível exibido ou order ACK nunca concede uma spell.",
+    "spellIdentity": "ID registrado real. arcanum:fireball e irons_spellbooks:fireball são IDs distintos, conforme contrato NEXT 1.3; não são mesclados ou tratados como aliases.",
+    "order": "Preferência de exibição por jogador, sem alterar grants, nível autorizado, custo, cooldown ou parâmetros de livro.",
+    "tuning": "BookSpellTuning continua pertencendo ao livro físico; seu bookId/revision/sessionToken não são reutilizados como revisão ou contexto do catálogo."
+  },
+  "proposedServerSpi": {
+    "owner": "Backend/catalog owner, consuming PST read-only definitions/player grants; PST front currently publishes only scalar resolver",
+    "catalogProvider": "PlayerUnlockSnapshot snapshot(ServerPlayer player)",
+    "snapshotRecord": "PlayerUnlockSnapshot(long unlockRevision, List<PlayerUnlockEntry> entries)",
+    "entryRecord": "PlayerUnlockEntry(ResourceLocation spellId, int learnedBaseLevel, int authorizedBaseLevel, Availability availability)",
+    "availability": [
+      "AVAILABLE",
+      "CONDITION_UNMET",
+      "DISABLED"
+    ],
+    "rules": [
+      "Percorrer os mesmos nós atuais/GrantSpellSkillBonus do resolver escalar; não usar broad SkillBonusProvider, bônus de item, payload do cliente ou slots fake PST.",
+      "Uma entrada por ID de spell registrado; learnedBaseLevel é o maior grant aprendido válido, authorizedBaseLevel é o maior grant atualmente habilitado e com condição verdadeira; zero significa nenhuma autorização ativa.",
+      "Condições falsas podem deixar uma entrada aprendida indisponível no catálogo, preservando sua preferência de ordem; elas não concedem cast.",
+      "IDs desconhecidos, nós inválidos e níveis fora do contrato não recebem fallback para outra spell. O owner define razões de indisponibilidade sem tratar uma spell ausente como Fireball.",
+      "Enumeração deve concordar com o resolver escalar: AVAILABLE exige authorizedBaseLevel igual ao resolve(player, spellId) atual.",
+      "Revisão deve observar mudanças de grants, condições e registry/config/datapack. Pode usar invalidação por eventos e comparação canônica no pedido; não é necessário enumerar todo o catálogo a cada tick.",
+      "Ausência de provider é estado explícito PROVIDER_UNAVAILABLE; a UI não substitui a lista por SpellRegistry.getEnabledSpells."
+    ]
+  },
+  "proposedPersistentOrder": {
+    "owner": "Backend/catalog owner; independent player storage, never book codec or learned-node order",
+    "record": "PlayerSpellOrder(int schemaVersion, long orderRevision, List<ResourceLocation> orderedSpellIds)",
+    "scope": "UUID do jogador dentro do save/servidor; independe de objeto ItemStack, bookId, slots, capacidade do livro e dimensão atual.",
+    "storage": "Attachment servidor próprio serializado com política explícita de copyOnDeath, ou SavedData por jogador. Não modificar Skills/TreeVersion existentes para fingir ordem de spells.",
+    "defaults": "Primeira ordem determinística por ID; spells aprendidas novas são anexadas em ordem determinística. A ordem pessoal salva prevalece.",
+    "reconciliation": "Deduplicar IDs. Desbloqueios temporariamente indisponíveis mantêm posição. IDs anteriormente conhecidos podem ser preservados no storage sem aparecer/autorizarem a lista atual; isso evita perder preferência após respec/reload e requer limite finito.",
+    "mutation": "Mover uma spell antes de outra no catálogo completo, ou ao fim. Operação atômica com expectedOrderRevision; nunca salvar apenas IDs da página visível como se fossem a ordem completa.",
+    "revision": "Inteiro long não negativo persistido; incrementar somente quando a ordem canônica mudar. NO_CHANGE é ACK explícito, sem inventar incremento. Overflow deve rejeitar, não reiniciar silenciosamente."
+  },
+  "proposedNetwork": {
+    "channels": {
+      "catalogRequest": "arcanum:player_catalog_request",
+      "catalogState": "arcanum:player_catalog_state",
+      "orderMove": "arcanum:player_order_move",
+      "orderResult": "arcanum:player_order_result",
+      "catalogInvalidated": "arcanum:player_catalog_invalidated"
+    },
+    "catalogRequest": {
+      "operations": [
+        "OPEN",
+        "PAGE",
+        "CLOSE"
+      ],
+      "fields": {
+        "operation": "enum",
+        "requestId": "UUID criado pelo cliente para correlação/idempotência",
+        "contextToken": "UUID opaco emitido pelo servidor; ZERO somente em OPEN",
+        "expectedCatalogRevision": "long não negativo; ZERO em OPEN",
+        "expectedOrderRevision": "long não negativo; ZERO em OPEN",
+        "cursor": "string opaca emitida pelo servidor; vazia em OPEN ou primeira PAGE",
+        "pageSize": "int permitido, congelado no contexto após OPEN"
+      }
+    },
+    "catalogState": {
+      "statuses": [
+        "OPENED",
+        "PAGE",
+        "CLOSED",
+        "REJECTED"
+      ],
+      "fields": {
+        "requestId": "UUID do pedido respondido",
+        "status": "enum",
+        "reason": "código estável de falha, vazio em sucesso",
+        "contextToken": "UUID servidor",
+        "catalogRevision": "long da lista/autorização exibida neste contexto",
+        "orderRevision": "long da preferência persistida",
+        "entries": "List<PlayerCatalogEntry> somente desta página; sem slot físico",
+        "totalEntries": "contagem servidor da lista deduplicada",
+        "previousCursor": "string opaca; vazia quando não há página anterior",
+        "nextCursor": "string opaca; vazia quando não há página seguinte"
+      },
+      "entry": "PlayerCatalogEntry(ResourceLocation spellId, int learnedBaseLevel, int authorizedBaseLevel, int bookBaseLevel, int resolvedCastBaseLevel, Availability availability, int logicalIndex, boolean bookPresent, Set<Origin> origins, KnowledgeState knowledgeState)",
+      "entryNotes": "logicalIndex is display order only, never physical slot. Server deduplicates book+unlocks by real spellId preserving origins/presence/levels. No SpellParameters or client-supplied price/level. bookBaseLevel is real inscription; resolvedCastBaseLevel follows server slot-first resolution, which may be below grant level. Zero indicates absence/unavailable, not client authority."
+    },
+    "orderMoveRequest": {
+      "fields": {
+        "requestId": "UUID",
+        "contextToken": "UUID servidor",
+        "expectedCatalogRevision": "long",
+        "expectedOrderRevision": "long",
+        "movingSpellId": "Real ID in current server catalog union (book or unlock), never client-created grant",
+        "beforeSpellId": "ResourceLocation opcional; ausência significa fim da lista"
+      },
+      "validation": "Server validates current catalog membership/context/revisions for moving and anchor IDs, then moves ID in complete player order. Reordering an unknown-book row grants no knowledge or cast and changes no slot."
+    },
+    "orderResult": {
+      "statuses": [
+        "ORDER_SAVED",
+        "NO_CHANGE",
+        "REJECTED"
+      ],
+      "fields": {
+        "requestId": "UUID do MOVE respondido",
+        "status": "enum",
+        "reason": "código estável",
+        "contextToken": "UUID do contexto ainda válido",
+        "catalogRevision": "long atual",
+        "orderRevision": "long canônico após operação",
+        "refreshRequired": "boolean; verdadeiro se a paginação deve reiniciar"
+      },
+      "ackRules": "ORDER_SAVED confirma aplicação no storage servidor serializável; não promete fsync imediato. UI só exibe ordem salva após ACK correto. Repetir mesmo requestId com argumentos idênticos recupera resultado original em cache limitado; não executar um segundo MOVE."
+    },
+    "invalidated": "PlayerCatalogInvalidated(UUID contextToken, long catalogRevision, long orderRevision, String reason)",
+    "failureReasons": [
+      "provider_unavailable",
+      "expired_context",
+      "stale_catalog",
+      "stale_order",
+      "invalid_cursor",
+      "unknown_spell",
+      "invalid_anchor",
+      "limits_exceeded",
+      "invalid_request"
+    ]
+  },
+  "paginationAndLifecycle": [
+    "OPEN materializes real book entries plus player unlocks, deduplicated by spellId with origin/presence/knowledge metadata. Without book, only player unlock catalog. No fabricated tuning pages.",
+    "ContextToken pertence ao jogador autenticado e à conexão/servidor atual. Cursor pertence a esse contexto, catalogRevision, orderRevision, tamanho de página e posição; não aceitar índice arbitrário ou cursor de outro jogador.",
+    "PAGE revalida provider/revisões. Mudança de aprendizado, respec, condições, configuração ou datapack invalida snapshot/cursors; não misturar páginas de revisões diferentes.",
+    "MOVE salvo invalida cursors da ordem anterior; UI descarta apenas o cache de catálogo e pede a primeira página novamente, preservando seleção por spellId quando ainda existir.",
+    "Reorder pode atravessar páginas usando IDs. O servidor aplica a operação sobre a ordem total, sem depender das páginas já carregadas pelo cliente.",
+    "Close/world change/logout invalidam contexto e pedidos antigos. Dados persistidos de ordem sobrevivem; só estado transitório de paginação é descartado.",
+    "Cada controller aceita somente requestId/contexto/status esperado. Resposta atrasada de catálogo ou ordem não consome ACK do tuning nem altera seus drafts/revision/sessionToken.",
+    "No máximo um MOVE em voo por contexto na primeira versão. A UI não anuncia persistência após timeout e reconcilia a ordem canônica ao reabrir.",
+    "Cast continua reconsultando autorização atual. Lista e ordem não garantem cooldown livre, mana suficiente, grimório equipado ou condições de conjuração.",
+    "Changing inspected book invalidates contextual pagination; player order persists. Book pages and SAVE ACK remain separate and unchanged."
+  ],
+  "proposedBoundsRequiringOwnerApproval": {
+    "defaultPageSize": 24,
+    "maximumPageSize": 64,
+    "maximumCatalogEntriesAndOrderIds": 4096,
+    "maximumSpellIdUtfLength": 256,
+    "maximumCursorUtfLength": 256,
+    "maximumReasonUtfLength": 128,
+    "maximumContextsPerPlayer": 1,
+    "contextLifetimeServerTicks": 6000,
+    "maximumCachedOperationResultsPerContext": 128,
+    "notes": "Valores propostos, não limites já fornecidos pelo backend. Não reutilizar BookSpellTuning.MAX_SPELLS=64 como teto do catálogo de jogador. Validar comprimentos/contagens antes de alocar listas, recusar overflow e limitar pedidos no servidor."
+  },
+  "uiIntegrationBoundary": {
+    "catalogController": "Novo controller/callback próprios; não substituir TuningNetwork.CLIENT_STATE ou reutilizar TuningStatePayload.Status.SAVED para reorder.",
+    "rendering": "Lista de entries do servidor com navegação por cursor e reorder por ID. DisplayName/ícone podem ser resolvidos do registry cliente para apresentação; recurso ausente usa fallback neutro, nunca muda a identidade/autorização.",
+    "physicalTuning": "Only real book pages with server permission are editable. Unlock-only entries never create Draft/PREVIEW/SAVE/RESET; catalog membership never creates a slot.",
+    "unlockOnlyEditingDecision": "Explicitly excluded: unlock-only tuning is unnecessary for catalog/reorder and remains unavailable; no invented storage or SAVE route.",
+    "nativeSelectionDecision": "Se ordem deve controlar roda/barra/cast nativos, owner PST/core precisa integrar IDs lógicos ao seletor nativo com resolução servidor. Esta proposta cobre catálogo/reorder, não finge que mover a lista altera automaticamente controles Iron.",
+    "excludedMutations": [
+      "slots físicos",
+      "fake ItemStack ou ISpellContainer",
+      "PST Skills/TreeVersion existentes",
+      "unlocks/grants",
+      "BookSpellTuning codec",
+      "TuningStatePayload.pages",
+      "TuningRequestPayload PREVIEW/SAVE",
+      "mana/cooldown"
+    ]
+  },
+  "requiredOwnerDeliverables": [
+    {
+      "owner": "Backend/catalog with read-only PST adapter",
+      "deliver": "SPI de enumeração deduplicada com níveis aprendidos/ativos e revisão; concordância com resolver escalar e lifecycle learn/respec/config/datapack.",
+      "blocks": "UI de catálogo autoritativo."
+    },
+    {
+      "owner": "Backend/catalog with read-only PST adapter",
+      "deliver": "Storage PlayerSpellOrder persistente separado, schema/revision/copyOnDeath, operação MOVE com CAS e reconciliação de IDs.",
+      "blocks": "Ordenação persistente por jogador."
+    },
+    {
+      "owner": "Servidor/core integration",
+      "deliver": "DTOs/codecs/canais/handlers reais com requestId, contexto, cursor, limites, ACKs, invalidação e registro common sem classes cliente.",
+      "blocks": "Paginação/reorder conectados."
+    },
+    {
+      "owner": "PST/core native selection",
+      "deliver": "Integração explícita caso a ordem lógica deva governar o seletor/casting nativo. Não inserir slots artificiais para simular o resultado.",
+      "blocks": "Afirmar que ordem visual altera controles nativos."
+    },
+    {
+      "owner": "UI",
+      "deliver": "Consumir contrato congelado, separar ACKs/drafts do tuning, navegar/reordenar por ID e exibir indisponibilidade real; somente após APIs acima existirem.",
+      "blocks": "Implementação conectada da interface."
+    },
+    {
+      "owner": "Backend knowledge/book gate",
+      "deliver": "Classify current caster; gate BOOK before initiation/commit; publish unknown status without applying to scroll",
+      "blocks": "Correct transferred-book knowledge rendering and server enforcement"
+    }
+  ],
+  "communication": "Entregar proposta ao root para coordenação com owner PST do chat 01a12cf0-616f-756d-ab46-d3f676a88001. Nenhum chat externo foi contatado por esta análise.",
+  "sourceEdits": "Somente este JSON de proposta. Nenhum source PST, core, tuning, UI, perfil ou save foi alterado.",
+  "knowledgeAndTransferredBooks": {
+    "status": "Requires read-only authoritative server metadata; absent from current SpellPage DTO",
+    "subject": "Current authenticated caster, never original book owner",
+    "classification": [
+      "NOT_TREE_MANAGED",
+      "TREE_UNKNOWN",
+      "TREE_KNOWN"
+    ],
+    "presentation": "Server TREE_UNKNOWN on a real book entry shows Magia incompreendida and disables cast/tuning controls, without erasing inscription or stored tuning",
+    "scope": "PST currently declares arcanum:fireball only. OptionalInt.empty is ambiguous; do not classify other/native spells globally, or infer knowledge from locked/editable/item owner",
+    "serverGate": "Gate BOOK before initiation and revalidate before effect commit; do not apply to SCROLL",
+    "ordering": "Player display preference only; never learns,grants,equips or swaps physical slots",
+    "bookState": "Inscription and tuning remain on physical object and become visible when caster knowledge permits",
+    "requiredMetadata": "Read-only state by real spellId/caster scope, learned/authorized level/reason and bookPresent/origins; no synthetic slot",
+    "outstanding": "Backend owns classification/provider/protocol; UI awaits frozen metadata, not a pretend client gate"
+  },
+  "reconciliationPendingOwnerDecision": {
+    "statusNames": "UNGATED maps NOT_TREE_MANAGED; UNKNOWN maps TREE_UNKNOWN; KNOWN maps TREE_KNOWN, pending final DTO naming",
+    "falseCondition": "Learned knowledge versus currently active grant must be defined by server owner; empty resolver alone cannot choose unknown",
+    "editPermission": "Knowledge-related PREVIEW/SAVE policy must be enforced server-side; hiding UI controls alone does not enforce it",
+    "nativeSelection": "Separate native bridge; reorder does not automatically change Iron controls",
+    "implemented": false
+  }
+}

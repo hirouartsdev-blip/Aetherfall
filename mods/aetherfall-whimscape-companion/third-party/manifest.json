@@ -1,0 +1,631 @@
+{
+  "schema_version": 1,
+  "retrieved_utc": "2026-10-22T22:57:05.4821919Z",
+  "target_profile": "C:\\Users\\Alan\\curseforge\\minecraft\\Instances\\Aetherfall 2.0",
+  "minecraft_version": "1.21.1",
+  "resource_pack_format": 34,
+  "profile_modified": false,
+  "active_pack_order_read_from_options": [
+    "mod/punchy:resourcepacks/punchy",
+    "vanilla",
+    "fabric",
+    "generated/fragmentum_layer",
+    "mod_resources",
+    "moonlight:merged_pack",
+    "file/FA+Player-v1.1.zip",
+    "file/Whimscape_1.20.2-1.21.11_r6.zip",
+    "file/cubic-sun-moon-v1.8.5.zip",
+    "file/§6Immersive_Interfaces_Modded.zip",
+    "file/§6Immersive§8_§6Interfaces§8.zip",
+    "file/§9Drodi's Arsenal [V1.4.1].zip",
+    "file/§eTorches§8-§eReimagined§0_§8[v1.8]§0.zip",
+    "white_icons",
+    "mod/iceandfire:resourcepacks/iaf_legacy"
+  ],
+  "methodology": "Original official author-published ZIPs preserved. SHA-1 and SHA-512 match publisher API. Namespace path matches checked against top-level installed JAR assets; pack collisions consider active pack_format=34 overlays. Path presence is structural evidence only and does not prove matching UVs, appearance, complete coverage, runtime load or FPS.",
+  "candidates": [
+    {
+      "slug": "whimscape-x-create",
+      "project_url": "https://modrinth.com/resourcepack/whimscape-x-create",
+      "version_url": "https://modrinth.com/resourcepack/whimscape-x-create/version/lAs8r06a",
+      "api_project_url": "https://api.modrinth.com/v2/project/whimscape-x-create",
+      "project": {
+        "id": "sR2V0LIy",
+        "title": "Whimscape x Create",
+        "published": "2025-12-20T13:14:13.726148Z",
+        "updated": "2026-08-15T18:54:09.03926Z",
+        "source_url": "https://github.com/piscopancer/whimscape-x-create",
+        "issues_url": "https://github.com/piscopancer/whimscape-x-create/issues",
+        "license": {
+          "id": "MIT",
+          "name": "MIT License",
+          "url": null
+        }
+      },
+      "version": {
+        "id": "lAs8r06a",
+        "name": "1.21.1_r12",
+        "number": "1.21.1_r12",
+        "published": "2026-08-15T18:54:09.03926Z",
+        "type": "beta",
+        "game_versions": [
+          "1.21.1"
+        ],
+        "dependencies": []
+      },
+      "file": {
+        "filename": "Whimscape-x-Create-1.21.1_r12.zip",
+        "local_path": "D:\\ALTERAÇÕES DE MODS\\mine magic\\aetherfall-whimscape-companion\\third-party\\Whimscape-x-Create-1.21.1_r12.zip",
+        "download_url": "https://cdn.modrinth.com/data/sR2V0LIy/versions/lAs8r06a/Whimscape-x-Create-1.21.1_r12.zip",
+        "bytes": 1189184,
+        "sha256": "7da0d97816241b2aed5c8f63fa5f7b58897327ed0a3533a0defba1a52079287e",
+        "sha1": "22034e30be0ad6c16e1c5dfd744d13fc84196434",
+        "sha512": "9b7dd27b21b679ca0f9517709720465fd44ad8b31edfa1afb7bcf044d1f16c715c1354e9c00afc074bc1a5b54f22f7f3fe524ea52bb0dd76bfe7c0ea0fbbb247",
+        "expected_sha1": "22034e30be0ad6c16e1c5dfd744d13fc84196434",
+        "expected_sha512": "9b7dd27b21b679ca0f9517709720465fd44ad8b31edfa1afb7bcf044d1f16c715c1354e9c00afc074bc1a5b54f22f7f3fe524ea52bb0dd76bfe7c0ea0fbbb247",
+        "upstream_hashes_match": true
+      },
+      "pack_metadata": {
+        "pack": {
+          "pack_format": 34,
+          "description": "Whimscape addon for Create Series"
+        }
+      },
+      "license_files_in_zip": [],
+      "namespace_coverage": {
+        "create": {
+          "asset_files": 330,
+          "png_files": 324,
+          "exact_installed_jar_paths": 320,
+          "exact_installed_jar_png_paths": 314
+        },
+        "createdeco": {
+          "asset_files": 1,
+          "png_files": 1,
+          "exact_installed_jar_paths": 0,
+          "exact_installed_jar_png_paths": 0
+        },
+        "create_dragons_plus": {
+          "asset_files": 3,
+          "png_files": 3,
+          "exact_installed_jar_paths": 0,
+          "exact_installed_jar_png_paths": 0
+        },
+        "create_enchantment_industry": {
+          "asset_files": 8,
+          "png_files": 6,
+          "exact_installed_jar_paths": 0,
+          "exact_installed_jar_png_paths": 0
+        },
+        "create_wrapped": {
+          "asset_files": 44,
+          "png_files": 44,
+          "exact_installed_jar_paths": 0,
+          "exact_installed_jar_png_paths": 0
+        },
+        "createdieselgenerators": {
+          "asset_files": 246,
+          "png_files": 199,
+          "exact_installed_jar_paths": 0,
+          "exact_installed_jar_png_paths": 0
+        }
+      },
+      "collisions_with_installed_packs": [],
+      "notes": "Author marks Create and supported add-ons in progress. Installed Create 6.0.10 path matches do not establish complete texture coverage."
+    },
+    {
+      "slug": "whimscape-exploration",
+      "project_url": "https://modrinth.com/resourcepack/whimscape-exploration",
+      "version_url": "https://modrinth.com/resourcepack/whimscape-exploration/version/JNMK4emc",
+      "api_project_url": "https://api.modrinth.com/v2/project/whimscape-exploration",
+      "project": {
+        "id": "CX1IlgfZ",
+        "title": "Whimscape + Exploration",
+        "published": "2025-03-27T04:30:15.834349Z",
+        "updated": "2025-08-03T19:26:26.951382Z",
+        "source_url": null,
+        "issues_url": null,
+        "license": {
+          "id": "LGPL-3.0-only",
+          "name": "GNU Lesser General Public License v3.0 only",
+          "url": null
+        }
+      },
+      "version": {
+        "id": "JNMK4emc",
+        "name": "2.1",
+        "number": "2.1",
+        "published": "2025-08-03T19:26:26.951382Z",
+        "type": "release",
+        "game_versions": [
+          "1.20.2",
+          "1.21",
+          "1.21.1"
+        ],
+        "dependencies": []
+      },
+      "file": {
+        "filename": "Whimscape x Exploration v2.1.zip",
+        "local_path": "D:\\ALTERAÇÕES DE MODS\\mine magic\\aetherfall-whimscape-companion\\third-party\\Whimscape x Exploration v2.1.zip",
+        "download_url": "https://cdn.modrinth.com/data/CX1IlgfZ/versions/JNMK4emc/Whimscape%20x%20Exploration%20v2.1.zip",
+        "bytes": 456769,
+        "sha256": "05caa6ff7a02af758f0c080b288027fcd10049283d1fb734e2e39ce58125f7e2",
+        "sha1": "17e811c123386b3314553c9c81cfd4209b9c803d",
+        "sha512": "c24860c8b866d2b60d0b2ac4036b5f7953ae8f510e69bf7e8635ae3037beda66afe7f5bbd65bcfd81b87b548097c92c997e3fa9b17d6f9913239bbe14fc416ef",
+        "expected_sha1": "17e811c123386b3314553c9c81cfd4209b9c803d",
+        "expected_sha512": "c24860c8b866d2b60d0b2ac4036b5f7953ae8f510e69bf7e8635ae3037beda66afe7f5bbd65bcfd81b87b548097c92c997e3fa9b17d6f9913239bbe14fc416ef",
+        "upstream_hashes_match": true
+      },
+      "pack_metadata": {
+        "pack": {
+          "pack_format": 18,
+          "supported_formats": [
+            18,
+            46
+          ],
+          "description": "made by §6azuleon"
+        }
+      },
+      "license_files_in_zip": [],
+      "namespace_coverage": {
+        "lootr": {
+          "asset_files": 15,
+          "png_files": 14,
+          "exact_installed_jar_paths": 13,
+          "exact_installed_jar_png_paths": 12
+        },
+        "naturescompass": {
+          "asset_files": 32,
+          "png_files": 32,
+          "exact_installed_jar_paths": 0,
+          "exact_installed_jar_png_paths": 0
+        },
+        "artifacts": {
+          "asset_files": 50,
+          "png_files": 49,
+          "exact_installed_jar_paths": 50,
+          "exact_installed_jar_png_paths": 49
+        },
+        "minecraft": {
+          "asset_files": 21,
+          "png_files": 20,
+          "exact_installed_jar_paths": 1,
+          "exact_installed_jar_png_paths": 0
+        },
+        "ribbits": {
+          "asset_files": 63,
+          "png_files": 27,
+          "exact_installed_jar_paths": 0,
+          "exact_installed_jar_png_paths": 0
+        },
+        "portallinkingcompass": {
+          "asset_files": 32,
+          "png_files": 32,
+          "exact_installed_jar_paths": 0,
+          "exact_installed_jar_png_paths": 0
+        },
+        "explorerscompass": {
+          "asset_files": 32,
+          "png_files": 32,
+          "exact_installed_jar_paths": 0,
+          "exact_installed_jar_png_paths": 0
+        },
+        "betterarcheology": {
+          "asset_files": 96,
+          "png_files": 62,
+          "exact_installed_jar_paths": 0,
+          "exact_installed_jar_png_paths": 0
+        },
+        "fwaystones": {
+          "asset_files": 60,
+          "png_files": 56,
+          "exact_installed_jar_paths": 0,
+          "exact_installed_jar_png_paths": 0
+        }
+      },
+      "collisions_with_installed_packs": [
+        {
+          "pack": "§6Immersive§8_§6Interfaces§8.zip",
+          "active_in_options": true,
+          "exact_effective_asset_collisions": 1,
+          "paths": [
+            "assets/minecraft/atlases/blocks.json"
+          ]
+        },
+        {
+          "pack": "waystones_1.21.1.zip",
+          "active_in_options": false,
+          "exact_effective_asset_collisions": 4,
+          "paths": [
+            "assets/minecraft/atlases/blocks.json",
+            "assets/minecraft/textures/waystone_overlays/portstone.png",
+            "assets/minecraft/textures/waystone_overlays/sharestone_color.png",
+            "assets/minecraft/textures/waystone_overlays/waystone_active.png"
+          ]
+        },
+        {
+          "pack": "Whimscape_1.20.2-1.21.11_r6.zip",
+          "active_in_options": true,
+          "exact_effective_asset_collisions": 17,
+          "paths": [
+            "assets/minecraft/atlases/blocks.json",
+            "assets/minecraft/textures/waystone_overlays/portstone.png",
+            "assets/minecraft/textures/waystone_overlays/sharestone_color.png",
+            "assets/minecraft/textures/waystone_overlays/waystone_active.png",
+            "assets/minecraft/textures/waystones_gui/inventory_button.png",
+            "assets/minecraft/textures/waystones_gui/modifier_button_highlighted.png",
+            "assets/minecraft/textures/waystones_gui/modifier_button.png",
+            "assets/minecraft/textures/waystones_gui/small_button_blank_highlighted.png",
+            "assets/minecraft/textures/waystones_gui/small_button_blank.png",
+            "assets/minecraft/textures/waystones_gui/visibility_button_activation_highlighted.png",
+            "assets/minecraft/textures/waystones_gui/visibility_button_activation.png",
+            "assets/minecraft/textures/waystones_gui/visibility_button_global_highlighted.png",
+            "assets/minecraft/textures/waystones_gui/visibility_button_global.png",
+            "assets/minecraft/textures/waystones_gui/visibility_button_shard_only_highlighted.png",
+            "assets/minecraft/textures/waystones_gui/visibility_button_shard_only.png",
+            "assets/minecraft/textures/waystones_gui/visibility_button_sharestone_highlighted.png",
+            "assets/minecraft/textures/waystones_gui/visibility_button_sharestone.png"
+          ]
+        }
+      ],
+      "notes": "Modrinth metadata says LGPL-3.0-only; CurseForge project page says GPLv3. Keep original ZIP separate; resolve license discrepancy before redistributing a merged/adapted asset collection. Contains minecraft namespace assets; inspect priority."
+    },
+    {
+      "slug": "whimscape-x-sophisticated",
+      "project_url": "https://modrinth.com/resourcepack/whimscape-x-sophisticated",
+      "version_url": "https://modrinth.com/resourcepack/whimscape-x-sophisticated/version/XVtpXXUw",
+      "api_project_url": "https://api.modrinth.com/v2/project/whimscape-x-sophisticated",
+      "project": {
+        "id": "bOPZgs2U",
+        "title": "Whimscape x Sophisticated",
+        "published": "2025-09-04T07:22:38.999823Z",
+        "updated": "2026-02-08T04:21:23.393272Z",
+        "source_url": null,
+        "issues_url": null,
+        "license": {
+          "id": "GPL-3.0-or-later",
+          "name": "GNU General Public License v3.0 or later",
+          "url": null
+        }
+      },
+      "version": {
+        "id": "XVtpXXUw",
+        "name": "Whimscape x Sophisticated 2.0",
+        "number": "2.0",
+        "published": "2026-02-08T04:21:23.393272Z",
+        "type": "release",
+        "game_versions": [
+          "1.21",
+          "1.21.1",
+          "1.21.2",
+          "1.21.3",
+          "1.21.4",
+          "1.21.5",
+          "1.21.6",
+          "1.21.7",
+          "1.21.8",
+          "1.21.9",
+          "1.21.10",
+          "1.21.11"
+        ],
+        "dependencies": []
+      },
+      "file": {
+        "filename": "Whimscape x Sophisticated_2.0.zip",
+        "local_path": "D:\\ALTERAÇÕES DE MODS\\mine magic\\aetherfall-whimscape-companion\\third-party\\Whimscape x Sophisticated_2.0.zip",
+        "download_url": "https://cdn.modrinth.com/data/bOPZgs2U/versions/XVtpXXUw/Whimscape%20x%20Sophisticated_2.0.zip",
+        "bytes": 241199,
+        "sha256": "c887ab47154919af4417b6c1eaee979fe48862bce3e0e6bdcbd0198a48e8e642",
+        "sha1": "69395cd7e4f72e405748748ac17efd9e6deba049",
+        "sha512": "64393c77274443076f5e0b4177634d4d13275efb702509c5b34a3599252f2bed8482427a7c7ebb798e22f7a3eb9140647386286896c9f96f3bf30ead75841581",
+        "expected_sha1": "69395cd7e4f72e405748748ac17efd9e6deba049",
+        "expected_sha512": "64393c77274443076f5e0b4177634d4d13275efb702509c5b34a3599252f2bed8482427a7c7ebb798e22f7a3eb9140647386286896c9f96f3bf30ead75841581",
+        "upstream_hashes_match": true
+      },
+      "pack_metadata": {
+        "pack": {
+          "pack_format": 18,
+          "supported_formats": [
+            18,
+            46
+          ],
+          "description": "made by §6azuleon"
+        }
+      },
+      "license_files_in_zip": [],
+      "namespace_coverage": {
+        "sophisticatedstorage": {
+          "asset_files": 330,
+          "png_files": 329,
+          "exact_installed_jar_paths": 0,
+          "exact_installed_jar_png_paths": 0
+        },
+        "sophisticatedbackpacks": {
+          "asset_files": 77,
+          "png_files": 75,
+          "exact_installed_jar_paths": 74,
+          "exact_installed_jar_png_paths": 74
+        },
+        "sophisticatedcore": {
+          "asset_files": 18,
+          "png_files": 16,
+          "exact_installed_jar_paths": 18,
+          "exact_installed_jar_png_paths": 16
+        }
+      },
+      "collisions_with_installed_packs": [
+        {
+          "pack": "§6Immersive_Interfaces_Modded.zip",
+          "active_in_options": true,
+          "exact_effective_asset_collisions": 8,
+          "paths": [
+            "assets/sophisticatedcore/textures/gui/gui_controls.png",
+            "assets/sophisticatedcore/textures/gui/icons.png",
+            "assets/sophisticatedcore/textures/gui/slots_background.png",
+            "assets/sophisticatedcore/textures/gui/storage_background_12_wider.png",
+            "assets/sophisticatedcore/textures/gui/storage_background_12.png",
+            "assets/sophisticatedcore/textures/gui/storage_background_9_wider.png",
+            "assets/sophisticatedcore/textures/gui/storage_background_9.png",
+            "assets/sophisticatedcore/textures/item/empty_potion_slot.png"
+          ]
+        }
+      ],
+      "notes": "Backpacks and Core are installed; Sophisticated Storage is absent. Installed versions may contain newer assets not covered."
+    },
+    {
+      "slug": "whimscape-x-curios",
+      "project_url": "https://modrinth.com/resourcepack/whimscape-x-curios",
+      "version_url": "https://modrinth.com/resourcepack/whimscape-x-curios/version/ceP2r5Fd",
+      "api_project_url": "https://api.modrinth.com/v2/project/whimscape-x-curios",
+      "project": {
+        "id": "6uDDSGhr",
+        "title": "Whimscape x Curios",
+        "published": "2025-12-02T23:22:26.525138Z",
+        "updated": "2025-12-02T23:25:49.518166Z",
+        "source_url": "https://github.com/piscopancer/whimscape-x-curios",
+        "issues_url": null,
+        "license": {
+          "id": "MIT",
+          "name": "MIT License",
+          "url": null
+        }
+      },
+      "version": {
+        "id": "ceP2r5Fd",
+        "name": "Release",
+        "number": "1.0.0",
+        "published": "2025-12-02T23:25:49.518166Z",
+        "type": "release",
+        "game_versions": [
+          "1.21.1"
+        ],
+        "dependencies": []
+      },
+      "file": {
+        "filename": "Whimscape x Curios.zip",
+        "local_path": "D:\\ALTERAÇÕES DE MODS\\mine magic\\aetherfall-whimscape-companion\\third-party\\Whimscape x Curios.zip",
+        "download_url": "https://cdn.modrinth.com/data/6uDDSGhr/versions/ceP2r5Fd/Whimscape%20x%20Curios.zip",
+        "bytes": 11439,
+        "sha256": "1806988434e553b5ac2ec1bbadda6b1b1658ee055973892e4e6811badfe7c8cb",
+        "sha1": "318f4b3ad4089f7c8d0d79005600121b2bec8630",
+        "sha512": "006b3be288f6457bc9eb410504cec6b42c947aa9cc915afd5759129dd094741ca012c97091cd7be7263754aecb07e4234e299b9cdacdd0965a952bdf180123f3",
+        "expected_sha1": "318f4b3ad4089f7c8d0d79005600121b2bec8630",
+        "expected_sha512": "006b3be288f6457bc9eb410504cec6b42c947aa9cc915afd5759129dd094741ca012c97091cd7be7263754aecb07e4234e299b9cdacdd0965a952bdf180123f3",
+        "upstream_hashes_match": true
+      },
+      "pack_metadata": {
+        "pack": {
+          "pack_format": 18,
+          "min_format": 18,
+          "max_format": 69,
+          "supported_formats": [
+            18,
+            69
+          ],
+          "description": "Curios API support by piscopancer"
+        }
+      },
+      "license_files_in_zip": [],
+      "namespace_coverage": {
+        "curios": {
+          "asset_files": 20,
+          "png_files": 20,
+          "exact_installed_jar_paths": 20,
+          "exact_installed_jar_png_paths": 20
+        }
+      },
+      "collisions_with_installed_packs": [
+        {
+          "pack": "§6Immersive_Interfaces_Modded.zip",
+          "active_in_options": true,
+          "exact_effective_asset_collisions": 20,
+          "paths": [
+            "assets/curios/textures/gui/curios/button_highlighted.png",
+            "assets/curios/textures/gui/curios/button_small_highlighted.png",
+            "assets/curios/textures/gui/curios/button_small.png",
+            "assets/curios/textures/gui/curios/button.png",
+            "assets/curios/textures/gui/curios/cosmetic_off_highlighted.png",
+            "assets/curios/textures/gui/curios/cosmetic_off.png",
+            "assets/curios/textures/gui/curios/cosmetic_on_highlighted.png",
+            "assets/curios/textures/gui/curios/cosmetic_on.png",
+            "assets/curios/textures/gui/curios/inventory.png",
+            "assets/curios/textures/slot/empty_back_slot.png",
+            "assets/curios/textures/slot/empty_belt_slot.png",
+            "assets/curios/textures/slot/empty_body_slot.png",
+            "assets/curios/textures/slot/empty_bracelet_slot.png",
+            "assets/curios/textures/slot/empty_charm_slot.png",
+            "assets/curios/textures/slot/empty_cosmetic_slot.png",
+            "assets/curios/textures/slot/empty_curio_slot.png",
+            "assets/curios/textures/slot/empty_hands_slot.png",
+            "assets/curios/textures/slot/empty_head_slot.png",
+            "assets/curios/textures/slot/empty_necklace_slot.png",
+            "assets/curios/textures/slot/empty_ring_slot.png"
+          ]
+        }
+      ],
+      "notes": "GUI compatibility add-on only. Does not texture equipment added by other mods."
+    },
+    {
+      "slug": "docs-whimscape-additions-even-more-delight",
+      "project_url": "https://modrinth.com/resourcepack/docs-whimscape-additions-even-more-delight",
+      "version_url": "https://modrinth.com/resourcepack/docs-whimscape-additions-even-more-delight/version/Sku79J89",
+      "api_project_url": "https://api.modrinth.com/v2/project/docs-whimscape-additions-even-more-delight",
+      "project": {
+        "id": "JVFvrw2H",
+        "title": "Doc's Whimscape Additions - Even More Delight",
+        "published": "2024-10-02T19:53:33.202969Z",
+        "updated": "2024-10-02T20:04:32.9522Z",
+        "source_url": null,
+        "issues_url": null,
+        "license": {
+          "id": "LicenseRef-All-Rights-Reserved",
+          "name": "",
+          "url": null
+        }
+      },
+      "version": {
+        "id": "Sku79J89",
+        "name": "Even More Delight 1.0-1.21",
+        "number": "1.0-1.21",
+        "published": "2024-10-02T20:04:32.9522Z",
+        "type": "release",
+        "game_versions": [
+          "1.21",
+          "1.21.1"
+        ],
+        "dependencies": [
+          {
+            "version_id": null,
+            "project_id": "LTTvOp5L",
+            "file_name": null,
+            "dependency_type": "optional"
+          },
+          {
+            "version_id": null,
+            "project_id": "PYjpoAys",
+            "file_name": null,
+            "dependency_type": "optional"
+          },
+          {
+            "version_id": null,
+            "project_id": "9rlXSyLg",
+            "file_name": null,
+            "dependency_type": "optional"
+          },
+          {
+            "version_id": null,
+            "project_id": "R2OftAxM",
+            "file_name": null,
+            "dependency_type": "required"
+          },
+          {
+            "version_id": null,
+            "project_id": "DGiq4ZSW",
+            "file_name": null,
+            "dependency_type": "optional"
+          },
+          {
+            "version_id": null,
+            "project_id": "AhcCiL7x",
+            "file_name": null,
+            "dependency_type": "optional"
+          },
+          {
+            "version_id": null,
+            "project_id": "4YkvO5Rp",
+            "file_name": null,
+            "dependency_type": "required"
+          }
+        ]
+      },
+      "file": {
+        "filename": "Doc's Whimscape Additions - Even More Delight.zip",
+        "local_path": "D:\\ALTERAÇÕES DE MODS\\mine magic\\aetherfall-whimscape-companion\\third-party\\Doc's Whimscape Additions - Even More Delight.zip",
+        "download_url": "https://cdn.modrinth.com/data/JVFvrw2H/versions/Sku79J89/Doc%27s%20Whimscape%20Additions%20-%20Even%20More%20Delight.zip",
+        "bytes": 1206148,
+        "sha256": "3a869742ba8489704830e82f44e0abfa8e7ee7fca058d709d6f31912d723fdfc",
+        "sha1": "9cd7ca70573ebb63599843e35d58ad121e51cefe",
+        "sha512": "6948f828a4c19599a289e1ae7c1025bac3d8e4f3469e5e34d4c54667e6863186c58cbe538bc1658699714a655eef21a478eb1beb9ee331fbac479fcc90f83c2b",
+        "expected_sha1": "9cd7ca70573ebb63599843e35d58ad121e51cefe",
+        "expected_sha512": "6948f828a4c19599a289e1ae7c1025bac3d8e4f3469e5e34d4c54667e6863186c58cbe538bc1658699714a655eef21a478eb1beb9ee331fbac479fcc90f83c2b",
+        "upstream_hashes_match": true
+      },
+      "pack_metadata": {
+        "pack": {
+          "pack_format": 18,
+          "supported_formats": [
+            18,
+            34
+          ],
+          "description": "§6A crisp pixel art look \n§8|§7 1.20.2-1.21_r2"
+        },
+        "overlays": {
+          "entries": [
+            {
+              "directory": "format_18-19",
+              "formats": [
+                18,
+                19
+              ]
+            },
+            {
+              "directory": "format_18-27",
+              "formats": [
+                18,
+                27
+              ]
+            },
+            {
+              "directory": "format_18-32",
+              "formats": [
+                18,
+                32
+              ]
+            }
+          ]
+        }
+      },
+      "license_files_in_zip": [],
+      "namespace_coverage": {
+        "storagedelight": {
+          "asset_files": 134,
+          "png_files": 134,
+          "exact_installed_jar_paths": 0,
+          "exact_installed_jar_png_paths": 0
+        },
+        "cratedelight": {
+          "asset_files": 72,
+          "png_files": 66,
+          "exact_installed_jar_paths": 0,
+          "exact_installed_jar_png_paths": 0
+        },
+        "farmersdelight": {
+          "asset_files": 2,
+          "png_files": 2,
+          "exact_installed_jar_paths": 2,
+          "exact_installed_jar_png_paths": 2
+        },
+        "ubesdelight": {
+          "asset_files": 178,
+          "png_files": 176,
+          "exact_installed_jar_paths": 0,
+          "exact_installed_jar_png_paths": 0
+        },
+        "oceansdelight": {
+          "asset_files": 26,
+          "png_files": 23,
+          "exact_installed_jar_paths": 26,
+          "exact_installed_jar_png_paths": 23
+        },
+        "moredelight": {
+          "asset_files": 42,
+          "png_files": 41,
+          "exact_installed_jar_paths": 0,
+          "exact_installed_jar_png_paths": 0
+        }
+      },
+      "collisions_with_installed_packs": [],
+      "notes": "All Rights Reserved. Keep original ZIP separate. Overlaps two Farmers Delight assets; Ocean's Delight is installed, other declared add-ons are absent."
+    }
+  ]
+}

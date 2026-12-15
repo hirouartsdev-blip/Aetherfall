@@ -1,0 +1,28 @@
+{
+  "id": "arcanum_visual_bridge:defence_toughness_1",
+  "bonuses": [
+    {
+      "amount": 0.1,
+      "id": "arcanum_visual_bridge:defence_toughness_1",
+      "operation": 0,
+      "attribute": "minecraft:generic.armor_toughness",
+      "type": "skilltree:attribute"
+    }
+  ],
+  "requirements": [],
+  "directConnections": [
+    "arcanum_visual_bridge:defence_regeneration_2"
+  ],
+  "longConnections": [],
+  "oneWayConnections": [],
+  "tags": [],
+  "backgroundTexture": "skilltree:textures/icons/background/notable.png",
+  "iconTexture": "arcanum:textures/skill_tree/icons/toughness.png",
+  "borderTexture": "skilltree:textures/tooltip/lesser.png",
+  "positionX": 0.0,
+  "positionY": 140.0,
+  "buttonSize": 20,
+  "titleColor": "DB8F94",
+  "isStartingPoint": false,
+  "isAlwaysStartingPoint": false
+}

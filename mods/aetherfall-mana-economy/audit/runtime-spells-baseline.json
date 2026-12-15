@@ -1,0 +1,8967 @@
+[
+  {
+    "id": "wind_spellbooks:wind_jump",
+    "class": "net.raptorzizi.wind_spellbooks.spells.wind.WindJumpSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 3,
+    "originalDefaultMaxLevel": 3,
+    "castType": "INSTANT",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 30,
+        "castTime": 0
+      },
+      {
+        "level": 2,
+        "cost": 30,
+        "castTime": 0
+      },
+      {
+        "level": 3,
+        "cost": 30,
+        "castTime": 0
+      }
+    ]
+  },
+  {
+    "id": "wind_spellbooks:tornado",
+    "class": "net.raptorzizi.wind_spellbooks.spells.wind.TornadoSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 5,
+    "originalDefaultMaxLevel": 5,
+    "castType": "LONG",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 200,
+        "castTime": 60
+      },
+      {
+        "level": 2,
+        "cost": 250,
+        "castTime": 60
+      },
+      {
+        "level": 3,
+        "cost": 300,
+        "castTime": 60
+      },
+      {
+        "level": 4,
+        "cost": 350,
+        "castTime": 60
+      },
+      {
+        "level": 5,
+        "cost": 400,
+        "castTime": 60
+      }
+    ]
+  },
+  {
+    "id": "wind_spellbooks:iron_slash",
+    "class": "net.raptorzizi.wind_spellbooks.spells.wind.IronSlashSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 5,
+    "originalDefaultMaxLevel": 5,
+    "castType": "LONG",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 30,
+        "castTime": 20
+      },
+      {
+        "level": 2,
+        "cost": 45,
+        "castTime": 20
+      },
+      {
+        "level": 3,
+        "cost": 60,
+        "castTime": 20
+      },
+      {
+        "level": 4,
+        "cost": 75,
+        "castTime": 20
+      },
+      {
+        "level": 5,
+        "cost": 90,
+        "castTime": 20
+      }
+    ]
+  },
+  {
+    "id": "wind_spellbooks:aeropic",
+    "class": "net.raptorzizi.wind_spellbooks.spells.wind.AeropicSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 4,
+    "originalDefaultMaxLevel": 4,
+    "castType": "INSTANT",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 30,
+        "castTime": 0
+      },
+      {
+        "level": 2,
+        "cost": 35,
+        "castTime": 0
+      },
+      {
+        "level": 3,
+        "cost": 40,
+        "castTime": 0
+      },
+      {
+        "level": 4,
+        "cost": 45,
+        "castTime": 0
+      }
+    ]
+  },
+  {
+    "id": "wind_spellbooks:almighty_push",
+    "class": "net.raptorzizi.wind_spellbooks.spells.wind.AlmightyPushSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 10,
+    "originalDefaultMaxLevel": 10,
+    "castType": "INSTANT",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 40,
+        "castTime": 0
+      },
+      {
+        "level": 2,
+        "cost": 45,
+        "castTime": 0
+      },
+      {
+        "level": 3,
+        "cost": 50,
+        "castTime": 0
+      },
+      {
+        "level": 4,
+        "cost": 55,
+        "castTime": 0
+      },
+      {
+        "level": 5,
+        "cost": 60,
+        "castTime": 0
+      },
+      {
+        "level": 6,
+        "cost": 65,
+        "castTime": 0
+      },
+      {
+        "level": 7,
+        "cost": 70,
+        "castTime": 0
+      },
+      {
+        "level": 8,
+        "cost": 75,
+        "castTime": 0
+      },
+      {
+        "level": 9,
+        "cost": 80,
+        "castTime": 0
+      },
+      {
+        "level": 10,
+        "cost": 85,
+        "castTime": 0
+      }
+    ]
+  },
+  {
+    "id": "wind_spellbooks:wind_blade",
+    "class": "net.raptorzizi.wind_spellbooks.spells.wind.WindBladeSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 10,
+    "originalDefaultMaxLevel": 10,
+    "castType": "INSTANT",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 15,
+        "castTime": 0
+      },
+      {
+        "level": 2,
+        "cost": 17,
+        "castTime": 0
+      },
+      {
+        "level": 3,
+        "cost": 19,
+        "castTime": 0
+      },
+      {
+        "level": 4,
+        "cost": 21,
+        "castTime": 0
+      },
+      {
+        "level": 5,
+        "cost": 23,
+        "castTime": 0
+      },
+      {
+        "level": 6,
+        "cost": 25,
+        "castTime": 0
+      },
+      {
+        "level": 7,
+        "cost": 27,
+        "castTime": 0
+      },
+      {
+        "level": 8,
+        "cost": 29,
+        "castTime": 0
+      },
+      {
+        "level": 9,
+        "cost": 31,
+        "castTime": 0
+      },
+      {
+        "level": 10,
+        "cost": 33,
+        "castTime": 0
+      }
+    ]
+  },
+  {
+    "id": "wind_spellbooks:tailwind",
+    "class": "net.raptorzizi.wind_spellbooks.spells.wind.TailwindSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 3,
+    "originalDefaultMaxLevel": 3,
+    "castType": "INSTANT",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 50,
+        "castTime": 0
+      },
+      {
+        "level": 2,
+        "cost": 75,
+        "castTime": 0
+      },
+      {
+        "level": 3,
+        "cost": 100,
+        "castTime": 0
+      }
+    ]
+  },
+  {
+    "id": "crystal_chronicles:prismatic_portal",
+    "class": "net.veroxuniverse.crystal_chronicles.spells.PrismaticPortalSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 1,
+    "originalDefaultMaxLevel": 1,
+    "castType": "LONG",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 150,
+        "castTime": 60
+      }
+    ]
+  },
+  {
+    "id": "irons_spellbooks:acupuncture",
+    "class": "io.redspace.ironsspellbooks.spells.blood.AcupunctureSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 10,
+    "originalDefaultMaxLevel": 10,
+    "castType": "INSTANT",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 25,
+        "castTime": 0
+      },
+      {
+        "level": 2,
+        "cost": 30,
+        "castTime": 0
+      },
+      {
+        "level": 3,
+        "cost": 35,
+        "castTime": 0
+      },
+      {
+        "level": 4,
+        "cost": 40,
+        "castTime": 0
+      },
+      {
+        "level": 5,
+        "cost": 45,
+        "castTime": 0
+      },
+      {
+        "level": 6,
+        "cost": 50,
+        "castTime": 0
+      },
+      {
+        "level": 7,
+        "cost": 55,
+        "castTime": 0
+      },
+      {
+        "level": 8,
+        "cost": 60,
+        "castTime": 0
+      },
+      {
+        "level": 9,
+        "cost": 65,
+        "castTime": 0
+      },
+      {
+        "level": 10,
+        "cost": 70,
+        "castTime": 0
+      }
+    ]
+  },
+  {
+    "id": "irons_spellbooks:blood_needles",
+    "class": "io.redspace.ironsspellbooks.spells.blood.BloodNeedlesSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 10,
+    "originalDefaultMaxLevel": 10,
+    "castType": "INSTANT",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 25,
+        "castTime": 0
+      },
+      {
+        "level": 2,
+        "cost": 30,
+        "castTime": 0
+      },
+      {
+        "level": 3,
+        "cost": 35,
+        "castTime": 0
+      },
+      {
+        "level": 4,
+        "cost": 40,
+        "castTime": 0
+      },
+      {
+        "level": 5,
+        "cost": 45,
+        "castTime": 0
+      },
+      {
+        "level": 6,
+        "cost": 50,
+        "castTime": 0
+      },
+      {
+        "level": 7,
+        "cost": 55,
+        "castTime": 0
+      },
+      {
+        "level": 8,
+        "cost": 60,
+        "castTime": 0
+      },
+      {
+        "level": 9,
+        "cost": 65,
+        "castTime": 0
+      },
+      {
+        "level": 10,
+        "cost": 70,
+        "castTime": 0
+      }
+    ]
+  },
+  {
+    "id": "irons_spellbooks:blood_slash",
+    "class": "io.redspace.ironsspellbooks.spells.blood.BloodSlashSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 5,
+    "originalDefaultMaxLevel": 5,
+    "castType": "INSTANT",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 25,
+        "castTime": 0
+      },
+      {
+        "level": 2,
+        "cost": 30,
+        "castTime": 0
+      },
+      {
+        "level": 3,
+        "cost": 35,
+        "castTime": 0
+      },
+      {
+        "level": 4,
+        "cost": 40,
+        "castTime": 0
+      },
+      {
+        "level": 5,
+        "cost": 45,
+        "castTime": 0
+      }
+    ]
+  },
+  {
+    "id": "irons_spellbooks:blood_step",
+    "class": "io.redspace.ironsspellbooks.spells.blood.BloodStepSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 5,
+    "originalDefaultMaxLevel": 5,
+    "castType": "INSTANT",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 30,
+        "castTime": 0
+      },
+      {
+        "level": 2,
+        "cost": 40,
+        "castTime": 0
+      },
+      {
+        "level": 3,
+        "cost": 50,
+        "castTime": 0
+      },
+      {
+        "level": 4,
+        "cost": 60,
+        "castTime": 0
+      },
+      {
+        "level": 5,
+        "cost": 70,
+        "castTime": 0
+      }
+    ]
+  },
+  {
+    "id": "irons_spellbooks:devour",
+    "class": "io.redspace.ironsspellbooks.spells.blood.DevourSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 10,
+    "originalDefaultMaxLevel": 10,
+    "castType": "INSTANT",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 25,
+        "castTime": 0
+      },
+      {
+        "level": 2,
+        "cost": 29,
+        "castTime": 0
+      },
+      {
+        "level": 3,
+        "cost": 33,
+        "castTime": 0
+      },
+      {
+        "level": 4,
+        "cost": 37,
+        "castTime": 0
+      },
+      {
+        "level": 5,
+        "cost": 41,
+        "castTime": 0
+      },
+      {
+        "level": 6,
+        "cost": 45,
+        "castTime": 0
+      },
+      {
+        "level": 7,
+        "cost": 49,
+        "castTime": 0
+      },
+      {
+        "level": 8,
+        "cost": 53,
+        "castTime": 0
+      },
+      {
+        "level": 9,
+        "cost": 57,
+        "castTime": 0
+      },
+      {
+        "level": 10,
+        "cost": 61,
+        "castTime": 0
+      }
+    ]
+  },
+  {
+    "id": "irons_spellbooks:heartstop",
+    "class": "io.redspace.ironsspellbooks.spells.blood.HeartstopSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 5,
+    "originalDefaultMaxLevel": 5,
+    "castType": "INSTANT",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 100,
+        "castTime": 0
+      },
+      {
+        "level": 2,
+        "cost": 110,
+        "castTime": 0
+      },
+      {
+        "level": 3,
+        "cost": 120,
+        "castTime": 0
+      },
+      {
+        "level": 4,
+        "cost": 130,
+        "castTime": 0
+      },
+      {
+        "level": 5,
+        "cost": 140,
+        "castTime": 0
+      }
+    ]
+  },
+  {
+    "id": "irons_spellbooks:raise_dead",
+    "class": "io.redspace.ironsspellbooks.spells.blood.RaiseDeadSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 6,
+    "originalDefaultMaxLevel": 6,
+    "castType": "LONG",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 50,
+        "castTime": 30
+      },
+      {
+        "level": 2,
+        "cost": 60,
+        "castTime": 30
+      },
+      {
+        "level": 3,
+        "cost": 70,
+        "castTime": 30
+      },
+      {
+        "level": 4,
+        "cost": 80,
+        "castTime": 30
+      },
+      {
+        "level": 5,
+        "cost": 90,
+        "castTime": 30
+      },
+      {
+        "level": 6,
+        "cost": 100,
+        "castTime": 30
+      }
+    ]
+  },
+  {
+    "id": "irons_spellbooks:ray_of_siphoning",
+    "class": "io.redspace.ironsspellbooks.spells.blood.RayOfSiphoningSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 10,
+    "originalDefaultMaxLevel": 10,
+    "castType": "CONTINUOUS",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 8,
+        "castTime": 100
+      },
+      {
+        "level": 2,
+        "cost": 9,
+        "castTime": 100
+      },
+      {
+        "level": 3,
+        "cost": 10,
+        "castTime": 100
+      },
+      {
+        "level": 4,
+        "cost": 11,
+        "castTime": 100
+      },
+      {
+        "level": 5,
+        "cost": 12,
+        "castTime": 100
+      },
+      {
+        "level": 6,
+        "cost": 13,
+        "castTime": 100
+      },
+      {
+        "level": 7,
+        "cost": 14,
+        "castTime": 100
+      },
+      {
+        "level": 8,
+        "cost": 15,
+        "castTime": 100
+      },
+      {
+        "level": 9,
+        "cost": 16,
+        "castTime": 100
+      },
+      {
+        "level": 10,
+        "cost": 17,
+        "castTime": 100
+      }
+    ]
+  },
+  {
+    "id": "irons_spellbooks:wither_skull",
+    "class": "io.redspace.ironsspellbooks.spells.blood.WitherSkullSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 10,
+    "originalDefaultMaxLevel": 10,
+    "castType": "INSTANT",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 20,
+        "castTime": 0
+      },
+      {
+        "level": 2,
+        "cost": 22,
+        "castTime": 0
+      },
+      {
+        "level": 3,
+        "cost": 24,
+        "castTime": 0
+      },
+      {
+        "level": 4,
+        "cost": 26,
+        "castTime": 0
+      },
+      {
+        "level": 5,
+        "cost": 28,
+        "castTime": 0
+      },
+      {
+        "level": 6,
+        "cost": 30,
+        "castTime": 0
+      },
+      {
+        "level": 7,
+        "cost": 32,
+        "castTime": 0
+      },
+      {
+        "level": 8,
+        "cost": 34,
+        "castTime": 0
+      },
+      {
+        "level": 9,
+        "cost": 36,
+        "castTime": 0
+      },
+      {
+        "level": 10,
+        "cost": 38,
+        "castTime": 0
+      }
+    ]
+  },
+  {
+    "id": "irons_spellbooks:sacrifice",
+    "class": "io.redspace.ironsspellbooks.spells.blood.SacrificeSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 5,
+    "originalDefaultMaxLevel": 5,
+    "castType": "INSTANT",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 25,
+        "castTime": 0
+      },
+      {
+        "level": 2,
+        "cost": 30,
+        "castTime": 0
+      },
+      {
+        "level": 3,
+        "cost": 35,
+        "castTime": 0
+      },
+      {
+        "level": 4,
+        "cost": 40,
+        "castTime": 0
+      },
+      {
+        "level": 5,
+        "cost": 45,
+        "castTime": 0
+      }
+    ]
+  },
+  {
+    "id": "irons_spellbooks:counterspell",
+    "class": "io.redspace.ironsspellbooks.spells.ender.CounterspellSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 1,
+    "originalDefaultMaxLevel": 1,
+    "castType": "INSTANT",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 50,
+        "castTime": 0
+      }
+    ]
+  },
+  {
+    "id": "irons_spellbooks:dragon_breath",
+    "class": "io.redspace.ironsspellbooks.spells.ender.DragonBreathSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 10,
+    "originalDefaultMaxLevel": 10,
+    "castType": "CONTINUOUS",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 5,
+        "castTime": 100
+      },
+      {
+        "level": 2,
+        "cost": 6,
+        "castTime": 100
+      },
+      {
+        "level": 3,
+        "cost": 7,
+        "castTime": 100
+      },
+      {
+        "level": 4,
+        "cost": 8,
+        "castTime": 100
+      },
+      {
+        "level": 5,
+        "cost": 9,
+        "castTime": 100
+      },
+      {
+        "level": 6,
+        "cost": 10,
+        "castTime": 100
+      },
+      {
+        "level": 7,
+        "cost": 11,
+        "castTime": 100
+      },
+      {
+        "level": 8,
+        "cost": 12,
+        "castTime": 100
+      },
+      {
+        "level": 9,
+        "cost": 13,
+        "castTime": 100
+      },
+      {
+        "level": 10,
+        "cost": 14,
+        "castTime": 100
+      }
+    ]
+  },
+  {
+    "id": "irons_spellbooks:evasion",
+    "class": "io.redspace.ironsspellbooks.spells.ender.EvasionSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 5,
+    "originalDefaultMaxLevel": 5,
+    "castType": "INSTANT",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 40,
+        "castTime": 0
+      },
+      {
+        "level": 2,
+        "cost": 60,
+        "castTime": 0
+      },
+      {
+        "level": 3,
+        "cost": 80,
+        "castTime": 0
+      },
+      {
+        "level": 4,
+        "cost": 100,
+        "castTime": 0
+      },
+      {
+        "level": 5,
+        "cost": 120,
+        "castTime": 0
+      }
+    ]
+  },
+  {
+    "id": "irons_spellbooks:magic_arrow",
+    "class": "io.redspace.ironsspellbooks.spells.ender.MagicArrowSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 10,
+    "originalDefaultMaxLevel": 10,
+    "castType": "LONG",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 40,
+        "castTime": 30
+      },
+      {
+        "level": 2,
+        "cost": 45,
+        "castTime": 30
+      },
+      {
+        "level": 3,
+        "cost": 50,
+        "castTime": 30
+      },
+      {
+        "level": 4,
+        "cost": 55,
+        "castTime": 30
+      },
+      {
+        "level": 5,
+        "cost": 60,
+        "castTime": 30
+      },
+      {
+        "level": 6,
+        "cost": 65,
+        "castTime": 30
+      },
+      {
+        "level": 7,
+        "cost": 70,
+        "castTime": 30
+      },
+      {
+        "level": 8,
+        "cost": 75,
+        "castTime": 30
+      },
+      {
+        "level": 9,
+        "cost": 80,
+        "castTime": 30
+      },
+      {
+        "level": 10,
+        "cost": 85,
+        "castTime": 30
+      }
+    ]
+  },
+  {
+    "id": "irons_spellbooks:magic_missile",
+    "class": "io.redspace.ironsspellbooks.spells.ender.MagicMissileSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 10,
+    "originalDefaultMaxLevel": 10,
+    "castType": "INSTANT",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 10,
+        "castTime": 0
+      },
+      {
+        "level": 2,
+        "cost": 12,
+        "castTime": 0
+      },
+      {
+        "level": 3,
+        "cost": 14,
+        "castTime": 0
+      },
+      {
+        "level": 4,
+        "cost": 16,
+        "castTime": 0
+      },
+      {
+        "level": 5,
+        "cost": 18,
+        "castTime": 0
+      },
+      {
+        "level": 6,
+        "cost": 20,
+        "castTime": 0
+      },
+      {
+        "level": 7,
+        "cost": 22,
+        "castTime": 0
+      },
+      {
+        "level": 8,
+        "cost": 24,
+        "castTime": 0
+      },
+      {
+        "level": 9,
+        "cost": 26,
+        "castTime": 0
+      },
+      {
+        "level": 10,
+        "cost": 28,
+        "castTime": 0
+      }
+    ]
+  },
+  {
+    "id": "irons_spellbooks:starfall",
+    "class": "io.redspace.ironsspellbooks.spells.ender.StarfallSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 10,
+    "originalDefaultMaxLevel": 10,
+    "castType": "CONTINUOUS",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 5,
+        "castTime": 160
+      },
+      {
+        "level": 2,
+        "cost": 6,
+        "castTime": 160
+      },
+      {
+        "level": 3,
+        "cost": 7,
+        "castTime": 160
+      },
+      {
+        "level": 4,
+        "cost": 8,
+        "castTime": 160
+      },
+      {
+        "level": 5,
+        "cost": 9,
+        "castTime": 160
+      },
+      {
+        "level": 6,
+        "cost": 10,
+        "castTime": 160
+      },
+      {
+        "level": 7,
+        "cost": 11,
+        "castTime": 160
+      },
+      {
+        "level": 8,
+        "cost": 12,
+        "castTime": 160
+      },
+      {
+        "level": 9,
+        "cost": 13,
+        "castTime": 160
+      },
+      {
+        "level": 10,
+        "cost": 14,
+        "castTime": 160
+      }
+    ]
+  },
+  {
+    "id": "irons_spellbooks:teleport",
+    "class": "io.redspace.ironsspellbooks.spells.ender.TeleportSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 5,
+    "originalDefaultMaxLevel": 5,
+    "castType": "INSTANT",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 20,
+        "castTime": 0
+      },
+      {
+        "level": 2,
+        "cost": 25,
+        "castTime": 0
+      },
+      {
+        "level": 3,
+        "cost": 30,
+        "castTime": 0
+      },
+      {
+        "level": 4,
+        "cost": 35,
+        "castTime": 0
+      },
+      {
+        "level": 5,
+        "cost": 40,
+        "castTime": 0
+      }
+    ]
+  },
+  {
+    "id": "irons_spellbooks:summon_ender_chest",
+    "class": "io.redspace.ironsspellbooks.spells.ender.SummonEnderChestSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 1,
+    "originalDefaultMaxLevel": 1,
+    "castType": "INSTANT",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 25,
+        "castTime": 0
+      }
+    ]
+  },
+  {
+    "id": "irons_spellbooks:recall",
+    "class": "io.redspace.ironsspellbooks.spells.ender.RecallSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 1,
+    "originalDefaultMaxLevel": 1,
+    "castType": "LONG",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 100,
+        "castTime": 80
+      }
+    ]
+  },
+  {
+    "id": "irons_spellbooks:portal",
+    "class": "io.redspace.ironsspellbooks.spells.ender.PortalSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 3,
+    "originalDefaultMaxLevel": 3,
+    "castType": "INSTANT",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 200,
+        "castTime": 0
+      },
+      {
+        "level": 2,
+        "cost": 210,
+        "castTime": 0
+      },
+      {
+        "level": 3,
+        "cost": 220,
+        "castTime": 0
+      }
+    ]
+  },
+  {
+    "id": "irons_spellbooks:echoing_strikes",
+    "class": "io.redspace.ironsspellbooks.spells.ender.EchoingStrikesSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 5,
+    "originalDefaultMaxLevel": 5,
+    "castType": "INSTANT",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 50,
+        "castTime": 0
+      },
+      {
+        "level": 2,
+        "cost": 60,
+        "castTime": 0
+      },
+      {
+        "level": 3,
+        "cost": 70,
+        "castTime": 0
+      },
+      {
+        "level": 4,
+        "cost": 80,
+        "castTime": 0
+      },
+      {
+        "level": 5,
+        "cost": 90,
+        "castTime": 0
+      }
+    ]
+  },
+  {
+    "id": "irons_spellbooks:black_hole",
+    "class": "io.redspace.ironsspellbooks.spells.ender.BlackHoleSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 6,
+    "originalDefaultMaxLevel": 6,
+    "castType": "LONG",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 300,
+        "castTime": 100
+      },
+      {
+        "level": 2,
+        "cost": 400,
+        "castTime": 100
+      },
+      {
+        "level": 3,
+        "cost": 500,
+        "castTime": 100
+      },
+      {
+        "level": 4,
+        "cost": 600,
+        "castTime": 100
+      },
+      {
+        "level": 5,
+        "cost": 700,
+        "castTime": 100
+      },
+      {
+        "level": 6,
+        "cost": 800,
+        "castTime": 100
+      }
+    ]
+  },
+  {
+    "id": "irons_spellbooks:summon_swords",
+    "class": "io.redspace.ironsspellbooks.spells.ender.SummonSwordsSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 5,
+    "originalDefaultMaxLevel": 5,
+    "castType": "LONG",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 80,
+        "castTime": 20
+      },
+      {
+        "level": 2,
+        "cost": 95,
+        "castTime": 20
+      },
+      {
+        "level": 3,
+        "cost": 110,
+        "castTime": 20
+      },
+      {
+        "level": 4,
+        "cost": 125,
+        "castTime": 20
+      },
+      {
+        "level": 5,
+        "cost": 140,
+        "castTime": 20
+      }
+    ]
+  },
+  {
+    "id": "irons_spellbooks:shadow_slash",
+    "class": "io.redspace.ironsspellbooks.spells.ender.ShadowSlashSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 5,
+    "originalDefaultMaxLevel": 5,
+    "castType": "INSTANT",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 30,
+        "castTime": 0
+      },
+      {
+        "level": 2,
+        "cost": 45,
+        "castTime": 0
+      },
+      {
+        "level": 3,
+        "cost": 60,
+        "castTime": 0
+      },
+      {
+        "level": 4,
+        "cost": 75,
+        "castTime": 0
+      },
+      {
+        "level": 5,
+        "cost": 90,
+        "castTime": 0
+      }
+    ]
+  },
+  {
+    "id": "irons_spellbooks:arcane_shackle",
+    "class": "io.redspace.ironsspellbooks.spells.ender.ArcaneShackleSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 8,
+    "originalDefaultMaxLevel": 8,
+    "castType": "LONG",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 40,
+        "castTime": 10
+      },
+      {
+        "level": 2,
+        "cost": 48,
+        "castTime": 10
+      },
+      {
+        "level": 3,
+        "cost": 56,
+        "castTime": 10
+      },
+      {
+        "level": 4,
+        "cost": 64,
+        "castTime": 10
+      },
+      {
+        "level": 5,
+        "cost": 72,
+        "castTime": 10
+      },
+      {
+        "level": 6,
+        "cost": 80,
+        "castTime": 10
+      },
+      {
+        "level": 7,
+        "cost": 88,
+        "castTime": 10
+      },
+      {
+        "level": 8,
+        "cost": 96,
+        "castTime": 10
+      }
+    ]
+  },
+  {
+    "id": "irons_spellbooks:gravity_fissure",
+    "class": "io.redspace.ironsspellbooks.spells.ender.GravityFissureSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 5,
+    "originalDefaultMaxLevel": 5,
+    "castType": "LONG",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 150,
+        "castTime": 15
+      },
+      {
+        "level": 2,
+        "cost": 175,
+        "castTime": 15
+      },
+      {
+        "level": 3,
+        "cost": 200,
+        "castTime": 15
+      },
+      {
+        "level": 4,
+        "cost": 225,
+        "castTime": 15
+      },
+      {
+        "level": 5,
+        "cost": 250,
+        "castTime": 15
+      }
+    ]
+  },
+  {
+    "id": "irons_spellbooks:chain_creeper",
+    "class": "io.redspace.ironsspellbooks.spells.evocation.ChainCreeperSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 6,
+    "originalDefaultMaxLevel": 6,
+    "castType": "LONG",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 40,
+        "castTime": 30
+      },
+      {
+        "level": 2,
+        "cost": 50,
+        "castTime": 30
+      },
+      {
+        "level": 3,
+        "cost": 60,
+        "castTime": 30
+      },
+      {
+        "level": 4,
+        "cost": 70,
+        "castTime": 30
+      },
+      {
+        "level": 5,
+        "cost": 80,
+        "castTime": 30
+      },
+      {
+        "level": 6,
+        "cost": 90,
+        "castTime": 30
+      }
+    ]
+  },
+  {
+    "id": "irons_spellbooks:fang_strike",
+    "class": "io.redspace.ironsspellbooks.spells.evocation.FangStrikeSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 10,
+    "originalDefaultMaxLevel": 10,
+    "castType": "LONG",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 30,
+        "castTime": 15
+      },
+      {
+        "level": 2,
+        "cost": 33,
+        "castTime": 15
+      },
+      {
+        "level": 3,
+        "cost": 36,
+        "castTime": 15
+      },
+      {
+        "level": 4,
+        "cost": 39,
+        "castTime": 15
+      },
+      {
+        "level": 5,
+        "cost": 42,
+        "castTime": 15
+      },
+      {
+        "level": 6,
+        "cost": 45,
+        "castTime": 15
+      },
+      {
+        "level": 7,
+        "cost": 48,
+        "castTime": 15
+      },
+      {
+        "level": 8,
+        "cost": 51,
+        "castTime": 15
+      },
+      {
+        "level": 9,
+        "cost": 54,
+        "castTime": 15
+      },
+      {
+        "level": 10,
+        "cost": 57,
+        "castTime": 15
+      }
+    ]
+  },
+  {
+    "id": "irons_spellbooks:fang_ward",
+    "class": "io.redspace.ironsspellbooks.spells.evocation.FangWardSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 8,
+    "originalDefaultMaxLevel": 8,
+    "castType": "LONG",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 45,
+        "castTime": 15
+      },
+      {
+        "level": 2,
+        "cost": 50,
+        "castTime": 15
+      },
+      {
+        "level": 3,
+        "cost": 55,
+        "castTime": 15
+      },
+      {
+        "level": 4,
+        "cost": 60,
+        "castTime": 15
+      },
+      {
+        "level": 5,
+        "cost": 65,
+        "castTime": 15
+      },
+      {
+        "level": 6,
+        "cost": 70,
+        "castTime": 15
+      },
+      {
+        "level": 7,
+        "cost": 75,
+        "castTime": 15
+      },
+      {
+        "level": 8,
+        "cost": 80,
+        "castTime": 15
+      }
+    ]
+  },
+  {
+    "id": "irons_spellbooks:firecracker",
+    "class": "io.redspace.ironsspellbooks.spells.evocation.FirecrackerSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 10,
+    "originalDefaultMaxLevel": 10,
+    "castType": "INSTANT",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 20,
+        "castTime": 0
+      },
+      {
+        "level": 2,
+        "cost": 22,
+        "castTime": 0
+      },
+      {
+        "level": 3,
+        "cost": 24,
+        "castTime": 0
+      },
+      {
+        "level": 4,
+        "cost": 26,
+        "castTime": 0
+      },
+      {
+        "level": 5,
+        "cost": 28,
+        "castTime": 0
+      },
+      {
+        "level": 6,
+        "cost": 30,
+        "castTime": 0
+      },
+      {
+        "level": 7,
+        "cost": 32,
+        "castTime": 0
+      },
+      {
+        "level": 8,
+        "cost": 34,
+        "castTime": 0
+      },
+      {
+        "level": 9,
+        "cost": 36,
+        "castTime": 0
+      },
+      {
+        "level": 10,
+        "cost": 38,
+        "castTime": 0
+      }
+    ]
+  },
+  {
+    "id": "irons_spellbooks:gust",
+    "class": "io.redspace.ironsspellbooks.spells.evocation.GustSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 10,
+    "originalDefaultMaxLevel": 10,
+    "castType": "LONG",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 30,
+        "castTime": 15
+      },
+      {
+        "level": 2,
+        "cost": 35,
+        "castTime": 15
+      },
+      {
+        "level": 3,
+        "cost": 40,
+        "castTime": 15
+      },
+      {
+        "level": 4,
+        "cost": 45,
+        "castTime": 15
+      },
+      {
+        "level": 5,
+        "cost": 50,
+        "castTime": 15
+      },
+      {
+        "level": 6,
+        "cost": 55,
+        "castTime": 15
+      },
+      {
+        "level": 7,
+        "cost": 60,
+        "castTime": 15
+      },
+      {
+        "level": 8,
+        "cost": 65,
+        "castTime": 15
+      },
+      {
+        "level": 9,
+        "cost": 70,
+        "castTime": 15
+      },
+      {
+        "level": 10,
+        "cost": 75,
+        "castTime": 15
+      }
+    ]
+  },
+  {
+    "id": "irons_spellbooks:invisibility",
+    "class": "io.redspace.ironsspellbooks.spells.evocation.InvisibilitySpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 6,
+    "originalDefaultMaxLevel": 6,
+    "castType": "LONG",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 35,
+        "castTime": 40
+      },
+      {
+        "level": 2,
+        "cost": 43,
+        "castTime": 40
+      },
+      {
+        "level": 3,
+        "cost": 51,
+        "castTime": 40
+      },
+      {
+        "level": 4,
+        "cost": 59,
+        "castTime": 40
+      },
+      {
+        "level": 5,
+        "cost": 67,
+        "castTime": 40
+      },
+      {
+        "level": 6,
+        "cost": 75,
+        "castTime": 40
+      }
+    ]
+  },
+  {
+    "id": "irons_spellbooks:lob_creeper",
+    "class": "io.redspace.ironsspellbooks.spells.evocation.LobCreeperSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 10,
+    "originalDefaultMaxLevel": 10,
+    "castType": "INSTANT",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 20,
+        "castTime": 0
+      },
+      {
+        "level": 2,
+        "cost": 22,
+        "castTime": 0
+      },
+      {
+        "level": 3,
+        "cost": 24,
+        "castTime": 0
+      },
+      {
+        "level": 4,
+        "cost": 26,
+        "castTime": 0
+      },
+      {
+        "level": 5,
+        "cost": 28,
+        "castTime": 0
+      },
+      {
+        "level": 6,
+        "cost": 30,
+        "castTime": 0
+      },
+      {
+        "level": 7,
+        "cost": 32,
+        "castTime": 0
+      },
+      {
+        "level": 8,
+        "cost": 34,
+        "castTime": 0
+      },
+      {
+        "level": 9,
+        "cost": 36,
+        "castTime": 0
+      },
+      {
+        "level": 10,
+        "cost": 38,
+        "castTime": 0
+      }
+    ]
+  },
+  {
+    "id": "irons_spellbooks:shield",
+    "class": "io.redspace.ironsspellbooks.spells.evocation.ShieldSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 10,
+    "originalDefaultMaxLevel": 10,
+    "castType": "INSTANT",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 35,
+        "castTime": 0
+      },
+      {
+        "level": 2,
+        "cost": 40,
+        "castTime": 0
+      },
+      {
+        "level": 3,
+        "cost": 45,
+        "castTime": 0
+      },
+      {
+        "level": 4,
+        "cost": 50,
+        "castTime": 0
+      },
+      {
+        "level": 5,
+        "cost": 55,
+        "castTime": 0
+      },
+      {
+        "level": 6,
+        "cost": 60,
+        "castTime": 0
+      },
+      {
+        "level": 7,
+        "cost": 65,
+        "castTime": 0
+      },
+      {
+        "level": 8,
+        "cost": 70,
+        "castTime": 0
+      },
+      {
+        "level": 9,
+        "cost": 75,
+        "castTime": 0
+      },
+      {
+        "level": 10,
+        "cost": 80,
+        "castTime": 0
+      }
+    ]
+  },
+  {
+    "id": "irons_spellbooks:spectral_hammer",
+    "class": "io.redspace.ironsspellbooks.spells.evocation.SpectralHammerSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 5,
+    "originalDefaultMaxLevel": 5,
+    "castType": "INSTANT",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 15,
+        "castTime": 0
+      },
+      {
+        "level": 2,
+        "cost": 20,
+        "castTime": 0
+      },
+      {
+        "level": 3,
+        "cost": 25,
+        "castTime": 0
+      },
+      {
+        "level": 4,
+        "cost": 30,
+        "castTime": 0
+      },
+      {
+        "level": 5,
+        "cost": 35,
+        "castTime": 0
+      }
+    ]
+  },
+  {
+    "id": "irons_spellbooks:summon_horse",
+    "class": "io.redspace.ironsspellbooks.spells.evocation.SummonHorseSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 5,
+    "originalDefaultMaxLevel": 5,
+    "castType": "LONG",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 50,
+        "castTime": 20
+      },
+      {
+        "level": 2,
+        "cost": 52,
+        "castTime": 20
+      },
+      {
+        "level": 3,
+        "cost": 54,
+        "castTime": 20
+      },
+      {
+        "level": 4,
+        "cost": 56,
+        "castTime": 20
+      },
+      {
+        "level": 5,
+        "cost": 58,
+        "castTime": 20
+      }
+    ]
+  },
+  {
+    "id": "irons_spellbooks:summon_vex",
+    "class": "io.redspace.ironsspellbooks.spells.evocation.SummonVexSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 5,
+    "originalDefaultMaxLevel": 5,
+    "castType": "LONG",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 50,
+        "castTime": 20
+      },
+      {
+        "level": 2,
+        "cost": 60,
+        "castTime": 20
+      },
+      {
+        "level": 3,
+        "cost": 70,
+        "castTime": 20
+      },
+      {
+        "level": 4,
+        "cost": 80,
+        "castTime": 20
+      },
+      {
+        "level": 5,
+        "cost": 90,
+        "castTime": 20
+      }
+    ]
+  },
+  {
+    "id": "irons_spellbooks:slow",
+    "class": "io.redspace.ironsspellbooks.spells.evocation.SlowSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 4,
+    "originalDefaultMaxLevel": 4,
+    "castType": "LONG",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 50,
+        "castTime": 30
+      },
+      {
+        "level": 2,
+        "cost": 60,
+        "castTime": 30
+      },
+      {
+        "level": 3,
+        "cost": 70,
+        "castTime": 30
+      },
+      {
+        "level": 4,
+        "cost": 80,
+        "castTime": 30
+      }
+    ]
+  },
+  {
+    "id": "irons_spellbooks:arrow_volley",
+    "class": "io.redspace.ironsspellbooks.spells.evocation.ArrowVolleySpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 6,
+    "originalDefaultMaxLevel": 6,
+    "castType": "LONG",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 40,
+        "castTime": 30
+      },
+      {
+        "level": 2,
+        "cost": 50,
+        "castTime": 30
+      },
+      {
+        "level": 3,
+        "cost": 60,
+        "castTime": 30
+      },
+      {
+        "level": 4,
+        "cost": 70,
+        "castTime": 30
+      },
+      {
+        "level": 5,
+        "cost": 80,
+        "castTime": 30
+      },
+      {
+        "level": 6,
+        "cost": 90,
+        "castTime": 30
+      }
+    ]
+  },
+  {
+    "id": "irons_spellbooks:wololo",
+    "class": "io.redspace.ironsspellbooks.spells.evocation.WololoSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 1,
+    "originalDefaultMaxLevel": 1,
+    "castType": "LONG",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 10,
+        "castTime": 30
+      }
+    ]
+  },
+  {
+    "id": "irons_spellbooks:throw",
+    "class": "io.redspace.ironsspellbooks.spells.evocation.ThrowSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 5,
+    "originalDefaultMaxLevel": 5,
+    "castType": "LONG",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 10,
+        "castTime": 5
+      },
+      {
+        "level": 2,
+        "cost": 15,
+        "castTime": 5
+      },
+      {
+        "level": 3,
+        "cost": 20,
+        "castTime": 5
+      },
+      {
+        "level": 4,
+        "cost": 25,
+        "castTime": 5
+      },
+      {
+        "level": 5,
+        "cost": 30,
+        "castTime": 5
+      }
+    ]
+  },
+  {
+    "id": "irons_spellbooks:fang_swirl",
+    "class": "io.redspace.ironsspellbooks.spells.evocation.FangSwirlSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 8,
+    "originalDefaultMaxLevel": 8,
+    "castType": "LONG",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 55,
+        "castTime": 20
+      },
+      {
+        "level": 2,
+        "cost": 63,
+        "castTime": 20
+      },
+      {
+        "level": 3,
+        "cost": 71,
+        "castTime": 20
+      },
+      {
+        "level": 4,
+        "cost": 79,
+        "castTime": 20
+      },
+      {
+        "level": 5,
+        "cost": 87,
+        "castTime": 20
+      },
+      {
+        "level": 6,
+        "cost": 95,
+        "castTime": 20
+      },
+      {
+        "level": 7,
+        "cost": 103,
+        "castTime": 20
+      },
+      {
+        "level": 8,
+        "cost": 111,
+        "castTime": 20
+      }
+    ]
+  },
+  {
+    "id": "irons_spellbooks:scapegoat",
+    "class": "io.redspace.ironsspellbooks.spells.evocation.ScapegoatSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 3,
+    "originalDefaultMaxLevel": 3,
+    "castType": "INSTANT",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 30,
+        "castTime": 0
+      },
+      {
+        "level": 2,
+        "cost": 45,
+        "castTime": 0
+      },
+      {
+        "level": 3,
+        "cost": 60,
+        "castTime": 0
+      }
+    ]
+  },
+  {
+    "id": "irons_spellbooks:blaze_storm",
+    "class": "io.redspace.ironsspellbooks.spells.fire.BlazeStormSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 10,
+    "originalDefaultMaxLevel": 10,
+    "castType": "CONTINUOUS",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 5,
+        "castTime": 60
+      },
+      {
+        "level": 2,
+        "cost": 6,
+        "castTime": 65
+      },
+      {
+        "level": 3,
+        "cost": 7,
+        "castTime": 70
+      },
+      {
+        "level": 4,
+        "cost": 8,
+        "castTime": 75
+      },
+      {
+        "level": 5,
+        "cost": 9,
+        "castTime": 80
+      },
+      {
+        "level": 6,
+        "cost": 10,
+        "castTime": 85
+      },
+      {
+        "level": 7,
+        "cost": 11,
+        "castTime": 90
+      },
+      {
+        "level": 8,
+        "cost": 12,
+        "castTime": 95
+      },
+      {
+        "level": 9,
+        "cost": 13,
+        "castTime": 100
+      },
+      {
+        "level": 10,
+        "cost": 14,
+        "castTime": 105
+      }
+    ]
+  },
+  {
+    "id": "irons_spellbooks:burning_dash",
+    "class": "io.redspace.ironsspellbooks.spells.fire.BurningDashSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 10,
+    "originalDefaultMaxLevel": 10,
+    "castType": "INSTANT",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 20,
+        "castTime": 0
+      },
+      {
+        "level": 2,
+        "cost": 22,
+        "castTime": 0
+      },
+      {
+        "level": 3,
+        "cost": 24,
+        "castTime": 0
+      },
+      {
+        "level": 4,
+        "cost": 26,
+        "castTime": 0
+      },
+      {
+        "level": 5,
+        "cost": 28,
+        "castTime": 0
+      },
+      {
+        "level": 6,
+        "cost": 30,
+        "castTime": 0
+      },
+      {
+        "level": 7,
+        "cost": 32,
+        "castTime": 0
+      },
+      {
+        "level": 8,
+        "cost": 34,
+        "castTime": 0
+      },
+      {
+        "level": 9,
+        "cost": 36,
+        "castTime": 0
+      },
+      {
+        "level": 10,
+        "cost": 38,
+        "castTime": 0
+      }
+    ]
+  },
+  {
+    "id": "irons_spellbooks:fireball",
+    "class": "io.redspace.ironsspellbooks.spells.fire.FireballSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 5,
+    "originalDefaultMaxLevel": 5,
+    "castType": "LONG",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 60,
+        "castTime": 40
+      },
+      {
+        "level": 2,
+        "cost": 75,
+        "castTime": 40
+      },
+      {
+        "level": 3,
+        "cost": 90,
+        "castTime": 40
+      },
+      {
+        "level": 4,
+        "cost": 105,
+        "castTime": 40
+      },
+      {
+        "level": 5,
+        "cost": 120,
+        "castTime": 40
+      }
+    ]
+  },
+  {
+    "id": "irons_spellbooks:firebolt",
+    "class": "io.redspace.ironsspellbooks.spells.fire.FireboltSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 10,
+    "originalDefaultMaxLevel": 10,
+    "castType": "INSTANT",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 10,
+        "castTime": 0
+      },
+      {
+        "level": 2,
+        "cost": 12,
+        "castTime": 0
+      },
+      {
+        "level": 3,
+        "cost": 14,
+        "castTime": 0
+      },
+      {
+        "level": 4,
+        "cost": 16,
+        "castTime": 0
+      },
+      {
+        "level": 5,
+        "cost": 18,
+        "castTime": 0
+      },
+      {
+        "level": 6,
+        "cost": 20,
+        "castTime": 0
+      },
+      {
+        "level": 7,
+        "cost": 22,
+        "castTime": 0
+      },
+      {
+        "level": 8,
+        "cost": 24,
+        "castTime": 0
+      },
+      {
+        "level": 9,
+        "cost": 26,
+        "castTime": 0
+      },
+      {
+        "level": 10,
+        "cost": 28,
+        "castTime": 0
+      }
+    ]
+  },
+  {
+    "id": "irons_spellbooks:fire_breath",
+    "class": "io.redspace.ironsspellbooks.spells.fire.FireBreathSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 10,
+    "originalDefaultMaxLevel": 10,
+    "castType": "CONTINUOUS",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 5,
+        "castTime": 100
+      },
+      {
+        "level": 2,
+        "cost": 6,
+        "castTime": 100
+      },
+      {
+        "level": 3,
+        "cost": 7,
+        "castTime": 100
+      },
+      {
+        "level": 4,
+        "cost": 8,
+        "castTime": 100
+      },
+      {
+        "level": 5,
+        "cost": 9,
+        "castTime": 100
+      },
+      {
+        "level": 6,
+        "cost": 10,
+        "castTime": 100
+      },
+      {
+        "level": 7,
+        "cost": 11,
+        "castTime": 100
+      },
+      {
+        "level": 8,
+        "cost": 12,
+        "castTime": 100
+      },
+      {
+        "level": 9,
+        "cost": 13,
+        "castTime": 100
+      },
+      {
+        "level": 10,
+        "cost": 14,
+        "castTime": 100
+      }
+    ]
+  },
+  {
+    "id": "irons_spellbooks:magma_bomb",
+    "class": "io.redspace.ironsspellbooks.spells.fire.MagmaBombSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 8,
+    "originalDefaultMaxLevel": 8,
+    "castType": "LONG",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 30,
+        "castTime": 20
+      },
+      {
+        "level": 2,
+        "cost": 35,
+        "castTime": 20
+      },
+      {
+        "level": 3,
+        "cost": 40,
+        "castTime": 20
+      },
+      {
+        "level": 4,
+        "cost": 45,
+        "castTime": 20
+      },
+      {
+        "level": 5,
+        "cost": 50,
+        "castTime": 20
+      },
+      {
+        "level": 6,
+        "cost": 55,
+        "castTime": 20
+      },
+      {
+        "level": 7,
+        "cost": 60,
+        "castTime": 20
+      },
+      {
+        "level": 8,
+        "cost": 65,
+        "castTime": 20
+      }
+    ]
+  },
+  {
+    "id": "irons_spellbooks:wall_of_fire",
+    "class": "io.redspace.ironsspellbooks.spells.fire.WallOfFireSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 5,
+    "originalDefaultMaxLevel": 5,
+    "castType": "INSTANT",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 30,
+        "castTime": 0
+      },
+      {
+        "level": 2,
+        "cost": 35,
+        "castTime": 0
+      },
+      {
+        "level": 3,
+        "cost": 40,
+        "castTime": 0
+      },
+      {
+        "level": 4,
+        "cost": 45,
+        "castTime": 0
+      },
+      {
+        "level": 5,
+        "cost": 50,
+        "castTime": 0
+      }
+    ]
+  },
+  {
+    "id": "irons_spellbooks:heat_surge",
+    "class": "io.redspace.ironsspellbooks.spells.fire.HeatSurgeSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 6,
+    "originalDefaultMaxLevel": 6,
+    "castType": "LONG",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 50,
+        "castTime": 20
+      },
+      {
+        "level": 2,
+        "cost": 60,
+        "castTime": 20
+      },
+      {
+        "level": 3,
+        "cost": 70,
+        "castTime": 20
+      },
+      {
+        "level": 4,
+        "cost": 80,
+        "castTime": 20
+      },
+      {
+        "level": 5,
+        "cost": 90,
+        "castTime": 20
+      },
+      {
+        "level": 6,
+        "cost": 100,
+        "castTime": 20
+      }
+    ]
+  },
+  {
+    "id": "irons_spellbooks:flaming_strike",
+    "class": "io.redspace.ironsspellbooks.spells.fire.FlamingStrikeSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 5,
+    "originalDefaultMaxLevel": 5,
+    "castType": "LONG",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 30,
+        "castTime": 10
+      },
+      {
+        "level": 2,
+        "cost": 45,
+        "castTime": 10
+      },
+      {
+        "level": 3,
+        "cost": 60,
+        "castTime": 10
+      },
+      {
+        "level": 4,
+        "cost": 75,
+        "castTime": 10
+      },
+      {
+        "level": 5,
+        "cost": 90,
+        "castTime": 10
+      }
+    ]
+  },
+  {
+    "id": "irons_spellbooks:scorch",
+    "class": "io.redspace.ironsspellbooks.spells.fire.ScorchSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 10,
+    "originalDefaultMaxLevel": 10,
+    "castType": "LONG",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 50,
+        "castTime": 20
+      },
+      {
+        "level": 2,
+        "cost": 55,
+        "castTime": 20
+      },
+      {
+        "level": 3,
+        "cost": 60,
+        "castTime": 20
+      },
+      {
+        "level": 4,
+        "cost": 65,
+        "castTime": 20
+      },
+      {
+        "level": 5,
+        "cost": 70,
+        "castTime": 20
+      },
+      {
+        "level": 6,
+        "cost": 75,
+        "castTime": 20
+      },
+      {
+        "level": 7,
+        "cost": 80,
+        "castTime": 20
+      },
+      {
+        "level": 8,
+        "cost": 85,
+        "castTime": 20
+      },
+      {
+        "level": 9,
+        "cost": 90,
+        "castTime": 20
+      },
+      {
+        "level": 10,
+        "cost": 95,
+        "castTime": 20
+      }
+    ]
+  },
+  {
+    "id": "irons_spellbooks:flaming_barrage",
+    "class": "io.redspace.ironsspellbooks.spells.fire.FlamingBarrageSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 5,
+    "originalDefaultMaxLevel": 5,
+    "castType": "INSTANT",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 80,
+        "castTime": 0
+      },
+      {
+        "level": 2,
+        "cost": 85,
+        "castTime": 0
+      },
+      {
+        "level": 3,
+        "cost": 90,
+        "castTime": 0
+      },
+      {
+        "level": 4,
+        "cost": 95,
+        "castTime": 0
+      },
+      {
+        "level": 5,
+        "cost": 100,
+        "castTime": 0
+      }
+    ]
+  },
+  {
+    "id": "irons_spellbooks:fire_arrow",
+    "class": "io.redspace.ironsspellbooks.spells.fire.FireArrowSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 10,
+    "originalDefaultMaxLevel": 10,
+    "castType": "LONG",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 40,
+        "castTime": 20
+      },
+      {
+        "level": 2,
+        "cost": 45,
+        "castTime": 20
+      },
+      {
+        "level": 3,
+        "cost": 50,
+        "castTime": 20
+      },
+      {
+        "level": 4,
+        "cost": 55,
+        "castTime": 20
+      },
+      {
+        "level": 5,
+        "cost": 60,
+        "castTime": 20
+      },
+      {
+        "level": 6,
+        "cost": 65,
+        "castTime": 20
+      },
+      {
+        "level": 7,
+        "cost": 70,
+        "castTime": 20
+      },
+      {
+        "level": 8,
+        "cost": 75,
+        "castTime": 20
+      },
+      {
+        "level": 9,
+        "cost": 80,
+        "castTime": 20
+      },
+      {
+        "level": 10,
+        "cost": 85,
+        "castTime": 20
+      }
+    ]
+  },
+  {
+    "id": "irons_spellbooks:raise_hell",
+    "class": "io.redspace.ironsspellbooks.spells.fire.RaiseHellSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 5,
+    "originalDefaultMaxLevel": 5,
+    "castType": "LONG",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 90,
+        "castTime": 16
+      },
+      {
+        "level": 2,
+        "cost": 135,
+        "castTime": 16
+      },
+      {
+        "level": 3,
+        "cost": 180,
+        "castTime": 16
+      },
+      {
+        "level": 4,
+        "cost": 225,
+        "castTime": 16
+      },
+      {
+        "level": 5,
+        "cost": 270,
+        "castTime": 16
+      }
+    ]
+  },
+  {
+    "id": "irons_spellbooks:angel_wing",
+    "class": "io.redspace.ironsspellbooks.spells.holy.AngelWingsSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 5,
+    "originalDefaultMaxLevel": 5,
+    "castType": "INSTANT",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 80,
+        "castTime": 0
+      },
+      {
+        "level": 2,
+        "cost": 100,
+        "castTime": 0
+      },
+      {
+        "level": 3,
+        "cost": 120,
+        "castTime": 0
+      },
+      {
+        "level": 4,
+        "cost": 140,
+        "castTime": 0
+      },
+      {
+        "level": 5,
+        "cost": 160,
+        "castTime": 0
+      }
+    ]
+  },
+  {
+    "id": "irons_spellbooks:blessing_of_life",
+    "class": "io.redspace.ironsspellbooks.spells.holy.BlessingOfLifeSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 10,
+    "originalDefaultMaxLevel": 10,
+    "castType": "LONG",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 10,
+        "castTime": 30
+      },
+      {
+        "level": 2,
+        "cost": 15,
+        "castTime": 30
+      },
+      {
+        "level": 3,
+        "cost": 20,
+        "castTime": 30
+      },
+      {
+        "level": 4,
+        "cost": 25,
+        "castTime": 30
+      },
+      {
+        "level": 5,
+        "cost": 30,
+        "castTime": 30
+      },
+      {
+        "level": 6,
+        "cost": 35,
+        "castTime": 30
+      },
+      {
+        "level": 7,
+        "cost": 40,
+        "castTime": 30
+      },
+      {
+        "level": 8,
+        "cost": 45,
+        "castTime": 30
+      },
+      {
+        "level": 9,
+        "cost": 50,
+        "castTime": 30
+      },
+      {
+        "level": 10,
+        "cost": 55,
+        "castTime": 30
+      }
+    ]
+  },
+  {
+    "id": "irons_spellbooks:cloud_of_regeneration",
+    "class": "io.redspace.ironsspellbooks.spells.holy.CloudOfRegenerationSpell",
+    "isEnabled": false,
+    "configuredMaxLevel": 5,
+    "originalDefaultMaxLevel": 5,
+    "castType": "CONTINUOUS",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 10,
+        "castTime": 200
+      },
+      {
+        "level": 2,
+        "cost": 13,
+        "castTime": 200
+      },
+      {
+        "level": 3,
+        "cost": 16,
+        "castTime": 200
+      },
+      {
+        "level": 4,
+        "cost": 19,
+        "castTime": 200
+      },
+      {
+        "level": 5,
+        "cost": 22,
+        "castTime": 200
+      }
+    ]
+  },
+  {
+    "id": "irons_spellbooks:fortify",
+    "class": "io.redspace.ironsspellbooks.spells.holy.FortifySpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 10,
+    "originalDefaultMaxLevel": 10,
+    "castType": "LONG",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 80,
+        "castTime": 60
+      },
+      {
+        "level": 2,
+        "cost": 90,
+        "castTime": 60
+      },
+      {
+        "level": 3,
+        "cost": 100,
+        "castTime": 60
+      },
+      {
+        "level": 4,
+        "cost": 110,
+        "castTime": 60
+      },
+      {
+        "level": 5,
+        "cost": 120,
+        "castTime": 60
+      },
+      {
+        "level": 6,
+        "cost": 130,
+        "castTime": 60
+      },
+      {
+        "level": 7,
+        "cost": 140,
+        "castTime": 60
+      },
+      {
+        "level": 8,
+        "cost": 150,
+        "castTime": 60
+      },
+      {
+        "level": 9,
+        "cost": 160,
+        "castTime": 60
+      },
+      {
+        "level": 10,
+        "cost": 170,
+        "castTime": 60
+      }
+    ]
+  },
+  {
+    "id": "irons_spellbooks:greater_heal",
+    "class": "io.redspace.ironsspellbooks.spells.holy.GreaterHealSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 1,
+    "originalDefaultMaxLevel": 1,
+    "castType": "LONG",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 100,
+        "castTime": 120
+      }
+    ]
+  },
+  {
+    "id": "irons_spellbooks:guiding_bolt",
+    "class": "io.redspace.ironsspellbooks.spells.holy.GuidingBoltSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 10,
+    "originalDefaultMaxLevel": 10,
+    "castType": "INSTANT",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 20,
+        "castTime": 0
+      },
+      {
+        "level": 2,
+        "cost": 25,
+        "castTime": 0
+      },
+      {
+        "level": 3,
+        "cost": 30,
+        "castTime": 0
+      },
+      {
+        "level": 4,
+        "cost": 35,
+        "castTime": 0
+      },
+      {
+        "level": 5,
+        "cost": 40,
+        "castTime": 0
+      },
+      {
+        "level": 6,
+        "cost": 45,
+        "castTime": 0
+      },
+      {
+        "level": 7,
+        "cost": 50,
+        "castTime": 0
+      },
+      {
+        "level": 8,
+        "cost": 55,
+        "castTime": 0
+      },
+      {
+        "level": 9,
+        "cost": 60,
+        "castTime": 0
+      },
+      {
+        "level": 10,
+        "cost": 65,
+        "castTime": 0
+      }
+    ]
+  },
+  {
+    "id": "irons_spellbooks:healing_circle",
+    "class": "io.redspace.ironsspellbooks.spells.holy.HealingCircleSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 10,
+    "originalDefaultMaxLevel": 10,
+    "castType": "LONG",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 40,
+        "castTime": 20
+      },
+      {
+        "level": 2,
+        "cost": 50,
+        "castTime": 20
+      },
+      {
+        "level": 3,
+        "cost": 60,
+        "castTime": 20
+      },
+      {
+        "level": 4,
+        "cost": 70,
+        "castTime": 20
+      },
+      {
+        "level": 5,
+        "cost": 80,
+        "castTime": 20
+      },
+      {
+        "level": 6,
+        "cost": 90,
+        "castTime": 20
+      },
+      {
+        "level": 7,
+        "cost": 100,
+        "castTime": 20
+      },
+      {
+        "level": 8,
+        "cost": 110,
+        "castTime": 20
+      },
+      {
+        "level": 9,
+        "cost": 120,
+        "castTime": 20
+      },
+      {
+        "level": 10,
+        "cost": 130,
+        "castTime": 20
+      }
+    ]
+  },
+  {
+    "id": "irons_spellbooks:heal",
+    "class": "io.redspace.ironsspellbooks.spells.holy.HealSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 8,
+    "originalDefaultMaxLevel": 8,
+    "castType": "INSTANT",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 30,
+        "castTime": 0
+      },
+      {
+        "level": 2,
+        "cost": 45,
+        "castTime": 0
+      },
+      {
+        "level": 3,
+        "cost": 60,
+        "castTime": 0
+      },
+      {
+        "level": 4,
+        "cost": 75,
+        "castTime": 0
+      },
+      {
+        "level": 5,
+        "cost": 90,
+        "castTime": 0
+      },
+      {
+        "level": 6,
+        "cost": 105,
+        "castTime": 0
+      },
+      {
+        "level": 7,
+        "cost": 120,
+        "castTime": 0
+      },
+      {
+        "level": 8,
+        "cost": 135,
+        "castTime": 0
+      }
+    ]
+  },
+  {
+    "id": "irons_spellbooks:sunbeam",
+    "class": "io.redspace.ironsspellbooks.spells.holy.SunbeamSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 10,
+    "originalDefaultMaxLevel": 10,
+    "castType": "INSTANT",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 40,
+        "castTime": 0
+      },
+      {
+        "level": 2,
+        "cost": 50,
+        "castTime": 0
+      },
+      {
+        "level": 3,
+        "cost": 60,
+        "castTime": 0
+      },
+      {
+        "level": 4,
+        "cost": 70,
+        "castTime": 0
+      },
+      {
+        "level": 5,
+        "cost": 80,
+        "castTime": 0
+      },
+      {
+        "level": 6,
+        "cost": 90,
+        "castTime": 0
+      },
+      {
+        "level": 7,
+        "cost": 100,
+        "castTime": 0
+      },
+      {
+        "level": 8,
+        "cost": 110,
+        "castTime": 0
+      },
+      {
+        "level": 9,
+        "cost": 120,
+        "castTime": 0
+      },
+      {
+        "level": 10,
+        "cost": 130,
+        "castTime": 0
+      }
+    ]
+  },
+  {
+    "id": "irons_spellbooks:wisp",
+    "class": "io.redspace.ironsspellbooks.spells.holy.WispSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 10,
+    "originalDefaultMaxLevel": 10,
+    "castType": "LONG",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 15,
+        "castTime": 20
+      },
+      {
+        "level": 2,
+        "cost": 17,
+        "castTime": 20
+      },
+      {
+        "level": 3,
+        "cost": 19,
+        "castTime": 20
+      },
+      {
+        "level": 4,
+        "cost": 21,
+        "castTime": 20
+      },
+      {
+        "level": 5,
+        "cost": 23,
+        "castTime": 20
+      },
+      {
+        "level": 6,
+        "cost": 25,
+        "castTime": 20
+      },
+      {
+        "level": 7,
+        "cost": 27,
+        "castTime": 20
+      },
+      {
+        "level": 8,
+        "cost": 29,
+        "castTime": 20
+      },
+      {
+        "level": 9,
+        "cost": 31,
+        "castTime": 20
+      },
+      {
+        "level": 10,
+        "cost": 33,
+        "castTime": 20
+      }
+    ]
+  },
+  {
+    "id": "irons_spellbooks:divine_smite",
+    "class": "io.redspace.ironsspellbooks.spells.holy.DivineSmiteSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 5,
+    "originalDefaultMaxLevel": 5,
+    "castType": "LONG",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 30,
+        "castTime": 16
+      },
+      {
+        "level": 2,
+        "cost": 45,
+        "castTime": 16
+      },
+      {
+        "level": 3,
+        "cost": 60,
+        "castTime": 16
+      },
+      {
+        "level": 4,
+        "cost": 75,
+        "castTime": 16
+      },
+      {
+        "level": 5,
+        "cost": 90,
+        "castTime": 16
+      }
+    ]
+  },
+  {
+    "id": "irons_spellbooks:haste",
+    "class": "io.redspace.ironsspellbooks.spells.holy.HasteSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 4,
+    "originalDefaultMaxLevel": 4,
+    "castType": "LONG",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 50,
+        "castTime": 30
+      },
+      {
+        "level": 2,
+        "cost": 60,
+        "castTime": 30
+      },
+      {
+        "level": 3,
+        "cost": 70,
+        "castTime": 30
+      },
+      {
+        "level": 4,
+        "cost": 80,
+        "castTime": 30
+      }
+    ]
+  },
+  {
+    "id": "irons_spellbooks:cleanse",
+    "class": "io.redspace.ironsspellbooks.spells.holy.CleanseSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 1,
+    "originalDefaultMaxLevel": 1,
+    "castType": "LONG",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 100,
+        "castTime": 60
+      }
+    ]
+  },
+  {
+    "id": "irons_spellbooks:cone_of_cold",
+    "class": "io.redspace.ironsspellbooks.spells.ice.ConeOfColdSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 10,
+    "originalDefaultMaxLevel": 10,
+    "castType": "CONTINUOUS",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 5,
+        "castTime": 100
+      },
+      {
+        "level": 2,
+        "cost": 6,
+        "castTime": 100
+      },
+      {
+        "level": 3,
+        "cost": 7,
+        "castTime": 100
+      },
+      {
+        "level": 4,
+        "cost": 8,
+        "castTime": 100
+      },
+      {
+        "level": 5,
+        "cost": 9,
+        "castTime": 100
+      },
+      {
+        "level": 6,
+        "cost": 10,
+        "castTime": 100
+      },
+      {
+        "level": 7,
+        "cost": 11,
+        "castTime": 100
+      },
+      {
+        "level": 8,
+        "cost": 12,
+        "castTime": 100
+      },
+      {
+        "level": 9,
+        "cost": 13,
+        "castTime": 100
+      },
+      {
+        "level": 10,
+        "cost": 14,
+        "castTime": 100
+      }
+    ]
+  },
+  {
+    "id": "irons_spellbooks:frost_step",
+    "class": "io.redspace.ironsspellbooks.spells.ice.FrostStepSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 8,
+    "originalDefaultMaxLevel": 8,
+    "castType": "INSTANT",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 15,
+        "castTime": 0
+      },
+      {
+        "level": 2,
+        "cost": 20,
+        "castTime": 0
+      },
+      {
+        "level": 3,
+        "cost": 25,
+        "castTime": 0
+      },
+      {
+        "level": 4,
+        "cost": 30,
+        "castTime": 0
+      },
+      {
+        "level": 5,
+        "cost": 35,
+        "castTime": 0
+      },
+      {
+        "level": 6,
+        "cost": 40,
+        "castTime": 0
+      },
+      {
+        "level": 7,
+        "cost": 45,
+        "castTime": 0
+      },
+      {
+        "level": 8,
+        "cost": 50,
+        "castTime": 0
+      }
+    ]
+  },
+  {
+    "id": "irons_spellbooks:ice_block",
+    "class": "io.redspace.ironsspellbooks.spells.ice.IceBlockSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 6,
+    "originalDefaultMaxLevel": 6,
+    "castType": "LONG",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 40,
+        "castTime": 25
+      },
+      {
+        "level": 2,
+        "cost": 50,
+        "castTime": 25
+      },
+      {
+        "level": 3,
+        "cost": 60,
+        "castTime": 25
+      },
+      {
+        "level": 4,
+        "cost": 70,
+        "castTime": 25
+      },
+      {
+        "level": 5,
+        "cost": 80,
+        "castTime": 25
+      },
+      {
+        "level": 6,
+        "cost": 90,
+        "castTime": 25
+      }
+    ]
+  },
+  {
+    "id": "irons_spellbooks:icicle",
+    "class": "io.redspace.ironsspellbooks.spells.ice.IcicleSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 10,
+    "originalDefaultMaxLevel": 10,
+    "castType": "INSTANT",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 10,
+        "castTime": 0
+      },
+      {
+        "level": 2,
+        "cost": 12,
+        "castTime": 0
+      },
+      {
+        "level": 3,
+        "cost": 14,
+        "castTime": 0
+      },
+      {
+        "level": 4,
+        "cost": 16,
+        "castTime": 0
+      },
+      {
+        "level": 5,
+        "cost": 18,
+        "castTime": 0
+      },
+      {
+        "level": 6,
+        "cost": 20,
+        "castTime": 0
+      },
+      {
+        "level": 7,
+        "cost": 22,
+        "castTime": 0
+      },
+      {
+        "level": 8,
+        "cost": 24,
+        "castTime": 0
+      },
+      {
+        "level": 9,
+        "cost": 26,
+        "castTime": 0
+      },
+      {
+        "level": 10,
+        "cost": 28,
+        "castTime": 0
+      }
+    ]
+  },
+  {
+    "id": "irons_spellbooks:summon_polar_bear",
+    "class": "io.redspace.ironsspellbooks.spells.ice.SummonPolarBearSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 10,
+    "originalDefaultMaxLevel": 10,
+    "castType": "LONG",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 50,
+        "castTime": 20
+      },
+      {
+        "level": 2,
+        "cost": 60,
+        "castTime": 20
+      },
+      {
+        "level": 3,
+        "cost": 70,
+        "castTime": 20
+      },
+      {
+        "level": 4,
+        "cost": 80,
+        "castTime": 20
+      },
+      {
+        "level": 5,
+        "cost": 90,
+        "castTime": 20
+      },
+      {
+        "level": 6,
+        "cost": 100,
+        "castTime": 20
+      },
+      {
+        "level": 7,
+        "cost": 110,
+        "castTime": 20
+      },
+      {
+        "level": 8,
+        "cost": 120,
+        "castTime": 20
+      },
+      {
+        "level": 9,
+        "cost": 130,
+        "castTime": 20
+      },
+      {
+        "level": 10,
+        "cost": 140,
+        "castTime": 20
+      }
+    ]
+  },
+  {
+    "id": "irons_spellbooks:ray_of_frost",
+    "class": "io.redspace.ironsspellbooks.spells.ice.RayOfFrostSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 5,
+    "originalDefaultMaxLevel": 5,
+    "castType": "INSTANT",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 25,
+        "castTime": 0
+      },
+      {
+        "level": 2,
+        "cost": 40,
+        "castTime": 0
+      },
+      {
+        "level": 3,
+        "cost": 55,
+        "castTime": 0
+      },
+      {
+        "level": 4,
+        "cost": 70,
+        "castTime": 0
+      },
+      {
+        "level": 5,
+        "cost": 85,
+        "castTime": 0
+      }
+    ]
+  },
+  {
+    "id": "irons_spellbooks:frostwave",
+    "class": "io.redspace.ironsspellbooks.spells.ice.FrostwaveSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 8,
+    "originalDefaultMaxLevel": 8,
+    "castType": "LONG",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 50,
+        "castTime": 20
+      },
+      {
+        "level": 2,
+        "cost": 55,
+        "castTime": 20
+      },
+      {
+        "level": 3,
+        "cost": 60,
+        "castTime": 20
+      },
+      {
+        "level": 4,
+        "cost": 65,
+        "castTime": 20
+      },
+      {
+        "level": 5,
+        "cost": 70,
+        "castTime": 20
+      },
+      {
+        "level": 6,
+        "cost": 75,
+        "castTime": 20
+      },
+      {
+        "level": 7,
+        "cost": 80,
+        "castTime": 20
+      },
+      {
+        "level": 8,
+        "cost": 85,
+        "castTime": 20
+      }
+    ]
+  },
+  {
+    "id": "irons_spellbooks:ice_spikes",
+    "class": "io.redspace.ironsspellbooks.spells.ice.IceSpikesSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 10,
+    "originalDefaultMaxLevel": 10,
+    "castType": "INSTANT",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 30,
+        "castTime": 0
+      },
+      {
+        "level": 2,
+        "cost": 40,
+        "castTime": 0
+      },
+      {
+        "level": 3,
+        "cost": 50,
+        "castTime": 0
+      },
+      {
+        "level": 4,
+        "cost": 60,
+        "castTime": 0
+      },
+      {
+        "level": 5,
+        "cost": 70,
+        "castTime": 0
+      },
+      {
+        "level": 6,
+        "cost": 80,
+        "castTime": 0
+      },
+      {
+        "level": 7,
+        "cost": 90,
+        "castTime": 0
+      },
+      {
+        "level": 8,
+        "cost": 100,
+        "castTime": 0
+      },
+      {
+        "level": 9,
+        "cost": 110,
+        "castTime": 0
+      },
+      {
+        "level": 10,
+        "cost": 120,
+        "castTime": 0
+      }
+    ]
+  },
+  {
+    "id": "irons_spellbooks:ice_tomb",
+    "class": "io.redspace.ironsspellbooks.spells.ice.IceTombSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 8,
+    "originalDefaultMaxLevel": 8,
+    "castType": "INSTANT",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 30,
+        "castTime": 0
+      },
+      {
+        "level": 2,
+        "cost": 45,
+        "castTime": 0
+      },
+      {
+        "level": 3,
+        "cost": 60,
+        "castTime": 0
+      },
+      {
+        "level": 4,
+        "cost": 75,
+        "castTime": 0
+      },
+      {
+        "level": 5,
+        "cost": 90,
+        "castTime": 0
+      },
+      {
+        "level": 6,
+        "cost": 105,
+        "castTime": 0
+      },
+      {
+        "level": 7,
+        "cost": 120,
+        "castTime": 0
+      },
+      {
+        "level": 8,
+        "cost": 135,
+        "castTime": 0
+      }
+    ]
+  },
+  {
+    "id": "irons_spellbooks:snowball",
+    "class": "io.redspace.ironsspellbooks.spells.ice.SnowballSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 5,
+    "originalDefaultMaxLevel": 5,
+    "castType": "LONG",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 40,
+        "castTime": 20
+      },
+      {
+        "level": 2,
+        "cost": 42,
+        "castTime": 20
+      },
+      {
+        "level": 3,
+        "cost": 44,
+        "castTime": 20
+      },
+      {
+        "level": 4,
+        "cost": 46,
+        "castTime": 20
+      },
+      {
+        "level": 5,
+        "cost": 48,
+        "castTime": 20
+      }
+    ]
+  },
+  {
+    "id": "irons_spellbooks:frostbite",
+    "class": "io.redspace.ironsspellbooks.spells.ice.FrostbiteSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 5,
+    "originalDefaultMaxLevel": 5,
+    "castType": "INSTANT",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 80,
+        "castTime": 0
+      },
+      {
+        "level": 2,
+        "cost": 90,
+        "castTime": 0
+      },
+      {
+        "level": 3,
+        "cost": 100,
+        "castTime": 0
+      },
+      {
+        "level": 4,
+        "cost": 110,
+        "castTime": 0
+      },
+      {
+        "level": 5,
+        "cost": 120,
+        "castTime": 0
+      }
+    ]
+  },
+  {
+    "id": "irons_spellbooks:blizzard",
+    "class": "io.redspace.ironsspellbooks.spells.ice.BlizzardSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 8,
+    "originalDefaultMaxLevel": 8,
+    "castType": "LONG",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 40,
+        "castTime": 25
+      },
+      {
+        "level": 2,
+        "cost": 50,
+        "castTime": 25
+      },
+      {
+        "level": 3,
+        "cost": 60,
+        "castTime": 25
+      },
+      {
+        "level": 4,
+        "cost": 70,
+        "castTime": 25
+      },
+      {
+        "level": 5,
+        "cost": 80,
+        "castTime": 25
+      },
+      {
+        "level": 6,
+        "cost": 90,
+        "castTime": 25
+      },
+      {
+        "level": 7,
+        "cost": 100,
+        "castTime": 25
+      },
+      {
+        "level": 8,
+        "cost": 110,
+        "castTime": 25
+      }
+    ]
+  },
+  {
+    "id": "irons_spellbooks:ascension",
+    "class": "io.redspace.ironsspellbooks.spells.lightning.AscensionSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 10,
+    "originalDefaultMaxLevel": 10,
+    "castType": "INSTANT",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 50,
+        "castTime": 0
+      },
+      {
+        "level": 2,
+        "cost": 51,
+        "castTime": 0
+      },
+      {
+        "level": 3,
+        "cost": 52,
+        "castTime": 0
+      },
+      {
+        "level": 4,
+        "cost": 53,
+        "castTime": 0
+      },
+      {
+        "level": 5,
+        "cost": 54,
+        "castTime": 0
+      },
+      {
+        "level": 6,
+        "cost": 55,
+        "castTime": 0
+      },
+      {
+        "level": 7,
+        "cost": 56,
+        "castTime": 0
+      },
+      {
+        "level": 8,
+        "cost": 57,
+        "castTime": 0
+      },
+      {
+        "level": 9,
+        "cost": 58,
+        "castTime": 0
+      },
+      {
+        "level": 10,
+        "cost": 59,
+        "castTime": 0
+      }
+    ]
+  },
+  {
+    "id": "irons_spellbooks:chain_lightning",
+    "class": "io.redspace.ironsspellbooks.spells.lightning.ChainLightningSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 10,
+    "originalDefaultMaxLevel": 10,
+    "castType": "INSTANT",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 25,
+        "castTime": 0
+      },
+      {
+        "level": 2,
+        "cost": 32,
+        "castTime": 0
+      },
+      {
+        "level": 3,
+        "cost": 39,
+        "castTime": 0
+      },
+      {
+        "level": 4,
+        "cost": 46,
+        "castTime": 0
+      },
+      {
+        "level": 5,
+        "cost": 53,
+        "castTime": 0
+      },
+      {
+        "level": 6,
+        "cost": 60,
+        "castTime": 0
+      },
+      {
+        "level": 7,
+        "cost": 67,
+        "castTime": 0
+      },
+      {
+        "level": 8,
+        "cost": 74,
+        "castTime": 0
+      },
+      {
+        "level": 9,
+        "cost": 81,
+        "castTime": 0
+      },
+      {
+        "level": 10,
+        "cost": 88,
+        "castTime": 0
+      }
+    ]
+  },
+  {
+    "id": "irons_spellbooks:charge",
+    "class": "io.redspace.ironsspellbooks.spells.lightning.ChargeSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 3,
+    "originalDefaultMaxLevel": 3,
+    "castType": "INSTANT",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 50,
+        "castTime": 0
+      },
+      {
+        "level": 2,
+        "cost": 75,
+        "castTime": 0
+      },
+      {
+        "level": 3,
+        "cost": 100,
+        "castTime": 0
+      }
+    ]
+  },
+  {
+    "id": "irons_spellbooks:electrocute",
+    "class": "io.redspace.ironsspellbooks.spells.lightning.ElectrocuteSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 10,
+    "originalDefaultMaxLevel": 10,
+    "castType": "CONTINUOUS",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 3,
+        "castTime": 100
+      },
+      {
+        "level": 2,
+        "cost": 4,
+        "castTime": 100
+      },
+      {
+        "level": 3,
+        "cost": 5,
+        "castTime": 100
+      },
+      {
+        "level": 4,
+        "cost": 6,
+        "castTime": 100
+      },
+      {
+        "level": 5,
+        "cost": 7,
+        "castTime": 100
+      },
+      {
+        "level": 6,
+        "cost": 8,
+        "castTime": 100
+      },
+      {
+        "level": 7,
+        "cost": 9,
+        "castTime": 100
+      },
+      {
+        "level": 8,
+        "cost": 10,
+        "castTime": 100
+      },
+      {
+        "level": 9,
+        "cost": 11,
+        "castTime": 100
+      },
+      {
+        "level": 10,
+        "cost": 12,
+        "castTime": 100
+      }
+    ]
+  },
+  {
+    "id": "irons_spellbooks:lightning_bolt",
+    "class": "io.redspace.ironsspellbooks.spells.lightning.LightningBoltSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 10,
+    "originalDefaultMaxLevel": 10,
+    "castType": "INSTANT",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 75,
+        "castTime": 0
+      },
+      {
+        "level": 2,
+        "cost": 90,
+        "castTime": 0
+      },
+      {
+        "level": 3,
+        "cost": 105,
+        "castTime": 0
+      },
+      {
+        "level": 4,
+        "cost": 120,
+        "castTime": 0
+      },
+      {
+        "level": 5,
+        "cost": 135,
+        "castTime": 0
+      },
+      {
+        "level": 6,
+        "cost": 150,
+        "castTime": 0
+      },
+      {
+        "level": 7,
+        "cost": 165,
+        "castTime": 0
+      },
+      {
+        "level": 8,
+        "cost": 180,
+        "castTime": 0
+      },
+      {
+        "level": 9,
+        "cost": 195,
+        "castTime": 0
+      },
+      {
+        "level": 10,
+        "cost": 210,
+        "castTime": 0
+      }
+    ]
+  },
+  {
+    "id": "irons_spellbooks:lightning_lance",
+    "class": "io.redspace.ironsspellbooks.spells.lightning.LightningLanceSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 10,
+    "originalDefaultMaxLevel": 10,
+    "castType": "LONG",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 50,
+        "castTime": 40
+      },
+      {
+        "level": 2,
+        "cost": 60,
+        "castTime": 40
+      },
+      {
+        "level": 3,
+        "cost": 70,
+        "castTime": 40
+      },
+      {
+        "level": 4,
+        "cost": 80,
+        "castTime": 40
+      },
+      {
+        "level": 5,
+        "cost": 90,
+        "castTime": 40
+      },
+      {
+        "level": 6,
+        "cost": 100,
+        "castTime": 40
+      },
+      {
+        "level": 7,
+        "cost": 110,
+        "castTime": 40
+      },
+      {
+        "level": 8,
+        "cost": 120,
+        "castTime": 40
+      },
+      {
+        "level": 9,
+        "cost": 130,
+        "castTime": 40
+      },
+      {
+        "level": 10,
+        "cost": 140,
+        "castTime": 40
+      }
+    ]
+  },
+  {
+    "id": "irons_spellbooks:shockwave",
+    "class": "io.redspace.ironsspellbooks.spells.lightning.ShockwaveSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 8,
+    "originalDefaultMaxLevel": 8,
+    "castType": "LONG",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 70,
+        "castTime": 16
+      },
+      {
+        "level": 2,
+        "cost": 75,
+        "castTime": 16
+      },
+      {
+        "level": 3,
+        "cost": 80,
+        "castTime": 16
+      },
+      {
+        "level": 4,
+        "cost": 85,
+        "castTime": 16
+      },
+      {
+        "level": 5,
+        "cost": 90,
+        "castTime": 16
+      },
+      {
+        "level": 6,
+        "cost": 95,
+        "castTime": 16
+      },
+      {
+        "level": 7,
+        "cost": 100,
+        "castTime": 16
+      },
+      {
+        "level": 8,
+        "cost": 105,
+        "castTime": 16
+      }
+    ]
+  },
+  {
+    "id": "irons_spellbooks:thunderstorm",
+    "class": "io.redspace.ironsspellbooks.spells.lightning.ThunderstormSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 8,
+    "originalDefaultMaxLevel": 8,
+    "castType": "LONG",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 70,
+        "castTime": 40
+      },
+      {
+        "level": 2,
+        "cost": 80,
+        "castTime": 40
+      },
+      {
+        "level": 3,
+        "cost": 90,
+        "castTime": 40
+      },
+      {
+        "level": 4,
+        "cost": 100,
+        "castTime": 40
+      },
+      {
+        "level": 5,
+        "cost": 110,
+        "castTime": 40
+      },
+      {
+        "level": 6,
+        "cost": 120,
+        "castTime": 40
+      },
+      {
+        "level": 7,
+        "cost": 130,
+        "castTime": 40
+      },
+      {
+        "level": 8,
+        "cost": 140,
+        "castTime": 40
+      }
+    ]
+  },
+  {
+    "id": "irons_spellbooks:ball_lightning",
+    "class": "io.redspace.ironsspellbooks.spells.lightning.BallLightningSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 10,
+    "originalDefaultMaxLevel": 10,
+    "castType": "INSTANT",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 20,
+        "castTime": 0
+      },
+      {
+        "level": 2,
+        "cost": 24,
+        "castTime": 0
+      },
+      {
+        "level": 3,
+        "cost": 28,
+        "castTime": 0
+      },
+      {
+        "level": 4,
+        "cost": 32,
+        "castTime": 0
+      },
+      {
+        "level": 5,
+        "cost": 36,
+        "castTime": 0
+      },
+      {
+        "level": 6,
+        "cost": 40,
+        "castTime": 0
+      },
+      {
+        "level": 7,
+        "cost": 44,
+        "castTime": 0
+      },
+      {
+        "level": 8,
+        "cost": 48,
+        "castTime": 0
+      },
+      {
+        "level": 9,
+        "cost": 52,
+        "castTime": 0
+      },
+      {
+        "level": 10,
+        "cost": 56,
+        "castTime": 0
+      }
+    ]
+  },
+  {
+    "id": "irons_spellbooks:volt_strike",
+    "class": "io.redspace.ironsspellbooks.spells.lightning.VoltStrikeSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 10,
+    "originalDefaultMaxLevel": 10,
+    "castType": "INSTANT",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 30,
+        "castTime": 0
+      },
+      {
+        "level": 2,
+        "cost": 35,
+        "castTime": 0
+      },
+      {
+        "level": 3,
+        "cost": 40,
+        "castTime": 0
+      },
+      {
+        "level": 4,
+        "cost": 45,
+        "castTime": 0
+      },
+      {
+        "level": 5,
+        "cost": 50,
+        "castTime": 0
+      },
+      {
+        "level": 6,
+        "cost": 55,
+        "castTime": 0
+      },
+      {
+        "level": 7,
+        "cost": 60,
+        "castTime": 0
+      },
+      {
+        "level": 8,
+        "cost": 65,
+        "castTime": 0
+      },
+      {
+        "level": 9,
+        "cost": 70,
+        "castTime": 0
+      },
+      {
+        "level": 10,
+        "cost": 75,
+        "castTime": 0
+      }
+    ]
+  },
+  {
+    "id": "irons_spellbooks:acid_orb",
+    "class": "io.redspace.ironsspellbooks.spells.nature.AcidOrbSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 8,
+    "originalDefaultMaxLevel": 8,
+    "castType": "LONG",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 40,
+        "castTime": 15
+      },
+      {
+        "level": 2,
+        "cost": 50,
+        "castTime": 15
+      },
+      {
+        "level": 3,
+        "cost": 60,
+        "castTime": 15
+      },
+      {
+        "level": 4,
+        "cost": 70,
+        "castTime": 15
+      },
+      {
+        "level": 5,
+        "cost": 80,
+        "castTime": 15
+      },
+      {
+        "level": 6,
+        "cost": 90,
+        "castTime": 15
+      },
+      {
+        "level": 7,
+        "cost": 100,
+        "castTime": 15
+      },
+      {
+        "level": 8,
+        "cost": 110,
+        "castTime": 15
+      }
+    ]
+  },
+  {
+    "id": "irons_spellbooks:blight",
+    "class": "io.redspace.ironsspellbooks.spells.nature.BlightSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 8,
+    "originalDefaultMaxLevel": 8,
+    "castType": "LONG",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 60,
+        "castTime": 50
+      },
+      {
+        "level": 2,
+        "cost": 80,
+        "castTime": 50
+      },
+      {
+        "level": 3,
+        "cost": 100,
+        "castTime": 50
+      },
+      {
+        "level": 4,
+        "cost": 120,
+        "castTime": 50
+      },
+      {
+        "level": 5,
+        "cost": 140,
+        "castTime": 50
+      },
+      {
+        "level": 6,
+        "cost": 160,
+        "castTime": 50
+      },
+      {
+        "level": 7,
+        "cost": 180,
+        "castTime": 50
+      },
+      {
+        "level": 8,
+        "cost": 200,
+        "castTime": 50
+      }
+    ]
+  },
+  {
+    "id": "irons_spellbooks:poison_arrow",
+    "class": "io.redspace.ironsspellbooks.spells.nature.PoisonArrowSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 10,
+    "originalDefaultMaxLevel": 10,
+    "castType": "LONG",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 40,
+        "castTime": 20
+      },
+      {
+        "level": 2,
+        "cost": 45,
+        "castTime": 20
+      },
+      {
+        "level": 3,
+        "cost": 50,
+        "castTime": 20
+      },
+      {
+        "level": 4,
+        "cost": 55,
+        "castTime": 20
+      },
+      {
+        "level": 5,
+        "cost": 60,
+        "castTime": 20
+      },
+      {
+        "level": 6,
+        "cost": 65,
+        "castTime": 20
+      },
+      {
+        "level": 7,
+        "cost": 70,
+        "castTime": 20
+      },
+      {
+        "level": 8,
+        "cost": 75,
+        "castTime": 20
+      },
+      {
+        "level": 9,
+        "cost": 80,
+        "castTime": 20
+      },
+      {
+        "level": 10,
+        "cost": 85,
+        "castTime": 20
+      }
+    ]
+  },
+  {
+    "id": "irons_spellbooks:poison_breath",
+    "class": "io.redspace.ironsspellbooks.spells.nature.PoisonBreathSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 10,
+    "originalDefaultMaxLevel": 10,
+    "castType": "CONTINUOUS",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 5,
+        "castTime": 100
+      },
+      {
+        "level": 2,
+        "cost": 6,
+        "castTime": 100
+      },
+      {
+        "level": 3,
+        "cost": 7,
+        "castTime": 100
+      },
+      {
+        "level": 4,
+        "cost": 8,
+        "castTime": 100
+      },
+      {
+        "level": 5,
+        "cost": 9,
+        "castTime": 100
+      },
+      {
+        "level": 6,
+        "cost": 10,
+        "castTime": 100
+      },
+      {
+        "level": 7,
+        "cost": 11,
+        "castTime": 100
+      },
+      {
+        "level": 8,
+        "cost": 12,
+        "castTime": 100
+      },
+      {
+        "level": 9,
+        "cost": 13,
+        "castTime": 100
+      },
+      {
+        "level": 10,
+        "cost": 14,
+        "castTime": 100
+      }
+    ]
+  },
+  {
+    "id": "irons_spellbooks:poison_splash",
+    "class": "io.redspace.ironsspellbooks.spells.nature.PoisonSplashSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 10,
+    "originalDefaultMaxLevel": 10,
+    "castType": "LONG",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 40,
+        "castTime": 15
+      },
+      {
+        "level": 2,
+        "cost": 50,
+        "castTime": 15
+      },
+      {
+        "level": 3,
+        "cost": 60,
+        "castTime": 15
+      },
+      {
+        "level": 4,
+        "cost": 70,
+        "castTime": 15
+      },
+      {
+        "level": 5,
+        "cost": 80,
+        "castTime": 15
+      },
+      {
+        "level": 6,
+        "cost": 90,
+        "castTime": 15
+      },
+      {
+        "level": 7,
+        "cost": 100,
+        "castTime": 15
+      },
+      {
+        "level": 8,
+        "cost": 110,
+        "castTime": 15
+      },
+      {
+        "level": 9,
+        "cost": 120,
+        "castTime": 15
+      },
+      {
+        "level": 10,
+        "cost": 130,
+        "castTime": 15
+      }
+    ]
+  },
+  {
+    "id": "irons_spellbooks:root",
+    "class": "io.redspace.ironsspellbooks.spells.nature.RootSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 10,
+    "originalDefaultMaxLevel": 10,
+    "castType": "LONG",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 45,
+        "castTime": 50
+      },
+      {
+        "level": 2,
+        "cost": 48,
+        "castTime": 50
+      },
+      {
+        "level": 3,
+        "cost": 51,
+        "castTime": 50
+      },
+      {
+        "level": 4,
+        "cost": 54,
+        "castTime": 50
+      },
+      {
+        "level": 5,
+        "cost": 57,
+        "castTime": 50
+      },
+      {
+        "level": 6,
+        "cost": 60,
+        "castTime": 50
+      },
+      {
+        "level": 7,
+        "cost": 63,
+        "castTime": 50
+      },
+      {
+        "level": 8,
+        "cost": 66,
+        "castTime": 50
+      },
+      {
+        "level": 9,
+        "cost": 69,
+        "castTime": 50
+      },
+      {
+        "level": 10,
+        "cost": 72,
+        "castTime": 50
+      }
+    ]
+  },
+  {
+    "id": "irons_spellbooks:spider_aspect",
+    "class": "io.redspace.ironsspellbooks.spells.nature.SpiderAspectSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 8,
+    "originalDefaultMaxLevel": 8,
+    "castType": "INSTANT",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 35,
+        "castTime": 0
+      },
+      {
+        "level": 2,
+        "cost": 40,
+        "castTime": 0
+      },
+      {
+        "level": 3,
+        "cost": 45,
+        "castTime": 0
+      },
+      {
+        "level": 4,
+        "cost": 50,
+        "castTime": 0
+      },
+      {
+        "level": 5,
+        "cost": 55,
+        "castTime": 0
+      },
+      {
+        "level": 6,
+        "cost": 60,
+        "castTime": 0
+      },
+      {
+        "level": 7,
+        "cost": 65,
+        "castTime": 0
+      },
+      {
+        "level": 8,
+        "cost": 70,
+        "castTime": 0
+      }
+    ]
+  },
+  {
+    "id": "irons_spellbooks:firefly_swarm",
+    "class": "io.redspace.ironsspellbooks.spells.nature.FireflySwarmSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 10,
+    "originalDefaultMaxLevel": 10,
+    "castType": "LONG",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 40,
+        "castTime": 30
+      },
+      {
+        "level": 2,
+        "cost": 50,
+        "castTime": 30
+      },
+      {
+        "level": 3,
+        "cost": 60,
+        "castTime": 30
+      },
+      {
+        "level": 4,
+        "cost": 70,
+        "castTime": 30
+      },
+      {
+        "level": 5,
+        "cost": 80,
+        "castTime": 30
+      },
+      {
+        "level": 6,
+        "cost": 90,
+        "castTime": 30
+      },
+      {
+        "level": 7,
+        "cost": 100,
+        "castTime": 30
+      },
+      {
+        "level": 8,
+        "cost": 110,
+        "castTime": 30
+      },
+      {
+        "level": 9,
+        "cost": 120,
+        "castTime": 30
+      },
+      {
+        "level": 10,
+        "cost": 130,
+        "castTime": 30
+      }
+    ]
+  },
+  {
+    "id": "irons_spellbooks:oakskin",
+    "class": "io.redspace.ironsspellbooks.spells.nature.OakskinSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 8,
+    "originalDefaultMaxLevel": 8,
+    "castType": "INSTANT",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 25,
+        "castTime": 0
+      },
+      {
+        "level": 2,
+        "cost": 35,
+        "castTime": 0
+      },
+      {
+        "level": 3,
+        "cost": 45,
+        "castTime": 0
+      },
+      {
+        "level": 4,
+        "cost": 55,
+        "castTime": 0
+      },
+      {
+        "level": 5,
+        "cost": 65,
+        "castTime": 0
+      },
+      {
+        "level": 6,
+        "cost": 75,
+        "castTime": 0
+      },
+      {
+        "level": 7,
+        "cost": 85,
+        "castTime": 0
+      },
+      {
+        "level": 8,
+        "cost": 95,
+        "castTime": 0
+      }
+    ]
+  },
+  {
+    "id": "irons_spellbooks:earthquake",
+    "class": "io.redspace.ironsspellbooks.spells.nature.EarthquakeSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 10,
+    "originalDefaultMaxLevel": 10,
+    "castType": "LONG",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 50,
+        "castTime": 40
+      },
+      {
+        "level": 2,
+        "cost": 60,
+        "castTime": 40
+      },
+      {
+        "level": 3,
+        "cost": 70,
+        "castTime": 40
+      },
+      {
+        "level": 4,
+        "cost": 80,
+        "castTime": 40
+      },
+      {
+        "level": 5,
+        "cost": 90,
+        "castTime": 40
+      },
+      {
+        "level": 6,
+        "cost": 100,
+        "castTime": 40
+      },
+      {
+        "level": 7,
+        "cost": 110,
+        "castTime": 40
+      },
+      {
+        "level": 8,
+        "cost": 120,
+        "castTime": 40
+      },
+      {
+        "level": 9,
+        "cost": 130,
+        "castTime": 40
+      },
+      {
+        "level": 10,
+        "cost": 140,
+        "castTime": 40
+      }
+    ]
+  },
+  {
+    "id": "irons_spellbooks:stomp",
+    "class": "io.redspace.ironsspellbooks.spells.nature.StompSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 5,
+    "originalDefaultMaxLevel": 5,
+    "castType": "LONG",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 50,
+        "castTime": 10
+      },
+      {
+        "level": 2,
+        "cost": 60,
+        "castTime": 10
+      },
+      {
+        "level": 3,
+        "cost": 70,
+        "castTime": 10
+      },
+      {
+        "level": 4,
+        "cost": 80,
+        "castTime": 10
+      },
+      {
+        "level": 5,
+        "cost": 90,
+        "castTime": 10
+      }
+    ]
+  },
+  {
+    "id": "irons_spellbooks:gluttony",
+    "class": "io.redspace.ironsspellbooks.spells.nature.GluttonySpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 5,
+    "originalDefaultMaxLevel": 5,
+    "castType": "INSTANT",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 35,
+        "castTime": 0
+      },
+      {
+        "level": 2,
+        "cost": 35,
+        "castTime": 0
+      },
+      {
+        "level": 3,
+        "cost": 35,
+        "castTime": 0
+      },
+      {
+        "level": 4,
+        "cost": 35,
+        "castTime": 0
+      },
+      {
+        "level": 5,
+        "cost": 35,
+        "castTime": 0
+      }
+    ]
+  },
+  {
+    "id": "irons_spellbooks:touch_dig",
+    "class": "io.redspace.ironsspellbooks.spells.nature.TouchDigSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 3,
+    "originalDefaultMaxLevel": 3,
+    "castType": "INSTANT",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 15,
+        "castTime": 0
+      },
+      {
+        "level": 2,
+        "cost": 15,
+        "castTime": 0
+      },
+      {
+        "level": 3,
+        "cost": 15,
+        "castTime": 0
+      }
+    ]
+  },
+  {
+    "id": "irons_spellbooks:abyssal_shroud",
+    "class": "io.redspace.ironsspellbooks.spells.eldritch.AbyssalShroudSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 3,
+    "originalDefaultMaxLevel": 3,
+    "castType": "INSTANT",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 300,
+        "castTime": 0
+      },
+      {
+        "level": 2,
+        "cost": 320,
+        "castTime": 0
+      },
+      {
+        "level": 3,
+        "cost": 340,
+        "castTime": 0
+      }
+    ]
+  },
+  {
+    "id": "irons_spellbooks:sculk_tentacles",
+    "class": "io.redspace.ironsspellbooks.spells.eldritch.SculkTentaclesSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 4,
+    "originalDefaultMaxLevel": 4,
+    "castType": "LONG",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 150,
+        "castTime": 20
+      },
+      {
+        "level": 2,
+        "cost": 200,
+        "castTime": 20
+      },
+      {
+        "level": 3,
+        "cost": 250,
+        "castTime": 20
+      },
+      {
+        "level": 4,
+        "cost": 300,
+        "castTime": 20
+      }
+    ]
+  },
+  {
+    "id": "irons_spellbooks:sonic_boom",
+    "class": "io.redspace.ironsspellbooks.spells.eldritch.SonicBoomSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 3,
+    "originalDefaultMaxLevel": 3,
+    "castType": "LONG",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 110,
+        "castTime": 30
+      },
+      {
+        "level": 2,
+        "cost": 160,
+        "castTime": 30
+      },
+      {
+        "level": 3,
+        "cost": 210,
+        "castTime": 30
+      }
+    ]
+  },
+  {
+    "id": "irons_spellbooks:planar_sight",
+    "class": "io.redspace.ironsspellbooks.spells.eldritch.PlanarSightSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 3,
+    "originalDefaultMaxLevel": 3,
+    "castType": "INSTANT",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 150,
+        "castTime": 0
+      },
+      {
+        "level": 2,
+        "cost": 200,
+        "castTime": 0
+      },
+      {
+        "level": 3,
+        "cost": 250,
+        "castTime": 0
+      }
+    ]
+  },
+  {
+    "id": "irons_spellbooks:telekinesis",
+    "class": "io.redspace.ironsspellbooks.spells.eldritch.TelekinesisSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 5,
+    "originalDefaultMaxLevel": 5,
+    "castType": "CONTINUOUS",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 25,
+        "castTime": 140
+      },
+      {
+        "level": 2,
+        "cost": 25,
+        "castTime": 160
+      },
+      {
+        "level": 3,
+        "cost": 25,
+        "castTime": 180
+      },
+      {
+        "level": 4,
+        "cost": 25,
+        "castTime": 200
+      },
+      {
+        "level": 5,
+        "cost": 25,
+        "castTime": 220
+      }
+    ]
+  },
+  {
+    "id": "irons_spellbooks:eldritch_blast",
+    "class": "io.redspace.ironsspellbooks.spells.eldritch.EldritchBlastSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 5,
+    "originalDefaultMaxLevel": 5,
+    "castType": "INSTANT",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 90,
+        "castTime": 0
+      },
+      {
+        "level": 2,
+        "cost": 105,
+        "castTime": 0
+      },
+      {
+        "level": 3,
+        "cost": 120,
+        "castTime": 0
+      },
+      {
+        "level": 4,
+        "cost": 135,
+        "castTime": 0
+      },
+      {
+        "level": 5,
+        "cost": 150,
+        "castTime": 0
+      }
+    ]
+  },
+  {
+    "id": "irons_spellbooks:pocket_dimension",
+    "class": "io.redspace.ironsspellbooks.spells.eldritch.PocketDimensionSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 1,
+    "originalDefaultMaxLevel": 1,
+    "castType": "LONG",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 300,
+        "castTime": 40
+      }
+    ]
+  },
+  {
+    "id": "somakespells:combustion",
+    "class": "com.somake.somakespells.spells.fire.CombustionSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 3,
+    "originalDefaultMaxLevel": 3,
+    "castType": "INSTANT",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 50,
+        "castTime": 0
+      },
+      {
+        "level": 2,
+        "cost": 75,
+        "castTime": 0
+      },
+      {
+        "level": 3,
+        "cost": 100,
+        "castTime": 0
+      }
+    ]
+  },
+  {
+    "id": "somakespells:ritual_flame",
+    "class": "com.somake.somakespells.spells.fire.RitualFlameSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 1,
+    "originalDefaultMaxLevel": 1,
+    "castType": "INSTANT",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 8,
+        "castTime": 0
+      }
+    ]
+  },
+  {
+    "id": "somakespells:damned_demomans",
+    "class": "com.somake.somakespells.spells.fire.DamnedDemomansSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 5,
+    "originalDefaultMaxLevel": 5,
+    "castType": "INSTANT",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 50,
+        "castTime": 0
+      },
+      {
+        "level": 2,
+        "cost": 70,
+        "castTime": 0
+      },
+      {
+        "level": 3,
+        "cost": 90,
+        "castTime": 0
+      },
+      {
+        "level": 4,
+        "cost": 110,
+        "castTime": 0
+      },
+      {
+        "level": 5,
+        "cost": 130,
+        "castTime": 0
+      }
+    ]
+  },
+  {
+    "id": "somakespells:eruption",
+    "class": "com.somake.somakespells.spells.fire.EruptionSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 5,
+    "originalDefaultMaxLevel": 5,
+    "castType": "LONG",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 60,
+        "castTime": 20
+      },
+      {
+        "level": 2,
+        "cost": 80,
+        "castTime": 20
+      },
+      {
+        "level": 3,
+        "cost": 100,
+        "castTime": 20
+      },
+      {
+        "level": 4,
+        "cost": 120,
+        "castTime": 20
+      },
+      {
+        "level": 5,
+        "cost": 140,
+        "castTime": 20
+      }
+    ]
+  },
+  {
+    "id": "somakespells:fire_blast",
+    "class": "com.somake.somakespells.spells.fire.FireBlastSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 10,
+    "originalDefaultMaxLevel": 10,
+    "castType": "INSTANT",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 10,
+        "castTime": 0
+      },
+      {
+        "level": 2,
+        "cost": 12,
+        "castTime": 0
+      },
+      {
+        "level": 3,
+        "cost": 14,
+        "castTime": 0
+      },
+      {
+        "level": 4,
+        "cost": 16,
+        "castTime": 0
+      },
+      {
+        "level": 5,
+        "cost": 18,
+        "castTime": 0
+      },
+      {
+        "level": 6,
+        "cost": 20,
+        "castTime": 0
+      },
+      {
+        "level": 7,
+        "cost": 22,
+        "castTime": 0
+      },
+      {
+        "level": 8,
+        "cost": 24,
+        "castTime": 0
+      },
+      {
+        "level": 9,
+        "cost": 26,
+        "castTime": 0
+      },
+      {
+        "level": 10,
+        "cost": 28,
+        "castTime": 0
+      }
+    ]
+  },
+  {
+    "id": "somakespells:firestorm_vortex",
+    "class": "com.somake.somakespells.spells.fire.FirestormVortexSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 5,
+    "originalDefaultMaxLevel": 5,
+    "castType": "LONG",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 55,
+        "castTime": 20
+      },
+      {
+        "level": 2,
+        "cost": 73,
+        "castTime": 20
+      },
+      {
+        "level": 3,
+        "cost": 91,
+        "castTime": 20
+      },
+      {
+        "level": 4,
+        "cost": 109,
+        "castTime": 20
+      },
+      {
+        "level": 5,
+        "cost": 127,
+        "castTime": 20
+      }
+    ]
+  },
+  {
+    "id": "somakespells:pumpkin_bomb",
+    "class": "com.somake.somakespells.spells.fire.PumpkinBombSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 5,
+    "originalDefaultMaxLevel": 5,
+    "castType": "LONG",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 20,
+        "castTime": 30
+      },
+      {
+        "level": 2,
+        "cost": 30,
+        "castTime": 30
+      },
+      {
+        "level": 3,
+        "cost": 40,
+        "castTime": 30
+      },
+      {
+        "level": 4,
+        "cost": 50,
+        "castTime": 30
+      },
+      {
+        "level": 5,
+        "cost": 60,
+        "castTime": 30
+      }
+    ]
+  },
+  {
+    "id": "somakespells:ignis_shield",
+    "class": "com.somake.somakespells.spells.fire.IgnisShieldSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 5,
+    "originalDefaultMaxLevel": 5,
+    "castType": "INSTANT",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 50,
+        "castTime": 0
+      },
+      {
+        "level": 2,
+        "cost": 70,
+        "castTime": 0
+      },
+      {
+        "level": 3,
+        "cost": 90,
+        "castTime": 0
+      },
+      {
+        "level": 4,
+        "cost": 110,
+        "castTime": 0
+      },
+      {
+        "level": 5,
+        "cost": 130,
+        "castTime": 0
+      }
+    ]
+  },
+  {
+    "id": "somakespells:incinerator_slash",
+    "class": "com.somake.somakespells.spells.fire.IncineratorSlashSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 5,
+    "originalDefaultMaxLevel": 5,
+    "castType": "INSTANT",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 75,
+        "castTime": 0
+      },
+      {
+        "level": 2,
+        "cost": 100,
+        "castTime": 0
+      },
+      {
+        "level": 3,
+        "cost": 125,
+        "castTime": 0
+      },
+      {
+        "level": 4,
+        "cost": 150,
+        "castTime": 0
+      },
+      {
+        "level": 5,
+        "cost": 175,
+        "castTime": 0
+      }
+    ]
+  },
+  {
+    "id": "somakespells:abyssal_burn",
+    "class": "com.somake.somakespells.spells.fire.AbyssalBurnSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 10,
+    "originalDefaultMaxLevel": 10,
+    "castType": "LONG",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 50,
+        "castTime": 30
+      },
+      {
+        "level": 2,
+        "cost": 65,
+        "castTime": 30
+      },
+      {
+        "level": 3,
+        "cost": 80,
+        "castTime": 30
+      },
+      {
+        "level": 4,
+        "cost": 95,
+        "castTime": 30
+      },
+      {
+        "level": 5,
+        "cost": 110,
+        "castTime": 30
+      },
+      {
+        "level": 6,
+        "cost": 125,
+        "castTime": 30
+      },
+      {
+        "level": 7,
+        "cost": 140,
+        "castTime": 30
+      },
+      {
+        "level": 8,
+        "cost": 155,
+        "castTime": 30
+      },
+      {
+        "level": 9,
+        "cost": 170,
+        "castTime": 30
+      },
+      {
+        "level": 10,
+        "cost": 185,
+        "castTime": 30
+      }
+    ]
+  },
+  {
+    "id": "somakespells:fire_orbs",
+    "class": "com.somake.somakespells.spells.fire.FireOrbsSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 8,
+    "originalDefaultMaxLevel": 8,
+    "castType": "LONG",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 30,
+        "castTime": 5
+      },
+      {
+        "level": 2,
+        "cost": 35,
+        "castTime": 5
+      },
+      {
+        "level": 3,
+        "cost": 40,
+        "castTime": 5
+      },
+      {
+        "level": 4,
+        "cost": 45,
+        "castTime": 5
+      },
+      {
+        "level": 5,
+        "cost": 50,
+        "castTime": 5
+      },
+      {
+        "level": 6,
+        "cost": 55,
+        "castTime": 5
+      },
+      {
+        "level": 7,
+        "cost": 60,
+        "castTime": 5
+      },
+      {
+        "level": 8,
+        "cost": 65,
+        "castTime": 5
+      }
+    ]
+  },
+  {
+    "id": "somakespells:abyssal_orbs",
+    "class": "com.somake.somakespells.spells.ender.AbyssalOrbsSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 8,
+    "originalDefaultMaxLevel": 8,
+    "castType": "LONG",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 30,
+        "castTime": 40
+      },
+      {
+        "level": 2,
+        "cost": 35,
+        "castTime": 40
+      },
+      {
+        "level": 3,
+        "cost": 40,
+        "castTime": 40
+      },
+      {
+        "level": 4,
+        "cost": 45,
+        "castTime": 40
+      },
+      {
+        "level": 5,
+        "cost": 50,
+        "castTime": 40
+      },
+      {
+        "level": 6,
+        "cost": 55,
+        "castTime": 40
+      },
+      {
+        "level": 7,
+        "cost": 60,
+        "castTime": 40
+      },
+      {
+        "level": 8,
+        "cost": 65,
+        "castTime": 40
+      }
+    ]
+  },
+  {
+    "id": "somakespells:apocalyptic_burst",
+    "class": "com.somake.somakespells.spells.fire.ApocalypticBurstSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 10,
+    "originalDefaultMaxLevel": 10,
+    "castType": "LONG",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 100,
+        "castTime": 60
+      },
+      {
+        "level": 2,
+        "cost": 120,
+        "castTime": 60
+      },
+      {
+        "level": 3,
+        "cost": 140,
+        "castTime": 60
+      },
+      {
+        "level": 4,
+        "cost": 160,
+        "castTime": 60
+      },
+      {
+        "level": 5,
+        "cost": 180,
+        "castTime": 60
+      },
+      {
+        "level": 6,
+        "cost": 200,
+        "castTime": 60
+      },
+      {
+        "level": 7,
+        "cost": 220,
+        "castTime": 60
+      },
+      {
+        "level": 8,
+        "cost": 240,
+        "castTime": 60
+      },
+      {
+        "level": 9,
+        "cost": 260,
+        "castTime": 60
+      },
+      {
+        "level": 10,
+        "cost": 280,
+        "castTime": 60
+      }
+    ]
+  },
+  {
+    "id": "somakespells:earthbound",
+    "class": "com.somake.somakespells.spells.geo.EarthboundSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 3,
+    "originalDefaultMaxLevel": 3,
+    "castType": "INSTANT",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 50,
+        "castTime": 0
+      },
+      {
+        "level": 2,
+        "cost": 75,
+        "castTime": 0
+      },
+      {
+        "level": 3,
+        "cost": 100,
+        "castTime": 0
+      }
+    ]
+  },
+  {
+    "id": "somakespells:submerge",
+    "class": "com.somake.somakespells.spells.aqua.SubmergeSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 3,
+    "originalDefaultMaxLevel": 3,
+    "castType": "INSTANT",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 50,
+        "castTime": 0
+      },
+      {
+        "level": 2,
+        "cost": 75,
+        "castTime": 0
+      },
+      {
+        "level": 3,
+        "cost": 100,
+        "castTime": 0
+      }
+    ]
+  },
+  {
+    "id": "somakespells:tidal_grasp",
+    "class": "com.somake.somakespells.spells.aqua.TidalGraspSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 6,
+    "originalDefaultMaxLevel": 6,
+    "castType": "LONG",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 40,
+        "castTime": 15
+      },
+      {
+        "level": 2,
+        "cost": 45,
+        "castTime": 15
+      },
+      {
+        "level": 3,
+        "cost": 50,
+        "castTime": 15
+      },
+      {
+        "level": 4,
+        "cost": 55,
+        "castTime": 15
+      },
+      {
+        "level": 5,
+        "cost": 60,
+        "castTime": 15
+      },
+      {
+        "level": 6,
+        "cost": 65,
+        "castTime": 15
+      }
+    ]
+  },
+  {
+    "id": "somakespells:tsunami",
+    "class": "com.somake.somakespells.spells.aqua.TsunamiSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 5,
+    "originalDefaultMaxLevel": 5,
+    "castType": "LONG",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 80,
+        "castTime": 40
+      },
+      {
+        "level": 2,
+        "cost": 90,
+        "castTime": 40
+      },
+      {
+        "level": 3,
+        "cost": 100,
+        "castTime": 40
+      },
+      {
+        "level": 4,
+        "cost": 110,
+        "castTime": 40
+      },
+      {
+        "level": 5,
+        "cost": 120,
+        "castTime": 40
+      }
+    ]
+  },
+  {
+    "id": "somakespells:tidal_dash",
+    "class": "com.somake.somakespells.spells.aqua.TidalDashSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 6,
+    "originalDefaultMaxLevel": 6,
+    "castType": "LONG",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 40,
+        "castTime": 15
+      },
+      {
+        "level": 2,
+        "cost": 45,
+        "castTime": 15
+      },
+      {
+        "level": 3,
+        "cost": 50,
+        "castTime": 15
+      },
+      {
+        "level": 4,
+        "cost": 55,
+        "castTime": 15
+      },
+      {
+        "level": 5,
+        "cost": 60,
+        "castTime": 15
+      },
+      {
+        "level": 6,
+        "cost": 65,
+        "castTime": 15
+      }
+    ]
+  },
+  {
+    "id": "somakespells:thunder_cloud",
+    "class": "com.somake.somakespells.spells.aqua.ThunderCloudSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 10,
+    "originalDefaultMaxLevel": 10,
+    "castType": "CONTINUOUS",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 50,
+        "castTime": 100
+      },
+      {
+        "level": 2,
+        "cost": 60,
+        "castTime": 100
+      },
+      {
+        "level": 3,
+        "cost": 70,
+        "castTime": 100
+      },
+      {
+        "level": 4,
+        "cost": 80,
+        "castTime": 100
+      },
+      {
+        "level": 5,
+        "cost": 90,
+        "castTime": 100
+      },
+      {
+        "level": 6,
+        "cost": 100,
+        "castTime": 100
+      },
+      {
+        "level": 7,
+        "cost": 110,
+        "castTime": 100
+      },
+      {
+        "level": 8,
+        "cost": 120,
+        "castTime": 100
+      },
+      {
+        "level": 9,
+        "cost": 130,
+        "castTime": 100
+      },
+      {
+        "level": 10,
+        "cost": 140,
+        "castTime": 100
+      }
+    ]
+  },
+  {
+    "id": "somakespells:water_control",
+    "class": "com.somake.somakespells.spells.aqua.WaterControlSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 5,
+    "originalDefaultMaxLevel": 5,
+    "castType": "LONG",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 35,
+        "castTime": 20
+      },
+      {
+        "level": 2,
+        "cost": 40,
+        "castTime": 20
+      },
+      {
+        "level": 3,
+        "cost": 45,
+        "castTime": 20
+      },
+      {
+        "level": 4,
+        "cost": 50,
+        "castTime": 20
+      },
+      {
+        "level": 5,
+        "cost": 55,
+        "castTime": 20
+      }
+    ]
+  },
+  {
+    "id": "somakespells:water_spear",
+    "class": "com.somake.somakespells.spells.aqua.WaterSpearSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 10,
+    "originalDefaultMaxLevel": 10,
+    "castType": "LONG",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 20,
+        "castTime": 10
+      },
+      {
+        "level": 2,
+        "cost": 25,
+        "castTime": 10
+      },
+      {
+        "level": 3,
+        "cost": 30,
+        "castTime": 10
+      },
+      {
+        "level": 4,
+        "cost": 35,
+        "castTime": 10
+      },
+      {
+        "level": 5,
+        "cost": 40,
+        "castTime": 10
+      },
+      {
+        "level": 6,
+        "cost": 45,
+        "castTime": 10
+      },
+      {
+        "level": 7,
+        "cost": 50,
+        "castTime": 10
+      },
+      {
+        "level": 8,
+        "cost": 55,
+        "castTime": 10
+      },
+      {
+        "level": 9,
+        "cost": 60,
+        "castTime": 10
+      },
+      {
+        "level": 10,
+        "cost": 65,
+        "castTime": 10
+      }
+    ]
+  },
+  {
+    "id": "somakespells:hydro_slash",
+    "class": "com.somake.somakespells.spells.aqua.HydroSlashSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 10,
+    "originalDefaultMaxLevel": 10,
+    "castType": "INSTANT",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 25,
+        "castTime": 0
+      },
+      {
+        "level": 2,
+        "cost": 30,
+        "castTime": 0
+      },
+      {
+        "level": 3,
+        "cost": 35,
+        "castTime": 0
+      },
+      {
+        "level": 4,
+        "cost": 40,
+        "castTime": 0
+      },
+      {
+        "level": 5,
+        "cost": 45,
+        "castTime": 0
+      },
+      {
+        "level": 6,
+        "cost": 50,
+        "castTime": 0
+      },
+      {
+        "level": 7,
+        "cost": 55,
+        "castTime": 0
+      },
+      {
+        "level": 8,
+        "cost": 60,
+        "castTime": 0
+      },
+      {
+        "level": 9,
+        "cost": 65,
+        "castTime": 0
+      },
+      {
+        "level": 10,
+        "cost": 70,
+        "castTime": 0
+      }
+    ]
+  },
+  {
+    "id": "somakespells:sea_serpent",
+    "class": "com.somake.somakespells.spells.aqua.SeaSerpentSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 5,
+    "originalDefaultMaxLevel": 5,
+    "castType": "LONG",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 50,
+        "castTime": 30
+      },
+      {
+        "level": 2,
+        "cost": 55,
+        "castTime": 30
+      },
+      {
+        "level": 3,
+        "cost": 60,
+        "castTime": 30
+      },
+      {
+        "level": 4,
+        "cost": 65,
+        "castTime": 30
+      },
+      {
+        "level": 5,
+        "cost": 70,
+        "castTime": 30
+      }
+    ]
+  },
+  {
+    "id": "somakespells:sea_serpent_jet",
+    "class": "com.somake.somakespells.spells.aqua.SeaSerpentJetSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 5,
+    "originalDefaultMaxLevel": 5,
+    "castType": "LONG",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 40,
+        "castTime": 20
+      },
+      {
+        "level": 2,
+        "cost": 45,
+        "castTime": 20
+      },
+      {
+        "level": 3,
+        "cost": 50,
+        "castTime": 20
+      },
+      {
+        "level": 4,
+        "cost": 55,
+        "castTime": 20
+      },
+      {
+        "level": 5,
+        "cost": 60,
+        "castTime": 20
+      }
+    ]
+  },
+  {
+    "id": "somakespells:storm_aura",
+    "class": "com.somake.somakespells.spells.aqua.StormAuraSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 5,
+    "originalDefaultMaxLevel": 5,
+    "castType": "LONG",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 50,
+        "castTime": 100
+      },
+      {
+        "level": 2,
+        "cost": 60,
+        "castTime": 100
+      },
+      {
+        "level": 3,
+        "cost": 70,
+        "castTime": 100
+      },
+      {
+        "level": 4,
+        "cost": 80,
+        "castTime": 100
+      },
+      {
+        "level": 5,
+        "cost": 90,
+        "castTime": 100
+      }
+    ]
+  },
+  {
+    "id": "somakespells:water_ball",
+    "class": "com.somake.somakespells.spells.aqua.WaterBallSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 5,
+    "originalDefaultMaxLevel": 5,
+    "castType": "LONG",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 50,
+        "castTime": 40
+      },
+      {
+        "level": 2,
+        "cost": 60,
+        "castTime": 40
+      },
+      {
+        "level": 3,
+        "cost": 70,
+        "castTime": 40
+      },
+      {
+        "level": 4,
+        "cost": 80,
+        "castTime": 40
+      },
+      {
+        "level": 5,
+        "cost": 90,
+        "castTime": 40
+      }
+    ]
+  },
+  {
+    "id": "somakespells:summon_drowned",
+    "class": "com.somake.somakespells.spells.aqua.SummonDrownedSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 10,
+    "originalDefaultMaxLevel": 10,
+    "castType": "LONG",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 50,
+        "castTime": 20
+      },
+      {
+        "level": 2,
+        "cost": 60,
+        "castTime": 20
+      },
+      {
+        "level": 3,
+        "cost": 70,
+        "castTime": 20
+      },
+      {
+        "level": 4,
+        "cost": 80,
+        "castTime": 20
+      },
+      {
+        "level": 5,
+        "cost": 90,
+        "castTime": 20
+      },
+      {
+        "level": 6,
+        "cost": 100,
+        "castTime": 20
+      },
+      {
+        "level": 7,
+        "cost": 110,
+        "castTime": 20
+      },
+      {
+        "level": 8,
+        "cost": 120,
+        "castTime": 20
+      },
+      {
+        "level": 9,
+        "cost": 130,
+        "castTime": 20
+      },
+      {
+        "level": 10,
+        "cost": 140,
+        "castTime": 20
+      }
+    ]
+  },
+  {
+    "id": "somakespells:lightning_spear",
+    "class": "com.somake.somakespells.spells.lightning.LightningSpearSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 10,
+    "originalDefaultMaxLevel": 10,
+    "castType": "LONG",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 40,
+        "castTime": 15
+      },
+      {
+        "level": 2,
+        "cost": 45,
+        "castTime": 15
+      },
+      {
+        "level": 3,
+        "cost": 50,
+        "castTime": 15
+      },
+      {
+        "level": 4,
+        "cost": 55,
+        "castTime": 15
+      },
+      {
+        "level": 5,
+        "cost": 60,
+        "castTime": 15
+      },
+      {
+        "level": 6,
+        "cost": 65,
+        "castTime": 15
+      },
+      {
+        "level": 7,
+        "cost": 70,
+        "castTime": 15
+      },
+      {
+        "level": 8,
+        "cost": 75,
+        "castTime": 15
+      },
+      {
+        "level": 9,
+        "cost": 80,
+        "castTime": 15
+      },
+      {
+        "level": 10,
+        "cost": 85,
+        "castTime": 15
+      }
+    ]
+  },
+  {
+    "id": "somakespells:ender_corruption",
+    "class": "com.somake.somakespells.spells.ender.EnderCorruptionSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 3,
+    "originalDefaultMaxLevel": 3,
+    "castType": "INSTANT",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 50,
+        "castTime": 0
+      },
+      {
+        "level": 2,
+        "cost": 75,
+        "castTime": 0
+      },
+      {
+        "level": 3,
+        "cost": 100,
+        "castTime": 0
+      }
+    ]
+  },
+  {
+    "id": "somakespells:phantom_barrage",
+    "class": "com.somake.somakespells.spells.symmetry.PhantomBarrageSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 10,
+    "originalDefaultMaxLevel": 10,
+    "castType": "INSTANT",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 25,
+        "castTime": 0
+      },
+      {
+        "level": 2,
+        "cost": 30,
+        "castTime": 0
+      },
+      {
+        "level": 3,
+        "cost": 35,
+        "castTime": 0
+      },
+      {
+        "level": 4,
+        "cost": 40,
+        "castTime": 0
+      },
+      {
+        "level": 5,
+        "cost": 45,
+        "castTime": 0
+      },
+      {
+        "level": 6,
+        "cost": 50,
+        "castTime": 0
+      },
+      {
+        "level": 7,
+        "cost": 55,
+        "castTime": 0
+      },
+      {
+        "level": 8,
+        "cost": 60,
+        "castTime": 0
+      },
+      {
+        "level": 9,
+        "cost": 65,
+        "castTime": 0
+      },
+      {
+        "level": 10,
+        "cost": 70,
+        "castTime": 0
+      }
+    ]
+  },
+  {
+    "id": "somakespells:overgrowth",
+    "class": "com.somake.somakespells.spells.nature.OvergrowthSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 3,
+    "originalDefaultMaxLevel": 3,
+    "castType": "INSTANT",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 50,
+        "castTime": 0
+      },
+      {
+        "level": 2,
+        "cost": 75,
+        "castTime": 0
+      },
+      {
+        "level": 3,
+        "cost": 100,
+        "castTime": 0
+      }
+    ]
+  },
+  {
+    "id": "somakespells:permafrost",
+    "class": "com.somake.somakespells.spells.ice.PermafrostSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 3,
+    "originalDefaultMaxLevel": 3,
+    "castType": "INSTANT",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 50,
+        "castTime": 0
+      },
+      {
+        "level": 2,
+        "cost": 75,
+        "castTime": 0
+      },
+      {
+        "level": 3,
+        "cost": 100,
+        "castTime": 0
+      }
+    ]
+  },
+  {
+    "id": "somakespells:blessing",
+    "class": "com.somake.somakespells.spells.holy.BlessingSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 3,
+    "originalDefaultMaxLevel": 3,
+    "castType": "INSTANT",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 50,
+        "castTime": 0
+      },
+      {
+        "level": 2,
+        "cost": 75,
+        "castTime": 0
+      },
+      {
+        "level": 3,
+        "cost": 100,
+        "castTime": 0
+      }
+    ]
+  },
+  {
+    "id": "somakespells:custodia_caeli",
+    "class": "com.somake.somakespells.spells.holy.CustodiaCaeliSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 5,
+    "originalDefaultMaxLevel": 5,
+    "castType": "LONG",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 150,
+        "castTime": 45
+      },
+      {
+        "level": 2,
+        "cost": 150,
+        "castTime": 45
+      },
+      {
+        "level": 3,
+        "cost": 150,
+        "castTime": 45
+      },
+      {
+        "level": 4,
+        "cost": 150,
+        "castTime": 45
+      },
+      {
+        "level": 5,
+        "cost": 150,
+        "castTime": 45
+      }
+    ]
+  },
+  {
+    "id": "somakespells:sovereign_armory",
+    "class": "com.somake.somakespells.spells.holy.SovereignArmorySpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 8,
+    "originalDefaultMaxLevel": 8,
+    "castType": "LONG",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 50,
+        "castTime": 20
+      },
+      {
+        "level": 2,
+        "cost": 58,
+        "castTime": 20
+      },
+      {
+        "level": 3,
+        "cost": 66,
+        "castTime": 20
+      },
+      {
+        "level": 4,
+        "cost": 74,
+        "castTime": 20
+      },
+      {
+        "level": 5,
+        "cost": 82,
+        "castTime": 20
+      },
+      {
+        "level": 6,
+        "cost": 90,
+        "castTime": 20
+      },
+      {
+        "level": 7,
+        "cost": 98,
+        "castTime": 20
+      },
+      {
+        "level": 8,
+        "cost": 106,
+        "castTime": 20
+      }
+    ]
+  },
+  {
+    "id": "somakespells:blessed_connection",
+    "class": "com.somake.somakespells.spells.holy.BlessedConnectionSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 5,
+    "originalDefaultMaxLevel": 5,
+    "castType": "LONG",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 45,
+        "castTime": 15
+      },
+      {
+        "level": 2,
+        "cost": 55,
+        "castTime": 15
+      },
+      {
+        "level": 3,
+        "cost": 65,
+        "castTime": 15
+      },
+      {
+        "level": 4,
+        "cost": 75,
+        "castTime": 15
+      },
+      {
+        "level": 5,
+        "cost": 85,
+        "castTime": 15
+      }
+    ]
+  },
+  {
+    "id": "somakespells:guardian_connection",
+    "class": "com.somake.somakespells.spells.holy.GuardianConnectionSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 5,
+    "originalDefaultMaxLevel": 5,
+    "castType": "LONG",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 60,
+        "castTime": 20
+      },
+      {
+        "level": 2,
+        "cost": 75,
+        "castTime": 20
+      },
+      {
+        "level": 3,
+        "cost": 90,
+        "castTime": 20
+      },
+      {
+        "level": 4,
+        "cost": 105,
+        "castTime": 20
+      },
+      {
+        "level": 5,
+        "cost": 120,
+        "castTime": 20
+      }
+    ]
+  },
+  {
+    "id": "somakespells:cursed_connection",
+    "class": "com.somake.somakespells.spells.blood.CursedConnectionSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 5,
+    "originalDefaultMaxLevel": 5,
+    "castType": "LONG",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 45,
+        "castTime": 15
+      },
+      {
+        "level": 2,
+        "cost": 55,
+        "castTime": 15
+      },
+      {
+        "level": 3,
+        "cost": 65,
+        "castTime": 15
+      },
+      {
+        "level": 4,
+        "cost": 75,
+        "castTime": 15
+      },
+      {
+        "level": 5,
+        "cost": 85,
+        "castTime": 15
+      }
+    ]
+  },
+  {
+    "id": "somakespells:blood_rush",
+    "class": "com.somake.somakespells.spells.blood.BloodRushSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 3,
+    "originalDefaultMaxLevel": 3,
+    "castType": "INSTANT",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 50,
+        "castTime": 0
+      },
+      {
+        "level": 2,
+        "cost": 75,
+        "castTime": 0
+      },
+      {
+        "level": 3,
+        "cost": 100,
+        "castTime": 0
+      }
+    ]
+  },
+  {
+    "id": "somakespells:blood_cut",
+    "class": "com.somake.somakespells.spells.blood.BloodCutSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 5,
+    "originalDefaultMaxLevel": 5,
+    "castType": "INSTANT",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 50,
+        "castTime": 0
+      },
+      {
+        "level": 2,
+        "cost": 60,
+        "castTime": 0
+      },
+      {
+        "level": 3,
+        "cost": 70,
+        "castTime": 0
+      },
+      {
+        "level": 4,
+        "cost": 80,
+        "castTime": 0
+      },
+      {
+        "level": 5,
+        "cost": 90,
+        "castTime": 0
+      }
+    ]
+  },
+  {
+    "id": "somakespells:bloody_legacy",
+    "class": "com.somake.somakespells.spells.blood.BloodyLegacySpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 5,
+    "originalDefaultMaxLevel": 5,
+    "castType": "LONG",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 40,
+        "castTime": 16
+      },
+      {
+        "level": 2,
+        "cost": 48,
+        "castTime": 16
+      },
+      {
+        "level": 3,
+        "cost": 56,
+        "castTime": 16
+      },
+      {
+        "level": 4,
+        "cost": 64,
+        "castTime": 16
+      },
+      {
+        "level": 5,
+        "cost": 72,
+        "castTime": 16
+      }
+    ]
+  },
+  {
+    "id": "somakespells:bloodmark",
+    "class": "com.somake.somakespells.spells.blood.BloodmarkSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 5,
+    "originalDefaultMaxLevel": 5,
+    "castType": "INSTANT",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 18,
+        "castTime": 0
+      },
+      {
+        "level": 2,
+        "cost": 22,
+        "castTime": 0
+      },
+      {
+        "level": 3,
+        "cost": 26,
+        "castTime": 0
+      },
+      {
+        "level": 4,
+        "cost": 30,
+        "castTime": 0
+      },
+      {
+        "level": 5,
+        "cost": 34,
+        "castTime": 0
+      }
+    ]
+  },
+  {
+    "id": "somakespells:fragmented_requiem",
+    "class": "com.somake.somakespells.spells.blood.FragmentedRequiemSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 5,
+    "originalDefaultMaxLevel": 5,
+    "castType": "LONG",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 40,
+        "castTime": 15
+      },
+      {
+        "level": 2,
+        "cost": 46,
+        "castTime": 15
+      },
+      {
+        "level": 3,
+        "cost": 52,
+        "castTime": 15
+      },
+      {
+        "level": 4,
+        "cost": 58,
+        "castTime": 15
+      },
+      {
+        "level": 5,
+        "cost": 64,
+        "castTime": 15
+      }
+    ]
+  },
+  {
+    "id": "somakespells:rose_secret",
+    "class": "com.somake.somakespells.spells.blood.RoseSecretSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 5,
+    "originalDefaultMaxLevel": 5,
+    "castType": "INSTANT",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 120,
+        "castTime": 0
+      },
+      {
+        "level": 2,
+        "cost": 135,
+        "castTime": 0
+      },
+      {
+        "level": 3,
+        "cost": 150,
+        "castTime": 0
+      },
+      {
+        "level": 4,
+        "cost": 165,
+        "castTime": 0
+      },
+      {
+        "level": 5,
+        "cost": 180,
+        "castTime": 0
+      }
+    ]
+  },
+  {
+    "id": "somakespells:bloodbound_blade",
+    "class": "com.somake.somakespells.spells.blood.BloodboundBladeSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 5,
+    "originalDefaultMaxLevel": 5,
+    "castType": "LONG",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 35,
+        "castTime": 8
+      },
+      {
+        "level": 2,
+        "cost": 40,
+        "castTime": 8
+      },
+      {
+        "level": 3,
+        "cost": 45,
+        "castTime": 8
+      },
+      {
+        "level": 4,
+        "cost": 50,
+        "castTime": 8
+      },
+      {
+        "level": 5,
+        "cost": 55,
+        "castTime": 8
+      }
+    ]
+  },
+  {
+    "id": "somakespells:withered_rose_vortex",
+    "class": "com.somake.somakespells.spells.blood.WitheredRoseVortexSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 5,
+    "originalDefaultMaxLevel": 5,
+    "castType": "LONG",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 70,
+        "castTime": 28
+      },
+      {
+        "level": 2,
+        "cost": 86,
+        "castTime": 28
+      },
+      {
+        "level": 3,
+        "cost": 102,
+        "castTime": 28
+      },
+      {
+        "level": 4,
+        "cost": 118,
+        "castTime": 28
+      },
+      {
+        "level": 5,
+        "cost": 134,
+        "castTime": 28
+      }
+    ]
+  },
+  {
+    "id": "somakespells:funeral_bloom",
+    "class": "com.somake.somakespells.spells.blood.FuneralBloomSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 5,
+    "originalDefaultMaxLevel": 5,
+    "castType": "LONG",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 110,
+        "castTime": 42
+      },
+      {
+        "level": 2,
+        "cost": 134,
+        "castTime": 42
+      },
+      {
+        "level": 3,
+        "cost": 158,
+        "castTime": 42
+      },
+      {
+        "level": 4,
+        "cost": 182,
+        "castTime": 42
+      },
+      {
+        "level": 5,
+        "cost": 206,
+        "castTime": 42
+      }
+    ]
+  },
+  {
+    "id": "somakespells:eldritch_gambit",
+    "class": "com.somake.somakespells.spells.eldritch.EldritchGambitSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 3,
+    "originalDefaultMaxLevel": 3,
+    "castType": "INSTANT",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 50,
+        "castTime": 0
+      },
+      {
+        "level": 2,
+        "cost": 75,
+        "castTime": 0
+      },
+      {
+        "level": 3,
+        "cost": 100,
+        "castTime": 0
+      }
+    ]
+  },
+  {
+    "id": "somakespells:chain_connection",
+    "class": "com.somake.somakespells.spells.evocation.ChainConnectionSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 5,
+    "originalDefaultMaxLevel": 5,
+    "castType": "LONG",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 50,
+        "castTime": 15
+      },
+      {
+        "level": 2,
+        "cost": 60,
+        "castTime": 15
+      },
+      {
+        "level": 3,
+        "cost": 70,
+        "castTime": 15
+      },
+      {
+        "level": 4,
+        "cost": 80,
+        "castTime": 15
+      },
+      {
+        "level": 5,
+        "cost": 90,
+        "castTime": 15
+      }
+    ]
+  },
+  {
+    "id": "somakespells:evocation_fortitude",
+    "class": "com.somake.somakespells.spells.evocation.EvocationFortitudeSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 3,
+    "originalDefaultMaxLevel": 3,
+    "castType": "INSTANT",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 50,
+        "castTime": 0
+      },
+      {
+        "level": 2,
+        "cost": 75,
+        "castTime": 0
+      },
+      {
+        "level": 3,
+        "cost": 100,
+        "castTime": 0
+      }
+    ]
+  },
+  {
+    "id": "somakespells:reverberation",
+    "class": "com.somake.somakespells.spells.sound.ReverberationSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 3,
+    "originalDefaultMaxLevel": 3,
+    "castType": "INSTANT",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 50,
+        "castTime": 0
+      },
+      {
+        "level": 2,
+        "cost": 75,
+        "castTime": 0
+      },
+      {
+        "level": 3,
+        "cost": 100,
+        "castTime": 0
+      }
+    ]
+  },
+  {
+    "id": "somakespells:slumber_melody",
+    "class": "com.somake.somakespells.spells.sound.SlumberMelodySpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 5,
+    "originalDefaultMaxLevel": 5,
+    "castType": "LONG",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 25,
+        "castTime": 40
+      },
+      {
+        "level": 2,
+        "cost": 35,
+        "castTime": 40
+      },
+      {
+        "level": 3,
+        "cost": 45,
+        "castTime": 40
+      },
+      {
+        "level": 4,
+        "cost": 55,
+        "castTime": 40
+      },
+      {
+        "level": 5,
+        "cost": 65,
+        "castTime": 40
+      }
+    ]
+  },
+  {
+    "id": "somakespells:resonant_pulse",
+    "class": "com.somake.somakespells.spells.sound.ResonantPulseSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 5,
+    "originalDefaultMaxLevel": 5,
+    "castType": "INSTANT",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 20,
+        "castTime": 0
+      },
+      {
+        "level": 2,
+        "cost": 25,
+        "castTime": 0
+      },
+      {
+        "level": 3,
+        "cost": 30,
+        "castTime": 0
+      },
+      {
+        "level": 4,
+        "cost": 35,
+        "castTime": 0
+      },
+      {
+        "level": 5,
+        "cost": 40,
+        "castTime": 0
+      }
+    ]
+  },
+  {
+    "id": "somakespells:ram_tchum",
+    "class": "com.somake.somakespells.spells.sound.RamTchumSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 5,
+    "originalDefaultMaxLevel": 5,
+    "castType": "LONG",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 30,
+        "castTime": 6
+      },
+      {
+        "level": 2,
+        "cost": 40,
+        "castTime": 6
+      },
+      {
+        "level": 3,
+        "cost": 50,
+        "castTime": 6
+      },
+      {
+        "level": 4,
+        "cost": 60,
+        "castTime": 6
+      },
+      {
+        "level": 5,
+        "cost": 70,
+        "castTime": 6
+      }
+    ]
+  },
+  {
+    "id": "somakespells:jingle_bell",
+    "class": "com.somake.somakespells.spells.sound.JingleBellSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 5,
+    "originalDefaultMaxLevel": 5,
+    "castType": "LONG",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 34,
+        "castTime": 10
+      },
+      {
+        "level": 2,
+        "cost": 42,
+        "castTime": 10
+      },
+      {
+        "level": 3,
+        "cost": 50,
+        "castTime": 10
+      },
+      {
+        "level": 4,
+        "cost": 58,
+        "castTime": 10
+      },
+      {
+        "level": 5,
+        "cost": 66,
+        "castTime": 10
+      }
+    ]
+  },
+  {
+    "id": "somakespells:comforting_lullaby",
+    "class": "com.somake.somakespells.spells.sound.ComfortingLullabySpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 4,
+    "originalDefaultMaxLevel": 4,
+    "castType": "CONTINUOUS",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 3,
+        "castTime": 120
+      },
+      {
+        "level": 2,
+        "cost": 4,
+        "castTime": 120
+      },
+      {
+        "level": 3,
+        "cost": 5,
+        "castTime": 120
+      },
+      {
+        "level": 4,
+        "cost": 6,
+        "castTime": 120
+      }
+    ]
+  },
+  {
+    "id": "somakespells:lightning_ball",
+    "class": "com.somake.somakespells.spells.lightning.LightningBallSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 5,
+    "originalDefaultMaxLevel": 5,
+    "castType": "LONG",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 60,
+        "castTime": 40
+      },
+      {
+        "level": 2,
+        "cost": 75,
+        "castTime": 40
+      },
+      {
+        "level": 3,
+        "cost": 90,
+        "castTime": 40
+      },
+      {
+        "level": 4,
+        "cost": 105,
+        "castTime": 40
+      },
+      {
+        "level": 5,
+        "cost": 120,
+        "castTime": 40
+      }
+    ]
+  },
+  {
+    "id": "somakespells:lightning_dance",
+    "class": "com.somake.somakespells.spells.lightning.LightningDanceSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 8,
+    "originalDefaultMaxLevel": 8,
+    "castType": "INSTANT",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 50,
+        "castTime": 0
+      },
+      {
+        "level": 2,
+        "cost": 60,
+        "castTime": 0
+      },
+      {
+        "level": 3,
+        "cost": 70,
+        "castTime": 0
+      },
+      {
+        "level": 4,
+        "cost": 80,
+        "castTime": 0
+      },
+      {
+        "level": 5,
+        "cost": 90,
+        "castTime": 0
+      },
+      {
+        "level": 6,
+        "cost": 100,
+        "castTime": 0
+      },
+      {
+        "level": 7,
+        "cost": 110,
+        "castTime": 0
+      },
+      {
+        "level": 8,
+        "cost": 120,
+        "castTime": 0
+      }
+    ]
+  },
+  {
+    "id": "somakespells:lightning_field",
+    "class": "com.somake.somakespells.spells.lightning.LightningFieldSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 5,
+    "originalDefaultMaxLevel": 5,
+    "castType": "INSTANT",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 50,
+        "castTime": 0
+      },
+      {
+        "level": 2,
+        "cost": 70,
+        "castTime": 0
+      },
+      {
+        "level": 3,
+        "cost": 90,
+        "castTime": 0
+      },
+      {
+        "level": 4,
+        "cost": 110,
+        "castTime": 0
+      },
+      {
+        "level": 5,
+        "cost": 130,
+        "castTime": 0
+      }
+    ]
+  },
+  {
+    "id": "somakespells:lightning_strike",
+    "class": "com.somake.somakespells.spells.lightning.LightningStrikeSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 5,
+    "originalDefaultMaxLevel": 5,
+    "castType": "INSTANT",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 30,
+        "castTime": 0
+      },
+      {
+        "level": 2,
+        "cost": 40,
+        "castTime": 0
+      },
+      {
+        "level": 3,
+        "cost": 50,
+        "castTime": 0
+      },
+      {
+        "level": 4,
+        "cost": 60,
+        "castTime": 0
+      },
+      {
+        "level": 5,
+        "cost": 70,
+        "castTime": 0
+      }
+    ]
+  },
+  {
+    "id": "somakespells:lightning_cut",
+    "class": "com.somake.somakespells.spells.lightning.LightningCutSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 5,
+    "originalDefaultMaxLevel": 5,
+    "castType": "INSTANT",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 30,
+        "castTime": 0
+      },
+      {
+        "level": 2,
+        "cost": 45,
+        "castTime": 0
+      },
+      {
+        "level": 3,
+        "cost": 60,
+        "castTime": 0
+      },
+      {
+        "level": 4,
+        "cost": 75,
+        "castTime": 0
+      },
+      {
+        "level": 5,
+        "cost": 90,
+        "castTime": 0
+      }
+    ]
+  },
+  {
+    "id": "somakespells:lightning_spark",
+    "class": "com.somake.somakespells.spells.lightning.LightningSparkSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 10,
+    "originalDefaultMaxLevel": 10,
+    "castType": "INSTANT",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 10,
+        "castTime": 0
+      },
+      {
+        "level": 2,
+        "cost": 12,
+        "castTime": 0
+      },
+      {
+        "level": 3,
+        "cost": 14,
+        "castTime": 0
+      },
+      {
+        "level": 4,
+        "cost": 16,
+        "castTime": 0
+      },
+      {
+        "level": 5,
+        "cost": 18,
+        "castTime": 0
+      },
+      {
+        "level": 6,
+        "cost": 20,
+        "castTime": 0
+      },
+      {
+        "level": 7,
+        "cost": 22,
+        "castTime": 0
+      },
+      {
+        "level": 8,
+        "cost": 24,
+        "castTime": 0
+      },
+      {
+        "level": 9,
+        "cost": 26,
+        "castTime": 0
+      },
+      {
+        "level": 10,
+        "cost": 28,
+        "castTime": 0
+      }
+    ]
+  },
+  {
+    "id": "somakespells:lightning_swarm",
+    "class": "com.somake.somakespells.spells.lightning.LightningSwarmSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 10,
+    "originalDefaultMaxLevel": 10,
+    "castType": "INSTANT",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 60,
+        "castTime": 0
+      },
+      {
+        "level": 2,
+        "cost": 70,
+        "castTime": 0
+      },
+      {
+        "level": 3,
+        "cost": 80,
+        "castTime": 0
+      },
+      {
+        "level": 4,
+        "cost": 90,
+        "castTime": 0
+      },
+      {
+        "level": 5,
+        "cost": 100,
+        "castTime": 0
+      },
+      {
+        "level": 6,
+        "cost": 110,
+        "castTime": 0
+      },
+      {
+        "level": 7,
+        "cost": 120,
+        "castTime": 0
+      },
+      {
+        "level": 8,
+        "cost": 130,
+        "castTime": 0
+      },
+      {
+        "level": 9,
+        "cost": 140,
+        "castTime": 0
+      },
+      {
+        "level": 10,
+        "cost": 150,
+        "castTime": 0
+      }
+    ]
+  },
+  {
+    "id": "somakespells:lightning_lash",
+    "class": "com.somake.somakespells.spells.lightning.LightningLashSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 5,
+    "originalDefaultMaxLevel": 5,
+    "castType": "INSTANT",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 25,
+        "castTime": 0
+      },
+      {
+        "level": 2,
+        "cost": 30,
+        "castTime": 0
+      },
+      {
+        "level": 3,
+        "cost": 35,
+        "castTime": 0
+      },
+      {
+        "level": 4,
+        "cost": 40,
+        "castTime": 0
+      },
+      {
+        "level": 5,
+        "cost": 45,
+        "castTime": 0
+      }
+    ]
+  },
+  {
+    "id": "somakespells:halberd_strike",
+    "class": "com.somake.somakespells.spells.symmetry.HalberdStrikeSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 8,
+    "originalDefaultMaxLevel": 8,
+    "castType": "LONG",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 30,
+        "castTime": 20
+      },
+      {
+        "level": 2,
+        "cost": 35,
+        "castTime": 20
+      },
+      {
+        "level": 3,
+        "cost": 40,
+        "castTime": 20
+      },
+      {
+        "level": 4,
+        "cost": 45,
+        "castTime": 20
+      },
+      {
+        "level": 5,
+        "cost": 50,
+        "castTime": 20
+      },
+      {
+        "level": 6,
+        "cost": 55,
+        "castTime": 20
+      },
+      {
+        "level": 7,
+        "cost": 60,
+        "castTime": 20
+      },
+      {
+        "level": 8,
+        "cost": 65,
+        "castTime": 20
+      }
+    ]
+  },
+  {
+    "id": "somakespells:render_rush",
+    "class": "com.somake.somakespells.spells.symmetry.RenderRushSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 5,
+    "originalDefaultMaxLevel": 5,
+    "castType": "INSTANT",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 20,
+        "castTime": 0
+      },
+      {
+        "level": 2,
+        "cost": 25,
+        "castTime": 0
+      },
+      {
+        "level": 3,
+        "cost": 30,
+        "castTime": 0
+      },
+      {
+        "level": 4,
+        "cost": 35,
+        "castTime": 0
+      },
+      {
+        "level": 5,
+        "cost": 40,
+        "castTime": 0
+      }
+    ]
+  },
+  {
+    "id": "somakespells:axe_cleave",
+    "class": "com.somake.somakespells.spells.symmetry.AxeCleaveSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 8,
+    "originalDefaultMaxLevel": 8,
+    "castType": "INSTANT",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 30,
+        "castTime": 0
+      },
+      {
+        "level": 2,
+        "cost": 40,
+        "castTime": 0
+      },
+      {
+        "level": 3,
+        "cost": 50,
+        "castTime": 0
+      },
+      {
+        "level": 4,
+        "cost": 60,
+        "castTime": 0
+      },
+      {
+        "level": 5,
+        "cost": 70,
+        "castTime": 0
+      },
+      {
+        "level": 6,
+        "cost": 80,
+        "castTime": 0
+      },
+      {
+        "level": 7,
+        "cost": 90,
+        "castTime": 0
+      },
+      {
+        "level": 8,
+        "cost": 100,
+        "castTime": 0
+      }
+    ]
+  },
+  {
+    "id": "somakespells:desert_wrath",
+    "class": "com.somake.somakespells.spells.symmetry.DesertWrathSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 5,
+    "originalDefaultMaxLevel": 5,
+    "castType": "LONG",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 100,
+        "castTime": 40
+      },
+      {
+        "level": 2,
+        "cost": 120,
+        "castTime": 40
+      },
+      {
+        "level": 3,
+        "cost": 140,
+        "castTime": 40
+      },
+      {
+        "level": 4,
+        "cost": 160,
+        "castTime": 40
+      },
+      {
+        "level": 5,
+        "cost": 180,
+        "castTime": 40
+      }
+    ]
+  },
+  {
+    "id": "somakespells:soul_grab",
+    "class": "com.somake.somakespells.spells.symmetry.SoulGrabSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 8,
+    "originalDefaultMaxLevel": 8,
+    "castType": "LONG",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 30,
+        "castTime": 15
+      },
+      {
+        "level": 2,
+        "cost": 35,
+        "castTime": 15
+      },
+      {
+        "level": 3,
+        "cost": 40,
+        "castTime": 15
+      },
+      {
+        "level": 4,
+        "cost": 45,
+        "castTime": 15
+      },
+      {
+        "level": 5,
+        "cost": 50,
+        "castTime": 15
+      },
+      {
+        "level": 6,
+        "cost": 55,
+        "castTime": 15
+      },
+      {
+        "level": 7,
+        "cost": 60,
+        "castTime": 15
+      },
+      {
+        "level": 8,
+        "cost": 65,
+        "castTime": 15
+      }
+    ]
+  },
+  {
+    "id": "chronomancy:accelerated_zone",
+    "class": "com.chronomancy.spell.AcceleratedZoneSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 5,
+    "originalDefaultMaxLevel": 5,
+    "castType": "LONG",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 150,
+        "castTime": 12
+      },
+      {
+        "level": 2,
+        "cost": 185,
+        "castTime": 12
+      },
+      {
+        "level": 3,
+        "cost": 225,
+        "castTime": 12
+      },
+      {
+        "level": 4,
+        "cost": 270,
+        "castTime": 12
+      },
+      {
+        "level": 5,
+        "cost": 320,
+        "castTime": 12
+      }
+    ]
+  },
+  {
+    "id": "chronomancy:sands_of_time",
+    "class": "com.chronomancy.spell.SandsOfTimeSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 5,
+    "originalDefaultMaxLevel": 5,
+    "castType": "CONTINUOUS",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 6,
+        "castTime": 100
+      },
+      {
+        "level": 2,
+        "cost": 7,
+        "castTime": 100
+      },
+      {
+        "level": 3,
+        "cost": 8,
+        "castTime": 100
+      },
+      {
+        "level": 4,
+        "cost": 9,
+        "castTime": 100
+      },
+      {
+        "level": 5,
+        "cost": 10,
+        "castTime": 100
+      }
+    ]
+  },
+  {
+    "id": "chronomancy:time_walk",
+    "class": "com.chronomancy.spell.TimeWalkSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 5,
+    "originalDefaultMaxLevel": 5,
+    "castType": "INSTANT",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 40,
+        "castTime": 0
+      },
+      {
+        "level": 2,
+        "cost": 48,
+        "castTime": 0
+      },
+      {
+        "level": 3,
+        "cost": 56,
+        "castTime": 0
+      },
+      {
+        "level": 4,
+        "cost": 64,
+        "castTime": 0
+      },
+      {
+        "level": 5,
+        "cost": 72,
+        "castTime": 0
+      }
+    ]
+  },
+  {
+    "id": "chronomancy:rift",
+    "class": "com.chronomancy.spell.RiftSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 1,
+    "originalDefaultMaxLevel": 1,
+    "castType": "INSTANT",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 80,
+        "castTime": 0
+      }
+    ]
+  },
+  {
+    "id": "chronomancy:time_piercing_needle",
+    "class": "com.chronomancy.spell.TimePiercingNeedleSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 5,
+    "originalDefaultMaxLevel": 5,
+    "castType": "INSTANT",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 25,
+        "castTime": 0
+      },
+      {
+        "level": 2,
+        "cost": 28,
+        "castTime": 0
+      },
+      {
+        "level": 3,
+        "cost": 32,
+        "castTime": 0
+      },
+      {
+        "level": 4,
+        "cost": 35,
+        "castTime": 0
+      },
+      {
+        "level": 5,
+        "cost": 39,
+        "castTime": 0
+      }
+    ]
+  },
+  {
+    "id": "chronomancy:temporal_stasis_beam",
+    "class": "com.chronomancy.spell.TemporalStasisBeamSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 5,
+    "originalDefaultMaxLevel": 5,
+    "castType": "INSTANT",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 100,
+        "castTime": 0
+      },
+      {
+        "level": 2,
+        "cost": 140,
+        "castTime": 0
+      },
+      {
+        "level": 3,
+        "cost": 190,
+        "castTime": 0
+      },
+      {
+        "level": 4,
+        "cost": 250,
+        "castTime": 0
+      },
+      {
+        "level": 5,
+        "cost": 320,
+        "castTime": 0
+      }
+    ]
+  },
+  {
+    "id": "chronomancy:time_dilation_field",
+    "class": "com.chronomancy.spell.TimeDilationFieldSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 5,
+    "originalDefaultMaxLevel": 5,
+    "castType": "LONG",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 150,
+        "castTime": 12
+      },
+      {
+        "level": 2,
+        "cost": 185,
+        "castTime": 12
+      },
+      {
+        "level": 3,
+        "cost": 225,
+        "castTime": 12
+      },
+      {
+        "level": 4,
+        "cost": 270,
+        "castTime": 12
+      },
+      {
+        "level": 5,
+        "cost": 320,
+        "castTime": 12
+      }
+    ]
+  },
+  {
+    "id": "chronomancy:rewind",
+    "class": "com.chronomancy.spell.RewindSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 3,
+    "originalDefaultMaxLevel": 3,
+    "castType": "INSTANT",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 180,
+        "castTime": 0
+      },
+      {
+        "level": 2,
+        "cost": 220,
+        "castTime": 0
+      },
+      {
+        "level": 3,
+        "cost": 260,
+        "castTime": 0
+      }
+    ]
+  },
+  {
+    "id": "chronomancy:backtrack",
+    "class": "com.chronomancy.spell.BacktrackSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 5,
+    "originalDefaultMaxLevel": 5,
+    "castType": "INSTANT",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 40,
+        "castTime": 0
+      },
+      {
+        "level": 2,
+        "cost": 42,
+        "castTime": 0
+      },
+      {
+        "level": 3,
+        "cost": 44,
+        "castTime": 0
+      },
+      {
+        "level": 4,
+        "cost": 46,
+        "castTime": 0
+      },
+      {
+        "level": 5,
+        "cost": 48,
+        "castTime": 0
+      }
+    ]
+  },
+  {
+    "id": "chronomancy:the_world_stop",
+    "class": "com.chronomancy.spell.TheWorldStopSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 1,
+    "originalDefaultMaxLevel": 1,
+    "castType": "LONG",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 1200,
+        "castTime": 40
+      }
+    ]
+  },
+  {
+    "id": "chronomancy:borrowed_future",
+    "class": "com.chronomancy.spell.BorrowedFutureSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 5,
+    "originalDefaultMaxLevel": 5,
+    "castType": "LONG",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 300,
+        "castTime": 20
+      },
+      {
+        "level": 2,
+        "cost": 340,
+        "castTime": 20
+      },
+      {
+        "level": 3,
+        "cost": 380,
+        "castTime": 20
+      },
+      {
+        "level": 4,
+        "cost": 420,
+        "castTime": 20
+      },
+      {
+        "level": 5,
+        "cost": 460,
+        "castTime": 20
+      }
+    ]
+  },
+  {
+    "id": "chronomancy:chrono_double",
+    "class": "com.chronomancy.spell.ChronoDoubleSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 1,
+    "originalDefaultMaxLevel": 1,
+    "castType": "LONG",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 500,
+        "castTime": 25
+      }
+    ]
+  },
+  {
+    "id": "arcane_ward:mana_transfer",
+    "class": "dev.minezinho.ward.spell.ManaTransferSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 1,
+    "originalDefaultMaxLevel": 1,
+    "castType": "CONTINUOUS",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 0,
+        "castTime": 1200
+      }
+    ]
+  },
+  {
+    "id": "ironsable:tempests_grasp",
+    "class": "com.ironsable.spells.TempestsGraspSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 6,
+    "originalDefaultMaxLevel": 6,
+    "castType": "CONTINUOUS",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 60,
+        "castTime": 60
+      },
+      {
+        "level": 2,
+        "cost": 68,
+        "castTime": 60
+      },
+      {
+        "level": 3,
+        "cost": 76,
+        "castTime": 60
+      },
+      {
+        "level": 4,
+        "cost": 84,
+        "castTime": 60
+      },
+      {
+        "level": 5,
+        "cost": 92,
+        "castTime": 60
+      },
+      {
+        "level": 6,
+        "cost": 100,
+        "castTime": 60
+      }
+    ]
+  },
+  {
+    "id": "ironsable:maelstrom",
+    "class": "com.ironsable.spells.MaelstromSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 8,
+    "originalDefaultMaxLevel": 8,
+    "castType": "INSTANT",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 35,
+        "castTime": 0
+      },
+      {
+        "level": 2,
+        "cost": 40,
+        "castTime": 0
+      },
+      {
+        "level": 3,
+        "cost": 45,
+        "castTime": 0
+      },
+      {
+        "level": 4,
+        "cost": 50,
+        "castTime": 0
+      },
+      {
+        "level": 5,
+        "cost": 55,
+        "castTime": 0
+      },
+      {
+        "level": 6,
+        "cost": 60,
+        "castTime": 0
+      },
+      {
+        "level": 7,
+        "cost": 65,
+        "castTime": 0
+      },
+      {
+        "level": 8,
+        "cost": 70,
+        "castTime": 0
+      }
+    ]
+  },
+  {
+    "id": "ironsable:gyroscopic_spin",
+    "class": "com.ironsable.spells.GyroscopicSpinSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 6,
+    "originalDefaultMaxLevel": 6,
+    "castType": "CONTINUOUS",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 30,
+        "castTime": 60
+      },
+      {
+        "level": 2,
+        "cost": 34,
+        "castTime": 60
+      },
+      {
+        "level": 3,
+        "cost": 38,
+        "castTime": 60
+      },
+      {
+        "level": 4,
+        "cost": 42,
+        "castTime": 60
+      },
+      {
+        "level": 5,
+        "cost": 46,
+        "castTime": 60
+      },
+      {
+        "level": 6,
+        "cost": 50,
+        "castTime": 60
+      }
+    ]
+  },
+  {
+    "id": "ironsable:downburst",
+    "class": "com.ironsable.spells.DownburstSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 6,
+    "originalDefaultMaxLevel": 6,
+    "castType": "LONG",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 50,
+        "castTime": 30
+      },
+      {
+        "level": 2,
+        "cost": 57,
+        "castTime": 30
+      },
+      {
+        "level": 3,
+        "cost": 64,
+        "castTime": 30
+      },
+      {
+        "level": 4,
+        "cost": 71,
+        "castTime": 30
+      },
+      {
+        "level": 5,
+        "cost": 78,
+        "castTime": 30
+      },
+      {
+        "level": 6,
+        "cost": 85,
+        "castTime": 30
+      }
+    ]
+  },
+  {
+    "id": "ironsable:stasis_lock",
+    "class": "com.ironsable.spells.StasisLockSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 6,
+    "originalDefaultMaxLevel": 6,
+    "castType": "CONTINUOUS",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 45,
+        "castTime": 70
+      },
+      {
+        "level": 2,
+        "cost": 51,
+        "castTime": 70
+      },
+      {
+        "level": 3,
+        "cost": 57,
+        "castTime": 70
+      },
+      {
+        "level": 4,
+        "cost": 63,
+        "castTime": 70
+      },
+      {
+        "level": 5,
+        "cost": 69,
+        "castTime": 70
+      },
+      {
+        "level": 6,
+        "cost": 75,
+        "castTime": 70
+      }
+    ]
+  },
+  {
+    "id": "ironsable:kinetic_barrier",
+    "class": "com.ironsable.spells.KineticBarrierSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 6,
+    "originalDefaultMaxLevel": 6,
+    "castType": "CONTINUOUS",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 50,
+        "castTime": 100
+      },
+      {
+        "level": 2,
+        "cost": 56,
+        "castTime": 100
+      },
+      {
+        "level": 3,
+        "cost": 62,
+        "castTime": 100
+      },
+      {
+        "level": 4,
+        "cost": 68,
+        "castTime": 100
+      },
+      {
+        "level": 5,
+        "cost": 74,
+        "castTime": 100
+      },
+      {
+        "level": 6,
+        "cost": 80,
+        "castTime": 100
+      }
+    ]
+  },
+  {
+    "id": "ironsable:elastic_tether",
+    "class": "com.ironsable.spells.ElasticTetherSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 6,
+    "originalDefaultMaxLevel": 6,
+    "castType": "INSTANT",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 22,
+        "castTime": 0
+      },
+      {
+        "level": 2,
+        "cost": 25,
+        "castTime": 0
+      },
+      {
+        "level": 3,
+        "cost": 28,
+        "castTime": 0
+      },
+      {
+        "level": 4,
+        "cost": 31,
+        "castTime": 0
+      },
+      {
+        "level": 5,
+        "cost": 34,
+        "castTime": 0
+      },
+      {
+        "level": 6,
+        "cost": 37,
+        "castTime": 0
+      }
+    ]
+  },
+  {
+    "id": "ironsable:puppet_chains",
+    "class": "com.ironsable.spells.PuppetChainsSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 5,
+    "originalDefaultMaxLevel": 5,
+    "castType": "CONTINUOUS",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 50,
+        "castTime": 120
+      },
+      {
+        "level": 2,
+        "cost": 58,
+        "castTime": 150
+      },
+      {
+        "level": 3,
+        "cost": 66,
+        "castTime": 180
+      },
+      {
+        "level": 4,
+        "cost": 74,
+        "castTime": 210
+      },
+      {
+        "level": 5,
+        "cost": 82,
+        "castTime": 240
+      }
+    ]
+  },
+  {
+    "id": "iss_sable_additions:wind_draft",
+    "class": "dev.iss_sable_additions.CurrentSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 5,
+    "originalDefaultMaxLevel": 5,
+    "castType": "CONTINUOUS",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 3,
+        "castTime": 100
+      },
+      {
+        "level": 2,
+        "cost": 4,
+        "castTime": 100
+      },
+      {
+        "level": 3,
+        "cost": 5,
+        "castTime": 100
+      },
+      {
+        "level": 4,
+        "cost": 6,
+        "castTime": 100
+      },
+      {
+        "level": 5,
+        "cost": 7,
+        "castTime": 100
+      }
+    ]
+  },
+  {
+    "id": "iss_sable_additions:sailing_wind",
+    "class": "dev.iss_sable_additions.CurrentSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 5,
+    "originalDefaultMaxLevel": 5,
+    "castType": "INSTANT",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 30,
+        "castTime": 0
+      },
+      {
+        "level": 2,
+        "cost": 35,
+        "castTime": 0
+      },
+      {
+        "level": 3,
+        "cost": 40,
+        "castTime": 0
+      },
+      {
+        "level": 4,
+        "cost": 45,
+        "castTime": 0
+      },
+      {
+        "level": 5,
+        "cost": 50,
+        "castTime": 0
+      }
+    ]
+  },
+  {
+    "id": "iss_sable_additions:ascension_current",
+    "class": "dev.iss_sable_additions.LevitationSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 5,
+    "originalDefaultMaxLevel": 5,
+    "castType": "CONTINUOUS",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 6,
+        "castTime": 200
+      },
+      {
+        "level": 2,
+        "cost": 9,
+        "castTime": 200
+      },
+      {
+        "level": 3,
+        "cost": 12,
+        "castTime": 200
+      },
+      {
+        "level": 4,
+        "cost": 15,
+        "castTime": 200
+      },
+      {
+        "level": 5,
+        "cost": 18,
+        "castTime": 200
+      }
+    ]
+  },
+  {
+    "id": "iss_sable_additions:descent_current",
+    "class": "dev.iss_sable_additions.LevitationSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 1,
+    "originalDefaultMaxLevel": 1,
+    "castType": "INSTANT",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 20,
+        "castTime": 0
+      }
+    ]
+  },
+  {
+    "id": "iss_sable_additions:gyroscopic_balance",
+    "class": "dev.iss_sable_additions.GyroscopicBalanceSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 5,
+    "originalDefaultMaxLevel": 5,
+    "castType": "INSTANT",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 10,
+        "castTime": 0
+      },
+      {
+        "level": 2,
+        "cost": 15,
+        "castTime": 0
+      },
+      {
+        "level": 3,
+        "cost": 20,
+        "castTime": 0
+      },
+      {
+        "level": 4,
+        "cost": 25,
+        "castTime": 0
+      },
+      {
+        "level": 5,
+        "cost": 30,
+        "castTime": 0
+      }
+    ]
+  },
+  {
+    "id": "iss_sable_additions:arcane_burner",
+    "class": "dev.iss_sable_additions.ArcaneBurnerSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 5,
+    "originalDefaultMaxLevel": 5,
+    "castType": "INSTANT",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 40,
+        "castTime": 0
+      },
+      {
+        "level": 2,
+        "cost": 50,
+        "castTime": 0
+      },
+      {
+        "level": 3,
+        "cost": 60,
+        "castTime": 0
+      },
+      {
+        "level": 4,
+        "cost": 70,
+        "castTime": 0
+      },
+      {
+        "level": 5,
+        "cost": 80,
+        "castTime": 0
+      }
+    ]
+  },
+  {
+    "id": "iss_sable_additions:flame_jet",
+    "class": "dev.iss_sable_additions.FlameJetSpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 5,
+    "originalDefaultMaxLevel": 5,
+    "castType": "CONTINUOUS",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 5,
+        "castTime": 200
+      },
+      {
+        "level": 2,
+        "cost": 7,
+        "castTime": 200
+      },
+      {
+        "level": 3,
+        "cost": 9,
+        "castTime": 200
+      },
+      {
+        "level": 4,
+        "cost": 11,
+        "castTime": 200
+      },
+      {
+        "level": 5,
+        "cost": 13,
+        "castTime": 200
+      }
+    ]
+  },
+  {
+    "id": "iss_sable_additions:boarding_wind",
+    "class": "dev.iss_sable_additions.utility.UtilitySpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 3,
+    "originalDefaultMaxLevel": 3,
+    "castType": "LONG",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 60,
+        "castTime": 30
+      },
+      {
+        "level": 2,
+        "cost": 60,
+        "castTime": 30
+      },
+      {
+        "level": 3,
+        "cost": 60,
+        "castTime": 30
+      }
+    ]
+  },
+  {
+    "id": "iss_sable_additions:featherweight",
+    "class": "dev.iss_sable_additions.utility.UtilitySpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 3,
+    "originalDefaultMaxLevel": 3,
+    "castType": "LONG",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 85,
+        "castTime": 40
+      },
+      {
+        "level": 2,
+        "cost": 105,
+        "castTime": 40
+      },
+      {
+        "level": 3,
+        "cost": 125,
+        "castTime": 40
+      }
+    ]
+  },
+  {
+    "id": "iss_sable_additions:phantom_vessel",
+    "class": "dev.iss_sable_additions.utility.UtilitySpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 3,
+    "originalDefaultMaxLevel": 3,
+    "castType": "LONG",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 110,
+        "castTime": 50
+      },
+      {
+        "level": 2,
+        "cost": 135,
+        "castTime": 50
+      },
+      {
+        "level": 3,
+        "cost": 160,
+        "castTime": 50
+      }
+    ]
+  },
+  {
+    "id": "iss_sable_additions:veil_of_air",
+    "class": "dev.iss_sable_additions.utility.UtilitySpell",
+    "isEnabled": true,
+    "configuredMaxLevel": 3,
+    "originalDefaultMaxLevel": 3,
+    "castType": "LONG",
+    "costByLevel": [
+      {
+        "level": 1,
+        "cost": 140,
+        "castTime": 60
+      },
+      {
+        "level": 2,
+        "cost": 170,
+        "castTime": 60
+      },
+      {
+        "level": 3,
+        "cost": 200,
+        "castTime": 60
+      }
+    ]
+  }
+]

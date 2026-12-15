@@ -1,0 +1,32 @@
+{
+  "status": "FROZEN_AND_SENT_TO_INTEGRATOR",
+  "sourceCommit": "1a2df3f",
+  "baselineCommit": "3112303",
+  "branch": "codex/irons-grimoire-ui",
+  "delivery": "delivery/grimoire-ui-v1.1.1",
+  "manifest": {
+    "path": "delivery/grimoire-ui-v1.1.1/manifest.json",
+    "sha256": "3B9755569866955FD7E91AB1D4476F9763A4721AB33E5AAA1FE040238588C223"
+  },
+  "patch": {
+    "path": "delivery/grimoire-ui-v1.1.1/grimoire-ui.patch",
+    "sha256": "0022FC0421A96ED23C6FC2BD039AFA404092FEE473CC2CA97F5DAAD320E78B68",
+    "scope": "Only the three client/grimoire Java source files"
+  },
+  "archive": {
+    "path": "delivery/arcanum-irons-grimoire-ui-v1.1.1.zip",
+    "sha256": "880A3005FA41AE1CA7460F990A1BB6BE64F52227DCB2B8830492E22CBABC4BD2"
+  },
+  "backendCompatibility": "Final backend v1.1.1 changes only TuningService, retaining the network and state DTO API consumed by UI. The isolated build used the snapshot documented in COMPILE_CONTRACT_SNAPSHOT.json.",
+  "integrationReceipt": "Integrator confirmed copying all three frozen sources into arcanum-irons-core with matching hashes and wiring client registration/book-open action. This receipt does not assert central build or Minecraft validation.",
+  "validation": {
+    "isolatedCompileJava": "PASS",
+    "isolatedJar": "PASS",
+    "elapsedSeconds": 54,
+    "automatedTestsRun": false,
+    "minecraftLaunched": false,
+    "profileModifiedByThisFront": false,
+    "visualValidatedInGame": false
+  },
+  "separateFutureWork": "NATURE_BOWS_VISUAL_CONCEPT.json is a visual proposal only, excluded from the UI delivery and the first pilot."
+}

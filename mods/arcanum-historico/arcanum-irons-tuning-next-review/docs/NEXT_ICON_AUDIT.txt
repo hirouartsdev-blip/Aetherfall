@@ -1,0 +1,101 @@
+ARCANUM — ÍCONES DO PRÓXIMO LOTE IRON
+Data: 2026-10-11
+Direção lida: D:\ALTERAÇÕES DE MODS\mine magic\design-arcanum\PROXIMO_LOTE_IRON.md
+Escopo: catálogo por leitura de arquivos, imagens existentes, fontes e JARs. Nenhuma cópia de arte ou edição de código.
+
+RESUMO PARA INTEGRAÇÃO
+Há candidatos próprios de 16×16 para Crush, Hurricane e Fire Hurricane. Não é necessário produzir uma nova série de arte para este lote.
+Hurricane já é um recurso de execução dos legados 0.3.4 e 0.3.5. Crush e Fire Hurricane existem como PNGs conceituais de 16×16 em docs/art/concepts; não estão empacotados nesses JARs.
+Os nomes novos precisam ser resolvidos no namespace arcanum. Encontrar um PNG em docs/art ou no namespace legado não o torna um ícone Iron automaticamente.
+
+1. CRUSH — MARTELO / IMPACTO
+Spell ID destino: arcanum:crush.
+Ícone próprio existente recomendado:
+D:\ALTERAÇÕES DE MODS\mine magic\arcanum-visual-bridge\docs\art\concepts\spell_crush_action.png
+16×16, 238 bytes; transparência presente. Representa a ação de martelo/esmagamento, sem bola de fogo.
+SHA256: F5D4ED430D2D27340D5A8580D13BD0C06ABBC84BA7B9CBC26968BB9C3D78980E
+Estado atual: arte conceitual pronta em arquivo; não encontrada sob assets no JAR 0.3.4 ou 0.3.5.
+ResourceLocation de execução necessário: arcanum:textures/gui/spell_icons/crush.png.
+Destino de integração sugerido: src/main/resources/assets/arcanum/textures/gui/spell_icons/crush.png.
+
+Fonte grande preservada, não usar diretamente como ícone de 16×16:
+D:\ALTERAÇÕES DE MODS\mine magic\arcanum-visual-bridge\docs\art\transparent_sources\spell_crush_action.png
+1024×1024, 108101 bytes.
+SHA256: 7FCAE75B861B6AD86E3D5259552650BE5C7273D71BED905FACBEDC66316911B7
+
+Referência nativa alternativa do mesmo motivo visual:
+irons_spellbooks:textures/gui/spell_icons/spectral_hammer.png — presente, 16×16.
+O motivo martelo corresponde à imagem; a ação do spell nativo é mineração INSTANT. SpectralHammerSpell não deve fornecer a mecânica/custo da nova Crush.
+O renderer legado próprio não exige uma nova textura de martelo: CrushVisualRenderer desenha cuboides com materiais vanilla iron_block, dark_oak_log e gold_block; a marca usa white_concrete.
+Os pequenos entalhes opcionais usam SpectralHammerModel.textureResource, que aponta para irons_spellbooks:textures/entity/shield/shield_overlay.png por ShieldRenderer.SPECTRAL_OVERLAY_TEXTURE. Não confundir essa constante com textures/entity/spectral_hammer/spectral_hammer.png.
+Existe também o modelo nativo irons_spellbooks:geo/spectral_hammer.geo.json e a textura spectral_hammer/spectral_hammer.png (128×128); o renderer legado de Crush não instancia a entidade de mineração.
+
+2. HURRICANE — VÓRTICE DE VENTO
+Spell ID destino: arcanum:hurricane.
+Ícone próprio existente recomendado:
+D:\ALTERAÇÕES DE MODS\mine magic\arcanum-visual-bridge\src\main\resources\assets\arcanum_visual_bridge\textures\item\glyph_hurricane.png
+16×16, 539 bytes; transparência presente; vórtice claro/ciano.
+SHA256: 0C45AEE58B5EEF9245A6207F75D4659876E6D880257BBF147083D4173EB3BC6B
+Estado atual: presente nos JARs 0.3.4 e 0.3.5 como assets/arcanum_visual_bridge/textures/item/glyph_hurricane.png.
+ResourceLocation legado: arcanum_visual_bridge:textures/item/glyph_hurricane.png.
+Modelo de item legado: assets/arcanum_visual_bridge/models/item/glyph_hurricane.json; parent minecraft:item/generated, layer0 arcanum_visual_bridge:item/glyph_hurricane.
+A mesma imagem está no source 0.3.5:
+D:\ALTERAÇÕES DE MODS\mine magic\arcanum-visual-bridge-bastion-integration\src\main\resources\assets\arcanum_visual_bridge\textures\item\glyph_hurricane.png
+Hash idêntico ao arquivo 0.3.4 acima.
+ResourceLocation de execução necessário: arcanum:textures/gui/spell_icons/hurricane.png.
+Destino de integração sugerido: src/main/resources/assets/arcanum/textures/gui/spell_icons/hurricane.png.
+
+Referência nativa de vento existente: irons_spellbooks:textures/gui/spell_icons/gust.png, 16×16. Gust é rajada/empurrão com GustCollider, não o campo de vórtice aprovado. Preferir o ícone próprio de Hurricane para comunicar a ação correta.
+Não existe ícone nativo irons_spellbooks:textures/gui/spell_icons/hurricane.png no Iron 3.16.3 auditado.
+Recurso visual legado do campo: assets/arcanum_visual_bridge/particles/vortex_cloud.json referencia irons_spellbooks:big_smoke_0 até big_smoke_11. O JSON próprio não contém sprites copiados; eles são fornecidos pela dependência.
+
+3. FIRE HURRICANE — VÓRTICE COM FOGO
+Spell ID destino: arcanum:fire_hurricane.
+Ícone próprio existente recomendado:
+D:\ALTERAÇÕES DE MODS\mine magic\arcanum-visual-bridge\docs\art\concepts\spell_hurricane_fire.png
+16×16, 518 bytes; transparência presente; preserva o vórtice e acrescenta pontos de fogo laranja/vermelho.
+SHA256: 96722B1AD28A99123755534400C7B61B0E4E02B6D498A8F9AE31AD3294DE77E8
+Estado atual: arte conceitual pronta em arquivo; não encontrada sob assets no JAR 0.3.4 ou 0.3.5.
+ResourceLocation de execução necessário: arcanum:textures/gui/spell_icons/fire_hurricane.png.
+Destino de integração sugerido: src/main/resources/assets/arcanum/textures/gui/spell_icons/fire_hurricane.png.
+
+Fonte grande preservada, não usar diretamente como ícone de 16×16:
+D:\ALTERAÇÕES DE MODS\mine magic\arcanum-visual-bridge\docs\art\transparent_sources\spell_hurricane_fire.png
+1024×1024, 426306 bytes.
+SHA256: 8CF6A3C95B4C1F06C636DEB0AF14AD00F41D7BF9E5F47364181309DD147EB677
+
+Referência nativa de fogo existente: irons_spellbooks:textures/gui/spell_icons/blaze_storm.png, 16×16. Blaze Storm é conjuração contínua que dispara SmallMagicFireball; não corresponde ao campo de Fire Hurricane aprovado. Não adotar por semelhança do nome.
+Não existe ícone nativo irons_spellbooks:textures/gui/spell_icons/fire_hurricane.png no Iron 3.16.3 auditado.
+
+4. RESOLUÇÃO DE RECURSOS / GUI
+No Iron 3.16.3, AbstractSpell.getSpellIconResource() é final e deriva namespace/path do spell ID. Assim, os três IDs arcanum acima exigem os três ResourceLocations arcanum documentados.
+As imagens próprias de 16×16 podem ser reaproveitadas pelo integrador sob esses caminhos novos, preservando todos os originais. O reaproveitamento de arte própria foi autorizado na ficha; esta auditoria não realizou a migração/cópia.
+Os arquivos 1024×1024 são fontes de arte, não substitutos diretos para o blit 16×16 usado pelo Iron e pela tela Arcanum.
+A tela do core 0.4.0 consulta primeiro spell.getSpellIconResource(). Seu fallback de Fireball está protegido por ARCANUM_FIREBALL.equals(spellId); não estendê-lo a Crush ou aos Furacões.
+Uma mudança apenas no fallback da tela própria não corrige os overlays/wheel nativos. Os caminhos finais também precisam estar disponíveis ao ResourceManager que atende esses consumidores.
+Não manter dependência do namespace legado arcanum_visual_bridge ou de Ars só para obter a imagem. Não embutir sprites Iron: os candidatos principais deste relatório são arte própria Arcanum.
+
+5. ARTEFATOS E EVIDÊNCIAS AUDITADOS
+Iron:
+D:\ALTERAÇÕES DE MODS\mine magic\arcanum-irons-tuning-next-review\local-mods\irons_spellbooks-1.21.1-3.16.3.jar
+SHA256: 13D644474DDBA4F8478B4CE68294687FD509C994B3F344A224142B102DBE6F73
+Entradas confirmadas: spectral_hammer.png, gust.png, blaze_storm.png em textures/gui/spell_icons; geo/spectral_hammer.geo.json; textures/entity/spectral_hammer/spectral_hammer.png.
+Entradas ausentes: textures/gui/spell_icons/crush.png, hurricane.png e fire_hurricane.png no namespace Iron.
+
+Legado 0.3.4:
+D:\ALTERAÇÕES DE MODS\mine magic\arcanum-visual-bridge\build\libs\arcanum_visual_bridge-1.21.1-0.3.4.jar
+SHA256: 27E892C2A61B74FC2E49C72D1161AA0D7DC4D73FDC1F665D1DBE52FCEF54E4BF
+Legado 0.3.5:
+D:\ALTERAÇÕES DE MODS\mine magic\arcanum-visual-bridge-bastion-integration\build\libs\arcanum_visual_bridge-1.21.1-0.3.5.jar
+SHA256: B96806D2349DED0AD033D04A490624F5C69EC727F668E91B6FED94C9C25A36CE
+Ambos confirmam glyph_hurricane modelo/PNG; não incluem os dois PNGs concept de ação.
+
+Fontes principais:
+D:\ALTERAÇÕES DE MODS\mine magic\arcanum-visual-bridge\src\main\java\dev\arcanum\visualbridge\client\CrushVisualRenderer.java
+D:\ALTERAÇÕES DE MODS\mine magic\arcanum-visual-bridge\src\main\resources\assets\arcanum_visual_bridge\particles\vortex_cloud.json
+D:\ALTERAÇÕES DE MODS\mine magic\arcanum-irons-core\src\main\java\dev\arcanum\irons\client\grimoire\ArcanumGrimoireScreen.java:241
+D:\ALTERAÇÕES DE MODS\mine magic\references\irons-spells-n-spellbooks-1.21\src\main\java\io\redspace\ironsspellbooks\api\spells\AbstractSpell.java:98
+Mesma raiz Iron: spells/evocation/SpectralHammerSpell.java, spells/evocation/GustSpell.java, spells/fire/BlazeStormSpell.java, entity/spells/spectral_hammer/SpectralHammerModel.java e entity/spells/shield/ShieldRenderer.java.
+
+PRESERVAÇÃO / LIMITES
+Somente este relatório foi escrito. Nenhuma imagem copiada, renomeada, reduzida ou criada; nenhuma edição de fonte/GUI/perfil, nenhuma alteração de arcanum-art-set04. Não executou testes, Minecraft ou capturas. Presença e leitura de arte não comprovam validação visual no jogo.

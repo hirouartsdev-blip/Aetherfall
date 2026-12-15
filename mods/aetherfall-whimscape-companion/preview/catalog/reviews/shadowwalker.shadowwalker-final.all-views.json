@@ -1,0 +1,643 @@
+{
+  "name": "shadowwalker",
+  "sourceJar": "C:\\Users\\Alan\\curseforge\\minecraft\\Instances\\Aetherfall 2.0\\mods\\irons_spellbooks-1.21.1-3.16.3.jar",
+  "model": "assets/irons_spellbooks/geo/shadowwalker_armor.geo.json",
+  "texture": "assets/irons_spellbooks/textures/models/armor/shadowwalker.png",
+  "modelPath": "assets/irons_spellbooks/geo/shadowwalker_armor.geo.json",
+  "texturePath": "assets/irons_spellbooks/textures/models/armor/shadowwalker.png",
+  "logicalAtlasSize": [
+    96,
+    96
+  ],
+  "pngSize": [
+    96,
+    96
+  ],
+  "bones": 18,
+  "cubes": 25,
+  "faces": 150,
+  "modelSha256": "41f404ed45e68c5ff675c3e996767c5808027ef02404e16be9b3805997d9b603",
+  "textureSha256": "3cff24b9482f965ce321abe3053c72871379ab988c39fe866e316c27d5666434",
+  "dyeBones": [],
+  "defaultDye": null,
+  "activeRoots": "all wearable slots",
+  "cape": null,
+  "capeIncludedInModelPreview": false,
+  "alphaHistogram": {
+    "0": 5761,
+    "255": 3455
+  },
+  "protection": {
+    "rule": "Keep original transparent texels transparent. Component rectangles are guides, not masks; preserve listed pixels, not all pixels inside the rectangles.",
+    "scope": "Front-facing head quads overlapping the neutral wearer head region. No claim of animated occlusion parity.",
+    "nativePngSize": [
+      96,
+      96
+    ],
+    "protectedPixelCount": 62,
+    "protectedPixelsXY": [
+      [
+        11,
+        10
+      ],
+      [
+        12,
+        10
+      ],
+      [
+        10,
+        11
+      ],
+      [
+        11,
+        11
+      ],
+      [
+        12,
+        11
+      ],
+      [
+        13,
+        11
+      ],
+      [
+        9,
+        12
+      ],
+      [
+        10,
+        12
+      ],
+      [
+        11,
+        12
+      ],
+      [
+        12,
+        12
+      ],
+      [
+        13,
+        12
+      ],
+      [
+        14,
+        12
+      ],
+      [
+        9,
+        13
+      ],
+      [
+        10,
+        13
+      ],
+      [
+        11,
+        13
+      ],
+      [
+        12,
+        13
+      ],
+      [
+        13,
+        13
+      ],
+      [
+        14,
+        13
+      ],
+      [
+        9,
+        14
+      ],
+      [
+        10,
+        14
+      ],
+      [
+        11,
+        14
+      ],
+      [
+        12,
+        14
+      ],
+      [
+        13,
+        14
+      ],
+      [
+        14,
+        14
+      ],
+      [
+        9,
+        15
+      ],
+      [
+        10,
+        15
+      ],
+      [
+        11,
+        15
+      ],
+      [
+        12,
+        15
+      ],
+      [
+        13,
+        15
+      ],
+      [
+        14,
+        15
+      ],
+      [
+        56,
+        88
+      ],
+      [
+        57,
+        88
+      ],
+      [
+        59,
+        88
+      ],
+      [
+        60,
+        88
+      ],
+      [
+        62,
+        88
+      ],
+      [
+        63,
+        88
+      ],
+      [
+        57,
+        89
+      ],
+      [
+        62,
+        89
+      ],
+      [
+        57,
+        91
+      ],
+      [
+        58,
+        91
+      ],
+      [
+        61,
+        91
+      ],
+      [
+        62,
+        91
+      ],
+      [
+        56,
+        92
+      ],
+      [
+        58,
+        92
+      ],
+      [
+        61,
+        92
+      ],
+      [
+        63,
+        92
+      ],
+      [
+        56,
+        93
+      ],
+      [
+        58,
+        93
+      ],
+      [
+        61,
+        93
+      ],
+      [
+        63,
+        93
+      ],
+      [
+        56,
+        94
+      ],
+      [
+        58,
+        94
+      ],
+      [
+        61,
+        94
+      ],
+      [
+        63,
+        94
+      ],
+      [
+        56,
+        95
+      ],
+      [
+        57,
+        95
+      ],
+      [
+        58,
+        95
+      ],
+      [
+        59,
+        95
+      ],
+      [
+        60,
+        95
+      ],
+      [
+        61,
+        95
+      ],
+      [
+        62,
+        95
+      ],
+      [
+        63,
+        95
+      ]
+    ],
+    "headFrontFaces": [
+      {
+        "bone": "armorHead",
+        "face": "north",
+        "faceIndex": 2,
+        "uvBoundsPixelsXYXY": [
+          56,
+          88,
+          64,
+          96
+        ],
+        "transparentComponents": [
+          {
+            "boundsXYXY": [
+              56,
+              88,
+              58,
+              90
+            ],
+            "pixelCount": 3,
+            "pixelsXY": [
+              [
+                56,
+                88
+              ],
+              [
+                57,
+                88
+              ],
+              [
+                57,
+                89
+              ]
+            ]
+          },
+          {
+            "boundsXYXY": [
+              59,
+              88,
+              61,
+              89
+            ],
+            "pixelCount": 2,
+            "pixelsXY": [
+              [
+                59,
+                88
+              ],
+              [
+                60,
+                88
+              ]
+            ]
+          },
+          {
+            "boundsXYXY": [
+              62,
+              88,
+              64,
+              90
+            ],
+            "pixelCount": 3,
+            "pixelsXY": [
+              [
+                62,
+                88
+              ],
+              [
+                63,
+                88
+              ],
+              [
+                62,
+                89
+              ]
+            ]
+          },
+          {
+            "boundsXYXY": [
+              56,
+              91,
+              64,
+              96
+            ],
+            "pixelCount": 24,
+            "pixelsXY": [
+              [
+                57,
+                91
+              ],
+              [
+                58,
+                91
+              ],
+              [
+                58,
+                92
+              ],
+              [
+                58,
+                93
+              ],
+              [
+                58,
+                94
+              ],
+              [
+                58,
+                95
+              ],
+              [
+                59,
+                95
+              ],
+              [
+                57,
+                95
+              ],
+              [
+                60,
+                95
+              ],
+              [
+                56,
+                95
+              ],
+              [
+                61,
+                95
+              ],
+              [
+                56,
+                94
+              ],
+              [
+                62,
+                95
+              ],
+              [
+                61,
+                94
+              ],
+              [
+                56,
+                93
+              ],
+              [
+                63,
+                95
+              ],
+              [
+                61,
+                93
+              ],
+              [
+                56,
+                92
+              ],
+              [
+                63,
+                94
+              ],
+              [
+                61,
+                92
+              ],
+              [
+                63,
+                93
+              ],
+              [
+                61,
+                91
+              ],
+              [
+                63,
+                92
+              ],
+              [
+                62,
+                91
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "bone": "armorHead",
+        "face": "north",
+        "faceIndex": 8,
+        "uvBoundsPixelsXYXY": [
+          8,
+          8,
+          16,
+          16
+        ],
+        "transparentComponents": [
+          {
+            "boundsXYXY": [
+              9,
+              10,
+              15,
+              16
+            ],
+            "pixelCount": 30,
+            "pixelsXY": [
+              [
+                11,
+                10
+              ],
+              [
+                12,
+                10
+              ],
+              [
+                11,
+                11
+              ],
+              [
+                12,
+                11
+              ],
+              [
+                10,
+                11
+              ],
+              [
+                11,
+                12
+              ],
+              [
+                13,
+                11
+              ],
+              [
+                12,
+                12
+              ],
+              [
+                10,
+                12
+              ],
+              [
+                11,
+                13
+              ],
+              [
+                13,
+                12
+              ],
+              [
+                12,
+                13
+              ],
+              [
+                9,
+                12
+              ],
+              [
+                10,
+                13
+              ],
+              [
+                11,
+                14
+              ],
+              [
+                14,
+                12
+              ],
+              [
+                13,
+                13
+              ],
+              [
+                12,
+                14
+              ],
+              [
+                9,
+                13
+              ],
+              [
+                10,
+                14
+              ],
+              [
+                11,
+                15
+              ],
+              [
+                14,
+                13
+              ],
+              [
+                13,
+                14
+              ],
+              [
+                12,
+                15
+              ],
+              [
+                9,
+                14
+              ],
+              [
+                10,
+                15
+              ],
+              [
+                14,
+                14
+              ],
+              [
+                13,
+                15
+              ],
+              [
+                9,
+                15
+              ],
+              [
+                14,
+                15
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "bone": "armorHead",
+        "face": "north",
+        "faceIndex": 14,
+        "uvBoundsPixelsXYXY": [
+          24,
+          88,
+          32,
+          96
+        ],
+        "transparentComponents": []
+      }
+    ]
+  },
+  "runtimeTest": false,
+  "candidate": {
+    "path": "D:\\ALTERA\u00c7\u00d5ES DE MODS\\mine magic\\aetherfall-whimscape-companion\\generated\\armor-batch\\shadowwalker-final.png",
+    "sha256": "782bb138aea9a0e5299fe2f9759cc4e7b0789e8df3d7bc6774af726aac42ffe2",
+    "missingVisiblePixels": 0,
+    "addedVisiblePixels": 0,
+    "filledProtectedHeadPixels": [],
+    "filledProtectedHeadPixelCount": 0,
+    "styleStatus": "rejected_by_user",
+    "styleReason": "Too realistic compared with target Whimscape / approved Pyromancer"
+  }
+}

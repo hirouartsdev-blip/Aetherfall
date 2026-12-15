@@ -1,0 +1,318 @@
+Compiled from "TabulaModel.java"
+public class com.iafenvoy.uranus.client.model.TabulaModel<T extends net.minecraft.world.entity.Entity> extends com.iafenvoy.uranus.client.model.AdvancedEntityModel<T> {
+  public final com.iafenvoy.uranus.client.model.ModelAnimator animator;
+
+  protected final java.util.Map<java.lang.String, com.iafenvoy.uranus.client.model.AdvancedModelBox> cubes;
+
+  protected final java.util.List<com.iafenvoy.uranus.client.model.AdvancedModelBox> rootBoxes;
+
+  protected final com.iafenvoy.uranus.util.function.MemorizeSupplier<com.iafenvoy.uranus.client.model.ITabulaModelAnimator<T>> tabulaAnimator;
+
+  protected final java.util.Map<java.lang.String, com.iafenvoy.uranus.client.model.AdvancedModelBox> identifierMap;
+
+  protected final double[] scale;
+
+  public com.iafenvoy.uranus.client.model.TabulaModel(com.iafenvoy.uranus.client.model.tabula.TabulaModelContainer, com.iafenvoy.uranus.util.function.MemorizeSupplier<com.iafenvoy.uranus.client.model.ITabulaModelAnimator<T>>);
+    Code:
+       0: aload_0
+       1: invokespecial #36                 // Method com/iafenvoy/uranus/client/model/AdvancedEntityModel."<init>":()V
+       4: aload_0
+       5: new           #38                 // class java/util/HashMap
+       8: dup
+       9: invokespecial #39                 // Method java/util/HashMap."<init>":()V
+      12: putfield      #41                 // Field cubes:Ljava/util/Map;
+      15: aload_0
+      16: new           #43                 // class java/util/ArrayList
+      19: dup
+      20: invokespecial #44                 // Method java/util/ArrayList."<init>":()V
+      23: putfield      #46                 // Field rootBoxes:Ljava/util/List;
+      26: aload_0
+      27: new           #38                 // class java/util/HashMap
+      30: dup
+      31: invokespecial #39                 // Method java/util/HashMap."<init>":()V
+      34: putfield      #48                 // Field identifierMap:Ljava/util/Map;
+      37: aload_0
+      38: aload_1
+      39: invokevirtual #54                 // Method com/iafenvoy/uranus/client/model/tabula/TabulaModelContainer.getTextureWidth:()I
+      42: putfield      #58                 // Field texWidth:I
+      45: aload_0
+      46: aload_1
+      47: invokevirtual #61                 // Method com/iafenvoy/uranus/client/model/tabula/TabulaModelContainer.getTextureHeight:()I
+      50: putfield      #64                 // Field texHeight:I
+      53: aload_0
+      54: aload_2
+      55: putfield      #66                 // Field tabulaAnimator:Lcom/iafenvoy/uranus/util/function/MemorizeSupplier;
+      58: aload_1
+      59: invokevirtual #70                 // Method com/iafenvoy/uranus/client/model/tabula/TabulaModelContainer.getCubes:()Ljava/util/List;
+      62: invokeinterface #76,  1           // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+      67: astore_3
+      68: aload_3
+      69: invokeinterface #84,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+      74: ifeq          98
+      77: aload_3
+      78: invokeinterface #88,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      83: checkcast     #90                 // class com/iafenvoy/uranus/client/model/tabula/TabulaCubeContainer
+      86: astore        4
+      88: aload_0
+      89: aload         4
+      91: aconst_null
+      92: invokevirtual #94                 // Method parseCube:(Lcom/iafenvoy/uranus/client/model/tabula/TabulaCubeContainer;Lcom/iafenvoy/uranus/client/model/AdvancedModelBox;)V
+      95: goto          68
+      98: aload_1
+      99: invokevirtual #97                 // Method com/iafenvoy/uranus/client/model/tabula/TabulaModelContainer.getCubeGroups:()Ljava/util/List;
+     102: aload_0
+     103: invokedynamic #116,  0            // InvokeDynamic #0:accept:(Lcom/iafenvoy/uranus/client/model/TabulaModel;)Ljava/util/function/Consumer;
+     108: invokeinterface #120,  2          // InterfaceMethod java/util/List.forEach:(Ljava/util/function/Consumer;)V
+     113: aload_0
+     114: invokevirtual #123                // Method updateDefaultPose:()V
+     117: aload_0
+     118: aload_1
+     119: invokevirtual #127                // Method com/iafenvoy/uranus/client/model/tabula/TabulaModelContainer.getScale:()[D
+     122: putfield      #129                // Field scale:[D
+     125: aload_0
+     126: invokestatic  #135                // Method com/iafenvoy/uranus/client/model/ModelAnimator.create:()Lcom/iafenvoy/uranus/client/model/ModelAnimator;
+     129: putfield      #137                // Field animator:Lcom/iafenvoy/uranus/client/model/ModelAnimator;
+     132: return
+
+  public com.iafenvoy.uranus.client.model.TabulaModel(com.iafenvoy.uranus.client.model.tabula.TabulaModelContainer);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: aconst_null
+       3: invokespecial #146                // Method "<init>":(Lcom/iafenvoy/uranus/client/model/tabula/TabulaModelContainer;Lcom/iafenvoy/uranus/util/function/MemorizeSupplier;)V
+       6: return
+
+  private void parseCubeGroup(com.iafenvoy.uranus.client.model.tabula.TabulaCubeGroupContainer);
+    Code:
+       0: aload_1
+       1: invokevirtual #149                // Method com/iafenvoy/uranus/client/model/tabula/TabulaCubeGroupContainer.getCubes:()Ljava/util/List;
+       4: invokeinterface #76,  1           // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+       9: astore_2
+      10: aload_2
+      11: invokeinterface #84,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+      16: ifeq          38
+      19: aload_2
+      20: invokeinterface #88,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      25: checkcast     #90                 // class com/iafenvoy/uranus/client/model/tabula/TabulaCubeContainer
+      28: astore_3
+      29: aload_0
+      30: aload_3
+      31: aconst_null
+      32: invokevirtual #94                 // Method parseCube:(Lcom/iafenvoy/uranus/client/model/tabula/TabulaCubeContainer;Lcom/iafenvoy/uranus/client/model/AdvancedModelBox;)V
+      35: goto          10
+      38: aload_1
+      39: invokevirtual #150                // Method com/iafenvoy/uranus/client/model/tabula/TabulaCubeGroupContainer.getCubeGroups:()Ljava/util/List;
+      42: aload_0
+      43: invokedynamic #116,  0            // InvokeDynamic #0:accept:(Lcom/iafenvoy/uranus/client/model/TabulaModel;)Ljava/util/function/Consumer;
+      48: invokeinterface #120,  2          // InterfaceMethod java/util/List.forEach:(Ljava/util/function/Consumer;)V
+      53: return
+
+  private void parseCube(com.iafenvoy.uranus.client.model.tabula.TabulaCubeContainer, com.iafenvoy.uranus.client.model.AdvancedModelBox);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: invokevirtual #156                // Method createBox:(Lcom/iafenvoy/uranus/client/model/tabula/TabulaCubeContainer;)Lcom/iafenvoy/uranus/client/model/AdvancedModelBox;
+       5: astore_3
+       6: aload_0
+       7: getfield      #41                 // Field cubes:Ljava/util/Map;
+      10: aload_1
+      11: invokevirtual #160                // Method com/iafenvoy/uranus/client/model/tabula/TabulaCubeContainer.getName:()Ljava/lang/String;
+      14: aload_3
+      15: invokeinterface #166,  3          // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+      20: pop
+      21: aload_0
+      22: getfield      #48                 // Field identifierMap:Ljava/util/Map;
+      25: aload_1
+      26: invokevirtual #169                // Method com/iafenvoy/uranus/client/model/tabula/TabulaCubeContainer.getIdentifier:()Ljava/lang/String;
+      29: aload_3
+      30: invokeinterface #166,  3          // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+      35: pop
+      36: aload_2
+      37: ifnull        48
+      40: aload_2
+      41: aload_3
+      42: invokevirtual #175                // Method com/iafenvoy/uranus/client/model/AdvancedModelBox.addChild:(Lcom/iafenvoy/uranus/client/model/basic/BasicModelPart;)V
+      45: goto          59
+      48: aload_0
+      49: getfield      #46                 // Field rootBoxes:Ljava/util/List;
+      52: aload_3
+      53: invokeinterface #179,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+      58: pop
+      59: aload_1
+      60: invokevirtual #182                // Method com/iafenvoy/uranus/client/model/tabula/TabulaCubeContainer.getChildren:()Ljava/util/List;
+      63: invokeinterface #76,  1           // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+      68: astore        4
+      70: aload         4
+      72: invokeinterface #84,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+      77: ifeq          102
+      80: aload         4
+      82: invokeinterface #88,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      87: checkcast     #90                 // class com/iafenvoy/uranus/client/model/tabula/TabulaCubeContainer
+      90: astore        5
+      92: aload_0
+      93: aload         5
+      95: aload_3
+      96: invokevirtual #94                 // Method parseCube:(Lcom/iafenvoy/uranus/client/model/tabula/TabulaCubeContainer;Lcom/iafenvoy/uranus/client/model/AdvancedModelBox;)V
+      99: goto          70
+     102: return
+
+  private com.iafenvoy.uranus.client.model.AdvancedModelBox createBox(com.iafenvoy.uranus.client.model.tabula.TabulaCubeContainer);
+    Code:
+       0: aload_1
+       1: invokevirtual #189                // Method com/iafenvoy/uranus/client/model/tabula/TabulaCubeContainer.getTextureOffset:()[I
+       4: astore_2
+       5: aload_1
+       6: invokevirtual #192                // Method com/iafenvoy/uranus/client/model/tabula/TabulaCubeContainer.getPosition:()[D
+       9: astore_3
+      10: aload_1
+      11: invokevirtual #195                // Method com/iafenvoy/uranus/client/model/tabula/TabulaCubeContainer.getRotation:()[D
+      14: astore        4
+      16: aload_1
+      17: invokevirtual #198                // Method com/iafenvoy/uranus/client/model/tabula/TabulaCubeContainer.getOffset:()[D
+      20: astore        5
+      22: aload_1
+      23: invokevirtual #201                // Method com/iafenvoy/uranus/client/model/tabula/TabulaCubeContainer.getDimensions:()[I
+      26: astore        6
+      28: fconst_0
+      29: fstore        7
+      31: new           #171                // class com/iafenvoy/uranus/client/model/AdvancedModelBox
+      34: dup
+      35: aload_0
+      36: aload_1
+      37: invokevirtual #160                // Method com/iafenvoy/uranus/client/model/tabula/TabulaCubeContainer.getName:()Ljava/lang/String;
+      40: invokespecial #204                // Method com/iafenvoy/uranus/client/model/AdvancedModelBox."<init>":(Lcom/iafenvoy/uranus/client/model/AdvancedEntityModel;Ljava/lang/String;)V
+      43: astore        8
+      45: aload         8
+      47: aload_2
+      48: iconst_0
+      49: iaload
+      50: aload_2
+      51: iconst_1
+      52: iaload
+      53: invokevirtual #208                // Method com/iafenvoy/uranus/client/model/AdvancedModelBox.setTextureOffset:(II)V
+      56: aload         8
+      58: aload_1
+      59: invokevirtual #211                // Method com/iafenvoy/uranus/client/model/tabula/TabulaCubeContainer.isTextureMirrorEnabled:()Z
+      62: putfield      #215                // Field com/iafenvoy/uranus/client/model/AdvancedModelBox.mirror:Z
+      65: aload         8
+      67: aload_3
+      68: iconst_0
+      69: daload
+      70: d2f
+      71: aload_3
+      72: iconst_1
+      73: daload
+      74: d2f
+      75: aload_3
+      76: iconst_2
+      77: daload
+      78: d2f
+      79: invokevirtual #219                // Method com/iafenvoy/uranus/client/model/AdvancedModelBox.setPos:(FFF)V
+      82: aload         8
+      84: aload         5
+      86: iconst_0
+      87: daload
+      88: d2f
+      89: aload         5
+      91: iconst_1
+      92: daload
+      93: d2f
+      94: aload         5
+      96: iconst_2
+      97: daload
+      98: d2f
+      99: aload         6
+     101: iconst_0
+     102: iaload
+     103: i2f
+     104: aload         6
+     106: iconst_1
+     107: iaload
+     108: i2f
+     109: aload         6
+     111: iconst_2
+     112: iaload
+     113: i2f
+     114: fload         7
+     116: invokevirtual #223                // Method com/iafenvoy/uranus/client/model/AdvancedModelBox.addBox:(FFFFFFF)V
+     119: aload         8
+     121: aload         4
+     123: iconst_0
+     124: daload
+     125: invokestatic  #229                // Method java/lang/Math.toRadians:(D)D
+     128: d2f
+     129: putfield      #233                // Field com/iafenvoy/uranus/client/model/AdvancedModelBox.rotateAngleX:F
+     132: aload         8
+     134: aload         4
+     136: iconst_1
+     137: daload
+     138: invokestatic  #229                // Method java/lang/Math.toRadians:(D)D
+     141: d2f
+     142: putfield      #236                // Field com/iafenvoy/uranus/client/model/AdvancedModelBox.rotateAngleY:F
+     145: aload         8
+     147: aload         4
+     149: iconst_2
+     150: daload
+     151: invokestatic  #229                // Method java/lang/Math.toRadians:(D)D
+     154: d2f
+     155: putfield      #239                // Field com/iafenvoy/uranus/client/model/AdvancedModelBox.rotateAngleZ:F
+     158: aload         8
+     160: areturn
+
+  public void setupAnim(T, float, float, float, float, float);
+    Code:
+       0: aload_0
+       1: getfield      #66                 // Field tabulaAnimator:Lcom/iafenvoy/uranus/util/function/MemorizeSupplier;
+       4: invokevirtual #258                // Method com/iafenvoy/uranus/util/function/MemorizeSupplier.get:()Ljava/lang/Object;
+       7: checkcast     #260                // class com/iafenvoy/uranus/client/model/ITabulaModelAnimator
+      10: astore        7
+      12: aload         7
+      14: ifnull        35
+      17: aload         7
+      19: aload_0
+      20: aload_1
+      21: fload_2
+      22: fload_3
+      23: fload         4
+      25: fload         5
+      27: fload         6
+      29: fconst_1
+      30: invokeinterface #264,  9          // InterfaceMethod com/iafenvoy/uranus/client/model/ITabulaModelAnimator.setRotationAngles:(Lcom/iafenvoy/uranus/client/model/TabulaModel;Lnet/minecraft/world/entity/Entity;FFFFFF)V
+      35: return
+
+  public com.iafenvoy.uranus.client.model.AdvancedModelBox getCube(java.lang.String);
+    Code:
+       0: aload_0
+       1: getfield      #41                 // Field cubes:Ljava/util/Map;
+       4: aload_1
+       5: invokeinterface #275,  2          // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+      10: checkcast     #171                // class com/iafenvoy/uranus/client/model/AdvancedModelBox
+      13: areturn
+
+  public java.util.Map<java.lang.String, com.iafenvoy.uranus.client.model.AdvancedModelBox> getCubes();
+    Code:
+       0: aload_0
+       1: getfield      #41                 // Field cubes:Ljava/util/Map;
+       4: areturn
+
+  public java.lang.Iterable<com.iafenvoy.uranus.client.model.basic.BasicModelPart> parts();
+    Code:
+       0: aload_0
+       1: getfield      #46                 // Field rootBoxes:Ljava/util/List;
+       4: invokestatic  #287                // Method com/google/common/collect/ImmutableList.copyOf:(Ljava/util/Collection;)Lcom/google/common/collect/ImmutableList;
+       7: areturn
+
+  public java.lang.Iterable<com.iafenvoy.uranus.client.model.AdvancedModelBox> getAllParts();
+    Code:
+       0: aload_0
+       1: getfield      #41                 // Field cubes:Ljava/util/Map;
+       4: invokeinterface #293,  1          // InterfaceMethod java/util/Map.values:()Ljava/util/Collection;
+       9: invokestatic  #287                // Method com/google/common/collect/ImmutableList.copyOf:(Ljava/util/Collection;)Lcom/google/common/collect/ImmutableList;
+      12: areturn
+
+  public java.util.List<com.iafenvoy.uranus.client.model.AdvancedModelBox> getRootBox();
+    Code:
+       0: aload_0
+       1: getfield      #46                 // Field rootBoxes:Ljava/util/List;
+       4: areturn
+}

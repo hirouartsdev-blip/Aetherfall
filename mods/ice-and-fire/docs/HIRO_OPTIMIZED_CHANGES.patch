@@ -1,0 +1,2602 @@
+diff --git a/gradle.properties b/gradle.properties
+--- a/gradle.properties
++++ b/gradle.properties
+@@ -2,7 +2,7 @@
+ org.gradle.jvmargs=-Xmx2G
+ org.gradle.parallel=true
+ # Mod properties
+-mod_version=2.0-beta.16
++mod_version=2.0-beta.16-hiro-opt.1
+ maven_group=com.iafenvoy.iceandfire
+ archives_name=IceAndFireCE
+ enabled_platforms=fabric,neoforge
+@@ -23,4 +23,4 @@ ponder_version=1.0.61
+ integration_version=0.2
+ ars_version=5.10.3.1204
+ geckolib_version=4.7.7
+-curios_version=9.5.1+1.21.1
+\ No newline at end of file
++curios_version=9.5.1+1.21.1
+diff --git a/common/src/main/java/com/iafenvoy/iceandfire/config/IafCommonConfig.java b/common/src/main/java/com/iafenvoy/iceandfire/config/IafCommonConfig.java
+--- a/common/src/main/java/com/iafenvoy/iceandfire/config/IafCommonConfig.java
++++ b/common/src/main/java/com/iafenvoy/iceandfire/config/IafCommonConfig.java
+@@ -55,6 +55,7 @@ public class IafCommonConfig extends AutoInitConfigContainer {
+         public final IntegerEntry fluteDistance = IntegerEntry.builder("config.iceandfire.dragon.fluteDistance", 8).range(0, 512).key("fluteDistance").build();
+         public final IntegerEntry attackDamage = IntegerEntry.builder("config.iceandfire.dragon.attackDamage", 17).min(0).key("attackDamage").build();
+         public final DoubleEntry attackDamageFire = DoubleEntry.builder("config.iceandfire.dragon.attackDamageFire", 2).min(0).key("attackDamageFire").build();
++        public final DoubleEntry fireBreathRange = DoubleEntry.builder("config.iceandfire.dragon.fireBreathRange", 24).range(4, 128).key("fireBreathRange").build();
+         public final DoubleEntry attackDamageIce = DoubleEntry.builder("config.iceandfire.dragon.attackDamageIce", 2.5).min(0).key("attackDamageIce").build();
+         public final DoubleEntry attackDamageLightning = DoubleEntry.builder("config.iceandfire.dragon.attackDamageLightning", 3.5).min(0).key("attackDamageLightning").build();
+         public final IntegerEntry maxFlight = IntegerEntry.builder("config.iceandfire.dragon.maxFlight", 320).range(-2302, 2302).key("maxFlight").build();
+diff --git a/common/src/main/java/com/iafenvoy/iceandfire/entity/DragonBaseEntity.java b/common/src/main/java/com/iafenvoy/iceandfire/entity/DragonBaseEntity.java
+--- a/common/src/main/java/com/iafenvoy/iceandfire/entity/DragonBaseEntity.java
++++ b/common/src/main/java/com/iafenvoy/iceandfire/entity/DragonBaseEntity.java
+@@ -335,15 +335,7 @@ public abstract class DragonBaseEntity extends TameableEntity implements Extende
+     }
+ 
+     public void markImmersiveEggStolen(@Nullable Entity thief) {
+-        if (this.isTamed() || this.isBaby() || !this.hasImmersiveNest()) return;
+-        this.immersiveEggMissingTicks = Math.max(this.immersiveEggMissingTicks, 20 * 20);
+-        this.immersiveNestRageTicks = Math.max(this.immersiveNestRageTicks, 20 * 30);
+-        if (thief instanceof LivingEntity living && !(living instanceof PlayerEntity player && player.isCreative())) {
+-            this.setTarget(living);
+-        }
+-        this.setSleeping(false);
+-        this.setFlying(true);
+-        this.setHovering(false);
++        com.iafenvoy.iceandfire.entity.ai.HiroNestLifecycle.recordTheft(this, thief, false);
+     }
+ 
+     public boolean isInsideImmersiveNestZone(Entity entity, double radius) {
+@@ -356,25 +348,11 @@ public abstract class DragonBaseEntity extends TameableEntity implements Extende
+     }
+ 
+     public boolean isImmersiveNestEggPresent() {
+-        if (!this.hasImmersiveNest()) return false;
+-        List<DragonEggEntity> eggs = this.getWorld().getNonSpectatingEntities(DragonEggEntity.class, new Box(this.immersiveNestPos).expand(10.0D, 7.0D, 10.0D));
+-        for (DragonEggEntity egg : eggs) {
+-            if (egg.isAlive() && egg.getEggType().getType() == this.dragonType) {
+-                return true;
+-            }
+-        }
+-        return false;
++        return com.iafenvoy.iceandfire.entity.ai.HiroNestLifecycle.eggPresent(this);
+     }
+ 
+     public boolean playerCarriesImmersiveNestEgg(PlayerEntity player) {
+-        if (!this.hasImmersiveNest()) return false;
+-        for (int i = 0; i < player.getInventory().size(); i++) {
+-            ItemStack stack = player.getInventory().getStackInSlot(i);
+-            if (stack.getItem() instanceof com.iafenvoy.iceandfire.item.DragonEggItem eggItem && eggItem.type.getType() == this.dragonType) {
+-                return true;
+-            }
+-        }
+-        return false;
++        return com.iafenvoy.iceandfire.entity.ai.HiroNestLifecycle.carriesEgg(this, player);
+     }
+ 
+     public boolean isImmersiveAirThreat(Entity entity) {
+@@ -403,10 +381,7 @@ public abstract class DragonBaseEntity extends TameableEntity implements Extende
+         if (this.isSleeping() && this.immersiveEggMissingTicks <= 0 && this.immersiveNestRageTicks <= 0) return false;
+ 
+         if (this.immersiveEggMissingTicks > 0) {
+-            if (entity instanceof PlayerEntity player && this.playerCarriesImmersiveNestEgg(player)) return true;
+-            return entity instanceof PlayerEntity
+-                    || this.isImmersiveAirThreat(entity)
+-                    || (this.immersiveEggMissingTicks > 20 * 10 && DragonUtils.canHostilesTarget(entity));
++            return com.iafenvoy.iceandfire.entity.ai.HiroNestLifecycle.isKnownThief(this, entity);
+         }
+ 
+         if (this.immersiveNestRageTicks > 0) {
+@@ -428,62 +403,7 @@ public abstract class DragonBaseEntity extends TameableEntity implements Extende
+     }
+ 
+     private void updateImmersiveNestLogic() {
+-        if (this.getWorld().isClient || this.isTamed() || this.isBaby() || !this.hasImmersiveNest()) return;
+-
+-        if (this.immersiveNestRageTicks > 0) this.immersiveNestRageTicks--;
+-        if (this.immersiveNestScanCooldown-- > 0) return;
+-        this.immersiveNestScanCooldown = 40 + this.getRandom().nextInt(40);
+-
+-        boolean eggPresent = this.isImmersiveNestEggPresent();
+-        if (eggPresent) {
+-            if (this.immersiveEggMissingTicks > 20 * 8) {
+-                this.immersiveNestRageTicks = Math.max(this.immersiveNestRageTicks, 20 * 20);
+-            }
+-            this.immersiveEggMissingTicks = 0;
+-            LivingEntity target = this.getTarget();
+-            if (target instanceof PlayerEntity player && !this.isInsideImmersiveNestZone(player, 85.0D) && !this.isInsideImmersivePersonalZone(player)) {
+-                this.setTarget(null);
+-            }
+-            return;
+-        }
+-
+-        this.immersiveEggMissingTicks += this.immersiveNestScanCooldown;
+-        this.immersiveNestRageTicks = Math.max(this.immersiveNestRageTicks, 20 * 30);
+-        this.lookingForRoostAIFlag = false;
+-
+-        LivingEntity bestTarget = null;
+-        double bestDist = Double.MAX_VALUE;
+-        List<PlayerEntity> players = this.getWorld().getNonSpectatingEntities(PlayerEntity.class, new Box(this.immersiveNestPos).expand(260.0D, 180.0D, 260.0D));
+-        for (PlayerEntity player : players) {
+-            if (player.isCreative()) continue;
+-            boolean carriesEgg = this.playerCarriesImmersiveNestEgg(player);
+-            double d = player.squaredDistanceTo(Vec3d.ofCenter(this.immersiveNestPos));
+-            if (carriesEgg) d *= 0.1D;
+-            if (d < bestDist) {
+-                bestDist = d;
+-                bestTarget = player;
+-            }
+-        }
+-
+-        if (bestTarget == null && this.immersiveEggMissingTicks > 20 * 15) {
+-            List<LivingEntity> living = this.getWorld().getNonSpectatingEntities(LivingEntity.class, new Box(this.immersiveNestPos).expand(120.0D, 80.0D, 120.0D));
+-            for (LivingEntity entity : living) {
+-                if (entity == this || entity.getType() == this.getType() || !DragonUtils.canHostilesTarget(entity)) continue;
+-                double d = entity.squaredDistanceTo(Vec3d.ofCenter(this.immersiveNestPos));
+-                if (d < bestDist) {
+-                    bestDist = d;
+-                    bestTarget = entity;
+-                }
+-            }
+-        }
+-
+-        if (bestTarget != null) {
+-            this.setTarget(bestTarget);
+-            this.setFlying(true);
+-            this.setHovering(false);
+-        } else if (this.getRandom().nextInt(3) == 0 && this.getWorld().getGameRules().getBoolean(GameRules.DO_MOB_GRIEFING)) {
+-            this.breakBlocks(true);
+-        }
++        com.iafenvoy.iceandfire.entity.ai.HiroNestLifecycle.tick(this);
+     }
+ 
+ 
+@@ -1033,6 +953,8 @@ public abstract class DragonBaseEntity extends TameableEntity implements Extende
+     @Override
+     public void writeCustomDataToNbt(NbtCompound compound) {
+         super.writeCustomDataToNbt(compound);
++        com.iafenvoy.iceandfire.entity.ai.HiroNestLifecycle.write(this, compound);
++        com.iafenvoy.iceandfire.entity.ai.HiroTreasureCarry.write(this, compound);
+         compound.putInt("Hunger", this.getHunger());
+         compound.putInt("AgeTicks", this.getAgeInTicks());
+         compound.putBoolean("Gender", this.isMale());
+@@ -1095,6 +1017,8 @@ public abstract class DragonBaseEntity extends TameableEntity implements Extende
+     @Override
+     public void readCustomDataFromNbt(NbtCompound compound) {
+         super.readCustomDataFromNbt(compound);
++        com.iafenvoy.iceandfire.entity.ai.HiroNestLifecycle.read(this, compound);
++        com.iafenvoy.iceandfire.entity.ai.HiroTreasureCarry.read(this, compound);
+         this.setHunger(compound.getInt("Hunger"));
+         this.setAgeInTicks(compound.getInt("AgeTicks"));
+         this.setGender(compound.getBoolean("Gender"));
+@@ -1558,10 +1482,7 @@ public abstract class DragonBaseEntity extends TameableEntity implements Extende
+                     this.remove(RemovalReason.DISCARDED);
+                 } else if (this.getDeathStage() == (lastDeathStage / 2) - 1 && IafCommonConfig.INSTANCE.dragon.lootHeart.getValue()) {
+                     ItemStack heart = new ItemStack(this.getHeartItem(), 1);
+-                    ItemStack egg = new ItemStack(RandomHelper.randomOne(this.dragonType.colors()).getEggItem(), 1);
+                     this.dropStack(heart, 1);
+-                    if (!this.isMale() && this.getDragonStage() > 3)
+-                        this.dropStack(egg, 1);
+                 } else {
+                     ItemStack drop = this.getRandomDrop();
+                     if (!drop.isEmpty()) this.dropStack(drop, 1);
+@@ -1609,7 +1530,7 @@ public abstract class DragonBaseEntity extends TameableEntity implements Extende
+         LootContextParameterSet.Builder lootparams$builder = (new LootContextParameterSet.Builder((ServerWorld) this.getWorld())).add(LootContextParameters.THIS_ENTITY, this).add(LootContextParameters.ORIGIN, this.getPos()).add(LootContextParameters.DAMAGE_SOURCE, this.getWorld().getDamageSources().generic());
+         if (lootTable != null)
+             for (ItemStack itemstack : lootTable.generateLoot(lootparams$builder.build(LootContextTypes.ENTITY)))
+-                return itemstack;
++                if (!(itemstack.getItem() instanceof com.iafenvoy.iceandfire.item.DragonEggItem)) return itemstack;
+         return ItemStack.EMPTY;
+     }
+ 
+@@ -1663,6 +1584,8 @@ public abstract class DragonBaseEntity extends TameableEntity implements Extende
+     }
+ 
+     public boolean isTimeToWake() {
++        if (this.getWorld() instanceof ServerWorld && !this.isTamed() && this.hasImmersiveNest())
++            return com.iafenvoy.iceandfire.entity.ai.HiroNestLifecycle.shouldStayAwake(this);
+         return this.getWorld().isDay() || this.getCommand() == 2;
+     }
+ 
+@@ -2045,6 +1968,9 @@ public abstract class DragonBaseEntity extends TameableEntity implements Extende
+                 this.breakBlocks(true);
+                 this.resetStuck();
+             }
++            // Mouth position depends on this tick's flight, pitch and look updates.
++            // Attach real treasure after those updates, and release it on a dead carrier.
++            com.iafenvoy.iceandfire.entity.ai.HiroTreasureCarry.tick(this);
+         }
+     }
+ 
+diff --git a/common/src/main/java/com/iafenvoy/iceandfire/entity/DragonEggEntity.java b/common/src/main/java/com/iafenvoy/iceandfire/entity/DragonEggEntity.java
+--- a/common/src/main/java/com/iafenvoy/iceandfire/entity/DragonEggEntity.java
++++ b/common/src/main/java/com/iafenvoy/iceandfire/entity/DragonEggEntity.java
+@@ -7,6 +7,7 @@ import com.iafenvoy.iceandfire.data.DragonColor;
+ import com.iafenvoy.iceandfire.data.DragonType;
+ import com.iafenvoy.iceandfire.entity.util.BlacklistedFromStatues;
+ import com.iafenvoy.iceandfire.entity.util.IDeadMob;
++import com.iafenvoy.iceandfire.entity.ai.HiroNestLifecycle;
+ import com.iafenvoy.iceandfire.item.DragonEggItem;
+ import com.iafenvoy.iceandfire.item.block.entity.EggInIceBlockEntity;
+ import com.iafenvoy.iceandfire.registry.IafBlocks;
+@@ -37,7 +38,6 @@ import net.minecraft.util.Arm;
+ import net.minecraft.util.Hand;
+ import net.minecraft.util.math.BlockPos;
+ import net.minecraft.util.math.Box;
+-import net.minecraft.util.math.Box;
+ import net.minecraft.world.World;
+ 
+ import java.util.LinkedHashMap;
+@@ -51,6 +51,9 @@ public class DragonEggEntity extends LivingEntity implements BlacklistedFromStat
+     private static final TrackedData<String> DRAGON_TYPE = DataTracker.registerData(DragonEggEntity.class, TrackedDataHandlerRegistry.STRING);
+     private static final TrackedData<Integer> DRAGON_AGE = DataTracker.registerData(DragonEggEntity.class, TrackedDataHandlerRegistry.INTEGER);
+     private static final TrackedData<Boolean> LOCATION_VALID = DataTracker.registerData(DragonEggEntity.class, TrackedDataHandlerRegistry.BOOLEAN);
++    private BlockPos wildNestPos;
++    private UUID wildMother;
++    private UUID wildFather;
+ 
+     public DragonEggEntity(EntityType<DragonEggEntity> type, World worldIn) {
+         super(type, worldIn);
+@@ -69,6 +72,9 @@ public class DragonEggEntity extends LivingEntity implements BlacklistedFromStat
+         super.writeCustomDataToNbt(tag);
+         tag.putString("Color", this.getEggType().getName());
+         tag.putInt("DragonAge", this.getDragonAge());
++        if (this.wildNestPos != null) tag.putLong("HiroWildNest", this.wildNestPos.asLong());
++        if (this.wildMother != null) tag.putUuid("HiroWildMother", this.wildMother);
++        if (this.wildFather != null) tag.putUuid("HiroWildFather", this.wildFather);
+         try {
+             if (this.getOwnerId() == null) tag.putString("OwnerUUID", "");
+             else tag.putString("OwnerUUID", this.getOwnerId().toString());
+@@ -82,6 +88,9 @@ public class DragonEggEntity extends LivingEntity implements BlacklistedFromStat
+         super.readCustomDataFromNbt(tag);
+         this.setEggType(DragonColor.getById(tag.getString("Color")));
+         this.setDragonAge(tag.getInt("DragonAge"));
++        this.wildNestPos = tag.contains("HiroWildNest") ? BlockPos.fromLong(tag.getLong("HiroWildNest")) : null;
++        this.wildMother = tag.containsUuid("HiroWildMother") ? tag.getUuid("HiroWildMother") : null;
++        this.wildFather = tag.containsUuid("HiroWildFather") ? tag.getUuid("HiroWildFather") : null;
+         String s;
+ 
+         if (tag.contains("OwnerUUID", 8)) s = tag.getString("OwnerUUID");
+@@ -96,7 +105,7 @@ public class DragonEggEntity extends LivingEntity implements BlacklistedFromStat
+     @Override
+     protected void initDataTracker(DataTracker.Builder builder) {
+         super.initDataTracker(builder);
+-        builder.add(DRAGON_TYPE, IafDragonColors.RED.toString());
++        builder.add(DRAGON_TYPE, IafDragonColors.RED.getName());
+         builder.add(DRAGON_AGE, 0);
+         builder.add(OWNER_UNIQUE_ID, Optional.empty());
+         builder.add(LOCATION_VALID, false);
+@@ -152,20 +161,28 @@ public class DragonEggEntity extends LivingEntity implements BlacklistedFromStat
+         DragonType dragonType = this.getEggType().getType();
+         EggTicker ticker = TICKERS.get(dragonType);
+         boolean hatched = this.getDragonAge() > IafCommonConfig.INSTANCE.dragon.eggBornTime.getValue();
+-        if (ticker != null) this.setLocationValid(ticker.tick(this, this.getWorld(), this.getBlockPos(), hatched));
+-
+-        if (hatched) {
+-            this.getWorld().setBlockState(this.getBlockPos(), Blocks.AIR.getDefaultState());
++        if (this.isWildNestEgg()) {
++            // A clutch is incubated by its nest; fire/ice/weather rules remain for player-placed eggs.
++            boolean sheltered = this.getBlockPos().isWithinDistance(this.wildNestPos, 4)
++                    && this.getWorld().getBlockState(this.wildNestPos).isOf(IafBlocks.NEST.get());
++            this.setLocationValid(sheltered);
++            if (sheltered) this.setDragonAge(this.getDragonAge() + 1);
++        } else if (ticker != null) this.setLocationValid(ticker.tick(this, this.getWorld(), this.getBlockPos(), hatched));
++
++        if (hatched && !this.isRemoved()) {
+             DragonBaseEntity dragon = dragonType.createEntity(this.getWorld());
+-            assert dragon != null;
++            if (dragon == null) return;
+             dragon.setVariant(this.getEggType().getName());
+             dragon.setGender(this.getRandom().nextBoolean());
+             dragon.setPosition(this.getBlockPos().getX() + 0.5, this.getBlockPos().getY() + 1, this.getBlockPos().getZ() + 0.5);
+             dragon.setHunger(50);
+-            if (!this.getWorld().isClient()) this.getWorld().spawnEntity(dragon);
+             if (this.hasCustomName()) dragon.setCustomName(this.getCustomName());
+-            dragon.setTamed(true, true);
+-            dragon.setOwnerUuid(this.getOwnerId());
++            if (this.getOwnerId() != null) {
++                dragon.setTamed(true, true);
++                dragon.setOwnerUuid(this.getOwnerId());
++            }
++            if (!this.getWorld().spawnEntity(dragon)) return;
++            HiroNestLifecycle.onHatched(this, dragon);
+             this.getWorld().playSound(this.getX(), this.getY() + this.getStandingEyeHeight(), this.getZ(), IafSounds.EGG_HATCH.get(), this.getSoundCategory(), 2.5F, 1.0F, false);
+             this.discard();
+         }
+@@ -197,13 +214,17 @@ public class DragonEggEntity extends LivingEntity implements BlacklistedFromStat
+             return false;
+         if (!this.getWorld().isClient && !var1.isIn(DamageTypeTags.BYPASSES_INVULNERABILITY) && !this.isRemoved()) {
+             this.notifyNearbyNestDragons(var1.getAttacker());
+-            this.dropItem(this.getItem().getItem(), 1);
++            this.dropStack(this.getItem());
+         }
+         this.remove(RemovalReason.KILLED);
+         return true;
+     }
+ 
+     private void notifyNearbyNestDragons(Entity thief) {
++        if (this.isWildNestEgg()) {
++            HiroNestLifecycle.onEggTaken(this, thief, false);
++            return;
++        }
+         for (DragonBaseEntity dragon : this.getWorld().getNonSpectatingEntities(DragonBaseEntity.class, new Box(this.getBlockPos()).expand(130.0D, 90.0D, 130.0D))) {
+             if (!dragon.isAlive() || !dragon.hasImmersiveNest()) continue;
+             if (dragon.dragonType != this.getEggType().getType()) continue;
+@@ -222,9 +243,8 @@ public class DragonEggEntity extends LivingEntity implements BlacklistedFromStat
+         if (!this.getWorld().isClient) {
+             ItemStack eggStack = this.getItem();
+             if (!eggStack.isEmpty()) {
+-                if (!player.getInventory().insertStack(eggStack.copy())) {
+-                    player.dropItem(eggStack.copy(), false);
+-                }
++                player.getInventory().insertStack(eggStack);
++                if (!eggStack.isEmpty()) player.dropItem(eggStack, false);
+             }
+             this.notifyNearbyImmersiveParents(player);
+             this.discard();
+@@ -233,18 +253,37 @@ public class DragonEggEntity extends LivingEntity implements BlacklistedFromStat
+     }
+ 
+     private void notifyNearbyImmersiveParents(PlayerEntity player) {
++        if (this.isWildNestEgg()) {
++            HiroNestLifecycle.onEggTaken(this, player, true);
++            return;
++        }
+         DragonType eggDragonType = this.getEggType().getType();
+         for (DragonBaseEntity dragon : this.getWorld().getNonSpectatingEntities(DragonBaseEntity.class, this.getBoundingBox().expand(140.0D, 90.0D, 140.0D))) {
+-            if (dragon.isAlive() && !dragon.isTamed() && !dragon.isBaby() && dragon.dragonType == eggDragonType) {
++            if (dragon.isAlive() && !dragon.isTamed() && !dragon.isBaby() && dragon.dragonType == eggDragonType
++                    && dragon.isInsideImmersiveNestZone(this, 12)) {
+                 dragon.markImmersiveEggStolen(player);
+             }
+         }
+     }
+ 
+     private ItemStack getItem() {
+-        return new ItemStack(DragonEggItem.EGGS.getOrDefault(this.getEggType(), Items.AIR));
++        ItemStack stack = new ItemStack(DragonEggItem.EGGS.getOrDefault(this.getEggType(), Items.AIR));
++        HiroNestLifecycle.tagEggItem(this, stack);
++        return stack;
++    }
++
++    public void setWildNest(BlockPos nest, UUID mother, UUID father) {
++        this.wildNestPos = nest.toImmutable();
++        this.wildMother = mother;
++        this.wildFather = father;
+     }
+ 
++    public boolean isWildNestEgg() { return this.wildNestPos != null && this.getOwnerId() == null; }
++    public BlockPos getWildNestPos() { return this.wildNestPos; }
++    public UUID getWildMother() { return this.wildMother; }
++    public UUID getWildFather() { return this.wildFather; }
++    public UUID[] getWildParents() { return new UUID[]{this.wildMother, this.wildFather}; }
++
+     @Override
+     public boolean isPushable() {
+         return false;
+diff --git a/common/src/main/java/com/iafenvoy/iceandfire/entity/FireDragonEntity.java b/common/src/main/java/com/iafenvoy/iceandfire/entity/FireDragonEntity.java
+--- a/common/src/main/java/com/iafenvoy/iceandfire/entity/FireDragonEntity.java
++++ b/common/src/main/java/com/iafenvoy/iceandfire/entity/FireDragonEntity.java
+@@ -4,6 +4,7 @@ import com.iafenvoy.iceandfire.IceAndFire;
+ import com.iafenvoy.iceandfire.config.IafCommonConfig;
+ import com.iafenvoy.iceandfire.entity.util.dragon.DragonUtils;
+ import com.iafenvoy.iceandfire.entity.util.dragon.IafDragonAttacks;
++import com.iafenvoy.iceandfire.entity.util.dragon.IafDragonDestructionManager;
+ import com.iafenvoy.iceandfire.particle.DragonFlameParticleType;
+ import com.iafenvoy.iceandfire.registry.IafDragonTypes;
+ import com.iafenvoy.iceandfire.registry.IafEntities;
+@@ -28,13 +29,16 @@ import net.minecraft.particle.ParticleEffect;
+ import net.minecraft.particle.ParticleTypes;
+ import net.minecraft.registry.tag.BlockTags;
+ import net.minecraft.registry.tag.FluidTags;
++import net.minecraft.server.world.ServerWorld;
+ import net.minecraft.sound.SoundEvent;
+ import net.minecraft.util.Identifier;
+ import net.minecraft.util.hit.HitResult;
++import net.minecraft.util.hit.BlockHitResult;
+ import net.minecraft.util.math.BlockPos;
+ import net.minecraft.util.math.MathHelper;
+ import net.minecraft.util.math.Vec3d;
+ import net.minecraft.world.World;
++import net.minecraft.world.RaycastContext;
+ 
+ import java.util.Random;
+ 
+@@ -301,9 +305,9 @@ public class FireDragonEntity extends DragonBaseEntity {
+         }
+     }
+ 
+-    private void shootFireAtMob(LivingEntity entity) {
++    public void shootFireAtMob(LivingEntity entity) {
+         if (this.usingGroundAttack && this.groundAttack == IafDragonAttacks.Ground.FIRE || !this.usingGroundAttack && (this.airAttack == IafDragonAttacks.Air.SCORCH_STREAM || this.airAttack == IafDragonAttacks.Air.HOVER_BLAST)) {
+-            if (this.usingGroundAttack && this.getRandom().nextInt(5) == 0 || !this.usingGroundAttack && this.airAttack == IafDragonAttacks.Air.HOVER_BLAST) {
++            if (this.usingGroundAttack && this.getRandom().nextInt(5) == 0) {
+                 if (this.getAnimation() != ANIMATION_FIRECHARGE) {
+                     this.setAnimation(ANIMATION_FIRECHARGE);
+                 } else if (this.getAnimationTick() == 20) {
+@@ -327,6 +331,11 @@ public class FireDragonEntity extends DragonBaseEntity {
+                     this.randomizeAttacks();
+                 }
+             } else {
++                if (!this.usingGroundAttack && !this.isFireBreathTargetInRange(entity.getPos())) {
++                    this.setBreathingFire(false);
++                    this.lookAtEntity(entity, 360, 360);
++                    return;
++                }
+                 if (this.isBreathingFire()) {
+                     if (this.isActuallyBreathingFire()) {
+                         this.setYaw(this.bodyYaw);
+@@ -357,6 +366,70 @@ public class FireDragonEntity extends DragonBaseEntity {
+         return new DragonFlameParticleType(this.getScaleFactor());
+     }
+ 
++    public double getFireBreathRange() {
++        return IafCommonConfig.INSTANCE.dragon.fireBreathRange.getValue();
++    }
++
++    public boolean isFireBreathTargetInRange(Vec3d target) {
++        double distanceSquared = this.getHeadPosition().squaredDistanceTo(target);
++        return Double.isFinite(distanceSquared) && distanceSquared <= this.getFireBreathRange() * this.getFireBreathRange();
++    }
++
++    /** Bounds the continuous stream from its actual mouth, independently of fire charges. */
++    public Vec3d getFireBreathTarget(Vec3d requestedTarget) {
++        Vec3d mouth = this.getHeadPosition();
++        Vec3d offset = requestedTarget.subtract(mouth);
++        if (!Double.isFinite(offset.lengthSquared()) || offset.lengthSquared() < 1.0E-8) return mouth;
++        double distance = Math.min(offset.length(), this.getFireBreathRange());
++        Vec3d end = mouth.add(offset.normalize().multiply(distance));
++        return this.getWorld().raycast(new RaycastContext(mouth, end,
++                RaycastContext.ShapeType.COLLIDER, RaycastContext.FluidHandling.NONE, this)).getPos();
++    }
++
++    /** Keeps the original damage splash inside stream range and on the exposed side of cover. */
++    public boolean canFireBreathReach(Vec3d point, BlockPos targetBlock) {
++        Vec3d mouth = this.getHeadPosition();
++        if (mouth.squaredDistanceTo(point) > this.getFireBreathRange() * this.getFireBreathRange()) return false;
++        BlockHitResult hit = this.getWorld().raycast(new RaycastContext(mouth, point,
++                RaycastContext.ShapeType.COLLIDER, RaycastContext.FluidHandling.NONE, this));
++        return hit.getType() == HitResult.Type.MISS || targetBlock != null && hit.getBlockPos().equals(targetBlock);
++    }
++
++    @Override
++    protected void performNormalBreathAttack(double burnX, double burnY, double burnZ) {
++        this.getNavigation().stop();
++        Vec3d mouth = this.getHeadPosition();
++        Vec3d end = this.getFireBreathTarget(new Vec3d(burnX, burnY, burnZ));
++        this.burnParticleX = end.x;
++        this.burnParticleY = end.y;
++        this.burnParticleZ = end.z;
++        Vec3d offset = end.subtract(mouth);
++        double progress = MathHelper.clamp(this.burnProgress / 40D, 0, 1);
++        double activeDistance = offset.length() * progress;
++        if (activeDistance < 0.05) return;
++
++        if (this.getWorld() instanceof ServerWorld serverWorld) {
++            // count=0 sends one exact velocity vector; the bounded factory normalizes it.
++            DragonFlameParticleType flame = new DragonFlameParticleType(this.getScaleFactor(), (float) activeDistance, this.getId());
++            int particles = this.getDragonStage() <= 3 ? 6 : 8;
++            for (int i = 0; i < particles; i++)
++                serverWorld.spawnParticles(flame, mouth.x, mouth.y, mouth.z, 0, offset.x, offset.y, offset.z, 1);
++
++            if (this.burnProgress >= 40) {
++                BlockHitResult hit = serverWorld.raycast(new RaycastContext(mouth, end.add(offset.normalize().multiply(0.01)),
++                        RaycastContext.ShapeType.COLLIDER, RaycastContext.FluidHandling.NONE, this));
++                BlockPos impact;
++                if (hit.getType() == HitResult.Type.BLOCK) impact = hit.getBlockPos();
++                else {
++                    Vec3d splash = end.add(this.random.nextFloat() * 3 - 1.5,
++                            this.random.nextFloat() * 3 - 1.5, this.random.nextFloat() * 3 - 1.5);
++                    impact = BlockPos.ofFloored(this.getFireBreathTarget(splash));
++                }
++                IafDragonDestructionManager.destroyAreaBreath(serverWorld, impact, this);
++            }
++        }
++    }
++
+     @Override
+     protected SoundEvent getAmbientSound() {
+         return this.isTeen() ? IafSounds.FIREDRAGON_TEEN_IDLE.get() : this.isMature() ? IafSounds.FIREDRAGON_ADULT_IDLE.get() : IafSounds.FIREDRAGON_CHILD_IDLE.get();
+diff --git a/common/src/main/java/com/iafenvoy/iceandfire/entity/ai/DragonAIAirshipThreatGoal.java b/common/src/main/java/com/iafenvoy/iceandfire/entity/ai/DragonAIAirshipThreatGoal.java
+--- a/common/src/main/java/com/iafenvoy/iceandfire/entity/ai/DragonAIAirshipThreatGoal.java
++++ b/common/src/main/java/com/iafenvoy/iceandfire/entity/ai/DragonAIAirshipThreatGoal.java
+@@ -12,6 +12,7 @@ import java.util.List;
+ public class DragonAIAirshipThreatGoal extends Goal {
+     private final DragonBaseEntity dragon;
+     private Entity threat;
++    private long nextThreatSearchTick = Long.MIN_VALUE;
+ 
+     public DragonAIAirshipThreatGoal(DragonBaseEntity dragon) {
+         this.dragon = dragon;
+@@ -22,6 +23,10 @@ public class DragonAIAirshipThreatGoal extends Goal {
+     public boolean canStart() {
+         if (!this.dragon.canUseHiroTerritoryAI()) return false;
+         if (!this.dragon.hasImmersiveNest() && this.dragon.immersiveNestRageTicks <= 0) return false;
++        long now = this.dragon.getWorld().getTime();
++        if (now < this.nextThreatSearchTick) return false;
++        // Stagger broad entity scans; intercept and attack timing remain unchanged.
++        this.nextThreatSearchTick = now + 20 - Math.floorMod(now + this.dragon.getId(), 20);
+         Box box = this.dragon.getBoundingBox().expand(130, 90, 130);
+         List<Entity> entities = this.dragon.getWorld().getOtherEntities(this.dragon, box, entity -> entity.isAlive() && HiroDragonEcologyManager.isAirshipLike(entity));
+         if (entities.isEmpty()) return false;
+@@ -31,7 +36,9 @@ public class DragonAIAirshipThreatGoal extends Goal {
+ 
+     @Override
+     public boolean shouldContinue() {
+-        return this.threat != null && this.threat.isAlive() && !this.dragon.isTamed() && this.dragon.squaredDistanceTo(this.threat) < 220 * 220;
++        return this.threat != null && this.threat.isAlive() && !this.threat.isRemoved()
++                && this.threat.getWorld() == this.dragon.getWorld() && !this.dragon.isTamed()
++                && this.dragon.squaredDistanceTo(this.threat) < 220 * 220;
+     }
+ 
+     @Override
+diff --git a/common/src/main/java/com/iafenvoy/iceandfire/entity/ai/DragonAIDomesticPatrolGoal.java b/common/src/main/java/com/iafenvoy/iceandfire/entity/ai/DragonAIDomesticPatrolGoal.java
+--- a/common/src/main/java/com/iafenvoy/iceandfire/entity/ai/DragonAIDomesticPatrolGoal.java
++++ b/common/src/main/java/com/iafenvoy/iceandfire/entity/ai/DragonAIDomesticPatrolGoal.java
+@@ -1,7 +1,6 @@
+ package com.iafenvoy.iceandfire.entity.ai;
+ 
+ import com.iafenvoy.iceandfire.entity.DragonBaseEntity;
+-import net.minecraft.entity.Entity;
+ import net.minecraft.entity.LivingEntity;
+ import net.minecraft.entity.ai.goal.Goal;
+ import net.minecraft.entity.mob.HostileEntity;
+@@ -15,6 +14,10 @@ import java.util.List;
+ public class DragonAIDomesticPatrolGoal extends Goal {
+     private final DragonBaseEntity dragon;
+     private int patrolTicks;
++    private LivingEntity cachedHostile;
++    private AnimalEntity cachedGift;
++    private long nextHostileSearchTick = Long.MIN_VALUE;
++    private long nextGiftSearchTick = Long.MIN_VALUE;
+ 
+     public DragonAIDomesticPatrolGoal(DragonBaseEntity dragon) {
+         this.dragon = dragon;
+@@ -41,14 +44,34 @@ public class DragonAIDomesticPatrolGoal extends Goal {
+         BlockPos center = this.dragon.hiroHomePatrolCenter;
+         double radius = this.dragon.getDragonStage() >= 5 ? 130.0D : this.dragon.getDragonStage() >= 4 ? 85.0D : 52.0D;
+ 
+-        LivingEntity hostile = this.findHostile(radius * 0.75D);
++        long now = this.dragon.getWorld().getTime();
++        if (now >= this.nextHostileSearchTick) {
++            this.cachedHostile = this.findHostile(radius * 0.75D);
++            this.nextHostileSearchTick = this.nextSearchTick(now, 10);
++        }
++        LivingEntity hostile = this.cachedHostile;
++        if (hostile != null && (!hostile.isAlive() || hostile.isRemoved() || hostile.isSpectator()
++                || hostile.getWorld() != this.dragon.getWorld()
++                || !hostile.getBoundingBox().intersects(this.dragon.getBoundingBox().expand(radius * 0.75D, 40, radius * 0.75D)))) {
++            this.cachedHostile = hostile = null;
++        }
+         if (hostile != null) {
+             this.dragon.setTarget(hostile);
+             return;
+         }
+ 
+         if (this.dragon.hiroTamedMode == HiroDragonEcologyManager.TAMED_GIFT_HUNT && this.dragon.getDragonStage() < 5 && this.dragon.getHiroCarriedPrey() == null && this.dragon.hiroDropPreyCooldown <= 0) {
+-            AnimalEntity gift = this.findGiftAnimal(radius);
++            if (now >= this.nextGiftSearchTick) {
++                this.cachedGift = this.findGiftAnimal(radius);
++                this.nextGiftSearchTick = this.nextSearchTick(now, 20);
++            }
++            AnimalEntity gift = this.cachedGift;
++            if (gift != null && (!gift.isAlive() || gift.isRemoved() || gift.getCustomName() != null
++                    || gift.hasVehicle() || gift.isLeashed() || gift.getWorld() != this.dragon.getWorld()
++                    || gift.squaredDistanceTo(Vec3d.ofCenter(center)) > radius * radius
++                    || !gift.getBoundingBox().intersects(this.dragon.getBoundingBox().expand(radius, 32, radius)))) {
++                this.cachedGift = gift = null;
++            }
+             if (gift != null && this.dragon.squaredDistanceTo(gift) < 8.0D * 8.0D) {
+                 this.dragon.startCarryingHiroPrey(gift);
+             } else if (gift != null) {
+@@ -80,6 +103,10 @@ public class DragonAIDomesticPatrolGoal extends Goal {
+         return hostiles.isEmpty() ? null : hostiles.get(0);
+     }
+ 
++    private long nextSearchTick(long now, int interval) {
++        return now + interval - Math.floorMod(now + this.dragon.getId(), interval);
++    }
++
+     private AnimalEntity findGiftAnimal(double radius) {
+         if (this.dragon.getDragonStage() >= 5) return null;
+         List<AnimalEntity> animals = this.dragon.getWorld().getEntitiesByClass(AnimalEntity.class, this.dragon.getBoundingBox().expand(radius, 32, radius), animal -> animal.isAlive() && animal.getCustomName() == null && !animal.hasVehicle() && !animal.isLeashed());
+diff --git a/common/src/main/java/com/iafenvoy/iceandfire/entity/ai/DragonAIGuardNestGoal.java b/common/src/main/java/com/iafenvoy/iceandfire/entity/ai/DragonAIGuardNestGoal.java
+--- a/common/src/main/java/com/iafenvoy/iceandfire/entity/ai/DragonAIGuardNestGoal.java
++++ b/common/src/main/java/com/iafenvoy/iceandfire/entity/ai/DragonAIGuardNestGoal.java
+@@ -9,7 +9,7 @@ import java.util.EnumSet;
+ 
+ /**
+  * Hiro ImmersiveAI:
+- * Female/primary parent stays close to the egg and repositions around the nest.
++ * One parent remains close to the clutch; parents trade this role periodically.
+  */
+ public class DragonAIGuardNestGoal extends Goal {
+     private final DragonBaseEntity dragon;
+@@ -24,7 +24,7 @@ public class DragonAIGuardNestGoal extends Goal {
+     @Override
+     public boolean canStart() {
+         if (!this.dragon.canMove() || this.dragon.isTamed() || this.dragon.isBaby() || !this.dragon.hasImmersiveNest()) return false;
+-        if (!this.dragon.immersiveNestMother) return false;
++        if (!HiroNestLifecycle.isGuardingParent(this.dragon)) return false;
+         if (this.dragon.getTarget() != null || this.dragon.isSitting() || this.dragon.isSleeping()) return false;
+         if (this.cooldown-- > 0 && this.dragon.isInsideImmersiveNestZone(this.dragon, 26.0D)) return false;
+         this.target = this.nextGuardPoint();
+@@ -36,7 +36,7 @@ public class DragonAIGuardNestGoal extends Goal {
+         return this.dragon.canMove()
+                 && !this.dragon.isTamed()
+                 && this.dragon.hasImmersiveNest()
+-                && this.dragon.immersiveNestMother
++                && HiroNestLifecycle.isGuardingParent(this.dragon)
+                 && this.dragon.getTarget() == null
+                 && this.target != null
+                 && this.dragon.squaredDistanceTo(this.target.x, this.target.y, this.target.z) > 9.0D;
+@@ -83,6 +83,7 @@ public class DragonAIGuardNestGoal extends Goal {
+         double x = nest.getX() + Math.cos(angle) * radius;
+         double z = nest.getZ() + Math.sin(angle) * radius;
+         double y = nest.getY() + 1.0D;
++        if (!this.dragon.getWorld().isChunkLoaded(BlockPos.ofFloored(x, y, z))) return null;
+         return new Vec3d(x + 0.5D, y, z + 0.5D);
+     }
+ }
+diff --git a/common/src/main/java/com/iafenvoy/iceandfire/entity/ai/DragonAIHighFlightWanderGoal.java b/common/src/main/java/com/iafenvoy/iceandfire/entity/ai/DragonAIHighFlightWanderGoal.java
+--- a/common/src/main/java/com/iafenvoy/iceandfire/entity/ai/DragonAIHighFlightWanderGoal.java
++++ b/common/src/main/java/com/iafenvoy/iceandfire/entity/ai/DragonAIHighFlightWanderGoal.java
+@@ -34,6 +34,7 @@ public class DragonAIHighFlightWanderGoal extends Goal {
+         if (!this.dragon.canMove() || this.dragon.isSitting() || this.dragon.isSleeping() || this.dragon.isBaby()) return false;
+         if (this.dragon.isTamed() || this.dragon.getTarget() != null || this.dragon.isFuelingForge()) return false;
+         if (this.dragon.hasImmersiveNest()) return false;
++        if (this.hasEcologyFlightOwner()) return false;
+         if (this.cooldown-- > 0) return false;
+         if (this.dragon.getRandom().nextInt(this.dragon.isFlying() || this.dragon.isHovering() ? 20 : 60) != 0) return false;
+ 
+@@ -48,6 +49,7 @@ public class DragonAIHighFlightWanderGoal extends Goal {
+                 && !this.dragon.isBaby()
+                 && !this.dragon.isTamed()
+                 && !this.dragon.hasImmersiveNest()
++                && !this.hasEcologyFlightOwner()
+                 && this.dragon.getTarget() == null
+                 && this.dragon.squaredDistanceTo(this.target.x, this.target.y, this.target.z) > 144.0D;
+     }
+@@ -61,6 +63,8 @@ public class DragonAIHighFlightWanderGoal extends Goal {
+ 
+     @Override
+     public void tick() {
++        // The ecology manager owns migration, formation, raid and escape routes.
++        if (this.hasEcologyFlightOwner()) return;
+         if (this.target == null || this.dragon.squaredDistanceTo(this.target.x, this.target.y, this.target.z) < 256.0D) {
+             this.target = this.findSkyTarget();
+         }
+@@ -81,7 +85,11 @@ public class DragonAIHighFlightWanderGoal extends Goal {
+         int x = this.dragon.getBlockX() + this.dragon.getRandom().nextInt(range * 2 + 1) - range;
+         int z = this.dragon.getBlockZ() + this.dragon.getRandom().nextInt(range * 2 + 1) - range;
+ 
+-        int groundY = this.dragon.getWorld().getTopY(Heightmap.Type.MOTION_BLOCKING_NO_LEAVES, x, z);
++        // Long routes are intentional; their terrain must not synchronously load distant chunks.
++        boolean destinationLoaded = this.dragon.getWorld().isChunkLoaded(new BlockPos(x, 0, z));
++        int groundY = destinationLoaded
++                ? this.dragon.getWorld().getTopY(Heightmap.Type.MOTION_BLOCKING_NO_LEAVES, x, z)
++                : this.dragon.getWorld().getBottomY() - 1;
+         int configuredMaxFlight = IafCommonConfig.INSTANCE.dragon.maxFlight.getValue();
+         int maxSky = Math.max(SKY_MIN_Y + 8, Math.min(SKY_MAX_Y, configuredMaxFlight));
+         int minSky = Math.min(SKY_MIN_Y, maxSky - 8);
+@@ -94,9 +102,22 @@ public class DragonAIHighFlightWanderGoal extends Goal {
+         y = Math.min(y, configuredMaxFlight);
+ 
+         BlockPos pos = BlockPos.ofFloored(x, y, z);
+-        for (int i = 0; i < 12 && !this.dragon.getWorld().isAir(pos); i++) {
++        for (int i = 0; destinationLoaded && i < 12 && !this.dragon.getWorld().isAir(pos); i++) {
+             pos = pos.up();
+         }
+         return Vec3d.ofCenter(pos);
+     }
++
++    private boolean hasEcologyFlightOwner() {
++        if (this.dragon.hiroEcologyMode == null) return false;
++        return switch (this.dragon.hiroEcologyMode) {
++            case HiroDragonEcologyManager.MODE_FLYBY, HiroDragonEcologyManager.MODE_MIGRATION,
++                    HiroDragonEcologyManager.MODE_FLOCK_LEADER, HiroDragonEcologyManager.MODE_FLEE ->
++                    this.dragon.getHiroFlyTarget() != null;
++            case HiroDragonEcologyManager.MODE_FLOCK_FOLLOWER -> this.dragon.hiroTargetUuid != null;
++            case HiroDragonEcologyManager.MODE_HOARD_ATTACK -> this.dragon.hiroHoardTargetPos != null;
++            case HiroDragonEcologyManager.MODE_YOUNG_RAID -> true;
++            default -> false;
++        };
++    }
+ }
+diff --git a/common/src/main/java/com/iafenvoy/iceandfire/entity/ai/DragonAIMateGoal.java b/common/src/main/java/com/iafenvoy/iceandfire/entity/ai/DragonAIMateGoal.java
+--- a/common/src/main/java/com/iafenvoy/iceandfire/entity/ai/DragonAIMateGoal.java
++++ b/common/src/main/java/com/iafenvoy/iceandfire/entity/ai/DragonAIMateGoal.java
+@@ -13,6 +13,7 @@ import net.minecraft.util.math.BlockPos;
+ import net.minecraft.util.math.Vec3d;
+ import net.minecraft.util.math.random.Random;
+ import net.minecraft.world.GameRules;
++import net.minecraft.world.Heightmap;
+ import net.minecraft.world.World;
+ 
+ import java.util.ArrayList;
+@@ -46,7 +47,9 @@ public class DragonAIMateGoal extends Goal {
+     public boolean canStart() {
+         // Hiro ImmersiveAI: only the female starts the natural nest sequence.
+         // This prevents both parents from building/spawning duplicate eggs at the same time.
+-        if (this.dragon.isMale() || !this.dragon.isInLove() || !this.dragon.canMove()) return false;
++        if (this.dragon.isMale() || !this.dragon.isInLove() || !this.dragon.canMove()
++                || this.dragon.hasImmersiveNest() || this.dragon.getDragonStage() < 4
++                || !this.theWorld.getGameRules().getBoolean(GameRules.DO_MOB_GRIEFING)) return false;
+         this.targetMate = this.getNearbyMate();
+         return this.targetMate != null;
+     }
+@@ -55,6 +58,7 @@ public class DragonAIMateGoal extends Goal {
+     public boolean shouldContinue() {
+         return this.targetMate != null
+                 && this.targetMate.isAlive()
++                && !this.targetMate.hasImmersiveNest()
+                 && this.targetMate.isInLove()
+                 && this.dragon.isInLove()
+                 && this.spawnBabyDelay < MAX_NEST_BUILD_TIME;
+@@ -85,6 +89,7 @@ public class DragonAIMateGoal extends Goal {
+         ++this.spawnBabyDelay;
+ 
+         if (this.organicNestCenter == null) {
++            if (this.spawnBabyDelay % 40 != 1) { this.moveCoupleTogether(); return; }
+             this.organicNestCenter = this.findOrganicNestCenter();
+             if (this.organicNestCenter != null) this.prepareOrganicNestQueue(this.organicNestCenter);
+         }
+@@ -97,7 +102,7 @@ public class DragonAIMateGoal extends Goal {
+         this.moveCoupleToNest(this.organicNestCenter);
+ 
+         double nestDistance = this.dragon.squaredDistanceTo(Vec3d.ofCenter(this.organicNestCenter));
+-        if (nestDistance > 36.0D * 36.0D && this.spawnBabyDelay < 20 * 18) return;
++        if (nestDistance > 36.0D * 36.0D || this.targetMate.squaredDistanceTo(Vec3d.ofCenter(this.organicNestCenter)) > 36 * 36) return;
+ 
+         this.organicBuildTicks++;
+         if (!this.organicNestQueue.isEmpty()) {
+@@ -139,11 +144,12 @@ public class DragonAIMateGoal extends Goal {
+     }
+ 
+     private DragonBaseEntity getNearbyMate() {
+-        List<? extends DragonBaseEntity> list = this.theWorld.getNonSpectatingEntities(this.dragon.getClass(), this.dragon.getBoundingBox().expand(220.0D, 220.0D, 220.0D));
++        List<? extends DragonBaseEntity> list = this.theWorld.getNonSpectatingEntities(this.dragon.getClass(), this.dragon.getBoundingBox().expand(64.0D, 48.0D, 64.0D));
+         double d0 = Double.MAX_VALUE;
+         DragonBaseEntity mate = null;
+         for (DragonBaseEntity partner : list) {
+-            if (partner != this.dragon && partner.isMale() && this.dragon.canBreedWith(partner)) {
++            if (partner != this.dragon && partner.isMale() && partner.isInLove() && !partner.hasImmersiveNest()
++                    && partner.getDragonStage() >= 4 && partner.isTamed() == this.dragon.isTamed() && this.dragon.canBreedWith(partner)) {
+                 double d1 = this.dragon.squaredDistanceTo(partner);
+                 if (d1 < d0) {
+                     mate = partner;
+@@ -155,15 +161,14 @@ public class DragonAIMateGoal extends Goal {
+     }
+ 
+     private BlockPos findOrganicNestCenter() {
+-        BlockPos first = this.findGoodNestCenterNear(BlockPos.ofFloored(this.dragon.getPos()), 6, 36, 16);
++        BlockPos first = this.findGoodNestCenterNear(BlockPos.ofFloored(this.dragon.getPos()), 6, 32, 6);
+         if (first != null) return first;
+         if (this.targetMate != null) {
+-            BlockPos second = this.findGoodNestCenterNear(BlockPos.ofFloored(this.targetMate.getPos()), 8, 48, 18);
++            BlockPos second = this.findGoodNestCenterNear(BlockPos.ofFloored(this.targetMate.getPos()), 8, 32, 6);
+             if (second != null) return second;
+         }
+         BlockPos middle = BlockPos.ofFloored((this.dragon.getX() + this.targetMate.getX()) * 0.5D, Math.max(this.dragon.getY(), this.targetMate.getY()), (this.dragon.getZ() + this.targetMate.getZ()) * 0.5D);
+-        BlockPos fallback = this.findGoodNestCenterNear(middle, 0, 64, 24);
+-        return fallback == null ? this.findSurfaceBelow(middle, 44) : fallback;
++        return this.findGoodNestCenterNear(middle, 0, 32, 6);
+     }
+ 
+     private BlockPos findGoodNestCenterNear(BlockPos origin, int minRadius, int maxRadius, int attempts) {
+@@ -180,9 +185,9 @@ public class DragonAIMateGoal extends Goal {
+     }
+ 
+     private BlockPos findSurfaceBelow(BlockPos origin, int verticalSearch) {
+-        int top = origin.getY() + 18;
+-        int bottom = Math.max(-63, origin.getY() - verticalSearch);
+-        for (int y = top; y >= bottom; y--) {
++        if (!this.theWorld.isChunkLoaded(origin)) return null;
++        int surfaceY = this.theWorld.getTopPosition(Heightmap.Type.MOTION_BLOCKING_NO_LEAVES, origin).getY() - 1;
++        for (int y = surfaceY; y >= Math.max(this.theWorld.getBottomY(), surfaceY - 4); y--) {
+             BlockPos pos = new BlockPos(origin.getX(), y, origin.getZ());
+             BlockState state = this.theWorld.getBlockState(pos);
+             if (this.canBecomeNestGround(pos, state) && this.theWorld.getBlockState(pos.up()).isAir()) {
+@@ -193,6 +198,7 @@ public class DragonAIMateGoal extends Goal {
+     }
+ 
+     private boolean isGoodOrganicNestCenter(BlockPos center) {
++        if (!this.theWorld.isRegionLoaded(center.add(-ORGANIC_NEST_RADIUS, 0, -ORGANIC_NEST_RADIUS), center.add(ORGANIC_NEST_RADIUS, 0, ORGANIC_NEST_RADIUS))) return false;
+         if (!this.theWorld.getBlockState(center.up()).isAir()) return false;
+         int validGround = 0;
+         int blockedHeadroom = 0;
+@@ -204,18 +210,19 @@ public class DragonAIMateGoal extends Goal {
+                 if (x * x + z * z > radius * radius) continue;
+                 total++;
+                 BlockPos ground = this.resolveLocalSurface(center.add(x, 0, z));
+-                if (ground != null && Math.abs(ground.getY() - center.getY()) <= 3 && this.canBecomeNestGround(ground, this.theWorld.getBlockState(ground))) {
++                if (ground != null && Math.abs(ground.getY() - center.getY()) <= 1 && this.canBecomeNestGround(ground, this.theWorld.getBlockState(ground))) {
+                     validGround++;
+                 }
+                 BlockPos head = center.add(x, 1, z);
+                 if (!this.theWorld.getBlockState(head).isAir() && !this.theWorld.getBlockState(head).isReplaceable()) blockedHeadroom++;
+             }
+         }
+-        return total > 0 && validGround >= total * 0.62D && blockedHeadroom <= total * 0.18D;
++        return total > 0 && validGround >= total * 0.90D && blockedHeadroom <= total * 0.08D;
+     }
+ 
+     private BlockPos resolveLocalSurface(BlockPos pos) {
+-        for (int y = pos.getY() + 4; y >= pos.getY() - 5; y--) {
++        if (!this.theWorld.isChunkLoaded(pos)) return null;
++        for (int y = pos.getY() + 1; y >= pos.getY() - 1; y--) {
+             BlockPos scan = new BlockPos(pos.getX(), y, pos.getZ());
+             BlockState state = this.theWorld.getBlockState(scan);
+             if (this.canBecomeNestGround(scan, state) && this.theWorld.getBlockState(scan.up()).isAir()) return scan;
+@@ -224,15 +231,15 @@ public class DragonAIMateGoal extends Goal {
+     }
+ 
+     private boolean canBecomeNestGround(BlockPos pos, BlockState state) {
+-        if (state.isAir() || state.isOf(Blocks.BEDROCK) || state.isOf(Blocks.BARRIER)) return false;
+-        float hardness = state.getHardness(this.theWorld, pos);
+-        return state.isReplaceable()
+-                || state.isIn(BlockTags.DIRT)
++        if (!this.theWorld.isChunkLoaded(pos) || state.hasBlockEntity() || !state.getFluidState().isEmpty()) return false;
++        return state.isIn(BlockTags.DIRT)
+                 || state.isOf(Blocks.GRASS_BLOCK)
+                 || state.isOf(Blocks.STONE)
+-                || state.isOf(Blocks.COBBLESTONE)
+                 || state.isOf(Blocks.NETHERRACK)
+-                || (hardness >= 0.0F && hardness < 5.0F);
++                || state.isOf(Blocks.SAND)
++                || state.isOf(Blocks.RED_SAND)
++                || state.isOf(Blocks.GRAVEL)
++                || state.isOf(IafBlocks.NEST.get());
+     }
+ 
+     private void prepareOrganicNestQueue(BlockPos center) {
+@@ -241,12 +248,12 @@ public class DragonAIMateGoal extends Goal {
+         for (int x = -radius; x <= radius; x++) {
+             for (int z = -radius; z <= radius; z++) {
+                 double dist = Math.sqrt(x * x + z * z);
+-                if (dist > radius + 0.25D) continue;
++                if (dist > radius || dist > 4.2D && dist < 5.5D) continue;
+                 BlockPos surface = this.resolveLocalSurface(center.add(x, 0, z));
+                 if (surface != null) this.organicNestQueue.add(surface.toImmutable());
+             }
+         }
+-        // Burn the visible edge first, then collapse inward. It looks less like a structure paste.
++        // A soft inner bowl, a broken raised rim and a wide entrance, instead of a flat filled disk.
+         this.organicNestQueue.sort(Comparator.comparingDouble(pos -> -this.squaredDistance(pos, center)));
+     }
+ 
+@@ -266,7 +273,7 @@ public class DragonAIMateGoal extends Goal {
+     }
+ 
+     private void scorchNestBlock(BlockPos pos) {
+-        if (!this.theWorld.getGameRules().getBoolean(GameRules.DO_MOB_GRIEFING)) return;
++        if (!this.theWorld.isChunkLoaded(pos) || !this.theWorld.getGameRules().getBoolean(GameRules.DO_MOB_GRIEFING)) return;
+ 
+         BlockState current = this.theWorld.getBlockState(pos);
+         if (!this.canBecomeNestGround(pos, current)) return;
+@@ -275,11 +282,12 @@ public class DragonAIMateGoal extends Goal {
+         BlockState aboveState = this.theWorld.getBlockState(above);
+         if (!aboveState.isAir() && aboveState.isReplaceable()) this.theWorld.breakBlock(above, false);
+ 
+-        this.theWorld.setBlockState(pos, NEST);
+-
+         double dist = Math.sqrt(this.squaredDistance(pos, this.organicNestCenter));
+-        if (dist >= ORGANIC_NEST_RADIUS - 1.5D && this.theWorld.getBlockState(above).isAir()) {
+-            this.theWorld.setBlockState(above, Blocks.FIRE.getDefaultState());
++        if (dist <= 4.2D) this.theWorld.setBlockState(pos, NEST);
++        else if (dist >= 5.5D && !(pos.getX() > this.organicNestCenter.getX() && Math.abs(pos.getZ() - this.organicNestCenter.getZ()) <= 2)) {
++            BlockState rim = this.dragon.getRandom().nextInt(3) == 0 ? Blocks.MOSSY_COBBLESTONE.getDefaultState() : Blocks.COBBLESTONE.getDefaultState();
++            this.theWorld.setBlockState(pos, rim);
++            if (dist < 6.5D && this.theWorld.getBlockState(above).isAir()) this.theWorld.setBlockState(above, rim);
+         }
+ 
+         for (int p = 0; p < 3; p++) {
+@@ -294,28 +302,30 @@ public class DragonAIMateGoal extends Goal {
+     }
+ 
+     private void spawnBaby() {
+-        if (this.targetMate == null) return;
+-        BlockPos center = this.organicNestCenter == null ? this.findOrganicNestCenter() : this.organicNestCenter;
+-        if (center == null) center = this.dragon.getBlockPos().down();
+-
+-        // Ensure a minimum nest exists even if mobGriefing is disabled or the terrain was awkward.
+-        this.finishOrganicNest(center);
++        if (this.targetMate == null || this.organicNestCenter == null || this.dragon.hasImmersiveNest()
++                || this.targetMate.hasImmersiveNest() || !this.theWorld.getGameRules().getBoolean(GameRules.DO_MOB_GRIEFING)) return;
++        BlockPos center = this.organicNestCenter;
++        if (!this.theWorld.isChunkLoaded(center) || !this.theWorld.getBlockState(center).isOf(IafBlocks.NEST.get())
++                || !this.theWorld.getBlockState(center.up()).isAir()
++                || this.dragon.squaredDistanceTo(Vec3d.ofCenter(center)) > 36 * 36
++                || this.targetMate.squaredDistanceTo(Vec3d.ofCenter(center)) > 36 * 36) return;
+ 
+         DragonEggEntity existingEgg = this.findExistingNestEgg(center);
+         if (existingEgg == null) {
+             DragonEggEntity egg = this.dragon.createEgg();
+             if (egg != null) {
+                 egg.refreshPositionAndAngles(center.getX() + 0.5D, center.getY() + 1.0D, center.getZ() + 0.5D, 0.0F, 0.0F);
+-                this.theWorld.spawnEntity(egg);
++                if (!this.theWorld.spawnEntity(egg)) return;
++                existingEgg = egg;
+             }
+         }
++        if (existingEgg == null) return;
+ 
+         this.dragon.setBreedingAge(6000);
+         this.targetMate.setBreedingAge(6000);
+         this.dragon.resetLoveTicks();
+         this.targetMate.resetLoveTicks();
+-        this.dragon.setImmersiveNest(center, this.targetMate, true);
+-        this.targetMate.setImmersiveNest(center, this.dragon, false);
++        HiroNestLifecycle.registerNest(this.dragon, this.targetMate, existingEgg, center);
+         this.targetMate.setFlying(true);
+         this.targetMate.setHovering(false);
+ 
+@@ -340,16 +350,17 @@ public class DragonAIMateGoal extends Goal {
+     private DragonEggEntity findExistingNestEgg(BlockPos center) {
+         List<DragonEggEntity> eggs = this.theWorld.getNonSpectatingEntities(DragonEggEntity.class, new net.minecraft.util.math.Box(center).expand(4.0D, 4.0D, 4.0D));
+         for (DragonEggEntity egg : eggs) {
+-            if (egg.isAlive() && egg.getEggType().getType() == this.dragon.dragonType) return egg;
++            if (egg.isAlive() && egg.getOwnerId() == null && egg.getEggType().getType() == this.dragon.dragonType) return egg;
+         }
+         return null;
+     }
+ 
+     private void finishOrganicNest(BlockPos center) {
++        if (!this.theWorld.getGameRules().getBoolean(GameRules.DO_MOB_GRIEFING)) return;
+         int radius = ORGANIC_NEST_RADIUS;
+         for (int x = -radius; x <= radius; x++) {
+             for (int z = -radius; z <= radius; z++) {
+-                if (x * x + z * z > radius * radius) continue;
++                if (x * x + z * z > 4 * 4) continue;
+                 BlockPos surface = this.resolveLocalSurface(center.add(x, 0, z));
+                 if (surface != null && this.canBecomeNestGround(surface, this.theWorld.getBlockState(surface))) {
+                     this.theWorld.setBlockState(surface, NEST);
+diff --git a/common/src/main/java/com/iafenvoy/iceandfire/entity/ai/DragonAIPatrolNestGoal.java b/common/src/main/java/com/iafenvoy/iceandfire/entity/ai/DragonAIPatrolNestGoal.java
+--- a/common/src/main/java/com/iafenvoy/iceandfire/entity/ai/DragonAIPatrolNestGoal.java
++++ b/common/src/main/java/com/iafenvoy/iceandfire/entity/ai/DragonAIPatrolNestGoal.java
+@@ -9,7 +9,7 @@ import java.util.EnumSet;
+ 
+ /**
+  * Hiro ImmersiveAI:
+- * Male/secondary parent patrols around the nest instead of standing on top of the egg.
++ * The off-duty parent patrols/hunts within the loaded neighborhood of the nest.
+  */
+ public class DragonAIPatrolNestGoal extends Goal {
+     private final DragonBaseEntity dragon;
+@@ -25,7 +25,7 @@ public class DragonAIPatrolNestGoal extends Goal {
+     @Override
+     public boolean canStart() {
+         if (!this.dragon.canMove() || this.dragon.isTamed() || this.dragon.isBaby() || !this.dragon.hasImmersiveNest()) return false;
+-        if (this.dragon.immersiveNestMother) return false;
++        if (HiroNestLifecycle.isGuardingParent(this.dragon)) return false;
+         if (this.dragon.getTarget() != null || this.dragon.isSitting() || this.dragon.isSleeping()) return false;
+         if (this.cooldown-- > 0) return false;
+         this.target = this.nextPatrolPoint();
+@@ -37,7 +37,7 @@ public class DragonAIPatrolNestGoal extends Goal {
+         return this.dragon.canMove()
+                 && !this.dragon.isTamed()
+                 && this.dragon.hasImmersiveNest()
+-                && !this.dragon.immersiveNestMother
++                && !HiroNestLifecycle.isGuardingParent(this.dragon)
+                 && this.dragon.getTarget() == null
+                 && this.target != null;
+     }
+@@ -69,12 +69,13 @@ public class DragonAIPatrolNestGoal extends Goal {
+     private Vec3d nextPatrolPoint() {
+         BlockPos nest = this.dragon.immersiveNestPos;
+         if (nest == null) return null;
+-        int radius = 72 + this.dragon.getDragonStage() * 10 + this.dragon.getRandom().nextInt(35);
++        int radius = 32 + this.dragon.getRandom().nextInt(25);
+         this.circleStep += 40 + this.dragon.getRandom().nextInt(45);
+         double angle = Math.toRadians(this.circleStep % 360);
+         double x = nest.getX() + Math.cos(angle) * radius;
+         double z = nest.getZ() + Math.sin(angle) * radius;
+-        double y = Math.max(nest.getY() + 38, 205 + this.dragon.getRandom().nextInt(65));
++        double y = nest.getY() + 18 + this.dragon.getRandom().nextInt(13);
++        if (!this.dragon.getWorld().isChunkLoaded(BlockPos.ofFloored(x, y, z))) return null;
+         return new Vec3d(x + 0.5D, y, z + 0.5D);
+     }
+ }
+diff --git a/common/src/main/java/com/iafenvoy/iceandfire/entity/ai/HiroDragonEcologyManager.java b/common/src/main/java/com/iafenvoy/iceandfire/entity/ai/HiroDragonEcologyManager.java
+--- a/common/src/main/java/com/iafenvoy/iceandfire/entity/ai/HiroDragonEcologyManager.java
++++ b/common/src/main/java/com/iafenvoy/iceandfire/entity/ai/HiroDragonEcologyManager.java
+@@ -58,10 +58,9 @@ public final class HiroDragonEcologyManager {
+     public static final int TAMED_GIFT_HUNT = 2;
+ 
+     private static final Map<String, Map<BlockPos, Integer>> HOARDS = new HashMap<>();
+-    private static final Map<String, Integer> AREA_COOLDOWNS = new HashMap<>();
+     private static int serverTickCounter = 0;
+ 
+-    private static final int YOUNG_RAID_AREA_COOLDOWN = 20 * 60 * 24; // common world event, but still area-cooled so farms are not spammed.
++    private static final int YOUNG_RAID_AREA_COOLDOWN = 20 * 60 * 60;
+     private static final int HOARD_ATTACK_AREA_COOLDOWN = 20 * 60 * 60; // long cooldown: treasure raids must feel rare.
+ 
+     public static void serverTick(MinecraftServer server) {
+@@ -72,14 +71,18 @@ public final class HiroDragonEcologyManager {
+             if (world.getPlayers().isEmpty()) continue;
+             // Natural ecology rolls are intentionally slow and per-world, not per-dragon.
+             if (serverTickCounter % 6000 == 0) {
++                int consideredPlayers = 0;
+                 for (ServerPlayerEntity player : world.getPlayers()) {
+                     if (player.isCreative() || player.isSpectator()) continue;
++                    // Rotate the chosen player instead of multiplying event frequency by player count.
++                    int candidate = Math.floorMod(serverTickCounter / 6000, world.getPlayers().size());
++                    if (world.getPlayers().indexOf(player) != candidate || consideredPlayers++ > 0) continue;
+                     int score = HiroMineralResonance.scorePlayerInventory(player);
+                     if (score >= HiroMineralResonance.BEACON && world.random.nextInt(5) == 0 && !hasWildDragonNear(player, 160.0D)) spawnFlybyNearPlayer(player, randomDragonType(world), true);
+                     // Ambient flybys should happen sometimes even without wealth: visible world life, not a constant attack.
+                     if (world.random.nextInt(10) == 0 && !hasWildDragonNear(player, 170.0D)) spawnFlybyNearPlayer(player, randomDragonType(world), false);
+-                    // Sheep raids are meant to be less rare: a young dragon can pass, steal, and leave if nobody interferes.
+-                    if (world.random.nextInt(3) == 0) trySpawnYoungRaidNearPlayer(player, null, false);
++                    // A sheep abduction is a rare event, with both local and world-wide persisted cooldowns.
++                    if (world.random.nextInt(16) == 0) trySpawnYoungRaidNearPlayer(player, null, false);
+ 
+                     // Wealth in a chest must be discovered near active players, never by scanning unloaded worlds.
+                     // This keeps the system server-safe and turns concentrated diamonds/netherite into living risk.
+@@ -111,6 +114,7 @@ public final class HiroDragonEcologyManager {
+         if (dragon.hiroHoardCooldown > 0) dragon.hiroHoardCooldown--;
+ 
+         dragon.updateHiroCarriedPrey();
++        tickNaturalCourtship(dragon);
+ 
+         if (dragon.isTamed()) {
+             // Domesticated dragons never keep wild event state.
+@@ -124,7 +128,7 @@ public final class HiroDragonEcologyManager {
+ 
+         if (MODE_FLYBY.equals(dragon.hiroEcologyMode) || MODE_MIGRATION.equals(dragon.hiroEcologyMode) || MODE_FLOCK_LEADER.equals(dragon.hiroEcologyMode)) {
+             keepDragonOnHighRoute(dragon);
+-            if (dragon.hiroModeTicks > 20 * 140 && dragon.getTarget() == null && dragon.getHiroCarriedPrey() == null) {
++            if (dragon.hiroModeTicks > 20 * 140 && dragon.getTarget() == null && dragon.getHiroCarriedPrey() == null && !HiroTreasureCarry.hasTreasure(dragon) && !dragon.isInLove() && !dragon.hasImmersiveNest()) {
+                 dragon.remove(Entity.RemovalReason.DISCARDED);
+             }
+         }
+@@ -218,7 +222,7 @@ public final class HiroDragonEcologyManager {
+         // then rips the treasure open. This is intentionally deterministic for debug/hoard attacks:
+         // if the chest really is rich enough, the attack should not miss because the dragon hovered weirdly.
+         Vec3d diveStart = chest.subtract(direction.multiply(58.0D)).add(0.0D, 32.0D + dragon.getDragonStage() * 5.0D, 0.0D);
+-        Vec3d strafeEnd = chest.add(direction.multiply(82.0D)).add(0.0D, 17.0D + dragon.getDragonStage() * 2.0D, 0.0D);
++        Vec3d strafeEnd = chest.add(direction.multiply(12.0D)).add(0.0D, 6.0D, 0.0D);
+         double distanceSq = dragon.squaredDistanceTo(chest);
+ 
+         if (distanceSq > 92.0D * 92.0D) {
+@@ -228,17 +232,18 @@ public final class HiroDragonEcologyManager {
+         }
+ 
+         if (dragon.age % 8 == 0) dragon.flightManager.setFlightTarget(strafeEnd);
+-        performHoardRakeBreath(dragon, pos);
++        // Reach the hoard before removing stacks. Burning the chest first can destroy its inventory.
++        dragon.setBreathingFire(false);
+ 
+         // After a few seconds of rasante/breath, force the actual raid. The breath makes the scene visible;
+         // raidHoardBlock moves valuable stacks away and breaks the chest so the gameplay result is guaranteed.
+-        if (dragon.hiroModeTicks > 20 * 5 || distanceSq < 34.0D * 34.0D) {
++        if (distanceSq < 24.0D * 24.0D) {
+             if (raidHoardBlock(dragon, pos)) {
+                 dragon.hiroHoardCooldown = 20 * 20;
+                 dragon.hiroHoardTargetPos = null;
+                 dragon.setBreathingFire(false);
+                 dragon.hiroEcologyMode = MODE_FLYBY;
+-                dragon.setHiroFlyTarget(strafeEnd.add(direction.multiply(190.0D)).add(0.0D, 70.0D, 0.0D), 20 * 80, MODE_FLYBY);
++                if (!HiroTreasureCarry.hasTreasure(dragon)) dragon.setHiroFlyTarget(strafeEnd.add(direction.multiply(100.0D)).add(0.0D, 40.0D, 0.0D), 20 * 80, MODE_FLYBY);
+             } else {
+                 dragon.hiroEcologyMode = MODE_NONE;
+                 dragon.hiroHoardTargetPos = null;
+@@ -259,9 +264,10 @@ public final class HiroDragonEcologyManager {
+     }
+ 
+     private static void scorchHoardArea(ServerWorld world, BlockPos pos, int radius) {
+-        if (!world.getGameRules().getBoolean(GameRules.DO_MOB_GRIEFING)) return;
++        if (!world.isChunkLoaded(pos) || !world.getGameRules().getBoolean(GameRules.DO_MOB_GRIEFING)) return;
+         for (BlockPos scan : BlockPos.iterate(pos.add(-radius, -1, -radius), pos.add(radius, 1, radius))) {
+             BlockPos p = scan.toImmutable();
++            if (!world.isChunkLoaded(p)) continue;
+             if (p.getManhattanDistance(pos) > radius + 1) continue;
+             BlockPos firePos = p.up();
+             if (!world.getBlockState(p).isAir() && world.getBlockState(firePos).isAir() && Blocks.FIRE.getDefaultState().canPlaceAt(world, firePos)) {
+@@ -282,6 +288,7 @@ public final class HiroDragonEcologyManager {
+     }
+ 
+     public static DragonBaseEntity spawnDragon(ServerWorld world, DragonType type, Vec3d pos, int stage, boolean male) {
++        if (!world.isChunkLoaded(BlockPos.ofFloored(pos))) return null;
+         DragonBaseEntity dragon = createDragon(world, type);
+         if (dragon == null) return null;
+         dragon.refreshPositionAndAngles(pos.x, pos.y, pos.z, world.random.nextFloat() * 360.0F, 0.0F);
+@@ -292,8 +299,7 @@ public final class HiroDragonEcologyManager {
+         dragon.setSleeping(false);
+         dragon.setFlying(true);
+         dragon.setHovering(false);
+-        world.spawnEntity(dragon);
+-        return dragon;
++        return world.spawnEntity(dragon) ? dragon : null;
+     }
+ 
+     public static DragonBaseEntity createDragon(ServerWorld world, DragonType type) {
+@@ -337,8 +343,8 @@ public final class HiroDragonEcologyManager {
+         double angle = world.random.nextDouble() * Math.PI * 2.0D;
+         int y = MathHelper.clamp((int) player.getY() + 45 + world.random.nextInt(55), 170, 310);
+         Vec3d center = player.getPos().add(0, y - player.getY(), 0);
+-        Vec3d a = center.add(Math.cos(angle) * 150, 0, Math.sin(angle) * 150);
+-        Vec3d b = center.add(Math.cos(angle + Math.PI) * 150, 0, Math.sin(angle + Math.PI) * 150);
++        Vec3d a = center.add(Math.cos(angle) * 80, 0, Math.sin(angle) * 80);
++        Vec3d b = a.add(-Math.sin(angle) * 24, 0, Math.cos(angle) * 24);
+         DragonBaseEntity female = spawnDragon(world, type, a, 4, false);
+         DragonBaseEntity male = spawnDragon(world, type, b, 4, true);
+         if (female != null && male != null) {
+@@ -381,6 +387,7 @@ public final class HiroDragonEcologyManager {
+         if (sheep == null) return false;
+         if (!debug) {
+             if (!isAreaReady((ServerWorld) sheep.getWorld(), sheep.getBlockPos(), "young_raid")) return false;
++            if (!isAreaReady(world, BlockPos.ORIGIN, "world_young_raid")) return false;
+             if (hasWildDragonNear(sheep, 120.0D)) return false;
+         }
+         DragonType type = forcedType == null ? randomDragonType(world) : forcedType;
+@@ -396,12 +403,15 @@ public final class HiroDragonEcologyManager {
+         dragon.hiroTargetUuid = sheep.getUuid();
+         dragon.hiroModeTicks = 0;
+         dragon.flightManager.setFlightTarget(sheep.getPos().add(0, stage == 2 ? 18 : 28, 0));
+-        if (!debug) setAreaCooldown(world, sheep.getBlockPos(), "young_raid", YOUNG_RAID_AREA_COOLDOWN);
++        if (!debug) {
++            setAreaCooldown(world, sheep.getBlockPos(), "young_raid", YOUNG_RAID_AREA_COOLDOWN);
++            setAreaCooldown(world, BlockPos.ORIGIN, "world_young_raid", 20 * 60 * 30);
++        }
+         return true;
+     }
+ 
+     public static AnimalEntity findExposedSheepNear(PlayerEntity player, double radius) {
+-        List<AnimalEntity> animals = player.getWorld().getEntitiesByClass(AnimalEntity.class, player.getBoundingBox().expand(radius, 40, radius), animal -> animal.isAlive() && animal.getType().isIn(IafEntityTags.SHEEP) && animal.getCustomName() == null);
++        List<AnimalEntity> animals = player.getWorld().getEntitiesByClass(AnimalEntity.class, player.getBoundingBox().expand(radius, 40, radius), animal -> animal.isAlive() && !animal.isBaby() && !animal.hasVehicle() && animal.getType().isIn(IafEntityTags.SHEEP) && animal.getCustomName() == null);
+         for (AnimalEntity animal : animals) {
+             BlockPos pos = animal.getBlockPos();
+             if (animal.getWorld().isSkyVisible(pos.up()) && animal.getWorld().getBlockState(pos.up()).isAir()) return animal;
+@@ -410,9 +420,11 @@ public final class HiroDragonEcologyManager {
+     }
+ 
+     public static Inventory getHoardInventory(World world, BlockPos pos) {
+-        if (world == null || pos == null) return null;
++        if (world == null || pos == null || !world.isChunkLoaded(pos)) return null;
+         BlockState state = world.getBlockState(pos);
+         if (state.getBlock() instanceof ChestBlock chestBlock) {
++            for (BlockPos neighbor : new BlockPos[]{pos.north(), pos.south(), pos.east(), pos.west()})
++                if (!world.isChunkLoaded(neighbor)) return null;
+             // Important: for double chests, the BlockEntity at one side only exposes half of the storage.
+             // ChestBlock.getInventory returns the combined double-chest inventory, which is what players see.
+             Inventory combined = ChestBlock.getInventory(chestBlock, state, world, pos, true);
+@@ -426,9 +438,11 @@ public final class HiroDragonEcologyManager {
+         Inventory inventory = getHoardInventory(world, pos);
+         if (inventory == null) return 0;
+         int score = HiroMineralResonance.scoreInventory(inventory);
+-        if (remember && score >= HiroMineralResonance.WARNING) {
++        if (remember && !world.isClient && score >= HiroMineralResonance.WARNING) {
+             String key = world.getRegistryKey().getValue().toString();
+-            HOARDS.computeIfAbsent(key, k -> new HashMap<>()).put(pos.toImmutable(), score);
++            Map<BlockPos, Integer> remembered = HOARDS.computeIfAbsent(key, k -> new java.util.LinkedHashMap<>());
++            if (remembered.size() >= 512 && !remembered.containsKey(pos)) remembered.remove(remembered.keySet().iterator().next());
++            remembered.put(pos.toImmutable(), score);
+         }
+         return score;
+     }
+@@ -449,7 +463,9 @@ public final class HiroDragonEcologyManager {
+     }
+ 
+     public static boolean raidHoardBlock(DragonBaseEntity dragon, BlockPos pos) {
+-        if (!(dragon.getWorld() instanceof ServerWorld world)) return false;
++        if (!(dragon.getWorld() instanceof ServerWorld world) || !world.isChunkLoaded(pos)
++                || !world.getGameRules().getBoolean(GameRules.DO_MOB_GRIEFING)
++                || dragon.squaredDistanceTo(Vec3d.ofCenter(pos)) > 24 * 24 || HiroTreasureCarry.hasTreasure(dragon)) return false;
+         BlockState state = world.getBlockState(pos);
+         if (!(state.getBlock() instanceof AbstractChestBlock)) return false;
+         Inventory inventory = getHoardInventory(world, pos);
+@@ -457,10 +473,10 @@ public final class HiroDragonEcologyManager {
+         int score = HiroMineralResonance.scoreInventory(inventory);
+         if (score < HiroMineralResonance.DANGEROUS) return false;
+ 
+-        // The dragon does not politely open the chest. It rips the hoard apart and carries the best valuables away.
+-        // Important: valuable stacks are moved BEFORE the block is broken, so a fire breath cannot simply delete/lag-spill everything.
++        // Items spawn at the dragon's mouth and travel physically to a loaded stash.
++        // Decrement only after a successful entity spawn, so cancellation cannot delete treasure.
+         BlockPos treasureDrop = findDragonTreasureDrop(world, dragon, pos);
+-        int maxStacks = score >= HiroMineralResonance.BEACON ? 14 : 8;
++        int maxStacks = 3;
+         int movedStacks = 0;
+         for (int i = 0; i < inventory.size() && movedStacks < maxStacks; i++) {
+             ItemStack stack = inventory.getStackInSlot(i);
+@@ -468,29 +484,29 @@ public final class HiroDragonEcologyManager {
+             ItemStack taken = stack.copy();
+             int amount = score >= HiroMineralResonance.BEACON ? Math.max(1, (int) Math.ceil(stack.getCount() * 0.75D)) : Math.max(1, stack.getCount() / 2);
+             taken.setCount(Math.min(amount, stack.getCount()));
++            if (!HiroTreasureCarry.take(dragon, taken, treasureDrop)) continue;
+             stack.decrement(taken.getCount());
+-            Entity item = new net.minecraft.entity.ItemEntity(world, treasureDrop.getX() + 0.5D, treasureDrop.getY() + 0.75D, treasureDrop.getZ() + 0.5D, taken);
+-            world.spawnEntity(item);
+             movedStacks++;
+         }
++        if (movedStacks == 0) return false;
+         inventory.markDirty();
+ 
+-        // Break the target and adjacent chest half, if present. Double chests are the common case for absurd hoards.
++        // Destroy only the selected chest. Its linked half remains; unrelated neighbors are never torn down.
+         breakHoardChestBlock(world, pos);
+-        for (BlockPos adjacent : new BlockPos[]{pos.north(), pos.south(), pos.east(), pos.west()}) {
+-            if (world.getBlockState(adjacent).getBlock() instanceof AbstractChestBlock && scanHoard(world, adjacent, false) > 0) {
+-                breakHoardChestBlock(world, adjacent);
+-            }
+-        }
+         return true;
+     }
+ 
+     private static BlockPos findDragonTreasureDrop(ServerWorld world, DragonBaseEntity dragon, BlockPos hoardPos) {
+-        if (dragon.hasImmersiveNest()) return dragon.immersiveNestPos.up();
++        if (dragon.hasImmersiveNest() && world.isChunkLoaded(dragon.immersiveNestPos)) return dragon.immersiveNestPos.up();
+         Vec3d away = dragon.getPos().subtract(Vec3d.ofCenter(hoardPos));
+         if (away.lengthSquared() < 1.0D) away = dragon.getRotationVec(1.0F);
+         Vec3d stashVec = Vec3d.ofCenter(hoardPos).add(new Vec3d(away.x, 0.0D, away.z).normalize().multiply(96.0D));
+         BlockPos rough = BlockPos.ofFloored(stashVec);
++        if (!world.isChunkLoaded(rough)) {
++            stashVec = Vec3d.ofCenter(hoardPos).add(new Vec3d(away.x, 0.0D, away.z).normalize().multiply(48));
++            rough = BlockPos.ofFloored(stashVec);
++        }
++        if (!world.isChunkLoaded(rough)) return dragon.getBlockPos();
+         return world.getTopPosition(Heightmap.Type.MOTION_BLOCKING_NO_LEAVES, rough).up();
+     }
+ 
+@@ -504,7 +520,9 @@ public final class HiroDragonEcologyManager {
+     public static GorgonEntity spawnGorgonNearHoard(ServerWorld world, BlockPos pos) {
+         GorgonEntity gorgon = IafEntities.GORGON.get().create(world);
+         if (gorgon == null) return null;
+-        BlockPos surface = world.getTopPosition(Heightmap.Type.MOTION_BLOCKING_NO_LEAVES, pos.add(world.random.nextInt(49) - 24, 0, world.random.nextInt(49) - 24));
++        BlockPos rough = pos.add(world.random.nextInt(49) - 24, 0, world.random.nextInt(49) - 24);
++        if (!world.isChunkLoaded(rough)) return null;
++        BlockPos surface = world.getTopPosition(Heightmap.Type.MOTION_BLOCKING_NO_LEAVES, rough);
+         gorgon.refreshPositionAndAngles(surface.getX() + 0.5, surface.getY(), surface.getZ() + 0.5, world.random.nextFloat() * 360F, 0F);
+         gorgon.initialize(world, world.getLocalDifficulty(surface), SpawnReason.EVENT, null);
+         world.spawnEntity(gorgon);
+@@ -515,17 +533,12 @@ public final class HiroDragonEcologyManager {
+         return !center.getWorld().getEntitiesByClass(DragonBaseEntity.class, center.getBoundingBox().expand(radius, radius, radius), dragon -> dragon.isAlive() && !dragon.isTamed()).isEmpty();
+     }
+ 
+-    private static String areaKey(ServerWorld world, BlockPos pos, String type) {
+-        return world.getRegistryKey().getValue() + ":" + type + ":" + (pos.getX() >> 5) + ":" + (pos.getZ() >> 5);
+-    }
+-
+     private static boolean isAreaReady(ServerWorld world, BlockPos pos, String type) {
+-        Integer readyTick = AREA_COOLDOWNS.get(areaKey(world, pos, type));
+-        return readyTick == null || serverTickCounter >= readyTick;
++        return HiroEcologyWorldData.get(world).ready(world, pos, type);
+     }
+ 
+     private static void setAreaCooldown(ServerWorld world, BlockPos pos, String type, int ticks) {
+-        AREA_COOLDOWNS.put(areaKey(world, pos, type), serverTickCounter + ticks);
++        HiroEcologyWorldData.get(world).coolDown(world, pos, type, ticks);
+     }
+ 
+     private static boolean noGorgonNear(ServerWorld world, BlockPos pos, double radius) {
+@@ -535,18 +548,53 @@ public final class HiroDragonEcologyManager {
+     private static BlockPos findDangerousHoardAround(ServerWorld world, BlockPos center, int radius) {
+         BlockPos best = null;
+         int bestScore = 0;
+-        for (BlockPos scan : BlockPos.iterate(center.add(-radius, -8, -radius), center.add(radius, 8, radius))) {
+-            BlockPos pos = scan.toImmutable();
+-            if (!(world.getBlockState(pos).getBlock() instanceof AbstractChestBlock)) continue;
+-            int score = scanHoard(world, pos, true);
+-            if (score > bestScore) {
+-                bestScore = score;
+-                best = pos;
++        Map<BlockPos, Integer> known = HOARDS.get(world.getRegistryKey().getValue().toString());
++        if (known != null) {
++            for (BlockPos pos : known.keySet()) {
++                if (!pos.isWithinDistance(center, radius * 2) || !world.isChunkLoaded(pos)) continue;
++                int score = scanHoard(world, pos, false);
++                if (score > bestScore) { bestScore = score; best = pos; }
+             }
++            if (bestScore >= HiroMineralResonance.DANGEROUS) return best;
++        }
++        // Spread first-time discovery across slow ecology passes: at most512 block checks per chosen player.
++        int diameter = radius * 2 + 1;
++        int volume = diameter * diameter * 17;
++        int start = Math.floorMod(serverTickCounter / 6000 * 512, volume);
++        for (int offset = 0; offset < Math.min(512, volume); offset++) {
++            int index = (start + offset) % volume;
++            BlockPos pos = center.add(index % diameter - radius, index / (diameter * diameter) - 8, index / diameter % diameter - radius);
++            if (!world.isChunkLoaded(pos) || !(world.getBlockState(pos).getBlock() instanceof AbstractChestBlock)) continue;
++            int score = scanHoard(world, pos, true);
++            if (score > bestScore) { bestScore = score; best = pos; }
+         }
+         return bestScore >= HiroMineralResonance.DANGEROUS ? best : null;
+     }
+ 
++    private static void tickNaturalCourtship(DragonBaseEntity dragon) {
++        if (!(dragon.getWorld() instanceof ServerWorld world) || dragon.isMale() || dragon.isTamed()
++                || dragon.isModelDead() || dragon.getDragonStage() < 4 || dragon.hasImmersiveNest() || dragon.isInLove()
++                || dragon.getBreedingAge() > 0 || dragon.getTarget() != null || dragon.age % 100 != 0
++                || !world.getGameRules().getBoolean(GameRules.DO_MOB_GRIEFING)) return;
++        boolean migrating = MODE_MIGRATION.equals(dragon.hiroEcologyMode);
++        if (!migrating && world.random.nextInt(60) != 0) return;
++        for (DragonBaseEntity partner : world.getEntitiesByClass(DragonBaseEntity.class, dragon.getBoundingBox().expand(64, 48, 64), Entity::isAlive)) {
++            if (!partner.isMale() || partner.isTamed() || partner.isModelDead() || partner.hasImmersiveNest()
++                    || partner.getDragonStage() < 4 || partner.getBreedingAge() > 0 || partner.getTarget() != null
++                    || partner.dragonType != dragon.dragonType) continue;
++            if (migrating && !partner.getUuid().equals(dragon.hiroTargetUuid)) continue;
++            dragon.setLoveTicks(1200);
++            partner.setLoveTicks(1200);
++            dragon.hiroEcologyMode = MODE_NONE;
++            partner.hiroEcologyMode = MODE_NONE;
++            dragon.hiroTargetUuid = null;
++            partner.hiroTargetUuid = null;
++            dragon.setSleeping(false);
++            partner.setSleeping(false);
++            break;
++        }
++    }
++
+     public static void sendDebug(PlayerEntity player, String message, Formatting formatting) {
+         player.sendMessage(Text.literal(message).formatted(formatting), false);
+     }
+diff --git a/common/src/main/java/com/iafenvoy/iceandfire/entity/util/dragon/IafDragonDestructionManager.java b/common/src/main/java/com/iafenvoy/iceandfire/entity/util/dragon/IafDragonDestructionManager.java
+--- a/common/src/main/java/com/iafenvoy/iceandfire/entity/util/dragon/IafDragonDestructionManager.java
++++ b/common/src/main/java/com/iafenvoy/iceandfire/entity/util/dragon/IafDragonDestructionManager.java
+@@ -2,6 +2,7 @@ package com.iafenvoy.iceandfire.entity.util.dragon;
+ 
+ import com.iafenvoy.iceandfire.config.IafCommonConfig;
+ import com.iafenvoy.iceandfire.entity.DragonBaseEntity;
++import com.iafenvoy.iceandfire.entity.FireDragonEntity;
+ import com.iafenvoy.iceandfire.entity.util.BlockLaunchExplosion;
+ import com.iafenvoy.iceandfire.event.IafEvents;
+ import com.iafenvoy.iceandfire.item.block.CharedPathBlock;
+@@ -26,6 +27,7 @@ import net.minecraft.registry.Registries;
+ import net.minecraft.registry.tag.BlockTags;
+ import net.minecraft.util.math.BlockPos;
+ import net.minecraft.util.math.Box;
++import net.minecraft.util.math.Vec3d;
+ import net.minecraft.world.GameRules;
+ import net.minecraft.world.World;
+ import net.minecraft.world.explosion.Explosion;
+@@ -54,6 +56,7 @@ public class IafDragonDestructionManager {
+ 
+         if (dragon.getDragonStage() <= 3) {
+             BlockPos.stream(center.add(-1, -1, -1), center.add(1, 1, 1)).forEach(position -> {
++                if (dragon instanceof FireDragonEntity fire && !fire.canFireBreathReach(Vec3d.ofCenter(position), position)) return;
+                 if (level.getBlockEntity(position) instanceof DragonForgeInputBlockEntity forge) {
+                     forge.onHitWithFlame(dragon);
+                     return;
+@@ -72,6 +75,7 @@ public class IafDragonDestructionManager {
+             damageRadius = 2.5F + f * 1.2F;
+ 
+             BlockPos.stream(center.add(-x, -y, -z), center.add(x, y, z)).forEach(position -> {
++                if (dragon instanceof FireDragonEntity fire && !fire.canFireBreathReach(Vec3d.ofCenter(position), position)) return;
+                 if (level.getBlockEntity(position) instanceof DragonForgeInputBlockEntity forge) {
+                     forge.onHitWithFlame(dragon);
+                     return;
+@@ -96,6 +100,7 @@ public class IafDragonDestructionManager {
+                         (double) center.getZ() + damageRadius
+                 )
+         ).forEach(target -> {
++            if (dragon instanceof FireDragonEntity fire && !fire.canFireBreathReach(target.getBoundingBox().getCenter(), null)) return;
+             if (!DragonUtils.onSameTeam(dragon, target) && !dragon.isPartOf(target) && dragon.canSee(target)) {
+                 target.damage(damageSource, stageDamage);
+                 applyDragonEffect(target, dragon, statusDuration);
+diff --git a/common/src/main/java/com/iafenvoy/iceandfire/entity/util/dragon/IafDragonFlightManager.java b/common/src/main/java/com/iafenvoy/iceandfire/entity/util/dragon/IafDragonFlightManager.java
+--- a/common/src/main/java/com/iafenvoy/iceandfire/entity/util/dragon/IafDragonFlightManager.java
++++ b/common/src/main/java/com/iafenvoy/iceandfire/entity/util/dragon/IafDragonFlightManager.java
+@@ -3,6 +3,7 @@ package com.iafenvoy.iceandfire.entity.util.dragon;
+ import com.iafenvoy.iceandfire.config.IafCommonConfig;
+ import com.iafenvoy.iceandfire.entity.AmphithereEntity;
+ import com.iafenvoy.iceandfire.entity.DragonBaseEntity;
++import com.iafenvoy.iceandfire.entity.FireDragonEntity;
+ import com.iafenvoy.iceandfire.entity.IceDragonEntity;
+ import com.iafenvoy.iceandfire.entity.util.IFlyingMount;
+ import com.iafenvoy.iceandfire.util.IafMath;
+@@ -46,32 +47,55 @@ public class IafDragonFlightManager {
+     }
+ 
+     public void update() {
+-
++        boolean stationaryFireHover = false;
+         if (this.dragon.getTarget() != null && this.dragon.getTarget().isAlive()) {
+             if (this.dragon instanceof IceDragonEntity && this.dragon.isTouchingWater())
+                 this.dragon.airAttack = this.dragon.getTarget() == null ? IafDragonAttacks.Air.SCORCH_STREAM : IafDragonAttacks.Air.TACKLE;
+             LivingEntity entity = this.dragon.getTarget();
++            FireDragonEntity fire = this.dragon instanceof FireDragonEntity fireDragon
++                    && this.dragon.getControllingPassenger() == null && !this.dragon.usingGroundAttack ? fireDragon : null;
+             if (this.dragon.airAttack == IafDragonAttacks.Air.TACKLE)
+                 this.target = new Vec3d(entity.getX(), entity.getY() + entity.getHeight(), entity.getZ());
+             if (this.dragon.airAttack == IafDragonAttacks.Air.HOVER_BLAST) {
+-                float distY = 5 + this.dragon.getDragonStage() * 2;
+-                int randomDist = 20;
+-                if (this.dragon.squaredDistanceTo(entity.getX(), this.dragon.getY(), entity.getZ()) < 16 || this.dragon.squaredDistanceTo(entity.getX(), this.dragon.getY(), entity.getZ()) > 900)
+-                    this.target = new Vec3d(entity.getX() + this.dragon.getRandom().nextInt(randomDist) - (double) randomDist / 2, entity.getY() + distY, entity.getZ() + this.dragon.getRandom().nextInt(randomDist) - (double) randomDist / 2);
+-                this.dragon.breathAttack(entity.getX(), entity.getY(), entity.getZ(), true);
++                if (fire != null) {
++                    if (fire.isFireBreathTargetInRange(entity.getPos())) {
++                        // Reuse the existing hovering pose while retaining the flying navigator.
++                        this.dragon.setHovering(true);
++                        this.target = this.dragon.getPos();
++                        stationaryFireHover = true;
++                        fire.shootFireAtMob(entity);
++                    } else {
++                        this.dragon.setHovering(false);
++                        this.dragon.setBreathingFire(false);
++                        this.target = this.getFireBreathApproachTarget(fire, entity);
++                    }
++                    // FireDragonEntity owns the continuous stream/warm-up; no automatic charge here.
++                } else {
++                    float distY = 5 + this.dragon.getDragonStage() * 2;
++                    int randomDist = 20;
++                    if (this.dragon.squaredDistanceTo(entity.getX(), this.dragon.getY(), entity.getZ()) < 16 || this.dragon.squaredDistanceTo(entity.getX(), this.dragon.getY(), entity.getZ()) > 900)
++                        this.target = new Vec3d(entity.getX() + this.dragon.getRandom().nextInt(randomDist) - (double) randomDist / 2, entity.getY() + distY, entity.getZ() + this.dragon.getRandom().nextInt(randomDist) - (double) randomDist / 2);
++                    this.dragon.breathAttack(entity.getX(), entity.getY(), entity.getZ(), true);
++                }
+             }
+             if (this.dragon.airAttack == IafDragonAttacks.Air.SCORCH_STREAM && this.startPreyVec != null && this.startAttackVec != null) {
+-                float distX = (float) (this.startPreyVec.x - this.startAttackVec.x);
+-                float distY = 5 + this.dragon.getDragonStage() * 2;
+-                float distZ = (float) (this.startPreyVec.z - this.startAttackVec.z);
+-                this.target = new Vec3d(entity.getX() + distX, entity.getY() + distY, entity.getZ() + distZ);
+-                this.dragon.tryScorchTarget();
+-                if (this.target != null && this.dragon.squaredDistanceTo(this.target.x, this.target.y, this.target.z) < 100)
+-                    this.target = new Vec3d(entity.getX() - distX, entity.getY() + distY, entity.getZ() - distZ);
++                if (fire != null) this.dragon.setHovering(false);
++                if (fire != null && !fire.isFireBreathTargetInRange(entity.getPos())) {
++                    this.dragon.setBreathingFire(false);
++                    this.target = this.getFireBreathApproachTarget(fire, entity);
++                } else {
++                    float distX = (float) (this.startPreyVec.x - this.startAttackVec.x);
++                    float distY = 5 + this.dragon.getDragonStage() * 2;
++                    float distZ = (float) (this.startPreyVec.z - this.startAttackVec.z);
++                    this.target = new Vec3d(entity.getX() + distX, entity.getY() + distY, entity.getZ() + distZ);
++                    this.dragon.tryScorchTarget();
++                    if (this.target != null && this.dragon.squaredDistanceTo(this.target.x, this.target.y, this.target.z) < 100)
++                        this.target = new Vec3d(entity.getX() - distX, entity.getY() + distY, entity.getZ() - distZ);
++                }
+             }
+ 
+         } else if (this.target == null || this.dragon.squaredDistanceTo(this.target.x, this.target.y, this.target.z) < 4
+-                || !this.dragon.getWorld().isAir(BlockPos.ofFloored(this.target.x, this.target.y, this.target.z))
++                || this.isFlightTargetBlocked()
+                 && (this.dragon.isHovering() || this.dragon.isFlying())
+                 || this.dragon.getCommand() == 2 && this.dragon.shouldTPtoOwner()) {
+             BlockPos viewBlock = null;
+@@ -97,6 +121,11 @@ public class IafDragonFlightManager {
+                 this.target = new Vec3d(viewBlock.getX() + 0.5, viewBlock.getY() + 0.5, viewBlock.getZ() + 0.5);
+         }
+         if (this.target != null) {
++            if (stationaryFireHover) {
++                // Cancel gravity drift and brake forward motion during this explicit combat hover.
++                this.dragon.setVelocity(this.dragon.getVelocity().multiply(0.55D, 0.0D, 0.55D));
++                return;
++            }
+             if (this.target.y > IafCommonConfig.INSTANCE.dragon.maxFlight.getValue()) {
+                 this.target = new Vec3d(this.target.x, IafCommonConfig.INSTANCE.dragon.maxFlight.getValue(), this.target.z);
+             }
+@@ -105,10 +134,27 @@ public class IafDragonFlightManager {
+         }
+     }
+ 
++    private Vec3d getFireBreathApproachTarget(FireDragonEntity fire, LivingEntity entity) {
++        Vec3d away = this.dragon.getPos().subtract(entity.getPos()).multiply(1.0D, 0.0D, 1.0D);
++        if (away.lengthSquared() < 1.0E-6D)
++            away = this.dragon.getRotationVec(1.0F).multiply(-1.0D, 0.0D, -1.0D);
++        if (away.lengthSquared() < 1.0E-6D) away = new Vec3d(1.0D, 0.0D, 0.0D);
++        double range = fire.getFireBreathRange();
++        double height = Math.min(5.0D + this.dragon.getDragonStage() * 2.0D, range * 0.45D);
++        double standOff = Math.min(8.0D, range * 0.2D);
++        return entity.getPos().add(away.normalize().multiply(standOff)).add(0.0D, height, 0.0D);
++    }
++
+     public Vec3d getFlightTarget() {
+         return this.target == null ? Vec3d.ZERO : this.target;
+     }
+ 
++    private boolean isFlightTargetBlocked() {
++        if (this.target == null) return false;
++        BlockPos targetPos = BlockPos.ofFloored(this.target);
++        return this.dragon.getWorld().isChunkLoaded(targetPos) && !this.dragon.getWorld().isAir(targetPos);
++    }
++
+     public void setFlightTarget(Vec3d target) {
+         this.target = target;
+     }
+@@ -214,11 +260,20 @@ public class IafDragonFlightManager {
+                 this.dragon.flightManager.target = null;
+                 return;
+             }
++            if (this.dragon.flightManager.target == null) return;
++            if (!Float.isFinite((float) this.speed) || this.speed < 0.0D) this.speed = 0.0D;
+             float distX = (float) (this.dragon.flightManager.getFlightTarget().x - this.dragon.getX());
+             float distY = (float) (this.dragon.flightManager.getFlightTarget().y - this.dragon.getY());
+             float distZ = (float) (this.dragon.flightManager.getFlightTarget().z - this.dragon.getZ());
++            if (!Float.isFinite(distX) || !Float.isFinite(distY) || !Float.isFinite(distZ)) {
++                this.dragon.flightManager.target = null;
++                return;
++            }
+             double planeDist = Math.sqrt(distX * distX + distZ * distZ);
+-            double yDistMod = 1.0D - (double) MathHelper.abs(distY * 0.7F) / planeDist;
++            // A vertical target must not produce 0 * infinity; steep climbs must not reverse X/Z.
++            double yDistMod = planeDist > 1.0E-6D
++                    ? MathHelper.clamp(1.0D - (double) MathHelper.abs(distY * 0.7F) / planeDist, 0.0D, 1.0D)
++                    : 1.0D;
+             distX = (float) ((double) distX * yDistMod);
+             distZ = (float) ((double) distZ * yDistMod);
+             planeDist = MathHelper.sqrt(distX * distX + distZ * distZ);
+@@ -228,11 +283,14 @@ public class IafDragonFlightManager {
+                 float atan = (float) MathHelper.atan2(distZ, distX);
+                 float yawTurn = MathHelper.wrapDegrees(this.dragon.getYaw() + 90);
+                 float yawTurnAtan = MathHelper.wrapDegrees(atan * 57.295776F);
+-                this.dragon.setYaw(IafDragonFlightManager.approachDegrees(yawTurn, yawTurnAtan, this.dragon.airAttack == IafDragonAttacks.Air.TACKLE && this.dragon.getTarget() != null ? 10 : 4.0F) - 90.0F);
++                if (planeDist > 1.0E-6D)
++                    this.dragon.setYaw(IafDragonFlightManager.approachDegrees(yawTurn, yawTurnAtan, this.dragon.airAttack == IafDragonAttacks.Air.TACKLE && this.dragon.getTarget() != null ? 10 : 4.0F) - 90.0F);
+                 this.dragon.bodyYaw = this.dragon.getYaw();
+-                if (IafDragonFlightManager.degreesDifferenceAbs(yawCopy, this.dragon.getYaw()) < 3.0F)
+-                    this.speed = IafDragonFlightManager.approach((float) this.speed, 1.8F, 0.005F * (1.8F / (float) this.speed));
+-                else {
++                if (IafDragonFlightManager.degreesDifferenceAbs(yawCopy, this.dragon.getYaw()) < 3.0F) {
++                    // Preserve the original take-off speed without dividing by zero.
++                    float speedStep = this.speed == 0.0D ? 1.8F : 0.005F * (1.8F / (float) this.speed);
++                    this.speed = IafDragonFlightManager.approach((float) this.speed, 1.8F, speedStep);
++                } else {
+                     this.speed = IafDragonFlightManager.approach((float) this.speed, 0.2F, 0.025F);
+                     if (dist < 100D && this.dragon.getTarget() != null)
+                         this.speed = this.speed * (dist / 100D);
+@@ -246,7 +304,7 @@ public class IafDragonFlightManager {
+                 double y = this.speed * MathHelper.sin(finPitch * 0.017453292F) * Math.abs((double) distY / dist);
+                 double z = this.speed * MathHelper.sin(yawTurnHead * 0.017453292F) * Math.abs((double) distZ / dist);
+                 double motionCap = 0.2D;
+-                this.dragon.setVelocity(this.dragon.getVelocity().add(Math.min(x * 0.2D, motionCap), Math.min(y * 0.2D, motionCap), Math.min(z * 0.2D, motionCap)));
++                this.dragon.setVelocity(this.dragon.getVelocity().add(MathHelper.clamp(x * 0.2D, -motionCap, motionCap), MathHelper.clamp(y * 0.2D, -motionCap, motionCap), MathHelper.clamp(z * 0.2D, -motionCap, motionCap)));
+             }
+         }
+     }
+diff --git a/common/src/main/java/com/iafenvoy/iceandfire/event/ServerEvents.java b/common/src/main/java/com/iafenvoy/iceandfire/event/ServerEvents.java
+--- a/common/src/main/java/com/iafenvoy/iceandfire/event/ServerEvents.java
++++ b/common/src/main/java/com/iafenvoy/iceandfire/event/ServerEvents.java
+@@ -276,7 +276,7 @@ public final class ServerEvents {
+ 
+     public static EventResult onPlayerRightClick(PlayerEntity player, Hand hand, BlockPos pos, Direction face) {
+         World world = player.getWorld();
+-        if (world.getBlockState(pos).getBlock() instanceof AbstractChestBlock && !player.isCreative()) {
++        if (!world.isClient && world.getBlockState(pos).getBlock() instanceof AbstractChestBlock && !player.isCreative()) {
+             int resonance = com.iafenvoy.iceandfire.entity.ai.HiroDragonEcologyManager.scanHoard(world, pos, true);
+             if (resonance >= com.iafenvoy.iceandfire.entity.ai.HiroMineralResonance.DANGEROUS) {
+                 float dist = IafCommonConfig.INSTANCE.dragon.goldSearchLength.getValue();
+@@ -298,7 +298,7 @@ public final class ServerEvents {
+     }
+ 
+     public static EventResult onBreakBlock(World world, BlockPos pos, BlockState state, PlayerEntity player, @Nullable IntValue xp) {
+-        if (player != null && state.getBlock() instanceof AbstractChestBlock) {
++        if (!world.isClient && player != null && state.getBlock() instanceof AbstractChestBlock) {
+             int resonance = com.iafenvoy.iceandfire.entity.ai.HiroDragonEcologyManager.scanHoard(world, pos, false);
+             if (resonance >= com.iafenvoy.iceandfire.entity.ai.HiroMineralResonance.DANGEROUS) {
+                 final float dist = IafCommonConfig.INSTANCE.dragon.goldSearchLength.getValue();
+diff --git a/common/src/main/java/com/iafenvoy/iceandfire/particle/DragonFlameParticle.java b/common/src/main/java/com/iafenvoy/iceandfire/particle/DragonFlameParticle.java
+--- a/common/src/main/java/com/iafenvoy/iceandfire/particle/DragonFlameParticle.java
++++ b/common/src/main/java/com/iafenvoy/iceandfire/particle/DragonFlameParticle.java
+@@ -1,29 +1,86 @@
+ package com.iafenvoy.iceandfire.particle;
+ 
++import com.iafenvoy.iceandfire.entity.FireDragonEntity;
++import com.iafenvoy.iceandfire.render.entity.feature.FireDragonMouthFeatureRenderer;
+ import com.iafenvoy.uranus.object.VecUtil;
+ import com.iafenvoy.uranus.util.RandomHelper;
+ import net.minecraft.block.BlockState;
++import net.minecraft.block.ShapeContext;
+ import net.minecraft.client.particle.ParticleFactory;
+ import net.minecraft.client.particle.ParticleTextureSheet;
+ import net.minecraft.client.particle.SpriteBillboardParticle;
+ import net.minecraft.client.particle.SpriteProvider;
+ import net.minecraft.client.world.ClientWorld;
++import net.minecraft.util.hit.HitResult;
++import net.minecraft.util.math.MathHelper;
++import net.minecraft.util.math.Vec3d;
++import net.minecraft.world.RaycastContext;
+ import org.jetbrains.annotations.NotNull;
+ 
+ public class DragonFlameParticle extends SpriteBillboardParticle {
++    private final Vec3d mouth;
++    private final float maxTravelDistance;
++    private final float outerScale;
++    private final boolean hotCore;
++    private final int dragonId;
++    private Vec3d anchorUpperLip, anchorLowerLip;
++    private float anchorJawAngle;
++
+     protected DragonFlameParticle(DragonFlameParticleType parameters, ClientWorld world, double x, double y, double z, double velocityX, double velocityY, double velocityZ, SpriteProvider spriteProvider) {
+         super(world, x, y, z);
++        this.mouth = new Vec3d(x, y, z);
++        this.dragonId = parameters.getDragonId();
++        this.maxTravelDistance = parameters.getMaxTravelDistance();
++        this.hotCore = this.random.nextFloat() < 0.28F;
++        this.outerScale = MathHelper.clamp(parameters.getScale() * 0.1F, 0.25F, 0.7F);
+         float size = parameters.getScale();
+-        this.scale *= (float) RandomHelper.nextDouble(size, size * 2);
+-        this.maxAge = 30;
+         this.gravityStrength = 0.0F;
+         this.collidesWithWorld = false;
+-        this.setVelocity(RandomHelper.randomize(velocityX, 0.5), RandomHelper.randomize(velocityY, 0.5), RandomHelper.randomize(velocityZ, 0.5));
++        if (this.maxTravelDistance > 0) {
++            Vec3d direction = new Vec3d(velocityX, velocityY, velocityZ).normalize();
++            Vec3d sideways = direction.crossProduct(Math.abs(direction.y) < 0.95 ? new Vec3d(0, 1, 0) : new Vec3d(1, 0, 0)).normalize();
++            Vec3d vertical = direction.crossProduct(sideways).normalize();
++            double finalRadius = MathHelper.clamp(size * 0.2, 0.35, 1.4) * Math.min(1, this.maxTravelDistance / 24D);
++            double radius = Math.sqrt(this.random.nextDouble()) * finalRadius * (this.hotCore ? 0.16 : 1);
++            double angle = this.random.nextDouble() * Math.PI * 2;
++            Vec3d rim = sideways.multiply(Math.cos(angle) * radius).add(vertical.multiply(Math.sin(angle) * radius));
++            Vec3d travel = direction.multiply(this.maxTravelDistance).add(rim).normalize();
++            double speed = 0.85 + this.random.nextDouble() * 0.3;
++            this.setVelocity(travel.x * speed, travel.y * speed, travel.z * speed);
++            this.velocityMultiplier = 1;
++            this.maxAge = Math.min(155, (int) Math.ceil(this.maxTravelDistance / speed) + 2);
++            this.scale = 0.08F;
++        } else {
++            // Fire-charge and death particles keep their original unbounded behavior.
++            this.scale *= (float) RandomHelper.nextDouble(size, size * 2);
++            this.maxAge = 30;
++            this.setVelocity(RandomHelper.randomize(velocityX, 0.5), RandomHelper.randomize(velocityY, 0.5), RandomHelper.randomize(velocityZ, 0.5));
++        }
+         this.setSprite(spriteProvider);
+     }
+ 
+     public static ParticleFactory<DragonFlameParticleType> factory(SpriteProvider spriteProvider) {
+-        return (parameters, world, x, y, z, velocityX, velocityY, velocityZ) -> new DragonFlameParticle(parameters, world, x, y, z, velocityX, velocityY, velocityZ, spriteProvider);
++        return (parameters, world, x, y, z, velocityX, velocityY, velocityZ) -> {
++            if (parameters.getMaxTravelDistance() <= 0)
++                return new DragonFlameParticle(parameters, world, x, y, z, velocityX, velocityY, velocityZ, spriteProvider);
++            if (!(world.getEntityById(parameters.getDragonId()) instanceof FireDragonEntity dragon)) return null;
++            var attachment = FireDragonMouthFeatureRenderer.attachmentFor(dragon);
++            // Never display a continuous jet at the approximate server head origin.
++            if (attachment == null) return null;
++            Vec3d origin = attachment.mouth();
++            Vec3d serverDirection = new Vec3d(velocityX, velocityY, velocityZ).normalize();
++            Vec3d endpoint = new Vec3d(x, y, z).add(serverDirection.multiply(parameters.getMaxTravelDistance()));
++            Vec3d direction = endpoint.subtract(origin);
++            float distance = (float) Math.min(parameters.getMaxTravelDistance(), direction.length());
++            if (distance < 0.05 || !Double.isFinite(direction.lengthSquared())) return null;
++            DragonFlameParticleType anchored = new DragonFlameParticleType(parameters.getScale(), distance, parameters.getDragonId());
++            DragonFlameParticle particle = new DragonFlameParticle(anchored, world, origin.x, origin.y, origin.z,
++                    direction.x, direction.y, direction.z, spriteProvider);
++            particle.anchorUpperLip = attachment.upperLip();
++            particle.anchorLowerLip = attachment.lowerLip();
++            particle.anchorJawAngle = attachment.jawAngle();
++            return particle;
++        };
+     }
+ 
+     @Override
+@@ -34,7 +91,30 @@ public class DragonFlameParticle extends SpriteBillboardParticle {
+     @SuppressWarnings("deprecation")
+     @Override
+     public void tick() {
++        if (this.maxTravelDistance > 0) {
++            Vec3d current = new Vec3d(this.x, this.y, this.z);
++            Vec3d next = current.add(this.velocityX, this.velocityY, this.velocityZ);
++            if (this.mouth.squaredDistanceTo(next) > this.maxTravelDistance * this.maxTravelDistance
++                    || this.world.raycast(new RaycastContext(current, next, RaycastContext.ShapeType.COLLIDER,
++                    RaycastContext.FluidHandling.NONE, ShapeContext.absent())).getType() != HitResult.Type.MISS) {
++                this.markDead();
++                return;
++            }
++        }
+         super.tick();
++        if (this.maxTravelDistance > 0) {
++            float progress = (float) Math.min(1, this.mouth.distanceTo(new Vec3d(this.x, this.y, this.z)) / this.maxTravelDistance);
++            float flicker = 0.93F + 0.07F * MathHelper.sin(this.age * 1.7F);
++            this.scale = (0.08F + this.outerScale * progress * (this.hotCore ? 0.48F : 1)) * flicker;
++            if (this.hotCore) this.setColor(1, 0.97F - progress * 0.25F, 0.65F - progress * 0.5F);
++            else if (progress < 0.78F) this.setColor(1, 0.82F - progress * 0.48F, 0.16F);
++            else {
++                // The same flame texture fades into a restrained smoky outer edge.
++                float smoke = (progress - 0.78F) / 0.22F;
++                this.setColor(1 - smoke * 0.78F, 0.44F - smoke * 0.25F, 0.16F);
++                this.alpha = 1 - smoke * 0.75F;
++            }
++        }
+         BlockState state = this.world.getBlockState(VecUtil.createBlockPos(this.x, this.y, this.z));
+         if (state != null && state.isSolid())
+             this.markDead();
+diff --git a/common/src/main/java/com/iafenvoy/iceandfire/particle/DragonFlameParticleType.java b/common/src/main/java/com/iafenvoy/iceandfire/particle/DragonFlameParticleType.java
+--- a/common/src/main/java/com/iafenvoy/iceandfire/particle/DragonFlameParticleType.java
++++ b/common/src/main/java/com/iafenvoy/iceandfire/particle/DragonFlameParticleType.java
+@@ -11,15 +11,37 @@ import net.minecraft.particle.ParticleType;
+ 
+ public class DragonFlameParticleType extends DragonParticleType<DragonFlameParticleType> {
+     private static final MapCodec<DragonFlameParticleType> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
+-            Codec.FLOAT.fieldOf("scale").forGetter(DragonFlameParticleType::getScale)
++            Codec.FLOAT.fieldOf("scale").forGetter(DragonFlameParticleType::getScale),
++            Codec.FLOAT.optionalFieldOf("max_travel_distance", 0F).forGetter(DragonFlameParticleType::getMaxTravelDistance),
++            Codec.INT.optionalFieldOf("dragon_id", -1).forGetter(DragonFlameParticleType::getDragonId)
+     ).apply(i, DragonFlameParticleType::new));
++    private final float maxTravelDistance;
++    private final int dragonId;
+ 
+     public DragonFlameParticleType() {
+         this(1);
+     }
+ 
+     public DragonFlameParticleType(float scale) {
++        this(scale, 0);
++    }
++
++    public DragonFlameParticleType(float scale, float maxTravelDistance) {
++        this(scale, maxTravelDistance, -1);
++    }
++
++    public DragonFlameParticleType(float scale, float maxTravelDistance, int dragonId) {
+         super(scale);
++        this.maxTravelDistance = Float.isFinite(maxTravelDistance) ? Math.max(0, Math.min(128, maxTravelDistance)) : 0;
++        this.dragonId = dragonId;
++    }
++
++    public float getMaxTravelDistance() {
++        return this.maxTravelDistance;
++    }
++
++    public int getDragonId() {
++        return this.dragonId;
+     }
+ 
+     @Override
+@@ -34,6 +56,8 @@ public class DragonFlameParticleType extends DragonParticleType<DragonFlameParti
+ 
+     @Override
+     public PacketCodec<? super RegistryByteBuf, DragonFlameParticleType> getPacketCodec() {
+-        return PacketCodec.tuple(PacketCodecs.FLOAT, DragonFlameParticleType::getScale, DragonFlameParticleType::new);
++        return PacketCodec.tuple(PacketCodecs.FLOAT, DragonFlameParticleType::getScale,
++                PacketCodecs.FLOAT, DragonFlameParticleType::getMaxTravelDistance,
++                PacketCodecs.VAR_INT, DragonFlameParticleType::getDragonId, DragonFlameParticleType::new);
+     }
+ }
+diff --git a/common/src/main/java/com/iafenvoy/iceandfire/render/entity/DragonBaseEntityRenderer.java b/common/src/main/java/com/iafenvoy/iceandfire/render/entity/DragonBaseEntityRenderer.java
+--- a/common/src/main/java/com/iafenvoy/iceandfire/render/entity/DragonBaseEntityRenderer.java
++++ b/common/src/main/java/com/iafenvoy/iceandfire/render/entity/DragonBaseEntityRenderer.java
+@@ -5,14 +5,20 @@ import com.iafenvoy.iceandfire.entity.DragonBaseEntity;
+ import com.iafenvoy.iceandfire.render.entity.feature.*;
+ import com.iafenvoy.uranus.client.model.TabulaModel;
+ import net.minecraft.client.render.entity.EntityRendererFactory;
++import net.minecraft.client.render.VertexConsumerProvider;
+ import net.minecraft.client.render.entity.MobEntityRenderer;
+ import net.minecraft.client.util.math.MatrixStack;
+ import net.minecraft.util.Identifier;
+ import net.minecraft.util.math.RotationAxis;
++import org.joml.Matrix4f;
+ 
+ public class DragonBaseEntityRenderer<T extends DragonBaseEntity> extends MobEntityRenderer<T, TabulaModel<T>> {
++    private final FireDragonMouthFeatureRenderer<T> fireMouth;
++
+     public DragonBaseEntityRenderer(EntityRendererFactory.Context context, TabulaModel<T> model) {
+         super(context, model, 0.0025F);
++        this.fireMouth = new FireDragonMouthFeatureRenderer<>(this);
++        this.addFeature(this.fireMouth);
+         this.addFeature(new DragonMaleOverlayFeatureRenderer<>(this));
+         this.addFeature(new DragonEyesFeatureRenderer<>(this));
+         this.addFeature(new DragonRiderFeatureRenderer<>(this, false));
+@@ -20,6 +26,17 @@ public class DragonBaseEntityRenderer<T extends DragonBaseEntity> extends MobEnt
+         this.addFeature(new DragonArmorFeatureRenderer<>(this));
+     }
+ 
++    @Override
++    public void render(T entity, float yaw, float tickDelta, MatrixStack matrices, VertexConsumerProvider vertices, int light) {
++        // Cancels the caller's camera-relative matrix without reconstructing renderer transforms.
++        this.fireMouth.begin(entity, new Matrix4f(matrices.peek().getPositionMatrix()).invert());
++        try {
++            super.render(entity, yaw, tickDelta, matrices, vertices, light);
++        } finally {
++            this.fireMouth.end();
++        }
++    }
++
+     @Override
+     protected void scale(DragonBaseEntity entity, MatrixStack matrixStackIn, float partialTickTime) {
+         this.shadowRadius = entity.getRenderSize() / 3;
+diff --git a/common/src/main/java/com/iafenvoy/iceandfire/render/model/animator/FireDragonTabulaModelAnimator.java b/common/src/main/java/com/iafenvoy/iceandfire/render/model/animator/FireDragonTabulaModelAnimator.java
+--- a/common/src/main/java/com/iafenvoy/iceandfire/render/model/animator/FireDragonTabulaModelAnimator.java
++++ b/common/src/main/java/com/iafenvoy/iceandfire/render/model/animator/FireDragonTabulaModelAnimator.java
+@@ -4,6 +4,9 @@ import com.iafenvoy.iceandfire.entity.FireDragonEntity;
+ import com.iafenvoy.iceandfire.render.model.util.DragonModelTypes;
+ import com.iafenvoy.iceandfire.render.model.util.DragonPoses;
+ import com.iafenvoy.uranus.client.model.TabulaModel;
++import com.iafenvoy.uranus.client.model.AdvancedModelBox;
++import net.minecraft.client.MinecraftClient;
++import net.minecraft.util.math.MathHelper;
+ 
+ public class FireDragonTabulaModelAnimator extends DragonTabulaModelAnimator<FireDragonEntity> {
+     public FireDragonTabulaModelAnimator() {
+@@ -12,4 +15,22 @@ public class FireDragonTabulaModelAnimator extends DragonTabulaModelAnimator<Fir
+         this.flyPoses = new TabulaModel[]{this.getModel(DragonPoses.FLIGHT1), this.getModel(DragonPoses.FLIGHT2), this.getModel(DragonPoses.FLIGHT3), this.getModel(DragonPoses.FLIGHT4), this.getModel(DragonPoses.FLIGHT5), this.getModel(DragonPoses.FLIGHT6)};
+         this.swimPoses = new TabulaModel[]{this.getModel(DragonPoses.WALK1), this.getModel(DragonPoses.WALK2), this.getModel(DragonPoses.WALK3), this.getModel(DragonPoses.WALK4)}; //TODO Proper swim animations
+     }
++
++    @Override
++    public void setRotationAngles(TabulaModel<FireDragonEntity> model, FireDragonEntity dragon, float limbSwing,
++                                  float limbSwingAmount, float ageInTicks, float rotationYaw, float rotationPitch, float scale) {
++        super.setRotationAngles(model, dragon, limbSwing, limbSwingAmount, ageInTicks, rotationYaw, rotationPitch, scale);
++        if (dragon.isModelDead()) return;
++        float partial = MinecraftClient.getInstance().getRenderTickCounter().getTickDelta(false);
++        float breath = MathHelper.lerp(partial, dragon.prevFireBreathProgress, dragon.fireBreathProgress);
++        if (breath <= 0) return;
++        AdvancedModelBox jaw = model.getCube("Jaw");
++        AdvancedModelBox openJaw = this.getModel(DragonPoses.STREAM_BREATH).getCube("Jaw");
++        // Reuse the authored stream jaw pose, also for explicitly commanded NoAI dragons.
++        // The rest of the skeleton retains its original flight/hover/idle animation.
++        float blend = MathHelper.clamp(breath / 5, 0, 1);
++        jaw.rotateAngleX = MathHelper.lerp(blend, jaw.rotateAngleX, openJaw.rotateAngleX);
++        jaw.rotateAngleY = MathHelper.lerp(blend, jaw.rotateAngleY, openJaw.rotateAngleY);
++        jaw.rotateAngleZ = MathHelper.lerp(blend, jaw.rotateAngleZ, openJaw.rotateAngleZ);
++    }
+ }
+diff --git a/common/src/main/resources/assets/iceandfire/lang/en_us.json b/common/src/main/resources/assets/iceandfire/lang/en_us.json
+--- a/common/src/main/resources/assets/iceandfire/lang/en_us.json
++++ b/common/src/main/resources/assets/iceandfire/lang/en_us.json
+@@ -606,6 +606,7 @@
+   "config.iceandfire.dragon.animalsFear": "Animals Fear",
+   "config.iceandfire.dragon.attackDamage": "Attack Damage",
+   "config.iceandfire.dragon.attackDamageFire": "Fire Attack Damage",
++  "config.iceandfire.dragon.fireBreathRange": "Continuous Fire Breath Range (blocks from mouth)",
+   "config.iceandfire.dragon.attackDamageIce": "Ice Attack Damage",
+   "config.iceandfire.dragon.attackDamageLightning": "Lightning Attack Damage",
+   "config.iceandfire.dragon.blockBreakingDropChance": "Block Breaking Drop Chance",
+@@ -1742,4 +1743,4 @@
+   "tc.aspect.mythus": "Mythological Creature, Legendary Being, Cryptid, Fearsome Critter",
+   "text.iceandfire.not_enable": "Enable this feature in config first!",
+   "warning.iceandfire.dreadland.not_complete": "Dreadland not complete yet. Please do not report contents loss bugs!"
+-}
+\ No newline at end of file
++}
+diff --git a/common/src/main/resources/assets/iceandfire/lang/pt_br.json b/common/src/main/resources/assets/iceandfire/lang/pt_br.json
+--- a/common/src/main/resources/assets/iceandfire/lang/pt_br.json
++++ b/common/src/main/resources/assets/iceandfire/lang/pt_br.json
+@@ -606,6 +606,7 @@
+   "config.iceandfire.dragon.animalsFear": "Animais Sentem Medo",
+   "config.iceandfire.dragon.attackDamage": "Dano de Ataque",
+   "config.iceandfire.dragon.attackDamageFire": "Dano de Ataque de Fogo",
++  "config.iceandfire.dragon.fireBreathRange": "Alcance do sopro contínuo de fogo (blocos a partir da boca)",
+   "config.iceandfire.dragon.attackDamageIce": "Dano de Ataque de Gelo",
+   "config.iceandfire.dragon.attackDamageLightning": "Dano de Ataque de Raio",
+   "config.iceandfire.dragon.blockBreakingDropChance": "Chance de Drop ao Quebrar Blocos",
+diff --git a/common/src/main/resources/data/iceandfire/loot_table/entities/dragon/fire_dragon_female.json b/common/src/main/resources/data/iceandfire/loot_table/entities/dragon/fire_dragon_female.json
+--- a/common/src/main/resources/data/iceandfire/loot_table/entities/dragon/fire_dragon_female.json
++++ b/common/src/main/resources/data/iceandfire/loot_table/entities/dragon/fire_dragon_female.json
+@@ -38,25 +38,8 @@
+               "function": "iceandfire:dragon_loot"
+             }
+           ]
+-        },
+-        {
+-          "type": "item",
+-          "name": "iceandfire:dragonegg_red",
+-          "weight": 2,
+-          "functions": [
+-            {
+-              "function": "set_count",
+-              "count": {
+-                "type": "minecraft:constant",
+-                "value": 1
+-              }
+-            },
+-            {
+-              "function": "iceandfire:dragon_loot"
+-            }
+-          ]
+         }
+       ]
+     }
+   ]
+-}
+\ No newline at end of file
++}
+diff --git a/common/src/main/resources/data/iceandfire/loot_table/entities/dragon/ice_dragon_female.json b/common/src/main/resources/data/iceandfire/loot_table/entities/dragon/ice_dragon_female.json
+--- a/common/src/main/resources/data/iceandfire/loot_table/entities/dragon/ice_dragon_female.json
++++ b/common/src/main/resources/data/iceandfire/loot_table/entities/dragon/ice_dragon_female.json
+@@ -38,25 +38,8 @@
+               "function": "iceandfire:dragon_loot"
+             }
+           ]
+-        },
+-        {
+-          "type": "item",
+-          "name": "iceandfire:dragonegg_blue",
+-          "weight": 2,
+-          "functions": [
+-            {
+-              "function": "set_count",
+-              "count": {
+-                "type": "minecraft:constant",
+-                "value": 1
+-              }
+-            },
+-            {
+-              "function": "iceandfire:dragon_loot"
+-            }
+-          ]
+         }
+       ]
+     }
+   ]
+-}
+\ No newline at end of file
++}
+diff --git a/common/src/main/resources/data/iceandfire/loot_table/entities/dragon/lightning_dragon_female.json b/common/src/main/resources/data/iceandfire/loot_table/entities/dragon/lightning_dragon_female.json
+--- a/common/src/main/resources/data/iceandfire/loot_table/entities/dragon/lightning_dragon_female.json
++++ b/common/src/main/resources/data/iceandfire/loot_table/entities/dragon/lightning_dragon_female.json
+@@ -38,25 +38,8 @@
+               "function": "iceandfire:dragon_loot"
+             }
+           ]
+-        },
+-        {
+-          "type": "item",
+-          "name": "iceandfire:dragonegg_electric",
+-          "weight": 2,
+-          "functions": [
+-            {
+-              "function": "set_count",
+-              "count": {
+-                "type": "minecraft:constant",
+-                "value": 1
+-              }
+-            },
+-            {
+-              "function": "iceandfire:dragon_loot"
+-            }
+-          ]
+         }
+       ]
+     }
+   ]
+-}
+\ No newline at end of file
++}
+diff --git a/common/src/main/java/com/iafenvoy/iceandfire/entity/ai/HiroEcologyWorldData.java b/common/src/main/java/com/iafenvoy/iceandfire/entity/ai/HiroEcologyWorldData.java
+new file mode 100644
+--- /dev/null
++++ b/common/src/main/java/com/iafenvoy/iceandfire/entity/ai/HiroEcologyWorldData.java
+@@ -0,0 +1,63 @@
++package com.iafenvoy.iceandfire.entity.ai;
++
++import net.minecraft.datafixer.DataFixTypes;
++import net.minecraft.nbt.NbtCompound;
++import net.minecraft.nbt.NbtList;
++import net.minecraft.registry.RegistryWrapper;
++import net.minecraft.server.world.ServerWorld;
++import net.minecraft.util.math.BlockPos;
++import net.minecraft.world.PersistentState;
++
++import java.util.LinkedHashMap;
++import java.util.Map;
++
++/** Rare-event cooldowns survive a restart and have bounded storage. */
++public final class HiroEcologyWorldData extends PersistentState {
++    private static final Type<HiroEcologyWorldData> TYPE = new Type<>(HiroEcologyWorldData::new, HiroEcologyWorldData::read, DataFixTypes.CHUNK);
++    private static final int MAX_ENTRIES = 1024;
++    private final Map<String, Long> cooldowns = new LinkedHashMap<>();
++
++    public static HiroEcologyWorldData get(ServerWorld world) {
++        return world.getPersistentStateManager().getOrCreate(TYPE, "iceandfire_hiro_ecology");
++    }
++
++    public boolean ready(ServerWorld world, BlockPos pos, String kind) {
++        Long time = this.cooldowns.get(key(pos, kind));
++        return time == null || world.getTime() >= time;
++    }
++
++    public void coolDown(ServerWorld world, BlockPos pos, String kind, int ticks) {
++        this.cooldowns.entrySet().removeIf(entry -> entry.getValue() <= world.getTime());
++        if (this.cooldowns.size() >= MAX_ENTRIES) this.cooldowns.remove(this.cooldowns.keySet().iterator().next());
++        this.cooldowns.put(key(pos, kind), world.getTime() + ticks);
++        this.markDirty();
++    }
++
++    private static String key(BlockPos pos, String kind) {
++        // A world budget uses a fixed cell; local raids cover larger 128-block neighborhoods.
++        return kind + ":" + (pos.getX() >> 7) + ":" + (pos.getZ() >> 7);
++    }
++
++    private static HiroEcologyWorldData read(NbtCompound tag, RegistryWrapper.WrapperLookup lookup) {
++        HiroEcologyWorldData data = new HiroEcologyWorldData();
++        NbtList entries = tag.getList("Cooldowns", 10);
++        for (int i = 0; i < Math.min(MAX_ENTRIES, entries.size()); i++) {
++            NbtCompound entry = entries.getCompound(i);
++            data.cooldowns.put(entry.getString("Key"), entry.getLong("Until"));
++        }
++        return data;
++    }
++
++    @Override
++    public NbtCompound writeNbt(NbtCompound tag, RegistryWrapper.WrapperLookup lookup) {
++        NbtList entries = new NbtList();
++        for (Map.Entry<String, Long> entry : this.cooldowns.entrySet()) {
++            NbtCompound item = new NbtCompound();
++            item.putString("Key", entry.getKey());
++            item.putLong("Until", entry.getValue());
++            entries.add(item);
++        }
++        tag.put("Cooldowns", entries);
++        return tag;
++    }
++}
+diff --git a/common/src/main/java/com/iafenvoy/iceandfire/entity/ai/HiroNestLifecycle.java b/common/src/main/java/com/iafenvoy/iceandfire/entity/ai/HiroNestLifecycle.java
+new file mode 100644
+--- /dev/null
++++ b/common/src/main/java/com/iafenvoy/iceandfire/entity/ai/HiroNestLifecycle.java
+@@ -0,0 +1,362 @@
++package com.iafenvoy.iceandfire.entity.ai;
++
++import com.iafenvoy.iceandfire.entity.DragonBaseEntity;
++import com.iafenvoy.iceandfire.entity.DragonEggEntity;
++import net.minecraft.component.DataComponentTypes;
++import net.minecraft.component.type.NbtComponent;
++import net.minecraft.entity.Entity;
++import net.minecraft.entity.LivingEntity;
++import net.minecraft.entity.ItemEntity;
++import net.minecraft.entity.player.PlayerEntity;
++import net.minecraft.item.ItemStack;
++import net.minecraft.nbt.NbtCompound;
++import net.minecraft.server.world.ServerWorld;
++import net.minecraft.util.math.BlockPos;
++import net.minecraft.util.math.Box;
++import net.minecraft.util.math.Vec3d;
++
++import java.util.Map;
++import java.util.UUID;
++import java.util.WeakHashMap;
++
++/** Persistent identity of one clutch; searches inspect loaded entities, never load chunks. */
++public final class HiroNestLifecycle {
++    private static final Map<DragonBaseEntity, Memory> MEMORIES = new WeakHashMap<>();
++    private static final String EGG_ID = "HiroNestEggId";
++    private static final int TRAIL_LIFETIME = 20 * 60;
++
++    private HiroNestLifecycle() {}
++
++    private static Memory memory(DragonBaseEntity dragon) {
++        return MEMORIES.computeIfAbsent(dragon, ignored -> new Memory());
++    }
++
++    public static void registerNest(DragonBaseEntity mother, DragonBaseEntity father, DragonEggEntity egg, BlockPos center) {
++        // Domestic breeding remains a player-owned egg, without the wild nest/theft state machine.
++        if (mother.isTamed()) {
++            UUID owner = mother.getOwnerUuid();
++            egg.setOwnerId(owner != null ? owner : father.getOwnerUuid());
++            return;
++        }
++        mother.setImmersiveNest(center, father, true);
++        father.setImmersiveNest(center, mother, false);
++        egg.setWildNest(center, mother.getUuid(), father.getUuid());
++        for (DragonBaseEntity parent : new DragonBaseEntity[]{mother, father}) {
++            Memory data = memory(parent);
++            data.egg = egg.getUuid();
++            data.hatchling = null;
++            data.thief = null;
++            data.trail = null;
++            data.abandonedTrail = false;
++            parent.immersiveEggMissingTicks = 0;
++            parent.immersiveNestRageTicks = 0;
++            parent.hiroEcologyMode = HiroDragonEcologyManager.MODE_NONE;
++            parent.hiroTargetUuid = null;
++        }
++    }
++
++    public static void tagEggItem(DragonEggEntity egg, ItemStack stack) {
++        if (!egg.isWildNestEgg()) return;
++        NbtCompound data = new NbtCompound();
++        data.putUuid(EGG_ID, egg.getUuid());
++        stack.set(DataComponentTypes.CUSTOM_DATA, NbtComponent.of(data));
++    }
++
++    private static boolean matchesEgg(ItemStack stack, UUID egg) {
++        if (egg == null || stack.isEmpty()) return false;
++        NbtComponent component = stack.get(DataComponentTypes.CUSTOM_DATA);
++        if (component == null) return false;
++        NbtCompound data = component.copyNbt();
++        return data.containsUuid(EGG_ID) && egg.equals(data.getUuid(EGG_ID));
++    }
++
++    public static boolean carriesEgg(DragonBaseEntity dragon, PlayerEntity player) {
++        UUID egg = memory(dragon).egg;
++        if (egg == null) return false;
++        for (int i = 0; i < player.getInventory().size(); i++)
++            if (matchesEgg(player.getInventory().getStackInSlot(i), egg)) return true;
++        return false;
++    }
++
++    public static boolean eggPresent(DragonBaseEntity dragon) {
++        if (!dragon.hasImmersiveNest() || !(dragon.getWorld() instanceof ServerWorld world) || !world.isChunkLoaded(dragon.immersiveNestPos)) return false;
++        Memory data = memory(dragon);
++        if (data.hatchling != null) return true; // A successful hatch is never treated as a theft.
++        if (data.egg != null) {
++            Entity egg = world.getEntity(data.egg);
++            return egg instanceof DragonEggEntity && egg.isAlive() && dragon.isInsideImmersiveNestZone(egg, 12);
++        }
++        // Old saves have no identity: adopt only an egg physically in this nest.
++        for (DragonEggEntity egg : world.getEntitiesByClass(DragonEggEntity.class, new Box(dragon.immersiveNestPos).expand(8, 5, 8), Entity::isAlive)) {
++            if (egg.getEggType().getType() != dragon.dragonType || egg.getOwnerId() != null) continue;
++            data.egg = egg.getUuid();
++            egg.setWildNest(dragon.immersiveNestPos, dragon.immersiveNestMother ? dragon.getUuid() : dragon.immersiveMateUuid,
++                    dragon.immersiveNestMother ? dragon.immersiveMateUuid : dragon.getUuid());
++            return true;
++        }
++        return false;
++    }
++
++    public static void onEggTaken(DragonEggEntity egg, Entity thief, boolean quiet) {
++        if (!(egg.getWorld() instanceof ServerWorld world)) return;
++        for (UUID id : egg.getWildParents()) {
++            if (id == null || !(world.getEntity(id) instanceof DragonBaseEntity parent)) continue;
++            Memory data = memory(parent);
++            data.egg = egg.getUuid();
++            recordTheft(parent, thief, quiet);
++        }
++    }
++
++    public static void recordTheft(DragonBaseEntity parent, Entity thief, boolean quiet) {
++        if (parent.isTamed() || parent.isBaby() || !parent.hasImmersiveNest()) return;
++        Memory data = memory(parent);
++        data.thief = thief == null ? null : thief.getUuid();
++        data.trail = thief == null ? Vec3d.ofCenter(parent.immersiveNestPos) : thief.getPos();
++        data.trailTime = parent.getWorld().getTime();
++        data.noticeAt = data.trailTime + (quiet && parent.isSleeping() ? 120 : 0);
++        data.expiresAt = data.trailTime + TRAIL_LIFETIME;
++        data.abandonedTrail = false;
++        // Quiet pickup gives a sleeping guard a real head start. An awake parent notices immediately.
++        if (data.noticeAt <= data.trailTime) wakeForTrail(parent);
++    }
++
++    public static void onHatched(DragonEggEntity egg, DragonBaseEntity child) {
++        if (!(egg.getWorld() instanceof ServerWorld world) || !egg.isWildNestEgg()) return;
++        Memory childData = memory(child);
++        childData.mother = egg.getWildMother();
++        childData.father = egg.getWildFather();
++        childData.birthNest = egg.getWildNestPos();
++        for (UUID id : egg.getWildParents()) {
++            if (id == null || !(world.getEntity(id) instanceof DragonBaseEntity parent)) continue;
++            Memory data = memory(parent);
++            data.hatchling = child.getUuid();
++            data.thief = null;
++            data.trail = null;
++            parent.immersiveEggMissingTicks = 0;
++            parent.immersiveNestRageTicks = 0;
++            if (parent.getTarget() instanceof PlayerEntity) parent.setTarget(null);
++        }
++    }
++
++    public static boolean isGuardingParent(DragonBaseEntity dragon) {
++        if (!(dragon.getWorld() instanceof ServerWorld world) || !dragon.hasImmersiveNest()) return false;
++        Entity mate = dragon.immersiveMateUuid == null ? null : world.getEntity(dragon.immersiveMateUuid);
++        if (!(mate instanceof DragonBaseEntity partner) || !partner.isAlive() || partner.isModelDead() || !partner.hasImmersiveNest()
++                || !dragon.immersiveNestPos.equals(partner.immersiveNestPos)) return true;
++        boolean swap = ((world.getTime() + (dragon.immersiveNestPos.asLong() & 511)) / 1200 & 1) != 0;
++        return dragon.immersiveNestMother != swap;
++    }
++
++    public static boolean isKnownThief(DragonBaseEntity dragon, Entity entity) {
++        Memory data = memory(dragon);
++        return !data.abandonedTrail && data.thief != null && data.thief.equals(entity.getUuid())
++                && data.trail != null && entity.squaredDistanceTo(data.trail) <= 32 * 32
++                && dragon.squaredDistanceTo(entity) <= 160 * 160
++                && (!(entity instanceof PlayerEntity player) || carriesEgg(dragon, player))
++                && dragon.getWorld().getTime() >= data.noticeAt && dragon.getWorld().getTime() < data.expiresAt;
++    }
++
++    public static boolean shouldStayAwake(DragonBaseEntity dragon) {
++        Memory data = memory(dragon);
++        long now = dragon.getWorld().getTime();
++        if (data.trail != null) return now >= data.noticeAt || !dragon.isSleeping();
++        return !isGuardingParent(dragon) || dragon.getWorld().isDay() || now / 200 % 4 != 0
++                || dragon.getHunger() < 35 || dragon.getCommand() == 2;
++    }
++
++    public static void tick(DragonBaseEntity dragon) {
++        if (!(dragon.getWorld() instanceof ServerWorld world) || dragon.isTamed() || dragon.isBaby() || dragon.isModelDead() || !dragon.hasImmersiveNest()) return;
++        if (dragon.immersiveNestRageTicks > 0) dragon.immersiveNestRageTicks--;
++        if (dragon.immersiveNestScanCooldown-- > 0) return;
++        dragon.immersiveNestScanCooldown = 20;
++        Memory data = memory(dragon);
++        long now = world.getTime();
++        boolean nestLoaded = world.isChunkLoaded(dragon.immersiveNestPos);
++        if (nestLoaded && (eggPresent(dragon) || findHatchling(dragon, data, world))) {
++            dragon.immersiveEggMissingTicks = 0;
++            if (data.thief == null) parentRest(dragon, data, world);
++            return;
++        }
++        // An active trail still expires/breaks when the original nest leaves simulation distance.
++        if (!nestLoaded && data.trail == null) return;
++        // An unknown disappearance is not evidence that a random nearby player stole an egg.
++        if (data.trail == null) return;
++        if (now < data.noticeAt) {
++            // Record ordinary footsteps during the sleeping guard's head start too. Sampling only on
++            // awakening would mistake six seconds of sprinting for a teleport.
++            Entity hidden = data.thief == null ? null : world.getEntity(data.thief);
++            if (!data.abandonedTrail && hidden instanceof PlayerEntity player) {
++                if (player.getPos().squaredDistanceTo(data.trail) > 32 * 32) {
++                    data.abandonedTrail = true;
++                    data.expiresAt = Math.min(data.expiresAt, now + 200);
++                } else {
++                    data.trail = player.getPos();
++                    data.trailTime = now;
++                    if (!carriesEgg(dragon, player)) {
++                        if (followDroppedEgg(world, data)) data.thief = null;
++                        else {
++                            data.abandonedTrail = true;
++                            data.expiresAt = Math.min(data.expiresAt, now + 200);
++                        }
++                    }
++                }
++            }
++            return;
++        }
++        if (now >= data.expiresAt) {
++            endTrail(dragon, data);
++            return;
++        }
++        wakeForTrail(dragon);
++        dragon.immersiveEggMissingTicks = Math.min(TRAIL_LIFETIME, dragon.immersiveEggMissingTicks + 20);
++        Entity candidate = data.thief == null ? null : world.getEntity(data.thief);
++        if (!data.abandonedTrail && candidate instanceof PlayerEntity player) {
++            double moved = player.getPos().squaredDistanceTo(data.trail);
++            // More than 32 blocks in one sampling interval is a broken scent trail (teleport/portal).
++            // Never reacquire the player at their destination, even when that chunk happens to be loaded.
++            if (moved > 32 * 32 || dragon.squaredDistanceTo(player) > 160 * 160) {
++                data.abandonedTrail = true;
++                data.expiresAt = Math.min(data.expiresAt, now + 200);
++                clearThiefTarget(dragon, data);
++            } else if (!carriesEgg(dragon, player)) {
++                clearThiefTarget(dragon, data);
++                data.trail = player.getPos();
++                if (followDroppedEgg(world, data)) data.thief = null;
++                else {
++                    data.abandonedTrail = true;
++                    data.expiresAt = Math.min(data.expiresAt, now + 200);
++                }
++            } else {
++                data.trail = player.getPos();
++                data.trailTime = now;
++                if (!player.isCreative() && !player.isSpectator() && dragon.canSee(player)) dragon.setTarget(player);
++            }
++        } else if (!data.abandonedTrail) {
++            // Dropped eggs leave a local physical trail. This query only visits already loaded entities.
++            clearThiefTarget(dragon, data);
++            followDroppedEgg(world, data);
++        }
++        if (world.isChunkLoaded(BlockPos.ofFloored(data.trail)) && dragon.getTarget() == null) {
++            dragon.setFlying(true);
++            dragon.setHovering(false);
++            dragon.flightManager.setFlightTarget(data.trail.add(0, 5, 0));
++        }
++    }
++
++    private static boolean findHatchling(DragonBaseEntity parent, Memory data, ServerWorld world) {
++        if (data.hatchling != null) return true;
++        for (DragonBaseEntity child : world.getEntitiesByClass(DragonBaseEntity.class, new Box(parent.immersiveNestPos).expand(32, 16, 32), DragonBaseEntity::isBaby)) {
++            Memory childData = memory(child);
++            if (parent.getUuid().equals(childData.mother) || parent.getUuid().equals(childData.father)) {
++                data.hatchling = child.getUuid();
++                return true;
++            }
++        }
++        return false;
++    }
++
++    private static void parentRest(DragonBaseEntity dragon, Memory data, ServerWorld world) {
++        boolean guard = isGuardingParent(dragon);
++        boolean rest = guard && world.isNight() && world.getTime() / 200 % 4 == 0 && dragon.getTarget() == null
++                && dragon.getHunger() >= 35 && dragon.isInsideImmersiveNestZone(dragon, 26) && !dragon.isFlying();
++        if (rest) {
++            dragon.setSleeping(true);
++            data.resting = true;
++        } else if (data.resting) {
++            dragon.setSleeping(false);
++            data.resting = false;
++        }
++    }
++
++    private static void wakeForTrail(DragonBaseEntity dragon) {
++        // Enter the identity-specific branch immediately; generic nest rage must not pick a bystander
++        // during the interval before the next one-second lifecycle sample.
++        dragon.immersiveEggMissingTicks = Math.max(dragon.immersiveEggMissingTicks, 1);
++        dragon.immersiveNestRageTicks = Math.max(dragon.immersiveNestRageTicks, 100);
++        LivingEntity target = dragon.getTarget();
++        Memory data = memory(dragon);
++        if (target instanceof PlayerEntity && !target.getUuid().equals(data.thief)) dragon.setTarget(null);
++        dragon.setSleeping(false);
++        dragon.lookingForRoostAIFlag = false;
++    }
++
++    private static void clearThiefTarget(DragonBaseEntity dragon, Memory data) {
++        LivingEntity target = dragon.getTarget();
++        if (target != null && target.getUuid().equals(data.thief)) dragon.setTarget(null);
++    }
++
++    private static boolean followDroppedEgg(ServerWorld world, Memory data) {
++        ItemEntity nearest = null;
++        double distance = Double.MAX_VALUE;
++        for (ItemEntity item : world.getEntitiesByClass(ItemEntity.class, new Box(data.trail, data.trail).expand(32), item -> matchesEgg(item.getStack(), data.egg))) {
++            double candidateDistance = item.squaredDistanceTo(data.trail);
++            if (candidateDistance < distance) { nearest = item; distance = candidateDistance; }
++        }
++        if (nearest == null) return false;
++        data.trail = nearest.getPos();
++        data.trailTime = world.getTime();
++        return true;
++    }
++
++    private static void endTrail(DragonBaseEntity dragon, Memory data) {
++        clearThiefTarget(dragon, data);
++        data.thief = null;
++        data.trail = null;
++        dragon.immersiveEggMissingTicks = 0;
++        dragon.immersiveNestRageTicks = 0;
++        if (dragon.getWorld().isChunkLoaded(dragon.immersiveNestPos)) dragon.flightManager.setFlightTarget(Vec3d.ofCenter(dragon.immersiveNestPos).add(0, 8, 0));
++    }
++
++    public static void write(DragonBaseEntity dragon, NbtCompound tag) {
++        Memory data = memory(dragon);
++        NbtCompound nest = new NbtCompound();
++        putUuid(nest, "Egg", data.egg);
++        putUuid(nest, "Hatchling", data.hatchling);
++        putUuid(nest, "Thief", data.thief);
++        putUuid(nest, "Mother", data.mother);
++        putUuid(nest, "Father", data.father);
++        if (data.birthNest != null) nest.putLong("BirthNest", data.birthNest.asLong());
++        if (data.trail != null) {
++            nest.putDouble("TrailX", data.trail.x);
++            nest.putDouble("TrailY", data.trail.y);
++            nest.putDouble("TrailZ", data.trail.z);
++            nest.putLong("TrailTime", data.trailTime);
++            nest.putLong("NoticeAt", data.noticeAt);
++            nest.putLong("ExpiresAt", data.expiresAt);
++            nest.putBoolean("AbandonedTrail", data.abandonedTrail);
++        }
++        nest.putBoolean("Resting", data.resting);
++        tag.put("HiroNestLifecycle", nest);
++    }
++
++    public static void read(DragonBaseEntity dragon, NbtCompound tag) {
++        NbtCompound nest = tag.getCompound("HiroNestLifecycle");
++        Memory data = new Memory();
++        data.egg = getUuid(nest, "Egg");
++        data.hatchling = getUuid(nest, "Hatchling");
++        data.thief = getUuid(nest, "Thief");
++        data.mother = getUuid(nest, "Mother");
++        data.father = getUuid(nest, "Father");
++        if (nest.contains("BirthNest")) data.birthNest = BlockPos.fromLong(nest.getLong("BirthNest"));
++        if (nest.contains("TrailX")) {
++            data.trail = new Vec3d(nest.getDouble("TrailX"), nest.getDouble("TrailY"), nest.getDouble("TrailZ"));
++            data.trailTime = nest.getLong("TrailTime");
++            data.noticeAt = nest.getLong("NoticeAt");
++            data.expiresAt = nest.getLong("ExpiresAt");
++            data.abandonedTrail = nest.getBoolean("AbandonedTrail");
++        }
++        data.resting = nest.getBoolean("Resting");
++        MEMORIES.put(dragon, data);
++    }
++
++    private static void putUuid(NbtCompound tag, String key, UUID uuid) { if (uuid != null) tag.putUuid(key, uuid); }
++    private static UUID getUuid(NbtCompound tag, String key) { return tag.containsUuid(key) ? tag.getUuid(key) : null; }
++
++    private static final class Memory {
++        UUID egg, hatchling, thief, mother, father;
++        BlockPos birthNest;
++        Vec3d trail;
++        long trailTime, noticeAt, expiresAt;
++        boolean abandonedTrail, resting;
++    }
++}
+diff --git a/common/src/main/java/com/iafenvoy/iceandfire/entity/ai/HiroTreasureCarry.java b/common/src/main/java/com/iafenvoy/iceandfire/entity/ai/HiroTreasureCarry.java
+new file mode 100644
+--- /dev/null
++++ b/common/src/main/java/com/iafenvoy/iceandfire/entity/ai/HiroTreasureCarry.java
+@@ -0,0 +1,116 @@
++package com.iafenvoy.iceandfire.entity.ai;
++
++import com.iafenvoy.iceandfire.entity.DragonBaseEntity;
++import net.minecraft.entity.Entity;
++import net.minecraft.entity.ItemEntity;
++import net.minecraft.item.ItemStack;
++import net.minecraft.nbt.NbtCompound;
++import net.minecraft.nbt.NbtList;
++import net.minecraft.server.world.ServerWorld;
++import net.minecraft.util.math.BlockPos;
++import net.minecraft.util.math.Vec3d;
++
++import java.util.ArrayList;
++import java.util.List;
++import java.util.Map;
++import java.util.UUID;
++import java.util.WeakHashMap;
++
++/** Ordinary rendered item entities travel with the dragon, rather than teleporting to a stash. */
++public final class HiroTreasureCarry {
++    private static final Map<DragonBaseEntity, Carry> CARRIES = new WeakHashMap<>();
++    private static final int MAX_ITEMS = 3;
++    private HiroTreasureCarry() {}
++
++    public static boolean take(DragonBaseEntity dragon, ItemStack copiedStack, BlockPos destination) {
++        if (!(dragon.getWorld() instanceof ServerWorld world) || copiedStack.isEmpty()) return false;
++        Carry carry = CARRIES.computeIfAbsent(dragon, ignored -> new Carry());
++        if (carry.items.size() >= MAX_ITEMS) return false;
++        Vec3d mouth = dragon.getHeadPosition().add(0, -0.5, 0);
++        ItemEntity item = new ItemEntity(world, mouth.x, mouth.y, mouth.z, copiedStack);
++        item.setPickupDelay(40);
++        item.setVelocity(Vec3d.ZERO);
++        if (!world.spawnEntity(item)) return false;
++        carry.items.add(item.getUuid());
++        carry.destination = destination.toImmutable();
++        carry.ticks = 0;
++        return true;
++    }
++
++    public static boolean hasTreasure(DragonBaseEntity dragon) {
++        Carry carry = CARRIES.get(dragon);
++        return carry != null && !carry.items.isEmpty();
++    }
++
++    public static void tick(DragonBaseEntity dragon) {
++        Carry carry = CARRIES.get(dragon);
++        if (carry == null || !(dragon.getWorld() instanceof ServerWorld world)) return;
++        carry.ticks++;
++        boolean release = dragon.isModelDead() || !dragon.isAlive() || carry.ticks > 20 * 40
++                || carry.destination == null || !world.isChunkLoaded(carry.destination)
++                || dragon.squaredDistanceTo(Vec3d.ofCenter(carry.destination)) < 12 * 12;
++        if (!release && !carry.items.isEmpty() && dragon.age % 20 == 0) {
++            // Flight flags change getHeadPosition immediately, before animation progress advances.
++            // Establish this tick's pose state before attaching the actual item entities.
++            dragon.setFlying(true);
++            dragon.setHovering(false);
++            dragon.flightManager.setFlightTarget(Vec3d.ofCenter(carry.destination).add(0, 6, 0));
++        }
++        Vec3d head = dragon.getHeadPosition().add(0, -0.5, 0);
++        for (int i = carry.items.size() - 1; i >= 0; i--) {
++            Entity entity = world.getEntity(carry.items.get(i));
++            if (!(entity instanceof ItemEntity item)) {
++                // Keep UUIDs briefly during load ordering. A missing item is never respawned or duplicated.
++                if (carry.ticks > 200) carry.items.remove(i);
++                continue;
++            }
++            if (item.isRemoved()) { carry.items.remove(i); continue; }
++            if (release) {
++                item.setVelocity(dragon.getVelocity().multiply(0.2));
++                item.setToDefaultPickupDelay();
++                carry.items.remove(i);
++            } else {
++                item.setPosition(head.add((i - 1) * 0.65, 0.15 * (i & 1), 0));
++                item.setVelocity(Vec3d.ZERO);
++                // Gravity stays enabled: a dead/unloaded carrier leaves recoverable falling items.
++                item.setPickupDelay(40);
++            }
++        }
++        if (carry.items.isEmpty()) CARRIES.remove(dragon);
++    }
++
++    public static void write(DragonBaseEntity dragon, NbtCompound tag) {
++        Carry carry = CARRIES.get(dragon);
++        if (carry == null || carry.items.isEmpty()) return;
++        NbtCompound data = new NbtCompound();
++        NbtList items = new NbtList();
++        for (UUID uuid : carry.items) {
++            NbtCompound entry = new NbtCompound();
++            entry.putUuid("Id", uuid);
++            items.add(entry);
++        }
++        data.put("Items", items);
++        if (carry.destination != null) data.putLong("Destination", carry.destination.asLong());
++        data.putInt("Ticks", carry.ticks);
++        tag.put("HiroTreasureCarry", data);
++    }
++
++    public static void read(DragonBaseEntity dragon, NbtCompound tag) {
++        NbtCompound data = tag.getCompound("HiroTreasureCarry");
++        Carry carry = new Carry();
++        NbtList items = data.getList("Items", 10);
++        for (int i = 0; i < Math.min(MAX_ITEMS, items.size()); i++) {
++            NbtCompound entry = items.getCompound(i);
++            if (entry.containsUuid("Id")) carry.items.add(entry.getUuid("Id"));
++        }
++        if (data.contains("Destination")) carry.destination = BlockPos.fromLong(data.getLong("Destination"));
++        carry.ticks = Math.max(0, Math.min(20 * 40, data.getInt("Ticks")));
++        if (!carry.items.isEmpty()) CARRIES.put(dragon, carry);
++    }
++
++    private static final class Carry {
++        final List<UUID> items = new ArrayList<>();
++        BlockPos destination;
++        int ticks;
++    }
++}
+diff --git a/common/src/main/java/com/iafenvoy/iceandfire/render/entity/feature/FireDragonMouthFeatureRenderer.java b/common/src/main/java/com/iafenvoy/iceandfire/render/entity/feature/FireDragonMouthFeatureRenderer.java
+new file mode 100644
+--- /dev/null
++++ b/common/src/main/java/com/iafenvoy/iceandfire/render/entity/feature/FireDragonMouthFeatureRenderer.java
+@@ -0,0 +1,95 @@
++package com.iafenvoy.iceandfire.render.entity.feature;
++
++import com.iafenvoy.iceandfire.entity.DragonBaseEntity;
++import com.iafenvoy.iceandfire.entity.FireDragonEntity;
++import com.iafenvoy.uranus.client.model.AdvancedModelBox;
++import com.iafenvoy.uranus.client.model.TabulaModel;
++import com.iafenvoy.uranus.client.model.TabulaModelRenderUtils;
++import net.minecraft.client.render.VertexConsumerProvider;
++import net.minecraft.client.render.entity.MobEntityRenderer;
++import net.minecraft.client.render.entity.feature.FeatureRenderer;
++import net.minecraft.client.util.math.MatrixStack;
++import net.minecraft.client.world.ClientWorld;
++import net.minecraft.util.math.Vec3d;
++import org.joml.Matrix4f;
++import org.joml.Vector3f;
++
++import java.util.ArrayList;
++import java.util.HashMap;
++import java.util.List;
++import java.util.Map;
++import java.util.UUID;
++
++/** Captures existing animated geometry; it draws nothing and never changes a model part. */
++public final class FireDragonMouthFeatureRenderer<T extends DragonBaseEntity> extends FeatureRenderer<T, TabulaModel<T>> {
++    private static final Map<Integer, Attachment> ATTACHMENTS = new HashMap<>();
++    private static ClientWorld cachedWorld;
++    private T renderingDragon;
++    private Matrix4f inverseIncoming;
++
++    public FireDragonMouthFeatureRenderer(MobEntityRenderer<T, TabulaModel<T>> renderer) {
++        super(renderer);
++    }
++
++    public void begin(T dragon, Matrix4f inverseIncoming) {
++        this.renderingDragon = dragon;
++        this.inverseIncoming = inverseIncoming;
++    }
++
++    public void end() {
++        this.renderingDragon = null;
++        this.inverseIncoming = null;
++    }
++
++    @Override
++    public void render(MatrixStack matrices, VertexConsumerProvider vertices, int light, T dragon, float limbSwing,
++                       float limbSwingAmount, float tickDelta, float age, float yaw, float pitch) {
++        if (!(dragon instanceof FireDragonEntity fire) || dragon != this.renderingDragon || this.inverseIncoming == null
++                || !(dragon.getWorld() instanceof ClientWorld world)) return;
++        if (cachedWorld != world) { ATTACHMENTS.clear(); cachedWorld = world; }
++        if (!fire.isBreathingFire() || fire.isModelDead()) { ATTACHMENTS.remove(fire.getId()); return; }
++        TabulaModel<T> model = this.getContextModel();
++        AdvancedModelBox upper = model.getCube("HeadFront");
++        AdvancedModelBox jaw = model.getCube("Jaw");
++        if (upper == null || jaw == null || upper.cubeList.isEmpty() || jaw.cubeList.isEmpty()) return;
++        Matrix4f entityTransform = new Matrix4f(this.inverseIncoming).mul(matrices.peek().getPositionMatrix());
++        Vec3d base = fire.getLerpedPos(tickDelta);
++        Vec3d upperLip = geometryPoint(entityTransform, upper, false).add(base);
++        Vec3d lowerLip = geometryPoint(entityTransform, jaw, true).add(base);
++        Vec3d mouth = upperLip.add(lowerLip).multiply(0.5);
++        if (!Double.isFinite(mouth.lengthSquared())) return;
++        ATTACHMENTS.put(fire.getId(), new Attachment(fire.getUuid(), world.getTime(), mouth,
++                upperLip, lowerLip, jaw.rotateAngleX));
++        // Bound memory even if numerous dragons stop rendering at once.
++        if (ATTACHMENTS.size() > 128) ATTACHMENTS.entrySet().removeIf(e -> world.getTime() - e.getValue().tick() > 3);
++    }
++
++    private static Vec3d geometryPoint(Matrix4f entityTransform, AdvancedModelBox part, boolean lowerJaw) {
++        TabulaModelRenderUtils.ModelBox box = part.cubeList.getFirst();
++        MatrixStack chain = new MatrixStack();
++        List<AdvancedModelBox> parents = new ArrayList<>();
++        for (AdvancedModelBox current = part; current != null; current = current.getParent()) parents.add(current);
++        for (int i = parents.size() - 1; i >= 0; i--) {
++            AdvancedModelBox current = parents.get(i);
++            current.translateAndRotate(chain);
++            // AdvancedModelBox.render cancels a parent's scale before rendering its children.
++            if (i > 0 && !current.scaleChildren)
++                chain.scale(1 / Math.max(current.scaleX, 1.0E-4F), 1 / Math.max(current.scaleY, 1.0E-4F), 1 / Math.max(current.scaleZ, 1.0E-4F));
++        }
++        float x = (box.posX1 + box.posX2) * 0.5F / 16;
++        float y = (lowerJaw ? box.posY1 : box.posY2) / 16;
++        // Slightly inside each lip, rather than ahead of the face or above the snout.
++        float z = (box.posZ1 + Math.min(0.35F, (box.posZ2 - box.posZ1) * 0.1F)) / 16;
++        Vector3f point = new Matrix4f(entityTransform).mul(chain.peek().getPositionMatrix()).transformPosition(new Vector3f(x, y, z));
++        return new Vec3d(point.x, point.y, point.z);
++    }
++
++    public static Attachment attachmentFor(FireDragonEntity dragon) {
++        if (dragon.getWorld() != cachedWorld) return null;
++        Attachment attachment = ATTACHMENTS.get(dragon.getId());
++        return attachment != null && attachment.dragonUuid().equals(dragon.getUuid())
++                && cachedWorld.getTime() - attachment.tick() <= 3 ? attachment : null;
++    }
++
++    public record Attachment(UUID dragonUuid, long tick, Vec3d mouth, Vec3d upperLip, Vec3d lowerLip, float jawAngle) { }
++}

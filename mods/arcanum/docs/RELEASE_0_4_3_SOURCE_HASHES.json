@@ -1,0 +1,887 @@
+[
+  {
+    "path": "src/main/java/dev/arcanum/irons/ArcanumCore.java",
+    "bytes": 1459,
+    "sha256": "6D14F611555C763222A51A7847E8A7693991A3828B8CF44635B6616A499FB5BA"
+  },
+  {
+    "path": "src/main/java/dev/arcanum/irons/client/ArcanumClient.java",
+    "bytes": 2008,
+    "sha256": "D07860A78EFDAF9D1ACFF87609994E40BEE3BB7C92E8DF19314C3DB63635664A"
+  },
+  {
+    "path": "src/main/java/dev/arcanum/irons/client/ClientStartupProbe.java",
+    "bytes": 1570,
+    "sha256": "3C5B9029B7F85D23577257FCF0F05DCCB610E06B923E117FE66B7817367B75F8"
+  },
+  {
+    "path": "src/main/java/dev/arcanum/irons/client/color/FireballManaColorClientLifecycle.java",
+    "bytes": 1541,
+    "sha256": "6ECE3A6CF10EABAF29820345BD3E8FB4F137F5E69823852AFADB23C46AC6F481"
+  },
+  {
+    "path": "src/main/java/dev/arcanum/irons/client/color/FireballManaTextureAdapter.java",
+    "bytes": 1968,
+    "sha256": "2A2F3FA6D0B5254CFC51EB118F05E13F63E66100AF16154B457DEF3A7E6930D2"
+  },
+  {
+    "path": "src/main/java/dev/arcanum/irons/client/color/FireballManaTextureCache.java",
+    "bytes": 1326,
+    "sha256": "D0A2791479EDF6D124B7F8D0599C299242C9157ED9B737B5AE5CF4D6369078E4"
+  },
+  {
+    "path": "src/main/java/dev/arcanum/irons/client/color/ManaColorTextureCache.java",
+    "bytes": 5038,
+    "sha256": "411BB7DC129C4E5F0CB8B82F9BF10506FD680BE4A193B7207F1C04E058478575"
+  },
+  {
+    "path": "src/main/java/dev/arcanum/irons/client/grimoire/ArcanumGrimoireScreen.java",
+    "bytes": 18278,
+    "sha256": "6A2F84DF132A5D69B9F799AD5086D767327F277ED93197470CB1B743186BCD0C"
+  },
+  {
+    "path": "src/main/java/dev/arcanum/irons/client/grimoire/GrimoireClientEntry.java",
+    "bytes": 4905,
+    "sha256": "D9B2924B418EACEA65D306499DC89823C6815DEEAA797CD76BC0BC68C5BB5EB2"
+  },
+  {
+    "path": "src/main/java/dev/arcanum/irons/client/grimoire/GrimoireUiSession.java",
+    "bytes": 10302,
+    "sha256": "4A2F30D09EFCA2081C6E156B9F76B3DBAEA7D7420B170152A605CD43B4EB1788"
+  },
+  {
+    "path": "src/main/java/dev/arcanum/irons/command/ArcanumCommands.java",
+    "bytes": 4329,
+    "sha256": "32C6C61F8AD4549731B689B924424B02BCE7B615E8F12E687A5DEF66F3EFD674"
+  },
+  {
+    "path": "src/main/java/dev/arcanum/irons/grimoire/NativeBookEditorTrigger.java",
+    "bytes": 2549,
+    "sha256": "CD1779833273CA866E004ACEACD89767CB45B758B1DFEA359A139E91C625CEFC"
+  },
+  {
+    "path": "src/main/java/dev/arcanum/irons/hurricane/HurricaneCastController.java",
+    "bytes": 3219,
+    "sha256": "A3AA8B97C662A31B82DCFC82CC33C18E72FED3BB43958280FFF92F6406F4830F"
+  },
+  {
+    "path": "src/main/java/dev/arcanum/irons/hurricane/HurricaneCommands.java",
+    "bytes": 2421,
+    "sha256": "99782244B341E5C6F24F348CD09E3548F9B40199F78F87A741FDD2C2A1058B8E"
+  },
+  {
+    "path": "src/main/java/dev/arcanum/irons/hurricane/HurricaneRegistry.java",
+    "bytes": 2421,
+    "sha256": "17659978A07EF654A284F2B8CB8EBA136C1C6E25E42A656575E76D5CC3477A57"
+  },
+  {
+    "path": "src/main/java/dev/arcanum/irons/hurricane/HurricaneSpell.java",
+    "bytes": 9147,
+    "sha256": "3A5B128C447FB3FA984BF5A0D583B4AC7ADA4710D0BDDCACA734585449EBD44A"
+  },
+  {
+    "path": "src/main/java/dev/arcanum/irons/hurricane/client/HurricaneFieldRenderer.java",
+    "bytes": 10181,
+    "sha256": "887383130F550422520CA50821B9CE3BEFF29C02DC2DCE128800B8D034057BDA"
+  },
+  {
+    "path": "src/main/java/dev/arcanum/irons/hurricane/client/HurricaneVisualClient.java",
+    "bytes": 3968,
+    "sha256": "A2BF47E9DAC9556BEDE71DBB12288216A1523A11CE6FDF0C1513BA7C777FDB4C"
+  },
+  {
+    "path": "src/main/java/dev/arcanum/irons/hurricane/field/HurricaneFieldConfig.java",
+    "bytes": 2980,
+    "sha256": "10D022E32355B87665190082186EBF9C0B85B5B13FB39D260CC42B1884C55333"
+  },
+  {
+    "path": "src/main/java/dev/arcanum/irons/hurricane/field/HurricaneFieldEntity.java",
+    "bytes": 21199,
+    "sha256": "8F9FA36F8351C6FADBAA49B1FF1BEB88FE82BB2C0079EEC880C508ACA9B3297E"
+  },
+  {
+    "path": "src/main/java/dev/arcanum/irons/hurricane/field/HurricaneFieldRuntime.java",
+    "bytes": 2697,
+    "sha256": "C883F7FB50BBA0F4EC6A98D071CF80E42D8195817CDA4C937867480F51D212B1"
+  },
+  {
+    "path": "src/main/java/dev/arcanum/irons/hurricane/field/HurricaneFireAbsorption.java",
+    "bytes": 3951,
+    "sha256": "7C4B40742253749E378BD94951E341B4CCFCED1A97E063EEC59B3903BD5C189E"
+  },
+  {
+    "path": "src/main/java/dev/arcanum/irons/hurricane/field/HurricaneFlow.java",
+    "bytes": 3052,
+    "sha256": "413A0F89DC4A1D12B88CB299AE81100217DF53F4747E94D4076640E32228DEC7"
+  },
+  {
+    "path": "src/main/java/dev/arcanum/irons/item/ArcanumGrimoireItem.java",
+    "bytes": 1473,
+    "sha256": "3DF48E09C036F55132F0B3302567376278751BCA05F70B1D6F2EC32FA6BF263D"
+  },
+  {
+    "path": "src/main/java/dev/arcanum/irons/item/ArcanumItems.java",
+    "bytes": 2421,
+    "sha256": "B47657D0901649CEFBC60CD9C5CBCB4F5E174115B6EA192A0C7EC1B1F538B111"
+  },
+  {
+    "path": "src/main/java/dev/arcanum/irons/manacolor/ManaCastColor.java",
+    "bytes": 1675,
+    "sha256": "2C9FDC47F8956EE84E7115F46BEABEE593E292E28D3A2618AFDCB3D1067D97EA"
+  },
+  {
+    "path": "src/main/java/dev/arcanum/irons/manacolor/ManaCastColorCarrier.java",
+    "bytes": 307,
+    "sha256": "790951B8342E92D6CD6F71F40FCE0BA765DA05C741C61641170F7B00040A5709"
+  },
+  {
+    "path": "src/main/java/dev/arcanum/irons/manacolor/ManaChromaticPalette.java",
+    "bytes": 2226,
+    "sha256": "C755897892392157C498AC91E37FC54A22E3EA7192F1357D725CD82D52FC6F1C"
+  },
+  {
+    "path": "src/main/java/dev/arcanum/irons/manacolor/ManaColorCache.java",
+    "bytes": 1185,
+    "sha256": "CF149D34B4AB1649A45F4F2BC5CE1EEB060C5D3556029DD4F6323BC223F4541D"
+  },
+  {
+    "path": "src/main/java/dev/arcanum/irons/manacolor/ManaColorProfileStore.java",
+    "bytes": 7228,
+    "sha256": "DCB92F0CA220CDF306581BF8BA336F794F987AA47B746515DE369375D1E5FE53"
+  },
+  {
+    "path": "src/main/java/dev/arcanum/irons/manacolor/ManaColorRenderHook.java",
+    "bytes": 1181,
+    "sha256": "5EA6001BBD0AC902F69C5B006DFDD8C59AA9870A9C91B1F1A49D1CE8952081CD"
+  },
+  {
+    "path": "src/main/java/dev/arcanum/irons/manacolor/ManaColorSource.java",
+    "bytes": 258,
+    "sha256": "8DCF33610EEAD8B480FD161F41C6C57EEF3CB2D7F841CF1D0B8A4B0E79AA5350"
+  },
+  {
+    "path": "src/main/java/dev/arcanum/irons/manacolor/ManaFirePalette.java",
+    "bytes": 2937,
+    "sha256": "2D4B1EF0CA6AF6792B135AC67B8FDD652C7AAE79FD24A0634637A2B0FF5AA8A8"
+  },
+  {
+    "path": "src/main/java/dev/arcanum/irons/manacolor/ManaVertexColorAdapter.java",
+    "bytes": 979,
+    "sha256": "4032512F114880F214DDBBF680AC93AFCDD025A4001CC239F662A0887915716D"
+  },
+  {
+    "path": "src/main/java/dev/arcanum/irons/mixin/ArcanumSpellIconMixin.java",
+    "bytes": 1002,
+    "sha256": "47BA071D92AB4592E7955FF10EB599C2984F946C98F2621FC4C3688767AE0ADF"
+  },
+  {
+    "path": "src/main/java/dev/arcanum/irons/mixin/client/manacolor/FireballRendererManaColorMixin.java",
+    "bytes": 1607,
+    "sha256": "5CFE640B2CE1E5B8E6748BF89376BB54EF7175092BE7D4277B1C25C39A25A977"
+  },
+  {
+    "path": "src/main/java/dev/arcanum/irons/mixin/manacolor/AbstractMagicProjectileManaColorMixin.java",
+    "bytes": 3343,
+    "sha256": "5293E5CF5241432BB41799DDB9F933723ED79E5E4529FDF96D1F70369C38F0C6"
+  },
+  {
+    "path": "src/main/java/dev/arcanum/irons/mixin/manacolor/MagicFireballManaColorMixin.java",
+    "bytes": 924,
+    "sha256": "535CE7840E6C990A7BCA8DD7BA5FBCBD48B7A0734CE135CB4912DC7A68E9DA01"
+  },
+  {
+    "path": "src/main/java/dev/arcanum/irons/mixin/manacolor/NativeFireballSpellManaColorMixin.java",
+    "bytes": 2522,
+    "sha256": "BCDD364F770AE6B5DB577BFF7445D291FDA06F5ECAF5BC8C34BC3B36E584FF61"
+  },
+  {
+    "path": "src/main/java/dev/arcanum/irons/mixin/manacolor/ScorchTargetAreaManaColorMixin.java",
+    "bytes": 1950,
+    "sha256": "ED7FCE22B425736D44A17AE751FBC6198CF913BEE8FCA5E74F8F0B9ABA35E366"
+  },
+  {
+    "path": "src/main/java/dev/arcanum/irons/mixin/manacolor/TargetedAreaPersonalManaColorMixin.java",
+    "bytes": 1572,
+    "sha256": "9DD27F3849D8D81FB62EFB80E46A4745F7339198C5C9F31081BFAC2AE0A1A607"
+  },
+  {
+    "path": "src/main/java/dev/arcanum/irons/nativefireball/NativeFireballBridge.java",
+    "bytes": 3606,
+    "sha256": "F903822ED1C38221C76D660703AD9F255043DB291DCD2A70F35BC0772C431620"
+  },
+  {
+    "path": "src/main/java/dev/arcanum/irons/nativefireball/NativeFireballData.java",
+    "bytes": 2914,
+    "sha256": "B69E592F6588B0A9630999F090AC32B3487DC58E6DFF03F3136FC1B696CE26A1"
+  },
+  {
+    "path": "src/main/java/dev/arcanum/irons/nativefireball/NativeFireballTuningCarrier.java",
+    "bytes": 512,
+    "sha256": "1EBE4191497E4A7019B32861DFEF49AFF400CEC500F03EBD824D19399D1C9D60"
+  },
+  {
+    "path": "src/main/java/dev/arcanum/irons/nativefireball/mixin/NativeFireballMotionMixin.java",
+    "bytes": 7330,
+    "sha256": "EDD9C1CC83AFAD9DC88A118D099E38EE237C574E9BFE2BD2D0EDF54A19FA2B0F"
+  },
+  {
+    "path": "src/main/java/dev/arcanum/irons/nativefireball/mixin/NativeFireballSizeRendererMixin.java",
+    "bytes": 1692,
+    "sha256": "103A524E8089823A065A3B013D91F3F8FE2CD0A6C7672ACF8DFEF9F11474C98D"
+  },
+  {
+    "path": "src/main/java/dev/arcanum/irons/nativefireball/mixin/NativeFireballSpawnMixin.java",
+    "bytes": 2793,
+    "sha256": "E51A1664081C68DC56E972650EF02F4CE4A38C37B466F69DD18F41A9BA2104A6"
+  },
+  {
+    "path": "src/main/java/dev/arcanum/irons/nativefireball/mixin/NativeMagicFireballMixin.java",
+    "bytes": 4119,
+    "sha256": "B4569D806F212161704793B7DC1A693E1057DDC7AFFA005DF6542D7A03D1F78A"
+  },
+  {
+    "path": "src/main/java/dev/arcanum/irons/nativefireball/mixin/NativeSpellLifecycleMixin.java",
+    "bytes": 5460,
+    "sha256": "3A4C65D731AA1F1C2B6B51470B3E9432C12C5E75F02E29D835BC35697717907A"
+  },
+  {
+    "path": "src/main/java/dev/arcanum/irons/robes/MageRobesClient.java",
+    "bytes": 943,
+    "sha256": "2EE6899CA0E52150B505616246E2DC835251706C37037EF780E9A06805CEFC91"
+  },
+  {
+    "path": "src/main/java/dev/arcanum/irons/robes/MageRobesComponents.java",
+    "bytes": 1587,
+    "sha256": "67D124448C47F726230623A0475C9B5E96F7B517313FDF7B4CD72FE392076666"
+  },
+  {
+    "path": "src/main/java/dev/arcanum/irons/robes/MageRobesModule.java",
+    "bytes": 899,
+    "sha256": "42C8F28F0AE6C3BB32F9387C6275505E900DC47769A0BF8A4349411528B16FB1"
+  },
+  {
+    "path": "src/main/java/dev/arcanum/irons/robes/client/MageRobeArmorRenderer.java",
+    "bytes": 1960,
+    "sha256": "38C429FA9D727537E66A105B72154CAEA80F1A1D44D199FB21F0958D8EF47ED3"
+  },
+  {
+    "path": "src/main/java/dev/arcanum/irons/robes/item/MageRobeArmorItem.java",
+    "bytes": 1603,
+    "sha256": "BC5B4ADA9F3787BCD824A339FBC794082756A248FE3F6A532DC00BE846C53A55"
+  },
+  {
+    "path": "src/main/java/dev/arcanum/irons/robes/item/MageRobePiece.java",
+    "bytes": 603,
+    "sha256": "3CBF163AC53D95AA62BD6117071E986406C8D3C8F2C078D9E08655F30CF8AFA5"
+  },
+  {
+    "path": "src/main/java/dev/arcanum/irons/robes/item/MageRobeSchool.java",
+    "bytes": 1181,
+    "sha256": "F18DC6E79261A9A52FDFE27EFCA1B6982E48A74387655DF7CA23C2F36A20D07F"
+  },
+  {
+    "path": "src/main/java/dev/arcanum/irons/robes/item/MageRobesItems.java",
+    "bytes": 3889,
+    "sha256": "15224293EA9B6D6E59280EF8AF76098BA4208F29CB46AE59A27A7799887CA09B"
+  },
+  {
+    "path": "src/main/java/dev/arcanum/irons/robes/recipe/MageRobesRecipes.java",
+    "bytes": 1274,
+    "sha256": "B2E068514EF17B78D15EC3A35D81731EA876F7F9915480A3CAFEC35987D092C8"
+  },
+  {
+    "path": "src/main/java/dev/arcanum/irons/robes/recipe/RobeLayerDyeRecipe.java",
+    "bytes": 3357,
+    "sha256": "6D60477B622EA580DB7612F8A6A0EA843ECA73424AE48017B6258DACCD7D8CA2"
+  },
+  {
+    "path": "src/main/java/dev/arcanum/irons/robes/recipe/RobeStackTint.java",
+    "bytes": 534,
+    "sha256": "EFACCE4E24F6E6D8675E5B823D177AE0B88CD69196F8A730CC84CE19DEC8B05A"
+  },
+  {
+    "path": "src/main/java/dev/arcanum/irons/robes/recipe/WizardRobeConversionRecipe.java",
+    "bytes": 2439,
+    "sha256": "63E2977A853D21E1B0681E19E0BB60AF786759332A49A146AB8EEBEA980C48EB"
+  },
+  {
+    "path": "src/main/java/dev/arcanum/irons/spells/ArcanumEntities.java",
+    "bytes": 1597,
+    "sha256": "D6BFABCEFB002513A01A2091C08F6C1A469028B630E677CC76BE880A2498E9A7"
+  },
+  {
+    "path": "src/main/java/dev/arcanum/irons/spells/ArcanumFireballEntity.java",
+    "bytes": 12622,
+    "sha256": "34DCD21DD7BC63A6064F3D8CE766E54453E87ACEE6D95636DCCCD40F784E10F2"
+  },
+  {
+    "path": "src/main/java/dev/arcanum/irons/spells/ArcanumFireballSpell.java",
+    "bytes": 7894,
+    "sha256": "51C6AA94DB0D59FFF9C27E100B0F011BC479FC0E0014CB958979A3D4AFB260D6"
+  },
+  {
+    "path": "src/main/java/dev/arcanum/irons/spells/ArcanumSpellRegistry.java",
+    "bytes": 1621,
+    "sha256": "2C7DE75817CF114F26E177A9678BEFD7D89CF650047FAC9DE21A3E29B6770A84"
+  },
+  {
+    "path": "src/main/java/dev/arcanum/irons/spells/FireballCastController.java",
+    "bytes": 2856,
+    "sha256": "5F66232C6943CB4D9665FCDEC4930F5819D47F4948552A65EF81F654EBF7C2A5"
+  },
+  {
+    "path": "src/main/java/dev/arcanum/irons/spells/FireballMotion.java",
+    "bytes": 1784,
+    "sha256": "B0601A68C04CBE047D31AE312592D8E5DBED9865665298E980847D7B62747DC9"
+  },
+  {
+    "path": "src/main/java/dev/arcanum/irons/spells/FireballPreparation.java",
+    "bytes": 2019,
+    "sha256": "2D742C5B2767194DDD5FB3F3A63E796974B31BDA48197F2156FF828735CD723D"
+  },
+  {
+    "path": "src/main/java/dev/arcanum/irons/spells/client/ArcanumFireballRenderer.java",
+    "bytes": 2210,
+    "sha256": "DD3DE37C116D16F9C967DC6FB568D2D05BFBAC2F92194C4DF5C6CB2238CE20A1"
+  },
+  {
+    "path": "src/main/java/dev/arcanum/irons/spells/client/ArcanumSpellClient.java",
+    "bytes": 664,
+    "sha256": "0C0F9EB6A023BB074B5EC36F57E797837DC3143D6A9C0E4A4B0F25D9572294E8"
+  },
+  {
+    "path": "src/main/java/dev/arcanum/irons/spells/crush/ArcanumCrushEntity.java",
+    "bytes": 13946,
+    "sha256": "25E00D34230660AB556EF0F4CC0268E88E78A786D455B7C0B2AFE18BD16806D9"
+  },
+  {
+    "path": "src/main/java/dev/arcanum/irons/spells/crush/ArcanumCrushSpell.java",
+    "bytes": 11313,
+    "sha256": "45640EF2DFF57DB4C151C3BD576A1C6CCEFE6B7D8545C415EF79F4B5FDE43E7B"
+  },
+  {
+    "path": "src/main/java/dev/arcanum/irons/spells/crush/CrushCastController.java",
+    "bytes": 3676,
+    "sha256": "22602E8D2548F1D6547B3383000B875E76EAC3284D0769FAA7C35391CDDE83D3"
+  },
+  {
+    "path": "src/main/java/dev/arcanum/irons/spells/crush/CrushImpact.java",
+    "bytes": 681,
+    "sha256": "636BB347F0B65C52B9D0CEB7A2578D50474F36EA867D63B87800FF55BE63C649"
+  },
+  {
+    "path": "src/main/java/dev/arcanum/irons/spells/crush/CrushRules.java",
+    "bytes": 1421,
+    "sha256": "3DCA447FA72C38F3258000E441E6FF37004A90B47E2867662ACE14D0C223B7EA"
+  },
+  {
+    "path": "src/main/java/dev/arcanum/irons/spells/crush/CrushSpellConfig.java",
+    "bytes": 2747,
+    "sha256": "82B1A7F37D7730C13D65A1AB5025929B3C6C44DCDFF0DD9793FC24ACC981210C"
+  },
+  {
+    "path": "src/main/java/dev/arcanum/irons/spells/crush/CrushTargeting.java",
+    "bytes": 3196,
+    "sha256": "AA4810BFC5D46F4FDA59A5217841D4A7D630A3E8D3B757F31A566177C3ECBF8B"
+  },
+  {
+    "path": "src/main/java/dev/arcanum/irons/spells/crush/client/ArcanumCrushRenderer.java",
+    "bytes": 3252,
+    "sha256": "97B032612BD1B2B55C2A6BBE4940E7D5E29DC12AF0CC076C917E542F02CA06FF"
+  },
+  {
+    "path": "src/main/java/dev/arcanum/irons/spells/crush/client/CrushHammerMesh.java",
+    "bytes": 7874,
+    "sha256": "034AAE821EC5FA3DB24F72BA223D61D20695B901C2739B951FF0572F2A100BBF"
+  },
+  {
+    "path": "src/main/java/dev/arcanum/irons/spells/crush/client/CrushSpellClient.java",
+    "bytes": 777,
+    "sha256": "30322B231FDDFD446169804D423990B5C093BC1FD9704208EC20771BA29870CC"
+  },
+  {
+    "path": "src/main/java/dev/arcanum/irons/tuning/ArcanumTuningComponents.java",
+    "bytes": 1197,
+    "sha256": "CF05616AA827DCE0A5A37E522CBC03971C98AE76B37FE9174E65502A339DC8F1"
+  },
+  {
+    "path": "src/main/java/dev/arcanum/irons/tuning/BookSpellTuning.java",
+    "bytes": 6755,
+    "sha256": "238DFCFC0BC5E7B0ED80349E29F53BF240086FA380FB84BEDAFD852256D88676"
+  },
+  {
+    "path": "src/main/java/dev/arcanum/irons/tuning/CrushManaCost.java",
+    "bytes": 896,
+    "sha256": "394FC891F4A74CF5A47C5A70E8E8AA1E8A1C2A2022B5AB58EDC7531E8A11F0B1"
+  },
+  {
+    "path": "src/main/java/dev/arcanum/irons/tuning/CrushTuning.java",
+    "bytes": 1206,
+    "sha256": "E326B561D02D0E392982075E15FB293E41D29A53EC59559CDCF75BD610C557C6"
+  },
+  {
+    "path": "src/main/java/dev/arcanum/irons/tuning/FireballManaCost.java",
+    "bytes": 1100,
+    "sha256": "E51199FEDE9592F69B82E1BF2E7B068FC2BCA129080F80FE93F173DDADB9D719"
+  },
+  {
+    "path": "src/main/java/dev/arcanum/irons/tuning/FireballTuning.java",
+    "bytes": 2591,
+    "sha256": "AE2A60872C72C82F50F932BA2249C3F8D8B7B9E2D04F042F1399B98AF16086BA"
+  },
+  {
+    "path": "src/main/java/dev/arcanum/irons/tuning/HurricaneTuning.java",
+    "bytes": 866,
+    "sha256": "E8555FE44B76063B6946E92D3D2D5FD87FD040BA08FFB2ED928F81FD8304FE90"
+  },
+  {
+    "path": "src/main/java/dev/arcanum/irons/tuning/IronManaCostContext.java",
+    "bytes": 3350,
+    "sha256": "3192BE9ED32A8B87272D8AEDCFBC59EA2503FF5D9F8A172959228F948157DFFB"
+  },
+  {
+    "path": "src/main/java/dev/arcanum/irons/tuning/SpellParameters.java",
+    "bytes": 4179,
+    "sha256": "68D44960631CFC690D09AE2DC57384DD36253EC12FC72BA7AA6A3E62394F6342"
+  },
+  {
+    "path": "src/main/java/dev/arcanum/irons/tuning/TuningBackend.java",
+    "bytes": 930,
+    "sha256": "EB40A28C8D1C44EB015399D90B0CB37ED367E02E52107570BD674871DE9A853D"
+  },
+  {
+    "path": "src/main/java/dev/arcanum/irons/tuning/TuningCastSnapshot.java",
+    "bytes": 3545,
+    "sha256": "F965417525B210CA6002FE778F75DB1786388A4482254BCC92D5CEE4E7F1D58A"
+  },
+  {
+    "path": "src/main/java/dev/arcanum/irons/tuning/TuningCatalog.java",
+    "bytes": 4837,
+    "sha256": "B515F8B70A26E3AC10AD100B4C520347714577CBE66C9D9006243CD3A2D8B8C7"
+  },
+  {
+    "path": "src/main/java/dev/arcanum/irons/tuning/TuningNetwork.java",
+    "bytes": 2537,
+    "sha256": "8AE750B3C37B0FCE0326FC0C5C1A963065CF60AB531B7B684392A3A58E35FC83"
+  },
+  {
+    "path": "src/main/java/dev/arcanum/irons/tuning/TuningRequestPayload.java",
+    "bytes": 2029,
+    "sha256": "E92BE32CCEAFB596303B96E3582629B6CB40F2ED381B44B7B78A3C4D895692F1"
+  },
+  {
+    "path": "src/main/java/dev/arcanum/irons/tuning/TuningService.java",
+    "bytes": 20586,
+    "sha256": "A80D08E788CC8BCCCCA5E2B94BCDD62FC1E34F6F869B48466518C89FB66D44F7"
+  },
+  {
+    "path": "src/main/java/dev/arcanum/irons/tuning/TuningSpellAccess.java",
+    "bytes": 2580,
+    "sha256": "70EE662F4DF0EAE707CFA3EB1D202EDEFF9F91DAD00804BF6A3A9D0728B67C77"
+  },
+  {
+    "path": "src/main/java/dev/arcanum/irons/tuning/TuningStatePayload.java",
+    "bytes": 4852,
+    "sha256": "8FCF39D2BBEC6E1D48FBAF1E69D9E5EEB0DD712C46311DBD50BF2AD6263233C3"
+  },
+  {
+    "path": "src/main/java/dev/arcanum/irons/validation/StartupProbe.java",
+    "bytes": 1514,
+    "sha256": "BD556718D8AAF6DA1850F353CD9EA58BE4B5F744440ECD7A68AF7374556E2E6D"
+  },
+  {
+    "path": "src/main/resources/arcanum.manacolor.mixins.json",
+    "bytes": 403,
+    "sha256": "0BB57E0AE57AE52F9AB922275638EE7784B02937DC5C09F21244CAD9860F1335"
+  },
+  {
+    "path": "src/main/resources/arcanum.manacolor.targetarea.mixins.json",
+    "bytes": 288,
+    "sha256": "6EA619531055234209B08C6D387F5020FAEF691EF701DE04B03C9B47F14B9F06"
+  },
+  {
+    "path": "src/main/resources/arcanum.mixins.json",
+    "bytes": 202,
+    "sha256": "C564C71011C54B590FCC4848AA1F60C705C075A75F5B04567B10E4FD352ED97E"
+  },
+  {
+    "path": "src/main/resources/arcanum.native-fireball.mixins.json",
+    "bytes": 381,
+    "sha256": "6122317038FAC2EF8EAD445796577104F514761300D80FA301C0D29B62CF2C83"
+  },
+  {
+    "path": "src/main/resources/pack.mcmeta",
+    "bytes": 86,
+    "sha256": "7B3C441D9DDDCA685276ED0E49F3FB5F096F43B953D4F4634340E5DBB68AAB52"
+  },
+  {
+    "path": "src/main/resources/assets/arcanum/lang/en_us.json",
+    "bytes": 4529,
+    "sha256": "58751704A26142A988D97CA9CC580834EBE0058CDCE45A3D7BC797E9B0D7A739"
+  },
+  {
+    "path": "src/main/resources/assets/arcanum/lang/pt_br.json",
+    "bytes": 4745,
+    "sha256": "84FE4E5ABF5848CE82255002AF79A64E3BEC08433D6C0B0283225BFBA05B6736"
+  },
+  {
+    "path": "src/main/resources/assets/arcanum/models/item/arcane_robe_boots.json",
+    "bytes": 50,
+    "sha256": "1C6235AE9B084E40330ED8A2F355BE5E26EB02628022ACD2B200831C1E91161C"
+  },
+  {
+    "path": "src/main/resources/assets/arcanum/models/item/arcane_robe_chestplate.json",
+    "bytes": 55,
+    "sha256": "CCCB6160AD4F783F3D1A77C55D7D709AFC7BF9F3B85206A3834BF174595D5C1B"
+  },
+  {
+    "path": "src/main/resources/assets/arcanum/models/item/arcane_robe_hat.json",
+    "bytes": 48,
+    "sha256": "C5CD0AF383F6DA75C6E1927A8F1ECDFBB64D24A3044D3AE001661C8216C151CE"
+  },
+  {
+    "path": "src/main/resources/assets/arcanum/models/item/arcane_robe_leggings.json",
+    "bytes": 53,
+    "sha256": "274148AB52E42DE99FDB4C0935C2BF048AD212771BAF24B003D080EA027AB159"
+  },
+  {
+    "path": "src/main/resources/assets/arcanum/models/item/earth_robe_boots.json",
+    "bytes": 50,
+    "sha256": "1C6235AE9B084E40330ED8A2F355BE5E26EB02628022ACD2B200831C1E91161C"
+  },
+  {
+    "path": "src/main/resources/assets/arcanum/models/item/earth_robe_chestplate.json",
+    "bytes": 55,
+    "sha256": "CCCB6160AD4F783F3D1A77C55D7D709AFC7BF9F3B85206A3834BF174595D5C1B"
+  },
+  {
+    "path": "src/main/resources/assets/arcanum/models/item/earth_robe_hat.json",
+    "bytes": 48,
+    "sha256": "C5CD0AF383F6DA75C6E1927A8F1ECDFBB64D24A3044D3AE001661C8216C151CE"
+  },
+  {
+    "path": "src/main/resources/assets/arcanum/models/item/earth_robe_leggings.json",
+    "bytes": 53,
+    "sha256": "274148AB52E42DE99FDB4C0935C2BF048AD212771BAF24B003D080EA027AB159"
+  },
+  {
+    "path": "src/main/resources/assets/arcanum/models/item/fire_robe_boots.json",
+    "bytes": 50,
+    "sha256": "1C6235AE9B084E40330ED8A2F355BE5E26EB02628022ACD2B200831C1E91161C"
+  },
+  {
+    "path": "src/main/resources/assets/arcanum/models/item/fire_robe_chestplate.json",
+    "bytes": 55,
+    "sha256": "CCCB6160AD4F783F3D1A77C55D7D709AFC7BF9F3B85206A3834BF174595D5C1B"
+  },
+  {
+    "path": "src/main/resources/assets/arcanum/models/item/fire_robe_hat.json",
+    "bytes": 48,
+    "sha256": "C5CD0AF383F6DA75C6E1927A8F1ECDFBB64D24A3044D3AE001661C8216C151CE"
+  },
+  {
+    "path": "src/main/resources/assets/arcanum/models/item/fire_robe_leggings.json",
+    "bytes": 53,
+    "sha256": "274148AB52E42DE99FDB4C0935C2BF048AD212771BAF24B003D080EA027AB159"
+  },
+  {
+    "path": "src/main/resources/assets/arcanum/models/item/gravity_robe_boots.json",
+    "bytes": 50,
+    "sha256": "1C6235AE9B084E40330ED8A2F355BE5E26EB02628022ACD2B200831C1E91161C"
+  },
+  {
+    "path": "src/main/resources/assets/arcanum/models/item/gravity_robe_chestplate.json",
+    "bytes": 55,
+    "sha256": "CCCB6160AD4F783F3D1A77C55D7D709AFC7BF9F3B85206A3834BF174595D5C1B"
+  },
+  {
+    "path": "src/main/resources/assets/arcanum/models/item/gravity_robe_hat.json",
+    "bytes": 48,
+    "sha256": "C5CD0AF383F6DA75C6E1927A8F1ECDFBB64D24A3044D3AE001661C8216C151CE"
+  },
+  {
+    "path": "src/main/resources/assets/arcanum/models/item/gravity_robe_leggings.json",
+    "bytes": 53,
+    "sha256": "274148AB52E42DE99FDB4C0935C2BF048AD212771BAF24B003D080EA027AB159"
+  },
+  {
+    "path": "src/main/resources/assets/arcanum/models/item/grimoire.json",
+    "bytes": 741,
+    "sha256": "98F8F76D49D6588F53E790DFCBD086BEB31278DF0D6100F019F7722A5398D849"
+  },
+  {
+    "path": "src/main/resources/assets/arcanum/models/item/holy_robe_boots.json",
+    "bytes": 50,
+    "sha256": "1C6235AE9B084E40330ED8A2F355BE5E26EB02628022ACD2B200831C1E91161C"
+  },
+  {
+    "path": "src/main/resources/assets/arcanum/models/item/holy_robe_chestplate.json",
+    "bytes": 55,
+    "sha256": "CCCB6160AD4F783F3D1A77C55D7D709AFC7BF9F3B85206A3834BF174595D5C1B"
+  },
+  {
+    "path": "src/main/resources/assets/arcanum/models/item/holy_robe_hat.json",
+    "bytes": 48,
+    "sha256": "C5CD0AF383F6DA75C6E1927A8F1ECDFBB64D24A3044D3AE001661C8216C151CE"
+  },
+  {
+    "path": "src/main/resources/assets/arcanum/models/item/holy_robe_leggings.json",
+    "bytes": 53,
+    "sha256": "274148AB52E42DE99FDB4C0935C2BF048AD212771BAF24B003D080EA027AB159"
+  },
+  {
+    "path": "src/main/resources/assets/arcanum/models/item/ice_robe_boots.json",
+    "bytes": 50,
+    "sha256": "1C6235AE9B084E40330ED8A2F355BE5E26EB02628022ACD2B200831C1E91161C"
+  },
+  {
+    "path": "src/main/resources/assets/arcanum/models/item/ice_robe_chestplate.json",
+    "bytes": 55,
+    "sha256": "CCCB6160AD4F783F3D1A77C55D7D709AFC7BF9F3B85206A3834BF174595D5C1B"
+  },
+  {
+    "path": "src/main/resources/assets/arcanum/models/item/ice_robe_hat.json",
+    "bytes": 48,
+    "sha256": "C5CD0AF383F6DA75C6E1927A8F1ECDFBB64D24A3044D3AE001661C8216C151CE"
+  },
+  {
+    "path": "src/main/resources/assets/arcanum/models/item/ice_robe_leggings.json",
+    "bytes": 53,
+    "sha256": "274148AB52E42DE99FDB4C0935C2BF048AD212771BAF24B003D080EA027AB159"
+  },
+  {
+    "path": "src/main/resources/assets/arcanum/models/item/lightning_robe_boots.json",
+    "bytes": 50,
+    "sha256": "1C6235AE9B084E40330ED8A2F355BE5E26EB02628022ACD2B200831C1E91161C"
+  },
+  {
+    "path": "src/main/resources/assets/arcanum/models/item/lightning_robe_chestplate.json",
+    "bytes": 55,
+    "sha256": "CCCB6160AD4F783F3D1A77C55D7D709AFC7BF9F3B85206A3834BF174595D5C1B"
+  },
+  {
+    "path": "src/main/resources/assets/arcanum/models/item/lightning_robe_hat.json",
+    "bytes": 48,
+    "sha256": "C5CD0AF383F6DA75C6E1927A8F1ECDFBB64D24A3044D3AE001661C8216C151CE"
+  },
+  {
+    "path": "src/main/resources/assets/arcanum/models/item/lightning_robe_leggings.json",
+    "bytes": 53,
+    "sha256": "274148AB52E42DE99FDB4C0935C2BF048AD212771BAF24B003D080EA027AB159"
+  },
+  {
+    "path": "src/main/resources/assets/arcanum/models/item/mage_robe_boots.json",
+    "bytes": 182,
+    "sha256": "447903A28CD8A3DF509AB9AA4C12660D4E871BA20185FBA2F803BBB3727046D9"
+  },
+  {
+    "path": "src/main/resources/assets/arcanum/models/item/mage_robe_chestplate.json",
+    "bytes": 192,
+    "sha256": "9FF37C4AD47C3F9A7C3177536AE3F04A4FF05BAD4CE6E679B2D3CE4D09CF7DE3"
+  },
+  {
+    "path": "src/main/resources/assets/arcanum/models/item/mage_robe_hat.json",
+    "bytes": 192,
+    "sha256": "709C27190C5B9FE6BF6D1F68C0F52A81682AD3F86E847F71044572C5D1B692BC"
+  },
+  {
+    "path": "src/main/resources/assets/arcanum/models/item/mage_robe_leggings.json",
+    "bytes": 188,
+    "sha256": "D76E910823306575BF50237EF10BB03059C2AF0FC0367D957EF4EA2473F2754A"
+  },
+  {
+    "path": "src/main/resources/assets/arcanum/models/item/nature_robe_boots.json",
+    "bytes": 50,
+    "sha256": "1C6235AE9B084E40330ED8A2F355BE5E26EB02628022ACD2B200831C1E91161C"
+  },
+  {
+    "path": "src/main/resources/assets/arcanum/models/item/nature_robe_chestplate.json",
+    "bytes": 55,
+    "sha256": "CCCB6160AD4F783F3D1A77C55D7D709AFC7BF9F3B85206A3834BF174595D5C1B"
+  },
+  {
+    "path": "src/main/resources/assets/arcanum/models/item/nature_robe_hat.json",
+    "bytes": 48,
+    "sha256": "C5CD0AF383F6DA75C6E1927A8F1ECDFBB64D24A3044D3AE001661C8216C151CE"
+  },
+  {
+    "path": "src/main/resources/assets/arcanum/models/item/nature_robe_leggings.json",
+    "bytes": 53,
+    "sha256": "274148AB52E42DE99FDB4C0935C2BF048AD212771BAF24B003D080EA027AB159"
+  },
+  {
+    "path": "src/main/resources/assets/arcanum/models/item/necromancy_robe_boots.json",
+    "bytes": 50,
+    "sha256": "1C6235AE9B084E40330ED8A2F355BE5E26EB02628022ACD2B200831C1E91161C"
+  },
+  {
+    "path": "src/main/resources/assets/arcanum/models/item/necromancy_robe_chestplate.json",
+    "bytes": 55,
+    "sha256": "CCCB6160AD4F783F3D1A77C55D7D709AFC7BF9F3B85206A3834BF174595D5C1B"
+  },
+  {
+    "path": "src/main/resources/assets/arcanum/models/item/necromancy_robe_hat.json",
+    "bytes": 48,
+    "sha256": "C5CD0AF383F6DA75C6E1927A8F1ECDFBB64D24A3044D3AE001661C8216C151CE"
+  },
+  {
+    "path": "src/main/resources/assets/arcanum/models/item/necromancy_robe_leggings.json",
+    "bytes": 53,
+    "sha256": "274148AB52E42DE99FDB4C0935C2BF048AD212771BAF24B003D080EA027AB159"
+  },
+  {
+    "path": "src/main/resources/assets/arcanum/models/item/student_robe_boots.json",
+    "bytes": 50,
+    "sha256": "1C6235AE9B084E40330ED8A2F355BE5E26EB02628022ACD2B200831C1E91161C"
+  },
+  {
+    "path": "src/main/resources/assets/arcanum/models/item/student_robe_chestplate.json",
+    "bytes": 55,
+    "sha256": "CCCB6160AD4F783F3D1A77C55D7D709AFC7BF9F3B85206A3834BF174595D5C1B"
+  },
+  {
+    "path": "src/main/resources/assets/arcanum/models/item/student_robe_hat.json",
+    "bytes": 48,
+    "sha256": "C5CD0AF383F6DA75C6E1927A8F1ECDFBB64D24A3044D3AE001661C8216C151CE"
+  },
+  {
+    "path": "src/main/resources/assets/arcanum/models/item/student_robe_leggings.json",
+    "bytes": 53,
+    "sha256": "274148AB52E42DE99FDB4C0935C2BF048AD212771BAF24B003D080EA027AB159"
+  },
+  {
+    "path": "src/main/resources/assets/arcanum/models/item/summoning_robe_boots.json",
+    "bytes": 50,
+    "sha256": "1C6235AE9B084E40330ED8A2F355BE5E26EB02628022ACD2B200831C1E91161C"
+  },
+  {
+    "path": "src/main/resources/assets/arcanum/models/item/summoning_robe_chestplate.json",
+    "bytes": 55,
+    "sha256": "CCCB6160AD4F783F3D1A77C55D7D709AFC7BF9F3B85206A3834BF174595D5C1B"
+  },
+  {
+    "path": "src/main/resources/assets/arcanum/models/item/summoning_robe_hat.json",
+    "bytes": 48,
+    "sha256": "C5CD0AF383F6DA75C6E1927A8F1ECDFBB64D24A3044D3AE001661C8216C151CE"
+  },
+  {
+    "path": "src/main/resources/assets/arcanum/models/item/summoning_robe_leggings.json",
+    "bytes": 53,
+    "sha256": "274148AB52E42DE99FDB4C0935C2BF048AD212771BAF24B003D080EA027AB159"
+  },
+  {
+    "path": "src/main/resources/assets/arcanum/models/item/time_robe_boots.json",
+    "bytes": 50,
+    "sha256": "1C6235AE9B084E40330ED8A2F355BE5E26EB02628022ACD2B200831C1E91161C"
+  },
+  {
+    "path": "src/main/resources/assets/arcanum/models/item/time_robe_chestplate.json",
+    "bytes": 55,
+    "sha256": "CCCB6160AD4F783F3D1A77C55D7D709AFC7BF9F3B85206A3834BF174595D5C1B"
+  },
+  {
+    "path": "src/main/resources/assets/arcanum/models/item/time_robe_hat.json",
+    "bytes": 48,
+    "sha256": "C5CD0AF383F6DA75C6E1927A8F1ECDFBB64D24A3044D3AE001661C8216C151CE"
+  },
+  {
+    "path": "src/main/resources/assets/arcanum/models/item/time_robe_leggings.json",
+    "bytes": 53,
+    "sha256": "274148AB52E42DE99FDB4C0935C2BF048AD212771BAF24B003D080EA027AB159"
+  },
+  {
+    "path": "src/main/resources/assets/arcanum/models/item/void_robe_boots.json",
+    "bytes": 50,
+    "sha256": "1C6235AE9B084E40330ED8A2F355BE5E26EB02628022ACD2B200831C1E91161C"
+  },
+  {
+    "path": "src/main/resources/assets/arcanum/models/item/void_robe_chestplate.json",
+    "bytes": 55,
+    "sha256": "CCCB6160AD4F783F3D1A77C55D7D709AFC7BF9F3B85206A3834BF174595D5C1B"
+  },
+  {
+    "path": "src/main/resources/assets/arcanum/models/item/void_robe_hat.json",
+    "bytes": 48,
+    "sha256": "C5CD0AF383F6DA75C6E1927A8F1ECDFBB64D24A3044D3AE001661C8216C151CE"
+  },
+  {
+    "path": "src/main/resources/assets/arcanum/models/item/void_robe_leggings.json",
+    "bytes": 53,
+    "sha256": "274148AB52E42DE99FDB4C0935C2BF048AD212771BAF24B003D080EA027AB159"
+  },
+  {
+    "path": "src/main/resources/assets/arcanum/models/item/water_robe_boots.json",
+    "bytes": 50,
+    "sha256": "1C6235AE9B084E40330ED8A2F355BE5E26EB02628022ACD2B200831C1E91161C"
+  },
+  {
+    "path": "src/main/resources/assets/arcanum/models/item/water_robe_chestplate.json",
+    "bytes": 55,
+    "sha256": "CCCB6160AD4F783F3D1A77C55D7D709AFC7BF9F3B85206A3834BF174595D5C1B"
+  },
+  {
+    "path": "src/main/resources/assets/arcanum/models/item/water_robe_hat.json",
+    "bytes": 48,
+    "sha256": "C5CD0AF383F6DA75C6E1927A8F1ECDFBB64D24A3044D3AE001661C8216C151CE"
+  },
+  {
+    "path": "src/main/resources/assets/arcanum/models/item/water_robe_leggings.json",
+    "bytes": 53,
+    "sha256": "274148AB52E42DE99FDB4C0935C2BF048AD212771BAF24B003D080EA027AB159"
+  },
+  {
+    "path": "src/main/resources/assets/arcanum/models/item/wind_robe_boots.json",
+    "bytes": 50,
+    "sha256": "1C6235AE9B084E40330ED8A2F355BE5E26EB02628022ACD2B200831C1E91161C"
+  },
+  {
+    "path": "src/main/resources/assets/arcanum/models/item/wind_robe_chestplate.json",
+    "bytes": 55,
+    "sha256": "CCCB6160AD4F783F3D1A77C55D7D709AFC7BF9F3B85206A3834BF174595D5C1B"
+  },
+  {
+    "path": "src/main/resources/assets/arcanum/models/item/wind_robe_hat.json",
+    "bytes": 48,
+    "sha256": "C5CD0AF383F6DA75C6E1927A8F1ECDFBB64D24A3044D3AE001661C8216C151CE"
+  },
+  {
+    "path": "src/main/resources/assets/arcanum/models/item/wind_robe_leggings.json",
+    "bytes": 53,
+    "sha256": "274148AB52E42DE99FDB4C0935C2BF048AD212771BAF24B003D080EA027AB159"
+  },
+  {
+    "path": "src/main/resources/assets/arcanum/textures/gui/spell_icons/crush.png",
+    "bytes": 238,
+    "sha256": "F5D4ED430D2D27340D5A8580D13BD0C06ABBC84BA7B9CBC26968BB9C3D78980E"
+  },
+  {
+    "path": "src/main/resources/assets/arcanum/textures/gui/spell_icons/fire_hurricane.png",
+    "bytes": 518,
+    "sha256": "96722B1AD28A99123755534400C7B61B0E4E02B6D498A8F9AE31AD3294DE77E8"
+  },
+  {
+    "path": "src/main/resources/assets/arcanum/textures/gui/spell_icons/hurricane.png",
+    "bytes": 539,
+    "sha256": "0C45AEE58B5EEF9245A6207F75D4659876E6D880257BBF147083D4173EB3BC6B"
+  },
+  {
+    "path": "src/main/resources/data/arcanum/recipe/robe_layer_dye.json",
+    "bytes": 66,
+    "sha256": "C765FD2F26E4475C6D88B1BEDE48CD99ED419310A5233831575A3D860062F48D"
+  },
+  {
+    "path": "src/main/resources/data/arcanum/recipe/wizard_robe_conversion.json",
+    "bytes": 74,
+    "sha256": "599AFE1AFEC90E927000ABB737BF37678A21B40589D2BDB0182FF7BEE9350BD7"
+  },
+  {
+    "path": "src/main/resources/data/curios/tags/item/spellbook.json",
+    "bytes": 55,
+    "sha256": "6C31FA601F4FFC131810E7950C76FD65390B5AD8026789E91DFEC3C34B61D72E"
+  },
+  {
+    "path": "src/main/resources/META-INF/neoforge.mods.toml",
+    "bytes": 970,
+    "sha256": "5D63C2C997D9FFB2B627EB35390B54B44F4C813E1BD861148689B1E7F887FE87"
+  }
+]

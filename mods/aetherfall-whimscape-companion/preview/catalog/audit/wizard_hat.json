@@ -1,0 +1,149 @@
+{
+  "name": "wizard_hat",
+  "sourceJar": "C:\\Users\\Alan\\curseforge\\minecraft\\Instances\\Aetherfall 2.0\\mods\\irons_spellbooks-1.21.1-3.16.3.jar",
+  "model": "assets/irons_spellbooks/geo/wizard_armor_hat.geo.json",
+  "texture": "assets/irons_spellbooks/textures/models/armor/wizard.png",
+  "modelPath": "assets/irons_spellbooks/geo/wizard_armor_hat.geo.json",
+  "texturePath": "assets/irons_spellbooks/textures/models/armor/wizard.png",
+  "logicalAtlasSize": [
+    96,
+    96
+  ],
+  "pngSize": [
+    96,
+    96
+  ],
+  "bones": 6,
+  "cubes": 5,
+  "faces": 30,
+  "modelSha256": "e8fce9c8b00d88ebdb95c8f4274890af536bec65fc229c57efe28e5e0aa6f15f",
+  "textureSha256": "3cb71e14a26cee15ea310fcd4937b5ab20ba09a81574acb04021f3a8b4d3efc3",
+  "dyeBones": [
+    "dyeHat1",
+    "dyeHat2",
+    "dyeHat3"
+  ],
+  "defaultDye": [
+    184,
+    229,
+    243
+  ],
+  "activeRoots": [
+    "armorHead"
+  ],
+  "cape": null,
+  "capeIncludedInModelPreview": false,
+  "alphaHistogram": {
+    "0": 6202,
+    "255": 3014
+  },
+  "protection": {
+    "rule": "Keep original transparent texels transparent. Component rectangles are guides, not masks; preserve listed pixels, not all pixels inside the rectangles.",
+    "scope": "Front-facing head quads overlapping the neutral wearer head region. No claim of animated occlusion parity.",
+    "nativePngSize": [
+      96,
+      96
+    ],
+    "protectedPixelCount": 6,
+    "protectedPixelsXY": [
+      [
+        66,
+        61
+      ],
+      [
+        67,
+        61
+      ],
+      [
+        68,
+        61
+      ],
+      [
+        73,
+        61
+      ],
+      [
+        74,
+        61
+      ],
+      [
+        75,
+        61
+      ]
+    ],
+    "headFrontFaces": [
+      {
+        "bone": "dyeHat1",
+        "face": "north",
+        "faceIndex": 8,
+        "uvBoundsPixelsXYXY": [
+          66,
+          74,
+          76,
+          78
+        ],
+        "transparentComponents": []
+      },
+      {
+        "bone": "belt",
+        "face": "north",
+        "faceIndex": 14,
+        "uvBoundsPixelsXYXY": [
+          66,
+          61,
+          76,
+          64
+        ],
+        "transparentComponents": [
+          {
+            "boundsXYXY": [
+              66,
+              61,
+              69,
+              62
+            ],
+            "pixelCount": 3,
+            "pixelsXY": [
+              [
+                66,
+                61
+              ],
+              [
+                67,
+                61
+              ],
+              [
+                68,
+                61
+              ]
+            ]
+          },
+          {
+            "boundsXYXY": [
+              73,
+              61,
+              76,
+              62
+            ],
+            "pixelCount": 3,
+            "pixelsXY": [
+              [
+                73,
+                61
+              ],
+              [
+                74,
+                61
+              ],
+              [
+                75,
+                61
+              ]
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "runtimeTest": false
+}

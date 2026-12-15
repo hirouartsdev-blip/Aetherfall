@@ -1,0 +1,14 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="All Rights Reserved"
+[[mods]]
+modId="arcanum_clash_visual_probe"
+version="0.0.1"
+displayName="Arcanum Clash QA Probe (temporary test only)"
+description='''Restricted to the separate Arcanum-Clash-QA integrated world and QA profile. Never distribute with a modpack.'''
+[[dependencies.arcanum_clash_visual_probe]]
+modId="arcanum"
+type="required"
+versionRange="[1.21.1-0.4.18,)"
+ordering="AFTER"
+side="BOTH"

@@ -1,0 +1,20 @@
+Compiled from "TerralithNeoforgeClient.java"
+public class net.stardustlabs.terralith.TerralithNeoforgeClient {
+  public net.stardustlabs.terralith.TerralithNeoforgeClient(net.neoforged.fml.ModContainer);
+    Code:
+       0: aload_0
+       1: invokespecial #22                 // Method java/lang/Object."<init>":()V
+       4: aload_1
+       5: ldc           #24                 // class net/neoforged/neoforge/client/gui/IConfigScreenFactory
+       7: invokedynamic #41,  0             // InvokeDynamic #0:createScreen:()Lnet/neoforged/neoforge/client/gui/IConfigScreenFactory;
+      12: invokevirtual #47                 // Method net/neoforged/fml/ModContainer.registerExtensionPoint:(Ljava/lang/Class;Lnet/neoforged/fml/IExtensionPoint;)V
+      15: return
+
+  private static net.minecraft.client.gui.screens.Screen lambda$new$0(net.neoforged.fml.ModContainer, net.minecraft.client.gui.screens.Screen);
+    Code:
+       0: new           #54                 // class net/stardustlabs/terralith/gui/TerralithConfigScreen
+       3: dup
+       4: aload_1
+       5: invokespecial #57                 // Method net/stardustlabs/terralith/gui/TerralithConfigScreen."<init>":(Lnet/minecraft/client/gui/screens/Screen;)V
+       8: areturn
+}

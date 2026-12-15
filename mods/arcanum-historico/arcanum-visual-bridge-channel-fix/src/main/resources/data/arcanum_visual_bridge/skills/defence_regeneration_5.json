@@ -1,0 +1,36 @@
+{
+  "id": "arcanum_visual_bridge:defence_regeneration_5",
+  "bonuses": [
+    {
+      "chance": 1,
+      "percentage_healing": false,
+      "amount": 0.05,
+      "event_listener": {
+        "type": "skilltree:ticking",
+        "cooldown": 40
+      },
+      "type": "skilltree:healing"
+    }
+  ],
+  "requirements": [],
+  "directConnections": [
+    "arcanum_visual_bridge:defence_regeneration_4"
+  ],
+  "longConnections": [],
+  "oneWayConnections": [],
+  "tags": [],
+  "backgroundTexture": "skilltree:textures/icons/background/notable.png",
+  "iconTexture": "minecraft:textures/item/golden_carrot.png",
+  "borderTexture": "skilltree:textures/tooltip/lesser.png",
+  "positionX": 220.6,
+  "positionY": -38.9,
+  "buttonSize": 20,
+  "titleColor": "DB8F94",
+  "isStartingPoint": false,
+  "isAlwaysStartingPoint": false,
+  "description": [
+    {
+      "translate": "arcanum_visual_bridge:defence_regeneration_5.description"
+    }
+  ]
+}

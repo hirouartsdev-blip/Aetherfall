@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "status": "WIP_PENDING_ARCHITECTURE_DIRECTION",
+  "integrate": false,
+  "integrationTarget": "After Bastion 0.3.5 and architecture direction",
+  "sourceBaselineVersion": "0.3.4",
+  "isolatedCopy": "D:\\ALTERAÇÕES DE MODS\\mine magic\\arcanum-visual-bridge-channel-fix",
+  "sourceFiles": [
+    {
+      "path": "src/main/java/dev/arcanum/visualbridge/sustained/SustainedController.java",
+      "baselineSha256": "E31DE8AEA2D97E12B1A4C8EF56F918DBF50892FE15C19CA9E3B1D6494FCFB80F",
+      "sha256": "825575F919014BFBBFB7EA38BE78F4B8FF096C67F99FFA01ABAE7CCA243557B0",
+      "selectiveMethods": [
+        "request cost calculation and mana admission guards",
+        "resolveNativeWard exact recipe and conversion mark",
+        "nativeChannelExpenditure Post listener",
+        "spend legitimate zero handling",
+        "stopped conversion mark cleanup"
+      ]
+    }
+  ],
+  "patch": {
+    "path": "docs/CHANNEL_COST_FIX.patch",
+    "sha256": "5FA1A93D54E0654DC7A770DF01845C81B6C6D54DE53A4155597DB542BC5744DF",
+    "applyStrategy": "Apply only selective hunks to current SustainedController; do not copy the whole baseline file"
+  },
+  "implemented": [
+    "Native cost factor no longer clamped to 0.2..1",
+    "Zero maintenance requires native zero factor plus valid origin, capability and finite nonnegative balance",
+    "Native Post zeroes cost only for the consumed context marker of a successfully opened exact ward recipe"
+  ],
+  "unchanged": [
+    "Impact cost minimum 1 and configured maximum",
+    "Complexity cap and Area/Amplify recipe cost",
+    "Ward geometry, power and block/reflection decisions",
+    "Ars cost origin; no parallel reserve",
+    "Hurricane, Bastion, glyphs, UI, main and profile"
+  ],
+  "pending": [
+    {
+      "path": "src/main/java/dev/arcanum/visualbridge/sustained/SustainedController.java",
+      "line": 129,
+      "issue": "rawCost < 0 rejects legitimate negative configured Ars costs that native resolver normalizes to zero",
+      "proposedCorrection": "Remove only rawCost < 0 from this guard",
+      "editedAfterPause": false
+    }
+  ],
+  "build": {
+    "tasks": [
+      "compileJava",
+      "jar",
+      "--offline"
+    ],
+    "status": "PASS",
+    "durationSeconds": 28,
+    "startedBeforePause": true,
+    "newBuildAfterPause": false,
+    "testsExecuted": false,
+    "minecraftOpened": false,
+    "profileModified": false,
+    "artifactPath": "build/libs/arcanum_visual_bridge-1.21.1-0.3.4.jar",
+    "artifactSha256": "80C42A6279516B95393654FEBE78123ED7A67A8FA38F9C68406E339CBB392C4C",
+    "artifactPurpose": "Compilation proof only; WIP, not a final delivery"
+  },
+  "limitations": [
+    "Architecture direction pending: do not integrate",
+    "Peer-review correction for negative raw cost remains unapplied",
+    "No tests/client/captures/live channel or multiplayer execution",
+    "Post listener ordering not exercised in game"
+  ],
+  "createdAtUtc": "2026-10-11T21:14:39.6479939Z"
+}

@@ -17,10 +17,12 @@ import java.util.List;
  *       ficam a meia distância, atrás dos seus.</li>
  *   <li>{@link #RETREAT} — recuo em ordem: uma parede de frente para o inimigo, andando para trás; feridos na
  *       última fila.</li>
+ *   <li>{@link #TESTUDO} — tartaruga: roda apertada, escudos para fora, que anda até o inimigo debaixo de flechas;
+ *       quem não tem escudo vai no meio.</li>
  * </ul>
  */
 public enum Formation {
-    NONE, LINE, RING, WEDGE, RETREAT;
+    NONE, LINE, RING, WEDGE, RETREAT, TESTUDO;
 
     /** Papel de cada um dentro da formação. */
     public enum Role { SHIELD, MELEE, RANGED, WOUNDED }
@@ -46,7 +48,8 @@ public enum Formation {
         switch (this) {
             case NONE -> roles.forEach(r -> out.add(new Slot(0, 0, facing, r)));
             case LINE, RETREAT -> line(roles, facing, out);
-            case RING -> ring(roles, facing, out);
+            case RING -> ring(roles, facing, out, false);
+            case TESTUDO -> ring(roles, facing, out, true);
             case WEDGE -> wedge(roles, facing, out);
         }
         return out;
@@ -81,14 +84,16 @@ public enum Formation {
         }
     }
 
-    private static void ring(List<Role> roles, double facing, List<Slot> out) {
-        int outer = (int) roles.stream().filter(r -> r != Role.RANGED && r != Role.WOUNDED).count();
+    private static void ring(List<Role> roles, double facing, List<Slot> out, boolean tight) {
+        // Tartaruga: só os escudos ficam na borda; o resto (sem escudo, atirador, ferido) vai no meio.
+        java.util.function.Predicate<Role> inside = tight ? r -> r != Role.SHIELD : r -> r == Role.RANGED || r == Role.WOUNDED;
+        int outer = (int) roles.stream().filter(inside.negate()).count();
         int inner = roles.size() - outer;
-        // Raio para caber todo mundo de ombro a ombro, nunca menor que 2 (senão se esbarram).
-        double radius = Math.max(2.0, outer * SPACING / (2 * Math.PI));
+        // Raio para caber todo mundo de ombro a ombro, nunca menor que 2 (senão se esbarram); a tartaruga aperta mais.
+        double radius = Math.max(tight ? 1.6 : 2.0, outer * (tight ? 1.05 : SPACING) / (2 * Math.PI));
         int io = 0, ii = 0;
         for (Role r : roles) {
-            if (r == Role.RANGED || r == Role.WOUNDED) {
+            if (inside.test(r)) {
                 double a = facing + 2 * Math.PI * ii++ / Math.max(1, inner);
                 double rr = inner <= 1 ? 0 : Math.min(1.0, radius - 1.2);
                 out.add(new Slot(Math.cos(a) * rr, Math.sin(a) * rr, a, r));

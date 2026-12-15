@@ -1,0 +1,270 @@
+Compiled from "BorrowedFutureSpell.java"
+public final class com.chronomancy.spell.BorrowedFutureSpell extends io.redspace.ironsspellbooks.api.spells.AbstractSpell {
+  public static final java.lang.String SPELL_ID;
+
+  private static final net.minecraft.resources.ResourceLocation ID;
+
+  private final io.redspace.ironsspellbooks.api.config.DefaultConfig config;
+
+  public com.chronomancy.spell.BorrowedFutureSpell();
+    Code:
+       0: aload_0
+       1: invokespecial #1                  // Method io/redspace/ironsspellbooks/api/spells/AbstractSpell."<init>":()V
+       4: aload_0
+       5: new           #7                  // class io/redspace/ironsspellbooks/api/config/DefaultConfig
+       8: dup
+       9: invokespecial #9                  // Method io/redspace/ironsspellbooks/api/config/DefaultConfig."<init>":()V
+      12: getstatic     #10                 // Field io/redspace/ironsspellbooks/api/spells/SpellRarity.UNCOMMON:Lio/redspace/ironsspellbooks/api/spells/SpellRarity;
+      15: invokevirtual #16                 // Method io/redspace/ironsspellbooks/api/config/DefaultConfig.setMinRarity:(Lio/redspace/ironsspellbooks/api/spells/SpellRarity;)Lio/redspace/ironsspellbooks/api/config/DefaultConfig;
+      18: getstatic     #20                 // Field com/chronomancy/registry/ChronoSchools.CHRONOMANCY_RESOURCE:Lnet/minecraft/resources/ResourceLocation;
+      21: invokevirtual #26                 // Method io/redspace/ironsspellbooks/api/config/DefaultConfig.setSchoolResource:(Lnet/minecraft/resources/ResourceLocation;)Lio/redspace/ironsspellbooks/api/config/DefaultConfig;
+      24: iconst_5
+      25: invokevirtual #30                 // Method io/redspace/ironsspellbooks/api/config/DefaultConfig.setMaxLevel:(I)Lio/redspace/ironsspellbooks/api/config/DefaultConfig;
+      28: ldc2_w        #34                 // double 120.0d
+      31: invokevirtual #36                 // Method io/redspace/ironsspellbooks/api/config/DefaultConfig.setCooldownSeconds:(D)Lio/redspace/ironsspellbooks/api/config/DefaultConfig;
+      34: invokevirtual #40                 // Method io/redspace/ironsspellbooks/api/config/DefaultConfig.build:()Lio/redspace/ironsspellbooks/api/config/DefaultConfig;
+      37: putfield      #44                 // Field config:Lio/redspace/ironsspellbooks/api/config/DefaultConfig;
+      40: aload_0
+      41: sipush        300
+      44: putfield      #50                 // Field baseManaCost:I
+      47: aload_0
+      48: bipush        40
+      50: putfield      #54                 // Field manaCostPerLevel:I
+      53: aload_0
+      54: bipush        20
+      56: putfield      #57                 // Field castTime:I
+      59: return
+
+  public net.minecraft.resources.ResourceLocation getSpellResource();
+    Code:
+       0: getstatic     #60                 // Field ID:Lnet/minecraft/resources/ResourceLocation;
+       3: areturn
+
+  public io.redspace.ironsspellbooks.api.config.DefaultConfig getDefaultConfig();
+    Code:
+       0: aload_0
+       1: getfield      #44                 // Field config:Lio/redspace/ironsspellbooks/api/config/DefaultConfig;
+       4: areturn
+
+  public io.redspace.ironsspellbooks.api.spells.CastType getCastType();
+    Code:
+       0: getstatic     #63                 // Field io/redspace/ironsspellbooks/api/spells/CastType.LONG:Lio/redspace/ironsspellbooks/api/spells/CastType;
+       3: areturn
+
+  public io.redspace.ironsspellbooks.api.util.AnimationHolder getCastStartAnimation();
+    Code:
+       0: getstatic     #69                 // Field io/redspace/ironsspellbooks/api/spells/SpellAnimations.CAST_KNEELING_PRAYER:Lio/redspace/ironsspellbooks/api/util/AnimationHolder;
+       3: areturn
+
+  public io.redspace.ironsspellbooks.api.util.AnimationHolder getCastFinishAnimation();
+    Code:
+       0: getstatic     #75                 // Field io/redspace/ironsspellbooks/api/spells/SpellAnimations.SELF_CAST_TWO_HANDS:Lio/redspace/ironsspellbooks/api/util/AnimationHolder;
+       3: areturn
+
+  public java.util.List<net.minecraft.network.chat.MutableComponent> getUniqueInfo(int, net.minecraft.world.entity.LivingEntity);
+    Code:
+       0: iload_1
+       1: aload_2
+       2: invokestatic  #78                 // Method com/chronomancy/temporal/borrowed/BorrowedFutureStats.calculate:(ILnet/minecraft/world/entity/LivingEntity;)Lcom/chronomancy/temporal/borrowed/BorrowedFutureStats;
+       5: astore_3
+       6: ldc           #84                 // String spell.chronomancy.borrowed_future.empowered
+       8: iconst_2
+       9: anewarray     #86                 // class java/lang/Object
+      12: dup
+      13: iconst_0
+      14: getstatic     #88                 // Field java/util/Locale.ROOT:Ljava/util/Locale;
+      17: ldc           #94                 // String %.1f
+      19: iconst_1
+      20: anewarray     #86                 // class java/lang/Object
+      23: dup
+      24: iconst_0
+      25: aload_3
+      26: invokevirtual #96                 // Method com/chronomancy/temporal/borrowed/BorrowedFutureStats.durationTicks:()I
+      29: i2d
+      30: ldc2_w        #100                // double 20.0d
+      33: ddiv
+      34: invokestatic  #102                // Method java/lang/Double.valueOf:(D)Ljava/lang/Double;
+      37: aastore
+      38: invokestatic  #108                // Method java/lang/String.format:(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+      41: aastore
+      42: dup
+      43: iconst_1
+      44: getstatic     #88                 // Field java/util/Locale.ROOT:Ljava/util/Locale;
+      47: ldc           #114                // String %.2f
+      49: iconst_1
+      50: anewarray     #86                 // class java/lang/Object
+      53: dup
+      54: iconst_0
+      55: aload_3
+      56: invokevirtual #116                // Method com/chronomancy/temporal/borrowed/BorrowedFutureStats.empoweredRate:()D
+      59: invokestatic  #102                // Method java/lang/Double.valueOf:(D)Ljava/lang/Double;
+      62: aastore
+      63: invokestatic  #108                // Method java/lang/String.format:(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+      66: aastore
+      67: invokestatic  #120                // InterfaceMethod net/minecraft/network/chat/Component.translatable:(Ljava/lang/String;[Ljava/lang/Object;)Lnet/minecraft/network/chat/MutableComponent;
+      70: ldc           #126                // String spell.chronomancy.borrowed_future.debt
+      72: iconst_2
+      73: anewarray     #86                 // class java/lang/Object
+      76: dup
+      77: iconst_0
+      78: getstatic     #88                 // Field java/util/Locale.ROOT:Ljava/util/Locale;
+      81: ldc           #94                 // String %.1f
+      83: iconst_1
+      84: anewarray     #86                 // class java/lang/Object
+      87: dup
+      88: iconst_0
+      89: aload_3
+      90: invokevirtual #96                 // Method com/chronomancy/temporal/borrowed/BorrowedFutureStats.durationTicks:()I
+      93: i2d
+      94: ldc2_w        #100                // double 20.0d
+      97: ddiv
+      98: invokestatic  #102                // Method java/lang/Double.valueOf:(D)Ljava/lang/Double;
+     101: aastore
+     102: invokestatic  #108                // Method java/lang/String.format:(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+     105: aastore
+     106: dup
+     107: iconst_1
+     108: getstatic     #88                 // Field java/util/Locale.ROOT:Ljava/util/Locale;
+     111: ldc           #114                // String %.2f
+     113: iconst_1
+     114: anewarray     #86                 // class java/lang/Object
+     117: dup
+     118: iconst_0
+     119: aload_3
+     120: invokevirtual #128                // Method com/chronomancy/temporal/borrowed/BorrowedFutureStats.debtRate:()D
+     123: invokestatic  #102                // Method java/lang/Double.valueOf:(D)Ljava/lang/Double;
+     126: aastore
+     127: invokestatic  #108                // Method java/lang/String.format:(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+     130: aastore
+     131: invokestatic  #120                // InterfaceMethod net/minecraft/network/chat/Component.translatable:(Ljava/lang/String;[Ljava/lang/Object;)Lnet/minecraft/network/chat/MutableComponent;
+     134: ldc           #131                // String spell.chronomancy.borrowed_future.recovery
+     136: iconst_2
+     137: anewarray     #86                 // class java/lang/Object
+     140: dup
+     141: iconst_0
+     142: getstatic     #88                 // Field java/util/Locale.ROOT:Ljava/util/Locale;
+     145: ldc           #133                // String +%.0f%%
+     147: iconst_1
+     148: anewarray     #86                 // class java/lang/Object
+     151: dup
+     152: iconst_0
+     153: aload_3
+     154: invokevirtual #116                // Method com/chronomancy/temporal/borrowed/BorrowedFutureStats.empoweredRate:()D
+     157: dconst_1
+     158: dsub
+     159: ldc2_w        #135                // double 100.0d
+     162: dmul
+     163: invokestatic  #102                // Method java/lang/Double.valueOf:(D)Ljava/lang/Double;
+     166: aastore
+     167: invokestatic  #108                // Method java/lang/String.format:(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+     170: aastore
+     171: dup
+     172: iconst_1
+     173: getstatic     #88                 // Field java/util/Locale.ROOT:Ljava/util/Locale;
+     176: ldc           #137                // String %.0f%%
+     178: iconst_1
+     179: anewarray     #86                 // class java/lang/Object
+     182: dup
+     183: iconst_0
+     184: aload_3
+     185: invokevirtual #128                // Method com/chronomancy/temporal/borrowed/BorrowedFutureStats.debtRate:()D
+     188: dconst_1
+     189: dsub
+     190: ldc2_w        #135                // double 100.0d
+     193: dmul
+     194: invokestatic  #102                // Method java/lang/Double.valueOf:(D)Ljava/lang/Double;
+     197: aastore
+     198: invokestatic  #108                // Method java/lang/String.format:(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+     201: aastore
+     202: invokestatic  #120                // InterfaceMethod net/minecraft/network/chat/Component.translatable:(Ljava/lang/String;[Ljava/lang/Object;)Lnet/minecraft/network/chat/MutableComponent;
+     205: ldc           #139                // String spell.chronomancy.borrowed_future.vulnerable
+     207: iconst_1
+     208: anewarray     #86                 // class java/lang/Object
+     211: dup
+     212: iconst_0
+     213: getstatic     #88                 // Field java/util/Locale.ROOT:Ljava/util/Locale;
+     216: ldc           #141                // String +%.1f%%
+     218: iconst_1
+     219: anewarray     #86                 // class java/lang/Object
+     222: dup
+     223: iconst_0
+     224: aload_3
+     225: invokevirtual #116                // Method com/chronomancy/temporal/borrowed/BorrowedFutureStats.empoweredRate:()D
+     228: invokestatic  #143                // Method com/chronomancy/temporal/borrowed/BorrowedFutureStats.damageTakenBonus:(D)D
+     231: ldc2_w        #135                // double 100.0d
+     234: dmul
+     235: invokestatic  #102                // Method java/lang/Double.valueOf:(D)Ljava/lang/Double;
+     238: aastore
+     239: invokestatic  #108                // Method java/lang/String.format:(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+     242: aastore
+     243: invokestatic  #120                // InterfaceMethod net/minecraft/network/chat/Component.translatable:(Ljava/lang/String;[Ljava/lang/Object;)Lnet/minecraft/network/chat/MutableComponent;
+     246: ldc           #147                // String spell.chronomancy.borrowed_future.ward
+     248: iconst_1
+     249: anewarray     #86                 // class java/lang/Object
+     252: dup
+     253: iconst_0
+     254: getstatic     #88                 // Field java/util/Locale.ROOT:Ljava/util/Locale;
+     257: ldc           #149                // String -%.0f%%
+     259: iconst_1
+     260: anewarray     #86                 // class java/lang/Object
+     263: dup
+     264: iconst_0
+     265: dconst_1
+     266: invokestatic  #151                // Method com/chronomancy/ChronoConfig.borrowedWardShare:()D
+     269: dsub
+     270: ldc2_w        #135                // double 100.0d
+     273: dmul
+     274: invokestatic  #102                // Method java/lang/Double.valueOf:(D)Ljava/lang/Double;
+     277: aastore
+     278: invokestatic  #108                // Method java/lang/String.format:(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+     281: aastore
+     282: invokestatic  #120                // InterfaceMethod net/minecraft/network/chat/Component.translatable:(Ljava/lang/String;[Ljava/lang/Object;)Lnet/minecraft/network/chat/MutableComponent;
+     285: invokestatic  #156                // InterfaceMethod java/util/List.of:(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)Ljava/util/List;
+     288: areturn
+
+  public void onCast(net.minecraft.world.level.Level, int, net.minecraft.world.entity.LivingEntity, io.redspace.ironsspellbooks.api.spells.CastSource, io.redspace.ironsspellbooks.api.magic.MagicData);
+    Code:
+       0: aload_1
+       1: getfield      #162                // Field net/minecraft/world/level/Level.isClientSide:Z
+       4: ifne          33
+       7: aload_3
+       8: instanceof    #168                // class net/minecraft/server/level/ServerPlayer
+      11: ifeq          33
+      14: aload_3
+      15: checkcast     #168                // class net/minecraft/server/level/ServerPlayer
+      18: astore        6
+      20: aload         6
+      22: iload_2
+      23: aload_3
+      24: invokestatic  #78                 // Method com/chronomancy/temporal/borrowed/BorrowedFutureStats.calculate:(ILnet/minecraft/world/entity/LivingEntity;)Lcom/chronomancy/temporal/borrowed/BorrowedFutureStats;
+      27: invokestatic  #170                // Method com/chronomancy/temporal/borrowed/BorrowedFutureManager.start:(Lnet/minecraft/server/level/ServerPlayer;Lcom/chronomancy/temporal/borrowed/BorrowedFutureStats;)V
+      30: goto          61
+      33: aload_1
+      34: getfield      #162                // Field net/minecraft/world/level/Level.isClientSide:Z
+      37: ifne          61
+      40: aload_3
+      41: instanceof    #176                // class com/chronomancy/entity/ChronoMobCaster
+      44: ifeq          61
+      47: aload_3
+      48: checkcast     #176                // class com/chronomancy/entity/ChronoMobCaster
+      51: astore        7
+      53: aload         7
+      55: iload_2
+      56: invokeinterface #178,  2          // InterfaceMethod com/chronomancy/entity/ChronoMobCaster.mobBorrowedFuture:(I)V
+      61: aload_0
+      62: aload_1
+      63: iload_2
+      64: aload_3
+      65: aload         4
+      67: aload         5
+      69: invokespecial #182                // Method io/redspace/ironsspellbooks/api/spells/AbstractSpell.onCast:(Lnet/minecraft/world/level/Level;ILnet/minecraft/world/entity/LivingEntity;Lio/redspace/ironsspellbooks/api/spells/CastSource;Lio/redspace/ironsspellbooks/api/magic/MagicData;)V
+      72: return
+
+  static {};
+    Code:
+       0: ldc           #188                // String chronomancy
+       2: ldc           #190                // String borrowed_future
+       4: invokestatic  #192                // Method net/minecraft/resources/ResourceLocation.fromNamespaceAndPath:(Ljava/lang/String;Ljava/lang/String;)Lnet/minecraft/resources/ResourceLocation;
+       7: putstatic     #60                 // Field ID:Lnet/minecraft/resources/ResourceLocation;
+      10: return
+}

@@ -1,0 +1,35 @@
+[origin]
+	#Rolls only when a UUID first joins this world. Changing these does not reroll existing players.
+	#Categories have no fixed mana reserves. Potential is continuous, relative to the Ars starting reserve.
+	# Default: 0.01
+	# Range: 0.0 ~ 1.0
+	permanentlyManaLessChance = 0.01
+	# Default: 0.099
+	# Range: 0.0 ~ 0.5
+	aboveAverageChanceAmongManaUsers = 0.099
+	# Default: 9.9E-4
+	# Range: 0.0 ~ 0.1
+	highChanceAmongManaUsers = 9.9E-4
+	# Default: 1.0E-5
+	# Range: 0.0 ~ 0.01
+	godChanceAmongManaUsers = 1.0E-5
+	# Default: 0.05
+	# Range: 0.001 ~ 1.0
+	continuousPotentialTailStrength = 0.05
+	# Default: 0.05
+	# Range: 0.0 ~ 0.2
+	naturalAffinityDiscount = 0.05
+	# Default: 0.5
+	# Range: 0.0 ~ 0.8
+	maximumArcanumDiscount = 0.5
+
+[spirit]
+	# Default: 100
+	# Range: 40 ~ 300
+	revealDurationTicks = 100
+	# Default: 200
+	# Range: 100 ~ 1200
+	revealCooldownTicks = 200
+	# Default: 8.0
+	# Range: 1.0 ~ 12.0
+	maximumRevealScale = 8.0

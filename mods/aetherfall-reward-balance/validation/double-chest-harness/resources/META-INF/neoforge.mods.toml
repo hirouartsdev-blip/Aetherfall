@@ -1,0 +1,20 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="MIT"
+[[mods]]
+modId="aetherfall_double_regression"
+version="1.0-test"
+displayName="Aetherfall disposable double-chest regression"
+description='''Test-only double-chest opening regression. Never install in a gameplay profile.'''
+[[dependencies.aetherfall_double_regression]]
+modId="aetherfall_rewards"
+type="required"
+versionRange="[1.21.1-0.1.2]"
+ordering="AFTER"
+side="SERVER"
+[[dependencies.aetherfall_double_regression]]
+modId="lootr"
+type="required"
+versionRange="[1.21.1-1.11.38.127]"
+ordering="AFTER"
+side="SERVER"

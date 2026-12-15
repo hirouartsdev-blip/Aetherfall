@@ -1,0 +1,397 @@
+{
+  "version": 1,
+  "scene": "02_Espada_duas_maos.bbmodel",
+  "style": "two_handed",
+  "weapons": {
+    "A": "simplyswords:diamond_katana",
+    "B": "simplyswords:diamond_katana"
+  },
+  "bones": {
+    "A": "14909ffe-3ba0-5881-90a1-b81c3e3eac39",
+    "A_head": "bdefb459-b414-5881-8bbb-b7fa60f14fb1",
+    "A_body": "be182d8b-89cb-561f-b012-43c7027f5d73",
+    "A_main_arm": "e94f3508-cd87-5a51-ab00-6bbc4c13f5f2",
+    "A_support_arm": "b1c686ef-cbf1-5625-9600-d23bc692b0ee",
+    "A_right_leg": "313ad99c-f2db-5ee0-a3a9-8fd7de6b3ad0",
+    "A_left_leg": "69e43d0e-e2bf-55a0-b70b-f6cdd538a08f",
+    "A_weapon": "d3f6fd5a-26ac-54d3-996e-c9de3c64999b",
+    "A_sprite": "480bc470-3e58-5a6d-be7c-6b8eaa40dfcd",
+    "B": "cad0df07-e7ed-52e2-8a91-34c713fd19db",
+    "B_head": "4c27f612-8e82-50f6-b1ec-858792e2d7c8",
+    "B_body": "4a24c655-ffbf-5841-829e-7be0f4490ddc",
+    "B_main_arm": "5068da47-6f02-533b-912b-da5e7ce62639",
+    "B_support_arm": "e2951c09-a538-530e-bca2-91f9bcb9f4fc",
+    "B_right_leg": "71341cbe-3482-5379-9a8b-dc7fa9af3faa",
+    "B_left_leg": "488639ea-2fc0-51ec-9a50-330d3510d51c",
+    "B_weapon": "938c8cd8-77bb-50ad-9a10-0cb4c8941cb4",
+    "B_sprite": "05d04a15-b3b9-5c02-aff8-a77fe8a11b2c"
+  },
+  "bind": {
+    "A": {
+      "uuid": "14909ffe-3ba0-5881-90a1-b81c3e3eac39",
+      "name": "A • JOGADOR",
+      "origin": [
+        0,
+        0,
+        16
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "export": true,
+      "visibility": true
+    },
+    "A_head": {
+      "uuid": "bdefb459-b414-5881-8bbb-b7fa60f14fb1",
+      "name": "head",
+      "origin": [
+        0,
+        24,
+        16
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "export": true,
+      "visibility": true
+    },
+    "A_body": {
+      "uuid": "be182d8b-89cb-561f-b012-43c7027f5d73",
+      "name": "body",
+      "origin": [
+        0,
+        24,
+        16
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "export": true,
+      "visibility": true
+    },
+    "A_main_arm": {
+      "uuid": "e94f3508-cd87-5a51-ab00-6bbc4c13f5f2",
+      "name": "main_arm",
+      "origin": [
+        5,
+        22,
+        16
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "export": true,
+      "visibility": true
+    },
+    "A_support_arm": {
+      "uuid": "b1c686ef-cbf1-5625-9600-d23bc692b0ee",
+      "name": "support_arm",
+      "origin": [
+        -5,
+        22,
+        16
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "export": true,
+      "visibility": true
+    },
+    "A_right_leg": {
+      "uuid": "313ad99c-f2db-5ee0-a3a9-8fd7de6b3ad0",
+      "name": "right_leg",
+      "origin": [
+        1.9,
+        12,
+        16
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "export": true,
+      "visibility": true
+    },
+    "A_left_leg": {
+      "uuid": "69e43d0e-e2bf-55a0-b70b-f6cdd538a08f",
+      "name": "left_leg",
+      "origin": [
+        -1.9,
+        12,
+        16
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "export": true,
+      "visibility": true
+    },
+    "A_weapon": {
+      "uuid": "d3f6fd5a-26ac-54d3-996e-c9de3c64999b",
+      "name": "ARMA • mover e girar pelo cabo",
+      "origin": [
+        5,
+        12,
+        16
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "export": true,
+      "visibility": true
+    },
+    "A_sprite": {
+      "uuid": "480bc470-3e58-5a6d-be7c-6b8eaa40dfcd",
+      "name": "Visual da arma (preservar proporções)",
+      "origin": [
+        5,
+        12,
+        16
+      ],
+      "rotation": [
+        0,
+        0,
+        45
+      ],
+      "export": true,
+      "visibility": true
+    },
+    "B": {
+      "uuid": "cad0df07-e7ed-52e2-8a91-34c713fd19db",
+      "name": "B • OPONENTE",
+      "origin": [
+        0,
+        0,
+        -16
+      ],
+      "rotation": [
+        0,
+        180,
+        0
+      ],
+      "export": true,
+      "visibility": true
+    },
+    "B_head": {
+      "uuid": "4c27f612-8e82-50f6-b1ec-858792e2d7c8",
+      "name": "head",
+      "origin": [
+        0,
+        24,
+        -16
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "export": true,
+      "visibility": true
+    },
+    "B_body": {
+      "uuid": "4a24c655-ffbf-5841-829e-7be0f4490ddc",
+      "name": "body",
+      "origin": [
+        0,
+        24,
+        -16
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "export": true,
+      "visibility": true
+    },
+    "B_main_arm": {
+      "uuid": "5068da47-6f02-533b-912b-da5e7ce62639",
+      "name": "main_arm",
+      "origin": [
+        5,
+        22,
+        -16
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "export": true,
+      "visibility": true
+    },
+    "B_support_arm": {
+      "uuid": "e2951c09-a538-530e-bca2-91f9bcb9f4fc",
+      "name": "support_arm",
+      "origin": [
+        -5,
+        22,
+        -16
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "export": true,
+      "visibility": true
+    },
+    "B_right_leg": {
+      "uuid": "71341cbe-3482-5379-9a8b-dc7fa9af3faa",
+      "name": "right_leg",
+      "origin": [
+        1.9,
+        12,
+        -16
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "export": true,
+      "visibility": true
+    },
+    "B_left_leg": {
+      "uuid": "488639ea-2fc0-51ec-9a50-330d3510d51c",
+      "name": "left_leg",
+      "origin": [
+        -1.9,
+        12,
+        -16
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "export": true,
+      "visibility": true
+    },
+    "B_weapon": {
+      "uuid": "938c8cd8-77bb-50ad-9a10-0cb4c8941cb4",
+      "name": "ARMA • mover e girar pelo cabo",
+      "origin": [
+        5,
+        12,
+        -16
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "export": true,
+      "visibility": true
+    },
+    "B_sprite": {
+      "uuid": "05d04a15-b3b9-5c02-aff8-a77fe8a11b2c",
+      "name": "Visual da arma (preservar proporções)",
+      "origin": [
+        5,
+        12,
+        -16
+      ],
+      "rotation": [
+        0,
+        0,
+        45
+      ],
+      "export": true,
+      "visibility": true
+    }
+  },
+  "animations": {
+    "59af92ae-22ae-5580-b79b-019ea220cea5": {
+      "label": "01 • CRUZAMENTO — ajustar os dois",
+      "key": "lock_two_handed",
+      "roles": {
+        "A": "lock_two_handed",
+        "B": "lock_two_handed_opponent"
+      },
+      "length": 1
+    },
+    "0b43e529-f188-5133-bd98-edf35eb66b32": {
+      "label": "02 • REPOUSO — como segura a arma",
+      "key": "idle_two_handed",
+      "roles": {
+        "A": "idle_two_handed",
+        "B": "idle_two_handed_opponent"
+      },
+      "length": 1
+    },
+    "1b66c968-265d-5fe9-b045-433c24227f78": {
+      "label": "03 • BLOQUEIO / PARRY — referência",
+      "key": "reference_guard_two_handed",
+      "roles": {
+        "A": "reference_guard_two_handed",
+        "B": "reference_guard_two_handed_opponent"
+      },
+      "length": 1
+    },
+    "55df24e4-3ffd-545d-bba3-4f30712a129d": {
+      "label": "04 • RECUO — perde a disputa",
+      "key": "stagger_two_handed",
+      "roles": {
+        "A": "stagger_two_handed",
+        "B": "stagger_two_handed_opponent"
+      },
+      "length": 1
+    },
+    "c887077d-916e-5d2d-8bfe-516f07106b78": {
+      "label": "05 • CARREGAR SALTO",
+      "key": "charge_two_handed",
+      "roles": {
+        "A": "charge_two_handed",
+        "B": "charge_two_handed_opponent"
+      },
+      "length": 1
+    },
+    "09dfc47b-72e4-5bcd-a88b-c2998c9af207": {
+      "label": "06 • SUBIDA — arma levantada",
+      "key": "rise_two_handed",
+      "roles": {
+        "A": "rise_two_handed",
+        "B": "rise_two_handed_opponent"
+      },
+      "length": 1
+    },
+    "864d6ea4-e7a0-5fae-8cf2-bed243e7139c": {
+      "label": "07 • MERGULHO — ataque para baixo",
+      "key": "plunge_two_handed",
+      "roles": {
+        "A": "plunge_two_handed",
+        "B": "plunge_two_handed_opponent"
+      },
+      "length": 0.4
+    },
+    "e7c9f74d-a3d5-5c86-b4b6-4d885f697e31": {
+      "label": "08 • POUSO — fim do impacto",
+      "key": "recovery_two_handed",
+      "roles": {
+        "A": "recovery_two_handed",
+        "B": "recovery_two_handed_opponent"
+      },
+      "length": 0.6
+    }
+  },
+  "referenceOnly": false,
+  "unitsPerBlock": 16,
+  "initialCenterDistance": 2,
+  "guardReferenceOnly": true
+}

@@ -79,6 +79,7 @@ public final class BeastWorld {
     private final Map<UUID, Encounter> encounters = new HashMap<>();
     private final ConcurrentLinkedQueue<Runnable> pending = new ConcurrentLinkedQueue<>();
     private final dev.aetherfall.lwe.build.Rebuilder rebuilder;
+    private final dev.aetherfall.lwe.magic.CityWard cityWard;
 
     /** Uma fera atacando uma vila agora (não vai para o save: se o servidor cair no meio, o ataque só não é contado). */
     static final class Encounter {
@@ -115,6 +116,7 @@ public final class BeastWorld {
             return done;
         });
         scheduler.register("livingworld:beast-watch", 20, 31, this::watch);
+        this.cityWard = new dev.aetherfall.lwe.magic.CityWard(server, sim, scheduler); // barreira arcana (opcional)
         this.rebuilder = new dev.aetherfall.lwe.build.Rebuilder(server, sim, threats, scheduler,
                 s -> !BeastConfig.rebuild() || encounters.containsKey(s.id()));
         sim.bus().subscribe(BeastEvents.Raided.class, e -> announce(e.raid()));
@@ -128,6 +130,7 @@ public final class BeastWorld {
     public static Optional<BeastWorld> get() { return Optional.ofNullable(instance); }
     public ThreatService threats() { return threats; }
     public dev.aetherfall.lwe.build.Rebuilder rebuilder() { return rebuilder; }
+    public dev.aetherfall.lwe.magic.CityWard cityWard() { return cityWard; }
     public WorldSim sim() { return sim; }
 
     // ------------------------------------------------------------------ ligação com o mod

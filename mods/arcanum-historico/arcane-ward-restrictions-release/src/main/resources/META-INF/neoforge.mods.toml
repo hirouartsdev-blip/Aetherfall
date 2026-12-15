@@ -1,0 +1,45 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="All Rights Reserved"
+[[mods]]
+modId="arcane_ward"
+version="${version}"
+displayName="Totem de Proteção Arcana"
+authors="Alan"
+description='''Mana-powered base protection and a mana transfer spell for Iron's Spellbooks.'''
+[[dependencies.arcane_ward]]
+modId="minecraft"
+type="required"
+versionRange="[1.21.1,1.21.2)"
+ordering="NONE"
+side="BOTH"
+[[mixins]]
+config="arcane_ward.mixins.json"
+[[mixins]]
+config="arcane_ward.spell.mixins.json"
+[[dependencies.arcane_ward]]
+modId="neoforge"
+type="required"
+versionRange="[21.1.257,)"
+ordering="NONE"
+side="BOTH"
+[[dependencies.arcane_ward]]
+modId="irons_spellbooks"
+type="required"
+versionRange="[1.21.1-3.16.3,1.21.1-3.17)"
+ordering="AFTER"
+side="BOTH"
+
+[[dependencies.arcane_ward]]
+modId="jei"
+type="optional"
+versionRange="[19.51,20)"
+ordering="AFTER"
+side="CLIENT"
+
+[[dependencies.arcane_ward]]
+modId="irons_restrictions"
+type="optional"
+versionRange="[1.21.1-5.2.0,1.21.1-5.3)"
+ordering="AFTER"
+side="BOTH"

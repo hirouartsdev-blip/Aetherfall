@@ -1,0 +1,123 @@
+{
+  "nativeFramebuffer": true,
+  "profile": "D:\\ALTERAÇÕES DE MODS\\mine magic\\arcanum-combat-clash\\runs\\clash-qa",
+  "fixtureInput": "Native Minecraft startAttack invoker for combat and plunge; clash pulses and jump hold/release use actual client-to-server channels. Does not prove physical keyboard input.",
+  "images": [
+    {
+      "name": "baseline-first-person",
+      "camera": "FIRST_PERSON",
+      "conditionObserved": true,
+      "serverPhase": "BASELINE",
+      "playerTicks": 101,
+      "clashClientLocked": false,
+      "slamClientPhase": 0,
+      "path": "D:\\ALTERAÇÕES DE MODS\\mine magic\\arcanum-combat-clash\\runs\\clash-qa\\validation\\combat-clash\\baseline-first-person.png"
+    },
+    {
+      "name": "jump-charging-third-person-front",
+      "camera": "THIRD_PERSON_FRONT",
+      "conditionObserved": true,
+      "serverPhase": "JUMP",
+      "playerTicks": 197,
+      "clashClientLocked": false,
+      "slamClientPhase": 4,
+      "path": "D:\\ALTERAÇÕES DE MODS\\mine magic\\arcanum-combat-clash\\runs\\clash-qa\\validation\\combat-clash\\jump-charging-third-person-front.png"
+    },
+    {
+      "name": "jump-flight-third-person-front",
+      "camera": "THIRD_PERSON_FRONT",
+      "conditionObserved": true,
+      "serverPhase": "JUMP",
+      "playerTicks": 219,
+      "clashClientLocked": false,
+      "slamClientPhase": 1,
+      "path": "D:\\ALTERAÇÕES DE MODS\\mine magic\\arcanum-combat-clash\\runs\\clash-qa\\validation\\combat-clash\\jump-flight-third-person-front.png"
+    },
+    {
+      "name": "slam-rising-third-person",
+      "camera": "THIRD_PERSON_FRONT",
+      "conditionObserved": true,
+      "serverPhase": "SLAM",
+      "playerTicks": 419,
+      "clashClientLocked": false,
+      "slamClientPhase": 1,
+      "path": "D:\\ALTERAÇÕES DE MODS\\mine magic\\arcanum-combat-clash\\runs\\clash-qa\\validation\\combat-clash\\slam-rising-third-person.png"
+    },
+    {
+      "name": "idle-heavy-third-person-front",
+      "camera": "THIRD_PERSON_FRONT",
+      "conditionObserved": true,
+      "serverPhase": "DONE",
+      "playerTicks": 460,
+      "clashClientLocked": false,
+      "slamClientPhase": 0,
+      "weaponId": "simplyswords:arcanethyst",
+      "weaponStyle": "HEAVY",
+      "poseKind": "HEAVY",
+      "onGround": true,
+      "inventorySettledClientTicks": 10,
+      "path": "D:\\ALTERAÇÕES DE MODS\\mine magic\\arcanum-combat-clash\\runs\\clash-qa\\validation\\combat-clash\\idle-heavy-third-person-front.png"
+    },
+    {
+      "name": "idle-rapier-third-person-front",
+      "camera": "THIRD_PERSON_FRONT",
+      "conditionObserved": true,
+      "serverPhase": "DONE",
+      "playerTicks": 473,
+      "clashClientLocked": false,
+      "slamClientPhase": 0,
+      "weaponId": "simplyswords:bramblethorn",
+      "weaponStyle": "RAPIER",
+      "poseKind": "RAPIER",
+      "onGround": true,
+      "inventorySettledClientTicks": 10,
+      "path": "D:\\ALTERAÇÕES DE MODS\\mine magic\\arcanum-combat-clash\\runs\\clash-qa\\validation\\combat-clash\\idle-rapier-third-person-front.png"
+    },
+    {
+      "name": "idle-one-handed-third-person-front",
+      "camera": "THIRD_PERSON_FRONT",
+      "conditionObserved": true,
+      "serverPhase": "DONE",
+      "playerTicks": 486,
+      "clashClientLocked": false,
+      "slamClientPhase": 0,
+      "weaponId": "minecraft:diamond_sword",
+      "weaponStyle": "ONE_HANDED",
+      "poseKind": "ONE_HANDED",
+      "onGround": true,
+      "inventorySettledClientTicks": 10,
+      "path": "D:\\ALTERAÇÕES DE MODS\\mine magic\\arcanum-combat-clash\\runs\\clash-qa\\validation\\combat-clash\\idle-one-handed-third-person-front.png"
+    }
+  ],
+  "nativeAttackAttempts": 3,
+  "lastStartAttackReturned": false,
+  "networkBackwardJumpReleased": true,
+  "clientJumpFlightSnapshot": true,
+  "networkVerticalJumpReleased": true,
+  "clientSlamRisingSnapshot": true,
+  "nativePlungeAttackInvoked": true,
+  "plungeStartAttackReturned": false,
+  "plungeClientPitch": 80.0,
+  "plungeWindowActive": true,
+  "idleStanceSelections": [
+    {
+      "itemId": "simplyswords:arcanethyst",
+      "selection": "Sorted SimplySwords registry entries filtered by resolved WeaponStyles",
+      "style": "HEAVY"
+    },
+    {
+      "itemId": "simplyswords:bramblethorn",
+      "selection": "Sorted SimplySwords registry entries filtered by resolved WeaponStyles",
+      "style": "RAPIER"
+    },
+    {
+      "itemId": "minecraft:diamond_sword",
+      "selection": "Verified vanilla diamond sword",
+      "style": "ONE_HANDED"
+    }
+  ],
+  "result": "SERVER_COMPLETE",
+  "requiredClashImagesCaptured": false,
+  "impactImageCaptured": false,
+  "requiredIdleStanceImagesCaptured": true
+}

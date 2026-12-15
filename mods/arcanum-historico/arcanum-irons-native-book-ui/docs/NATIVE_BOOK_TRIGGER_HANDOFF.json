@@ -1,0 +1,68 @@
+{
+  "status": "COMPILED_AND_FROZEN",
+  "branch": "codex/native-book-ui",
+  "baselineCommit": "bb58cb0",
+  "worktree": "D:\\ALTERAÇÕES DE MODS\\mine magic\\arcanum-irons-native-book-ui",
+  "productionFiles": [
+    {
+      "path": "src/main/java/dev/arcanum/irons/grimoire/NativeBookEditorTrigger.java",
+      "sha256": "2DACE5C6166F33BE2C970D0B90A68C707E0BC102081F7B8CC92951CF5935285B",
+      "bytes": 2487
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/client/grimoire/GrimoireClientEntry.java",
+      "sha256": "D9B2924B418EACEA65D306499DC89823C6815DEEAA797CD76BC0BC68C5BB5EB2",
+      "bytes": 4905
+    }
+  ],
+  "integration": [
+    "Copy new common NativeBookEditorTrigger.java",
+    "Merge the two-line Entry import/callback patch; do not replace Screen/Session or other owners changes",
+    "Common ArcanumCore imports NativeBookEditorTrigger and calls NativeBookEditorTrigger.register() once on BOTH distributions",
+    "Existing CLIENT GrimoireClientEntry.register installs OPEN_EDITOR callback; the existing optional key remains unbound/generic",
+    "Native held-book backend selects main hand, off hand, then Curios0; integrate its authoritative native-ID support separately before shipping this trigger"
+  ],
+  "behavior": [
+    "Shift + right click in air with an ISpellbook consumes the interaction on client and server, preventing Curios equip-from-use from changing the book during OPEN",
+    "Only the client executes GrimoireClientEntry.open through Runnable callback; dedicated server does not load screen classes",
+    "Existing arcanum:grimoire is excluded because its item already opens the editor",
+    "Off-hand attempt is consumed without a second OPEN when main hand already holds a spellbook",
+    "ISpellbook marker excludes scrolls; no cast,cost,mana,cooldown,item/container writes or packet replacement",
+    "Server remains authority for actual book/session/pages, editable descriptors and quoted cost"
+  ],
+  "preservation": [
+    "Screen and Session have no Git source diff against frozen UI baseline",
+    "Worktree checkout may normalize line endings; only these two files/hunks are exported",
+    "Book pages remain complete/canonical; no player-unlock catalog, logical ordering or index/slot swaps implemented"
+  ],
+  "validation": {
+    "compileJava": "PASS",
+    "jar": "PASS",
+    "elapsedSeconds": 38,
+    "contracts": "Separate ignored snapshot used only to compile unchanged network/state API, excluded from JAR",
+    "minecraftRun": false,
+    "automatedTestsRun": false,
+    "profileModified": false,
+    "reviewJar": {
+      "path": "D:\\ALTERAÇÕES DE MODS\\mine magic\\arcanum-irons-native-book-ui\\build\\libs\\arcanum_irons_grimoire_ui_review-1.21.1-ui-review.jar",
+      "sha256": "2AF288C60A2618F603AE5E25F12C7E60D07212D9B03E96073366041C5D284D31",
+      "bytes": 25174,
+      "purpose": "Compile-only library, not an installable addon"
+    }
+  },
+  "limitations": [
+    "Runtime input handling, server cancellation and reopen persistence require actual Minecraft validation",
+    "This trigger alone does not enable tuning of irons_spellbooks:fireball; native backend/catalog/cast bridge are separate prerequisites",
+    "The native spell/scroll casting pipeline and costs are not implemented or changed here",
+    "RightClickBlock/lectern interactions are preserved; this hook is the item use in air",
+    "Player catalog/order is a proposal awaiting server contract; it is not delivered as functioning UI"
+  ],
+  "manualTest": [
+    "After common+client registrations and native backend integration, hold original Iron book in main hand and Shift+right click in air",
+    "Confirm one OPEN and no automatic Curios equip/move of the held book; repeat with off hand while main hand is not a book",
+    "Hold books in both hands: edit main-hand book and do not open a second session",
+    "Existing Arcanum book and assignable editor key retain their existing behavior",
+    "Native scroll Shift-use retains normal Iron behavior and does not open this editor",
+    "Edit a supported real spell; wait for SAVED, close/reopen and verify by book/spell; native mana/cost tests belong to bridge owner"
+  ]
+}

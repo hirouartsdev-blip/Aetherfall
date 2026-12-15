@@ -1,0 +1,152 @@
+{
+  "source": "Aetherfall 2.0 installed JARs and local Better Combat fallback config; static audit, not live registry execution",
+  "jar_attribute_definitions": 833,
+  "sword_tag_individual_items": 722,
+  "allow_ids": 26,
+  "two_hand_ids": 21,
+  "deny_ids": 250,
+  "deny_ids_with_item_models": 239,
+  "allow_deny_overlap": [],
+  "cases": [
+    {
+      "item": "minecraft:iron_sword",
+      "category": "sword",
+      "combat_two_handed": false,
+      "guard_eligible": true,
+      "guard_two_handed": true
+    },
+    {
+      "item": "minecraft:mace",
+      "category": "mace",
+      "combat_two_handed": false,
+      "guard_eligible": false,
+      "guard_two_handed": false
+    },
+    {
+      "item": "better_weaponry:iron_hammer",
+      "category": "hammer",
+      "combat_two_handed": true,
+      "guard_eligible": false,
+      "guard_two_handed": false
+    },
+    {
+      "item": "expanded_combat:iron_great_hammer",
+      "category": "hammer",
+      "combat_two_handed": true,
+      "guard_eligible": false,
+      "guard_two_handed": false
+    },
+    {
+      "item": "expanded_combat:iron_battle_staff",
+      "category": "battlestaff",
+      "combat_two_handed": true,
+      "guard_eligible": false,
+      "guard_two_handed": false
+    },
+    {
+      "item": "better_weaponry:iron_broadsword",
+      "category": "battlestaff",
+      "combat_two_handed": true,
+      "guard_eligible": true,
+      "guard_two_handed": true
+    },
+    {
+      "item": "better_weaponry:iron_claymore",
+      "category": "claymore",
+      "combat_two_handed": true,
+      "guard_eligible": true,
+      "guard_two_handed": true
+    },
+    {
+      "item": "better_weaponry:iron_katana",
+      "category": "katana",
+      "combat_two_handed": true,
+      "guard_eligible": true,
+      "guard_two_handed": true
+    },
+    {
+      "item": "simplyswords:iron_greathammer",
+      "category": "greathammer",
+      "combat_two_handed": true,
+      "guard_eligible": false,
+      "guard_two_handed": false
+    },
+    {
+      "item": "simplyswords:iron_greataxe",
+      "category": "greataxe",
+      "combat_two_handed": true,
+      "guard_eligible": false,
+      "guard_two_handed": false
+    },
+    {
+      "item": "simplyswords:iron_longsword",
+      "category": "sword",
+      "combat_two_handed": false,
+      "guard_eligible": true,
+      "guard_two_handed": true
+    },
+    {
+      "item": "simplyswords:iron_claymore",
+      "category": "claymore",
+      "combat_two_handed": true,
+      "guard_eligible": true,
+      "guard_two_handed": true
+    },
+    {
+      "item": "simplyswords:iron_katana",
+      "category": "katana",
+      "combat_two_handed": true,
+      "guard_eligible": true,
+      "guard_two_handed": true
+    },
+    {
+      "item": "simplyswords:iron_cutlass",
+      "category": "sickle",
+      "combat_two_handed": false,
+      "guard_eligible": true,
+      "guard_two_handed": false
+    },
+    {
+      "item": "simplyswords:iron_twinblade",
+      "category": "battlestaff",
+      "combat_two_handed": true,
+      "guard_eligible": true,
+      "guard_two_handed": true
+    },
+    {
+      "item": "simplyswords:dreadtide",
+      "category": "battlestaff",
+      "combat_two_handed": true,
+      "guard_eligible": true,
+      "guard_two_handed": true
+    },
+    {
+      "item": "simplyswords:iron_rapier",
+      "category": "rapier",
+      "combat_two_handed": false,
+      "guard_eligible": true,
+      "guard_two_handed": false
+    },
+    {
+      "item": "runic_arsenal:iron_dragonslayer",
+      "category": "dragonslayer",
+      "combat_two_handed": true,
+      "guard_eligible": true,
+      "guard_two_handed": true
+    },
+    {
+      "item": "irons_spellbooks:spellbreaker",
+      "category": "spellbreaker",
+      "combat_two_handed": true,
+      "guard_eligible": true,
+      "guard_two_handed": true
+    },
+    {
+      "item": "irons_spellbooks:truthseeker",
+      "category": "truthseeker",
+      "combat_two_handed": true,
+      "guard_eligible": true,
+      "guard_two_handed": true
+    }
+  ]
+}

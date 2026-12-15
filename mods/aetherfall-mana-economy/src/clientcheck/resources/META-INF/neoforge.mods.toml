@@ -1,0 +1,14 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="All Rights Reserved"
+[[mods]]
+modId="aetherfall_mana_clientcheck"
+version="1.0.0-test-only"
+displayName="Aetherfall Mana Client Acceptance (test only)"
+description="Isolated test addon, excluded from every production JAR."
+[[dependencies.aetherfall_mana_clientcheck]]
+modId="aetherfall_mana"
+type="required"
+versionRange="[1.21.1-0.1.0,1.21.1-0.2.0)"
+ordering="AFTER"
+side="CLIENT"

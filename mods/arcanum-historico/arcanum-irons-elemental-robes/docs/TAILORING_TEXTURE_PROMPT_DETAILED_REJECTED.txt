@@ -1,0 +1,16 @@
+Built-in image_gen tool; generated 2026-10-13.
+Image source: inspection/reference-tailoring/imagegen-tailoring-source.png
+Production asset: src/main/resources/assets/arcanum/textures/models/armor/elemental_tailoring.png
+Import: 96x96 nearest-neighbor scale and grayscale mode conversion only.
+
+Use case: stylized-concept
+Asset type: ACTUAL GAME TEXTURE ATLAS, flat unlit grayscale pixel art, to UV-map voxel wizard robes in Minecraft. NOT a character preview, NOT clothing illustrations.
+Input images: two reference images supplied, STYLE REFERENCES ONLY. Derive the fine tasteful pixelated cloth surface, narrow embroideries and robe trims from those images.
+Generate one square image, EXACTLY a regular 4 by 4 grid of sixteen equally sized seamlessly abutting square texture swatches. Each square fills its entire cell; no gutters, no grid lines, no margins, no frames, no text or labels.
+Render as authentic pixel art with a 96 by 96 logical pixel grid (each tile 24 by 24 chunky visible pixels), nearest neighbor enlargement. NO anti-aliasing. ONLY NEUTRAL GRAYSCALE: white, light gray, medium gray, subtle dark gray. No color. Most pixels bright neutral (gray levels 175-255) because the game multiplies cloth dyes. No black background. Full opaque texture.
+Tile order left to right top to bottom:
+row1: (1) plain robe cloth, sparse softly stepped pixel shading, no regular checkerboard (2) gently shaded long vertical cloth folds, three broad folds, subtle contrast (3) soft leather grain with a few pixel seams (4) soft linen, quiet subtle pixel blocks.
+row2: (5) vertical ornamental embroidery strip, centered slim white braid and small spaced lozenges on pale gray cloth, vertical symmetrical (6) horizontal ornamental band, slim white braid across center (7) stylized large diamond embroidery motif centered on light cloth (8) subtle speckled fine cloth, sparse pixels.
+row3: (9) sparse fine chainmail pattern, lightgray (10) small abstract arcane rune embroidery, pale neutral ground (11) elegant angular vine brocade pixel pattern, low contrast (12) scalloped scale-like stitch pattern in cloth, lightgray.
+row4: (13) geometric frosted crystalline facets, palegray (14) brushed faceted polished metal, white highlights, not a full gem (15) ivory bone surface texture, grayscale only (16) neutral plain smooth white-gray with a few subtle pixel variations.
+Keep motifs pixelated and purposeful, clean hand-authored Minecraft mod textile art, not white noise. No perspective, no shadows cast onto background, no decoration extending between tiles. Entire image is usable texture. All cells evenly sized and edge aligned.

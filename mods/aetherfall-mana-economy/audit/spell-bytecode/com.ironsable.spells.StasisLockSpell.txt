@@ -1,0 +1,393 @@
+Compiled from "StasisLockSpell.java"
+public class com.ironsable.spells.StasisLockSpell extends io.redspace.ironsspellbooks.api.spells.AbstractSpell {
+  private static final net.minecraft.resources.ResourceLocation SPELL_ID;
+
+  private static final double BASE_REACH;
+
+  private static final double REACH_PER_LEVEL;
+
+  private static final double LINEAR_DRAG;
+
+  private static final double ANGULAR_DRAG;
+
+  private static final double LEVITATION;
+
+  private static final double VIEW_DISTANCE;
+
+  private static final double MOTES_PER_AREA;
+
+  private static final int MIN_MOTES;
+
+  private static final int MAX_MOTES;
+
+  private static final double MOTES_PER_SPEED;
+
+  private static final int FACES;
+
+  private static final double FACE_SPREAD;
+
+  private static final double FACE_THICKNESS;
+
+  private static final double HALO_MARGIN;
+
+  private final io.redspace.ironsspellbooks.api.config.DefaultConfig defaultConfig;
+
+  public com.ironsable.spells.StasisLockSpell();
+    Code:
+       0: aload_0
+       1: invokespecial #1                  // Method io/redspace/ironsspellbooks/api/spells/AbstractSpell."<init>":()V
+       4: aload_0
+       5: new           #7                  // class io/redspace/ironsspellbooks/api/config/DefaultConfig
+       8: dup
+       9: invokespecial #9                  // Method io/redspace/ironsspellbooks/api/config/DefaultConfig."<init>":()V
+      12: getstatic     #10                 // Field io/redspace/ironsspellbooks/api/spells/SpellRarity.RARE:Lio/redspace/ironsspellbooks/api/spells/SpellRarity;
+      15: invokevirtual #16                 // Method io/redspace/ironsspellbooks/api/config/DefaultConfig.setMinRarity:(Lio/redspace/ironsspellbooks/api/spells/SpellRarity;)Lio/redspace/ironsspellbooks/api/config/DefaultConfig;
+      18: getstatic     #20                 // Field io/redspace/ironsspellbooks/api/registry/SchoolRegistry.ENDER_RESOURCE:Lnet/minecraft/resources/ResourceLocation;
+      21: invokevirtual #26                 // Method io/redspace/ironsspellbooks/api/config/DefaultConfig.setSchoolResource:(Lnet/minecraft/resources/ResourceLocation;)Lio/redspace/ironsspellbooks/api/config/DefaultConfig;
+      24: bipush        6
+      26: invokevirtual #30                 // Method io/redspace/ironsspellbooks/api/config/DefaultConfig.setMaxLevel:(I)Lio/redspace/ironsspellbooks/api/config/DefaultConfig;
+      29: ldc2_w        #34                 // double 18.0d
+      32: invokevirtual #36                 // Method io/redspace/ironsspellbooks/api/config/DefaultConfig.setCooldownSeconds:(D)Lio/redspace/ironsspellbooks/api/config/DefaultConfig;
+      35: invokevirtual #40                 // Method io/redspace/ironsspellbooks/api/config/DefaultConfig.build:()Lio/redspace/ironsspellbooks/api/config/DefaultConfig;
+      38: putfield      #44                 // Field defaultConfig:Lio/redspace/ironsspellbooks/api/config/DefaultConfig;
+      41: aload_0
+      42: bipush        6
+      44: putfield      #50                 // Field manaCostPerLevel:I
+      47: aload_0
+      48: bipush        6
+      50: putfield      #54                 // Field baseSpellPower:I
+      53: aload_0
+      54: iconst_2
+      55: putfield      #57                 // Field spellPowerPerLevel:I
+      58: aload_0
+      59: bipush        70
+      61: putfield      #60                 // Field castTime:I
+      64: aload_0
+      65: bipush        45
+      67: putfield      #63                 // Field baseManaCost:I
+      70: return
+
+  public net.minecraft.resources.ResourceLocation getSpellResource();
+    Code:
+       0: getstatic     #66                 // Field SPELL_ID:Lnet/minecraft/resources/ResourceLocation;
+       3: areturn
+
+  public io.redspace.ironsspellbooks.api.config.DefaultConfig getDefaultConfig();
+    Code:
+       0: aload_0
+       1: getfield      #44                 // Field defaultConfig:Lio/redspace/ironsspellbooks/api/config/DefaultConfig;
+       4: areturn
+
+  public io.redspace.ironsspellbooks.api.spells.CastType getCastType();
+    Code:
+       0: getstatic     #69                 // Field io/redspace/ironsspellbooks/api/spells/CastType.CONTINUOUS:Lio/redspace/ironsspellbooks/api/spells/CastType;
+       3: areturn
+
+  public void onServerCastTick(net.minecraft.world.level.Level, int, net.minecraft.world.entity.LivingEntity, io.redspace.ironsspellbooks.api.magic.MagicData);
+    Code:
+       0: aload_1
+       1: instanceof    #75                 // class net/minecraft/server/level/ServerLevel
+       4: ifeq          172
+       7: aload_1
+       8: checkcast     #75                 // class net/minecraft/server/level/ServerLevel
+      11: astore        5
+      13: aload_3
+      14: invokevirtual #77                 // Method net/minecraft/world/entity/LivingEntity.getEyePosition:()Lnet/minecraft/world/phys/Vec3;
+      17: astore        6
+      19: aload_3
+      20: invokevirtual #83                 // Method net/minecraft/world/entity/LivingEntity.getLookAngle:()Lnet/minecraft/world/phys/Vec3;
+      23: invokevirtual #86                 // Method net/minecraft/world/phys/Vec3.normalize:()Lnet/minecraft/world/phys/Vec3;
+      26: astore        7
+      28: ldc2_w        #91                 // double 40.0d
+      31: ldc2_w        #93                 // double 15.0d
+      34: iload_2
+      35: iconst_1
+      36: isub
+      37: i2d
+      38: dmul
+      39: dadd
+      40: dstore        8
+      42: aload         5
+      44: aload         6
+      46: aload         7
+      48: dload         8
+      50: invokestatic  #95                 // Method com/ironsable/core/PhysicsMagic.raycastBody:(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/phys/Vec3;Lnet/minecraft/world/phys/Vec3;D)Lcom/ironsable/core/PhysicsMagic$RayHit;
+      53: astore        10
+      55: aload         10
+      57: ifnull        172
+      60: aload         10
+      62: invokevirtual #101                // Method com/ironsable/core/PhysicsMagic$RayHit.body:()Ldev/ryanhcode/sable/sublevel/ServerSubLevel;
+      65: invokestatic  #107                // Method com/ironsable/core/PhysicsMagic.linearSpeedOf:(Ldev/ryanhcode/sable/sublevel/ServerSubLevel;)D
+      68: dstore        11
+      70: aload         10
+      72: invokevirtual #101                // Method com/ironsable/core/PhysicsMagic$RayHit.body:()Ldev/ryanhcode/sable/sublevel/ServerSubLevel;
+      75: invokestatic  #111                // Method com/ironsable/core/PhysicsMagic.massOf:(Ldev/ryanhcode/sable/sublevel/ServerSubLevel;)D
+      78: dstore        13
+      80: aload         10
+      82: invokevirtual #101                // Method com/ironsable/core/PhysicsMagic$RayHit.body:()Ldev/ryanhcode/sable/sublevel/ServerSubLevel;
+      85: invokestatic  #114                // Method com/ironsable/core/PhysicsMagic.worldCenterOf:(Ldev/ryanhcode/sable/sublevel/ServerSubLevel;)Lnet/minecraft/world/phys/Vec3;
+      88: astore        15
+      90: aload         5
+      92: aload         10
+      94: invokevirtual #101                // Method com/ironsable/core/PhysicsMagic$RayHit.body:()Ldev/ryanhcode/sable/sublevel/ServerSubLevel;
+      97: aload         15
+      99: new           #87                 // class net/minecraft/world/phys/Vec3
+     102: dup
+     103: dconst_0
+     104: ldc2_w        #118                // double 0.03d
+     107: dload         13
+     109: dmul
+     110: dconst_0
+     111: invokespecial #120                // Method net/minecraft/world/phys/Vec3."<init>":(DDD)V
+     114: invokestatic  #123                // Method com/ironsable/core/PhysicsMagic.impulseOnBody:(Lnet/minecraft/server/level/ServerLevel;Ldev/ryanhcode/sable/sublevel/ServerSubLevel;Lnet/minecraft/world/phys/Vec3;Lnet/minecraft/world/phys/Vec3;)V
+     117: aload         5
+     119: aload         10
+     121: invokevirtual #101                // Method com/ironsable/core/PhysicsMagic$RayHit.body:()Ldev/ryanhcode/sable/sublevel/ServerSubLevel;
+     124: ldc2_w        #127                // double 0.5d
+     127: ldc2_w        #129                // double 0.4d
+     130: invokestatic  #131                // Method com/ironsable/core/PhysicsMagic.dampBody:(Lnet/minecraft/server/level/ServerLevel;Ldev/ryanhcode/sable/sublevel/ServerSubLevel;DD)V
+     133: aload         10
+     135: invokevirtual #101                // Method com/ironsable/core/PhysicsMagic$RayHit.body:()Ldev/ryanhcode/sable/sublevel/ServerSubLevel;
+     138: invokestatic  #135                // Method com/ironsable/core/PhysicsMagic.worldExtentOf:(Ldev/ryanhcode/sable/sublevel/ServerSubLevel;)Lnet/minecraft/world/phys/Vec3;
+     141: astore        16
+     143: aload_0
+     144: aload         5
+     146: aload         6
+     148: aload         10
+     150: invokevirtual #138                // Method com/ironsable/core/PhysicsMagic$RayHit.point:()Lnet/minecraft/world/phys/Vec3;
+     153: invokevirtual #141                // Method drawStasisLink:(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/phys/Vec3;Lnet/minecraft/world/phys/Vec3;)V
+     156: aload_0
+     157: aload         5
+     159: aload         15
+     161: aload         16
+     163: dload         11
+     165: ldc2_w        #127                // double 0.5d
+     168: dmul
+     169: invokevirtual #145                // Method drawStasisHalo:(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/phys/Vec3;Lnet/minecraft/world/phys/Vec3;D)V
+     172: aload_0
+     173: aload_1
+     174: iload_2
+     175: aload_3
+     176: aload         4
+     178: invokespecial #149                // Method io/redspace/ironsspellbooks/api/spells/AbstractSpell.onServerCastTick:(Lnet/minecraft/world/level/Level;ILnet/minecraft/world/entity/LivingEntity;Lio/redspace/ironsspellbooks/api/magic/MagicData;)V
+     181: return
+
+  private void drawStasisLink(net.minecraft.server.level.ServerLevel, net.minecraft.world.phys.Vec3, net.minecraft.world.phys.Vec3);
+    Code:
+       0: aload_3
+       1: aload_2
+       2: invokevirtual #153                // Method net/minecraft/world/phys/Vec3.subtract:(Lnet/minecraft/world/phys/Vec3;)Lnet/minecraft/world/phys/Vec3;
+       5: astore        4
+       7: aload         4
+       9: invokevirtual #157                // Method net/minecraft/world/phys/Vec3.length:()D
+      12: dstore        5
+      14: dload         5
+      16: ldc2_w        #161                // double 0.001d
+      19: dcmpg
+      20: ifge          24
+      23: return
+      24: ldc2_w        #163                // double 50.0d
+      27: ldc2_w        #165                // double 6.0d
+      30: dload         5
+      32: ldc2_w        #167                // double 0.8d
+      35: dmul
+      36: invokestatic  #169                // Method java/lang/Math.max:(DD)D
+      39: invokestatic  #175                // Method java/lang/Math.min:(DD)D
+      42: d2i
+      43: istore        7
+      45: iconst_0
+      46: istore        8
+      48: iload         8
+      50: iload         7
+      52: if_icmpgt     113
+      55: aload_2
+      56: aload         4
+      58: iload         8
+      60: i2d
+      61: iload         7
+      63: i2d
+      64: ddiv
+      65: invokevirtual #178                // Method net/minecraft/world/phys/Vec3.scale:(D)Lnet/minecraft/world/phys/Vec3;
+      68: invokevirtual #182                // Method net/minecraft/world/phys/Vec3.add:(Lnet/minecraft/world/phys/Vec3;)Lnet/minecraft/world/phys/Vec3;
+      71: astore        9
+      73: aload_0
+      74: aload_1
+      75: getstatic     #185                // Field net/minecraft/core/particles/ParticleTypes.REVERSE_PORTAL:Lnet/minecraft/core/particles/SimpleParticleType;
+      78: aload         9
+      80: getfield      #191                // Field net/minecraft/world/phys/Vec3.x:D
+      83: aload         9
+      85: getfield      #195                // Field net/minecraft/world/phys/Vec3.y:D
+      88: aload         9
+      90: getfield      #198                // Field net/minecraft/world/phys/Vec3.z:D
+      93: ldc2_w        #201                // double 0.05d
+      96: ldc2_w        #201                // double 0.05d
+      99: ldc2_w        #201                // double 0.05d
+     102: dconst_0
+     103: iconst_1
+     104: invokevirtual #203                // Method spark:(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/core/particles/ParticleOptions;DDDDDDDI)V
+     107: iinc          8, 1
+     110: goto          48
+     113: return
+
+  private void drawStasisHalo(net.minecraft.server.level.ServerLevel, net.minecraft.world.phys.Vec3, net.minecraft.world.phys.Vec3, double);
+    Code:
+       0: aload_3
+       1: getfield      #191                // Field net/minecraft/world/phys/Vec3.x:D
+       4: ldc2_w        #127                // double 0.5d
+       7: dmul
+       8: ldc2_w        #167                // double 0.8d
+      11: dadd
+      12: dstore        6
+      14: aload_3
+      15: getfield      #195                // Field net/minecraft/world/phys/Vec3.y:D
+      18: ldc2_w        #127                // double 0.5d
+      21: dmul
+      22: ldc2_w        #167                // double 0.8d
+      25: dadd
+      26: dstore        8
+      28: aload_3
+      29: getfield      #198                // Field net/minecraft/world/phys/Vec3.z:D
+      32: ldc2_w        #127                // double 0.5d
+      35: dmul
+      36: ldc2_w        #167                // double 0.8d
+      39: dadd
+      40: dstore        10
+      42: ldc2_w        #207                // double 8.0d
+      45: dload         6
+      47: dload         8
+      49: dmul
+      50: dload         8
+      52: dload         10
+      54: dmul
+      55: dadd
+      56: dload         10
+      58: dload         6
+      60: dmul
+      61: dadd
+      62: dmul
+      63: dstore        12
+      65: ldc2_w        #209                // long 80l
+      68: ldc2_w        #211                // long 12l
+      71: dload         12
+      73: ldc2_w        #213                // double 0.06d
+      76: dmul
+      77: dload         4
+      79: ldc2_w        #215                // double 60.0d
+      82: dmul
+      83: dadd
+      84: invokestatic  #217                // Method java/lang/Math.round:(D)J
+      87: invokestatic  #221                // Method java/lang/Math.max:(JJ)J
+      90: invokestatic  #224                // Method java/lang/Math.min:(JJ)J
+      93: l2i
+      94: istore        14
+      96: iconst_1
+      97: iload         14
+      99: bipush        6
+     101: idiv
+     102: invokestatic  #226                // Method java/lang/Math.max:(II)I
+     105: istore        15
+     107: iconst_m1
+     108: istore        16
+     110: iload         16
+     112: iconst_1
+     113: if_icmpgt     257
+     116: aload_0
+     117: aload_1
+     118: getstatic     #229                // Field net/minecraft/core/particles/ParticleTypes.WITCH:Lnet/minecraft/core/particles/SimpleParticleType;
+     121: aload_2
+     122: getfield      #191                // Field net/minecraft/world/phys/Vec3.x:D
+     125: iload         16
+     127: i2d
+     128: dload         6
+     130: dmul
+     131: dadd
+     132: aload_2
+     133: getfield      #195                // Field net/minecraft/world/phys/Vec3.y:D
+     136: aload_2
+     137: getfield      #198                // Field net/minecraft/world/phys/Vec3.z:D
+     140: ldc2_w        #232                // double 0.1d
+     143: dload         8
+     145: ldc2_w        #127                // double 0.5d
+     148: dmul
+     149: dload         10
+     151: ldc2_w        #127                // double 0.5d
+     154: dmul
+     155: dconst_0
+     156: iload         15
+     158: invokevirtual #203                // Method spark:(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/core/particles/ParticleOptions;DDDDDDDI)V
+     161: aload_0
+     162: aload_1
+     163: getstatic     #229                // Field net/minecraft/core/particles/ParticleTypes.WITCH:Lnet/minecraft/core/particles/SimpleParticleType;
+     166: aload_2
+     167: getfield      #191                // Field net/minecraft/world/phys/Vec3.x:D
+     170: aload_2
+     171: getfield      #195                // Field net/minecraft/world/phys/Vec3.y:D
+     174: iload         16
+     176: i2d
+     177: dload         8
+     179: dmul
+     180: dadd
+     181: aload_2
+     182: getfield      #198                // Field net/minecraft/world/phys/Vec3.z:D
+     185: dload         6
+     187: ldc2_w        #127                // double 0.5d
+     190: dmul
+     191: ldc2_w        #232                // double 0.1d
+     194: dload         10
+     196: ldc2_w        #127                // double 0.5d
+     199: dmul
+     200: dconst_0
+     201: iload         15
+     203: invokevirtual #203                // Method spark:(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/core/particles/ParticleOptions;DDDDDDDI)V
+     206: aload_0
+     207: aload_1
+     208: getstatic     #229                // Field net/minecraft/core/particles/ParticleTypes.WITCH:Lnet/minecraft/core/particles/SimpleParticleType;
+     211: aload_2
+     212: getfield      #191                // Field net/minecraft/world/phys/Vec3.x:D
+     215: aload_2
+     216: getfield      #195                // Field net/minecraft/world/phys/Vec3.y:D
+     219: aload_2
+     220: getfield      #198                // Field net/minecraft/world/phys/Vec3.z:D
+     223: iload         16
+     225: i2d
+     226: dload         10
+     228: dmul
+     229: dadd
+     230: dload         6
+     232: ldc2_w        #127                // double 0.5d
+     235: dmul
+     236: dload         8
+     238: ldc2_w        #127                // double 0.5d
+     241: dmul
+     242: ldc2_w        #232                // double 0.1d
+     245: dconst_0
+     246: iload         15
+     248: invokevirtual #203                // Method spark:(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/core/particles/ParticleOptions;DDDDDDDI)V
+     251: iinc          16, 2
+     254: goto          110
+     257: return
+
+  private void spark(net.minecraft.server.level.ServerLevel, net.minecraft.core.particles.ParticleOptions, double, double, double, double, double, double, double, int);
+    Code:
+       0: aload_1
+       1: aload_2
+       2: ldc2_w        #234                // double 200.0d
+       5: dload_3
+       6: dload         5
+       8: dload         7
+      10: dload         9
+      12: dload         11
+      14: dload         13
+      16: dload         15
+      18: iload         17
+      20: invokestatic  #236                // Method com/ironsable/core/FarParticles.emit:(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/core/particles/ParticleOptions;DDDDDDDDI)V
+      23: return
+
+  static {};
+    Code:
+       0: ldc           #244                // String ironsable
+       2: ldc           #246                // String stasis_lock
+       4: invokestatic  #248                // Method net/minecraft/resources/ResourceLocation.fromNamespaceAndPath:(Ljava/lang/String;Ljava/lang/String;)Lnet/minecraft/resources/ResourceLocation;
+       7: putstatic     #66                 // Field SPELL_ID:Lnet/minecraft/resources/ResourceLocation;
+      10: return
+}

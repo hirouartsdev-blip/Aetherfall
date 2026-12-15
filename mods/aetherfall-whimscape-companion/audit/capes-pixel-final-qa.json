@@ -1,0 +1,51 @@
+{
+  "generator": "built-in image_gen",
+  "prompts": "D:\\ALTERA\u00c7\u00d5ES DE MODS\\mine magic\\aetherfall-whimscape-companion\\generated\\capes-pixel\\prompts.json",
+  "electromancer_correction_prompt": "D:\\ALTERA\u00c7\u00d5ES DE MODS\\mine magic\\aetherfall-whimscape-companion\\generated\\capes-pixel\\electromancer-v2-prompt.txt",
+  "assets": [
+    {
+      "id": "pyromancer_cape",
+      "source": "D:\\ALTERA\u00c7\u00d5ES DE MODS\\mine magic\\aetherfall-whimscape-companion\\generated\\capes-pixel\\pyromancer_cape-final.png",
+      "sha256": "8031d7c0b7c631753bad9c78f2be788413005654544713f66e70167390f6e9a8",
+      "original": "D:\\ALTERA\u00c7\u00d5ES DE MODS\\mine magic\\aetherfall-whimscape-companion\\references\\irons-armor\\pyromancer_cape.png",
+      "original_sha256": "e5f1167a7fb37fae6ec4282f565676d52fedc010c10e3957916548d53832555c",
+      "dimensions": [
+        64,
+        32
+      ],
+      "alpha_byte_identical": true,
+      "visible_pixels": 296,
+      "magenta_marker_pixels": 0,
+      "protected_rects": [],
+      "preview": "D:\\ALTERA\u00c7\u00d5ES DE MODS\\mine magic\\aetherfall-whimscape-companion\\preview\\catalog\\reviews\\pyromancer-cape.pyromancer_cape-final.png",
+      "visual_review": "Front, back three-quarter, side, and back inspected in neutral static pose. Flat blocky shading and palette match corresponding redesigned body; native silhouette preserved.",
+      "runtime_tested": false,
+      "cape_motion_tested": false,
+      "shader_tested": false
+    },
+    {
+      "id": "electromancer_cape",
+      "source": "D:\\ALTERA\u00c7\u00d5ES DE MODS\\mine magic\\aetherfall-whimscape-companion\\generated\\capes-pixel\\electromancer_cape-final.png",
+      "sha256": "a31397ed4de2b56e23010dfa756da3b96807d1606a7317b91c13ac6a0b1504e9",
+      "original": "D:\\ALTERA\u00c7\u00d5ES DE MODS\\mine magic\\aetherfall-whimscape-companion\\references\\irons-armor\\electromancer_cape.png",
+      "original_sha256": "b0f39babc828e69089100e54a04a08459a961dc39080b9d2a9a2289c2f0d64e2",
+      "dimensions": [
+        64,
+        32
+      ],
+      "alpha_byte_identical": true,
+      "visible_pixels": 396,
+      "magenta_marker_pixels": 0,
+      "protected_rects": [],
+      "preview": "D:\\ALTERA\u00c7\u00d5ES DE MODS\\mine magic\\aetherfall-whimscape-companion\\preview\\catalog\\reviews\\electromancer-cape.electromancer_cape-final.png",
+      "visual_review": "Front, back three-quarter, side, and back inspected in neutral static pose. Flat blocky shading and palette match corresponding redesigned body; native silhouette preserved.",
+      "runtime_tested": false,
+      "cape_motion_tested": false,
+      "shader_tested": false
+    }
+  ],
+  "registration_note": "Electromancer v2 single continuous rectangle registered from raw [0,0,600,452] to native [0,0,22,18] using nearest-neighbor. No palette filtering. Original alpha then restored.",
+  "pyromancer_note": "Full canvas nearest-neighbor downsample to64x32, original alpha restored;10 missing edge RGB pixels recovered from native source.",
+  "electromancer_note": "No missing native pixels after rectangle registration.",
+  "profile_mutated": false
+}

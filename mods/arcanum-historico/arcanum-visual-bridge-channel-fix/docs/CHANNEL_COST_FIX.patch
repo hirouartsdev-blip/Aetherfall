@@ -1,0 +1,107 @@
+diff --git a/src/main/java/dev/arcanum/visualbridge/sustained/SustainedController.java b/src/main/java/dev/arcanum/visualbridge/sustained/SustainedController.java
+index cf0315a..b4a481a 100644
+--- a/src/main/java/dev/arcanum/visualbridge/sustained/SustainedController.java
++++ b/src/main/java/dev/arcanum/visualbridge/sustained/SustainedController.java
+@@ -1,5 +1,6 @@
+ package dev.arcanum.visualbridge.sustained;
+ 
++import com.hollingsworth.arsnouveau.api.event.SpellCostCalcEvent;
+ import com.hollingsworth.arsnouveau.api.registry.GlyphRegistry;
+ import com.hollingsworth.arsnouveau.api.registry.SpellCasterRegistry;
+ import com.hollingsworth.arsnouveau.api.spell.Spell;
+@@ -51,6 +52,7 @@ import java.util.List;
+ import java.util.Map;
+ import java.util.Set;
+ import java.util.UUID;
++import java.util.WeakHashMap;
+ 
+ /** Main-thread, server-owned sustained spells. No client target or radius is trusted. */
+ public final class SustainedController {
+@@ -79,6 +81,8 @@ public final class SustainedController {
+ 
+     private static final int HEARTBEAT_TIMEOUT = 30;
+     private static final Map<UUID, Channel> CHANNELS = new HashMap<>();
++    // Only the exact native cast that created a channel may skip its one-time Ars expenditure.
++    private static final Map<SpellContext, UUID> CONVERTED_NATIVE_CASTS = new WeakHashMap<>();
+     private static final Map<UUID, Reflection> REFLECTIONS = new HashMap<>();
+     private static final Set<UUID> DIMENSION_RELEASE_REQUIRED = new HashSet<>();
+     private static final Comparator<Channel> CHANNEL_ORDER = Comparator.comparing(channel -> channel.owner.getUUID());
+@@ -120,15 +124,19 @@ public final class SustainedController {
+         double power = Math.clamp((1 + 0.35 * amplify - 0.35 * dampen)
+                 * BridgeAttributes.value(owner, BridgeAttributes.WIND_POWER, 1), 0.25, 3);
+         double radius = Math.clamp(BASE_RADIUS.get() + AOE_RADIUS_STEP.get() * aoe, 1, 8);
+-        // Native Ars armor/focus and SpellCostCalcEvent discounts are sampled exactly once.
+-        double factor = Math.clamp(resolver.getResolveCost() / (double) Math.max(1, selected.spell.getCost()), 0.2, 1);
++        // Ars owns discounts and surcharges; a successfully resolved zero is legitimate.
++        int rawCost = selected.spell.getCost(), resolvedCost = resolver.getResolveCost();
++        if (rawCost < 0 || resolvedCost < 0) { inactive(owner); return; }
++        double factor = resolvedCost / (double) Math.max(1, rawCost);
+         double baseCost = Math.max(1, new Spell(selected.spell.unsafeList().get(0), selected.spell.unsafeList().get(1)).getCost());
+-        double complexity = Math.clamp(selected.spell.getCost() / baseCost, 0.25, 8);
++        double complexity = Math.clamp(rawCost / baseCost, 0.25, 8);
+         double perSecond = selected.recipe.kind() == SustainedRecipe.Kind.WIND_WARD
+                 ? WARD_MANA_PER_SECOND.get() : HEAL_MANA_PER_SECOND.get();
+         var channel = new Channel(owner, target, selected, radius, power, perSecond * complexity * factor / 20, factor);
+         var mana = CapabilityRegistry.getMana(owner);
+-        if (mana == null || !Double.isFinite(mana.getCurrentMana()) || mana.getCurrentMana() < channel.manaPerTick) {
++        if (!Double.isFinite(factor) || !Double.isFinite(channel.manaPerTick) || channel.manaPerTick < 0
++                || mana == null || !Double.isFinite(mana.getCurrentMana()) || mana.getCurrentMana() < 0
++                || mana.getCurrentMana() < channel.manaPerTick) {
+             inactive(owner); return;
+         }
+         channel.admitted.add(target.getUUID());
+@@ -142,16 +150,31 @@ public final class SustainedController {
+ 
+     /** Fallback for an actual native Ars book resolve, with a server raycast rather than its packet target. */
+     public static void resolveNativeWard(ServerPlayer player, SpellContext context) {
+-        if (isActive(player)) return;
++        if (context == null || isActive(player)) return;
++        var recipe = SustainedRecipe.parse(context.getSpell());
++        if (recipe == null || recipe.kind() != SustainedRecipe.Kind.WIND_WARD) return;
++        var nativeIds = context.getSpell().unsafeList().stream().map(part -> part.getRegistryName()).toList();
+         ItemStack tool = context.getCasterTool();
+         for (InteractionHand hand : InteractionHand.values())
+             if (ItemStack.isSameItemSameComponents(tool, player.getItemInHand(hand))
+                     && SustainedRecipe.isSustainedBook(player.getItemInHand(hand))) {
++                Selected selected = selected(player, hand);
++                if (selected == null || !selected.ids.equals(nativeIds)) continue;
+                 request(player, true, hand);
++                Channel converted = CHANNELS.get(player.getUUID());
++                if (converted != null && converted.hand == hand && converted.ids.equals(nativeIds))
++                    CONVERTED_NATIVE_CASTS.put(context, player.getUUID());
+                 return;
+             }
+     }
+ 
++    @SubscribeEvent(priority = EventPriority.LOWEST)
++    public static void nativeChannelExpenditure(SpellCostCalcEvent.Post event) {
++        UUID converted = CONVERTED_NATIVE_CASTS.remove(event.context);
++        if (converted != null && event.context.getUnwrappedCaster() instanceof ServerPlayer player
++                && converted.equals(player.getUUID())) event.currentCost = 0;
++    }
++
+     @SubscribeEvent public static void tick(ServerTickEvent.Post event) {
+         int now = event.getServer().getTickCount();
+         REFLECTIONS.entrySet().removeIf(entry -> now - entry.getValue().tick > 3);
+@@ -341,9 +364,11 @@ public final class SustainedController {
+     }
+ 
+     private static boolean spend(Channel channel, double cost) {
+-        if (!Double.isFinite(cost) || cost <= 0 || !hasManaOrigin(channel.owner)) return false;
++        if (!Double.isFinite(cost) || cost < 0 || !hasManaOrigin(channel.owner)) return false;
+         var mana = CapabilityRegistry.getMana(channel.owner);
+-        if (mana == null || !Double.isFinite(mana.getCurrentMana()) || mana.getCurrentMana() + 1.0e-9 < cost) return false;
++        if (mana == null || !Double.isFinite(mana.getCurrentMana()) || mana.getCurrentMana() < 0
++                || mana.getCurrentMana() + 1.0e-9 < cost) return false;
++        if (cost == 0) return channel.discount == 0;
+         double before = mana.getCurrentMana();
+         mana.removeMana(cost);
+         manaDrained += Math.max(0, before - mana.getCurrentMana());
+@@ -467,6 +492,7 @@ public final class SustainedController {
+     }
+     @SubscribeEvent public static void stopped(ServerStoppedEvent event) {
+         CHANNELS.clear(); REFLECTIONS.clear(); DIMENSION_RELEASE_REQUIRED.clear();
++        CONVERTED_NATIVE_CASTS.clear();
+     }
+     public static boolean isActive(ServerPlayer owner) { return CHANNELS.containsKey(owner.getUUID()); }
+     public static boolean isProtected(LivingEntity player) { return snapshot().stream().anyMatch(channel -> protects(channel, player)); }

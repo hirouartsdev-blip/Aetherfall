@@ -1,0 +1,138 @@
+AETHERFALL EXPEDITIONS 0.1.3 - RESULTADOS E LIMITES
+17/10/2026. Entrega inicial para testes em copia, sem instalacao em producao.
+
+0.1.3 - FEIXE VISUAL (18/10/2026)
+Adicionado renderizador nativo de feixe do beacon acima dos portais, com cor
+da dificuldade: entrada128blocos/retornos12. Caixa de culling cobre o feixe;
+alcance da entidade e tracking limitados a256blocos e pela visao do cliente.
+Somente renderizacao/tracking foram alterados; nenhuma mudanca na colisao,
+rearme, loot ou geracao. Verificado por compilacao e inspecao da API nativa
+BeaconRenderer1.21.1. Ainda sem captura de tela desta versao no cliente.
+
+HOTFIX 0.1.2 - 18/10/2026
+O log do perfil confirmou que a limpeza de uma tentativa Dungeon Crawl que
+nunca abriu exportava ItemEntitys de culturas quebradas ao portal exterior.
+Corrigido: descartar esses restos durante a montagem e na limpeza; preservar
+itens com Owner/Thrower (inclusive offline), corpos e loot depois da abertura.
+Entrada pendente mostra aviso na barra ao encostar. /expedicao testar prefere
+Bandit Towers e substitui uma preparacao antiga DC ainda sem visitantes apenas
+depois de encerrar/limpar essa tentativa. Nao altera expedicoes ja abertas.
+
+0.1.2: limpeza de restos aprovada no servidor com 240 JARs (2m14s de execucao,
+incluindo inicializacao), log hotfix-0.1.2-debris.log. Repeticao em conjunto
+reduzido com 38 JARs aprovada, com testes adicionais da substituicao DC->torres,
+persistencia da fila e colisao real do jogador contra a entidade do portal;
+chegada segura no vazio e vinculo da expedicao confirmados pelo tick do portal.
+Log hotfix-0.1.2-selector.log: BUILD SUCCESSFUL em 1m18s. Nenhum desses dois
+ensaios gerou uma nova dungeon gigante; usaram regioes pequenas de teste para
+isolar limpeza, selecao e contato. Geracao nativa das torres foi testada em 0.1.1.
+A verificacao de rearme ao carregar perto de uma entrada pendente foi ajustada
+para considerar somente portais prontos; nao se repetiu a sessao de cliente
+com esse cenario de login. Ela conserva o bloqueio de retorno entre portais
+prontos e permite que uma entrada ainda em preparo deixe de bloquear o rearme.
+
+HOTFIX DE 18/10/2026
+O perfil recebeu depois o mod aetherfall-reward-balance 0.1.0. No jogo do
+usuario, a preparacao 72789caf-c3eb-4f4c-b37e-99ed99bcab65 falhou as 16:57:02
+com StackOverflowError: a contagem de slots vazios desse mod consultava
+getItem antes de desenrolar o loot, que voltava a chamar a mesma contagem.
+A mensagem de preparacao continuava no chat, sem avisar que houve falha.
+Esta versao dos portais avisa no chat quando a preparacao falha ou quando
+a recuperacao precisa ser suspensa. A correcao da recursao pertence ao mod
+de recompensas 0.1.1; a mudanca de aviso sozinha nao corrige aquele ciclo.
+Tambem adiciona /expedicao testar: uma entrada visivel na hora, ainda bloqueada
+durante o preparo, com etapa/progresso sincronizados. Repeticao reutiliza a
+mesma instancia; limpeza de falha pode receber uma unica nova tentativa na
+fila, sem sobrepor geracao/limpeza ou renovar dungeon ja aberta.
+Os casos abaixo registram os testes anteriores, datados de 17/10, e nao
+devem ser confundidos com nova certificacao completa da versao 0.1.1.
+O primeiro ensaio conjunto de 18/10 confirmou a correcao da recursao e a
+entrada imediata, mas falhou em uma fixture que chamava o filtro legado,
+deliberadamente substituido pelo Reward Balance. A fixture foi adaptada para
+usar o resultado do contador ativo, sem modificar a politica do jogador.
+Com Reward Balance instalado, o limite configurado e o contador desse mod
+substituem o limite nativo de cinco descrito nos testes anteriores.
+
+ENSAIO FINAL DO HOTFIX - 18/10/2026, 17:13
+Servidor de teste com os 239 JARs anteriores + Reward Balance 0.1.1:
+- Regressao nativa transformada dos baus: PASS, dez verificacoes; sem recursao.
+- Uma entrada imediata na coordenada, estado/progresso sincronizados e
+  teleporte bloqueado durante a preparacao: PASS.
+- Comando repetido conserva instancia, entidade e indice de regiao: PASS.
+- Repeticao durante fechamento sem plano cria uma unica tentativa nova,
+  remove a entrada antiga e preserva o limite global: PASS.
+- Estado pendente persiste em round-trip NBT: PASS.
+- Bandit Towers nativa abriu em 23 segundos neste exemplar (17:13:01-24),
+  ativando a mesma entrada, com exatamente tres portais e 419 baus Lootr.
+  Esse tempo e uma medida desta execucao, nao garantia para outros mundos.
+- Dois jogadores automatizados, loot pessoal, retorno pelas duas saidas,
+  conteudo raro em recipiente com basicos preservados e reentrada: PASS.
+Log: test-results/hotfix-0.1.1-integration.log, BUILD SUCCESSFUL.
+Nao se repetiu o teste completo de reinicio/expiracao do hotfix; os resultados
+de reinicio/expiracao abaixo pertencem a versao anterior, como indicado.
+
+AMBIENTE
+Minecraft 1.21.1, NeoForge 21.1.259 e Java 21. Perfil original auditado:
+242 JARs. Copia dedicada de servidor com 239 JARs, mantendo os sistemas de
+loot, combate, magia, Corpse, Curios e PlayerRevive do pacote. Duas versoes
+duplicadas e Punchy, que depende de classes de cliente, ficaram fora somente
+da copia de servidor. Consulte audit/full-profile-copy.json.
+
+APROVADO NO SERVIDOR COMPLETO
+- Dungeon Crawl: geracao nativa, rota por pisos reais, chegada e saida final;
+  82 baus nativos convertidos em Lootr no exemplar final de teste.
+- When Dungeons Arise / Bandit Towers: geracao nativa, com a substituicao de
+  gerador feita pelo Integrated API deste perfil; 497 baus Lootr no exemplar.
+- Tres portais vinculados, dois jogadores simulados, duas saidas voltando a
+  mesma origem, reentrada sem renovar tempo ou recompensas, limite de uma
+  expedicao, bloqueio de teleporte entre regioes e destino sem vinculo.
+- Lootr com inventarios pessoais distintos e orcamento raro compartilhado;
+  teto de cinco UNIDADES, concorrencia de 16 reservas, pergaminhos/afixos,
+  itens dentro de recipientes e drops com a interacao Telepathy do Apotheosis.
+- As duas essencias do Iron's permanecem preservadas. Recompensas fora da
+  dimensao nao recebem este filtro. Bloqueio de geracao preserva vanilla.
+- Reinicio real de processo conserva dungeon, prazo absoluto e gasto raro.
+- Morte real no vazio de jogador em sobrevivencia, passagem pelo estado de
+  incapacitado do PlayerRevive, criacao de corpo pelo Corpse e recuperacao
+  sobre o piso de entrada. Artefato equipado em Curios preservado sem duplicar.
+- Expiracao com evacuacao antes da limpeza; corpo e itens soltos preservados;
+  portal exterior removido e piso original destruido: retorno ainda junto da
+  origem registrada. Jogador desconectado recuperado no login.
+- Limpeza da regiao sem apagar o Overworld nem outra regiao da dimensao.
+- Repeticao final Dungeon Crawl: abertura automatica encontra piso seguro
+  apos carregar a area, conserva o intervalo de 30-60 minutos e libera a vaga
+  global quando uma preparacao e cancelada. As duas fases terminaram com
+  BUILD SUCCESSFUL e o marcador COMPLETE em full-dungeoncrawl-pass.txt.
+
+EVIDENCIAS
+test-results/*.checks.txt registra as verificacoes por caso. Os arquivos
+*pass.txt indicam a fase concluida. Logs brutos e mundos de teste permanecem
+no projeto local; mundos e mods de terceiros nao sao redistribuidos.
+O ensaio WDA de reinicio passou nos casos acima, mas terminou com falha em
+uma verificacao ADICIONAL de abertura automatica: a busca consultava altura
+de terreno ainda nao carregado. A busca foi corrigida para carregar a area
+assincronamente; a repeticao final Dungeon Crawl passou integralmente,
+incluindo esse caso, sem reclassificar o log WDA antigo como aprovado integral.
+
+LIMITES DESTA ENTREGA
+- Dois adaptadores iniciais. As demais dungeons de mods AINDA NAO foram
+  migradas e nao sao desativadas silenciosamente. Estruturas existentes ficam.
+- Os dois jogadores dos testes sao ServerPlayers automatizados. Nao houve
+  ensaio com duas pessoas conectadas por clientes Minecraft independentes.
+- O cliente de teste chegou a carregar o mundo, mas a verificacao visual nao
+  concluiu. Ela detectou uma textura circular colorida ausente no Iron's;
+  o renderizador agora usa a textura quadrada colorida existente. A aparencia
+  final e a compatibilidade com shaders ainda precisam de revisao no cliente.
+- Testes de cliente usam copia sem a pilha Sodium/Iris por limitacao do
+  carregamento de dependencias aninhadas no ambiente de desenvolvimento.
+  Isso nao diagnostica um defeito no perfil original, que nao foi modificado.
+- Os testes usam geracao e regras reais, mas nao cobrem todos os seeds, todos
+  os templates nem todos os fornecedores proprietarios de recompensas.
+  Layout sem rota aprovada e recusado antes de abrir o portal.
+- Nao foram certificados falha abrupta de energia durante migracao de corpo,
+  todos os mods de tumulos, todos os mods de claims nem acompanhantes de
+  todos os mods. Falha confirmada de transferencia interrompe a limpeza.
+- O catalogo de 13.122 itens foi levantado para o prompt do futuro mod de
+  balanceamento. Esse segundo mod NAO foi implementado nesta entrega.
+
+Use LEIA-ME.txt para instalacao em copia, comandos, configuracao e reversao.

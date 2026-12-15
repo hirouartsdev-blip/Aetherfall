@@ -1,0 +1,63 @@
+{
+  "status": "FROZEN_FOR_INTEGRATION",
+  "sourceCommit": "1a2df3f",
+  "baselineCommit": "3112303",
+  "branch": "codex/irons-grimoire-ui",
+  "backendApiCompatible": "v1.1.1 (TuningNetwork and TuningStatePayload unchanged)",
+  "productionFiles": [
+    {
+      "path": "src/main/java/dev/arcanum/irons/client/grimoire/ArcanumGrimoireScreen.java",
+      "sha256": "6A2F84DF132A5D69B9F799AD5086D767327F277ED93197470CB1B743186BCD0C"
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/client/grimoire/GrimoireClientEntry.java",
+      "sha256": "A090C42F99B88CB82819E00273A31ECE5F0423C2CBF72992A2142489BDDEC05B"
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/client/grimoire/GrimoireUiSession.java",
+      "sha256": "4A2F30D09EFCA2081C6E156B9F76B3DBAEA7D7420B170152A605CD43B4EB1788"
+    }
+  ],
+  "files": [
+    {
+      "path": "COMPILE_CONTRACT_SNAPSHOT.json",
+      "sha256": "665E2049CDDDD2D26FF1ACE47B1765A734F37A039A80F1B98E93052A68768C38",
+      "bytes": 1977
+    },
+    {
+      "path": "GRIMOIRE_UI_HANDOFF.json",
+      "sha256": "FB92857C735A89CC34E11E0557EEFD2BB02796441ADF2DD9DBC9EBE8AA495655",
+      "bytes": 6854
+    },
+    {
+      "path": "grimoire-ui.patch",
+      "sha256": "0022FC0421A96ED23C6FC2BD039AFA404092FEE473CC2CA97F5DAAD320E78B68",
+      "bytes": 34903
+    },
+    {
+      "path": "INTEGRATION.txt",
+      "sha256": "4433D7E7434B8178D6CD94FD11A2BDA79C37A320957D659532CF69AE0133D52D",
+      "bytes": 1604
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/client/grimoire/ArcanumGrimoireScreen.java",
+      "sha256": "6A2F84DF132A5D69B9F799AD5086D767327F277ED93197470CB1B743186BCD0C",
+      "bytes": 18278
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/client/grimoire/GrimoireClientEntry.java",
+      "sha256": "A090C42F99B88CB82819E00273A31ECE5F0423C2CBF72992A2142489BDDEC05B",
+      "bytes": 4671
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/client/grimoire/GrimoireUiSession.java",
+      "sha256": "4A2F30D09EFCA2081C6E156B9F76B3DBAEA7D7420B170152A605CD43B4EB1788",
+      "bytes": 10302
+    }
+  ],
+  "compileJava": "PASS",
+  "jar": "PASS",
+  "automatedTestsRun": false,
+  "minecraftLaunched": false,
+  "profileModified": false
+}

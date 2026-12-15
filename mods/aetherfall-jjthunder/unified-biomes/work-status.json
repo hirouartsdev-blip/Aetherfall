@@ -1,0 +1,26 @@
+{
+  "objective": "One installable local mod combining all content of BOP, Terralith, Regions Unexplored, Natures Spirit plus installed Dynamic Trees family; JJThunder 0.9 local port remains sole Overworld relief and river generator",
+  "user_scope_confirmed": true,
+  "source_profile": "C:\\Users\\Alan\\curseforge\\minecraft\\Instances\\Aetherfall 2.0",
+  "target_profile": "C:\\Users\\Alan\\curseforge\\minecraft\\Instances\\Aetherfall - JJThunder",
+  "original_profile_must_remain_untouched": true,
+  "accepted_names": [
+    "Terralith",
+    "Biomes O Plenty",
+    "Regions Unexplored",
+    "Natures Spirit",
+    "Dynamic Trees"
+  ],
+  "implementation": "Consolidate original content modules into one local artifact while preserving registry IDs, add independent unified biome source and surfaces; do not call a simple bundle an independent rewritten generator",
+  "stage": "0.2.1 installed; real noise/surface chunk timings measured; distant surface-only rendering configured",
+  "pending": [
+    "Density cache2D comparison with exact block/biome hashes, multiple seeds and full chunks",
+    "Whimscape effective-overlay equivalence and startup comparison",
+    "DH learned material-cache application and color equivalence",
+    "Full client/render and full modpack latency comparison when Minecraft is closed"
+  ],
+  "current_execution_mode": "User is playing: lightweight analysis only, no synthetic generation benchmarks",
+  "new_candidates_installed": false,
+  "additional_audit": "MELHORIAS-EM-AVALIACAO.txt",
+  "live_observation": "30s passive JFR: terrain noise dominates; 89.4% machine CPU, 73.0% Minecraft CPU"
+}

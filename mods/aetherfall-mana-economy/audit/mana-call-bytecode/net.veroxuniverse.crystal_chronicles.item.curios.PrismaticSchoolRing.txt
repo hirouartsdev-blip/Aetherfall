@@ -1,0 +1,705 @@
+Compiled from "PrismaticSchoolRing.java"
+public class net.veroxuniverse.crystal_chronicles.item.curios.PrismaticSchoolRing extends io.redspace.ironsspellbooks.item.CastingItem implements top.theillusivec4.curios.api.type.capability.ICurioItem {
+  private static final java.util.List<java.lang.String> SCHOOLS;
+
+  private static final int MANA_COST;
+
+  public net.veroxuniverse.crystal_chronicles.item.curios.PrismaticSchoolRing(net.minecraft.world.item.Item$Properties);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: invokespecial #1                  // Method io/redspace/ironsspellbooks/item/CastingItem."<init>":(Lnet/minecraft/world/item/Item$Properties;)V
+       5: return
+
+  public net.minecraft.world.InteractionResultHolder<net.minecraft.world.item.ItemStack> use(net.minecraft.world.level.Level, net.minecraft.world.entity.player.Player, net.minecraft.world.InteractionHand);
+    Code:
+       0: aload_2
+       1: aload_3
+       2: invokevirtual #7                  // Method net/minecraft/world/entity/player/Player.getItemInHand:(Lnet/minecraft/world/InteractionHand;)Lnet/minecraft/world/item/ItemStack;
+       5: astore        4
+       7: aload_1
+       8: getfield      #13                 // Field net/minecraft/world/level/Level.isClientSide:Z
+      11: ifne          21
+      14: aload_0
+      15: aload         4
+      17: aload_2
+      18: invokevirtual #19                 // Method swapSchool:(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/entity/player/Player;)V
+      21: aload         4
+      23: invokestatic  #25                 // Method net/minecraft/world/InteractionResultHolder.success:(Ljava/lang/Object;)Lnet/minecraft/world/InteractionResultHolder;
+      26: areturn
+
+  public void curioTick(top.theillusivec4.curios.api.SlotContext, net.minecraft.world.item.ItemStack);
+    Code:
+       0: aload_1
+       1: invokevirtual #31                 // Method top/theillusivec4/curios/api/SlotContext.entity:()Lnet/minecraft/world/entity/LivingEntity;
+       4: astore_3
+       5: aload_3
+       6: invokevirtual #37                 // Method net/minecraft/world/entity/LivingEntity.level:()Lnet/minecraft/world/level/Level;
+       9: getfield      #13                 // Field net/minecraft/world/level/Level.isClientSide:Z
+      12: ifne          161
+      15: aload_3
+      16: getfield      #43                 // Field net/minecraft/world/entity/LivingEntity.tickCount:I
+      19: bipush        20
+      21: irem
+      22: ifne          161
+      25: aload_0
+      26: aload_3
+      27: invokevirtual #47                 // Method hasFullPrismaticArmor:(Lnet/minecraft/world/entity/LivingEntity;)Z
+      30: ifne          161
+      33: aload_3
+      34: instanceof    #8                  // class net/minecraft/world/entity/player/Player
+      37: ifeq          161
+      40: aload_3
+      41: checkcast     #8                  // class net/minecraft/world/entity/player/Player
+      44: astore        4
+      46: aload_2
+      47: invokevirtual #51                 // Method net/minecraft/world/item/ItemStack.copy:()Lnet/minecraft/world/item/ItemStack;
+      50: astore        5
+      52: aload_2
+      53: iconst_0
+      54: invokevirtual #57                 // Method net/minecraft/world/item/ItemStack.setCount:(I)V
+      57: aload         4
+      59: invokevirtual #61                 // Method net/minecraft/world/entity/player/Player.level:()Lnet/minecraft/world/level/Level;
+      62: aconst_null
+      63: aload         4
+      65: invokevirtual #62                 // Method net/minecraft/world/entity/player/Player.getX:()D
+      68: aload         4
+      70: invokevirtual #66                 // Method net/minecraft/world/entity/player/Player.getY:()D
+      73: aload         4
+      75: invokevirtual #69                 // Method net/minecraft/world/entity/player/Player.getZ:()D
+      78: getstatic     #72                 // Field net/minecraft/sounds/SoundEvents.ITEM_BREAK:Lnet/minecraft/sounds/SoundEvent;
+      81: getstatic     #78                 // Field net/minecraft/sounds/SoundSource.PLAYERS:Lnet/minecraft/sounds/SoundSource;
+      84: fconst_1
+      85: ldc           #84                 // float 0.5f
+      87: invokevirtual #85                 // Method net/minecraft/world/level/Level.playSound:(Lnet/minecraft/world/entity/player/Player;DDDLnet/minecraft/sounds/SoundEvent;Lnet/minecraft/sounds/SoundSource;FF)V
+      90: aload         4
+      92: invokevirtual #61                 // Method net/minecraft/world/entity/player/Player.level:()Lnet/minecraft/world/level/Level;
+      95: aconst_null
+      96: aload         4
+      98: invokevirtual #62                 // Method net/minecraft/world/entity/player/Player.getX:()D
+     101: aload         4
+     103: invokevirtual #66                 // Method net/minecraft/world/entity/player/Player.getY:()D
+     106: aload         4
+     108: invokevirtual #69                 // Method net/minecraft/world/entity/player/Player.getZ:()D
+     111: getstatic     #89                 // Field net/minecraft/sounds/SoundEvents.ARMOR_EQUIP_GENERIC:Lnet/minecraft/core/Holder;
+     114: getstatic     #78                 // Field net/minecraft/sounds/SoundSource.PLAYERS:Lnet/minecraft/sounds/SoundSource;
+     117: fconst_1
+     118: fconst_1
+     119: invokevirtual #93                 // Method net/minecraft/world/level/Level.playSound:(Lnet/minecraft/world/entity/player/Player;DDDLnet/minecraft/core/Holder;Lnet/minecraft/sounds/SoundSource;FF)V
+     122: aload         4
+     124: invokevirtual #96                 // Method net/minecraft/world/entity/player/Player.getInventory:()Lnet/minecraft/world/entity/player/Inventory;
+     127: aload         5
+     129: invokevirtual #100                // Method net/minecraft/world/entity/player/Inventory.add:(Lnet/minecraft/world/item/ItemStack;)Z
+     132: ifne          161
+     135: aload         4
+     137: aload         5
+     139: iconst_0
+     140: invokevirtual #106                // Method net/minecraft/world/entity/player/Player.drop:(Lnet/minecraft/world/item/ItemStack;Z)Lnet/minecraft/world/entity/item/ItemEntity;
+     143: pop
+     144: aload         4
+     146: ldc           #110                // String tooltip.crystal_chronicles.ring_dropped
+     148: invokestatic  #112                // InterfaceMethod net/minecraft/network/chat/Component.translatable:(Ljava/lang/String;)Lnet/minecraft/network/chat/MutableComponent;
+     151: getstatic     #118                // Field net/minecraft/ChatFormatting.RED:Lnet/minecraft/ChatFormatting;
+     154: invokevirtual #124                // Method net/minecraft/network/chat/MutableComponent.withStyle:(Lnet/minecraft/ChatFormatting;)Lnet/minecraft/network/chat/MutableComponent;
+     157: iconst_1
+     158: invokevirtual #130                // Method net/minecraft/world/entity/player/Player.displayClientMessage:(Lnet/minecraft/network/chat/Component;Z)V
+     161: return
+
+  public com.google.common.collect.Multimap<net.minecraft.core.Holder<net.minecraft.world.entity.ai.attributes.Attribute>, net.minecraft.world.entity.ai.attributes.AttributeModifier> getAttributeModifiers(top.theillusivec4.curios.api.SlotContext, net.minecraft.resources.ResourceLocation, net.minecraft.world.item.ItemStack);
+    Code:
+       0: invokestatic  #134                // Method com/google/common/collect/ImmutableMultimap.builder:()Lcom/google/common/collect/ImmutableMultimap$Builder;
+       3: astore        4
+       5: aload_3
+       6: getstatic     #140                // Field net/veroxuniverse/crystal_chronicles/registry/CCDataComponents.SPELL_SCHOOL_ID:Lnet/neoforged/neoforge/registries/DeferredHolder;
+       9: invokevirtual #146                // Method net/neoforged/neoforge/registries/DeferredHolder.get:()Ljava/lang/Object;
+      12: checkcast     #152                // class net/minecraft/core/component/DataComponentType
+      15: ldc           #154                // String fire
+      17: invokevirtual #156                // Method net/minecraft/world/item/ItemStack.getOrDefault:(Lnet/minecraft/core/component/DataComponentType;Ljava/lang/Object;)Ljava/lang/Object;
+      20: checkcast     #160                // class java/lang/String
+      23: astore        5
+      25: ldc2_w        #162                // double 0.2d
+      28: dstore        6
+      30: aload         5
+      32: astore        8
+      34: iconst_m1
+      35: istore        9
+      37: aload         8
+      39: invokevirtual #164                // Method java/lang/String.hashCode:()I
+      42: lookupswitch  { // 8
+
+           -1052607321: 229
+
+             -14996528: 212
+
+                104075: 132
+
+               3143222: 116
+
+               3208404: 164
+
+              93832698: 196
+
+              96651976: 180
+
+             686445258: 148
+               default: 243
+          }
+     116: aload         8
+     118: ldc           #154                // String fire
+     120: invokevirtual #168                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+     123: ifeq          243
+     126: iconst_0
+     127: istore        9
+     129: goto          243
+     132: aload         8
+     134: ldc           #172                // String ice
+     136: invokevirtual #168                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+     139: ifeq          243
+     142: iconst_1
+     143: istore        9
+     145: goto          243
+     148: aload         8
+     150: ldc           #174                // String lightning
+     152: invokevirtual #168                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+     155: ifeq          243
+     158: iconst_2
+     159: istore        9
+     161: goto          243
+     164: aload         8
+     166: ldc           #176                // String holy
+     168: invokevirtual #168                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+     171: ifeq          243
+     174: iconst_3
+     175: istore        9
+     177: goto          243
+     180: aload         8
+     182: ldc           #178                // String ender
+     184: invokevirtual #168                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+     187: ifeq          243
+     190: iconst_4
+     191: istore        9
+     193: goto          243
+     196: aload         8
+     198: ldc           #180                // String blood
+     200: invokevirtual #168                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+     203: ifeq          243
+     206: iconst_5
+     207: istore        9
+     209: goto          243
+     212: aload         8
+     214: ldc           #182                // String evocation
+     216: invokevirtual #168                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+     219: ifeq          243
+     222: bipush        6
+     224: istore        9
+     226: goto          243
+     229: aload         8
+     231: ldc           #184                // String nature
+     233: invokevirtual #168                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+     236: ifeq          243
+     239: bipush        7
+     241: istore        9
+     243: iload         9
+     245: tableswitch   { // 0 to 7
+
+                     0: 292
+
+                     1: 317
+
+                     2: 342
+
+                     3: 367
+
+                     4: 392
+
+                     5: 417
+
+                     6: 442
+
+                     7: 467
+               default: 489
+          }
+     292: aload         4
+     294: getstatic     #186                // Field io/redspace/ironsspellbooks/api/registry/AttributeRegistry.FIRE_SPELL_POWER:Lnet/neoforged/neoforge/registries/DeferredHolder;
+     297: new           #191                // class net/minecraft/world/entity/ai/attributes/AttributeModifier
+     300: dup
+     301: aload_2
+     302: dload         6
+     304: getstatic     #193                // Field net/minecraft/world/entity/ai/attributes/AttributeModifier$Operation.ADD_MULTIPLIED_BASE:Lnet/minecraft/world/entity/ai/attributes/AttributeModifier$Operation;
+     307: invokespecial #199                // Method net/minecraft/world/entity/ai/attributes/AttributeModifier."<init>":(Lnet/minecraft/resources/ResourceLocation;DLnet/minecraft/world/entity/ai/attributes/AttributeModifier$Operation;)V
+     310: invokevirtual #202                // Method com/google/common/collect/ImmutableMultimap$Builder.put:(Ljava/lang/Object;Ljava/lang/Object;)Lcom/google/common/collect/ImmutableMultimap$Builder;
+     313: pop
+     314: goto          489
+     317: aload         4
+     319: getstatic     #208                // Field io/redspace/ironsspellbooks/api/registry/AttributeRegistry.ICE_SPELL_POWER:Lnet/neoforged/neoforge/registries/DeferredHolder;
+     322: new           #191                // class net/minecraft/world/entity/ai/attributes/AttributeModifier
+     325: dup
+     326: aload_2
+     327: dload         6
+     329: getstatic     #193                // Field net/minecraft/world/entity/ai/attributes/AttributeModifier$Operation.ADD_MULTIPLIED_BASE:Lnet/minecraft/world/entity/ai/attributes/AttributeModifier$Operation;
+     332: invokespecial #199                // Method net/minecraft/world/entity/ai/attributes/AttributeModifier."<init>":(Lnet/minecraft/resources/ResourceLocation;DLnet/minecraft/world/entity/ai/attributes/AttributeModifier$Operation;)V
+     335: invokevirtual #202                // Method com/google/common/collect/ImmutableMultimap$Builder.put:(Ljava/lang/Object;Ljava/lang/Object;)Lcom/google/common/collect/ImmutableMultimap$Builder;
+     338: pop
+     339: goto          489
+     342: aload         4
+     344: getstatic     #211                // Field io/redspace/ironsspellbooks/api/registry/AttributeRegistry.LIGHTNING_SPELL_POWER:Lnet/neoforged/neoforge/registries/DeferredHolder;
+     347: new           #191                // class net/minecraft/world/entity/ai/attributes/AttributeModifier
+     350: dup
+     351: aload_2
+     352: dload         6
+     354: getstatic     #193                // Field net/minecraft/world/entity/ai/attributes/AttributeModifier$Operation.ADD_MULTIPLIED_BASE:Lnet/minecraft/world/entity/ai/attributes/AttributeModifier$Operation;
+     357: invokespecial #199                // Method net/minecraft/world/entity/ai/attributes/AttributeModifier."<init>":(Lnet/minecraft/resources/ResourceLocation;DLnet/minecraft/world/entity/ai/attributes/AttributeModifier$Operation;)V
+     360: invokevirtual #202                // Method com/google/common/collect/ImmutableMultimap$Builder.put:(Ljava/lang/Object;Ljava/lang/Object;)Lcom/google/common/collect/ImmutableMultimap$Builder;
+     363: pop
+     364: goto          489
+     367: aload         4
+     369: getstatic     #214                // Field io/redspace/ironsspellbooks/api/registry/AttributeRegistry.HOLY_SPELL_POWER:Lnet/neoforged/neoforge/registries/DeferredHolder;
+     372: new           #191                // class net/minecraft/world/entity/ai/attributes/AttributeModifier
+     375: dup
+     376: aload_2
+     377: dload         6
+     379: getstatic     #193                // Field net/minecraft/world/entity/ai/attributes/AttributeModifier$Operation.ADD_MULTIPLIED_BASE:Lnet/minecraft/world/entity/ai/attributes/AttributeModifier$Operation;
+     382: invokespecial #199                // Method net/minecraft/world/entity/ai/attributes/AttributeModifier."<init>":(Lnet/minecraft/resources/ResourceLocation;DLnet/minecraft/world/entity/ai/attributes/AttributeModifier$Operation;)V
+     385: invokevirtual #202                // Method com/google/common/collect/ImmutableMultimap$Builder.put:(Ljava/lang/Object;Ljava/lang/Object;)Lcom/google/common/collect/ImmutableMultimap$Builder;
+     388: pop
+     389: goto          489
+     392: aload         4
+     394: getstatic     #217                // Field io/redspace/ironsspellbooks/api/registry/AttributeRegistry.ENDER_SPELL_POWER:Lnet/neoforged/neoforge/registries/DeferredHolder;
+     397: new           #191                // class net/minecraft/world/entity/ai/attributes/AttributeModifier
+     400: dup
+     401: aload_2
+     402: dload         6
+     404: getstatic     #193                // Field net/minecraft/world/entity/ai/attributes/AttributeModifier$Operation.ADD_MULTIPLIED_BASE:Lnet/minecraft/world/entity/ai/attributes/AttributeModifier$Operation;
+     407: invokespecial #199                // Method net/minecraft/world/entity/ai/attributes/AttributeModifier."<init>":(Lnet/minecraft/resources/ResourceLocation;DLnet/minecraft/world/entity/ai/attributes/AttributeModifier$Operation;)V
+     410: invokevirtual #202                // Method com/google/common/collect/ImmutableMultimap$Builder.put:(Ljava/lang/Object;Ljava/lang/Object;)Lcom/google/common/collect/ImmutableMultimap$Builder;
+     413: pop
+     414: goto          489
+     417: aload         4
+     419: getstatic     #220                // Field io/redspace/ironsspellbooks/api/registry/AttributeRegistry.BLOOD_SPELL_POWER:Lnet/neoforged/neoforge/registries/DeferredHolder;
+     422: new           #191                // class net/minecraft/world/entity/ai/attributes/AttributeModifier
+     425: dup
+     426: aload_2
+     427: dload         6
+     429: getstatic     #193                // Field net/minecraft/world/entity/ai/attributes/AttributeModifier$Operation.ADD_MULTIPLIED_BASE:Lnet/minecraft/world/entity/ai/attributes/AttributeModifier$Operation;
+     432: invokespecial #199                // Method net/minecraft/world/entity/ai/attributes/AttributeModifier."<init>":(Lnet/minecraft/resources/ResourceLocation;DLnet/minecraft/world/entity/ai/attributes/AttributeModifier$Operation;)V
+     435: invokevirtual #202                // Method com/google/common/collect/ImmutableMultimap$Builder.put:(Ljava/lang/Object;Ljava/lang/Object;)Lcom/google/common/collect/ImmutableMultimap$Builder;
+     438: pop
+     439: goto          489
+     442: aload         4
+     444: getstatic     #223                // Field io/redspace/ironsspellbooks/api/registry/AttributeRegistry.EVOCATION_SPELL_POWER:Lnet/neoforged/neoforge/registries/DeferredHolder;
+     447: new           #191                // class net/minecraft/world/entity/ai/attributes/AttributeModifier
+     450: dup
+     451: aload_2
+     452: dload         6
+     454: getstatic     #193                // Field net/minecraft/world/entity/ai/attributes/AttributeModifier$Operation.ADD_MULTIPLIED_BASE:Lnet/minecraft/world/entity/ai/attributes/AttributeModifier$Operation;
+     457: invokespecial #199                // Method net/minecraft/world/entity/ai/attributes/AttributeModifier."<init>":(Lnet/minecraft/resources/ResourceLocation;DLnet/minecraft/world/entity/ai/attributes/AttributeModifier$Operation;)V
+     460: invokevirtual #202                // Method com/google/common/collect/ImmutableMultimap$Builder.put:(Ljava/lang/Object;Ljava/lang/Object;)Lcom/google/common/collect/ImmutableMultimap$Builder;
+     463: pop
+     464: goto          489
+     467: aload         4
+     469: getstatic     #226                // Field io/redspace/ironsspellbooks/api/registry/AttributeRegistry.NATURE_SPELL_POWER:Lnet/neoforged/neoforge/registries/DeferredHolder;
+     472: new           #191                // class net/minecraft/world/entity/ai/attributes/AttributeModifier
+     475: dup
+     476: aload_2
+     477: dload         6
+     479: getstatic     #193                // Field net/minecraft/world/entity/ai/attributes/AttributeModifier$Operation.ADD_MULTIPLIED_BASE:Lnet/minecraft/world/entity/ai/attributes/AttributeModifier$Operation;
+     482: invokespecial #199                // Method net/minecraft/world/entity/ai/attributes/AttributeModifier."<init>":(Lnet/minecraft/resources/ResourceLocation;DLnet/minecraft/world/entity/ai/attributes/AttributeModifier$Operation;)V
+     485: invokevirtual #202                // Method com/google/common/collect/ImmutableMultimap$Builder.put:(Ljava/lang/Object;Ljava/lang/Object;)Lcom/google/common/collect/ImmutableMultimap$Builder;
+     488: pop
+     489: aload         4
+     491: invokevirtual #229                // Method com/google/common/collect/ImmutableMultimap$Builder.build:()Lcom/google/common/collect/ImmutableMultimap;
+     494: areturn
+
+  public void appendHoverText(net.minecraft.world.item.ItemStack, net.minecraft.world.item.Item$TooltipContext, java.util.List<net.minecraft.network.chat.Component>, net.minecraft.world.item.TooltipFlag);
+    Code:
+       0: aload_1
+       1: getstatic     #140                // Field net/veroxuniverse/crystal_chronicles/registry/CCDataComponents.SPELL_SCHOOL_ID:Lnet/neoforged/neoforge/registries/DeferredHolder;
+       4: invokevirtual #146                // Method net/neoforged/neoforge/registries/DeferredHolder.get:()Ljava/lang/Object;
+       7: checkcast     #152                // class net/minecraft/core/component/DataComponentType
+      10: ldc           #154                // String fire
+      12: invokevirtual #156                // Method net/minecraft/world/item/ItemStack.getOrDefault:(Lnet/minecraft/core/component/DataComponentType;Ljava/lang/Object;)Ljava/lang/Object;
+      15: checkcast     #160                // class java/lang/String
+      18: astore        5
+      20: aload_3
+      21: ldc           #233                // String tooltip.crystal_chronicles.current_school
+      23: invokestatic  #112                // InterfaceMethod net/minecraft/network/chat/Component.translatable:(Ljava/lang/String;)Lnet/minecraft/network/chat/MutableComponent;
+      26: getstatic     #235                // Field net/minecraft/ChatFormatting.GOLD:Lnet/minecraft/ChatFormatting;
+      29: invokevirtual #124                // Method net/minecraft/network/chat/MutableComponent.withStyle:(Lnet/minecraft/ChatFormatting;)Lnet/minecraft/network/chat/MutableComponent;
+      32: ldc           #238                // String :
+      34: invokevirtual #240                // Method net/minecraft/network/chat/MutableComponent.append:(Ljava/lang/String;)Lnet/minecraft/network/chat/MutableComponent;
+      37: aload_0
+      38: aload         5
+      40: invokevirtual #243                // Method getSchoolComponent:(Ljava/lang/String;)Lnet/minecraft/network/chat/MutableComponent;
+      43: invokevirtual #246                // Method net/minecraft/network/chat/MutableComponent.append:(Lnet/minecraft/network/chat/Component;)Lnet/minecraft/network/chat/MutableComponent;
+      46: invokeinterface #249,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+      51: pop
+      52: invokestatic  #253                // Method net/minecraft/client/gui/screens/Screen.hasShiftDown:()Z
+      55: ifeq          246
+      58: aload_3
+      59: invokestatic  #259                // InterfaceMethod net/minecraft/network/chat/Component.empty:()Lnet/minecraft/network/chat/MutableComponent;
+      62: invokeinterface #249,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+      67: pop
+      68: aload_3
+      69: ldc_w         #263                // String tooltip.crystal_chronicles.shift_focus_header
+      72: invokestatic  #112                // InterfaceMethod net/minecraft/network/chat/Component.translatable:(Ljava/lang/String;)Lnet/minecraft/network/chat/MutableComponent;
+      75: getstatic     #265                // Field net/minecraft/ChatFormatting.GRAY:Lnet/minecraft/ChatFormatting;
+      78: invokevirtual #124                // Method net/minecraft/network/chat/MutableComponent.withStyle:(Lnet/minecraft/ChatFormatting;)Lnet/minecraft/network/chat/MutableComponent;
+      81: invokeinterface #249,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+      86: pop
+      87: aload_3
+      88: ldc_w         #268                // String tooltip.crystal_chronicles.shift_focus_click
+      91: invokestatic  #112                // InterfaceMethod net/minecraft/network/chat/Component.translatable:(Ljava/lang/String;)Lnet/minecraft/network/chat/MutableComponent;
+      94: getstatic     #265                // Field net/minecraft/ChatFormatting.GRAY:Lnet/minecraft/ChatFormatting;
+      97: invokevirtual #124                // Method net/minecraft/network/chat/MutableComponent.withStyle:(Lnet/minecraft/ChatFormatting;)Lnet/minecraft/network/chat/MutableComponent;
+     100: invokeinterface #249,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+     105: pop
+     106: invokestatic  #270                // Method net/minecraft/client/Minecraft.getInstance:()Lnet/minecraft/client/Minecraft;
+     109: ifnull        170
+     112: ldc_w         #276                // String tooltip.crystal_chronicles.ring_hotkey_1
+     115: invokestatic  #112                // InterfaceMethod net/minecraft/network/chat/Component.translatable:(Ljava/lang/String;)Lnet/minecraft/network/chat/MutableComponent;
+     118: getstatic     #265                // Field net/minecraft/ChatFormatting.GRAY:Lnet/minecraft/ChatFormatting;
+     121: invokevirtual #124                // Method net/minecraft/network/chat/MutableComponent.withStyle:(Lnet/minecraft/ChatFormatting;)Lnet/minecraft/network/chat/MutableComponent;
+     124: getstatic     #278                // Field net/veroxuniverse/crystal_chronicles/registry/CCKeybinds.RING_SWAP_KEY:Lnet/minecraft/client/KeyMapping;
+     127: invokevirtual #284                // Method net/minecraft/client/KeyMapping.getTranslatedKeyMessage:()Lnet/minecraft/network/chat/Component;
+     130: invokeinterface #290,  1          // InterfaceMethod net/minecraft/network/chat/Component.copy:()Lnet/minecraft/network/chat/MutableComponent;
+     135: getstatic     #292                // Field net/minecraft/ChatFormatting.YELLOW:Lnet/minecraft/ChatFormatting;
+     138: invokevirtual #124                // Method net/minecraft/network/chat/MutableComponent.withStyle:(Lnet/minecraft/ChatFormatting;)Lnet/minecraft/network/chat/MutableComponent;
+     141: invokevirtual #246                // Method net/minecraft/network/chat/MutableComponent.append:(Lnet/minecraft/network/chat/Component;)Lnet/minecraft/network/chat/MutableComponent;
+     144: ldc_w         #295                // String tooltip.crystal_chronicles.ring_hotkey_2
+     147: invokestatic  #112                // InterfaceMethod net/minecraft/network/chat/Component.translatable:(Ljava/lang/String;)Lnet/minecraft/network/chat/MutableComponent;
+     150: getstatic     #265                // Field net/minecraft/ChatFormatting.GRAY:Lnet/minecraft/ChatFormatting;
+     153: invokevirtual #124                // Method net/minecraft/network/chat/MutableComponent.withStyle:(Lnet/minecraft/ChatFormatting;)Lnet/minecraft/network/chat/MutableComponent;
+     156: invokevirtual #246                // Method net/minecraft/network/chat/MutableComponent.append:(Lnet/minecraft/network/chat/Component;)Lnet/minecraft/network/chat/MutableComponent;
+     159: astore        6
+     161: aload_3
+     162: aload         6
+     164: invokeinterface #249,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+     169: pop
+     170: aload_3
+     171: invokestatic  #259                // InterfaceMethod net/minecraft/network/chat/Component.empty:()Lnet/minecraft/network/chat/MutableComponent;
+     174: invokeinterface #249,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+     179: pop
+     180: aload_3
+     181: ldc_w         #297                // String tooltip.crystal_chronicles.ring_desc_3
+     184: iconst_1
+     185: anewarray     #299                // class java/lang/Object
+     188: dup
+     189: iconst_0
+     190: bipush        50
+     192: invokestatic  #301                // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+     195: aastore
+     196: invokestatic  #307                // InterfaceMethod net/minecraft/network/chat/Component.translatable:(Ljava/lang/String;[Ljava/lang/Object;)Lnet/minecraft/network/chat/MutableComponent;
+     199: getstatic     #310                // Field net/minecraft/ChatFormatting.BLUE:Lnet/minecraft/ChatFormatting;
+     202: invokevirtual #124                // Method net/minecraft/network/chat/MutableComponent.withStyle:(Lnet/minecraft/ChatFormatting;)Lnet/minecraft/network/chat/MutableComponent;
+     205: invokeinterface #249,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+     210: pop
+     211: aload_3
+     212: ldc_w         #313                // String tooltip.crystal_chronicles.requires_armor_set
+     215: invokestatic  #112                // InterfaceMethod net/minecraft/network/chat/Component.translatable:(Ljava/lang/String;)Lnet/minecraft/network/chat/MutableComponent;
+     218: iconst_2
+     219: anewarray     #119                // class net/minecraft/ChatFormatting
+     222: dup
+     223: iconst_0
+     224: getstatic     #118                // Field net/minecraft/ChatFormatting.RED:Lnet/minecraft/ChatFormatting;
+     227: aastore
+     228: dup
+     229: iconst_1
+     230: getstatic     #315                // Field net/minecraft/ChatFormatting.BOLD:Lnet/minecraft/ChatFormatting;
+     233: aastore
+     234: invokevirtual #318                // Method net/minecraft/network/chat/MutableComponent.withStyle:([Lnet/minecraft/ChatFormatting;)Lnet/minecraft/network/chat/MutableComponent;
+     237: invokeinterface #249,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+     242: pop
+     243: goto          278
+     246: aload_3
+     247: ldc_w         #321                // String tooltip.crystal_chronicles.shift_for_info
+     250: invokestatic  #112                // InterfaceMethod net/minecraft/network/chat/Component.translatable:(Ljava/lang/String;)Lnet/minecraft/network/chat/MutableComponent;
+     253: iconst_2
+     254: anewarray     #119                // class net/minecraft/ChatFormatting
+     257: dup
+     258: iconst_0
+     259: getstatic     #323                // Field net/minecraft/ChatFormatting.DARK_GRAY:Lnet/minecraft/ChatFormatting;
+     262: aastore
+     263: dup
+     264: iconst_1
+     265: getstatic     #326                // Field net/minecraft/ChatFormatting.ITALIC:Lnet/minecraft/ChatFormatting;
+     268: aastore
+     269: invokevirtual #318                // Method net/minecraft/network/chat/MutableComponent.withStyle:([Lnet/minecraft/ChatFormatting;)Lnet/minecraft/network/chat/MutableComponent;
+     272: invokeinterface #249,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+     277: pop
+     278: aload_0
+     279: aload_1
+     280: aload_2
+     281: aload_3
+     282: aload         4
+     284: invokespecial #329                // Method io/redspace/ironsspellbooks/item/CastingItem.appendHoverText:(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/item/Item$TooltipContext;Ljava/util/List;Lnet/minecraft/world/item/TooltipFlag;)V
+     287: return
+
+  private net.minecraft.network.chat.MutableComponent getSchoolComponent(java.lang.String);
+    Code:
+       0: aload_1
+       1: astore_3
+       2: iconst_m1
+       3: istore        4
+       5: aload_3
+       6: invokevirtual #164                // Method java/lang/String.hashCode:()I
+       9: lookupswitch  { // 8
+
+           -1052607321: 190
+
+             -14996528: 174
+
+                104075: 99
+
+               3143222: 84
+
+               3208404: 129
+
+              93832698: 159
+
+              96651976: 144
+
+             686445258: 114
+               default: 203
+          }
+      84: aload_3
+      85: ldc           #154                // String fire
+      87: invokevirtual #168                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+      90: ifeq          203
+      93: iconst_0
+      94: istore        4
+      96: goto          203
+      99: aload_3
+     100: ldc           #172                // String ice
+     102: invokevirtual #168                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+     105: ifeq          203
+     108: iconst_1
+     109: istore        4
+     111: goto          203
+     114: aload_3
+     115: ldc           #174                // String lightning
+     117: invokevirtual #168                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+     120: ifeq          203
+     123: iconst_2
+     124: istore        4
+     126: goto          203
+     129: aload_3
+     130: ldc           #176                // String holy
+     132: invokevirtual #168                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+     135: ifeq          203
+     138: iconst_3
+     139: istore        4
+     141: goto          203
+     144: aload_3
+     145: ldc           #178                // String ender
+     147: invokevirtual #168                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+     150: ifeq          203
+     153: iconst_4
+     154: istore        4
+     156: goto          203
+     159: aload_3
+     160: ldc           #180                // String blood
+     162: invokevirtual #168                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+     165: ifeq          203
+     168: iconst_5
+     169: istore        4
+     171: goto          203
+     174: aload_3
+     175: ldc           #182                // String evocation
+     177: invokevirtual #168                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+     180: ifeq          203
+     183: bipush        6
+     185: istore        4
+     187: goto          203
+     190: aload_3
+     191: ldc           #184                // String nature
+     193: invokevirtual #168                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+     196: ifeq          203
+     199: bipush        7
+     201: istore        4
+     203: iload         4
+     205: tableswitch   { // 0 to 7
+
+                     0: 252
+
+                     1: 258
+
+                     2: 264
+
+                     3: 270
+
+                     4: 276
+
+                     5: 282
+
+                     6: 288
+
+                     7: 294
+               default: 300
+          }
+     252: getstatic     #118                // Field net/minecraft/ChatFormatting.RED:Lnet/minecraft/ChatFormatting;
+     255: goto          303
+     258: getstatic     #333                // Field net/minecraft/ChatFormatting.AQUA:Lnet/minecraft/ChatFormatting;
+     261: goto          303
+     264: getstatic     #310                // Field net/minecraft/ChatFormatting.BLUE:Lnet/minecraft/ChatFormatting;
+     267: goto          303
+     270: getstatic     #235                // Field net/minecraft/ChatFormatting.GOLD:Lnet/minecraft/ChatFormatting;
+     273: goto          303
+     276: getstatic     #336                // Field net/minecraft/ChatFormatting.DARK_PURPLE:Lnet/minecraft/ChatFormatting;
+     279: goto          303
+     282: getstatic     #339                // Field net/minecraft/ChatFormatting.DARK_RED:Lnet/minecraft/ChatFormatting;
+     285: goto          303
+     288: getstatic     #342                // Field net/minecraft/ChatFormatting.DARK_GREEN:Lnet/minecraft/ChatFormatting;
+     291: goto          303
+     294: getstatic     #345                // Field net/minecraft/ChatFormatting.GREEN:Lnet/minecraft/ChatFormatting;
+     297: goto          303
+     300: getstatic     #348                // Field net/minecraft/ChatFormatting.WHITE:Lnet/minecraft/ChatFormatting;
+     303: astore_2
+     304: aload_1
+     305: invokevirtual #351                // Method java/lang/String.toUpperCase:()Ljava/lang/String;
+     308: invokestatic  #355                // InterfaceMethod net/minecraft/network/chat/Component.literal:(Ljava/lang/String;)Lnet/minecraft/network/chat/MutableComponent;
+     311: iconst_2
+     312: anewarray     #119                // class net/minecraft/ChatFormatting
+     315: dup
+     316: iconst_0
+     317: aload_2
+     318: aastore
+     319: dup
+     320: iconst_1
+     321: getstatic     #315                // Field net/minecraft/ChatFormatting.BOLD:Lnet/minecraft/ChatFormatting;
+     324: aastore
+     325: invokevirtual #318                // Method net/minecraft/network/chat/MutableComponent.withStyle:([Lnet/minecraft/ChatFormatting;)Lnet/minecraft/network/chat/MutableComponent;
+     328: areturn
+
+  public boolean canEquip(top.theillusivec4.curios.api.SlotContext, net.minecraft.world.item.ItemStack);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: invokevirtual #31                 // Method top/theillusivec4/curios/api/SlotContext.entity:()Lnet/minecraft/world/entity/LivingEntity;
+       5: invokevirtual #47                 // Method hasFullPrismaticArmor:(Lnet/minecraft/world/entity/LivingEntity;)Z
+       8: ireturn
+
+  private boolean hasFullPrismaticArmor(net.minecraft.world.entity.LivingEntity);
+    Code:
+       0: aload_1
+       1: getstatic     #358                // Field net/minecraft/world/entity/EquipmentSlot.HEAD:Lnet/minecraft/world/entity/EquipmentSlot;
+       4: invokevirtual #364                // Method net/minecraft/world/entity/LivingEntity.getItemBySlot:(Lnet/minecraft/world/entity/EquipmentSlot;)Lnet/minecraft/world/item/ItemStack;
+       7: invokevirtual #368                // Method net/minecraft/world/item/ItemStack.getItem:()Lnet/minecraft/world/item/Item;
+      10: instanceof    #372                // class net/veroxuniverse/crystal_chronicles/item/armor/prismatic/PrismaticKnightArmor
+      13: ifeq          68
+      16: aload_1
+      17: getstatic     #374                // Field net/minecraft/world/entity/EquipmentSlot.CHEST:Lnet/minecraft/world/entity/EquipmentSlot;
+      20: invokevirtual #364                // Method net/minecraft/world/entity/LivingEntity.getItemBySlot:(Lnet/minecraft/world/entity/EquipmentSlot;)Lnet/minecraft/world/item/ItemStack;
+      23: invokevirtual #368                // Method net/minecraft/world/item/ItemStack.getItem:()Lnet/minecraft/world/item/Item;
+      26: instanceof    #372                // class net/veroxuniverse/crystal_chronicles/item/armor/prismatic/PrismaticKnightArmor
+      29: ifeq          68
+      32: aload_1
+      33: getstatic     #377                // Field net/minecraft/world/entity/EquipmentSlot.LEGS:Lnet/minecraft/world/entity/EquipmentSlot;
+      36: invokevirtual #364                // Method net/minecraft/world/entity/LivingEntity.getItemBySlot:(Lnet/minecraft/world/entity/EquipmentSlot;)Lnet/minecraft/world/item/ItemStack;
+      39: invokevirtual #368                // Method net/minecraft/world/item/ItemStack.getItem:()Lnet/minecraft/world/item/Item;
+      42: instanceof    #372                // class net/veroxuniverse/crystal_chronicles/item/armor/prismatic/PrismaticKnightArmor
+      45: ifeq          68
+      48: aload_1
+      49: getstatic     #380                // Field net/minecraft/world/entity/EquipmentSlot.FEET:Lnet/minecraft/world/entity/EquipmentSlot;
+      52: invokevirtual #364                // Method net/minecraft/world/entity/LivingEntity.getItemBySlot:(Lnet/minecraft/world/entity/EquipmentSlot;)Lnet/minecraft/world/item/ItemStack;
+      55: invokevirtual #368                // Method net/minecraft/world/item/ItemStack.getItem:()Lnet/minecraft/world/item/Item;
+      58: instanceof    #372                // class net/veroxuniverse/crystal_chronicles/item/armor/prismatic/PrismaticKnightArmor
+      61: ifeq          68
+      64: iconst_1
+      65: goto          69
+      68: iconst_0
+      69: ireturn
+
+  public void swapSchool(net.minecraft.world.item.ItemStack, net.minecraft.world.entity.player.Player);
+    Code:
+       0: aload_2
+       1: invokestatic  #383                // Method io/redspace/ironsspellbooks/api/magic/MagicData.getPlayerMagicData:(Lnet/minecraft/world/entity/LivingEntity;)Lio/redspace/ironsspellbooks/api/magic/MagicData;
+       4: astore_3
+       5: aload_3
+       6: invokevirtual #389                // Method io/redspace/ironsspellbooks/api/magic/MagicData.getMana:()F
+       9: ldc_w         #393                // float 50.0f
+      12: fcmpg
+      13: ifge          34
+      16: aload_2
+      17: ldc_w         #394                // String tooltip.crystal_chronicles.not_enough_mana
+      20: invokestatic  #112                // InterfaceMethod net/minecraft/network/chat/Component.translatable:(Ljava/lang/String;)Lnet/minecraft/network/chat/MutableComponent;
+      23: getstatic     #118                // Field net/minecraft/ChatFormatting.RED:Lnet/minecraft/ChatFormatting;
+      26: invokevirtual #124                // Method net/minecraft/network/chat/MutableComponent.withStyle:(Lnet/minecraft/ChatFormatting;)Lnet/minecraft/network/chat/MutableComponent;
+      29: iconst_1
+      30: invokevirtual #130                // Method net/minecraft/world/entity/player/Player.displayClientMessage:(Lnet/minecraft/network/chat/Component;Z)V
+      33: return
+      34: aload_3
+      35: aload_3
+      36: invokevirtual #389                // Method io/redspace/ironsspellbooks/api/magic/MagicData.getMana:()F
+      39: ldc_w         #393                // float 50.0f
+      42: fsub
+      43: invokevirtual #396                // Method io/redspace/ironsspellbooks/api/magic/MagicData.setMana:(F)V
+      46: aload_1
+      47: getstatic     #140                // Field net/veroxuniverse/crystal_chronicles/registry/CCDataComponents.SPELL_SCHOOL_ID:Lnet/neoforged/neoforge/registries/DeferredHolder;
+      50: invokevirtual #146                // Method net/neoforged/neoforge/registries/DeferredHolder.get:()Ljava/lang/Object;
+      53: checkcast     #152                // class net/minecraft/core/component/DataComponentType
+      56: ldc           #154                // String fire
+      58: invokevirtual #156                // Method net/minecraft/world/item/ItemStack.getOrDefault:(Lnet/minecraft/core/component/DataComponentType;Ljava/lang/Object;)Ljava/lang/Object;
+      61: checkcast     #160                // class java/lang/String
+      64: astore        4
+      66: getstatic     #400                // Field SCHOOLS:Ljava/util/List;
+      69: aload         4
+      71: invokeinterface #404,  2          // InterfaceMethod java/util/List.indexOf:(Ljava/lang/Object;)I
+      76: iconst_1
+      77: iadd
+      78: getstatic     #400                // Field SCHOOLS:Ljava/util/List;
+      81: invokeinterface #408,  1          // InterfaceMethod java/util/List.size:()I
+      86: irem
+      87: istore        5
+      89: getstatic     #400                // Field SCHOOLS:Ljava/util/List;
+      92: iload         5
+      94: invokeinterface #411,  2          // InterfaceMethod java/util/List.get:(I)Ljava/lang/Object;
+      99: checkcast     #160                // class java/lang/String
+     102: astore        6
+     104: aload_1
+     105: getstatic     #140                // Field net/veroxuniverse/crystal_chronicles/registry/CCDataComponents.SPELL_SCHOOL_ID:Lnet/neoforged/neoforge/registries/DeferredHolder;
+     108: invokevirtual #146                // Method net/neoforged/neoforge/registries/DeferredHolder.get:()Ljava/lang/Object;
+     111: checkcast     #152                // class net/minecraft/core/component/DataComponentType
+     114: aload         6
+     116: invokevirtual #414                // Method net/minecraft/world/item/ItemStack.set:(Lnet/minecraft/core/component/DataComponentType;Ljava/lang/Object;)Ljava/lang/Object;
+     119: pop
+     120: aload_2
+     121: invokevirtual #61                 // Method net/minecraft/world/entity/player/Player.level:()Lnet/minecraft/world/level/Level;
+     124: aconst_null
+     125: aload_2
+     126: invokevirtual #62                 // Method net/minecraft/world/entity/player/Player.getX:()D
+     129: aload_2
+     130: invokevirtual #66                 // Method net/minecraft/world/entity/player/Player.getY:()D
+     133: aload_2
+     134: invokevirtual #69                 // Method net/minecraft/world/entity/player/Player.getZ:()D
+     137: getstatic     #417                // Field net/minecraft/sounds/SoundEvents.AMETHYST_BLOCK_CHIME:Lnet/minecraft/sounds/SoundEvent;
+     140: getstatic     #78                 // Field net/minecraft/sounds/SoundSource.PLAYERS:Lnet/minecraft/sounds/SoundSource;
+     143: fconst_1
+     144: fconst_1
+     145: invokevirtual #85                 // Method net/minecraft/world/level/Level.playSound:(Lnet/minecraft/world/entity/player/Player;DDDLnet/minecraft/sounds/SoundEvent;Lnet/minecraft/sounds/SoundSource;FF)V
+     148: aload_2
+     149: ldc_w         #420                // String tooltip.crystal_chronicles.school_changed
+     152: invokestatic  #112                // InterfaceMethod net/minecraft/network/chat/Component.translatable:(Ljava/lang/String;)Lnet/minecraft/network/chat/MutableComponent;
+     155: ldc           #238                // String :
+     157: invokevirtual #240                // Method net/minecraft/network/chat/MutableComponent.append:(Ljava/lang/String;)Lnet/minecraft/network/chat/MutableComponent;
+     160: aload_0
+     161: aload         6
+     163: invokevirtual #243                // Method getSchoolComponent:(Ljava/lang/String;)Lnet/minecraft/network/chat/MutableComponent;
+     166: invokevirtual #246                // Method net/minecraft/network/chat/MutableComponent.append:(Lnet/minecraft/network/chat/Component;)Lnet/minecraft/network/chat/MutableComponent;
+     169: iconst_1
+     170: invokevirtual #130                // Method net/minecraft/world/entity/player/Player.displayClientMessage:(Lnet/minecraft/network/chat/Component;Z)V
+     173: return
+
+  static {};
+    Code:
+       0: ldc           #154                // String fire
+       2: ldc           #172                // String ice
+       4: ldc           #174                // String lightning
+       6: ldc           #176                // String holy
+       8: ldc           #178                // String ender
+      10: ldc           #180                // String blood
+      12: ldc           #182                // String evocation
+      14: ldc           #184                // String nature
+      16: invokestatic  #422                // InterfaceMethod java/util/List.of:(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)Ljava/util/List;
+      19: putstatic     #400                // Field SCHOOLS:Ljava/util/List;
+      22: return
+}

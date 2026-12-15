@@ -1,0 +1,9 @@
+{
+  "required": false,
+  "minVersion": "0.8",
+  "package": "dev.arcanum.irons.mixin.combatclash",
+  "plugin": "dev.arcanum.irons.mixin.combatclash.CombatClashMixinPlugin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": ["BetterCombatClashMixin", "BetterMobCombatClashMixin"],
+  "injectors": { "defaultRequire": 0 }
+}

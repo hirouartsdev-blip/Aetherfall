@@ -1,0 +1,28 @@
+diff --git a/src/main/java/dev/arcanum/visualbridge/client/ClientBootstrap.java b/src/main/java/dev/arcanum/visualbridge/client/ClientBootstrap.java
+index d09fd01..c3d4deb 100644
+--- a/src/main/java/dev/arcanum/visualbridge/client/ClientBootstrap.java
++++ b/src/main/java/dev/arcanum/visualbridge/client/ClientBootstrap.java
+@@ -4,6 +4,7 @@ import com.hollingsworth.arsnouveau.client.renderer.entity.StyledSpellRender;
+ import com.hollingsworth.arsnouveau.client.renderer.entity.RenderSpell;
+ import com.hollingsworth.arsnouveau.setup.registry.ModEntities;
+ import dev.arcanum.visualbridge.network.BridgeNetwork;
++import dev.arcanum.visualbridge.common.BridgeEntities;
+ import net.neoforged.bus.api.EventPriority;
+ import net.neoforged.bus.api.IEventBus;
+ import net.neoforged.fml.ModContainer;
+@@ -41,6 +42,7 @@ public final class ClientBootstrap {
+         NeoForge.EVENT_BUS.addListener(TornadoVisuals::tick);
+         BridgeNetwork.CLIENT_IMPACT = FlightVisuals::impact;
+         BridgeNetwork.CLIENT_CRUSH_MARK = FlightVisuals::crushMark;
++        NeoForge.EVENT_BUS.addListener(BastionVisuals::tick);
+         NeoForge.EVENT_BUS.addListener(FlightVisuals::tickClient);
+         NeoForge.EVENT_BUS.addListener(FlightVisuals::renderCrushes);
+         BridgeNetwork.CLIENT_ORIGINAL_RESOLVE = OriginalResolveVisuals::receive;
+@@ -58,6 +60,7 @@ public final class ClientBootstrap {
+     }
+ 
+     private static void renderers(EntityRenderersEvent.RegisterRenderers event) {
++        event.registerEntityRenderer(BridgeEntities.BASTION_PLATE.get(), BastionPlateRenderer::new);
+         event.registerEntityRenderer(ModEntities.SPELL_PROJ.get(),
+                 context -> new ArcanumProjectileRenderer(context, new StyledSpellRender(context)));
+         var originalTexture = net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(

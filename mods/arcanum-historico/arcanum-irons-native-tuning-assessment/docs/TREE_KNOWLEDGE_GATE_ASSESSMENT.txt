@@ -1,0 +1,64 @@
+ARCANUM — CONHECIMENTO DO CASTER / ESCOPO FINAL PST-ONLY
+Avaliação/contrato proposto; NÃO implementado no backend1.3 congelado.
+
+REQUISITO MAIS RECENTE
+Somente IDs de spells cuja aquisição/conhecimento vem de grantsPST em grimórios.
+Livro transferido conserva inscrição/tuning, mas não transfere conhecimento.
+Não ampliar a todas as spells atuais nem a scrolls. Fonte é caster atual no
+servidor, não donor, bookId, afinidade, aparênciaRGB ou nível efetivo.
+
+FALHA ATUAL
+TuningSpellAccess.resolve retorna primeiro slot real antes OptionalIntresolver.
+Logo livro comspelltree-gated autoriza o receptor semgrant. prepareCast/finish
+reconsultam esse acesso, mas repetem a mesma lacuna. Backend1.3 não cobre critério.
+BookSpellTuning.bookId é identidade do item; não é dono nem conhecimento.
+
+FONTE REAL PST
+SkillsReloader.getSkills mapa de definições server atuais permite identificar
+IDs GrantSpellSkillBonus declarados. Learned IDs do caster vêm de
+PlayerSkillsProvider.get(player).getPlayerSkills; resolver definição canônica,
+condição ativa, spell registrada/habilitada e nível permitido.
+No módulo atual auditado, árvoredeclara arcanum:fireball (níveis1/2).
+Grantlookup do caster comprova sóesse subconjunto, não todas as magiasIron.
+OptionalInt.empty sozinho não distingue UNGATED de TREE-GATED desconhecida.
+Não aumentarSchemaBook nem preencherknowledgeregistros a partir de slots.
+
+API MÍNIMA PROPOSTA, A CONFIRMAR COM DONO PST
+registerGrantKnowledgeResolver((ServerPlayer,ResourceLocation)->GrantKnowledgeStatus).
+Status UNGATED,KNOWN,UNKNOWN (nomes propostos, classes ainda não disponíveis).
+UNGATED paraIDnão definido comgranttree; não aplicar novo gate/migrarcommon spells.
+KNOWN paraIDtree-gated comgrantválido do caster; UNKNOWN emausência/condição
+inválida, conforme fontePST real. Defaultprovider semPST precisaUNGATED.
+Backendconsulta ANTES caminho slotreal Egrantfallback, e novamentefinishBOOK.
+UNKNOWNnegarservercast, comunicar Magia incompreendida, sem apagar livro ou
+skilltree. Não debitar antes dessegate nem influirscrollsource.
+PSTnodegrantlevel continua nívelbase de acesso semslot; slotbase/effectivelevel
+nativos continuam separados de conhecimento e não viram affinity/mastery.
+ConsumidoresnativeBook foraTuningService também precisam gateBOOK correspondente;
+um helpernão protege automaticamente todos os castpaths de IDsgated futuros.
+
+UI/CATÁLOGO
+Statusread-only porcaster+spellId deve serresposta servidor, sempersistência no
+item. Não inferir de locked (remoção), editable(tuning) ou proprietáriooriginal.
+Livrocontinua mostrandoslots originais; UNKNOWNpodeexibirtextoe negar seleção
+comreason enquanto oservidor é autoridade. Não alterarSAVE/ACK/ordemfísica.
+Catálogo/paginação/seleção/ordem lógica porjogador continuam PENDENTES e separados.
+
+POR QUE NÃO GENERALIZAR O GATE
+IronSyncedSpellData contém learnedSpells persistido por jogador eAPIs learnSpell,
+forgetAllSpells,isSpellLearned. Porém isSpellLearned retorna
+!spell.requiresLearning() || learnedSet.contains(id).
+SchoolType padrão nãoexigelearning; Eldritch é a exceção de pesquisa.
+AssimFireball comum aparecelearnedmesmo sem registrodeaprendizagem explícito.
+RawlearnedSpells podecomprovaradminlearn/registros existentes ondepresentes;
+ausêncianão autoriza bloquear todos common spells retrospectivamente.
+ArsplayergetKnownGlyphs registra peçascomponíveis, não IDsIron; mapeamento exige
+decisãoapropriadamigração. Livros, afinidade, poder, uso e maestria não são prova.
+EscopofinalPST-only evita inventar essamigração ou sobrescrever dados existentes.
+
+EVIDÊNCIA
+Backendnative1.3 TuningSpellAccess.resolve; BookSpellTuning/SpellData codec.
+PSTPstUnlockedSpellLevelResolver; SkillsReloader e PlayerSkillsProvider.
+IronSyncedSpellData.isSpellLearned/learnSpell/saveNBTData/getPersistentData,
+LearnedSpellData,SchoolRegistry,EldritchResearchScreen,LearnCommand.
+Métodos críticos conferidos noJAR3.16.3 pela revisão, sem executar jogo/testes.

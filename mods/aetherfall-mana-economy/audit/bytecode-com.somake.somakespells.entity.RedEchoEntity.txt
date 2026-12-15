@@ -1,0 +1,1120 @@
+Compiled from "RedEchoEntity.java"
+public class com.somake.somakespells.entity.RedEchoEntity extends io.redspace.ironsspellbooks.entity.mobs.abstract_spell_casting_mob.AbstractSpellCastingMob {
+  private static final net.minecraft.network.syncher.EntityDataAccessor<java.util.Optional<java.util.UUID>> OWNER_ID;
+
+  private static final net.minecraft.network.syncher.EntityDataAccessor<java.lang.Boolean> SLIM_MODEL;
+
+  private static final int MAX_DUEL_TICKS;
+
+  private static final double MAX_OWNER_DISTANCE_SQR;
+
+  private int duelTicks;
+
+  public com.somake.somakespells.entity.RedEchoEntity(net.minecraft.world.entity.EntityType<? extends io.redspace.ironsspellbooks.entity.mobs.abstract_spell_casting_mob.AbstractSpellCastingMob>, net.minecraft.world.level.Level);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: aload_2
+       3: invokespecial #1                  // Method io/redspace/ironsspellbooks/entity/mobs/abstract_spell_casting_mob/AbstractSpellCastingMob."<init>":(Lnet/minecraft/world/entity/EntityType;Lnet/minecraft/world/level/Level;)V
+       6: aload_0
+       7: invokevirtual #7                  // Method setPersistenceRequired:()V
+      10: aload_0
+      11: iconst_0
+      12: putfield      #13                 // Field xpReward:I
+      15: return
+
+  public com.somake.somakespells.entity.RedEchoEntity(net.minecraft.server.level.ServerLevel, net.minecraft.server.level.ServerPlayer);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: aload_2
+       3: aload_2
+       4: invokevirtual #17                 // Method net/minecraft/server/level/ServerPlayer.position:()Lnet/minecraft/world/phys/Vec3;
+       7: aload_2
+       8: invokestatic  #23                 // Method horizontalForward:(Lnet/minecraft/world/entity/LivingEntity;)Lnet/minecraft/world/phys/Vec3;
+      11: ldc2_w        #27                 // double 7.0d
+      14: invokevirtual #29                 // Method net/minecraft/world/phys/Vec3.scale:(D)Lnet/minecraft/world/phys/Vec3;
+      17: invokevirtual #35                 // Method net/minecraft/world/phys/Vec3.add:(Lnet/minecraft/world/phys/Vec3;)Lnet/minecraft/world/phys/Vec3;
+      20: invokespecial #39                 // Method "<init>":(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/server/level/ServerPlayer;Lnet/minecraft/world/phys/Vec3;)V
+      23: return
+
+  public com.somake.somakespells.entity.RedEchoEntity(net.minecraft.server.level.ServerLevel, net.minecraft.server.level.ServerPlayer, net.minecraft.world.phys.Vec3);
+    Code:
+       0: aload_0
+       1: getstatic     #42                 // Field com/somake/somakespells/registries/ModEntityTypes.RED_ECHO:Lnet/neoforged/neoforge/registries/DeferredHolder;
+       4: invokevirtual #48                 // Method net/neoforged/neoforge/registries/DeferredHolder.get:()Ljava/lang/Object;
+       7: checkcast     #54                 // class net/minecraft/world/entity/EntityType
+      10: aload_1
+      11: invokespecial #56                 // Method "<init>":(Lnet/minecraft/world/entity/EntityType;Lnet/minecraft/world/level/Level;)V
+      14: aload_0
+      15: getfield      #57                 // Field entityData:Lnet/minecraft/network/syncher/SynchedEntityData;
+      18: getstatic     #61                 // Field OWNER_ID:Lnet/minecraft/network/syncher/EntityDataAccessor;
+      21: aload_2
+      22: invokevirtual #65                 // Method net/minecraft/server/level/ServerPlayer.getUUID:()Ljava/util/UUID;
+      25: invokestatic  #69                 // Method java/util/Optional.of:(Ljava/lang/Object;)Ljava/util/Optional;
+      28: invokevirtual #75                 // Method net/minecraft/network/syncher/SynchedEntityData.set:(Lnet/minecraft/network/syncher/EntityDataAccessor;Ljava/lang/Object;)V
+      31: aload_0
+      32: getfield      #57                 // Field entityData:Lnet/minecraft/network/syncher/SynchedEntityData;
+      35: getstatic     #81                 // Field SLIM_MODEL:Lnet/minecraft/network/syncher/EntityDataAccessor;
+      38: aload_2
+      39: invokestatic  #84                 // Method usesSlimModel:(Lnet/minecraft/server/level/ServerPlayer;)Z
+      42: invokestatic  #88                 // Method java/lang/Boolean.valueOf:(Z)Ljava/lang/Boolean;
+      45: invokevirtual #75                 // Method net/minecraft/network/syncher/SynchedEntityData.set:(Lnet/minecraft/network/syncher/EntityDataAccessor;Ljava/lang/Object;)V
+      48: aload_0
+      49: aload_3
+      50: getfield      #94                 // Field net/minecraft/world/phys/Vec3.x:D
+      53: aload_3
+      54: getfield      #98                 // Field net/minecraft/world/phys/Vec3.y:D
+      57: aload_3
+      58: getfield      #101                // Field net/minecraft/world/phys/Vec3.z:D
+      61: invokevirtual #104                // Method setPos:(DDD)V
+      64: aload_0
+      65: aload_2
+      66: invokevirtual #108                // Method setTarget:(Lnet/minecraft/world/entity/LivingEntity;)V
+      69: aload_0
+      70: invokevirtual #112                // Method getMagicData:()Lio/redspace/ironsspellbooks/api/magic/MagicData;
+      73: aload_0
+      74: getstatic     #116                // Field io/redspace/ironsspellbooks/api/registry/AttributeRegistry.MAX_MANA:Lnet/neoforged/neoforge/registries/DeferredHolder;
+      77: invokevirtual #121                // Method getAttributeValue:(Lnet/minecraft/core/Holder;)D
+      80: d2f
+      81: invokevirtual #125                // Method io/redspace/ironsspellbooks/api/magic/MagicData.setMana:(F)V
+      84: return
+
+  public static net.minecraft.world.entity.ai.attributes.AttributeSupplier$Builder prepareAttributes();
+    Code:
+       0: invokestatic  #131                // Method net/minecraft/world/entity/LivingEntity.createLivingAttributes:()Lnet/minecraft/world/entity/ai/attributes/AttributeSupplier$Builder;
+       3: getstatic     #137                // Field net/minecraft/world/entity/ai/attributes/Attributes.MAX_HEALTH:Lnet/minecraft/core/Holder;
+       6: ldc2_w        #143                // double 120.0d
+       9: invokevirtual #145                // Method net/minecraft/world/entity/ai/attributes/AttributeSupplier$Builder.add:(Lnet/minecraft/core/Holder;D)Lnet/minecraft/world/entity/ai/attributes/AttributeSupplier$Builder;
+      12: getstatic     #150                // Field net/minecraft/world/entity/ai/attributes/Attributes.ARMOR:Lnet/minecraft/core/Holder;
+      15: ldc2_w        #153                // double 8.0d
+      18: invokevirtual #145                // Method net/minecraft/world/entity/ai/attributes/AttributeSupplier$Builder.add:(Lnet/minecraft/core/Holder;D)Lnet/minecraft/world/entity/ai/attributes/AttributeSupplier$Builder;
+      21: getstatic     #155                // Field net/minecraft/world/entity/ai/attributes/Attributes.ATTACK_DAMAGE:Lnet/minecraft/core/Holder;
+      24: ldc2_w        #158                // double 4.0d
+      27: invokevirtual #145                // Method net/minecraft/world/entity/ai/attributes/AttributeSupplier$Builder.add:(Lnet/minecraft/core/Holder;D)Lnet/minecraft/world/entity/ai/attributes/AttributeSupplier$Builder;
+      30: getstatic     #160                // Field net/minecraft/world/entity/ai/attributes/Attributes.ATTACK_KNOCKBACK:Lnet/minecraft/core/Holder;
+      33: ldc2_w        #163                // double 0.25d
+      36: invokevirtual #145                // Method net/minecraft/world/entity/ai/attributes/AttributeSupplier$Builder.add:(Lnet/minecraft/core/Holder;D)Lnet/minecraft/world/entity/ai/attributes/AttributeSupplier$Builder;
+      39: getstatic     #165                // Field net/minecraft/world/entity/ai/attributes/Attributes.KNOCKBACK_RESISTANCE:Lnet/minecraft/core/Holder;
+      42: ldc2_w        #168                // double 0.35d
+      45: invokevirtual #145                // Method net/minecraft/world/entity/ai/attributes/AttributeSupplier$Builder.add:(Lnet/minecraft/core/Holder;D)Lnet/minecraft/world/entity/ai/attributes/AttributeSupplier$Builder;
+      48: getstatic     #170                // Field net/minecraft/world/entity/ai/attributes/Attributes.FOLLOW_RANGE:Lnet/minecraft/core/Holder;
+      51: ldc2_w        #173                // double 48.0d
+      54: invokevirtual #145                // Method net/minecraft/world/entity/ai/attributes/AttributeSupplier$Builder.add:(Lnet/minecraft/core/Holder;D)Lnet/minecraft/world/entity/ai/attributes/AttributeSupplier$Builder;
+      57: getstatic     #175                // Field net/minecraft/world/entity/ai/attributes/Attributes.MOVEMENT_SPEED:Lnet/minecraft/core/Holder;
+      60: ldc2_w        #178                // double 0.27d
+      63: invokevirtual #145                // Method net/minecraft/world/entity/ai/attributes/AttributeSupplier$Builder.add:(Lnet/minecraft/core/Holder;D)Lnet/minecraft/world/entity/ai/attributes/AttributeSupplier$Builder;
+      66: getstatic     #116                // Field io/redspace/ironsspellbooks/api/registry/AttributeRegistry.MAX_MANA:Lnet/neoforged/neoforge/registries/DeferredHolder;
+      69: ldc2_w        #180                // double 10000.0d
+      72: invokevirtual #145                // Method net/minecraft/world/entity/ai/attributes/AttributeSupplier$Builder.add:(Lnet/minecraft/core/Holder;D)Lnet/minecraft/world/entity/ai/attributes/AttributeSupplier$Builder;
+      75: getstatic     #182                // Field io/redspace/ironsspellbooks/api/registry/AttributeRegistry.MANA_REGEN:Lnet/neoforged/neoforge/registries/DeferredHolder;
+      78: ldc2_w        #153                // double 8.0d
+      81: invokevirtual #145                // Method net/minecraft/world/entity/ai/attributes/AttributeSupplier$Builder.add:(Lnet/minecraft/core/Holder;D)Lnet/minecraft/world/entity/ai/attributes/AttributeSupplier$Builder;
+      84: getstatic     #185                // Field io/redspace/ironsspellbooks/api/registry/AttributeRegistry.SPELL_POWER:Lnet/neoforged/neoforge/registries/DeferredHolder;
+      87: ldc2_w        #188                // double 0.9d
+      90: invokevirtual #145                // Method net/minecraft/world/entity/ai/attributes/AttributeSupplier$Builder.add:(Lnet/minecraft/core/Holder;D)Lnet/minecraft/world/entity/ai/attributes/AttributeSupplier$Builder;
+      93: getstatic     #190                // Field io/redspace/ironsspellbooks/api/registry/AttributeRegistry.SPELL_RESIST:Lnet/neoforged/neoforge/registries/DeferredHolder;
+      96: ldc2_w        #193                // double 1.15d
+      99: invokevirtual #145                // Method net/minecraft/world/entity/ai/attributes/AttributeSupplier$Builder.add:(Lnet/minecraft/core/Holder;D)Lnet/minecraft/world/entity/ai/attributes/AttributeSupplier$Builder;
+     102: getstatic     #195                // Field io/redspace/ironsspellbooks/api/registry/AttributeRegistry.CAST_TIME_REDUCTION:Lnet/neoforged/neoforge/registries/DeferredHolder;
+     105: ldc2_w        #198                // double 1.35d
+     108: invokevirtual #145                // Method net/minecraft/world/entity/ai/attributes/AttributeSupplier$Builder.add:(Lnet/minecraft/core/Holder;D)Lnet/minecraft/world/entity/ai/attributes/AttributeSupplier$Builder;
+     111: getstatic     #200                // Field io/redspace/ironsspellbooks/api/registry/AttributeRegistry.CASTING_MOVESPEED:Lnet/neoforged/neoforge/registries/DeferredHolder;
+     114: dconst_1
+     115: invokevirtual #145                // Method net/minecraft/world/entity/ai/attributes/AttributeSupplier$Builder.add:(Lnet/minecraft/core/Holder;D)Lnet/minecraft/world/entity/ai/attributes/AttributeSupplier$Builder;
+     118: areturn
+
+  public static boolean startDuel(net.minecraft.server.level.ServerPlayer);
+    Code:
+       0: aload_0
+       1: invokestatic  #203                // Method checkDuelStart:(Lnet/minecraft/server/level/ServerPlayer;)Lcom/somake/somakespells/entity/RedEchoEntity$DuelCheck;
+       4: astore_1
+       5: aload_1
+       6: invokevirtual #207                // Method com/somake/somakespells/entity/RedEchoEntity$DuelCheck.allowed:()Z
+       9: ifne          26
+      12: aload_0
+      13: aload_1
+      14: invokevirtual #213                // Method com/somake/somakespells/entity/RedEchoEntity$DuelCheck.messageKey:()Ljava/lang/String;
+      17: invokestatic  #217                // InterfaceMethod net/minecraft/network/chat/Component.translatable:(Ljava/lang/String;)Lnet/minecraft/network/chat/MutableComponent;
+      20: iconst_1
+      21: invokevirtual #223                // Method net/minecraft/server/level/ServerPlayer.displayClientMessage:(Lnet/minecraft/network/chat/Component;Z)V
+      24: iconst_0
+      25: ireturn
+      26: aload_0
+      27: invokestatic  #227                // Method findDuelSpawn:(Lnet/minecraft/server/level/ServerPlayer;)Ljava/util/Optional;
+      30: aconst_null
+      31: invokevirtual #231                // Method java/util/Optional.orElse:(Ljava/lang/Object;)Ljava/lang/Object;
+      34: checkcast     #30                 // class net/minecraft/world/phys/Vec3
+      37: astore_2
+      38: aload_2
+      39: ifnonnull     44
+      42: iconst_0
+      43: ireturn
+      44: new           #8                  // class com/somake/somakespells/entity/RedEchoEntity
+      47: dup
+      48: aload_0
+      49: invokevirtual #235                // Method net/minecraft/server/level/ServerPlayer.serverLevel:()Lnet/minecraft/server/level/ServerLevel;
+      52: aload_0
+      53: aload_2
+      54: invokespecial #39                 // Method "<init>":(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/server/level/ServerPlayer;Lnet/minecraft/world/phys/Vec3;)V
+      57: astore_3
+      58: aload_0
+      59: invokevirtual #235                // Method net/minecraft/server/level/ServerPlayer.serverLevel:()Lnet/minecraft/server/level/ServerLevel;
+      62: aload_3
+      63: invokevirtual #239                // Method net/minecraft/server/level/ServerLevel.addFreshEntity:(Lnet/minecraft/world/entity/Entity;)Z
+      66: ifne          81
+      69: aload_0
+      70: ldc           #245                // String message.somakespells.crimson_reflection.invalid_area
+      72: invokestatic  #217                // InterfaceMethod net/minecraft/network/chat/Component.translatable:(Ljava/lang/String;)Lnet/minecraft/network/chat/MutableComponent;
+      75: iconst_1
+      76: invokevirtual #223                // Method net/minecraft/server/level/ServerPlayer.displayClientMessage:(Lnet/minecraft/network/chat/Component;Z)V
+      79: iconst_0
+      80: ireturn
+      81: aload_3
+      82: aload_0
+      83: invokevirtual #235                // Method net/minecraft/server/level/ServerPlayer.serverLevel:()Lnet/minecraft/server/level/ServerLevel;
+      86: invokevirtual #247                // Method spawnDuelStart:(Lnet/minecraft/server/level/ServerLevel;)V
+      89: aload_0
+      90: ldc           #251                // String message.somakespells.red_echo.duel_started
+      92: invokestatic  #217                // InterfaceMethod net/minecraft/network/chat/Component.translatable:(Ljava/lang/String;)Lnet/minecraft/network/chat/MutableComponent;
+      95: iconst_1
+      96: invokevirtual #223                // Method net/minecraft/server/level/ServerPlayer.displayClientMessage:(Lnet/minecraft/network/chat/Component;Z)V
+      99: iconst_1
+     100: ireturn
+
+  public static boolean hasActiveDuelFor(net.minecraft.server.level.ServerPlayer);
+    Code:
+       0: aload_0
+       1: invokestatic  #253                // Method hasActiveDuel:(Lnet/minecraft/server/level/ServerPlayer;)Z
+       4: ireturn
+
+  public static com.somake.somakespells.entity.RedEchoEntity$DuelCheck checkDuelStart(net.minecraft.server.level.ServerPlayer);
+    Code:
+       0: aload_0
+       1: getstatic     #256                // Field com/somake/somakespells/registries/ModMobEffects.RED_SOUL:Lnet/neoforged/neoforge/registries/DeferredHolder;
+       4: invokevirtual #261                // Method net/minecraft/server/level/ServerPlayer.hasEffect:(Lnet/minecraft/core/Holder;)Z
+       7: ifeq          22
+      10: new           #208                // class com/somake/somakespells/entity/RedEchoEntity$DuelCheck
+      13: dup
+      14: iconst_0
+      15: ldc_w         #265                // String message.somakespells.crimson_reflection.red_soul_active
+      18: invokespecial #267                // Method com/somake/somakespells/entity/RedEchoEntity$DuelCheck."<init>":(ZLjava/lang/String;)V
+      21: areturn
+      22: aload_0
+      23: invokestatic  #253                // Method hasActiveDuel:(Lnet/minecraft/server/level/ServerPlayer;)Z
+      26: ifeq          41
+      29: new           #208                // class com/somake/somakespells/entity/RedEchoEntity$DuelCheck
+      32: dup
+      33: iconst_0
+      34: ldc_w         #270                // String message.somakespells.crimson_reflection.duel_active
+      37: invokespecial #267                // Method com/somake/somakespells/entity/RedEchoEntity$DuelCheck."<init>":(ZLjava/lang/String;)V
+      40: areturn
+      41: aload_0
+      42: invokevirtual #272                // Method net/minecraft/server/level/ServerPlayer.isAlive:()Z
+      45: ifeq          69
+      48: aload_0
+      49: invokevirtual #275                // Method net/minecraft/server/level/ServerPlayer.isPassenger:()Z
+      52: ifne          69
+      55: aload_0
+      56: invokevirtual #278                // Method net/minecraft/server/level/ServerPlayer.isFallFlying:()Z
+      59: ifne          69
+      62: aload_0
+      63: invokevirtual #281                // Method net/minecraft/server/level/ServerPlayer.onGround:()Z
+      66: ifne          81
+      69: new           #208                // class com/somake/somakespells/entity/RedEchoEntity$DuelCheck
+      72: dup
+      73: iconst_0
+      74: ldc_w         #284                // String message.somakespells.crimson_reflection.invalid_state
+      77: invokespecial #267                // Method com/somake/somakespells/entity/RedEchoEntity$DuelCheck."<init>":(ZLjava/lang/String;)V
+      80: areturn
+      81: aload_0
+      82: invokestatic  #227                // Method findDuelSpawn:(Lnet/minecraft/server/level/ServerPlayer;)Ljava/util/Optional;
+      85: invokevirtual #286                // Method java/util/Optional.isEmpty:()Z
+      88: ifeq          102
+      91: new           #208                // class com/somake/somakespells/entity/RedEchoEntity$DuelCheck
+      94: dup
+      95: iconst_0
+      96: ldc           #245                // String message.somakespells.crimson_reflection.invalid_area
+      98: invokespecial #267                // Method com/somake/somakespells/entity/RedEchoEntity$DuelCheck."<init>":(ZLjava/lang/String;)V
+     101: areturn
+     102: new           #208                // class com/somake/somakespells/entity/RedEchoEntity$DuelCheck
+     105: dup
+     106: iconst_1
+     107: ldc_w         #289                // String
+     110: invokespecial #267                // Method com/somake/somakespells/entity/RedEchoEntity$DuelCheck."<init>":(ZLjava/lang/String;)V
+     113: areturn
+
+  private static boolean hasActiveDuel(net.minecraft.server.level.ServerPlayer);
+    Code:
+       0: aload_0
+       1: invokevirtual #291                // Method net/minecraft/server/level/ServerPlayer.getServer:()Lnet/minecraft/server/MinecraftServer;
+       4: invokevirtual #295                // Method net/minecraft/server/MinecraftServer.getAllLevels:()Ljava/lang/Iterable;
+       7: invokeinterface #301,  1          // InterfaceMethod java/lang/Iterable.iterator:()Ljava/util/Iterator;
+      12: astore_1
+      13: aload_1
+      14: invokeinterface #307,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+      19: ifeq          102
+      22: aload_1
+      23: invokeinterface #312,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      28: checkcast     #240                // class net/minecraft/server/level/ServerLevel
+      31: astore_2
+      32: aload_2
+      33: invokevirtual #315                // Method net/minecraft/server/level/ServerLevel.getAllEntities:()Ljava/lang/Iterable;
+      36: invokeinterface #301,  1          // InterfaceMethod java/lang/Iterable.iterator:()Ljava/util/Iterator;
+      41: astore_3
+      42: aload_3
+      43: invokeinterface #307,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+      48: ifeq          99
+      51: aload_3
+      52: invokeinterface #312,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      57: checkcast     #318                // class net/minecraft/world/entity/Entity
+      60: astore        4
+      62: aload         4
+      64: instanceof    #8                  // class com/somake/somakespells/entity/RedEchoEntity
+      67: ifeq          96
+      70: aload         4
+      72: checkcast     #8                  // class com/somake/somakespells/entity/RedEchoEntity
+      75: astore        5
+      77: aload         5
+      79: aload_0
+      80: invokevirtual #320                // Method isOwnedBy:(Lnet/minecraft/server/level/ServerPlayer;)Z
+      83: ifeq          96
+      86: aload         5
+      88: invokevirtual #323                // Method isAlive:()Z
+      91: ifeq          96
+      94: iconst_1
+      95: ireturn
+      96: goto          42
+      99: goto          13
+     102: iconst_0
+     103: ireturn
+
+  private static java.util.Optional<net.minecraft.world.phys.Vec3> findDuelSpawn(net.minecraft.server.level.ServerPlayer);
+    Code:
+       0: aload_0
+       1: invokevirtual #235                // Method net/minecraft/server/level/ServerPlayer.serverLevel:()Lnet/minecraft/server/level/ServerLevel;
+       4: astore_1
+       5: aload_0
+       6: invokestatic  #23                 // Method horizontalForward:(Lnet/minecraft/world/entity/LivingEntity;)Lnet/minecraft/world/phys/Vec3;
+       9: astore_2
+      10: iconst_5
+      11: newarray       double
+      13: dup
+      14: iconst_0
+      15: ldc2_w        #27                 // double 7.0d
+      18: dastore
+      19: dup
+      20: iconst_1
+      21: ldc2_w        #324                // double 6.0d
+      24: dastore
+      25: dup
+      26: iconst_2
+      27: ldc2_w        #153                // double 8.0d
+      30: dastore
+      31: dup
+      32: iconst_3
+      33: ldc2_w        #326                // double 5.0d
+      36: dastore
+      37: dup
+      38: iconst_4
+      39: ldc2_w        #328                // double 9.0d
+      42: dastore
+      43: astore_3
+      44: aload_3
+      45: arraylength
+      46: istore        4
+      48: iconst_0
+      49: istore        5
+      51: iload         5
+      53: iload         4
+      55: if_icmpge     215
+      58: aload_3
+      59: iload         5
+      61: daload
+      62: dstore        6
+      64: aload_0
+      65: invokevirtual #17                 // Method net/minecraft/server/level/ServerPlayer.position:()Lnet/minecraft/world/phys/Vec3;
+      68: aload_2
+      69: dload         6
+      71: invokevirtual #29                 // Method net/minecraft/world/phys/Vec3.scale:(D)Lnet/minecraft/world/phys/Vec3;
+      74: invokevirtual #35                 // Method net/minecraft/world/phys/Vec3.add:(Lnet/minecraft/world/phys/Vec3;)Lnet/minecraft/world/phys/Vec3;
+      77: astore        8
+      79: iconst_2
+      80: istore        9
+      82: iload         9
+      84: bipush        -3
+      86: if_icmplt     209
+      89: new           #30                 // class net/minecraft/world/phys/Vec3
+      92: dup
+      93: aload         8
+      95: getfield      #94                 // Field net/minecraft/world/phys/Vec3.x:D
+      98: aload_0
+      99: invokevirtual #330                // Method net/minecraft/server/level/ServerPlayer.getY:()D
+     102: iload         9
+     104: i2d
+     105: dadd
+     106: aload         8
+     108: getfield      #101                // Field net/minecraft/world/phys/Vec3.z:D
+     111: invokespecial #334                // Method net/minecraft/world/phys/Vec3."<init>":(DDD)V
+     114: astore        10
+     116: getstatic     #42                 // Field com/somake/somakespells/registries/ModEntityTypes.RED_ECHO:Lnet/neoforged/neoforge/registries/DeferredHolder;
+     119: invokevirtual #48                 // Method net/neoforged/neoforge/registries/DeferredHolder.get:()Ljava/lang/Object;
+     122: checkcast     #54                 // class net/minecraft/world/entity/EntityType
+     125: aload         10
+     127: getfield      #94                 // Field net/minecraft/world/phys/Vec3.x:D
+     130: aload         10
+     132: getfield      #98                 // Field net/minecraft/world/phys/Vec3.y:D
+     135: aload         10
+     137: getfield      #101                // Field net/minecraft/world/phys/Vec3.z:D
+     140: invokevirtual #336                // Method net/minecraft/world/entity/EntityType.getSpawnAABB:(DDD)Lnet/minecraft/world/phys/AABB;
+     143: astore        11
+     145: aload_1
+     146: invokevirtual #340                // Method net/minecraft/server/level/ServerLevel.getWorldBorder:()Lnet/minecraft/world/level/border/WorldBorder;
+     149: aload         11
+     151: invokevirtual #344                // Method net/minecraft/world/level/border/WorldBorder.isWithinBounds:(Lnet/minecraft/world/phys/AABB;)Z
+     154: ifeq          203
+     157: aload_1
+     158: aload         11
+     160: invokevirtual #350                // Method net/minecraft/server/level/ServerLevel.noCollision:(Lnet/minecraft/world/phys/AABB;)Z
+     163: ifne          169
+     166: goto          203
+     169: aload         10
+     171: invokestatic  #353                // Method net/minecraft/core/BlockPos.containing:(Lnet/minecraft/core/Position;)Lnet/minecraft/core/BlockPos;
+     174: invokevirtual #359                // Method net/minecraft/core/BlockPos.below:()Lnet/minecraft/core/BlockPos;
+     177: astore        12
+     179: aload_1
+     180: aload         12
+     182: invokevirtual #363                // Method net/minecraft/server/level/ServerLevel.getBlockState:(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/block/state/BlockState;
+     185: aload_1
+     186: aload         12
+     188: getstatic     #367                // Field net/minecraft/core/Direction.UP:Lnet/minecraft/core/Direction;
+     191: invokevirtual #373                // Method net/minecraft/world/level/block/state/BlockState.isFaceSturdy:(Lnet/minecraft/world/level/BlockGetter;Lnet/minecraft/core/BlockPos;Lnet/minecraft/core/Direction;)Z
+     194: ifeq          203
+     197: aload         10
+     199: invokestatic  #69                 // Method java/util/Optional.of:(Ljava/lang/Object;)Ljava/util/Optional;
+     202: areturn
+     203: iinc          9, -1
+     206: goto          82
+     209: iinc          5, 1
+     212: goto          51
+     215: invokestatic  #379                // Method java/util/Optional.empty:()Ljava/util/Optional;
+     218: areturn
+
+  public static boolean cancelDuel(net.minecraft.server.level.ServerPlayer, boolean);
+    Code:
+       0: new           #383                // class java/util/ArrayList
+       3: dup
+       4: invokespecial #385                // Method java/util/ArrayList."<init>":()V
+       7: astore_2
+       8: aload_0
+       9: invokevirtual #291                // Method net/minecraft/server/level/ServerPlayer.getServer:()Lnet/minecraft/server/MinecraftServer;
+      12: invokevirtual #295                // Method net/minecraft/server/MinecraftServer.getAllLevels:()Ljava/lang/Iterable;
+      15: invokeinterface #301,  1          // InterfaceMethod java/lang/Iterable.iterator:()Ljava/util/Iterator;
+      20: astore_3
+      21: aload_3
+      22: invokeinterface #307,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+      27: ifeq          114
+      30: aload_3
+      31: invokeinterface #312,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      36: checkcast     #240                // class net/minecraft/server/level/ServerLevel
+      39: astore        4
+      41: aload         4
+      43: invokevirtual #315                // Method net/minecraft/server/level/ServerLevel.getAllEntities:()Ljava/lang/Iterable;
+      46: invokeinterface #301,  1          // InterfaceMethod java/lang/Iterable.iterator:()Ljava/util/Iterator;
+      51: astore        5
+      53: aload         5
+      55: invokeinterface #307,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+      60: ifeq          111
+      63: aload         5
+      65: invokeinterface #312,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      70: checkcast     #318                // class net/minecraft/world/entity/Entity
+      73: astore        6
+      75: aload         6
+      77: instanceof    #8                  // class com/somake/somakespells/entity/RedEchoEntity
+      80: ifeq          108
+      83: aload         6
+      85: checkcast     #8                  // class com/somake/somakespells/entity/RedEchoEntity
+      88: astore        7
+      90: aload         7
+      92: aload_0
+      93: invokevirtual #320                // Method isOwnedBy:(Lnet/minecraft/server/level/ServerPlayer;)Z
+      96: ifeq          108
+      99: aload_2
+     100: aload         7
+     102: invokeinterface #387,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+     107: pop
+     108: goto          53
+     111: goto          21
+     114: aload_2
+     115: invokedynamic #392,  0            // InvokeDynamic #0:accept:()Ljava/util/function/Consumer;
+     120: invokeinterface #396,  2          // InterfaceMethod java/util/List.forEach:(Ljava/util/function/Consumer;)V
+     125: aload_0
+     126: getstatic     #256                // Field com/somake/somakespells/registries/ModMobEffects.RED_SOUL:Lnet/neoforged/neoforge/registries/DeferredHolder;
+     129: invokevirtual #400                // Method net/minecraft/server/level/ServerPlayer.removeEffect:(Lnet/minecraft/core/Holder;)Z
+     132: istore_3
+     133: iload_1
+     134: ifeq          171
+     137: aload_2
+     138: invokeinterface #403,  1          // InterfaceMethod java/util/List.isEmpty:()Z
+     143: ifeq          150
+     146: iload_3
+     147: ifeq          171
+     150: aload_0
+     151: iload_3
+     152: ifeq          161
+     155: ldc_w         #404                // String Red Soul desativado.
+     158: goto          164
+     161: ldc_w         #406                // String Duelo com Red Echo cancelado.
+     164: invokestatic  #408                // InterfaceMethod net/minecraft/network/chat/Component.literal:(Ljava/lang/String;)Lnet/minecraft/network/chat/MutableComponent;
+     167: iconst_1
+     168: invokevirtual #223                // Method net/minecraft/server/level/ServerPlayer.displayClientMessage:(Lnet/minecraft/network/chat/Component;Z)V
+     171: aload_2
+     172: invokeinterface #403,  1          // InterfaceMethod java/util/List.isEmpty:()Z
+     177: ifeq          184
+     180: iload_3
+     181: ifeq          188
+     184: iconst_1
+     185: goto          189
+     188: iconst_0
+     189: ireturn
+
+  protected void registerGoals();
+    Code:
+       0: aload_0
+       1: getfield      #411                // Field goalSelector:Lnet/minecraft/world/entity/ai/goal/GoalSelector;
+       4: iconst_0
+       5: new           #415                // class net/minecraft/world/entity/ai/goal/FloatGoal
+       8: dup
+       9: aload_0
+      10: invokespecial #417                // Method net/minecraft/world/entity/ai/goal/FloatGoal."<init>":(Lnet/minecraft/world/entity/Mob;)V
+      13: invokevirtual #420                // Method net/minecraft/world/entity/ai/goal/GoalSelector.addGoal:(ILnet/minecraft/world/entity/ai/goal/Goal;)V
+      16: aload_0
+      17: getfield      #411                // Field goalSelector:Lnet/minecraft/world/entity/ai/goal/GoalSelector;
+      20: iconst_2
+      21: new           #426                // class io/redspace/ironsspellbooks/entity/mobs/goals/WizardAttackGoal
+      24: dup
+      25: aload_0
+      26: ldc2_w        #428                // double 1.25d
+      29: bipush        28
+      31: bipush        52
+      33: invokespecial #430                // Method io/redspace/ironsspellbooks/entity/mobs/goals/WizardAttackGoal."<init>":(Lio/redspace/ironsspellbooks/api/entity/IMagicEntity;DII)V
+      36: getstatic     #433                // Field com/somake/somakespells/registries/ModSpells.PROCESSION_OF_SOULS:Lnet/neoforged/neoforge/registries/DeferredHolder;
+      39: invokevirtual #48                 // Method net/neoforged/neoforge/registries/DeferredHolder.get:()Ljava/lang/Object;
+      42: checkcast     #438                // class io/redspace/ironsspellbooks/api/spells/AbstractSpell
+      45: getstatic     #433                // Field com/somake/somakespells/registries/ModSpells.PROCESSION_OF_SOULS:Lnet/neoforged/neoforge/registries/DeferredHolder;
+      48: invokevirtual #48                 // Method net/neoforged/neoforge/registries/DeferredHolder.get:()Ljava/lang/Object;
+      51: checkcast     #438                // class io/redspace/ironsspellbooks/api/spells/AbstractSpell
+      54: getstatic     #440                // Field com/somake/somakespells/registries/ModSpells.SPIRAL_OF_RUIN:Lnet/neoforged/neoforge/registries/DeferredHolder;
+      57: invokevirtual #48                 // Method net/neoforged/neoforge/registries/DeferredHolder.get:()Ljava/lang/Object;
+      60: checkcast     #438                // class io/redspace/ironsspellbooks/api/spells/AbstractSpell
+      63: getstatic     #443                // Field com/somake/somakespells/registries/ModSpells.SOUL_REPRISAL:Lnet/neoforged/neoforge/registries/DeferredHolder;
+      66: invokevirtual #48                 // Method net/neoforged/neoforge/registries/DeferredHolder.get:()Ljava/lang/Object;
+      69: checkcast     #438                // class io/redspace/ironsspellbooks/api/spells/AbstractSpell
+      72: getstatic     #446                // Field com/somake/somakespells/registries/ModSpells.SPECTRAL_RONDO:Lnet/neoforged/neoforge/registries/DeferredHolder;
+      75: invokevirtual #48                 // Method net/neoforged/neoforge/registries/DeferredHolder.get:()Ljava/lang/Object;
+      78: checkcast     #438                // class io/redspace/ironsspellbooks/api/spells/AbstractSpell
+      81: getstatic     #449                // Field com/somake/somakespells/registries/ModSpells.SOULFALL_JUDGMENT:Lnet/neoforged/neoforge/registries/DeferredHolder;
+      84: invokevirtual #48                 // Method net/neoforged/neoforge/registries/DeferredHolder.get:()Ljava/lang/Object;
+      87: checkcast     #438                // class io/redspace/ironsspellbooks/api/spells/AbstractSpell
+      90: invokestatic  #452                // InterfaceMethod java/util/List.of:(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)Ljava/util/List;
+      93: getstatic     #455                // Field com/somake/somakespells/registries/ModSpells.SOUL_BASTION:Lnet/neoforged/neoforge/registries/DeferredHolder;
+      96: invokevirtual #48                 // Method net/neoforged/neoforge/registries/DeferredHolder.get:()Ljava/lang/Object;
+      99: checkcast     #438                // class io/redspace/ironsspellbooks/api/spells/AbstractSpell
+     102: invokestatic  #458                // InterfaceMethod java/util/List.of:(Ljava/lang/Object;)Ljava/util/List;
+     105: getstatic     #446                // Field com/somake/somakespells/registries/ModSpells.SPECTRAL_RONDO:Lnet/neoforged/neoforge/registries/DeferredHolder;
+     108: invokevirtual #48                 // Method net/neoforged/neoforge/registries/DeferredHolder.get:()Ljava/lang/Object;
+     111: checkcast     #438                // class io/redspace/ironsspellbooks/api/spells/AbstractSpell
+     114: invokestatic  #458                // InterfaceMethod java/util/List.of:(Ljava/lang/Object;)Ljava/util/List;
+     117: invokestatic  #461                // InterfaceMethod java/util/List.of:()Ljava/util/List;
+     120: invokevirtual #464                // Method io/redspace/ironsspellbooks/entity/mobs/goals/WizardAttackGoal.setSpells:(Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;)Lio/redspace/ironsspellbooks/entity/mobs/goals/WizardAttackGoal;
+     123: ldc_w         #468                // float 0.45f
+     126: ldc_w         #469                // float 0.75f
+     129: invokevirtual #470                // Method io/redspace/ironsspellbooks/entity/mobs/goals/WizardAttackGoal.setSpellQuality:(FF)Lio/redspace/ironsspellbooks/entity/mobs/goals/WizardAttackGoal;
+     132: iconst_1
+     133: invokevirtual #474                // Method io/redspace/ironsspellbooks/entity/mobs/goals/WizardAttackGoal.setAllowFleeing:(Z)Lio/redspace/ironsspellbooks/entity/mobs/goals/WizardAttackGoal;
+     136: invokevirtual #420                // Method net/minecraft/world/entity/ai/goal/GoalSelector.addGoal:(ILnet/minecraft/world/entity/ai/goal/Goal;)V
+     139: return
+
+  protected void defineSynchedData(net.minecraft.network.syncher.SynchedEntityData$Builder);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: invokespecial #478                // Method io/redspace/ironsspellbooks/entity/mobs/abstract_spell_casting_mob/AbstractSpellCastingMob.defineSynchedData:(Lnet/minecraft/network/syncher/SynchedEntityData$Builder;)V
+       5: aload_1
+       6: getstatic     #61                 // Field OWNER_ID:Lnet/minecraft/network/syncher/EntityDataAccessor;
+       9: invokestatic  #379                // Method java/util/Optional.empty:()Ljava/util/Optional;
+      12: invokevirtual #482                // Method net/minecraft/network/syncher/SynchedEntityData$Builder.define:(Lnet/minecraft/network/syncher/EntityDataAccessor;Ljava/lang/Object;)Lnet/minecraft/network/syncher/SynchedEntityData$Builder;
+      15: pop
+      16: aload_1
+      17: getstatic     #81                 // Field SLIM_MODEL:Lnet/minecraft/network/syncher/EntityDataAccessor;
+      20: iconst_0
+      21: invokestatic  #88                 // Method java/lang/Boolean.valueOf:(Z)Ljava/lang/Boolean;
+      24: invokevirtual #482                // Method net/minecraft/network/syncher/SynchedEntityData$Builder.define:(Lnet/minecraft/network/syncher/EntityDataAccessor;Ljava/lang/Object;)Lnet/minecraft/network/syncher/SynchedEntityData$Builder;
+      27: pop
+      28: return
+
+  public void tick();
+    Code:
+       0: aload_0
+       1: invokespecial #488                // Method io/redspace/ironsspellbooks/entity/mobs/abstract_spell_casting_mob/AbstractSpellCastingMob.tick:()V
+       4: aload_0
+       5: invokevirtual #491                // Method level:()Lnet/minecraft/world/level/Level;
+       8: instanceof    #240                // class net/minecraft/server/level/ServerLevel
+      11: ifne          15
+      14: return
+      15: aload_0
+      16: invokevirtual #495                // Method getOwnerPlayer:()Lnet/minecraft/server/level/ServerPlayer;
+      19: astore_1
+      20: aload_1
+      21: ifnull        71
+      24: aload_1
+      25: invokevirtual #272                // Method net/minecraft/server/level/ServerPlayer.isAlive:()Z
+      28: ifeq          71
+      31: aload_1
+      32: invokevirtual #499                // Method net/minecraft/server/level/ServerPlayer.level:()Lnet/minecraft/world/level/Level;
+      35: aload_0
+      36: invokevirtual #491                // Method level:()Lnet/minecraft/world/level/Level;
+      39: if_acmpne     71
+      42: aload_0
+      43: aload_1
+      44: invokevirtual #500                // Method distanceToSqr:(Lnet/minecraft/world/entity/Entity;)D
+      47: ldc2_w        #504                // double 2304.0d
+      50: dcmpl
+      51: ifgt          71
+      54: aload_0
+      55: dup
+      56: getfield      #506                // Field duelTicks:I
+      59: iconst_1
+      60: iadd
+      61: dup_x1
+      62: putfield      #506                // Field duelTicks:I
+      65: sipush        2400
+      68: if_icmple     77
+      71: aload_0
+      72: aload_1
+      73: invokevirtual #509                // Method failDuel:(Lnet/minecraft/server/level/ServerPlayer;)V
+      76: return
+      77: aload_0
+      78: invokevirtual #513                // Method getTarget:()Lnet/minecraft/world/entity/LivingEntity;
+      81: aload_1
+      82: if_acmpeq     90
+      85: aload_0
+      86: aload_1
+      87: invokevirtual #108                // Method setTarget:(Lnet/minecraft/world/entity/LivingEntity;)V
+      90: return
+
+  public boolean canAttack(net.minecraft.world.entity.LivingEntity);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: invokevirtual #517                // Method isOwner:(Lnet/minecraft/world/entity/Entity;)Z
+       5: ifeq          20
+       8: aload_0
+       9: aload_1
+      10: invokespecial #520                // Method io/redspace/ironsspellbooks/entity/mobs/abstract_spell_casting_mob/AbstractSpellCastingMob.canAttack:(Lnet/minecraft/world/entity/LivingEntity;)Z
+      13: ifeq          20
+      16: iconst_1
+      17: goto          21
+      20: iconst_0
+      21: ireturn
+
+  public boolean hurt(net.minecraft.world.damagesource.DamageSource, float);
+    Code:
+       0: aload_1
+       1: invokevirtual #524                // Method net/minecraft/world/damagesource/DamageSource.getEntity:()Lnet/minecraft/world/entity/Entity;
+       4: astore_3
+       5: aload_0
+       6: aload_3
+       7: invokevirtual #517                // Method isOwner:(Lnet/minecraft/world/entity/Entity;)Z
+      10: ifne          15
+      13: iconst_0
+      14: ireturn
+      15: aload_0
+      16: aload_1
+      17: fload_2
+      18: invokespecial #530                // Method io/redspace/ironsspellbooks/entity/mobs/abstract_spell_casting_mob/AbstractSpellCastingMob.hurt:(Lnet/minecraft/world/damagesource/DamageSource;F)Z
+      21: ireturn
+
+  public void die(net.minecraft.world.damagesource.DamageSource);
+    Code:
+       0: aload_0
+       1: invokevirtual #491                // Method level:()Lnet/minecraft/world/level/Level;
+       4: getfield      #534                // Field net/minecraft/world/level/Level.isClientSide:Z
+       7: ifne          119
+      10: aload_0
+      11: getfield      #540                // Field dead:Z
+      14: ifne          119
+      17: aload_0
+      18: invokevirtual #495                // Method getOwnerPlayer:()Lnet/minecraft/server/level/ServerPlayer;
+      21: astore_2
+      22: aload_2
+      23: ifnull        119
+      26: aload_0
+      27: aload_1
+      28: invokevirtual #524                // Method net/minecraft/world/damagesource/DamageSource.getEntity:()Lnet/minecraft/world/entity/Entity;
+      31: invokevirtual #517                // Method isOwner:(Lnet/minecraft/world/entity/Entity;)Z
+      34: ifeq          119
+      37: aload_2
+      38: new           #543                // class net/minecraft/world/effect/MobEffectInstance
+      41: dup
+      42: getstatic     #256                // Field com/somake/somakespells/registries/ModMobEffects.RED_SOUL:Lnet/neoforged/neoforge/registries/DeferredHolder;
+      45: sipush        7200
+      48: iconst_0
+      49: iconst_0
+      50: iconst_0
+      51: iconst_0
+      52: invokespecial #547                // Method net/minecraft/world/effect/MobEffectInstance."<init>":(Lnet/minecraft/core/Holder;IIZZZ)V
+      55: invokevirtual #550                // Method net/minecraft/server/level/ServerPlayer.addEffect:(Lnet/minecraft/world/effect/MobEffectInstance;)Z
+      58: pop
+      59: aload_2
+      60: ldc_w         #554                // String Red Echo derrotado. Red Soul despertou.
+      63: invokestatic  #408                // InterfaceMethod net/minecraft/network/chat/Component.literal:(Ljava/lang/String;)Lnet/minecraft/network/chat/MutableComponent;
+      66: iconst_1
+      67: invokevirtual #223                // Method net/minecraft/server/level/ServerPlayer.displayClientMessage:(Lnet/minecraft/network/chat/Component;Z)V
+      70: aload_0
+      71: invokevirtual #491                // Method level:()Lnet/minecraft/world/level/Level;
+      74: astore        4
+      76: aload         4
+      78: instanceof    #240                // class net/minecraft/server/level/ServerLevel
+      81: ifeq          119
+      84: aload         4
+      86: checkcast     #240                // class net/minecraft/server/level/ServerLevel
+      89: astore_3
+      90: aload_0
+      91: ldc_w         #556                // String soul_explosion_red
+      94: invokevirtual #558                // Method particle:(Ljava/lang/String;)Ljava/util/Optional;
+      97: aload_0
+      98: aload_3
+      99: invokedynamic #562,  0            // InvokeDynamic #1:accept:(Lcom/somake/somakespells/entity/RedEchoEntity;Lnet/minecraft/server/level/ServerLevel;)Ljava/util/function/Consumer;
+     104: invokevirtual #565                // Method java/util/Optional.ifPresent:(Ljava/util/function/Consumer;)V
+     107: aload_0
+     108: aload_3
+     109: ldc_w         #568                // String soul_shield_smash
+     112: fconst_1
+     113: ldc_w         #570                // float 0.7f
+     116: invokevirtual #571                // Method playLegendarySound:(Lnet/minecraft/server/level/ServerLevel;Ljava/lang/String;FF)V
+     119: aload_0
+     120: aload_1
+     121: invokespecial #575                // Method io/redspace/ironsspellbooks/entity/mobs/abstract_spell_casting_mob/AbstractSpellCastingMob.die:(Lnet/minecraft/world/damagesource/DamageSource;)V
+     124: return
+
+  public boolean isAlliedTo(net.minecraft.world.entity.Entity);
+    Code:
+       0: aload_1
+       1: instanceof    #8                  // class com/somake/somakespells/entity/RedEchoEntity
+       4: ifeq          30
+       7: aload_1
+       8: checkcast     #8                  // class com/somake/somakespells/entity/RedEchoEntity
+      11: astore_2
+      12: aload_0
+      13: invokevirtual #579                // Method getOwnerId:()Ljava/util/Optional;
+      16: aload_2
+      17: invokevirtual #579                // Method getOwnerId:()Ljava/util/Optional;
+      20: invokevirtual #582                // Method java/util/Optional.equals:(Ljava/lang/Object;)Z
+      23: ifeq          30
+      26: iconst_1
+      27: goto          31
+      30: iconst_0
+      31: ireturn
+
+  public java.util.Optional<java.util.UUID> getOwnerId();
+    Code:
+       0: aload_0
+       1: getfield      #57                 // Field entityData:Lnet/minecraft/network/syncher/SynchedEntityData;
+       4: getstatic     #61                 // Field OWNER_ID:Lnet/minecraft/network/syncher/EntityDataAccessor;
+       7: invokevirtual #585                // Method net/minecraft/network/syncher/SynchedEntityData.get:(Lnet/minecraft/network/syncher/EntityDataAccessor;)Ljava/lang/Object;
+      10: checkcast     #70                 // class java/util/Optional
+      13: areturn
+
+  public boolean usesSlimModel();
+    Code:
+       0: aload_0
+       1: getfield      #57                 // Field entityData:Lnet/minecraft/network/syncher/SynchedEntityData;
+       4: getstatic     #81                 // Field SLIM_MODEL:Lnet/minecraft/network/syncher/EntityDataAccessor;
+       7: invokevirtual #585                // Method net/minecraft/network/syncher/SynchedEntityData.get:(Lnet/minecraft/network/syncher/EntityDataAccessor;)Ljava/lang/Object;
+      10: checkcast     #89                 // class java/lang/Boolean
+      13: invokevirtual #588                // Method java/lang/Boolean.booleanValue:()Z
+      16: ireturn
+
+  private static boolean usesSlimModel(net.minecraft.server.level.ServerPlayer);
+    Code:
+       0: aload_0
+       1: invokevirtual #591                // Method net/minecraft/server/level/ServerPlayer.getGameProfile:()Lcom/mojang/authlib/GameProfile;
+       4: invokevirtual #595                // Method com/mojang/authlib/GameProfile.getProperties:()Lcom/mojang/authlib/properties/PropertyMap;
+       7: ldc_w         #601                // String textures
+      10: invokevirtual #603                // Method com/mojang/authlib/properties/PropertyMap.get:(Ljava/lang/Object;)Ljava/util/Collection;
+      13: invokeinterface #608,  1          // InterfaceMethod java/util/Collection.iterator:()Ljava/util/Iterator;
+      18: astore_1
+      19: aload_1
+      20: invokeinterface #307,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+      25: ifeq          144
+      28: aload_1
+      29: invokeinterface #312,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      34: checkcast     #611                // class com/mojang/authlib/properties/Property
+      37: astore_2
+      38: new           #613                // class java/lang/String
+      41: dup
+      42: invokestatic  #615                // Method java/util/Base64.getDecoder:()Ljava/util/Base64$Decoder;
+      45: aload_2
+      46: invokevirtual #621                // Method com/mojang/authlib/properties/Property.value:()Ljava/lang/String;
+      49: invokevirtual #624                // Method java/util/Base64$Decoder.decode:(Ljava/lang/String;)[B
+      52: getstatic     #630                // Field java/nio/charset/StandardCharsets.UTF_8:Ljava/nio/charset/Charset;
+      55: invokespecial #636                // Method java/lang/String."<init>":([BLjava/nio/charset/Charset;)V
+      58: astore_3
+      59: aload_3
+      60: invokestatic  #639                // Method com/google/gson/JsonParser.parseString:(Ljava/lang/String;)Lcom/google/gson/JsonElement;
+      63: invokevirtual #645                // Method com/google/gson/JsonElement.getAsJsonObject:()Lcom/google/gson/JsonObject;
+      66: ldc_w         #601                // String textures
+      69: invokevirtual #651                // Method com/google/gson/JsonObject.getAsJsonObject:(Ljava/lang/String;)Lcom/google/gson/JsonObject;
+      72: astore        4
+      74: aload         4
+      76: ifnull        90
+      79: aload         4
+      81: ldc_w         #656                // String SKIN
+      84: invokevirtual #658                // Method com/google/gson/JsonObject.has:(Ljava/lang/String;)Z
+      87: ifne          93
+      90: goto          19
+      93: aload         4
+      95: ldc_w         #656                // String SKIN
+      98: invokevirtual #651                // Method com/google/gson/JsonObject.getAsJsonObject:(Ljava/lang/String;)Lcom/google/gson/JsonObject;
+     101: astore        5
+     103: aload         5
+     105: ldc_w         #662                // String metadata
+     108: invokevirtual #658                // Method com/google/gson/JsonObject.has:(Ljava/lang/String;)Z
+     111: ifeq          138
+     114: ldc_w         #664                // String slim
+     117: aload         5
+     119: ldc_w         #662                // String metadata
+     122: invokevirtual #651                // Method com/google/gson/JsonObject.getAsJsonObject:(Ljava/lang/String;)Lcom/google/gson/JsonObject;
+     125: ldc_w         #666                // String model
+     128: invokevirtual #668                // Method com/google/gson/JsonObject.get:(Ljava/lang/String;)Lcom/google/gson/JsonElement;
+     131: invokevirtual #670                // Method com/google/gson/JsonElement.getAsString:()Ljava/lang/String;
+     134: invokevirtual #673                // Method java/lang/String.equalsIgnoreCase:(Ljava/lang/String;)Z
+     137: ireturn
+     138: iconst_0
+     139: ireturn
+     140: astore_3
+     141: goto          19
+     144: aload_0
+     145: invokevirtual #65                 // Method net/minecraft/server/level/ServerPlayer.getUUID:()Ljava/util/UUID;
+     148: invokevirtual #678                // Method java/util/UUID.hashCode:()I
+     151: bipush        18
+     153: invokestatic  #684                // Method java/lang/Math.floorMod:(II)I
+     156: bipush        9
+     158: if_icmpge     165
+     161: iconst_1
+     162: goto          166
+     165: iconst_0
+     166: ireturn
+    Exception table:
+       from    to  target type
+          38    90   140   Class java/lang/RuntimeException
+          93   137   140   Class java/lang/RuntimeException
+         138   139   140   Class java/lang/RuntimeException
+
+  private boolean isOwner(net.minecraft.world.entity.Entity);
+    Code:
+       0: aload_1
+       1: ifnull        44
+       4: aload_0
+       5: getfield      #57                 // Field entityData:Lnet/minecraft/network/syncher/SynchedEntityData;
+       8: getstatic     #61                 // Field OWNER_ID:Lnet/minecraft/network/syncher/EntityDataAccessor;
+      11: invokevirtual #585                // Method net/minecraft/network/syncher/SynchedEntityData.get:(Lnet/minecraft/network/syncher/EntityDataAccessor;)Ljava/lang/Object;
+      14: checkcast     #70                 // class java/util/Optional
+      17: aload_1
+      18: invokevirtual #690                // Method net/minecraft/world/entity/Entity.getUUID:()Ljava/util/UUID;
+      21: dup
+      22: invokestatic  #691                // Method java/util/Objects.requireNonNull:(Ljava/lang/Object;)Ljava/lang/Object;
+      25: pop
+      26: invokedynamic #696,  0            // InvokeDynamic #2:test:(Ljava/util/UUID;)Ljava/util/function/Predicate;
+      31: invokevirtual #700                // Method java/util/Optional.filter:(Ljava/util/function/Predicate;)Ljava/util/Optional;
+      34: invokevirtual #704                // Method java/util/Optional.isPresent:()Z
+      37: ifeq          44
+      40: iconst_1
+      41: goto          45
+      44: iconst_0
+      45: ireturn
+
+  private boolean isOwnedBy(net.minecraft.server.level.ServerPlayer);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: invokevirtual #517                // Method isOwner:(Lnet/minecraft/world/entity/Entity;)Z
+       5: ireturn
+
+  private net.minecraft.server.level.ServerPlayer getOwnerPlayer();
+    Code:
+       0: aload_0
+       1: getfield      #57                 // Field entityData:Lnet/minecraft/network/syncher/SynchedEntityData;
+       4: getstatic     #61                 // Field OWNER_ID:Lnet/minecraft/network/syncher/EntityDataAccessor;
+       7: invokevirtual #585                // Method net/minecraft/network/syncher/SynchedEntityData.get:(Lnet/minecraft/network/syncher/EntityDataAccessor;)Ljava/lang/Object;
+      10: checkcast     #70                 // class java/util/Optional
+      13: aload_0
+      14: invokedynamic #707,  0            // InvokeDynamic #3:apply:(Lcom/somake/somakespells/entity/RedEchoEntity;)Ljava/util/function/Function;
+      19: invokevirtual #711                // Method java/util/Optional.map:(Ljava/util/function/Function;)Ljava/util/Optional;
+      22: ldc           #18                 // class net/minecraft/server/level/ServerPlayer
+      24: dup
+      25: invokestatic  #691                // Method java/util/Objects.requireNonNull:(Ljava/lang/Object;)Ljava/lang/Object;
+      28: pop
+      29: invokedynamic #715,  0            // InvokeDynamic #4:test:(Ljava/lang/Class;)Ljava/util/function/Predicate;
+      34: invokevirtual #700                // Method java/util/Optional.filter:(Ljava/util/function/Predicate;)Ljava/util/Optional;
+      37: ldc           #18                 // class net/minecraft/server/level/ServerPlayer
+      39: dup
+      40: invokestatic  #691                // Method java/util/Objects.requireNonNull:(Ljava/lang/Object;)Ljava/lang/Object;
+      43: pop
+      44: invokedynamic #718,  0            // InvokeDynamic #5:apply:(Ljava/lang/Class;)Ljava/util/function/Function;
+      49: invokevirtual #711                // Method java/util/Optional.map:(Ljava/util/function/Function;)Ljava/util/Optional;
+      52: aconst_null
+      53: invokevirtual #231                // Method java/util/Optional.orElse:(Ljava/lang/Object;)Ljava/lang/Object;
+      56: checkcast     #18                 // class net/minecraft/server/level/ServerPlayer
+      59: areturn
+
+  private void spawnDuelStart(net.minecraft.server.level.ServerLevel);
+    Code:
+       0: aload_0
+       1: ldc_w         #721                // String ghostly_soul_red
+       4: invokevirtual #558                // Method particle:(Ljava/lang/String;)Ljava/util/Optional;
+       7: aload_0
+       8: aload_1
+       9: invokedynamic #723,  0            // InvokeDynamic #6:accept:(Lcom/somake/somakespells/entity/RedEchoEntity;Lnet/minecraft/server/level/ServerLevel;)Ljava/util/function/Consumer;
+      14: invokevirtual #565                // Method java/util/Optional.ifPresent:(Ljava/util/function/Consumer;)V
+      17: aload_0
+      18: aload_1
+      19: ldc_w         #724                // String ominous_windup
+      22: fconst_1
+      23: ldc_w         #570                // float 0.7f
+      26: invokevirtual #571                // Method playLegendarySound:(Lnet/minecraft/server/level/ServerLevel;Ljava/lang/String;FF)V
+      29: return
+
+  private void failDuel(net.minecraft.server.level.ServerPlayer);
+    Code:
+       0: aload_1
+       1: ifnull        15
+       4: aload_1
+       5: ldc_w         #726                // String O Red Echo escapou. O duelo falhou.
+       8: invokestatic  #408                // InterfaceMethod net/minecraft/network/chat/Component.literal:(Ljava/lang/String;)Lnet/minecraft/network/chat/MutableComponent;
+      11: iconst_1
+      12: invokevirtual #223                // Method net/minecraft/server/level/ServerPlayer.displayClientMessage:(Lnet/minecraft/network/chat/Component;Z)V
+      15: aload_0
+      16: invokevirtual #491                // Method level:()Lnet/minecraft/world/level/Level;
+      19: astore_3
+      20: aload_3
+      21: instanceof    #240                // class net/minecraft/server/level/ServerLevel
+      24: ifeq          49
+      27: aload_3
+      28: checkcast     #240                // class net/minecraft/server/level/ServerLevel
+      31: astore_2
+      32: aload_0
+      33: ldc_w         #721                // String ghostly_soul_red
+      36: invokevirtual #558                // Method particle:(Ljava/lang/String;)Ljava/util/Optional;
+      39: aload_0
+      40: aload_2
+      41: invokedynamic #728,  0            // InvokeDynamic #7:accept:(Lcom/somake/somakespells/entity/RedEchoEntity;Lnet/minecraft/server/level/ServerLevel;)Ljava/util/function/Consumer;
+      46: invokevirtual #565                // Method java/util/Optional.ifPresent:(Ljava/util/function/Consumer;)V
+      49: aload_0
+      50: invokevirtual #729                // Method discard:()V
+      53: return
+
+  private java.util.Optional<net.minecraft.core.particles.ParticleOptions> particle(java.lang.String);
+    Code:
+       0: getstatic     #732                // Field net/minecraft/core/registries/BuiltInRegistries.PARTICLE_TYPE:Lnet/minecraft/core/Registry;
+       3: aload_1
+       4: invokestatic  #738                // Method com/somake/somakespells/compat/LegendaryMonstersCompat.id:(Ljava/lang/String;)Lnet/minecraft/resources/ResourceLocation;
+       7: invokeinterface #744,  2          // InterfaceMethod net/minecraft/core/Registry.getOptional:(Lnet/minecraft/resources/ResourceLocation;)Ljava/util/Optional;
+      12: invokedynamic #750,  0            // InvokeDynamic #8:apply:()Ljava/util/function/Function;
+      17: invokevirtual #711                // Method java/util/Optional.map:(Ljava/util/function/Function;)Ljava/util/Optional;
+      20: areturn
+
+  private void playLegendarySound(net.minecraft.server.level.ServerLevel, java.lang.String, float, float);
+    Code:
+       0: getstatic     #753                // Field net/minecraft/core/registries/BuiltInRegistries.SOUND_EVENT:Lnet/minecraft/core/Registry;
+       3: aload_2
+       4: invokestatic  #738                // Method com/somake/somakespells/compat/LegendaryMonstersCompat.id:(Ljava/lang/String;)Lnet/minecraft/resources/ResourceLocation;
+       7: invokeinterface #744,  2          // InterfaceMethod net/minecraft/core/Registry.getOptional:(Lnet/minecraft/resources/ResourceLocation;)Ljava/util/Optional;
+      12: astore        5
+      14: aload_1
+      15: aconst_null
+      16: aload_0
+      17: invokevirtual #756                // Method blockPosition:()Lnet/minecraft/core/BlockPos;
+      20: aload         5
+      22: getstatic     #759                // Field net/minecraft/sounds/SoundEvents.SOUL_ESCAPE:Lnet/minecraft/core/Holder$Reference;
+      25: invokevirtual #765                // Method net/minecraft/core/Holder$Reference.value:()Ljava/lang/Object;
+      28: checkcast     #769                // class net/minecraft/sounds/SoundEvent
+      31: invokevirtual #231                // Method java/util/Optional.orElse:(Ljava/lang/Object;)Ljava/lang/Object;
+      34: checkcast     #769                // class net/minecraft/sounds/SoundEvent
+      37: getstatic     #771                // Field net/minecraft/sounds/SoundSource.HOSTILE:Lnet/minecraft/sounds/SoundSource;
+      40: fload_3
+      41: fload         4
+      43: invokevirtual #777                // Method net/minecraft/server/level/ServerLevel.playSound:(Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/core/BlockPos;Lnet/minecraft/sounds/SoundEvent;Lnet/minecraft/sounds/SoundSource;FF)V
+      46: return
+
+  private static net.minecraft.world.phys.Vec3 horizontalForward(net.minecraft.world.entity.LivingEntity);
+    Code:
+       0: aload_0
+       1: invokevirtual #781                // Method net/minecraft/world/entity/LivingEntity.getLookAngle:()Lnet/minecraft/world/phys/Vec3;
+       4: astore_1
+       5: new           #30                 // class net/minecraft/world/phys/Vec3
+       8: dup
+       9: aload_1
+      10: getfield      #94                 // Field net/minecraft/world/phys/Vec3.x:D
+      13: dconst_0
+      14: aload_1
+      15: getfield      #101                // Field net/minecraft/world/phys/Vec3.z:D
+      18: invokespecial #334                // Method net/minecraft/world/phys/Vec3."<init>":(DDD)V
+      21: astore_2
+      22: aload_2
+      23: invokevirtual #784                // Method net/minecraft/world/phys/Vec3.lengthSqr:()D
+      26: ldc2_w        #787                // double 1.0E-4d
+      29: dcmpg
+      30: ifge          46
+      33: new           #30                 // class net/minecraft/world/phys/Vec3
+      36: dup
+      37: dconst_0
+      38: dconst_0
+      39: dconst_1
+      40: invokespecial #334                // Method net/minecraft/world/phys/Vec3."<init>":(DDD)V
+      43: goto          50
+      46: aload_2
+      47: invokevirtual #789                // Method net/minecraft/world/phys/Vec3.normalize:()Lnet/minecraft/world/phys/Vec3;
+      50: areturn
+
+  protected boolean shouldDespawnInPeaceful();
+    Code:
+       0: iconst_0
+       1: ireturn
+
+  public boolean removeWhenFarAway(double);
+    Code:
+       0: iconst_0
+       1: ireturn
+
+  public boolean shouldBeSaved();
+    Code:
+       0: iconst_0
+       1: ireturn
+
+  public void addAdditionalSaveData(net.minecraft.nbt.CompoundTag);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: invokespecial #792                // Method io/redspace/ironsspellbooks/entity/mobs/abstract_spell_casting_mob/AbstractSpellCastingMob.addAdditionalSaveData:(Lnet/minecraft/nbt/CompoundTag;)V
+       5: aload_1
+       6: ldc_w         #796                // String SlimModel
+       9: aload_0
+      10: invokevirtual #798                // Method usesSlimModel:()Z
+      13: invokevirtual #800                // Method net/minecraft/nbt/CompoundTag.putBoolean:(Ljava/lang/String;Z)V
+      16: return
+
+  public void readAdditionalSaveData(net.minecraft.nbt.CompoundTag);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: invokespecial #806                // Method io/redspace/ironsspellbooks/entity/mobs/abstract_spell_casting_mob/AbstractSpellCastingMob.readAdditionalSaveData:(Lnet/minecraft/nbt/CompoundTag;)V
+       5: aload_0
+       6: getfield      #57                 // Field entityData:Lnet/minecraft/network/syncher/SynchedEntityData;
+       9: getstatic     #81                 // Field SLIM_MODEL:Lnet/minecraft/network/syncher/EntityDataAccessor;
+      12: aload_1
+      13: ldc_w         #796                // String SlimModel
+      16: invokevirtual #809                // Method net/minecraft/nbt/CompoundTag.getBoolean:(Ljava/lang/String;)Z
+      19: invokestatic  #88                 // Method java/lang/Boolean.valueOf:(Z)Ljava/lang/Boolean;
+      22: invokevirtual #75                 // Method net/minecraft/network/syncher/SynchedEntityData.set:(Lnet/minecraft/network/syncher/EntityDataAccessor;Ljava/lang/Object;)V
+      25: return
+
+  public net.minecraft.network.protocol.Packet<net.minecraft.network.protocol.game.ClientGamePacketListener> getAddEntityPacket(net.minecraft.server.level.ServerEntity);
+    Code:
+       0: new           #812                // class net/minecraft/network/protocol/game/ClientboundAddEntityPacket
+       3: dup
+       4: aload_0
+       5: aload_1
+       6: invokespecial #814                // Method net/minecraft/network/protocol/game/ClientboundAddEntityPacket."<init>":(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/server/level/ServerEntity;)V
+       9: areturn
+
+  private static net.minecraft.core.particles.ParticleOptions lambda$particle$4(net.minecraft.core.particles.ParticleType);
+    Code:
+       0: aload_0
+       1: checkcast     #817                // class net/minecraft/core/particles/ParticleOptions
+       4: areturn
+
+  private void lambda$failDuel$3(net.minecraft.server.level.ServerLevel, net.minecraft.core.particles.ParticleOptions);
+    Code:
+       0: aload_1
+       1: aload_2
+       2: aload_0
+       3: invokevirtual #819                // Method getX:()D
+       6: aload_0
+       7: invokevirtual #822                // Method getY:()D
+      10: dconst_1
+      11: dadd
+      12: aload_0
+      13: invokevirtual #823                // Method getZ:()D
+      16: bipush        22
+      18: ldc2_w        #826                // double 0.7d
+      21: ldc2_w        #188                // double 0.9d
+      24: ldc2_w        #826                // double 0.7d
+      27: ldc2_w        #828                // double 0.05d
+      30: invokevirtual #830                // Method net/minecraft/server/level/ServerLevel.sendParticles:(Lnet/minecraft/core/particles/ParticleOptions;DDDIDDDD)I
+      33: pop
+      34: return
+
+  private void lambda$spawnDuelStart$2(net.minecraft.server.level.ServerLevel, net.minecraft.core.particles.ParticleOptions);
+    Code:
+       0: aload_1
+       1: aload_2
+       2: aload_0
+       3: invokevirtual #819                // Method getX:()D
+       6: aload_0
+       7: invokevirtual #822                // Method getY:()D
+      10: dconst_1
+      11: dadd
+      12: aload_0
+      13: invokevirtual #823                // Method getZ:()D
+      16: bipush        36
+      18: ldc2_w        #188                // double 0.9d
+      21: ldc2_w        #834                // double 1.2d
+      24: ldc2_w        #188                // double 0.9d
+      27: ldc2_w        #836                // double 0.06d
+      30: invokevirtual #830                // Method net/minecraft/server/level/ServerLevel.sendParticles:(Lnet/minecraft/core/particles/ParticleOptions;DDDIDDDD)I
+      33: pop
+      34: return
+
+  private net.minecraft.world.entity.player.Player lambda$getOwnerPlayer$1(java.util.UUID);
+    Code:
+       0: aload_0
+       1: invokevirtual #491                // Method level:()Lnet/minecraft/world/level/Level;
+       4: aload_1
+       5: invokevirtual #838                // Method net/minecraft/world/level/Level.getPlayerByUUID:(Ljava/util/UUID;)Lnet/minecraft/world/entity/player/Player;
+       8: areturn
+
+  private void lambda$die$0(net.minecraft.server.level.ServerLevel, net.minecraft.core.particles.ParticleOptions);
+    Code:
+       0: aload_1
+       1: aload_2
+       2: aload_0
+       3: invokevirtual #819                // Method getX:()D
+       6: aload_0
+       7: invokevirtual #822                // Method getY:()D
+      10: dconst_1
+      11: dadd
+      12: aload_0
+      13: invokevirtual #823                // Method getZ:()D
+      16: bipush        8
+      18: ldc2_w        #842                // double 0.75d
+      21: dconst_1
+      22: ldc2_w        #842                // double 0.75d
+      25: ldc2_w        #836                // double 0.06d
+      28: invokevirtual #830                // Method net/minecraft/server/level/ServerLevel.sendParticles:(Lnet/minecraft/core/particles/ParticleOptions;DDDIDDDD)I
+      31: pop
+      32: return
+
+  static {};
+    Code:
+       0: ldc           #8                  // class com/somake/somakespells/entity/RedEchoEntity
+       2: getstatic     #844                // Field net/minecraft/network/syncher/EntityDataSerializers.OPTIONAL_UUID:Lnet/minecraft/network/syncher/EntityDataSerializer;
+       5: invokestatic  #850                // Method net/minecraft/network/syncher/SynchedEntityData.defineId:(Ljava/lang/Class;Lnet/minecraft/network/syncher/EntityDataSerializer;)Lnet/minecraft/network/syncher/EntityDataAccessor;
+       8: putstatic     #61                 // Field OWNER_ID:Lnet/minecraft/network/syncher/EntityDataAccessor;
+      11: ldc           #8                  // class com/somake/somakespells/entity/RedEchoEntity
+      13: getstatic     #854                // Field net/minecraft/network/syncher/EntityDataSerializers.BOOLEAN:Lnet/minecraft/network/syncher/EntityDataSerializer;
+      16: invokestatic  #850                // Method net/minecraft/network/syncher/SynchedEntityData.defineId:(Ljava/lang/Class;Lnet/minecraft/network/syncher/EntityDataSerializer;)Lnet/minecraft/network/syncher/EntityDataAccessor;
+      19: putstatic     #81                 // Field SLIM_MODEL:Lnet/minecraft/network/syncher/EntityDataAccessor;
+      22: return
+}

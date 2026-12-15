@@ -1,0 +1,38 @@
+Arcanum Iron's tuning: generic cast snapshot
+
+Scope
+Only TuningCastSnapshot.java changed in arcanum-irons-tuning-next-review.
+The previous review, core, player profile, components, codecs and payloads were not changed.
+No build or tests were run in this snapshot subtask.
+
+Record components
+UUID castId
+UUID playerId
+UUID bookId
+int revision
+ResourceLocation spellId
+int level
+SpellParameters parameters
+int manaCost
+
+Constructor contract
+All UUIDs, spellId and parameters must be non-null.
+revision and manaCost must be non-negative; level must be at least 1.
+TuningCatalog.validate(spellId, parameters) validates supported spell IDs and
+stores canonical immutable parameters for that specific spell.
+
+Compatibility
+The original constructor accepting FireballTuning is retained for arcanum:fireball.
+fireball() is retained and accepts only an arcanum:fireball snapshot.
+crush() returns CrushTuning only for arcanum:crush.
+hurricane() returns HurricaneTuning only for arcanum:hurricane or arcanum:fire_hurricane.
+Calling a typed accessor for another spell throws IllegalStateException.
+parameters() exposes the generic immutable SpellParameters record component.
+
+Mana authority
+openCostContext() keeps the original API and installs the same spell ID, effective
+level and quoted manaCost into IronManaCostContext. It does not debit mana.
+
+Dependencies
+The mana front owns CrushTuning, HurricaneTuning and TuningCatalog.
+The root integrator owns the generic TuningService update and build checks.

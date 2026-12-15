@@ -1,0 +1,23 @@
+diff --git a/src/main/java/dev/arcanum/irons/item/ArcanumItems.java b/src/main/java/dev/arcanum/irons/item/ArcanumItems.java
+--- a/src/main/java/dev/arcanum/irons/item/ArcanumItems.java
++++ b/src/main/java/dev/arcanum/irons/item/ArcanumItems.java
+@@ -3,8 +3,7 @@
+ import dev.arcanum.irons.spells.ArcanumSpellRegistry;
+ import io.redspace.ironsspellbooks.api.spells.ISpellContainer;
+ import net.minecraft.core.registries.Registries;
+-import net.minecraft.core.registries.BuiltInRegistries;
+-import dev.arcanum.irons.robes.item.MageRobeArmorItem;
++import dev.arcanum.irons.robes.item.MageRobesItems;
+ import net.minecraft.network.chat.Component;
+ import net.minecraft.world.item.CreativeModeTab;
+ import net.minecraft.world.item.CreativeModeTabs;
+@@ -28,8 +27,7 @@
+                 .withTabsBefore(CreativeModeTabs.COMBAT)
+                 .displayItems((parameters, output) -> {
+                     output.accept(pilotGrimoire());
+-                    BuiltInRegistries.ITEM.stream().filter(item -> item instanceof MageRobeArmorItem)
+-                            .forEach(output::accept);
++                    MageRobesItems.all().forEach(holder -> output.accept(holder.get()));
+                 })
+                 .build());
+         TABS.register(bus);

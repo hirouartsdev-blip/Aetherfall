@@ -1,0 +1,70 @@
+AETHERFALL — investigação adicional de carregamento
+16/10/2026
+
+ESTADO ATUAL
+Perfil jogável permanece na integração 0.2.1. Nesta etapa o usuário escolheu
+continuar jogando; somente observação e análises leves foram realizadas.
+Nenhuma das alternativas experimentais abaixo foi ativada no perfil.
+
+EVIDÊNCIAS NOVAS
+1. Observação de 30 segundos durante o jogo: uso médio de CPU da máquina
+   89,4%; processo Minecraft 73,0%. As funções de ruído matemático do terreno
+   dominaram as amostras. Não foi criada carga sintética durante essa observação.
+2. Preparação da região inicial nesta entrada: 16.974 ms. A sessão antiga
+   registrou 185.598 ms. O mundo/cache não são controlados nessa comparação;
+   portanto ela não mede ganho de geração fria atribuível à otimização.
+3. Durante abertura de recursos houve muitas amostras em enumeração de ZIP.
+   Whimscape possui camadas de compatibilidade para múltiplas versões.
+4. BSL + Clrwl atual já contém as 12 entradas DH e todos os includes.
+   O aviso anterior de falta de integração DH pertencia a outro shader.
+5. Alex's Caves dispara aviso DH somente por estar instalado. Isso não prova
+   falha de renderização. A versão instalada já evita sua substituição de
+   iluminação colorida quando DH está presente. Seus efeitos foram preservados.
+
+PRIORIDADE 1 — CÁLCULOS DO TERRENO
+85 funções podem ser demonstradas independentes da altura. A proposta é
+memorizar o valor exato por coordenadas, sem reduzir a resolução do relevo.
+Experimento preparado em experiments/density-cache. Antes de instalação:
+comparar blocos, biomas e alturas byte a byte em chunks de referência, medir
+tempos com jogo fechado e depois conferir chunks completos e outras seeds.
+Ainda não existe medição de ganho desta nova alternativa.
+
+PRIORIDADE 2 — ABERTURA DAS TEXTURAS
+Avaliar uma versão Whimscape específica para o formato do Minecraft 1.21.1,
+com as camadas de versão já resolvidas. A aparência efetiva precisa continuar
+igual. ModernFix inclui indexação ZIP experimental, mas ativar seu modo BETA
+global afetaria outras áreas e há questões de overlays: não foi ativado.
+A análise de precedência confirmou 7 camadas ativas mais a base, totalizando
+8 leitores do mesmo ZIP. A versão específica pode consolidá-los em 1 leitor
+com os mesmos 8.390 recursos efetivos. O ganho de abertura ainda não foi medido.
+Análise e experimento em experiments/resource-index.
+
+PRIORIDADE 3 — PAISAGEM DISTANTE
+SURFACE_ONLY ainda avalia a densidade em várias alturas. Quando falta o
+material representativo de um bioma, o DH pode gerar um lote de 4x4 chunks
+até a superfície. Foi preparado cache persistente dos materiais aprendidos
+pelo próprio DH, com invalidação por mundo/seed/geração e fallback original.
+Compilação e teste leve de persistência passaram; integração real e comparação
+de cores continuam pendentes. Não acelera o primeiro encontro de bioma novo.
+Experimento: experiments/dh-surface.
+
+OUTROS AJUSTES SOB ANÁLISE
+- Biolith: opção oficial permite ir diretamente ao indexador resiliente em
+  packs com ciclos de decoração. A sessão antiga apresentou um ciclo; a
+  entrada atual não o confirmou. Precisa comparação com todos os modificadores
+  antes de mudar a ordem de processamento de um mundo em uso.
+- Shader: encontrado formato inválido RGBA86 numa propriedade do Colorwheel.
+  Cópia candidata troca somente essa propriedade para RGBA8. Arquivo original
+  e seleção ativa permanecem preservados; compilação visual ainda pendente.
+- Coletor de memória: observadas pausas curtas do G1. Testar outra configuração
+  exige comparar suavidade e custo de CPU; nenhum parâmetro foi alterado.
+
+TESTE MAIS COMPLETO
+Harness isolado em experiments/full-world solicita chunks FULL com vizinhança,
+estruturas, carvers, árvores e iluminação. O código compilou; Minecraft não foi
+executado nesta etapa. O fixture inicial usa o subconjunto de geração/fusão e
+suas bibliotecas, portanto o pack completo ainda requer validação adicional.
+Não inicia um servidor de rede nem aceita EULA automaticamente.
+
+Os comparativos pesados possuem bloqueio se houver processo Java aberto.
+Serão executados somente quando o usuário disponibilizar o jogo fechado.

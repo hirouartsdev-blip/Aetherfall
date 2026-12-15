@@ -1,0 +1,406 @@
+{
+  "width": 128,
+  "height": 64,
+  "faces": [
+    {
+      "part": "head",
+      "face": "right",
+      "xywh": [
+        0,
+        8,
+        8,
+        8
+      ]
+    },
+    {
+      "part": "head",
+      "face": "front",
+      "xywh": [
+        8,
+        8,
+        8,
+        8
+      ]
+    },
+    {
+      "part": "head",
+      "face": "left",
+      "xywh": [
+        16,
+        8,
+        8,
+        8
+      ]
+    },
+    {
+      "part": "head",
+      "face": "back",
+      "xywh": [
+        24,
+        8,
+        8,
+        8
+      ]
+    },
+    {
+      "part": "head",
+      "face": "top",
+      "xywh": [
+        8,
+        0,
+        8,
+        8
+      ]
+    },
+    {
+      "part": "head",
+      "face": "bottom",
+      "xywh": [
+        16,
+        0,
+        8,
+        8
+      ]
+    },
+    {
+      "part": "torso",
+      "face": "right",
+      "xywh": [
+        0,
+        28,
+        4,
+        12
+      ]
+    },
+    {
+      "part": "torso",
+      "face": "front",
+      "xywh": [
+        4,
+        28,
+        8,
+        12
+      ]
+    },
+    {
+      "part": "torso",
+      "face": "left",
+      "xywh": [
+        12,
+        28,
+        4,
+        12
+      ]
+    },
+    {
+      "part": "torso",
+      "face": "back",
+      "xywh": [
+        16,
+        28,
+        8,
+        12
+      ]
+    },
+    {
+      "part": "torso",
+      "face": "top",
+      "xywh": [
+        4,
+        24,
+        8,
+        4
+      ]
+    },
+    {
+      "part": "torso",
+      "face": "bottom",
+      "xywh": [
+        12,
+        24,
+        8,
+        4
+      ]
+    },
+    {
+      "part": "sleeve_and_hand",
+      "face": "right",
+      "xywh": [
+        32,
+        28,
+        4,
+        12
+      ]
+    },
+    {
+      "part": "sleeve_and_hand",
+      "face": "front",
+      "xywh": [
+        36,
+        28,
+        3,
+        12
+      ]
+    },
+    {
+      "part": "sleeve_and_hand",
+      "face": "left",
+      "xywh": [
+        39,
+        28,
+        4,
+        12
+      ]
+    },
+    {
+      "part": "sleeve_and_hand",
+      "face": "back",
+      "xywh": [
+        43,
+        28,
+        3,
+        12
+      ]
+    },
+    {
+      "part": "sleeve_and_hand",
+      "face": "top",
+      "xywh": [
+        36,
+        24,
+        3,
+        4
+      ]
+    },
+    {
+      "part": "sleeve_and_hand",
+      "face": "bottom",
+      "xywh": [
+        39,
+        24,
+        3,
+        4
+      ]
+    },
+    {
+      "part": "trouser_and_boot",
+      "face": "right",
+      "xywh": [
+        56,
+        28,
+        4,
+        12
+      ]
+    },
+    {
+      "part": "trouser_and_boot",
+      "face": "front",
+      "xywh": [
+        60,
+        28,
+        4,
+        12
+      ]
+    },
+    {
+      "part": "trouser_and_boot",
+      "face": "left",
+      "xywh": [
+        64,
+        28,
+        4,
+        12
+      ]
+    },
+    {
+      "part": "trouser_and_boot",
+      "face": "back",
+      "xywh": [
+        68,
+        28,
+        4,
+        12
+      ]
+    },
+    {
+      "part": "trouser_and_boot",
+      "face": "top",
+      "xywh": [
+        60,
+        24,
+        4,
+        4
+      ]
+    },
+    {
+      "part": "trouser_and_boot",
+      "face": "bottom",
+      "xywh": [
+        64,
+        24,
+        4,
+        4
+      ]
+    },
+    {
+      "part": "hair_overlay",
+      "face": "right",
+      "xywh": [
+        80,
+        40,
+        8,
+        8
+      ]
+    },
+    {
+      "part": "hair_overlay",
+      "face": "front",
+      "xywh": [
+        88,
+        40,
+        8,
+        8
+      ]
+    },
+    {
+      "part": "hair_overlay",
+      "face": "left",
+      "xywh": [
+        96,
+        40,
+        8,
+        8
+      ]
+    },
+    {
+      "part": "hair_overlay",
+      "face": "back",
+      "xywh": [
+        104,
+        40,
+        8,
+        8
+      ]
+    },
+    {
+      "part": "hair_overlay",
+      "face": "top",
+      "xywh": [
+        88,
+        32,
+        8,
+        8
+      ]
+    },
+    {
+      "part": "hair_overlay",
+      "face": "bottom",
+      "xywh": [
+        96,
+        32,
+        8,
+        8
+      ]
+    },
+    {
+      "part": "mage_skirt",
+      "face": "right",
+      "xywh": [
+        0,
+        53,
+        5,
+        8
+      ]
+    },
+    {
+      "part": "mage_skirt",
+      "face": "front",
+      "xywh": [
+        5,
+        53,
+        9,
+        8
+      ]
+    },
+    {
+      "part": "mage_skirt",
+      "face": "left",
+      "xywh": [
+        14,
+        53,
+        5,
+        8
+      ]
+    },
+    {
+      "part": "mage_skirt",
+      "face": "back",
+      "xywh": [
+        19,
+        53,
+        9,
+        8
+      ]
+    },
+    {
+      "part": "mage_skirt",
+      "face": "top",
+      "xywh": [
+        5,
+        48,
+        9,
+        5
+      ]
+    },
+    {
+      "part": "mage_skirt",
+      "face": "bottom",
+      "xywh": [
+        14,
+        48,
+        9,
+        5
+      ]
+    },
+    {
+      "part": "upper_wing",
+      "face": "front",
+      "xywh": [
+        48,
+        0,
+        8,
+        16
+      ]
+    },
+    {
+      "part": "upper_wing",
+      "face": "back",
+      "xywh": [
+        56,
+        0,
+        8,
+        16
+      ]
+    },
+    {
+      "part": "lower_wing",
+      "face": "front",
+      "xywh": [
+        80,
+        0,
+        6,
+        12
+      ]
+    },
+    {
+      "part": "lower_wing",
+      "face": "back",
+      "xywh": [
+        86,
+        0,
+        6,
+        12
+      ]
+    }
+  ]
+}

@@ -1,0 +1,744 @@
+Compiled from "PrismaticPortalSpell.java"
+public class net.veroxuniverse.crystal_chronicles.spells.PrismaticPortalSpell extends io.redspace.ironsspellbooks.api.spells.AbstractSpell {
+  private static final int BASE_MANA_COST;
+
+  private static final int DEFAULT_COOLDOWN;
+
+  public static final net.minecraft.resources.ResourceKey<net.minecraft.world.level.Level> ALPHA_DIMENSION;
+
+  public static final net.minecraft.resources.ResourceLocation SPELL_ID;
+
+  public net.veroxuniverse.crystal_chronicles.spells.PrismaticPortalSpell();
+    Code:
+       0: aload_0
+       1: invokespecial #1                  // Method io/redspace/ironsspellbooks/api/spells/AbstractSpell."<init>":()V
+       4: aload_0
+       5: sipush        150
+       8: putfield      #9                  // Field baseManaCost:I
+      11: aload_0
+      12: bipush        60
+      14: putfield      #13                 // Field castTime:I
+      17: aload_0
+      18: iconst_0
+      19: putfield      #16                 // Field baseSpellPower:I
+      22: aload_0
+      23: iconst_0
+      24: putfield      #19                 // Field spellPowerPerLevel:I
+      27: return
+
+  public io.redspace.ironsspellbooks.api.spells.CastType getCastType();
+    Code:
+       0: getstatic     #22                 // Field io/redspace/ironsspellbooks/api/spells/CastType.LONG:Lio/redspace/ironsspellbooks/api/spells/CastType;
+       3: areturn
+
+  public io.redspace.ironsspellbooks.api.spells.SchoolType getSchoolType();
+    Code:
+       0: getstatic     #28                 // Field net/veroxuniverse/crystal_chronicles/registry/CCSchools.PRISMATIC:Ljava/util/function/Supplier;
+       3: invokeinterface #34,  1           // InterfaceMethod java/util/function/Supplier.get:()Ljava/lang/Object;
+       8: checkcast     #40                 // class io/redspace/ironsspellbooks/api/spells/SchoolType
+      11: areturn
+
+  public net.minecraft.resources.ResourceLocation getSpellResource();
+    Code:
+       0: getstatic     #42                 // Field SPELL_ID:Lnet/minecraft/resources/ResourceLocation;
+       3: areturn
+
+  public io.redspace.ironsspellbooks.api.config.DefaultConfig getDefaultConfig();
+    Code:
+       0: new           #46                 // class io/redspace/ironsspellbooks/api/config/DefaultConfig
+       3: dup
+       4: invokespecial #48                 // Method io/redspace/ironsspellbooks/api/config/DefaultConfig."<init>":()V
+       7: astore_1
+       8: aload_1
+       9: getstatic     #49                 // Field io/redspace/ironsspellbooks/api/spells/SpellRarity.LEGENDARY:Lio/redspace/ironsspellbooks/api/spells/SpellRarity;
+      12: invokevirtual #55                 // Method io/redspace/ironsspellbooks/api/config/DefaultConfig.setMinRarity:(Lio/redspace/ironsspellbooks/api/spells/SpellRarity;)Lio/redspace/ironsspellbooks/api/config/DefaultConfig;
+      15: pop
+      16: aload_1
+      17: iconst_1
+      18: invokevirtual #59                 // Method io/redspace/ironsspellbooks/api/config/DefaultConfig.setMaxLevel:(I)Lio/redspace/ironsspellbooks/api/config/DefaultConfig;
+      21: pop
+      22: aload_1
+      23: ldc2_w        #63                 // double 60.0d
+      26: invokevirtual #65                 // Method io/redspace/ironsspellbooks/api/config/DefaultConfig.setCooldownSeconds:(D)Lio/redspace/ironsspellbooks/api/config/DefaultConfig;
+      29: pop
+      30: aload_1
+      31: getstatic     #69                 // Field net/veroxuniverse/crystal_chronicles/registry/CCSchools.PRISMATIC_ID:Lnet/minecraft/resources/ResourceLocation;
+      34: invokevirtual #72                 // Method io/redspace/ironsspellbooks/api/config/DefaultConfig.setSchoolResource:(Lnet/minecraft/resources/ResourceLocation;)Lio/redspace/ironsspellbooks/api/config/DefaultConfig;
+      37: pop
+      38: aload_1
+      39: invokevirtual #76                 // Method io/redspace/ironsspellbooks/api/config/DefaultConfig.build:()Lio/redspace/ironsspellbooks/api/config/DefaultConfig;
+      42: areturn
+
+  public void onServerCastTick(net.minecraft.world.level.Level, int, net.minecraft.world.entity.LivingEntity, io.redspace.ironsspellbooks.api.magic.MagicData);
+    Code:
+       0: aload_3
+       1: instanceof    #80                 // class net/minecraft/server/level/ServerPlayer
+       4: ifeq          16
+       7: aload_3
+       8: checkcast     #80                 // class net/minecraft/server/level/ServerPlayer
+      11: astore        5
+      13: goto          17
+      16: return
+      17: aload_1
+      18: instanceof    #82                 // class net/minecraft/server/level/ServerLevel
+      21: ifeq          33
+      24: aload_1
+      25: checkcast     #82                 // class net/minecraft/server/level/ServerLevel
+      28: astore        6
+      30: goto          34
+      33: return
+      34: aload_0
+      35: aload         5
+      37: aload         6
+      39: invokevirtual #84                 // Method spawnHelixParticles:(Lnet/minecraft/server/level/ServerPlayer;Lnet/minecraft/server/level/ServerLevel;)V
+      42: return
+
+  public void onCast(net.minecraft.world.level.Level, int, net.minecraft.world.entity.LivingEntity, io.redspace.ironsspellbooks.api.spells.CastSource, io.redspace.ironsspellbooks.api.magic.MagicData);
+    Code:
+       0: aload_3
+       1: instanceof    #80                 // class net/minecraft/server/level/ServerPlayer
+       4: ifeq          16
+       7: aload_3
+       8: checkcast     #80                 // class net/minecraft/server/level/ServerPlayer
+      11: astore        6
+      13: goto          17
+      16: return
+      17: aload_1
+      18: invokevirtual #88                 // Method net/minecraft/world/level/Level.dimension:()Lnet/minecraft/resources/ResourceKey;
+      21: astore        7
+      23: aload         7
+      25: getstatic     #94                 // Field ALPHA_DIMENSION:Lnet/minecraft/resources/ResourceKey;
+      28: invokevirtual #98                 // Method java/lang/Object.equals:(Ljava/lang/Object;)Z
+      31: ifeq          45
+      34: aload_0
+      35: aload         6
+      37: aload_1
+      38: checkcast     #82                 // class net/minecraft/server/level/ServerLevel
+      41: invokevirtual #104                // Method teleportToSpawn:(Lnet/minecraft/server/level/ServerPlayer;Lnet/minecraft/server/level/ServerLevel;)V
+      44: return
+      45: aload         6
+      47: ldc2_w        #107                // double 20.0d
+      50: fconst_0
+      51: iconst_0
+      52: invokevirtual #109                // Method net/minecraft/server/level/ServerPlayer.pick:(DFZ)Lnet/minecraft/world/phys/HitResult;
+      55: astore        8
+      57: aload         8
+      59: invokevirtual #113                // Method net/minecraft/world/phys/HitResult.getType:()Lnet/minecraft/world/phys/HitResult$Type;
+      62: getstatic     #119                // Field net/minecraft/world/phys/HitResult$Type.BLOCK:Lnet/minecraft/world/phys/HitResult$Type;
+      65: if_acmpeq     69
+      68: return
+      69: aload         8
+      71: checkcast     #125                // class net/minecraft/world/phys/BlockHitResult
+      74: astore        9
+      76: aload         9
+      78: invokevirtual #127                // Method net/minecraft/world/phys/BlockHitResult.getBlockPos:()Lnet/minecraft/core/BlockPos;
+      81: astore        10
+      83: aload_1
+      84: aload         10
+      86: invokevirtual #131                // Method net/minecraft/world/level/Level.getBlockState:(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/block/state/BlockState;
+      89: astore        11
+      91: aload         11
+      93: invokevirtual #135                // Method net/minecraft/world/level/block/state/BlockState.getBlock:()Lnet/minecraft/world/level/block/Block;
+      96: astore        13
+      98: aload         13
+     100: instanceof    #141                // class net/veroxuniverse/crystal_chronicles/block/PortalFrameBlock
+     103: ifeq          116
+     106: aload         13
+     108: checkcast     #141                // class net/veroxuniverse/crystal_chronicles/block/PortalFrameBlock
+     111: astore        12
+     113: goto          117
+     116: return
+     117: aload         11
+     119: getstatic     #143                // Field net/veroxuniverse/crystal_chronicles/block/PortalFrameBlock.FORMED:Lnet/minecraft/world/level/block/state/properties/BooleanProperty;
+     122: invokevirtual #147                // Method net/minecraft/world/level/block/state/BlockState.getValue:(Lnet/minecraft/world/level/block/state/properties/Property;)Ljava/lang/Comparable;
+     125: checkcast     #151                // class java/lang/Boolean
+     128: invokevirtual #153                // Method java/lang/Boolean.booleanValue:()Z
+     131: ifne          135
+     134: return
+     135: aload         11
+     137: getstatic     #157                // Field net/veroxuniverse/crystal_chronicles/block/PortalFrameBlock.ACTIVATED:Lnet/minecraft/world/level/block/state/properties/BooleanProperty;
+     140: invokevirtual #147                // Method net/minecraft/world/level/block/state/BlockState.getValue:(Lnet/minecraft/world/level/block/state/properties/Property;)Ljava/lang/Comparable;
+     143: checkcast     #151                // class java/lang/Boolean
+     146: invokevirtual #153                // Method java/lang/Boolean.booleanValue:()Z
+     149: ifeq          153
+     152: return
+     153: aload_0
+     154: aload_1
+     155: aload         10
+     157: aload         11
+     159: invokevirtual #160                // Method findBase:(Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;)Lnet/minecraft/core/BlockPos;
+     162: astore        13
+     164: aload         13
+     166: ifnonnull     170
+     169: return
+     170: aload_1
+     171: aload         13
+     173: invokevirtual #164                // Method net/minecraft/world/level/Level.getBlockEntity:(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/block/entity/BlockEntity;
+     176: astore        14
+     178: aload         14
+     180: instanceof    #168                // class net/veroxuniverse/crystal_chronicles/block/PortalFrameBlockEntity
+     183: ifeq          247
+     186: aload         14
+     188: checkcast     #168                // class net/veroxuniverse/crystal_chronicles/block/PortalFrameBlockEntity
+     191: astore        15
+     193: aload         11
+     195: getstatic     #170                // Field net/veroxuniverse/crystal_chronicles/block/PortalFrameBlock.FACING:Lnet/minecraft/world/level/block/state/properties/DirectionProperty;
+     198: invokevirtual #147                // Method net/minecraft/world/level/block/state/BlockState.getValue:(Lnet/minecraft/world/level/block/state/properties/Property;)Ljava/lang/Comparable;
+     201: checkcast     #174                // class net/minecraft/core/Direction
+     204: astore        16
+     206: aload         15
+     208: aload_1
+     209: checkcast     #82                 // class net/minecraft/server/level/ServerLevel
+     212: aload         16
+     214: invokevirtual #176                // Method net/minecraft/core/Direction.getAxis:()Lnet/minecraft/core/Direction$Axis;
+     217: invokevirtual #180                // Method net/veroxuniverse/crystal_chronicles/block/PortalFrameBlockEntity.activatePortal:(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/core/Direction$Axis;)V
+     220: aload         12
+     222: aload_1
+     223: aload         13
+     225: aload         16
+     227: iconst_1
+     228: iconst_1
+     229: invokevirtual #184                // Method net/veroxuniverse/crystal_chronicles/block/PortalFrameBlock.setFrameState:(Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;Lnet/minecraft/core/Direction;ZZ)V
+     232: aload_1
+     233: aconst_null
+     234: aload         10
+     236: getstatic     #188                // Field net/minecraft/sounds/SoundEvents.END_PORTAL_SPAWN:Lnet/minecraft/sounds/SoundEvent;
+     239: getstatic     #194                // Field net/minecraft/sounds/SoundSource.BLOCKS:Lnet/minecraft/sounds/SoundSource;
+     242: fconst_1
+     243: fconst_1
+     244: invokevirtual #200                // Method net/minecraft/world/level/Level.playSound:(Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/core/BlockPos;Lnet/minecraft/sounds/SoundEvent;Lnet/minecraft/sounds/SoundSource;FF)V
+     247: return
+
+  private void spawnHelixParticles(net.minecraft.server.level.ServerPlayer, net.minecraft.server.level.ServerLevel);
+    Code:
+       0: bipush        7
+       2: newarray       int
+       4: dup
+       5: iconst_0
+       6: ldc           #204                // int 16711680
+       8: iastore
+       9: dup
+      10: iconst_1
+      11: ldc           #205                // int 16742144
+      13: iastore
+      14: dup
+      15: iconst_2
+      16: ldc           #206                // int 16776960
+      18: iastore
+      19: dup
+      20: iconst_3
+      21: ldc           #207                // int 65280
+      23: iastore
+      24: dup
+      25: iconst_4
+      26: sipush        255
+      29: iastore
+      30: dup
+      31: iconst_5
+      32: ldc           #208                // int 9109759
+      34: iastore
+      35: dup
+      36: bipush        6
+      38: ldc           #209                // int 16711935
+      40: iastore
+      41: astore_3
+      42: aload_1
+      43: getfield      #210                // Field net/minecraft/server/level/ServerPlayer.tickCount:I
+      46: istore        4
+      48: iconst_0
+      49: istore        5
+      51: iload         5
+      53: iconst_2
+      54: if_icmpge     265
+      57: iconst_0
+      58: istore        6
+      60: iload         6
+      62: iconst_3
+      63: if_icmpge     259
+      66: iload         4
+      68: i2f
+      69: ldc           #213                // float 0.3f
+      71: fmul
+      72: f2d
+      73: iload         6
+      75: i2d
+      76: ldc2_w        #216                // double 2.0943951023931953d
+      79: dmul
+      80: dadd
+      81: iload         5
+      83: i2d
+      84: ldc2_w        #218                // double 3.141592653589793d
+      87: dmul
+      88: dadd
+      89: d2f
+      90: fstore        7
+      92: iload         4
+      94: i2f
+      95: ldc           #220                // float 0.05f
+      97: fmul
+      98: iload         6
+     100: i2f
+     101: ldc           #221                // float 0.4f
+     103: fmul
+     104: fadd
+     105: ldc           #222                // float 2.5f
+     107: frem
+     108: fstore        8
+     110: aload_1
+     111: invokevirtual #223                // Method net/minecraft/server/level/ServerPlayer.getX:()D
+     114: fload         7
+     116: f2d
+     117: invokestatic  #227                // Method java/lang/Math.cos:(D)D
+     120: ldc2_w        #231                // double 0.8d
+     123: dmul
+     124: dadd
+     125: dstore        9
+     127: aload_1
+     128: invokevirtual #233                // Method net/minecraft/server/level/ServerPlayer.getY:()D
+     131: fload         8
+     133: f2d
+     134: dadd
+     135: dstore        11
+     137: aload_1
+     138: invokevirtual #236                // Method net/minecraft/server/level/ServerPlayer.getZ:()D
+     141: fload         7
+     143: f2d
+     144: invokestatic  #239                // Method java/lang/Math.sin:(D)D
+     147: ldc2_w        #231                // double 0.8d
+     150: dmul
+     151: dadd
+     152: dstore        13
+     154: aload_3
+     155: iload         4
+     157: iconst_3
+     158: idiv
+     159: iload         6
+     161: iadd
+     162: iload         5
+     164: iconst_3
+     165: imul
+     166: iadd
+     167: aload_3
+     168: arraylength
+     169: irem
+     170: iaload
+     171: istore        15
+     173: iload         15
+     175: bipush        16
+     177: ishr
+     178: sipush        255
+     181: iand
+     182: i2f
+     183: ldc           #242                // float 255.0f
+     185: fdiv
+     186: fstore        16
+     188: iload         15
+     190: bipush        8
+     192: ishr
+     193: sipush        255
+     196: iand
+     197: i2f
+     198: ldc           #242                // float 255.0f
+     200: fdiv
+     201: fstore        17
+     203: iload         15
+     205: sipush        255
+     208: iand
+     209: i2f
+     210: ldc           #242                // float 255.0f
+     212: fdiv
+     213: fstore        18
+     215: aload_2
+     216: new           #243                // class net/minecraft/core/particles/DustParticleOptions
+     219: dup
+     220: new           #245                // class org/joml/Vector3f
+     223: dup
+     224: fload         16
+     226: fload         17
+     228: fload         18
+     230: invokespecial #247                // Method org/joml/Vector3f."<init>":(FFF)V
+     233: ldc           #250                // float 1.2f
+     235: invokespecial #251                // Method net/minecraft/core/particles/DustParticleOptions."<init>":(Lorg/joml/Vector3f;F)V
+     238: dload         9
+     240: dload         11
+     242: dload         13
+     244: iconst_1
+     245: dconst_0
+     246: dconst_0
+     247: dconst_0
+     248: dconst_0
+     249: invokevirtual #254                // Method net/minecraft/server/level/ServerLevel.sendParticles:(Lnet/minecraft/core/particles/ParticleOptions;DDDIDDDD)I
+     252: pop
+     253: iinc          6, 1
+     256: goto          60
+     259: iinc          5, 1
+     262: goto          51
+     265: return
+
+  private void teleportToSpawn(net.minecraft.server.level.ServerPlayer, net.minecraft.server.level.ServerLevel);
+    Code:
+       0: aload_1
+       1: invokevirtual #258                // Method net/minecraft/server/level/ServerPlayer.getServer:()Lnet/minecraft/server/MinecraftServer;
+       4: getstatic     #262                // Field net/minecraft/world/level/Level.OVERWORLD:Lnet/minecraft/resources/ResourceKey;
+       7: invokevirtual #265                // Method net/minecraft/server/MinecraftServer.getLevel:(Lnet/minecraft/resources/ResourceKey;)Lnet/minecraft/server/level/ServerLevel;
+      10: astore_3
+      11: aload_3
+      12: ifnonnull     16
+      15: return
+      16: aload_1
+      17: invokevirtual #271                // Method net/minecraft/server/level/ServerPlayer.getRespawnPosition:()Lnet/minecraft/core/BlockPos;
+      20: astore        4
+      22: aload         4
+      24: ifnull        35
+      27: aload         4
+      29: invokestatic  #274                // Method net/minecraft/world/phys/Vec3.atCenterOf:(Lnet/minecraft/core/Vec3i;)Lnet/minecraft/world/phys/Vec3;
+      32: goto          42
+      35: aload_3
+      36: invokevirtual #280                // Method net/minecraft/server/level/ServerLevel.getSharedSpawnPos:()Lnet/minecraft/core/BlockPos;
+      39: invokestatic  #274                // Method net/minecraft/world/phys/Vec3.atCenterOf:(Lnet/minecraft/core/Vec3i;)Lnet/minecraft/world/phys/Vec3;
+      42: astore        5
+      44: aload_0
+      45: aload_1
+      46: aload_2
+      47: invokevirtual #84                 // Method spawnHelixParticles:(Lnet/minecraft/server/level/ServerPlayer;Lnet/minecraft/server/level/ServerLevel;)V
+      50: aload_1
+      51: aload_3
+      52: aload         5
+      54: getfield      #283                // Field net/minecraft/world/phys/Vec3.x:D
+      57: aload         5
+      59: getfield      #287                // Field net/minecraft/world/phys/Vec3.y:D
+      62: aload         5
+      64: getfield      #290                // Field net/minecraft/world/phys/Vec3.z:D
+      67: aload_1
+      68: invokevirtual #293                // Method net/minecraft/server/level/ServerPlayer.getYRot:()F
+      71: aload_1
+      72: invokevirtual #297                // Method net/minecraft/server/level/ServerPlayer.getXRot:()F
+      75: invokevirtual #300                // Method net/minecraft/server/level/ServerPlayer.teleportTo:(Lnet/minecraft/server/level/ServerLevel;DDDFF)V
+      78: return
+
+  private net.minecraft.core.BlockPos findBase(net.minecraft.world.level.Level, net.minecraft.core.BlockPos, net.minecraft.world.level.block.state.BlockState);
+    Code:
+       0: aload_3
+       1: getstatic     #170                // Field net/veroxuniverse/crystal_chronicles/block/PortalFrameBlock.FACING:Lnet/minecraft/world/level/block/state/properties/DirectionProperty;
+       4: invokevirtual #147                // Method net/minecraft/world/level/block/state/BlockState.getValue:(Lnet/minecraft/world/level/block/state/properties/Property;)Ljava/lang/Comparable;
+       7: checkcast     #174                // class net/minecraft/core/Direction
+      10: astore        4
+      12: bipush        12
+      14: anewarray     #304                // class "[I"
+      17: dup
+      18: iconst_0
+      19: iconst_3
+      20: newarray       int
+      22: dup
+      23: iconst_0
+      24: iconst_0
+      25: iastore
+      26: dup
+      27: iconst_1
+      28: iconst_0
+      29: iastore
+      30: dup
+      31: iconst_2
+      32: iconst_0
+      33: iastore
+      34: aastore
+      35: dup
+      36: iconst_1
+      37: iconst_3
+      38: newarray       int
+      40: dup
+      41: iconst_0
+      42: iconst_1
+      43: iastore
+      44: dup
+      45: iconst_1
+      46: iconst_0
+      47: iastore
+      48: dup
+      49: iconst_2
+      50: iconst_0
+      51: iastore
+      52: aastore
+      53: dup
+      54: iconst_2
+      55: iconst_3
+      56: newarray       int
+      58: dup
+      59: iconst_0
+      60: iconst_2
+      61: iastore
+      62: dup
+      63: iconst_1
+      64: iconst_0
+      65: iastore
+      66: dup
+      67: iconst_2
+      68: iconst_0
+      69: iastore
+      70: aastore
+      71: dup
+      72: iconst_3
+      73: iconst_3
+      74: newarray       int
+      76: dup
+      77: iconst_0
+      78: iconst_3
+      79: iastore
+      80: dup
+      81: iconst_1
+      82: iconst_0
+      83: iastore
+      84: dup
+      85: iconst_2
+      86: iconst_0
+      87: iastore
+      88: aastore
+      89: dup
+      90: iconst_4
+      91: iconst_3
+      92: newarray       int
+      94: dup
+      95: iconst_0
+      96: iconst_0
+      97: iastore
+      98: dup
+      99: iconst_1
+     100: iconst_1
+     101: iastore
+     102: dup
+     103: iconst_2
+     104: iconst_0
+     105: iastore
+     106: aastore
+     107: dup
+     108: iconst_5
+     109: iconst_3
+     110: newarray       int
+     112: dup
+     113: iconst_0
+     114: iconst_3
+     115: iastore
+     116: dup
+     117: iconst_1
+     118: iconst_1
+     119: iastore
+     120: dup
+     121: iconst_2
+     122: iconst_0
+     123: iastore
+     124: aastore
+     125: dup
+     126: bipush        6
+     128: iconst_3
+     129: newarray       int
+     131: dup
+     132: iconst_0
+     133: iconst_0
+     134: iastore
+     135: dup
+     136: iconst_1
+     137: iconst_2
+     138: iastore
+     139: dup
+     140: iconst_2
+     141: iconst_0
+     142: iastore
+     143: aastore
+     144: dup
+     145: bipush        7
+     147: iconst_3
+     148: newarray       int
+     150: dup
+     151: iconst_0
+     152: iconst_3
+     153: iastore
+     154: dup
+     155: iconst_1
+     156: iconst_2
+     157: iastore
+     158: dup
+     159: iconst_2
+     160: iconst_0
+     161: iastore
+     162: aastore
+     163: dup
+     164: bipush        8
+     166: iconst_3
+     167: newarray       int
+     169: dup
+     170: iconst_0
+     171: iconst_0
+     172: iastore
+     173: dup
+     174: iconst_1
+     175: iconst_3
+     176: iastore
+     177: dup
+     178: iconst_2
+     179: iconst_0
+     180: iastore
+     181: aastore
+     182: dup
+     183: bipush        9
+     185: iconst_3
+     186: newarray       int
+     188: dup
+     189: iconst_0
+     190: iconst_1
+     191: iastore
+     192: dup
+     193: iconst_1
+     194: iconst_3
+     195: iastore
+     196: dup
+     197: iconst_2
+     198: iconst_0
+     199: iastore
+     200: aastore
+     201: dup
+     202: bipush        10
+     204: iconst_3
+     205: newarray       int
+     207: dup
+     208: iconst_0
+     209: iconst_2
+     210: iastore
+     211: dup
+     212: iconst_1
+     213: iconst_3
+     214: iastore
+     215: dup
+     216: iconst_2
+     217: iconst_0
+     218: iastore
+     219: aastore
+     220: dup
+     221: bipush        11
+     223: iconst_3
+     224: newarray       int
+     226: dup
+     227: iconst_0
+     228: iconst_3
+     229: iastore
+     230: dup
+     231: iconst_1
+     232: iconst_3
+     233: iastore
+     234: dup
+     235: iconst_2
+     236: iconst_0
+     237: iastore
+     238: aastore
+     239: astore        5
+     241: aload         5
+     243: astore        6
+     245: aload         6
+     247: arraylength
+     248: istore        7
+     250: iconst_0
+     251: istore        8
+     253: iload         8
+     255: iload         7
+     257: if_icmpge     438
+     260: aload         6
+     262: iload         8
+     264: aaload
+     265: astore        9
+     267: aload         9
+     269: iconst_0
+     270: iaload
+     271: istore        10
+     273: aload         9
+     275: iconst_1
+     276: iaload
+     277: istore        11
+     279: iconst_0
+     280: istore        12
+     282: iconst_0
+     283: istore        13
+     285: getstatic     #306                // Field net/veroxuniverse/crystal_chronicles/spells/PrismaticPortalSpell$1.$SwitchMap$net$minecraft$core$Direction:[I
+     288: aload         4
+     290: invokevirtual #311                // Method net/minecraft/core/Direction.ordinal:()I
+     293: iaload
+     294: tableswitch   { // 1 to 4
+
+                     1: 324
+
+                     2: 335
+
+                     3: 345
+
+                     4: 355
+               default: 363
+          }
+     324: iload         10
+     326: ineg
+     327: istore        12
+     329: iconst_0
+     330: istore        13
+     332: goto          363
+     335: iload         10
+     337: istore        12
+     339: iconst_0
+     340: istore        13
+     342: goto          363
+     345: iconst_0
+     346: istore        12
+     348: iload         10
+     350: istore        13
+     352: goto          363
+     355: iconst_0
+     356: istore        12
+     358: iload         10
+     360: ineg
+     361: istore        13
+     363: aload_2
+     364: iload         12
+     366: ineg
+     367: iload         11
+     369: ineg
+     370: iload         13
+     372: ineg
+     373: invokevirtual #315                // Method net/minecraft/core/BlockPos.offset:(III)Lnet/minecraft/core/BlockPos;
+     376: astore        14
+     378: aload_1
+     379: aload         14
+     381: invokevirtual #131                // Method net/minecraft/world/level/Level.getBlockState:(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/block/state/BlockState;
+     384: astore        15
+     386: aload         15
+     388: aload_3
+     389: invokevirtual #135                // Method net/minecraft/world/level/block/state/BlockState.getBlock:()Lnet/minecraft/world/level/block/Block;
+     392: invokevirtual #321                // Method net/minecraft/world/level/block/state/BlockState.is:(Lnet/minecraft/world/level/block/Block;)Z
+     395: ifeq          432
+     398: aload         15
+     400: getstatic     #325                // Field net/veroxuniverse/crystal_chronicles/block/PortalFrameBlock.PART:Lnet/minecraft/world/level/block/state/properties/EnumProperty;
+     403: invokevirtual #147                // Method net/minecraft/world/level/block/state/BlockState.getValue:(Lnet/minecraft/world/level/block/state/properties/Property;)Ljava/lang/Comparable;
+     406: getstatic     #329                // Field net/veroxuniverse/crystal_chronicles/util/PortalFramePart.BOTTOM_LEFT:Lnet/veroxuniverse/crystal_chronicles/util/PortalFramePart;
+     409: if_acmpne     432
+     412: aload         15
+     414: getstatic     #143                // Field net/veroxuniverse/crystal_chronicles/block/PortalFrameBlock.FORMED:Lnet/minecraft/world/level/block/state/properties/BooleanProperty;
+     417: invokevirtual #147                // Method net/minecraft/world/level/block/state/BlockState.getValue:(Lnet/minecraft/world/level/block/state/properties/Property;)Ljava/lang/Comparable;
+     420: checkcast     #151                // class java/lang/Boolean
+     423: invokevirtual #153                // Method java/lang/Boolean.booleanValue:()Z
+     426: ifeq          432
+     429: aload         14
+     431: areturn
+     432: iinc          8, 1
+     435: goto          253
+     438: aconst_null
+     439: areturn
+
+  static {};
+    Code:
+       0: getstatic     #335                // Field net/minecraft/core/registries/Registries.DIMENSION:Lnet/minecraft/resources/ResourceKey;
+       3: ldc_w         #342                // String crystal_chronicles
+       6: ldc_w         #344                // String alpha
+       9: invokestatic  #346                // Method net/minecraft/resources/ResourceLocation.fromNamespaceAndPath:(Ljava/lang/String;Ljava/lang/String;)Lnet/minecraft/resources/ResourceLocation;
+      12: invokestatic  #352                // Method net/minecraft/resources/ResourceKey.create:(Lnet/minecraft/resources/ResourceKey;Lnet/minecraft/resources/ResourceLocation;)Lnet/minecraft/resources/ResourceKey;
+      15: putstatic     #94                 // Field ALPHA_DIMENSION:Lnet/minecraft/resources/ResourceKey;
+      18: ldc_w         #342                // String crystal_chronicles
+      21: ldc_w         #358                // String prismatic_portal
+      24: invokestatic  #346                // Method net/minecraft/resources/ResourceLocation.fromNamespaceAndPath:(Ljava/lang/String;Ljava/lang/String;)Lnet/minecraft/resources/ResourceLocation;
+      27: putstatic     #42                 // Field SPELL_ID:Lnet/minecraft/resources/ResourceLocation;
+      30: return
+}

@@ -1,0 +1,230 @@
+{
+  "Version": "1.21.1-0.4.0",
+  "ModId": "arcanum",
+  "Minecraft": "1.21.1",
+  "NeoForge": "21.1.257",
+  "Iron": "1.21.1-3.16.3",
+  "CoreProject": "D:\\ALTERAÇÕES DE MODS\\mine magic\\arcanum-irons-core",
+  "BackendContract": "1.1.1",
+  "SpellSnapshot": "fireball-pilot-v1.1",
+  "SpellCommit": "25e1f573ddd808b94798246f9713332019b0324f",
+  "UiSnapshot": "grimoire-ui-v1.1.1",
+  "UiSourceCommit": "1a2df3f",
+  "Compilation": {
+    "Status": "SUCCESS",
+    "Task": "assemble --offline -x test",
+    "DurationSeconds": 23
+  },
+  "GameExecuted": false,
+  "DedicatedServerExecuted": false,
+  "MultiplayerExecuted": false,
+  "RuntimeResources": "Native Iron model, core/flame frames, trail, impact, sounds and icon referenced directly; no copied Iron assets or bundled dependency JARs",
+  "Pilot": "Own grimoire; native LONG Fireball; per-book size/speed/range; server quote and single debit; shoulder launch; own creative tab",
+  "SourceFiles": [
+    {
+      "Path": "java\\dev\\arcanum\\irons\\ArcanumCore.java",
+      "Bytes": 1011,
+      "Sha256": "70A2B75FF46D5311862260A0556F5D0F23A33992A18285C520C3C84AFFD111A3"
+    },
+    {
+      "Path": "java\\dev\\arcanum\\irons\\client\\ArcanumClient.java",
+      "Bytes": 1725,
+      "Sha256": "8508488B64B4993D5903BBA4F554D7843287DB1647706D0422AA9A9914E7774A"
+    },
+    {
+      "Path": "java\\dev\\arcanum\\irons\\client\\grimoire\\ArcanumGrimoireScreen.java",
+      "Bytes": 18278,
+      "Sha256": "6A2F84DF132A5D69B9F799AD5086D767327F277ED93197470CB1B743186BCD0C"
+    },
+    {
+      "Path": "java\\dev\\arcanum\\irons\\client\\grimoire\\GrimoireClientEntry.java",
+      "Bytes": 4671,
+      "Sha256": "A090C42F99B88CB82819E00273A31ECE5F0423C2CBF72992A2142489BDDEC05B"
+    },
+    {
+      "Path": "java\\dev\\arcanum\\irons\\client\\grimoire\\GrimoireUiSession.java",
+      "Bytes": 10302,
+      "Sha256": "4A2F30D09EFCA2081C6E156B9F76B3DBAEA7D7420B170152A605CD43B4EB1788"
+    },
+    {
+      "Path": "java\\dev\\arcanum\\irons\\command\\ArcanumCommands.java",
+      "Bytes": 1482,
+      "Sha256": "A602CDF1582BBC49A5D9FF6EC0E89FA4D0ACAC400DD9D9FD10221AAD0180B076"
+    },
+    {
+      "Path": "java\\dev\\arcanum\\irons\\item\\ArcanumGrimoireItem.java",
+      "Bytes": 1473,
+      "Sha256": "3DF48E09C036F55132F0B3302567376278751BCA05F70B1D6F2EC32FA6BF263D"
+    },
+    {
+      "Path": "java\\dev\\arcanum\\irons\\item\\ArcanumItems.java",
+      "Bytes": 2113,
+      "Sha256": "F8B5F933E2423CD799CBA194D55EE0744FF9E1C0705CA109F88369F941FC44B5"
+    },
+    {
+      "Path": "java\\dev\\arcanum\\irons\\mixin\\ArcanumSpellIconMixin.java",
+      "Bytes": 1002,
+      "Sha256": "47BA071D92AB4592E7955FF10EB599C2984F946C98F2621FC4C3688767AE0ADF"
+    },
+    {
+      "Path": "java\\dev\\arcanum\\irons\\spells\\ArcanumEntities.java",
+      "Bytes": 1129,
+      "Sha256": "E1B83298328DAFF7F3B8398C7A52059A745DE77D3979BAB69990CCAE9F0AD149"
+    },
+    {
+      "Path": "java\\dev\\arcanum\\irons\\spells\\ArcanumFireballEntity.java",
+      "Bytes": 12622,
+      "Sha256": "34DCD21DD7BC63A6064F3D8CE766E54453E87ACEE6D95636DCCCD40F784E10F2"
+    },
+    {
+      "Path": "java\\dev\\arcanum\\irons\\spells\\ArcanumFireballSpell.java",
+      "Bytes": 7039,
+      "Sha256": "13FF72F884CE2076C0AEF6BE6291FC9A47138A64BBC251111A33180565E28942"
+    },
+    {
+      "Path": "java\\dev\\arcanum\\irons\\spells\\ArcanumSpellRegistry.java",
+      "Bytes": 1155,
+      "Sha256": "D4D1B4234E76D21DFD4F3B578330DDE672D73009B4F63DAEABF68F34A2225C59"
+    },
+    {
+      "Path": "java\\dev\\arcanum\\irons\\spells\\FireballCastController.java",
+      "Bytes": 2856,
+      "Sha256": "5F66232C6943CB4D9665FCDEC4930F5819D47F4948552A65EF81F654EBF7C2A5"
+    },
+    {
+      "Path": "java\\dev\\arcanum\\irons\\spells\\FireballMotion.java",
+      "Bytes": 1784,
+      "Sha256": "B0601A68C04CBE047D31AE312592D8E5DBED9865665298E980847D7B62747DC9"
+    },
+    {
+      "Path": "java\\dev\\arcanum\\irons\\spells\\FireballPreparation.java",
+      "Bytes": 2019,
+      "Sha256": "2D742C5B2767194DDD5FB3F3A63E796974B31BDA48197F2156FF828735CD723D"
+    },
+    {
+      "Path": "java\\dev\\arcanum\\irons\\spells\\client\\ArcanumFireballRenderer.java",
+      "Bytes": 2210,
+      "Sha256": "DD3DE37C116D16F9C967DC6FB568D2D05BFBAC2F92194C4DF5C6CB2238CE20A1"
+    },
+    {
+      "Path": "java\\dev\\arcanum\\irons\\spells\\client\\ArcanumSpellClient.java",
+      "Bytes": 664,
+      "Sha256": "0C0F9EB6A023BB074B5EC36F57E797837DC3143D6A9C0E4A4B0F25D9572294E8"
+    },
+    {
+      "Path": "java\\dev\\arcanum\\irons\\tuning\\ArcanumTuningComponents.java",
+      "Bytes": 1197,
+      "Sha256": "CF05616AA827DCE0A5A37E522CBC03971C98AE76B37FE9174E65502A339DC8F1"
+    },
+    {
+      "Path": "java\\dev\\arcanum\\irons\\tuning\\BookSpellTuning.java",
+      "Bytes": 6755,
+      "Sha256": "238DFCFC0BC5E7B0ED80349E29F53BF240086FA380FB84BEDAFD852256D88676"
+    },
+    {
+      "Path": "java\\dev\\arcanum\\irons\\tuning\\FireballManaCost.java",
+      "Bytes": 1100,
+      "Sha256": "E51199FEDE9592F69B82E1BF2E7B068FC2BCA129080F80FE93F173DDADB9D719"
+    },
+    {
+      "Path": "java\\dev\\arcanum\\irons\\tuning\\FireballTuning.java",
+      "Bytes": 2591,
+      "Sha256": "AE2A60872C72C82F50F932BA2249C3F8D8B7B9E2D04F042F1399B98AF16086BA"
+    },
+    {
+      "Path": "java\\dev\\arcanum\\irons\\tuning\\IronManaCostContext.java",
+      "Bytes": 3350,
+      "Sha256": "3192BE9ED32A8B87272D8AEDCFBC59EA2503FF5D9F8A172959228F948157DFFB"
+    },
+    {
+      "Path": "java\\dev\\arcanum\\irons\\tuning\\SpellParameters.java",
+      "Bytes": 4179,
+      "Sha256": "68D44960631CFC690D09AE2DC57384DD36253EC12FC72BA7AA6A3E62394F6342"
+    },
+    {
+      "Path": "java\\dev\\arcanum\\irons\\tuning\\TuningBackend.java",
+      "Bytes": 930,
+      "Sha256": "EB40A28C8D1C44EB015399D90B0CB37ED367E02E52107570BD674871DE9A853D"
+    },
+    {
+      "Path": "java\\dev\\arcanum\\irons\\tuning\\TuningCastSnapshot.java",
+      "Bytes": 706,
+      "Sha256": "F6DD8A579A7056E8AFCC97D2A9BA86D6173976BB5B68114329713C08BEA41A1B"
+    },
+    {
+      "Path": "java\\dev\\arcanum\\irons\\tuning\\TuningNetwork.java",
+      "Bytes": 2537,
+      "Sha256": "8AE750B3C37B0FCE0326FC0C5C1A963065CF60AB531B7B684392A3A58E35FC83"
+    },
+    {
+      "Path": "java\\dev\\arcanum\\irons\\tuning\\TuningRequestPayload.java",
+      "Bytes": 2029,
+      "Sha256": "E92BE32CCEAFB596303B96E3582629B6CB40F2ED381B44B7B78A3C4D895692F1"
+    },
+    {
+      "Path": "java\\dev\\arcanum\\irons\\tuning\\TuningService.java",
+      "Bytes": 19609,
+      "Sha256": "D3C9C740397EC34234E39A37BBF8BE4EFED1DFDDFD013B6D2F908B9E0B29FA5A"
+    },
+    {
+      "Path": "java\\dev\\arcanum\\irons\\tuning\\TuningStatePayload.java",
+      "Bytes": 4852,
+      "Sha256": "8FCF39D2BBEC6E1D48FBAF1E69D9E5EEB0DD712C46311DBD50BF2AD6263233C3"
+    },
+    {
+      "Path": "resources\\arcanum.mixins.json",
+      "Bytes": 202,
+      "Sha256": "C564C71011C54B590FCC4848AA1F60C705C075A75F5B04567B10E4FD352ED97E"
+    },
+    {
+      "Path": "resources\\pack.mcmeta",
+      "Bytes": 86,
+      "Sha256": "7B3C441D9DDDCA685276ED0E49F3FB5F096F43B953D4F4634340E5DBB68AAB52"
+    },
+    {
+      "Path": "resources\\assets\\arcanum\\lang\\en_us.json",
+      "Bytes": 225,
+      "Sha256": "5B71579CB0C6F0D5C297FEE8F02082FA12079221B75842ADC5516EA52012809D"
+    },
+    {
+      "Path": "resources\\assets\\arcanum\\lang\\pt_br.json",
+      "Bytes": 241,
+      "Sha256": "7734A4D9E4BAD413E4EF370D977875A4CB1E65C11348DBB82E6489A0DD66CF02"
+    },
+    {
+      "Path": "resources\\assets\\arcanum\\models\\item\\grimoire.json",
+      "Bytes": 741,
+      "Sha256": "98F8F76D49D6588F53E790DFCBD086BEB31278DF0D6100F019F7722A5398D849"
+    },
+    {
+      "Path": "resources\\data\\curios\\tags\\item\\spellbook.json",
+      "Bytes": 55,
+      "Sha256": "6C31FA601F4FFC131810E7950C76FD65390B5AD8026789E91DFEC3C34B61D72E"
+    },
+    {
+      "Path": "resources\\META-INF\\neoforge.mods.toml",
+      "Bytes": 800,
+      "Sha256": "54B49CA131443572AEF3E0DDC2C66B85FFEC50D6589DCF5643568572A135DFBD"
+    }
+  ],
+  "InstalledReceipt": {
+    "Status": "INSTALLED",
+    "CompletedAtUtc": "2026-10-11T21:45:28.6070187Z",
+    "Jar": "C:\\Users\\Alan\\curseforge\\minecraft\\Instances\\Minezinho\\mods\\arcanum-1.21.1-0.4.0.jar",
+    "JarBytes": 106932,
+    "ActualSha256": "7B12DD1E880F1C14F8CAB6DAC13C9A45DFAC8108206B079342D705F90281C7A8",
+    "ActiveOwnedAddons": [
+      "arcanum-1.21.1-0.4.0.jar"
+    ],
+    "Backup": "C:\\Users\\Alan\\curseforge\\minecraft\\Instances\\Minezinho\\arcanum-backups\\iron-pilot-20261011-184522-271",
+    "SaveSnapshotStatus": "VERIFIED",
+    "WorldFileCount": 448,
+    "WorldBytes": 181457868
+  },
+  "Pending": [
+    "Local Minecraft pilot validation",
+    "Dedicated server and multiplayer validation",
+    "Mana-color integration into native Iron Fireball",
+    "Port of legacy spells/progression into the new core"
+  ]
+}

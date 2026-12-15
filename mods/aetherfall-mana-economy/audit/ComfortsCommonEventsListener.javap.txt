@@ -1,0 +1,496 @@
+Classfile jar:file:///C:/Users/Alan/curseforge/minecraft/Instances/Aetherfall%202.0/mods/comforts-neoforge-9.0.5+1.21.1.jar!/com/illusivesoulworks/comforts/common/ComfortsCommonEventsListener.class
+  Last modified 24 de jan. de 2026; size 5590 bytes
+  SHA-256 checksum 67b4f4a8861d9a7491294beb142413f0c7daaee042b69a21eb6ab217dad39c31
+  Compiled from "ComfortsCommonEventsListener.java"
+public class com.illusivesoulworks.comforts.common.ComfortsCommonEventsListener
+  minor version: 0
+  major version: 65
+  flags: (0x0021) ACC_PUBLIC, ACC_SUPER
+  this_class: #131                        // com/illusivesoulworks/comforts/common/ComfortsCommonEventsListener
+  super_class: #2                         // java/lang/Object
+  interfaces: 0, fields: 0, methods: 7, attributes: 3
+Constant pool:
+    #1 = Methodref          #2.#3         // java/lang/Object."<init>":()V
+    #2 = Class              #4            // java/lang/Object
+    #3 = NameAndType        #5:#6         // "<init>":()V
+    #4 = Utf8               java/lang/Object
+    #5 = Utf8               <init>
+    #6 = Utf8               ()V
+    #7 = Methodref          #8.#9         // net/neoforged/neoforge/event/entity/player/PlayerSetSpawnEvent.getEntity:()Lnet/minecraft/world/entity/player/Player;
+    #8 = Class              #10           // net/neoforged/neoforge/event/entity/player/PlayerSetSpawnEvent
+    #9 = NameAndType        #11:#12       // getEntity:()Lnet/minecraft/world/entity/player/Player;
+   #10 = Utf8               net/neoforged/neoforge/event/entity/player/PlayerSetSpawnEvent
+   #11 = Utf8               getEntity
+   #12 = Utf8               ()Lnet/minecraft/world/entity/player/Player;
+   #13 = Methodref          #8.#14        // net/neoforged/neoforge/event/entity/player/PlayerSetSpawnEvent.getNewSpawn:()Lnet/minecraft/core/BlockPos;
+   #14 = NameAndType        #15:#16       // getNewSpawn:()Lnet/minecraft/core/BlockPos;
+   #15 = Utf8               getNewSpawn
+   #16 = Utf8               ()Lnet/minecraft/core/BlockPos;
+   #17 = Methodref          #18.#19       // com/illusivesoulworks/comforts/common/ComfortsEvents.canSetSpawn:(Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/core/BlockPos;)Z
+   #18 = Class              #20           // com/illusivesoulworks/comforts/common/ComfortsEvents
+   #19 = NameAndType        #21:#22       // canSetSpawn:(Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/core/BlockPos;)Z
+   #20 = Utf8               com/illusivesoulworks/comforts/common/ComfortsEvents
+   #21 = Utf8               canSetSpawn
+   #22 = Utf8               (Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/core/BlockPos;)Z
+   #23 = Methodref          #8.#24        // net/neoforged/neoforge/event/entity/player/PlayerSetSpawnEvent.setCanceled:(Z)V
+   #24 = NameAndType        #25:#26       // setCanceled:(Z)V
+   #25 = Utf8               setCanceled
+   #26 = Utf8               (Z)V
+   #27 = Methodref          #28.#29       // net/neoforged/neoforge/event/entity/player/CanContinueSleepingEvent.getEntity:()Lnet/minecraft/world/entity/LivingEntity;
+   #28 = Class              #30           // net/neoforged/neoforge/event/entity/player/CanContinueSleepingEvent
+   #29 = NameAndType        #11:#31       // getEntity:()Lnet/minecraft/world/entity/LivingEntity;
+   #30 = Utf8               net/neoforged/neoforge/event/entity/player/CanContinueSleepingEvent
+   #31 = Utf8               ()Lnet/minecraft/world/entity/LivingEntity;
+   #32 = Methodref          #33.#34       // net/minecraft/world/entity/LivingEntity.getSleepingPos:()Ljava/util/Optional;
+   #33 = Class              #35           // net/minecraft/world/entity/LivingEntity
+   #34 = NameAndType        #36:#37       // getSleepingPos:()Ljava/util/Optional;
+   #35 = Utf8               net/minecraft/world/entity/LivingEntity
+   #36 = Utf8               getSleepingPos
+   #37 = Utf8               ()Ljava/util/Optional;
+   #38 = InvokeDynamic      #0:#39        // #0:accept:(Lnet/neoforged/neoforge/event/entity/player/CanContinueSleepingEvent;)Ljava/util/function/Consumer;
+   #39 = NameAndType        #40:#41       // accept:(Lnet/neoforged/neoforge/event/entity/player/CanContinueSleepingEvent;)Ljava/util/function/Consumer;
+   #40 = Utf8               accept
+   #41 = Utf8               (Lnet/neoforged/neoforge/event/entity/player/CanContinueSleepingEvent;)Ljava/util/function/Consumer;
+   #42 = Methodref          #43.#44       // java/util/Optional.ifPresent:(Ljava/util/function/Consumer;)V
+   #43 = Class              #45           // java/util/Optional
+   #44 = NameAndType        #46:#47       // ifPresent:(Ljava/util/function/Consumer;)V
+   #45 = Utf8               java/util/Optional
+   #46 = Utf8               ifPresent
+   #47 = Utf8               (Ljava/util/function/Consumer;)V
+   #48 = Methodref          #49.#50       // net/neoforged/neoforge/event/level/SleepFinishedTimeEvent.getLevel:()Lnet/minecraft/world/level/LevelAccessor;
+   #49 = Class              #51           // net/neoforged/neoforge/event/level/SleepFinishedTimeEvent
+   #50 = NameAndType        #52:#53       // getLevel:()Lnet/minecraft/world/level/LevelAccessor;
+   #51 = Utf8               net/neoforged/neoforge/event/level/SleepFinishedTimeEvent
+   #52 = Utf8               getLevel
+   #53 = Utf8               ()Lnet/minecraft/world/level/LevelAccessor;
+   #54 = Class              #55           // net/minecraft/server/level/ServerLevel
+   #55 = Utf8               net/minecraft/server/level/ServerLevel
+   #56 = Methodref          #49.#57       // net/neoforged/neoforge/event/level/SleepFinishedTimeEvent.getNewTime:()J
+   #57 = NameAndType        #58:#59       // getNewTime:()J
+   #58 = Utf8               getNewTime
+   #59 = Utf8               ()J
+   #60 = Methodref          #54.#61       // net/minecraft/server/level/ServerLevel.getDayTime:()J
+   #61 = NameAndType        #62:#59       // getDayTime:()J
+   #62 = Utf8               getDayTime
+   #63 = Methodref          #18.#64       // com/illusivesoulworks/comforts/common/ComfortsEvents.getWakeTime:(Lnet/minecraft/server/level/ServerLevel;JJ)J
+   #64 = NameAndType        #65:#66       // getWakeTime:(Lnet/minecraft/server/level/ServerLevel;JJ)J
+   #65 = Utf8               getWakeTime
+   #66 = Utf8               (Lnet/minecraft/server/level/ServerLevel;JJ)J
+   #67 = Methodref          #49.#68       // net/neoforged/neoforge/event/level/SleepFinishedTimeEvent.setTimeAddition:(J)Z
+   #68 = NameAndType        #69:#70       // setTimeAddition:(J)Z
+   #69 = Utf8               setTimeAddition
+   #70 = Utf8               (J)Z
+   #71 = Methodref          #72.#9        // net/neoforged/neoforge/event/entity/player/PlayerWakeUpEvent.getEntity:()Lnet/minecraft/world/entity/player/Player;
+   #72 = Class              #73           // net/neoforged/neoforge/event/entity/player/PlayerWakeUpEvent
+   #73 = Utf8               net/neoforged/neoforge/event/entity/player/PlayerWakeUpEvent
+   #74 = Methodref          #18.#75       // com/illusivesoulworks/comforts/common/ComfortsEvents.onWakeUp:(Lnet/minecraft/world/entity/player/Player;)V
+   #75 = NameAndType        #76:#77       // onWakeUp:(Lnet/minecraft/world/entity/player/Player;)V
+   #76 = Utf8               onWakeUp
+   #77 = Utf8               (Lnet/minecraft/world/entity/player/Player;)V
+   #78 = Methodref          #79.#80       // net/neoforged/neoforge/event/entity/player/CanPlayerSleepEvent.getEntity:()Lnet/minecraft/server/level/ServerPlayer;
+   #79 = Class              #81           // net/neoforged/neoforge/event/entity/player/CanPlayerSleepEvent
+   #80 = NameAndType        #11:#82       // getEntity:()Lnet/minecraft/server/level/ServerPlayer;
+   #81 = Utf8               net/neoforged/neoforge/event/entity/player/CanPlayerSleepEvent
+   #82 = Utf8               ()Lnet/minecraft/server/level/ServerPlayer;
+   #83 = Methodref          #84.#85       // net/minecraft/server/level/ServerPlayer.level:()Lnet/minecraft/world/level/Level;
+   #84 = Class              #86           // net/minecraft/server/level/ServerPlayer
+   #85 = NameAndType        #87:#88       // level:()Lnet/minecraft/world/level/Level;
+   #86 = Utf8               net/minecraft/server/level/ServerPlayer
+   #87 = Utf8               level
+   #88 = Utf8               ()Lnet/minecraft/world/level/Level;
+   #89 = Methodref          #79.#90       // net/neoforged/neoforge/event/entity/player/CanPlayerSleepEvent.getPos:()Lnet/minecraft/core/BlockPos;
+   #90 = NameAndType        #91:#16       // getPos:()Lnet/minecraft/core/BlockPos;
+   #91 = Utf8               getPos
+   #92 = Methodref          #18.#93       // com/illusivesoulworks/comforts/common/ComfortsEvents.checkTime:(Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;)Lcom/illusivesoulworks/comforts/common/ComfortsEvents$Result;
+   #93 = NameAndType        #94:#95       // checkTime:(Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;)Lcom/illusivesoulworks/comforts/common/ComfortsEvents$Result;
+   #94 = Utf8               checkTime
+   #95 = Utf8               (Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;)Lcom/illusivesoulworks/comforts/common/ComfortsEvents$Result;
+   #96 = Methodref          #79.#97       // net/neoforged/neoforge/event/entity/player/CanPlayerSleepEvent.getVanillaProblem:()Lnet/minecraft/world/entity/player/Player$BedSleepingProblem;
+   #97 = NameAndType        #98:#99       // getVanillaProblem:()Lnet/minecraft/world/entity/player/Player$BedSleepingProblem;
+   #98 = Utf8               getVanillaProblem
+   #99 = Utf8               ()Lnet/minecraft/world/entity/player/Player$BedSleepingProblem;
+  #100 = Fieldref           #101.#102     // com/illusivesoulworks/comforts/common/ComfortsEvents$Result.ALLOW:Lcom/illusivesoulworks/comforts/common/ComfortsEvents$Result;
+  #101 = Class              #103          // com/illusivesoulworks/comforts/common/ComfortsEvents$Result
+  #102 = NameAndType        #104:#105     // ALLOW:Lcom/illusivesoulworks/comforts/common/ComfortsEvents$Result;
+  #103 = Utf8               com/illusivesoulworks/comforts/common/ComfortsEvents$Result
+  #104 = Utf8               ALLOW
+  #105 = Utf8               Lcom/illusivesoulworks/comforts/common/ComfortsEvents$Result;
+  #106 = Fieldref           #107.#108     // net/minecraft/world/entity/player/Player$BedSleepingProblem.NOT_POSSIBLE_NOW:Lnet/minecraft/world/entity/player/Player$BedSleepingProblem;
+  #107 = Class              #109          // net/minecraft/world/entity/player/Player$BedSleepingProblem
+  #108 = NameAndType        #110:#111     // NOT_POSSIBLE_NOW:Lnet/minecraft/world/entity/player/Player$BedSleepingProblem;
+  #109 = Utf8               net/minecraft/world/entity/player/Player$BedSleepingProblem
+  #110 = Utf8               NOT_POSSIBLE_NOW
+  #111 = Utf8               Lnet/minecraft/world/entity/player/Player$BedSleepingProblem;
+  #112 = Methodref          #79.#113      // net/neoforged/neoforge/event/entity/player/CanPlayerSleepEvent.getProblem:()Lnet/minecraft/world/entity/player/Player$BedSleepingProblem;
+  #113 = NameAndType        #114:#99      // getProblem:()Lnet/minecraft/world/entity/player/Player$BedSleepingProblem;
+  #114 = Utf8               getProblem
+  #115 = Methodref          #79.#116      // net/neoforged/neoforge/event/entity/player/CanPlayerSleepEvent.setProblem:(Lnet/minecraft/world/entity/player/Player$BedSleepingProblem;)V
+  #116 = NameAndType        #117:#118     // setProblem:(Lnet/minecraft/world/entity/player/Player$BedSleepingProblem;)V
+  #117 = Utf8               setProblem
+  #118 = Utf8               (Lnet/minecraft/world/entity/player/Player$BedSleepingProblem;)V
+  #119 = Fieldref           #101.#120     // com/illusivesoulworks/comforts/common/ComfortsEvents$Result.DENY:Lcom/illusivesoulworks/comforts/common/ComfortsEvents$Result;
+  #120 = NameAndType        #121:#105     // DENY:Lcom/illusivesoulworks/comforts/common/ComfortsEvents$Result;
+  #121 = Utf8               DENY
+  #122 = Methodref          #18.#123      // com/illusivesoulworks/comforts/common/ComfortsEvents.onSleep:(Lnet/minecraft/world/entity/player/Player;)Lnet/minecraft/world/entity/player/Player$BedSleepingProblem;
+  #123 = NameAndType        #124:#125     // onSleep:(Lnet/minecraft/world/entity/player/Player;)Lnet/minecraft/world/entity/player/Player$BedSleepingProblem;
+  #124 = Utf8               onSleep
+  #125 = Utf8               (Lnet/minecraft/world/entity/player/Player;)Lnet/minecraft/world/entity/player/Player$BedSleepingProblem;
+  #126 = Methodref          #33.#85       // net/minecraft/world/entity/LivingEntity.level:()Lnet/minecraft/world/level/Level;
+  #127 = Methodref          #28.#113      // net/neoforged/neoforge/event/entity/player/CanContinueSleepingEvent.getProblem:()Lnet/minecraft/world/entity/player/Player$BedSleepingProblem;
+  #128 = Methodref          #28.#129      // net/neoforged/neoforge/event/entity/player/CanContinueSleepingEvent.setContinueSleeping:(Z)V
+  #129 = NameAndType        #130:#26      // setContinueSleeping:(Z)V
+  #130 = Utf8               setContinueSleeping
+  #131 = Class              #132          // com/illusivesoulworks/comforts/common/ComfortsCommonEventsListener
+  #132 = Utf8               com/illusivesoulworks/comforts/common/ComfortsCommonEventsListener
+  #133 = Utf8               Code
+  #134 = Utf8               LineNumberTable
+  #135 = Utf8               LocalVariableTable
+  #136 = Utf8               this
+  #137 = Utf8               Lcom/illusivesoulworks/comforts/common/ComfortsCommonEventsListener;
+  #138 = Utf8               onPlayerSetSpawn
+  #139 = Utf8               (Lnet/neoforged/neoforge/event/entity/player/PlayerSetSpawnEvent;)V
+  #140 = Utf8               evt
+  #141 = Utf8               Lnet/neoforged/neoforge/event/entity/player/PlayerSetSpawnEvent;
+  #142 = Utf8               StackMapTable
+  #143 = Utf8               RuntimeVisibleAnnotations
+  #144 = Utf8               Lnet/neoforged/bus/api/SubscribeEvent;
+  #145 = Utf8               onSleepTimeCheck
+  #146 = Utf8               (Lnet/neoforged/neoforge/event/entity/player/CanContinueSleepingEvent;)V
+  #147 = Utf8               Lnet/neoforged/neoforge/event/entity/player/CanContinueSleepingEvent;
+  #148 = Utf8               onSleepFinished
+  #149 = Utf8               (Lnet/neoforged/neoforge/event/level/SleepFinishedTimeEvent;)V
+  #150 = Utf8               newTime
+  #151 = Utf8               J
+  #152 = Utf8               time
+  #153 = Utf8               serverLevel
+  #154 = Utf8               Lnet/minecraft/server/level/ServerLevel;
+  #155 = Utf8               Lnet/neoforged/neoforge/event/level/SleepFinishedTimeEvent;
+  #156 = Utf8               levelAccessor
+  #157 = Utf8               Lnet/minecraft/world/level/LevelAccessor;
+  #158 = Class              #159          // net/minecraft/world/level/LevelAccessor
+  #159 = Utf8               net/minecraft/world/level/LevelAccessor
+  #160 = Utf8               onPlayerWakeUp
+  #161 = Utf8               (Lnet/neoforged/neoforge/event/entity/player/PlayerWakeUpEvent;)V
+  #162 = Utf8               Lnet/neoforged/neoforge/event/entity/player/PlayerWakeUpEvent;
+  #163 = Utf8               onPlayerSleep
+  #164 = Utf8               (Lnet/neoforged/neoforge/event/entity/player/CanPlayerSleepEvent;)V
+  #165 = Utf8               sleepingProblem
+  #166 = Utf8               Lnet/neoforged/neoforge/event/entity/player/CanPlayerSleepEvent;
+  #167 = Utf8               result
+  #168 = Utf8               problem
+  #169 = Utf8               lambda$onSleepTimeCheck$0
+  #170 = Utf8               (Lnet/neoforged/neoforge/event/entity/player/CanContinueSleepingEvent;Lnet/minecraft/core/BlockPos;)V
+  #171 = Utf8               sleepingPos
+  #172 = Utf8               Lnet/minecraft/core/BlockPos;
+  #173 = Utf8               SourceFile
+  #174 = Utf8               ComfortsCommonEventsListener.java
+  #175 = Utf8               BootstrapMethods
+  #176 = MethodType         #177          //  (Ljava/lang/Object;)V
+  #177 = Utf8               (Ljava/lang/Object;)V
+  #178 = MethodHandle       6:#179        // REF_invokeStatic com/illusivesoulworks/comforts/common/ComfortsCommonEventsListener.lambda$onSleepTimeCheck$0:(Lnet/neoforged/neoforge/event/entity/player/CanContinueSleepingEvent;Lnet/minecraft/core/BlockPos;)V
+  #179 = Methodref          #131.#180     // com/illusivesoulworks/comforts/common/ComfortsCommonEventsListener.lambda$onSleepTimeCheck$0:(Lnet/neoforged/neoforge/event/entity/player/CanContinueSleepingEvent;Lnet/minecraft/core/BlockPos;)V
+  #180 = NameAndType        #169:#170     // lambda$onSleepTimeCheck$0:(Lnet/neoforged/neoforge/event/entity/player/CanContinueSleepingEvent;Lnet/minecraft/core/BlockPos;)V
+  #181 = MethodType         #182          //  (Lnet/minecraft/core/BlockPos;)V
+  #182 = Utf8               (Lnet/minecraft/core/BlockPos;)V
+  #183 = MethodHandle       6:#184        // REF_invokeStatic java/lang/invoke/LambdaMetafactory.metafactory:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;
+  #184 = Methodref          #185.#186     // java/lang/invoke/LambdaMetafactory.metafactory:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;
+  #185 = Class              #187          // java/lang/invoke/LambdaMetafactory
+  #186 = NameAndType        #188:#189     // metafactory:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;
+  #187 = Utf8               java/lang/invoke/LambdaMetafactory
+  #188 = Utf8               metafactory
+  #189 = Utf8               (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;
+  #190 = Utf8               InnerClasses
+  #191 = Utf8               Result
+  #192 = Class              #193          // net/minecraft/world/entity/player/Player
+  #193 = Utf8               net/minecraft/world/entity/player/Player
+  #194 = Utf8               BedSleepingProblem
+  #195 = Class              #196          // java/lang/invoke/MethodHandles$Lookup
+  #196 = Utf8               java/lang/invoke/MethodHandles$Lookup
+  #197 = Class              #198          // java/lang/invoke/MethodHandles
+  #198 = Utf8               java/lang/invoke/MethodHandles
+  #199 = Utf8               Lookup
+{
+  public com.illusivesoulworks.comforts.common.ComfortsCommonEventsListener();
+    descriptor: ()V
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=1, locals=1, args_size=1
+         0: aload_0
+         1: invokespecial #1                  // Method java/lang/Object."<init>":()V
+         4: return
+      LineNumberTable:
+        line 30: 0
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0       5     0  this   Lcom/illusivesoulworks/comforts/common/ComfortsCommonEventsListener;
+
+  public void onPlayerSetSpawn(net.neoforged.neoforge.event.entity.player.PlayerSetSpawnEvent);
+    descriptor: (Lnet/neoforged/neoforge/event/entity/player/PlayerSetSpawnEvent;)V
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=2, locals=2, args_size=2
+         0: aload_1
+         1: invokevirtual #7                  // Method net/neoforged/neoforge/event/entity/player/PlayerSetSpawnEvent.getEntity:()Lnet/minecraft/world/entity/player/Player;
+         4: aload_1
+         5: invokevirtual #13                 // Method net/neoforged/neoforge/event/entity/player/PlayerSetSpawnEvent.getNewSpawn:()Lnet/minecraft/core/BlockPos;
+         8: invokestatic  #17                 // Method com/illusivesoulworks/comforts/common/ComfortsEvents.canSetSpawn:(Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/core/BlockPos;)Z
+        11: ifne          19
+        14: aload_1
+        15: iconst_1
+        16: invokevirtual #23                 // Method net/neoforged/neoforge/event/entity/player/PlayerSetSpawnEvent.setCanceled:(Z)V
+        19: return
+      LineNumberTable:
+        line 35: 0
+        line 36: 14
+        line 38: 19
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      20     0  this   Lcom/illusivesoulworks/comforts/common/ComfortsCommonEventsListener;
+            0      20     1   evt   Lnet/neoforged/neoforge/event/entity/player/PlayerSetSpawnEvent;
+      StackMapTable: number_of_entries = 1
+        frame_type = 19 /* same */
+    RuntimeVisibleAnnotations:
+      0: #144()
+        net.neoforged.bus.api.SubscribeEvent
+
+  public void onSleepTimeCheck(net.neoforged.neoforge.event.entity.player.CanContinueSleepingEvent);
+    descriptor: (Lnet/neoforged/neoforge/event/entity/player/CanContinueSleepingEvent;)V
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=2, locals=2, args_size=2
+         0: aload_1
+         1: invokevirtual #27                 // Method net/neoforged/neoforge/event/entity/player/CanContinueSleepingEvent.getEntity:()Lnet/minecraft/world/entity/LivingEntity;
+         4: invokevirtual #32                 // Method net/minecraft/world/entity/LivingEntity.getSleepingPos:()Ljava/util/Optional;
+         7: aload_1
+         8: invokedynamic #38,  0             // InvokeDynamic #0:accept:(Lnet/neoforged/neoforge/event/entity/player/CanContinueSleepingEvent;)Ljava/util/function/Consumer;
+        13: invokevirtual #42                 // Method java/util/Optional.ifPresent:(Ljava/util/function/Consumer;)V
+        16: return
+      LineNumberTable:
+        line 43: 0
+        line 57: 16
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      17     0  this   Lcom/illusivesoulworks/comforts/common/ComfortsCommonEventsListener;
+            0      17     1   evt   Lnet/neoforged/neoforge/event/entity/player/CanContinueSleepingEvent;
+    RuntimeVisibleAnnotations:
+      0: #144()
+        net.neoforged.bus.api.SubscribeEvent
+
+  public void onSleepFinished(net.neoforged.neoforge.event.level.SleepFinishedTimeEvent);
+    descriptor: (Lnet/neoforged/neoforge/event/level/SleepFinishedTimeEvent;)V
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=5, locals=8, args_size=2
+         0: aload_1
+         1: invokevirtual #48                 // Method net/neoforged/neoforge/event/level/SleepFinishedTimeEvent.getLevel:()Lnet/minecraft/world/level/LevelAccessor;
+         4: astore_2
+         5: aload_2
+         6: instanceof    #54                 // class net/minecraft/server/level/ServerLevel
+         9: ifeq          50
+        12: aload_2
+        13: checkcast     #54                 // class net/minecraft/server/level/ServerLevel
+        16: astore_3
+        17: aload_1
+        18: invokevirtual #56                 // Method net/neoforged/neoforge/event/level/SleepFinishedTimeEvent.getNewTime:()J
+        21: lstore        4
+        23: aload_3
+        24: aload_3
+        25: invokevirtual #60                 // Method net/minecraft/server/level/ServerLevel.getDayTime:()J
+        28: lload         4
+        30: invokestatic  #63                 // Method com/illusivesoulworks/comforts/common/ComfortsEvents.getWakeTime:(Lnet/minecraft/server/level/ServerLevel;JJ)J
+        33: lstore        6
+        35: lload         4
+        37: lload         6
+        39: lcmp
+        40: ifeq          50
+        43: aload_1
+        44: lload         6
+        46: invokevirtual #67                 // Method net/neoforged/neoforge/event/level/SleepFinishedTimeEvent.setTimeAddition:(J)Z
+        49: pop
+        50: return
+      LineNumberTable:
+        line 61: 0
+        line 63: 5
+        line 64: 17
+        line 65: 23
+        line 67: 35
+        line 68: 43
+        line 71: 50
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+           23      27     4 newTime   J
+           35      15     6  time   J
+           17      33     3 serverLevel   Lnet/minecraft/server/level/ServerLevel;
+            0      51     0  this   Lcom/illusivesoulworks/comforts/common/ComfortsCommonEventsListener;
+            0      51     1   evt   Lnet/neoforged/neoforge/event/level/SleepFinishedTimeEvent;
+            5      46     2 levelAccessor   Lnet/minecraft/world/level/LevelAccessor;
+      StackMapTable: number_of_entries = 1
+        frame_type = 252 /* append */
+          offset_delta = 50
+          locals = [ class net/minecraft/world/level/LevelAccessor ]
+    RuntimeVisibleAnnotations:
+      0: #144()
+        net.neoforged.bus.api.SubscribeEvent
+
+  public void onPlayerWakeUp(net.neoforged.neoforge.event.entity.player.PlayerWakeUpEvent);
+    descriptor: (Lnet/neoforged/neoforge/event/entity/player/PlayerWakeUpEvent;)V
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=1, locals=2, args_size=2
+         0: aload_1
+         1: invokevirtual #71                 // Method net/neoforged/neoforge/event/entity/player/PlayerWakeUpEvent.getEntity:()Lnet/minecraft/world/entity/player/Player;
+         4: invokestatic  #74                 // Method com/illusivesoulworks/comforts/common/ComfortsEvents.onWakeUp:(Lnet/minecraft/world/entity/player/Player;)V
+         7: return
+      LineNumberTable:
+        line 75: 0
+        line 76: 7
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0       8     0  this   Lcom/illusivesoulworks/comforts/common/ComfortsCommonEventsListener;
+            0       8     1   evt   Lnet/neoforged/neoforge/event/entity/player/PlayerWakeUpEvent;
+    RuntimeVisibleAnnotations:
+      0: #144()
+        net.neoforged.bus.api.SubscribeEvent
+
+  public void onPlayerSleep(net.neoforged.neoforge.event.entity.player.CanPlayerSleepEvent);
+    descriptor: (Lnet/neoforged/neoforge/event/entity/player/CanPlayerSleepEvent;)V
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=2, locals=5, args_size=2
+         0: aload_1
+         1: invokevirtual #78                 // Method net/neoforged/neoforge/event/entity/player/CanPlayerSleepEvent.getEntity:()Lnet/minecraft/server/level/ServerPlayer;
+         4: invokevirtual #83                 // Method net/minecraft/server/level/ServerPlayer.level:()Lnet/minecraft/world/level/Level;
+         7: aload_1
+         8: invokevirtual #89                 // Method net/neoforged/neoforge/event/entity/player/CanPlayerSleepEvent.getPos:()Lnet/minecraft/core/BlockPos;
+        11: invokestatic  #92                 // Method com/illusivesoulworks/comforts/common/ComfortsEvents.checkTime:(Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;)Lcom/illusivesoulworks/comforts/common/ComfortsEvents$Result;
+        14: astore_2
+        15: aload_1
+        16: invokevirtual #96                 // Method net/neoforged/neoforge/event/entity/player/CanPlayerSleepEvent.getVanillaProblem:()Lnet/minecraft/world/entity/player/Player$BedSleepingProblem;
+        19: astore_3
+        20: aload_2
+        21: getstatic     #100                // Field com/illusivesoulworks/comforts/common/ComfortsEvents$Result.ALLOW:Lcom/illusivesoulworks/comforts/common/ComfortsEvents$Result;
+        24: if_acmpne     50
+        27: aload_3
+        28: getstatic     #106                // Field net/minecraft/world/entity/player/Player$BedSleepingProblem.NOT_POSSIBLE_NOW:Lnet/minecraft/world/entity/player/Player$BedSleepingProblem;
+        31: if_acmpne     50
+        34: aload_1
+        35: invokevirtual #112                // Method net/neoforged/neoforge/event/entity/player/CanPlayerSleepEvent.getProblem:()Lnet/minecraft/world/entity/player/Player$BedSleepingProblem;
+        38: aload_3
+        39: if_acmpne     50
+        42: aload_1
+        43: aconst_null
+        44: invokevirtual #115                // Method net/neoforged/neoforge/event/entity/player/CanPlayerSleepEvent.setProblem:(Lnet/minecraft/world/entity/player/Player$BedSleepingProblem;)V
+        47: goto          94
+        50: aload_2
+        51: getstatic     #119                // Field com/illusivesoulworks/comforts/common/ComfortsEvents$Result.DENY:Lcom/illusivesoulworks/comforts/common/ComfortsEvents$Result;
+        54: if_acmpne     67
+        57: aload_1
+        58: getstatic     #106                // Field net/minecraft/world/entity/player/Player$BedSleepingProblem.NOT_POSSIBLE_NOW:Lnet/minecraft/world/entity/player/Player$BedSleepingProblem;
+        61: invokevirtual #115                // Method net/neoforged/neoforge/event/entity/player/CanPlayerSleepEvent.setProblem:(Lnet/minecraft/world/entity/player/Player$BedSleepingProblem;)V
+        64: goto          94
+        67: aload_1
+        68: invokevirtual #112                // Method net/neoforged/neoforge/event/entity/player/CanPlayerSleepEvent.getProblem:()Lnet/minecraft/world/entity/player/Player$BedSleepingProblem;
+        71: ifnonnull     94
+        74: aload_1
+        75: invokevirtual #78                 // Method net/neoforged/neoforge/event/entity/player/CanPlayerSleepEvent.getEntity:()Lnet/minecraft/server/level/ServerPlayer;
+        78: invokestatic  #122                // Method com/illusivesoulworks/comforts/common/ComfortsEvents.onSleep:(Lnet/minecraft/world/entity/player/Player;)Lnet/minecraft/world/entity/player/Player$BedSleepingProblem;
+        81: astore        4
+        83: aload         4
+        85: ifnull        94
+        88: aload_1
+        89: aload         4
+        91: invokevirtual #115                // Method net/neoforged/neoforge/event/entity/player/CanPlayerSleepEvent.setProblem:(Lnet/minecraft/world/entity/player/Player$BedSleepingProblem;)V
+        94: return
+      LineNumberTable:
+        line 80: 0
+        line 81: 1
+        line 82: 15
+        line 84: 20
+        line 85: 35
+        line 86: 42
+        line 87: 50
+        line 88: 57
+        line 89: 67
+        line 90: 74
+        line 92: 83
+        line 93: 88
+        line 96: 94
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+           83      11     4 sleepingProblem   Lnet/minecraft/world/entity/player/Player$BedSleepingProblem;
+            0      95     0  this   Lcom/illusivesoulworks/comforts/common/ComfortsCommonEventsListener;
+            0      95     1   evt   Lnet/neoforged/neoforge/event/entity/player/CanPlayerSleepEvent;
+           15      80     2 result   Lcom/illusivesoulworks/comforts/common/ComfortsEvents$Result;
+           20      75     3 problem   Lnet/minecraft/world/entity/player/Player$BedSleepingProblem;
+      StackMapTable: number_of_entries = 3
+        frame_type = 253 /* append */
+          offset_delta = 50
+          locals = [ class com/illusivesoulworks/comforts/common/ComfortsEvents$Result, class net/minecraft/world/entity/player/Player$BedSleepingProblem ]
+        frame_type = 16 /* same */
+        frame_type = 26 /* same */
+    RuntimeVisibleAnnotations:
+      0: #144()
+        net.neoforged.bus.api.SubscribeEvent
+
+  private static void lambda$onSleepTimeCheck$0(net.neoforged.neoforge.event.entity.player.CanContinueSleepingEvent, net.minecraft.core.BlockPos);
+    descriptor: (Lnet/neoforged/neoforge/event/entity/player/CanContinueSleepingEvent;Lnet/minecraft/core/BlockPos;)V
+    flags: (0x100a) ACC_PRIVATE, ACC_STATIC, ACC_SYNTHETIC
+    Code:
+      stack=2, locals=4, args_size=2
+         0: aload_0
+         1: invokevirtual #27                 // Method net/neoforged/neoforge/event/entity/player/CanContinueSleepingEvent.getEntity:()Lnet/minecraft/world/entity/LivingEntity;
+         4: invokevirtual #126                // Method net/minecraft/world/entity/LivingEntity.level:()Lnet/minecraft/world/level/Level;
+         7: aload_1
+         8: invokestatic  #92                 // Method com/illusivesoulworks/comforts/common/ComfortsEvents.checkTime:(Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;)Lcom/illusivesoulworks/comforts/common/ComfortsEvents$Result;
+        11: astore_2
+        12: aload_0
+        13: invokevirtual #127                // Method net/neoforged/neoforge/event/entity/player/CanContinueSleepingEvent.getProblem:()Lnet/minecraft/world/entity/player/Player$BedSleepingProblem;
+        16: astore_3
+        17: aload_2
+        18: getstatic     #100                // Field com/illusivesoulworks/comforts/common/ComfortsEvents$Result.ALLOW:Lcom/illusivesoulworks/comforts/common/ComfortsEvents$Result;
+        21: if_acmpne     36
+        24: aload_3
+        25: getstatic     #106                // Field net/minecraft/world/entity/player/Player$BedSleepingProblem.NOT_POSSIBLE_NOW:Lnet/minecraft/world/entity/player/Player$BedSleepingProblem;
+        28: if_acmpne     36
+        31: aload_0
+        32: iconst_1
+        33: invokevirtual #128                // Method net/neoforged/neoforge/event/entity/player/CanContinueSleepingEvent.setContinueSleeping:(Z)V
+        36: aload_2
+        37: getstatic     #119                // Field com/illusivesoulworks/comforts/common/ComfortsEvents$Result.DENY:Lcom/illusivesoulworks/comforts/common/ComfortsEvents$Result;
+        40: if_acmpne     48
+        43: aload_0
+        44: iconst_0
+        45: invokevirtual #128                // Method net/neoforged/neoforge/event/entity/player/CanContinueSleepingEvent.setContinueSleeping:(Z)V
+        48: return
+      LineNumberTable:
+        line 44: 0
+        line 45: 1
+        line 46: 12
+        line 48: 17
+        line 50: 31
+        line 53: 36
+        line 54: 43
+        line 56: 48
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      49     0   evt   Lnet/neoforged/neoforge/event/entity/player/CanContinueSleepingEvent;
+            0      49     1 sleepingPos   Lnet/minecraft/core/BlockPos;
+           12      37     2 result   Lcom/illusivesoulworks/comforts/common/ComfortsEvents$Result;
+           17      32     3 problem   Lnet/minecraft/world/entity/player/Player$BedSleepingProblem;
+      StackMapTable: number_of_entries = 2
+        frame_type = 253 /* append */
+          offset_delta = 36
+          locals = [ class com/illusivesoulworks/comforts/common/ComfortsEvents$Result, class net/minecraft/world/entity/player/Player$BedSleepingProblem ]
+        frame_type = 11 /* same */
+}
+SourceFile: "ComfortsCommonEventsListener.java"
+BootstrapMethods:
+  0: #183 REF_invokeStatic java/lang/invoke/LambdaMetafactory.metafactory:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;
+    Method arguments:
+      #176 (Ljava/lang/Object;)V
+      #178 REF_invokeStatic com/illusivesoulworks/comforts/common/ComfortsCommonEventsListener.lambda$onSleepTimeCheck$0:(Lnet/neoforged/neoforge/event/entity/player/CanContinueSleepingEvent;Lnet/minecraft/core/BlockPos;)V
+      #181 (Lnet/minecraft/core/BlockPos;)V
+InnerClasses:
+  public static final #191= #101 of #18;  // Result=class com/illusivesoulworks/comforts/common/ComfortsEvents$Result of class com/illusivesoulworks/comforts/common/ComfortsEvents
+  public static final #194= #107 of #192; // BedSleepingProblem=class net/minecraft/world/entity/player/Player$BedSleepingProblem of class net/minecraft/world/entity/player/Player
+  public static final #199= #195 of #197; // Lookup=class java/lang/invoke/MethodHandles$Lookup of class java/lang/invoke/MethodHandles

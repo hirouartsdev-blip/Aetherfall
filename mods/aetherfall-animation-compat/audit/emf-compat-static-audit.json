@@ -1,0 +1,56 @@
+{
+  "checkedAt": "2026-10-16",
+  "scope": "Read-only verification of installed mods, staged official jars and official project source/API; no instance mutation",
+  "recommendation": "Use official EMF Compat Core 2.3.2 and EMF Compat Better Combat 2.1.1 for NeoForge 1.21.1 with current FA+Player and Punchy; custom Java/resource-pack patch is not required for the diagnosed conflict",
+  "officialSources": [
+    "https://modrinth.com/mod/emf-compat-core/version/ai1LOVRO",
+    "https://modrinth.com/mod/emf-compat-better-combat/version/XMKvaKv8",
+    "https://github.com/victorkozhokin/emf-compat/blob/main/extensions/better_combat/README.md",
+    "https://github.com/victorkozhokin/emf-compat/tree/main/extensions/better_combat/neoforge/1.21.1"
+  ],
+  "jarTargets": {
+    "minecraft": "[1.21.1,1.21.2)",
+    "neoforge": "[21,)",
+    "emf": "[3.3.2,)",
+    "bettercombat": "[2.3.0,)",
+    "core": "[2.3.0,)"
+  },
+  "configFile": "config/emf_compat.json",
+  "configSchema": {
+    "configVersion": 1,
+    "booleans": {
+      "core.enabled": true,
+      "core.smoothPoseTransitions": true,
+      "core.crouchFix": true,
+      "bettercombat.enabled": true,
+      "bettercombat.bodyFollowArms": true,
+      "bettercombat.attackLegs": true,
+      "bettercombat.weaponStances": true,
+      "bettercombat.rpgSeriesAnim": true
+    },
+    "numbers": {}
+  },
+  "verifiedTargets": [
+    "Installed EMF 3.3.11 has registerAnimationHook, registerVanillaModelCondition and EMFAnimationHook onAnimationStart/onAnimationEnd/onBipedPoseCopyEnd",
+    "Installed EMF 3.3.11 has EMFAnimationPauseHandler.shouldAnimationsPause(EMFEntityRenderState), public entitiesPaused",
+    "Installed Better Combat 2.4.0 has AttackAnimationSubStack(AdjustmentModifier), attackAnimation field and all four mainHand/offHand BodyPose/ItemPose fields injected on AbstractClientPlayer",
+    "Installed Player Animator 2.0.4 has AdjustmentModifier.source and PlayerAnimationRegistry.getAnimation(ResourceLocation)",
+    "Installed mapped Minecraft 1.21.1 has PlayerModel.setupAnim and LivingEntityRenderer.render/setupRotations with exact required descriptors and INVOKE target"
+  ],
+  "behavior": [
+    "Captures attack/stance arm poses after Player Animator, restores them after EMF player animations",
+    "Keeps EMF torso/head animation, moves arms with torso, preserves attack footwork only while stationary",
+    "Reduces global camera pitch body adjustment from 0.75 to 0.05 to avoid rigid whole-character tilt",
+    "Crouch normalization, smooth transitions, armor and skin layer synchronization"
+  ],
+  "punchy": {
+    "existingBridge": "punchy_epicfight_bettercombat_compat-neoforge-1.21.1-1.1.0.jar",
+    "behavior": "Existing bridge reacts to local Better Combat swing via client tick/render-hand; calls PunchyArmRenderer.setFirstPersonHidden and temporarily disables PunchyConfig.DATA.enableMod, then restores it. Bow/crossbow exceptions are retained.",
+    "separation": "Existing Punchy bridge has no mixins. Punchy class named LivingEntityRendererMixin targets PlayerRenderer.render HEAD and is a no-op; no conflict with Core crouch hooks found.",
+    "resourcePack": "No EMF/CEM player .jem/.jpm assets in Punchy 2.8c jar. FA+Player remains highest player-animation pack; no new order patch required."
+  },
+  "limits": [
+    "Static checks validate dependency ranges, targets, and APIs. In-game render and visual correctness still require Minecraft restart and attack testing.",
+    "Better Combat isShowingArms setting was left to root to evaluate against first-person behavior."
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "id": "arcanum_visual_bridge:core_regeneration_3",
+  "bonuses": [
+    {
+      "amount": 0.3,
+      "id": "arcanum_visual_bridge:core_regeneration_3",
+      "operation": 0,
+      "attribute": "ars_nouveau:ars_nouveau.perk.mana_regen",
+      "type": "skilltree:attribute"
+    }
+  ],
+  "requirements": [
+    {
+      "logic": "AT_LEAST",
+      "required_value": 1,
+      "value_provider": {
+        "type": "skilltree:attribute_value",
+        "attribute": "arcanum_visual_bridge:mana_access"
+      },
+      "type": "skilltree:numeric_value"
+    }
+  ],
+  "directConnections": [
+    "arcanum_visual_bridge:core_regeneration_2"
+  ],
+  "longConnections": [],
+  "oneWayConnections": [],
+  "tags": [
+    "arcanum_mana_required"
+  ],
+  "backgroundTexture": "skilltree:textures/icons/background/lesser.png",
+  "iconTexture": "minecraft:textures/item/experience_bottle.png",
+  "borderTexture": "skilltree:textures/tooltip/lesser.png",
+  "positionX": 0.0,
+  "positionY": -140.0,
+  "buttonSize": 16,
+  "titleColor": "9CABEB",
+  "isStartingPoint": false,
+  "isAlwaysStartingPoint": false,
+  "description": [
+    {
+      "translate": "arcanum_visual_bridge:core_regeneration_3.description"
+    }
+  ]
+}

@@ -1,0 +1,531 @@
+{
+  "module": "arcanum-irons-mage-robes",
+  "minecraft": "1.21.1",
+  "neoforge": "21.1.257",
+  "irons_spellbooks_compile_only": "3.16.3",
+  "namespace": "arcanum",
+  "bootstrap": "none; integrate MageRobesModule.register(IEventBus) into existing host only after approval",
+  "self_hash_note": "manifest.json is omitted from its own files array; its hash is recorded in SHA256SUMS.txt",
+  "files": [
+    {
+      "path": ".gitignore",
+      "size_bytes": 30,
+      "sha256": "5c05d6aded411f83b4e09234772b289079ae175974a0c4a8f397e76684d465d2"
+    },
+    {
+      "path": "build/libs/arcanum-irons-mage-robes-1.21.1-0.1.0-sources.jar",
+      "size_bytes": 28645,
+      "sha256": "c37ae153b3db335cb93a9c17612cddd663ab9c774962608d538e7bd538130071"
+    },
+    {
+      "path": "build/libs/arcanum-irons-mage-robes-1.21.1-0.1.0.jar",
+      "size_bytes": 39556,
+      "sha256": "c8dfc2f1362a3442969878fccf2f7dc41e0dad4c980e243f8263ae1b139b5cc8"
+    },
+    {
+      "path": "build.gradle",
+      "size_bytes": 1116,
+      "sha256": "a6e92692191bb61b92b654fc47a691618e756225f70736dcedd724f0fd0694b4"
+    },
+    {
+      "path": "docs/CORE_HOOK.patch",
+      "size_bytes": 1005,
+      "sha256": "17a77b4199dd7a77cd20bc40546c9cc8e0d6f2a484dbf3d8f77dfc9b6b120dc0"
+    },
+    {
+      "path": "docs/INTEGRATION_SUPPORT.md",
+      "size_bytes": 4201,
+      "sha256": "bc0ff259452ab3acc50b89bddcf9d860b16f96dbd76b34f093c0cbd1db4fcc13"
+    },
+    {
+      "path": "docs/NATIVE_RESOURCES.md",
+      "size_bytes": 3480,
+      "sha256": "0599c3e0f16bc6bdf2ac2060d3c0bb84a88a50f63fe6fb67e871654243ad7c3d"
+    },
+    {
+      "path": "gradle/wrapper/gradle-wrapper.jar",
+      "size_bytes": 59203,
+      "sha256": "e996d452d2645e70c01c11143ca2d3742734a28da2bf61f25c82bdc288c9e637"
+    },
+    {
+      "path": "gradle/wrapper/gradle-wrapper.properties",
+      "size_bytes": 200,
+      "sha256": "ef02d8fe6df48d7e49abb80fea9caa3eb0fc562ee361380a480dabbba0ef07c5"
+    },
+    {
+      "path": "gradle.properties",
+      "size_bytes": 140,
+      "sha256": "44c18b31966f9e87df5ee5197b603577fa93d9e08144ef1d8e319bda9d5854ba"
+    },
+    {
+      "path": "gradlew",
+      "size_bytes": 5774,
+      "sha256": "bf3f1a53a871ca130b3a238b3de8c757c6d9ba9614e8fc73ddb23daf003a8cd9"
+    },
+    {
+      "path": "gradlew.bat",
+      "size_bytes": 2674,
+      "sha256": "c46a27c79007746de5922b17abb6230d64ad8b1ba3ad1585ee5c6543c2a9b129"
+    },
+    {
+      "path": "logs/debug-1.log.gz",
+      "size_bytes": 613,
+      "sha256": "8636c17684481495af4fb881cdc1bd33009a435fa5e60c568d75c1d0db75c2bd"
+    },
+    {
+      "path": "logs/debug-2.log.gz",
+      "size_bytes": 599,
+      "sha256": "86b3fd5b24410fee0a3d8b88a870adb3ffb13b7fc649ebbb8df464a680da4554"
+    },
+    {
+      "path": "logs/debug-3.log.gz",
+      "size_bytes": 602,
+      "sha256": "42e8006e71a8878ffce9a0cc9e221b31866c9f39437669a207f568a16b823d55"
+    },
+    {
+      "path": "logs/debug-4.log.gz",
+      "size_bytes": 209,
+      "sha256": "b2433e2d1784ffe10cddd969abf7ac4c0689052550c40387e86d200be16be9c2"
+    },
+    {
+      "path": "logs/debug.log",
+      "size_bytes": 2630,
+      "sha256": "94fa252d524c2ec8d724d04d9777e8a4478a09b60307224fcafac9dcdc888f9e"
+    },
+    {
+      "path": "logs/latest.log",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "README.md",
+      "size_bytes": 4972,
+      "sha256": "99a1d12e629ca84ed9c878e5476423c13d392ab4ab0774db3eb8979281bc992f"
+    },
+    {
+      "path": "scripts/generate_manifest.py",
+      "size_bytes": 2105,
+      "sha256": "1d1825e0d411e867547c0a54037243c8331bc87c8f026e877961a67641e6a222"
+    },
+    {
+      "path": "scripts/generate_resources.py",
+      "size_bytes": 2809,
+      "sha256": "098de6da45fc1cf4b67d56121444b0291e4e0a3c8e3fa70b78ca236661451242"
+    },
+    {
+      "path": "scripts/verify_robes.py",
+      "size_bytes": 6482,
+      "sha256": "c97af9362fe67dd33bf18a8b8e8a6b6b8d9498400ec8624e958a98fe2e484377"
+    },
+    {
+      "path": "settings.gradle",
+      "size_bytes": 184,
+      "sha256": "9ab6f6aa9cb2708d91aef472a7aadc398d4829ce4be7b84e1e770c1abbe3e493"
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/robes/client/MageRobeArmorRenderer.java",
+      "size_bytes": 1960,
+      "sha256": "38c429fa9d727537e66a105b72154caea80f1a1d44d199fb21f0958d8ef47ed3"
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/robes/item/MageRobeArmorItem.java",
+      "size_bytes": 1603,
+      "sha256": "bc5b4ada9f3787bcd824a339fbc794082756a248fe3f6a532dc00be846c53a55"
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/robes/item/MageRobePiece.java",
+      "size_bytes": 603,
+      "sha256": "3cbf163ac53d95aa62bd6117071e986406c8d3c8f2c078d9e08655f30cf8afa5"
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/robes/item/MageRobeSchool.java",
+      "size_bytes": 1181,
+      "sha256": "f18dc6e79261a9a52fdfe27efca1b6982e48a74387655df7ca23c2f36a20d07f"
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/robes/item/MageRobesItems.java",
+      "size_bytes": 3889,
+      "sha256": "15224293ea9b6d6e59280ef8af76098ba4208f29cb46ae59a27a7799887ca09b"
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/robes/MageRobesClient.java",
+      "size_bytes": 1621,
+      "sha256": "2c53824d087310b857ff0350f9f52d045259a6ac52bf0324333a49a88d3e38f3"
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/robes/MageRobesComponents.java",
+      "size_bytes": 1587,
+      "sha256": "67d124448c47f726230623a0475c9b5e96f7b517313fdf7b4cd72fe392076666"
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/robes/MageRobesModule.java",
+      "size_bytes": 899,
+      "sha256": "42c8f28f0ae6c3bb32f9387c6275505e900dc47769a0bf8a4349411528b16fb1"
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/robes/recipe/MageRobesRecipes.java",
+      "size_bytes": 1274,
+      "sha256": "b2e068514ef17b78d15ec3a35d81731ea876f7f9915480a3cafec35987d092c8"
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/robes/recipe/RobeLayerDyeRecipe.java",
+      "size_bytes": 3357,
+      "sha256": "6d60477b622ea580db7612f8a6a0ea843eca73424ae48017b6258daccd7d8ca2"
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/robes/recipe/RobeStackTint.java",
+      "size_bytes": 534,
+      "sha256": "efacce4e24f6e6d8675e5b823d177ae0b88cd69196f8a730cc84ce19dec8b05a"
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/robes/recipe/WizardRobeConversionRecipe.java",
+      "size_bytes": 2439,
+      "sha256": "63e2977a853d21e1b0681e19e0bb60af786759332a49a146ab8eebea980c48eb"
+    },
+    {
+      "path": "src/main/resources/assets/arcanum/lang/en_us.json",
+      "size_bytes": 3834,
+      "sha256": "347700763c1256613a60bfbf91ece3422497ede867198c50d91ecf495427f2f5"
+    },
+    {
+      "path": "src/main/resources/assets/arcanum/lang/pt_br.json",
+      "size_bytes": 4014,
+      "sha256": "04f42e7d1b540b0b1b34260d25f38c4aa045e80b15b02b9cadfe92a2398c6db1"
+    },
+    {
+      "path": "src/main/resources/assets/arcanum/models/item/arcane_robe_boots.json",
+      "size_bytes": 50,
+      "sha256": "1c6235ae9b084e40330ed8a2f355be5e26eb02628022acd2b200831c1e91161c"
+    },
+    {
+      "path": "src/main/resources/assets/arcanum/models/item/arcane_robe_chestplate.json",
+      "size_bytes": 55,
+      "sha256": "cccb6160ad4f783f3d1a77c55d7d709afc7bf9f3b85206a3834bf174595d5c1b"
+    },
+    {
+      "path": "src/main/resources/assets/arcanum/models/item/arcane_robe_hat.json",
+      "size_bytes": 48,
+      "sha256": "c5cd0af383f6da75c6e1927a8f1ecdfbb64d24a3044d3ae001661c8216c151ce"
+    },
+    {
+      "path": "src/main/resources/assets/arcanum/models/item/arcane_robe_leggings.json",
+      "size_bytes": 53,
+      "sha256": "274148ab52e42de99fdb4c0935c2bf048ad212771baf24b003d080ea027ab159"
+    },
+    {
+      "path": "src/main/resources/assets/arcanum/models/item/earth_robe_boots.json",
+      "size_bytes": 50,
+      "sha256": "1c6235ae9b084e40330ed8a2f355be5e26eb02628022acd2b200831c1e91161c"
+    },
+    {
+      "path": "src/main/resources/assets/arcanum/models/item/earth_robe_chestplate.json",
+      "size_bytes": 55,
+      "sha256": "cccb6160ad4f783f3d1a77c55d7d709afc7bf9f3b85206a3834bf174595d5c1b"
+    },
+    {
+      "path": "src/main/resources/assets/arcanum/models/item/earth_robe_hat.json",
+      "size_bytes": 48,
+      "sha256": "c5cd0af383f6da75c6e1927a8f1ecdfbb64d24a3044d3ae001661c8216c151ce"
+    },
+    {
+      "path": "src/main/resources/assets/arcanum/models/item/earth_robe_leggings.json",
+      "size_bytes": 53,
+      "sha256": "274148ab52e42de99fdb4c0935c2bf048ad212771baf24b003d080ea027ab159"
+    },
+    {
+      "path": "src/main/resources/assets/arcanum/models/item/fire_robe_boots.json",
+      "size_bytes": 50,
+      "sha256": "1c6235ae9b084e40330ed8a2f355be5e26eb02628022acd2b200831c1e91161c"
+    },
+    {
+      "path": "src/main/resources/assets/arcanum/models/item/fire_robe_chestplate.json",
+      "size_bytes": 55,
+      "sha256": "cccb6160ad4f783f3d1a77c55d7d709afc7bf9f3b85206a3834bf174595d5c1b"
+    },
+    {
+      "path": "src/main/resources/assets/arcanum/models/item/fire_robe_hat.json",
+      "size_bytes": 48,
+      "sha256": "c5cd0af383f6da75c6e1927a8f1ecdfbb64d24a3044d3ae001661c8216c151ce"
+    },
+    {
+      "path": "src/main/resources/assets/arcanum/models/item/fire_robe_leggings.json",
+      "size_bytes": 53,
+      "sha256": "274148ab52e42de99fdb4c0935c2bf048ad212771baf24b003d080ea027ab159"
+    },
+    {
+      "path": "src/main/resources/assets/arcanum/models/item/gravity_robe_boots.json",
+      "size_bytes": 50,
+      "sha256": "1c6235ae9b084e40330ed8a2f355be5e26eb02628022acd2b200831c1e91161c"
+    },
+    {
+      "path": "src/main/resources/assets/arcanum/models/item/gravity_robe_chestplate.json",
+      "size_bytes": 55,
+      "sha256": "cccb6160ad4f783f3d1a77c55d7d709afc7bf9f3b85206a3834bf174595d5c1b"
+    },
+    {
+      "path": "src/main/resources/assets/arcanum/models/item/gravity_robe_hat.json",
+      "size_bytes": 48,
+      "sha256": "c5cd0af383f6da75c6e1927a8f1ecdfbb64d24a3044d3ae001661c8216c151ce"
+    },
+    {
+      "path": "src/main/resources/assets/arcanum/models/item/gravity_robe_leggings.json",
+      "size_bytes": 53,
+      "sha256": "274148ab52e42de99fdb4c0935c2bf048ad212771baf24b003d080ea027ab159"
+    },
+    {
+      "path": "src/main/resources/assets/arcanum/models/item/holy_robe_boots.json",
+      "size_bytes": 50,
+      "sha256": "1c6235ae9b084e40330ed8a2f355be5e26eb02628022acd2b200831c1e91161c"
+    },
+    {
+      "path": "src/main/resources/assets/arcanum/models/item/holy_robe_chestplate.json",
+      "size_bytes": 55,
+      "sha256": "cccb6160ad4f783f3d1a77c55d7d709afc7bf9f3b85206a3834bf174595d5c1b"
+    },
+    {
+      "path": "src/main/resources/assets/arcanum/models/item/holy_robe_hat.json",
+      "size_bytes": 48,
+      "sha256": "c5cd0af383f6da75c6e1927a8f1ecdfbb64d24a3044d3ae001661c8216c151ce"
+    },
+    {
+      "path": "src/main/resources/assets/arcanum/models/item/holy_robe_leggings.json",
+      "size_bytes": 53,
+      "sha256": "274148ab52e42de99fdb4c0935c2bf048ad212771baf24b003d080ea027ab159"
+    },
+    {
+      "path": "src/main/resources/assets/arcanum/models/item/ice_robe_boots.json",
+      "size_bytes": 50,
+      "sha256": "1c6235ae9b084e40330ed8a2f355be5e26eb02628022acd2b200831c1e91161c"
+    },
+    {
+      "path": "src/main/resources/assets/arcanum/models/item/ice_robe_chestplate.json",
+      "size_bytes": 55,
+      "sha256": "cccb6160ad4f783f3d1a77c55d7d709afc7bf9f3b85206a3834bf174595d5c1b"
+    },
+    {
+      "path": "src/main/resources/assets/arcanum/models/item/ice_robe_hat.json",
+      "size_bytes": 48,
+      "sha256": "c5cd0af383f6da75c6e1927a8f1ecdfbb64d24a3044d3ae001661c8216c151ce"
+    },
+    {
+      "path": "src/main/resources/assets/arcanum/models/item/ice_robe_leggings.json",
+      "size_bytes": 53,
+      "sha256": "274148ab52e42de99fdb4c0935c2bf048ad212771baf24b003d080ea027ab159"
+    },
+    {
+      "path": "src/main/resources/assets/arcanum/models/item/lightning_robe_boots.json",
+      "size_bytes": 50,
+      "sha256": "1c6235ae9b084e40330ed8a2f355be5e26eb02628022acd2b200831c1e91161c"
+    },
+    {
+      "path": "src/main/resources/assets/arcanum/models/item/lightning_robe_chestplate.json",
+      "size_bytes": 55,
+      "sha256": "cccb6160ad4f783f3d1a77c55d7d709afc7bf9f3b85206a3834bf174595d5c1b"
+    },
+    {
+      "path": "src/main/resources/assets/arcanum/models/item/lightning_robe_hat.json",
+      "size_bytes": 48,
+      "sha256": "c5cd0af383f6da75c6e1927a8f1ecdfbb64d24a3044d3ae001661c8216c151ce"
+    },
+    {
+      "path": "src/main/resources/assets/arcanum/models/item/lightning_robe_leggings.json",
+      "size_bytes": 53,
+      "sha256": "274148ab52e42de99fdb4c0935c2bf048ad212771baf24b003d080ea027ab159"
+    },
+    {
+      "path": "src/main/resources/assets/arcanum/models/item/mage_robe_boots.json",
+      "size_bytes": 182,
+      "sha256": "447903a28cd8a3df509ab9aa4c12660d4e871ba20185fba2f803bbb3727046d9"
+    },
+    {
+      "path": "src/main/resources/assets/arcanum/models/item/mage_robe_chestplate.json",
+      "size_bytes": 192,
+      "sha256": "9ff37c4ad47c3f9a7c3177536ae3f04a4ff05bad4ce6e679b2d3ce4d09cf7de3"
+    },
+    {
+      "path": "src/main/resources/assets/arcanum/models/item/mage_robe_hat.json",
+      "size_bytes": 192,
+      "sha256": "709c27190c5b9fe6bf6d1f68c0f52a81682ad3f86e847f71044572c5d1b692bc"
+    },
+    {
+      "path": "src/main/resources/assets/arcanum/models/item/mage_robe_leggings.json",
+      "size_bytes": 188,
+      "sha256": "d76e910823306575bf50237ef10bb03059c2af0fc0367d957ef4ea2473f2754a"
+    },
+    {
+      "path": "src/main/resources/assets/arcanum/models/item/nature_robe_boots.json",
+      "size_bytes": 50,
+      "sha256": "1c6235ae9b084e40330ed8a2f355be5e26eb02628022acd2b200831c1e91161c"
+    },
+    {
+      "path": "src/main/resources/assets/arcanum/models/item/nature_robe_chestplate.json",
+      "size_bytes": 55,
+      "sha256": "cccb6160ad4f783f3d1a77c55d7d709afc7bf9f3b85206a3834bf174595d5c1b"
+    },
+    {
+      "path": "src/main/resources/assets/arcanum/models/item/nature_robe_hat.json",
+      "size_bytes": 48,
+      "sha256": "c5cd0af383f6da75c6e1927a8f1ecdfbb64d24a3044d3ae001661c8216c151ce"
+    },
+    {
+      "path": "src/main/resources/assets/arcanum/models/item/nature_robe_leggings.json",
+      "size_bytes": 53,
+      "sha256": "274148ab52e42de99fdb4c0935c2bf048ad212771baf24b003d080ea027ab159"
+    },
+    {
+      "path": "src/main/resources/assets/arcanum/models/item/necromancy_robe_boots.json",
+      "size_bytes": 50,
+      "sha256": "1c6235ae9b084e40330ed8a2f355be5e26eb02628022acd2b200831c1e91161c"
+    },
+    {
+      "path": "src/main/resources/assets/arcanum/models/item/necromancy_robe_chestplate.json",
+      "size_bytes": 55,
+      "sha256": "cccb6160ad4f783f3d1a77c55d7d709afc7bf9f3b85206a3834bf174595d5c1b"
+    },
+    {
+      "path": "src/main/resources/assets/arcanum/models/item/necromancy_robe_hat.json",
+      "size_bytes": 48,
+      "sha256": "c5cd0af383f6da75c6e1927a8f1ecdfbb64d24a3044d3ae001661c8216c151ce"
+    },
+    {
+      "path": "src/main/resources/assets/arcanum/models/item/necromancy_robe_leggings.json",
+      "size_bytes": 53,
+      "sha256": "274148ab52e42de99fdb4c0935c2bf048ad212771baf24b003d080ea027ab159"
+    },
+    {
+      "path": "src/main/resources/assets/arcanum/models/item/student_robe_boots.json",
+      "size_bytes": 50,
+      "sha256": "1c6235ae9b084e40330ed8a2f355be5e26eb02628022acd2b200831c1e91161c"
+    },
+    {
+      "path": "src/main/resources/assets/arcanum/models/item/student_robe_chestplate.json",
+      "size_bytes": 55,
+      "sha256": "cccb6160ad4f783f3d1a77c55d7d709afc7bf9f3b85206a3834bf174595d5c1b"
+    },
+    {
+      "path": "src/main/resources/assets/arcanum/models/item/student_robe_hat.json",
+      "size_bytes": 48,
+      "sha256": "c5cd0af383f6da75c6e1927a8f1ecdfbb64d24a3044d3ae001661c8216c151ce"
+    },
+    {
+      "path": "src/main/resources/assets/arcanum/models/item/student_robe_leggings.json",
+      "size_bytes": 53,
+      "sha256": "274148ab52e42de99fdb4c0935c2bf048ad212771baf24b003d080ea027ab159"
+    },
+    {
+      "path": "src/main/resources/assets/arcanum/models/item/summoning_robe_boots.json",
+      "size_bytes": 50,
+      "sha256": "1c6235ae9b084e40330ed8a2f355be5e26eb02628022acd2b200831c1e91161c"
+    },
+    {
+      "path": "src/main/resources/assets/arcanum/models/item/summoning_robe_chestplate.json",
+      "size_bytes": 55,
+      "sha256": "cccb6160ad4f783f3d1a77c55d7d709afc7bf9f3b85206a3834bf174595d5c1b"
+    },
+    {
+      "path": "src/main/resources/assets/arcanum/models/item/summoning_robe_hat.json",
+      "size_bytes": 48,
+      "sha256": "c5cd0af383f6da75c6e1927a8f1ecdfbb64d24a3044d3ae001661c8216c151ce"
+    },
+    {
+      "path": "src/main/resources/assets/arcanum/models/item/summoning_robe_leggings.json",
+      "size_bytes": 53,
+      "sha256": "274148ab52e42de99fdb4c0935c2bf048ad212771baf24b003d080ea027ab159"
+    },
+    {
+      "path": "src/main/resources/assets/arcanum/models/item/time_robe_boots.json",
+      "size_bytes": 50,
+      "sha256": "1c6235ae9b084e40330ed8a2f355be5e26eb02628022acd2b200831c1e91161c"
+    },
+    {
+      "path": "src/main/resources/assets/arcanum/models/item/time_robe_chestplate.json",
+      "size_bytes": 55,
+      "sha256": "cccb6160ad4f783f3d1a77c55d7d709afc7bf9f3b85206a3834bf174595d5c1b"
+    },
+    {
+      "path": "src/main/resources/assets/arcanum/models/item/time_robe_hat.json",
+      "size_bytes": 48,
+      "sha256": "c5cd0af383f6da75c6e1927a8f1ecdfbb64d24a3044d3ae001661c8216c151ce"
+    },
+    {
+      "path": "src/main/resources/assets/arcanum/models/item/time_robe_leggings.json",
+      "size_bytes": 53,
+      "sha256": "274148ab52e42de99fdb4c0935c2bf048ad212771baf24b003d080ea027ab159"
+    },
+    {
+      "path": "src/main/resources/assets/arcanum/models/item/void_robe_boots.json",
+      "size_bytes": 50,
+      "sha256": "1c6235ae9b084e40330ed8a2f355be5e26eb02628022acd2b200831c1e91161c"
+    },
+    {
+      "path": "src/main/resources/assets/arcanum/models/item/void_robe_chestplate.json",
+      "size_bytes": 55,
+      "sha256": "cccb6160ad4f783f3d1a77c55d7d709afc7bf9f3b85206a3834bf174595d5c1b"
+    },
+    {
+      "path": "src/main/resources/assets/arcanum/models/item/void_robe_hat.json",
+      "size_bytes": 48,
+      "sha256": "c5cd0af383f6da75c6e1927a8f1ecdfbb64d24a3044d3ae001661c8216c151ce"
+    },
+    {
+      "path": "src/main/resources/assets/arcanum/models/item/void_robe_leggings.json",
+      "size_bytes": 53,
+      "sha256": "274148ab52e42de99fdb4c0935c2bf048ad212771baf24b003d080ea027ab159"
+    },
+    {
+      "path": "src/main/resources/assets/arcanum/models/item/water_robe_boots.json",
+      "size_bytes": 50,
+      "sha256": "1c6235ae9b084e40330ed8a2f355be5e26eb02628022acd2b200831c1e91161c"
+    },
+    {
+      "path": "src/main/resources/assets/arcanum/models/item/water_robe_chestplate.json",
+      "size_bytes": 55,
+      "sha256": "cccb6160ad4f783f3d1a77c55d7d709afc7bf9f3b85206a3834bf174595d5c1b"
+    },
+    {
+      "path": "src/main/resources/assets/arcanum/models/item/water_robe_hat.json",
+      "size_bytes": 48,
+      "sha256": "c5cd0af383f6da75c6e1927a8f1ecdfbb64d24a3044d3ae001661c8216c151ce"
+    },
+    {
+      "path": "src/main/resources/assets/arcanum/models/item/water_robe_leggings.json",
+      "size_bytes": 53,
+      "sha256": "274148ab52e42de99fdb4c0935c2bf048ad212771baf24b003d080ea027ab159"
+    },
+    {
+      "path": "src/main/resources/assets/arcanum/models/item/wind_robe_boots.json",
+      "size_bytes": 50,
+      "sha256": "1c6235ae9b084e40330ed8a2f355be5e26eb02628022acd2b200831c1e91161c"
+    },
+    {
+      "path": "src/main/resources/assets/arcanum/models/item/wind_robe_chestplate.json",
+      "size_bytes": 55,
+      "sha256": "cccb6160ad4f783f3d1a77c55d7d709afc7bf9f3b85206a3834bf174595d5c1b"
+    },
+    {
+      "path": "src/main/resources/assets/arcanum/models/item/wind_robe_hat.json",
+      "size_bytes": 48,
+      "sha256": "c5cd0af383f6da75c6e1927a8f1ecdfbb64d24a3044d3ae001661c8216c151ce"
+    },
+    {
+      "path": "src/main/resources/assets/arcanum/models/item/wind_robe_leggings.json",
+      "size_bytes": 53,
+      "sha256": "274148ab52e42de99fdb4c0935c2bf048ad212771baf24b003d080ea027ab159"
+    },
+    {
+      "path": "src/main/resources/data/arcanum/recipes/robe_layer_dye.json",
+      "size_bytes": 66,
+      "sha256": "c765fd2f26e4475c6d88b1bede48cd99ed419310a5233831575a3d860062f48d"
+    },
+    {
+      "path": "src/main/resources/data/arcanum/recipes/wizard_robe_conversion.json",
+      "size_bytes": 74,
+      "sha256": "599afe1afec90e927000abb737bf37678a21b40589d2bdb0182ff7bee9350bd7"
+    },
+    {
+      "path": "src/test/java/dev/arcanum/irons/robes/recipe/RobeLayerDyeRecipeTest.java",
+      "size_bytes": 4632,
+      "sha256": "1021c2023cacb1c8d7d9afa7843f6fffb4fcbdaafdc8876bdefed777610d72d1"
+    }
+  ]
+}

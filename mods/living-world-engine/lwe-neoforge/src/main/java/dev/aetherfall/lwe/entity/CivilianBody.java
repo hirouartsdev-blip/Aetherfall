@@ -203,7 +203,9 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
 
     /** Alvo que não vale manter: morto, longe, ou o NPC não luta (quem não luta foge, ver FleeDanger). */
     boolean staleTarget(LivingEntity t) {
-        return !t.isAlive() || distanceToSqr(t) > 24 * 24 || !isFighter();
+        // Atirador mira de mais longe; em batalha, ninguém larga o inimigo a 40 blocos (arqueiro no morro).
+        double leash = dev.aetherfall.lwe.combat.CombatBrain.inBattle(this) ? 40 : dev.aetherfall.lwe.combat.CombatRoles.ranged(this) ? 34 : 24;
+        return !t.isAlive() || distanceToSqr(t) > leash * leash || !isFighter();
     }
 
     /** Esquece o alvo de luta (no corpo e na memória do cérebro). */
@@ -430,6 +432,11 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
      * {@link GearTier}): a cada 2 segundos o corpo confere e troca as peças que mudaram. Quem deixa de ser armado
      * devolve tudo. Vigia com luneta na mão fica com a luneta (quem põe e tira é o posto de vigia).
      */
+    /** Põe arma e armadura agora (quem cria o corpo e precisa dele pronto na hora, como a luta encenada). */
+    public void equipNow() {
+        refreshArms();
+    }
+
     void refreshArms() {
         boolean armed = isFighter();
         var hp = getAttribute(Attributes.MAX_HEALTH);
@@ -684,7 +691,15 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
                 best = q.immutable();
             }
         }
-        if (best != null) getNavigation().moveTo(best.getX() + 0.5, best.getY(), best.getZ() + 0.5, 1.1);
+        net.minecraft.world.phys.Vec3 shore = best != null ? net.minecraft.world.phys.Vec3.atBottomCenterOf(best)
+                // Lago grande: a margem pode estar mais longe que 8 blocos (grupo de mineração boiando no pack).
+                : level() instanceof net.minecraft.server.level.ServerLevel sl ? dev.aetherfall.lwe.life.VillageLeisure.nearestShore(sl, position(), 24) : null;
+        if (shore != null) {
+            // Pela memória do cérebro: o MoveToWalkTarget não apaga o caminho até a margem no tick seguinte.
+            net.tslat.smartbrainlib.util.BrainUtils.setMemory(this, net.minecraft.world.entity.ai.memory.MemoryModuleType.WALK_TARGET,
+                    new net.minecraft.world.entity.ai.memory.WalkTarget(shore, 1.1f, 0));
+            getNavigation().moveTo(shore.x, shore.y, shore.z, 1.1);
+        }
         if (wetTicks >= 200) wetTicks = 60;
     }
 
@@ -748,7 +763,8 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
             LweServer.get().flatMap(LweServer::embodiment).ifPresent(m -> m.rebodyIfNeeded(sl, this));
             if (isRemoved()) return;
         }
-        if (tickCount % 40 == 0) refreshArms();
+        // Arma e armadura já no primeiro tick: ninguém aparece desarmado e se arma 2 s depois.
+        if (tickCount % 40 == 0 || tickCount == 1) refreshArms();
         if (tickCount % 10 == 0) tickRetreat();
         tickShield();
         if (tickCount % 20 == 0) tickLeaveWater();
@@ -1100,7 +1116,8 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
     @Override
     public BrainActivityGroup<? extends CivilianBody> getFightTasks() {
         return BrainActivityGroup.fightTasks(
-                new InvalidateAttackTarget<CivilianBody>().invalidateIf((self, target) -> !target.isAlive() || self.distanceToSqr(target) > 24 * 24),
+                new InvalidateAttackTarget<CivilianBody>().invalidateIf((self, target) -> !target.isAlive() || self.distanceToSqr(target)
+                        > (dev.aetherfall.lwe.combat.CombatBrain.inBattle(self) ? 40 * 40 : dev.aetherfall.lwe.combat.CombatRoles.ranged(self) ? 34 * 34 : 24 * 24)),
                 // O mago não corre para bater: fica a meia distância e lança magia (MageCombat).
                 // Combate tático: quem está em formação, o besteiro e o Goblin no enxame andam pelo TacticalMove.
                 new dev.aetherfall.lwe.combat.TacticalMove(),

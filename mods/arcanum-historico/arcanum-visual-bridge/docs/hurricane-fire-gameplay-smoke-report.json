@@ -1,0 +1,223 @@
+{
+  "status": "PASS",
+  "time": "2026-10-11T18:47:49.196571200Z",
+  "game": "Minecraft 1.21.1 / NeoForge 21.1.257 isolated development client",
+  "world": "arcanum-hurricane-fire-gameplay-95e23b69-23bf-45df-821d-4f85f7359132",
+  "scope": "Real Ars SpellBook MethodProjectile → glyph_hurricane → glyph_ignite cast; one advancing and growing elemental field; fire contact; second real Ars Ignite projectile absorbed by an existing wind field",
+  "fixture": "Fresh flat world under runs/visual-smoke; never opens or edits Minezinho saves",
+  "observations": {
+    "optionalPhysicsMods": {
+      "sable": true,
+      "aeronautics": false
+    },
+    "hybridCast": {
+      "recipe": [
+        "ars_nouveau:glyph_projectile",
+        "arcanum_visual_bridge:glyph_hurricane",
+        "ars_nouveau:glyph_ignite"
+      ],
+      "resolverAccepted": true,
+      "manaCost": 105.0,
+      "manaAfter": 1011.0,
+      "projectilesSpawned": 1,
+      "fieldsSpawnedImmediately": 1,
+      "manaBefore": 1116.0
+    },
+    "hybridTransport": {
+      "nativeArsProjectileId": 6,
+      "clientHurricaneAction": true,
+      "shouldRenderFalse": true
+    },
+    "hybridField": {
+      "initialRadius": 0.48,
+      "horizontalTravel": 21.596690906587316,
+      "elements": [
+        "WIND",
+        "FIRE"
+      ],
+      "singleFieldId": 1,
+      "maximumRadius": 3.0,
+      "samples": 71,
+      "targetMaximumFireTicks": 60.0,
+      "hurricaneResolveEventsByThen": 1,
+      "clientFireLayerOnSameId": true
+    },
+    "hybridTargetFireDamage": {
+      "events": 3,
+      "damage": 3.0,
+      "healthAfter": 97.0
+    },
+    "windCast": {
+      "resolverAccepted": true,
+      "fieldId": 2,
+      "manaCost": 90.0,
+      "manaAfter": 951.0,
+      "manaBefore": 1041.0
+    },
+    "igniteAbsorptionCast": {
+      "resolverAccepted": true,
+      "manaCost": 25.0,
+      "projectileId": 11,
+      "manaAfter": 940.0,
+      "manaBefore": 965.0
+    },
+    "fireAbsorption": {
+      "projectileDiscardedIntoField": true,
+      "singleFieldDuringAbsorption": true,
+      "absorbedProjectiles": 1,
+      "clientFireLayerOnOriginalId": true,
+      "sameFieldId": 2,
+      "elementsAfterAbsorption": [
+        "WIND",
+        "FIRE"
+      ],
+      "ticksToAbsorb": 10
+    },
+    "absorptionPath": [
+      {
+        "radius": 3.0,
+        "crossesVolume": false,
+        "height": 10.0,
+        "tick": 149,
+        "fieldId": 2,
+        "center": [
+          0.6390705458790025,
+          81.05,
+          13.449559102909577
+        ],
+        "motion": [
+          0.7553971297810309,
+          -2.061701151916506E-4,
+          -0.005778636702468459
+        ],
+        "to": [
+          -3.6055323243399666,
+          82.51979383316306,
+          13.443780466207109
+        ],
+        "from": [
+          -4.360929454120997,
+          82.52000000327826,
+          13.449559102909577
+        ]
+      },
+      {
+        "radius": 3.0,
+        "crossesVolume": false,
+        "height": 10.0,
+        "tick": 150,
+        "fieldId": 2,
+        "center": [
+          0.6390705458790025,
+          81.05,
+          13.449559102909577
+        ],
+        "motion": [
+          0.7553971297810309,
+          -2.061701151916506E-4,
+          -0.005778636702468459
+        ],
+        "to": [
+          -2.850135194558936,
+          82.51958766304787,
+          13.43800182950464
+        ],
+        "from": [
+          -3.6055323243399666,
+          82.51979383316306,
+          13.443780466207109
+        ]
+      },
+      {
+        "radius": 3.0,
+        "crossesVolume": false,
+        "height": 10.0,
+        "tick": 151,
+        "fieldId": 2,
+        "center": [
+          0.6390705458790025,
+          81.05,
+          13.449559102909577
+        ],
+        "motion": [
+          0.7553971297810309,
+          -2.061701151916506E-4,
+          -0.005778636702468459
+        ],
+        "to": [
+          -2.0947380647779053,
+          82.51938149293268,
+          13.432223192802173
+        ],
+        "from": [
+          -2.850135194558936,
+          82.51958766304787,
+          13.43800182950464
+        ]
+      },
+      {
+        "radius": 3.0,
+        "crossesVolume": false,
+        "height": 10.0,
+        "tick": 152,
+        "fieldId": 2,
+        "center": [
+          0.6390705458790025,
+          81.05,
+          13.449559102909577
+        ],
+        "motion": [
+          0.7553971297810309,
+          -2.061701151916506E-4,
+          -0.005778636702468459
+        ],
+        "to": [
+          -1.3393409349968743,
+          82.51917532281749,
+          13.426444556099705
+        ],
+        "from": [
+          -2.0947380647779053,
+          82.51938149293268,
+          13.432223192802173
+        ]
+      },
+      {
+        "radius": 3.0,
+        "crossesVolume": true,
+        "height": 10.0,
+        "tick": 153,
+        "fieldId": 2,
+        "center": [
+          0.6390705458790025,
+          81.05,
+          13.449559102909577
+        ],
+        "motion": [
+          0.7553971297810309,
+          -2.061701151916506E-4,
+          -0.005778636702468459
+        ],
+        "to": [
+          -0.5839438052158434,
+          82.5189691527023,
+          13.420665919397237
+        ],
+        "from": [
+          -1.3393409349968743,
+          82.51917532281749,
+          13.426444556099705
+        ]
+      }
+    ],
+    "castEvents": 3,
+    "hurricaneResolveEvents": 2,
+    "fieldsSpawnedByTwoHurricanes": 2,
+    "manaPaid": {
+      "hybrid": 105.0,
+      "wind": 90.0,
+      "ignite": 25.0
+    }
+  },
+  "failures": []
+}

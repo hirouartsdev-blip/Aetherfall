@@ -23,11 +23,11 @@ public final class IdleWatch {
 
     /** Parado mais que isso sem motivo conta (1 minuto). */
     public static final long IDLE_TICKS = 1200;
-    /** Na água mais que isso conta (5 s). */
-    public static final long WET_TICKS = 100;
+    /** Boiando parado na água mais que isso conta (10 s). */
+    public static final long WET_TICKS = 200;
 
     private static final class Track {
-        Vec3 pos;
+        Vec3 pos, wetPos;
         long still, wetSince = -1;
         boolean flaggedIdle, flaggedWet;
     }
@@ -39,7 +39,8 @@ public final class IdleWatch {
     public static void sample(CivilianBody b, long now) {
         if (b.persona().isEmpty()) return; // corpo de prévia
         samples++;
-        Track t = TRACKS.computeIfAbsent(b.getUUID(), k -> new Track());
+        // Por morador (o corpo muda de id quando some e volta perto do jogador).
+        Track t = TRACKS.computeIfAbsent(b.persona().get().id(), k -> new Track());
         if (t.pos == null || t.pos.distanceToSqr(b.position()) > 1.0 || excused(b)) {
             t.pos = b.position();
             t.still = now;
@@ -50,7 +51,10 @@ public final class IdleWatch {
             note("parado", b, now - t.still);
         }
         boolean wet = b.isInWater() && b.fishing == null && b.getVehicle() == null && !b.onRope();
-        if (!wet) {
+        // Atravessar um rio nadando é normal; problema é ficar boiando parado (andou menos de 2 blocos em 5 s).
+        boolean swimming = wet && t.wetPos != null && t.wetPos.distanceToSqr(b.position()) > 4.0;
+        t.wetPos = wet ? b.position() : null;
+        if (!wet || swimming) {
             t.wetSince = -1;
             t.flaggedWet = false;
         } else {
@@ -58,7 +62,7 @@ public final class IdleWatch {
             if (now - t.wetSince >= WET_TICKS && !t.flaggedWet) {
                 t.flaggedWet = true;
                 wetEvents++;
-                note("na água", b, now - t.wetSince);
+                note("parado na água", b, now - t.wetSince);
             }
         }
         if (TRACKS.size() > 1024) TRACKS.clear();

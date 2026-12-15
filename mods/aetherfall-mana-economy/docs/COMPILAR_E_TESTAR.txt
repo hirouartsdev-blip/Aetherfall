@@ -1,0 +1,29 @@
+Ambiente: Windows, JDK 21 e Gradle Wrapper 8.9. NeoForge 21.1.259, ModDev 2.0.141.
+
+O pacote de código não inclui JARs de mods de terceiros. Para reproduzir, execute na pasta do projeto:
+
+  .\scripts\Prepare-Development.ps1
+  $env:JAVA_HOME='C:\Program Files\Eclipse Adoptium\jdk-21.0.11.10-hotspot'
+  .\scripts\Build.ps1 -Tasks test,build
+
+Prepare-Development copia dependências instaladas apenas para as pastas ignoradas local-mods e client-mods. Não copia mundos de produção. Para outro perfil, forneça -Profile com a pasta correta. Use uma pasta nova; a preparação não apaga automaticamente cópias antigas de dependências.
+
+Build.ps1 cria uma letra temporária de unidade apontando para este projeto para evitar problemas dos argumentos Java com caminhos acentuados. A letra é liberada ao terminar.
+
+Baseline real, antes dos custos novos:
+  .\scripts\Build.ps1 -Tasks runSmoke,-Pbaseline=true
+
+Testes integrados, mundo NOVO e conexão apenas local na porta 25583:
+  .\scripts\Build.ps1 -Tasks test,runSmoke
+  .\scripts\Build.ps1 -Tasks runSmoke
+
+A segunda execução valida um reinício real do processo, lendo o registro deixado pela primeira. O teste usa relógio acelerado somente com a propriedade de teste da execução smoke. Não use esse relógio no perfil normal. O arquivo MANA-PASS.txt diferencia PHASE 1 de COMPLETE; MANA-FAIL.txt e o resultado do Gradle indicam falha.
+
+Cliente isolado:
+  .\scripts\Build.ps1 -Tasks runClientCheck,-PmodDepsDir=client-mods
+
+O cliente usa apenas uma cópia do mundo DE TESTE run-smoke/world, nunca uma save original. Ele esconde somente sua própria janela, entra no mundo de teste, verifica os pacotes e encerra. O ambiente de desenvolvimento exclui integrações visuais Sodium/Iris/Colorwheel e voz: a descoberta de dependências embutidas desses renderizadores no ModDev não corresponde ao launcher normal. Isso não é uma mudança no perfil instalado nem prova de incompatibilidade dele.
+
+Não execute builds concorrentes nesta mesma pasta. Os testes smoke e clientcheck não são incluídos no JAR distribuível.
+
+As verificações cobrem regras simuladas, servidor real modificado com conexões embutidas e cliente real isolado. Elas não substituem uma sessão multiplayer prolongada ou uma inspeção visual da interface pelo jogador.

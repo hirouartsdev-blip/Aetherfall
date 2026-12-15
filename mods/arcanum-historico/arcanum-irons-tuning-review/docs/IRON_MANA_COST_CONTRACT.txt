@@ -1,0 +1,52 @@
+CONTRATO PURO DE TUNING E CUSTO — PILOTO FIREBALL ARCANUM
+
+Este pacote não registra spells, não toca UI/controladores e não debita mana.
+Os limites abaixo são aprovados para o piloto Arcanum; não são limites
+nativos declarados pelo Iron's Spells. O ID é uma String namespaced, sem
+dependência de ResourceLocation nestas classes puras.
+
+FireballTuning.DEFAULT = size 1.0, speed 1.0, range 1.0.
+Parâmetros suportados: exatamente size, speed e range.
+Size/speed: 0.5 a 2.0. Range: 0.5 a 3.0. Passo: 0.1 para todos.
+parameters() expõe min/max/step/defaultValue ao descritor da tela.
+fromMap() rejeita campos ausentes/extras, valores null, NaN/infinito, valores
+fora dos limites e valores fora do passo. Não há clamp de requests.
+Uma tolerância de 1e-9 nos décimos aceita apenas ruído de representação decimal;
+valores aceitos são canônicos em décimos. A UI deve transmitir doubles em passos
+de 0.1; não enviar sliders universais de parâmetros não declarados.
+toMap() retorna os três nomes e valores numa coleção imutável.
+
+FireballManaCost.calculate(baseIronMana, tuning):
+  ceil(baseIronMana * (0.5 + 0.5 * size^2 * speed * range)).
+Fórmula de balanceamento aprovada: metade fixa, metade ligada ao tuning.
+Base <= 0 preserva custo 0; base positiva tem mínimo 1 e satura Integer.MAX_VALUE.
+Aritmética inteira dos décimos evita um +1 falso por arredondamento de doubles.
+O serviço chamador fornece a base Iron's já resolvida/configurada. No Fireball
+nativo 3.16.3, base nível 1 é 60 antes de MANA_MULTIPLIER; defaults preservam 60.
+Exemplos com base 60: defaults = 60; (0.5,0.5,0.5) = 32; (2,2,3) = 750.
+
+IronManaCostContext.open(spellId, level, manaCost) devolve Scope AutoCloseable.
+withCost(spellId, level, manaCost, Supplier<T>) gerencia abertura/fechamento.
+currentCost(spellId, level, IntSupplier baseCost) usa o snapshot somente se ID
+e nível correspondem; senão chama a base de forma lazy. current() expõe Optional.
+Snapshot exige ID lowercase namespaced, nível >= 1 e custo >= 0.
+Escopos são reentrantes, fecham na mesma thread em ordem inversa e restauram o
+contexto anterior mesmo após exceções. Não mutam o singleton de spell.
+
+INTEGRAÇÃO FINAL CONTRATO 1.1.1
+BACKEND_HANDOFF.txt é a autoridade da sequência e assinaturas completas.
+prepareCast resolve livro Curios0, congela parâmetros/custo e registra snapshot.
+Usar snapshot.openCostContext() em super.attemptInitiateCast. OverridegetManaCost
+consulta currentCost(getSpellId(),level,()->super.getManaCost(level)).
+No finish tuned SPELLBOOK chamar TuningService.executeNativeCast, NÃO super.castSpell.
+Esse adaptador estreito do Iron3.16.3 publica UM SpellOnCastEvent e revalida livro,
+estado nativo e saldo DEPOIS do evento; mudança de custo/nível rejeita antes do único
+débito e efeito. Após setMana também conferir saldo, pois ChangeManaEvent pode
+cancelar ou alterar pagamento; divergência impede o efeito. Débito parcial por
+listener externo não tem rollback atômico na API pública. Ver limites no handoff.
+Não simular quote emitindo eventos. Sem custos duplicados.
+Retorno true confirma onCast retornou; spawn é reconhecido pela própria spell.
+
+VERIFICAÇÃO
+Fontes principais compiladas offline no harness pelo root; JAR de biblioteca.
+Testes focais existentes preservados e alinhados à fórmula; não executados.
