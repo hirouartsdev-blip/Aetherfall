@@ -118,6 +118,16 @@ public class RoutineStep extends ExtendedBehaviour<CivilianBody> {
             walk(body, level, anchor, 0.9f); // longe de casa: volta
             return;
         }
+        // Rede de segurança (item 1.6): parado 30 s sem motivo no trabalho ou na folga (caminho que não existe, destino
+        // em cima de árvore, obra sem material): escolhe outro lugar da vila e vai, pelo chão.
+        if ((activity == Activity.WORK || activity == Activity.LEISURE)
+                && dev.aetherfall.lwe.life.IdleWatch.idleTicks(body, gameTime) > UNSTICK_TICKS) {
+            dev.aetherfall.lwe.life.VillageLeisure.leave(body);
+            double a = body.getRandom().nextDouble() * Math.PI * 2, r = 5 + body.getRandom().nextDouble() * Math.max(6, radius * 0.4);
+            Vec3 base = body.getRandom().nextBoolean() ? body.position() : anchor;
+            dev.aetherfall.lwe.life.VillageLeisure.walk(body, level, base.add(Math.cos(a) * r, 0, Math.sin(a) * r), 0.6f);
+            return;
+        }
         switch (activity) {
             case SLEEP -> {
                 // De noite, para dentro de casa: cada um vai para uma cama das construções da vila. Sem cama
@@ -312,11 +322,18 @@ public class RoutineStep extends ExtendedBehaviour<CivilianBody> {
         else body.getNavigation().stop();
     }
 
-    /** Anda devagar em volta de {@code spot} (até 4 blocos), como um villager comum, em vez de ficar parado. */
+    /** Parado sem motivo por mais que isso (30 s): a rotina manda andar para outro lugar. */
+    static final long UNSTICK_TICKS = 600;
+
+    /**
+     * Anda devagar em volta de {@code spot} (até 4 blocos), como um villager comum, em vez de ficar parado. O destino é
+     * chão andável perto da altura de quem anda (não o topo do mapa, que podia ser uma copa ou um morro sem caminho).
+     */
     private static void potter(CivilianBody body, ServerLevel level, Vec3 spot) {
-        if (spot.distanceToSqr(body.position()) > 25) walk(body, level, spot, 0.7f);
+        Vec3 near = new Vec3(spot.x, body.getY(), spot.z);
+        if (near.distanceToSqr(body.position()) > 25) dev.aetherfall.lwe.life.VillageLeisure.walk(body, level, near, 0.7f);
         else if (!body.getNavigation().isInProgress() && body.getRandom().nextInt(3) == 0)
-            walk(body, level, random(body, spot, 4), 0.5f);
+            dev.aetherfall.lwe.life.VillageLeisure.walk(body, level, random(body, near, 4), 0.5f);
     }
 
     private static void walk(CivilianBody body, ServerLevel level, Vec3 target, float speed) {

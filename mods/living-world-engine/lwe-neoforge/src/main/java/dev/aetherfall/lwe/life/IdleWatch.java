@@ -76,6 +76,13 @@ public final class IdleWatch {
         }
     }
 
+    /** Há quantos ticks este morador está parado sem motivo (0 se está andando ou ocupado de propósito). */
+    public static long idleTicks(CivilianBody b, long now) {
+        Track t = b.persona().map(p -> TRACKS.get(p.id())).orElse(null);
+        if (t == null || t.pos == null || t.pos.distanceToSqr(b.position()) > 1.0 || excused(b)) return 0;
+        return Math.max(0, now - t.still);
+    }
+
     /** Parado de propósito: dormindo, comendo, sentado, conversando, trabalhando no lugar, lutando, num posto. */
     static boolean excused(CivilianBody b) {
         Activity a = b.activity().orElse(null);
