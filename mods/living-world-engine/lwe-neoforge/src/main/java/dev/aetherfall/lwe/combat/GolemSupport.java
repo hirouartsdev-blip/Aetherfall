@@ -99,29 +99,76 @@ public final class GolemSupport {
         return isGolem(e) && !CombatRoles.ranged(b) && !dev.aetherfall.lwe.magic.MageCombat.isMage(b);
     }
 
-    // ------------------------------------------------------------------ mira nas juntas
+    // ------------------------------------------------------------------ mira do mago (natural)
 
-    /** Ordem dos tiros no golem: pernas, braços, núcleo (e de novo). */
-    static final String[] ORDER = {"THIGH_LEFT", "THIGH_RIGHT", "UPPER_ARM_LEFT", "UPPER_ARM_RIGHT", "CORE"};
+    /** Peso de cada parte no sorteio do tiro: pernas mais (derrubam o golem), braços, núcleo às vezes, cabeça raro. */
+    static final java.util.Map<String, Double> WEIGHTS = java.util.Map.of(
+            "THIGH_LEFT", 2.0, "THIGH_RIGHT", 2.0, "UPPER_ARM_LEFT", 1.5, "UPPER_ARM_RIGHT", 1.5, "CORE", 1.0, "HEAD", 0.4);
+    /** Ticks de carga do Zoltraak até 100% (6 pulsos de meio segundo). */
+    static final int ZOLTRAAK_FULL = 60;
 
     /**
-     * Vira o mago (olhar e corpo) para a parte do golem da vez: o raio sai na direção do olhar. {@code shot} é o número
-     * do tiro; pula as partes que já caíram. Devolve o nome da parte, ou nulo se não deu para ler o corpo.
+     * Tiro novo: o mago escolhe onde mirar (se o alvo é golem), quanto errar e, com o Zoltraak, quanto carregar. Tudo
+     * sorteado, como um mago de verdade decidindo na hora, não um robô mirando sempre no mesmo ponto.
      */
-    @Nullable
-    public static String aimAtPart(CivilianBody mage, LivingEntity golem, int shot) {
-        if (!(mage.level() instanceof ServerLevel level)) return null;
-        List<Object[]> points = points(level, golem);
-        if (points.isEmpty()) return null;
-        for (int k = 0; k < ORDER.length; k++) {
-            String want = ORDER[(shot + k) % ORDER.length];
-            for (Object[] p : points) {
-                if (!p[0].equals(want)) continue;
-                face(mage, (Vec3) p[1]);
-                return want;
+    public static String newShot(CivilianBody mage, LivingEntity target, boolean zoltraak) {
+        CombatState st = mage.combat;
+        var rnd = mage.getRandom();
+        st.aimPart = null;
+        st.castTicks = 0;
+        int grade = mage.persona().flatMap(p -> mage.sim().map(w -> w.magic().circle(p).ordinal())).orElse(1);
+        double dist = Math.sqrt(mage.distanceToSqr(target));
+        // Erro: cresce com a distância, cai com o grau (Aprendiz ~0,9 bloco a 20 blocos; Arquimago ~0,3).
+        double err = Math.max(0.15, 0.9 - 0.15 * grade) * Math.max(0.5, dist / 20);
+        st.aimError = new Vec3(rnd.nextGaussian(), rnd.nextGaussian() * 0.7, rnd.nextGaussian()).scale(err * 0.6);
+        boolean danger = !mage.level().getEntitiesOfClass(LivingEntity.class, mage.getBoundingBox().inflate(12, 4, 12),
+                e -> e != mage && e.isAlive() && ShieldReflex.hostile(mage, e) && !isGolem(e)).isEmpty();
+        if (isGolem(target) && mage.level() instanceof ServerLevel level) {
+            List<Object[]> pts = points(level, target);
+            double total = 0;
+            for (Object[] p : pts) total += WEIGHTS.getOrDefault((String) p[0], 0.0);
+            double roll = rnd.nextDouble() * total;
+            for (Object[] p : pts) {
+                roll -= WEIGHTS.getOrDefault((String) p[0], 0.0);
+                if (roll <= 0 && WEIGHTS.containsKey((String) p[0])) {
+                    st.aimPart = (String) p[0];
+                    break;
+                }
             }
         }
-        return null;
+        // Força do Zoltraak: núcleo com carga cheia; membro com 50 a 85% (corta a junta); soldado ou perigo perto:
+        // tiro rápido (17 a 50%).
+        double charge;
+        if (danger) charge = 0.17 + rnd.nextDouble() * 0.17;
+        else if ("CORE".equals(st.aimPart)) charge = 1.0;
+        else if (st.aimPart != null) charge = 0.5 + rnd.nextDouble() * 0.35;
+        else charge = 0.33 + rnd.nextDouble() * 0.17;
+        st.chargeWanted = zoltraak ? (int) Math.ceil(charge * ZOLTRAAK_FULL / 10.0) * 10 : -1;
+        return st.aimPart == null ? "corpo" : st.aimPart;
+    }
+
+    /** Ponto da mira deste tiro (a parte escolhida, onde ela está agora, mais o erro do mago); nulo se não é golem. */
+    @Nullable
+    public static Vec3 partPoint(CivilianBody mage, LivingEntity target) {
+        if (!isGolem(target) || !(mage.level() instanceof ServerLevel level)) return null;
+        String want = mage.combat.aimPart;
+        Vec3 at = null;
+        for (Object[] p : points(level, target)) if (p[0].equals(want == null ? "CORE" : want)) at = (Vec3) p[1];
+        if (at == null) for (Object[] p : points(level, target)) if (p[0].equals("CORE")) at = (Vec3) p[1]; // a parte caiu
+        return at == null ? null : at.add(mage.combat.aimError);
+    }
+
+    /** Vira o mago para o ponto da mira (o raio sai para onde ele olha). */
+    public static void aimAtPart(CivilianBody mage, LivingEntity target) {
+        Vec3 p = partPoint(mage, target);
+        if (p != null) face(mage, p);
+    }
+
+    /** Carregando o Zoltraak: chegou na força escolhida, solta. */
+    public static boolean release(CivilianBody mage) {
+        CombatState st = mage.combat;
+        if (st.chargeWanted < 0) return false;
+        return ++st.castTicks >= st.chargeWanted;
     }
 
     static void face(LivingEntity e, Vec3 at) {

@@ -40,6 +40,10 @@ public final class CombatState {
 
     // ---- mago contra golem: número do tiro (pernas, braços, núcleo)
     public int golemShot;
+    /** Tiro do mago: parte do golem escolhida, erro da mira, ticks de carga e quanto carregar (-1: magia comum). */
+    @Nullable public String aimPart;
+    public Vec3 aimError = Vec3.ZERO;
+    public int castTicks, chargeWanted = -1;
 
     // ---- Ogro
     long lastCharge = -10_000;

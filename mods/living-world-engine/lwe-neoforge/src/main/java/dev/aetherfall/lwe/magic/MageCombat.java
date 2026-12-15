@@ -88,7 +88,14 @@ public final class MageCombat {
         if (st.casting) {
             if (target != null && !target.isAlive()) target = null;
             if (target != null && dev.aetherfall.lwe.combat.GolemSupport.isGolem(target))
-                dev.aetherfall.lwe.combat.GolemSupport.aimAtPart(b, target, b.combat.golemShot);
+                dev.aetherfall.lwe.combat.GolemSupport.aimAtPart(b, target);
+            // Zoltraak: solta o raio quando chega na força que o mago escolheu para este tiro.
+            if (dev.aetherfall.lwe.combat.GolemSupport.release(b)) {
+                caster.cancel(b, level);
+                st.casting = false;
+                b.combat.chargeWanted = -1;
+                return;
+            }
             st.casting = caster.tick(b, level, st.castTarget == b ? b : target);
             if (st.casting && st.castTarget != b && target == null) {
                 caster.cancel(b, level);
@@ -151,10 +158,13 @@ public final class MageCombat {
             return;
         }
         // Contra golem: o raio sai para onde o mago olha; mira na parte da vez (pernas, braços, núcleo).
-        if (pick.role() == Role.ATTACK && dev.aetherfall.lwe.combat.GolemSupport.isGolem(target)) {
-            String part = dev.aetherfall.lwe.combat.GolemSupport.aimAtPart(b, target, ++b.combat.golemShot);
-            if (part != null) dev.aetherfall.lwe.LivingWorld.LOG.info("Living World: {} mira no golem: {}", b.getName().getString(), part);
-        }
+        if (pick.role() == Role.ATTACK) {
+            boolean zoltraak = pick.id().equals("aethergolems:zoltraak");
+            String part = dev.aetherfall.lwe.combat.GolemSupport.newShot(b, target, zoltraak);
+            dev.aetherfall.lwe.combat.GolemSupport.aimAtPart(b, target);
+            if (zoltraak) dev.aetherfall.lwe.LivingWorld.LOG.info("Living World: {} carrega o Zoltraak ({}%) mirando em {}",
+                    b.getName().getString(), b.combat.chargeWanted * 100 / 60, dev.aetherfall.lwe.combat.GolemSupport.isGolem(target) ? part : target.getName().getString());
+        } else b.combat.chargeWanted = -1;
         int lvl = builtin ? 1 + circle.ordinal() / 2 : magic.levelOf(p, pick);
         LivingEntity aim = pick.role() == Role.ATTACK ? target : b;
         if (!caster.begin(b, level, pick, lvl, aim)) {

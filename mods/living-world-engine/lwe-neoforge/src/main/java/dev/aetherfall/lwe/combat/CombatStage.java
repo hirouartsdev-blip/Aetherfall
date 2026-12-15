@@ -48,6 +48,29 @@ public final class CombatStage {
         return LweServer.get().flatMap(LweServer::embodiment).orElseThrow();
     }
 
+    @org.jetbrains.annotations.Nullable private static Vec3 lastCenter;
+    @org.jetbrains.annotations.Nullable private static ServerLevel lastLevel;
+
+    /**
+     * Limpa o campo de batalha (até 80 blocos do centro): flechas, itens caídos, experiência, golems e pedaços de golem
+     * (Aether Golems) e invocações de magia (Iron's). Jogadores e NPCs de verdade ficam.
+     */
+    public static int sweep(ServerLevel level, Vec3 center) {
+        var box = new net.minecraft.world.phys.AABB(center, center).inflate(80, 40, 80);
+        int n = 0;
+        for (var e : level.getEntities((net.minecraft.world.entity.Entity) null, box, e -> {
+            if (e instanceof net.minecraft.world.entity.player.Player || e instanceof dev.aetherfall.lwe.entity.PersonaBody) return false;
+            if (e instanceof net.minecraft.world.entity.projectile.Projectile || e instanceof net.minecraft.world.entity.item.ItemEntity
+                    || e instanceof net.minecraft.world.entity.ExperienceOrb) return true;
+            String ns = net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(e.getType()).getNamespace();
+            return ns.equals("aethergolems") || ns.equals("irons_spellbooks") || ns.equals("sable");
+        })) {
+            e.discard();
+            n++;
+        }
+        return n;
+    }
+
     /** Acampamento de mentira de uma facção, no nível dado (o nível manda no material da armadura). */
     public static Settlement camp(ServerLevel level, Key faction, Vec3 at, String name, SettlementTier tier) {
         Settlement s = new Settlement(UUID.randomUUID(), name, Optional.of(faction), DimensionKeys.location(level, at), 24, List.of(), Optional.empty());
@@ -125,6 +148,9 @@ public final class CombatStage {
      * outro, com {@code center} no meio. Villager a oeste, Pillager a leste.
      */
     public static List<Side> villagersVsPillagers(ServerLevel level, Vec3 center) {
+        sweep(level, center);
+        lastCenter = center;
+        lastLevel = level;
         long now = level.getGameTime();
         war(GUILD, LEGION, now);
         Settlement v = camp(level, GUILD, center.add(-40, 0, 0), "Vila da Encenação", SettlementTier.VILLAGE);
@@ -161,6 +187,9 @@ public final class CombatStage {
      * Zoltraak (raio do Aether Golems). Precisa do Iron's Spells e do Aether Golems; sem eles, os magos usam o que têm.
      */
     public static List<Side> battle(ServerLevel level, Vec3 center, boolean mages) {
+        sweep(level, center);
+        lastCenter = center;
+        lastLevel = level;
         long now = level.getGameTime();
         war(GUILD, LEGION, now);
         Settlement v = camp(level, GUILD, center.add(-40, 0, 0), "Vila da Encenação", SettlementTier.VILLAGE);
@@ -192,6 +221,9 @@ public final class CombatStage {
      * Goblins e Ogros não fazem formação (enxame e investida); os Villagers fazem.
      */
     public static List<Side> goblinRaid(ServerLevel level, Vec3 center) {
+        sweep(level, center);
+        lastCenter = center;
+        lastLevel = level;
         long now = level.getGameTime();
         war(GUILD, CLAN, now);
         Settlement v = camp(level, GUILD, center.add(-40, 0, 0), "Vila da Encenação", SettlementTier.VILLAGE);
@@ -220,8 +252,14 @@ public final class CombatStage {
         CivilianBody b = fighter(level, home, species, golemancer ? "mage" : "evoker", at, 0);
         b.persona().ifPresent(p -> {
             p.grimoire().addArcana(50);
-            if (golemancer) home.stockpile().add(Key.of("aethergolems", "ancient_seed"), 2);
-            else p.grimoire().learn("aethergolems:zoltraak");
+            // Totem da Imortalidade: o golemante desperta o golem de pedra (pedido do dono para a batalha).
+            if (golemancer) {
+                int took = home.stockpile().add(Key.of("minecraft", "totem_of_undying"), 1);
+                // E uma bola de fogo simples para depois do golem (pedido do dono).
+                p.grimoire().learn("irons_spellbooks:firebolt");
+                dev.aetherfall.lwe.LivingWorld.LOG.info("Living World: encenação: {} com {} totem no estoque de {}", p.name(), took, home.name());
+            }
+            if (!golemancer) p.grimoire().learn("aethergolems:zoltraak");
         });
         b.equipNow();
         return b;
@@ -306,6 +344,7 @@ public final class CombatStage {
             for (var pos : placed) level.setBlockAndUpdate(pos, net.minecraft.world.level.block.Blocks.AIR.defaultBlockState());
         });
         placed.clear();
+        if (lastLevel != null && lastCenter != null) sweep(lastLevel, lastCenter);
         for (Settlement s : camps) sim().abandonSettlement(s);
         camps.clear();
         for (var e : saved.entrySet()) {
