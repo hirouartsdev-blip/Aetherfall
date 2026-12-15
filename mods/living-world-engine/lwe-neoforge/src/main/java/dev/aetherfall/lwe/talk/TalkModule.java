@@ -46,6 +46,7 @@ public final class TalkModule {
             Requests.register(e.getDispatcher());
             ChronicleBook.register(e.getDispatcher());
             Justice.register(e.getDispatcher());
+            Conversation.register(e.getDispatcher());
         });
         bus.addListener((LivingDeathEvent e) -> Requests.onDeath(e));
         // Falas dos NPCs (data/<mod>/livingworld_dialogue/*.json).

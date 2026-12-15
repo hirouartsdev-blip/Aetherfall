@@ -244,10 +244,10 @@ public final class Requests {
             if (s == null || s.center().horizontalDistance(where) > s.radius() + 48) continue;
             if (!sim.requests().killed(r, now)) continue;
             if (sim.requests().ready(r)) {
-                player.sendSystemMessage(Component.literal("Pedido nº" + r.number() + " cumprido! Fale com alguém de "
+                Talk.send(player, Component.literal("Pedido nº" + r.number() + " cumprido! Fale com alguém de "
                         + s.name() + " para receber a recompensa.").withStyle(ChatFormatting.GREEN));
             } else {
-                player.sendSystemMessage(Component.literal("Pedido nº" + r.number() + ": " + r.progress() + "/" + r.amount())
+                Talk.send(player, Component.literal("Pedido nº" + r.number() + ": " + r.progress() + "/" + r.amount())
                         .withStyle(ChatFormatting.GRAY));
             }
             return;
@@ -270,20 +270,20 @@ public final class Requests {
         WorldSim sim = LweServer.get().flatMap(LweServer::sim).orElse(null);
         if (sim == null) return 0;
         List<Request> mine = sim.requests().book().acceptedBy(player.getUUID());
-        if (mine.isEmpty()) player.sendSystemMessage(Component.literal("Você não aceitou nenhum pedido.").withStyle(ChatFormatting.GRAY));
-        else player.sendSystemMessage(Component.literal("Seus pedidos:").withStyle(ChatFormatting.GOLD));
+        if (mine.isEmpty()) Talk.send(player, Component.literal("Você não aceitou nenhum pedido.").withStyle(ChatFormatting.GRAY));
+        else Talk.send(player, Component.literal("Seus pedidos:").withStyle(ChatFormatting.GOLD));
         long now = player.server.overworld().getGameTime();
         for (Request r : mine) {
             String place = sim.communities().settlement(r.settlement()).map(Settlement::name).orElse("?");
             long left = Math.max(0, r.expires() - now) / 1000;
-            player.sendSystemMessage(Component.literal(" nº" + r.number() + " (" + place + "): ").append(Talk.describe(r).copy())
+            Talk.send(player, Component.literal(" nº" + r.number() + " (" + place + "): ").append(Talk.describe(r).copy())
                     .append(" — " + r.progress() + "/" + r.amount() + ", prazo: " + left + " horas de jogo ")
                     .append(Talk.button("Desistir", "/pedidos desistir " + r.number(), "Desistir deste pedido")));
         }
         settlementAt(sim, player).ifPresent(s -> {
             for (Request r : sim.requests().book().activeIn(s.id())) {
                 if (r.state() != Request.State.OPEN) continue;
-                player.sendSystemMessage(Component.literal(" Aberto em " + s.name() + ", nº" + r.number() + ": ")
+                Talk.send(player, Component.literal(" Aberto em " + s.name() + ", nº" + r.number() + ": ")
                         .append(Talk.describe(r).copy()).append(" → ").append(Talk.reward(r)).append(" ")
                         .append(Talk.button("Aceitar", "/pedidos aceitar " + r.number(), "Aceitar")));
             }
@@ -297,22 +297,22 @@ public final class Requests {
         if (sim == null) return 0;
         Request r = sim.requests().book().byNumber(number).orElse(null);
         if (r == null || !r.state().active()) {
-            player.sendSystemMessage(Component.literal("Esse pedido não existe mais.").withStyle(ChatFormatting.RED));
+            Talk.send(player, Component.literal("Esse pedido não existe mais.").withStyle(ChatFormatting.RED));
             return 0;
         }
         Settlement s = sim.communities().settlement(r.settlement()).orElse(null);
         if (s == null) return 0;
         if (s.center().horizontalDistance(DimensionKeys.location(player.level(), player.position())) > s.radius() + 48) {
-            player.sendSystemMessage(Component.literal("Vá até " + s.name() + " para aceitar esse pedido.").withStyle(ChatFormatting.RED));
+            Talk.send(player, Component.literal("Vá até " + s.name() + " para aceitar esse pedido.").withStyle(ChatFormatting.RED));
             return 0;
         }
         long now = player.server.overworld().getGameTime();
         Optional<String> why = sim.requests().accept(r, player.getUUID(), now);
         if (why.isPresent()) {
-            player.sendSystemMessage(Component.literal(why.get()).withStyle(ChatFormatting.RED));
+            Talk.send(player, Component.literal(why.get()).withStyle(ChatFormatting.RED));
             return 0;
         }
-        player.sendSystemMessage(Component.literal("Pedido nº" + r.number() + " aceito: ").withStyle(ChatFormatting.GREEN)
+        Talk.send(player, Component.literal("Pedido nº" + r.number() + " aceito: ").withStyle(ChatFormatting.GREEN)
                 .append(Talk.describe(r).copy()).append(". ")
                 .append(r.kind() == Request.Kind.SLAY ? "Depois volte e fale com alguém da vila."
                         : "Traga e fale com alguém de " + s.name() + ".")
@@ -327,10 +327,10 @@ public final class Requests {
         Request r = sim.requests().book().byNumber(number).orElse(null);
         long now = player.server.overworld().getGameTime();
         if (r == null || !sim.requests().giveUp(r, player.getUUID(), now)) {
-            player.sendSystemMessage(Component.literal("Você não tem esse pedido.").withStyle(ChatFormatting.RED));
+            Talk.send(player, Component.literal("Você não tem esse pedido.").withStyle(ChatFormatting.RED));
             return 0;
         }
-        player.sendSystemMessage(Component.literal("Você desistiu do pedido nº" + number + ".").withStyle(ChatFormatting.GRAY));
+        Talk.send(player, Component.literal("Você desistiu do pedido nº" + number + ".").withStyle(ChatFormatting.GRAY));
         return 1;
     }
 
