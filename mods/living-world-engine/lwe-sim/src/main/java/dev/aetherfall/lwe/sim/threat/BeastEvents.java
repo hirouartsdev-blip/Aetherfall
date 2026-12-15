@@ -20,6 +20,12 @@ public final class BeastEvents {
     /** A fera de um covil morreu (pela vila, por jogador ou por caçada). */
     public record Slain(long tick, UUID lair, String family, UUID bySettlement) implements DomainEvent {}
 
+    /** Uma expedição voltou (ou não) do ninho de dragão. */
+    public record ExpeditionReturned(long tick, ThreatBook.Expedition expedition) implements DomainEvent {}
+
+    /** O ovo de dragão da vila chocou: a facção tem um dragão. */
+    public record DragonHatched(long tick, UUID settlement, String variant) implements DomainEvent {}
+
     /** A vila terminou de consertar o que a fera estragou. */
     public record Rebuilt(long tick, UUID settlement, UUID building) implements DomainEvent {}
 }

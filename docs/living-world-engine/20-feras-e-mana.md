@@ -154,3 +154,35 @@ Aprovado pelo dono em 2026-12-14 ("Pode [...] o que você achar melhor, não est
   (Create, Create Aeronautics e Sable vêm do Modrinth). O dragão mira o marujo, vira inimigo da tripulação e o sopro
   quebra o casco. **Não testado:** o sorteio automático do ataque (só o ataque em si) e a batalha inteira com o dragão
   voando (a IA dele estava desligada no teste); falta ver no servidor com o pack.
+
+## Expedição ao tesouro do ninho de dragão (pedido do dono, 2026-12-15)
+
+- Uma vila forte (nível Vila ou maior, com pelo menos 6 lutadores) perto de um ninho ou caverna de dragão conhecido
+  (até 640 blocos) pode mandar uma expedição ao ouro dele. Rara: chance pequena por dia, 10 dias entre expedições da
+  mesma vila, e o tesouro de um ninho leva 20 dias para "juntar" de novo.
+- Vai metade dos lutadores (no máximo 10); a vila não fica sem guarda.
+- **Dragão em casa:** luta em números contra o dragão, que luta em casa (mais forte). Com 12 guardas contra um dragão
+  jovem, a vila vence cerca de metade das vezes. Derrota: metade ou mais da expedição morre, sem tesouro. Vitória: o
+  dragão morre, 16 a 64 barras de ouro, às vezes esmeraldas, e os troféus (osso e sangue de dragão).
+- **Ninho vazio:** só o ouro (16 a 48), com pouco risco.
+- Aviso para os administradores e evento `BeastEvents.ExpeditionReturned` para a crônica.
+- Hoje é só em números (longe do jogador); o grupo não aparece andando no mundo.
+
+## Dragão da facção (muito raro; aprovado pelo dono)
+
+- **Só por ovo:** depois de vencer o dragão do ninho, 15% de chance de achar um ovo inteiro (se a vila ainda não tem
+  dragão). O ovo choca em 7 dias na vila; o dragão cresce um estágio a cada 6 dias, até o estágio 4.
+- **Com jogador perto:** o dragão aparece domado (sem dono jogador), no tamanho do estágio, no modo de patrulha da
+  versão "hiro" do Ice and Fire (`hiroTamedMode = 1`, `hiroHomePatrolCenter` no centro da vila): ronda a vila e ataca
+  monstros sozinho. **Quando o sino toca**, parte para cima do inimigo da vila (soldado de outra facção, fera,
+  tripulação inimiga), que a patrulha do mod sozinha não ataca.
+- **Na guerra:** quando a tropa da vila está lutando no alvo, ele sai da ronda e ataca os moradores da vila atacada.
+- **Na defesa em números:** cada estágio vale uns 4 guardas contra ataques de fera.
+- Morreu: a facção perde o dragão (aviso para os administradores).
+- Comandos de teste: `/lwe beasts expedition <vila>` (força uma expedição), `/lwe beasts egg <vila>` (dá um dragão de
+  fogo já chocado).
+- **Testado:** simulação (`DragonHoardTest`: ninho vazio, derrota de grupo fraco, ovo raro que choca e cresce,
+  expedição rara e só de vila forte, save) e com o Ice and Fire de verdade (`IafGameTests`: o dragão aparece domado e
+  em patrulha na vila, não assusta ninguém, ataca o inimigo no alarme e a morte dele é registrada).
+- **Não testado:** o dragão na guerra (ir até a vila atacada) e a ronda dele no jogo com o pack; o ataque em números da
+  tropa ainda não conta a força do dragão (isso exige mexer na guerra, da outra sessão).

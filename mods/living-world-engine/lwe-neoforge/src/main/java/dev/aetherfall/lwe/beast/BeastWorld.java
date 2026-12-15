@@ -120,6 +120,9 @@ public final class BeastWorld {
         this.rebuilder = new dev.aetherfall.lwe.build.Rebuilder(server, sim, threats, scheduler,
                 s -> !BeastConfig.rebuild() || encounters.containsKey(s.id()));
         sim.bus().subscribe(BeastEvents.Raided.class, e -> announce(e.raid()));
+        sim.bus().subscribe(BeastEvents.ExpeditionReturned.class, e -> announce(e.expedition()));
+        sim.bus().subscribe(BeastEvents.DragonHatched.class, e -> announceText("§6🐉§r O ovo de dragão de "
+                + sim.communities().settlement(e.settlement()).map(Settlement::name).orElse("?") + " chocou: a facção tem um dragão"));
         sim.bus().subscribe(BeastEvents.LairFound.class, e -> threats.book().lair(e.lair()).ifPresent(l ->
                 LivingWorld.LOG.info("Living World: 🐉 covil de {} registrado em {}, {}", Beasts.label(l.type, l.family),
                         Math.round(l.where.x()), Math.round(l.where.z()))));
@@ -201,6 +204,7 @@ public final class BeastWorld {
             ServerLevel level = server.getLevel(DimensionKeys.levelKey(s.center().dimension()));
             if (level == null) continue;
             look(level, s, now);
+            if (IceAndFireCompat.loaded()) threats.book().dragonOf(s.id()).ifPresent(d -> FactionDragons.tick(level, s, d, now));
         }
         return true;
     }
@@ -267,6 +271,19 @@ public final class BeastWorld {
         saved.setDirty();
     }
 
+    private void announceText(String text) {
+        LivingWorld.LOG.info("Living World: {}", text.replaceAll("§.", ""));
+        for (var p : server.getPlayerList().getPlayers())
+            if (server.getPlayerList().isOp(p.getGameProfile())) p.sendSystemMessage(Component.literal(text));
+    }
+
+    private void announce(ThreatBook.Expedition e) {
+        String what = e.fought() ? (e.won() ? "venceu o dragão do ninho" : "foi derrotada pelo dragão do ninho") : "achou o ninho vazio";
+        announceText("§6🐉§r A expedição de " + e.settlementName() + " (" + e.party() + " lutadores) " + what
+                + (e.dead() > 0 ? " · " + e.dead() + " mortos" : "") + (e.gold() > 0 ? " · " + e.gold() + " barras de ouro" : "")
+                + (e.egg() ? " · §etrouxe um ovo de dragão!§r" : ""));
+    }
+
     private void announce(ThreatBook.Raid r) {
         String what = Beasts.label(r.type(), r.family());
         StringBuilder sb = new StringBuilder("§6🐉§r ");
@@ -294,6 +311,16 @@ public final class BeastWorld {
     }
 
     void slain(LivingEntity beast, String family, Entity killer) {
+        // O dragão de uma facção morreu: ela perde o dragão.
+        for (var d : threats.book().dragons()) {
+            if (!d.dead && d.entity.filter(beast.getUUID()::equals).isPresent()) {
+                d.dead = true;
+                saved.setDirty();
+                String name = sim.communities().settlement(d.settlement).map(Settlement::name).orElse("?");
+                announceText("§6🐉§r O dragão de " + name + " morreu" + (killer != null ? " (" + killer.getName().getString() + ")" : ""));
+                return;
+            }
+        }
         if (beast instanceof net.minecraft.world.entity.TamableAnimal t && t.isTame()) return; // dragão de alguém
         ServerLevel level = (ServerLevel) beast.level();
         long now = level.getGameTime();
@@ -416,6 +443,10 @@ public final class BeastWorld {
                 .then(Commands.literal("beasts").executes(BeastWorld::list)
                         .then(Commands.literal("raid").then(Commands.argument("village", StringArgumentType.greedyString())
                                 .executes(BeastWorld::forceRaid)))
+                        .then(Commands.literal("expedition").then(Commands.argument("village", StringArgumentType.greedyString())
+                                .executes(BeastWorld::forceExpedition)))
+                        .then(Commands.literal("egg").then(Commands.argument("village", StringArgumentType.greedyString())
+                                .executes(BeastWorld::giveEgg)))
                         .then(Commands.literal("lair").then(Commands.argument("family", StringArgumentType.word())
                                 .suggests((c, b) -> net.minecraft.commands.SharedSuggestionProvider.suggest(
                                         dev.aetherfall.lwe.sim.threat.BeastKind.ALL.stream().map(dev.aetherfall.lwe.sim.threat.BeastKind::family), b))
@@ -459,6 +490,48 @@ public final class BeastWorld {
         w.saved.setDirty();
         LweServer.get().ifPresent(LweServer::markDirty);
         c.getSource().sendSuccess(() -> Component.literal("Ataque em números feito: " + r.dead() + " mortos, " + r.burned() + " construções"), true);
+        return 1;
+    }
+
+    private static Settlement village(BeastWorld w, CommandContext<CommandSourceStack> c) {
+        String name = StringArgumentType.getString(c, "village");
+        Settlement s = w.sim.communities().settlements().stream().filter(x -> x.name().equalsIgnoreCase(name)).findFirst().orElse(null);
+        if (s == null) c.getSource().sendFailure(Component.literal("Vila não encontrada: " + name));
+        return s;
+    }
+
+    /** Força uma expedição ao ninho de dragão conhecido mais perto (teste do administrador). */
+    private static int forceExpedition(CommandContext<CommandSourceStack> c) {
+        var w = get().orElse(null);
+        if (w == null) return 0;
+        Settlement s = village(w, c);
+        if (s == null) return 0;
+        var hoard = w.threats.book().lairs().stream().filter(l -> l.family.equals("dragon") && l.structure.isPresent())
+                .min(java.util.Comparator.comparingDouble(l -> l.where.horizontalDistance(s.center()))).orElse(null);
+        if (hoard == null) { c.getSource().sendFailure(Component.literal("Nenhum ninho de dragão conhecido")); return 0; }
+        java.util.List<dev.aetherfall.lwe.sim.persona.Persona> fighters = new java.util.ArrayList<>();
+        for (var p : w.sim.war().defenders(s)) if (w.sim.war().isFighter(p)) fighters.add(p);
+        if (fighters.isEmpty()) { c.getSource().sendFailure(Component.literal(s.name() + " não tem lutadores")); return 0; }
+        long now = c.getSource().getLevel().getGameTime();
+        var e = w.threats.expedition(s, hoard, fighters, now, new java.util.SplittableRandom(now));
+        w.saved.setDirty();
+        LweServer.get().ifPresent(LweServer::markDirty);
+        c.getSource().sendSuccess(() -> Component.literal("Expedição: " + (e.won() ? "vitória" : "derrota") + ", " + e.dead() + " mortos, "
+                + e.gold() + " ouro" + (e.egg() ? ", ovo!" : "")), true);
+        return 1;
+    }
+
+    /** Dá um ovo de dragão de fogo já chocado à vila (teste do administrador; no jogo normal só vem de expedição). */
+    private static int giveEgg(CommandContext<CommandSourceStack> c) {
+        var w = get().orElse(null);
+        if (w == null) return 0;
+        Settlement s = village(w, c);
+        if (s == null) return 0;
+        if (w.threats.book().dragonOf(s.id()).isPresent()) { c.getSource().sendFailure(Component.literal(s.name() + " já tem dragão")); return 0; }
+        long now = c.getSource().getLevel().getGameTime();
+        w.threats.giveDragon(s, "fire", "red", now, now);
+        w.saved.setDirty();
+        c.getSource().sendSuccess(() -> Component.literal(s.name() + " ganhou um dragão de fogo (comando de teste)"), true);
         return 1;
     }
 

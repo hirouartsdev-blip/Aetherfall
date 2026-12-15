@@ -40,8 +40,13 @@ public final class ThreatBook {
                 Codec.LONG.optionalFieldOf("seen", 0L).forGetter(l -> l.seen),
                 Codec.LONG.optionalFieldOf("last_raid", -1L).forGetter(l -> l.lastRaid),
                 Codec.INT.optionalFieldOf("raids", 0).forGetter(l -> l.raids),
-                Codec.BOOL.optionalFieldOf("cleared", false).forGetter(l -> l.cleared)
-        ).apply(i, Lair::new));
+                Codec.BOOL.optionalFieldOf("cleared", false).forGetter(l -> l.cleared),
+                Codec.LONG.optionalFieldOf("looted", -1L).forGetter(l -> l.looted)
+        ).apply(i, (id, fam, type, st, where, power, found, seen, lastRaid, raids, cleared, looted) -> {
+            Lair l = new Lair(id, fam, type, st, where, power, found, seen, lastRaid, raids, cleared);
+            l.looted = looted;
+            return l;
+        }));
 
         public final UUID id;
         public final String family;
@@ -53,6 +58,8 @@ public final class ThreatBook {
         public long seen, lastRaid;
         public int raids;
         public boolean cleared;
+        /** Quando uma expedição levou o tesouro (-1: nunca). */
+        public long looted = -1;
 
         public Lair(UUID id, String family, Optional<Key> type, Optional<Key> structure, Location where, float power, long found,
                     long seen, long lastRaid, int raids, boolean cleared) {
@@ -123,17 +130,79 @@ public final class ThreatBook {
         ).apply(i, Scar::new));
     }
 
+    /** Expedição de uma vila ao tesouro de um ninho de dragão. */
+    public record Expedition(long tick, UUID settlement, String settlementName, UUID lair, int party, boolean fought,
+                             boolean won, int dead, int gold, boolean egg) {
+        public static final Codec<Expedition> CODEC = RecordCodecBuilder.create(i -> i.group(
+                Codec.LONG.fieldOf("tick").forGetter(Expedition::tick),
+                Codecs.UUID_CODEC.fieldOf("settlement").forGetter(Expedition::settlement),
+                Codec.STRING.optionalFieldOf("name", "").forGetter(Expedition::settlementName),
+                Codecs.UUID_CODEC.fieldOf("lair").forGetter(Expedition::lair),
+                Codec.INT.optionalFieldOf("party", 0).forGetter(Expedition::party),
+                Codec.BOOL.optionalFieldOf("fought", false).forGetter(Expedition::fought),
+                Codec.BOOL.optionalFieldOf("won", false).forGetter(Expedition::won),
+                Codec.INT.optionalFieldOf("dead", 0).forGetter(Expedition::dead),
+                Codec.INT.optionalFieldOf("gold", 0).forGetter(Expedition::gold),
+                Codec.BOOL.optionalFieldOf("egg", false).forGetter(Expedition::egg)
+        ).apply(i, Expedition::new));
+    }
+
+    /**
+     * O dragão de uma facção (muito raro): começa como ovo trazido de um ninho, choca na vila e cresce. {@code entity}:
+     * o dragão de verdade no mundo, quando já existe (perto de jogador).
+     */
+    public static final class FactionDragon {
+        public static final Codec<FactionDragon> CODEC = RecordCodecBuilder.create(i -> i.group(
+                Codecs.UUID_CODEC.fieldOf("settlement").forGetter(d -> d.settlement),
+                Codec.STRING.fieldOf("variant").forGetter(d -> d.variant),
+                Codec.STRING.optionalFieldOf("color", "red").forGetter(d -> d.color),
+                Codec.LONG.fieldOf("since").forGetter(d -> d.since),
+                Codec.LONG.fieldOf("hatch").forGetter(d -> d.hatch),
+                Codecs.UUID_CODEC.optionalFieldOf("entity").forGetter(d -> d.entity),
+                Codec.BOOL.optionalFieldOf("dead", false).forGetter(d -> d.dead)
+        ).apply(i, (s, v, c, since, hatch, e, dead) -> {
+            FactionDragon d = new FactionDragon(s, v, c, since, hatch);
+            d.entity = e;
+            d.dead = dead;
+            return d;
+        }));
+
+        public final UUID settlement;
+        /** fire, ice ou lightning. */
+        public final String variant, color;
+        public final long since, hatch;
+        public Optional<UUID> entity = Optional.empty();
+        public boolean dead;
+
+        public FactionDragon(UUID settlement, String variant, String color, long since, long hatch) {
+            this.settlement = settlement; this.variant = variant; this.color = color; this.since = since; this.hatch = hatch;
+        }
+
+        public boolean hatched(long now) { return now >= hatch; }
+
+        /** Estágio (1 a 4): um a mais a cada {@link ThreatService#DRAGON_GROWTH_DAYS} dias depois de chocar. */
+        public int stage(long now) {
+            if (!hatched(now)) return 0;
+            long days = (now - hatch) / dev.aetherfall.lwe.sim.time.SimTime.TICKS_PER_DAY;
+            return (int) Math.min(4, 1 + days / ThreatService.DRAGON_GROWTH_DAYS);
+        }
+    }
+
     public static final Codec<ThreatBook> CODEC = RecordCodecBuilder.create(i -> i.group(
             Lair.CODEC.listOf().optionalFieldOf("lairs", List.of()).forGetter(b -> List.copyOf(b.lairs.values())),
             Raid.CODEC.listOf().optionalFieldOf("raids", List.of()).forGetter(b -> List.copyOf(b.raids)),
             Repair.CODEC.listOf().optionalFieldOf("repairs", List.of()).forGetter(b -> List.copyOf(b.repairs)),
-            Scar.CODEC.listOf().optionalFieldOf("scars", List.of()).forGetter(b -> List.copyOf(b.scars))
-    ).apply(i, (lairs, raids, repairs, scars) -> {
+            Scar.CODEC.listOf().optionalFieldOf("scars", List.of()).forGetter(b -> List.copyOf(b.scars)),
+            Expedition.CODEC.listOf().optionalFieldOf("expeditions", List.of()).forGetter(b -> List.copyOf(b.expeditions)),
+            FactionDragon.CODEC.listOf().optionalFieldOf("dragons", List.of()).forGetter(b -> List.copyOf(b.dragons))
+    ).apply(i, (lairs, raids, repairs, scars, exps, dragons) -> {
         ThreatBook b = new ThreatBook();
         lairs.forEach(l -> b.lairs.put(l.id, l));
         b.raids.addAll(raids);
         b.repairs.addAll(repairs);
         b.scars.addAll(scars);
+        b.expeditions.addAll(exps);
+        b.dragons.addAll(dragons);
         return b;
     }));
 
@@ -141,12 +210,27 @@ public final class ThreatBook {
     final List<Raid> raids = new ArrayList<>();
     final List<Repair> repairs = new ArrayList<>();
     final List<Scar> scars = new ArrayList<>();
+    final List<Expedition> expeditions = new ArrayList<>();
+    final List<FactionDragon> dragons = new ArrayList<>();
 
     public java.util.Collection<Lair> lairs() { return Collections.unmodifiableCollection(lairs.values()); }
     public Optional<Lair> lair(UUID id) { return Optional.ofNullable(lairs.get(id)); }
     public List<Raid> raids() { return Collections.unmodifiableList(raids); }
     public List<Repair> repairs() { return Collections.unmodifiableList(repairs); }
     public List<Scar> scars() { return Collections.unmodifiableList(scars); }
+    public List<Expedition> expeditions() { return Collections.unmodifiableList(expeditions); }
+    public List<FactionDragon> dragons() { return Collections.unmodifiableList(dragons); }
+
+    /** O dragão vivo (ou ovo) desta vila, se houver. */
+    public Optional<FactionDragon> dragonOf(UUID settlement) {
+        for (FactionDragon d : dragons) if (!d.dead && d.settlement.equals(settlement)) return Optional.of(d);
+        return Optional.empty();
+    }
+
+    void logExpedition(Expedition e) {
+        expeditions.add(e);
+        while (expeditions.size() > RAID_LOG) expeditions.remove(0);
+    }
 
     void log(Raid r) {
         raids.add(r);
