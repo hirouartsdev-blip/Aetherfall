@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "release_version": "0.2.0",
+  "profile": "C:\\Users\\Alan\\curseforge\\minecraft\\Instances\\Aetherfall 2.0",
+  "minecraft": "1.21.1",
+  "neoforge": "21.1.259",
+  "pack_format": 34,
+  "pack_name": "Aetherfall-Whimscape-Companion-0.2.0-mc1.21.1.zip",
+  "replace": {
+    "pack_name": "Aetherfall-Whimscape-Companion-0.1.0-mc1.21.1.zip",
+    "sha256": "9a51af39bd9f5955e7106420a05f702eb31dfaa879c1a36a59d5c653e6ee9901"
+  },
+  "description": "Aetherfall Companion 0.2.0 | Piromante + Criomante marfim. Cobertura parcial do Iron's.",
+  "coverage_note": "Atlas vestidos de Piromante e Criomante marfim do Iron's. Sem icones, capas ou dragoes novos.",
+  "assets": [
+    {
+      "id": "pyromancer",
+      "archive_path": "assets/irons_spellbooks/textures/models/armor/pyromancer.png",
+      "source": "generated/pyromancer-final.png",
+      "sha256": "85af70fd4abce1226832eb0e668402f0bd2e93b607a10746808c975447458389",
+      "size": [96, 96],
+      "approved": true,
+      "approval_note": "Preserve the previously approved and installed 0.1.0 Pyromancer bytes.",
+      "validation": {"kind": "preserve_installed"}
+    },
+    {
+      "id": "cryomancer-ivory",
+      "archive_path": "assets/irons_spellbooks/textures/models/armor/cryomancer.png",
+      "source": "generated/cryomancer-ivory-review.png",
+      "sha256": "29cd6fa773c094809f610f7e1e5457358d55e802d1c5354e9c934e9c5197fb71",
+      "size": [96, 96],
+      "approved": true,
+      "approval_note": "User approved the ivory proposal after rejecting the strong blue trial; exact original cutouts were explicitly authorized.",
+      "validation": {
+        "kind": "exact_alpha",
+        "original": "references/iron-cryomancer.png",
+        "original_sha256": "5ccc8d4f05fb1d684c7169923daa6f0b5e55d91c6665e5f960734ae08a5cbf8d",
+        "protected_rects": [[44, 8, 52, 16]]
+      }
+    }
+  ]
+}

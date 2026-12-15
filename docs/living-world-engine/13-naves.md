@@ -236,3 +236,75 @@ Carona para o jogador: basta subir no convés de uma nave das vilas. Ninguém ex
 
 - Nave no papel contra nave física: a lógica existe, mas o teste não foi feito.
 - Ida e volta completa da carga com entrega no segundo ponto: só a ida foi testada.
+
+## Ecossistema das naves sem o jogador (dez/2026, segunda rodada)
+
+### Leme maior
+
+O airship (e as variantes das facções) ganhou velas no leme: eram 8, agora são ~23, no mesmo plano. Os blocos a
+mais recebem a cor da facção. Curva medida: de ~0,6°/s para ~1,45°/s, com a mesma velocidade (~2,3 m/s); o círculo
+de curva caiu de ~400 para ~180 blocos de diâmetro. Nada de empurrão do mod: é a física do Aeronautics.
+
+### Limpeza
+
+- Montagem que falha depois de o modelo estar no mundo tira os blocos. Antes sobravam balões flutuando, que
+  confundiam outras naves na hora de ancorar.
+- Nave sem ninguém a bordo (tripulação morta ou toda em terra) e descarregada há 3 dias sai da lista. O casco
+  fica onde está, como destroço. Quem caiu volta a ser morador comum.
+- Só segura o chunk carregado quem ainda tem tripulante a bordo.
+
+### Sem jogador perto, tudo no papel
+
+- Alarme, combate e reabastecimento em andamento não impedem mais a nave de virar papel quando não há jogador
+  a 256 blocos. Antes, duas naves inimigas se viam e ficavam num ciclo sem fim de virar papel e voltar.
+- A nave no papel só volta ao mundo para lutar com uma nave física se houver jogador por perto.
+
+### Carvão e munição
+
+- No papel, com menos de 6 carvões (ou pouca bala, se tem canhão), a nave desvia para o porto amigo mais perto,
+  mesmo no meio de uma missão, e depois retoma.
+- Porto sem carvão: a nave espera atracada. Porto sem bala: segue sem.
+- Sem carvão longe de porto por um dia: a tripulação volta a pé para casa e vira notícia.
+- As vilas a partir do nível Vila guardam reserva para as naves (carvão e pedregulho) e fazem carvão vegetal
+  quando falta (sessão de economia, doc 20).
+
+### Guerra rara
+
+- A mesma vila só é saqueada por nave uma vez a cada 3 dias, e vila com menos de 5 moradores não é alvo.
+
+### Notícias
+
+Estaleiro, saque, carga entregue, mudança de moradores e nave perdida, derrubada, abandonada ou sem carvão viram
+notícia na crônica (`ShipNews` → `Chronicles`) e correm como boato até o jogador.
+
+### Teste longo (3 dias acelerados, sem jogador)
+
+Tick do servidor em ~1 ms; 8 saídas para atacar, 6 saques no papel, nenhuma nave encalhada depois da reserva
+de carvão. No mundo de teste há só uma vila Villager, então carga e mudança de moradores entre vilas amigas não
+aconteceram sozinhas.
+
+### Ainda falta
+
+- Teste de ida e volta do transporte de moradores entre duas vilas amigas (precisa de um mundo com duas).
+- Reiniciar o servidor no meio da descida pela corda (a lógica existe: quem estava na corda volta a bordo).
+- Nave no papel contra nave física, com jogador olhando.
+- Facções construindo Starter e Akis sozinhas (hoje o estaleiro só faz o airship da facção).
+- Nave sem munição: recuar ou abordar? (decisão do dono).
+- Barreira Arcana acompanhando a nave (depende de uma mudança no mod do dono; doc 20-feras-e-mana).
+
+### Silhueta das naves distantes (dez/2026)
+
+Antes a nave no papel aparecia no DH como duas caixas (balão e casco). Agora o servidor manda ao jogador, uma vez
+por modelo, a forma de verdade da nave (`ship/far/FarShapes`): todos os blocos do modelo com as cores da facção,
+os blocos a mais do layout e os canhões. O cliente (`client/FarShipsDh`) gira a forma no rumo da nave (de 5 em 5
+graus perto, 10 a meia distância, 22 no horizonte), amostra numa grade e junta vizinhos da mesma cor em caixas:
+
+| Distância | Detalhe |
+|---|---|
+| até 384 blocos | bloco a bloco |
+| até 1024 | células de 2 blocos |
+| além | células de 4 blocos |
+
+Entre um pacote e outro (2 s) a nave desliza em vez de pular. Volta ao mundo perto do jogador: tenta mais alturas e
+um pouco para os lados se o lugar estiver ocupado, espera 5 s entre tentativas e diz no log por que não conseguiu.
+Espectador não conta como jogador perto (a câmera de teste não monta naves), por isso de espectador se vê a silhueta.

@@ -1,0 +1,25 @@
+Compiled from "SourceFile"
+public class net.minecraft.server.packs.repository.PackRepository {
+  private final java.util.Set<net.minecraft.server.packs.repository.RepositorySource> sources;
+  private java.util.Map<java.lang.String, net.minecraft.server.packs.repository.Pack> available;
+  private java.util.List<net.minecraft.server.packs.repository.Pack> selected;
+  public net.minecraft.server.packs.repository.PackRepository(net.minecraft.server.packs.repository.RepositorySource...);
+  public static java.lang.String displayPackList(java.util.Collection<net.minecraft.server.packs.repository.Pack>);
+  public void reload();
+  private java.util.Map<java.lang.String, net.minecraft.server.packs.repository.Pack> discoverAvailable();
+  public void setSelected(java.util.Collection<java.lang.String>);
+  public boolean addPack(java.lang.String);
+  public boolean removePack(java.lang.String);
+  private java.util.List<net.minecraft.server.packs.repository.Pack> rebuildSelected(java.util.Collection<java.lang.String>);
+  private java.util.stream.Stream<net.minecraft.server.packs.repository.Pack> getAvailablePacks(java.util.Collection<java.lang.String>);
+  public java.util.Collection<java.lang.String> getAvailableIds();
+  public java.util.Collection<net.minecraft.server.packs.repository.Pack> getAvailablePacks();
+  public java.util.Collection<java.lang.String> getSelectedIds();
+  public net.minecraft.world.flag.FeatureFlagSet getRequestedFeatureFlags();
+  public java.util.Collection<net.minecraft.server.packs.repository.Pack> getSelectedPacks();
+  public net.minecraft.server.packs.repository.Pack getPack(java.lang.String);
+  public boolean isAvailable(java.lang.String);
+  public java.util.List<net.minecraft.server.packs.PackResources> openAllSelected();
+  private static void lambda$discoverAvailable$1(java.util.Map, net.minecraft.server.packs.repository.Pack);
+  private static java.lang.String lambda$displayPackList$0(net.minecraft.server.packs.repository.Pack);
+}

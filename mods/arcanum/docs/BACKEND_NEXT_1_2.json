@@ -1,0 +1,171 @@
+{
+  "status": "FROZEN_FOR_INTEGRATION",
+  "contract": "1.2",
+  "baselineContract": "1.1.1",
+  "baselineMod": "0.4.0",
+  "minecraft": "1.21.1",
+  "neoforge": "21.1.257",
+  "iron": "3.16.3",
+  "compilation": "compileJava jar sourcesJar --offline PASS 28s",
+  "testsExecuted": false,
+  "gameVerified": false,
+  "installableMod": false,
+  "coreOrProfileModified": false,
+  "dataSchema": 1,
+  "sourceCount": 17,
+  "deltaCount": 7,
+  "deltaSources": [
+    {
+      "path": "src/main/java/dev/arcanum/irons/tuning/CrushManaCost.java",
+      "bytes": 896,
+      "sha256": "394FC891F4A74CF5A47C5A70E8E8AA1E8A1C2A2022B5AB58EDC7531E8A11F0B1"
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/tuning/CrushTuning.java",
+      "bytes": 1206,
+      "sha256": "E326B561D02D0E392982075E15FB293E41D29A53EC59559CDCF75BD610C557C6"
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/tuning/HurricaneTuning.java",
+      "bytes": 866,
+      "sha256": "E8555FE44B76063B6946E92D3D2D5FD87FD040BA08FFB2ED928F81FD8304FE90"
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/tuning/TuningCastSnapshot.java",
+      "bytes": 3118,
+      "sha256": "06CB0B3FE4B64C5E7DCFE2CE8212B1893C6F622C2CD75F03C143192B90C3385B"
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/tuning/TuningCatalog.java",
+      "bytes": 4403,
+      "sha256": "B6E0C351FC32F6B116AC9262FCE03F12028E74F6CCCF55BD444DC00E2A3ADCE2"
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/tuning/TuningService.java",
+      "bytes": 19194,
+      "sha256": "25ADF236183EB599E9269B18A406EEDD7DEBF2BC9F39C2738538B0855B7DD80D"
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/tuning/TuningSpellAccess.java",
+      "bytes": 2580,
+      "sha256": "70EE662F4DF0EAE707CFA3EB1D202EDEFF9F91DAD00804BF6A3A9D0728B67C77"
+    }
+  ],
+  "files": [
+    {
+      "path": "docs/BACKEND_NEXT_HANDOFF.txt",
+      "bytes": 6505,
+      "sha256": "006A495BBA917CB7551D8FD38A083BD1AAF949536241A7FF469A504FBAF28DF7"
+    },
+    {
+      "path": "docs/NEXT_ICON_AUDIT.txt",
+      "bytes": 9178,
+      "sha256": "5E71189B52866085E811F2626CC9920F549B06E40E314987017D02A0AA7F7729"
+    },
+    {
+      "path": "docs/NEXT_SNAPSHOT_API.txt",
+      "bytes": 1496,
+      "sha256": "522AFEB57827C94C9D548C4968C28039060E69F210D25D82FF72EDE52F28BFCC"
+    },
+    {
+      "path": "docs/NEXT_TUNING_COSTS.txt",
+      "bytes": 3251,
+      "sha256": "B450BC1E20FE296795443EECFC60288AA92551579C51527D14D95A8568F083FC"
+    },
+    {
+      "path": "libs/arcanum_irons_tuning-0.2.0-backend-next1-sources.jar",
+      "bytes": 22305,
+      "sha256": "C5630FA0E1827AEAEF44DC024B493E053B19DAC962A06AEB56D7764CDBB5418F"
+    },
+    {
+      "path": "libs/arcanum_irons_tuning-0.2.0-backend-next1.jar",
+      "bytes": 57732,
+      "sha256": "E21F28944774B9FDFF8B08F9F5D2C058018489E357037F01F6B7162229E3566A"
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/tuning/ArcanumTuningComponents.java",
+      "bytes": 1197,
+      "sha256": "CF05616AA827DCE0A5A37E522CBC03971C98AE76B37FE9174E65502A339DC8F1"
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/tuning/BookSpellTuning.java",
+      "bytes": 6755,
+      "sha256": "238DFCFC0BC5E7B0ED80349E29F53BF240086FA380FB84BEDAFD852256D88676"
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/tuning/CrushManaCost.java",
+      "bytes": 896,
+      "sha256": "394FC891F4A74CF5A47C5A70E8E8AA1E8A1C2A2022B5AB58EDC7531E8A11F0B1"
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/tuning/CrushTuning.java",
+      "bytes": 1206,
+      "sha256": "E326B561D02D0E392982075E15FB293E41D29A53EC59559CDCF75BD610C557C6"
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/tuning/FireballManaCost.java",
+      "bytes": 1100,
+      "sha256": "E51199FEDE9592F69B82E1BF2E7B068FC2BCA129080F80FE93F173DDADB9D719"
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/tuning/FireballTuning.java",
+      "bytes": 2591,
+      "sha256": "AE2A60872C72C82F50F932BA2249C3F8D8B7B9E2D04F042F1399B98AF16086BA"
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/tuning/HurricaneTuning.java",
+      "bytes": 866,
+      "sha256": "E8555FE44B76063B6946E92D3D2D5FD87FD040BA08FFB2ED928F81FD8304FE90"
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/tuning/IronManaCostContext.java",
+      "bytes": 3350,
+      "sha256": "3192BE9ED32A8B87272D8AEDCFBC59EA2503FF5D9F8A172959228F948157DFFB"
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/tuning/SpellParameters.java",
+      "bytes": 4179,
+      "sha256": "68D44960631CFC690D09AE2DC57384DD36253EC12FC72BA7AA6A3E62394F6342"
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/tuning/TuningBackend.java",
+      "bytes": 930,
+      "sha256": "EB40A28C8D1C44EB015399D90B0CB37ED367E02E52107570BD674871DE9A853D"
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/tuning/TuningCastSnapshot.java",
+      "bytes": 3118,
+      "sha256": "06CB0B3FE4B64C5E7DCFE2CE8212B1893C6F622C2CD75F03C143192B90C3385B"
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/tuning/TuningCatalog.java",
+      "bytes": 4403,
+      "sha256": "B6E0C351FC32F6B116AC9262FCE03F12028E74F6CCCF55BD444DC00E2A3ADCE2"
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/tuning/TuningNetwork.java",
+      "bytes": 2537,
+      "sha256": "8AE750B3C37B0FCE0326FC0C5C1A963065CF60AB531B7B684392A3A58E35FC83"
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/tuning/TuningRequestPayload.java",
+      "bytes": 2029,
+      "sha256": "E92BE32CCEAFB596303B96E3582629B6CB40F2ED381B44B7B78A3C4D895692F1"
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/tuning/TuningService.java",
+      "bytes": 19194,
+      "sha256": "25ADF236183EB599E9269B18A406EEDD7DEBF2BC9F39C2738538B0855B7DD80D"
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/tuning/TuningSpellAccess.java",
+      "bytes": 2580,
+      "sha256": "70EE662F4DF0EAE707CFA3EB1D202EDEFF9F91DAD00804BF6A3A9D0728B67C77"
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/tuning/TuningStatePayload.java",
+      "bytes": 4852,
+      "sha256": "8FCF39D2BBEC6E1D48FBAF1E69D9E5EEB0DD712C46311DBD50BF2AD6263233C3"
+    }
+  ]
+}

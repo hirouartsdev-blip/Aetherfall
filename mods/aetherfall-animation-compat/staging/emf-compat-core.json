@@ -1,0 +1,177 @@
+{
+  "project": {
+    "client_side": "required",
+    "server_side": "unsupported",
+    "game_versions": [
+      "1.20.1",
+      "1.21.1",
+      "1.21.4",
+      "1.21.11",
+      "26.1.2",
+      "26.2",
+      "26.3"
+    ],
+    "environment": [
+      "client_only",
+      "client_only_server_optional"
+    ],
+    "id": "hbGct5uU",
+    "slug": "emf-compat-core",
+    "project_type": "mod",
+    "team": "22tixqUC",
+    "organization": null,
+    "title": "EMF Compat: Core",
+    "description": "Shared framework for the EMF Compat family.",
+    "body": "# EMF Compat: Core\n\nA shared client-side library that lets all **EMF Compat** addons fix animation conflicts with **[Entity Model Features](https://modrinth.com/mod/entity-model-features)**.\n\nThis mod does not add visible gameplay features on its own, but it is **required** by every EMF Compat addon.\n\n## What it does\n\nWhen another mod plays its own player animation \u2014 such as Create's Skyhook, Better Combat attacks or Carry On carrying \u2014 the addon captures the current body, arms or head pose before EMF overrides it, then restores that pose so the external animation stays visible instead of being replaced by the resource-pack animation.\n\n## Features\n\n- Required shared library for all EMF Compat addons.\n- Lets addon animations show correctly on animated EMF player models.\n- Handles pose capture and restore behind the scenes.\n- Keeps first-person and third-person poses consistent.\n- Poses blend smoothly into your resource pack's animation instead of snapping to it in one frame. Armour follows the blend.\n- Fixes crouching while a mod animates the player \u2014 no more sinking into the ground or jumping up with every attack from a crouch.\n- Keeps your pack animating while another mod plays an animation through Player Animation Library, instead of freezing the whole model.\n- One settings screen for every addon, with a global compatibility switch, smooth pose transitions and a crouch fix.\n- Shared support for the foot placement and hand contacts used by Touch'n Motion.\n\n## Settings\n\nAll addons share one settings screen, with a tab per addon: **Mods \u2192 EMF Compat Core \u2192 Config**.\n\nEach installed addon also has a **Config** button in its own mod-list entry. It opens this shared screen directly on that addon's tab; **Done** returns to the mod list. Fabric requires Mod Menu to show the buttons; Forge and NeoForge use their built-in mod lists.\n\nSettings and addon tabs scroll with the mouse wheel. Click a category heading to fold or unfold it; child options appear under their parent. Numeric options use fixed steps. Hover over an option to read its description, and use **Reset** to restore the selected tab's defaults. Changes apply without restarting the game.\n\nThe **Core** tab controls **EMF compatibility**, **Smooth pose transitions** and **Crouch fix**. The global compatibility switch disables all installed addons while keeping their individual settings.\n\n## Projects\n\n- **[Touch'n Motion](https://modrinth.com/mod/touch-and-motion)**\n- **[EMF Compat: Not Enough Animations](https://modrinth.com/project/emf-compat-not-enough-animations)**\n- **[EMF Compat: Create](https://modrinth.com/project/emf-compat-create)**\n- **[EMF Compat: Better Combat](https://modrinth.com/project/emf-compat-better-combat)**\n- **[EMF Compat: Carry On](https://modrinth.com/project/emf-compat-carry-on)**\n- **[EMF Compat: Immersive Melodies](https://modrinth.com/project/emf-compat-immersive-melodies)**\n- **[EMF Compat: Quark](https://modrinth.com/project/emf-compat-quark)**\n- **[EMF Compat: Supplementaries](https://modrinth.com/project/emf-compat-supplementaries)**\n- **[EMF Compat: Exposure](https://modrinth.com/project/emf-compat-exposure)**\n- **[EMF Compat: Gliders](https://modrinth.com/project/emf-compat-gliders)**\n- **[EMF Compat: Iron's Spells 'n Spellbooks](https://modrinth.com/project/emf-compat-irons-spells-n-spellbooks)**\n- **[EMF Compat: TACZ](https://modrinth.com/project/emf-compat-tacz)**\n- **[EMF Compat: Take a Seat](https://modrinth.com/project/emf-compat-take-a-seat)**\n- **[EMF Compat: WATUT](https://modrinth.com/project/emf-compat-watut)**\n- **[EMF Compat: Parcool](https://modrinth.com/project/emf-compat-parcool)** Currently unavailable\n- **[EMF Compat: Hackers 'n Slashers](https://modrinth.com/project/emf-compat-hackers-n-slashers)** Currently unavailable\n\n<details>\n<summary>Spoiler</summary>\n\n\n![Supplementaries](https://github.com/victorkozhokin/emf-compat/blob/main/resources/previews/supplementaries.webp?raw=true)\n![Carry On](https://github.com/victorkozhokin/emf-compat/blob/main/resources/previews/carry-on.webp?raw=true)\n![Better Combat](https://github.com/victorkozhokin/emf-compat/blob/main/resources/previews/better-combat.webp?raw=true)\n![Quark](https://github.com/victorkozhokin/emf-compat/blob/main/resources/previews/quark.webp?raw=true)\n![Immersive Melodies](https://github.com/victorkozhokin/emf-compat/blob/main/resources/previews/immersive-melodies.webp?raw=true)\n![Exposure](https://github.com/victorkozhokin/emf-compat/blob/main/resources/previews/exposure.webp?raw=true)\n![Gliders](https://github.com/victorkozhokin/emf-compat/blob/main/resources/previews/gliders.webp?raw=true)\n![Iron's Spells 'n Spellbooks](https://github.com/victorkozhokin/emf-compat/blob/main/resources/previews/irons-spells-n-spellbooks.webp?raw=true)\n![TACZ](https://github.com/victorkozhokin/emf-compat/blob/main/resources/previews/tacz.webp?raw=true)\n![Take a Seat](https://github.com/victorkozhokin/emf-compat/blob/main/resources/previews/take-a-seat.webp?raw=true)\n![WATUT](https://github.com/victorkozhokin/emf-compat/blob/main/resources/previews/watut.webp?raw=true)\n![Parcool](https://github.com/victorkozhokin/emf-compat/blob/main/resources/previews/parcool.webp?raw=true)\n![Hackers 'n Slashers](https://github.com/victorkozhokin/emf-compat/blob/main/resources/previews/hackers-and-slashers.webp?raw=true)\n\n</details>\n\n\nenjoy ^_^",
+    "body_url": null,
+    "published": "2026-06-26T11:17:56.460865Z",
+    "updated": "2026-10-16T10:15:23.324888Z",
+    "approved": "2026-07-14T05:42:23.005933Z",
+    "queued": "2026-07-08T12:39:16.995900Z",
+    "status": "approved",
+    "requested_status": "unlisted",
+    "moderator_message": null,
+    "license": {
+      "id": "GPL-3.0-only",
+      "name": "GNU General Public License v3.0 only",
+      "url": null
+    },
+    "downloads": 368967,
+    "followers": 34,
+    "categories": [
+      "adventure",
+      "equipment",
+      "utility"
+    ],
+    "additional_categories": [],
+    "loaders": [
+      "fabric",
+      "forge",
+      "neoforge"
+    ],
+    "versions": [
+      "jWaa9INz",
+      "CUK5ghkA",
+      "UaiSTJP9",
+      "s38Gq6j6",
+      "R0DlrBLH",
+      "kZd8KyQn",
+      "ZvJGvnY2",
+      "LBW08j6f",
+      "G5ovSmKR",
+      "NgouyWVM",
+      "GhfirkWu",
+      "dnDIjXa9",
+      "lyc9fKDy",
+      "ES6z1yza",
+      "pVTy6Mmu",
+      "SaAywS9h",
+      "joopyoeI",
+      "NtMFNtym",
+      "KykK4z7s",
+      "FAdUr0PG",
+      "4ZgQFXvx",
+      "XXmcSeUj",
+      "Fs50sOQx",
+      "31At82lp",
+      "4ExN6hdf",
+      "wu5LmVV7",
+      "tHLGuzJX",
+      "tbhYJYyf",
+      "esEPP7KY",
+      "wxNK1GNs",
+      "T6xtaBDl",
+      "C57Sbrh2",
+      "OpiGqrgm",
+      "DXWdVUzD",
+      "PHzUNokt",
+      "KenE2i4P",
+      "A2fzZsmG",
+      "qYwGArCu",
+      "E1TofUOF",
+      "spJAoFXi",
+      "6NBf50qF",
+      "O02HXwIg",
+      "ai1LOVRO",
+      "mRrSXdxZ",
+      "HrJcHI6E",
+      "rpZfoieQ",
+      "Qt2nJ3jp",
+      "oOuwcnpx"
+    ],
+    "icon_url": "https://cdn.modrinth.com/data/hbGct5uU/e7956dddcb266c091c03b04435edd8f9bd80581f_96.webp",
+    "raw_icon_url": "https://cdn.modrinth.com/data/hbGct5uU/e7956dddcb266c091c03b04435edd8f9bd80581f.png",
+    "issues_url": "https://github.com/victorkozhokin/emf-compat/issues",
+    "source_url": "https://github.com/victorkozhokin/emf-compat",
+    "wiki_url": null,
+    "discord_url": "https://discord.gg/XK8czQHXZp",
+    "donation_urls": [],
+    "gallery": [
+      {
+        "url": "https://cdn.modrinth.com/data/hbGct5uU/images/b8151eb1d205dc570e92d50a3ee0e73bdff6a5cb_350.webp",
+        "raw_url": "https://cdn.modrinth.com/data/hbGct5uU/images/b8151eb1d205dc570e92d50a3ee0e73bdff6a5cb.png",
+        "featured": true,
+        "title": null,
+        "description": null,
+        "created": "2026-06-26T14:55:15.047891Z",
+        "ordering": 0
+      },
+      {
+        "url": "https://cdn.modrinth.com/data/hbGct5uU/images/cdd5219895c5e37bd9c138b6da53b65cb3c3e6f2_350.webp",
+        "raw_url": "https://cdn.modrinth.com/data/hbGct5uU/images/cdd5219895c5e37bd9c138b6da53b65cb3c3e6f2.png",
+        "featured": false,
+        "title": "Core and Addons",
+        "description": null,
+        "created": "2026-06-26T14:25:06.077537Z",
+        "ordering": 0
+      }
+    ],
+    "color": 15987699,
+    "thread_id": "kdXu55x9",
+    "monetization_status": "monetized"
+  },
+  "version": {
+    "game_versions": [
+      "1.21.1"
+    ],
+    "loaders": [
+      "neoforge"
+    ],
+    "environment": "client_only",
+    "id": "ai1LOVRO",
+    "project_id": "hbGct5uU",
+    "author_id": "67IqoWkO",
+    "featured": false,
+    "name": "EMF Compat: Core 2.3.2",
+    "version_number": "2.3.2",
+    "changelog": "- An error in this mod while posing a player no longer makes EMF stop animating that player's model for the rest of the session - the pose is skipped for that frame and the error is logged once",
+    "changelog_url": null,
+    "date_published": "2026-10-16T10:15:00.031605Z",
+    "downloads": 1136,
+    "version_type": "release",
+    "status": "listed",
+    "requested_status": null,
+    "files": [
+      {
+        "id": "KaQZblRC",
+        "hashes": {
+          "sha1": "67e4a92e2df2a2b86a655cfc081d971a81f5a9f8",
+          "sha512": "e0d264dd700380b9a17103fa023f76e9210ca818af1dd6bf20b48d2998324392a369c0ffd5ed131a249805555679ec8741e8c2d547ddc169d1fb33d2a7b51675"
+        },
+        "url": "https://cdn.modrinth.com/data/hbGct5uU/versions/ai1LOVRO/emf_compat_core_neoforge_1.21.1_2.3.2.jar",
+        "filename": "emf_compat_core_neoforge_1.21.1_2.3.2.jar",
+        "primary": true,
+        "size": 174702,
+        "file_type": null
+      }
+    ],
+    "dependencies": [
+      {
+        "version_id": null,
+        "project_id": "4I1XuqiY",
+        "file_name": null,
+        "dependency_type": "required"
+      }
+    ]
+  }
+}

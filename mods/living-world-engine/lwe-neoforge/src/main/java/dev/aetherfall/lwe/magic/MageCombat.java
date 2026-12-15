@@ -47,6 +47,8 @@ public final class MageCombat {
         long summonedAt = -100000;
         boolean casting;
         @Nullable LivingEntity castTarget;
+        /** Mana do mago (9.1): cada magia gasta; sem mana, recua e descansa. */
+        public final dev.aetherfall.lwe.sim.magic.ManaPool mana = new dev.aetherfall.lwe.sim.magic.ManaPool();
     }
 
     public static boolean isMage(CivilianBody b) {
@@ -58,6 +60,20 @@ public final class MageCombat {
         State st = b.mageState();
         Spellcaster caster = Spellcaster.get();
         LivingEntity target = b.getTarget();
+        if (b.tickCount % 20 == 0) regen(b, st, sim);
+        // Esgotado: larga a luta, recua para longe do inimigo e só volta com metade da mana.
+        if (st.mana.exhausted() && !st.casting) {
+            if (target != null) {
+                if (b.tickCount % 10 == 0 && !b.onDuty()) {
+                    Vec3 away = b.position().subtract(target.position()).multiply(1, 0, 1);
+                    if (away.lengthSqr() < 1e-3) away = new Vec3(1, 0, 0);
+                    away = away.normalize().scale(10);
+                    b.getNavigation().moveTo(b.getX() + away.x, b.getY(), b.getZ() + away.z, 1.15);
+                }
+                b.dropTarget();
+            }
+            return;
+        }
         if (st.casting) {
             if (target != null && !target.isAlive()) target = null;
             st.casting = caster.tick(b, level, st.castTarget == b ? b : target);
@@ -86,7 +102,18 @@ public final class MageCombat {
         List<SpellInfo> known = new ArrayList<>(magic.usable(p));
         boolean builtin = magic.catalog().isEmpty();
         if (builtin) known.addAll(PotionCaster.builtin());
-        SpellInfo pick = choose(b, st, known, target, now, ship != null);
+        // Só o que cabe na mana. Nada cabe: esgotou.
+        Circle c0 = circle;
+        List<SpellInfo> affordable = new ArrayList<>();
+        for (SpellInfo s : known) {
+            int l = builtin ? 1 + circle.ordinal() / 2 : magic.levelOf(p, s);
+            if (st.mana.canPay(c0, caster.manaCost(s, l))) affordable.add(s);
+        }
+        if (affordable.isEmpty() && !known.isEmpty()) {
+            if (st.mana.exhaust()) exhausted(b, level);
+            return;
+        }
+        SpellInfo pick = choose(b, st, affordable, target, now, ship != null);
         if (pick == null) return;
         if (pick.role() == Role.ATTACK && ship != null
                 && ShipLine.blockedByOwn(level, b.getEyePosition(), target.getEyePosition(), ship)) return;
@@ -96,6 +123,7 @@ public final class MageCombat {
             st.ready.put(pick.id(), now + 40); // não deu agora (alvo fora do alcance da magia): tenta outra
             return;
         }
+        st.mana.pay(circle, caster.manaCost(pick, lvl));
         dev.aetherfall.lwe.LivingWorld.LOG.debug("Living World: {} lança {} em {} a {} blocos{}", b.getName().getString(), pick.id(),
                 aim.getName().getString(), Math.round(d), ship != null ? " (a bordo)" : "");
         st.casting = !builtin && dev.aetherfall.lwe.magic.Spellcaster.get() != null && b.isCastingSpell();
@@ -104,6 +132,28 @@ public final class MageCombat {
         st.next = now + GAP[Math.min(GAP.length - 1, circle.ordinal())];
         if (pick.role() == Role.SUMMON) st.summonedAt = now;
         magic.practice(p);
+    }
+
+    /** A mana volta a cada segundo: devagar em luta, mais rápido em paz, mais ainda dormindo. */
+    static void regen(CivilianBody b, State st, WorldSim sim) {
+        Persona p = b.persona().orElse(null);
+        if (p == null) return;
+        var rest = b.getTarget() != null || st.casting ? dev.aetherfall.lwe.sim.magic.ManaPool.Rest.FIGHTING
+                : b.activity().filter(a -> a == dev.aetherfall.lwe.sim.life.Activity.SLEEP).isPresent()
+                ? dev.aetherfall.lwe.sim.magic.ManaPool.Rest.SLEEPING : dev.aetherfall.lwe.sim.magic.ManaPool.Rest.AWAKE;
+        boolean was = st.mana.exhausted();
+        st.mana.tick(sim.magic().circle(p), rest, 1f);
+        if (was && !st.mana.exhausted())
+            dev.aetherfall.lwe.LivingWorld.LOG.debug("Living World: {} recuperou a mana", b.getName().getString());
+    }
+
+    /** Sinal de cansaço: fumacinha e respiração pesada. */
+    static void exhausted(CivilianBody b, ServerLevel level) {
+        level.sendParticles(net.minecraft.core.particles.ParticleTypes.SMOKE, b.getX(), b.getEyeY(), b.getZ(), 12, 0.3, 0.3, 0.3, 0.01);
+        level.playSound(null, b.getX(), b.getY(), b.getZ(), net.minecraft.sounds.SoundEvents.PLAYER_BREATH,
+                b.getSoundSource(), 1f, 0.8f);
+        b.dropTarget();
+        dev.aetherfall.lwe.LivingWorld.LOG.debug("Living World: {} ficou sem mana e recua", b.getName().getString());
     }
 
     @Nullable

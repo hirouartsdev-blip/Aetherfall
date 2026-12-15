@@ -1,0 +1,88 @@
+Compiled from "SyncManaPacket.java"
+public class io.redspace.ironsspellbooks.network.SyncManaPacket implements net.minecraft.network.protocol.common.custom.CustomPacketPayload {
+  private int playerMana;
+
+  private io.redspace.ironsspellbooks.api.magic.MagicData playerMagicData;
+
+  public static final net.minecraft.network.protocol.common.custom.CustomPacketPayload$Type<io.redspace.ironsspellbooks.network.SyncManaPacket> TYPE;
+
+  public static final net.minecraft.network.codec.StreamCodec<net.minecraft.network.RegistryFriendlyByteBuf, io.redspace.ironsspellbooks.network.SyncManaPacket> STREAM_CODEC;
+
+  public io.redspace.ironsspellbooks.network.SyncManaPacket(io.redspace.ironsspellbooks.api.magic.MagicData);
+    Code:
+       0: aload_0
+       1: invokespecial #1                  // Method java/lang/Object."<init>":()V
+       4: aload_0
+       5: iconst_0
+       6: putfield      #7                  // Field playerMana:I
+       9: aload_0
+      10: aconst_null
+      11: putfield      #13                 // Field playerMagicData:Lio/redspace/ironsspellbooks/api/magic/MagicData;
+      14: aload_0
+      15: aload_1
+      16: putfield      #13                 // Field playerMagicData:Lio/redspace/ironsspellbooks/api/magic/MagicData;
+      19: return
+
+  public io.redspace.ironsspellbooks.network.SyncManaPacket(net.minecraft.network.FriendlyByteBuf);
+    Code:
+       0: aload_0
+       1: invokespecial #1                  // Method java/lang/Object."<init>":()V
+       4: aload_0
+       5: iconst_0
+       6: putfield      #7                  // Field playerMana:I
+       9: aload_0
+      10: aconst_null
+      11: putfield      #13                 // Field playerMagicData:Lio/redspace/ironsspellbooks/api/magic/MagicData;
+      14: aload_0
+      15: aload_1
+      16: invokevirtual #17                 // Method net/minecraft/network/FriendlyByteBuf.readInt:()I
+      19: putfield      #7                  // Field playerMana:I
+      22: return
+
+  public void write(net.minecraft.network.FriendlyByteBuf);
+    Code:
+       0: aload_1
+       1: aload_0
+       2: getfield      #13                 // Field playerMagicData:Lio/redspace/ironsspellbooks/api/magic/MagicData;
+       5: invokevirtual #23                 // Method io/redspace/ironsspellbooks/api/magic/MagicData.getMana:()F
+       8: f2i
+       9: invokevirtual #29                 // Method net/minecraft/network/FriendlyByteBuf.writeInt:(I)Lnet/minecraft/network/FriendlyByteBuf;
+      12: pop
+      13: return
+
+  public static void handle(io.redspace.ironsspellbooks.network.SyncManaPacket, net.neoforged.neoforge.network.handling.IPayloadContext);
+    Code:
+       0: aload_1
+       1: aload_0
+       2: invokedynamic #33,  0             // InvokeDynamic #0:run:(Lio/redspace/ironsspellbooks/network/SyncManaPacket;)Ljava/lang/Runnable;
+       7: invokeinterface #37,  2           // InterfaceMethod net/neoforged/neoforge/network/handling/IPayloadContext.enqueueWork:(Ljava/lang/Runnable;)Ljava/util/concurrent/CompletableFuture;
+      12: pop
+      13: return
+
+  public net.minecraft.network.protocol.common.custom.CustomPacketPayload$Type<? extends net.minecraft.network.protocol.common.custom.CustomPacketPayload> type();
+    Code:
+       0: getstatic     #43                 // Field TYPE:Lnet/minecraft/network/protocol/common/custom/CustomPacketPayload$Type;
+       3: areturn
+
+  private static void lambda$handle$0(io.redspace.ironsspellbooks.network.SyncManaPacket);
+    Code:
+       0: aload_0
+       1: getfield      #7                  // Field playerMana:I
+       4: invokestatic  #47                 // Method io/redspace/ironsspellbooks/player/ClientMagicData.setMana:(I)V
+       7: return
+
+  static {};
+    Code:
+       0: new           #53                 // class net/minecraft/network/protocol/common/custom/CustomPacketPayload$Type
+       3: dup
+       4: ldc           #57                 // String irons_spellbooks
+       6: ldc           #59                 // String sync_mana
+       8: invokestatic  #61                 // Method net/minecraft/resources/ResourceLocation.fromNamespaceAndPath:(Ljava/lang/String;Ljava/lang/String;)Lnet/minecraft/resources/ResourceLocation;
+      11: invokespecial #67                 // Method net/minecraft/network/protocol/common/custom/CustomPacketPayload$Type."<init>":(Lnet/minecraft/resources/ResourceLocation;)V
+      14: putstatic     #43                 // Field TYPE:Lnet/minecraft/network/protocol/common/custom/CustomPacketPayload$Type;
+      17: invokedynamic #70,  0             // InvokeDynamic #1:encode:()Lnet/minecraft/network/codec/StreamMemberEncoder;
+      22: invokedynamic #74,  0             // InvokeDynamic #2:decode:()Lnet/minecraft/network/codec/StreamDecoder;
+      27: invokestatic  #78                 // InterfaceMethod net/minecraft/network/protocol/common/custom/CustomPacketPayload.codec:(Lnet/minecraft/network/codec/StreamMemberEncoder;Lnet/minecraft/network/codec/StreamDecoder;)Lnet/minecraft/network/codec/StreamCodec;
+      30: putstatic     #84                 // Field STREAM_CODEC:Lnet/minecraft/network/codec/StreamCodec;
+      33: return
+}

@@ -1,0 +1,43 @@
+{
+  "id": "arcanum_visual_bridge:schools_root",
+  "bonuses": [
+    {
+      "amount": 10,
+      "id": "arcanum_visual_bridge:schools_root",
+      "operation": 0,
+      "attribute": "irons_spellbooks:max_mana",
+      "type": "skilltree:attribute"
+    }
+  ],
+  "requirements": [
+    {
+      "logic": "AT_LEAST",
+      "required_value": 1,
+      "value_provider": {
+        "type": "skilltree:attribute_value",
+        "attribute": "arcanum_visual_bridge:mana_access"
+      },
+      "type": "skilltree:numeric_value"
+    }
+  ],
+  "directConnections": [],
+  "longConnections": [],
+  "oneWayConnections": [],
+  "tags": [
+    "arcanum_mana_required"
+  ],
+  "backgroundTexture": "skilltree:textures/icons/background/class.png",
+  "iconTexture": "minecraft:textures/item/enchanted_book.png",
+  "borderTexture": "skilltree:textures/tooltip/lesser.png",
+  "positionX": 0,
+  "positionY": 0,
+  "buttonSize": 24,
+  "titleColor": "9CABEB",
+  "isStartingPoint": true,
+  "isAlwaysStartingPoint": false,
+  "description": [
+    {
+      "translate": "arcanum_visual_bridge:schools_root.description"
+    }
+  ]
+}

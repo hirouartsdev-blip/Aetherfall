@@ -1,0 +1,41 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="All Rights Reserved"
+[[mods]]
+modId="aetherfall_mana"
+version="${version}"
+displayName="Aetherfall Mana Economy"
+authors="Alan"
+description="Real-time and offline mana economy for Aetherfall."
+[[mixins]]
+config="aetherfall_mana.mixins.json"
+[[dependencies.aetherfall_mana]]
+modId="minecraft"
+type="required"
+versionRange="[1.21.1,1.21.2)"
+ordering="NONE"
+side="BOTH"
+[[dependencies.aetherfall_mana]]
+modId="neoforge"
+type="required"
+versionRange="[21.1.259,)"
+ordering="NONE"
+side="BOTH"
+[[dependencies.aetherfall_mana]]
+modId="irons_spellbooks"
+type="required"
+versionRange="[1.21.1-3.16.3,1.21.1-3.16.4)"
+ordering="AFTER"
+side="BOTH"
+[[dependencies.aetherfall_mana]]
+modId="arcanum"
+type="required"
+versionRange="[1.21.1-0.4.18,1.21.1-0.4.19)"
+ordering="AFTER"
+side="BOTH"
+[[dependencies.aetherfall_mana]]
+modId="arcane_ward"
+type="required"
+versionRange="[1.21.1-0.4.0,1.21.1-0.4.1)"
+ordering="AFTER"
+side="BOTH"

@@ -1,0 +1,61 @@
+{
+  "instance": "C:\\Users\\Alan\\curseforge\\minecraft\\Instances\\Aetherfall 2.0",
+  "backup": "C:\\Users\\Alan\\curseforge\\minecraft\\Instances\\Aetherfall 2.0\\animation-compat-backups\\20261016-185717",
+  "installed_at": "20261016-185717",
+  "minecraft": "1.21.1",
+  "loader": "neoforge-21.1.259",
+  "artifacts": [
+    {
+      "mod_id": "emf_compat_core",
+      "version": "2.3.2",
+      "file": "emf_compat_core_neoforge_1.21.1_2.3.2.jar",
+      "modrinth_version_id": "ai1LOVRO",
+      "url": "https://cdn.modrinth.com/data/hbGct5uU/versions/ai1LOVRO/emf_compat_core_neoforge_1.21.1_2.3.2.jar",
+      "sha512": "e0d264dd700380b9a17103fa023f76e9210ca818af1dd6bf20b48d2998324392a369c0ffd5ed131a249805555679ec8741e8c2d547ddc169d1fb33d2a7b51675",
+      "sha256": "7fbf5a1f7fc65c8adc29092aa08e212c4a43c6ff82d92af99f90f0066914e951"
+    },
+    {
+      "mod_id": "emf_compat_better_combat",
+      "version": "2.1.1",
+      "file": "emf_compat_better_combat_neoforge_1.21.1_2.1.1.jar",
+      "modrinth_version_id": "XMKvaKv8",
+      "url": "https://cdn.modrinth.com/data/Smytm33T/versions/XMKvaKv8/emf_compat_better_combat_neoforge_1.21.1_2.1.1.jar",
+      "sha512": "2f1c25748e799ca567756275a4eaa5fedf4c302aa335409d67b9bc0f2c4659ff635e9518bb403b16280f55a062072070da5b030450c501a3f5f5c762f18fc156",
+      "sha256": "b54ce18519cf05f6f4232729e23ca6ef3dda9963e2076b3b02ccbcba1089062d"
+    }
+  ],
+  "changes": [
+    {
+      "path": "config/emf_compat.json",
+      "sha256": "6417a3541d33f93669ee9db486de3818642d11b774586ee4d5ca16bf841e90d5",
+      "previously_existed": false
+    },
+    {
+      "path": "config/bettercombat/client.json5",
+      "sha256": "c5ac614fc94a126d7835c8b42b44fd8c47ec5bb741a544b4e37d78f98782eaa0",
+      "previously_existed": true,
+      "kind": "json5_boolean",
+      "field": "isShowingArmsInFirstPerson",
+      "previous_value": false,
+      "installed_value": true
+    },
+    {
+      "path": "mods/emf_compat_core_neoforge_1.21.1_2.3.2.jar",
+      "sha256": "7fbf5a1f7fc65c8adc29092aa08e212c4a43c6ff82d92af99f90f0066914e951",
+      "previously_existed": false
+    },
+    {
+      "path": "mods/emf_compat_better_combat_neoforge_1.21.1_2.1.1.jar",
+      "sha256": "b54ce18519cf05f6f4232729e23ca6ef3dda9963e2076b3b02ccbcba1089062d",
+      "previously_existed": false
+    }
+  ],
+  "preserved_files": {
+    "options.txt": true,
+    "config/punchy/punchy_config.json": true,
+    "config/entity_model_features.json": true,
+    "config/entity_texture_features.json": true,
+    "config/iris.properties": true
+  },
+  "runtime_validation": "pending_restart_and_visual_test"
+}

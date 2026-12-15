@@ -1,0 +1,71 @@
+Compiled from "RegionsUnexplored.java"
+public class net.regions_unexplored.RegionsUnexplored {
+  public static final java.lang.String MOD_ID;
+
+  public static final org.slf4j.Logger LOGGER;
+
+  public net.regions_unexplored.RegionsUnexplored();
+    Code:
+       0: aload_0
+       1: invokespecial #15                 // Method java/lang/Object."<init>":()V
+       4: return
+
+  public static void init();
+    Code:
+       0: invokestatic  #23                 // Method net/regions_unexplored/config/RUConfigHandler.loadConfigs:()V
+       3: invokestatic  #27                 // InterfaceMethod net/regions_unexplored/registry/data/RUBiomes.init:()V
+       6: invokestatic  #30                 // InterfaceMethod net/regions_unexplored/registry/RUBlocks.init:()V
+       9: invokestatic  #33                 // InterfaceMethod net/regions_unexplored/registry/RUBlockStateProviderTypes.init:()V
+      12: invokestatic  #36                 // InterfaceMethod net/regions_unexplored/registry/RUCreativeModeTabs.init:()V
+      15: invokestatic  #39                 // InterfaceMethod net/regions_unexplored/registry/RUEntityTypes.init:()V
+      18: invokestatic  #42                 // InterfaceMethod net/regions_unexplored/registry/RUFeatureTypes.init:()V
+      21: invokestatic  #45                 // InterfaceMethod net/regions_unexplored/registry/RUFoliagePlacerTypes.init:()V
+      24: invokestatic  #48                 // InterfaceMethod net/regions_unexplored/registry/RUItems.init:()V
+      27: invokestatic  #51                 // InterfaceMethod net/regions_unexplored/registry/RULoadPredicateTypes.init:()V
+      30: invokestatic  #54                 // InterfaceMethod net/regions_unexplored/registry/RUParticleTypes.init:()V
+      33: invokestatic  #57                 // InterfaceMethod net/regions_unexplored/registry/RUProcessorConditionTypes.init:()V
+      36: invokestatic  #60                 // InterfaceMethod net/regions_unexplored/registry/RURootPlacerTypes.init:()V
+      39: invokestatic  #63                 // InterfaceMethod net/regions_unexplored/registry/RURuleSources.init:()V
+      42: invokestatic  #66                 // InterfaceMethod net/regions_unexplored/registry/RUSoundEvents.init:()V
+      45: invokestatic  #69                 // InterfaceMethod net/regions_unexplored/registry/RUTreeDecoratorTypes.init:()V
+      48: invokestatic  #72                 // InterfaceMethod net/regions_unexplored/registry/RUTrunkPlacerTypes.init:()V
+      51: invokestatic  #75                 // Method net/regions_unexplored/lithostitched/RULithostitched.init:()V
+      54: return
+
+  public static void afterRegistriesFreeze();
+    Code:
+       0: invokestatic  #81                 // Method net/regions_unexplored/block/compat/BlockToolCompat.setup:()V
+       3: invokestatic  #84                 // Method net/regions_unexplored/block/compat/FlammableBlocks.setup:()V
+       6: invokestatic  #87                 // InterfaceMethod net/regions_unexplored/registry/RUBlocks.initPostRegistryFreeze:()V
+       9: invokestatic  #88                 // InterfaceMethod net/regions_unexplored/registry/RUEntityTypes.initPostRegistryFreeze:()V
+      12: return
+
+  public static net.minecraft.resources.ResourceLocation id(java.lang.String);
+    Code:
+       0: ldc           #9                  // String regions_unexplored
+       2: aload_0
+       3: invokestatic  #97                 // Method net/minecraft/resources/ResourceLocation.fromNamespaceAndPath:(Ljava/lang/String;Ljava/lang/String;)Lnet/minecraft/resources/ResourceLocation;
+       6: areturn
+
+  public static java.lang.String stringId(java.lang.String);
+    Code:
+       0: aload_0
+       1: invokestatic  #101                // Method id:(Ljava/lang/String;)Lnet/minecraft/resources/ResourceLocation;
+       4: invokevirtual #105                // Method net/minecraft/resources/ResourceLocation.toString:()Ljava/lang/String;
+       7: areturn
+
+  public static <T> net.minecraft.resources.ResourceKey<T> key(net.minecraft.resources.ResourceKey<? extends net.minecraft.core.Registry<T>>, java.lang.String);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: invokestatic  #101                // Method id:(Ljava/lang/String;)Lnet/minecraft/resources/ResourceLocation;
+       5: invokestatic  #115                // Method net/minecraft/resources/ResourceKey.create:(Lnet/minecraft/resources/ResourceKey;Lnet/minecraft/resources/ResourceLocation;)Lnet/minecraft/resources/ResourceKey;
+       8: areturn
+
+  static {};
+    Code:
+       0: ldc           #9                  // String regions_unexplored
+       2: invokestatic  #124                // Method org/slf4j/LoggerFactory.getLogger:(Ljava/lang/String;)Lorg/slf4j/Logger;
+       5: putstatic     #126                // Field LOGGER:Lorg/slf4j/Logger;
+       8: return
+}

@@ -1,0 +1,248 @@
+Compiled from "ManaCommand.java"
+public class io.redspace.ironsspellbooks.command.ManaCommand {
+  public io.redspace.ironsspellbooks.command.ManaCommand();
+    Code:
+       0: aload_0
+       1: invokespecial #1                  // Method java/lang/Object."<init>":()V
+       4: return
+
+  public static void register(com.mojang.brigadier.CommandDispatcher<net.minecraft.commands.CommandSourceStack>);
+    Code:
+       0: aload_0
+       1: ldc           #7                  // String mana
+       3: invokestatic  #9                  // Method net/minecraft/commands/Commands.literal:(Ljava/lang/String;)Lcom/mojang/brigadier/builder/LiteralArgumentBuilder;
+       6: invokedynamic #15,  0             // InvokeDynamic #0:test:()Ljava/util/function/Predicate;
+      11: invokevirtual #19                 // Method com/mojang/brigadier/builder/LiteralArgumentBuilder.requires:(Ljava/util/function/Predicate;)Lcom/mojang/brigadier/builder/ArgumentBuilder;
+      14: checkcast     #20                 // class com/mojang/brigadier/builder/LiteralArgumentBuilder
+      17: ldc           #25                 // String set
+      19: invokestatic  #9                  // Method net/minecraft/commands/Commands.literal:(Ljava/lang/String;)Lcom/mojang/brigadier/builder/LiteralArgumentBuilder;
+      22: ldc           #27                 // String targets
+      24: invokestatic  #29                 // Method net/minecraft/commands/arguments/EntityArgument.players:()Lnet/minecraft/commands/arguments/EntityArgument;
+      27: invokestatic  #35                 // Method net/minecraft/commands/Commands.argument:(Ljava/lang/String;Lcom/mojang/brigadier/arguments/ArgumentType;)Lcom/mojang/brigadier/builder/RequiredArgumentBuilder;
+      30: ldc           #39                 // String amount
+      32: invokestatic  #41                 // Method com/mojang/brigadier/arguments/IntegerArgumentType.integer:()Lcom/mojang/brigadier/arguments/IntegerArgumentType;
+      35: invokestatic  #35                 // Method net/minecraft/commands/Commands.argument:(Ljava/lang/String;Lcom/mojang/brigadier/arguments/ArgumentType;)Lcom/mojang/brigadier/builder/RequiredArgumentBuilder;
+      38: invokedynamic #47,  0             // InvokeDynamic #1:run:()Lcom/mojang/brigadier/Command;
+      43: invokevirtual #51                 // Method com/mojang/brigadier/builder/RequiredArgumentBuilder.executes:(Lcom/mojang/brigadier/Command;)Lcom/mojang/brigadier/builder/ArgumentBuilder;
+      46: invokevirtual #57                 // Method com/mojang/brigadier/builder/RequiredArgumentBuilder.then:(Lcom/mojang/brigadier/builder/ArgumentBuilder;)Lcom/mojang/brigadier/builder/ArgumentBuilder;
+      49: invokevirtual #61                 // Method com/mojang/brigadier/builder/LiteralArgumentBuilder.then:(Lcom/mojang/brigadier/builder/ArgumentBuilder;)Lcom/mojang/brigadier/builder/ArgumentBuilder;
+      52: invokevirtual #61                 // Method com/mojang/brigadier/builder/LiteralArgumentBuilder.then:(Lcom/mojang/brigadier/builder/ArgumentBuilder;)Lcom/mojang/brigadier/builder/ArgumentBuilder;
+      55: checkcast     #20                 // class com/mojang/brigadier/builder/LiteralArgumentBuilder
+      58: ldc           #62                 // String add
+      60: invokestatic  #9                  // Method net/minecraft/commands/Commands.literal:(Ljava/lang/String;)Lcom/mojang/brigadier/builder/LiteralArgumentBuilder;
+      63: ldc           #27                 // String targets
+      65: invokestatic  #29                 // Method net/minecraft/commands/arguments/EntityArgument.players:()Lnet/minecraft/commands/arguments/EntityArgument;
+      68: invokestatic  #35                 // Method net/minecraft/commands/Commands.argument:(Ljava/lang/String;Lcom/mojang/brigadier/arguments/ArgumentType;)Lcom/mojang/brigadier/builder/RequiredArgumentBuilder;
+      71: ldc           #39                 // String amount
+      73: invokestatic  #41                 // Method com/mojang/brigadier/arguments/IntegerArgumentType.integer:()Lcom/mojang/brigadier/arguments/IntegerArgumentType;
+      76: invokestatic  #35                 // Method net/minecraft/commands/Commands.argument:(Ljava/lang/String;Lcom/mojang/brigadier/arguments/ArgumentType;)Lcom/mojang/brigadier/builder/RequiredArgumentBuilder;
+      79: invokedynamic #64,  0             // InvokeDynamic #2:run:()Lcom/mojang/brigadier/Command;
+      84: invokevirtual #51                 // Method com/mojang/brigadier/builder/RequiredArgumentBuilder.executes:(Lcom/mojang/brigadier/Command;)Lcom/mojang/brigadier/builder/ArgumentBuilder;
+      87: invokevirtual #57                 // Method com/mojang/brigadier/builder/RequiredArgumentBuilder.then:(Lcom/mojang/brigadier/builder/ArgumentBuilder;)Lcom/mojang/brigadier/builder/ArgumentBuilder;
+      90: invokevirtual #61                 // Method com/mojang/brigadier/builder/LiteralArgumentBuilder.then:(Lcom/mojang/brigadier/builder/ArgumentBuilder;)Lcom/mojang/brigadier/builder/ArgumentBuilder;
+      93: invokevirtual #61                 // Method com/mojang/brigadier/builder/LiteralArgumentBuilder.then:(Lcom/mojang/brigadier/builder/ArgumentBuilder;)Lcom/mojang/brigadier/builder/ArgumentBuilder;
+      96: checkcast     #20                 // class com/mojang/brigadier/builder/LiteralArgumentBuilder
+      99: ldc           #65                 // String get
+     101: invokestatic  #9                  // Method net/minecraft/commands/Commands.literal:(Ljava/lang/String;)Lcom/mojang/brigadier/builder/LiteralArgumentBuilder;
+     104: ldc           #27                 // String targets
+     106: invokestatic  #67                 // Method net/minecraft/commands/arguments/EntityArgument.player:()Lnet/minecraft/commands/arguments/EntityArgument;
+     109: invokestatic  #35                 // Method net/minecraft/commands/Commands.argument:(Ljava/lang/String;Lcom/mojang/brigadier/arguments/ArgumentType;)Lcom/mojang/brigadier/builder/RequiredArgumentBuilder;
+     112: invokedynamic #70,  0             // InvokeDynamic #3:run:()Lcom/mojang/brigadier/Command;
+     117: invokevirtual #51                 // Method com/mojang/brigadier/builder/RequiredArgumentBuilder.executes:(Lcom/mojang/brigadier/Command;)Lcom/mojang/brigadier/builder/ArgumentBuilder;
+     120: invokevirtual #61                 // Method com/mojang/brigadier/builder/LiteralArgumentBuilder.then:(Lcom/mojang/brigadier/builder/ArgumentBuilder;)Lcom/mojang/brigadier/builder/ArgumentBuilder;
+     123: invokevirtual #61                 // Method com/mojang/brigadier/builder/LiteralArgumentBuilder.then:(Lcom/mojang/brigadier/builder/ArgumentBuilder;)Lcom/mojang/brigadier/builder/ArgumentBuilder;
+     126: checkcast     #20                 // class com/mojang/brigadier/builder/LiteralArgumentBuilder
+     129: invokevirtual #71                 // Method com/mojang/brigadier/CommandDispatcher.register:(Lcom/mojang/brigadier/builder/LiteralArgumentBuilder;)Lcom/mojang/brigadier/tree/LiteralCommandNode;
+     132: astore_1
+     133: return
+
+  private static int changeMana(net.minecraft.commands.CommandSourceStack, java.util.Collection<net.minecraft.server.level.ServerPlayer>, int, boolean);
+    Code:
+       0: aload_1
+       1: iload_3
+       2: iload_2
+       3: invokedynamic #77,  0             // InvokeDynamic #4:accept:(ZI)Ljava/util/function/Consumer;
+       8: invokeinterface #81,  2           // InterfaceMethod java/util/Collection.forEach:(Ljava/util/function/Consumer;)V
+      13: iload_3
+      14: ifeq          22
+      17: ldc           #25                 // String set
+      19: goto          24
+      22: ldc           #62                 // String add
+      24: astore        4
+      26: aload_1
+      27: invokeinterface #87,  1           // InterfaceMethod java/util/Collection.size:()I
+      32: iconst_1
+      33: if_icmpne     53
+      36: aload_0
+      37: aload         4
+      39: iload_2
+      40: aload_1
+      41: invokedynamic #91,  0             // InvokeDynamic #5:get:(Ljava/lang/String;ILjava/util/Collection;)Ljava/util/function/Supplier;
+      46: iconst_1
+      47: invokevirtual #94                 // Method net/minecraft/commands/CommandSourceStack.sendSuccess:(Ljava/util/function/Supplier;Z)V
+      50: goto          67
+      53: aload_0
+      54: aload         4
+      56: iload_2
+      57: aload_1
+      58: invokedynamic #100,  0            // InvokeDynamic #6:get:(Ljava/lang/String;ILjava/util/Collection;)Ljava/util/function/Supplier;
+      63: iconst_1
+      64: invokevirtual #94                 // Method net/minecraft/commands/CommandSourceStack.sendSuccess:(Ljava/util/function/Supplier;Z)V
+      67: aload_1
+      68: invokeinterface #87,  1           // InterfaceMethod java/util/Collection.size:()I
+      73: ireturn
+
+  private static int getMana(net.minecraft.commands.CommandSourceStack, net.minecraft.server.level.ServerPlayer);
+    Code:
+       0: aload_1
+       1: invokestatic  #101                // Method io/redspace/ironsspellbooks/api/magic/MagicData.getPlayerMagicData:(Lnet/minecraft/world/entity/LivingEntity;)Lio/redspace/ironsspellbooks/api/magic/MagicData;
+       4: astore_2
+       5: aload_2
+       6: invokevirtual #107                // Method io/redspace/ironsspellbooks/api/magic/MagicData.getMana:()F
+       9: f2i
+      10: istore_3
+      11: aload_0
+      12: aload_1
+      13: iload_3
+      14: invokedynamic #111,  0            // InvokeDynamic #7:get:(Lnet/minecraft/server/level/ServerPlayer;I)Ljava/util/function/Supplier;
+      19: iconst_1
+      20: invokevirtual #94                 // Method net/minecraft/commands/CommandSourceStack.sendSuccess:(Ljava/util/function/Supplier;Z)V
+      23: iload_3
+      24: ireturn
+
+  private static net.minecraft.network.chat.Component lambda$getMana$7(net.minecraft.server.level.ServerPlayer, int);
+    Code:
+       0: ldc           #114                // String commands.mana.get.success
+       2: iconst_2
+       3: anewarray     #2                  // class java/lang/Object
+       6: dup
+       7: iconst_0
+       8: aload_0
+       9: invokevirtual #116                // Method net/minecraft/server/level/ServerPlayer.getDisplayName:()Lnet/minecraft/network/chat/Component;
+      12: aastore
+      13: dup
+      14: iconst_1
+      15: iload_1
+      16: invokestatic  #122                // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+      19: aastore
+      20: invokestatic  #128                // InterfaceMethod net/minecraft/network/chat/Component.translatable:(Ljava/lang/String;[Ljava/lang/Object;)Lnet/minecraft/network/chat/MutableComponent;
+      23: areturn
+
+  private static net.minecraft.network.chat.Component lambda$changeMana$6(java.lang.String, int, java.util.Collection);
+    Code:
+       0: aload_0
+       1: invokedynamic #134,  0            // InvokeDynamic #8:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+       6: iconst_2
+       7: anewarray     #2                  // class java/lang/Object
+      10: dup
+      11: iconst_0
+      12: iload_1
+      13: invokestatic  #122                // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+      16: aastore
+      17: dup
+      18: iconst_1
+      19: aload_2
+      20: invokeinterface #87,  1           // InterfaceMethod java/util/Collection.size:()I
+      25: invokestatic  #122                // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+      28: aastore
+      29: invokestatic  #128                // InterfaceMethod net/minecraft/network/chat/Component.translatable:(Ljava/lang/String;[Ljava/lang/Object;)Lnet/minecraft/network/chat/MutableComponent;
+      32: areturn
+
+  private static net.minecraft.network.chat.Component lambda$changeMana$5(java.lang.String, int, java.util.Collection);
+    Code:
+       0: aload_0
+       1: invokedynamic #138,  0            // InvokeDynamic #9:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+       6: iconst_2
+       7: anewarray     #2                  // class java/lang/Object
+      10: dup
+      11: iconst_0
+      12: iload_1
+      13: invokestatic  #122                // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+      16: aastore
+      17: dup
+      18: iconst_1
+      19: aload_2
+      20: invokeinterface #139,  1          // InterfaceMethod java/util/Collection.iterator:()Ljava/util/Iterator;
+      25: invokeinterface #143,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      30: checkcast     #117                // class net/minecraft/server/level/ServerPlayer
+      33: invokevirtual #116                // Method net/minecraft/server/level/ServerPlayer.getDisplayName:()Lnet/minecraft/network/chat/Component;
+      36: aastore
+      37: invokestatic  #128                // InterfaceMethod net/minecraft/network/chat/Component.translatable:(Ljava/lang/String;[Ljava/lang/Object;)Lnet/minecraft/network/chat/MutableComponent;
+      40: areturn
+
+  private static void lambda$changeMana$4(boolean, int, net.minecraft.server.level.ServerPlayer);
+    Code:
+       0: aload_2
+       1: invokestatic  #101                // Method io/redspace/ironsspellbooks/api/magic/MagicData.getPlayerMagicData:(Lnet/minecraft/world/entity/LivingEntity;)Lio/redspace/ironsspellbooks/api/magic/MagicData;
+       4: astore_3
+       5: iload_0
+       6: ifeq          13
+       9: fconst_0
+      10: goto          17
+      13: aload_3
+      14: invokevirtual #107                // Method io/redspace/ironsspellbooks/api/magic/MagicData.getMana:()F
+      17: fstore        4
+      19: aload_3
+      20: iload_1
+      21: i2f
+      22: fload         4
+      24: fadd
+      25: invokevirtual #149                // Method io/redspace/ironsspellbooks/api/magic/MagicData.setMana:(F)V
+      28: aload_2
+      29: new           #153                // class io/redspace/ironsspellbooks/network/SyncManaPacket
+      32: dup
+      33: aload_3
+      34: invokespecial #155                // Method io/redspace/ironsspellbooks/network/SyncManaPacket."<init>":(Lio/redspace/ironsspellbooks/api/magic/MagicData;)V
+      37: iconst_0
+      38: anewarray     #158                // class net/minecraft/network/protocol/common/custom/CustomPacketPayload
+      41: invokestatic  #160                // Method net/neoforged/neoforge/network/PacketDistributor.sendToPlayer:(Lnet/minecraft/server/level/ServerPlayer;Lnet/minecraft/network/protocol/common/custom/CustomPacketPayload;[Lnet/minecraft/network/protocol/common/custom/CustomPacketPayload;)V
+      44: return
+
+  private static int lambda$register$3(com.mojang.brigadier.context.CommandContext) throws com.mojang.brigadier.exceptions.CommandSyntaxException;
+    Code:
+       0: aload_0
+       1: invokevirtual #166                // Method com/mojang/brigadier/context/CommandContext.getSource:()Ljava/lang/Object;
+       4: checkcast     #95                 // class net/minecraft/commands/CommandSourceStack
+       7: aload_0
+       8: ldc           #27                 // String targets
+      10: invokestatic  #171                // Method net/minecraft/commands/arguments/EntityArgument.getPlayer:(Lcom/mojang/brigadier/context/CommandContext;Ljava/lang/String;)Lnet/minecraft/server/level/ServerPlayer;
+      13: invokestatic  #175                // Method getMana:(Lnet/minecraft/commands/CommandSourceStack;Lnet/minecraft/server/level/ServerPlayer;)I
+      16: ireturn
+
+  private static int lambda$register$2(com.mojang.brigadier.context.CommandContext) throws com.mojang.brigadier.exceptions.CommandSyntaxException;
+    Code:
+       0: aload_0
+       1: invokevirtual #166                // Method com/mojang/brigadier/context/CommandContext.getSource:()Ljava/lang/Object;
+       4: checkcast     #95                 // class net/minecraft/commands/CommandSourceStack
+       7: aload_0
+       8: ldc           #27                 // String targets
+      10: invokestatic  #180                // Method net/minecraft/commands/arguments/EntityArgument.getPlayers:(Lcom/mojang/brigadier/context/CommandContext;Ljava/lang/String;)Ljava/util/Collection;
+      13: aload_0
+      14: ldc           #39                 // String amount
+      16: invokestatic  #184                // Method com/mojang/brigadier/arguments/IntegerArgumentType.getInteger:(Lcom/mojang/brigadier/context/CommandContext;Ljava/lang/String;)I
+      19: iconst_0
+      20: invokestatic  #188                // Method changeMana:(Lnet/minecraft/commands/CommandSourceStack;Ljava/util/Collection;IZ)I
+      23: ireturn
+
+  private static int lambda$register$1(com.mojang.brigadier.context.CommandContext) throws com.mojang.brigadier.exceptions.CommandSyntaxException;
+    Code:
+       0: aload_0
+       1: invokevirtual #166                // Method com/mojang/brigadier/context/CommandContext.getSource:()Ljava/lang/Object;
+       4: checkcast     #95                 // class net/minecraft/commands/CommandSourceStack
+       7: aload_0
+       8: ldc           #27                 // String targets
+      10: invokestatic  #180                // Method net/minecraft/commands/arguments/EntityArgument.getPlayers:(Lcom/mojang/brigadier/context/CommandContext;Ljava/lang/String;)Ljava/util/Collection;
+      13: aload_0
+      14: ldc           #39                 // String amount
+      16: invokestatic  #184                // Method com/mojang/brigadier/arguments/IntegerArgumentType.getInteger:(Lcom/mojang/brigadier/context/CommandContext;Ljava/lang/String;)I
+      19: iconst_1
+      20: invokestatic  #188                // Method changeMana:(Lnet/minecraft/commands/CommandSourceStack;Ljava/util/Collection;IZ)I
+      23: ireturn
+
+  private static boolean lambda$register$0(net.minecraft.commands.CommandSourceStack);
+    Code:
+       0: aload_0
+       1: iconst_2
+       2: invokevirtual #192                // Method net/minecraft/commands/CommandSourceStack.hasPermission:(I)Z
+       5: ireturn
+}

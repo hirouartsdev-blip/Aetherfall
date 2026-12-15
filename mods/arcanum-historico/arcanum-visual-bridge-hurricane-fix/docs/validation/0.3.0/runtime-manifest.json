@@ -1,0 +1,62 @@
+{
+  "status": "PASS",
+  "version": "0.3.0",
+  "time": "2026-10-11T00:18:33.0206385-03:00",
+  "minecraft": "1.21.1",
+  "neoForge": "21.1.257",
+  "artifactSha256": "6841C38A5E0D835972F07C2273DD995CCEBA017F8C8C89A221914AA5D7295E15",
+  "talentSha256": "3F98A14E2F855E0116059DC9C0B637F9D395287857612518EB77B007C9AD65DE",
+  "unitTests": [
+    {
+      "suite": "dev.arcanum.visualbridge.common.spell.HurricaneParametersTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "suite": "dev.arcanum.visualbridge.progression.ManaRulesTest",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "suite": "dev.arcanum.visualbridge.visual.SpellSemanticsTest",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "suite": "dev.arcanum.visualbridge.visual.SpellVisualRulesTest",
+      "tests": 14,
+      "failures": 0,
+      "errors": 0
+    }
+  ],
+  "testCount": 28,
+  "progressionReport": "progression-final/report.json",
+  "windReport": "wind-final/report.json",
+  "tornadoReport": "tornado-final/report.json",
+  "physicsTestedArtifactSha256": "8A07963E045E622B13A62B71AFBFA46C6EBD2F5333B36B918EF2D616FA91F4D2",
+  "presentationOnlyDelta": {
+    "status": "PRESENTATION_ONLY_DELTA",
+    "oldHash": "8A07963E045E622B13A62B71AFBFA46C6EBD2F5333B36B918EF2D616FA91F4D2",
+    "newHash": "6841C38A5E0D835972F07C2273DD995CCEBA017F8C8C89A221914AA5D7295E15",
+    "changedEntries": [
+      "dev/arcanum/visualbridge/client/ManaSpiritTexture.class",
+      "dev/arcanum/visualbridge/client/ManaSpiritVisuals.class",
+      "dev/arcanum/visualbridge/client/ManaSpiritVisuals$State.class",
+      "dev/arcanum/visualbridge/client/ManaSpiritWings.class"
+    ],
+    "foreignResourceEntries": []
+  },
+  "profileDependencyJarsTested": 123,
+  "nativeArcanumTalentNodes": 81,
+  "clientManaHud": "Ars Nouveau only; Iron native UI setting Never",
+  "limits": [
+    "Real integrated server and client; dedicated multiplayer not validated.",
+    "Physics was tested before four presentation-only class changes; the final build passed native progression and rendering.",
+    "81 native talent nodes in this stage; advanced editor, 150/250-node expansion, new grimoires and elemental hurricanes remain future work.",
+    "HUD configuration was verified against native source and exact file mutation; no new HUD screenshot.",
+    "No universal mod compatibility or baseline performance percentage claim."
+  ]
+}

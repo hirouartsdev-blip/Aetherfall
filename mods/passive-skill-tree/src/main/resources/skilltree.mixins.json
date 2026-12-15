@@ -1,0 +1,23 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "compatibilityLevel": "JAVA_17",
+  "package": "daripher.skilltree.mixin",
+  "mixins": [
+    "minecraft/PlayerMixin",
+    "minecraft/LivingEntityMixin",
+    "minecraft/MobEffectMixin",
+    "minecraft/ThrownPotionMixin",
+    "minecraft/ItemStackMixin",
+    "AbstractArrowAccessor",
+    "MobEffectInstanceAccessor"
+  ],
+  "client": [
+    "EditBoxAccessor",
+    "ClientAdvancementsAccessor"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "refmap": "skilltree.refmap.json"
+}

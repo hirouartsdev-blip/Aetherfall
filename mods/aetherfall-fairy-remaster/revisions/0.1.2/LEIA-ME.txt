@@ -1,0 +1,64 @@
+AETHERFALL FAIRY REMASTER 0.1.2
+Instalado nos perfis Aetherfall 2.0 e Epic Fight (beta) em 28/10/2026.
+
+REVISAO DAS ASAS E COSTAS
+Recorte completo das asas, com margem transparente, sem o corte no meio
+do desenho e sem capturar pixels da ilha das calcas. Duas metades de asa
+com dois lobulos cada mantem quatro lobulos visiveis.
+A animacao usa o ritmo nativo, adaptado para dobrar as asas atras do corpo
+em vez de atravessar rosto/pescoco/peito. Articulacoes nativas preservadas.
+Costas com tecido, costura central e gola discreta proprios. Cinto marrom
+sem repetir fivela, laco ou ornamentos frontais. Laterais tambem alinhadas.
+As correcoes anteriores do rosto, pernas e cabelo 3D continuam presentes.
+Os cinco PNGs permanecem byte a byte iguais: esta revisao altera modelo,
+encaixe UV e apresentacao da animacao, sem recoloracao ou pintura programatica.
+Fadas rosa, lilas, azul, marfim e amarela. Tamanho pequeno mantido.
+
+INSTALACAO
+Minecraft 1.21.1 / NeoForge 21.1.259 / Uranus 2.4.
+Dependencia especifica: IceAndFireCE 2.0-beta.16-hiro-opt.1.
+Arquivo: aetherfall-fairy-remaster-1.21.1-0.1.2.jar
+SHA256: 60fc44d3fc0abf103ca5bfdd1924ce6036c9b5098d38e058aaf8542685da4527
+Somente o complemento de fadas 0.1.1 foi substituido nos dois perfis.
+743 arquivos protegidos no Aetherfall e 742 no Epic Fight mantiveram hashes.
+IA, regras de domesticacao/oferendas/brincadeiras e dados salvos nao mudaram.
+Medusa, dragoes e outras criaturas ainda nao foram refeitos.
+
+RECIBOS
+dist/installation-receipt-aetherfall-0.1.2.json
+dist/installation-receipt-epic-fight-0.1.2.json
+
+VALIDACAO
+12 testes passaram, incluindo alfa dos dois lados das asas, margem completa
+do recorte, tecido/cinto traseiros proprios e asas livres do rosto e torso.
+Previa comparada ao Uranus real: 118 faces visiveis / 472 vertices coincidem.
+Cliente Minecraft isolado passou com versao 1.21.1-0.1.2 confirmada.
+Teste real de animacao em pote verificou dobra Y variando de 0.1269 a
+0.6941 radianos em quatro instantes, com X estavel em zero e ritmo nativo.
+O cliente nao abriu mundo. O visual com BSL e o mundo completo dos perfis
+ainda nao foram testados. As imagens sao previas fora do jogo.
+Relatorios: build/preview-parity.json e run-client-check/clientcheck-result.json.
+
+VER E COMPARAR
+../aetherfall-whimscape-companion/preview/pixie-remaster/index.html
+../aetherfall-whimscape-companion/preview/pixie-remaster/wings-back-before-after-0.1.2.png
+../aetherfall-whimscape-companion/preview/pixie-remaster/fairy-review-0.1.2.gif
+
+REVERTER
+Com o respectivo perfil fechado, remova somente o JAR 0.1.2 e restaure
+o JAR 0.1.1 guardado na pasta de backup desse perfil:
+Aetherfall: backups/codex-fairy-wings-back-0.1.2-20261028-224945Z
+Epic Fight: backups/codex-fairy-wings-back-0.1.2-20261028-225003Z
+Para voltar ao modelo original do Ice and Fire, basta remover o complemento.
+
+ARTE E FONTES
+Arte base criada com ImageGen integrado nas etapas anteriores; nenhuma
+geracao nova foi necessaria para esta revisao de geometria e encaixe.
+Referencia: Whimscape de Kavast e roupas aprovadas pelo usuario.
+https://modrinth.com/resourcepack/whimscape/gallery
+Arte: ../aetherfall-whimscape-companion/generated/pixie-remaster/
+Prompts: ../aetherfall-whimscape-companion/references/pixie-remaster/pink-atlas-v2-prompt.txt
+e ../aetherfall-whimscape-companion/generated/pixie-remaster/variant-prompts.json
+Mapeamento: model/pixie-art-uv.json
+Modelo: model/pixie-remaster.geometry.json
+Complemento pessoal nao oficial. O mod Ice and Fire permanece separado.

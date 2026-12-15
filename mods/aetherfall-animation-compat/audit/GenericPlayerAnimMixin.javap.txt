@@ -1,0 +1,322 @@
+Classfile jar:file:///D:/ALTERAÇÕES%20DE%20MODS/mine%20magic/aetherfall-animation-compat/staging/emf_compat_better_combat_neoforge_1.21.1_2.1.1.jar!/strm/emfcompat/bettercombat/mixin/GenericPlayerAnimMixin.class
+  Last modified 1 de fev. de 1980; size 3214 bytes
+  SHA-256 checksum 5fee41c2bbf03ca3c49e2806c84017388f2f040cf216026e28f172ed31d0f775
+  Compiled from "GenericPlayerAnimMixin.java"
+public class strm.emfcompat.bettercombat.mixin.GenericPlayerAnimMixin
+  minor version: 0
+  major version: 65
+  flags: (0x0021) ACC_PUBLIC, ACC_SUPER
+  this_class: #50                         // strm/emfcompat/bettercombat/mixin/GenericPlayerAnimMixin
+  super_class: #2                         // java/lang/Object
+  interfaces: 0, fields: 1, methods: 2, attributes: 2
+Constant pool:
+    #1 = Methodref          #2.#3         // java/lang/Object."<init>":()V
+    #2 = Class              #4            // java/lang/Object
+    #3 = NameAndType        #5:#6         // "<init>":()V
+    #4 = Utf8               java/lang/Object
+    #5 = Utf8               <init>
+    #6 = Utf8               ()V
+    #7 = Class              #8            // net/minecraft/client/player/AbstractClientPlayer
+    #8 = Utf8               net/minecraft/client/player/AbstractClientPlayer
+    #9 = Class              #10           // strm/emfcompat/bettercombat/EMFCompatBetterCombatMod
+   #10 = Utf8               strm/emfcompat/bettercombat/EMFCompatBetterCombatMod
+   #11 = String             #12           // playeranim_base
+   #12 = Utf8               playeranim_base
+   #13 = Methodref          #9.#14        // strm/emfcompat/bettercombat/EMFCompatBetterCombatMod.isEnabled:()Z
+   #14 = NameAndType        #15:#16       // isEnabled:()Z
+   #15 = Utf8               isEnabled
+   #16 = Utf8               ()Z
+   #17 = Methodref          #9.#18        // strm/emfcompat/bettercombat/EMFCompatBetterCombatMod.isGenericPlayerAnim:()Z
+   #18 = NameAndType        #19:#16       // isGenericPlayerAnim:()Z
+   #19 = Utf8               isGenericPlayerAnim
+   #20 = Methodref          #9.#21        // strm/emfcompat/bettercombat/EMFCompatBetterCombatMod.isSpellEnginePresent:()Z
+   #21 = NameAndType        #22:#16       // isSpellEnginePresent:()Z
+   #22 = Utf8               isSpellEnginePresent
+   #23 = Methodref          #7.#24        // net/minecraft/client/player/AbstractClientPlayer.getUUID:()Ljava/util/UUID;
+   #24 = NameAndType        #25:#26       // getUUID:()Ljava/util/UUID;
+   #25 = Utf8               getUUID
+   #26 = Utf8               ()Ljava/util/UUID;
+   #27 = Methodref          #28.#29       // strm/emfcompat/core/EMFCompatCore.isLocalPlayerInFirstPerson:(Ljava/util/UUID;)Z
+   #28 = Class              #30           // strm/emfcompat/core/EMFCompatCore
+   #29 = NameAndType        #31:#32       // isLocalPlayerInFirstPerson:(Ljava/util/UUID;)Z
+   #30 = Utf8               strm/emfcompat/core/EMFCompatCore
+   #31 = Utf8               isLocalPlayerInFirstPerson
+   #32 = Utf8               (Ljava/util/UUID;)Z
+   #33 = Methodref          #34.#35       // strm/emfcompat/bettercombat/compat/PlayerAnimBridge.hasActiveAnimation:(Lnet/minecraft/client/player/AbstractClientPlayer;)Z
+   #34 = Class              #36           // strm/emfcompat/bettercombat/compat/PlayerAnimBridge
+   #35 = NameAndType        #37:#38       // hasActiveAnimation:(Lnet/minecraft/client/player/AbstractClientPlayer;)Z
+   #36 = Utf8               strm/emfcompat/bettercombat/compat/PlayerAnimBridge
+   #37 = Utf8               hasActiveAnimation
+   #38 = Utf8               (Lnet/minecraft/client/player/AbstractClientPlayer;)Z
+   #39 = Methodref          #40.#41       // strm/emfcompat/core/PoseManager.clearPoses:(Ljava/util/UUID;Ljava/lang/String;)V
+   #40 = Class              #42           // strm/emfcompat/core/PoseManager
+   #41 = NameAndType        #43:#44       // clearPoses:(Ljava/util/UUID;Ljava/lang/String;)V
+   #42 = Utf8               strm/emfcompat/core/PoseManager
+   #43 = Utf8               clearPoses
+   #44 = Utf8               (Ljava/util/UUID;Ljava/lang/String;)V
+   #45 = Class              #46           // net/minecraft/client/model/PlayerModel
+   #46 = Utf8               net/minecraft/client/model/PlayerModel
+   #47 = Methodref          #9.#48        // strm/emfcompat/bettercombat/EMFCompatBetterCombatMod.isAttackLegs:()Z
+   #48 = NameAndType        #49:#16       // isAttackLegs:()Z
+   #49 = Utf8               isAttackLegs
+   #50 = Class              #51           // strm/emfcompat/bettercombat/mixin/GenericPlayerAnimMixin
+   #51 = Utf8               strm/emfcompat/bettercombat/mixin/GenericPlayerAnimMixin
+   #52 = Float              0.15f
+   #53 = Class              #54           // java/util/HashMap
+   #54 = Utf8               java/util/HashMap
+   #55 = Methodref          #53.#3        // java/util/HashMap."<init>":()V
+   #56 = String             #57           // left_leg
+   #57 = Utf8               left_leg
+   #58 = Class              #59           // strm/emfcompat/core/PoseSnapshot
+   #59 = Utf8               strm/emfcompat/core/PoseSnapshot
+   #60 = Fieldref           #45.#61       // net/minecraft/client/model/PlayerModel.leftLeg:Lnet/minecraft/client/model/geom/ModelPart;
+   #61 = NameAndType        #62:#63       // leftLeg:Lnet/minecraft/client/model/geom/ModelPart;
+   #62 = Utf8               leftLeg
+   #63 = Utf8               Lnet/minecraft/client/model/geom/ModelPart;
+   #64 = Methodref          #58.#65       // strm/emfcompat/core/PoseSnapshot."<init>":(Lnet/minecraft/client/model/geom/ModelPart;Z)V
+   #65 = NameAndType        #5:#66        // "<init>":(Lnet/minecraft/client/model/geom/ModelPart;Z)V
+   #66 = Utf8               (Lnet/minecraft/client/model/geom/ModelPart;Z)V
+   #67 = InterfaceMethodref #68.#69       // java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+   #68 = Class              #70           // java/util/Map
+   #69 = NameAndType        #71:#72       // put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+   #70 = Utf8               java/util/Map
+   #71 = Utf8               put
+   #72 = Utf8               (Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+   #73 = String             #74           // right_leg
+   #74 = Utf8               right_leg
+   #75 = Fieldref           #45.#76       // net/minecraft/client/model/PlayerModel.rightLeg:Lnet/minecraft/client/model/geom/ModelPart;
+   #76 = NameAndType        #77:#63       // rightLeg:Lnet/minecraft/client/model/geom/ModelPart;
+   #77 = Utf8               rightLeg
+   #78 = Fieldref           #45.#79       // net/minecraft/client/model/PlayerModel.leftArm:Lnet/minecraft/client/model/geom/ModelPart;
+   #79 = NameAndType        #80:#63       // leftArm:Lnet/minecraft/client/model/geom/ModelPart;
+   #80 = Utf8               leftArm
+   #81 = Methodref          #58.#82       // strm/emfcompat/core/PoseSnapshot."<init>":(Lnet/minecraft/client/model/geom/ModelPart;)V
+   #82 = NameAndType        #5:#83        // "<init>":(Lnet/minecraft/client/model/geom/ModelPart;)V
+   #83 = Utf8               (Lnet/minecraft/client/model/geom/ModelPart;)V
+   #84 = Fieldref           #45.#85       // net/minecraft/client/model/PlayerModel.rightArm:Lnet/minecraft/client/model/geom/ModelPart;
+   #85 = NameAndType        #86:#63       // rightArm:Lnet/minecraft/client/model/geom/ModelPart;
+   #86 = Utf8               rightArm
+   #87 = Methodref          #40.#88       // strm/emfcompat/core/PoseManager.savePoses:(Ljava/util/UUID;Ljava/lang/String;Lstrm/emfcompat/core/PoseSnapshot;Lstrm/emfcompat/core/PoseSnapshot;Ljava/util/Map;)V
+   #88 = NameAndType        #89:#90       // savePoses:(Ljava/util/UUID;Ljava/lang/String;Lstrm/emfcompat/core/PoseSnapshot;Lstrm/emfcompat/core/PoseSnapshot;Ljava/util/Map;)V
+   #89 = Utf8               savePoses
+   #90 = Utf8               (Ljava/util/UUID;Ljava/lang/String;Lstrm/emfcompat/core/PoseSnapshot;Lstrm/emfcompat/core/PoseSnapshot;Ljava/util/Map;)V
+   #91 = Utf8               LEG_MOVE_THRESHOLD
+   #92 = Utf8               F
+   #93 = Utf8               ConstantValue
+   #94 = Utf8               RuntimeVisibleAnnotations
+   #95 = Utf8               Lorg/spongepowered/asm/mixin/Unique;
+   #96 = Utf8               Code
+   #97 = Utf8               LineNumberTable
+   #98 = Utf8               LocalVariableTable
+   #99 = Utf8               this
+  #100 = Utf8               Lstrm/emfcompat/bettercombat/mixin/GenericPlayerAnimMixin;
+  #101 = Utf8               emfcompat$captureGenericPlayerAnim
+  #102 = Utf8               (Lnet/minecraft/world/entity/LivingEntity;FFFFFLorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V
+  #103 = Utf8               player
+  #104 = Utf8               Lnet/minecraft/client/player/AbstractClientPlayer;
+  #105 = Utf8               entity
+  #106 = Utf8               Lnet/minecraft/world/entity/LivingEntity;
+  #107 = Utf8               limbSwing
+  #108 = Utf8               limbSwingAmount
+  #109 = Utf8               ageInTicks
+  #110 = Utf8               netHeadYaw
+  #111 = Utf8               headPitch
+  #112 = Utf8               ci
+  #113 = Utf8               Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;
+  #114 = Utf8               source
+  #115 = Utf8               Ljava/lang/String;
+  #116 = Utf8               model
+  #117 = Utf8               Lnet/minecraft/client/model/PlayerModel;
+  #118 = Utf8               parts
+  #119 = Utf8               Ljava/util/Map;
+  #120 = Utf8               LocalVariableTypeTable
+  #121 = Utf8               Lnet/minecraft/client/model/PlayerModel<*>;
+  #122 = Utf8               Ljava/util/Map<Ljava/lang/String;Lstrm/emfcompat/core/PoseSnapshot;>;
+  #123 = Utf8               StackMapTable
+  #124 = Class              #125          // java/lang/String
+  #125 = Utf8               java/lang/String
+  #126 = Utf8               Lorg/spongepowered/asm/mixin/injection/Inject;
+  #127 = Utf8               method
+  #128 = Utf8               setupAnim
+  #129 = Utf8               at
+  #130 = Utf8               Lorg/spongepowered/asm/mixin/injection/At;
+  #131 = Utf8               value
+  #132 = Utf8               RETURN
+  #133 = Utf8               SourceFile
+  #134 = Utf8               GenericPlayerAnimMixin.java
+  #135 = Utf8               RuntimeInvisibleAnnotations
+  #136 = Utf8               Lorg/spongepowered/asm/mixin/Mixin;
+  #137 = Utf8               priority
+  #138 = Integer            2600
+{
+  private static final float LEG_MOVE_THRESHOLD;
+    descriptor: F
+    flags: (0x001a) ACC_PRIVATE, ACC_STATIC, ACC_FINAL
+    ConstantValue: float 0.15f
+    RuntimeVisibleAnnotations:
+      0: #95()
+        org.spongepowered.asm.mixin.Unique
+
+  public strm.emfcompat.bettercombat.mixin.GenericPlayerAnimMixin();
+    descriptor: ()V
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=1, locals=1, args_size=1
+         0: aload_0
+         1: invokespecial #1                  // Method java/lang/Object."<init>":()V
+         4: return
+      LineNumberTable:
+        line 30: 0
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0       5     0  this   Lstrm/emfcompat/bettercombat/mixin/GenericPlayerAnimMixin;
+
+  private void emfcompat$captureGenericPlayerAnim(net.minecraft.world.entity.LivingEntity, float, float, float, float, float, org.spongepowered.asm.mixin.injection.callback.CallbackInfo);
+    descriptor: (Lnet/minecraft/world/entity/LivingEntity;FFFFFLorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V
+    flags: (0x0002) ACC_PRIVATE
+    Code:
+      stack=6, locals=12, args_size=8
+         0: aload_1
+         1: instanceof    #7                  // class net/minecraft/client/player/AbstractClientPlayer
+         4: ifeq          16
+         7: aload_1
+         8: checkcast     #7                  // class net/minecraft/client/player/AbstractClientPlayer
+        11: astore        8
+        13: goto          17
+        16: return
+        17: ldc           #11                 // String playeranim_base
+        19: astore        9
+        21: invokestatic  #13                 // Method strm/emfcompat/bettercombat/EMFCompatBetterCombatMod.isEnabled:()Z
+        24: ifeq          58
+        27: invokestatic  #17                 // Method strm/emfcompat/bettercombat/EMFCompatBetterCombatMod.isGenericPlayerAnim:()Z
+        30: ifeq          58
+        33: invokestatic  #20                 // Method strm/emfcompat/bettercombat/EMFCompatBetterCombatMod.isSpellEnginePresent:()Z
+        36: ifeq          58
+        39: aload         8
+        41: invokevirtual #23                 // Method net/minecraft/client/player/AbstractClientPlayer.getUUID:()Ljava/util/UUID;
+        44: invokestatic  #27                 // Method strm/emfcompat/core/EMFCompatCore.isLocalPlayerInFirstPerson:(Ljava/util/UUID;)Z
+        47: ifne          58
+        50: aload         8
+        52: invokestatic  #33                 // Method strm/emfcompat/bettercombat/compat/PlayerAnimBridge.hasActiveAnimation:(Lnet/minecraft/client/player/AbstractClientPlayer;)Z
+        55: ifne          69
+        58: aload         8
+        60: invokevirtual #23                 // Method net/minecraft/client/player/AbstractClientPlayer.getUUID:()Ljava/util/UUID;
+        63: aload         9
+        65: invokestatic  #39                 // Method strm/emfcompat/core/PoseManager.clearPoses:(Ljava/util/UUID;Ljava/lang/String;)V
+        68: return
+        69: aload_0
+        70: checkcast     #45                 // class net/minecraft/client/model/PlayerModel
+        73: astore        10
+        75: aconst_null
+        76: astore        11
+        78: invokestatic  #47                 // Method strm/emfcompat/bettercombat/EMFCompatBetterCombatMod.isAttackLegs:()Z
+        81: ifeq          146
+        84: fload_3
+        85: ldc           #52                 // float 0.15f
+        87: fcmpg
+        88: ifge          146
+        91: new           #53                 // class java/util/HashMap
+        94: dup
+        95: invokespecial #55                 // Method java/util/HashMap."<init>":()V
+        98: astore        11
+       100: aload         11
+       102: ldc           #56                 // String left_leg
+       104: new           #58                 // class strm/emfcompat/core/PoseSnapshot
+       107: dup
+       108: aload         10
+       110: getfield      #60                 // Field net/minecraft/client/model/PlayerModel.leftLeg:Lnet/minecraft/client/model/geom/ModelPart;
+       113: iconst_1
+       114: invokespecial #64                 // Method strm/emfcompat/core/PoseSnapshot."<init>":(Lnet/minecraft/client/model/geom/ModelPart;Z)V
+       117: invokeinterface #67,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+       122: pop
+       123: aload         11
+       125: ldc           #73                 // String right_leg
+       127: new           #58                 // class strm/emfcompat/core/PoseSnapshot
+       130: dup
+       131: aload         10
+       133: getfield      #75                 // Field net/minecraft/client/model/PlayerModel.rightLeg:Lnet/minecraft/client/model/geom/ModelPart;
+       136: iconst_1
+       137: invokespecial #64                 // Method strm/emfcompat/core/PoseSnapshot."<init>":(Lnet/minecraft/client/model/geom/ModelPart;Z)V
+       140: invokeinterface #67,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+       145: pop
+       146: aload         8
+       148: invokevirtual #23                 // Method net/minecraft/client/player/AbstractClientPlayer.getUUID:()Ljava/util/UUID;
+       151: aload         9
+       153: new           #58                 // class strm/emfcompat/core/PoseSnapshot
+       156: dup
+       157: aload         10
+       159: getfield      #78                 // Field net/minecraft/client/model/PlayerModel.leftArm:Lnet/minecraft/client/model/geom/ModelPart;
+       162: invokespecial #81                 // Method strm/emfcompat/core/PoseSnapshot."<init>":(Lnet/minecraft/client/model/geom/ModelPart;)V
+       165: new           #58                 // class strm/emfcompat/core/PoseSnapshot
+       168: dup
+       169: aload         10
+       171: getfield      #84                 // Field net/minecraft/client/model/PlayerModel.rightArm:Lnet/minecraft/client/model/geom/ModelPart;
+       174: invokespecial #81                 // Method strm/emfcompat/core/PoseSnapshot."<init>":(Lnet/minecraft/client/model/geom/ModelPart;)V
+       177: aload         11
+       179: invokestatic  #87                 // Method strm/emfcompat/core/PoseManager.savePoses:(Ljava/util/UUID;Ljava/lang/String;Lstrm/emfcompat/core/PoseSnapshot;Lstrm/emfcompat/core/PoseSnapshot;Ljava/util/Map;)V
+       182: return
+      LineNumberTable:
+        line 40: 0
+        line 42: 17
+        line 43: 21
+        line 44: 27
+        line 45: 33
+        line 46: 41
+        line 47: 52
+        line 48: 58
+        line 49: 68
+        line 52: 69
+        line 57: 75
+        line 58: 78
+        line 59: 91
+        line 60: 100
+        line 61: 123
+        line 64: 146
+        line 68: 182
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+           13       3     8 player   Lnet/minecraft/client/player/AbstractClientPlayer;
+            0     183     0  this   Lstrm/emfcompat/bettercombat/mixin/GenericPlayerAnimMixin;
+            0     183     1 entity   Lnet/minecraft/world/entity/LivingEntity;
+            0     183     2 limbSwing   F
+            0     183     3 limbSwingAmount   F
+            0     183     4 ageInTicks   F
+            0     183     5 netHeadYaw   F
+            0     183     6 headPitch   F
+            0     183     7    ci   Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;
+           17     166     8 player   Lnet/minecraft/client/player/AbstractClientPlayer;
+           21     162     9 source   Ljava/lang/String;
+           75     108    10 model   Lnet/minecraft/client/model/PlayerModel;
+           78     105    11 parts   Ljava/util/Map;
+      LocalVariableTypeTable:
+        Start  Length  Slot  Name   Signature
+           75     108    10 model   Lnet/minecraft/client/model/PlayerModel<*>;
+           78     105    11 parts   Ljava/util/Map<Ljava/lang/String;Lstrm/emfcompat/core/PoseSnapshot;>;
+      StackMapTable: number_of_entries = 5
+        frame_type = 16 /* same */
+        frame_type = 252 /* append */
+          offset_delta = 0
+          locals = [ class net/minecraft/client/player/AbstractClientPlayer ]
+        frame_type = 252 /* append */
+          offset_delta = 40
+          locals = [ class java/lang/String ]
+        frame_type = 10 /* same */
+        frame_type = 253 /* append */
+          offset_delta = 76
+          locals = [ class net/minecraft/client/model/PlayerModel, class java/util/Map ]
+    RuntimeVisibleAnnotations:
+      0: #126(#127=[s#128],#129=[@#130(#131=s#132)])
+        org.spongepowered.asm.mixin.injection.Inject(
+          method=["setupAnim"]
+          at=[@org.spongepowered.asm.mixin.injection.At(
+            value="RETURN"
+          )]
+        )
+}
+SourceFile: "GenericPlayerAnimMixin.java"
+RuntimeInvisibleAnnotations:
+  0: #136(#131=[c#117],#137=I#138)
+    org.spongepowered.asm.mixin.Mixin(
+      value=[class Lnet/minecraft/client/model/PlayerModel;]
+      priority=2600
+    )

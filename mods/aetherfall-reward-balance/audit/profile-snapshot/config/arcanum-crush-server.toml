@@ -1,0 +1,12 @@
+[crush]
+	#Ground mark radius before Area of Effect augments.
+	# Default: 0.85
+	# Range: 0.25 ~ 4.0
+	baseMarkRadius = 0.85
+	# Default: 1.0
+	# Range: 0.0 ~ 4.0
+	radiusPerAoe = 1.0
+	#Maximum escape-circle radius. The server can tune this independently from Ars damage.
+	# Default: 5.0
+	# Range: 0.5 ~ 12.0
+	maximumMarkRadius = 5.0

@@ -1,0 +1,17 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="All Rights Reserved"
+
+[[mods]]
+modId="arcanum_guard_visual_probe"
+version="0.0.1"
+displayName="Arcanum Guard Visual Probe (temporary test only)"
+description='''Restricted to the separate Arcanum-Guarda-Teste-0.4.14 integrated test world.'''
+
+[[dependencies.arcanum_guard_visual_probe]]
+modId="arcanum"
+type="required"
+versionRange="[1.21.1-0.4.14,)"
+ordering="AFTER"
+side="BOTH"
+

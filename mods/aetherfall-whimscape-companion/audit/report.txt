@@ -1,0 +1,63 @@
+Aetherfall Whimscape companion: read-only resource audit
+
+Installed mod JARs: 245
+PNG records in top-level JAR assets: 28740
+Unique PNG resource paths: 28738
+Paths matched by selected pack overrides: 1005
+Paths unmatched by selected pack overrides: 27733
+
+Focus namespaces:
+- iceandfire: 1233 PNGs; 320 matched, 913 unmatched
+  Categories: {"world_blocks": 118, "entities_and_models": 528, "utility_or_fx": 14, "other_textures": 65, "ui": 52, "item_icons": 383, "armor_and_clothing": 65, "particles_or_spell_fx": 8}
+  Override providers: {"mod/iceandfire:resourcepacks/iaf_legacy": 320}
+  IceAndFireCE-neoforge-2.0-beta.16-hiro-opt.1.jar [{"id": "iceandfire", "name": "Ice And Fire Community Edition", "version": "2.0-beta.16-hiro-opt.1", "license": "LGPL-3.0", "metadata": "META-INF/neoforge.mods.toml"}]
+- irons_spellbooks: 885 PNGs; 5 matched, 880 unmatched
+  Categories: {"world_blocks": 71, "entities_and_models": 182, "utility_or_fx": 1, "other_textures": 28, "ui": 160, "item_icons": 320, "armor_and_clothing": 21, "particles_or_spell_fx": 102}
+  Override providers: {"file/§6Immersive_Interfaces_Modded.zip": 5}
+  irons_spellbooks-1.21.1-3.16.3.jar [{"id": "irons_spellbooks", "name": "Iron's Spells 'n Spellbooks", "version": "1.21.1-3.16.3", "license": "All Rights Reserved", "metadata": "META-INF/neoforge.mods.toml"}]
+- create: 1294 PNGs; 0 matched, 1294 unmatched
+  Categories: {"other_png": 1, "other_textures": 18, "ui": 38, "utility_or_fx": 1, "particles_or_spell_fx": 100, "entities_and_models": 7, "item_icons": 126, "world_blocks": 961, "armor_and_clothing": 42}
+  Override providers: {}
+  create-1.21.1-6.0.10.jar [{"id": "create", "name": "Create", "version": "6.0.10", "license": "Read attached LICENSE.md", "metadata": "META-INF/neoforge.mods.toml"}]
+
+Unresolved selected resource layers: generated/fragmentum_layer, moonlight:merged_pack, white_icons
+
+Largest unmatched namespaces:
+- zreinforced_armors: 1403/1403
+- runic_arsenal: 1380/1380
+- create: 1294/1294
+- alexscaves: 1261/1263
+- another_furniture: 1223/1223
+- supplementaries: 1187/1190
+- regions_unexplored: 1130/1130
+- quark: 991/995
+- iceandfire: 913/1233
+- born_in_chaos_v1: 896/896
+- irons_spellbooks: 880/885
+- natures_spirit: 850/850
+- cataclysm: 786/789
+- alexsmobs: 737/739
+- simplyswords: 668/668
+- luminousworld: 664/664
+- block_factorys_bosses: 612/612
+- spell_engine: 582/596
+- biomesoplenty: 568/568
+- knightquest: 566/566
+- vital_herbs: 560/560
+- somakespells: 491/491
+- expanded_combat: 348/348
+- relics: 347/348
+- crystal_chronicles: 315/315
+
+Scope limits:
+- Static resource-path inventory, not an in-game visual or runtime test.
+- Source PNG inventory counts top-level JAR assets; nested JAR paths are listed but not recursively inventoried.
+- Vanilla client JAR was not inventoried. minecraft namespace here includes resources contributed by mods only.
+- Selected file packs and resolvable built-in packs are applied in options.txt order, including matching format-34 overlays.
+- Generated packs and unresolved built-in packs are not reconstructed; their actual runtime coverage can differ.
+- Exact PNG-path matches count as coverage, irrespective of style or whether a JSON model references a different texture.
+- Pack filters, OptiFine/CIT/ETF/CEM predicates, model redirects and runtime-generated textures are not fully evaluated.
+- Categories are path heuristics; auxiliary emissive and particle textures should not be treated as ordinary art canvases.
+- Multiple JAR resources at the same path are collapsed in filename sort order solely for counting; mod runtime precedence is not asserted.
+
+Errors: 6

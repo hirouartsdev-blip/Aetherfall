@@ -1,0 +1,54 @@
+{
+  "nativeFramebuffer": true,
+  "profile": "D:\\ALTERAÇÕES DE MODS\\mine magic\\arcanum-combat-clash\\runs\\clash-qa",
+  "fixtureInput": "Native Minecraft startAttack invoker; clash pulses and slam requests use actual registered client-to-server channels.",
+  "images": [
+    {
+      "name": "baseline-first-person",
+      "camera": "FIRST_PERSON",
+      "conditionObserved": true,
+      "serverPhase": "BASELINE",
+      "playerTicks": 102,
+      "clashClientLocked": false,
+      "slamClientPhase": 0,
+      "path": "D:\\ALTERAÇÕES DE MODS\\mine magic\\arcanum-combat-clash\\runs\\clash-qa\\validation\\combat-clash\\baseline-first-person.png"
+    },
+    {
+      "name": "slam-rising-third-person",
+      "camera": "THIRD_PERSON_BACK",
+      "conditionObserved": true,
+      "serverPhase": "SLAM",
+      "playerTicks": 289,
+      "clashClientLocked": false,
+      "slamClientPhase": 1,
+      "path": "D:\\ALTERAÇÕES DE MODS\\mine magic\\arcanum-combat-clash\\runs\\clash-qa\\validation\\combat-clash\\slam-rising-third-person.png"
+    },
+    {
+      "name": "slam-plunge-first-person",
+      "camera": "FIRST_PERSON",
+      "conditionObserved": true,
+      "serverPhase": "SLAM",
+      "playerTicks": 296,
+      "clashClientLocked": false,
+      "slamClientPhase": 2,
+      "path": "D:\\ALTERAÇÕES DE MODS\\mine magic\\arcanum-combat-clash\\runs\\clash-qa\\validation\\combat-clash\\slam-plunge-first-person.png"
+    },
+    {
+      "name": "slam-impact-debris-third-person",
+      "camera": "THIRD_PERSON_BACK",
+      "conditionObserved": true,
+      "serverPhase": "SLAM",
+      "playerTicks": 302,
+      "clashClientLocked": false,
+      "slamClientPhase": 3,
+      "path": "D:\\ALTERAÇÕES DE MODS\\mine magic\\arcanum-combat-clash\\runs\\clash-qa\\validation\\combat-clash\\slam-impact-debris-third-person.png"
+    }
+  ],
+  "networkSlamRequested": true,
+  "clientSlamRisingSnapshot": true,
+  "clientSlamPlungeSnapshot": true,
+  "clientSlamRecoverySnapshot": true,
+  "result": "SERVER_COMPLETE",
+  "requiredClashImagesCaptured": false,
+  "impactImageCaptured": true
+}

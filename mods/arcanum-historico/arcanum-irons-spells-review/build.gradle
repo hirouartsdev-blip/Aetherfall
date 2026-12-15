@@ -1,0 +1,15 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev' version '2.0.141'
+}
+group = 'dev.arcanum'
+version = '0.1.1-spells-review2'
+base.archivesName = 'arcanum_irons_spells_review'
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+java.withSourcesJar()
+repositories { mavenCentral() }
+dependencies { implementation fileTree(dir: 'local-mods', include: ['*.jar']) }
+neoForge { version = '21.1.257' }
+// Backend copied only as a compile dependency; handoff owns spells/** exclusively.
+sourceSets.main.java.include('dev/arcanum/irons/spells/**', 'dev/arcanum/irons/tuning/**')
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }

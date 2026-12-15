@@ -1,0 +1,406 @@
+Compiled from "ArmorCapeLayer.java"
+public class io.redspace.ironsspellbooks.render.ArmorCapeLayer extends net.minecraft.client.renderer.entity.layers.RenderLayer<net.minecraft.world.entity.LivingEntity, net.minecraft.client.model.HumanoidModel<net.minecraft.world.entity.LivingEntity>> {
+  private net.minecraft.client.model.geom.ModelPart cape;
+
+  private java.util.function.Consumer<com.mojang.blaze3d.vertex.PoseStack> bodyTransformer;
+
+  public static net.minecraft.client.model.geom.ModelLayerLocation ARMOR_CAPE_LAYER;
+
+  public io.redspace.ironsspellbooks.render.ArmorCapeLayer(net.minecraft.client.renderer.entity.RenderLayerParent<net.minecraft.world.entity.LivingEntity, net.minecraft.client.model.HumanoidModel<net.minecraft.world.entity.LivingEntity>>);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: invokespecial #1                  // Method net/minecraft/client/renderer/entity/layers/RenderLayer."<init>":(Lnet/minecraft/client/renderer/entity/RenderLayerParent;)V
+       5: aload_0
+       6: invokestatic  #7                  // Method net/minecraft/client/Minecraft.getInstance:()Lnet/minecraft/client/Minecraft;
+       9: invokevirtual #13                 // Method net/minecraft/client/Minecraft.getEntityModels:()Lnet/minecraft/client/model/geom/EntityModelSet;
+      12: getstatic     #17                 // Field ARMOR_CAPE_LAYER:Lnet/minecraft/client/model/geom/ModelLayerLocation;
+      15: invokevirtual #23                 // Method net/minecraft/client/model/geom/EntityModelSet.bakeLayer:(Lnet/minecraft/client/model/geom/ModelLayerLocation;)Lnet/minecraft/client/model/geom/ModelPart;
+      18: ldc           #29                 // String cape
+      20: invokevirtual #31                 // Method net/minecraft/client/model/geom/ModelPart.getChild:(Ljava/lang/String;)Lnet/minecraft/client/model/geom/ModelPart;
+      23: putfield      #37                 // Field cape:Lnet/minecraft/client/model/geom/ModelPart;
+      26: aload_0
+      27: aload_0
+      28: invokedynamic #40,  0             // InvokeDynamic #0:accept:(Lio/redspace/ironsspellbooks/render/ArmorCapeLayer;)Ljava/util/function/Consumer;
+      33: putfield      #44                 // Field bodyTransformer:Ljava/util/function/Consumer;
+      36: return
+
+  public io.redspace.ironsspellbooks.render.ArmorCapeLayer(net.minecraft.client.renderer.entity.RenderLayerParent<net.minecraft.world.entity.LivingEntity, net.minecraft.client.model.HumanoidModel<net.minecraft.world.entity.LivingEntity>>, java.util.function.Consumer<com.mojang.blaze3d.vertex.PoseStack>);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: invokespecial #48                 // Method "<init>":(Lnet/minecraft/client/renderer/entity/RenderLayerParent;)V
+       5: aload_0
+       6: aload_2
+       7: putfield      #44                 // Field bodyTransformer:Ljava/util/function/Consumer;
+      10: return
+
+  public static net.minecraft.client.model.geom.builders.LayerDefinition createBodyLayer();
+    Code:
+       0: new           #49                 // class net/minecraft/client/model/geom/builders/MeshDefinition
+       3: dup
+       4: invokespecial #51                 // Method net/minecraft/client/model/geom/builders/MeshDefinition."<init>":()V
+       7: astore_0
+       8: aload_0
+       9: invokevirtual #54                 // Method net/minecraft/client/model/geom/builders/MeshDefinition.getRoot:()Lnet/minecraft/client/model/geom/builders/PartDefinition;
+      12: astore_1
+      13: aload_1
+      14: ldc           #29                 // String cape
+      16: invokestatic  #58                 // Method net/minecraft/client/model/geom/builders/CubeListBuilder.create:()Lnet/minecraft/client/model/geom/builders/CubeListBuilder;
+      19: iconst_0
+      20: iconst_0
+      21: invokevirtual #64                 // Method net/minecraft/client/model/geom/builders/CubeListBuilder.texOffs:(II)Lnet/minecraft/client/model/geom/builders/CubeListBuilder;
+      24: ldc           #68                 // float -5.0f
+      26: fconst_0
+      27: ldc           #69                 // float -1.0f
+      29: ldc           #70                 // float 10.0f
+      31: ldc           #71                 // float 16.0f
+      33: fconst_1
+      34: getstatic     #72                 // Field net/minecraft/client/model/geom/builders/CubeDeformation.NONE:Lnet/minecraft/client/model/geom/builders/CubeDeformation;
+      37: fconst_1
+      38: ldc           #78                 // float 0.5f
+      40: invokevirtual #79                 // Method net/minecraft/client/model/geom/builders/CubeListBuilder.addBox:(FFFFFFLnet/minecraft/client/model/geom/builders/CubeDeformation;FF)Lnet/minecraft/client/model/geom/builders/CubeListBuilder;
+      43: fconst_0
+      44: fconst_0
+      45: fconst_0
+      46: invokestatic  #83                 // Method net/minecraft/client/model/geom/PartPose.offset:(FFF)Lnet/minecraft/client/model/geom/PartPose;
+      49: invokevirtual #89                 // Method net/minecraft/client/model/geom/builders/PartDefinition.addOrReplaceChild:(Ljava/lang/String;Lnet/minecraft/client/model/geom/builders/CubeListBuilder;Lnet/minecraft/client/model/geom/PartPose;)Lnet/minecraft/client/model/geom/builders/PartDefinition;
+      52: pop
+      53: aload_0
+      54: bipush        64
+      56: bipush        64
+      58: invokestatic  #95                 // Method net/minecraft/client/model/geom/builders/LayerDefinition.create:(Lnet/minecraft/client/model/geom/builders/MeshDefinition;II)Lnet/minecraft/client/model/geom/builders/LayerDefinition;
+      61: areturn
+
+  public void render(com.mojang.blaze3d.vertex.PoseStack, net.minecraft.client.renderer.MultiBufferSource, int, net.minecraft.world.entity.LivingEntity, float, float, float, float, float, float);
+    Code:
+       0: aload_0
+       1: aload         4
+       3: invokevirtual #100                // Method shouldRender:(Lnet/minecraft/world/entity/LivingEntity;)Z
+       6: ifeq          519
+       9: aload         4
+      11: getstatic     #104                // Field net/minecraft/world/entity/EquipmentSlot.CHEST:Lnet/minecraft/world/entity/EquipmentSlot;
+      14: invokevirtual #110                // Method net/minecraft/world/entity/LivingEntity.getItemBySlot:(Lnet/minecraft/world/entity/EquipmentSlot;)Lnet/minecraft/world/item/ItemStack;
+      17: invokevirtual #116                // Method net/minecraft/world/item/ItemStack.getItem:()Lnet/minecraft/world/item/Item;
+      20: checkcast     #122                // class io/redspace/ironsspellbooks/item/armor/IArmorCapeProvider
+      23: invokeinterface #124,  1          // InterfaceMethod io/redspace/ironsspellbooks/item/armor/IArmorCapeProvider.getCapeResourceLocation:()Lnet/minecraft/resources/ResourceLocation;
+      28: astore        11
+      30: aload         4
+      32: getstatic     #128                // Field io/redspace/ironsspellbooks/registries/DataAttachmentRegistry.CAPE_DATA:Lnet/neoforged/neoforge/registries/DeferredHolder;
+      35: invokevirtual #134                // Method net/minecraft/world/entity/LivingEntity.getData:(Ljava/util/function/Supplier;)Ljava/lang/Object;
+      38: checkcast     #138                // class io/redspace/ironsspellbooks/item/armor/IArmorCapeProvider$CapeData
+      41: astore        12
+      43: aload         12
+      45: getfield      #140                // Field io/redspace/ironsspellbooks/item/armor/IArmorCapeProvider$CapeData.lastTick:I
+      48: istore        13
+      50: iload         13
+      52: aload         4
+      54: getfield      #144                // Field net/minecraft/world/entity/LivingEntity.tickCount:I
+      57: if_icmpeq     77
+      60: aload         12
+      62: aload         4
+      64: invokevirtual #147                // Method io/redspace/ironsspellbooks/item/armor/IArmorCapeProvider$CapeData.moveCloak:(Lnet/minecraft/world/entity/LivingEntity;)V
+      67: aload         12
+      69: aload         4
+      71: getfield      #144                // Field net/minecraft/world/entity/LivingEntity.tickCount:I
+      74: putfield      #140                // Field io/redspace/ironsspellbooks/item/armor/IArmorCapeProvider$CapeData.lastTick:I
+      77: aload_1
+      78: invokevirtual #151                // Method com/mojang/blaze3d/vertex/PoseStack.pushPose:()V
+      81: aload_1
+      82: fconst_0
+      83: fconst_0
+      84: ldc           #156                // float 0.125f
+      86: invokevirtual #157                // Method com/mojang/blaze3d/vertex/PoseStack.translate:(FFF)V
+      89: fload         7
+      91: f2d
+      92: aload         12
+      94: getfield      #161                // Field io/redspace/ironsspellbooks/item/armor/IArmorCapeProvider$CapeData.xCloakO:D
+      97: aload         12
+      99: getfield      #165                // Field io/redspace/ironsspellbooks/item/armor/IArmorCapeProvider$CapeData.xCloak:D
+     102: invokestatic  #168                // Method net/minecraft/util/Mth.lerp:(DDD)D
+     105: fload         7
+     107: f2d
+     108: aload         4
+     110: getfield      #174                // Field net/minecraft/world/entity/LivingEntity.xo:D
+     113: aload         4
+     115: invokevirtual #177                // Method net/minecraft/world/entity/LivingEntity.getX:()D
+     118: invokestatic  #168                // Method net/minecraft/util/Mth.lerp:(DDD)D
+     121: dsub
+     122: dstore        14
+     124: fload         7
+     126: f2d
+     127: aload         12
+     129: getfield      #181                // Field io/redspace/ironsspellbooks/item/armor/IArmorCapeProvider$CapeData.yCloakO:D
+     132: aload         12
+     134: getfield      #184                // Field io/redspace/ironsspellbooks/item/armor/IArmorCapeProvider$CapeData.yCloak:D
+     137: invokestatic  #168                // Method net/minecraft/util/Mth.lerp:(DDD)D
+     140: fload         7
+     142: f2d
+     143: aload         4
+     145: getfield      #187                // Field net/minecraft/world/entity/LivingEntity.yo:D
+     148: aload         4
+     150: invokevirtual #190                // Method net/minecraft/world/entity/LivingEntity.getY:()D
+     153: invokestatic  #168                // Method net/minecraft/util/Mth.lerp:(DDD)D
+     156: dsub
+     157: dstore        16
+     159: fload         7
+     161: f2d
+     162: aload         12
+     164: getfield      #193                // Field io/redspace/ironsspellbooks/item/armor/IArmorCapeProvider$CapeData.zCloakO:D
+     167: aload         12
+     169: getfield      #196                // Field io/redspace/ironsspellbooks/item/armor/IArmorCapeProvider$CapeData.zCloak:D
+     172: invokestatic  #168                // Method net/minecraft/util/Mth.lerp:(DDD)D
+     175: fload         7
+     177: f2d
+     178: aload         4
+     180: getfield      #199                // Field net/minecraft/world/entity/LivingEntity.zo:D
+     183: aload         4
+     185: invokevirtual #202                // Method net/minecraft/world/entity/LivingEntity.getZ:()D
+     188: invokestatic  #168                // Method net/minecraft/util/Mth.lerp:(DDD)D
+     191: dsub
+     192: dstore        18
+     194: fload         7
+     196: aload         4
+     198: getfield      #205                // Field net/minecraft/world/entity/LivingEntity.yBodyRotO:F
+     201: aload         4
+     203: getfield      #209                // Field net/minecraft/world/entity/LivingEntity.yBodyRot:F
+     206: invokestatic  #212                // Method net/minecraft/util/Mth.rotLerp:(FFF)F
+     209: fstore        20
+     211: fload         20
+     213: ldc           #218                // float 0.017453292f
+     215: fmul
+     216: invokestatic  #219                // Method net/minecraft/util/Mth.sin:(F)F
+     219: f2d
+     220: dstore        21
+     222: fload         20
+     224: ldc           #218                // float 0.017453292f
+     226: fmul
+     227: invokestatic  #223                // Method net/minecraft/util/Mth.cos:(F)F
+     230: fneg
+     231: f2d
+     232: dstore        23
+     234: dload         16
+     236: d2f
+     237: ldc           #70                 // float 10.0f
+     239: fmul
+     240: fstore        25
+     242: fload         25
+     244: ldc           #226                // float -6.0f
+     246: ldc           #227                // float 32.0f
+     248: invokestatic  #228                // Method net/minecraft/util/Mth.clamp:(FFF)F
+     251: fstore        25
+     253: dload         14
+     255: dload         21
+     257: dmul
+     258: dload         18
+     260: dload         23
+     262: dmul
+     263: dadd
+     264: d2f
+     265: ldc           #231                // float 100.0f
+     267: fmul
+     268: fstore        26
+     270: fload         26
+     272: fconst_0
+     273: ldc           #232                // float 150.0f
+     275: invokestatic  #228                // Method net/minecraft/util/Mth.clamp:(FFF)F
+     278: fstore        26
+     280: dload         14
+     282: dload         23
+     284: dmul
+     285: dload         18
+     287: dload         21
+     289: dmul
+     290: dsub
+     291: d2f
+     292: ldc           #231                // float 100.0f
+     294: fmul
+     295: fstore        27
+     297: fload         27
+     299: ldc           #233                // float -20.0f
+     301: ldc           #234                // float 20.0f
+     303: invokestatic  #228                // Method net/minecraft/util/Mth.clamp:(FFF)F
+     306: fstore        27
+     308: fload         26
+     310: fconst_0
+     311: fcmpg
+     312: ifge          318
+     315: fconst_0
+     316: fstore        26
+     318: fload         7
+     320: aload         12
+     322: getfield      #235                // Field io/redspace/ironsspellbooks/item/armor/IArmorCapeProvider$CapeData.oBob:F
+     325: aload         12
+     327: getfield      #238                // Field io/redspace/ironsspellbooks/item/armor/IArmorCapeProvider$CapeData.bob:F
+     330: invokestatic  #241                // Method net/minecraft/util/Mth.lerp:(FFF)F
+     333: fstore        28
+     335: fload         25
+     337: fload         7
+     339: aload         4
+     341: getfield      #243                // Field net/minecraft/world/entity/LivingEntity.walkDistO:F
+     344: aload         4
+     346: getfield      #246                // Field net/minecraft/world/entity/LivingEntity.walkDist:F
+     349: invokestatic  #241                // Method net/minecraft/util/Mth.lerp:(FFF)F
+     352: ldc           #249                // float 6.0f
+     354: fmul
+     355: invokestatic  #219                // Method net/minecraft/util/Mth.sin:(F)F
+     358: ldc           #227                // float 32.0f
+     360: fmul
+     361: fload         28
+     363: fmul
+     364: fadd
+     365: fstore        25
+     367: aload         4
+     369: invokevirtual #250                // Method net/minecraft/world/entity/LivingEntity.isCrouching:()Z
+     372: ifeq          404
+     375: fload         25
+     377: ldc           #254                // float 25.0f
+     379: fadd
+     380: fstore        25
+     382: aload_0
+     383: getfield      #37                 // Field cape:Lnet/minecraft/client/model/geom/ModelPart;
+     386: ldc           #255                // float 1.4f
+     388: putfield      #256                // Field net/minecraft/client/model/geom/ModelPart.z:F
+     391: aload_0
+     392: getfield      #37                 // Field cape:Lnet/minecraft/client/model/geom/ModelPart;
+     395: ldc_w         #259                // float 1.85f
+     398: putfield      #260                // Field net/minecraft/client/model/geom/ModelPart.y:F
+     401: goto          420
+     404: aload_0
+     405: getfield      #37                 // Field cape:Lnet/minecraft/client/model/geom/ModelPart;
+     408: fconst_0
+     409: putfield      #256                // Field net/minecraft/client/model/geom/ModelPart.z:F
+     412: aload_0
+     413: getfield      #37                 // Field cape:Lnet/minecraft/client/model/geom/ModelPart;
+     416: fconst_0
+     417: putfield      #260                // Field net/minecraft/client/model/geom/ModelPart.y:F
+     420: aload_0
+     421: getfield      #44                 // Field bodyTransformer:Ljava/util/function/Consumer;
+     424: aload_1
+     425: invokeinterface #263,  2          // InterfaceMethod java/util/function/Consumer.accept:(Ljava/lang/Object;)V
+     430: aload_1
+     431: getstatic     #268                // Field com/mojang/math/Axis.XP:Lcom/mojang/math/Axis;
+     434: ldc           #249                // float 6.0f
+     436: fload         26
+     438: fconst_2
+     439: fdiv
+     440: fadd
+     441: fload         25
+     443: fadd
+     444: invokeinterface #274,  2          // InterfaceMethod com/mojang/math/Axis.rotationDegrees:(F)Lorg/joml/Quaternionf;
+     449: invokevirtual #278                // Method com/mojang/blaze3d/vertex/PoseStack.mulPose:(Lorg/joml/Quaternionf;)V
+     452: aload_1
+     453: getstatic     #282                // Field com/mojang/math/Axis.ZP:Lcom/mojang/math/Axis;
+     456: fload         27
+     458: fconst_2
+     459: fdiv
+     460: invokeinterface #274,  2          // InterfaceMethod com/mojang/math/Axis.rotationDegrees:(F)Lorg/joml/Quaternionf;
+     465: invokevirtual #278                // Method com/mojang/blaze3d/vertex/PoseStack.mulPose:(Lorg/joml/Quaternionf;)V
+     468: aload_1
+     469: getstatic     #285                // Field com/mojang/math/Axis.YP:Lcom/mojang/math/Axis;
+     472: ldc_w         #288                // float 180.0f
+     475: fload         27
+     477: fconst_2
+     478: fdiv
+     479: fsub
+     480: invokeinterface #274,  2          // InterfaceMethod com/mojang/math/Axis.rotationDegrees:(F)Lorg/joml/Quaternionf;
+     485: invokevirtual #278                // Method com/mojang/blaze3d/vertex/PoseStack.mulPose:(Lorg/joml/Quaternionf;)V
+     488: aload_2
+     489: aload         11
+     491: invokestatic  #289                // Method net/minecraft/client/renderer/RenderType.entityCutoutNoCull:(Lnet/minecraft/resources/ResourceLocation;)Lnet/minecraft/client/renderer/RenderType;
+     494: invokeinterface #295,  2          // InterfaceMethod net/minecraft/client/renderer/MultiBufferSource.getBuffer:(Lnet/minecraft/client/renderer/RenderType;)Lcom/mojang/blaze3d/vertex/VertexConsumer;
+     499: astore        29
+     501: aload_0
+     502: getfield      #37                 // Field cape:Lnet/minecraft/client/model/geom/ModelPart;
+     505: aload_1
+     506: aload         29
+     508: iload_3
+     509: getstatic     #301                // Field net/minecraft/client/renderer/texture/OverlayTexture.NO_OVERLAY:I
+     512: invokevirtual #306                // Method net/minecraft/client/model/geom/ModelPart.render:(Lcom/mojang/blaze3d/vertex/PoseStack;Lcom/mojang/blaze3d/vertex/VertexConsumer;II)V
+     515: aload_1
+     516: invokevirtual #310                // Method com/mojang/blaze3d/vertex/PoseStack.popPose:()V
+     519: return
+
+  private boolean shouldRender(net.minecraft.world.entity.LivingEntity);
+    Code:
+       0: aload_1
+       1: getstatic     #104                // Field net/minecraft/world/entity/EquipmentSlot.CHEST:Lnet/minecraft/world/entity/EquipmentSlot;
+       4: invokevirtual #110                // Method net/minecraft/world/entity/LivingEntity.getItemBySlot:(Lnet/minecraft/world/entity/EquipmentSlot;)Lnet/minecraft/world/item/ItemStack;
+       7: astore_2
+       8: aload_2
+       9: getstatic     #313                // Field net/minecraft/world/item/Items.ELYTRA:Lnet/minecraft/world/item/Item;
+      12: invokevirtual #319                // Method net/minecraft/world/item/ItemStack.is:(Lnet/minecraft/world/item/Item;)Z
+      15: ifne          50
+      18: aload_2
+      19: invokevirtual #116                // Method net/minecraft/world/item/ItemStack.getItem:()Lnet/minecraft/world/item/Item;
+      22: instanceof    #122                // class io/redspace/ironsspellbooks/item/armor/IArmorCapeProvider
+      25: ifeq          50
+      28: aload_0
+      29: aload_1
+      30: invokevirtual #323                // Method hasPlayerCape:(Lnet/minecraft/world/entity/LivingEntity;)Z
+      33: ifne          50
+      36: aload_1
+      37: getstatic     #326                // Field io/redspace/ironsspellbooks/registries/MobEffectRegistry.ANGEL_WINGS:Lnet/neoforged/neoforge/registries/DeferredHolder;
+      40: invokevirtual #331                // Method net/minecraft/world/entity/LivingEntity.hasEffect:(Lnet/minecraft/core/Holder;)Z
+      43: ifne          50
+      46: iconst_1
+      47: goto          51
+      50: iconst_0
+      51: ireturn
+
+  private boolean hasPlayerCape(net.minecraft.world.entity.LivingEntity);
+    Code:
+       0: aload_1
+       1: instanceof    #335                // class net/minecraft/client/player/AbstractClientPlayer
+       4: ifeq          26
+       7: aload_1
+       8: checkcast     #335                // class net/minecraft/client/player/AbstractClientPlayer
+      11: astore_2
+      12: aload_2
+      13: invokevirtual #337                // Method net/minecraft/client/player/AbstractClientPlayer.getSkin:()Lnet/minecraft/client/resources/PlayerSkin;
+      16: invokevirtual #341                // Method net/minecraft/client/resources/PlayerSkin.capeTexture:()Lnet/minecraft/resources/ResourceLocation;
+      19: ifnull        26
+      22: iconst_1
+      23: goto          27
+      26: iconst_0
+      27: ireturn
+
+  public void render(com.mojang.blaze3d.vertex.PoseStack, net.minecraft.client.renderer.MultiBufferSource, int, net.minecraft.world.entity.Entity, float, float, float, float, float, float);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: aload_2
+       3: iload_3
+       4: aload         4
+       6: checkcast     #111                // class net/minecraft/world/entity/LivingEntity
+       9: fload         5
+      11: fload         6
+      13: fload         7
+      15: fload         8
+      17: fload         9
+      19: fload         10
+      21: invokevirtual #346                // Method render:(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;ILnet/minecraft/world/entity/LivingEntity;FFFFFF)V
+      24: return
+
+  private void lambda$new$0(com.mojang.blaze3d.vertex.PoseStack);
+    Code:
+       0: aload_0
+       1: invokevirtual #349                // Method getParentModel:()Lnet/minecraft/client/model/EntityModel;
+       4: checkcast     #353                // class net/minecraft/client/model/HumanoidModel
+       7: getfield      #355                // Field net/minecraft/client/model/HumanoidModel.body:Lnet/minecraft/client/model/geom/ModelPart;
+      10: aload_1
+      11: invokevirtual #358                // Method net/minecraft/client/model/geom/ModelPart.translateAndRotate:(Lcom/mojang/blaze3d/vertex/PoseStack;)V
+      14: return
+
+  static {};
+    Code:
+       0: new           #362                // class net/minecraft/client/model/geom/ModelLayerLocation
+       3: dup
+       4: ldc_w         #366                // String irons_spellbooks
+       7: ldc_w         #368                // String armor_cape
+      10: invokestatic  #370                // Method net/minecraft/resources/ResourceLocation.fromNamespaceAndPath:(Ljava/lang/String;Ljava/lang/String;)Lnet/minecraft/resources/ResourceLocation;
+      13: ldc_w         #376                // String main
+      16: invokespecial #378                // Method net/minecraft/client/model/geom/ModelLayerLocation."<init>":(Lnet/minecraft/resources/ResourceLocation;Ljava/lang/String;)V
+      19: putstatic     #17                 // Field ARMOR_CAPE_LAYER:Lnet/minecraft/client/model/geom/ModelLayerLocation;
+      22: return
+}

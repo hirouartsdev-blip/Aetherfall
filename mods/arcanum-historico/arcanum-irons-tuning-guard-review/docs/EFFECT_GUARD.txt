@@ -1,0 +1,33 @@
+Arcanum tuning 1.2.1: effect callback permit
+
+Scope
+Only TuningService.java changed in the separate arcanum-irons-tuning-guard-review.
+No previous review, frozen delivery, core, player profile or native spell IDs were changed.
+No tests or build were run in this subtask.
+
+Contract for own spell/controller wrappers
+Before consuming controller effect state or applying any effect, call:
+    TuningService.mayApplyEffect(serverPlayer, snapshot)
+If false, return without consuming effect state, rejecting the outer cast, clearing
+its snapshot or applying effects. The wrappers remain the responsibility of their
+own integration fronts.
+
+Permit lifetime
+TuningService stores player UUID -> authorized cast UUID in EFFECT_PERMITS.
+executeNativeCast grants this permit immediately before its legitimate onCast
+callback, after native payment and the final validateCastState check.
+There is no permit during SpellOnCastEvent or ChangeManaEvent dispatch.
+The inner finally removes the cast's permit after onCast, including exceptions.
+The outer finally also removes any remaining player permit before clearing cast state.
+clearPlayer and clearAll remove permits.
+
+Checks
+mayApplyEffect requires a non-null matching player/snapshot, a live present player,
+an exact cast UUID permit and an active CASTS snapshot equal to the supplied snapshot.
+It reads state only and never consumes, rejects or clears the controller/outer cast.
+Reentrant executeNativeCast rejection still happens before the owner try/finally,
+so the rejected invocation does not remove the legitimate callback's permit.
+
+Mana policy
+The original Iron's event, payment, cost, level, cooldown and packet policy is preserved.
+The permit introduces no second debit or additional mana reservoir.

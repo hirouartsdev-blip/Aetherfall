@@ -1,0 +1,175 @@
+Compiled from "UpgradeOrbType.java"
+public final class io.redspace.ironsspellbooks.item.armor.UpgradeOrbType extends java.lang.Record {
+  private final net.minecraft.core.Holder<net.minecraft.world.entity.ai.attributes.Attribute> attribute;
+
+  private final double amount;
+
+  private final net.minecraft.world.entity.ai.attributes.AttributeModifier$Operation operation;
+
+  private final java.util.Optional<net.minecraft.world.item.ItemStack> containerItem;
+
+  private static final com.mojang.serialization.Codec<net.minecraft.world.item.ItemStack> ITEM_OR_ITEMSTACK_CODEC;
+
+  public static final com.mojang.serialization.Codec<io.redspace.ironsspellbooks.item.armor.UpgradeOrbType> CODEC;
+
+  public static final net.minecraft.network.codec.StreamCodec<net.minecraft.network.RegistryFriendlyByteBuf, io.redspace.ironsspellbooks.item.armor.UpgradeOrbType> STREAM_CODEC;
+
+  public io.redspace.ironsspellbooks.item.armor.UpgradeOrbType(net.minecraft.core.Holder<net.minecraft.world.entity.ai.attributes.Attribute>, double, net.minecraft.world.entity.ai.attributes.AttributeModifier$Operation, net.minecraft.core.Holder<net.minecraft.world.item.Item>);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: dload_2
+       3: aload         4
+       5: new           #25                 // class net/minecraft/world/item/ItemStack
+       8: dup
+       9: aload         5
+      11: invokespecial #27                 // Method net/minecraft/world/item/ItemStack."<init>":(Lnet/minecraft/core/Holder;)V
+      14: invokestatic  #30                 // Method java/util/Optional.of:(Ljava/lang/Object;)Ljava/util/Optional;
+      17: invokespecial #36                 // Method "<init>":(Lnet/minecraft/core/Holder;DLnet/minecraft/world/entity/ai/attributes/AttributeModifier$Operation;Ljava/util/Optional;)V
+      20: return
+
+  public io.redspace.ironsspellbooks.item.armor.UpgradeOrbType(net.minecraft.core.Holder<net.minecraft.world.entity.ai.attributes.Attribute>, double, net.minecraft.world.entity.ai.attributes.AttributeModifier$Operation, java.util.Optional<net.minecraft.world.item.ItemStack>);
+    Code:
+       0: aload_0
+       1: invokespecial #1                  // Method java/lang/Record."<init>":()V
+       4: aload_0
+       5: aload_1
+       6: putfield      #7                  // Field attribute:Lnet/minecraft/core/Holder;
+       9: aload_0
+      10: dload_2
+      11: putfield      #13                 // Field amount:D
+      14: aload_0
+      15: aload         4
+      17: putfield      #17                 // Field operation:Lnet/minecraft/world/entity/ai/attributes/AttributeModifier$Operation;
+      20: aload_0
+      21: aload         5
+      23: putfield      #21                 // Field containerItem:Ljava/util/Optional;
+      26: return
+
+  public final java.lang.String toString();
+    Code:
+       0: aload_0
+       1: invokedynamic #113,  0            // InvokeDynamic #5:toString:(Lio/redspace/ironsspellbooks/item/armor/UpgradeOrbType;)Ljava/lang/String;
+       6: areturn
+
+  public final int hashCode();
+    Code:
+       0: aload_0
+       1: invokedynamic #117,  0            // InvokeDynamic #5:hashCode:(Lio/redspace/ironsspellbooks/item/armor/UpgradeOrbType;)I
+       6: ireturn
+
+  public final boolean equals(java.lang.Object);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: invokedynamic #121,  0            // InvokeDynamic #5:equals:(Lio/redspace/ironsspellbooks/item/armor/UpgradeOrbType;Ljava/lang/Object;)Z
+       7: ireturn
+
+  public net.minecraft.core.Holder<net.minecraft.world.entity.ai.attributes.Attribute> attribute();
+    Code:
+       0: aload_0
+       1: getfield      #7                  // Field attribute:Lnet/minecraft/core/Holder;
+       4: areturn
+
+  public double amount();
+    Code:
+       0: aload_0
+       1: getfield      #13                 // Field amount:D
+       4: dreturn
+
+  public net.minecraft.world.entity.ai.attributes.AttributeModifier$Operation operation();
+    Code:
+       0: aload_0
+       1: getfield      #17                 // Field operation:Lnet/minecraft/world/entity/ai/attributes/AttributeModifier$Operation;
+       4: areturn
+
+  public java.util.Optional<net.minecraft.world.item.ItemStack> containerItem();
+    Code:
+       0: aload_0
+       1: getfield      #21                 // Field containerItem:Ljava/util/Optional;
+       4: areturn
+
+  private static java.util.Optional lambda$static$4(io.redspace.ironsspellbooks.item.armor.UpgradeOrbType);
+    Code:
+       0: aload_0
+       1: getfield      #21                 // Field containerItem:Ljava/util/Optional;
+       4: areturn
+
+  private static net.minecraft.world.entity.ai.attributes.AttributeModifier$Operation lambda$static$3(io.redspace.ironsspellbooks.item.armor.UpgradeOrbType);
+    Code:
+       0: aload_0
+       1: getfield      #17                 // Field operation:Lnet/minecraft/world/entity/ai/attributes/AttributeModifier$Operation;
+       4: areturn
+
+  private static java.lang.Double lambda$static$2(io.redspace.ironsspellbooks.item.armor.UpgradeOrbType);
+    Code:
+       0: aload_0
+       1: getfield      #13                 // Field amount:D
+       4: invokestatic  #39                 // Method java/lang/Double.valueOf:(D)Ljava/lang/Double;
+       7: areturn
+
+  private static net.minecraft.core.Holder lambda$static$1(io.redspace.ironsspellbooks.item.armor.UpgradeOrbType);
+    Code:
+       0: aload_0
+       1: getfield      #7                  // Field attribute:Lnet/minecraft/core/Holder;
+       4: areturn
+
+  private static com.mojang.datafixers.kinds.App lambda$static$0(com.mojang.serialization.codecs.RecordCodecBuilder$Instance);
+    Code:
+       0: aload_0
+       1: getstatic     #45                 // Field net/minecraft/core/registries/BuiltInRegistries.ATTRIBUTE:Lnet/minecraft/core/Registry;
+       4: invokeinterface #51,  1           // InterfaceMethod net/minecraft/core/Registry.holderByNameCodec:()Lcom/mojang/serialization/Codec;
+       9: ldc           #57                 // String attribute
+      11: invokeinterface #58,  2           // InterfaceMethod com/mojang/serialization/Codec.fieldOf:(Ljava/lang/String;)Lcom/mojang/serialization/MapCodec;
+      16: invokedynamic #64,  0             // InvokeDynamic #0:apply:()Ljava/util/function/Function;
+      21: invokevirtual #68                 // Method com/mojang/serialization/MapCodec.forGetter:(Ljava/util/function/Function;)Lcom/mojang/serialization/codecs/RecordCodecBuilder;
+      24: getstatic     #74                 // Field com/mojang/serialization/Codec.DOUBLE:Lcom/mojang/serialization/codecs/PrimitiveCodec;
+      27: ldc           #78                 // String amount
+      29: invokeinterface #79,  2           // InterfaceMethod com/mojang/serialization/codecs/PrimitiveCodec.fieldOf:(Ljava/lang/String;)Lcom/mojang/serialization/MapCodec;
+      34: invokedynamic #82,  0             // InvokeDynamic #1:apply:()Ljava/util/function/Function;
+      39: invokevirtual #68                 // Method com/mojang/serialization/MapCodec.forGetter:(Ljava/util/function/Function;)Lcom/mojang/serialization/codecs/RecordCodecBuilder;
+      42: getstatic     #83                 // Field net/minecraft/world/entity/ai/attributes/AttributeModifier$Operation.CODEC:Lcom/mojang/serialization/Codec;
+      45: ldc           #89                 // String operation
+      47: invokeinterface #58,  2           // InterfaceMethod com/mojang/serialization/Codec.fieldOf:(Ljava/lang/String;)Lcom/mojang/serialization/MapCodec;
+      52: invokedynamic #90,  0             // InvokeDynamic #2:apply:()Ljava/util/function/Function;
+      57: invokevirtual #68                 // Method com/mojang/serialization/MapCodec.forGetter:(Ljava/util/function/Function;)Lcom/mojang/serialization/codecs/RecordCodecBuilder;
+      60: getstatic     #91                 // Field ITEM_OR_ITEMSTACK_CODEC:Lcom/mojang/serialization/Codec;
+      63: ldc           #94                 // String containerItem
+      65: invokeinterface #95,  2           // InterfaceMethod com/mojang/serialization/Codec.optionalFieldOf:(Ljava/lang/String;)Lcom/mojang/serialization/MapCodec;
+      70: invokedynamic #98,  0             // InvokeDynamic #3:apply:()Ljava/util/function/Function;
+      75: invokevirtual #68                 // Method com/mojang/serialization/MapCodec.forGetter:(Ljava/util/function/Function;)Lcom/mojang/serialization/codecs/RecordCodecBuilder;
+      78: invokevirtual #99                 // Method com/mojang/serialization/codecs/RecordCodecBuilder$Instance.group:(Lcom/mojang/datafixers/kinds/App;Lcom/mojang/datafixers/kinds/App;Lcom/mojang/datafixers/kinds/App;Lcom/mojang/datafixers/kinds/App;)Lcom/mojang/datafixers/Products$P4;
+      81: aload_0
+      82: invokedynamic #105,  0            // InvokeDynamic #4:apply:()Lcom/mojang/datafixers/util/Function4;
+      87: invokevirtual #108                // Method com/mojang/datafixers/Products$P4.apply:(Lcom/mojang/datafixers/kinds/Applicative;Lcom/mojang/datafixers/util/Function4;)Lcom/mojang/datafixers/kinds/App;
+      90: areturn
+
+  static {};
+    Code:
+       0: getstatic     #125                // Field net/minecraft/world/item/ItemStack.STRICT_CODEC:Lcom/mojang/serialization/Codec;
+       3: getstatic     #128                // Field net/minecraft/core/registries/BuiltInRegistries.ITEM:Lnet/minecraft/core/DefaultedRegistry;
+       6: invokeinterface #132,  1          // InterfaceMethod net/minecraft/core/DefaultedRegistry.holderByNameCodec:()Lcom/mojang/serialization/Codec;
+      11: invokedynamic #135,  0            // InvokeDynamic #6:apply:()Ljava/util/function/Function;
+      16: invokedynamic #136,  0            // InvokeDynamic #7:apply:()Ljava/util/function/Function;
+      21: invokeinterface #137,  3          // InterfaceMethod com/mojang/serialization/Codec.xmap:(Ljava/util/function/Function;Ljava/util/function/Function;)Lcom/mojang/serialization/Codec;
+      26: invokestatic  #141                // InterfaceMethod com/mojang/serialization/Codec.withAlternative:(Lcom/mojang/serialization/Codec;Lcom/mojang/serialization/Codec;)Lcom/mojang/serialization/Codec;
+      29: putstatic     #91                 // Field ITEM_OR_ITEMSTACK_CODEC:Lcom/mojang/serialization/Codec;
+      32: invokedynamic #145,  0            // InvokeDynamic #8:apply:()Ljava/util/function/Function;
+      37: invokestatic  #146                // Method com/mojang/serialization/codecs/RecordCodecBuilder.create:(Ljava/util/function/Function;)Lcom/mojang/serialization/Codec;
+      40: putstatic     #152                // Field CODEC:Lcom/mojang/serialization/Codec;
+      43: getstatic     #153                // Field net/minecraft/core/registries/Registries.ATTRIBUTE:Lnet/minecraft/resources/ResourceKey;
+      46: invokestatic  #158                // InterfaceMethod net/minecraft/network/codec/ByteBufCodecs.holderRegistry:(Lnet/minecraft/resources/ResourceKey;)Lnet/minecraft/network/codec/StreamCodec;
+      49: invokedynamic #164,  0            // InvokeDynamic #9:apply:()Ljava/util/function/Function;
+      54: getstatic     #165                // Field net/minecraft/network/codec/ByteBufCodecs.DOUBLE:Lnet/minecraft/network/codec/StreamCodec;
+      57: invokedynamic #168,  0            // InvokeDynamic #10:apply:()Ljava/util/function/Function;
+      62: getstatic     #169                // Field net/minecraft/world/entity/ai/attributes/AttributeModifier$Operation.STREAM_CODEC:Lnet/minecraft/network/codec/StreamCodec;
+      65: invokedynamic #172,  0            // InvokeDynamic #11:apply:()Ljava/util/function/Function;
+      70: getstatic     #91                 // Field ITEM_OR_ITEMSTACK_CODEC:Lcom/mojang/serialization/Codec;
+      73: invokestatic  #173                // InterfaceMethod net/minecraft/network/codec/ByteBufCodecs.fromCodec:(Lcom/mojang/serialization/Codec;)Lnet/minecraft/network/codec/StreamCodec;
+      76: invokestatic  #177                // InterfaceMethod net/minecraft/network/codec/ByteBufCodecs.optional:(Lnet/minecraft/network/codec/StreamCodec;)Lnet/minecraft/network/codec/StreamCodec;
+      79: invokedynamic #181,  0            // InvokeDynamic #12:apply:()Ljava/util/function/Function;
+      84: invokedynamic #105,  0            // InvokeDynamic #4:apply:()Lcom/mojang/datafixers/util/Function4;
+      89: invokestatic  #182                // InterfaceMethod net/minecraft/network/codec/StreamCodec.composite:(Lnet/minecraft/network/codec/StreamCodec;Ljava/util/function/Function;Lnet/minecraft/network/codec/StreamCodec;Ljava/util/function/Function;Lnet/minecraft/network/codec/StreamCodec;Ljava/util/function/Function;Lnet/minecraft/network/codec/StreamCodec;Ljava/util/function/Function;Lcom/mojang/datafixers/util/Function4;)Lnet/minecraft/network/codec/StreamCodec;
+      92: putstatic     #188                // Field STREAM_CODEC:Lnet/minecraft/network/codec/StreamCodec;
+      95: return
+}

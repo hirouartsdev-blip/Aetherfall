@@ -1,0 +1,18 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "dev.arcanum.irons.nomanaskill.mixin",
+  "plugin": "dev.arcanum.irons.nomanaskill.mixin.NoManaSkillMixinPlugin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "NoManaLearnSkillMixin",
+    "NoManaGainSkillPointMixin",
+    "NoManaPassiveSkillMixin"
+  ],
+  "client": [
+    "NoManaSkillWidgetsMixin",
+    "NoManaSkillProgressBarMixin",
+    "NoManaSkillTooltipMixin"
+  ],
+  "injectors": { "defaultRequire": 1 }
+}

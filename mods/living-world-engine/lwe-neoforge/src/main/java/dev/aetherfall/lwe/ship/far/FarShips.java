@@ -50,7 +50,9 @@ public final class FarShips {
 
     @SubscribeEvent
     public static void register(RegisterPayloadHandlersEvent event) {
-        event.registrar("1").optional().playToClient(Payload.TYPE, Payload.CODEC, (p, ctx) -> ctx.enqueueWork(() -> clientSink.accept(p)));
+        var r = event.registrar("1").optional();
+        r.playToClient(Payload.TYPE, Payload.CODEC, (p, ctx) -> ctx.enqueueWork(() -> clientSink.accept(p)));
+        r.playToClient(FarShapes.Shape.TYPE, FarShapes.Shape.CODEC, (s, ctx) -> ctx.enqueueWork(() -> FarShapes.clientSink.accept(s)));
     }
 
     /** Alcance em que a nave distante aparece (blocos, na horizontal). */

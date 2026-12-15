@@ -1,0 +1,14 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "dev.arcanum.irons.mixin.client.combatclash",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "LivingCombatClashPoseMixin",
+    "ClashAttackInputMixin",
+    "ClashLookInputMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

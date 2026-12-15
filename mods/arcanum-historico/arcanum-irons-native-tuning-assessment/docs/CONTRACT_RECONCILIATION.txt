@@ -1,0 +1,57 @@
+ARCANUM — RECONCILIAÇÃO DOS CONTRATOS DE CATÁLOGO E CONHECIMENTO
+Data: 2026-10-11
+STATUS: proposta de alinhamento; NÃO é API, protocolo ou funcionalidade implementada.
+
+FONTES REVISADAS
+- PLAYER_CATALOG_API_PROPOSAL.txt e TREE_KNOWLEDGE_GATE_ASSESSMENT.txt, desta pasta.
+- arcanum-irons-native-book-ui/docs/PLAYER_CATALOG_UI_CONTRACT_PROPOSAL.json, commit documental 117ad7e.
+- Backend congelado 1.3 e resolver escalar PST atuais.
+Revisão independente somente de leitura confirmou os pontos abaixo. Nenhum teste, build, jogo ou fonte de execução foi alterado por esta reconciliação.
+
+1. ESCOPO COMUM CONFIRMADO
+Conhecimento pertence ao caster atual autenticado no servidor. O novo gate proposto cobre BOOK e somente IDs declarados por grants da árvore PST. SCROLL continua original. A árvore atual declara arcanum:fireball, níveis 1/2 e condição mana_access >= 1. Esse ID não é alias de irons_spellbooks:fireball.
+Slot, nível efetivo, locked, editable, dono anterior do livro e RGB não comprovam conhecimento. Inscrição e parâmetros permanecem no livro físico.
+
+2. MAPEAMENTO PROPOSTO DE NOMES
+Estado servidor UNGATED corresponde à apresentação NOT_TREE_MANAGED.
+Estado servidor UNKNOWN corresponde à apresentação TREE_UNKNOWN.
+Estado servidor KNOWN corresponde à apresentação TREE_KNOWN.
+Usar um enum autoritativo no wire ou um mapeamento total explícito; não publicar dois conjuntos de valores independentes. Os nomes acima ainda não são classes disponíveis no backend.
+
+3. DIREÇÃO PROPOSTA PARA A ENUMERAÇÃO
+O backend/catalog publica um snapshot canônico por jogador. Um adapter somente de leitura consulta definições e nós PST reais, usando a mesma validação de ID/nível/condição do resolver escalar.
+O snapshot deve distinguir nível aprendido e nível atualmente autorizado, fornecer razões de indisponibilidade e mudar de revisão quando esses dados mudarem. A fonte atual OptionalInt continua útil para uma spell; ela não é enumeração nem revisão de catálogo.
+Esta direção reconciliaria PlayerUnlockSource.list/ServerUnlock do TXT com PlayerUnlockSnapshot/PlayerUnlockEntry do JSON. O dono PST ainda precisa confirmar contrato da leitura e responsabilidade pelo adapter antes da implementação.
+
+4. PROTOCOLO DE ORDEM PROPOSTO
+Preferir a operação MOVE por movingSpellId e beforeSpellId opcional, com contextToken, requestId, expectedCatalogRevision e expectedOrderRevision. Essa operação atua na ordem completa do servidor, inclusive entre páginas, e responde ACK/NO_CHANGE/rejeição próprios.
+O rascunho TXT de substituição da lista inteira não deve ser implementado paralelamente como um segundo protocolo. Adotar contextToken/catalogRevision como nomes comuns reconciliaria queryToken/accessRevision do TXT.
+Storage é por UUID do jogador no save/servidor, separado de bookId, nós PST, revisão de tuning e slots físicos. Ordem não concede spell nem substitui a inscrição nativa.
+Limites do JSON continuam propostos; não alegar que já existem em codecs ou handlers.
+
+5. NÍVEIS NECESSÁRIOS NO CATÁLOGO UNIDO
+Uma entrada deduplicada por spellId precisa preservar separadamente bookBaseLevel, learnedGrantBaseLevel, authorizedGrantBaseLevel e resolvedCastBaseLevel, além das origens e presença/slots reais.
+Na leitura inicial, o JSON publicava apenas níveis aprendidos/autorizados. A revisão documental posterior da UI já acrescentou bookBaseLevel e resolvedCastBaseLevel, com prioridade real do slot preservada. Consulta e orçamento de mana exibidos devem usar a mesma rota que o servidor realmente resolveria. Esses campos continuam proposta, não DTO implementado.
+Para native Fireball, o preço permanece o preço Iron configurado. Para IDs próprios, permanece a fórmula Arcanum aprovada. Seleção/reordenação não debitam mana.
+
+6. DECISÕES SEMÂNTICAS A FECHAR COM O DONO PST
+Precisar o significado de TREE_KNOWN quando um nó aprendido possui condição temporariamente falsa. Os contratos distinguem nível aprendido de autorização ativa, mas o rascunho de gate também trata condição inválida como UNKNOWN. Preservar o nó não implica permissão de conjuração; não misturar disponibilidade temporária com perda de aprendizado sem uma regra explícita.
+Precisar se o requisito exige negar PREVIEW/SAVE para BOOK desconhecido. Ocultar controles no cliente não impõe permissão no servidor; o backend 1.3 atual só valida existência da spell no livro nesses pedidos.
+Precisar tratamento de provider ausente/falha, distinguindo instalação sem PST de erro na leitura de IDs já geridos pela árvore. Uma exceção não deve conceder acesso a uma spell conhecida como gerida por PST.
+
+7. SELEÇÃO E CAST AINDA SEPARADOS
+O TXT propõe seleção/cast por spellId; o JSON cobre catálogo e reordenação e deixa o seletor nativo fora da proposta. Nenhuma ordem de exibição atual altera automaticamente roda/barra/controles Iron.
+O próximo contrato de seleção precisa validar caster, acesso, nível e livro reais no servidor e usar uma ponte explícita por ID. Não simular seleção trocando índices nem inventar slots físicos para unlock-only.
+
+8. ESTADO IMPLEMENTADO E LACUNAS REAIS
+Implementado: resolver escalar de grants por jogador, parâmetros por livro/ID e backend nativo 1.3 congelado.
+Pendente: classificação de conhecimento, gate anterior ao slot e revalidação BOOK, metadado UI, enumeração, storage de ordem, codecs/handlers/paginação/ACK, seleção lógica e sua ponte nativa.
+TuningSpellAccess.resolve atual consulta o slot antes do grant; a revalidação final repete essa regra. Portanto livro transferido ainda pode autorizar caster sem o grant PST. Esta reconciliação não corrige essa lacuna.
+O addon PST foi compilado contra NEXT 1.2, cuja assinatura escalar permanece no 1.3. A declaração de dependência arcanum >= 0.4.0 não prova que qualquer JAR 0.4.0 contenha esse SPI; o integrador deve usar o conjunto real de fontes/versões entregue.
+
+COORDENAÇÃO
+Autorização humana explícita recebida para mensagens entre mecânicas, visual/UI, integração e coordenação. Documentos/achados e pacote native Fireball foram encaminhados a essas frentes. Questões do adapter PST e correção RGB são roteadas pelos chats já autorizados.
+Backend 1.3 e pacotes já congelados permanecem intactos. A versão 0.4.1 instalada foi preservada por esta frente durante o teste do usuário.
+
+RECIBO POSTERIOR DA UI
+A frente UI confirmou e a leitura do JSON verificou: campos bookBaseLevel/resolvedCastBaseLevel acrescentados; mapeamento dos três status registrado; condição falsa, PREVIEW/SAVE e seleção nativa explicitamente pendentes de decisão do servidor. O status continua PROPOSAL_ONLY e implemented=false. Nenhuma interface conectada foi entregue por essa atualização documental. H ce1cd07 e trigger 8eba877 permanecem congelados, conforme recibo do dono.

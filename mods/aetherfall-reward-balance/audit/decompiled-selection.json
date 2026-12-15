@@ -1,0 +1,2466 @@
+[
+  {
+    "jar": "Apotheosis-1.21.1-8.9.0.jar",
+    "class": "dev/shadowsoffire/apotheosis/Apoth$LootCategories.class"
+  },
+  {
+    "jar": "Apotheosis-1.21.1-8.9.0.jar",
+    "class": "dev/shadowsoffire/apotheosis/Apoth$LootConditions.class"
+  },
+  {
+    "jar": "Apotheosis-1.21.1-8.9.0.jar",
+    "class": "dev/shadowsoffire/apotheosis/Apoth$LootFunctions.class"
+  },
+  {
+    "jar": "Apotheosis-1.21.1-8.9.0.jar",
+    "class": "dev/shadowsoffire/apotheosis/Apoth$LootModifiers.class"
+  },
+  {
+    "jar": "Apotheosis-1.21.1-8.9.0.jar",
+    "class": "dev/shadowsoffire/apotheosis/Apoth$LootPoolEntries.class"
+  },
+  {
+    "jar": "Apotheosis-1.21.1-8.9.0.jar",
+    "class": "dev/shadowsoffire/apotheosis/Apoth$LootTables.class"
+  },
+  {
+    "jar": "Apotheosis-1.21.1-8.9.0.jar",
+    "class": "dev/shadowsoffire/apotheosis/affix/AffixHelper$ClientAccess.class"
+  },
+  {
+    "jar": "Apotheosis-1.21.1-8.9.0.jar",
+    "class": "dev/shadowsoffire/apotheosis/affix/AffixHelper.class"
+  },
+  {
+    "jar": "Apotheosis-1.21.1-8.9.0.jar",
+    "class": "dev/shadowsoffire/apotheosis/affix/AffixInstance.class"
+  },
+  {
+    "jar": "Apotheosis-1.21.1-8.9.0.jar",
+    "class": "dev/shadowsoffire/apotheosis/affix/trades/AffixTrade.class"
+  },
+  {
+    "jar": "Apotheosis-1.21.1-8.9.0.jar",
+    "class": "dev/shadowsoffire/apotheosis/affix/trades/AutomaticAffixTrade.class"
+  },
+  {
+    "jar": "Apotheosis-1.21.1-8.9.0.jar",
+    "class": "dev/shadowsoffire/apotheosis/affix/trades/TieredTrade.class"
+  },
+  {
+    "jar": "Apotheosis-1.21.1-8.9.0.jar",
+    "class": "dev/shadowsoffire/apotheosis/attachments/BonusLootTables.class"
+  },
+  {
+    "jar": "Apotheosis-1.21.1-8.9.0.jar",
+    "class": "dev/shadowsoffire/apotheosis/data/AffixLootEntryProvider$1.class"
+  },
+  {
+    "jar": "Apotheosis-1.21.1-8.9.0.jar",
+    "class": "dev/shadowsoffire/apotheosis/data/AffixLootEntryProvider.class"
+  },
+  {
+    "jar": "Apotheosis-1.21.1-8.9.0.jar",
+    "class": "dev/shadowsoffire/apotheosis/data/ApothLootProvider$BlockLoot.class"
+  },
+  {
+    "jar": "Apotheosis-1.21.1-8.9.0.jar",
+    "class": "dev/shadowsoffire/apotheosis/data/ApothLootProvider$ChestLoot.class"
+  },
+  {
+    "jar": "Apotheosis-1.21.1-8.9.0.jar",
+    "class": "dev/shadowsoffire/apotheosis/data/ApothLootProvider$EntityLoot.class"
+  },
+  {
+    "jar": "Apotheosis-1.21.1-8.9.0.jar",
+    "class": "dev/shadowsoffire/apotheosis/data/ApothLootProvider$StackEntryBuilder.class"
+  },
+  {
+    "jar": "Apotheosis-1.21.1-8.9.0.jar",
+    "class": "dev/shadowsoffire/apotheosis/data/ApothLootProvider.class"
+  },
+  {
+    "jar": "Apotheosis-1.21.1-8.9.0.jar",
+    "class": "dev/shadowsoffire/apotheosis/data/WandererTradesProvider$Builder.class"
+  },
+  {
+    "jar": "Apotheosis-1.21.1-8.9.0.jar",
+    "class": "dev/shadowsoffire/apotheosis/data/WandererTradesProvider$EnchantedItemBuilder.class"
+  },
+  {
+    "jar": "Apotheosis-1.21.1-8.9.0.jar",
+    "class": "dev/shadowsoffire/apotheosis/data/WandererTradesProvider.class"
+  },
+  {
+    "jar": "Apotheosis-1.21.1-8.9.0.jar",
+    "class": "dev/shadowsoffire/apotheosis/data/twilight/TwilightAffixLootProvider.class"
+  },
+  {
+    "jar": "Apotheosis-1.21.1-8.9.0.jar",
+    "class": "dev/shadowsoffire/apotheosis/loot/AffixLootEntry.class"
+  },
+  {
+    "jar": "Apotheosis-1.21.1-8.9.0.jar",
+    "class": "dev/shadowsoffire/apotheosis/loot/AffixLootRegistry.class"
+  },
+  {
+    "jar": "Apotheosis-1.21.1-8.9.0.jar",
+    "class": "dev/shadowsoffire/apotheosis/loot/LootCategory$Inner.class"
+  },
+  {
+    "jar": "Apotheosis-1.21.1-8.9.0.jar",
+    "class": "dev/shadowsoffire/apotheosis/loot/LootCategory.class"
+  },
+  {
+    "jar": "Apotheosis-1.21.1-8.9.0.jar",
+    "class": "dev/shadowsoffire/apotheosis/loot/LootController.class"
+  },
+  {
+    "jar": "Apotheosis-1.21.1-8.9.0.jar",
+    "class": "dev/shadowsoffire/apotheosis/loot/LootRarity$Builder.class"
+  },
+  {
+    "jar": "Apotheosis-1.21.1-8.9.0.jar",
+    "class": "dev/shadowsoffire/apotheosis/loot/LootRarity.class"
+  },
+  {
+    "jar": "Apotheosis-1.21.1-8.9.0.jar",
+    "class": "dev/shadowsoffire/apotheosis/loot/LootRule$AffixLootRule.class"
+  },
+  {
+    "jar": "Apotheosis-1.21.1-8.9.0.jar",
+    "class": "dev/shadowsoffire/apotheosis/loot/LootRule$ChancedLootRule.class"
+  },
+  {
+    "jar": "Apotheosis-1.21.1-8.9.0.jar",
+    "class": "dev/shadowsoffire/apotheosis/loot/LootRule$CombinedLootRule.class"
+  },
+  {
+    "jar": "Apotheosis-1.21.1-8.9.0.jar",
+    "class": "dev/shadowsoffire/apotheosis/loot/LootRule$ComponentLootRule.class"
+  },
+  {
+    "jar": "Apotheosis-1.21.1-8.9.0.jar",
+    "class": "dev/shadowsoffire/apotheosis/loot/LootRule$DurabilityLootRule.class"
+  },
+  {
+    "jar": "Apotheosis-1.21.1-8.9.0.jar",
+    "class": "dev/shadowsoffire/apotheosis/loot/LootRule$SelectLootRule.class"
+  },
+  {
+    "jar": "Apotheosis-1.21.1-8.9.0.jar",
+    "class": "dev/shadowsoffire/apotheosis/loot/LootRule$SocketLootRule.class"
+  },
+  {
+    "jar": "Apotheosis-1.21.1-8.9.0.jar",
+    "class": "dev/shadowsoffire/apotheosis/loot/LootRule.class"
+  },
+  {
+    "jar": "Apotheosis-1.21.1-8.9.0.jar",
+    "class": "dev/shadowsoffire/apotheosis/loot/RarityOverride$Builder$1.class"
+  },
+  {
+    "jar": "Apotheosis-1.21.1-8.9.0.jar",
+    "class": "dev/shadowsoffire/apotheosis/loot/RarityOverride$Builder$RuleListBuilder.class"
+  },
+  {
+    "jar": "Apotheosis-1.21.1-8.9.0.jar",
+    "class": "dev/shadowsoffire/apotheosis/loot/RarityOverride$Builder.class"
+  },
+  {
+    "jar": "Apotheosis-1.21.1-8.9.0.jar",
+    "class": "dev/shadowsoffire/apotheosis/loot/RarityOverride.class"
+  },
+  {
+    "jar": "Apotheosis-1.21.1-8.9.0.jar",
+    "class": "dev/shadowsoffire/apotheosis/loot/RarityOverrideRegistry.class"
+  },
+  {
+    "jar": "Apotheosis-1.21.1-8.9.0.jar",
+    "class": "dev/shadowsoffire/apotheosis/loot/RarityRegistry.class"
+  },
+  {
+    "jar": "Apotheosis-1.21.1-8.9.0.jar",
+    "class": "dev/shadowsoffire/apotheosis/loot/RarityRenderData$Builder.class"
+  },
+  {
+    "jar": "Apotheosis-1.21.1-8.9.0.jar",
+    "class": "dev/shadowsoffire/apotheosis/loot/RarityRenderData$ParticleData.class"
+  },
+  {
+    "jar": "Apotheosis-1.21.1-8.9.0.jar",
+    "class": "dev/shadowsoffire/apotheosis/loot/RarityRenderData$ShadowData$Builder.class"
+  },
+  {
+    "jar": "Apotheosis-1.21.1-8.9.0.jar",
+    "class": "dev/shadowsoffire/apotheosis/loot/RarityRenderData$ShadowData.class"
+  },
+  {
+    "jar": "Apotheosis-1.21.1-8.9.0.jar",
+    "class": "dev/shadowsoffire/apotheosis/loot/RarityRenderData.class"
+  },
+  {
+    "jar": "Apotheosis-1.21.1-8.9.0.jar",
+    "class": "dev/shadowsoffire/apotheosis/loot/conditions/KilledByRealPlayerCondition.class"
+  },
+  {
+    "jar": "Apotheosis-1.21.1-8.9.0.jar",
+    "class": "dev/shadowsoffire/apotheosis/loot/conditions/MatchesBlockCondition.class"
+  },
+  {
+    "jar": "Apotheosis-1.21.1-8.9.0.jar",
+    "class": "dev/shadowsoffire/apotheosis/loot/conditions/WorldTierCondition.class"
+  },
+  {
+    "jar": "Apotheosis-1.21.1-8.9.0.jar",
+    "class": "dev/shadowsoffire/apotheosis/loot/entry/AffixLootPoolEntry.class"
+  },
+  {
+    "jar": "Apotheosis-1.21.1-8.9.0.jar",
+    "class": "dev/shadowsoffire/apotheosis/loot/entry/ContextualLootPoolEntry.class"
+  },
+  {
+    "jar": "Apotheosis-1.21.1-8.9.0.jar",
+    "class": "dev/shadowsoffire/apotheosis/loot/entry/GemLootPoolEntry.class"
+  },
+  {
+    "jar": "Apotheosis-1.21.1-8.9.0.jar",
+    "class": "dev/shadowsoffire/apotheosis/loot/functions/ContextualLootFunction.class"
+  },
+  {
+    "jar": "Apotheosis-1.21.1-8.9.0.jar",
+    "class": "dev/shadowsoffire/apotheosis/loot/functions/ReforgeItemFunction.class"
+  },
+  {
+    "jar": "Apotheosis-1.21.1-8.9.0.jar",
+    "class": "dev/shadowsoffire/apotheosis/loot/modifiers/AffixConvertLootModifier$AffixConversionEntry.class"
+  },
+  {
+    "jar": "Apotheosis-1.21.1-8.9.0.jar",
+    "class": "dev/shadowsoffire/apotheosis/loot/modifiers/AffixConvertLootModifier.class"
+  },
+  {
+    "jar": "Apotheosis-1.21.1-8.9.0.jar",
+    "class": "dev/shadowsoffire/apotheosis/loot/modifiers/AffixHookLootModifier.class"
+  },
+  {
+    "jar": "Apotheosis-1.21.1-8.9.0.jar",
+    "class": "dev/shadowsoffire/apotheosis/loot/modifiers/AffixLootModifier$AffixTableEntry.class"
+  },
+  {
+    "jar": "Apotheosis-1.21.1-8.9.0.jar",
+    "class": "dev/shadowsoffire/apotheosis/loot/modifiers/AffixLootModifier.class"
+  },
+  {
+    "jar": "Apotheosis-1.21.1-8.9.0.jar",
+    "class": "dev/shadowsoffire/apotheosis/loot/modifiers/ContextualLootModifier.class"
+  },
+  {
+    "jar": "Apotheosis-1.21.1-8.9.0.jar",
+    "class": "dev/shadowsoffire/apotheosis/loot/modifiers/GemLootModifier$GemTableEntry.class"
+  },
+  {
+    "jar": "Apotheosis-1.21.1-8.9.0.jar",
+    "class": "dev/shadowsoffire/apotheosis/loot/modifiers/GemLootModifier.class"
+  },
+  {
+    "jar": "Apotheosis-1.21.1-8.9.0.jar",
+    "class": "dev/shadowsoffire/apotheosis/socket/gem/GemInstance.class"
+  },
+  {
+    "jar": "Apotheosis-1.21.1-8.9.0.jar",
+    "class": "dev/shadowsoffire/apotheosis/util/LootPatternMatcher.class"
+  },
+  {
+    "jar": "aquamirae-neoforge-1.21.1-7.2.12.jar",
+    "class": "dev/obscuria/aquamirae/common/patreon/KeepsakeArmorLoot.class"
+  },
+  {
+    "jar": "aquamirae-neoforge-1.21.1-7.2.12.jar",
+    "class": "dev/obscuria/aquamirae/registry/AquamiraeLootPoolEntries.class"
+  },
+  {
+    "jar": "arsenal-neoforge-1.5.0+1.21.1.jar",
+    "class": "net/arsenal/item/Loot$Theme.class"
+  },
+  {
+    "jar": "arsenal-neoforge-1.5.0+1.21.1.jar",
+    "class": "net/arsenal/item/Loot.class"
+  },
+  {
+    "jar": "artifacts-neoforge-13.2.5.jar",
+    "class": "artifacts/integration/lootr/LootrCompat.class"
+  },
+  {
+    "jar": "artifacts-neoforge-13.2.5.jar",
+    "class": "artifacts/loot/ArtifactRarityAdjustedChance.class"
+  },
+  {
+    "jar": "artifacts-neoforge-13.2.5.jar",
+    "class": "artifacts/loot/ConfigValueChance$ChanceConfig.class"
+  },
+  {
+    "jar": "artifacts-neoforge-13.2.5.jar",
+    "class": "artifacts/loot/ConfigValueChance.class"
+  },
+  {
+    "jar": "artifacts-neoforge-13.2.5.jar",
+    "class": "artifacts/loot/ConfigValueCondition.class"
+  },
+  {
+    "jar": "artifacts-neoforge-13.2.5.jar",
+    "class": "artifacts/loot/IsAprilFools.class"
+  },
+  {
+    "jar": "artifacts-neoforge-13.2.5.jar",
+    "class": "artifacts/loot/ReplaceWithLootTableFunction.class"
+  },
+  {
+    "jar": "artifacts-neoforge-13.2.5.jar",
+    "class": "artifacts/mixin/ability/enchantment/LootItemRandomChanceWithEnchantedBonusConditionMixin.class"
+  },
+  {
+    "jar": "artifacts-neoforge-13.2.5.jar",
+    "class": "artifacts/neoforge/data/LootModifiers$Builder.class"
+  },
+  {
+    "jar": "artifacts-neoforge-13.2.5.jar",
+    "class": "artifacts/neoforge/data/LootModifiers.class"
+  },
+  {
+    "jar": "artifacts-neoforge-13.2.5.jar",
+    "class": "artifacts/neoforge/data/LootTables.class"
+  },
+  {
+    "jar": "artifacts-neoforge-13.2.5.jar",
+    "class": "artifacts/neoforge/loot/RollLootTableModifier.class"
+  },
+  {
+    "jar": "artifacts-neoforge-13.2.5.jar",
+    "class": "artifacts/neoforge/registry/ModLootModifiers.class"
+  },
+  {
+    "jar": "artifacts-neoforge-13.2.5.jar",
+    "class": "artifacts/registry/ModDataComponents.class"
+  },
+  {
+    "jar": "artifacts-neoforge-13.2.5.jar",
+    "class": "artifacts/registry/ModItems.class"
+  },
+  {
+    "jar": "artifacts-neoforge-13.2.5.jar",
+    "class": "artifacts/registry/ModLootConditions.class"
+  },
+  {
+    "jar": "artifacts-neoforge-13.2.5.jar",
+    "class": "artifacts/registry/ModLootFunctions.class"
+  },
+  {
+    "jar": "artifacts-neoforge-13.2.5.jar",
+    "class": "artifacts/registry/ModLootTables.class"
+  },
+  {
+    "jar": "bountiful-neoforge-8.0.0-beta.2.jar",
+    "class": "io/ejekta/bountiful/bounty/types/builtin/BountyTypeItem$Companion.class"
+  },
+  {
+    "jar": "bountiful-neoforge-8.0.0-beta.2.jar",
+    "class": "io/ejekta/bountiful/bounty/types/builtin/BountyTypeItem.class"
+  },
+  {
+    "jar": "bountiful-neoforge-8.0.0-beta.2.jar",
+    "class": "io/ejekta/bountiful/bounty/types/builtin/BountyTypeItemTag$Companion.class"
+  },
+  {
+    "jar": "bountiful-neoforge-8.0.0-beta.2.jar",
+    "class": "io/ejekta/bountiful/bounty/types/builtin/BountyTypeItemTag.class"
+  },
+  {
+    "jar": "bountiful-neoforge-8.0.0-beta.2.jar",
+    "class": "io/ejekta/bountiful/components/BountyStack.class"
+  },
+  {
+    "jar": "bountiful-neoforge-8.0.0-beta.2.jar",
+    "class": "io/ejekta/bountiful/content/BountifulContent$ANALYZER_SCREEN_HANDLER$2.class"
+  },
+  {
+    "jar": "bountiful-neoforge-8.0.0-beta.2.jar",
+    "class": "io/ejekta/bountiful/content/BountifulContent$BOARD_ENTITY$2.class"
+  },
+  {
+    "jar": "bountiful-neoforge-8.0.0-beta.2.jar",
+    "class": "io/ejekta/bountiful/content/BountifulContent$BOARD_SCREEN_HANDLER$2.class"
+  },
+  {
+    "jar": "bountiful-neoforge-8.0.0-beta.2.jar",
+    "class": "io/ejekta/bountiful/content/BountifulContent$CustomStats.class"
+  },
+  {
+    "jar": "bountiful-neoforge-8.0.0-beta.2.jar",
+    "class": "io/ejekta/bountiful/content/BountifulContent$Triggers.class"
+  },
+  {
+    "jar": "bountiful-neoforge-8.0.0-beta.2.jar",
+    "class": "io/ejekta/bountiful/content/BountifulContent.class"
+  },
+  {
+    "jar": "bountiful-neoforge-8.0.0-beta.2.jar",
+    "class": "io/ejekta/bountiful/content/villager/DecreeTradeFactory.class"
+  },
+  {
+    "jar": "chronomancy-1.0.3.jar",
+    "class": "com/chronomancy/loot/ReplaceWithChanceModifier.class"
+  },
+  {
+    "jar": "chronomancy-1.0.3.jar",
+    "class": "com/chronomancy/registry/ChronoItemRegistry.class"
+  },
+  {
+    "jar": "chronomancy-1.0.3.jar",
+    "class": "com/chronomancy/registry/ChronoLootModifiers.class"
+  },
+  {
+    "jar": "crystal_chronicles-0.1.4-alpha.jar",
+    "class": "net/veroxuniverse/crystal_chronicles/datagen/CCBlockLootTableProvider.class"
+  },
+  {
+    "jar": "goblintraders-neoforge-1.21.1-1.11.2.jar",
+    "class": "com/mrcrayfish/goblintraders/Bootstrap.class"
+  },
+  {
+    "jar": "goblintraders-neoforge-1.21.1-1.11.2.jar",
+    "class": "com/mrcrayfish/goblintraders/Config$1.class"
+  },
+  {
+    "jar": "goblintraders-neoforge-1.21.1-1.11.2.jar",
+    "class": "com/mrcrayfish/goblintraders/Config$Entities$Goblin$Trades$Trade.class"
+  },
+  {
+    "jar": "goblintraders-neoforge-1.21.1-1.11.2.jar",
+    "class": "com/mrcrayfish/goblintraders/Config$Entities$Goblin$Trades.class"
+  },
+  {
+    "jar": "goblintraders-neoforge-1.21.1-1.11.2.jar",
+    "class": "com/mrcrayfish/goblintraders/Config$Entities$Goblin.class"
+  },
+  {
+    "jar": "goblintraders-neoforge-1.21.1-1.11.2.jar",
+    "class": "com/mrcrayfish/goblintraders/Config$Entities.class"
+  },
+  {
+    "jar": "goblintraders-neoforge-1.21.1-1.11.2.jar",
+    "class": "com/mrcrayfish/goblintraders/Config.class"
+  },
+  {
+    "jar": "goblintraders-neoforge-1.21.1-1.11.2.jar",
+    "class": "com/mrcrayfish/goblintraders/Constants.class"
+  },
+  {
+    "jar": "goblintraders-neoforge-1.21.1-1.11.2.jar",
+    "class": "com/mrcrayfish/goblintraders/GoblinTraders.class"
+  },
+  {
+    "jar": "goblintraders-neoforge-1.21.1-1.11.2.jar",
+    "class": "com/mrcrayfish/goblintraders/Hooks.class"
+  },
+  {
+    "jar": "goblintraders-neoforge-1.21.1-1.11.2.jar",
+    "class": "com/mrcrayfish/goblintraders/client/ClientBootstrap.class"
+  },
+  {
+    "jar": "goblintraders-neoforge-1.21.1-1.11.2.jar",
+    "class": "com/mrcrayfish/goblintraders/client/ClientGoblinMerchant.class"
+  },
+  {
+    "jar": "goblintraders-neoforge-1.21.1-1.11.2.jar",
+    "class": "com/mrcrayfish/goblintraders/client/ClientHandler.class"
+  },
+  {
+    "jar": "goblintraders-neoforge-1.21.1-1.11.2.jar",
+    "class": "com/mrcrayfish/goblintraders/client/renderer/entity/GoblinModelLayers.class"
+  },
+  {
+    "jar": "goblintraders-neoforge-1.21.1-1.11.2.jar",
+    "class": "com/mrcrayfish/goblintraders/client/renderer/entity/GoblinTraderRenderer.class"
+  },
+  {
+    "jar": "goblintraders-neoforge-1.21.1-1.11.2.jar",
+    "class": "com/mrcrayfish/goblintraders/client/renderer/entity/model/GoblinTraderModel$1.class"
+  },
+  {
+    "jar": "goblintraders-neoforge-1.21.1-1.11.2.jar",
+    "class": "com/mrcrayfish/goblintraders/client/renderer/entity/model/GoblinTraderModel.class"
+  },
+  {
+    "jar": "goblintraders-neoforge-1.21.1-1.11.2.jar",
+    "class": "com/mrcrayfish/goblintraders/core/ModEntities.class"
+  },
+  {
+    "jar": "goblintraders-neoforge-1.21.1-1.11.2.jar",
+    "class": "com/mrcrayfish/goblintraders/core/ModItems.class"
+  },
+  {
+    "jar": "goblintraders-neoforge-1.21.1-1.11.2.jar",
+    "class": "com/mrcrayfish/goblintraders/core/ModMenuTypes.class"
+  },
+  {
+    "jar": "goblintraders-neoforge-1.21.1-1.11.2.jar",
+    "class": "com/mrcrayfish/goblintraders/core/ModPotions.class"
+  },
+  {
+    "jar": "goblintraders-neoforge-1.21.1-1.11.2.jar",
+    "class": "com/mrcrayfish/goblintraders/core/ModSounds.class"
+  },
+  {
+    "jar": "goblintraders-neoforge-1.21.1-1.11.2.jar",
+    "class": "com/mrcrayfish/goblintraders/core/ModStats.class"
+  },
+  {
+    "jar": "goblintraders-neoforge-1.21.1-1.11.2.jar",
+    "class": "com/mrcrayfish/goblintraders/datagen/GoblinLootTableProvider$Entity.class"
+  },
+  {
+    "jar": "goblintraders-neoforge-1.21.1-1.11.2.jar",
+    "class": "com/mrcrayfish/goblintraders/datagen/GoblinLootTableProvider.class"
+  },
+  {
+    "jar": "goblintraders-neoforge-1.21.1-1.11.2.jar",
+    "class": "com/mrcrayfish/goblintraders/datagen/GoblinTradeProvider.class"
+  },
+  {
+    "jar": "goblintraders-neoforge-1.21.1-1.11.2.jar",
+    "class": "com/mrcrayfish/goblintraders/datagen/LootBuilder$Entity.class"
+  },
+  {
+    "jar": "goblintraders-neoforge-1.21.1-1.11.2.jar",
+    "class": "com/mrcrayfish/goblintraders/datagen/LootBuilder.class"
+  },
+  {
+    "jar": "goblintraders-neoforge-1.21.1-1.11.2.jar",
+    "class": "com/mrcrayfish/goblintraders/datagen/TradeProvider.class"
+  },
+  {
+    "jar": "goblintraders-neoforge-1.21.1-1.11.2.jar",
+    "class": "com/mrcrayfish/goblintraders/entity/AbstractGoblinEntity.class"
+  },
+  {
+    "jar": "goblintraders-neoforge-1.21.1-1.11.2.jar",
+    "class": "com/mrcrayfish/goblintraders/entity/GoblinRotationControl.class"
+  },
+  {
+    "jar": "goblintraders-neoforge-1.21.1-1.11.2.jar",
+    "class": "com/mrcrayfish/goblintraders/entity/GoblinTrader.class"
+  },
+  {
+    "jar": "goblintraders-neoforge-1.21.1-1.11.2.jar",
+    "class": "com/mrcrayfish/goblintraders/entity/TraderCreatureEntity.class"
+  },
+  {
+    "jar": "goblintraders-neoforge-1.21.1-1.11.2.jar",
+    "class": "com/mrcrayfish/goblintraders/entity/VeinGoblinTrader.class"
+  },
+  {
+    "jar": "goblintraders-neoforge-1.21.1-1.11.2.jar",
+    "class": "com/mrcrayfish/goblintraders/entity/ai/goal/AttackRevengeTargetGoal.class"
+  },
+  {
+    "jar": "goblintraders-neoforge-1.21.1-1.11.2.jar",
+    "class": "com/mrcrayfish/goblintraders/entity/ai/goal/EatFavouriteFoodGoal.class"
+  },
+  {
+    "jar": "goblintraders-neoforge-1.21.1-1.11.2.jar",
+    "class": "com/mrcrayfish/goblintraders/entity/ai/goal/FindFavouriteFoodGoal.class"
+  },
+  {
+    "jar": "goblintraders-neoforge-1.21.1-1.11.2.jar",
+    "class": "com/mrcrayfish/goblintraders/entity/ai/goal/FirePanicGoal.class"
+  },
+  {
+    "jar": "goblintraders-neoforge-1.21.1-1.11.2.jar",
+    "class": "com/mrcrayfish/goblintraders/entity/ai/goal/FollowPotentialCustomerGoal.class"
+  },
+  {
+    "jar": "goblintraders-neoforge-1.21.1-1.11.2.jar",
+    "class": "com/mrcrayfish/goblintraders/entity/ai/goal/GoblinTemptGoal.class"
+  },
+  {
+    "jar": "goblintraders-neoforge-1.21.1-1.11.2.jar",
+    "class": "com/mrcrayfish/goblintraders/entity/ai/goal/LookAtCustomerGoal.class"
+  },
+  {
+    "jar": "goblintraders-neoforge-1.21.1-1.11.2.jar",
+    "class": "com/mrcrayfish/goblintraders/entity/ai/goal/SitAndLookGoal.class"
+  },
+  {
+    "jar": "goblintraders-neoforge-1.21.1-1.11.2.jar",
+    "class": "com/mrcrayfish/goblintraders/entity/ai/goal/TradeWithPlayerGoal.class"
+  },
+  {
+    "jar": "goblintraders-neoforge-1.21.1-1.11.2.jar",
+    "class": "com/mrcrayfish/goblintraders/inventory/GoblinMerchantMenu.class"
+  },
+  {
+    "jar": "goblintraders-neoforge-1.21.1-1.11.2.jar",
+    "class": "com/mrcrayfish/goblintraders/mixin/AbstractContainerMenuMixin.class"
+  },
+  {
+    "jar": "goblintraders-neoforge-1.21.1-1.11.2.jar",
+    "class": "com/mrcrayfish/goblintraders/mixin/MerchantResultSlotMixin.class"
+  },
+  {
+    "jar": "goblintraders-neoforge-1.21.1-1.11.2.jar",
+    "class": "com/mrcrayfish/goblintraders/platform/NeoForgePlatformHelper.class"
+  },
+  {
+    "jar": "goblintraders-neoforge-1.21.1-1.11.2.jar",
+    "class": "com/mrcrayfish/goblintraders/platform/Services.class"
+  },
+  {
+    "jar": "goblintraders-neoforge-1.21.1-1.11.2.jar",
+    "class": "com/mrcrayfish/goblintraders/platform/services/IPlatformHelper.class"
+  },
+  {
+    "jar": "goblintraders-neoforge-1.21.1-1.11.2.jar",
+    "class": "com/mrcrayfish/goblintraders/spawner/GoblinTraderSpawner$SpawnData.class"
+  },
+  {
+    "jar": "goblintraders-neoforge-1.21.1-1.11.2.jar",
+    "class": "com/mrcrayfish/goblintraders/spawner/GoblinTraderSpawner.class"
+  },
+  {
+    "jar": "goblintraders-neoforge-1.21.1-1.11.2.jar",
+    "class": "com/mrcrayfish/goblintraders/spawner/IGoblinData.class"
+  },
+  {
+    "jar": "goblintraders-neoforge-1.21.1-1.11.2.jar",
+    "class": "com/mrcrayfish/goblintraders/trades/EntityTrades$Builder.class"
+  },
+  {
+    "jar": "goblintraders-neoforge-1.21.1-1.11.2.jar",
+    "class": "com/mrcrayfish/goblintraders/trades/EntityTrades.class"
+  },
+  {
+    "jar": "goblintraders-neoforge-1.21.1-1.11.2.jar",
+    "class": "com/mrcrayfish/goblintraders/trades/GoblinMerchantOffer.class"
+  },
+  {
+    "jar": "goblintraders-neoforge-1.21.1-1.11.2.jar",
+    "class": "com/mrcrayfish/goblintraders/trades/GoblinOffers.class"
+  },
+  {
+    "jar": "goblintraders-neoforge-1.21.1-1.11.2.jar",
+    "class": "com/mrcrayfish/goblintraders/trades/GoblinTrade.class"
+  },
+  {
+    "jar": "goblintraders-neoforge-1.21.1-1.11.2.jar",
+    "class": "com/mrcrayfish/goblintraders/trades/IRaritySettings.class"
+  },
+  {
+    "jar": "goblintraders-neoforge-1.21.1-1.11.2.jar",
+    "class": "com/mrcrayfish/goblintraders/trades/TradeCost.class"
+  },
+  {
+    "jar": "goblintraders-neoforge-1.21.1-1.11.2.jar",
+    "class": "com/mrcrayfish/goblintraders/trades/TradeManager.class"
+  },
+  {
+    "jar": "goblintraders-neoforge-1.21.1-1.11.2.jar",
+    "class": "com/mrcrayfish/goblintraders/trades/TradeRarity.class"
+  },
+  {
+    "jar": "goblintraders-neoforge-1.21.1-1.11.2.jar",
+    "class": "com/mrcrayfish/goblintraders/trades/price/BasePrice.class"
+  },
+  {
+    "jar": "goblintraders-neoforge-1.21.1-1.11.2.jar",
+    "class": "com/mrcrayfish/goblintraders/trades/price/ConstantPrice.class"
+  },
+  {
+    "jar": "goblintraders-neoforge-1.21.1-1.11.2.jar",
+    "class": "com/mrcrayfish/goblintraders/trades/price/RangedPrice.class"
+  },
+  {
+    "jar": "goblintraders-neoforge-1.21.1-1.11.2.jar",
+    "class": "com/mrcrayfish/goblintraders/trades/type/BaseTrade.class"
+  },
+  {
+    "jar": "goblintraders-neoforge-1.21.1-1.11.2.jar",
+    "class": "com/mrcrayfish/goblintraders/trades/type/BasicTrade$Builder.class"
+  },
+  {
+    "jar": "goblintraders-neoforge-1.21.1-1.11.2.jar",
+    "class": "com/mrcrayfish/goblintraders/trades/type/BasicTrade.class"
+  },
+  {
+    "jar": "goblintraders-neoforge-1.21.1-1.11.2.jar",
+    "class": "com/mrcrayfish/goblintraders/trades/type/TreasureMapTrade$Builder.class"
+  },
+  {
+    "jar": "goblintraders-neoforge-1.21.1-1.11.2.jar",
+    "class": "com/mrcrayfish/goblintraders/trades/type/TreasureMapTrade.class"
+  },
+  {
+    "jar": "goblintraders-neoforge-1.21.1-1.11.2.jar",
+    "class": "com/mrcrayfish/goblintraders/util/Utils.class"
+  },
+  {
+    "jar": "irons_artifice-1.21.1-1.1.0.jar",
+    "class": "io/redspace/irons_artifice/datagen/EntityLootProvider.class"
+  },
+  {
+    "jar": "irons_artifice-1.21.1-1.1.0.jar",
+    "class": "io/redspace/irons_artifice/datagen/LoadoutLootProvider.class"
+  },
+  {
+    "jar": "irons_artifice-1.21.1-1.1.0.jar",
+    "class": "io/redspace/irons_artifice/datagen/LootTableDataGenerator.class"
+  },
+  {
+    "jar": "irons_artifice-1.21.1-1.1.0.jar",
+    "class": "io/redspace/irons_artifice/registry/DataComponentRegistry.class"
+  },
+  {
+    "jar": "irons_artifice-1.21.1-1.1.0.jar",
+    "class": "io/redspace/irons_artifice/registry/ItemRegistry.class"
+  },
+  {
+    "jar": "irons_jewelry-1.21.1-2.0.2.jar",
+    "class": "io/redspace/ironsjewelry/core/bonuses/TradeDiscountBonusType.class"
+  },
+  {
+    "jar": "irons_jewelry-1.21.1-2.0.2.jar",
+    "class": "io/redspace/ironsjewelry/loot/AppendLootModifier.class"
+  },
+  {
+    "jar": "irons_jewelry-1.21.1-2.0.2.jar",
+    "class": "io/redspace/ironsjewelry/loot/GenerateJewelryLootFunction$Builder.class"
+  },
+  {
+    "jar": "irons_jewelry-1.21.1-2.0.2.jar",
+    "class": "io/redspace/ironsjewelry/loot/GenerateJewelryLootFunction.class"
+  },
+  {
+    "jar": "irons_jewelry-1.21.1-2.0.2.jar",
+    "class": "io/redspace/ironsjewelry/loot/InjectJewelryLootModifier.class"
+  },
+  {
+    "jar": "irons_jewelry-1.21.1-2.0.2.jar",
+    "class": "io/redspace/ironsjewelry/loot/LootInjectionHandler.class"
+  },
+  {
+    "jar": "irons_jewelry-1.21.1-2.0.2.jar",
+    "class": "io/redspace/ironsjewelry/loot/ReplaceLootModifier.class"
+  },
+  {
+    "jar": "irons_jewelry-1.21.1-2.0.2.jar",
+    "class": "io/redspace/ironsjewelry/loot/SetHeldPatternLootFunction.class"
+  },
+  {
+    "jar": "irons_jewelry-1.21.1-2.0.2.jar",
+    "class": "io/redspace/ironsjewelry/mixin/WanderingTraderMixin.class"
+  },
+  {
+    "jar": "irons_jewelry-1.21.1-2.0.2.jar",
+    "class": "io/redspace/ironsjewelry/registry/ComponentRegistry.class"
+  },
+  {
+    "jar": "irons_jewelry-1.21.1-2.0.2.jar",
+    "class": "io/redspace/ironsjewelry/registry/ItemRegistry.class"
+  },
+  {
+    "jar": "irons_jewelry-1.21.1-2.0.2.jar",
+    "class": "io/redspace/ironsjewelry/registry/LootRegistry.class"
+  },
+  {
+    "jar": "irons_jewelry-1.21.1-2.0.2.jar",
+    "class": "io/redspace/ironsjewelry/utils/Trades$BuyItem.class"
+  },
+  {
+    "jar": "irons_jewelry-1.21.1-2.0.2.jar",
+    "class": "io/redspace/ironsjewelry/utils/Trades$BuyItemTag.class"
+  },
+  {
+    "jar": "irons_jewelry-1.21.1-2.0.2.jar",
+    "class": "io/redspace/ironsjewelry/utils/Trades$SellItemTag.class"
+  },
+  {
+    "jar": "irons_jewelry-1.21.1-2.0.2.jar",
+    "class": "io/redspace/ironsjewelry/utils/Trades$SellLootTable.class"
+  },
+  {
+    "jar": "irons_jewelry-1.21.1-2.0.2.jar",
+    "class": "io/redspace/ironsjewelry/utils/Trades.class"
+  },
+  {
+    "jar": "irons_spellbooks-1.21.1-3.16.3.jar",
+    "class": "io/redspace/ironsspellbooks/datagen/IronLootTableProviders$Block.class"
+  },
+  {
+    "jar": "irons_spellbooks-1.21.1-3.16.3.jar",
+    "class": "io/redspace/ironsspellbooks/datagen/IronLootTableProviders.class"
+  },
+  {
+    "jar": "irons_spellbooks-1.21.1-3.16.3.jar",
+    "class": "io/redspace/ironsspellbooks/entity/mobs/wizards/priest/PriestEntity$BibleTrade.class"
+  },
+  {
+    "jar": "irons_spellbooks-1.21.1-3.16.3.jar",
+    "class": "io/redspace/ironsspellbooks/loot/AppendLootModifier.class"
+  },
+  {
+    "jar": "irons_spellbooks-1.21.1-3.16.3.jar",
+    "class": "io/redspace/ironsspellbooks/loot/BossLootHandler$PreparedDrop.class"
+  },
+  {
+    "jar": "irons_spellbooks-1.21.1-3.16.3.jar",
+    "class": "io/redspace/ironsspellbooks/loot/BossLootHandler.class"
+  },
+  {
+    "jar": "irons_spellbooks-1.21.1-3.16.3.jar",
+    "class": "io/redspace/ironsspellbooks/loot/FurledMapLootFunction.class"
+  },
+  {
+    "jar": "irons_spellbooks-1.21.1-3.16.3.jar",
+    "class": "io/redspace/ironsspellbooks/loot/LootDebugEvents.class"
+  },
+  {
+    "jar": "irons_spellbooks-1.21.1-3.16.3.jar",
+    "class": "io/redspace/ironsspellbooks/loot/RandomizeRingEnhancementFunction.class"
+  },
+  {
+    "jar": "irons_spellbooks-1.21.1-3.16.3.jar",
+    "class": "io/redspace/ironsspellbooks/loot/RandomizeSpellFunction$1.class"
+  },
+  {
+    "jar": "irons_spellbooks-1.21.1-3.16.3.jar",
+    "class": "io/redspace/ironsspellbooks/loot/RandomizeSpellFunction.class"
+  },
+  {
+    "jar": "irons_spellbooks-1.21.1-3.16.3.jar",
+    "class": "io/redspace/ironsspellbooks/loot/ReplaceLootModifier.class"
+  },
+  {
+    "jar": "irons_spellbooks-1.21.1-3.16.3.jar",
+    "class": "io/redspace/ironsspellbooks/loot/SpellFilter.class"
+  },
+  {
+    "jar": "irons_spellbooks-1.21.1-3.16.3.jar",
+    "class": "io/redspace/ironsspellbooks/player/AdditionalWanderingTrades$ExilirBuyTrade.class"
+  },
+  {
+    "jar": "irons_spellbooks-1.21.1-3.16.3.jar",
+    "class": "io/redspace/ironsspellbooks/player/AdditionalWanderingTrades$ExilirSellTrade.class"
+  },
+  {
+    "jar": "irons_spellbooks-1.21.1-3.16.3.jar",
+    "class": "io/redspace/ironsspellbooks/player/AdditionalWanderingTrades$InkBuyTrade.class"
+  },
+  {
+    "jar": "irons_spellbooks-1.21.1-3.16.3.jar",
+    "class": "io/redspace/ironsspellbooks/player/AdditionalWanderingTrades$InkSellTrade.class"
+  },
+  {
+    "jar": "irons_spellbooks-1.21.1-3.16.3.jar",
+    "class": "io/redspace/ironsspellbooks/player/AdditionalWanderingTrades$PotionSellTrade.class"
+  },
+  {
+    "jar": "irons_spellbooks-1.21.1-3.16.3.jar",
+    "class": "io/redspace/ironsspellbooks/player/AdditionalWanderingTrades$RandomCurioTrade.class"
+  },
+  {
+    "jar": "irons_spellbooks-1.21.1-3.16.3.jar",
+    "class": "io/redspace/ironsspellbooks/player/AdditionalWanderingTrades$RandomScrollTrade.class"
+  },
+  {
+    "jar": "irons_spellbooks-1.21.1-3.16.3.jar",
+    "class": "io/redspace/ironsspellbooks/player/AdditionalWanderingTrades$ScrollPouchTrade.class"
+  },
+  {
+    "jar": "irons_spellbooks-1.21.1-3.16.3.jar",
+    "class": "io/redspace/ironsspellbooks/player/AdditionalWanderingTrades$SimpleBuy.class"
+  },
+  {
+    "jar": "irons_spellbooks-1.21.1-3.16.3.jar",
+    "class": "io/redspace/ironsspellbooks/player/AdditionalWanderingTrades$SimpleSell.class"
+  },
+  {
+    "jar": "irons_spellbooks-1.21.1-3.16.3.jar",
+    "class": "io/redspace/ironsspellbooks/player/AdditionalWanderingTrades$SimpleTrade.class"
+  },
+  {
+    "jar": "irons_spellbooks-1.21.1-3.16.3.jar",
+    "class": "io/redspace/ironsspellbooks/player/AdditionalWanderingTrades.class"
+  },
+  {
+    "jar": "irons_spellbooks-1.21.1-3.16.3.jar",
+    "class": "io/redspace/ironsspellbooks/registries/ComponentRegistry.class"
+  },
+  {
+    "jar": "irons_spellbooks-1.21.1-3.16.3.jar",
+    "class": "io/redspace/ironsspellbooks/registries/ItemRegistry.class"
+  },
+  {
+    "jar": "irons_spellbooks-1.21.1-3.16.3.jar",
+    "class": "io/redspace/ironsspellbooks/registries/LootRegistry.class"
+  },
+  {
+    "jar": "lootintegrations-1.21.1-4.7.jar",
+    "class": "com/lootintegrations/config/CommonConfiguration.class"
+  },
+  {
+    "jar": "lootintegrations-1.21.1-4.7.jar",
+    "class": "com/lootintegrations/event/EventHandler.class"
+  },
+  {
+    "jar": "lootintegrations-1.21.1-4.7.jar",
+    "class": "com/lootintegrations/loot/GlobalLootModifierIntegration.class"
+  },
+  {
+    "jar": "lootintegrations-1.21.1-4.7.jar",
+    "class": "com/lootintegrations/loot/INoMapContext.class"
+  },
+  {
+    "jar": "lootintegrations-1.21.1-4.7.jar",
+    "class": "com/lootintegrations/loot/LootModifierManager.class"
+  },
+  {
+    "jar": "lootintegrations-1.21.1-4.7.jar",
+    "class": "com/lootintegrations/LootintegrationsMod.class"
+  },
+  {
+    "jar": "lootintegrations-1.21.1-4.7.jar",
+    "class": "com/lootintegrations/mixin/ExplorationFunctionMixin.class"
+  },
+  {
+    "jar": "lootintegrations-1.21.1-4.7.jar",
+    "class": "com/lootintegrations/mixin/LootContextMixin.class"
+  },
+  {
+    "jar": "lootintegrations-1.21.1-4.7.jar",
+    "class": "com/lootintegrations/mixin/LootTableLootIntegrations.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/advancement/AdvancementTrigger$TriggerInstance.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/advancement/AdvancementTrigger.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/advancement/AlwaysTriggerInstance.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/advancement/ContainerTrigger.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/advancement/LootedStatTrigger$TriggerInstance.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/advancement/LootedStatTrigger.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/advancement/TrapdoorTrigger.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/api/BuiltInLootrTypes$1.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/api/BuiltInLootrTypes.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/api/DataToCopy.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/api/IBrushable.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/api/IClientOpeners.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/api/ILootrAPI.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/api/ILootrBlockEntityConverter.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/api/ILootrEntityConverter.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/api/ILootrType.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/api/ILootrWorldlyContainer.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/api/IMarkChanged.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/api/IOpeners.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/api/IPlatformAPI.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/api/IRedirect.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/api/LootrAPI.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/api/LootrConstants.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/api/LootrOptional.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/api/LootrTags$BlockEntity.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/api/LootrTags$Blocks.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/api/LootrTags$Entity.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/api/LootrTags$Items.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/api/LootrTags$Structure.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/api/LootrTags.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/api/MenuBuilder.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/api/NBTConstants.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/api/PlatformAPI.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/api/PlayerContext.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/api/PotDecorationsAdapter.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/api/adapter/AdapterMap$1.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/api/adapter/AdapterMap$2.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/api/adapter/AdapterMap.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/api/adapter/ILootrAdapter.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/api/adapter/ILootrDataAdapter.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/api/adapter/ILootrItemFrameAdapter.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/api/advancement/IAdvancementTrigger.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/api/advancement/IContainerTrigger.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/api/advancement/ILootedStatTrigger.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/api/advancement/ITrapdoorTrigger.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/api/advancement/ITrigger.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/api/annotation/ClientOnly.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/api/annotation/MigrateName.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/api/annotation/ServerOnly.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/api/client/ClientTextureType.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/api/client/ContainerStatus$Message.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/api/client/ContainerStatus$Type.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/api/client/ContainerStatus.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/api/client/FrustumExtension.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/api/client/ILootrFabricModelProvider$Acceptor.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/api/client/ILootrFabricModelProvider.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/api/command/ILootrCommandBlockExtension.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/api/command/ILootrCommandEntityExtension.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/api/command/ILootrCommandExtension.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/api/command/ILootrNewCommandExtension.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/api/config/SaveMode.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/api/config/SyncedConfig.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/api/data/AdvancementData$UUIDPair.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/api/data/AdvancementData.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/api/data/BaseLootrInfo.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/api/data/CustomLootrInfoProvider.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/api/data/DefaultBrushableLootFiller.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/api/data/DefaultLootFiller.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/api/data/EmptyLootFiller.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/api/data/ILootrInfo$LootrInfoType.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/api/data/ILootrInfo.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/api/data/ILootrInfoProvider.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/api/data/ILootrSavedData.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/api/data/LootFiller$LootFillerState.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/api/data/LootFiller.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/api/data/LootrBlockType.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/api/data/NewTickingData$Section.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/api/data/NewTickingData$SectionException.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/api/data/NewTickingData$TickingType.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/api/data/NewTickingData.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/api/data/SimpleLootrEntityInstance.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/api/data/SimpleLootrInstance.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/api/data/TickingData.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/api/data/blockentity/ILootrBlockEntity.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/api/data/blockentity/LockMessageSuppression.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/api/data/blockentity/RandomizableContainerBlockEntityLootrInfoProvider.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/api/data/entity/AbstractMinecartContainerLootrInfoProvider.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/api/data/entity/ILootrCart.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/api/data/entity/ILootrEntity.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/api/data/inventory/ILootrInventory.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/api/filter/ILootrFilter.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/api/filter/ILootrFilterProvider.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/api/integration/IProblematicLootTableProcessor.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/api/network/ILootrPacket.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/api/processor/ILootrBlockEntityProcessor$Post.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/api/processor/ILootrBlockEntityProcessor$Pre.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/api/processor/ILootrBlockEntityProcessor.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/api/processor/ILootrEntityProcessor$Post.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/api/processor/ILootrEntityProcessor$Pre.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/api/processor/ILootrEntityProcessor.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/api/processor/ILootrProcessor$Post.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/api/processor/ILootrProcessor$Pre.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/api/processor/ILootrProcessor.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/api/registry/ILootrRegistry.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/api/registry/LootrProperties.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/api/registry/LootrRegistry.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/api/replacement/BlockReplacementMap.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/api/replacement/ILootrBlockReplacementProvider.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/api/team/ITeamResolver.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/block/LootrBarrelBlock.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/block/LootrBrushableBlock.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/block/LootrChestBlock.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/block/LootrDecoratedPotBlock$CollisionState.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/block/LootrDecoratedPotBlock.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/block/LootrInventoryBlock.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/block/LootrShulkerBlock.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/block/LootrTrappedChestBlock.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/block/TrophyBlock.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/block/entity/BlockEntityTicker$ChunkLoadStatus.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/block/entity/BlockEntityTicker$Entry.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/block/entity/BlockEntityTicker.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/block/entity/LootrBarrelBlockEntity$1.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/block/entity/LootrBarrelBlockEntity$DefaultBlockEntityConverter.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/block/entity/LootrBarrelBlockEntity.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/block/entity/LootrBrushableBlockEntity$DefaultBlockEntityConverter.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/block/entity/LootrBrushableBlockEntity.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/block/entity/LootrChestBlockEntity$1.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/block/entity/LootrChestBlockEntity$DefaultBlockEntityConverter.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/block/entity/LootrChestBlockEntity.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/block/entity/LootrDecoratedPotBlockEntity$DefaultBlockEntityConverter.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/block/entity/LootrDecoratedPotBlockEntity.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/block/entity/LootrInventoryBlockEntity$DefaultBlockEntityConverter.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/block/entity/LootrInventoryBlockEntity.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/block/entity/LootrShulkerBlockEntity$1.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/block/entity/LootrShulkerBlockEntity$DefaultBlockEntityConverter.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/block/entity/LootrShulkerBlockEntity.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/block/entity/LootrTrappedChestBlockEntity$DefaultBlockEntityConverter.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/block/entity/LootrTrappedChestBlockEntity.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/chunk/LoadedChunks.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/client/ClientHooks.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/client/block/LootrBrushableBlockRenderer$1.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/client/block/LootrBrushableBlockRenderer.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/client/block/LootrDecoratedPotRenderer.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/client/entity/LootrChestCartRenderer.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/client/entity/LootrItemFrameRenderer.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/client/gui/components/toasts/LootrToast$Toasts.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/client/gui/components/toasts/LootrToast.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/client/item/LootrChestItemRenderer.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/client/item/LootrDecoratedPotItemRenderer.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/client/item/LootrShulkerItemRenderer.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/client/item/LootrTrappedChestItemRenderer.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/client/particle/RefreshParticle$Provider.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/client/particle/RefreshParticle.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/client/particle/UnopenedParticle$Provider.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/client/particle/UnopenedParticle.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/command/CommandLootr.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/command/CustomConvertJob.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/command/IOUtil.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/config/ConfigManagerBase.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/data/DataStorage$LootrDummyData.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/data/DataStorage.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/data/LootrInventory.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/data/LootrSavedData.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/debug/TagChecker.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/entity/LootrChestMinecartEntity$DefaultConverter.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/entity/LootrChestMinecartEntity.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/entity/LootrItemFrame$DefaultConverter.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/entity/LootrItemFrame.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/impl/DefaultLootrAPIImpl.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/impl/DefaultPlatformAPIImpl.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/impl/LootrServiceRegistry$1.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/impl/LootrServiceRegistry.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/impl/adapter/BrushableBlockEntityAdapter.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/impl/adapter/DecoratedPotBlockEntityAdapter.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/impl/adapter/ItemFrameAdapter.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/impl/adapter/MinecartChestAdapter.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/impl/adapter/RandomizableContainerBlockEntityAdapter.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/impl/command/block/BarrelCommandType.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/impl/command/block/ChestCommandType.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/impl/command/block/GravelCommandType.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/impl/command/block/PotCommandType.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/impl/command/block/SandCommandType.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/impl/command/block/ShulkerBoxCommandType.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/impl/command/block/TrappedChestCommandType.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/impl/command/entity/ItemFrameCommandType.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/impl/command/entity/MinecartCommandType.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/impl/integration/DefaultLootrProblematicLootTables.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/impl/replacement/BarrelReplacementProvider.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/impl/replacement/ChestReplacementProvider.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/impl/replacement/GravelReplacementProvider.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/impl/replacement/PotReplacementProvider.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/impl/replacement/SandReplacementProvider.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/impl/replacement/ShulkerReplacementProvider.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/impl/replacement/TrappedChestReplacementProvider.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/impl/team/MinecraftDefaultTeamResolver.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/impl/type/BarrelLootrType.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/impl/type/BrushableLootrType.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/impl/type/ChestLootrType.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/impl/type/GravelLootrType.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/impl/type/InventoryLootrType.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/impl/type/ItemFrameLootrType.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/impl/type/MinecartLootrType.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/impl/type/PotLootrType.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/impl/type/SandLootrType.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/impl/type/ShulkerLootrType.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/impl/type/SimpleLootrType.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/impl/type/TrappedChestLootrType.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/integration/create/CreateIntegration.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/integration/digsite_workshop/IModdedBrushItem.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/integration/jade/LootrWailaPlugin.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/integration/sherdsapi/SherdsIntegration.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/integration/sherdsapi/impl/SherdsIntegrationImpl.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/loot/conditions/LootCount$Operand.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/loot/conditions/LootCount$Operation.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/loot/conditions/LootCount.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/mixin/accessor/AccessorMixinBaseContainerBlockEntity.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/mixin/accessor/AccessorMixinBlock.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/mixin/accessor/AccessorMixinBrushableBlockEntity.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/mixin/accessor/AccessorMixinChunkMap.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/mixin/accessor/AccessorMixinDimensionDataStorage.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/mixin/accessor/AccessorMixinFallingBlockEntity.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/mixin/accessor/AccessorMixinItemFrame.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/mixin/accessor/AccessorMixinLevelRenderer.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/mixin/accessor/AccessorMixinLootTable.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/mixin/accessor/AccessorMixinMinecraftServer.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/mixin/accessor/AccessorMixinShulkerBoxMenu.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/mixin/brushing/MixinBrushItem.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/mixin/cat/MixinCatSitOnBlockGoal.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/mixin/chest_blocking/MixinChestBlock.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/mixin/elytra/MixinEndCityPieces$EndCityPiece.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/mixin/falling/MixinFallingBlockEntity.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/mixin/filter/MixinLootTable.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/mixin/hopper/MixinAbstractContainerMenu.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/mixin/hopper/MixinEntitySelector.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/mixin/hopper/MixinHopperBlockEntity.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/mixin/integration/create/MixinSchematicPrinter.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/mixin/lock/MixinBaseContainerBlockEntity.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/mixin/particle_spawning/MixinFrustum$TestPoint.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/mixin/poi/MixinPoiType.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/mixin/poi/MixinPoiTypes.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/mixin/redstone/MixinAbstractContainerMenu.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/mixin/spawn/MixinServerGamePacketListenerImpl.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/mixin/structure_saving/MixinStructureTemplate.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/mixin/sync/MixinClientLevel.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/mixin/team/MixinScoreboard.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/mixin/ticker/MixinBrushableBlockEntity.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/mixin/ticker/MixinLevelChunk.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/mixin/ticker/MixinRandomizableContainer.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/mixin/ticker/MixinStructureTemplate.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/particle/ParticleColorOption$1.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/common/particle/ParticleColorOption.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/neoforge/Lootr.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/neoforge/LootrClient.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/neoforge/package-info.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/neoforge/block/ModelDataConstants.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/neoforge/block/package-info.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/neoforge/client/block/BarrelModel$BarrelBakedModel.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/neoforge/client/block/BarrelModel$Loader.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/neoforge/client/block/BarrelModel.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/neoforge/client/block/BrushableModel$BrushableBakedModel.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/neoforge/client/block/BrushableModel$Loader.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/neoforge/client/block/BrushableModel.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/neoforge/client/block/CustomModel$CustomBakedModel.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/neoforge/client/block/CustomModel$Loader.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/neoforge/client/block/CustomModel.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/neoforge/client/block/LootrChestBlockRenderer.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/neoforge/client/block/LootrShulkerBlockRenderer.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/neoforge/client/block/package-info.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/neoforge/config/ConfigManager.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/neoforge/config/package-info.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/neoforge/event/HandleAdvancement.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/neoforge/event/HandleBreak.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/neoforge/event/HandleCart.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/neoforge/event/HandleChunk.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/neoforge/event/HandleClient.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/neoforge/event/HandleDebug.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/neoforge/event/HandleResourcePacks.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/neoforge/event/HandleServer.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/neoforge/event/package-info.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/neoforge/gen/LootrAdvancementGenerator.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/neoforge/gen/LootrAtlasGenerator.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/neoforge/gen/LootrBlockEntityTagsProvider.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/neoforge/gen/LootrBlockTagProvider.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/neoforge/gen/LootrDataGenerators.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/neoforge/gen/LootrDataPackGenerators.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/neoforge/gen/LootrEntityTagsProvider.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/neoforge/gen/LootrItemTagsProvider.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/neoforge/gen/LootrLangProvider.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/neoforge/gen/LootrLootTableProvider$ChestLootTables.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/neoforge/gen/LootrLootTableProvider$LootrBlockLootTables.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/neoforge/gen/LootrLootTableProvider.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/neoforge/gen/LootrParticleProvider.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/neoforge/gen/LootrStructureTagsProvider.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/neoforge/gen/package-info.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/neoforge/gen/compat/LootrCompatBlockTagProvider.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/neoforge/gen/compat/LootrCompatDataGenerators.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/neoforge/gen/compat/package-info.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/neoforge/gen/optionals/LootrNoAdvancementGenerator$LootrAdvancementGenerator.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/neoforge/gen/optionals/LootrNoAdvancementGenerator.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/neoforge/gen/optionals/LootrNoSuspiciousGenerator$LootrBlockTagProvider.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/neoforge/gen/optionals/LootrNoSuspiciousGenerator.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/neoforge/gen/optionals/package-info.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/neoforge/impl/LootrAPIImpl.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/neoforge/impl/LootrRegistryImpl.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/neoforge/impl/PlatformAPIImpl.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/neoforge/impl/package-info.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/neoforge/init/ModAdvancements.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/neoforge/init/ModBlockEntities.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/neoforge/init/ModBlockProperties.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/neoforge/init/ModBlocks.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/neoforge/init/ModEntities.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/neoforge/init/ModItems.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/neoforge/init/ModLoot.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/neoforge/init/ModParticles.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/neoforge/init/ModStats.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/neoforge/init/ModTabs.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/neoforge/init/package-info.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/neoforge/mixin/integration/digsite_workshop/MixinModdedBrushItem.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/neoforge/mixin/integration/digsite_workshop/package-info.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/neoforge/mixin/self/MixinLootrBarrelBlockEntity.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/neoforge/mixin/self/MixinLootrBrushableBlockEntity.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/neoforge/mixin/self/package-info.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/neoforge/network/ILootrNeoForgePacket.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/neoforge/network/PacketHandler$PacketRegistrar.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/neoforge/network/PacketHandler.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/neoforge/network/ServerHandlers.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/neoforge/network/package-info.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/neoforge/network/client/ClientHandlers.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/neoforge/network/client/package-info.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/neoforge/network/toClient/PacketAreaEntitySync.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/neoforge/network/toClient/PacketCloseCart.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/neoforge/network/toClient/PacketCloseContainer.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/neoforge/network/toClient/PacketContainerStatus.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/neoforge/network/toClient/PacketOpenCart.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/neoforge/network/toClient/PacketOpenContainer.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/neoforge/network/toClient/PacketPerformBreakEffect.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/neoforge/network/toClient/PacketRefreshSection.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/neoforge/network/toClient/PacketSyncConfig.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/neoforge/network/toClient/package-info.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/neoforge/network/toServer/PacketRequestUpdate.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/neoforge/setup/ClientSetup$1.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/neoforge/setup/ClientSetup$2.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/neoforge/setup/ClientSetup$3.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/neoforge/setup/ClientSetup$4.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/neoforge/setup/ClientSetup.class"
+  },
+  {
+    "jar": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+    "class": "noobanidus/mods/lootr/neoforge/setup/package-info.class"
+  },
+  {
+    "jar": "relics-1.21.1-0.10.7.8.jar",
+    "class": "it/hurts/sskirillss/relics/config/data/LootConfigData.class"
+  },
+  {
+    "jar": "relics-1.21.1-0.10.7.8.jar",
+    "class": "it/hurts/sskirillss/relics/config/data/LootEntryConfigData.class"
+  },
+  {
+    "jar": "relics-1.21.1-0.10.7.8.jar",
+    "class": "it/hurts/sskirillss/relics/config/LootConfigData.class"
+  },
+  {
+    "jar": "relics-1.21.1-0.10.7.8.jar",
+    "class": "it/hurts/sskirillss/relics/init/DataComponentRegistry.class"
+  },
+  {
+    "jar": "relics-1.21.1-0.10.7.8.jar",
+    "class": "it/hurts/sskirillss/relics/init/ItemRegistry.class"
+  },
+  {
+    "jar": "relics-1.21.1-0.10.7.8.jar",
+    "class": "it/hurts/sskirillss/relics/init/LootCodecRegistry.class"
+  },
+  {
+    "jar": "relics-1.21.1-0.10.7.8.jar",
+    "class": "it/hurts/sskirillss/relics/items/relics/base/data/loot/LootData$LootDataBuilder.class"
+  },
+  {
+    "jar": "relics-1.21.1-0.10.7.8.jar",
+    "class": "it/hurts/sskirillss/relics/items/relics/base/data/loot/LootData.class"
+  },
+  {
+    "jar": "relics-1.21.1-0.10.7.8.jar",
+    "class": "it/hurts/sskirillss/relics/items/relics/base/data/loot/LootEntry$LootEntryBuilder.class"
+  },
+  {
+    "jar": "relics-1.21.1-0.10.7.8.jar",
+    "class": "it/hurts/sskirillss/relics/items/relics/base/data/loot/LootEntry.class"
+  },
+  {
+    "jar": "relics-1.21.1-0.10.7.8.jar",
+    "class": "it/hurts/sskirillss/relics/items/relics/base/data/loot/misc/LootEntries.class"
+  },
+  {
+    "jar": "relics-1.21.1-0.10.7.8.jar",
+    "class": "it/hurts/sskirillss/relics/items/relics/feet/AquaWalkerItem.class"
+  },
+  {
+    "jar": "relics-1.21.1-0.10.7.8.jar",
+    "class": "it/hurts/sskirillss/relics/level/RelicLootModifier$Events.class"
+  },
+  {
+    "jar": "relics-1.21.1-0.10.7.8.jar",
+    "class": "it/hurts/sskirillss/relics/level/RelicLootModifier$LootEntryCache.class"
+  },
+  {
+    "jar": "relics-1.21.1-0.10.7.8.jar",
+    "class": "it/hurts/sskirillss/relics/level/RelicLootModifier$MatcherEntry.class"
+  },
+  {
+    "jar": "relics-1.21.1-0.10.7.8.jar",
+    "class": "it/hurts/sskirillss/relics/level/RelicLootModifier$RegexEntry.class"
+  },
+  {
+    "jar": "relics-1.21.1-0.10.7.8.jar",
+    "class": "it/hurts/sskirillss/relics/level/RelicLootModifier$StringEntry.class"
+  },
+  {
+    "jar": "relics-1.21.1-0.10.7.8.jar",
+    "class": "it/hurts/sskirillss/relics/level/RelicLootModifier.class"
+  },
+  {
+    "jar": "runic_arsenal-1.5-neoforge-1.21.1.jar",
+    "class": "net/mcreator/runicarsenal/init/RunicArsenalModTrades.class"
+  },
+  {
+    "jar": "simplyswords-neoforge-1.70.2-1.21.1.jar",
+    "class": "net/sweenus/simplyswords/api/UniqueLootRegistry.class"
+  },
+  {
+    "jar": "simplyswords-neoforge-1.70.2-1.21.1.jar",
+    "class": "net/sweenus/simplyswords/command/SimplySwordsCommands$ChestLootTestStats.class"
+  },
+  {
+    "jar": "simplyswords-neoforge-1.70.2-1.21.1.jar",
+    "class": "net/sweenus/simplyswords/command/SimplySwordsCommands$LootTestStats.class"
+  },
+  {
+    "jar": "simplyswords-neoforge-1.70.2-1.21.1.jar",
+    "class": "net/sweenus/simplyswords/config/LootConfig.class"
+  },
+  {
+    "jar": "simplyswords-neoforge-1.70.2-1.21.1.jar",
+    "class": "net/sweenus/simplyswords/loot/PityLootContext$CapturedTable.class"
+  },
+  {
+    "jar": "simplyswords-neoforge-1.70.2-1.21.1.jar",
+    "class": "net/sweenus/simplyswords/loot/PityLootContext.class"
+  },
+  {
+    "jar": "simplyswords-neoforge-1.70.2-1.21.1.jar",
+    "class": "net/sweenus/simplyswords/loot/PityLootManager$SimulationMode.class"
+  },
+  {
+    "jar": "simplyswords-neoforge-1.70.2-1.21.1.jar",
+    "class": "net/sweenus/simplyswords/loot/PityLootManager.class"
+  },
+  {
+    "jar": "simplyswords-neoforge-1.70.2-1.21.1.jar",
+    "class": "net/sweenus/simplyswords/loot/PityStateHolder.class"
+  },
+  {
+    "jar": "simplyswords-neoforge-1.70.2-1.21.1.jar",
+    "class": "net/sweenus/simplyswords/loot/PlayerPityState.class"
+  },
+  {
+    "jar": "simplyswords-neoforge-1.70.2-1.21.1.jar",
+    "class": "net/sweenus/simplyswords/mixin/LootableInventoryMixin.class"
+  },
+  {
+    "jar": "simplyswords-neoforge-1.70.2-1.21.1.jar",
+    "class": "net/sweenus/simplyswords/mixin/compat/LootrDefaultLootFillerMixin.class"
+  },
+  {
+    "jar": "simplyswords-neoforge-1.70.2-1.21.1.jar",
+    "class": "net/sweenus/simplyswords/util/EnchantRandomlyFromTagLootFunction$Builder.class"
+  },
+  {
+    "jar": "simplyswords-neoforge-1.70.2-1.21.1.jar",
+    "class": "net/sweenus/simplyswords/util/EnchantRandomlyFromTagLootFunction.class"
+  },
+  {
+    "jar": "simplyswords-neoforge-1.70.2-1.21.1.jar",
+    "class": "net/sweenus/simplyswords/util/ModLootTableModifiers.class"
+  },
+  {
+    "jar": "simplyswords-neoforge-1.70.2-1.21.1.jar",
+    "class": "net/sweenus/simplyswords/world/DevourerAbilityManager$CapturedLoot.class"
+  }
+]

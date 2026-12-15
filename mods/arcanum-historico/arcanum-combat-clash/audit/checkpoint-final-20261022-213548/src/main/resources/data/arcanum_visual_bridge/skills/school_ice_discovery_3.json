@@ -1,0 +1,48 @@
+{
+  "id": "arcanum_visual_bridge:school_ice_discovery_3",
+  "bonuses": [
+    {
+      "amount": 0.01,
+      "id": "arcanum_visual_bridge:school_ice_discovery_3",
+      "operation": 0,
+      "attribute": "arcanum_visual_bridge:ice_efficiency",
+      "type": "skilltree:attribute"
+    }
+  ],
+  "requirements": [
+    {
+      "logic": "AT_LEAST",
+      "required_value": 1,
+      "value_provider": {
+        "type": "skilltree:attribute_value",
+        "attribute": "arcanum_visual_bridge:mana_access"
+      },
+      "type": "skilltree:numeric_value"
+    }
+  ],
+  "directConnections": [
+    "arcanum_visual_bridge:exp_arcanum_element_ice_6_3",
+    "arcanum_visual_bridge:exp_arcanum_element_ice_6_6",
+    "arcanum_visual_bridge:exp_arcanum_element_ice_6_8"
+  ],
+  "longConnections": [],
+  "oneWayConnections": [],
+  "tags": [
+    "arcanum_glyph_discovery_3",
+    "arcanum_mana_required"
+  ],
+  "backgroundTexture": "skilltree:textures/icons/background/lesser.png",
+  "iconTexture": "arcanum:textures/skill_tree/icons/ice.png",
+  "borderTexture": "skilltree:textures/tooltip/lesser.png",
+  "positionX": -81.41,
+  "positionY": -47.0,
+  "buttonSize": 16,
+  "titleColor": "83CFF3",
+  "isStartingPoint": false,
+  "isAlwaysStartingPoint": false,
+  "description": [
+    {
+      "translate": "arcanum_visual_bridge:school_ice_discovery_3.description"
+    }
+  ]
+}

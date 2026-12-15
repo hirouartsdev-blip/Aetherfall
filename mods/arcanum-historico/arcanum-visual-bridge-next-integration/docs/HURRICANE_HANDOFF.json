@@ -1,0 +1,64 @@
+{
+  "baselineCommit": "299901566d15d000e4e707a796a545657d7355cb",
+  "branch": "fix-hurricane-capture",
+  "status": "COMPILED_AND_SIX_FOCUSED_TESTS_PASSED",
+  "minecraftRun": false,
+  "installedByThisChat": false,
+  "files": [
+    {
+      "path": "docs/FURACAO_HOTFIX.md",
+      "baselineGitBlob": null,
+      "sha256": "CEE054FD528D6E926632489A770F137D4A641C16ECC53C6BFAFCA13089EE70C1"
+    },
+    {
+      "path": "docs/validation/hurricane-hotfix/HurricaneFlowTest.xml",
+      "baselineGitBlob": null,
+      "sha256": "F79EF8A14ED3B8860118E6B6FB7417889428A039688D566E732B4EB24A90FF19"
+    },
+    {
+      "path": "src/main/java/dev/arcanum/visualbridge/client/TornadoVisuals.java",
+      "baselineGitBlob": "b273e98cbe94058b38beb9632bd2156ecb502898",
+      "sha256": "A6B16681997F138DE066A445F4994A41877E8B69AB42F9A5AFC1C6CD01E66AA3"
+    },
+    {
+      "path": "src/main/java/dev/arcanum/visualbridge/client/VortexCloudParticle.java",
+      "baselineGitBlob": "242590b1d7247d34cb4c3fe02208e9e75b3ae7a9",
+      "sha256": "C9E9EF609598F77B93B93B63787428313A84DC60614054341B41B6FD27314557"
+    },
+    {
+      "path": "src/main/java/dev/arcanum/visualbridge/common/spell/HurricaneFlow.java",
+      "baselineGitBlob": null,
+      "sha256": "BC342D66495153E7B15EF477969CDBD3BA8447FF255DDAADDFD3BBA95DB93F06"
+    },
+    {
+      "path": "src/main/java/dev/arcanum/visualbridge/physics/SableVortexAdapter.java",
+      "baselineGitBlob": "6707c221bbd8b3c839f9d92644d4a2c55bf4423e",
+      "sha256": "0D81D8D9307684D2412B3B1315AC8E5E6646BC576C769F60FE26B937105534D4"
+    },
+    {
+      "path": "src/main/java/dev/arcanum/visualbridge/server/HurricaneConfig.java",
+      "baselineGitBlob": "2375020af2a7b12e8b5282a0a988344d55aa036f",
+      "sha256": "8C83514E22E190449E2B8FDA31FB1234064EA261C172BC4371B7568DD73D3550"
+    },
+    {
+      "path": "src/main/java/dev/arcanum/visualbridge/server/HurricaneLaunchBridge.java",
+      "baselineGitBlob": "0b5d437b7dc17b78e0fd6737e033e427393b6427",
+      "sha256": "F98216188611151B9FB54A002C9673DD902B6FDD6F66DB3DAE8A8889A983BC6F"
+    },
+    {
+      "path": "src/main/java/dev/arcanum/visualbridge/server/HurricaneSpellProfile.java",
+      "baselineGitBlob": "db1afab0f1342b2ad33d74a9b122d645a6b0f4ff",
+      "sha256": "0EEFE0F090136448B7DB8805E632D799FCBA09933E682083ABE1B4B1B684A0FF"
+    },
+    {
+      "path": "src/main/java/dev/arcanum/visualbridge/server/TornadoController.java",
+      "baselineGitBlob": "023111e1651301db42b2085be6861243ccdb8500",
+      "sha256": "D3EEDD4CADBF696A3F270D2D70FB9C25C518EE1A8AB11254746223463E5B086B"
+    },
+    {
+      "path": "src/test/java/dev/arcanum/visualbridge/common/spell/HurricaneFlowTest.java",
+      "baselineGitBlob": null,
+      "sha256": "77F41AB11AC243823AF103747594090225648F3BCFC3446696F567CAC217B9E5"
+    }
+  ]
+}

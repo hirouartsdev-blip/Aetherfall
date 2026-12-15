@@ -1,0 +1,89 @@
+ARCANUM BACKEND 1.4 — ASSINATURAS COMPILADAS
+Checkpoint: delivery/api-checkpoint-v1.4
+CompileJava/jar/sourcesJar --offline: PASS, 24 segundos. Nenhum teste ou Minecraft executado.
+JAR biblioteca: arcanum_irons_tuning-0.2.0-backend-knowledge1.jar
+SHA256: 9B99A543CFC9F3E64CA3040AEE74E141CAC0C454CAC1F1F8BD26CFC2BDBFA3A0
+É dependência de revisão/compilação, não mod instalável. Implementação privada segue revisão; assinaturas abaixo são o contrato desta vertical.
+
+PACOTE dev.arcanum.irons.tuning.catalog
+KnowledgeState: UNGATED, UNKNOWN, KNOWN.
+Availability: AVAILABLE, UNKNOWN, CONDITION_UNMET, DISABLED, INVALID_LEVEL, NO_BOOK, NOT_LEARNED.
+
+PlayerCatalogEntry(ResourceLocation spellId, int physicalSlot, int bookBaseLevel,
+ int learnedBaseLevel, int authorizedBaseLevel, int resolvedCastBaseLevel,
+ int originFlags, KnowledgeState knowledge, Availability availability, int logicalIndex).
+Flags BOOK=1, PLAYER_UNLOCK=2; physicalSlot=-1 quando sem inscrição. NO_SELECTION é arcanum:none, apenas sentinel de cabeçalho, nunca entrada/grant.
+
+PlayerCatalogRequestPayload(Operation operation, UUID requestId, UUID contextToken,
+ long expectedAccessRevision, long expectedOrderRevision, String cursor, int pageSize,
+ ResourceLocation spellId, ResourceLocation beforeSpellId).
+Operation: OPEN, PAGE, CLOSE, SELECT, CAST, MOVE.
+beforeSpellId null significa mover ao fim. OPEN usa zero token/revisões. Os demais requests usam contexto/revisões da resposta aceita. pageSize é fixado pelo OPEN, 1..64.
+
+PlayerCatalogStatePayload(UUID requestId, Status status, String reason, UUID contextToken,
+ long accessRevision, long orderRevision, ResourceLocation selectedSpellId,
+ List<PlayerCatalogEntry> entries, int totalEntries, String previousCursor, String nextCursor).
+Status: OPENED, PAGE, CLOSED, SELECTED, CAST_STARTED, ORDER_SAVED, NO_CHANGE, REJECTED.
+Canais: arcanum:player_catalog_request e arcanum:player_catalog_state.
+
+PlayerCatalogNetwork.CLIENT_STATE: Consumer<PlayerCatalogStatePayload>.
+Helpers retornam UUID de request:
+open(int pageSize)
+page(PlayerCatalogStatePayload state, String cursor)
+select(PlayerCatalogStatePayload state, ResourceLocation spellId)
+cast(PlayerCatalogStatePayload state, ResourceLocation spellId)
+move(PlayerCatalogStatePayload state, ResourceLocation spellId, ResourceLocation beforeSpellId)
+close(PlayerCatalogStatePayload state)
+
+BookKnowledgeStatePayload(UUID requestId, UUID sessionToken, UUID bookId, int bookRevision,
+ List<BookKnowledgeStatePayload.Entry> entries).
+Entry(int physicalSlot, ResourceLocation spellId, KnowledgeState knowledge, Availability availability).
+Canal: arcanum:book_knowledge_state.
+Callback PlayerCatalogNetwork.CLIENT_BOOK_KNOWLEDGE: Consumer<BookKnowledgeStatePayload>.
+Cada TuningState é acompanhado por metadados de todos seus slots/IDs. Parear pelos quatro campos de cabeçalho e cobertura slot+ID, sem presumir ordem de chegada. PREVIEW também atualiza o gate. Ausência de metadados não é UNKNOWN. SpellPage/pages/codec físico permanece igual ao 1.3.
+
+SPI REAL — TuningSpellAccess, PACOTE dev.arcanum.irons.tuning
+GrantKnowledgeStatus: UNGATED, UNKNOWN, KNOWN.
+GrantKnowledge(GrantKnowledgeStatus status, int learnedBaseLevel, int authorizedBaseLevel, String reason).
+GrantSnapshot(Map<ResourceLocation,GrantKnowledge> spells, boolean available).
+GrantSnapshot(Map<ResourceLocation,GrantKnowledge> spells) delega available=true.
+GrantKnowledgeProvider.snapshot(ServerPlayer player) -> GrantSnapshot.
+registerGrantKnowledgeProvider(GrantKnowledgeProvider provider).
+declareManagedSpellIds(Set<ResourceLocation> ids).
+grants(ServerPlayer), knowledge(ServerPlayer,ResourceLocation), resolve(ServerPlayer,ItemStack,ResourceLocation).
+API escalar anterior registerUnlockedLevelResolver continua compatível, mas sozinho NÃO fornece classificação de conhecimento.
+
+CONTRATO DO ADAPTER PST
+Publicar todos IDs declarados por GrantSpellSkillBonus nas definições canônicas atuais, não apenas os aprendidos. Declarar IDs antes de ler o attachment do jogador permite negar esses IDs quando a leitura falha. Snapshot deve conter todo o escopo gerido, UNKNOWN para sem nó aprendido válido.
+KNOWN depende do grant aprendido válido, sem avaliar condição temporária. learnedBaseLevel é o maior aprendido; authorizedBaseLevel é o maior aprendido cuja condição real está ativa e cuja spell/nível está válida/habilitada. Condição falsa conserva KNOWN, authorized=0, reason condition_unmet.
+Reason tokens reconhecidos: condition_unmet, spell_disabled, invalid_level, unknown_spell, provider_unavailable. Outros motivos curtos são aceitos, mas não concedem autorização.
+Ausência/falha após declaração mantém IDs sabidamente geridos indisponíveis; fora do escopo permanece UNGATED. Snapshot de jogador não substitui a declaração: deve cobrir exatamente seus IDs. Provider registrado antes da primeira declaração válida deixa a consulta indisponível e nega BOOK até obter escopo, evitando fail-open inicial. Sem PST/provider e sem declaração não se inventa um gate global.
+IDs não registrados não viram alias/fallback. GrantSpellSkillBonus.Serializer.serialize expõe spell_id/spell_level. Preservar condição real arcanum_visual_bridge:mana_access; o backend não registra atributo nem migra default. Não usar pst_fake_slot/SWORD como autoridade.
+
+PERMISSÕES
+UNKNOWN: PREVIEW/SAVE e seleção/CAST BOOK negados no servidor, sem apagar item/inscrição/tuning.
+KNOWN + condição falsa: edição permitida quando SpellPage.editable=true; seleção/cast bloqueados. Availability.CONDITION_UNMET é separado de knowledge.
+Gate BOOK no início, antes do débito e antes do efeito; own adapter reconsulta após eventos. Com snapshot de tuning ativo, o hook genérico também revalida identidade/revisão/lifecycle antes do débito e depois dele, sem exigir saldo pré-pagamento novamente. Se um listener invalidar dados após o débito, o efeito é negado; não há refund automático por API nativa. SCROLL não passa pelo gate nem recebe parâmetros do livro por esta alteração.
+Hook genérico: arcanum.knowledge.mixins.json, TreeKnowledgeGateMixin. Integrador deve acrescentar seu [[mixins]] ao TOML central, preservando os outros.
+
+SELEÇÃO/CONJURAÇÃO
+SELECT registra escolha lógica no contexto servidor e recebe ACK próprio. CAST exige essa escolha e revalida acesso/livro/nível no servidor.
+TuningService.castSelected usa attemptInitiateCast(ItemStack.EMPTY, nível efetivo resolvido, player.level(), player, SPELLBOOK, true, "spellbook") ORIGINAL.
+Não chama prepareCast no dispatcher, castSpell diretamente nem executeNativeCast para native IDs. Ciclo/price/eventos/débito/cooldown nativos continuam seus donos.
+Livro real equipado é obrigatório. Livro segurado pode ser inspecionado, mas SELECT/CAST exige esse mesmo objeto no slot Curios. Unlock-only não escreve nenhum slot.
+Ordem lógica não muda a roda/barra Iron; controla este catálogo e sua rota explícita por ID.
+
+ORDEM E LIMITES
+PlayerSpellOrderStore: SavedData overworld arcanum_player_spell_order, por UUID, versão1 e revisão long. MOVE por ID+âncora aplica sobre ordem inteira com CAS; preserva IDs históricos, NO_CHANGE não incrementa.
+Estado futuro é somente leitura; dados excedentes preservados com mutação bloqueada. Ordem normal serializada não promete fsync imediato.
+Catálogo até4096entradas/IDs, páginas até64; contexto6000ticks; cursores opacos129; replay128requests por jogador. IDs256UTF, cursores256, reasons128. Repetição do mesmo UUID só recupera resposta se argumentos idênticos; janela limitada não garante replay após eviction/relog.
+Encerrar conexão/servidor limpa estado transitório, não ordem salva.
+
+LIMITES DO CHECKPOINT
+Compilado sem testes/jogo. Provider PST e UI são entregas separadas. O core conjunto precisa incluir os fontes/registro comuns e o hunk de mixin; o JAR de biblioteca sozinho não ativa tudo. Bootstrap/apply mixins, sincronização e gameplay não comprovados por esta compilação. Instalado0.4.1 e backend1.3 congelado preservados.
+
+ENCERRAMENTO DA FRENTE / REVISÃO GUARDADA
+Compilação final após revisão de segurança: compileJava/jar/sourcesJar --offline PASS22s, sem testes/jogo. O JAR inicial acima permanece um checkpoint histórico de assinaturas; a biblioteca final está em delivery/backend-v1.4-held com hash no manifest.
+O hook genérico exige snapshot presente para native Fireball BOOK, inclusive após cancelamento dentro de um evento. Portanto esta revisão deve ser integrada junto de native-fireball-v1; sem essa ponte a conjuração BOOK desse ID é rejeitada. Demais common sem snapshot continuam gate somente por conhecimento; SCROLL não é alterado.
+Revisão final inclui escopo declarado independente do snapshot do jogador e recusa de omissão, um único getLevelFor no dispatcher com revalidação de livro/acesso depois do evento, e revalidação de identidade antes/durante commit nativo sem nova cobrança nem refund automático.
+Orientação de coordenação recebida: encerrar implementação/propostas não indispensáveis ao P0 e só retomar mediante pedido concreto do integrador após P0. A revisão está GUARDADA, não liberada para instalação, e nenhuma compilação/polling extra será feita por esta frente enquanto aguarda retomada.

@@ -1,0 +1,25 @@
+{
+ "topic": "fine_door",
+ "lines": [
+  {
+   "text": "Salve, {nome}. Viemos de {vila}, por ordem de {lider}. Recebemos denúncia de que {o_tratamento} {motivo}. Por isso, {lider} lhe impõe multa de {valor} esmeraldas. Pague, e a paz voltará entre {o_tratamento} e nossa gente."
+  },
+  {
+   "text": "Bom dia, {tratamento}. Somos guardas de {vila}. Andamos muitas léguas até aqui. Dizem que {o_tratamento} {motivo}. {lider} manda cobrar {valor} esmeraldas.",
+   "time": [
+    "morning",
+    "day"
+   ]
+  },
+  {
+   "text": "Perdoe a hora, {tratamento}. Viemos de {vila} a mando de {lider}. Há uma queixa contra {o_tratamento}: {motivo}. A multa é de {valor} esmeraldas.",
+   "time": [
+    "night",
+    "evening"
+   ]
+  },
+  {
+   "text": "Com sua licença, {nome}. Trazemos a palavra de {lider}, de {vila}: {o_tratamento} {motivo}. Viemos receber {valor} esmeraldas, como manda a lei."
+  }
+ ]
+}

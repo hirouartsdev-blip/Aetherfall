@@ -1,0 +1,40 @@
+{
+  "id": "arcanum_visual_bridge:exp_arcanum_element_time_1_10",
+  "bonuses": [
+    {
+      "type": "skilltree:attribute",
+      "id": "arcanum_visual_bridge:exp_arcanum_element_time_1_10",
+      "attribute": "irons_spellbooks:cooldown_reduction",
+      "amount": 0.01,
+      "operation": 0
+    }
+  ],
+  "requirements": [
+    {
+      "logic": "AT_LEAST",
+      "required_value": 1,
+      "value_provider": {
+        "type": "skilltree:attribute_value",
+        "attribute": "arcanum_visual_bridge:mana_access"
+      },
+      "type": "skilltree:numeric_value"
+    }
+  ],
+  "tags": [
+    "arcanum_expanded_tree"
+  ],
+  "iconTexture": "arcanum:textures/skill_tree/icons/cooldown.png",
+  "titleColor": "DABCF1",
+  "isStartingPoint": false,
+  "isAlwaysStartingPoint": false,
+  "borderTexture": "skilltree:textures/tooltip/lesser.png",
+  "positionX": 83.0,
+  "positionY": -143.76,
+  "backgroundTexture": "skilltree:textures/icons/background/notable.png",
+  "buttonSize": 20,
+  "directConnections": [
+    "arcanum_visual_bridge:exp_arcanum_element_time_2_7"
+  ],
+  "longConnections": [],
+  "oneWayConnections": []
+}

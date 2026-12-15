@@ -1,0 +1,256 @@
+Compiled from "SummonHorseSpell.java"
+public class io.redspace.ironsspellbooks.spells.evocation.SummonHorseSpell extends io.redspace.ironsspellbooks.api.spells.AbstractSpell {
+  private final net.minecraft.resources.ResourceLocation spellId;
+
+  private final io.redspace.ironsspellbooks.api.config.DefaultConfig defaultConfig;
+
+  public io.redspace.ironsspellbooks.spells.evocation.SummonHorseSpell();
+    Code:
+       0: aload_0
+       1: invokespecial #1                  // Method io/redspace/ironsspellbooks/api/spells/AbstractSpell."<init>":()V
+       4: aload_0
+       5: ldc           #9                  // String irons_spellbooks
+       7: ldc           #11                 // String summon_horse
+       9: invokestatic  #13                 // Method net/minecraft/resources/ResourceLocation.fromNamespaceAndPath:(Ljava/lang/String;Ljava/lang/String;)Lnet/minecraft/resources/ResourceLocation;
+      12: putfield      #19                 // Field spellId:Lnet/minecraft/resources/ResourceLocation;
+      15: aload_0
+      16: new           #25                 // class io/redspace/ironsspellbooks/api/config/DefaultConfig
+      19: dup
+      20: invokespecial #27                 // Method io/redspace/ironsspellbooks/api/config/DefaultConfig."<init>":()V
+      23: getstatic     #28                 // Field io/redspace/ironsspellbooks/api/spells/SpellRarity.COMMON:Lio/redspace/ironsspellbooks/api/spells/SpellRarity;
+      26: invokevirtual #34                 // Method io/redspace/ironsspellbooks/api/config/DefaultConfig.setMinRarity:(Lio/redspace/ironsspellbooks/api/spells/SpellRarity;)Lio/redspace/ironsspellbooks/api/config/DefaultConfig;
+      29: getstatic     #38                 // Field io/redspace/ironsspellbooks/api/registry/SchoolRegistry.EVOCATION_RESOURCE:Lnet/minecraft/resources/ResourceLocation;
+      32: invokevirtual #43                 // Method io/redspace/ironsspellbooks/api/config/DefaultConfig.setSchoolResource:(Lnet/minecraft/resources/ResourceLocation;)Lio/redspace/ironsspellbooks/api/config/DefaultConfig;
+      35: iconst_5
+      36: invokevirtual #47                 // Method io/redspace/ironsspellbooks/api/config/DefaultConfig.setMaxLevel:(I)Lio/redspace/ironsspellbooks/api/config/DefaultConfig;
+      39: ldc2_w        #51                 // double 20.0d
+      42: invokevirtual #53                 // Method io/redspace/ironsspellbooks/api/config/DefaultConfig.setCooldownSeconds:(D)Lio/redspace/ironsspellbooks/api/config/DefaultConfig;
+      45: invokevirtual #57                 // Method io/redspace/ironsspellbooks/api/config/DefaultConfig.build:()Lio/redspace/ironsspellbooks/api/config/DefaultConfig;
+      48: putfield      #61                 // Field defaultConfig:Lio/redspace/ironsspellbooks/api/config/DefaultConfig;
+      51: aload_0
+      52: iconst_2
+      53: putfield      #65                 // Field manaCostPerLevel:I
+      56: aload_0
+      57: bipush        85
+      59: putfield      #69                 // Field baseSpellPower:I
+      62: aload_0
+      63: bipush        15
+      65: putfield      #72                 // Field spellPowerPerLevel:I
+      68: aload_0
+      69: bipush        20
+      71: putfield      #75                 // Field castTime:I
+      74: aload_0
+      75: bipush        50
+      77: putfield      #78                 // Field baseManaCost:I
+      80: return
+
+  public io.redspace.ironsspellbooks.api.spells.CastType getCastType();
+    Code:
+       0: getstatic     #81                 // Field io/redspace/ironsspellbooks/api/spells/CastType.LONG:Lio/redspace/ironsspellbooks/api/spells/CastType;
+       3: areturn
+
+  public io.redspace.ironsspellbooks.api.config.DefaultConfig getDefaultConfig();
+    Code:
+       0: aload_0
+       1: getfield      #61                 // Field defaultConfig:Lio/redspace/ironsspellbooks/api/config/DefaultConfig;
+       4: areturn
+
+  public net.minecraft.resources.ResourceLocation getSpellResource();
+    Code:
+       0: aload_0
+       1: getfield      #19                 // Field spellId:Lnet/minecraft/resources/ResourceLocation;
+       4: areturn
+
+  public java.util.Optional<net.minecraft.sounds.SoundEvent> getCastStartSound();
+    Code:
+       0: getstatic     #87                 // Field net/minecraft/sounds/SoundEvents.ILLUSIONER_PREPARE_MIRROR:Lnet/minecraft/sounds/SoundEvent;
+       3: invokestatic  #93                 // Method java/util/Optional.of:(Ljava/lang/Object;)Ljava/util/Optional;
+       6: areturn
+
+  public java.util.Optional<net.minecraft.sounds.SoundEvent> getCastFinishSound();
+    Code:
+       0: getstatic     #99                 // Field net/minecraft/sounds/SoundEvents.ILLUSIONER_MIRROR_MOVE:Lnet/minecraft/sounds/SoundEvent;
+       3: invokestatic  #93                 // Method java/util/Optional.of:(Ljava/lang/Object;)Ljava/util/Optional;
+       6: areturn
+
+  public io.redspace.ironsspellbooks.api.spells.ICastDataSerializable getEmptyCastData();
+    Code:
+       0: new           #102                // class io/redspace/ironsspellbooks/capabilities/magic/SummonedEntitiesCastData
+       3: dup
+       4: invokespecial #104                // Method io/redspace/ironsspellbooks/capabilities/magic/SummonedEntitiesCastData."<init>":()V
+       7: areturn
+
+  public int getRecastCount(int, net.minecraft.world.entity.LivingEntity);
+    Code:
+       0: iconst_2
+       1: ireturn
+
+  public void onRecastFinished(net.minecraft.server.level.ServerPlayer, io.redspace.ironsspellbooks.capabilities.magic.RecastInstance, io.redspace.ironsspellbooks.capabilities.magic.RecastResult, io.redspace.ironsspellbooks.api.spells.ICastDataSerializable);
+    Code:
+       0: aload_1
+       1: aload_2
+       2: aload_3
+       3: aload         4
+       5: invokestatic  #105                // Method io/redspace/ironsspellbooks/capabilities/magic/SummonManager.recastFinishedHelper:(Lnet/minecraft/server/level/ServerPlayer;Lio/redspace/ironsspellbooks/capabilities/magic/RecastInstance;Lio/redspace/ironsspellbooks/capabilities/magic/RecastResult;Lio/redspace/ironsspellbooks/api/spells/ICastDataSerializable;)Z
+       8: ifeq          20
+      11: aload_0
+      12: aload_1
+      13: aload_2
+      14: aload_3
+      15: aload         4
+      17: invokespecial #111                // Method io/redspace/ironsspellbooks/api/spells/AbstractSpell.onRecastFinished:(Lnet/minecraft/server/level/ServerPlayer;Lio/redspace/ironsspellbooks/capabilities/magic/RecastInstance;Lio/redspace/ironsspellbooks/capabilities/magic/RecastResult;Lio/redspace/ironsspellbooks/api/spells/ICastDataSerializable;)V
+      20: return
+
+  public void onCast(net.minecraft.world.level.Level, int, net.minecraft.world.entity.LivingEntity, io.redspace.ironsspellbooks.api.spells.CastSource, io.redspace.ironsspellbooks.api.magic.MagicData);
+    Code:
+       0: aload         5
+       2: invokevirtual #115                // Method io/redspace/ironsspellbooks/api/magic/MagicData.getPlayerRecasts:()Lio/redspace/ironsspellbooks/capabilities/magic/PlayerRecasts;
+       5: astore        6
+       7: aload         6
+       9: aload_0
+      10: invokevirtual #121                // Method io/redspace/ironsspellbooks/capabilities/magic/PlayerRecasts.hasRecastForSpell:(Lio/redspace/ironsspellbooks/api/spells/AbstractSpell;)Z
+      13: ifne          190
+      16: new           #102                // class io/redspace/ironsspellbooks/capabilities/magic/SummonedEntitiesCastData
+      19: dup
+      20: invokespecial #104                // Method io/redspace/ironsspellbooks/capabilities/magic/SummonedEntitiesCastData."<init>":()V
+      23: astore        7
+      25: sipush        12000
+      28: istore        8
+      30: aload_3
+      31: invokevirtual #127                // Method net/minecraft/world/entity/LivingEntity.position:()Lnet/minecraft/world/phys/Vec3;
+      34: astore        9
+      36: aload_3
+      37: invokevirtual #133                // Method net/minecraft/world/entity/LivingEntity.getForward:()Lnet/minecraft/world/phys/Vec3;
+      40: invokevirtual #136                // Method net/minecraft/world/phys/Vec3.normalize:()Lnet/minecraft/world/phys/Vec3;
+      43: ldc2_w        #141                // double 1.5d
+      46: invokevirtual #143                // Method net/minecraft/world/phys/Vec3.scale:(D)Lnet/minecraft/world/phys/Vec3;
+      49: astore        10
+      51: aload         9
+      53: aload         10
+      55: getfield      #147                // Field net/minecraft/world/phys/Vec3.x:D
+      58: ldc2_w        #151                // double 0.15000000596046448d
+      61: aload         10
+      63: getfield      #153                // Field net/minecraft/world/phys/Vec3.z:D
+      66: invokevirtual #156                // Method net/minecraft/world/phys/Vec3.add:(DDD)Lnet/minecraft/world/phys/Vec3;
+      69: pop
+      70: new           #160                // class io/redspace/ironsspellbooks/entity/mobs/SummonedHorse
+      73: dup
+      74: aload_1
+      75: aload_3
+      76: invokespecial #162                // Method io/redspace/ironsspellbooks/entity/mobs/SummonedHorse."<init>":(Lnet/minecraft/world/level/Level;Lnet/minecraft/world/entity/LivingEntity;)V
+      79: astore        11
+      81: aload         11
+      83: aload         9
+      85: invokevirtual #165                // Method io/redspace/ironsspellbooks/entity/mobs/SummonedHorse.setPos:(Lnet/minecraft/world/phys/Vec3;)V
+      88: aload_0
+      89: aload         11
+      91: aload_0
+      92: iload_2
+      93: aload_3
+      94: invokevirtual #169                // Method getSpellPower:(ILnet/minecraft/world/entity/Entity;)F
+      97: ldc           #173                // float 100.0f
+      99: fdiv
+     100: invokevirtual #174                // Method setAttributes:(Lnet/minecraft/world/entity/animal/horse/AbstractHorse;F)V
+     103: getstatic     #178                // Field net/neoforged/neoforge/common/NeoForge.EVENT_BUS:Lnet/neoforged/bus/api/IEventBus;
+     106: new           #184                // class io/redspace/ironsspellbooks/api/events/SpellSummonEvent
+     109: dup
+     110: aload_3
+     111: aload         11
+     113: aload_0
+     114: getfield      #19                 // Field spellId:Lnet/minecraft/resources/ResourceLocation;
+     117: iload_2
+     118: invokespecial #186                // Method io/redspace/ironsspellbooks/api/events/SpellSummonEvent."<init>":(Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/resources/ResourceLocation;I)V
+     121: invokeinterface #189,  2          // InterfaceMethod net/neoforged/bus/api/IEventBus.post:(Lnet/neoforged/bus/api/Event;)Lnet/neoforged/bus/api/Event;
+     126: checkcast     #184                // class io/redspace/ironsspellbooks/api/events/SpellSummonEvent
+     129: invokevirtual #195                // Method io/redspace/ironsspellbooks/api/events/SpellSummonEvent.getCreature:()Lnet/minecraft/world/entity/LivingEntity;
+     132: checkcast     #160                // class io/redspace/ironsspellbooks/entity/mobs/SummonedHorse
+     135: astore        12
+     137: aload_1
+     138: aload         12
+     140: invokevirtual #199                // Method net/minecraft/world/level/Level.addFreshEntity:(Lnet/minecraft/world/entity/Entity;)Z
+     143: pop
+     144: aload_3
+     145: aload         12
+     147: iload         8
+     149: aload         7
+     151: invokestatic  #205                // Method io/redspace/ironsspellbooks/capabilities/magic/SummonManager.initSummon:(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/entity/Entity;ILio/redspace/ironsspellbooks/capabilities/magic/SummonedEntitiesCastData;)V
+     154: new           #209                // class io/redspace/ironsspellbooks/capabilities/magic/RecastInstance
+     157: dup
+     158: aload_0
+     159: invokevirtual #211                // Method getSpellId:()Ljava/lang/String;
+     162: iload_2
+     163: aload_0
+     164: iload_2
+     165: aload_3
+     166: invokevirtual #215                // Method getRecastCount:(ILnet/minecraft/world/entity/LivingEntity;)I
+     169: iload         8
+     171: aload         4
+     173: aload         7
+     175: invokespecial #219                // Method io/redspace/ironsspellbooks/capabilities/magic/RecastInstance."<init>":(Ljava/lang/String;IIILio/redspace/ironsspellbooks/api/spells/CastSource;Lio/redspace/ironsspellbooks/api/spells/ICastDataSerializable;)V
+     178: astore        13
+     180: aload         6
+     182: aload         13
+     184: aload         5
+     186: invokevirtual #222                // Method io/redspace/ironsspellbooks/capabilities/magic/PlayerRecasts.addRecast:(Lio/redspace/ironsspellbooks/capabilities/magic/RecastInstance;Lio/redspace/ironsspellbooks/api/magic/MagicData;)Z
+     189: pop
+     190: aload_0
+     191: aload_1
+     192: iload_2
+     193: aload_3
+     194: aload         4
+     196: aload         5
+     198: invokespecial #226                // Method io/redspace/ironsspellbooks/api/spells/AbstractSpell.onCast:(Lnet/minecraft/world/level/Level;ILnet/minecraft/world/entity/LivingEntity;Lio/redspace/ironsspellbooks/api/spells/CastSource;Lio/redspace/ironsspellbooks/api/magic/MagicData;)V
+     201: return
+
+  private void setAttributes(net.minecraft.world.entity.animal.horse.AbstractHorse, float);
+    Code:
+       0: ldc           #230                // float 0.22f
+       2: fload_2
+       3: fmul
+       4: fstore_3
+       5: ldc           #231                // float 0.4f
+       7: fload_2
+       8: fmul
+       9: fstore        4
+      11: ldc           #232                // float 15.0f
+      13: fload_2
+      14: fmul
+      15: fstore        5
+      17: bipush        6
+      19: fload         4
+      21: ldc           #233                // float 0.2f
+      23: fsub
+      24: ldc           #234                // float 3.0f
+      26: fmul
+      27: f2i
+      28: iadd
+      29: istore        6
+      31: aload_1
+      32: getstatic     #235                // Field net/minecraft/world/entity/ai/attributes/Attributes.MOVEMENT_SPEED:Lnet/minecraft/core/Holder;
+      35: invokevirtual #241                // Method net/minecraft/world/entity/animal/horse/AbstractHorse.getAttribute:(Lnet/minecraft/core/Holder;)Lnet/minecraft/world/entity/ai/attributes/AttributeInstance;
+      38: fload_3
+      39: f2d
+      40: invokevirtual #247                // Method net/minecraft/world/entity/ai/attributes/AttributeInstance.setBaseValue:(D)V
+      43: aload_1
+      44: getstatic     #253                // Field net/minecraft/world/entity/ai/attributes/Attributes.JUMP_STRENGTH:Lnet/minecraft/core/Holder;
+      47: invokevirtual #241                // Method net/minecraft/world/entity/animal/horse/AbstractHorse.getAttribute:(Lnet/minecraft/core/Holder;)Lnet/minecraft/world/entity/ai/attributes/AttributeInstance;
+      50: fload         4
+      52: f2d
+      53: invokevirtual #247                // Method net/minecraft/world/entity/ai/attributes/AttributeInstance.setBaseValue:(D)V
+      56: aload_1
+      57: getstatic     #256                // Field net/minecraft/world/entity/ai/attributes/Attributes.MAX_HEALTH:Lnet/minecraft/core/Holder;
+      60: invokevirtual #241                // Method net/minecraft/world/entity/animal/horse/AbstractHorse.getAttribute:(Lnet/minecraft/core/Holder;)Lnet/minecraft/world/entity/ai/attributes/AttributeInstance;
+      63: fload         5
+      65: f2d
+      66: invokevirtual #247                // Method net/minecraft/world/entity/ai/attributes/AttributeInstance.setBaseValue:(D)V
+      69: aload_1
+      70: getstatic     #259                // Field net/minecraft/world/entity/ai/attributes/Attributes.SAFE_FALL_DISTANCE:Lnet/minecraft/core/Holder;
+      73: invokevirtual #241                // Method net/minecraft/world/entity/animal/horse/AbstractHorse.getAttribute:(Lnet/minecraft/core/Holder;)Lnet/minecraft/world/entity/ai/attributes/AttributeInstance;
+      76: iload         6
+      78: i2d
+      79: invokevirtual #247                // Method net/minecraft/world/entity/ai/attributes/AttributeInstance.setBaseValue:(D)V
+      82: aload_1
+      83: fload         5
+      85: invokevirtual #262                // Method net/minecraft/world/entity/animal/horse/AbstractHorse.setHealth:(F)V
+      88: return
+}

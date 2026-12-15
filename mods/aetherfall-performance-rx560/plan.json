@@ -1,0 +1,47 @@
+{
+  "target": {
+    "cpu": "Ryzen 5 3500",
+    "ram_gb": 16,
+    "gpu": "RX 560 4 GB"
+  },
+  "settings": {
+    "minecraftinstance.json": {
+      "isMemoryOverride": true,
+      "allocatedMemory": 8192
+    },
+    "options.txt": {
+      "renderDistance": "6",
+      "simulationDistance": "6",
+      "particles": "1",
+      "maxFps": "60",
+      "enableVsync": "false",
+      "resourcePacks": "[\"serilum_mod_translations\",\"mod/punchy:resourcepacks/punchy\",\"vanilla\",\"fabric\",\"generated/fragmentum_layer\",\"mod_resources\",\"moonlight:merged_pack\",\"file/FA+Player-v1.1.zip\",\"file/Whimscape_1.20.2-1.21.11_r6.zip\"]"
+    },
+    "config/iris.properties": {
+      "enableShaders": "true",
+      "shaderPack": "BSL_v10.1.1 + Clrwl_1.0.5.zip"
+    },
+    "config/DistantHorizons.toml": {
+      "numberOfThreads": "2",
+      "threadRunTimeRatio": "\"0.5\"",
+      "lodChunkRenderDistanceRadius": "50",
+      "horizontalQuality": "\"MEDIUM\"",
+      "verticalQuality": "\"MEDIUM\"",
+      "maxHorizontalResolution": "\"TWO_BLOCKS\"",
+      "lodBiomeBlending": "0",
+      "vanillaFadeMode": "\"SINGLE_PASS\""
+    },
+    "config/sodiumdynamiclights-client.toml": {
+      "mode": "\"FAST\"",
+      "self": "false"
+    },
+    "config/sound_physics_remastered/soundphysics.properties": {
+      "environment_evaluation_ray_count": "16",
+      "environment_evaluation_ray_bounces": "2"
+    },
+    "config/particular-common.toml": {
+      "fallingLeaves": "false"
+    }
+  },
+  "protected_files": 732
+}

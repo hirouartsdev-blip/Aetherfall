@@ -1,0 +1,2254 @@
+Compiled from "ChainRules.java"
+public final class com.ironsable.core.ChainRules {
+  public static final int BASE_HOLD_TICKS;
+
+  public static final int HOLD_TICKS_PER_LEVEL;
+
+  public static final int FLIGHT_BUDGET_TICKS;
+
+  public static final double BASE_MASS_CEILING;
+
+  public static final double MASS_CEILING_PER_LEVEL;
+
+  public static final double REFERENCE_HEALTH;
+
+  public static final int PRESSES_TO_ESCAPE;
+
+  public static final double GAUGE_PER_PRESS;
+
+  public static final double STIFFNESS;
+
+  public static final double DAMPING;
+
+  public static final double GRIP_FLOOR;
+
+  public static final double MAX_SPEED;
+
+  public static final double AIM_SAG;
+
+  public static final double CHAIN_SLACK;
+
+  public static final double STRAND_NODE_RADIUS;
+
+  public static final double STRAND_FRICTION;
+
+  public static final double SNAP_THRESHOLD;
+
+  public static final double SNAP_FULL_SCALE;
+
+  public static final double SLAM_THRESHOLD;
+
+  public static final double SLAM_DAMAGE_PER_SPEED;
+
+  public static final double SLAM_LOSS_RATIO;
+
+  public static double stiffnessAt(double);
+    Code:
+       0: ldc2_w        #3                  // double 0.45d
+       3: dload_0
+       4: invokestatic  #5                  // Method gripRamp:(D)D
+       7: dmul
+       8: dreturn
+
+  public static double gripRamp(double);
+    Code:
+       0: dload_0
+       1: dconst_0
+       2: dcmpg
+       3: ifge          10
+       6: dconst_0
+       7: goto          21
+      10: dload_0
+      11: dconst_1
+      12: dcmpl
+      13: ifle          20
+      16: dconst_1
+      17: goto          21
+      20: dload_0
+      21: dstore_2
+      22: ldc2_w        #9                  // double 0.2d
+      25: ldc2_w        #11                 // double 0.8d
+      28: dload_2
+      29: dmul
+      30: dadd
+      31: dreturn
+
+  private com.ironsable.core.ChainRules();
+    Code:
+       0: aload_0
+       1: invokespecial #13                 // Method java/lang/Object."<init>":()V
+       4: return
+
+  public static int holdTicks(int);
+    Code:
+       0: bipush        100
+       2: bipush        30
+       4: iconst_1
+       5: iload_0
+       6: invokestatic  #19                 // Method java/lang/Math.max:(II)I
+       9: iconst_1
+      10: isub
+      11: imul
+      12: iadd
+      13: ireturn
+
+  public static int castTicks(int);
+    Code:
+       0: bipush        20
+       2: iload_0
+       3: invokestatic  #25                 // Method holdTicks:(I)I
+       6: iadd
+       7: ireturn
+
+  public static double massCeiling(int);
+    Code:
+       0: ldc2_w        #29                 // double 40.0d
+       3: ldc2_w        #31                 // double 2.9625d
+       6: iconst_1
+       7: iload_0
+       8: invokestatic  #19                 // Method java/lang/Math.max:(II)I
+      11: iconst_1
+      12: isub
+      13: i2d
+      14: invokestatic  #33                 // Method java/lang/Math.pow:(DD)D
+      17: dmul
+      18: dreturn
+
+  public static double gaugePerTick(double, int);
+    Code:
+       0: iload_2
+       1: ifgt          6
+       4: dconst_1
+       5: dreturn
+       6: dload_0
+       7: invokestatic  #37                 // Method validateResistance:(D)D
+      10: ldc2_w        #40                 // double 20.0d
+      13: iload_2
+      14: i2d
+      15: dmul
+      16: ddiv
+      17: dreturn
+
+  public static float slamDamage(double);
+    Code:
+       0: dload_0
+       1: invokestatic  #42                 // Method java/lang/Double.isFinite:(D)Z
+       4: ifeq          15
+       7: dload_0
+       8: ldc2_w        #11                 // double 0.8d
+      11: dcmpg
+      12: ifgt          17
+      15: fconst_0
+      16: freturn
+      17: dload_0
+      18: ldc2_w        #11                 // double 0.8d
+      21: dsub
+      22: ldc2_w        #48                 // double 9.0d
+      25: dmul
+      26: d2f
+      27: freturn
+
+  public static boolean isSlam(double, double);
+    Code:
+       0: dload_0
+       1: ldc2_w        #11                 // double 0.8d
+       4: dcmpl
+       5: ifle          22
+       8: dload_2
+       9: dload_0
+      10: ldc2_w        #50                 // double 0.6d
+      13: dmul
+      14: dcmpg
+      15: ifge          22
+      18: iconst_1
+      19: goto          23
+      22: iconst_0
+      23: ireturn
+
+  public static double chainLength(double);
+    Code:
+       0: dload_0
+       1: invokestatic  #42                 // Method java/lang/Double.isFinite:(D)Z
+       4: ifeq          13
+       7: dload_0
+       8: dconst_0
+       9: dcmpg
+      10: ifgt          27
+      13: new           #52                 // class java/lang/IllegalArgumentException
+      16: dup
+      17: dload_0
+      18: invokedynamic #54,  0             // InvokeDynamic #0:makeConcatWithConstants:(D)Ljava/lang/String;
+      23: invokespecial #58                 // Method java/lang/IllegalArgumentException."<init>":(Ljava/lang/String;)V
+      26: athrow
+      27: dload_0
+      28: ldc2_w        #61                 // double 1.5d
+      31: dadd
+      32: dreturn
+
+  public static double eatenBeyond(double, double);
+    Code:
+       0: dload_0
+       1: invokestatic  #42                 // Method java/lang/Double.isFinite:(D)Z
+       4: ifeq          20
+       7: dload_2
+       8: invokestatic  #42                 // Method java/lang/Double.isFinite:(D)Z
+      11: ifeq          20
+      14: dload_0
+      15: dload_2
+      16: dcmpg
+      17: ifgt          22
+      20: dconst_0
+      21: dreturn
+      22: dload_0
+      23: dload_2
+      24: dsub
+      25: ldc2_w        #63                 // double 1.8d
+      28: invokestatic  #65                 // Method java/lang/Math.min:(DD)D
+      31: dreturn
+
+  public static double escape1D(double, double, double, double);
+    Code:
+       0: dload_0
+       1: invokestatic  #42                 // Method java/lang/Double.isFinite:(D)Z
+       4: ifeq          22
+       7: dload_2
+       8: invokestatic  #42                 // Method java/lang/Double.isFinite:(D)Z
+      11: ifeq          22
+      14: dload         4
+      16: invokestatic  #42                 // Method java/lang/Double.isFinite:(D)Z
+      19: ifne          24
+      22: dconst_0
+      23: dreturn
+      24: dload_0
+      25: dload_2
+      26: dload         6
+      28: dsub
+      29: dsub
+      30: dstore        8
+      32: dload         4
+      34: dload         6
+      36: dadd
+      37: dload_0
+      38: dsub
+      39: dstore        10
+      41: dload         8
+      43: dconst_0
+      44: dcmpg
+      45: ifle          55
+      48: dload         10
+      50: dconst_0
+      51: dcmpg
+      52: ifgt          57
+      55: dconst_0
+      56: dreturn
+      57: dload         10
+      59: dload         8
+      61: dcmpg
+      62: ifge          70
+      65: dload         10
+      67: goto          73
+      70: dload         8
+      72: dneg
+      73: dreturn
+
+  public static double dampingRatio();
+    Code:
+       0: ldc2_w        #3                  // double 0.45d
+       3: ldc2_w        #68                 // double 0.32d
+       6: invokestatic  #70                 // Method dampingRatio:(DD)D
+       9: dreturn
+
+  public static double dampingRatio(double, double);
+    Code:
+       0: dconst_1
+       1: dload_2
+       2: dsub
+       3: ldc2_w        #73                 // double 2.0d
+       6: dload_0
+       7: dload_2
+       8: dmul
+       9: invokestatic  #75                 // Method java/lang/Math.sqrt:(D)D
+      12: dmul
+      13: ddiv
+      14: dreturn
+
+  static double equilibriumSpeed(double);
+    Code:
+       0: dload_0
+       1: ldc2_w        #3                  // double 0.45d
+       4: dmul
+       5: ldc2_w        #68                 // double 0.32d
+       8: dmul
+       9: ldc2_w        #78                 // double 0.6799999999999999d
+      12: ddiv
+      13: dreturn
+
+  public static boolean isSnap(double);
+    Code:
+       0: dload_0
+       1: invokestatic  #42                 // Method java/lang/Double.isFinite:(D)Z
+       4: ifeq          19
+       7: dload_0
+       8: ldc2_w        #80                 // double 0.35d
+      11: dcmpl
+      12: iflt          19
+      15: iconst_1
+      16: goto          20
+      19: iconst_0
+      20: ireturn
+
+  public static byte encodeSnap(double);
+    Code:
+       0: dload_0
+       1: invokestatic  #42                 // Method java/lang/Double.isFinite:(D)Z
+       4: ifeq          13
+       7: dload_0
+       8: dconst_0
+       9: dcmpg
+      10: ifge          27
+      13: new           #52                 // class java/lang/IllegalArgumentException
+      16: dup
+      17: dload_0
+      18: invokedynamic #82,  0             // InvokeDynamic #1:makeConcatWithConstants:(D)Ljava/lang/String;
+      23: invokespecial #58                 // Method java/lang/IllegalArgumentException."<init>":(Ljava/lang/String;)V
+      26: athrow
+      27: dload_0
+      28: ldc2_w        #73                 // double 2.0d
+      31: ddiv
+      32: ldc2_w        #83                 // double 255.0d
+      35: dmul
+      36: invokestatic  #85                 // Method java/lang/Math.round:(D)J
+      39: lstore_2
+      40: ldc2_w        #89                 // long 255l
+      43: lload_2
+      44: invokestatic  #91                 // Method java/lang/Math.min:(JJ)J
+      47: l2i
+      48: i2b
+      49: ireturn
+
+  public static double decodeSnap(byte);
+    Code:
+       0: iload_0
+       1: sipush        255
+       4: iand
+       5: i2d
+       6: ldc2_w        #83                 // double 255.0d
+       9: ddiv
+      10: ldc2_w        #73                 // double 2.0d
+      13: dmul
+      14: dreturn
+
+  public static double validateResistance(double);
+    Code:
+       0: dload_0
+       1: invokestatic  #42                 // Method java/lang/Double.isFinite:(D)Z
+       4: ifeq          13
+       7: dload_0
+       8: dconst_0
+       9: dcmpg
+      10: ifgt          27
+      13: new           #52                 // class java/lang/IllegalArgumentException
+      16: dup
+      17: dload_0
+      18: invokedynamic #94,  0             // InvokeDynamic #2:makeConcatWithConstants:(D)Ljava/lang/String;
+      23: invokespecial #58                 // Method java/lang/IllegalArgumentException."<init>":(Ljava/lang/String;)V
+      26: athrow
+      27: dload_0
+      28: dreturn
+}
+Compiled from "PuppetChains.java"
+public final class com.ironsable.spells.PuppetChains {
+  public static final java.lang.String SPELL_ID;
+
+  public static final double RANGE;
+
+  private static final double HEAD_SPEED;
+
+  private static final int TIGHTEN_TICKS;
+
+  private static final int SNAP_COOLDOWN_TICKS;
+
+  private static final double MIN_HOLD;
+
+  private static final double HOLD_PER_NOTCH;
+
+  private static final int MAX_PRESSES_PER_PACKET;
+
+  private static final int ESCAPE_IMMUNITY_TICKS;
+
+  private static final int SLAM_COOLDOWN_TICKS;
+
+  private static final double BODY_STIFFNESS;
+
+  private static final double BODY_MAX_PULL;
+
+  private static final double BODY_LINEAR_DRAG;
+
+  private static final double BODY_ANGULAR_DRAG;
+
+  private static final double BODY_LEVITATION;
+
+  private static final double BODY_MAX_SPEED;
+
+  private static final double DEVIATION_LIMIT;
+
+  private static final double VIEW_DISTANCE;
+
+  private static final net.minecraft.resources.ResourceKey<net.minecraft.world.damagesource.DamageType> SLAMMED;
+
+  private static final org.slf4j.Logger LOGGER;
+
+  private static final java.util.concurrent.atomic.AtomicBoolean DEVIATION_REPORTED;
+
+  private static final java.util.Map<java.util.UUID, com.ironsable.spells.PuppetChains$Grip> GRIPS;
+
+  private static final java.util.Map<java.lang.Integer, com.ironsable.spells.PuppetChains$Grip> HELD;
+
+  private static final java.util.Map<java.util.UUID, java.lang.Long> IMMUNE_UNTIL;
+
+  public com.ironsable.spells.PuppetChains();
+    Code:
+       0: aload_0
+       1: invokespecial #5                  // Method java/lang/Object."<init>":()V
+       4: return
+
+  public static void castTick(net.minecraft.server.level.ServerLevel, int, net.minecraft.world.entity.LivingEntity, io.redspace.ironsspellbooks.api.magic.MagicData);
+    Code:
+       0: getstatic     #11                 // Field GRIPS:Ljava/util/Map;
+       3: aload_2
+       4: invokevirtual #17                 // Method net/minecraft/world/entity/LivingEntity.getUUID:()Ljava/util/UUID;
+       7: invokeinterface #23,  2           // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+      12: checkcast     #29                 // class com/ironsable/spells/PuppetChains$Grip
+      15: astore        4
+      17: aload         4
+      19: ifnull        32
+      22: aload_3
+      23: invokevirtual #31                 // Method io/redspace/ironsspellbooks/api/magic/MagicData.getAdditionalCastData:()Lio/redspace/ironsspellbooks/api/spells/ICastData;
+      26: aload         4
+      28: if_acmpne     32
+      31: return
+      32: new           #29                 // class com/ironsable/spells/PuppetChains$Grip
+      35: dup
+      36: aload_0
+      37: aload_2
+      38: iload_1
+      39: invokespecial #37                 // Method com/ironsable/spells/PuppetChains$Grip."<init>":(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/LivingEntity;I)V
+      42: astore        5
+      44: getstatic     #11                 // Field GRIPS:Ljava/util/Map;
+      47: aload_2
+      48: invokevirtual #17                 // Method net/minecraft/world/entity/LivingEntity.getUUID:()Ljava/util/UUID;
+      51: aload         5
+      53: invokeinterface #40,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+      58: checkcast     #29                 // class com/ironsable/spells/PuppetChains$Grip
+      61: astore        6
+      63: aload         6
+      65: ifnull        73
+      68: aload         6
+      70: invokestatic  #44                 // Method letGo:(Lcom/ironsable/spells/PuppetChains$Grip;)V
+      73: aload_3
+      74: aload         5
+      76: invokevirtual #48                 // Method io/redspace/ironsspellbooks/api/magic/MagicData.setAdditionalCastData:(Lio/redspace/ironsspellbooks/api/spells/ICastData;)V
+      79: aload_0
+      80: aconst_null
+      81: aload_2
+      82: invokevirtual #52                 // Method net/minecraft/world/entity/LivingEntity.getX:()D
+      85: aload_2
+      86: invokevirtual #56                 // Method net/minecraft/world/entity/LivingEntity.getY:()D
+      89: aload_2
+      90: invokevirtual #59                 // Method net/minecraft/world/entity/LivingEntity.getZ:()D
+      93: getstatic     #62                 // Field net/minecraft/sounds/SoundEvents.CHAIN_PLACE:Lnet/minecraft/sounds/SoundEvent;
+      96: getstatic     #68                 // Field net/minecraft/sounds/SoundSource.PLAYERS:Lnet/minecraft/sounds/SoundSource;
+      99: fconst_1
+     100: ldc           #74                 // float 0.7f
+     102: invokevirtual #75                 // Method net/minecraft/server/level/ServerLevel.playSound:(Lnet/minecraft/world/entity/player/Player;DDDLnet/minecraft/sounds/SoundEvent;Lnet/minecraft/sounds/SoundSource;FF)V
+     105: return
+
+  public void onServerTick(net.neoforged.neoforge.event.tick.ServerTickEvent$Post);
+    Code:
+       0: getstatic     #11                 // Field GRIPS:Ljava/util/Map;
+       3: invokeinterface #81,  1           // InterfaceMethod java/util/Map.isEmpty:()Z
+       8: ifne          76
+      11: getstatic     #11                 // Field GRIPS:Ljava/util/Map;
+      14: invokeinterface #85,  1           // InterfaceMethod java/util/Map.entrySet:()Ljava/util/Set;
+      19: invokeinterface #89,  1           // InterfaceMethod java/util/Set.iterator:()Ljava/util/Iterator;
+      24: astore_2
+      25: aload_2
+      26: invokeinterface #95,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+      31: ifeq          76
+      34: aload_2
+      35: invokeinterface #100,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      40: checkcast     #104                // class java/util/Map$Entry
+      43: invokeinterface #106,  1          // InterfaceMethod java/util/Map$Entry.getValue:()Ljava/lang/Object;
+      48: checkcast     #29                 // class com/ironsable/spells/PuppetChains$Grip
+      51: astore_3
+      52: aload_3
+      53: invokestatic  #109                // Method advance:(Lcom/ironsable/spells/PuppetChains$Grip;)Z
+      56: ifne          73
+      59: aload_2
+      60: invokeinterface #113,  1          // InterfaceMethod java/util/Iterator.remove:()V
+      65: aload_3
+      66: invokestatic  #44                 // Method letGo:(Lcom/ironsable/spells/PuppetChains$Grip;)V
+      69: aload_3
+      70: invokestatic  #116                // Method endCast:(Lcom/ironsable/spells/PuppetChains$Grip;)V
+      73: goto          25
+      76: aload_1
+      77: invokevirtual #119                // Method net/neoforged/neoforge/event/tick/ServerTickEvent$Post.getServer:()Lnet/minecraft/server/MinecraftServer;
+      80: invokevirtual #125                // Method net/minecraft/server/MinecraftServer.overworld:()Lnet/minecraft/server/level/ServerLevel;
+      83: invokevirtual #131                // Method net/minecraft/server/level/ServerLevel.getGameTime:()J
+      86: invokestatic  #135                // Method forgetStaleImmunities:(J)V
+      89: return
+
+  private static void endCast(com.ironsable.spells.PuppetChains$Grip);
+    Code:
+       0: aload_0
+       1: getfield      #139                // Field com/ironsable/spells/PuppetChains$Grip.level:Lnet/minecraft/server/level/ServerLevel;
+       4: aload_0
+       5: getfield      #143                // Field com/ironsable/spells/PuppetChains$Grip.casterId:Ljava/util/UUID;
+       8: invokevirtual #147                // Method net/minecraft/server/level/ServerLevel.getEntity:(Ljava/util/UUID;)Lnet/minecraft/world/entity/Entity;
+      11: astore_2
+      12: aload_2
+      13: instanceof    #151                // class net/minecraft/server/level/ServerPlayer
+      16: ifeq          27
+      19: aload_2
+      20: checkcast     #151                // class net/minecraft/server/level/ServerPlayer
+      23: astore_1
+      24: goto          28
+      27: return
+      28: aload_1
+      29: invokestatic  #153                // Method io/redspace/ironsspellbooks/api/magic/MagicData.getPlayerMagicData:(Lnet/minecraft/world/entity/LivingEntity;)Lio/redspace/ironsspellbooks/api/magic/MagicData;
+      32: astore_2
+      33: aload_2
+      34: invokevirtual #157                // Method io/redspace/ironsspellbooks/api/magic/MagicData.isCasting:()Z
+      37: ifeq          64
+      40: ldc           #160                // String ironsable:puppet_chains
+      42: aload_2
+      43: invokevirtual #162                // Method io/redspace/ironsspellbooks/api/magic/MagicData.getCastingSpellId:()Ljava/lang/String;
+      46: invokevirtual #166                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+      49: ifeq          64
+      52: aload_2
+      53: invokevirtual #31                 // Method io/redspace/ironsspellbooks/api/magic/MagicData.getAdditionalCastData:()Lio/redspace/ironsspellbooks/api/spells/ICastData;
+      56: aload_0
+      57: if_acmpne     64
+      60: aload_1
+      61: invokestatic  #172                // Method io/redspace/ironsspellbooks/api/util/Utils.serverSideCancelCast:(Lnet/minecraft/server/level/ServerPlayer;)V
+      64: return
+
+  private static boolean advance(com.ironsable.spells.PuppetChains$Grip);
+    Code:
+       0: aload_0
+       1: getfield      #139                // Field com/ironsable/spells/PuppetChains$Grip.level:Lnet/minecraft/server/level/ServerLevel;
+       4: aload_0
+       5: getfield      #143                // Field com/ironsable/spells/PuppetChains$Grip.casterId:Ljava/util/UUID;
+       8: invokevirtual #147                // Method net/minecraft/server/level/ServerLevel.getEntity:(Ljava/util/UUID;)Lnet/minecraft/world/entity/Entity;
+      11: astore_1
+      12: aload_1
+      13: instanceof    #18                 // class net/minecraft/world/entity/LivingEntity
+      16: ifeq          31
+      19: aload_1
+      20: checkcast     #18                 // class net/minecraft/world/entity/LivingEntity
+      23: astore_2
+      24: aload_2
+      25: invokevirtual #178                // Method net/minecraft/world/entity/LivingEntity.isAlive:()Z
+      28: ifne          33
+      31: iconst_0
+      32: ireturn
+      33: aload_2
+      34: invokestatic  #153                // Method io/redspace/ironsspellbooks/api/magic/MagicData.getPlayerMagicData:(Lnet/minecraft/world/entity/LivingEntity;)Lio/redspace/ironsspellbooks/api/magic/MagicData;
+      37: astore_3
+      38: aload_3
+      39: invokevirtual #157                // Method io/redspace/ironsspellbooks/api/magic/MagicData.isCasting:()Z
+      42: ifeq          65
+      45: ldc           #160                // String ironsable:puppet_chains
+      47: aload_3
+      48: invokevirtual #162                // Method io/redspace/ironsspellbooks/api/magic/MagicData.getCastingSpellId:()Ljava/lang/String;
+      51: invokevirtual #166                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+      54: ifeq          65
+      57: aload_3
+      58: invokevirtual #31                 // Method io/redspace/ironsspellbooks/api/magic/MagicData.getAdditionalCastData:()Lio/redspace/ironsspellbooks/api/spells/ICastData;
+      61: aload_0
+      62: if_acmpeq     67
+      65: iconst_0
+      66: ireturn
+      67: aload_0
+      68: getfield      #181                // Field com/ironsable/spells/PuppetChains$Grip.phase:Lcom/ironsable/spells/PuppetChains$Phase;
+      71: invokevirtual #185                // Method com/ironsable/spells/PuppetChains$Phase.ordinal:()I
+      74: lookupswitch  { // 2
+
+                     0: 110
+
+                     1: 118
+               default: 100
+          }
+     100: new           #191                // class java/lang/MatchException
+     103: dup
+     104: aconst_null
+     105: aconst_null
+     106: invokespecial #193                // Method java/lang/MatchException."<init>":(Ljava/lang/String;Ljava/lang/Throwable;)V
+     109: athrow
+     110: aload_0
+     111: aload_2
+     112: invokestatic  #196                // Method fly:(Lcom/ironsable/spells/PuppetChains$Grip;Lnet/minecraft/world/entity/LivingEntity;)Z
+     115: goto          123
+     118: aload_0
+     119: aload_2
+     120: invokestatic  #200                // Method hold:(Lcom/ironsable/spells/PuppetChains$Grip;Lnet/minecraft/world/entity/LivingEntity;)Z
+     123: istore        4
+     125: iload         4
+     127: ifeq          135
+     130: aload_0
+     131: aload_2
+     132: invokestatic  #203                // Method publish:(Lcom/ironsable/spells/PuppetChains$Grip;Lnet/minecraft/world/entity/LivingEntity;)V
+     135: iload         4
+     137: ireturn
+
+  private static boolean fly(com.ironsable.spells.PuppetChains$Grip, net.minecraft.world.entity.LivingEntity);
+    Code:
+       0: aload_0
+       1: getfield      #207                // Field com/ironsable/spells/PuppetChains$Grip.head:Lnet/minecraft/world/phys/Vec3;
+       4: astore_2
+       5: aload_2
+       6: aload_0
+       7: getfield      #211                // Field com/ironsable/spells/PuppetChains$Grip.direction:Lnet/minecraft/world/phys/Vec3;
+      10: ldc2_w        #214                // double 3.5d
+      13: invokevirtual #216                // Method net/minecraft/world/phys/Vec3.scale:(D)Lnet/minecraft/world/phys/Vec3;
+      16: invokevirtual #222                // Method net/minecraft/world/phys/Vec3.add:(Lnet/minecraft/world/phys/Vec3;)Lnet/minecraft/world/phys/Vec3;
+      19: astore_3
+      20: aload_0
+      21: aload_3
+      22: putfield      #207                // Field com/ironsable/spells/PuppetChains$Grip.head:Lnet/minecraft/world/phys/Vec3;
+      25: aload_0
+      26: dup
+      27: getfield      #226                // Field com/ironsable/spells/PuppetChains$Grip.flightTicks:I
+      30: iconst_1
+      31: iadd
+      32: putfield      #226                // Field com/ironsable/spells/PuppetChains$Grip.flightTicks:I
+      35: aload_0
+      36: getfield      #139                // Field com/ironsable/spells/PuppetChains$Grip.level:Lnet/minecraft/server/level/ServerLevel;
+      39: aload_1
+      40: aload_2
+      41: aload_3
+      42: invokestatic  #230                // Method firstCreatureAlong:(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/phys/Vec3;Lnet/minecraft/world/phys/Vec3;)Lnet/minecraft/world/entity/LivingEntity;
+      45: astore        4
+      47: aload         4
+      49: ifnonnull     58
+      52: ldc2_w        #236                // double 1.7976931348623157E308d
+      55: goto          67
+      58: aload         4
+      60: invokevirtual #238                // Method net/minecraft/world/entity/LivingEntity.position:()Lnet/minecraft/world/phys/Vec3;
+      63: aload_2
+      64: invokevirtual #242                // Method net/minecraft/world/phys/Vec3.distanceTo:(Lnet/minecraft/world/phys/Vec3;)D
+      67: dstore        5
+      69: aload_0
+      70: getfield      #139                // Field com/ironsable/spells/PuppetChains$Grip.level:Lnet/minecraft/server/level/ServerLevel;
+      73: aload_1
+      74: aload_2
+      75: aload_0
+      76: getfield      #211                // Field com/ironsable/spells/PuppetChains$Grip.direction:Lnet/minecraft/world/phys/Vec3;
+      79: ldc2_w        #214                // double 3.5d
+      82: iconst_1
+      83: invokestatic  #246                // Method com/ironsable/spells/SpellAim.along:(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/phys/Vec3;Lnet/minecraft/world/phys/Vec3;DZ)Lcom/ironsable/spells/SpellAim$Target;
+      86: astore        7
+      88: aload         7
+      90: invokevirtual #252                // Method com/ironsable/spells/SpellAim$Target.isSolid:()Z
+      93: ifeq          108
+      96: aload         7
+      98: invokevirtual #257                // Method com/ironsable/spells/SpellAim$Target.point:()Lnet/minecraft/world/phys/Vec3;
+     101: aload_2
+     102: invokevirtual #242                // Method net/minecraft/world/phys/Vec3.distanceTo:(Lnet/minecraft/world/phys/Vec3;)D
+     105: goto          111
+     108: ldc2_w        #236                // double 1.7976931348623157E308d
+     111: dstore        8
+     113: aload         4
+     115: ifnull        134
+     118: dload         5
+     120: dload         8
+     122: dcmpg
+     123: ifgt          134
+     126: aload_0
+     127: aload_1
+     128: aload         4
+     130: invokestatic  #260                // Method seizeCreature:(Lcom/ironsable/spells/PuppetChains$Grip;Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/entity/LivingEntity;)Z
+     133: ireturn
+     134: aload         7
+     136: invokevirtual #252                // Method com/ironsable/spells/SpellAim$Target.isSolid:()Z
+     139: ifeq          244
+     142: aload         7
+     144: invokevirtual #264                // Method com/ironsable/spells/SpellAim$Target.body:()Ldev/ryanhcode/sable/sublevel/ServerSubLevel;
+     147: ifnull        168
+     150: aload_0
+     151: aload_1
+     152: aload         7
+     154: invokevirtual #264                // Method com/ironsable/spells/SpellAim$Target.body:()Ldev/ryanhcode/sable/sublevel/ServerSubLevel;
+     157: aload         7
+     159: invokevirtual #257                // Method com/ironsable/spells/SpellAim$Target.point:()Lnet/minecraft/world/phys/Vec3;
+     162: invokestatic  #268                // Method seizeBody:(Lcom/ironsable/spells/PuppetChains$Grip;Lnet/minecraft/world/entity/LivingEntity;Ldev/ryanhcode/sable/sublevel/ServerSubLevel;Lnet/minecraft/world/phys/Vec3;)Z
+     165: goto          243
+     168: aload_1
+     169: aconst_null
+     170: ldc_w         #272                // String bloc du monde touche a %.1f %.1f %.1f apres %d blocs de vol
+     173: iconst_4
+     174: anewarray     #6                  // class java/lang/Object
+     177: dup
+     178: iconst_0
+     179: aload         7
+     181: invokevirtual #257                // Method com/ironsable/spells/SpellAim$Target.point:()Lnet/minecraft/world/phys/Vec3;
+     184: getfield      #274                // Field net/minecraft/world/phys/Vec3.x:D
+     187: invokestatic  #278                // Method java/lang/Double.valueOf:(D)Ljava/lang/Double;
+     190: aastore
+     191: dup
+     192: iconst_1
+     193: aload         7
+     195: invokevirtual #257                // Method com/ironsable/spells/SpellAim$Target.point:()Lnet/minecraft/world/phys/Vec3;
+     198: getfield      #282                // Field net/minecraft/world/phys/Vec3.y:D
+     201: invokestatic  #278                // Method java/lang/Double.valueOf:(D)Ljava/lang/Double;
+     204: aastore
+     205: dup
+     206: iconst_2
+     207: aload         7
+     209: invokevirtual #257                // Method com/ironsable/spells/SpellAim$Target.point:()Lnet/minecraft/world/phys/Vec3;
+     212: getfield      #285                // Field net/minecraft/world/phys/Vec3.z:D
+     215: invokestatic  #278                // Method java/lang/Double.valueOf:(D)Ljava/lang/Double;
+     218: aastore
+     219: dup
+     220: iconst_3
+     221: aload_0
+     222: getfield      #226                // Field com/ironsable/spells/PuppetChains$Grip.flightTicks:I
+     225: i2d
+     226: ldc2_w        #214                // double 3.5d
+     229: dmul
+     230: invokestatic  #288                // Method java/lang/Math.round:(D)J
+     233: invokestatic  #294                // Method java/lang/Long.valueOf:(J)Ljava/lang/Long;
+     236: aastore
+     237: invokestatic  #299                // Method java/lang/String.format:(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+     240: invokestatic  #303                // Method miss:(Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/network/chat/Component;Ljava/lang/String;)Z
+     243: ireturn
+     244: aload_0
+     245: getfield      #226                // Field com/ironsable/spells/PuppetChains$Grip.flightTicks:I
+     248: i2d
+     249: ldc2_w        #214                // double 3.5d
+     252: dmul
+     253: ldc2_w        #307                // double 24.0d
+     256: dcmpl
+     257: iflt          269
+     260: aload_1
+     261: aconst_null
+     262: ldc_w         #309                // String portee de 24 blocs epuisee sans rien toucher
+     265: invokestatic  #303                // Method miss:(Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/network/chat/Component;Ljava/lang/String;)Z
+     268: ireturn
+     269: iconst_1
+     270: ireturn
+
+  private static net.minecraft.world.entity.LivingEntity firstCreatureAlong(net.minecraft.server.level.ServerLevel, net.minecraft.world.entity.LivingEntity, net.minecraft.world.phys.Vec3, net.minecraft.world.phys.Vec3);
+    Code:
+       0: new           #311                // class net/minecraft/world/phys/AABB
+       3: dup
+       4: aload_2
+       5: aload_3
+       6: invokespecial #313                // Method net/minecraft/world/phys/AABB."<init>":(Lnet/minecraft/world/phys/Vec3;Lnet/minecraft/world/phys/Vec3;)V
+       9: dconst_1
+      10: invokevirtual #316                // Method net/minecraft/world/phys/AABB.inflate:(D)Lnet/minecraft/world/phys/AABB;
+      13: astore        4
+      15: aconst_null
+      16: astore        5
+      18: ldc2_w        #236                // double 1.7976931348623157E308d
+      21: dstore        6
+      23: aload_0
+      24: aload_1
+      25: aload         4
+      27: invokedynamic #320,  0            // InvokeDynamic #0:test:()Ljava/util/function/Predicate;
+      32: invokevirtual #324                // Method net/minecraft/server/level/ServerLevel.getEntities:(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/phys/AABB;Ljava/util/function/Predicate;)Ljava/util/List;
+      35: invokeinterface #328,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+      40: astore        8
+      42: aload         8
+      44: invokeinterface #95,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+      49: ifeq          141
+      52: aload         8
+      54: invokeinterface #100,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      59: checkcast     #331                // class net/minecraft/world/entity/Entity
+      62: astore        9
+      64: aload         9
+      66: instanceof    #18                 // class net/minecraft/world/entity/LivingEntity
+      69: ifeq          42
+      72: aload         9
+      74: checkcast     #18                 // class net/minecraft/world/entity/LivingEntity
+      77: astore        10
+      79: aload         10
+      81: invokevirtual #333                // Method net/minecraft/world/entity/LivingEntity.getBoundingBox:()Lnet/minecraft/world/phys/AABB;
+      84: ldc2_w        #337                // double 0.33d
+      87: invokevirtual #316                // Method net/minecraft/world/phys/AABB.inflate:(D)Lnet/minecraft/world/phys/AABB;
+      90: aload_2
+      91: aload_3
+      92: invokevirtual #339                // Method net/minecraft/world/phys/AABB.clip:(Lnet/minecraft/world/phys/Vec3;Lnet/minecraft/world/phys/Vec3;)Ljava/util/Optional;
+      95: astore        11
+      97: aload         11
+      99: invokevirtual #343                // Method java/util/Optional.isEmpty:()Z
+     102: ifeq          108
+     105: goto          42
+     108: aload         11
+     110: invokevirtual #346                // Method java/util/Optional.get:()Ljava/lang/Object;
+     113: checkcast     #217                // class net/minecraft/world/phys/Vec3
+     116: aload_2
+     117: invokevirtual #242                // Method net/minecraft/world/phys/Vec3.distanceTo:(Lnet/minecraft/world/phys/Vec3;)D
+     120: dstore        12
+     122: dload         12
+     124: dload         6
+     126: dcmpg
+     127: ifge          138
+     130: dload         12
+     132: dstore        6
+     134: aload         10
+     136: astore        5
+     138: goto          42
+     141: aload         5
+     143: areturn
+
+  private static boolean isSeizable(net.minecraft.world.entity.Entity);
+    Code:
+       0: aload_0
+       1: invokestatic  #348                // Method com/ironsable/core/ChainResistance.isChainable:(Lnet/minecraft/world/entity/Entity;)Z
+       4: ifeq          36
+       7: getstatic     #354                // Field HELD:Ljava/util/Map;
+      10: aload_0
+      11: invokevirtual #357                // Method net/minecraft/world/entity/Entity.getId:()I
+      14: invokestatic  #360                // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+      17: invokeinterface #365,  2          // InterfaceMethod java/util/Map.containsKey:(Ljava/lang/Object;)Z
+      22: ifne          36
+      25: aload_0
+      26: invokestatic  #368                // Method isImmune:(Lnet/minecraft/world/entity/Entity;)Z
+      29: ifne          36
+      32: iconst_1
+      33: goto          37
+      36: iconst_0
+      37: ireturn
+
+  private static boolean miss(net.minecraft.world.entity.LivingEntity, net.minecraft.network.chat.Component, java.lang.String);
+    Code:
+       0: getstatic     #371                // Field LOGGER:Lorg/slf4j/Logger;
+       3: ldc_w         #375                // String Puppet Chains : tir sans prise � {}. [chaine]
+       6: aload_2
+       7: invokeinterface #377,  3          // InterfaceMethod org/slf4j/Logger.debug:(Ljava/lang/String;Ljava/lang/Object;)V
+      12: aload_0
+      13: instanceof    #151                // class net/minecraft/server/level/ServerPlayer
+      16: ifeq          38
+      19: aload_0
+      20: checkcast     #151                // class net/minecraft/server/level/ServerPlayer
+      23: astore_3
+      24: aload_1
+      25: ifnull        34
+      28: aload_3
+      29: aload_1
+      30: iconst_1
+      31: invokevirtual #383                // Method net/minecraft/server/level/ServerPlayer.displayClientMessage:(Lnet/minecraft/network/chat/Component;Z)V
+      34: aload_3
+      35: invokestatic  #172                // Method io/redspace/ironsspellbooks/api/util/Utils.serverSideCancelCast:(Lnet/minecraft/server/level/ServerPlayer;)V
+      38: aload_0
+      39: invokevirtual #387                // Method net/minecraft/world/entity/LivingEntity.level:()Lnet/minecraft/world/level/Level;
+      42: aconst_null
+      43: aload_0
+      44: invokevirtual #52                 // Method net/minecraft/world/entity/LivingEntity.getX:()D
+      47: aload_0
+      48: invokevirtual #56                 // Method net/minecraft/world/entity/LivingEntity.getY:()D
+      51: aload_0
+      52: invokevirtual #59                 // Method net/minecraft/world/entity/LivingEntity.getZ:()D
+      55: getstatic     #390                // Field net/minecraft/sounds/SoundEvents.CHAIN_BREAK:Lnet/minecraft/sounds/SoundEvent;
+      58: getstatic     #68                 // Field net/minecraft/sounds/SoundSource.PLAYERS:Lnet/minecraft/sounds/SoundSource;
+      61: ldc           #74                 // float 0.7f
+      63: ldc_w         #393                // float 1.4f
+      66: invokevirtual #394                // Method net/minecraft/world/level/Level.playSound:(Lnet/minecraft/world/entity/player/Player;DDDLnet/minecraft/sounds/SoundEvent;Lnet/minecraft/sounds/SoundSource;FF)V
+      69: iconst_0
+      70: ireturn
+
+  private static boolean seizeCreature(com.ironsable.spells.PuppetChains$Grip, net.minecraft.world.entity.LivingEntity, net.minecraft.world.entity.LivingEntity);
+    Code:
+       0: aload_0
+       1: aload_2
+       2: putfield      #397                // Field com/ironsable/spells/PuppetChains$Grip.prey:Lnet/minecraft/world/entity/LivingEntity;
+       5: aload_0
+       6: aload_2
+       7: invokevirtual #238                // Method net/minecraft/world/entity/LivingEntity.position:()Lnet/minecraft/world/phys/Vec3;
+      10: aload_1
+      11: invokevirtual #401                // Method net/minecraft/world/entity/LivingEntity.getEyePosition:()Lnet/minecraft/world/phys/Vec3;
+      14: invokevirtual #242                // Method net/minecraft/world/phys/Vec3.distanceTo:(Lnet/minecraft/world/phys/Vec3;)D
+      17: ldc2_w        #404                // double 3.0d
+      20: ldc2_w        #307                // double 24.0d
+      23: invokestatic  #406                // Method net/minecraft/util/Mth.clamp:(DDD)D
+      26: putfield      #412                // Field com/ironsable/spells/PuppetChains$Grip.holdDistance:D
+      29: aload_0
+      30: aload_2
+      31: invokevirtual #238                // Method net/minecraft/world/entity/LivingEntity.position:()Lnet/minecraft/world/phys/Vec3;
+      34: putfield      #415                // Field com/ironsable/spells/PuppetChains$Grip.lastPreyPos:Lnet/minecraft/world/phys/Vec3;
+      37: aload_0
+      38: aload_2
+      39: invokevirtual #238                // Method net/minecraft/world/entity/LivingEntity.position:()Lnet/minecraft/world/phys/Vec3;
+      42: putfield      #207                // Field com/ironsable/spells/PuppetChains$Grip.head:Lnet/minecraft/world/phys/Vec3;
+      45: getstatic     #354                // Field HELD:Ljava/util/Map;
+      48: aload_2
+      49: invokevirtual #418                // Method net/minecraft/world/entity/LivingEntity.getId:()I
+      52: invokestatic  #360                // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+      55: aload_0
+      56: invokeinterface #40,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+      61: pop
+      62: aload_0
+      63: aload_2
+      64: invokevirtual #238                // Method net/minecraft/world/entity/LivingEntity.position:()Lnet/minecraft/world/phys/Vec3;
+      67: invokestatic  #419                // Method seize:(Lcom/ironsable/spells/PuppetChains$Grip;Lnet/minecraft/world/phys/Vec3;)Z
+      70: pop
+      71: aload_0
+      72: aload_2
+      73: invokevirtual #423                // Method net/minecraft/world/entity/LivingEntity.getType:()Lnet/minecraft/world/entity/EntityType;
+      76: invokevirtual #427                // Method net/minecraft/world/entity/EntityType.getDescriptionId:()Ljava/lang/String;
+      79: invokedynamic #432,  0            // InvokeDynamic #1:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+      84: aload_2
+      85: invokestatic  #436                // Method com/ironsable/core/ChainResistance.resistanceOf:(Lnet/minecraft/world/entity/LivingEntity;)D
+      88: invokestatic  #440                // Method report:(Lcom/ironsable/spells/PuppetChains$Grip;Ljava/lang/String;D)V
+      91: iconst_1
+      92: ireturn
+
+  private static boolean seizeBody(com.ironsable.spells.PuppetChains$Grip, net.minecraft.world.entity.LivingEntity, dev.ryanhcode.sable.sublevel.ServerSubLevel, net.minecraft.world.phys.Vec3);
+    Code:
+       0: aload_2
+       1: invokestatic  #444                // Method com/ironsable/core/PhysicsMagic.massOf:(Ldev/ryanhcode/sable/sublevel/ServerSubLevel;)D
+       4: dstore        4
+       6: aload_0
+       7: getfield      #450                // Field com/ironsable/spells/PuppetChains$Grip.spellLevel:I
+      10: invokestatic  #453                // Method com/ironsable/core/ChainRules.massCeiling:(I)D
+      13: dstore        6
+      15: dload         4
+      17: dload         6
+      19: dcmpl
+      20: ifle          79
+      23: aload_1
+      24: ldc_w         #459                // String spell.ironsable.puppet_chains.too_heavy
+      27: iconst_2
+      28: anewarray     #6                  // class java/lang/Object
+      31: dup
+      32: iconst_0
+      33: dload         4
+      35: invokestatic  #288                // Method java/lang/Math.round:(D)J
+      38: invokestatic  #294                // Method java/lang/Long.valueOf:(J)Ljava/lang/Long;
+      41: aastore
+      42: dup
+      43: iconst_1
+      44: dload         6
+      46: invokestatic  #288                // Method java/lang/Math.round:(D)J
+      49: invokestatic  #294                // Method java/lang/Long.valueOf:(J)Ljava/lang/Long;
+      52: aastore
+      53: invokestatic  #461                // InterfaceMethod net/minecraft/network/chat/Component.translatable:(Ljava/lang/String;[Ljava/lang/Object;)Lnet/minecraft/network/chat/MutableComponent;
+      56: dload         4
+      58: invokestatic  #288                // Method java/lang/Math.round:(D)J
+      61: dload         6
+      63: invokestatic  #288                // Method java/lang/Math.round:(D)J
+      66: aload_0
+      67: getfield      #450                // Field com/ironsable/spells/PuppetChains$Grip.spellLevel:I
+      70: invokedynamic #467,  0            // InvokeDynamic #2:makeConcatWithConstants:(JJI)Ljava/lang/String;
+      75: invokestatic  #303                // Method miss:(Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/network/chat/Component;Ljava/lang/String;)Z
+      78: ireturn
+      79: aload_0
+      80: aload_2
+      81: putfield      #470                // Field com/ironsable/spells/PuppetChains$Grip.body:Ldev/ryanhcode/sable/sublevel/ServerSubLevel;
+      84: aload_0
+      85: aload_2
+      86: aload_3
+      87: invokestatic  #473                // Method com/ironsable/core/PhysicsMagic.toLocalPoint:(Ldev/ryanhcode/sable/sublevel/ServerSubLevel;Lnet/minecraft/world/phys/Vec3;)Lnet/minecraft/world/phys/Vec3;
+      90: putfield      #477                // Field com/ironsable/spells/PuppetChains$Grip.bodyLocalPoint:Lnet/minecraft/world/phys/Vec3;
+      93: aload_0
+      94: aload_3
+      95: putfield      #207                // Field com/ironsable/spells/PuppetChains$Grip.head:Lnet/minecraft/world/phys/Vec3;
+      98: aload_0
+      99: aload_3
+     100: aload_1
+     101: invokevirtual #401                // Method net/minecraft/world/entity/LivingEntity.getEyePosition:()Lnet/minecraft/world/phys/Vec3;
+     104: invokevirtual #242                // Method net/minecraft/world/phys/Vec3.distanceTo:(Lnet/minecraft/world/phys/Vec3;)D
+     107: ldc2_w        #404                // double 3.0d
+     110: ldc2_w        #307                // double 24.0d
+     113: invokestatic  #406                // Method net/minecraft/util/Mth.clamp:(DDD)D
+     116: putfield      #412                // Field com/ironsable/spells/PuppetChains$Grip.holdDistance:D
+     119: aload_0
+     120: aload_3
+     121: invokestatic  #419                // Method seize:(Lcom/ironsable/spells/PuppetChains$Grip;Lnet/minecraft/world/phys/Vec3;)Z
+     124: pop
+     125: aload_0
+     126: ldc_w         #480                // String contraption
+     129: dload         4
+     131: invokestatic  #440                // Method report:(Lcom/ironsable/spells/PuppetChains$Grip;Ljava/lang/String;D)V
+     134: iconst_1
+     135: ireturn
+
+  private static boolean seize(com.ironsable.spells.PuppetChains$Grip, net.minecraft.world.phys.Vec3);
+    Code:
+       0: aload_0
+       1: getstatic     #482                // Field com/ironsable/spells/PuppetChains$Phase.HOLD:Lcom/ironsable/spells/PuppetChains$Phase;
+       4: putfield      #181                // Field com/ironsable/spells/PuppetChains$Grip.phase:Lcom/ironsable/spells/PuppetChains$Phase;
+       7: aload_0
+       8: iconst_0
+       9: putfield      #485                // Field com/ironsable/spells/PuppetChains$Grip.phaseTicks:I
+      12: aload_0
+      13: getfield      #397                // Field com/ironsable/spells/PuppetChains$Grip.prey:Lnet/minecraft/world/entity/LivingEntity;
+      16: ifnull        76
+      19: aload_0
+      20: getfield      #397                // Field com/ironsable/spells/PuppetChains$Grip.prey:Lnet/minecraft/world/entity/LivingEntity;
+      23: astore_3
+      24: aload_3
+      25: instanceof    #488                // class net/minecraft/world/entity/Mob
+      28: ifeq          49
+      31: aload_3
+      32: checkcast     #488                // class net/minecraft/world/entity/Mob
+      35: astore_2
+      36: aload_0
+      37: aload_2
+      38: invokevirtual #490                // Method net/minecraft/world/entity/Mob.isNoAi:()Z
+      41: putfield      #493                // Field com/ironsable/spells/PuppetChains$Grip.preyWasNoAi:Z
+      44: aload_2
+      45: iconst_1
+      46: invokevirtual #497                // Method net/minecraft/world/entity/Mob.setNoAi:(Z)V
+      49: aload_0
+      50: aload_0
+      51: getfield      #397                // Field com/ironsable/spells/PuppetChains$Grip.prey:Lnet/minecraft/world/entity/LivingEntity;
+      54: invokevirtual #501                // Method net/minecraft/world/entity/LivingEntity.isNoGravity:()Z
+      57: putfield      #504                // Field com/ironsable/spells/PuppetChains$Grip.preyHadNoGravity:Z
+      60: aload_0
+      61: getfield      #397                // Field com/ironsable/spells/PuppetChains$Grip.prey:Lnet/minecraft/world/entity/LivingEntity;
+      64: iconst_1
+      65: invokevirtual #507                // Method net/minecraft/world/entity/LivingEntity.setNoGravity:(Z)V
+      68: aload_0
+      69: getfield      #397                // Field com/ironsable/spells/PuppetChains$Grip.prey:Lnet/minecraft/world/entity/LivingEntity;
+      72: fconst_0
+      73: putfield      #510                // Field net/minecraft/world/entity/LivingEntity.fallDistance:F
+      76: aload_0
+      77: getfield      #139                // Field com/ironsable/spells/PuppetChains$Grip.level:Lnet/minecraft/server/level/ServerLevel;
+      80: aconst_null
+      81: aload_1
+      82: getfield      #274                // Field net/minecraft/world/phys/Vec3.x:D
+      85: aload_1
+      86: getfield      #282                // Field net/minecraft/world/phys/Vec3.y:D
+      89: aload_1
+      90: getfield      #285                // Field net/minecraft/world/phys/Vec3.z:D
+      93: getstatic     #62                 // Field net/minecraft/sounds/SoundEvents.CHAIN_PLACE:Lnet/minecraft/sounds/SoundEvent;
+      96: getstatic     #68                 // Field net/minecraft/sounds/SoundSource.PLAYERS:Lnet/minecraft/sounds/SoundSource;
+      99: ldc_w         #514                // float 1.2f
+     102: ldc_w         #515                // float 1.1f
+     105: invokevirtual #75                 // Method net/minecraft/server/level/ServerLevel.playSound:(Lnet/minecraft/world/entity/player/Player;DDDLnet/minecraft/sounds/SoundEvent;Lnet/minecraft/sounds/SoundSource;FF)V
+     108: iconst_1
+     109: ireturn
+
+  private static boolean hold(com.ironsable.spells.PuppetChains$Grip, net.minecraft.world.entity.LivingEntity);
+    Code:
+       0: aload_0
+       1: invokestatic  #516                // Method targetStillThere:(Lcom/ironsable/spells/PuppetChains$Grip;)Z
+       4: ifeq          25
+       7: aload_0
+       8: dup
+       9: getfield      #485                // Field com/ironsable/spells/PuppetChains$Grip.phaseTicks:I
+      12: iconst_1
+      13: iadd
+      14: dup_x1
+      15: putfield      #485                // Field com/ironsable/spells/PuppetChains$Grip.phaseTicks:I
+      18: aload_0
+      19: getfield      #519                // Field com/ironsable/spells/PuppetChains$Grip.holdTicks:I
+      22: if_icmple     27
+      25: iconst_0
+      26: ireturn
+      27: aload_1
+      28: invokevirtual #401                // Method net/minecraft/world/entity/LivingEntity.getEyePosition:()Lnet/minecraft/world/phys/Vec3;
+      31: aload_1
+      32: invokevirtual #522                // Method net/minecraft/world/entity/LivingEntity.getLookAngle:()Lnet/minecraft/world/phys/Vec3;
+      35: invokevirtual #525                // Method net/minecraft/world/phys/Vec3.normalize:()Lnet/minecraft/world/phys/Vec3;
+      38: aload_0
+      39: getfield      #412                // Field com/ironsable/spells/PuppetChains$Grip.holdDistance:D
+      42: invokevirtual #216                // Method net/minecraft/world/phys/Vec3.scale:(D)Lnet/minecraft/world/phys/Vec3;
+      45: invokevirtual #222                // Method net/minecraft/world/phys/Vec3.add:(Lnet/minecraft/world/phys/Vec3;)Lnet/minecraft/world/phys/Vec3;
+      48: astore_2
+      49: aload_2
+      50: aload_0
+      51: invokestatic  #528                // Method targetCentre:(Lcom/ironsable/spells/PuppetChains$Grip;)Lnet/minecraft/world/phys/Vec3;
+      54: invokevirtual #242                // Method net/minecraft/world/phys/Vec3.distanceTo:(Lnet/minecraft/world/phys/Vec3;)D
+      57: ldc2_w        #532                // double 48.0d
+      60: dcmpl
+      61: ifle          66
+      64: iconst_0
+      65: ireturn
+      66: aload_0
+      67: getfield      #397                // Field com/ironsable/spells/PuppetChains$Grip.prey:Lnet/minecraft/world/entity/LivingEntity;
+      70: ifnull        82
+      73: aload_0
+      74: aload_1
+      75: aload_2
+      76: invokestatic  #534                // Method holdCreature:(Lcom/ironsable/spells/PuppetChains$Grip;Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/phys/Vec3;)Z
+      79: goto          88
+      82: aload_0
+      83: aload_1
+      84: aload_2
+      85: invokestatic  #538                // Method holdBody:(Lcom/ironsable/spells/PuppetChains$Grip;Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/phys/Vec3;)Z
+      88: ireturn
+
+  private static boolean holdCreature(com.ironsable.spells.PuppetChains$Grip, net.minecraft.world.entity.LivingEntity, net.minecraft.world.phys.Vec3);
+    Code:
+       0: aload_0
+       1: getfield      #397                // Field com/ironsable/spells/PuppetChains$Grip.prey:Lnet/minecraft/world/entity/LivingEntity;
+       4: astore_3
+       5: aload_3
+       6: invokevirtual #238                // Method net/minecraft/world/entity/LivingEntity.position:()Lnet/minecraft/world/phys/Vec3;
+       9: dconst_0
+      10: aload_3
+      11: invokevirtual #541                // Method net/minecraft/world/entity/LivingEntity.getBbHeight:()F
+      14: f2d
+      15: ldc2_w        #545                // double 0.5d
+      18: dmul
+      19: dconst_0
+      20: invokevirtual #547                // Method net/minecraft/world/phys/Vec3.add:(DDD)Lnet/minecraft/world/phys/Vec3;
+      23: astore        4
+      25: aload_2
+      26: dconst_0
+      27: ldc2_w        #550                // double 0.35d
+      30: dconst_0
+      31: invokevirtual #552                // Method net/minecraft/world/phys/Vec3.subtract:(DDD)Lnet/minecraft/world/phys/Vec3;
+      34: astore        5
+      36: aload         5
+      38: aload         4
+      40: invokevirtual #555                // Method net/minecraft/world/phys/Vec3.subtract:(Lnet/minecraft/world/phys/Vec3;)Lnet/minecraft/world/phys/Vec3;
+      43: aload_0
+      44: invokevirtual #557                // Method com/ironsable/spells/PuppetChains$Grip.tightness:()F
+      47: f2d
+      48: invokestatic  #560                // Method com/ironsable/core/ChainRules.stiffnessAt:(D)D
+      51: invokevirtual #216                // Method net/minecraft/world/phys/Vec3.scale:(D)Lnet/minecraft/world/phys/Vec3;
+      54: astore        6
+      56: aload_3
+      57: invokevirtual #564                // Method net/minecraft/world/entity/LivingEntity.getDeltaMovement:()Lnet/minecraft/world/phys/Vec3;
+      60: aload         6
+      62: invokevirtual #222                // Method net/minecraft/world/phys/Vec3.add:(Lnet/minecraft/world/phys/Vec3;)Lnet/minecraft/world/phys/Vec3;
+      65: ldc2_w        #567                // double 0.32d
+      68: invokevirtual #216                // Method net/minecraft/world/phys/Vec3.scale:(D)Lnet/minecraft/world/phys/Vec3;
+      71: astore        7
+      73: aload         7
+      75: invokevirtual #569                // Method net/minecraft/world/phys/Vec3.length:()D
+      78: dstore        8
+      80: dload         8
+      82: ldc2_w        #572                // double 1.8d
+      85: dcmpl
+      86: ifle          102
+      89: aload         7
+      91: ldc2_w        #572                // double 1.8d
+      94: dload         8
+      96: ddiv
+      97: invokevirtual #216                // Method net/minecraft/world/phys/Vec3.scale:(D)Lnet/minecraft/world/phys/Vec3;
+     100: astore        7
+     102: aload_0
+     103: aload         4
+     105: aload_1
+     106: fconst_1
+     107: invokevirtual #574                // Method net/minecraft/world/entity/LivingEntity.getRopeHoldPosition:(F)Lnet/minecraft/world/phys/Vec3;
+     110: aload         7
+     112: invokestatic  #578                // Method constrain:(Lcom/ironsable/spells/PuppetChains$Grip;Lnet/minecraft/world/phys/Vec3;Lnet/minecraft/world/phys/Vec3;Lnet/minecraft/world/phys/Vec3;)Lcom/ironsable/spells/PuppetChains$Step;
+     115: astore        10
+     117: aload         10
+     119: invokevirtual #582                // Method com/ironsable/spells/PuppetChains$Step.move:()Lnet/minecraft/world/phys/Vec3;
+     122: invokevirtual #569                // Method net/minecraft/world/phys/Vec3.length:()D
+     125: dstore        11
+     127: aload_3
+     128: fconst_0
+     129: putfield      #510                // Field net/minecraft/world/entity/LivingEntity.fallDistance:F
+     132: aload_0
+     133: getfield      #587                // Field com/ironsable/spells/PuppetChains$Grip.slamCooldown:I
+     136: ifle          149
+     139: aload_0
+     140: dup
+     141: getfield      #587                // Field com/ironsable/spells/PuppetChains$Grip.slamCooldown:I
+     144: iconst_1
+     145: isub
+     146: putfield      #587                // Field com/ironsable/spells/PuppetChains$Grip.slamCooldown:I
+     149: aload_3
+     150: instanceof    #151                // class net/minecraft/server/level/ServerPlayer
+     153: ifeq          233
+     156: aload_3
+     157: checkcast     #151                // class net/minecraft/server/level/ServerPlayer
+     160: astore        13
+     162: aload_0
+     163: aload_1
+     164: aload_3
+     165: invokestatic  #590                // Method measureSlamAcrossTicks:(Lcom/ironsable/spells/PuppetChains$Grip;Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/entity/LivingEntity;)V
+     168: aload_0
+     169: aload         10
+     171: invokevirtual #594                // Method com/ironsable/spells/PuppetChains$Step.kept:()Lnet/minecraft/world/phys/Vec3;
+     174: invokevirtual #569                // Method net/minecraft/world/phys/Vec3.length:()D
+     177: putfield      #597                // Field com/ironsable/spells/PuppetChains$Grip.requestedSpeed:D
+     180: aload_0
+     181: aload_3
+     182: invokevirtual #238                // Method net/minecraft/world/entity/LivingEntity.position:()Lnet/minecraft/world/phys/Vec3;
+     185: putfield      #415                // Field com/ironsable/spells/PuppetChains$Grip.lastPreyPos:Lnet/minecraft/world/phys/Vec3;
+     188: aload_0
+     189: iconst_1
+     190: putfield      #600                // Field com/ironsable/spells/PuppetChains$Grip.hasLastPos:Z
+     193: aload_3
+     194: aload         10
+     196: invokevirtual #594                // Method com/ironsable/spells/PuppetChains$Step.kept:()Lnet/minecraft/world/phys/Vec3;
+     199: invokevirtual #603                // Method net/minecraft/world/entity/LivingEntity.setDeltaMovement:(Lnet/minecraft/world/phys/Vec3;)V
+     202: aload         13
+     204: getfield      #607                // Field net/minecraft/server/level/ServerPlayer.connection:Lnet/minecraft/server/network/ServerGamePacketListenerImpl;
+     207: new           #611                // class net/minecraft/network/protocol/game/ClientboundSetEntityMotionPacket
+     210: dup
+     211: aload         13
+     213: invokespecial #613                // Method net/minecraft/network/protocol/game/ClientboundSetEntityMotionPacket."<init>":(Lnet/minecraft/world/entity/Entity;)V
+     216: invokevirtual #616                // Method net/minecraft/server/network/ServerGamePacketListenerImpl.send:(Lnet/minecraft/network/protocol/Packet;)V
+     219: aload_0
+     220: aload         13
+     222: aload         10
+     224: invokevirtual #594                // Method com/ironsable/spells/PuppetChains$Step.kept:()Lnet/minecraft/world/phys/Vec3;
+     227: invokestatic  #622                // Method guardDeviation:(Lcom/ironsable/spells/PuppetChains$Grip;Lnet/minecraft/server/level/ServerPlayer;Lnet/minecraft/world/phys/Vec3;)V
+     230: goto          297
+     233: aload_3
+     234: invokevirtual #238                // Method net/minecraft/world/entity/LivingEntity.position:()Lnet/minecraft/world/phys/Vec3;
+     237: astore        14
+     239: aload_3
+     240: getstatic     #626                // Field net/minecraft/world/entity/MoverType.SELF:Lnet/minecraft/world/entity/MoverType;
+     243: aload         10
+     245: invokevirtual #582                // Method com/ironsable/spells/PuppetChains$Step.move:()Lnet/minecraft/world/phys/Vec3;
+     248: invokevirtual #632                // Method net/minecraft/world/entity/LivingEntity.move:(Lnet/minecraft/world/entity/MoverType;Lnet/minecraft/world/phys/Vec3;)V
+     251: aload_3
+     252: invokevirtual #238                // Method net/minecraft/world/entity/LivingEntity.position:()Lnet/minecraft/world/phys/Vec3;
+     255: aload         14
+     257: invokevirtual #242                // Method net/minecraft/world/phys/Vec3.distanceTo:(Lnet/minecraft/world/phys/Vec3;)D
+     260: dstore        15
+     262: dload         11
+     264: dload         15
+     266: invokestatic  #635                // Method com/ironsable/core/ChainRules.isSlam:(DD)Z
+     269: ifeq          283
+     272: aload_0
+     273: aload_1
+     274: aload_3
+     275: dload         11
+     277: dload         15
+     279: dsub
+     280: invokestatic  #639                // Method slam:(Lcom/ironsable/spells/PuppetChains$Grip;Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/entity/LivingEntity;D)V
+     283: aload_3
+     284: aload         10
+     286: invokevirtual #594                // Method com/ironsable/spells/PuppetChains$Step.kept:()Lnet/minecraft/world/phys/Vec3;
+     289: invokevirtual #603                // Method net/minecraft/world/entity/LivingEntity.setDeltaMovement:(Lnet/minecraft/world/phys/Vec3;)V
+     292: aload_3
+     293: iconst_1
+     294: putfield      #643                // Field net/minecraft/world/entity/LivingEntity.hurtMarked:Z
+     297: aload_0
+     298: aload_3
+     299: invokevirtual #238                // Method net/minecraft/world/entity/LivingEntity.position:()Lnet/minecraft/world/phys/Vec3;
+     302: invokestatic  #646                // Method signalSnap:(Lcom/ironsable/spells/PuppetChains$Grip;Lnet/minecraft/world/phys/Vec3;)V
+     305: aload_0
+     306: aload_3
+     307: invokestatic  #650                // Method struggle:(Lcom/ironsable/spells/PuppetChains$Grip;Lnet/minecraft/world/entity/LivingEntity;)Z
+     310: ireturn
+
+  private static com.ironsable.spells.PuppetChains$Step constrain(com.ironsable.spells.PuppetChains$Grip, net.minecraft.world.phys.Vec3, net.minecraft.world.phys.Vec3, net.minecraft.world.phys.Vec3);
+    Code:
+       0: aload_1
+       1: aload_3
+       2: invokevirtual #222                // Method net/minecraft/world/phys/Vec3.add:(Lnet/minecraft/world/phys/Vec3;)Lnet/minecraft/world/phys/Vec3;
+       5: aload_2
+       6: invokevirtual #555                // Method net/minecraft/world/phys/Vec3.subtract:(Lnet/minecraft/world/phys/Vec3;)Lnet/minecraft/world/phys/Vec3;
+       9: astore        4
+      11: aload         4
+      13: invokevirtual #569                // Method net/minecraft/world/phys/Vec3.length:()D
+      16: dstore        5
+      18: dload         5
+      20: aload_0
+      21: getfield      #412                // Field com/ironsable/spells/PuppetChains$Grip.holdDistance:D
+      24: invokestatic  #653                // Method com/ironsable/core/ChainRules.chainLength:(D)D
+      27: invokestatic  #656                // Method com/ironsable/core/ChainRules.eatenBeyond:(DD)D
+      30: dstore        7
+      32: dload         7
+      34: dconst_0
+      35: dcmpg
+      36: ifle          48
+      39: dload         5
+      41: ldc2_w        #660                // double 1.0E-6d
+      44: dcmpg
+      45: ifge          58
+      48: new           #583                // class com/ironsable/spells/PuppetChains$Step
+      51: dup
+      52: aload_3
+      53: aload_3
+      54: invokespecial #662                // Method com/ironsable/spells/PuppetChains$Step."<init>":(Lnet/minecraft/world/phys/Vec3;Lnet/minecraft/world/phys/Vec3;)V
+      57: areturn
+      58: aload         4
+      60: dconst_1
+      61: dload         5
+      63: ddiv
+      64: invokevirtual #216                // Method net/minecraft/world/phys/Vec3.scale:(D)Lnet/minecraft/world/phys/Vec3;
+      67: astore        9
+      69: aload_0
+      70: aload_0
+      71: getfield      #663                // Field com/ironsable/spells/PuppetChains$Grip.snapEaten:D
+      74: dload         7
+      76: invokestatic  #666                // Method java/lang/Math.max:(DD)D
+      79: putfield      #663                // Field com/ironsable/spells/PuppetChains$Grip.snapEaten:D
+      82: aload_3
+      83: aload         9
+      85: dload         7
+      87: invokevirtual #216                // Method net/minecraft/world/phys/Vec3.scale:(D)Lnet/minecraft/world/phys/Vec3;
+      90: invokevirtual #555                // Method net/minecraft/world/phys/Vec3.subtract:(Lnet/minecraft/world/phys/Vec3;)Lnet/minecraft/world/phys/Vec3;
+      93: astore        10
+      95: aload         10
+      97: aload         9
+      99: invokevirtual #669                // Method net/minecraft/world/phys/Vec3.dot:(Lnet/minecraft/world/phys/Vec3;)D
+     102: dstore        11
+     104: new           #583                // class com/ironsable/spells/PuppetChains$Step
+     107: dup
+     108: aload         10
+     110: dload         11
+     112: dconst_0
+     113: dcmpl
+     114: ifle          132
+     117: aload         10
+     119: aload         9
+     121: dload         11
+     123: invokevirtual #216                // Method net/minecraft/world/phys/Vec3.scale:(D)Lnet/minecraft/world/phys/Vec3;
+     126: invokevirtual #555                // Method net/minecraft/world/phys/Vec3.subtract:(Lnet/minecraft/world/phys/Vec3;)Lnet/minecraft/world/phys/Vec3;
+     129: goto          134
+     132: aload         10
+     134: invokespecial #662                // Method com/ironsable/spells/PuppetChains$Step."<init>":(Lnet/minecraft/world/phys/Vec3;Lnet/minecraft/world/phys/Vec3;)V
+     137: areturn
+
+  private static void signalSnap(com.ironsable.spells.PuppetChains$Grip, net.minecraft.world.phys.Vec3);
+    Code:
+       0: iconst_0
+       1: istore_2
+       2: aload_0
+       3: getfield      #672                // Field com/ironsable/spells/PuppetChains$Grip.snapCooldown:I
+       6: ifle          22
+       9: aload_0
+      10: dup
+      11: getfield      #672                // Field com/ironsable/spells/PuppetChains$Grip.snapCooldown:I
+      14: iconst_1
+      15: isub
+      16: putfield      #672                // Field com/ironsable/spells/PuppetChains$Grip.snapCooldown:I
+      19: goto          103
+      22: aload_0
+      23: getfield      #663                // Field com/ironsable/spells/PuppetChains$Grip.snapEaten:D
+      26: invokestatic  #675                // Method com/ironsable/core/ChainRules.isSnap:(D)Z
+      29: ifeq          103
+      32: aload_0
+      33: iconst_4
+      34: putfield      #672                // Field com/ironsable/spells/PuppetChains$Grip.snapCooldown:I
+      37: aload_0
+      38: getfield      #663                // Field com/ironsable/spells/PuppetChains$Grip.snapEaten:D
+      41: invokestatic  #679                // Method com/ironsable/core/ChainRules.encodeSnap:(D)B
+      44: istore_2
+      45: dconst_1
+      46: aload_0
+      47: getfield      #663                // Field com/ironsable/spells/PuppetChains$Grip.snapEaten:D
+      50: ldc2_w        #683                // double 2.0d
+      53: ddiv
+      54: invokestatic  #685                // Method java/lang/Math.min:(DD)D
+      57: d2f
+      58: fstore_3
+      59: aload_0
+      60: getfield      #139                // Field com/ironsable/spells/PuppetChains$Grip.level:Lnet/minecraft/server/level/ServerLevel;
+      63: aconst_null
+      64: aload_1
+      65: getfield      #274                // Field net/minecraft/world/phys/Vec3.x:D
+      68: aload_1
+      69: getfield      #282                // Field net/minecraft/world/phys/Vec3.y:D
+      72: aload_1
+      73: getfield      #285                // Field net/minecraft/world/phys/Vec3.z:D
+      76: getstatic     #688                // Field net/minecraft/sounds/SoundEvents.CHAIN_HIT:Lnet/minecraft/sounds/SoundEvent;
+      79: getstatic     #68                 // Field net/minecraft/sounds/SoundSource.PLAYERS:Lnet/minecraft/sounds/SoundSource;
+      82: ldc_w         #691                // float 0.6f
+      85: ldc_w         #691                // float 0.6f
+      88: fload_3
+      89: fmul
+      90: fadd
+      91: ldc_w         #393                // float 1.4f
+      94: ldc_w         #692                // float 0.4f
+      97: fload_3
+      98: fmul
+      99: fadd
+     100: invokevirtual #75                 // Method net/minecraft/server/level/ServerLevel.playSound:(Lnet/minecraft/world/entity/player/Player;DDDLnet/minecraft/sounds/SoundEvent;Lnet/minecraft/sounds/SoundSource;FF)V
+     103: aload_0
+     104: iload_2
+     105: putfield      #693                // Field com/ironsable/spells/PuppetChains$Grip.snapPulse:B
+     108: aload_0
+     109: dconst_0
+     110: putfield      #663                // Field com/ironsable/spells/PuppetChains$Grip.snapEaten:D
+     113: return
+
+  private static void measureSlamAcrossTicks(com.ironsable.spells.PuppetChains$Grip, net.minecraft.world.entity.LivingEntity, net.minecraft.world.entity.LivingEntity);
+    Code:
+       0: aload_0
+       1: getfield      #600                // Field com/ironsable/spells/PuppetChains$Grip.hasLastPos:Z
+       4: ifne          8
+       7: return
+       8: aload_2
+       9: invokevirtual #238                // Method net/minecraft/world/entity/LivingEntity.position:()Lnet/minecraft/world/phys/Vec3;
+      12: aload_0
+      13: getfield      #415                // Field com/ironsable/spells/PuppetChains$Grip.lastPreyPos:Lnet/minecraft/world/phys/Vec3;
+      16: invokevirtual #242                // Method net/minecraft/world/phys/Vec3.distanceTo:(Lnet/minecraft/world/phys/Vec3;)D
+      19: dstore_3
+      20: aload_0
+      21: getfield      #597                // Field com/ironsable/spells/PuppetChains$Grip.requestedSpeed:D
+      24: dload_3
+      25: invokestatic  #635                // Method com/ironsable/core/ChainRules.isSlam:(DD)Z
+      28: ifeq          43
+      31: aload_0
+      32: aload_1
+      33: aload_2
+      34: aload_0
+      35: getfield      #597                // Field com/ironsable/spells/PuppetChains$Grip.requestedSpeed:D
+      38: dload_3
+      39: dsub
+      40: invokestatic  #639                // Method slam:(Lcom/ironsable/spells/PuppetChains$Grip;Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/entity/LivingEntity;D)V
+      43: return
+
+  private static void guardDeviation(com.ironsable.spells.PuppetChains$Grip, net.minecraft.server.level.ServerPlayer, net.minecraft.world.phys.Vec3);
+    Code:
+       0: aload_1
+       1: invokevirtual #697                // Method net/minecraft/server/level/ServerPlayer.position:()Lnet/minecraft/world/phys/Vec3;
+       4: astore_3
+       5: aload_0
+       6: getfield      #698                // Field com/ironsable/spells/PuppetChains$Grip.hasExpected:Z
+       9: ifeq          103
+      12: aload_3
+      13: aload_0
+      14: getfield      #701                // Field com/ironsable/spells/PuppetChains$Grip.expectedPos:Lnet/minecraft/world/phys/Vec3;
+      17: invokevirtual #242                // Method net/minecraft/world/phys/Vec3.distanceTo:(Lnet/minecraft/world/phys/Vec3;)D
+      20: ldc2_w        #704                // double 4.0d
+      23: dcmpl
+      24: ifle          103
+      27: aload_1
+      28: getfield      #607                // Field net/minecraft/server/level/ServerPlayer.connection:Lnet/minecraft/server/network/ServerGamePacketListenerImpl;
+      31: aload_0
+      32: getfield      #701                // Field com/ironsable/spells/PuppetChains$Grip.expectedPos:Lnet/minecraft/world/phys/Vec3;
+      35: getfield      #274                // Field net/minecraft/world/phys/Vec3.x:D
+      38: aload_0
+      39: getfield      #701                // Field com/ironsable/spells/PuppetChains$Grip.expectedPos:Lnet/minecraft/world/phys/Vec3;
+      42: getfield      #282                // Field net/minecraft/world/phys/Vec3.y:D
+      45: aload_0
+      46: getfield      #701                // Field com/ironsable/spells/PuppetChains$Grip.expectedPos:Lnet/minecraft/world/phys/Vec3;
+      49: getfield      #285                // Field net/minecraft/world/phys/Vec3.z:D
+      52: aload_1
+      53: invokevirtual #706                // Method net/minecraft/server/level/ServerPlayer.getYRot:()F
+      56: aload_1
+      57: invokevirtual #709                // Method net/minecraft/server/level/ServerPlayer.getXRot:()F
+      60: invokevirtual #712                // Method net/minecraft/server/network/ServerGamePacketListenerImpl.teleport:(DDDFF)V
+      63: getstatic     #716                // Field DEVIATION_REPORTED:Ljava/util/concurrent/atomic/AtomicBoolean;
+      66: iconst_0
+      67: iconst_1
+      68: invokevirtual #720                // Method java/util/concurrent/atomic/AtomicBoolean.compareAndSet:(ZZ)Z
+      71: ifeq          98
+      74: getstatic     #371                // Field LOGGER:Lorg/slf4j/Logger;
+      77: ldc_w         #726                // String Ironsable : joueur {} ramene dans sa chaine apres une derive de plus de {} blocs. Signale une seule fois par session.
+      80: aload_1
+      81: invokevirtual #728                // Method net/minecraft/server/level/ServerPlayer.getGameProfile:()Lcom/mojang/authlib/GameProfile;
+      84: invokevirtual #732                // Method com/mojang/authlib/GameProfile.getName:()Ljava/lang/String;
+      87: ldc2_w        #704                // double 4.0d
+      90: invokestatic  #278                // Method java/lang/Double.valueOf:(D)Ljava/lang/Double;
+      93: invokeinterface #737,  4          // InterfaceMethod org/slf4j/Logger.warn:(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)V
+      98: aload_0
+      99: getfield      #701                // Field com/ironsable/spells/PuppetChains$Grip.expectedPos:Lnet/minecraft/world/phys/Vec3;
+     102: astore_3
+     103: aload_0
+     104: aload_3
+     105: aload_2
+     106: invokevirtual #222                // Method net/minecraft/world/phys/Vec3.add:(Lnet/minecraft/world/phys/Vec3;)Lnet/minecraft/world/phys/Vec3;
+     109: putfield      #701                // Field com/ironsable/spells/PuppetChains$Grip.expectedPos:Lnet/minecraft/world/phys/Vec3;
+     112: aload_0
+     113: iconst_1
+     114: putfield      #698                // Field com/ironsable/spells/PuppetChains$Grip.hasExpected:Z
+     117: return
+
+  private static boolean holdBody(com.ironsable.spells.PuppetChains$Grip, net.minecraft.world.entity.LivingEntity, net.minecraft.world.phys.Vec3);
+    Code:
+       0: aload_0
+       1: getfield      #470                // Field com/ironsable/spells/PuppetChains$Grip.body:Ldev/ryanhcode/sable/sublevel/ServerSubLevel;
+       4: aload_0
+       5: getfield      #477                // Field com/ironsable/spells/PuppetChains$Grip.bodyLocalPoint:Lnet/minecraft/world/phys/Vec3;
+       8: invokestatic  #741                // Method com/ironsable/core/PhysicsMagic.toWorldPoint:(Ldev/ryanhcode/sable/sublevel/ServerSubLevel;Lnet/minecraft/world/phys/Vec3;)Lnet/minecraft/world/phys/Vec3;
+      11: astore_3
+      12: aload_0
+      13: getfield      #470                // Field com/ironsable/spells/PuppetChains$Grip.body:Ldev/ryanhcode/sable/sublevel/ServerSubLevel;
+      16: invokestatic  #444                // Method com/ironsable/core/PhysicsMagic.massOf:(Ldev/ryanhcode/sable/sublevel/ServerSubLevel;)D
+      19: aload_0
+      20: getfield      #450                // Field com/ironsable/spells/PuppetChains$Grip.spellLevel:I
+      23: invokestatic  #453                // Method com/ironsable/core/ChainRules.massCeiling:(I)D
+      26: invokestatic  #685                // Method java/lang/Math.min:(DD)D
+      29: dstore        4
+      31: aload_2
+      32: aload_3
+      33: invokevirtual #555                // Method net/minecraft/world/phys/Vec3.subtract:(Lnet/minecraft/world/phys/Vec3;)Lnet/minecraft/world/phys/Vec3;
+      36: astore        6
+      38: aload         6
+      40: invokevirtual #569                // Method net/minecraft/world/phys/Vec3.length:()D
+      43: dstore        7
+      45: dload         7
+      47: ldc2_w        #744                // double 1.0E-4d
+      50: dcmpl
+      51: ifle          109
+      54: aload_0
+      55: invokevirtual #557                // Method com/ironsable/spells/PuppetChains$Grip.tightness:()F
+      58: f2d
+      59: invokestatic  #746                // Method com/ironsable/core/ChainRules.gripRamp:(D)D
+      62: dstore        9
+      64: ldc2_w        #749                // double 0.2d
+      67: dload         9
+      69: dmul
+      70: dload         7
+      72: dmul
+      73: ldc2_w        #751                // double 0.4d
+      76: dload         9
+      78: dmul
+      79: invokestatic  #685                // Method java/lang/Math.min:(DD)D
+      82: dstore        11
+      84: aload_0
+      85: getfield      #139                // Field com/ironsable/spells/PuppetChains$Grip.level:Lnet/minecraft/server/level/ServerLevel;
+      88: aload_0
+      89: getfield      #470                // Field com/ironsable/spells/PuppetChains$Grip.body:Ldev/ryanhcode/sable/sublevel/ServerSubLevel;
+      92: aload_3
+      93: aload         6
+      95: dload         11
+      97: dload         4
+      99: dmul
+     100: dload         7
+     102: ddiv
+     103: invokevirtual #216                // Method net/minecraft/world/phys/Vec3.scale:(D)Lnet/minecraft/world/phys/Vec3;
+     106: invokestatic  #753                // Method com/ironsable/core/PhysicsMagic.impulseOnBody:(Lnet/minecraft/server/level/ServerLevel;Ldev/ryanhcode/sable/sublevel/ServerSubLevel;Lnet/minecraft/world/phys/Vec3;Lnet/minecraft/world/phys/Vec3;)V
+     109: aload_0
+     110: getfield      #139                // Field com/ironsable/spells/PuppetChains$Grip.level:Lnet/minecraft/server/level/ServerLevel;
+     113: aload_0
+     114: getfield      #470                // Field com/ironsable/spells/PuppetChains$Grip.body:Ldev/ryanhcode/sable/sublevel/ServerSubLevel;
+     117: aload_0
+     118: getfield      #470                // Field com/ironsable/spells/PuppetChains$Grip.body:Ldev/ryanhcode/sable/sublevel/ServerSubLevel;
+     121: invokestatic  #757                // Method com/ironsable/core/PhysicsMagic.worldCenterOf:(Ldev/ryanhcode/sable/sublevel/ServerSubLevel;)Lnet/minecraft/world/phys/Vec3;
+     124: new           #217                // class net/minecraft/world/phys/Vec3
+     127: dup
+     128: dconst_0
+     129: ldc2_w        #761                // double 0.03d
+     132: dload         4
+     134: dmul
+     135: dconst_0
+     136: invokespecial #763                // Method net/minecraft/world/phys/Vec3."<init>":(DDD)V
+     139: invokestatic  #753                // Method com/ironsable/core/PhysicsMagic.impulseOnBody:(Lnet/minecraft/server/level/ServerLevel;Ldev/ryanhcode/sable/sublevel/ServerSubLevel;Lnet/minecraft/world/phys/Vec3;Lnet/minecraft/world/phys/Vec3;)V
+     142: aload_0
+     143: getfield      #139                // Field com/ironsable/spells/PuppetChains$Grip.level:Lnet/minecraft/server/level/ServerLevel;
+     146: aload_0
+     147: getfield      #470                // Field com/ironsable/spells/PuppetChains$Grip.body:Ldev/ryanhcode/sable/sublevel/ServerSubLevel;
+     150: ldc2_w        #751                // double 0.4d
+     153: ldc2_w        #550                // double 0.35d
+     156: invokestatic  #766                // Method com/ironsable/core/PhysicsMagic.dampBody:(Lnet/minecraft/server/level/ServerLevel;Ldev/ryanhcode/sable/sublevel/ServerSubLevel;DD)V
+     159: aload_0
+     160: getfield      #470                // Field com/ironsable/spells/PuppetChains$Grip.body:Ldev/ryanhcode/sable/sublevel/ServerSubLevel;
+     163: invokestatic  #770                // Method com/ironsable/core/PhysicsMagic.linearSpeedOf:(Ldev/ryanhcode/sable/sublevel/ServerSubLevel;)D
+     166: dstore        9
+     168: dload         9
+     170: ldc2_w        #773                // double 0.9d
+     173: dcmpl
+     174: ifle          206
+     177: dload         9
+     179: ldc2_w        #660                // double 1.0E-6d
+     182: dcmpl
+     183: ifle          206
+     186: aload_0
+     187: getfield      #139                // Field com/ironsable/spells/PuppetChains$Grip.level:Lnet/minecraft/server/level/ServerLevel;
+     190: aload_0
+     191: getfield      #470                // Field com/ironsable/spells/PuppetChains$Grip.body:Ldev/ryanhcode/sable/sublevel/ServerSubLevel;
+     194: dconst_1
+     195: ldc2_w        #773                // double 0.9d
+     198: dload         9
+     200: ddiv
+     201: dsub
+     202: dconst_0
+     203: invokestatic  #766                // Method com/ironsable/core/PhysicsMagic.dampBody:(Lnet/minecraft/server/level/ServerLevel;Ldev/ryanhcode/sable/sublevel/ServerSubLevel;DD)V
+     206: aload_0
+     207: aload_1
+     208: aload_3
+     209: invokestatic  #775                // Method constrainBody:(Lcom/ironsable/spells/PuppetChains$Grip;Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/phys/Vec3;)V
+     212: aload_0
+     213: aload_3
+     214: invokestatic  #646                // Method signalSnap:(Lcom/ironsable/spells/PuppetChains$Grip;Lnet/minecraft/world/phys/Vec3;)V
+     217: aload_0
+     218: getfield      #485                // Field com/ironsable/spells/PuppetChains$Grip.phaseTicks:I
+     221: bipush        20
+     223: irem
+     224: ifne          328
+     227: getstatic     #371                // Field LOGGER:Lorg/slf4j/Logger;
+     230: ldc_w         #779                // String Puppet Chains : coque de {} blocs, budget {}, ecart {} blocs, vitesse obtenue {} blocs/tick, chaine tendue : {}. [chaine]
+     233: iconst_5
+     234: anewarray     #6                  // class java/lang/Object
+     237: dup
+     238: iconst_0
+     239: aload_0
+     240: getfield      #470                // Field com/ironsable/spells/PuppetChains$Grip.body:Ldev/ryanhcode/sable/sublevel/ServerSubLevel;
+     243: invokestatic  #444                // Method com/ironsable/core/PhysicsMagic.massOf:(Ldev/ryanhcode/sable/sublevel/ServerSubLevel;)D
+     246: invokestatic  #288                // Method java/lang/Math.round:(D)J
+     249: invokestatic  #294                // Method java/lang/Long.valueOf:(J)Ljava/lang/Long;
+     252: aastore
+     253: dup
+     254: iconst_1
+     255: dload         4
+     257: invokestatic  #288                // Method java/lang/Math.round:(D)J
+     260: invokestatic  #294                // Method java/lang/Long.valueOf:(J)Ljava/lang/Long;
+     263: aastore
+     264: dup
+     265: iconst_2
+     266: dload         7
+     268: ldc2_w        #781                // double 10.0d
+     271: dmul
+     272: invokestatic  #288                // Method java/lang/Math.round:(D)J
+     275: l2d
+     276: ldc2_w        #781                // double 10.0d
+     279: ddiv
+     280: invokestatic  #278                // Method java/lang/Double.valueOf:(D)Ljava/lang/Double;
+     283: aastore
+     284: dup
+     285: iconst_3
+     286: dload         9
+     288: ldc2_w        #783                // double 1000.0d
+     291: dmul
+     292: invokestatic  #288                // Method java/lang/Math.round:(D)J
+     295: l2d
+     296: ldc2_w        #783                // double 1000.0d
+     299: ddiv
+     300: invokestatic  #278                // Method java/lang/Double.valueOf:(D)Ljava/lang/Double;
+     303: aastore
+     304: dup
+     305: iconst_4
+     306: aload_0
+     307: getfield      #693                // Field com/ironsable/spells/PuppetChains$Grip.snapPulse:B
+     310: ifeq          319
+     313: ldc_w         #785                // String oui
+     316: goto          322
+     319: ldc_w         #787                // String non
+     322: aastore
+     323: invokeinterface #789,  3          // InterfaceMethod org/slf4j/Logger.debug:(Ljava/lang/String;[Ljava/lang/Object;)V
+     328: iconst_1
+     329: ireturn
+
+  private static void constrainBody(com.ironsable.spells.PuppetChains$Grip, net.minecraft.world.entity.LivingEntity, net.minecraft.world.phys.Vec3);
+    Code:
+       0: aload_2
+       1: aload_1
+       2: fconst_1
+       3: invokevirtual #574                // Method net/minecraft/world/entity/LivingEntity.getRopeHoldPosition:(F)Lnet/minecraft/world/phys/Vec3;
+       6: invokevirtual #555                // Method net/minecraft/world/phys/Vec3.subtract:(Lnet/minecraft/world/phys/Vec3;)Lnet/minecraft/world/phys/Vec3;
+       9: astore_3
+      10: aload_3
+      11: invokevirtual #569                // Method net/minecraft/world/phys/Vec3.length:()D
+      14: dstore        4
+      16: dload         4
+      18: aload_0
+      19: getfield      #412                // Field com/ironsable/spells/PuppetChains$Grip.holdDistance:D
+      22: invokestatic  #653                // Method com/ironsable/core/ChainRules.chainLength:(D)D
+      25: invokestatic  #656                // Method com/ironsable/core/ChainRules.eatenBeyond:(DD)D
+      28: dstore        6
+      30: dload         6
+      32: dconst_0
+      33: dcmpg
+      34: ifle          46
+      37: dload         4
+      39: ldc2_w        #660                // double 1.0E-6d
+      42: dcmpg
+      43: ifge          47
+      46: return
+      47: aload_0
+      48: getfield      #139                // Field com/ironsable/spells/PuppetChains$Grip.level:Lnet/minecraft/server/level/ServerLevel;
+      51: aload_0
+      52: getfield      #470                // Field com/ironsable/spells/PuppetChains$Grip.body:Ldev/ryanhcode/sable/sublevel/ServerSubLevel;
+      55: aload_3
+      56: invokestatic  #792                // Method com/ironsable/core/PhysicsMagic.killOutwardVelocity:(Lnet/minecraft/server/level/ServerLevel;Ldev/ryanhcode/sable/sublevel/ServerSubLevel;Lnet/minecraft/world/phys/Vec3;)V
+      59: aload_0
+      60: aload_0
+      61: getfield      #663                // Field com/ironsable/spells/PuppetChains$Grip.snapEaten:D
+      64: dload         6
+      66: invokestatic  #666                // Method java/lang/Math.max:(DD)D
+      69: putfield      #663                // Field com/ironsable/spells/PuppetChains$Grip.snapEaten:D
+      72: return
+
+  private static void slam(com.ironsable.spells.PuppetChains$Grip, net.minecraft.world.entity.LivingEntity, net.minecraft.world.entity.LivingEntity, double);
+    Code:
+       0: dload_3
+       1: invokestatic  #796                // Method com/ironsable/core/ChainRules.slamDamage:(D)F
+       4: fstore        5
+       6: fload         5
+       8: fconst_0
+       9: fcmpg
+      10: ifle          20
+      13: aload_0
+      14: getfield      #587                // Field com/ironsable/spells/PuppetChains$Grip.slamCooldown:I
+      17: ifle          21
+      20: return
+      21: aload_0
+      22: bipush        10
+      24: putfield      #587                // Field com/ironsable/spells/PuppetChains$Grip.slamCooldown:I
+      27: aload_0
+      28: getfield      #139                // Field com/ironsable/spells/PuppetChains$Grip.level:Lnet/minecraft/server/level/ServerLevel;
+      31: invokevirtual #800                // Method net/minecraft/server/level/ServerLevel.registryAccess:()Lnet/minecraft/core/RegistryAccess;
+      34: getstatic     #804                // Field net/minecraft/core/registries/Registries.DAMAGE_TYPE:Lnet/minecraft/resources/ResourceKey;
+      37: invokeinterface #810,  2          // InterfaceMethod net/minecraft/core/RegistryAccess.registryOrThrow:(Lnet/minecraft/resources/ResourceKey;)Lnet/minecraft/core/Registry;
+      42: getstatic     #816                // Field SLAMMED:Lnet/minecraft/resources/ResourceKey;
+      45: invokeinterface #819,  2          // InterfaceMethod net/minecraft/core/Registry.getHolderOrThrow:(Lnet/minecraft/resources/ResourceKey;)Lnet/minecraft/core/Holder$Reference;
+      50: astore        6
+      52: aload_2
+      53: new           #825                // class net/minecraft/world/damagesource/DamageSource
+      56: dup
+      57: aload         6
+      59: aload_1
+      60: aload_1
+      61: invokespecial #827                // Method net/minecraft/world/damagesource/DamageSource."<init>":(Lnet/minecraft/core/Holder;Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/entity/Entity;)V
+      64: fload         5
+      66: invokevirtual #830                // Method net/minecraft/world/entity/LivingEntity.hurt:(Lnet/minecraft/world/damagesource/DamageSource;F)Z
+      69: pop
+      70: aload_0
+      71: getfield      #139                // Field com/ironsable/spells/PuppetChains$Grip.level:Lnet/minecraft/server/level/ServerLevel;
+      74: aconst_null
+      75: aload_2
+      76: invokevirtual #52                 // Method net/minecraft/world/entity/LivingEntity.getX:()D
+      79: aload_2
+      80: invokevirtual #56                 // Method net/minecraft/world/entity/LivingEntity.getY:()D
+      83: aload_2
+      84: invokevirtual #59                 // Method net/minecraft/world/entity/LivingEntity.getZ:()D
+      87: getstatic     #688                // Field net/minecraft/sounds/SoundEvents.CHAIN_HIT:Lnet/minecraft/sounds/SoundEvent;
+      90: getstatic     #68                 // Field net/minecraft/sounds/SoundSource.PLAYERS:Lnet/minecraft/sounds/SoundSource;
+      93: fconst_1
+      94: ldc_w         #834                // float 0.8f
+      97: invokevirtual #75                 // Method net/minecraft/server/level/ServerLevel.playSound:(Lnet/minecraft/world/entity/player/Player;DDDLnet/minecraft/sounds/SoundEvent;Lnet/minecraft/sounds/SoundSource;FF)V
+     100: return
+
+  private static boolean struggle(com.ironsable.spells.PuppetChains$Grip, net.minecraft.world.entity.LivingEntity);
+    Code:
+       0: aload_0
+       1: dup
+       2: getfield      #835                // Field com/ironsable/spells/PuppetChains$Grip.gauge:D
+       5: aload_1
+       6: invokestatic  #436                // Method com/ironsable/core/ChainResistance.resistanceOf:(Lnet/minecraft/world/entity/LivingEntity;)D
+       9: aload_0
+      10: getfield      #519                // Field com/ironsable/spells/PuppetChains$Grip.holdTicks:I
+      13: invokestatic  #838                // Method com/ironsable/core/ChainRules.gaugePerTick:(DI)D
+      16: dadd
+      17: putfield      #835                // Field com/ironsable/spells/PuppetChains$Grip.gauge:D
+      20: aload_0
+      21: getfield      #835                // Field com/ironsable/spells/PuppetChains$Grip.gauge:D
+      24: dconst_1
+      25: dcmpg
+      26: ifge          31
+      29: iconst_1
+      30: ireturn
+      31: getstatic     #842                // Field IMMUNE_UNTIL:Ljava/util/Map;
+      34: aload_1
+      35: invokevirtual #17                 // Method net/minecraft/world/entity/LivingEntity.getUUID:()Ljava/util/UUID;
+      38: aload_0
+      39: getfield      #139                // Field com/ironsable/spells/PuppetChains$Grip.level:Lnet/minecraft/server/level/ServerLevel;
+      42: invokevirtual #131                // Method net/minecraft/server/level/ServerLevel.getGameTime:()J
+      45: ldc2_w        #845                // long 60l
+      48: ladd
+      49: invokestatic  #294                // Method java/lang/Long.valueOf:(J)Ljava/lang/Long;
+      52: invokeinterface #40,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+      57: pop
+      58: aload_0
+      59: getfield      #139                // Field com/ironsable/spells/PuppetChains$Grip.level:Lnet/minecraft/server/level/ServerLevel;
+      62: aconst_null
+      63: aload_1
+      64: invokevirtual #52                 // Method net/minecraft/world/entity/LivingEntity.getX:()D
+      67: aload_1
+      68: invokevirtual #56                 // Method net/minecraft/world/entity/LivingEntity.getY:()D
+      71: aload_1
+      72: invokevirtual #59                 // Method net/minecraft/world/entity/LivingEntity.getZ:()D
+      75: getstatic     #390                // Field net/minecraft/sounds/SoundEvents.CHAIN_BREAK:Lnet/minecraft/sounds/SoundEvent;
+      78: getstatic     #68                 // Field net/minecraft/sounds/SoundSource.PLAYERS:Lnet/minecraft/sounds/SoundSource;
+      81: ldc_w         #393                // float 1.4f
+      84: ldc_w         #691                // float 0.6f
+      87: invokevirtual #75                 // Method net/minecraft/server/level/ServerLevel.playSound:(Lnet/minecraft/world/entity/player/Player;DDDLnet/minecraft/sounds/SoundEvent;Lnet/minecraft/sounds/SoundSource;FF)V
+      90: iconst_0
+      91: ireturn
+
+  public static void addStruggle(net.minecraft.server.level.ServerPlayer, int);
+    Code:
+       0: getstatic     #354                // Field HELD:Ljava/util/Map;
+       3: aload_0
+       4: invokevirtual #847                // Method net/minecraft/server/level/ServerPlayer.getId:()I
+       7: invokestatic  #360                // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+      10: invokeinterface #23,  2           // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+      15: checkcast     #29                 // class com/ironsable/spells/PuppetChains$Grip
+      18: astore_2
+      19: aload_2
+      20: ifnull        33
+      23: aload_2
+      24: getfield      #181                // Field com/ironsable/spells/PuppetChains$Grip.phase:Lcom/ironsable/spells/PuppetChains$Phase;
+      27: getstatic     #482                // Field com/ironsable/spells/PuppetChains$Phase.HOLD:Lcom/ironsable/spells/PuppetChains$Phase;
+      30: if_acmpeq     34
+      33: return
+      34: iload_1
+      35: iconst_0
+      36: iconst_5
+      37: invokestatic  #848                // Method net/minecraft/util/Mth.clamp:(III)I
+      40: istore_3
+      41: iload_3
+      42: ifne          46
+      45: return
+      46: aload_2
+      47: dup
+      48: getfield      #835                // Field com/ironsable/spells/PuppetChains$Grip.gauge:D
+      51: iload_3
+      52: i2d
+      53: ldc2_w        #851                // double 0.05555555555555555d
+      56: dmul
+      57: dadd
+      58: putfield      #835                // Field com/ironsable/spells/PuppetChains$Grip.gauge:D
+      61: dconst_1
+      62: aload_2
+      63: getfield      #835                // Field com/ironsable/spells/PuppetChains$Grip.gauge:D
+      66: invokestatic  #685                // Method java/lang/Math.min:(DD)D
+      69: d2f
+      70: fstore        4
+      72: aload_2
+      73: getfield      #139                // Field com/ironsable/spells/PuppetChains$Grip.level:Lnet/minecraft/server/level/ServerLevel;
+      76: aconst_null
+      77: aload_0
+      78: invokevirtual #853                // Method net/minecraft/server/level/ServerPlayer.getX:()D
+      81: aload_0
+      82: invokevirtual #854                // Method net/minecraft/server/level/ServerPlayer.getY:()D
+      85: aload_0
+      86: invokevirtual #855                // Method net/minecraft/server/level/ServerPlayer.getZ:()D
+      89: getstatic     #390                // Field net/minecraft/sounds/SoundEvents.CHAIN_BREAK:Lnet/minecraft/sounds/SoundEvent;
+      92: getstatic     #68                 // Field net/minecraft/sounds/SoundSource.PLAYERS:Lnet/minecraft/sounds/SoundSource;
+      95: ldc_w         #856                // float 0.5f
+      98: ldc_w         #692                // float 0.4f
+     101: fload         4
+     103: fmul
+     104: fadd
+     105: ldc_w         #834                // float 0.8f
+     108: ldc_w         #691                // float 0.6f
+     111: fload         4
+     113: fmul
+     114: fadd
+     115: invokevirtual #75                 // Method net/minecraft/server/level/ServerLevel.playSound:(Lnet/minecraft/world/entity/player/Player;DDDLnet/minecraft/sounds/SoundEvent;Lnet/minecraft/sounds/SoundSource;FF)V
+     118: return
+
+  public static void adjustHold(net.minecraft.server.level.ServerPlayer, int);
+    Code:
+       0: getstatic     #11                 // Field GRIPS:Ljava/util/Map;
+       3: aload_0
+       4: invokevirtual #857                // Method net/minecraft/server/level/ServerPlayer.getUUID:()Ljava/util/UUID;
+       7: invokeinterface #23,  2           // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+      12: checkcast     #29                 // class com/ironsable/spells/PuppetChains$Grip
+      15: astore_2
+      16: aload_2
+      17: ifnonnull     21
+      20: return
+      21: aload_2
+      22: aload_2
+      23: getfield      #412                // Field com/ironsable/spells/PuppetChains$Grip.holdDistance:D
+      26: iload_1
+      27: i2d
+      28: ldc2_w        #858                // double 1.5d
+      31: dmul
+      32: dadd
+      33: ldc2_w        #404                // double 3.0d
+      36: ldc2_w        #307                // double 24.0d
+      39: invokestatic  #406                // Method net/minecraft/util/Mth.clamp:(DDD)D
+      42: putfield      #412                // Field com/ironsable/spells/PuppetChains$Grip.holdDistance:D
+      45: return
+
+  public static boolean isHeld(net.minecraft.world.entity.Entity);
+    Code:
+       0: getstatic     #354                // Field HELD:Ljava/util/Map;
+       3: aload_0
+       4: invokevirtual #357                // Method net/minecraft/world/entity/Entity.getId:()I
+       7: invokestatic  #360                // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+      10: invokeinterface #23,  2           // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+      15: checkcast     #29                 // class com/ironsable/spells/PuppetChains$Grip
+      18: astore_1
+      19: aload_1
+      20: ifnull        37
+      23: aload_1
+      24: getfield      #181                // Field com/ironsable/spells/PuppetChains$Grip.phase:Lcom/ironsable/spells/PuppetChains$Phase;
+      27: getstatic     #482                // Field com/ironsable/spells/PuppetChains$Phase.HOLD:Lcom/ironsable/spells/PuppetChains$Phase;
+      30: if_acmpne     37
+      33: iconst_1
+      34: goto          38
+      37: iconst_0
+      38: ireturn
+
+  public void onAttack(net.neoforged.neoforge.event.entity.player.AttackEntityEvent);
+    Code:
+       0: aload_1
+       1: invokevirtual #860                // Method net/neoforged/neoforge/event/entity/player/AttackEntityEvent.getEntity:()Lnet/minecraft/world/entity/player/Player;
+       4: invokestatic  #865                // Method isHeld:(Lnet/minecraft/world/entity/Entity;)Z
+       7: ifeq          15
+      10: aload_1
+      11: iconst_1
+      12: invokevirtual #868                // Method net/neoforged/neoforge/event/entity/player/AttackEntityEvent.setCanceled:(Z)V
+      15: return
+
+  public void onRightClickItem(net.neoforged.neoforge.event.entity.player.PlayerInteractEvent$RightClickItem);
+    Code:
+       0: aload_1
+       1: invokevirtual #871                // Method net/neoforged/neoforge/event/entity/player/PlayerInteractEvent$RightClickItem.getEntity:()Lnet/minecraft/world/entity/player/Player;
+       4: invokestatic  #865                // Method isHeld:(Lnet/minecraft/world/entity/Entity;)Z
+       7: ifeq          15
+      10: aload_1
+      11: iconst_1
+      12: invokevirtual #874                // Method net/neoforged/neoforge/event/entity/player/PlayerInteractEvent$RightClickItem.setCanceled:(Z)V
+      15: return
+
+  public void onRightClickBlock(net.neoforged.neoforge.event.entity.player.PlayerInteractEvent$RightClickBlock);
+    Code:
+       0: aload_1
+       1: invokevirtual #875                // Method net/neoforged/neoforge/event/entity/player/PlayerInteractEvent$RightClickBlock.getEntity:()Lnet/minecraft/world/entity/player/Player;
+       4: invokestatic  #865                // Method isHeld:(Lnet/minecraft/world/entity/Entity;)Z
+       7: ifeq          15
+      10: aload_1
+      11: iconst_1
+      12: invokevirtual #878                // Method net/neoforged/neoforge/event/entity/player/PlayerInteractEvent$RightClickBlock.setCanceled:(Z)V
+      15: return
+
+  public void onSpellPreCast(io.redspace.ironsspellbooks.api.events.SpellPreCastEvent);
+    Code:
+       0: aload_1
+       1: invokevirtual #879                // Method io/redspace/ironsspellbooks/api/events/SpellPreCastEvent.getEntity:()Lnet/minecraft/world/entity/player/Player;
+       4: invokestatic  #865                // Method isHeld:(Lnet/minecraft/world/entity/Entity;)Z
+       7: ifeq          15
+      10: aload_1
+      11: iconst_1
+      12: invokevirtual #882                // Method io/redspace/ironsspellbooks/api/events/SpellPreCastEvent.setCanceled:(Z)V
+      15: return
+
+  private static void letGo(com.ironsable.spells.PuppetChains$Grip);
+    Code:
+       0: aload_0
+       1: getfield      #397                // Field com/ironsable/spells/PuppetChains$Grip.prey:Lnet/minecraft/world/entity/LivingEntity;
+       4: astore_1
+       5: aload_1
+       6: ifnonnull     10
+       9: return
+      10: getstatic     #354                // Field HELD:Ljava/util/Map;
+      13: aload_1
+      14: invokevirtual #418                // Method net/minecraft/world/entity/LivingEntity.getId:()I
+      17: invokestatic  #360                // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+      20: aload_0
+      21: invokeinterface #883,  3          // InterfaceMethod java/util/Map.remove:(Ljava/lang/Object;Ljava/lang/Object;)Z
+      26: pop
+      27: aload_1
+      28: instanceof    #488                // class net/minecraft/world/entity/Mob
+      31: ifeq          47
+      34: aload_1
+      35: checkcast     #488                // class net/minecraft/world/entity/Mob
+      38: astore_2
+      39: aload_2
+      40: aload_0
+      41: getfield      #493                // Field com/ironsable/spells/PuppetChains$Grip.preyWasNoAi:Z
+      44: invokevirtual #497                // Method net/minecraft/world/entity/Mob.setNoAi:(Z)V
+      47: aload_1
+      48: aload_0
+      49: getfield      #504                // Field com/ironsable/spells/PuppetChains$Grip.preyHadNoGravity:Z
+      52: invokevirtual #507                // Method net/minecraft/world/entity/LivingEntity.setNoGravity:(Z)V
+      55: aload_1
+      56: instanceof    #151                // class net/minecraft/server/level/ServerPlayer
+      59: ifeq          89
+      62: aload_1
+      63: checkcast     #151                // class net/minecraft/server/level/ServerPlayer
+      66: astore_2
+      67: aload_2
+      68: invokevirtual #886                // Method net/minecraft/server/level/ServerPlayer.isAlive:()Z
+      71: ifeq          89
+      74: aload_2
+      75: getfield      #607                // Field net/minecraft/server/level/ServerPlayer.connection:Lnet/minecraft/server/network/ServerGamePacketListenerImpl;
+      78: new           #611                // class net/minecraft/network/protocol/game/ClientboundSetEntityMotionPacket
+      81: dup
+      82: aload_2
+      83: invokespecial #613                // Method net/minecraft/network/protocol/game/ClientboundSetEntityMotionPacket."<init>":(Lnet/minecraft/world/entity/Entity;)V
+      86: invokevirtual #616                // Method net/minecraft/server/network/ServerGamePacketListenerImpl.send:(Lnet/minecraft/network/protocol/Packet;)V
+      89: aload_0
+      90: aconst_null
+      91: putfield      #397                // Field com/ironsable/spells/PuppetChains$Grip.prey:Lnet/minecraft/world/entity/LivingEntity;
+      94: return
+
+  private static boolean targetStillThere(com.ironsable.spells.PuppetChains$Grip);
+    Code:
+       0: aload_0
+       1: getfield      #397                // Field com/ironsable/spells/PuppetChains$Grip.prey:Lnet/minecraft/world/entity/LivingEntity;
+       4: ifnull        37
+       7: aload_0
+       8: getfield      #397                // Field com/ironsable/spells/PuppetChains$Grip.prey:Lnet/minecraft/world/entity/LivingEntity;
+      11: invokevirtual #178                // Method net/minecraft/world/entity/LivingEntity.isAlive:()Z
+      14: ifeq          35
+      17: aload_0
+      18: getfield      #397                // Field com/ironsable/spells/PuppetChains$Grip.prey:Lnet/minecraft/world/entity/LivingEntity;
+      21: invokevirtual #387                // Method net/minecraft/world/entity/LivingEntity.level:()Lnet/minecraft/world/level/Level;
+      24: aload_0
+      25: getfield      #139                // Field com/ironsable/spells/PuppetChains$Grip.level:Lnet/minecraft/server/level/ServerLevel;
+      28: if_acmpne     35
+      31: iconst_1
+      32: goto          36
+      35: iconst_0
+      36: ireturn
+      37: aload_0
+      38: getfield      #470                // Field com/ironsable/spells/PuppetChains$Grip.body:Ldev/ryanhcode/sable/sublevel/ServerSubLevel;
+      41: ifnull        58
+      44: aload_0
+      45: getfield      #470                // Field com/ironsable/spells/PuppetChains$Grip.body:Ldev/ryanhcode/sable/sublevel/ServerSubLevel;
+      48: invokevirtual #887                // Method dev/ryanhcode/sable/sublevel/ServerSubLevel.isRemoved:()Z
+      51: ifne          58
+      54: iconst_1
+      55: goto          59
+      58: iconst_0
+      59: ireturn
+
+  private static net.minecraft.world.phys.Vec3 targetCentre(com.ironsable.spells.PuppetChains$Grip);
+    Code:
+       0: aload_0
+       1: getfield      #397                // Field com/ironsable/spells/PuppetChains$Grip.prey:Lnet/minecraft/world/entity/LivingEntity;
+       4: ifnull        32
+       7: aload_0
+       8: getfield      #397                // Field com/ironsable/spells/PuppetChains$Grip.prey:Lnet/minecraft/world/entity/LivingEntity;
+      11: invokevirtual #238                // Method net/minecraft/world/entity/LivingEntity.position:()Lnet/minecraft/world/phys/Vec3;
+      14: dconst_0
+      15: aload_0
+      16: getfield      #397                // Field com/ironsable/spells/PuppetChains$Grip.prey:Lnet/minecraft/world/entity/LivingEntity;
+      19: invokevirtual #541                // Method net/minecraft/world/entity/LivingEntity.getBbHeight:()F
+      22: f2d
+      23: ldc2_w        #545                // double 0.5d
+      26: dmul
+      27: dconst_0
+      28: invokevirtual #547                // Method net/minecraft/world/phys/Vec3.add:(DDD)Lnet/minecraft/world/phys/Vec3;
+      31: areturn
+      32: aload_0
+      33: getfield      #470                // Field com/ironsable/spells/PuppetChains$Grip.body:Ldev/ryanhcode/sable/sublevel/ServerSubLevel;
+      36: ifnull        49
+      39: aload_0
+      40: getfield      #470                // Field com/ironsable/spells/PuppetChains$Grip.body:Ldev/ryanhcode/sable/sublevel/ServerSubLevel;
+      43: invokestatic  #757                // Method com/ironsable/core/PhysicsMagic.worldCenterOf:(Ldev/ryanhcode/sable/sublevel/ServerSubLevel;)Lnet/minecraft/world/phys/Vec3;
+      46: goto          53
+      49: aload_0
+      50: getfield      #207                // Field com/ironsable/spells/PuppetChains$Grip.head:Lnet/minecraft/world/phys/Vec3;
+      53: areturn
+
+  private static boolean isImmune(net.minecraft.world.entity.Entity);
+    Code:
+       0: getstatic     #842                // Field IMMUNE_UNTIL:Ljava/util/Map;
+       3: aload_0
+       4: invokevirtual #892                // Method net/minecraft/world/entity/Entity.getUUID:()Ljava/util/UUID;
+       7: invokeinterface #23,  2           // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+      12: checkcast     #295                // class java/lang/Long
+      15: astore_1
+      16: aload_1
+      17: ifnull        39
+      20: aload_0
+      21: invokevirtual #893                // Method net/minecraft/world/entity/Entity.level:()Lnet/minecraft/world/level/Level;
+      24: invokevirtual #894                // Method net/minecraft/world/level/Level.getGameTime:()J
+      27: aload_1
+      28: invokevirtual #895                // Method java/lang/Long.longValue:()J
+      31: lcmp
+      32: ifge          39
+      35: iconst_1
+      36: goto          40
+      39: iconst_0
+      40: ireturn
+
+  private static void forgetStaleImmunities(long);
+    Code:
+       0: getstatic     #842                // Field IMMUNE_UNTIL:Ljava/util/Map;
+       3: invokeinterface #898,  1          // InterfaceMethod java/util/Map.values:()Ljava/util/Collection;
+       8: lload_0
+       9: invokedynamic #902,  0            // InvokeDynamic #3:test:(J)Ljava/util/function/Predicate;
+      14: invokeinterface #905,  2          // InterfaceMethod java/util/Collection.removeIf:(Ljava/util/function/Predicate;)Z
+      19: pop
+      20: return
+
+  private static void report(com.ironsable.spells.PuppetChains$Grip, java.lang.String, double);
+    Code:
+       0: aload_0
+       1: getfield      #450                // Field com/ironsable/spells/PuppetChains$Grip.spellLevel:I
+       4: invokestatic  #453                // Method com/ironsable/core/ChainRules.massCeiling:(I)D
+       7: dstore        4
+       9: getstatic     #371                // Field LOGGER:Lorg/slf4j/Logger;
+      12: ldc_w         #911                // String Puppet Chains niv.{} : prise sur {} de {} blocs, plafond {} ? autorite {} %, maintien {} blocs, duree {} ticks. [chaine]
+      15: bipush        7
+      17: anewarray     #6                  // class java/lang/Object
+      20: dup
+      21: iconst_0
+      22: aload_0
+      23: getfield      #450                // Field com/ironsable/spells/PuppetChains$Grip.spellLevel:I
+      26: invokestatic  #360                // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+      29: aastore
+      30: dup
+      31: iconst_1
+      32: aload_1
+      33: aastore
+      34: dup
+      35: iconst_2
+      36: dload_2
+      37: invokestatic  #288                // Method java/lang/Math.round:(D)J
+      40: invokestatic  #294                // Method java/lang/Long.valueOf:(J)Ljava/lang/Long;
+      43: aastore
+      44: dup
+      45: iconst_3
+      46: dload         4
+      48: invokestatic  #288                // Method java/lang/Math.round:(D)J
+      51: invokestatic  #294                // Method java/lang/Long.valueOf:(J)Ljava/lang/Long;
+      54: aastore
+      55: dup
+      56: iconst_4
+      57: ldc2_w        #913                // double 100.0d
+      60: dconst_1
+      61: dload         4
+      63: dconst_1
+      64: dload_2
+      65: invokestatic  #666                // Method java/lang/Math.max:(DD)D
+      68: ddiv
+      69: invokestatic  #685                // Method java/lang/Math.min:(DD)D
+      72: dmul
+      73: invokestatic  #288                // Method java/lang/Math.round:(D)J
+      76: invokestatic  #294                // Method java/lang/Long.valueOf:(J)Ljava/lang/Long;
+      79: aastore
+      80: dup
+      81: iconst_5
+      82: aload_0
+      83: getfield      #412                // Field com/ironsable/spells/PuppetChains$Grip.holdDistance:D
+      86: invokestatic  #288                // Method java/lang/Math.round:(D)J
+      89: invokestatic  #294                // Method java/lang/Long.valueOf:(J)Ljava/lang/Long;
+      92: aastore
+      93: dup
+      94: bipush        6
+      96: aload_0
+      97: getfield      #519                // Field com/ironsable/spells/PuppetChains$Grip.holdTicks:I
+     100: invokestatic  #360                // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+     103: aastore
+     104: invokeinterface #789,  3          // InterfaceMethod org/slf4j/Logger.debug:(Ljava/lang/String;[Ljava/lang/Object;)V
+     109: return
+
+  private static void publish(com.ironsable.spells.PuppetChains$Grip, net.minecraft.world.entity.LivingEntity);
+    Code:
+       0: aload_0
+       1: getfield      #181                // Field com/ironsable/spells/PuppetChains$Grip.phase:Lcom/ironsable/spells/PuppetChains$Phase;
+       4: invokevirtual #185                // Method com/ironsable/spells/PuppetChains$Phase.ordinal:()I
+       7: lookupswitch  { // 2
+
+                     0: 42
+
+                     1: 46
+               default: 32
+          }
+      32: new           #191                // class java/lang/MatchException
+      35: dup
+      36: aconst_null
+      37: aconst_null
+      38: invokespecial #193                // Method java/lang/MatchException."<init>":(Ljava/lang/String;Ljava/lang/Throwable;)V
+      41: athrow
+      42: iconst_0
+      43: goto          47
+      46: iconst_2
+      47: istore_2
+      48: aload_0
+      49: getfield      #470                // Field com/ironsable/spells/PuppetChains$Grip.body:Ldev/ryanhcode/sable/sublevel/ServerSubLevel;
+      52: ifnonnull     61
+      55: invokestatic  #917                // Method java/util/Optional.empty:()Ljava/util/Optional;
+      58: goto          71
+      61: aload_0
+      62: getfield      #470                // Field com/ironsable/spells/PuppetChains$Grip.body:Ldev/ryanhcode/sable/sublevel/ServerSubLevel;
+      65: invokevirtual #921                // Method dev/ryanhcode/sable/sublevel/ServerSubLevel.getUniqueId:()Ljava/util/UUID;
+      68: invokestatic  #924                // Method java/util/Optional.of:(Ljava/lang/Object;)Ljava/util/Optional;
+      71: astore_3
+      72: getstatic     #928                // Field net/minecraft/world/phys/Vec3.ZERO:Lnet/minecraft/world/phys/Vec3;
+      75: astore        4
+      77: getstatic     #928                // Field net/minecraft/world/phys/Vec3.ZERO:Lnet/minecraft/world/phys/Vec3;
+      80: astore        5
+      82: aload_0
+      83: getfield      #470                // Field com/ironsable/spells/PuppetChains$Grip.body:Ldev/ryanhcode/sable/sublevel/ServerSubLevel;
+      86: ifnull        124
+      89: aload_0
+      90: getfield      #470                // Field com/ironsable/spells/PuppetChains$Grip.body:Ldev/ryanhcode/sable/sublevel/ServerSubLevel;
+      93: invokestatic  #757                // Method com/ironsable/core/PhysicsMagic.worldCenterOf:(Ldev/ryanhcode/sable/sublevel/ServerSubLevel;)Lnet/minecraft/world/phys/Vec3;
+      96: astore        6
+      98: aload_0
+      99: getfield      #470                // Field com/ironsable/spells/PuppetChains$Grip.body:Ldev/ryanhcode/sable/sublevel/ServerSubLevel;
+     102: aload         6
+     104: invokestatic  #473                // Method com/ironsable/core/PhysicsMagic.toLocalPoint:(Ldev/ryanhcode/sable/sublevel/ServerSubLevel;Lnet/minecraft/world/phys/Vec3;)Lnet/minecraft/world/phys/Vec3;
+     107: astore        4
+     109: aload_0
+     110: getfield      #470                // Field com/ironsable/spells/PuppetChains$Grip.body:Ldev/ryanhcode/sable/sublevel/ServerSubLevel;
+     113: invokestatic  #931                // Method com/ironsable/core/PhysicsMagic.worldExtentOf:(Ldev/ryanhcode/sable/sublevel/ServerSubLevel;)Lnet/minecraft/world/phys/Vec3;
+     116: ldc2_w        #545                // double 0.5d
+     119: invokevirtual #216                // Method net/minecraft/world/phys/Vec3.scale:(D)Lnet/minecraft/world/phys/Vec3;
+     122: astore        5
+     124: aload_0
+     125: getfield      #139                // Field com/ironsable/spells/PuppetChains$Grip.level:Lnet/minecraft/server/level/ServerLevel;
+     128: aconst_null
+     129: aload_1
+     130: invokevirtual #52                 // Method net/minecraft/world/entity/LivingEntity.getX:()D
+     133: aload_1
+     134: invokevirtual #56                 // Method net/minecraft/world/entity/LivingEntity.getY:()D
+     137: aload_1
+     138: invokevirtual #59                 // Method net/minecraft/world/entity/LivingEntity.getZ:()D
+     141: ldc2_w        #934                // double 96.0d
+     144: new           #915                // class com/ironsable/net/ChainPayload
+     147: dup
+     148: aload_1
+     149: invokevirtual #418                // Method net/minecraft/world/entity/LivingEntity.getId:()I
+     152: iload_2
+     153: aload_0
+     154: getfield      #207                // Field com/ironsable/spells/PuppetChains$Grip.head:Lnet/minecraft/world/phys/Vec3;
+     157: aload_0
+     158: getfield      #397                // Field com/ironsable/spells/PuppetChains$Grip.prey:Lnet/minecraft/world/entity/LivingEntity;
+     161: ifnonnull     168
+     164: iconst_m1
+     165: goto          175
+     168: aload_0
+     169: getfield      #397                // Field com/ironsable/spells/PuppetChains$Grip.prey:Lnet/minecraft/world/entity/LivingEntity;
+     172: invokevirtual #418                // Method net/minecraft/world/entity/LivingEntity.getId:()I
+     175: aload_3
+     176: aload         4
+     178: aload         5
+     180: aload_0
+     181: invokevirtual #557                // Method com/ironsable/spells/PuppetChains$Grip.tightness:()F
+     184: dconst_1
+     185: aload_0
+     186: getfield      #835                // Field com/ironsable/spells/PuppetChains$Grip.gauge:D
+     189: invokestatic  #685                // Method java/lang/Math.min:(DD)D
+     192: d2f
+     193: aload_0
+     194: getfield      #412                // Field com/ironsable/spells/PuppetChains$Grip.holdDistance:D
+     197: d2f
+     198: aload_0
+     199: getfield      #693                // Field com/ironsable/spells/PuppetChains$Grip.snapPulse:B
+     202: invokespecial #936                // Method com/ironsable/net/ChainPayload."<init>":(IBLnet/minecraft/world/phys/Vec3;ILjava/util/Optional;Lnet/minecraft/world/phys/Vec3;Lnet/minecraft/world/phys/Vec3;FFFB)V
+     205: iconst_0
+     206: anewarray     #939                // class net/minecraft/network/protocol/common/custom/CustomPacketPayload
+     209: invokestatic  #941                // Method net/neoforged/neoforge/network/PacketDistributor.sendToPlayersNear:(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/server/level/ServerPlayer;DDDDLnet/minecraft/network/protocol/common/custom/CustomPacketPayload;[Lnet/minecraft/network/protocol/common/custom/CustomPacketPayload;)V
+     212: return
+
+  private static boolean lambda$forgetStaleImmunities$0(long, java.lang.Long);
+    Code:
+       0: lload_0
+       1: aload_2
+       2: invokevirtual #895                // Method java/lang/Long.longValue:()J
+       5: lcmp
+       6: iflt          13
+       9: iconst_1
+      10: goto          14
+      13: iconst_0
+      14: ireturn
+
+  static {};
+    Code:
+       0: getstatic     #804                // Field net/minecraft/core/registries/Registries.DAMAGE_TYPE:Lnet/minecraft/resources/ResourceKey;
+       3: ldc_w         #947                // String ironsable
+       6: ldc_w         #949                // String slammed
+       9: invokestatic  #951                // Method net/minecraft/resources/ResourceLocation.fromNamespaceAndPath:(Ljava/lang/String;Ljava/lang/String;)Lnet/minecraft/resources/ResourceLocation;
+      12: invokestatic  #957                // Method net/minecraft/resources/ResourceKey.create:(Lnet/minecraft/resources/ResourceKey;Lnet/minecraft/resources/ResourceLocation;)Lnet/minecraft/resources/ResourceKey;
+      15: putstatic     #816                // Field SLAMMED:Lnet/minecraft/resources/ResourceKey;
+      18: ldc_w         #947                // String ironsable
+      21: invokestatic  #963                // Method org/slf4j/LoggerFactory.getLogger:(Ljava/lang/String;)Lorg/slf4j/Logger;
+      24: putstatic     #371                // Field LOGGER:Lorg/slf4j/Logger;
+      27: new           #721                // class java/util/concurrent/atomic/AtomicBoolean
+      30: dup
+      31: invokespecial #969                // Method java/util/concurrent/atomic/AtomicBoolean."<init>":()V
+      34: putstatic     #716                // Field DEVIATION_REPORTED:Ljava/util/concurrent/atomic/AtomicBoolean;
+      37: new           #970                // class java/util/concurrent/ConcurrentHashMap
+      40: dup
+      41: invokespecial #972                // Method java/util/concurrent/ConcurrentHashMap."<init>":()V
+      44: putstatic     #11                 // Field GRIPS:Ljava/util/Map;
+      47: new           #970                // class java/util/concurrent/ConcurrentHashMap
+      50: dup
+      51: invokespecial #972                // Method java/util/concurrent/ConcurrentHashMap."<init>":()V
+      54: putstatic     #354                // Field HELD:Ljava/util/Map;
+      57: new           #970                // class java/util/concurrent/ConcurrentHashMap
+      60: dup
+      61: invokespecial #972                // Method java/util/concurrent/ConcurrentHashMap."<init>":()V
+      64: putstatic     #842                // Field IMMUNE_UNTIL:Ljava/util/Map;
+      67: return
+}

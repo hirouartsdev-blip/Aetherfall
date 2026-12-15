@@ -52,7 +52,7 @@ public record ShipLayout(@javax.annotation.Nullable String base, java.util.Map<R
 
     static final ShipLayout NONE = new ShipLayout(null, java.util.Map.of(), List.of(), List.of(), null, null, null, false, List.of());
 
-    static ShipLayout load(MinecraftServer server, String template) {
+    public static ShipLayout load(MinecraftServer server, String template) {
         ResourceLocation id = ResourceLocation.fromNamespaceAndPath(LivingWorld.MOD_ID, "ship_layouts/" + template + ".json");
         var res = server.getResourceManager().getResource(id);
         if (res.isEmpty()) return NONE;

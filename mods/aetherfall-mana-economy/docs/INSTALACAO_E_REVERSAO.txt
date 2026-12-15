@@ -1,0 +1,232 @@
+AETHERFALL MANA ECONOMY — INSTALAÇÃO E REVERSÃO
+Versão inicial: Minecraft 1.21.1 / mod 0.1.0
+
+ESTADO DA ENTREGA
+
+Este projeto é um mod separado. Nenhum arquivo do perfil Aetherfall 2.0 ou
+do mundo de produção foi alterado por este trabalho. A instalação e qualquer
+reinício do servidor dependem de autorização do responsável.
+
+Os resultados executados estão em RESULTADOS_DOS_TESTES.txt. Os testes automatizados usam um perfil e mundo separados.
+Consultar o relatório de testes entregue junto com o JAR antes da instalação.
+
+COMPATIBILIDADE CONFERIDA
+
+Minecraft: 1.21.1.
+NeoForge usado no desenvolvimento e nos testes: 21.1.259.
+
+Dependências obrigatórias encontradas no perfil:
+
+Iron's Spells 'n Spellbooks: 1.21.1-3.16.3
+JAR: irons_spellbooks-1.21.1-3.16.3.jar
+SHA-256: 13d644474ddba4f8478b4ce68294687fd509c994b3f344a224142b102dbe6f73
+
+Arcanum: 1.21.1-0.4.18
+JAR: arcanum-1.21.1-0.4.18.jar
+SHA-256: 4abc2175bf206f3d17e406da583a6bd44c276f79ccb1b1208a8d190057d862a8
+
+Arcane Ward: 1.21.1-0.4.0
+JAR: arcane-ward-1.21.1-0.4.0.jar
+SHA-256: 117c93f7e3fe1a941a10cb58c1eb4f3ac109252ca831e4ac9f17c5a0b0898d93
+
+Também foram examinados os comportamentos instalados de Chronomancy 1.0.3,
+Iron's Apothic 2.2.6, Iron's Jewelry 2.0.2, Iron's Artifice 1.1.0, Crystal
+Chronicles 0.1.4-alpha, Simply Swords 1.70.2 e SomakeSpells 1.0.9-fix.
+As versões obrigatórias são limitadas no próprio mod. Uma atualização das
+dependências exige nova conferência dos pontos de integração.
+
+Os JARs das dependências não estão incluídos no pacote deste projeto. As
+dependências e seus assets continuam nos arquivos originais dos respectivos
+mods; o novo JAR contém código próprio de integração.
+
+INSTALAÇÃO, SOMENTE APÓS APROVAÇÃO
+
+1. Salvar o mundo e encerrar completamente o servidor ou o Minecraft que o
+   hospeda. Não substituir o JAR enquanto o jogo ou o servidor estiver aberto.
+
+2. Fazer uma cópia completa da pasta do mundo e guardar separadamente as
+   pastas mods, config e defaultconfigs da instalação atual. O backup completo
+   é importante para manter consistentes a mana do jogador, o novo registro,
+   os dados de nascimento do Arcanum e a mana já doada à barreira.
+
+   A cópia do mundo precisa incluir playerdata, level.dat, data, serverconfig
+   e todas as dimensões. Exemplos de dados que devem acompanhar o backup:
+
+   - data/aetherfall-mana/<UUID>.json: novos saldos e horários de referência;
+   - data/arcanum_mana_birth.dat: perfis de nascimento do Arcanum;
+   - data/arcanum_mana_origins.dat, se existir: dados legados do Arcanum;
+   - data/arcane_wards.dat em cada dimensão: reservas e regras das barreiras;
+   - os arquivos dos jogadores, que também contêm os dados nativos do Iron's.
+
+3. Copiar aetherfall-mana-economy-1.21.1-0.1.0.jar para mods no servidor e
+   para mods de cada cliente. Em jogo individual, a instalação no perfil
+   local atende aos dois lados. Não copiar o JAR de fontes para mods.
+   Conferir o SHA-256 do novo arquivo com o manifesto fornecido na entrega.
+
+4. Instalar a configuração fornecida, se for usar os valores revisados do
+   pacote. No NeoForge 21.1.259, a configuração SERVER é criada normalmente em:
+     <perfil-ou-servidor>/config/aetherfall-mana-server.toml
+
+   Um arquivo já existente no mundo tem prioridade sobre essa configuração:
+     <pasta-do-mundo>/serverconfig/aetherfall-mana-server.toml
+   Em jogo individual, a pasta do mundo fica em <perfil>/saves/<nome-do-mundo>.
+   Para personalizar somente um mundo, colocar deliberadamente sua configuração
+   em serverconfig; sem esse arquivo, vale a configuração da pasta config.
+
+   Ao iniciar pela primeira vez sem nenhum desses arquivos, o NeoForge cria
+   o arquivo em config com os padrões do mod. Um arquivo em
+   defaultconfigs/aetherfall-mana-server.toml pode servir de modelo para essa
+   criação, mas não é automaticamente copiado para serverconfig em cada mundo.
+   Conferir os dois locais antes de ajustar valores: editar config não altera
+   um mundo que já possui sua própria cópia em serverconfig. Não sobrescrever
+   configurações existentes sem revisar seus valores.
+
+   Os custos individuais podem ser personalizados separadamente em:
+     <perfil-ou-servidor>/config/aetherfall-mana-costs.json
+   Sem esse arquivo, vale a tabela incluída no JAR. Usar o modelo entregue
+   com o projeto e reiniciar a cópia de teste após revisar os valores.
+   Se personalizar essa tabela, distribuir o mesmo JSON aos clientes para
+   manter suas cotações locais consistentes. O servidor decide a cobrança;
+   uma tabela local diferente não autoriza pagar menos mana no servidor.
+
+5. Iniciar primeiro uma cópia de teste do mundo. Conferir a barra de mana,
+   um lançamento simples, uma poção, uma doação ao altar e uma reconexão.
+   A entrada inicial no mod adota o saldo nativo existente; não cria uma
+   reserva cheia adicional. Depois disso o novo registro é a autoridade.
+
+6. Somente após essa conferência e aprovação, aplicar o mesmo JAR e a mesma
+   configuração à instalação de produção, com novo backup e reinício acordado.
+
+REGRAS CONFIGURADAS
+
+Regeneração normal:
+  fullRecoverySeconds = 28800
+  Oito horas reais de zero a cheio. Ganho por segundo = máximo / 28800.
+  Máximo 50: 6,25 por hora; máximo 100: 12,5; máximo 400: 50.
+  O cálculo guarda frações; não depende de manter vinte ticks por segundo.
+
+Tempo offline — decisão confirmada pelo usuário:
+  Sempre taxa normal, SEM bônus de fome. O ganho é calculado ao retornar,
+  pelo tempo transcorrido. Nenhum jogador ou chunk é mantido carregado.
+  Mudanças da capacidade máxima são tratadas de forma conservadora: equipar
+  um item não cria saldo, e um período antigo não usa retroativamente uma
+  capacidade maior recém-equipada.
+
+Fome cheia:
+  fullHungerMultiplier = 1.5
+  Somente conectado, com vinte pontos de comida. Mantida essa condição,
+  recuperar tudo leva cinco horas e vinte minutos. Comer não concede um
+  pagamento separado de mana.
+
+Descanso na cama e noite pulada:
+  bedRestAdditionalMultiplier = 0.5
+  Deitado na cama adiciona 0,5 à taxa normal. Fome cheia adiciona mais 0,5:
+  descanso sozinho 1,5x (5h20); descanso com fome cheia 2x (4h).
+  Durante o dia a cama permite descansar sem avançar o horário. Camas de
+  outros mods funcionam quando usam os ganchos nativos de cama do Minecraft.
+  Se outra pessoa ficar acordada à noite, a recuperação segue o tempo real.
+
+  sleepSkipSecondsPerGameTick = 0.05
+  Quando o servidor pula a noite, converte SOMENTE o trecho de horário
+  efetivamente pulado em segundos nominais (20 ticks de horário por segundo).
+  Multiplica essa duração pela taxa do jogador: 1,5x descansando ou 2x com
+  fome cheia. Não existe mais um bônus fixo de três minutos. O jogador deve
+  ter dormido pelo menos cem ticks da noite e o mesmo dia de despertar não
+  pode ser premiado repetidamente. Entrar e sair ou cancelar não concede
+  esse crédito. O tempo real já descansado antes do salto não é contado
+  novamente. Mods que mudam a duração do dia podem ajustar a conversão.
+
+Poções — valores confirmados pelo usuário:
+  potionManaI = 2
+  potionManaII = 4
+  potionManaIII = 6
+  potionManaIV = 8
+  São quantidades fixas, sem porcentagem extra, limitadas à mana faltante.
+  A intensidade da poção arremessada/persistente multiplica esse valor entre
+  zero e um. Uma nuvem persistente só concede UMA exposição por UUID de
+  jogador; sair e entrar nela novamente não repete a recuperação. O marcador
+  pertence ao NBT da nuvem e acompanha o seu salvamento. Uma nova nuvem
+  consumida pode conceder sua própria exposição. Uma primeira exposição
+  com a reserva cheia também é consumida.
+
+Regenerações antigas:
+  A regeneração natural do Iron's é substituída, não somada à nova. Os
+  atributos antigos de regeneração, inclusive os vindos de equipamentos,
+  árvore de habilidades e afixos, não multiplicam esta nova taxa fixa.
+  A ampulheta de foco do Chronomancy não enche mais a mana após ficar parado.
+  Os demais comportamentos temporais e as dívidas de vida são preservados.
+  Glutonaria fica suspensa porque sua função era recuperar mana ao comer;
+  um efeito de Glutonaria já existente também não concede essa mana extra.
+  A nutrição, a saturação e os outros alimentos não foram alterados.
+
+Custos:
+  Consultar a tabela de custos fornecida e o arquivo de configuração de
+  magias config/aetherfall-mana-costs.json. Os custos básicos são individuais. Canalizações
+  informam a cobrança por pulso e a frequência normal. O livro atemporal
+  e o anel geminado mantêm os respectivos modificadores de custo; o eco do
+  anel já pago não recebe uma segunda cobrança.
+
+  As cotações congeladas pelo Arcanum são respeitadas no pagamento exato;
+  um desconto posterior de afixo não pode invalidar esse contrato. Fora
+  desses pagamentos congelados e da doação ao altar, o desconto original
+  do Iron's Apothic continua funcionando.
+
+  Pergaminhos nativos continuam seguindo a regra existente do Iron's:
+  consomem o pergaminho, sem custo de reserva pessoal. Magias de armas
+  imbuídas seguem swordsConsumeMana=true já instalado. Sem mana, o jogador
+  conserva os ataques físicos das armas. Não foram alteradas as regras de
+  morte, renascimento ou revive.
+
+Altar e barreira:
+  O altar desconta a mana pessoal efetivamente aceita. Seu feitiço conserva
+  custo nativo zero: a própria mana transferida é o pagamento, sem desconto
+  de afixo e sem uma segunda taxa de lançamento.
+
+  Os valores existentes da barreira NÃO foram rebalanceados:
+  capacidade 1600, raio de referência 96 e consumo 200 por oito horas reais
+  (25 por hora nesse raio). Raio e formato continuam alterando o consumo
+  conforme a fórmula original. A doação continua em pulsos de vinte pontos
+  a cada dez ticks, limitada ao saldo e ao espaço livre da barreira.
+
+PERSISTÊNCIA E RECUPERAÇÃO DE ERROS
+
+Os registros ficam em <pasta-do-mundo>/data/aetherfall-mana por UUID. O
+arquivo contém saldo fracionário, capacidade de referência, horário real,
+revisão, marcador de sono e estado de morte. Reconexões e reinícios usam o
+mesmo registro, sem conceder o período offline duas vezes.
+
+As gravações usam substituição atômica. Um registro inválido ou bloqueado
+interrompe a recuperação daquela conta em vez de conceder mana gratuitamente.
+Um arquivo <UUID>.locked exige a restauração consistente do backup antes
+de remover o bloqueio. Não apagar o registro apenas para tentar encher a
+barra: isso perde a referência usada para impedir crédito duplicado.
+
+Uma transferência entre jogadores confirma o débito antes do crédito.
+Isso impede criar mana se uma gravação for interrompida, mas uma queda entre
+arquivos separados pode perder o crédito. O armazenamento da barreira é
+outro arquivo do mundo; não existe uma única transação de disco abrangendo
+todos esses arquivos. Em queda abrupta, restaurar o backup completo é a
+forma de recuperar um estado consistente. Não restaurar somente o arquivo
+do jogador ou somente a reserva da barreira.
+
+REVERSÃO
+
+1. Salvar e encerrar completamente o servidor e os clientes.
+
+2. Para retirar apenas as políticas de mana, remover o novo JAR de mods
+   do servidor e dos clientes. Manter Iron's, Arcanum e Arcane Ward originais.
+   Sem o novo mod, voltam a valer a regeneração e os custos das dependências
+   e das configurações que já existiam. O addon não reescreve esses JARs.
+
+3. Guardar a configuração e o diretório data/aetherfall-mana como parte do
+   backup. Eles ficam inativos sem o novo mod. Não reinstalar depois uma
+   cópia antiga desses registros por cima de saldos atuais; isso poderia
+   desfazer gastos e doações feitos depois daquele backup.
+
+4. Para desfazer também as mudanças de saldo ocorridas durante o teste,
+   restaurar em conjunto a cópia completa do mundo e as configurações do
+   momento anterior à instalação, com todos os jogadores desconectados.
+
+Este projeto não adiciona corpos offline, artefatos guardiões, alterações
+de loot, dimensões ou estruturas, e não requer conversão de blocos do mundo.
+

@@ -1,0 +1,340 @@
+Compiled from "TornadoRenderer.java"
+public class net.raptorzizi.wind_spellbooks.entity.spells.tornado.TornadoRenderer extends software.bernie.geckolib.renderer.GeoEntityRenderer<net.raptorzizi.wind_spellbooks.entity.spells.tornado.TornadoEntity> {
+  private static final net.minecraft.resources.ResourceLocation WIND_TEXTURE;
+
+  private static final net.minecraft.resources.ResourceLocation WIND_FIRE_TEXTURE;
+
+  public static final int FIRE_TRANSITION_DURATION;
+
+  private float currentAlphaOverride;
+
+  private net.minecraft.resources.ResourceLocation currentTextureOverride;
+
+  public net.raptorzizi.wind_spellbooks.entity.spells.tornado.TornadoRenderer(net.minecraft.client.renderer.entity.EntityRendererProvider$Context);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: new           #1                  // class net/raptorzizi/wind_spellbooks/entity/spells/tornado/TornadoModel
+       5: dup
+       6: invokespecial #3                  // Method net/raptorzizi/wind_spellbooks/entity/spells/tornado/TornadoModel."<init>":()V
+       9: invokespecial #7                  // Method software/bernie/geckolib/renderer/GeoEntityRenderer."<init>":(Lnet/minecraft/client/renderer/entity/EntityRendererProvider$Context;Lsoftware/bernie/geckolib/model/GeoModel;)V
+      12: aload_0
+      13: fconst_1
+      14: putfield      #12                 // Field currentAlphaOverride:F
+      17: aload_0
+      18: aconst_null
+      19: putfield      #18                 // Field currentTextureOverride:Lnet/minecraft/resources/ResourceLocation;
+      22: return
+
+  private float xOffset(float);
+    Code:
+       0: fload_1
+       1: ldc           #22                 // float 0.02f
+       3: fmul
+       4: freturn
+
+  public void render(net.raptorzizi.wind_spellbooks.entity.spells.tornado.TornadoEntity, float, float, com.mojang.blaze3d.vertex.PoseStack, net.minecraft.client.renderer.MultiBufferSource, int);
+    Code:
+       0: aload_1
+       1: invokevirtual #23                 // Method net/raptorzizi/wind_spellbooks/entity/spells/tornado/TornadoEntity.isTornadoOnFire:()Z
+       4: istore        7
+       6: aload_1
+       7: getfield      #29                 // Field net/raptorzizi/wind_spellbooks/entity/spells/tornado/TornadoEntity.fireTransitionTick:I
+      10: istore        8
+      12: iload         8
+      14: bipush        40
+      16: if_icmpge     29
+      19: aload_1
+      20: dup
+      21: getfield      #29                 // Field net/raptorzizi/wind_spellbooks/entity/spells/tornado/TornadoEntity.fireTransitionTick:I
+      24: iconst_1
+      25: iadd
+      26: putfield      #29                 // Field net/raptorzizi/wind_spellbooks/entity/spells/tornado/TornadoEntity.fireTransitionTick:I
+      29: iload         7
+      31: ifeq          45
+      34: iload         8
+      36: bipush        40
+      38: if_icmpge     45
+      41: iconst_1
+      42: goto          46
+      45: iconst_0
+      46: istore        9
+      48: iload         9
+      50: ifne          67
+      53: aload_0
+      54: aload_1
+      55: fload_2
+      56: fload_3
+      57: aload         4
+      59: aload         5
+      61: iload         6
+      63: invokespecial #33                 // Method software/bernie/geckolib/renderer/GeoEntityRenderer.render:(Lnet/minecraft/world/entity/Entity;FFLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;I)V
+      66: return
+      67: iload         8
+      69: i2f
+      70: fload_3
+      71: fadd
+      72: ldc           #37                 // float 40.0f
+      74: fdiv
+      75: fstore        10
+      77: fload         10
+      79: fconst_0
+      80: fconst_1
+      81: invokestatic  #38                 // Method net/minecraft/util/Mth.clamp:(FFF)F
+      84: fstore        10
+      86: fload         10
+      88: fload         10
+      90: fmul
+      91: ldc           #44                 // float 3.0f
+      93: fconst_2
+      94: fload         10
+      96: fmul
+      97: fsub
+      98: fmul
+      99: fstore        10
+     101: aload_0
+     102: fconst_1
+     103: fload         10
+     105: fsub
+     106: putfield      #12                 // Field currentAlphaOverride:F
+     109: aload_0
+     110: getstatic     #45                 // Field WIND_TEXTURE:Lnet/minecraft/resources/ResourceLocation;
+     113: putfield      #18                 // Field currentTextureOverride:Lnet/minecraft/resources/ResourceLocation;
+     116: aload_0
+     117: aload_1
+     118: fload_2
+     119: fload_3
+     120: aload         4
+     122: aload         5
+     124: iload         6
+     126: invokespecial #33                 // Method software/bernie/geckolib/renderer/GeoEntityRenderer.render:(Lnet/minecraft/world/entity/Entity;FFLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;I)V
+     129: aload_0
+     130: fload         10
+     132: putfield      #12                 // Field currentAlphaOverride:F
+     135: aload_0
+     136: getstatic     #48                 // Field WIND_FIRE_TEXTURE:Lnet/minecraft/resources/ResourceLocation;
+     139: putfield      #18                 // Field currentTextureOverride:Lnet/minecraft/resources/ResourceLocation;
+     142: aload_0
+     143: aload_1
+     144: fload_2
+     145: fload_3
+     146: aload         4
+     148: aload         5
+     150: iload         6
+     152: invokespecial #33                 // Method software/bernie/geckolib/renderer/GeoEntityRenderer.render:(Lnet/minecraft/world/entity/Entity;FFLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;I)V
+     155: aload_0
+     156: fconst_1
+     157: putfield      #12                 // Field currentAlphaOverride:F
+     160: aload_0
+     161: aconst_null
+     162: putfield      #18                 // Field currentTextureOverride:Lnet/minecraft/resources/ResourceLocation;
+     165: return
+
+  public void preRender(com.mojang.blaze3d.vertex.PoseStack, net.raptorzizi.wind_spellbooks.entity.spells.tornado.TornadoEntity, software.bernie.geckolib.cache.object.BakedGeoModel, net.minecraft.client.renderer.MultiBufferSource, com.mojang.blaze3d.vertex.VertexConsumer, boolean, float, int, int, int);
+    Code:
+       0: aload_2
+       1: getfield      #51                 // Field net/raptorzizi/wind_spellbooks/entity/spells/tornado/TornadoEntity.tickCount:I
+       4: i2f
+       5: fload         7
+       7: fadd
+       8: fstore        11
+      10: aload_2
+      11: invokevirtual #54                 // Method net/raptorzizi/wind_spellbooks/entity/spells/tornado/TornadoEntity.getRadius:()F
+      14: fstore        12
+      16: fload         12
+      18: ldc           #58                 // float 0.6f
+      20: fmul
+      21: fstore        13
+      23: fload         11
+      25: ldc           #59                 // float 20.0f
+      27: fdiv
+      28: fconst_1
+      29: invokestatic  #60                 // Method java/lang/Math.min:(FF)F
+      32: fstore        14
+      34: fload         14
+      36: fload         14
+      38: fmul
+      39: ldc           #44                 // float 3.0f
+      41: fconst_2
+      42: fload         14
+      44: fmul
+      45: fsub
+      46: fmul
+      47: fstore        14
+      49: aload_2
+      50: invokevirtual #66                 // Method net/raptorzizi/wind_spellbooks/entity/spells/tornado/TornadoEntity.getSyncedDuration:()I
+      53: aload_2
+      54: getfield      #51                 // Field net/raptorzizi/wind_spellbooks/entity/spells/tornado/TornadoEntity.tickCount:I
+      57: isub
+      58: istore        15
+      60: fconst_1
+      61: fstore        16
+      63: iload         15
+      65: bipush        15
+      67: if_icmpgt     89
+      70: fconst_0
+      71: iload         15
+      73: i2f
+      74: ldc           #70                 // float 15.0f
+      76: fdiv
+      77: invokestatic  #71                 // Method java/lang/Math.max:(FF)F
+      80: fstore        16
+      82: fload         16
+      84: fload         16
+      86: fmul
+      87: fstore        16
+      89: fload         13
+      91: fload         14
+      93: fmul
+      94: fload         16
+      96: fmul
+      97: fstore        17
+      99: fload         13
+     101: fload         14
+     103: fmul
+     104: fstore        18
+     106: aload_1
+     107: fload         17
+     109: fload         18
+     111: fload         17
+     113: invokevirtual #74                 // Method com/mojang/blaze3d/vertex/PoseStack.scale:(FFF)V
+     116: aload_1
+     117: getstatic     #80                 // Field com/mojang/math/Axis.YP:Lcom/mojang/math/Axis;
+     120: fload         11
+     122: ldc           #44                 // float 3.0f
+     124: fmul
+     125: invokeinterface #86,  2           // InterfaceMethod com/mojang/math/Axis.rotationDegrees:(F)Lorg/joml/Quaternionf;
+     130: invokevirtual #90                 // Method com/mojang/blaze3d/vertex/PoseStack.mulPose:(Lorg/joml/Quaternionf;)V
+     133: return
+
+  public net.minecraft.client.renderer.RenderType getRenderType(net.raptorzizi.wind_spellbooks.entity.spells.tornado.TornadoEntity, net.minecraft.resources.ResourceLocation, net.minecraft.client.renderer.MultiBufferSource, float);
+    Code:
+       0: aload_1
+       1: getfield      #51                 // Field net/raptorzizi/wind_spellbooks/entity/spells/tornado/TornadoEntity.tickCount:I
+       4: i2f
+       5: fload         4
+       7: fadd
+       8: fstore        5
+      10: aload_0
+      11: getfield      #18                 // Field currentTextureOverride:Lnet/minecraft/resources/ResourceLocation;
+      14: ifnull        24
+      17: aload_0
+      18: getfield      #18                 // Field currentTextureOverride:Lnet/minecraft/resources/ResourceLocation;
+      21: goto          40
+      24: aload_1
+      25: invokevirtual #23                 // Method net/raptorzizi/wind_spellbooks/entity/spells/tornado/TornadoEntity.isTornadoOnFire:()Z
+      28: ifeq          37
+      31: getstatic     #48                 // Field WIND_FIRE_TEXTURE:Lnet/minecraft/resources/ResourceLocation;
+      34: goto          40
+      37: getstatic     #45                 // Field WIND_TEXTURE:Lnet/minecraft/resources/ResourceLocation;
+      40: astore        6
+      42: aload         6
+      44: aload_0
+      45: fload         5
+      47: invokevirtual #94                 // Method xOffset:(F)F
+      50: fconst_1
+      51: frem
+      52: fconst_0
+      53: invokestatic  #98                 // Method net/minecraft/client/renderer/RenderType.breezeWind:(Lnet/minecraft/resources/ResourceLocation;FF)Lnet/minecraft/client/renderer/RenderType;
+      56: areturn
+
+  public net.minecraft.resources.ResourceLocation getTextureLocation(net.raptorzizi.wind_spellbooks.entity.spells.tornado.TornadoEntity);
+    Code:
+       0: getstatic     #45                 // Field WIND_TEXTURE:Lnet/minecraft/resources/ResourceLocation;
+       3: areturn
+
+  public void render(net.minecraft.world.entity.Entity, float, float, com.mojang.blaze3d.vertex.PoseStack, net.minecraft.client.renderer.MultiBufferSource, int);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: checkcast     #24                 // class net/raptorzizi/wind_spellbooks/entity/spells/tornado/TornadoEntity
+       5: fload_2
+       6: fload_3
+       7: aload         4
+       9: aload         5
+      11: iload         6
+      13: invokevirtual #104                // Method render:(Lnet/raptorzizi/wind_spellbooks/entity/spells/tornado/TornadoEntity;FFLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;I)V
+      16: return
+
+  public void preRender(com.mojang.blaze3d.vertex.PoseStack, net.minecraft.world.entity.Entity, software.bernie.geckolib.cache.object.BakedGeoModel, net.minecraft.client.renderer.MultiBufferSource, com.mojang.blaze3d.vertex.VertexConsumer, boolean, float, int, int, int);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: aload_2
+       3: checkcast     #24                 // class net/raptorzizi/wind_spellbooks/entity/spells/tornado/TornadoEntity
+       6: aload_3
+       7: aload         4
+       9: aload         5
+      11: iload         6
+      13: fload         7
+      15: iload         8
+      17: iload         9
+      19: iload         10
+      21: invokevirtual #107                // Method preRender:(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/raptorzizi/wind_spellbooks/entity/spells/tornado/TornadoEntity;Lsoftware/bernie/geckolib/cache/object/BakedGeoModel;Lnet/minecraft/client/renderer/MultiBufferSource;Lcom/mojang/blaze3d/vertex/VertexConsumer;ZFIII)V
+      24: return
+
+  public net.minecraft.client.renderer.RenderType getRenderType(net.minecraft.world.entity.Entity, net.minecraft.resources.ResourceLocation, net.minecraft.client.renderer.MultiBufferSource, float);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: checkcast     #24                 // class net/raptorzizi/wind_spellbooks/entity/spells/tornado/TornadoEntity
+       5: aload_2
+       6: aload_3
+       7: fload         4
+       9: invokevirtual #111                // Method getRenderType:(Lnet/raptorzizi/wind_spellbooks/entity/spells/tornado/TornadoEntity;Lnet/minecraft/resources/ResourceLocation;Lnet/minecraft/client/renderer/MultiBufferSource;F)Lnet/minecraft/client/renderer/RenderType;
+      12: areturn
+
+  public net.minecraft.resources.ResourceLocation getTextureLocation(net.minecraft.world.entity.Entity);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: checkcast     #24                 // class net/raptorzizi/wind_spellbooks/entity/spells/tornado/TornadoEntity
+       5: invokevirtual #115                // Method getTextureLocation:(Lnet/raptorzizi/wind_spellbooks/entity/spells/tornado/TornadoEntity;)Lnet/minecraft/resources/ResourceLocation;
+       8: areturn
+
+  public void preRender(com.mojang.blaze3d.vertex.PoseStack, software.bernie.geckolib.animatable.GeoAnimatable, software.bernie.geckolib.cache.object.BakedGeoModel, net.minecraft.client.renderer.MultiBufferSource, com.mojang.blaze3d.vertex.VertexConsumer, boolean, float, int, int, int);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: aload_2
+       3: checkcast     #24                 // class net/raptorzizi/wind_spellbooks/entity/spells/tornado/TornadoEntity
+       6: aload_3
+       7: aload         4
+       9: aload         5
+      11: iload         6
+      13: fload         7
+      15: iload         8
+      17: iload         9
+      19: iload         10
+      21: invokevirtual #107                // Method preRender:(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/raptorzizi/wind_spellbooks/entity/spells/tornado/TornadoEntity;Lsoftware/bernie/geckolib/cache/object/BakedGeoModel;Lnet/minecraft/client/renderer/MultiBufferSource;Lcom/mojang/blaze3d/vertex/VertexConsumer;ZFIII)V
+      24: return
+
+  public net.minecraft.client.renderer.RenderType getRenderType(software.bernie.geckolib.animatable.GeoAnimatable, net.minecraft.resources.ResourceLocation, net.minecraft.client.renderer.MultiBufferSource, float);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: checkcast     #24                 // class net/raptorzizi/wind_spellbooks/entity/spells/tornado/TornadoEntity
+       5: aload_2
+       6: aload_3
+       7: fload         4
+       9: invokevirtual #111                // Method getRenderType:(Lnet/raptorzizi/wind_spellbooks/entity/spells/tornado/TornadoEntity;Lnet/minecraft/resources/ResourceLocation;Lnet/minecraft/client/renderer/MultiBufferSource;F)Lnet/minecraft/client/renderer/RenderType;
+      12: areturn
+
+  public net.minecraft.resources.ResourceLocation getTextureLocation(software.bernie.geckolib.animatable.GeoAnimatable);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: checkcast     #24                 // class net/raptorzizi/wind_spellbooks/entity/spells/tornado/TornadoEntity
+       5: invokevirtual #115                // Method getTextureLocation:(Lnet/raptorzizi/wind_spellbooks/entity/spells/tornado/TornadoEntity;)Lnet/minecraft/resources/ResourceLocation;
+       8: areturn
+
+  static {};
+    Code:
+       0: ldc           #119                // String textures/entity/tornado/tornado.png
+       2: invokestatic  #121                // Method net/raptorzizi/wind_spellbooks/WindSpellbooksMod.id:(Ljava/lang/String;)Lnet/minecraft/resources/ResourceLocation;
+       5: putstatic     #45                 // Field WIND_TEXTURE:Lnet/minecraft/resources/ResourceLocation;
+       8: ldc           #127                // String textures/entity/tornado/tornado_fire.png
+      10: invokestatic  #121                // Method net/raptorzizi/wind_spellbooks/WindSpellbooksMod.id:(Ljava/lang/String;)Lnet/minecraft/resources/ResourceLocation;
+      13: putstatic     #48                 // Field WIND_FIRE_TEXTURE:Lnet/minecraft/resources/ResourceLocation;
+      16: return
+}

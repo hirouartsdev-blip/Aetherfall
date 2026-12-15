@@ -1,0 +1,139 @@
+{
+  "result": "PASS",
+  "environment": "Isolated client, copied development world, no production files or remote player state changed",
+  "checks": [
+    {
+      "id": "actual_server_snapshot_arrived",
+      "passed": true,
+      "detail": "Integrated server sent the registered precise payload before injected client checks"
+    },
+    {
+      "id": "precise_snapshot_double",
+      "passed": true,
+      "detail": "Client cache retains the exact double value 123.456"
+    },
+    {
+      "id": "precise_snapshot_maximum",
+      "passed": true,
+      "detail": "Snapshot maximum is 400 without mutating player attributes"
+    },
+    {
+      "id": "native_data_fraction",
+      "passed": true,
+      "detail": "Native private MagicData has float\u003d123.45599"
+    },
+    {
+      "id": "native_hud_integer",
+      "passed": true,
+      "detail": "Iron\u0027s native integer getter truncates positive fractional mana to 123; accounting remains fractional"
+    },
+    {
+      "id": "out_of_order_ignored",
+      "passed": true,
+      "detail": "An older sequence cannot overwrite the balance"
+    },
+    {
+      "id": "duplicate_sequence_ignored",
+      "passed": true,
+      "detail": "A duplicate sequence cannot credit or debit again"
+    },
+    {
+      "id": "foreign_player_ignored",
+      "passed": true,
+      "detail": "Another player\u0027s snapshot is ignored"
+    },
+    {
+      "id": "native_same_integer_keeps_fraction",
+      "passed": true,
+      "detail": "The actual native setMana(int) mixin restores the already-authoritative fraction"
+    },
+    {
+      "id": "native_debit_drops_stale_fraction",
+      "passed": true,
+      "detail": "A changed native integer invalidates the old precise cache instead of restoring spent mana"
+    },
+    {
+      "id": "following_precise_snapshot_restores_fraction",
+      "passed": true,
+      "detail": "The next authoritative snapshot installs the new fractional balance"
+    },
+    {
+      "id": "payload_codec_round_trip",
+      "passed": true,
+      "detail": "UUID, sequence, double balance and maximum round-trip without truncation"
+    },
+    {
+      "id": "payload_codec_consumes_exact_bytes",
+      "passed": true,
+      "detail": "No unread payload bytes remain"
+    },
+    {
+      "id": "non_finite_snapshot_rejected",
+      "passed": true,
+      "detail": "NaN cannot enter the client mana cache"
+    },
+    {
+      "id": "potion_tooltip_level_1",
+      "passed": true,
+      "detail": "Real ItemTooltipEvent reports the server-configured recovery of 2 mana"
+    },
+    {
+      "id": "potion_tooltip_level_2",
+      "passed": true,
+      "detail": "Real ItemTooltipEvent reports the server-configured recovery of 4 mana"
+    },
+    {
+      "id": "potion_tooltip_level_3",
+      "passed": true,
+      "detail": "Real ItemTooltipEvent reports the server-configured recovery of 6 mana"
+    },
+    {
+      "id": "potion_tooltip_level_4",
+      "passed": true,
+      "detail": "Real ItemTooltipEvent reports the server-configured recovery of 8 mana"
+    },
+    {
+      "id": "splash_tooltip_recovery_cap",
+      "passed": true,
+      "detail": "Splash describes the maximum and impact-distance reduction"
+    },
+    {
+      "id": "cloud_tooltip_half_intensity",
+      "passed": true,
+      "detail": "Vanilla cloud instant effects use half intensity"
+    },
+    {
+      "id": "cloud_tooltip_once",
+      "passed": true,
+      "detail": "Tooltip states one recovery exposure per player and cloud"
+    },
+    {
+      "id": "potion_tooltip_includes_base_and_custom_effects",
+      "passed": true,
+      "detail": "PotionContents.getAllEffects includes both registered potion effects and custom component effects"
+    },
+    {
+      "id": "hourglass_tooltip_corrected",
+      "passed": true,
+      "detail": "The disabled full-refill notice replaces the identifiable native refill promise"
+    },
+    {
+      "id": "gluttony_tooltip_disabled_conversion",
+      "passed": true,
+      "detail": "Food-to-mana disabled notice is visible for the effect"
+    },
+    {
+      "id": "legacy_regen_tooltip_current_rules",
+      "passed": true,
+      "detail": "Legacy equipment regeneration does not promise a faster eight-hour recovery"
+    },
+    {
+      "id": "tooltip_notice_not_duplicated",
+      "passed": true,
+      "detail": "A correction is added once even when a tooltip is rebuilt"
+    }
+  ],
+  "native_hud_convention": "Iron\u0027s 3.16.3 getPlayerMana returns int: positive values truncate toward zero. The ledger and precise payload preserve fractions; native MagicData retains float precision.",
+  "server_authority": "Tests replace local client snapshots only; no mana, attribute, clock or gameplay mutation request is sent to the server.",
+  "player_uuid": "380df991-f603-344c-a090-369bad2a924a"
+}

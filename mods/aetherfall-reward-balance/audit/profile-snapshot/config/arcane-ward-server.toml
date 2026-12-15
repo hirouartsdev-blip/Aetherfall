@@ -1,0 +1,23 @@
+#Starting radius in blocks.
+# Default: 96
+# Range: 8 ~ 256
+defaultRadius = 96
+#Hard radius limit; server authoritative.
+# Default: 256
+# Range: 8 ~ 512
+maxRadius = 256
+#Stored Iron mana, never multiplied on deposit.
+# Default: 1600.0
+# Range: 1.0 ~ 1000000.0
+manaCapacity = 1600.0
+#Mana required for referenceHours at defaultRadius. Two ordinary 100-mana pools = 200.
+# Default: 200.0
+# Range: 1.0 ~ 1000000.0
+referenceMana = 200.0
+#Real hours for referenceMana at defaultRadius. Mana drains in unloaded chunks and while the server is stopped.
+# Default: 8.0
+# Range: 0.01 ~ 720.0
+referenceHours = 8.0
+# Default: 4
+# Range: 1 ~ 32
+maxTotemsPerOwnerPerDimension = 4

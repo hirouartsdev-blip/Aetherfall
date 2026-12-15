@@ -1,0 +1,301 @@
+{
+  "family": "pyromancer",
+  "capeTexture": "assets/irons_spellbooks/textures/models/armor/pyromancer_cape.png",
+  "nativePngSize": [
+    64,
+    32
+  ],
+  "logicalUVSize": [
+    64,
+    32
+  ],
+  "cubeOrigin": [
+    -5,
+    0,
+    -1
+  ],
+  "cubeSize": [
+    10,
+    16,
+    1
+  ],
+  "pose": "Tz2px, Rx6deg, Ry180deg; neutral illustrative attachment. No animation parity.",
+  "quads": [
+    {
+      "p": [
+        [
+          5.0,
+          24.10452846,
+          2.9945219
+        ],
+        [
+          5.0,
+          24.0,
+          2.0
+        ],
+        [
+          5.0,
+          8.08764967,
+          3.67245541
+        ],
+        [
+          5.0,
+          8.19217814,
+          4.66697731
+        ]
+      ],
+      "uv": [
+        [
+          1.5,
+          3.0
+        ],
+        [
+          0.0,
+          3.0
+        ],
+        [
+          0.0,
+          51.0
+        ],
+        [
+          1.5,
+          51.0
+        ]
+      ],
+      "bone": "cape",
+      "face": "west",
+      "layer": "cape"
+    },
+    {
+      "p": [
+        [
+          -5.0,
+          24.10452846,
+          2.9945219
+        ],
+        [
+          5.0,
+          24.10452846,
+          2.9945219
+        ],
+        [
+          5.0,
+          8.19217814,
+          4.66697731
+        ],
+        [
+          -5.0,
+          8.19217814,
+          4.66697731
+        ]
+      ],
+      "uv": [
+        [
+          16.5,
+          3.0
+        ],
+        [
+          1.5,
+          3.0
+        ],
+        [
+          1.5,
+          51.0
+        ],
+        [
+          16.5,
+          51.0
+        ]
+      ],
+      "bone": "cape",
+      "face": "north",
+      "layer": "cape"
+    },
+    {
+      "p": [
+        [
+          -5.0,
+          24.0,
+          2.0
+        ],
+        [
+          -5.0,
+          24.10452846,
+          2.9945219
+        ],
+        [
+          -5.0,
+          8.19217814,
+          4.66697731
+        ],
+        [
+          -5.0,
+          8.08764967,
+          3.67245541
+        ]
+      ],
+      "uv": [
+        [
+          18.0,
+          3.0
+        ],
+        [
+          16.5,
+          3.0
+        ],
+        [
+          16.5,
+          51.0
+        ],
+        [
+          18.0,
+          51.0
+        ]
+      ],
+      "bone": "cape",
+      "face": "east",
+      "layer": "cape"
+    },
+    {
+      "p": [
+        [
+          5.0,
+          24.0,
+          2.0
+        ],
+        [
+          -5.0,
+          24.0,
+          2.0
+        ],
+        [
+          -5.0,
+          8.08764967,
+          3.67245541
+        ],
+        [
+          5.0,
+          8.08764967,
+          3.67245541
+        ]
+      ],
+      "uv": [
+        [
+          33.0,
+          3.0
+        ],
+        [
+          18.0,
+          3.0
+        ],
+        [
+          18.0,
+          51.0
+        ],
+        [
+          33.0,
+          51.0
+        ]
+      ],
+      "bone": "cape",
+      "face": "south",
+      "layer": "cape"
+    },
+    {
+      "p": [
+        [
+          -5.0,
+          24.0,
+          2.0
+        ],
+        [
+          5.0,
+          24.0,
+          2.0
+        ],
+        [
+          5.0,
+          24.10452846,
+          2.9945219
+        ],
+        [
+          -5.0,
+          24.10452846,
+          2.9945219
+        ]
+      ],
+      "uv": [
+        [
+          16.5,
+          0.0
+        ],
+        [
+          1.5,
+          0.0
+        ],
+        [
+          1.5,
+          3.0
+        ],
+        [
+          16.5,
+          3.0
+        ]
+      ],
+      "bone": "cape",
+      "face": "down",
+      "layer": "cape"
+    },
+    {
+      "p": [
+        [
+          -5.0,
+          8.19217814,
+          4.66697731
+        ],
+        [
+          5.0,
+          8.19217814,
+          4.66697731
+        ],
+        [
+          5.0,
+          8.08764967,
+          3.67245541
+        ],
+        [
+          -5.0,
+          8.08764967,
+          3.67245541
+        ]
+      ],
+      "uv": [
+        [
+          31.5,
+          3.0
+        ],
+        [
+          16.5,
+          3.0
+        ],
+        [
+          16.5,
+          0.0
+        ],
+        [
+          31.5,
+          0.0
+        ]
+      ],
+      "bone": "cape",
+      "face": "up",
+      "layer": "cape"
+    }
+  ],
+  "candidate": "D:\\ALTERA\u00c7\u00d5ES DE MODS\\mine magic\\aetherfall-whimscape-companion\\generated\\capes-pixel\\pyromancer_cape-final.png",
+  "addedVisiblePixels": 0,
+  "missingVisiblePixels": 0,
+  "originalSha256": "e5f1167a7fb37fae6ec4282f565676d52fedc010c10e3957916548d53832555c",
+  "runtimeTest": false,
+  "suppressionConditions": "Cape layer is hidden when entity has a player cape texture or Angel Wings effect, or lacks a cape-providing chest item."
+}

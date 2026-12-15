@@ -174,7 +174,7 @@ public final class EmbodimentManager {
         if (body == null) return Optional.empty();
         double y = p.location().y();
         // A posição de quem marchava em números é aproximada: o corpo aparece no chão daquele ponto.
-        if (sim.war().bandOf(p.id()).isPresent() || sim.mining().of(p.id()).isPresent()) {
+        if (sim.isAway(p.id())) { // tropa, mineração ou caravana
             y = level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING, pos.getX(), pos.getZ());
         }
         body.moveTo(p.location().x(), y, p.location().z(), level.random.nextFloat() * 360f, 0f);

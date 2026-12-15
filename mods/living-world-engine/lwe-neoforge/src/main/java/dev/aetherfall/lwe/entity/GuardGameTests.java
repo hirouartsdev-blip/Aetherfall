@@ -66,6 +66,12 @@ public final class GuardGameTests {
             Vec3 pos = Vec3.atBottomCenterOf(h.absolutePos(at));
             Persona p = sim().createPersona(job, VILLAGER, home.faction(), DimensionKeys.location(h.getLevel(), pos),
                     h.getLevel().getGameTime()).orElseThrow();
+            // Combate tático: 1 em 4 guardas é besteiro (sem escudo); estes testes querem o guarda de espada e escudo.
+            for (int i = 0; i < 40 && dev.aetherfall.lwe.combat.CombatRoles.crossbowmanById(p.id(), VILLAGER, job); i++) {
+                sim().personas().remove(p.id());
+                p = sim().createPersona(job, VILLAGER, home.faction(), DimensionKeys.location(h.getLevel(), pos),
+                        h.getLevel().getGameTime()).orElseThrow();
+            }
             if (!sim().assignProfession(p, Key.lwe(job))) throw new AssertionError("profissão recusada: " + job);
             sim().moveIn(home, p);
             people.add(p);
@@ -280,6 +286,38 @@ public final class GuardGameTests {
                     h.assertTrue(p.grimoire().arcana() > arcana, "o mago não ganhou experiência lutando");
                 })
                 .thenWaitUntil(() -> h.assertTrue(!mage.getMainHandItem().isEmpty(), "o mago está sem cajado"))
+                .thenExecute(sc::cleanup)
+                .thenSucceed();
+    }
+
+    /**
+     * Mana (9.1): o mago que gastou toda a mana não lança mais, larga o alvo e recua; descansando, a mana volta e ele
+     * pode lutar de novo. Cada magia custa o que o Iron's cobra (poção sem ele: 20).
+     */
+    @GameTest(template = "empty", timeoutTicks = 200, batch = "guards_amagerunsoutofmana")
+    public static void aMageRunsOutOfMana(GameTestHelper h) {
+        Scene sc = Scene.of(h);
+        CivilianBody mage = sc.body("mage", new BlockPos(1, 2, 4));
+        Persona p = sc.people().get(0);
+        if (!sim().magic().catalog().isEmpty()) sim().magic().study(p, new java.util.SplittableRandom(7)); // com o Iron's: sabe uma magia
+        var circle = sim().magic().circle(p);
+        var pool = mage.mageState().mana;
+        h.assertTrue(pool.mana(circle) == dev.aetherfall.lwe.sim.magic.ManaPool.max(circle), "mago não começa descansado");
+        pool.pay(circle, pool.mana(circle) - 1); // sobra 1 de mana: nada cabe
+        Zombie z = sc.zombie(new BlockPos(7, 2, 4));
+        int arcana = p.grimoire().arcana(); // cada magia lançada em luta dá experiência: sem magia, não muda
+        h.startSequence()
+                .thenExecute(() -> mage.setTarget(z))
+                .thenIdle(30)
+                .thenExecute(() -> {
+                    h.assertTrue(pool.exhausted(), "o mago sem mana não ficou esgotado");
+                    h.assertTrue(p.grimoire().arcana() == arcana && !mage.isCastingSpell(), "o mago lançou magia sem mana");
+                    h.assertTrue(mage.getTarget() == null, "o mago esgotado não largou a luta");
+                    z.discard();
+                    // Descanso rápido (o teste não espera um minuto inteiro): a mana volta e ele sai do cansaço.
+                    for (int i = 0; i < 60; i++) pool.tick(circle, dev.aetherfall.lwe.sim.magic.ManaPool.Rest.AWAKE, 1f);
+                    h.assertTrue(!pool.exhausted() && pool.fraction(circle) > 0.5f, "a mana não voltou com descanso");
+                })
                 .thenExecute(sc::cleanup)
                 .thenSucceed();
     }

@@ -1,0 +1,36 @@
+{
+  "id": "arcanum_visual_bridge:defence_regeneration_2",
+  "bonuses": [
+    {
+      "chance": 1,
+      "percentage_healing": false,
+      "amount": 0.05,
+      "event_listener": {
+        "type": "skilltree:ticking",
+        "cooldown": 40
+      },
+      "type": "skilltree:healing"
+    }
+  ],
+  "requirements": [],
+  "directConnections": [
+    "arcanum_visual_bridge:exp_arcanum_core_4_5"
+  ],
+  "longConnections": [],
+  "oneWayConnections": [],
+  "tags": [],
+  "backgroundTexture": "skilltree:textures/icons/background/lesser.png",
+  "iconTexture": "arcanum:textures/skill_tree/icons/healing.png",
+  "borderTexture": "skilltree:textures/tooltip/lesser.png",
+  "positionX": 0.0,
+  "positionY": 186.0,
+  "buttonSize": 16,
+  "titleColor": "DB8F94",
+  "isStartingPoint": false,
+  "isAlwaysStartingPoint": false,
+  "description": [
+    {
+      "translate": "arcanum_visual_bridge:defence_regeneration_2.description"
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "id": "arcanum_visual_bridge:school_summoning_root",
+  "bonuses": [
+    {
+      "amount": 0.005,
+      "id": "arcanum_visual_bridge:school_summoning_root",
+      "operation": 0,
+      "attribute": "arcanum_visual_bridge:summoning_efficiency",
+      "type": "skilltree:attribute"
+    }
+  ],
+  "requirements": [
+    {
+      "logic": "AT_LEAST",
+      "required_value": 1,
+      "value_provider": {
+        "type": "skilltree:attribute_value",
+        "attribute": "arcanum_visual_bridge:mana_access"
+      },
+      "type": "skilltree:numeric_value"
+    }
+  ],
+  "directConnections": [],
+  "longConnections": [],
+  "oneWayConnections": [],
+  "tags": [
+    "arcanum_mana_required"
+  ],
+  "backgroundTexture": "skilltree:textures/icons/background/class.png",
+  "iconTexture": "minecraft:textures/item/egg.png",
+  "borderTexture": "skilltree:textures/tooltip/lesser.png",
+  "positionX": 0,
+  "positionY": 0,
+  "buttonSize": 24,
+  "titleColor": "A5D19C",
+  "isStartingPoint": true,
+  "isAlwaysStartingPoint": false,
+  "description": [
+    {
+      "translate": "arcanum_visual_bridge:school_summoning_root.description"
+    }
+  ]
+}

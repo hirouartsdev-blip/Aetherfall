@@ -1,0 +1,224 @@
+Compiled from "ResilientPlacedFeatureIndexer.java"
+public class com.terraformersmc.biolith.impl.feature.ResilientPlacedFeatureIndexer {
+  private static final com.terraformersmc.biolith.impl.feature.ResilientPlacedFeatureIndexer$IndexedFeature ROOT_FEATURE;
+
+  public com.terraformersmc.biolith.impl.feature.ResilientPlacedFeatureIndexer();
+    Code:
+       0: aload_0
+       1: invokespecial #29                 // Method java/lang/Object."<init>":()V
+       4: return
+
+  public static <T> java.util.List<net.minecraft.world.level.biome.FeatureSorter$StepFeatureData> collectIndexedFeatures(java.util.List<T>, java.util.function.Function<T, java.util.List<net.minecraft.core.HolderSet<net.minecraft.world.level.levelgen.placement.PlacedFeature>>>);
+    Code:
+       0: iconst_0
+       1: istore_2
+       2: invokestatic  #44                 // Method com/google/common/graph/GraphBuilder.directed:()Lcom/google/common/graph/GraphBuilder;
+       5: sipush        1024
+       8: invokevirtual #48                 // Method com/google/common/graph/GraphBuilder.expectedNodeCount:(I)Lcom/google/common/graph/GraphBuilder;
+      11: invokestatic  #54                 // Method com/google/common/graph/ElementOrder.insertion:()Lcom/google/common/graph/ElementOrder;
+      14: invokevirtual #58                 // Method com/google/common/graph/GraphBuilder.nodeOrder:(Lcom/google/common/graph/ElementOrder;)Lcom/google/common/graph/GraphBuilder;
+      17: invokestatic  #61                 // Method com/google/common/graph/ElementOrder.stable:()Lcom/google/common/graph/ElementOrder;
+      20: invokevirtual #64                 // Method com/google/common/graph/GraphBuilder.incidentEdgeOrder:(Lcom/google/common/graph/ElementOrder;)Lcom/google/common/graph/GraphBuilder;
+      23: iconst_0
+      24: invokevirtual #68                 // Method com/google/common/graph/GraphBuilder.allowsSelfLoops:(Z)Lcom/google/common/graph/GraphBuilder;
+      27: invokevirtual #72                 // Method com/google/common/graph/GraphBuilder.build:()Lcom/google/common/graph/MutableGraph;
+      30: astore_3
+      31: aload_3
+      32: getstatic     #74                 // Field ROOT_FEATURE:Lcom/terraformersmc/biolith/impl/feature/ResilientPlacedFeatureIndexer$IndexedFeature;
+      35: invokeinterface #80,  2           // InterfaceMethod com/google/common/graph/MutableGraph.addNode:(Ljava/lang/Object;)Z
+      40: pop
+      41: aload_0
+      42: invokeinterface #86,  1           // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+      47: astore        4
+      49: aload         4
+      51: invokeinterface #92,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+      56: ifeq          283
+      59: aload         4
+      61: invokeinterface #96,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      66: astore        5
+      68: aload_1
+      69: aload         5
+      71: invokeinterface #102,  2          // InterfaceMethod java/util/function/Function.apply:(Ljava/lang/Object;)Ljava/lang/Object;
+      76: checkcast     #82                 // class java/util/List
+      79: astore        6
+      81: iload_2
+      82: aload         6
+      84: invokeinterface #106,  1          // InterfaceMethod java/util/List.size:()I
+      89: invokestatic  #112                // Method java/lang/Math.max:(II)I
+      92: istore_2
+      93: getstatic     #74                 // Field ROOT_FEATURE:Lcom/terraformersmc/biolith/impl/feature/ResilientPlacedFeatureIndexer$IndexedFeature;
+      96: astore        7
+      98: iconst_0
+      99: istore        8
+     101: iload         8
+     103: aload         6
+     105: invokeinterface #106,  1          // InterfaceMethod java/util/List.size:()I
+     110: if_icmpge     280
+     113: aload         6
+     115: iload         8
+     117: invokeinterface #116,  2          // InterfaceMethod java/util/List.get:(I)Ljava/lang/Object;
+     122: checkcast     #118                // class net/minecraft/core/HolderSet
+     125: invokeinterface #119,  1          // InterfaceMethod net/minecraft/core/HolderSet.iterator:()Ljava/util/Iterator;
+     130: astore        9
+     132: aload         9
+     134: invokeinterface #92,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+     139: ifeq          274
+     142: aload         9
+     144: invokeinterface #96,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+     149: checkcast     #121                // class net/minecraft/core/Holder
+     152: astore        10
+     154: new           #7                  // class com/terraformersmc/biolith/impl/feature/ResilientPlacedFeatureIndexer$IndexedFeature
+     157: dup
+     158: aload         10
+     160: iload         8
+     162: invokespecial #124                // Method com/terraformersmc/biolith/impl/feature/ResilientPlacedFeatureIndexer$IndexedFeature."<init>":(Lnet/minecraft/core/Holder;I)V
+     165: astore        11
+     167: aload_3
+     168: invokeinterface #128,  1          // InterfaceMethod com/google/common/graph/MutableGraph.nodes:()Ljava/util/Set;
+     173: aload         11
+     175: invokeinterface #133,  2          // InterfaceMethod java/util/Set.contains:(Ljava/lang/Object;)Z
+     180: ifeq          234
+     183: aload_3
+     184: aload         11
+     186: invokestatic  #139                // Method com/google/common/graph/Graphs.reachableNodes:(Lcom/google/common/graph/Graph;Ljava/lang/Object;)Ljava/util/Set;
+     189: aload         7
+     191: invokeinterface #133,  2          // InterfaceMethod java/util/Set.contains:(Ljava/lang/Object;)Z
+     196: ifeq          234
+     199: getstatic     #145                // Field com/terraformersmc/biolith/impl/Biolith.LOGGER:Lorg/slf4j/Logger;
+     202: ldc           #147                // String Dropping cycle-forming edge in biome {}: {} -> {}
+     204: iconst_3
+     205: anewarray     #4                  // class java/lang/Object
+     208: dup
+     209: iconst_0
+     210: aload         5
+     212: invokestatic  #151                // Method getEntryString:(Ljava/lang/Object;)Ljava/lang/String;
+     215: aastore
+     216: dup
+     217: iconst_1
+     218: aload         7
+     220: aastore
+     221: dup
+     222: iconst_2
+     223: aload         11
+     225: aastore
+     226: invokeinterface #157,  3          // InterfaceMethod org/slf4j/Logger.info:(Ljava/lang/String;[Ljava/lang/Object;)V
+     231: goto          267
+     234: aload_3
+     235: aload         7
+     237: aload         11
+     239: invokeinterface #161,  3          // InterfaceMethod com/google/common/graph/MutableGraph.putEdge:(Ljava/lang/Object;Ljava/lang/Object;)Z
+     244: pop
+     245: goto          267
+     248: astore        12
+     250: getstatic     #145                // Field com/terraformersmc/biolith/impl/Biolith.LOGGER:Lorg/slf4j/Logger;
+     253: ldc           #163                // String Dropping self-edge in biome {}: {}
+     255: aload         5
+     257: invokestatic  #151                // Method getEntryString:(Ljava/lang/Object;)Ljava/lang/String;
+     260: aload         11
+     262: invokeinterface #166,  4          // InterfaceMethod org/slf4j/Logger.info:(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)V
+     267: aload         11
+     269: astore        7
+     271: goto          132
+     274: iinc          8, 1
+     277: goto          101
+     280: goto          49
+     283: iload_2
+     284: anewarray     #168                // class java/util/ArrayList
+     287: astore        4
+     289: iconst_0
+     290: istore        5
+     292: iload         5
+     294: iload_2
+     295: if_icmpge     319
+     298: aload         4
+     300: iload         5
+     302: new           #168                // class java/util/ArrayList
+     305: dup
+     306: sipush        128
+     309: invokespecial #173                // Method java/util/ArrayList."<init>":(I)V
+     312: aastore
+     313: iinc          5, 1
+     316: goto          292
+     319: aload_3
+     320: invokestatic  #179                // Method com/google/common/graph/Traverser.forGraph:(Lcom/google/common/graph/SuccessorsFunction;)Lcom/google/common/graph/Traverser;
+     323: getstatic     #74                 // Field ROOT_FEATURE:Lcom/terraformersmc/biolith/impl/feature/ResilientPlacedFeatureIndexer$IndexedFeature;
+     326: invokevirtual #183                // Method com/google/common/graph/Traverser.depthFirstPostOrder:(Ljava/lang/Object;)Ljava/lang/Iterable;
+     329: aload         4
+     331: invokedynamic #203,  0            // InvokeDynamic #0:accept:([Ljava/util/List;)Ljava/util/function/Consumer;
+     336: invokeinterface #209,  2          // InterfaceMethod java/lang/Iterable.forEach:(Ljava/util/function/Consumer;)V
+     341: invokestatic  #213                // Method com/google/common/collect/ImmutableList.builder:()Lcom/google/common/collect/ImmutableList$Builder;
+     344: astore        5
+     346: iconst_0
+     347: istore        6
+     349: iload         6
+     351: iload_2
+     352: if_icmpge     387
+     355: aload         4
+     357: iload         6
+     359: aaload
+     360: invokestatic  #219                // Method java/util/Collections.reverse:(Ljava/util/List;)V
+     363: aload         5
+     365: new           #15                 // class net/minecraft/world/level/biome/FeatureSorter$StepFeatureData
+     368: dup
+     369: aload         4
+     371: iload         6
+     373: aaload
+     374: invokespecial #221                // Method net/minecraft/world/level/biome/FeatureSorter$StepFeatureData."<init>":(Ljava/util/List;)V
+     377: invokevirtual #225                // Method com/google/common/collect/ImmutableList$Builder.add:(Ljava/lang/Object;)Lcom/google/common/collect/ImmutableList$Builder;
+     380: pop
+     381: iinc          6, 1
+     384: goto          349
+     387: aload         5
+     389: invokevirtual #228                // Method com/google/common/collect/ImmutableList$Builder.build:()Lcom/google/common/collect/ImmutableList;
+     392: areturn
+    Exception table:
+       from    to  target type
+         234   245   248   Class java/lang/IllegalArgumentException
+
+  private static <T> java.lang.String getEntryString(T);
+    Code:
+       0: aload_0
+       1: instanceof    #121                // class net/minecraft/core/Holder
+       4: ifeq          19
+       7: aload_0
+       8: checkcast     #121                // class net/minecraft/core/Holder
+      11: astore_1
+      12: aload_1
+      13: invokeinterface #261,  1          // InterfaceMethod net/minecraft/core/Holder.getRegisteredName:()Ljava/lang/String;
+      18: areturn
+      19: aload_0
+      20: invokevirtual #264                // Method java/lang/Object.toString:()Ljava/lang/String;
+      23: areturn
+
+  private static void lambda$collectIndexedFeatures$0(java.util.List[], com.terraformersmc.biolith.impl.feature.ResilientPlacedFeatureIndexer$IndexedFeature);
+    Code:
+       0: aload_1
+       1: getfield      #269                // Field com/terraformersmc/biolith/impl/feature/ResilientPlacedFeatureIndexer$IndexedFeature.step:I
+       4: iflt          31
+       7: aload_0
+       8: aload_1
+       9: getfield      #269                // Field com/terraformersmc/biolith/impl/feature/ResilientPlacedFeatureIndexer$IndexedFeature.step:I
+      12: aaload
+      13: aload_1
+      14: getfield      #271                // Field com/terraformersmc/biolith/impl/feature/ResilientPlacedFeatureIndexer$IndexedFeature.featureEntry:Lnet/minecraft/core/Holder;
+      17: invokeinterface #274,  1          // InterfaceMethod net/minecraft/core/Holder.value:()Ljava/lang/Object;
+      22: checkcast     #276                // class net/minecraft/world/level/levelgen/placement/PlacedFeature
+      25: invokeinterface #278,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+      30: pop
+      31: return
+
+  static {};
+    Code:
+       0: new           #7                  // class com/terraformersmc/biolith/impl/feature/ResilientPlacedFeatureIndexer$IndexedFeature
+       3: dup
+       4: new           #276                // class net/minecraft/world/level/levelgen/placement/PlacedFeature
+       7: dup
+       8: aconst_null
+       9: aconst_null
+      10: invokespecial #282                // Method net/minecraft/world/level/levelgen/placement/PlacedFeature."<init>":(Lnet/minecraft/core/Holder;Ljava/util/List;)V
+      13: invokestatic  #286                // InterfaceMethod net/minecraft/core/Holder.direct:(Ljava/lang/Object;)Lnet/minecraft/core/Holder;
+      16: iconst_m1
+      17: invokespecial #124                // Method com/terraformersmc/biolith/impl/feature/ResilientPlacedFeatureIndexer$IndexedFeature."<init>":(Lnet/minecraft/core/Holder;I)V
+      20: putstatic     #74                 // Field ROOT_FEATURE:Lcom/terraformersmc/biolith/impl/feature/ResilientPlacedFeatureIndexer$IndexedFeature;
+      23: return
+}

@@ -1,0 +1,106 @@
+Vamos ajustar primeiro no Blockbench. Salvar estes arquivos não muda o seu modpack.
+
+Abra um destes oito arquivos da pasta blockbench:
+
+01_Espada_uma_mao.bbmodel — espada comum: jogador com diamante e oponente com ferro.
+02_Espada_duas_maos.bbmodel — katana de diamante, reconhecida pelo Better Combat como arma de duas mãos.
+03_Espada_grande.bbmodel — espada grande / claymore.
+04_Espada_pesada.bbmodel — espada pesada, usando a Brimstone Claymore como exemplo.
+05_Rapieira.bbmodel — espada fina de esgrima.
+06_Martelo.bbmodel — martelo grande, com a escala nativa de 0,85. Ele tem bloqueio/parry, mas não entra na disputa de espadas.
+07_Arcanethyst_referencia.bbmodel — referência visual da Arcanethyst; não é aplicada pelo exportador.
+08_Soco_no_chao.bbmodel — poses de punho para o salto e o soco no chão; mãos de referência, sem disputa de espadas. Luvas e cestus compatíveis mantêm os modelos do mod de origem.
+
+Abra o .bbmodel. O arquivo .arcanum.json ao lado é o mapa que mantém os nomes e os ossos ligados ao mod; preserve-o.
+
+1. Escolha a pose
+
+No topo do Blockbench, entre em Animate / Animar. Na lista de animações, selecione a pose pelo nome:
+
+• CRUZAMENTO — ajustar os dois: o momento em que as armas se encontram.
+• REPOUSO — como segura a arma: posição quando o personagem está parado.
+• BLOQUEIO / PARRY — referência: serve para desenhar e comparar; ainda não é aplicada pelo exportador.
+• RECUO — perde a disputa: reação de quem perdeu.
+• CARREGAR SALTO: preparação do salto.
+• SUBIDA — arma levantada: pose durante a subida.
+• MERGULHO — ataque para baixo: golpe descendente.
+• POUSO — fim do impacto: finalização do golpe.
+
+Os arquivos do martelo e do soco não têm a animação de cruzamento/disputa.
+
+2. Ajuste o jogador e o oponente
+
+Na árvore do modelo, A • JOGADOR é um personagem e B • OPONENTE é o outro.
+Expanda o personagem desejado e escolha uma parte:
+
+• main_arm: braço que segura a arma.
+• support_arm: braço de apoio, ou braço livre na espada de uma mão.
+• body: tronco.
+• head: cabeça; mover sem girar mantém o olhar normal do jogo.
+• right_leg / left_leg: pernas.
+• ARMA • mover e girar pelo cabo: posição e direção da arma.
+
+Comece com a linha do tempo em 0. Use as ferramentas de girar e mover para compor a pose.
+Para criar movimento, coloque outros quadros na linha do tempo e ajuste a pose nesses momentos.
+Use interpolação Linear. O comprimento da animação deve incluir todos os seus quadros.
+Uma pose com um único quadro no tempo 0 já funciona: ela fica mantida durante o cruzamento. Não é preciso desenhar uma sequência inteira para aproveitar esse ajuste.
+
+No cruzamento, ajuste A e B até as lâminas realmente se encontrarem. Confira pela frente, pelo lado e por cima.
+Deixe espaço entre os corpos e procure uma posição confortável para os braços; não é preciso colocar a mão livre no cabo de uma espada comum.
+Nas outras fases, ajuste principalmente A: o exportador usa essa pose para ambos os personagens. A pose separada de B só vai ao jogo no cruzamento.
+
+Para mexer na arma, selecione o grupo ARMA • mover e girar pelo cabo.
+Se você já girou ou moveu o filho Visual da arma (preservar proporções), esses ajustes também são aproveitados: o conversor junta o movimento com o da arma, preservando a pose salva. Não precisa refazer o seu desenho.
+Preserve as proporções dos cubos e as texturas. A cabeça também pode receber posição e rotação; quando não foi editada, continua acompanhando o olhar normal do personagem.
+O jogo continua usando seus modelos e suas texturas nativos: este projeto transfere poses, não substitui a geometria da arma ou do jogador.
+No martelo 3D, você já pode ajustar braços, tronco e pernas para o jogo. A orientação e a posição do cabo da própria arma ainda ficam com a renderização nativa; editar esses dois pontos na cena não significa que serão aplicados ao martelo no jogo nesta versão.
+Na cena 08, ajuste os braços e as mãos do personagem. Ela não tem os grupos de arma: o exportador não cria uma lâmina nem troca o modelo de uma luva ou cestus.
+Em primeira pessoa, a posição das mãos ainda usa o ajuste próprio do mod: este exportador não cria os canais main_grip e support_grip. A direção da lâmina das armas planas pode ser transferida, mas a pose vista em terceira pessoa no editor não garante uma reprodução idêntica na câmera em primeira pessoa.
+Não renomeie os arquivos, não apague os grupos e não duplique animações por enquanto; o mapa de exportação depende dessas ligações.
+
+3. Distância entre os personagens
+
+16 unidades do editor correspondem a 1 bloco do Minecraft.
+A cena começa com 32 unidades entre os centros de A e B: são 2 blocos, como personagem — bloco do encontro — personagem.
+
+Você pode mover os grupos completos A e B para mostrar o espaço que gostaria de ter.
+Essa distância fica registrada para revisão. Ela não é enviada ao jogo pelo resource pack e não muda o alcance das armas.
+A distância física precisa ser ajustada e validada no servidor separadamente.
+
+4. Salve e continue desenhando
+
+Use Ctrl+S para salvar o .bbmodel. Pode fechar e abrir de novo para continuar.
+Por enquanto, basta salvar as cenas. Não precisa exportar um modelo Java nem mexer nos arquivos da instância Aetherfall 2.0.
+O cruzamento ainda está em ajuste visual; os testes da mecânica não significam que a pose final já foi aprovada.
+
+5. Exporte somente depois de gostar do resultado
+
+O conversor preparado para estas cenas é export_blockbench_poses.py, nesta pasta authoring.
+Ele lê as cenas salvas e cria o resource pack em:
+
+exported\Arcanum-Combat-Poses
+
+Também cria exported\spacing-review.json com as distâncias e as poses que são apenas referência.
+Para quem for fazer a exportação, o comando nesta pasta é:
+
+python export_blockbench_poses.py
+
+Para apenas conferir os arquivos, sem gerar uma nova exportação:
+
+python export_blockbench_poses.py --check
+
+O conversor não instala nem ativa o pack. Depois de revisar e testar uma exportação, o pack poderá ser colocado e ativado na instância de teste.
+Com a versão do mod que lê essas poses e o pack já ativado, F3+T recarrega os ajustes sem recompilar o mod.
+O modpack principal ainda usa o Arcanum original. A ponte com o Blockbench já recebeu testes de código e um teste separado de leitura da pose de espada no jogo. O resultado visual ainda está em revisão; cada nova exportação precisa ser conferida no jogo.
+
+O que esta primeira versão aceita
+
+• Rotações e movimentos dos braços, tronco, pernas e cabeça; direção e posição do cabo das armas planas suportadas, incluindo ajustes no filho visual da arma. O martelo 3D mantém a transformação nativa da arma.
+• Quadros com valores numéricos e interpolação Linear; o movimento é amostrado a 20 quadros por segundo, preservando também os tempos dos quadros originais.
+• Movimentos das partes de até 16 unidades por eixo em relação ao ponto original; a posição absoluta do cabo pode ficar até 64 unidades por eixo no referencial do modelo.
+• Animações de até 120 segundos e até 4096 quadros exportados por pose; no máximo 64 poses no pack.
+
+Escala, expressões/Molang, curvas Bezier/Catmull-Rom, rotação global/quaternion, efeitos na linha do tempo e animações de partes sem ligação com o jogo não são exportados.
+Se houver um ajuste incompatível, o exportador para na conferência, antes de alterar a exportação anterior; ele não finge aplicar um ajuste que não entende.
+As poses BLOQUEIO / PARRY e toda a cena 07_Arcanethyst_referencia ficam apenas no relatório de referência.
+Texturas, cubos e materiais da cena são uma ajuda visual para desenhar; não são copiados para o modpack por este conversor.

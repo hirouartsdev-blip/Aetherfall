@@ -1,0 +1,115 @@
+{
+  "source": "C:\\Users\\Alan\\curseforge\\minecraft\\Instances\\Aetherfall 2.0",
+  "physical_destination": "C:\\Users\\Alan\\curseforge\\minecraft\\Instances\\Aetherfall - JJThunder",
+  "profile_path": "C:\\Users\\Alan\\curseforge\\minecraft\\Instances\\Aetherfall - JJThunder",
+  "profile_name": "Aetherfall - JJThunder",
+  "profile_guid": "b8bcdde0-dc71-4585-b430-76aa339268ff",
+  "retained_mod_count": 234,
+  "copied_folders": [
+    "config",
+    "defaultconfigs",
+    "resourcepacks",
+    "shaderpacks",
+    "cosmetics",
+    "data",
+    "datapacks",
+    "moonlight-global-datapacks",
+    "patchouli_books",
+    "trees",
+    "armourers_workshop",
+    "schematics"
+  ],
+  "existing_worlds_copied": false,
+  "shared_mod_files": false,
+  "source_instance_modified": false,
+  "stage": "Unified content installed; full client visual test pending",
+  "terrain_package": "aetherfall-unified-world-1.21.1-0.2.1.jar",
+  "terrain_package_sha256": "7c3a91411cad73c36a48aa61baae62220c4a40621542c446fafd4f599afd8965",
+  "terrain_package_version": "Unified World 0.2.1; climate-cell cache performance patch",
+  "launcher_registered": true,
+  "original_launcher_profiles_preserved": true,
+  "ui_verification": "Windows capture unavailable; file registration verified",
+  "vanilla_registry_and_terrain_probe": "passed",
+  "full_modded_client_visual_test": "pending",
+  "visual_snapshot": {
+    "captured_at": "2026-10-16T19:58:26-03:00",
+    "active_shader": "GhibliMeadow-Shader-0.1.1-mc1.21.1.zip",
+    "shaders_enabled": "true"
+  },
+  "initial_terrain_package": "aetherfall-jjthunder-0.9-local-port-1.21.1-0.1.0.jar",
+  "initial_removed_files": [
+    {
+      "file": "BiomesOPlenty-neoforge-1.21.1-21.1.0.14.jar",
+      "mod_ids": [
+        "biomesoplenty"
+      ],
+      "reason": "Overworld biome generator or required integration"
+    },
+    {
+      "file": "dtbop-3.4.0.jar",
+      "mod_ids": [
+        "dtbop"
+      ],
+      "reason": "Overworld biome generator or required integration"
+    },
+    {
+      "file": "dtru-1.1.2.jar",
+      "mod_ids": [
+        "dtru"
+      ],
+      "reason": "Overworld biome generator or required integration"
+    },
+    {
+      "file": "dtterralith-1.3.0.jar",
+      "mod_ids": [
+        "dtterralith"
+      ],
+      "reason": "Overworld biome generator or required integration"
+    },
+    {
+      "file": "Dynamic Trees for Nature's Spirit-1.21.1-neoforge-1.3.jar",
+      "mod_ids": [
+        "dtnatures_spirit"
+      ],
+      "reason": "Overworld biome generator or required integration"
+    },
+    {
+      "file": "natures_spirit-2.2.5-1.21.1.jar",
+      "mod_ids": [
+        "natures_spirit"
+      ],
+      "reason": "Overworld biome generator or required integration"
+    },
+    {
+      "file": "regions-unexplored-0.6.2-neoforge-21.1.jar",
+      "mod_ids": [
+        "regions_unexplored"
+      ],
+      "reason": "Overworld biome generator or required integration"
+    },
+    {
+      "file": "Terralith_1.21.x_v2.6.2.jar",
+      "mod_ids": [
+        "terralith"
+      ],
+      "reason": "Overworld biome generator or required integration"
+    }
+  ],
+  "incorporated_mod_ids": [
+    "biomesoplenty",
+    "terralith",
+    "regions_unexplored",
+    "natures_spirit",
+    "dynamictrees",
+    "dynamictreesplus",
+    "densetrees",
+    "dense_dynamictrees",
+    "dtbop",
+    "dtru",
+    "dtterralith",
+    "dtnatures_spirit",
+    "dtquark",
+    "aetherfall_jjthunder"
+  ],
+  "current_verification": "unified-biomes/installation.json"
+}

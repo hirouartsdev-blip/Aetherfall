@@ -1,0 +1,98 @@
+{
+  "dateLocal": "2026-10-11",
+  "status": "FROZEN_FOR_INTEGRATION",
+  "branch": "codex/irons-grimoire-ui",
+  "baselineCommit": "3112303",
+  "worktree": "D:\\ALTERAÇÕES DE MODS\\mine magic\\arcanum-irons-grimoire-ui",
+  "modId": "arcanum",
+  "pilotSpell": "arcanum:fireball",
+  "productionFiles": [
+    {
+      "path": "src/main/java/dev/arcanum/irons/client/grimoire/ArcanumGrimoireScreen.java",
+      "sha256": "6A2F84DF132A5D69B9F799AD5086D767327F277ED93197470CB1B743186BCD0C"
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/client/grimoire/GrimoireClientEntry.java",
+      "sha256": "A090C42F99B88CB82819E00273A31ECE5F0423C2CBF72992A2142489BDDEC05B"
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/client/grimoire/GrimoireUiSession.java",
+      "sha256": "4A2F30D09EFCA2081C6E156B9F76B3DBAEA7D7420B170152A605CD43B4EB1788"
+    }
+  ],
+  "integration": {
+    "destination": "arcanum-irons-core",
+    "copyOnly": "Three client/grimoire Java files listed above; never copy scaffold, compile-contracts, dependencies or the review JAR",
+    "clientRegistration": "GrimoireClientEntry.register(modBus) once, exclusively inside root CLIENT initialization",
+    "bookAction": "Client-side Shift + right click calls GrimoireClientEntry.open(); root owns item and its validation",
+    "optionalKey": "Editar grimório Arcanum starts UNBOUND; player may assign a key in Controls",
+    "backend": "TuningBackend.register(modBus) is owned by backend/root; UI installs TuningNetwork.CLIENT_STATE during FMLClientSetup"
+  },
+  "contract": {
+    "version": "backend v1.1",
+    "dto": "TuningStatePayload: requestId/status/reason/sessionToken/bookId/revision/selectedSpell/pages",
+    "pages": "One page for each spell actually contained in the server-resolved book; unsupported spells read-only",
+    "controls": "Only descriptors from backend. Current Fireball: size/speed/range; multipliers default1, bounds0.5–2/0.5–2/0.5–3, step0.1",
+    "cost": "Displays quotedCost from server; no formula or client-supplied price",
+    "editorBook": "Backend prioritizes own Arcanum main-hand book, off-hand book, then Curios slot0; UI never resolves or mutates an ItemStack",
+    "castingBook": "Separate backend/cast authority: equipped Curios0. UI does not cast",
+    "lifecycle": "One PREVIEW or SAVE in flight per session; four-tick edit debounce; save on change/page switch/close; session persists after Screen.removed until final SAVE acknowledgement; reopens only after flush",
+    "feedback": "OPEN shows Ajustes do grimório; only SAVED acknowledgement shows Salvo no grimório; failures never claim persisted",
+    "revision": "SAVE response advances canonical revision; later draft is preserved even when it returned to a previously saved value",
+    "resize": "Drafts belong to session, not widgets; resize recomputes layout",
+    "worldChange": "Closes UI and discards pending old-world session; no requests survive connection/world change",
+    "timeout": "200 client ticks without reply yields explicit unconfirmed status"
+  },
+  "resources": [
+    "irons_spellbooks:textures/gui/inscription_table.png (runtime nine-slice, excludes native scroll slot)",
+    "SpellRegistry.getSpell(spellId).getSpellIconResource() (runtime, accepts root icon alias)",
+    "irons_spellbooks:textures/gui/spell_icons/fireball.png (runtime fallback only for arcanum:fireball)",
+    "minecraft:widget/page_forward / page_backward via vanilla PageButton",
+    "Vanilla Items.BOOK icon fallback; own GuiGraphics circle and parchment fill when resource is missing"
+  ],
+  "ownRendering": [
+    "Portrait parchment panel and circular spell icon",
+    "Vertical parameter rows with bounds tooltips and scroll for longer descriptor lists",
+    "Fixed cost/ack feedback footer; no global blur/settings change"
+  ],
+  "validation": {
+    "compileJava": "PASS",
+    "jar": "PASS",
+    "command": "scripts/Build.ps1 -Tasks compileJava,jar,--offline",
+    "elapsedSeconds": 54,
+    "compileContracts": "Separate source set, excluded from JAR. Snapshot source hashes in COMPILE_CONTRACT_SNAPSHOT.json",
+    "frozenApi": "TuningNetwork and TuningStatePayload source hashes match final backend-v1.1 delivery. Request record added constructor validation; fields/public signatures unchanged and UI imports neither request implementation nor service internals",
+    "sourceReview": "ACK overwrite and stale-preview races corrected by read-only review; not a test execution",
+    "jarContents": "Five UI classes plus META-INF/MANIFEST.MF only; no backend classes or copied mod assets",
+    "unitTestsRun": false,
+    "minecraftLaunched": false,
+    "screenshotsCaptured": false,
+    "visualValidatedInGame": false,
+    "installedByThisFront": false
+  },
+  "reviewArtifact": {
+    "path": "D:\\ALTERAÇÕES DE MODS\\mine magic\\arcanum-irons-grimoire-ui\\build\\libs\\arcanum_irons_grimoire_ui_review-1.21.1-ui-review.jar",
+    "sha256": "98E85C1C104ED154627EFA038F60A915DA254F0E84679501B512EB02121929C9",
+    "bytes": 22931,
+    "purpose": "Compile proof only; not an installable addon"
+  },
+  "limitations": [
+    "Runtime appearance, native-book interaction and reopen persistence still require manual Minecraft testing",
+    "No shaders, multiplayer or dedicated-server startup were exercised",
+    "Editor is a new UI; the native Iron tutorial and lectern pages are read-only references",
+    "An expired/changed book or rejection during casting requires reopening; no silent retry or overwriting another book",
+    "Visual content and text may need adjustment after actual GUI-scale review",
+    "Nature Bows are a separate concept, excluded from this pilot integration"
+  ],
+  "manualTest": [
+    "After root integrates the Iron-only package: /arcanum testar fireball; use the actual supplied Arcanum grimoire",
+    "Hold its own book and Shift + right click: see Bola de Fogo and Tamanho/Velocidade/Alcance, defaults1×",
+    "Change each parameter; wait for a fresh mana quote and Salvo no grimório; never treat PREVIEW as persistence",
+    "Change quickly B→A while requests are in flight; the final displayed and reopened values must be A",
+    "Close immediately after a change, reopen, and confirm final values; test two independently created books with different adjustments",
+    "Resize or change GUI scale: keep draft/page, navigate all real spells, scroll if needed, keep cost and feedback visible",
+    "A spell without supported descriptors must be read-only with no orphan +/− buttons",
+    "Check runtime icons/paper and reload resources; missing asset must use BOOK/own parchment rather than magenta",
+    "Equip intended book in Curios to cast through native Iron controls; server/cast owners verify cost and effective size/speed/range"
+  ]
+}

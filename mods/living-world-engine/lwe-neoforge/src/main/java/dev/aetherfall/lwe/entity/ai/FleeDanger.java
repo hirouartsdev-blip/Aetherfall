@@ -51,8 +51,15 @@ public class FleeDanger extends ExtendedBehaviour<CivilianBody> {
         danger = BrainUtils.getMemory(body, MemoryModuleType.HURT_BY_ENTITY);
         if (danger != null && danger.isAlive()) return true;
         if (seen == null) return false;
-        danger = seen.findClosest(e -> body.isThreat(e) && e.distanceToSqr(body) < DANGER_RADIUS_SQR).orElse(null);
+        // Fera grande (dragão, ciclope...): foge de mais longe.
+        danger = seen.findClosest(e -> body.isThreat(e) && e.distanceToSqr(body) < radiusSqr(e)).orElse(null);
         return danger != null;
+    }
+
+    private static final double BEAST_RADIUS_SQR = 24 * 24;
+
+    private static double radiusSqr(LivingEntity e) {
+        return e != null && dev.aetherfall.lwe.beast.Beasts.family(e).isPresent() ? BEAST_RADIUS_SQR : DANGER_RADIUS_SQR;
     }
 
     @Override
@@ -66,7 +73,7 @@ public class FleeDanger extends ExtendedBehaviour<CivilianBody> {
     }
 
     private void flee(CivilianBody body) {
-        Vec3 away = DefaultRandomPos.getPosAway(body, danger instanceof Creeper ? 16 : 12, 6, danger.position());
+        Vec3 away = DefaultRandomPos.getPosAway(body, danger instanceof Creeper ? 16 : radiusSqr(danger) > DANGER_RADIUS_SQR ? 24 : 12, 6, danger.position());
         if (away == null) {
             // Sem ponto aleatório válido (área pequena ou cercada): corre em linha reta para longe.
             Vec3 dir = body.position().subtract(danger.position()).multiply(1, 0, 1);
@@ -78,7 +85,7 @@ public class FleeDanger extends ExtendedBehaviour<CivilianBody> {
 
     @Override
     protected boolean shouldKeepRunning(CivilianBody body) {
-        double r = danger instanceof Creeper ? CREEPER_RADIUS_SQR : DANGER_RADIUS_SQR;
+        double r = danger instanceof Creeper ? CREEPER_RADIUS_SQR : radiusSqr(danger);
         return danger != null && danger.isAlive() && danger.distanceToSqr(body) < r * 2;
     }
 

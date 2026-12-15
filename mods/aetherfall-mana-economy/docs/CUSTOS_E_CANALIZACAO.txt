@@ -1,0 +1,61 @@
+CUSTOS DAS MAGIAS — AETHERFALL MANA ECONOMY 0.1.0
+
+Auditoria em ambiente separado. Nenhuma dependência nem configuração do perfil original foi modificada por este trabalho.
+
+VERSÕES E COBERTURA
+Minecraft 1.21.1, NeoForge 21.1.259, Iron's Spells 3.16.3, Arcanum 0.4.18.
+O registro real do servidor com as dependências instaladas contém 220 magias registradas, das quais 219 estão habilitadas: 111 Iron's, 69 SomakeSpells, 12 Chronomancy, 11 ISS Sable Additions, oito IronSable, sete Wind Spellbooks, uma Crystal Chronicles e uma Arcane Ward. Cloud of Regeneration é registrada por Iron's, mas seu DefaultConfig a marca como deprecated; ela permanece desabilitada e consta na auditoria para cobertura completa.
+O mod não modifica os limites de nível ou as regras de aprendizado do perfil. A tabela registra os limites ativos e também os níveis originais das dependências para permitir revisão: 1.353 combinações de magia/nível. A configuração ativa é exportada após a sincronização nativa de datapacks/configurações, como em um login real; valores de fallback lidos antes dessa etapa não devem ser interpretados como restrições do perfil.
+
+ARQUIVOS PARA REVISÃO
+- audit/tabela-custos-nivel-1.csv: 220 linhas, permitindo uma comparação direta do primeiro nível de cada magia.
+- audit/tabela-custos-magias.csv: 1.353 linhas, incluindo os níveis originais e os limites de nível ativos em colunas separadas.
+- audit/proposed-spell-costs.json: justificativas individuais, evidência de efeito, classes, tipos e notas.
+- audit/runtime-spells-baseline.json: custos e tipos lidos dos objetos reais registrados, antes do novo balanceamento.
+- audit/spell-cost-overrides.json: matriz usada pelo novo mod, id -> custo em cada nível.
+- audit/catalogue-validation.json: resultado de validação estática de cobertura e consistência. Esse relatório não substitui os testes reais de conjuração.
+- audit/runtime-spell-cost-tests.json, quando presente: resultados reais de cotação, pagamento, canalização e recast no servidor de teste.
+- audit/runtime-spell-effects.json, quando presente: valores numéricos de getters nativos no nível 1, com jogador sem equipamentos. Unidades devem ser interpretadas pela classe original; não confundir duração do lançamento com duração do efeito.
+
+COMO OS CUSTOS FORAM ESCOLHIDOS
+Os identificadores têm propostas explícitas; não foi aplicado um percentual universal nem uma classificação cega por raridade. Foram considerados dano direto, quantidade de projéteis/invocações, área, controle de movimento, persistência, cura e utilidade de exploração. As faixas de referência são 2/3/5 para ataques simples, 10/20 para efeitos fortes e até 50 de base para efeitos excepcionais. Há valores intermediários em níveis superiores para crescimento gradual.
+Todas as 219 magias que tinham custo positivo ficam mais baratas em todos os níveis auditados. A transferência de mana mantém taxa de conjuração zero e cobra somente o saldo efetivamente doado. A calibração individual é revisável; os valores não representam aprovação individual do jogador para cada magia.
+Exemplos de nível 1: Firebolt 10 -> 2; Fireball 60 -> 10; Heal 30 -> 5; Greater Heal 100 -> 20; Black Hole 300 -> 50; The World Stop 1.200 -> 50; Portal 200 -> 20; Spectral Hammer 15 -> 5.
+Spectral Hammer é mineração em volume, não um golpe de combate. Ice Tomb protege/cura o próprio conjurador enquanto o imobiliza. A proposta reflete as funções reais, além do nome exibido.
+
+CANAIS: CUSTO INICIAL E AO LONGO DO TEMPO
+Há 22 magias CONTINUOUS registradas, incluindo a transferência do altar e a Cloud of Regeneration desabilitada. Entre as 219 habilitadas, há 21 canais, dos quais 20 possuem custo de magia e um transfere mana. Iron's executa uma cobrança por pulso a cada dez ticks. Não é cobrada uma tarifa de início adicional: o primeiro pulso custa como os demais.
+Exemplo: Fire Breath 5 -> 2 por pulso, equivalendo a quatro pontos por segundo em 20 TPS. Manter três segundos completos com seis pulsos custa 12; cancelar evita os pulsos futuros. O instante exato do primeiro/último pulso segue o comportamento nativo, inclusive o pulso final.
+A tabela explicita custo por pulso, intervalo e taxa nominal em 20 TPS. A 10 TPS os efeitos e cobranças por pulso ficam mais lentos juntos; a regeneração continua calculada pelo tempo real, sem depender dos TPS.
+Não se presumiu canalização pelo nome: Temporal Stasis Beam é INSTANT; Sea Serpent Jet é LONG; Arcane Burner é INSTANT; Maelstrom é INSTANT. Thunder Cloud, Comforting Lullaby e Kinetic Barrier são CONTINUOUS nas versões instaladas.
+O custo do feitiço NÃO é descontado por um segundo sistema: o lançamento, os eventos e o desconto continuam sendo feitos por Iron's.
+
+INTEGRAÇÃO COM ARCANUM E OUTROS MODIFICADORES
+A base individual substitui o valor original em getManaCost. O multiplicador configurado mana_cost_multiplier continua aplicado; o resultado é arredondado para cima para impedir um custo positivo fracionado de virar gratuito.
+O Arcanum continua calculando o preço dos ajustes de tamanho, força, duração, quantidade e alcance no grimório. Uma cotação de lançamento já congelada no IronManaCostContext prevalece sobre a base. A cotação de base permanece no snapshot. Após os listeners do servidor aprovarem SpellOnCastEvent, o pagamento usa o preço final não negativo desse evento, sem alterar a identidade/revisão/parâmetros do snapshot ou descontar novamente. Os guardas de pagamento continuam verificando exatamente o saldo esperado para esse preço final.
+Exemplo real do cálculo: Fireball de base 10 com tamanho 2x, velocidade 1x e alcance 1x custa 25 pelo cálculo nativo do Arcanum. O teto de 50 refere-se à proposta de base; ampliar o efeito pelo editor ou por um modificador de outro mod pode elevar o custo final acima disso.
+Eventos SpellOnCastEvent permanecem ativos e são autoritativos no servidor. A habilidade ou equipamento que altera esse evento altera uma única cobrança. O novo mod não redefine o evento depois dos outros mods. A ponte não confia em valores de preço enviados pelo cliente. Ela aceita o preço final do evento do servidor; não existe uma lista de multiplicadores privados que substitua a decisão dos mods instalados. Custos finais negativos ou acima do saldo disponível cancelam antes de retirar mana ou aplicar o efeito, evitando a cobrança parcial que Iron's faria ao limitar o saldo a zero.
+Cinco classes de Chronomancy possuem getManaCost próprio e ignoram o método da classe-base: AcceleratedZoneSpell, TimeDilationFieldSpell, RewindSpell, TemporalStasisBeamSpell e TimePiercingNeedleSpell. Os cinco têm integração específica.
+Recasts adicionais que Iron's oferece sem outro pagamento permanecem gratuitos. Pergaminhos mantêm a regra nativa de não consumir a reserva pessoal; continuam consumindo o item conforme o mod original. Armas que consomem mana seguem SWORDS_CONSUME_MANA. Este projeto não altera loot de pergaminhos.
+
+GANHOS E CONSUMOS QUE EXIGIRAM DIFERENCIAÇÃO
+Gluttony transforma alimento em mana pelo listener GluttonyEffect.finishEating; não é regeneração natural. A conversão foi suspensa especificamente porque o usuário não definiu bônus extra por comer. A magia fica indisponível por padrão, sem cobrar seu custo. A tabela mantém uma proposta revisável de cinco pontos caso outra decisão seja tomada. Comer ainda pode completar a fome e ativar o multiplicador online de 1,5x, sem crédito instantâneo adicional.
+Hourglass of Focus, de Chronomancy, originalmente enche a mana após cem ticks parado no chão. Isso não equivale a oito horas reais. A integração deve suprimir somente essa recarga, preservando o restante de ChronoCurioEvents.onPlayerTick, que também administra dívidas de dano e regras de sobrevivência.
+Prismatic School Ring debita 50 mana ao trocar escola: consumo utilitário próprio do item, mantido, fora da tabela de magias.
+Geminated Ring multiplica o custo no evento por três para produzir seu eco; Book of Time Management pode acelerar canais e multiplicar o custo por dois. Esses preços continuam nas suas rotas nativas.
+Red Echo inicia a mana do próprio mob; não é recuperação pessoal de jogador e permanece original.
+O desconto de mana de Iron's Apothic em ChangeManaEvent continua funcionando nas conjurações comuns, inclusive canais SWORD. Dentro de um lançamento do Arcanum com preço congelado, esse desconto posterior é suprimido de forma específica para preservar o contrato de pagamento exato; o custo já aprovado em SpellOnCastEvent prevalece. O mesmo desconto não reduz depósitos no altar, evitando criar mana no banco. Essa é uma diferença de compatibilidade explícita: o item ainda tem suas demais propriedades e o desconto funciona fora desses contratos.
+Comandos administrativos, reembolsos e pagamentos aprovados não recebem um redutor genérico.
+
+DECISÕES JÁ CONFIRMADAS PELO USUÁRIO
+A recuperação offline usa a taxa normal, sem bônus de fome. Os valores de poções 2/4/6/8 foram aprovados. A recuperação normal de oito horas, o bônus online de fome cheia e o descanso válido estão descritos na documentação geral do mod.
+A capacidade e o consumo existentes da barreira permanecem originais. A transferência usa apenas a reserva real disponível e o espaço livre no altar; a taxa nativa de doação por pulso não foi inventada por este balanceamento.
+
+CONFIGURAÇÃO E REVERSÃO DOS CUSTOS
+O padrão fica no recurso data/aetherfall_mana/spell_costs.json dentro do JAR. Para mudar propostas sem modificar dependências, copie audit/spell-cost-overrides.json para config/aetherfall-mana-costs.json em uma instalação de teste e edite somente os identificadores desejados. Um arquivo esparso com schemaVersion=1 e objeto spells é aceito; cada lista representa os níveis a partir de 1. Níveis superiores ao último listado mantêm o último valor. O arquivo é lido ao iniciar o jogo/servidor.
+A transferência arcane_ward:mana_transfer permanece com taxa zero mesmo diante de uma configuração divergente, para não introduzir desconto duplicado.
+Sem o JAR de integração, as dependências voltam aos seus próprios custos. Preserve backups completos do mundo e dos dados de mana para reverter o conjunto da economia; remover só a tabela não reverte a regeneração persistida.
+
+FONTES LOCAIS E LIMITES
+Os custos atuais vêm do registro real exportado, não de suposições pelo nome. O código-base disponível está em references/irons-spells-n-spellbooks-1.21; o Arcanum disponível está em arcanum-irons-next-integration e o Arcane Ward em arcane-ward-restrictions-release. Os addons sem fontes completos foram auditados a partir das classes dos JARs instalados; os nomes e a origem por classe estão em audit/spell-class-sources.json. Não se modificam esses JARs.
+Novas magias não presentes entre os 220 identificadores mantêm o custo nativo até serem auditadas. Regenerações futuras adicionadas por novos mods precisam de revisão específica; o mod não bloqueia todo aumento de mana indiscriminadamente.

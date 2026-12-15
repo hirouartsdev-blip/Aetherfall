@@ -1,0 +1,110 @@
+Compiled from "InfernalSorcererArmorItem.java"
+public class io.redspace.ironsspellbooks.item.armor.InfernalSorcererArmorItem extends io.redspace.ironsspellbooks.item.armor.ImbuableChestplateArmorItem {
+  public static final int COOLDOWN_TICKS;
+
+  public io.redspace.ironsspellbooks.item.armor.InfernalSorcererArmorItem(net.minecraft.world.item.ArmorItem$Type, net.minecraft.world.item.Item$Properties);
+    Code:
+       0: aload_0
+       1: getstatic     #1                  // Field io/redspace/ironsspellbooks/registries/ArmorMaterialRegistry.INFERNAL_SORCERER:Lnet/neoforged/neoforge/registries/DeferredHolder;
+       4: aload_1
+       5: aload_2
+       6: iconst_2
+       7: anewarray     #7                  // class io/redspace/ironsspellbooks/item/weapons/AttributeContainer
+      10: dup
+      11: iconst_0
+      12: new           #7                  // class io/redspace/ironsspellbooks/item/weapons/AttributeContainer
+      15: dup
+      16: getstatic     #9                  // Field io/redspace/ironsspellbooks/api/registry/AttributeRegistry.MAX_MANA:Lnet/neoforged/neoforge/registries/DeferredHolder;
+      19: ldc2_w        #14                 // double 150.0d
+      22: getstatic     #16                 // Field net/minecraft/world/entity/ai/attributes/AttributeModifier$Operation.ADD_VALUE:Lnet/minecraft/world/entity/ai/attributes/AttributeModifier$Operation;
+      25: invokespecial #22                 // Method io/redspace/ironsspellbooks/item/weapons/AttributeContainer."<init>":(Lnet/minecraft/core/Holder;DLnet/minecraft/world/entity/ai/attributes/AttributeModifier$Operation;)V
+      28: aastore
+      29: dup
+      30: iconst_1
+      31: new           #7                  // class io/redspace/ironsspellbooks/item/weapons/AttributeContainer
+      34: dup
+      35: getstatic     #26                 // Field io/redspace/ironsspellbooks/api/registry/AttributeRegistry.SPELL_POWER:Lnet/neoforged/neoforge/registries/DeferredHolder;
+      38: ldc2_w        #29                 // double 0.1d
+      41: getstatic     #31                 // Field net/minecraft/world/entity/ai/attributes/AttributeModifier$Operation.ADD_MULTIPLIED_BASE:Lnet/minecraft/world/entity/ai/attributes/AttributeModifier$Operation;
+      44: invokespecial #22                 // Method io/redspace/ironsspellbooks/item/weapons/AttributeContainer."<init>":(Lnet/minecraft/core/Holder;DLnet/minecraft/world/entity/ai/attributes/AttributeModifier$Operation;)V
+      47: aastore
+      48: invokespecial #34                 // Method io/redspace/ironsspellbooks/item/armor/ImbuableChestplateArmorItem."<init>":(Lnet/minecraft/core/Holder;Lnet/minecraft/world/item/ArmorItem$Type;Lnet/minecraft/world/item/Item$Properties;[Lio/redspace/ironsspellbooks/item/weapons/AttributeContainer;)V
+      51: return
+
+  public void appendHoverText(net.minecraft.world.item.ItemStack, net.minecraft.world.item.Item$TooltipContext, java.util.List<net.minecraft.network.chat.Component>, net.minecraft.world.item.TooltipFlag);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: aload_2
+       3: aload_3
+       4: aload         4
+       6: invokespecial #39                 // Method io/redspace/ironsspellbooks/item/armor/ImbuableChestplateArmorItem.appendHoverText:(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/item/Item$TooltipContext;Ljava/util/List;Lnet/minecraft/world/item/TooltipFlag;)V
+       9: aload_3
+      10: ldc           #43                 // String tooltip.irons_spellbooks.passive_ability_no_cooldown
+      12: iconst_1
+      13: anewarray     #45                 // class java/lang/Object
+      16: dup
+      17: iconst_0
+      18: bipush        20
+      20: invokestatic  #49                 // Method io/redspace/ironsspellbooks/util/MinecraftInstanceHelper.getPlayer:()Lnet/minecraft/world/entity/player/Player;
+      23: invokestatic  #55                 // Method io/redspace/ironsspellbooks/api/util/Utils.applyCooldownReduction:(ILnet/minecraft/world/entity/LivingEntity;)I
+      26: i2f
+      27: iconst_1
+      28: invokestatic  #61                 // Method io/redspace/ironsspellbooks/api/util/Utils.timeFromTicks:(FI)Ljava/lang/String;
+      31: invokestatic  #65                 // InterfaceMethod net/minecraft/network/chat/Component.literal:(Ljava/lang/String;)Lnet/minecraft/network/chat/MutableComponent;
+      34: getstatic     #71                 // Field net/minecraft/ChatFormatting.AQUA:Lnet/minecraft/ChatFormatting;
+      37: invokevirtual #77                 // Method net/minecraft/network/chat/MutableComponent.withStyle:(Lnet/minecraft/ChatFormatting;)Lnet/minecraft/network/chat/MutableComponent;
+      40: aastore
+      41: invokestatic  #83                 // InterfaceMethod net/minecraft/network/chat/Component.translatable:(Ljava/lang/String;[Ljava/lang/Object;)Lnet/minecraft/network/chat/MutableComponent;
+      44: getstatic     #87                 // Field net/minecraft/ChatFormatting.DARK_PURPLE:Lnet/minecraft/ChatFormatting;
+      47: invokevirtual #77                 // Method net/minecraft/network/chat/MutableComponent.withStyle:(Lnet/minecraft/ChatFormatting;)Lnet/minecraft/network/chat/MutableComponent;
+      50: invokeinterface #90,  2           // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+      55: pop
+      56: aload_3
+      57: ldc           #96                 // String
+      59: invokestatic  #65                 // InterfaceMethod net/minecraft/network/chat/Component.literal:(Ljava/lang/String;)Lnet/minecraft/network/chat/MutableComponent;
+      62: aload_0
+      63: invokevirtual #98                 // Method getDescriptionId:()Ljava/lang/String;
+      66: invokedynamic #102,  0            // InvokeDynamic #0:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+      71: invokestatic  #106                // InterfaceMethod net/minecraft/network/chat/Component.translatable:(Ljava/lang/String;)Lnet/minecraft/network/chat/MutableComponent;
+      74: invokevirtual #108                // Method net/minecraft/network/chat/MutableComponent.append:(Lnet/minecraft/network/chat/Component;)Lnet/minecraft/network/chat/MutableComponent;
+      77: getstatic     #112                // Field net/minecraft/ChatFormatting.LIGHT_PURPLE:Lnet/minecraft/ChatFormatting;
+      80: invokevirtual #77                 // Method net/minecraft/network/chat/MutableComponent.withStyle:(Lnet/minecraft/ChatFormatting;)Lnet/minecraft/network/chat/MutableComponent;
+      83: invokeinterface #90,  2           // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+      88: pop
+      89: aload_3
+      90: ldc           #96                 // String
+      92: invokestatic  #65                 // InterfaceMethod net/minecraft/network/chat/Component.literal:(Ljava/lang/String;)Lnet/minecraft/network/chat/MutableComponent;
+      95: aload_0
+      96: invokevirtual #98                 // Method getDescriptionId:()Ljava/lang/String;
+      99: invokedynamic #115,  0            // InvokeDynamic #1:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+     104: iconst_1
+     105: anewarray     #45                 // class java/lang/Object
+     108: dup
+     109: iconst_0
+     110: invokestatic  #49                 // Method io/redspace/ironsspellbooks/util/MinecraftInstanceHelper.getPlayer:()Lnet/minecraft/world/entity/player/Player;
+     113: invokestatic  #116                // Method io/redspace/ironsspellbooks/effect/ImmolateEffect.damageFor:(Lnet/minecraft/world/entity/Entity;)D
+     116: iconst_1
+     117: invokestatic  #122                // Method io/redspace/ironsspellbooks/api/util/Utils.stringTruncation:(DI)Ljava/lang/String;
+     120: invokestatic  #65                 // InterfaceMethod net/minecraft/network/chat/Component.literal:(Ljava/lang/String;)Lnet/minecraft/network/chat/MutableComponent;
+     123: getstatic     #126                // Field net/minecraft/ChatFormatting.RED:Lnet/minecraft/ChatFormatting;
+     126: invokevirtual #77                 // Method net/minecraft/network/chat/MutableComponent.withStyle:(Lnet/minecraft/ChatFormatting;)Lnet/minecraft/network/chat/MutableComponent;
+     129: aastore
+     130: invokestatic  #83                 // InterfaceMethod net/minecraft/network/chat/Component.translatable:(Ljava/lang/String;[Ljava/lang/Object;)Lnet/minecraft/network/chat/MutableComponent;
+     133: invokevirtual #108                // Method net/minecraft/network/chat/MutableComponent.append:(Lnet/minecraft/network/chat/Component;)Lnet/minecraft/network/chat/MutableComponent;
+     136: getstatic     #112                // Field net/minecraft/ChatFormatting.LIGHT_PURPLE:Lnet/minecraft/ChatFormatting;
+     139: invokevirtual #77                 // Method net/minecraft/network/chat/MutableComponent.withStyle:(Lnet/minecraft/ChatFormatting;)Lnet/minecraft/network/chat/MutableComponent;
+     142: invokeinterface #90,  2           // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+     147: pop
+     148: return
+
+  public software.bernie.geckolib.renderer.GeoArmorRenderer<?> supplyRenderer();
+    Code:
+       0: new           #129                // class io/redspace/ironsspellbooks/entity/armor/GenericCustomArmorRenderer
+       3: dup
+       4: new           #131                // class io/redspace/ironsspellbooks/entity/armor/InfernalSorcererArmorModel
+       7: dup
+       8: invokespecial #133                // Method io/redspace/ironsspellbooks/entity/armor/InfernalSorcererArmorModel."<init>":()V
+      11: invokespecial #136                // Method io/redspace/ironsspellbooks/entity/armor/GenericCustomArmorRenderer."<init>":(Lsoftware/bernie/geckolib/model/GeoModel;)V
+      14: areturn
+}

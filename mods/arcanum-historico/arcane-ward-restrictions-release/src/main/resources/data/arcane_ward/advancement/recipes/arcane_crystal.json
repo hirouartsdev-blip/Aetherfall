@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_shard": {"trigger": "minecraft:inventory_changed", "conditions": {"items": [{"items": "arcane_ward:arcane_crystal_shard"}]}},
+    "has_the_recipe": {"trigger": "minecraft:recipe_unlocked", "conditions": {"recipe": "arcane_ward:arcane_crystal"}}
+  },
+  "requirements": [["has_shard", "has_the_recipe"]],
+  "rewards": {"recipes": ["arcane_ward:arcane_crystal"]}
+}

@@ -1,0 +1,53 @@
+Compiled from "GoldCrownModel.java"
+public class io.redspace.ironsspellbooks.entity.armor.GoldCrownModel extends software.bernie.geckolib.model.GeoModel<io.redspace.ironsspellbooks.item.armor.GoldCrownArmorItem> {
+  public io.redspace.ironsspellbooks.entity.armor.GoldCrownModel();
+    Code:
+       0: aload_0
+       1: invokespecial #1                  // Method software/bernie/geckolib/model/GeoModel."<init>":()V
+       4: return
+
+  public net.minecraft.resources.ResourceLocation getModelResource(io.redspace.ironsspellbooks.item.armor.GoldCrownArmorItem);
+    Code:
+       0: ldc           #9                  // String irons_spellbooks
+       2: ldc           #11                 // String geo/tarnished_armor.geo.json
+       4: invokestatic  #13                 // Method net/minecraft/resources/ResourceLocation.fromNamespaceAndPath:(Ljava/lang/String;Ljava/lang/String;)Lnet/minecraft/resources/ResourceLocation;
+       7: areturn
+
+  public net.minecraft.resources.ResourceLocation getTextureResource(io.redspace.ironsspellbooks.item.armor.GoldCrownArmorItem);
+    Code:
+       0: ldc           #9                  // String irons_spellbooks
+       2: ldc           #19                 // String textures/models/armor/gold_crown.png
+       4: invokestatic  #13                 // Method net/minecraft/resources/ResourceLocation.fromNamespaceAndPath:(Ljava/lang/String;Ljava/lang/String;)Lnet/minecraft/resources/ResourceLocation;
+       7: areturn
+
+  public net.minecraft.resources.ResourceLocation getAnimationResource(io.redspace.ironsspellbooks.item.armor.GoldCrownArmorItem);
+    Code:
+       0: ldc           #9                  // String irons_spellbooks
+       2: ldc           #21                 // String animations/wizard_armor_animation.json
+       4: invokestatic  #13                 // Method net/minecraft/resources/ResourceLocation.fromNamespaceAndPath:(Ljava/lang/String;Ljava/lang/String;)Lnet/minecraft/resources/ResourceLocation;
+       7: areturn
+
+  public net.minecraft.resources.ResourceLocation getAnimationResource(software.bernie.geckolib.animatable.GeoAnimatable);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: checkcast     #23                 // class io/redspace/ironsspellbooks/item/armor/GoldCrownArmorItem
+       5: invokevirtual #25                 // Method getAnimationResource:(Lio/redspace/ironsspellbooks/item/armor/GoldCrownArmorItem;)Lnet/minecraft/resources/ResourceLocation;
+       8: areturn
+
+  public net.minecraft.resources.ResourceLocation getTextureResource(software.bernie.geckolib.animatable.GeoAnimatable);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: checkcast     #23                 // class io/redspace/ironsspellbooks/item/armor/GoldCrownArmorItem
+       5: invokevirtual #31                 // Method getTextureResource:(Lio/redspace/ironsspellbooks/item/armor/GoldCrownArmorItem;)Lnet/minecraft/resources/ResourceLocation;
+       8: areturn
+
+  public net.minecraft.resources.ResourceLocation getModelResource(software.bernie.geckolib.animatable.GeoAnimatable);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: checkcast     #23                 // class io/redspace/ironsspellbooks/item/armor/GoldCrownArmorItem
+       5: invokevirtual #34                 // Method getModelResource:(Lio/redspace/ironsspellbooks/item/armor/GoldCrownArmorItem;)Lnet/minecraft/resources/ResourceLocation;
+       8: areturn
+}

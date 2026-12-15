@@ -1,0 +1,204 @@
+{
+  "status": "COMPILED_AND_FROZEN_FOR_REVIEW",
+  "branch": "codex/irons-hurricane-port",
+  "baselineCommit": "6458b139bc6f42f38429e0ea97eb884bc06ac0e4",
+  "worktree": "D:\\ALTERAÇÕES DE MODS\\mine magic\\arcanum-irons-hurricane-review",
+  "spells": [
+    "arcanum:hurricane",
+    "arcanum:fire_hurricane"
+  ],
+  "entity": "arcanum:hurricane_field",
+  "productionFiles": [
+    {
+      "path": "src/main/java/dev/arcanum/irons/hurricane/client/HurricaneFieldRenderer.java",
+      "sha256": "887383130F550422520CA50821B9CE3BEFF29C02DC2DCE128800B8D034057BDA",
+      "bytes": 10181
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/hurricane/client/HurricaneVisualClient.java",
+      "sha256": "A2BF47E9DAC9556BEDE71DBB12288216A1523A11CE6FDF0C1513BA7C777FDB4C",
+      "bytes": 3968
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/hurricane/field/HurricaneFieldConfig.java",
+      "sha256": "10D022E32355B87665190082186EBF9C0B85B5B13FB39D260CC42B1884C55333",
+      "bytes": 2980
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/hurricane/field/HurricaneFieldEntity.java",
+      "sha256": "8F9FA36F8351C6FADBAA49B1FF1BEB88FE82BB2C0079EEC880C508ACA9B3297E",
+      "bytes": 21199
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/hurricane/field/HurricaneFieldRuntime.java",
+      "sha256": "C883F7FB50BBA0F4EC6A98D071CF80E42D8195817CDA4C937867480F51D212B1",
+      "bytes": 2697
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/hurricane/field/HurricaneFireAbsorption.java",
+      "sha256": "7C4B40742253749E378BD94951E341B4CCFCED1A97E063EEC59B3903BD5C189E",
+      "bytes": 3951
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/hurricane/field/HurricaneFlow.java",
+      "sha256": "413A0F89DC4A1D12B88CB299AE81100217DF53F4747E94D4076640E32228DEC7",
+      "bytes": 3052
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/hurricane/HurricaneCastController.java",
+      "sha256": "A3AA8B97C662A31B82DCFC82CC33C18E72FED3BB43958280FFF92F6406F4830F",
+      "bytes": 3219
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/hurricane/HurricaneCommands.java",
+      "sha256": "99782244B341E5C6F24F348CD09E3548F9B40199F78F87A741FDD2C2A1058B8E",
+      "bytes": 2421
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/hurricane/HurricaneRegistry.java",
+      "sha256": "17659978A07EF654A284F2B8CB8EBA136C1C6E25E42A656575E76D5CC3477A57",
+      "bytes": 2421
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/hurricane/HurricaneSpell.java",
+      "sha256": "3A5B128C447FB3FA984BF5A0D583B4AC7ADA4710D0BDDCACA734585449EBD44A",
+      "bytes": 9147
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/ArcanumCore.java",
+      "sha256": "163A50D10771D168A2BB004EE06CC6F2CDD2989FC798977359321F52A251A4AC",
+      "bytes": 1183
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/client/ArcanumClient.java",
+      "sha256": "60C19B9A9567CA358AB40D3A2B54DA8CA9E65BFD98D7E5376916FFBF55B440EA",
+      "bytes": 1838
+    },
+    {
+      "path": "src/main/resources/assets/arcanum/lang/pt_br.json",
+      "sha256": "34BADADAD88ADD2404FF5FCA2EB4F619DC4ECC2F4F846F1E21A0E96FCA8E9970",
+      "bytes": 644
+    },
+    {
+      "path": "src/main/resources/assets/arcanum/lang/en_us.json",
+      "sha256": "0D70B0CD21628F3808BABB4CB060ED8384D9666ABBE549E462C58FFCC29C54A9",
+      "bytes": 612
+    },
+    {
+      "path": "src/main/resources/assets/arcanum/textures/gui/spell_icons/hurricane.png",
+      "sha256": "0C45AEE58B5EEF9245A6207F75D4659876E6D880257BBF147083D4173EB3BC6B",
+      "bytes": 539
+    },
+    {
+      "path": "src/main/resources/assets/arcanum/textures/gui/spell_icons/fire_hurricane.png",
+      "sha256": "96722B1AD28A99123755534400C7B61B0E4E02B6D498A8F9AE31AD3294DE77E8",
+      "bytes": 518
+    }
+  ],
+  "backend": {
+    "required": "NEXT1.2 plus paid-effect guard1.2.1",
+    "serviceSha256": "43CFFD2C59B12F7E57E367D2B32112BCC53D57130B27E1D42CC09BC53EED56A1",
+    "deliveryPolicy": "Import authoritative backend handoffs separately; this patch excludes tuning/**",
+    "snapshot": "HurricaneTuning(size,speed,range), defaults1, size/speed0.5–2, range0.5–3,step0.1",
+    "payment": "Snapshot plus paid-phase permit before consumeEffect; false/null replay returns without rejecting outer cast; book-context guards independent of callback source",
+    "nativeFireball": "This slice does not replace native Iron Fireball casting or scroll consumption"
+  },
+  "defaults": {
+    "manaWind": 40,
+    "manaFire": 60,
+    "manaPerLevel": 0,
+    "power": 1,
+    "maxLevel": 1,
+    "castType": "INSTANT",
+    "cooldownWindSeconds": 15,
+    "cooldownFireSeconds": 25,
+    "radius": 3,
+    "height": 10,
+    "distance": 21.6,
+    "speedBlocksPerTick": 0.35,
+    "minimumLifetimeTicks": 200,
+    "effectiveLifetime": "max(configured minimum, ceil(actual distance/actual speed)+20)",
+    "growthTicks": 20,
+    "initialGrowthFraction": 0.16,
+    "frontOffsetBlocks": 0.75,
+    "fireDurationTicks": 40,
+    "firePulseTicks": 20,
+    "maximumActive": 32,
+    "maximumPerCaster": 2,
+    "maximumTargetsPerTick": 128,
+    "mapsPerField": 256,
+    "note": "Mana/cooldowns/fire duration are explicit new Iron defaults approved by designer, not historical Iron values for these new IDs"
+  },
+  "reusedResources": [
+    "irons_spellbooks:textures/particle/big_smoke_0..11.png referenced in runtime",
+    "Iron SparkParticleOptions for supplementary fire sparks",
+    "minecraft:textures/particle/big_smoke_0..11.png runtime neutral fallback",
+    "Existing original Arcanum hurricane/fire_hurricane 16px art; PNGs included are addon-owned art"
+  ],
+  "ownRendering": [
+    "HurricaneFieldRenderer:96 animated depth-tested billboards, four irregular helical lanes, normal vanilla entityTranslucent render type",
+    "Body drawn by entity renderer independently of ParticleStatus;65% warm puffs after fire state, remaining wind",
+    "HurricaneVisualClient:maximum24 supplemental sparks per tick across8 nearest fire fields",
+    "Reload checks actual available texture frames; missing families log diagnostic and omit body without requesting missing textures"
+  ],
+  "mechanics": [
+    "One field grows, advances horizontally and persists after cast cleanup; no Fireball carrier or second impact field",
+    "Bounded incremental native force preserves prior target momentum; volume/material/knockback resistance affect response",
+    "Continuous top dwell then bounded OWN release impulse; expiry only removes field, never rewrites target velocity or programs fall damage",
+    "Filters:caster,allies,friendly fire,pets,spectators,passengers,creative players and disabled PvP; column reach requires vertical+horizontal unobstructed rays and loaded chunks",
+    "Burning uses vanilla fire ticks only, no added hurt pulse or duplicate absorption explosion",
+    "Absorption only concrete Iron MagicFireball or own ArcanumFireballEntity; discard plus cancel EntityTickEvent.Pre before impact; same field switches fire state",
+    "Homing native projectiles are absorbed only at their current position; straight projectiles use bounded swept sampling clipped to first block/entity collision",
+    "NoSave/noSummon; cleanup removal, invalid owner, logout,dimension change,server stop,Counterspell; no chunks force-loaded"
+  ],
+  "integration": [
+    "Common bootstrap:constructor receives ModContainer and calls HurricaneRegistry.register(modBus,container) once",
+    "CLIENT bootstrap calls HurricaneVisualClient.register(modBus) once",
+    "Merge own language keys; native icon lookup resolves assets/arcanum/textures/gui/spell_icons/{hurricane,fire_hurricane}.png",
+    "Registry installs two spells,one entity,serverconfig,controller/runtime and optional permission2 review commands",
+    "/arcanum testar hurricane or /arcanum testar fire_hurricane creates a new book containing wind/fire variants and own Fireball for absorption; preserves existing books",
+    "Do not copy isolated gradle.properties, old core tree, local-mods or review JAR into the production workspace/profile",
+    "Integrator also applies backend paid-phase guard to existing own Fireball/Crush; this package owns Hurricane only"
+  ],
+  "validation": {
+    "compileJava": "PASS",
+    "jar": "PASS",
+    "sourcesJar": "PASS",
+    "finalBuildSeconds": 13,
+    "earlierBuilds": "PASS22s/20s/16s before final guard corrections, superseded",
+    "automatedTestsRun": false,
+    "minecraftLaunched": false,
+    "screenshotsCaptured": false,
+    "visualValidatedInGame": false,
+    "profileModifiedByThisFront": false,
+    "originalCoreMainFilesRechecked": 37,
+    "foreignModAssetsOrEmbeddedModsInJar": 0,
+    "warning": "Compiler notes one deprecated API; no compilation errors",
+    "reviewJar": {
+      "path": "D:\\ALTERAÇÕES DE MODS\\mine magic\\arcanum-irons-hurricane-review\\build\\libs\\arcanum-1.21.1-0.4.0-hurricane-review.jar",
+      "sha256": "D6486B20CE91ABE4934DF5CC6A4672AF82654EA56AC808729AD840605C14937C",
+      "bytes": 167175,
+      "purpose": "Isolated compile proof only; do not install this review build"
+    }
+  },
+  "limitations": [
+    "Appearance, shaders,performance,multiplayer and actual casting still require Minecraft validation",
+    "Wood/block fire trail deliberately disabled until equivalent claim permission is verified; creature burning does not enable terrain fire",
+    "No Ars, Sable/PST/mastery systems are ported in this slice; native entity mass is an approximation",
+    "Homing and grazing tiny columns can miss absorption between ticks; bounded sampling does not assert exact continuous collision",
+    "Renderer uses nominal height; enclosed-space visual clipping remains a manual QA item; server effects cannot cross solid floors/ceilings",
+    "If both runtime smoke families are removed by a resource pack, body is omitted with diagnostic; no generic Fireball fallback",
+    "Native event changing/canceling or partially applying payment can leave external partial debit; backend provides no fabricated refund/second debit",
+    "No implementation of the separate native-Fireball tuning/editor bridge in this hurricane package"
+  ],
+  "manualTest": [
+    "After authorized integration: create a fresh review book, equip Curios and use Iron native cast controls",
+    "Wind should originate small ahead of caster,grow for20ticks and advance asone field without separate fireball or impact clone",
+    "Fire variant starts with wind+warm smoke+sparks; shoot either supported Fireball through a normal field and confirm single conversion/no original projectile explosion",
+    "Observe attraction/orbit/rise and continuous top dwell; caster/allies/pets/creative/PvPoff targets protected; preexisting dash/fall momentum survives expiry",
+    "Try wall-adjacent casting and targets above a solid ceiling: no spawn on wall top or influence through floor; no unloaded-chunk tickets",
+    "Adjust size/speed/range in server-backed editor; slow/long field lasts through complete travel; close/reopen ACK persistence checked independently",
+    "At minimum particles,day/night,resource reload and available shaders confirm body remains legible; supplementary sparks may follow particle setting",
+    "Cancel/remove/Counterspell/change dimension/logout and verify field cleanup; verify wooden terrain remains unchanged"
+  ]
+}
