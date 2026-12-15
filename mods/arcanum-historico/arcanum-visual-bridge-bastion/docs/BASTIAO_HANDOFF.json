@@ -1,0 +1,101 @@
+{
+  "schemaVersion": 1,
+  "status": "mechanics_frozen_compiled_awaiting_visual_integration",
+  "branch": "gameplay-bastion",
+  "baselineCommit": "3c35774d9b2527f566844c17d4e2535bf0b46fdf",
+  "integrationTarget": "current integrated 0.3.4 sources; selective patch only",
+  "sourceFileCount": 15,
+  "build": {
+    "tasks": [
+      "assemble",
+      "--offline"
+    ],
+    "success": true,
+    "durationSeconds": 19,
+    "testsExecuted": false,
+    "minecraftOpened": false,
+    "profileModified": false
+  },
+  "visualDependencies": [
+    "client/BastionPlateRenderer.java",
+    "client/BastionVisuals.java",
+    "minimal ClientBootstrap registration hunks from visual chat"
+  ],
+  "sourceFiles": [
+    {
+      "path": "src/main/java/dev/arcanum/visualbridge/ArcanumVisualBridge.java",
+      "baselineGitBlob": "4f45c62fc97c7ecdb9a149aa4fed62ab34a7418a",
+      "sha256": "2520F8167A36C04175A36E9E642003157620A44615E2175A17A2A4DA48C52BDE"
+    },
+    {
+      "path": "src/main/java/dev/arcanum/visualbridge/common/BridgeEntities.java",
+      "baselineGitBlob": null,
+      "sha256": "5A393AFB1F3CFBCB9883597C041D6A88AC23744B7F40693F445FB5E3EEEB309C"
+    },
+    {
+      "path": "src/main/java/dev/arcanum/visualbridge/common/entity/BastionPlateEntity.java",
+      "baselineGitBlob": null,
+      "sha256": "9D737FB0583EAFC31CD7AFE944539BD03BCF2A949F3E12739CACDCC9C3657991"
+    },
+    {
+      "path": "src/main/java/dev/arcanum/visualbridge/common/spell/BridgeSpells.java",
+      "baselineGitBlob": "64a1b2497a1d7569ec7e612a2a8dc9567f95f112",
+      "sha256": "BB4F8A619EF334955DCE2C136D11825B85C9CE3D51220A4A7E1D1678F1C20F62"
+    },
+    {
+      "path": "src/main/java/dev/arcanum/visualbridge/common/spell/EffectGeomancy.java",
+      "baselineGitBlob": "ee5ead744ee33ace7db1340030fa7fda4a4844c7",
+      "sha256": "B83D0CF2710472307174ACEE11F3BF93767D6CAE714FE109DE2C60FBF24034D8"
+    },
+    {
+      "path": "src/main/java/dev/arcanum/visualbridge/common/spell/GeomancyRecipe.java",
+      "baselineGitBlob": "e65b9d73c128d3b65f94566dd4fce929e501dbe2",
+      "sha256": "8D9727D037060CFB12485DF360BBC28F67B7872B3D8B390E5463AC8309F2901A"
+    },
+    {
+      "path": "src/main/java/dev/arcanum/visualbridge/server/BastionConfig.java",
+      "baselineGitBlob": null,
+      "sha256": "1B8216C17F2D98285FC48C9B21126F2F0A6A365EC638F01E09CEDFBCBDAF3F48"
+    },
+    {
+      "path": "src/main/java/dev/arcanum/visualbridge/server/BastionController.java",
+      "baselineGitBlob": null,
+      "sha256": "ACCACAA2EB474ABD596779901354BD04F76EA61D655B049C2A7C486CEA909773"
+    },
+    {
+      "path": "src/main/java/dev/arcanum/visualbridge/sustained/WardProjectileThreat.java",
+      "baselineGitBlob": "3ee03b15618350b24899e7500ae981ee13ec2cb2",
+      "sha256": "4FEE45E1CE45E5428E9D87ABEE9152D2A93A392F39E0BEBBD0B8CD86EB06187F"
+    },
+    {
+      "path": "src/main/java/dev/arcanum/visualbridge/visual/GlyphSemantics.java",
+      "baselineGitBlob": "78e03c9186209502cbd1e4e0256ab96512e022c6",
+      "sha256": "118F2F3B79B2DDE49A087304B6D21620267A77B6458DD2E9ACF57B5A6BCEA851"
+    },
+    {
+      "path": "src/main/resources/assets/arcanum_visual_bridge/lang/en_us.json",
+      "baselineGitBlob": "c8df8a30848e23091d1b9aea5d870a8aa5d61c1c",
+      "sha256": "E62A7587BB6AAF22DE30CD8CBE6CB25EA4B1F50D009B04BE9831B13DADB77AB4"
+    },
+    {
+      "path": "src/main/resources/assets/arcanum_visual_bridge/lang/pt_br.json",
+      "baselineGitBlob": "26e7571f8c3264bb2d35c2061bfecb9ab6890b07",
+      "sha256": "11F55D8E2AE348D8AA349C41E087D4284A33DD53908181C736B99F1191D1F59A"
+    },
+    {
+      "path": "src/main/resources/assets/arcanum_visual_bridge/models/item/glyph_bastion.json",
+      "baselineGitBlob": null,
+      "sha256": "7842C277EA82D491D4ABBC90381D52843380B9A9576CF7A0747A403C5C3228EF"
+    },
+    {
+      "path": "src/main/resources/assets/arcanum_visual_bridge/textures/item/glyph_bastion.png",
+      "baselineGitBlob": null,
+      "sha256": "789F710B927A658DAE0CBAD552B8F5F7E007905BA5A7C39AA4BDE6E55F540611"
+    },
+    {
+      "path": "src/main/resources/data/arcanum_visual_bridge/recipe/glyph_bastion.json",
+      "baselineGitBlob": null,
+      "sha256": "9D940FA7F24B337B6F16783D5818F84B1A45071BE6CE98ACA171B0F6C3AB5B20"
+    }
+  ]
+}

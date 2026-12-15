@@ -1,0 +1,20 @@
+{
+  "school": "irons_spellbooks:fire",
+  "directNativeResult": 98.7,
+  "busResult": 98.7,
+  "externalActive": false,
+  "arcanumFrozen": false,
+  "affixes": "{DynamicHolder{affixes / irons_apothic:elemental/school_fire/mana_cost}\u003dAffixInstance[affix\u003dDynamicHolder{affixes / irons_apothic:elemental/school_fire/mana_cost}, level\u003d1.0, rarity\u003dDynamicHolder{rarities / apotheosis:mythic}, stack\u003d1 irons_spellbooks:pyrium_staff]}",
+  "isCastingBefore": true,
+  "castId": "irons_spellbooks:fire_breath",
+  "privateNativeReduction": 0.35,
+  "resolvedAffixInstances": [
+    {
+      "valid": true,
+      "level": 1.0,
+      "rarity": "LootRarity{apotheosis:mythic}",
+      "affixClass": "dev.muon.irons_apothic.affix.ManaCostAffix"
+    }
+  ],
+  "actualAfterNativeCast": 98.7
+}

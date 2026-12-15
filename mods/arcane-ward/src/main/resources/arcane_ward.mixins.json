@@ -1,0 +1,16 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "dev.minezinho.ward.defense.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "EntityBarrierMixin",
+    "PlayerMovementPacketMixin",
+    "PlayerTeleportMixin",
+    "LevelMutationMixin",
+    "LivingEffectMixin",
+    "FireBoundaryMixin",
+    "FluidBoundaryMixin"
+  ],
+  "injectors": { "defaultRequire": 1 }
+}

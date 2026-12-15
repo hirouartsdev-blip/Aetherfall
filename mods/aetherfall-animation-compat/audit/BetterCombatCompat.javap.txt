@@ -1,0 +1,616 @@
+Classfile jar:file:///D:/ALTERAÇÕES%20DE%20MODS/mine%20magic/aetherfall-animation-compat/staging/emf_compat_better_combat_neoforge_1.21.1_2.1.1.jar!/strm/emfcompat/bettercombat/compat/BetterCombatCompat.class
+  Last modified 1 de fev. de 1980; size 5058 bytes
+  SHA-256 checksum 023ebd3f34b20b7c13037502c8622c159d8d5a247b9755619b97cab150594915
+  Compiled from "BetterCombatCompat.java"
+public final class strm.emfcompat.bettercombat.compat.BetterCombatCompat
+  minor version: 0
+  major version: 65
+  flags: (0x0031) ACC_PUBLIC, ACC_FINAL, ACC_SUPER
+  this_class: #18                         // strm/emfcompat/bettercombat/compat/BetterCombatCompat
+  super_class: #42                        // java/lang/Object
+  interfaces: 0, fields: 2, methods: 8, attributes: 3
+Constant pool:
+    #1 = Class              #2            // net/minecraft/client/player/AbstractClientPlayer
+    #2 = Utf8               net/minecraft/client/player/AbstractClientPlayer
+    #3 = Methodref          #4.#5         // java/lang/Class.getDeclaredField:(Ljava/lang/String;)Ljava/lang/reflect/Field;
+    #4 = Class              #6            // java/lang/Class
+    #5 = NameAndType        #7:#8         // getDeclaredField:(Ljava/lang/String;)Ljava/lang/reflect/Field;
+    #6 = Utf8               java/lang/Class
+    #7 = Utf8               getDeclaredField
+    #8 = Utf8               (Ljava/lang/String;)Ljava/lang/reflect/Field;
+    #9 = Methodref          #10.#11       // java/lang/reflect/Field.setAccessible:(Z)V
+   #10 = Class              #12           // java/lang/reflect/Field
+   #11 = NameAndType        #13:#14       // setAccessible:(Z)V
+   #12 = Utf8               java/lang/reflect/Field
+   #13 = Utf8               setAccessible
+   #14 = Utf8               (Z)V
+   #15 = Class              #16           // java/lang/NoSuchFieldException
+   #16 = Utf8               java/lang/NoSuchFieldException
+   #17 = Fieldref           #18.#19       // strm/emfcompat/bettercombat/compat/BetterCombatCompat.POSE_ANIMATION_FIELDS:[Ljava/lang/reflect/Field;
+   #18 = Class              #20           // strm/emfcompat/bettercombat/compat/BetterCombatCompat
+   #19 = NameAndType        #21:#22       // POSE_ANIMATION_FIELDS:[Ljava/lang/reflect/Field;
+   #20 = Utf8               strm/emfcompat/bettercombat/compat/BetterCombatCompat
+   #21 = Utf8               POSE_ANIMATION_FIELDS
+   #22 = Utf8               [Ljava/lang/reflect/Field;
+   #23 = Methodref          #10.#24       // java/lang/reflect/Field.get:(Ljava/lang/Object;)Ljava/lang/Object;
+   #24 = NameAndType        #25:#26       // get:(Ljava/lang/Object;)Ljava/lang/Object;
+   #25 = Utf8               get
+   #26 = Utf8               (Ljava/lang/Object;)Ljava/lang/Object;
+   #27 = Class              #28           // net/bettercombat/client/animation/PoseSubStack
+   #28 = Utf8               net/bettercombat/client/animation/PoseSubStack
+   #29 = Fieldref           #27.#30       // net/bettercombat/client/animation/PoseSubStack.base:Ldev/kosmx/playerAnim/api/layered/ModifierLayer;
+   #30 = NameAndType        #31:#32       // base:Ldev/kosmx/playerAnim/api/layered/ModifierLayer;
+   #31 = Utf8               base
+   #32 = Utf8               Ldev/kosmx/playerAnim/api/layered/ModifierLayer;
+   #33 = Methodref          #34.#35       // dev/kosmx/playerAnim/api/layered/ModifierLayer.isActive:()Z
+   #34 = Class              #36           // dev/kosmx/playerAnim/api/layered/ModifierLayer
+   #35 = NameAndType        #37:#38       // isActive:()Z
+   #36 = Utf8               dev/kosmx/playerAnim/api/layered/ModifierLayer
+   #37 = Utf8               isActive
+   #38 = Utf8               ()Z
+   #39 = Class              #40           // java/lang/IllegalAccessException
+   #40 = Utf8               java/lang/IllegalAccessException
+   #41 = Methodref          #42.#43       // java/lang/Object."<init>":()V
+   #42 = Class              #44           // java/lang/Object
+   #43 = NameAndType        #45:#46       // "<init>":()V
+   #44 = Utf8               java/lang/Object
+   #45 = Utf8               <init>
+   #46 = Utf8               ()V
+   #47 = Methodref          #18.#48       // strm/emfcompat/bettercombat/compat/BetterCombatCompat.getAttackHand:(Lnet/minecraft/client/player/AbstractClientPlayer;)Lnet/bettercombat/api/AttackHand;
+   #48 = NameAndType        #49:#50       // getAttackHand:(Lnet/minecraft/client/player/AbstractClientPlayer;)Lnet/bettercombat/api/AttackHand;
+   #49 = Utf8               getAttackHand
+   #50 = Utf8               (Lnet/minecraft/client/player/AbstractClientPlayer;)Lnet/bettercombat/api/AttackHand;
+   #51 = Methodref          #52.#53       // net/minecraft/client/Minecraft.getInstance:()Lnet/minecraft/client/Minecraft;
+   #52 = Class              #54           // net/minecraft/client/Minecraft
+   #53 = NameAndType        #55:#56       // getInstance:()Lnet/minecraft/client/Minecraft;
+   #54 = Utf8               net/minecraft/client/Minecraft
+   #55 = Utf8               getInstance
+   #56 = Utf8               ()Lnet/minecraft/client/Minecraft;
+   #57 = Fieldref           #52.#58       // net/minecraft/client/Minecraft.player:Lnet/minecraft/client/player/LocalPlayer;
+   #58 = NameAndType        #59:#60       // player:Lnet/minecraft/client/player/LocalPlayer;
+   #59 = Utf8               player
+   #60 = Utf8               Lnet/minecraft/client/player/LocalPlayer;
+   #61 = Class              #62           // net/bettercombat/api/MinecraftClient_BetterCombat
+   #62 = Utf8               net/bettercombat/api/MinecraftClient_BetterCombat
+   #63 = InterfaceMethodref #61.#64       // net/bettercombat/api/MinecraftClient_BetterCombat.isWeaponSwingInProgress:()Z
+   #64 = NameAndType        #65:#38       // isWeaponSwingInProgress:()Z
+   #65 = Utf8               isWeaponSwingInProgress
+   #66 = Methodref          #18.#67       // strm/emfcompat/bettercombat/compat/BetterCombatCompat.isAttackAnimationActive:(Lnet/minecraft/client/player/AbstractClientPlayer;)Z
+   #67 = NameAndType        #68:#69       // isAttackAnimationActive:(Lnet/minecraft/client/player/AbstractClientPlayer;)Z
+   #68 = Utf8               isAttackAnimationActive
+   #69 = Utf8               (Lnet/minecraft/client/player/AbstractClientPlayer;)Z
+   #70 = InterfaceMethodref #61.#71       // net/bettercombat/api/MinecraftClient_BetterCombat.getCurrentAttackHand:()Lnet/bettercombat/api/AttackHand;
+   #71 = NameAndType        #72:#73       // getCurrentAttackHand:()Lnet/bettercombat/api/AttackHand;
+   #72 = Utf8               getCurrentAttackHand
+   #73 = Utf8               ()Lnet/bettercombat/api/AttackHand;
+   #74 = Class              #75           // net/bettercombat/api/EntityPlayer_BetterCombat
+   #75 = Utf8               net/bettercombat/api/EntityPlayer_BetterCombat
+   #76 = InterfaceMethodref #74.#77       // net/bettercombat/api/EntityPlayer_BetterCombat.getCurrentAttack:()Lnet/bettercombat/api/AttackHand;
+   #77 = NameAndType        #78:#73       // getCurrentAttack:()Lnet/bettercombat/api/AttackHand;
+   #78 = Utf8               getCurrentAttack
+   #79 = Fieldref           #18.#80       // strm/emfcompat/bettercombat/compat/BetterCombatCompat.ATTACK_ANIMATION_FIELD:Ljava/lang/reflect/Field;
+   #80 = NameAndType        #81:#82       // ATTACK_ANIMATION_FIELD:Ljava/lang/reflect/Field;
+   #81 = Utf8               ATTACK_ANIMATION_FIELD
+   #82 = Utf8               Ljava/lang/reflect/Field;
+   #83 = Class              #84           // net/bettercombat/client/animation/AttackAnimationSubStack
+   #84 = Utf8               net/bettercombat/client/animation/AttackAnimationSubStack
+   #85 = Fieldref           #83.#30       // net/bettercombat/client/animation/AttackAnimationSubStack.base:Ldev/kosmx/playerAnim/api/layered/ModifierLayer;
+   #86 = Methodref          #34.#87       // dev/kosmx/playerAnim/api/layered/ModifierLayer.getAnimation:()Ldev/kosmx/playerAnim/api/layered/IAnimation;
+   #87 = NameAndType        #88:#89       // getAnimation:()Ldev/kosmx/playerAnim/api/layered/IAnimation;
+   #88 = Utf8               getAnimation
+   #89 = Utf8               ()Ldev/kosmx/playerAnim/api/layered/IAnimation;
+   #90 = InterfaceMethodref #91.#35       // dev/kosmx/playerAnim/api/layered/IAnimation.isActive:()Z
+   #91 = Class              #92           // dev/kosmx/playerAnim/api/layered/IAnimation
+   #92 = Utf8               dev/kosmx/playerAnim/api/layered/IAnimation
+   #93 = String             #94           // attackAnimation
+   #94 = Utf8               attackAnimation
+   #95 = Methodref          #18.#96       // strm/emfcompat/bettercombat/compat/BetterCombatCompat.lookupField:(Ljava/lang/String;)Ljava/lang/reflect/Field;
+   #96 = NameAndType        #97:#8        // lookupField:(Ljava/lang/String;)Ljava/lang/reflect/Field;
+   #97 = Utf8               lookupField
+   #98 = Class              #99           // java/lang/String
+   #99 = Utf8               java/lang/String
+  #100 = String             #101          // mainHandBodyPose
+  #101 = Utf8               mainHandBodyPose
+  #102 = String             #103          // mainHandItemPose
+  #103 = Utf8               mainHandItemPose
+  #104 = String             #105          // offHandBodyPose
+  #105 = Utf8               offHandBodyPose
+  #106 = String             #107          // offHandItemPose
+  #107 = Utf8               offHandItemPose
+  #108 = Methodref          #109.#110     // java/util/Arrays.stream:([Ljava/lang/Object;)Ljava/util/stream/Stream;
+  #109 = Class              #111          // java/util/Arrays
+  #110 = NameAndType        #112:#113     // stream:([Ljava/lang/Object;)Ljava/util/stream/Stream;
+  #111 = Utf8               java/util/Arrays
+  #112 = Utf8               stream
+  #113 = Utf8               ([Ljava/lang/Object;)Ljava/util/stream/Stream;
+  #114 = InvokeDynamic      #0:#115       // #0:apply:()Ljava/util/function/Function;
+  #115 = NameAndType        #116:#117     // apply:()Ljava/util/function/Function;
+  #116 = Utf8               apply
+  #117 = Utf8               ()Ljava/util/function/Function;
+  #118 = InterfaceMethodref #119.#120     // java/util/stream/Stream.map:(Ljava/util/function/Function;)Ljava/util/stream/Stream;
+  #119 = Class              #121          // java/util/stream/Stream
+  #120 = NameAndType        #122:#123     // map:(Ljava/util/function/Function;)Ljava/util/stream/Stream;
+  #121 = Utf8               java/util/stream/Stream
+  #122 = Utf8               map
+  #123 = Utf8               (Ljava/util/function/Function;)Ljava/util/stream/Stream;
+  #124 = InvokeDynamic      #1:#125       // #1:test:()Ljava/util/function/Predicate;
+  #125 = NameAndType        #126:#127     // test:()Ljava/util/function/Predicate;
+  #126 = Utf8               test
+  #127 = Utf8               ()Ljava/util/function/Predicate;
+  #128 = InterfaceMethodref #119.#129     // java/util/stream/Stream.filter:(Ljava/util/function/Predicate;)Ljava/util/stream/Stream;
+  #129 = NameAndType        #130:#131     // filter:(Ljava/util/function/Predicate;)Ljava/util/stream/Stream;
+  #130 = Utf8               filter
+  #131 = Utf8               (Ljava/util/function/Predicate;)Ljava/util/stream/Stream;
+  #132 = InvokeDynamic      #2:#133       // #2:apply:()Ljava/util/function/IntFunction;
+  #133 = NameAndType        #116:#134     // apply:()Ljava/util/function/IntFunction;
+  #134 = Utf8               ()Ljava/util/function/IntFunction;
+  #135 = InterfaceMethodref #119.#136     // java/util/stream/Stream.toArray:(Ljava/util/function/IntFunction;)[Ljava/lang/Object;
+  #136 = NameAndType        #137:#138     // toArray:(Ljava/util/function/IntFunction;)[Ljava/lang/Object;
+  #137 = Utf8               toArray
+  #138 = Utf8               (Ljava/util/function/IntFunction;)[Ljava/lang/Object;
+  #139 = Class              #22           // "[Ljava/lang/reflect/Field;"
+  #140 = Utf8               Code
+  #141 = Utf8               LineNumberTable
+  #142 = Utf8               LocalVariableTable
+  #143 = Utf8               field
+  #144 = Utf8               e
+  #145 = Utf8               Ljava/lang/NoSuchFieldException;
+  #146 = Utf8               name
+  #147 = Utf8               Ljava/lang/String;
+  #148 = Utf8               StackMapTable
+  #149 = Utf8               RuntimeInvisibleAnnotations
+  #150 = Utf8               Lorg/jetbrains/annotations/Nullable;
+  #151 = Utf8               RuntimeInvisibleTypeAnnotations
+  #152 = Utf8               isPoseStackActive
+  #153 = Utf8               stack
+  #154 = Utf8               Lnet/bettercombat/client/animation/PoseSubStack;
+  #155 = Utf8               Lnet/minecraft/client/player/AbstractClientPlayer;
+  #156 = Utf8               this
+  #157 = Utf8               Lstrm/emfcompat/bettercombat/compat/BetterCombatCompat;
+  #158 = Utf8               isAttackActive
+  #159 = Utf8               client
+  #160 = Utf8               Lnet/bettercombat/api/MinecraftClient_BetterCombat;
+  #161 = Utf8               bcPlayer
+  #162 = Utf8               Lnet/bettercombat/api/EntityPlayer_BetterCombat;
+  #163 = Utf8               minecraft
+  #164 = Utf8               Lnet/minecraft/client/Minecraft;
+  #165 = Utf8               subStack
+  #166 = Utf8               Lnet/bettercombat/client/animation/AttackAnimationSubStack;
+  #167 = Utf8               value
+  #168 = Utf8               Ljava/lang/Object;
+  #169 = Utf8               animation
+  #170 = Utf8               Ldev/kosmx/playerAnim/api/layered/IAnimation;
+  #171 = Utf8               Ljava/lang/IllegalAccessException;
+  #172 = Utf8               lambda$static$0
+  #173 = Utf8               (I)[Ljava/lang/reflect/Field;
+  #174 = Utf8               x$0
+  #175 = Utf8               I
+  #176 = Utf8               <clinit>
+  #177 = Utf8               SourceFile
+  #178 = Utf8               BetterCombatCompat.java
+  #179 = Utf8               BootstrapMethods
+  #180 = MethodType         #26           //  (Ljava/lang/Object;)Ljava/lang/Object;
+  #181 = MethodHandle       6:#95         // REF_invokeStatic strm/emfcompat/bettercombat/compat/BetterCombatCompat.lookupField:(Ljava/lang/String;)Ljava/lang/reflect/Field;
+  #182 = MethodType         #8            //  (Ljava/lang/String;)Ljava/lang/reflect/Field;
+  #183 = MethodType         #184          //  (Ljava/lang/Object;)Z
+  #184 = Utf8               (Ljava/lang/Object;)Z
+  #185 = MethodHandle       6:#186        // REF_invokeStatic java/util/Objects.nonNull:(Ljava/lang/Object;)Z
+  #186 = Methodref          #187.#188     // java/util/Objects.nonNull:(Ljava/lang/Object;)Z
+  #187 = Class              #189          // java/util/Objects
+  #188 = NameAndType        #190:#184     // nonNull:(Ljava/lang/Object;)Z
+  #189 = Utf8               java/util/Objects
+  #190 = Utf8               nonNull
+  #191 = MethodType         #192          //  (Ljava/lang/reflect/Field;)Z
+  #192 = Utf8               (Ljava/lang/reflect/Field;)Z
+  #193 = MethodType         #194          //  (I)Ljava/lang/Object;
+  #194 = Utf8               (I)Ljava/lang/Object;
+  #195 = MethodHandle       6:#196        // REF_invokeStatic strm/emfcompat/bettercombat/compat/BetterCombatCompat.lambda$static$0:(I)[Ljava/lang/reflect/Field;
+  #196 = Methodref          #18.#197      // strm/emfcompat/bettercombat/compat/BetterCombatCompat.lambda$static$0:(I)[Ljava/lang/reflect/Field;
+  #197 = NameAndType        #172:#173     // lambda$static$0:(I)[Ljava/lang/reflect/Field;
+  #198 = MethodType         #173          //  (I)[Ljava/lang/reflect/Field;
+  #199 = MethodHandle       6:#200        // REF_invokeStatic java/lang/invoke/LambdaMetafactory.metafactory:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;
+  #200 = Methodref          #201.#202     // java/lang/invoke/LambdaMetafactory.metafactory:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;
+  #201 = Class              #203          // java/lang/invoke/LambdaMetafactory
+  #202 = NameAndType        #204:#205     // metafactory:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;
+  #203 = Utf8               java/lang/invoke/LambdaMetafactory
+  #204 = Utf8               metafactory
+  #205 = Utf8               (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;
+  #206 = Utf8               InnerClasses
+  #207 = Class              #208          // java/lang/invoke/MethodHandles$Lookup
+  #208 = Utf8               java/lang/invoke/MethodHandles$Lookup
+  #209 = Class              #210          // java/lang/invoke/MethodHandles
+  #210 = Utf8               java/lang/invoke/MethodHandles
+  #211 = Utf8               Lookup
+{
+  private static final java.lang.reflect.Field ATTACK_ANIMATION_FIELD;
+    descriptor: Ljava/lang/reflect/Field;
+    flags: (0x001a) ACC_PRIVATE, ACC_STATIC, ACC_FINAL
+
+  private static final java.lang.reflect.Field[] POSE_ANIMATION_FIELDS;
+    descriptor: [Ljava/lang/reflect/Field;
+    flags: (0x001a) ACC_PRIVATE, ACC_STATIC, ACC_FINAL
+
+  private static java.lang.reflect.Field lookupField(java.lang.String);
+    descriptor: (Ljava/lang/String;)Ljava/lang/reflect/Field;
+    flags: (0x000a) ACC_PRIVATE, ACC_STATIC
+    Code:
+      stack=2, locals=2, args_size=1
+         0: ldc           #1                  // class net/minecraft/client/player/AbstractClientPlayer
+         2: aload_0
+         3: invokevirtual #3                  // Method java/lang/Class.getDeclaredField:(Ljava/lang/String;)Ljava/lang/reflect/Field;
+         6: astore_1
+         7: aload_1
+         8: iconst_1
+         9: invokevirtual #9                  // Method java/lang/reflect/Field.setAccessible:(Z)V
+        12: aload_1
+        13: areturn
+        14: astore_1
+        15: aconst_null
+        16: areturn
+      Exception table:
+         from    to  target type
+             0    13    14   Class java/lang/NoSuchFieldException
+      LineNumberTable:
+        line 43: 0
+        line 44: 7
+        line 45: 12
+        line 46: 14
+        line 47: 15
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            7       7     1 field   Ljava/lang/reflect/Field;
+           15       2     1     e   Ljava/lang/NoSuchFieldException;
+            0      17     0  name   Ljava/lang/String;
+      StackMapTable: number_of_entries = 1
+        frame_type = 78 /* same_locals_1_stack_item */
+          stack = [ class java/lang/NoSuchFieldException ]
+    RuntimeInvisibleAnnotations:
+      0: #150()
+        org.jetbrains.annotations.Nullable
+    RuntimeInvisibleTypeAnnotations:
+      0: #150(): METHOD_RETURN
+        org.jetbrains.annotations.Nullable
+
+  public static boolean isPoseStackActive(net.minecraft.client.player.AbstractClientPlayer);
+    descriptor: (Lnet/minecraft/client/player/AbstractClientPlayer;)Z
+    flags: (0x0009) ACC_PUBLIC, ACC_STATIC
+    Code:
+      stack=2, locals=7, args_size=1
+         0: getstatic     #17                 // Field POSE_ANIMATION_FIELDS:[Ljava/lang/reflect/Field;
+         3: astore_1
+         4: aload_1
+         5: arraylength
+         6: istore_2
+         7: iconst_0
+         8: istore_3
+         9: iload_3
+        10: iload_2
+        11: if_icmpge     66
+        14: aload_1
+        15: iload_3
+        16: aaload
+        17: astore        4
+        19: aload         4
+        21: aload_0
+        22: invokevirtual #23                 // Method java/lang/reflect/Field.get:(Ljava/lang/Object;)Ljava/lang/Object;
+        25: astore        6
+        27: aload         6
+        29: instanceof    #27                 // class net/bettercombat/client/animation/PoseSubStack
+        32: ifeq          55
+        35: aload         6
+        37: checkcast     #27                 // class net/bettercombat/client/animation/PoseSubStack
+        40: astore        5
+        42: aload         5
+        44: getfield      #29                 // Field net/bettercombat/client/animation/PoseSubStack.base:Ldev/kosmx/playerAnim/api/layered/ModifierLayer;
+        47: invokevirtual #33                 // Method dev/kosmx/playerAnim/api/layered/ModifierLayer.isActive:()Z
+        50: ifeq          55
+        53: iconst_1
+        54: ireturn
+        55: goto          60
+        58: astore        5
+        60: iinc          3, 1
+        63: goto          9
+        66: iconst_0
+        67: ireturn
+      Exception table:
+         from    to  target type
+            19    54    58   Class java/lang/IllegalAccessException
+      LineNumberTable:
+        line 61: 0
+        line 63: 19
+        line 64: 53
+        line 68: 55
+        line 66: 58
+        line 61: 60
+        line 70: 66
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+           42      13     5 stack   Lnet/bettercombat/client/animation/PoseSubStack;
+           19      41     4 field   Ljava/lang/reflect/Field;
+            0      68     0 player   Lnet/minecraft/client/player/AbstractClientPlayer;
+      StackMapTable: number_of_entries = 5
+        frame_type = 254 /* append */
+          offset_delta = 9
+          locals = [ class "[Ljava/lang/reflect/Field;", int, int ]
+        frame_type = 252 /* append */
+          offset_delta = 45
+          locals = [ class java/lang/reflect/Field ]
+        frame_type = 66 /* same_locals_1_stack_item */
+          stack = [ class java/lang/IllegalAccessException ]
+        frame_type = 250 /* chop */
+          offset_delta = 1
+        frame_type = 248 /* chop */
+          offset_delta = 5
+
+  private strm.emfcompat.bettercombat.compat.BetterCombatCompat();
+    descriptor: ()V
+    flags: (0x0002) ACC_PRIVATE
+    Code:
+      stack=1, locals=1, args_size=1
+         0: aload_0
+         1: invokespecial #41                 // Method java/lang/Object."<init>":()V
+         4: return
+      LineNumberTable:
+        line 73: 0
+        line 74: 4
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0       5     0  this   Lstrm/emfcompat/bettercombat/compat/BetterCombatCompat;
+
+  public static boolean isAttackActive(net.minecraft.client.player.AbstractClientPlayer);
+    descriptor: (Lnet/minecraft/client/player/AbstractClientPlayer;)Z
+    flags: (0x0009) ACC_PUBLIC, ACC_STATIC
+    Code:
+      stack=1, locals=1, args_size=1
+         0: aload_0
+         1: invokestatic  #47                 // Method getAttackHand:(Lnet/minecraft/client/player/AbstractClientPlayer;)Lnet/bettercombat/api/AttackHand;
+         4: ifnull        11
+         7: iconst_1
+         8: goto          12
+        11: iconst_0
+        12: ireturn
+      LineNumberTable:
+        line 81: 0
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      13     0 player   Lnet/minecraft/client/player/AbstractClientPlayer;
+      StackMapTable: number_of_entries = 2
+        frame_type = 11 /* same */
+        frame_type = 64 /* same_locals_1_stack_item */
+          stack = [ int ]
+
+  public static net.bettercombat.api.AttackHand getAttackHand(net.minecraft.client.player.AbstractClientPlayer);
+    descriptor: (Lnet/minecraft/client/player/AbstractClientPlayer;)Lnet/bettercombat/api/AttackHand;
+    flags: (0x0009) ACC_PUBLIC, ACC_STATIC
+    Code:
+      stack=2, locals=3, args_size=1
+         0: invokestatic  #51                 // Method net/minecraft/client/Minecraft.getInstance:()Lnet/minecraft/client/Minecraft;
+         3: astore_1
+         4: aload_0
+         5: aload_1
+         6: getfield      #57                 // Field net/minecraft/client/Minecraft.player:Lnet/minecraft/client/player/LocalPlayer;
+         9: if_acmpne     42
+        12: aload_1
+        13: checkcast     #61                 // class net/bettercombat/api/MinecraftClient_BetterCombat
+        16: astore_2
+        17: aload_2
+        18: invokeinterface #63,  1           // InterfaceMethod net/bettercombat/api/MinecraftClient_BetterCombat.isWeaponSwingInProgress:()Z
+        23: ifne          33
+        26: aload_0
+        27: invokestatic  #66                 // Method isAttackAnimationActive:(Lnet/minecraft/client/player/AbstractClientPlayer;)Z
+        30: ifeq          40
+        33: aload_2
+        34: invokeinterface #70,  1           // InterfaceMethod net/bettercombat/api/MinecraftClient_BetterCombat.getCurrentAttackHand:()Lnet/bettercombat/api/AttackHand;
+        39: areturn
+        40: aconst_null
+        41: areturn
+        42: aload_0
+        43: instanceof    #74                 // class net/bettercombat/api/EntityPlayer_BetterCombat
+        46: ifeq          57
+        49: aload_0
+        50: checkcast     #74                 // class net/bettercombat/api/EntityPlayer_BetterCombat
+        53: astore_2
+        54: goto          59
+        57: aconst_null
+        58: areturn
+        59: aload_0
+        60: invokestatic  #66                 // Method isAttackAnimationActive:(Lnet/minecraft/client/player/AbstractClientPlayer;)Z
+        63: ifne          68
+        66: aconst_null
+        67: areturn
+        68: aload_2
+        69: invokeinterface #76,  1           // InterfaceMethod net/bettercombat/api/EntityPlayer_BetterCombat.getCurrentAttack:()Lnet/bettercombat/api/AttackHand;
+        74: areturn
+      LineNumberTable:
+        line 90: 0
+        line 96: 4
+        line 97: 12
+        line 98: 17
+        line 99: 33
+        line 101: 40
+        line 107: 42
+        line 108: 57
+        line 110: 59
+        line 111: 66
+        line 113: 68
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+           17      25     2 client   Lnet/bettercombat/api/MinecraftClient_BetterCombat;
+           54       3     2 bcPlayer   Lnet/bettercombat/api/EntityPlayer_BetterCombat;
+            0      75     0 player   Lnet/minecraft/client/player/AbstractClientPlayer;
+            4      71     1 minecraft   Lnet/minecraft/client/Minecraft;
+           59      16     2 bcPlayer   Lnet/bettercombat/api/EntityPlayer_BetterCombat;
+      StackMapTable: number_of_entries = 6
+        frame_type = 253 /* append */
+          offset_delta = 33
+          locals = [ class net/minecraft/client/Minecraft, class net/bettercombat/api/MinecraftClient_BetterCombat ]
+        frame_type = 6 /* same */
+        frame_type = 250 /* chop */
+          offset_delta = 1
+        frame_type = 14 /* same */
+        frame_type = 252 /* append */
+          offset_delta = 1
+          locals = [ class net/bettercombat/api/EntityPlayer_BetterCombat ]
+        frame_type = 8 /* same */
+    RuntimeInvisibleAnnotations:
+      0: #150()
+        org.jetbrains.annotations.Nullable
+    RuntimeInvisibleTypeAnnotations:
+      0: #150(): METHOD_RETURN
+        org.jetbrains.annotations.Nullable
+
+  private static boolean isAttackAnimationActive(net.minecraft.client.player.AbstractClientPlayer);
+    descriptor: (Lnet/minecraft/client/player/AbstractClientPlayer;)Z
+    flags: (0x000a) ACC_PRIVATE, ACC_STATIC
+    Code:
+      stack=2, locals=4, args_size=1
+         0: getstatic     #79                 // Field ATTACK_ANIMATION_FIELD:Ljava/lang/reflect/Field;
+         3: ifnonnull     8
+         6: iconst_0
+         7: ireturn
+         8: getstatic     #79                 // Field ATTACK_ANIMATION_FIELD:Ljava/lang/reflect/Field;
+        11: aload_0
+        12: invokevirtual #23                 // Method java/lang/reflect/Field.get:(Ljava/lang/Object;)Ljava/lang/Object;
+        15: astore_1
+        16: aload_1
+        17: instanceof    #83                 // class net/bettercombat/client/animation/AttackAnimationSubStack
+        20: ifeq          31
+        23: aload_1
+        24: checkcast     #83                 // class net/bettercombat/client/animation/AttackAnimationSubStack
+        27: astore_2
+        28: goto          33
+        31: iconst_0
+        32: ireturn
+        33: aload_2
+        34: getfield      #85                 // Field net/bettercombat/client/animation/AttackAnimationSubStack.base:Ldev/kosmx/playerAnim/api/layered/ModifierLayer;
+        37: invokevirtual #86                 // Method dev/kosmx/playerAnim/api/layered/ModifierLayer.getAnimation:()Ldev/kosmx/playerAnim/api/layered/IAnimation;
+        40: astore_3
+        41: aload_3
+        42: ifnull        58
+        45: aload_3
+        46: invokeinterface #90,  1           // InterfaceMethod dev/kosmx/playerAnim/api/layered/IAnimation.isActive:()Z
+        51: ifeq          58
+        54: iconst_1
+        55: goto          59
+        58: iconst_0
+        59: ireturn
+        60: astore_1
+        61: iconst_0
+        62: ireturn
+      Exception table:
+         from    to  target type
+             8    32    60   Class java/lang/IllegalAccessException
+            33    59    60   Class java/lang/IllegalAccessException
+      LineNumberTable:
+        line 117: 0
+        line 118: 6
+        line 121: 8
+        line 122: 16
+        line 123: 31
+        line 125: 33
+        line 126: 41
+        line 127: 60
+        line 128: 61
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+           28       3     2 subStack   Lnet/bettercombat/client/animation/AttackAnimationSubStack;
+           16      44     1 value   Ljava/lang/Object;
+           33      27     2 subStack   Lnet/bettercombat/client/animation/AttackAnimationSubStack;
+           41      19     3 animation   Ldev/kosmx/playerAnim/api/layered/IAnimation;
+           61       2     1     e   Ljava/lang/IllegalAccessException;
+            0      63     0 player   Lnet/minecraft/client/player/AbstractClientPlayer;
+      StackMapTable: number_of_entries = 6
+        frame_type = 8 /* same */
+        frame_type = 252 /* append */
+          offset_delta = 22
+          locals = [ class java/lang/Object ]
+        frame_type = 252 /* append */
+          offset_delta = 1
+          locals = [ class net/bettercombat/client/animation/AttackAnimationSubStack ]
+        frame_type = 252 /* append */
+          offset_delta = 24
+          locals = [ class dev/kosmx/playerAnim/api/layered/IAnimation ]
+        frame_type = 64 /* same_locals_1_stack_item */
+          stack = [ int ]
+        frame_type = 255 /* full_frame */
+          offset_delta = 0
+          locals = [ class net/minecraft/client/player/AbstractClientPlayer ]
+          stack = [ class java/lang/IllegalAccessException ]
+
+  private static java.lang.reflect.Field[] lambda$static$0(int);
+    descriptor: (I)[Ljava/lang/reflect/Field;
+    flags: (0x100a) ACC_PRIVATE, ACC_STATIC, ACC_SYNTHETIC
+    Code:
+      stack=1, locals=1, args_size=1
+         0: iload_0
+         1: anewarray     #10                 // class java/lang/reflect/Field
+         4: areturn
+      LineNumberTable:
+        line 37: 0
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0       5     0   x$0   I
+
+  static {};
+    descriptor: ()V
+    flags: (0x0008) ACC_STATIC
+    Code:
+      stack=4, locals=0, args_size=0
+         0: ldc           #93                 // String attackAnimation
+         2: invokestatic  #95                 // Method lookupField:(Ljava/lang/String;)Ljava/lang/reflect/Field;
+         5: putstatic     #79                 // Field ATTACK_ANIMATION_FIELD:Ljava/lang/reflect/Field;
+         8: iconst_4
+         9: anewarray     #98                 // class java/lang/String
+        12: dup
+        13: iconst_0
+        14: ldc           #100                // String mainHandBodyPose
+        16: aastore
+        17: dup
+        18: iconst_1
+        19: ldc           #102                // String mainHandItemPose
+        21: aastore
+        22: dup
+        23: iconst_2
+        24: ldc           #104                // String offHandBodyPose
+        26: aastore
+        27: dup
+        28: iconst_3
+        29: ldc           #106                // String offHandItemPose
+        31: aastore
+        32: invokestatic  #108                // Method java/util/Arrays.stream:([Ljava/lang/Object;)Ljava/util/stream/Stream;
+        35: invokedynamic #114,  0            // InvokeDynamic #0:apply:()Ljava/util/function/Function;
+        40: invokeinterface #118,  2          // InterfaceMethod java/util/stream/Stream.map:(Ljava/util/function/Function;)Ljava/util/stream/Stream;
+        45: invokedynamic #124,  0            // InvokeDynamic #1:test:()Ljava/util/function/Predicate;
+        50: invokeinterface #128,  2          // InterfaceMethod java/util/stream/Stream.filter:(Ljava/util/function/Predicate;)Ljava/util/stream/Stream;
+        55: invokedynamic #132,  0            // InvokeDynamic #2:apply:()Ljava/util/function/IntFunction;
+        60: invokeinterface #135,  2          // InterfaceMethod java/util/stream/Stream.toArray:(Ljava/util/function/IntFunction;)[Ljava/lang/Object;
+        65: checkcast     #139                // class "[Ljava/lang/reflect/Field;"
+        68: putstatic     #17                 // Field POSE_ANIMATION_FIELDS:[Ljava/lang/reflect/Field;
+        71: return
+      LineNumberTable:
+        line 32: 0
+        line 33: 8
+        line 35: 40
+        line 36: 50
+        line 37: 60
+        line 38: 71
+}
+SourceFile: "BetterCombatCompat.java"
+BootstrapMethods:
+  0: #199 REF_invokeStatic java/lang/invoke/LambdaMetafactory.metafactory:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;
+    Method arguments:
+      #180 (Ljava/lang/Object;)Ljava/lang/Object;
+      #181 REF_invokeStatic strm/emfcompat/bettercombat/compat/BetterCombatCompat.lookupField:(Ljava/lang/String;)Ljava/lang/reflect/Field;
+      #182 (Ljava/lang/String;)Ljava/lang/reflect/Field;
+  1: #199 REF_invokeStatic java/lang/invoke/LambdaMetafactory.metafactory:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;
+    Method arguments:
+      #183 (Ljava/lang/Object;)Z
+      #185 REF_invokeStatic java/util/Objects.nonNull:(Ljava/lang/Object;)Z
+      #191 (Ljava/lang/reflect/Field;)Z
+  2: #199 REF_invokeStatic java/lang/invoke/LambdaMetafactory.metafactory:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;
+    Method arguments:
+      #193 (I)Ljava/lang/Object;
+      #195 REF_invokeStatic strm/emfcompat/bettercombat/compat/BetterCombatCompat.lambda$static$0:(I)[Ljava/lang/reflect/Field;
+      #198 (I)[Ljava/lang/reflect/Field;
+InnerClasses:
+  public static final #211= #207 of #209; // Lookup=class java/lang/invoke/MethodHandles$Lookup of class java/lang/invoke/MethodHandles

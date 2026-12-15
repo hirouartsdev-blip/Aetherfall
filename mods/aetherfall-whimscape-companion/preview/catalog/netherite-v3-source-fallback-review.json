@@ -1,0 +1,50 @@
+{
+  "family": "netherite",
+  "fallbackPixels": 42,
+  "sourceVisiblePixels": 1660,
+  "components": [
+    {
+      "boundsXYXY": [
+        8,
+        0,
+        10,
+        8
+      ],
+      "pixelCount": 16
+    },
+    {
+      "boundsXYXY": [
+        14,
+        11,
+        17,
+        16
+      ],
+      "pixelCount": 9
+    },
+    {
+      "boundsXYXY": [
+        6,
+        12,
+        10,
+        20
+      ],
+      "pixelCount": 15
+    },
+    {
+      "boundsXYXY": [
+        20,
+        12,
+        22,
+        13
+      ],
+      "pixelCount": 2
+    }
+  ],
+  "texelReferencesByBone": {
+    "armorHead": 34,
+    "armorLeftBoot": 8,
+    "armorRightBoot": 8
+  },
+  "countsNote": "One texel can map to multiple faces or bones; references are not unique texel counts.",
+  "visualReview": "No evident disruptive seam at repaired head and boot regions in four views; offline only."
+}

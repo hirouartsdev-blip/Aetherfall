@@ -1,0 +1,271 @@
+Compiled from "WaterBallSpell.java"
+public class com.somake.somakespells.spells.aqua.WaterBallSpell extends io.redspace.ironsspellbooks.api.spells.AbstractSpell {
+  private final net.minecraft.resources.ResourceLocation spellId;
+
+  private final io.redspace.ironsspellbooks.api.config.DefaultConfig defaultConfig;
+
+  public com.somake.somakespells.spells.aqua.WaterBallSpell();
+    Code:
+       0: aload_0
+       1: invokespecial #1                  // Method io/redspace/ironsspellbooks/api/spells/AbstractSpell."<init>":()V
+       4: aload_0
+       5: ldc           #9                  // String somakespells
+       7: ldc           #11                 // String water_ball
+       9: invokestatic  #13                 // Method net/minecraft/resources/ResourceLocation.fromNamespaceAndPath:(Ljava/lang/String;Ljava/lang/String;)Lnet/minecraft/resources/ResourceLocation;
+      12: putfield      #19                 // Field spellId:Lnet/minecraft/resources/ResourceLocation;
+      15: aload_0
+      16: new           #25                 // class io/redspace/ironsspellbooks/api/config/DefaultConfig
+      19: dup
+      20: invokespecial #27                 // Method io/redspace/ironsspellbooks/api/config/DefaultConfig."<init>":()V
+      23: getstatic     #28                 // Field io/redspace/ironsspellbooks/api/spells/SpellRarity.COMMON:Lio/redspace/ironsspellbooks/api/spells/SpellRarity;
+      26: invokevirtual #34                 // Method io/redspace/ironsspellbooks/api/config/DefaultConfig.setMinRarity:(Lio/redspace/ironsspellbooks/api/spells/SpellRarity;)Lio/redspace/ironsspellbooks/api/config/DefaultConfig;
+      29: getstatic     #38                 // Field com/somake/somakespells/registries/ModSchools.AQUA:Lnet/neoforged/neoforge/registries/DeferredHolder;
+      32: invokevirtual #44                 // Method net/neoforged/neoforge/registries/DeferredHolder.getId:()Lnet/minecraft/resources/ResourceLocation;
+      35: invokevirtual #50                 // Method io/redspace/ironsspellbooks/api/config/DefaultConfig.setSchoolResource:(Lnet/minecraft/resources/ResourceLocation;)Lio/redspace/ironsspellbooks/api/config/DefaultConfig;
+      38: iconst_5
+      39: invokevirtual #54                 // Method io/redspace/ironsspellbooks/api/config/DefaultConfig.setMaxLevel:(I)Lio/redspace/ironsspellbooks/api/config/DefaultConfig;
+      42: ldc2_w        #58                 // double 10.0d
+      45: invokevirtual #60                 // Method io/redspace/ironsspellbooks/api/config/DefaultConfig.setCooldownSeconds:(D)Lio/redspace/ironsspellbooks/api/config/DefaultConfig;
+      48: invokevirtual #64                 // Method io/redspace/ironsspellbooks/api/config/DefaultConfig.build:()Lio/redspace/ironsspellbooks/api/config/DefaultConfig;
+      51: putfield      #68                 // Field defaultConfig:Lio/redspace/ironsspellbooks/api/config/DefaultConfig;
+      54: aload_0
+      55: bipush        50
+      57: putfield      #72                 // Field baseManaCost:I
+      60: aload_0
+      61: bipush        10
+      63: putfield      #76                 // Field manaCostPerLevel:I
+      66: aload_0
+      67: iconst_1
+      68: putfield      #79                 // Field baseSpellPower:I
+      71: aload_0
+      72: iconst_1
+      73: putfield      #82                 // Field spellPowerPerLevel:I
+      76: aload_0
+      77: bipush        40
+      79: putfield      #85                 // Field castTime:I
+      82: return
+
+  public io.redspace.ironsspellbooks.api.spells.CastType getCastType();
+    Code:
+       0: getstatic     #88                 // Field io/redspace/ironsspellbooks/api/spells/CastType.LONG:Lio/redspace/ironsspellbooks/api/spells/CastType;
+       3: areturn
+
+  public io.redspace.ironsspellbooks.api.config.DefaultConfig getDefaultConfig();
+    Code:
+       0: aload_0
+       1: getfield      #68                 // Field defaultConfig:Lio/redspace/ironsspellbooks/api/config/DefaultConfig;
+       4: areturn
+
+  public net.minecraft.resources.ResourceLocation getSpellResource();
+    Code:
+       0: aload_0
+       1: getfield      #19                 // Field spellId:Lnet/minecraft/resources/ResourceLocation;
+       4: areturn
+
+  public java.util.Optional<net.minecraft.sounds.SoundEvent> getCastStartSound();
+    Code:
+       0: getstatic     #94                 // Field net/minecraft/sounds/SoundEvents.WATER_AMBIENT:Lnet/minecraft/sounds/SoundEvent;
+       3: invokestatic  #100                // Method java/util/Optional.of:(Ljava/lang/Object;)Ljava/util/Optional;
+       6: areturn
+
+  public io.redspace.ironsspellbooks.api.util.AnimationHolder getCastStartAnimation();
+    Code:
+       0: getstatic     #106                // Field io/redspace/ironsspellbooks/api/spells/SpellAnimations.CHARGE_ANIMATION:Lio/redspace/ironsspellbooks/api/util/AnimationHolder;
+       3: areturn
+
+  public void onServerCastTick(net.minecraft.world.level.Level, int, net.minecraft.world.entity.LivingEntity, io.redspace.ironsspellbooks.api.magic.MagicData);
+    Code:
+       0: aload_1
+       1: getfield      #112                // Field net/minecraft/world/level/Level.isClientSide:Z
+       4: ifne          75
+       7: aload_0
+       8: aload_1
+       9: aload_3
+      10: invokevirtual #118                // Method findWaterBall:(Lnet/minecraft/world/level/Level;Lnet/minecraft/world/entity/LivingEntity;)Lcom/somake/somakespells/entity/WaterBallEntity;
+      13: astore        5
+      15: aload         5
+      17: ifnonnull     53
+      20: new           #122                // class com/somake/somakespells/entity/WaterBallEntity
+      23: dup
+      24: aload_1
+      25: aload_3
+      26: aload_0
+      27: iload_2
+      28: aload_3
+      29: invokevirtual #124                // Method getDamage:(ILnet/minecraft/world/entity/LivingEntity;)F
+      32: aload_0
+      33: iload_2
+      34: aload_3
+      35: invokevirtual #128                // Method getRadius:(ILnet/minecraft/world/entity/LivingEntity;)F
+      38: invokespecial #131                // Method com/somake/somakespells/entity/WaterBallEntity."<init>":(Lnet/minecraft/world/level/Level;Lnet/minecraft/world/entity/LivingEntity;FF)V
+      41: astore        5
+      43: aload_1
+      44: aload         5
+      46: invokevirtual #134                // Method net/minecraft/world/level/Level.addFreshEntity:(Lnet/minecraft/world/entity/Entity;)Z
+      49: pop
+      50: goto          75
+      53: aload         5
+      55: aload_0
+      56: iload_2
+      57: aload_3
+      58: invokevirtual #124                // Method getDamage:(ILnet/minecraft/world/entity/LivingEntity;)F
+      61: invokevirtual #138                // Method com/somake/somakespells/entity/WaterBallEntity.setDamage:(F)V
+      64: aload         5
+      66: aload_0
+      67: iload_2
+      68: aload_3
+      69: invokevirtual #128                // Method getRadius:(ILnet/minecraft/world/entity/LivingEntity;)F
+      72: invokevirtual #142                // Method com/somake/somakespells/entity/WaterBallEntity.setRadius:(F)V
+      75: return
+
+  public void onCast(net.minecraft.world.level.Level, int, net.minecraft.world.entity.LivingEntity, io.redspace.ironsspellbooks.api.spells.CastSource, io.redspace.ironsspellbooks.api.magic.MagicData);
+    Code:
+       0: aload_1
+       1: getfield      #112                // Field net/minecraft/world/level/Level.isClientSide:Z
+       4: ifne          112
+       7: aload_0
+       8: aload_1
+       9: aload_3
+      10: invokevirtual #118                // Method findWaterBall:(Lnet/minecraft/world/level/Level;Lnet/minecraft/world/entity/LivingEntity;)Lcom/somake/somakespells/entity/WaterBallEntity;
+      13: astore        6
+      15: aload         6
+      17: ifnull        76
+      20: aload         6
+      22: aload_0
+      23: iload_2
+      24: aload_3
+      25: invokevirtual #124                // Method getDamage:(ILnet/minecraft/world/entity/LivingEntity;)F
+      28: invokevirtual #138                // Method com/somake/somakespells/entity/WaterBallEntity.setDamage:(F)V
+      31: aload         6
+      33: aload_0
+      34: iload_2
+      35: aload_3
+      36: invokevirtual #128                // Method getRadius:(ILnet/minecraft/world/entity/LivingEntity;)F
+      39: invokevirtual #142                // Method com/somake/somakespells/entity/WaterBallEntity.setRadius:(F)V
+      42: aload         6
+      44: aload_3
+      45: invokevirtual #145                // Method com/somake/somakespells/entity/WaterBallEntity.launch:(Lnet/minecraft/world/entity/LivingEntity;)V
+      48: aload_1
+      49: aconst_null
+      50: aload_3
+      51: invokevirtual #149                // Method net/minecraft/world/entity/LivingEntity.getX:()D
+      54: aload_3
+      55: invokevirtual #155                // Method net/minecraft/world/entity/LivingEntity.getY:()D
+      58: aload_3
+      59: invokevirtual #158                // Method net/minecraft/world/entity/LivingEntity.getZ:()D
+      62: getstatic     #161                // Field net/minecraft/sounds/SoundEvents.PLAYER_SPLASH_HIGH_SPEED:Lnet/minecraft/sounds/SoundEvent;
+      65: getstatic     #164                // Field net/minecraft/sounds/SoundSource.PLAYERS:Lnet/minecraft/sounds/SoundSource;
+      68: fconst_1
+      69: fconst_1
+      70: invokevirtual #170                // Method net/minecraft/world/level/Level.playSound:(Lnet/minecraft/world/entity/player/Player;DDDLnet/minecraft/sounds/SoundEvent;Lnet/minecraft/sounds/SoundSource;FF)V
+      73: goto          112
+      76: new           #122                // class com/somake/somakespells/entity/WaterBallEntity
+      79: dup
+      80: aload_1
+      81: aload_3
+      82: aload_0
+      83: iload_2
+      84: aload_3
+      85: invokevirtual #124                // Method getDamage:(ILnet/minecraft/world/entity/LivingEntity;)F
+      88: aload_0
+      89: iload_2
+      90: aload_3
+      91: invokevirtual #128                // Method getRadius:(ILnet/minecraft/world/entity/LivingEntity;)F
+      94: invokespecial #131                // Method com/somake/somakespells/entity/WaterBallEntity."<init>":(Lnet/minecraft/world/level/Level;Lnet/minecraft/world/entity/LivingEntity;FF)V
+      97: astore        6
+      99: aload         6
+     101: aload_3
+     102: invokevirtual #145                // Method com/somake/somakespells/entity/WaterBallEntity.launch:(Lnet/minecraft/world/entity/LivingEntity;)V
+     105: aload_1
+     106: aload         6
+     108: invokevirtual #134                // Method net/minecraft/world/level/Level.addFreshEntity:(Lnet/minecraft/world/entity/Entity;)Z
+     111: pop
+     112: aload_0
+     113: aload_1
+     114: iload_2
+     115: aload_3
+     116: aload         4
+     118: aload         5
+     120: invokespecial #174                // Method io/redspace/ironsspellbooks/api/spells/AbstractSpell.onCast:(Lnet/minecraft/world/level/Level;ILnet/minecraft/world/entity/LivingEntity;Lio/redspace/ironsspellbooks/api/spells/CastSource;Lio/redspace/ironsspellbooks/api/magic/MagicData;)V
+     123: return
+
+  private com.somake.somakespells.entity.WaterBallEntity findWaterBall(net.minecraft.world.level.Level, net.minecraft.world.entity.LivingEntity);
+    Code:
+       0: aload_1
+       1: ldc           #122                // class com/somake/somakespells/entity/WaterBallEntity
+       3: aload_2
+       4: invokevirtual #178                // Method net/minecraft/world/entity/LivingEntity.getBoundingBox:()Lnet/minecraft/world/phys/AABB;
+       7: ldc2_w        #182                // double 5.0d
+      10: invokevirtual #184                // Method net/minecraft/world/phys/AABB.inflate:(D)Lnet/minecraft/world/phys/AABB;
+      13: invokevirtual #190                // Method net/minecraft/world/level/Level.getEntitiesOfClass:(Ljava/lang/Class;Lnet/minecraft/world/phys/AABB;)Ljava/util/List;
+      16: astore_3
+      17: aload_3
+      18: invokeinterface #194,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+      23: astore        4
+      25: aload         4
+      27: invokeinterface #200,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+      32: ifeq          50
+      35: aload         4
+      37: invokeinterface #206,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      42: checkcast     #122                // class com/somake/somakespells/entity/WaterBallEntity
+      45: astore        5
+      47: aload         5
+      49: areturn
+      50: aconst_null
+      51: areturn
+
+  public java.util.List<net.minecraft.network.chat.MutableComponent> getUniqueInfo(int, net.minecraft.world.entity.LivingEntity);
+    Code:
+       0: ldc           #210                // String ui.irons_spellbooks.damage
+       2: iconst_1
+       3: anewarray     #212                // class java/lang/Object
+       6: dup
+       7: iconst_0
+       8: aload_0
+       9: iload_1
+      10: aload_2
+      11: invokevirtual #124                // Method getDamage:(ILnet/minecraft/world/entity/LivingEntity;)F
+      14: f2d
+      15: iconst_1
+      16: invokestatic  #214                // Method io/redspace/ironsspellbooks/api/util/Utils.stringTruncation:(DI)Ljava/lang/String;
+      19: aastore
+      20: invokestatic  #220                // InterfaceMethod net/minecraft/network/chat/Component.translatable:(Ljava/lang/String;[Ljava/lang/Object;)Lnet/minecraft/network/chat/MutableComponent;
+      23: ldc           #226                // String ui.irons_spellbooks.radius
+      25: iconst_1
+      26: anewarray     #212                // class java/lang/Object
+      29: dup
+      30: iconst_0
+      31: aload_0
+      32: iload_1
+      33: aload_2
+      34: invokevirtual #128                // Method getRadius:(ILnet/minecraft/world/entity/LivingEntity;)F
+      37: f2d
+      38: iconst_1
+      39: invokestatic  #214                // Method io/redspace/ironsspellbooks/api/util/Utils.stringTruncation:(DI)Ljava/lang/String;
+      42: aastore
+      43: invokestatic  #220                // InterfaceMethod net/minecraft/network/chat/Component.translatable:(Ljava/lang/String;[Ljava/lang/Object;)Lnet/minecraft/network/chat/MutableComponent;
+      46: invokestatic  #228                // InterfaceMethod java/util/List.of:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/util/List;
+      49: areturn
+
+  private float getDamage(int, net.minecraft.world.entity.LivingEntity);
+    Code:
+       0: ldc           #231                // float 5.0f
+       2: ldc           #231                // float 5.0f
+       4: aload_0
+       5: iload_1
+       6: aload_2
+       7: invokevirtual #232                // Method getSpellPower:(ILnet/minecraft/world/entity/Entity;)F
+      10: fmul
+      11: fadd
+      12: freturn
+
+  private float getRadius(int, net.minecraft.world.entity.LivingEntity);
+    Code:
+       0: fconst_2
+       1: aload_0
+       2: iload_1
+       3: aload_2
+       4: invokevirtual #232                // Method getSpellPower:(ILnet/minecraft/world/entity/Entity;)F
+       7: fadd
+       8: freturn
+}

@@ -1,0 +1,878 @@
+Compiled from "CrystalLives.java"
+public final class br.com.crystallives.CrystalLives {
+  public static final java.lang.String ID;
+
+  public static java.util.function.Consumer<br.com.crystallives.LivesPayload> clientReceiver;
+
+  public static java.util.function.BiConsumer<br.com.crystallives.LocalExitPayload, net.minecraft.network.Connection> localExitReceiver;
+
+  private static final net.neoforged.neoforge.common.ModConfigSpec CONFIG;
+
+  public static final net.neoforged.neoforge.common.ModConfigSpec$BooleanValue BAN_ON_ELIMINATION;
+
+  private static final java.lang.String BAN_SOURCE;
+
+  private static final java.lang.String REASON;
+
+  private final java.util.Map<net.minecraft.server.MinecraftServer, java.util.Map<java.util.UUID, br.com.crystallives.CrystalLives$PendingDisconnect>> disconnects;
+
+  public br.com.crystallives.CrystalLives(net.neoforged.bus.api.IEventBus, net.neoforged.fml.ModContainer);
+    Code:
+       0: aload_0
+       1: invokespecial #1                  // Method java/lang/Object."<init>":()V
+       4: aload_0
+       5: new           #7                  // class java/util/concurrent/ConcurrentHashMap
+       8: dup
+       9: invokespecial #9                  // Method java/util/concurrent/ConcurrentHashMap."<init>":()V
+      12: putfield      #10                 // Field disconnects:Ljava/util/Map;
+      15: aload_2
+      16: getstatic     #16                 // Field net/neoforged/fml/config/ModConfig$Type.SERVER:Lnet/neoforged/fml/config/ModConfig$Type;
+      19: getstatic     #22                 // Field CONFIG:Lnet/neoforged/neoforge/common/ModConfigSpec;
+      22: invokevirtual #26                 // Method net/neoforged/fml/ModContainer.registerConfig:(Lnet/neoforged/fml/config/ModConfig$Type;Lnet/neoforged/fml/config/IConfigSpec;)V
+      25: aload_1
+      26: aload_0
+      27: invokedynamic #32,  0             // InvokeDynamic #0:accept:(Lbr/com/crystallives/CrystalLives;)Ljava/util/function/Consumer;
+      32: invokeinterface #36,  2           // InterfaceMethod net/neoforged/bus/api/IEventBus.addListener:(Ljava/util/function/Consumer;)V
+      37: getstatic     #42                 // Field net/neoforged/neoforge/common/NeoForge.EVENT_BUS:Lnet/neoforged/bus/api/IEventBus;
+      40: aload_0
+      41: invokeinterface #48,  2           // InterfaceMethod net/neoforged/bus/api/IEventBus.register:(Ljava/lang/Object;)V
+      46: return
+
+  private void registerPayloads(net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent);
+    Code:
+       0: aload_1
+       1: ldc           #52                 // String 2
+       3: invokevirtual #54                 // Method net/neoforged/neoforge/network/event/RegisterPayloadHandlersEvent.registrar:(Ljava/lang/String;)Lnet/neoforged/neoforge/network/registration/PayloadRegistrar;
+       6: astore_2
+       7: aload_2
+       8: getstatic     #60                 // Field br/com/crystallives/LivesPayload.TYPE:Lnet/minecraft/network/protocol/common/custom/CustomPacketPayload$Type;
+      11: getstatic     #66                 // Field br/com/crystallives/LivesPayload.CODEC:Lnet/minecraft/network/codec/StreamCodec;
+      14: invokedynamic #70,  0             // InvokeDynamic #1:handle:()Lnet/neoforged/neoforge/network/handling/IPayloadHandler;
+      19: invokevirtual #74                 // Method net/neoforged/neoforge/network/registration/PayloadRegistrar.playToClient:(Lnet/minecraft/network/protocol/common/custom/CustomPacketPayload$Type;Lnet/minecraft/network/codec/StreamCodec;Lnet/neoforged/neoforge/network/handling/IPayloadHandler;)Lnet/neoforged/neoforge/network/registration/PayloadRegistrar;
+      22: pop
+      23: aload_2
+      24: getstatic     #80                 // Field br/com/crystallives/LocalExitPayload.TYPE:Lnet/minecraft/network/protocol/common/custom/CustomPacketPayload$Type;
+      27: getstatic     #83                 // Field br/com/crystallives/LocalExitPayload.CODEC:Lnet/minecraft/network/codec/StreamCodec;
+      30: invokedynamic #84,  0             // InvokeDynamic #2:handle:()Lnet/neoforged/neoforge/network/handling/IPayloadHandler;
+      35: invokevirtual #74                 // Method net/neoforged/neoforge/network/registration/PayloadRegistrar.playToClient:(Lnet/minecraft/network/protocol/common/custom/CustomPacketPayload$Type;Lnet/minecraft/network/codec/StreamCodec;Lnet/neoforged/neoforge/network/handling/IPayloadHandler;)Lnet/neoforged/neoforge/network/registration/PayloadRegistrar;
+      38: pop
+      39: return
+
+  private void sync(net.minecraft.server.level.ServerPlayer, boolean, boolean);
+    Code:
+       0: aload_1
+       1: new           #61                 // class br/com/crystallives/LivesPayload
+       4: dup
+       5: aload_1
+       6: getfield      #85                 // Field net/minecraft/server/level/ServerPlayer.server:Lnet/minecraft/server/MinecraftServer;
+       9: invokestatic  #91                 // Method br/com/crystallives/LivesData.get:(Lnet/minecraft/server/MinecraftServer;)Lbr/com/crystallives/LivesData;
+      12: aload_1
+      13: invokevirtual #97                 // Method net/minecraft/server/level/ServerPlayer.getUUID:()Ljava/util/UUID;
+      16: invokevirtual #101                // Method br/com/crystallives/LivesData.player:(Ljava/util/UUID;)Lbr/com/crystallives/LifeState;
+      19: invokevirtual #105                // Method br/com/crystallives/LifeState.lives:()I
+      22: iload_2
+      23: iload_3
+      24: invokespecial #111                // Method br/com/crystallives/LivesPayload."<init>":(IZZ)V
+      27: iconst_0
+      28: anewarray     #114                // class net/minecraft/network/protocol/common/custom/CustomPacketPayload
+      31: invokestatic  #116                // Method net/neoforged/neoforge/network/PacketDistributor.sendToPlayer:(Lnet/minecraft/server/level/ServerPlayer;Lnet/minecraft/network/protocol/common/custom/CustomPacketPayload;[Lnet/minecraft/network/protocol/common/custom/CustomPacketPayload;)V
+      34: return
+
+  private void eliminate(net.minecraft.server.level.ServerPlayer);
+    Code:
+       0: getstatic     #122                // Field BAN_ON_ELIMINATION:Lnet/neoforged/neoforge/common/ModConfigSpec$BooleanValue;
+       3: invokevirtual #126                // Method net/neoforged/neoforge/common/ModConfigSpec$BooleanValue.get:()Ljava/lang/Object;
+       6: checkcast     #131                // class java/lang/Boolean
+       9: invokevirtual #133                // Method java/lang/Boolean.booleanValue:()Z
+      12: ifeq          55
+      15: aload_1
+      16: getfield      #85                 // Field net/minecraft/server/level/ServerPlayer.server:Lnet/minecraft/server/MinecraftServer;
+      19: invokevirtual #137                // Method net/minecraft/server/MinecraftServer.isDedicatedServer:()Z
+      22: ifeq          55
+      25: aload_1
+      26: getfield      #85                 // Field net/minecraft/server/level/ServerPlayer.server:Lnet/minecraft/server/MinecraftServer;
+      29: invokevirtual #142                // Method net/minecraft/server/MinecraftServer.getPlayerList:()Lnet/minecraft/server/players/PlayerList;
+      32: invokevirtual #146                // Method net/minecraft/server/players/PlayerList.getBans:()Lnet/minecraft/server/players/UserBanList;
+      35: new           #152                // class net/minecraft/server/players/UserBanListEntry
+      38: dup
+      39: aload_1
+      40: invokevirtual #154                // Method net/minecraft/server/level/ServerPlayer.getGameProfile:()Lcom/mojang/authlib/GameProfile;
+      43: aconst_null
+      44: ldc           #158                // String Crystal Lives
+      46: aconst_null
+      47: ldc           #160                // String Seus cinco cristais se quebraram. Você esgotou todas as vidas.
+      49: invokespecial #162                // Method net/minecraft/server/players/UserBanListEntry."<init>":(Lcom/mojang/authlib/GameProfile;Ljava/util/Date;Ljava/lang/String;Ljava/util/Date;Ljava/lang/String;)V
+      52: invokevirtual #165                // Method net/minecraft/server/players/UserBanList.add:(Lnet/minecraft/server/players/StoredUserEntry;)V
+      55: aload_0
+      56: aload_1
+      57: bipush        110
+      59: invokevirtual #171                // Method scheduleDisconnect:(Lnet/minecraft/server/level/ServerPlayer;I)V
+      62: aload_0
+      63: aload_1
+      64: iconst_1
+      65: iconst_1
+      66: invokevirtual #175                // Method sync:(Lnet/minecraft/server/level/ServerPlayer;ZZ)V
+      69: return
+
+  private void scheduleDisconnect(net.minecraft.server.level.ServerPlayer, int);
+    Code:
+       0: aload_0
+       1: getfield      #10                 // Field disconnects:Ljava/util/Map;
+       4: aload_1
+       5: getfield      #85                 // Field net/minecraft/server/level/ServerPlayer.server:Lnet/minecraft/server/MinecraftServer;
+       8: invokedynamic #179,  0            // InvokeDynamic #3:apply:()Ljava/util/function/Function;
+      13: invokeinterface #183,  3          // InterfaceMethod java/util/Map.computeIfAbsent:(Ljava/lang/Object;Ljava/util/function/Function;)Ljava/lang/Object;
+      18: checkcast     #184                // class java/util/Map
+      21: aload_1
+      22: invokevirtual #97                 // Method net/minecraft/server/level/ServerPlayer.getUUID:()Ljava/util/UUID;
+      25: new           #189                // class br/com/crystallives/CrystalLives$PendingDisconnect
+      28: dup
+      29: aload_1
+      30: getfield      #85                 // Field net/minecraft/server/level/ServerPlayer.server:Lnet/minecraft/server/MinecraftServer;
+      33: invokevirtual #191                // Method net/minecraft/server/MinecraftServer.getTickCount:()I
+      36: iload_2
+      37: iadd
+      38: aload_1
+      39: invokespecial #194                // Method br/com/crystallives/CrystalLives$PendingDisconnect."<init>":(ILnet/minecraft/server/level/ServerPlayer;)V
+      42: invokeinterface #197,  3          // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+      47: pop
+      48: return
+
+  private void cancelDisconnect(net.minecraft.server.MinecraftServer, java.util.UUID);
+    Code:
+       0: aload_0
+       1: getfield      #10                 // Field disconnects:Ljava/util/Map;
+       4: aload_1
+       5: invokeinterface #201,  2          // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+      10: checkcast     #184                // class java/util/Map
+      13: astore_3
+      14: aload_3
+      15: ifnull        46
+      18: aload_3
+      19: aload_2
+      20: invokeinterface #204,  2          // InterfaceMethod java/util/Map.remove:(Ljava/lang/Object;)Ljava/lang/Object;
+      25: pop
+      26: aload_3
+      27: invokeinterface #207,  1          // InterfaceMethod java/util/Map.isEmpty:()Z
+      32: ifeq          46
+      35: aload_0
+      36: getfield      #10                 // Field disconnects:Ljava/util/Map;
+      39: aload_1
+      40: invokeinterface #204,  2          // InterfaceMethod java/util/Map.remove:(Ljava/lang/Object;)Ljava/lang/Object;
+      45: pop
+      46: return
+
+  public void playerTick(net.neoforged.neoforge.event.tick.PlayerTickEvent$Post);
+    Code:
+       0: aload_1
+       1: invokevirtual #210                // Method net/neoforged/neoforge/event/tick/PlayerTickEvent$Post.getEntity:()Lnet/minecraft/world/entity/player/Player;
+       4: astore_3
+       5: aload_3
+       6: instanceof    #86                 // class net/minecraft/server/level/ServerPlayer
+       9: ifeq          20
+      12: aload_3
+      13: checkcast     #86                 // class net/minecraft/server/level/ServerPlayer
+      16: astore_2
+      17: goto          21
+      20: return
+      21: aload_2
+      22: getfield      #85                 // Field net/minecraft/server/level/ServerPlayer.server:Lnet/minecraft/server/MinecraftServer;
+      25: invokestatic  #91                 // Method br/com/crystallives/LivesData.get:(Lnet/minecraft/server/MinecraftServer;)Lbr/com/crystallives/LivesData;
+      28: astore_3
+      29: aload_3
+      30: aload_2
+      31: invokevirtual #97                 // Method net/minecraft/server/level/ServerPlayer.getUUID:()Ljava/util/UUID;
+      34: invokevirtual #101                // Method br/com/crystallives/LivesData.player:(Ljava/util/UUID;)Lbr/com/crystallives/LifeState;
+      37: astore        4
+      39: aload_2
+      40: invokevirtual #216                // Method net/minecraft/server/level/ServerPlayer.isDeadOrDying:()Z
+      43: ifeq          92
+      46: aload_2
+      47: getfield      #219                // Field net/minecraft/server/level/ServerPlayer.deathTime:I
+      50: ifle          92
+      53: aload         4
+      55: invokevirtual #223                // Method br/com/crystallives/LifeState.die:()Z
+      58: ifeq          92
+      61: aload_3
+      62: aload_2
+      63: getfield      #85                 // Field net/minecraft/server/level/ServerPlayer.server:Lnet/minecraft/server/MinecraftServer;
+      66: invokevirtual #226                // Method br/com/crystallives/LivesData.flush:(Lnet/minecraft/server/MinecraftServer;)V
+      69: aload         4
+      71: invokevirtual #105                // Method br/com/crystallives/LifeState.lives:()I
+      74: ifne          85
+      77: aload_0
+      78: aload_2
+      79: invokevirtual #230                // Method eliminate:(Lnet/minecraft/server/level/ServerPlayer;)V
+      82: goto          92
+      85: aload_0
+      86: aload_2
+      87: iconst_0
+      88: iconst_0
+      89: invokevirtual #175                // Method sync:(Lnet/minecraft/server/level/ServerPlayer;ZZ)V
+      92: return
+
+  public void serverTick(net.neoforged.neoforge.event.tick.ServerTickEvent$Post);
+    Code:
+       0: aload_1
+       1: invokevirtual #234                // Method net/neoforged/neoforge/event/tick/ServerTickEvent$Post.getServer:()Lnet/minecraft/server/MinecraftServer;
+       4: astore_2
+       5: aload_0
+       6: getfield      #10                 // Field disconnects:Ljava/util/Map;
+       9: aload_2
+      10: invokeinterface #201,  2          // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+      15: checkcast     #184                // class java/util/Map
+      18: astore_3
+      19: aload_3
+      20: ifnonnull     24
+      23: return
+      24: new           #240                // class java/util/ArrayList
+      27: dup
+      28: invokespecial #242                // Method java/util/ArrayList."<init>":()V
+      31: astore        4
+      33: aload_3
+      34: invokeinterface #243,  1          // InterfaceMethod java/util/Map.values:()Ljava/util/Collection;
+      39: invokeinterface #247,  1          // InterfaceMethod java/util/Collection.iterator:()Ljava/util/Iterator;
+      44: astore        5
+      46: aload         5
+      48: invokeinterface #253,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+      53: ifeq          98
+      56: aload         5
+      58: invokeinterface #258,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      63: checkcast     #189                // class br/com/crystallives/CrystalLives$PendingDisconnect
+      66: astore        6
+      68: aload_2
+      69: invokevirtual #191                // Method net/minecraft/server/MinecraftServer.getTickCount:()I
+      72: aload         6
+      74: invokevirtual #261                // Method br/com/crystallives/CrystalLives$PendingDisconnect.deadline:()I
+      77: if_icmplt     95
+      80: aload         4
+      82: aload         6
+      84: invokevirtual #264                // Method java/util/ArrayList.add:(Ljava/lang/Object;)Z
+      87: pop
+      88: aload         5
+      90: invokeinterface #267,  1          // InterfaceMethod java/util/Iterator.remove:()V
+      95: goto          46
+      98: aload_3
+      99: invokeinterface #207,  1          // InterfaceMethod java/util/Map.isEmpty:()Z
+     104: ifeq          118
+     107: aload_0
+     108: getfield      #10                 // Field disconnects:Ljava/util/Map;
+     111: aload_2
+     112: invokeinterface #204,  2          // InterfaceMethod java/util/Map.remove:(Ljava/lang/Object;)Ljava/lang/Object;
+     117: pop
+     118: aload         4
+     120: invokevirtual #269                // Method java/util/ArrayList.iterator:()Ljava/util/Iterator;
+     123: astore        6
+     125: aload         6
+     127: invokeinterface #253,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+     132: ifeq          231
+     135: aload         6
+     137: invokeinterface #258,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+     142: checkcast     #189                // class br/com/crystallives/CrystalLives$PendingDisconnect
+     145: astore        7
+     147: aload         7
+     149: invokevirtual #270                // Method br/com/crystallives/CrystalLives$PendingDisconnect.player:()Lnet/minecraft/server/level/ServerPlayer;
+     152: astore        8
+     154: aload_2
+     155: invokestatic  #91                 // Method br/com/crystallives/LivesData.get:(Lnet/minecraft/server/MinecraftServer;)Lbr/com/crystallives/LivesData;
+     158: aload         8
+     160: invokevirtual #97                 // Method net/minecraft/server/level/ServerPlayer.getUUID:()Ljava/util/UUID;
+     163: invokevirtual #101                // Method br/com/crystallives/LivesData.player:(Ljava/util/UUID;)Lbr/com/crystallives/LifeState;
+     166: invokevirtual #105                // Method br/com/crystallives/LifeState.lives:()I
+     169: ifle          175
+     172: goto          125
+     175: aload_2
+     176: invokevirtual #137                // Method net/minecraft/server/MinecraftServer.isDedicatedServer:()Z
+     179: ifne          215
+     182: aload_2
+     183: aload         8
+     185: invokevirtual #154                // Method net/minecraft/server/level/ServerPlayer.getGameProfile:()Lcom/mojang/authlib/GameProfile;
+     188: invokevirtual #273                // Method net/minecraft/server/MinecraftServer.isSingleplayerOwner:(Lcom/mojang/authlib/GameProfile;)Z
+     191: ifeq          215
+     194: aload         8
+     196: new           #81                 // class br/com/crystallives/LocalExitPayload
+     199: dup
+     200: ldc           #160                // String Seus cinco cristais se quebraram. Você esgotou todas as vidas.
+     202: invokespecial #277                // Method br/com/crystallives/LocalExitPayload."<init>":(Ljava/lang/String;)V
+     205: iconst_0
+     206: anewarray     #114                // class net/minecraft/network/protocol/common/custom/CustomPacketPayload
+     209: invokestatic  #116                // Method net/neoforged/neoforge/network/PacketDistributor.sendToPlayer:(Lnet/minecraft/server/level/ServerPlayer;Lnet/minecraft/network/protocol/common/custom/CustomPacketPayload;[Lnet/minecraft/network/protocol/common/custom/CustomPacketPayload;)V
+     212: goto          228
+     215: aload         8
+     217: getfield      #280                // Field net/minecraft/server/level/ServerPlayer.connection:Lnet/minecraft/server/network/ServerGamePacketListenerImpl;
+     220: ldc           #160                // String Seus cinco cristais se quebraram. Você esgotou todas as vidas.
+     222: invokestatic  #284                // InterfaceMethod net/minecraft/network/chat/Component.literal:(Ljava/lang/String;)Lnet/minecraft/network/chat/MutableComponent;
+     225: invokevirtual #290                // Method net/minecraft/server/network/ServerGamePacketListenerImpl.disconnect:(Lnet/minecraft/network/chat/Component;)V
+     228: goto          125
+     231: return
+
+  public void clone(net.neoforged.neoforge.event.entity.player.PlayerEvent$Clone);
+    Code:
+       0: aload_1
+       1: invokevirtual #296                // Method net/neoforged/neoforge/event/entity/player/PlayerEvent$Clone.isWasDeath:()Z
+       4: ifeq          27
+       7: aload_1
+       8: invokevirtual #301                // Method net/neoforged/neoforge/event/entity/player/PlayerEvent$Clone.getEntity:()Lnet/minecraft/world/entity/player/Player;
+      11: astore_3
+      12: aload_3
+      13: instanceof    #86                 // class net/minecraft/server/level/ServerPlayer
+      16: ifeq          27
+      19: aload_3
+      20: checkcast     #86                 // class net/minecraft/server/level/ServerPlayer
+      23: astore_2
+      24: goto          28
+      27: return
+      28: aload_2
+      29: getfield      #85                 // Field net/minecraft/server/level/ServerPlayer.server:Lnet/minecraft/server/MinecraftServer;
+      32: invokestatic  #91                 // Method br/com/crystallives/LivesData.get:(Lnet/minecraft/server/MinecraftServer;)Lbr/com/crystallives/LivesData;
+      35: astore_3
+      36: aload_3
+      37: aload_2
+      38: invokevirtual #97                 // Method net/minecraft/server/level/ServerPlayer.getUUID:()Ljava/util/UUID;
+      41: invokevirtual #101                // Method br/com/crystallives/LivesData.player:(Ljava/util/UUID;)Lbr/com/crystallives/LifeState;
+      44: invokevirtual #223                // Method br/com/crystallives/LifeState.die:()Z
+      47: ifeq          58
+      50: aload_3
+      51: aload_2
+      52: getfield      #85                 // Field net/minecraft/server/level/ServerPlayer.server:Lnet/minecraft/server/MinecraftServer;
+      55: invokevirtual #226                // Method br/com/crystallives/LivesData.flush:(Lnet/minecraft/server/MinecraftServer;)V
+      58: return
+
+  private void onReady(net.minecraft.server.level.ServerPlayer, boolean);
+    Code:
+       0: aload_1
+       1: getfield      #85                 // Field net/minecraft/server/level/ServerPlayer.server:Lnet/minecraft/server/MinecraftServer;
+       4: invokestatic  #91                 // Method br/com/crystallives/LivesData.get:(Lnet/minecraft/server/MinecraftServer;)Lbr/com/crystallives/LivesData;
+       7: astore_3
+       8: aload_3
+       9: aload_1
+      10: invokevirtual #97                 // Method net/minecraft/server/level/ServerPlayer.getUUID:()Ljava/util/UUID;
+      13: invokevirtual #101                // Method br/com/crystallives/LivesData.player:(Ljava/util/UUID;)Lbr/com/crystallives/LifeState;
+      16: astore        4
+      18: aload         4
+      20: invokevirtual #105                // Method br/com/crystallives/LifeState.lives:()I
+      23: ifne          128
+      26: aload_0
+      27: getfield      #10                 // Field disconnects:Ljava/util/Map;
+      30: aload_1
+      31: getfield      #85                 // Field net/minecraft/server/level/ServerPlayer.server:Lnet/minecraft/server/MinecraftServer;
+      34: invokeinterface #201,  2          // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+      39: checkcast     #184                // class java/util/Map
+      42: astore        5
+      44: aload         5
+      46: ifnonnull     53
+      49: aconst_null
+      50: goto          67
+      53: aload         5
+      55: aload_1
+      56: invokevirtual #97                 // Method net/minecraft/server/level/ServerPlayer.getUUID:()Ljava/util/UUID;
+      59: invokeinterface #201,  2          // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+      64: checkcast     #189                // class br/com/crystallives/CrystalLives$PendingDisconnect
+      67: astore        6
+      69: aload         6
+      71: ifnull        109
+      74: aload         5
+      76: aload_1
+      77: invokevirtual #97                 // Method net/minecraft/server/level/ServerPlayer.getUUID:()Ljava/util/UUID;
+      80: new           #189                // class br/com/crystallives/CrystalLives$PendingDisconnect
+      83: dup
+      84: aload         6
+      86: invokevirtual #261                // Method br/com/crystallives/CrystalLives$PendingDisconnect.deadline:()I
+      89: aload_1
+      90: invokespecial #194                // Method br/com/crystallives/CrystalLives$PendingDisconnect."<init>":(ILnet/minecraft/server/level/ServerPlayer;)V
+      93: invokeinterface #197,  3          // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+      98: pop
+      99: aload_0
+     100: aload_1
+     101: iconst_0
+     102: iconst_1
+     103: invokevirtual #175                // Method sync:(Lnet/minecraft/server/level/ServerPlayer;ZZ)V
+     106: goto          127
+     109: iload_2
+     110: ifeq          121
+     113: aload_0
+     114: aload_1
+     115: invokevirtual #230                // Method eliminate:(Lnet/minecraft/server/level/ServerPlayer;)V
+     118: goto          127
+     121: aload_0
+     122: aload_1
+     123: iconst_1
+     124: invokevirtual #171                // Method scheduleDisconnect:(Lnet/minecraft/server/level/ServerPlayer;I)V
+     127: return
+     128: aload_1
+     129: invokevirtual #216                // Method net/minecraft/server/level/ServerPlayer.isDeadOrDying:()Z
+     132: ifne          147
+     135: aload         4
+     137: invokevirtual #302                // Method br/com/crystallives/LifeState.consumeBreak:()Z
+     140: ifeq          147
+     143: iconst_1
+     144: goto          148
+     147: iconst_0
+     148: istore        5
+     150: aload_1
+     151: invokevirtual #216                // Method net/minecraft/server/level/ServerPlayer.isDeadOrDying:()Z
+     154: ifne          161
+     157: aload_3
+     158: invokevirtual #305                // Method br/com/crystallives/LivesData.setDirty:()V
+     161: iload         5
+     163: ifeq          174
+     166: aload_3
+     167: aload_1
+     168: getfield      #85                 // Field net/minecraft/server/level/ServerPlayer.server:Lnet/minecraft/server/MinecraftServer;
+     171: invokevirtual #226                // Method br/com/crystallives/LivesData.flush:(Lnet/minecraft/server/MinecraftServer;)V
+     174: aload_0
+     175: aload_1
+     176: iload         5
+     178: iconst_0
+     179: invokevirtual #175                // Method sync:(Lnet/minecraft/server/level/ServerPlayer;ZZ)V
+     182: return
+
+  public void login(net.neoforged.neoforge.event.entity.player.PlayerEvent$PlayerLoggedInEvent);
+    Code:
+       0: aload_1
+       1: invokevirtual #308                // Method net/neoforged/neoforge/event/entity/player/PlayerEvent$PlayerLoggedInEvent.getEntity:()Lnet/minecraft/world/entity/player/Player;
+       4: astore_3
+       5: aload_3
+       6: instanceof    #86                 // class net/minecraft/server/level/ServerPlayer
+       9: ifeq          23
+      12: aload_3
+      13: checkcast     #86                 // class net/minecraft/server/level/ServerPlayer
+      16: astore_2
+      17: aload_0
+      18: aload_2
+      19: iconst_0
+      20: invokevirtual #311                // Method onReady:(Lnet/minecraft/server/level/ServerPlayer;Z)V
+      23: return
+
+  public void respawn(net.neoforged.neoforge.event.entity.player.PlayerEvent$PlayerRespawnEvent);
+    Code:
+       0: aload_1
+       1: invokevirtual #315                // Method net/neoforged/neoforge/event/entity/player/PlayerEvent$PlayerRespawnEvent.getEntity:()Lnet/minecraft/world/entity/player/Player;
+       4: astore_3
+       5: aload_3
+       6: instanceof    #86                 // class net/minecraft/server/level/ServerPlayer
+       9: ifeq          23
+      12: aload_3
+      13: checkcast     #86                 // class net/minecraft/server/level/ServerPlayer
+      16: astore_2
+      17: aload_0
+      18: aload_2
+      19: iconst_1
+      20: invokevirtual #311                // Method onReady:(Lnet/minecraft/server/level/ServerPlayer;Z)V
+      23: return
+
+  public void changeDimension(net.neoforged.neoforge.event.entity.player.PlayerEvent$PlayerChangedDimensionEvent);
+    Code:
+       0: aload_1
+       1: invokevirtual #318                // Method net/neoforged/neoforge/event/entity/player/PlayerEvent$PlayerChangedDimensionEvent.getEntity:()Lnet/minecraft/world/entity/player/Player;
+       4: astore_3
+       5: aload_3
+       6: instanceof    #86                 // class net/minecraft/server/level/ServerPlayer
+       9: ifeq          24
+      12: aload_3
+      13: checkcast     #86                 // class net/minecraft/server/level/ServerPlayer
+      16: astore_2
+      17: aload_0
+      18: aload_2
+      19: iconst_0
+      20: iconst_0
+      21: invokevirtual #175                // Method sync:(Lnet/minecraft/server/level/ServerPlayer;ZZ)V
+      24: return
+
+  public void logout(net.neoforged.neoforge.event.entity.player.PlayerEvent$PlayerLoggedOutEvent);
+    Code:
+       0: aload_1
+       1: invokevirtual #321                // Method net/neoforged/neoforge/event/entity/player/PlayerEvent$PlayerLoggedOutEvent.getEntity:()Lnet/minecraft/world/entity/player/Player;
+       4: astore_3
+       5: aload_3
+       6: instanceof    #86                 // class net/minecraft/server/level/ServerPlayer
+       9: ifeq          121
+      12: aload_3
+      13: checkcast     #86                 // class net/minecraft/server/level/ServerPlayer
+      16: astore_2
+      17: aload_2
+      18: invokevirtual #216                // Method net/minecraft/server/level/ServerPlayer.isDeadOrDying:()Z
+      21: ifeq          121
+      24: aload_2
+      25: getfield      #85                 // Field net/minecraft/server/level/ServerPlayer.server:Lnet/minecraft/server/MinecraftServer;
+      28: invokestatic  #91                 // Method br/com/crystallives/LivesData.get:(Lnet/minecraft/server/MinecraftServer;)Lbr/com/crystallives/LivesData;
+      31: astore_3
+      32: aload_3
+      33: aload_2
+      34: invokevirtual #97                 // Method net/minecraft/server/level/ServerPlayer.getUUID:()Ljava/util/UUID;
+      37: invokevirtual #101                // Method br/com/crystallives/LivesData.player:(Ljava/util/UUID;)Lbr/com/crystallives/LifeState;
+      40: astore        4
+      42: aload         4
+      44: invokevirtual #223                // Method br/com/crystallives/LifeState.die:()Z
+      47: ifeq          121
+      50: aload_3
+      51: aload_2
+      52: getfield      #85                 // Field net/minecraft/server/level/ServerPlayer.server:Lnet/minecraft/server/MinecraftServer;
+      55: invokevirtual #226                // Method br/com/crystallives/LivesData.flush:(Lnet/minecraft/server/MinecraftServer;)V
+      58: aload         4
+      60: invokevirtual #105                // Method br/com/crystallives/LifeState.lives:()I
+      63: ifne          121
+      66: getstatic     #122                // Field BAN_ON_ELIMINATION:Lnet/neoforged/neoforge/common/ModConfigSpec$BooleanValue;
+      69: invokevirtual #126                // Method net/neoforged/neoforge/common/ModConfigSpec$BooleanValue.get:()Ljava/lang/Object;
+      72: checkcast     #131                // class java/lang/Boolean
+      75: invokevirtual #133                // Method java/lang/Boolean.booleanValue:()Z
+      78: ifeq          121
+      81: aload_2
+      82: getfield      #85                 // Field net/minecraft/server/level/ServerPlayer.server:Lnet/minecraft/server/MinecraftServer;
+      85: invokevirtual #137                // Method net/minecraft/server/MinecraftServer.isDedicatedServer:()Z
+      88: ifeq          121
+      91: aload_2
+      92: getfield      #85                 // Field net/minecraft/server/level/ServerPlayer.server:Lnet/minecraft/server/MinecraftServer;
+      95: invokevirtual #142                // Method net/minecraft/server/MinecraftServer.getPlayerList:()Lnet/minecraft/server/players/PlayerList;
+      98: invokevirtual #146                // Method net/minecraft/server/players/PlayerList.getBans:()Lnet/minecraft/server/players/UserBanList;
+     101: new           #152                // class net/minecraft/server/players/UserBanListEntry
+     104: dup
+     105: aload_2
+     106: invokevirtual #154                // Method net/minecraft/server/level/ServerPlayer.getGameProfile:()Lcom/mojang/authlib/GameProfile;
+     109: aconst_null
+     110: ldc           #158                // String Crystal Lives
+     112: aconst_null
+     113: ldc           #160                // String Seus cinco cristais se quebraram. Você esgotou todas as vidas.
+     115: invokespecial #162                // Method net/minecraft/server/players/UserBanListEntry."<init>":(Lcom/mojang/authlib/GameProfile;Ljava/util/Date;Ljava/lang/String;Ljava/util/Date;Ljava/lang/String;)V
+     118: invokevirtual #165                // Method net/minecraft/server/players/UserBanList.add:(Lnet/minecraft/server/players/StoredUserEntry;)V
+     121: aload_1
+     122: invokevirtual #321                // Method net/neoforged/neoforge/event/entity/player/PlayerEvent$PlayerLoggedOutEvent.getEntity:()Lnet/minecraft/world/entity/player/Player;
+     125: astore_3
+     126: aload_3
+     127: instanceof    #86                 // class net/minecraft/server/level/ServerPlayer
+     130: ifeq          150
+     133: aload_3
+     134: checkcast     #86                 // class net/minecraft/server/level/ServerPlayer
+     137: astore_2
+     138: aload_0
+     139: aload_2
+     140: getfield      #85                 // Field net/minecraft/server/level/ServerPlayer.server:Lnet/minecraft/server/MinecraftServer;
+     143: aload_2
+     144: invokevirtual #97                 // Method net/minecraft/server/level/ServerPlayer.getUUID:()Ljava/util/UUID;
+     147: invokevirtual #324                // Method cancelDisconnect:(Lnet/minecraft/server/MinecraftServer;Ljava/util/UUID;)V
+     150: return
+
+  public void stopping(net.neoforged.neoforge.event.server.ServerStoppingEvent);
+    Code:
+       0: aload_0
+       1: getfield      #10                 // Field disconnects:Ljava/util/Map;
+       4: aload_1
+       5: invokevirtual #328                // Method net/neoforged/neoforge/event/server/ServerStoppingEvent.getServer:()Lnet/minecraft/server/MinecraftServer;
+       8: invokeinterface #204,  2          // InterfaceMethod java/util/Map.remove:(Ljava/lang/Object;)Ljava/lang/Object;
+      13: pop
+      14: return
+
+  public void stopped(net.neoforged.neoforge.event.server.ServerStoppedEvent);
+    Code:
+       0: aload_0
+       1: getfield      #10                 // Field disconnects:Ljava/util/Map;
+       4: aload_1
+       5: invokevirtual #331                // Method net/neoforged/neoforge/event/server/ServerStoppedEvent.getServer:()Lnet/minecraft/server/MinecraftServer;
+       8: invokeinterface #204,  2          // InterfaceMethod java/util/Map.remove:(Ljava/lang/Object;)Ljava/lang/Object;
+      13: pop
+      14: return
+
+  private int restore(net.minecraft.server.MinecraftServer, com.mojang.authlib.GameProfile, int);
+    Code:
+       0: aload_1
+       1: invokestatic  #91                 // Method br/com/crystallives/LivesData.get:(Lnet/minecraft/server/MinecraftServer;)Lbr/com/crystallives/LivesData;
+       4: astore        4
+       6: aload_1
+       7: invokevirtual #142                // Method net/minecraft/server/MinecraftServer.getPlayerList:()Lnet/minecraft/server/players/PlayerList;
+      10: aload_2
+      11: invokevirtual #334                // Method com/mojang/authlib/GameProfile.getId:()Ljava/util/UUID;
+      14: invokevirtual #339                // Method net/minecraft/server/players/PlayerList.getPlayer:(Ljava/util/UUID;)Lnet/minecraft/server/level/ServerPlayer;
+      17: astore        5
+      19: aload         4
+      21: aload_2
+      22: invokevirtual #334                // Method com/mojang/authlib/GameProfile.getId:()Ljava/util/UUID;
+      25: invokevirtual #101                // Method br/com/crystallives/LivesData.player:(Ljava/util/UUID;)Lbr/com/crystallives/LifeState;
+      28: iload_3
+      29: aload         5
+      31: ifnull        46
+      34: aload         5
+      36: invokevirtual #216                // Method net/minecraft/server/level/ServerPlayer.isDeadOrDying:()Z
+      39: ifeq          46
+      42: iconst_1
+      43: goto          47
+      46: iconst_0
+      47: invokevirtual #343                // Method br/com/crystallives/LifeState.restore:(IZ)V
+      50: aload         4
+      52: aload_1
+      53: invokevirtual #226                // Method br/com/crystallives/LivesData.flush:(Lnet/minecraft/server/MinecraftServer;)V
+      56: aload_0
+      57: aload_1
+      58: aload_2
+      59: invokevirtual #334                // Method com/mojang/authlib/GameProfile.getId:()Ljava/util/UUID;
+      62: invokevirtual #324                // Method cancelDisconnect:(Lnet/minecraft/server/MinecraftServer;Ljava/util/UUID;)V
+      65: aload_1
+      66: invokevirtual #142                // Method net/minecraft/server/MinecraftServer.getPlayerList:()Lnet/minecraft/server/players/PlayerList;
+      69: invokevirtual #146                // Method net/minecraft/server/players/PlayerList.getBans:()Lnet/minecraft/server/players/UserBanList;
+      72: aload_2
+      73: invokevirtual #347                // Method net/minecraft/server/players/UserBanList.get:(Ljava/lang/Object;)Lnet/minecraft/server/players/StoredUserEntry;
+      76: checkcast     #152                // class net/minecraft/server/players/UserBanListEntry
+      79: astore        6
+      81: iload_3
+      82: ifle          114
+      85: aload         6
+      87: ifnull        114
+      90: ldc           #158                // String Crystal Lives
+      92: aload         6
+      94: invokevirtual #350                // Method net/minecraft/server/players/UserBanListEntry.getSource:()Ljava/lang/String;
+      97: invokevirtual #354                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+     100: ifeq          114
+     103: aload_1
+     104: invokevirtual #142                // Method net/minecraft/server/MinecraftServer.getPlayerList:()Lnet/minecraft/server/players/PlayerList;
+     107: invokevirtual #146                // Method net/minecraft/server/players/PlayerList.getBans:()Lnet/minecraft/server/players/UserBanList;
+     110: aload_2
+     111: invokevirtual #359                // Method net/minecraft/server/players/UserBanList.remove:(Ljava/lang/Object;)V
+     114: aload         5
+     116: ifnull        127
+     119: aload_0
+     120: aload         5
+     122: iconst_0
+     123: iconst_0
+     124: invokevirtual #175                // Method sync:(Lnet/minecraft/server/level/ServerPlayer;ZZ)V
+     127: iconst_1
+     128: ireturn
+
+  public void commands(net.neoforged.neoforge.event.RegisterCommandsEvent);
+    Code:
+       0: aload_1
+       1: invokevirtual #361                // Method net/neoforged/neoforge/event/RegisterCommandsEvent.getDispatcher:()Lcom/mojang/brigadier/CommandDispatcher;
+       4: ldc_w         #367                // String crystalvidas
+       7: invokestatic  #369                // Method net/minecraft/commands/Commands.literal:(Ljava/lang/String;)Lcom/mojang/brigadier/builder/LiteralArgumentBuilder;
+      10: invokedynamic #374,  0            // InvokeDynamic #4:test:()Ljava/util/function/Predicate;
+      15: invokevirtual #378                // Method com/mojang/brigadier/builder/LiteralArgumentBuilder.requires:(Ljava/util/function/Predicate;)Lcom/mojang/brigadier/builder/ArgumentBuilder;
+      18: checkcast     #379                // class com/mojang/brigadier/builder/LiteralArgumentBuilder
+      21: ldc_w         #384                // String consultar
+      24: invokestatic  #369                // Method net/minecraft/commands/Commands.literal:(Ljava/lang/String;)Lcom/mojang/brigadier/builder/LiteralArgumentBuilder;
+      27: ldc_w         #386                // String jogador
+      30: invokestatic  #388                // Method net/minecraft/commands/arguments/GameProfileArgument.gameProfile:()Lnet/minecraft/commands/arguments/GameProfileArgument;
+      33: invokestatic  #394                // Method net/minecraft/commands/Commands.argument:(Ljava/lang/String;Lcom/mojang/brigadier/arguments/ArgumentType;)Lcom/mojang/brigadier/builder/RequiredArgumentBuilder;
+      36: invokedynamic #398,  0            // InvokeDynamic #5:run:()Lcom/mojang/brigadier/Command;
+      41: invokevirtual #402                // Method com/mojang/brigadier/builder/RequiredArgumentBuilder.executes:(Lcom/mojang/brigadier/Command;)Lcom/mojang/brigadier/builder/ArgumentBuilder;
+      44: invokevirtual #408                // Method com/mojang/brigadier/builder/LiteralArgumentBuilder.then:(Lcom/mojang/brigadier/builder/ArgumentBuilder;)Lcom/mojang/brigadier/builder/ArgumentBuilder;
+      47: invokevirtual #408                // Method com/mojang/brigadier/builder/LiteralArgumentBuilder.then:(Lcom/mojang/brigadier/builder/ArgumentBuilder;)Lcom/mojang/brigadier/builder/ArgumentBuilder;
+      50: checkcast     #379                // class com/mojang/brigadier/builder/LiteralArgumentBuilder
+      53: ldc_w         #412                // String restaurar
+      56: invokestatic  #369                // Method net/minecraft/commands/Commands.literal:(Ljava/lang/String;)Lcom/mojang/brigadier/builder/LiteralArgumentBuilder;
+      59: ldc_w         #386                // String jogador
+      62: invokestatic  #388                // Method net/minecraft/commands/arguments/GameProfileArgument.gameProfile:()Lnet/minecraft/commands/arguments/GameProfileArgument;
+      65: invokestatic  #394                // Method net/minecraft/commands/Commands.argument:(Ljava/lang/String;Lcom/mojang/brigadier/arguments/ArgumentType;)Lcom/mojang/brigadier/builder/RequiredArgumentBuilder;
+      68: aload_0
+      69: invokedynamic #414,  0            // InvokeDynamic #6:run:(Lbr/com/crystallives/CrystalLives;)Lcom/mojang/brigadier/Command;
+      74: invokevirtual #402                // Method com/mojang/brigadier/builder/RequiredArgumentBuilder.executes:(Lcom/mojang/brigadier/Command;)Lcom/mojang/brigadier/builder/ArgumentBuilder;
+      77: invokevirtual #408                // Method com/mojang/brigadier/builder/LiteralArgumentBuilder.then:(Lcom/mojang/brigadier/builder/ArgumentBuilder;)Lcom/mojang/brigadier/builder/ArgumentBuilder;
+      80: invokevirtual #408                // Method com/mojang/brigadier/builder/LiteralArgumentBuilder.then:(Lcom/mojang/brigadier/builder/ArgumentBuilder;)Lcom/mojang/brigadier/builder/ArgumentBuilder;
+      83: checkcast     #379                // class com/mojang/brigadier/builder/LiteralArgumentBuilder
+      86: ldc_w         #417                // String definir
+      89: invokestatic  #369                // Method net/minecraft/commands/Commands.literal:(Ljava/lang/String;)Lcom/mojang/brigadier/builder/LiteralArgumentBuilder;
+      92: ldc_w         #386                // String jogador
+      95: invokestatic  #388                // Method net/minecraft/commands/arguments/GameProfileArgument.gameProfile:()Lnet/minecraft/commands/arguments/GameProfileArgument;
+      98: invokestatic  #394                // Method net/minecraft/commands/Commands.argument:(Ljava/lang/String;Lcom/mojang/brigadier/arguments/ArgumentType;)Lcom/mojang/brigadier/builder/RequiredArgumentBuilder;
+     101: ldc_w         #419                // String vidas
+     104: iconst_1
+     105: iconst_5
+     106: invokestatic  #421                // Method com/mojang/brigadier/arguments/IntegerArgumentType.integer:(II)Lcom/mojang/brigadier/arguments/IntegerArgumentType;
+     109: invokestatic  #394                // Method net/minecraft/commands/Commands.argument:(Ljava/lang/String;Lcom/mojang/brigadier/arguments/ArgumentType;)Lcom/mojang/brigadier/builder/RequiredArgumentBuilder;
+     112: aload_0
+     113: invokedynamic #427,  0            // InvokeDynamic #7:run:(Lbr/com/crystallives/CrystalLives;)Lcom/mojang/brigadier/Command;
+     118: invokevirtual #402                // Method com/mojang/brigadier/builder/RequiredArgumentBuilder.executes:(Lcom/mojang/brigadier/Command;)Lcom/mojang/brigadier/builder/ArgumentBuilder;
+     121: invokevirtual #428                // Method com/mojang/brigadier/builder/RequiredArgumentBuilder.then:(Lcom/mojang/brigadier/builder/ArgumentBuilder;)Lcom/mojang/brigadier/builder/ArgumentBuilder;
+     124: invokevirtual #408                // Method com/mojang/brigadier/builder/LiteralArgumentBuilder.then:(Lcom/mojang/brigadier/builder/ArgumentBuilder;)Lcom/mojang/brigadier/builder/ArgumentBuilder;
+     127: invokevirtual #408                // Method com/mojang/brigadier/builder/LiteralArgumentBuilder.then:(Lcom/mojang/brigadier/builder/ArgumentBuilder;)Lcom/mojang/brigadier/builder/ArgumentBuilder;
+     130: checkcast     #379                // class com/mojang/brigadier/builder/LiteralArgumentBuilder
+     133: invokevirtual #429                // Method com/mojang/brigadier/CommandDispatcher.register:(Lcom/mojang/brigadier/builder/LiteralArgumentBuilder;)Lcom/mojang/brigadier/tree/LiteralCommandNode;
+     136: pop
+     137: return
+
+  private int lambda$commands$11(com.mojang.brigadier.context.CommandContext) throws com.mojang.brigadier.exceptions.CommandSyntaxException;
+    Code:
+       0: aload_1
+       1: ldc_w         #419                // String vidas
+       4: invokestatic  #434                // Method com/mojang/brigadier/arguments/IntegerArgumentType.getInteger:(Lcom/mojang/brigadier/context/CommandContext;Ljava/lang/String;)I
+       7: istore_2
+       8: aload_1
+       9: ldc_w         #386                // String jogador
+      12: invokestatic  #438                // Method net/minecraft/commands/arguments/GameProfileArgument.getGameProfiles:(Lcom/mojang/brigadier/context/CommandContext;Ljava/lang/String;)Ljava/util/Collection;
+      15: invokeinterface #247,  1          // InterfaceMethod java/util/Collection.iterator:()Ljava/util/Iterator;
+      20: astore_3
+      21: aload_3
+      22: invokeinterface #253,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+      27: ifeq          62
+      30: aload_3
+      31: invokeinterface #258,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      36: checkcast     #335                // class com/mojang/authlib/GameProfile
+      39: astore        4
+      41: aload_0
+      42: aload_1
+      43: invokevirtual #442                // Method com/mojang/brigadier/context/CommandContext.getSource:()Ljava/lang/Object;
+      46: checkcast     #446                // class net/minecraft/commands/CommandSourceStack
+      49: invokevirtual #448                // Method net/minecraft/commands/CommandSourceStack.getServer:()Lnet/minecraft/server/MinecraftServer;
+      52: aload         4
+      54: iload_2
+      55: invokevirtual #449                // Method restore:(Lnet/minecraft/server/MinecraftServer;Lcom/mojang/authlib/GameProfile;I)I
+      58: pop
+      59: goto          21
+      62: aload_1
+      63: invokevirtual #442                // Method com/mojang/brigadier/context/CommandContext.getSource:()Ljava/lang/Object;
+      66: checkcast     #446                // class net/minecraft/commands/CommandSourceStack
+      69: iload_2
+      70: invokedynamic #452,  0            // InvokeDynamic #8:get:(I)Ljava/util/function/Supplier;
+      75: iconst_1
+      76: invokevirtual #455                // Method net/minecraft/commands/CommandSourceStack.sendSuccess:(Ljava/util/function/Supplier;Z)V
+      79: iconst_1
+      80: ireturn
+
+  private static net.minecraft.network.chat.Component lambda$commands$10(int);
+    Code:
+       0: iload_0
+       1: invokedynamic #459,  0            // InvokeDynamic #9:makeConcatWithConstants:(I)Ljava/lang/String;
+       6: invokestatic  #284                // InterfaceMethod net/minecraft/network/chat/Component.literal:(Ljava/lang/String;)Lnet/minecraft/network/chat/MutableComponent;
+       9: areturn
+
+  private int lambda$commands$9(com.mojang.brigadier.context.CommandContext) throws com.mojang.brigadier.exceptions.CommandSyntaxException;
+    Code:
+       0: aload_1
+       1: ldc_w         #386                // String jogador
+       4: invokestatic  #438                // Method net/minecraft/commands/arguments/GameProfileArgument.getGameProfiles:(Lcom/mojang/brigadier/context/CommandContext;Ljava/lang/String;)Ljava/util/Collection;
+       7: invokeinterface #247,  1          // InterfaceMethod java/util/Collection.iterator:()Ljava/util/Iterator;
+      12: astore_2
+      13: aload_2
+      14: invokeinterface #253,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+      19: ifeq          52
+      22: aload_2
+      23: invokeinterface #258,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      28: checkcast     #335                // class com/mojang/authlib/GameProfile
+      31: astore_3
+      32: aload_0
+      33: aload_1
+      34: invokevirtual #442                // Method com/mojang/brigadier/context/CommandContext.getSource:()Ljava/lang/Object;
+      37: checkcast     #446                // class net/minecraft/commands/CommandSourceStack
+      40: invokevirtual #448                // Method net/minecraft/commands/CommandSourceStack.getServer:()Lnet/minecraft/server/MinecraftServer;
+      43: aload_3
+      44: iconst_5
+      45: invokevirtual #449                // Method restore:(Lnet/minecraft/server/MinecraftServer;Lcom/mojang/authlib/GameProfile;I)I
+      48: pop
+      49: goto          13
+      52: aload_1
+      53: invokevirtual #442                // Method com/mojang/brigadier/context/CommandContext.getSource:()Ljava/lang/Object;
+      56: checkcast     #446                // class net/minecraft/commands/CommandSourceStack
+      59: invokedynamic #463,  0            // InvokeDynamic #10:get:()Ljava/util/function/Supplier;
+      64: iconst_1
+      65: invokevirtual #455                // Method net/minecraft/commands/CommandSourceStack.sendSuccess:(Ljava/util/function/Supplier;Z)V
+      68: iconst_1
+      69: ireturn
+
+  private static net.minecraft.network.chat.Component lambda$commands$8();
+    Code:
+       0: ldc_w         #466                // String Cinco vidas restauradas. Banimentos do Crystal Lives removidos.
+       3: invokestatic  #284                // InterfaceMethod net/minecraft/network/chat/Component.literal:(Ljava/lang/String;)Lnet/minecraft/network/chat/MutableComponent;
+       6: areturn
+
+  private static int lambda$commands$7(com.mojang.brigadier.context.CommandContext) throws com.mojang.brigadier.exceptions.CommandSyntaxException;
+    Code:
+       0: aload_0
+       1: ldc_w         #386                // String jogador
+       4: invokestatic  #438                // Method net/minecraft/commands/arguments/GameProfileArgument.getGameProfiles:(Lcom/mojang/brigadier/context/CommandContext;Ljava/lang/String;)Ljava/util/Collection;
+       7: invokeinterface #247,  1          // InterfaceMethod java/util/Collection.iterator:()Ljava/util/Iterator;
+      12: astore_1
+      13: aload_1
+      14: invokeinterface #253,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+      19: ifeq          77
+      22: aload_1
+      23: invokeinterface #258,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      28: checkcast     #335                // class com/mojang/authlib/GameProfile
+      31: astore_2
+      32: aload_0
+      33: invokevirtual #442                // Method com/mojang/brigadier/context/CommandContext.getSource:()Ljava/lang/Object;
+      36: checkcast     #446                // class net/minecraft/commands/CommandSourceStack
+      39: invokevirtual #448                // Method net/minecraft/commands/CommandSourceStack.getServer:()Lnet/minecraft/server/MinecraftServer;
+      42: invokestatic  #91                 // Method br/com/crystallives/LivesData.get:(Lnet/minecraft/server/MinecraftServer;)Lbr/com/crystallives/LivesData;
+      45: aload_2
+      46: invokevirtual #334                // Method com/mojang/authlib/GameProfile.getId:()Ljava/util/UUID;
+      49: invokevirtual #101                // Method br/com/crystallives/LivesData.player:(Ljava/util/UUID;)Lbr/com/crystallives/LifeState;
+      52: invokevirtual #105                // Method br/com/crystallives/LifeState.lives:()I
+      55: istore_3
+      56: aload_0
+      57: invokevirtual #442                // Method com/mojang/brigadier/context/CommandContext.getSource:()Ljava/lang/Object;
+      60: checkcast     #446                // class net/minecraft/commands/CommandSourceStack
+      63: aload_2
+      64: iload_3
+      65: invokedynamic #468,  0            // InvokeDynamic #11:get:(Lcom/mojang/authlib/GameProfile;I)Ljava/util/function/Supplier;
+      70: iconst_0
+      71: invokevirtual #455                // Method net/minecraft/commands/CommandSourceStack.sendSuccess:(Ljava/util/function/Supplier;Z)V
+      74: goto          13
+      77: iconst_1
+      78: ireturn
+
+  private static net.minecraft.network.chat.Component lambda$commands$6(com.mojang.authlib.GameProfile, int);
+    Code:
+       0: aload_0
+       1: invokevirtual #471                // Method com/mojang/authlib/GameProfile.getName:()Ljava/lang/String;
+       4: iload_1
+       5: invokedynamic #474,  0            // InvokeDynamic #12:makeConcatWithConstants:(Ljava/lang/String;I)Ljava/lang/String;
+      10: invokestatic  #284                // InterfaceMethod net/minecraft/network/chat/Component.literal:(Ljava/lang/String;)Lnet/minecraft/network/chat/MutableComponent;
+      13: areturn
+
+  private static boolean lambda$commands$5(net.minecraft.commands.CommandSourceStack);
+    Code:
+       0: aload_0
+       1: iconst_2
+       2: invokevirtual #477                // Method net/minecraft/commands/CommandSourceStack.hasPermission:(I)Z
+       5: ireturn
+
+  private static java.util.Map lambda$scheduleDisconnect$4(net.minecraft.server.MinecraftServer);
+    Code:
+       0: new           #481                // class java/util/HashMap
+       3: dup
+       4: invokespecial #483                // Method java/util/HashMap."<init>":()V
+       7: areturn
+
+  private static void lambda$registerPayloads$3(br.com.crystallives.LocalExitPayload, net.neoforged.neoforge.network.handling.IPayloadContext);
+    Code:
+       0: getstatic     #484                // Field localExitReceiver:Ljava/util/function/BiConsumer;
+       3: aload_0
+       4: aload_1
+       5: invokeinterface #488,  1          // InterfaceMethod net/neoforged/neoforge/network/handling/IPayloadContext.connection:()Lnet/minecraft/network/Connection;
+      10: invokeinterface #493,  3          // InterfaceMethod java/util/function/BiConsumer.accept:(Ljava/lang/Object;Ljava/lang/Object;)V
+      15: return
+
+  private static void lambda$registerPayloads$2(br.com.crystallives.LivesPayload, net.neoforged.neoforge.network.handling.IPayloadContext);
+    Code:
+       0: getstatic     #498                // Field clientReceiver:Ljava/util/function/Consumer;
+       3: aload_0
+       4: invokeinterface #502,  2          // InterfaceMethod java/util/function/Consumer.accept:(Ljava/lang/Object;)V
+       9: return
+
+  private static void lambda$static$1(br.com.crystallives.LocalExitPayload, net.minecraft.network.Connection);
+    Code:
+       0: return
+
+  private static void lambda$static$0(br.com.crystallives.LivesPayload);
+    Code:
+       0: return
+
+  static {};
+    Code:
+       0: invokedynamic #506,  0            // InvokeDynamic #13:accept:()Ljava/util/function/Consumer;
+       5: putstatic     #498                // Field clientReceiver:Ljava/util/function/Consumer;
+       8: invokedynamic #509,  0            // InvokeDynamic #14:accept:()Ljava/util/function/BiConsumer;
+      13: putstatic     #484                // Field localExitReceiver:Ljava/util/function/BiConsumer;
+      16: new           #512                // class net/neoforged/neoforge/common/ModConfigSpec$Builder
+      19: dup
+      20: invokespecial #514                // Method net/neoforged/neoforge/common/ModConfigSpec$Builder."<init>":()V
+      23: astore_0
+      24: aload_0
+      25: ldc_w         #515                // String Banir ao esgotar as cinco vidas. Se false, expulsa e bloqueia a entrada enquanto estiver sem vidas.
+      28: invokevirtual #517                // Method net/neoforged/neoforge/common/ModConfigSpec$Builder.comment:(Ljava/lang/String;)Lnet/neoforged/neoforge/common/ModConfigSpec$Builder;
+      31: ldc_w         #521                // String banOnElimination
+      34: iconst_1
+      35: invokevirtual #523                // Method net/neoforged/neoforge/common/ModConfigSpec$Builder.define:(Ljava/lang/String;Z)Lnet/neoforged/neoforge/common/ModConfigSpec$BooleanValue;
+      38: putstatic     #122                // Field BAN_ON_ELIMINATION:Lnet/neoforged/neoforge/common/ModConfigSpec$BooleanValue;
+      41: aload_0
+      42: invokevirtual #527                // Method net/neoforged/neoforge/common/ModConfigSpec$Builder.build:()Lnet/neoforged/neoforge/common/ModConfigSpec;
+      45: putstatic     #22                 // Field CONFIG:Lnet/neoforged/neoforge/common/ModConfigSpec;
+      48: return
+}

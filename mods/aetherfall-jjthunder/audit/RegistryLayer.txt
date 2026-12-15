@@ -1,0 +1,16 @@
+Compiled from "SourceFile"
+public final class net.minecraft.server.RegistryLayer extends java.lang.Enum<net.minecraft.server.RegistryLayer> {
+  public static final net.minecraft.server.RegistryLayer STATIC;
+  public static final net.minecraft.server.RegistryLayer WORLDGEN;
+  public static final net.minecraft.server.RegistryLayer DIMENSIONS;
+  public static final net.minecraft.server.RegistryLayer RELOADABLE;
+  private static final java.util.List<net.minecraft.server.RegistryLayer> VALUES;
+  private static final net.minecraft.core.RegistryAccess$Frozen STATIC_ACCESS;
+  private static final net.minecraft.server.RegistryLayer[] $VALUES;
+  public static net.minecraft.server.RegistryLayer[] values();
+  public static net.minecraft.server.RegistryLayer valueOf(java.lang.String);
+  private net.minecraft.server.RegistryLayer();
+  public static net.minecraft.core.LayeredRegistryAccess<net.minecraft.server.RegistryLayer> createRegistryAccess();
+  private static net.minecraft.server.RegistryLayer[] $values();
+  static {};
+}

@@ -1,0 +1,228 @@
+diff --git a/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/core_mana_1.json b/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/core_mana_1.json
+--- a/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/core_mana_1.json
++++ b/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/core_mana_1.json
+@@ -5,7 +5,7 @@
+       "amount": 15,
+       "id": "arcanum_visual_bridge:core_mana_1",
+       "operation": 0,
+-      "attribute": "ars_nouveau:ars_nouveau.perk.max_mana",
++      "attribute": "irons_spellbooks:max_mana",
+       "type": "skilltree:attribute"
+     }
+   ],
+diff --git a/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/core_regeneration_1.json b/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/core_regeneration_1.json
+--- a/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/core_regeneration_1.json
++++ b/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/core_regeneration_1.json
+@@ -5,7 +5,7 @@
+       "amount": 0.3,
+       "id": "arcanum_visual_bridge:core_regeneration_1",
+       "operation": 0,
+-      "attribute": "ars_nouveau:ars_nouveau.perk.mana_regen",
++      "attribute": "irons_spellbooks:mana_regen",
+       "type": "skilltree:attribute"
+     }
+   ],
+diff --git a/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/core_mana_2.json b/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/core_mana_2.json
+--- a/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/core_mana_2.json
++++ b/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/core_mana_2.json
+@@ -5,7 +5,7 @@
+       "amount": 15,
+       "id": "arcanum_visual_bridge:core_mana_2",
+       "operation": 0,
+-      "attribute": "ars_nouveau:ars_nouveau.perk.max_mana",
++      "attribute": "irons_spellbooks:max_mana",
+       "type": "skilltree:attribute"
+     }
+   ],
+diff --git a/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/core_regeneration_2.json b/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/core_regeneration_2.json
+--- a/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/core_regeneration_2.json
++++ b/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/core_regeneration_2.json
+@@ -5,7 +5,7 @@
+       "amount": 0.3,
+       "id": "arcanum_visual_bridge:core_regeneration_2",
+       "operation": 0,
+-      "attribute": "ars_nouveau:ars_nouveau.perk.mana_regen",
++      "attribute": "irons_spellbooks:mana_regen",
+       "type": "skilltree:attribute"
+     }
+   ],
+diff --git a/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/core_mana_3.json b/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/core_mana_3.json
+--- a/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/core_mana_3.json
++++ b/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/core_mana_3.json
+@@ -5,7 +5,7 @@
+       "amount": 15,
+       "id": "arcanum_visual_bridge:core_mana_3",
+       "operation": 0,
+-      "attribute": "ars_nouveau:ars_nouveau.perk.max_mana",
++      "attribute": "irons_spellbooks:max_mana",
+       "type": "skilltree:attribute"
+     }
+   ],
+diff --git a/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/core_regeneration_3.json b/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/core_regeneration_3.json
+--- a/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/core_regeneration_3.json
++++ b/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/core_regeneration_3.json
+@@ -5,7 +5,7 @@
+       "amount": 0.3,
+       "id": "arcanum_visual_bridge:core_regeneration_3",
+       "operation": 0,
+-      "attribute": "ars_nouveau:ars_nouveau.perk.mana_regen",
++      "attribute": "irons_spellbooks:mana_regen",
+       "type": "skilltree:attribute"
+     }
+   ],
+diff --git a/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/core_mana_4.json b/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/core_mana_4.json
+--- a/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/core_mana_4.json
++++ b/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/core_mana_4.json
+@@ -5,7 +5,7 @@
+       "amount": 15,
+       "id": "arcanum_visual_bridge:core_mana_4",
+       "operation": 0,
+-      "attribute": "ars_nouveau:ars_nouveau.perk.max_mana",
++      "attribute": "irons_spellbooks:max_mana",
+       "type": "skilltree:attribute"
+     }
+   ],
+diff --git a/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/core_regeneration_4.json b/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/core_regeneration_4.json
+--- a/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/core_regeneration_4.json
++++ b/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/core_regeneration_4.json
+@@ -5,7 +5,7 @@
+       "amount": 0.3,
+       "id": "arcanum_visual_bridge:core_regeneration_4",
+       "operation": 0,
+-      "attribute": "ars_nouveau:ars_nouveau.perk.mana_regen",
++      "attribute": "irons_spellbooks:mana_regen",
+       "type": "skilltree:attribute"
+     }
+   ],
+diff --git a/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/core_mana_5.json b/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/core_mana_5.json
+--- a/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/core_mana_5.json
++++ b/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/core_mana_5.json
+@@ -5,7 +5,7 @@
+       "amount": 15,
+       "id": "arcanum_visual_bridge:core_mana_5",
+       "operation": 0,
+-      "attribute": "ars_nouveau:ars_nouveau.perk.max_mana",
++      "attribute": "irons_spellbooks:max_mana",
+       "type": "skilltree:attribute"
+     }
+   ],
+diff --git a/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/core_regeneration_5.json b/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/core_regeneration_5.json
+--- a/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/core_regeneration_5.json
++++ b/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/core_regeneration_5.json
+@@ -5,7 +5,7 @@
+       "amount": 0.3,
+       "id": "arcanum_visual_bridge:core_regeneration_5",
+       "operation": 0,
+-      "attribute": "ars_nouveau:ars_nouveau.perk.mana_regen",
++      "attribute": "irons_spellbooks:mana_regen",
+       "type": "skilltree:attribute"
+     }
+   ],
+diff --git a/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/schools_root.json b/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/schools_root.json
+--- a/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/schools_root.json
++++ b/arcanum-visual-bridge/src/main/resources/data/arcanum_visual_bridge/skills/schools_root.json
+@@ -5,7 +5,7 @@
+       "amount": 10,
+       "id": "arcanum_visual_bridge:schools_root",
+       "operation": 0,
+-      "attribute": "ars_nouveau:ars_nouveau.perk.max_mana",
++      "attribute": "irons_spellbooks:max_mana",
+       "type": "skilltree:attribute"
+     }
+   ],
+diff --git a/arcanum-visual-bridge/src/main/resources/assets/arcanum_visual_bridge/lang/en_us.json b/arcanum-visual-bridge/src/main/resources/assets/arcanum_visual_bridge/lang/en_us.json
+--- a/arcanum-visual-bridge/src/main/resources/assets/arcanum_visual_bridge/lang/en_us.json
++++ b/arcanum-visual-bridge/src/main/resources/assets/arcanum_visual_bridge/lang/en_us.json
+@@ -10,25 +10,25 @@
+   "ars_nouveau.augment_desc.glyph_hurricane_glyph_extend_time": "Adds five seconds by default, within mastery limits.",
+   "skill.arcanum_visual_bridge.core_root.name": "Arcanum Vitality",
+   "skill.arcanum_visual_bridge.core_mana_1.name": "Mana Reserve 1",
+-  "arcanum_visual_bridge:core_mana_1.description": "Requires an innate mana reserve.",
++  "arcanum_visual_bridge:core_mana_1.description": "Adds 15 maximum mana using Iron's Spellbooks.",
+   "skill.arcanum_visual_bridge.core_mana_2.name": "Mana Reserve 2",
+-  "arcanum_visual_bridge:core_mana_2.description": "Requires an innate mana reserve.",
++  "arcanum_visual_bridge:core_mana_2.description": "Adds 15 maximum mana using Iron's Spellbooks.",
+   "skill.arcanum_visual_bridge.core_mana_3.name": "Mana Reserve 3",
+-  "arcanum_visual_bridge:core_mana_3.description": "Requires an innate mana reserve.",
++  "arcanum_visual_bridge:core_mana_3.description": "Adds 15 maximum mana using Iron's Spellbooks.",
+   "skill.arcanum_visual_bridge.core_mana_4.name": "Mana Reserve 4",
+-  "arcanum_visual_bridge:core_mana_4.description": "Requires an innate mana reserve.",
++  "arcanum_visual_bridge:core_mana_4.description": "Adds 15 maximum mana using Iron's Spellbooks.",
+   "skill.arcanum_visual_bridge.core_mana_5.name": "Mana Reserve 5",
+-  "arcanum_visual_bridge:core_mana_5.description": "Requires an innate mana reserve.",
++  "arcanum_visual_bridge:core_mana_5.description": "Adds 15 maximum mana using Iron's Spellbooks.",
+   "skill.arcanum_visual_bridge.core_regeneration_1.name": "Mana Flow 1",
+-  "arcanum_visual_bridge:core_regeneration_1.description": "Requires an innate mana reserve.",
++  "arcanum_visual_bridge:core_regeneration_1.description": "Adds 0.3 mana regeneration using Iron's Spellbooks.",
+   "skill.arcanum_visual_bridge.core_regeneration_2.name": "Mana Flow 2",
+-  "arcanum_visual_bridge:core_regeneration_2.description": "Requires an innate mana reserve.",
++  "arcanum_visual_bridge:core_regeneration_2.description": "Adds 0.3 mana regeneration using Iron's Spellbooks.",
+   "skill.arcanum_visual_bridge.core_regeneration_3.name": "Mana Flow 3",
+-  "arcanum_visual_bridge:core_regeneration_3.description": "Requires an innate mana reserve.",
++  "arcanum_visual_bridge:core_regeneration_3.description": "Adds 0.3 mana regeneration using Iron's Spellbooks.",
+   "skill.arcanum_visual_bridge.core_regeneration_4.name": "Mana Flow 4",
+-  "arcanum_visual_bridge:core_regeneration_4.description": "Requires an innate mana reserve.",
++  "arcanum_visual_bridge:core_regeneration_4.description": "Adds 0.3 mana regeneration using Iron's Spellbooks.",
+   "skill.arcanum_visual_bridge.core_regeneration_5.name": "Mana Flow 5",
+-  "arcanum_visual_bridge:core_regeneration_5.description": "Requires an innate mana reserve.",
++  "arcanum_visual_bridge:core_regeneration_5.description": "Adds 0.3 mana regeneration using Iron's Spellbooks.",
+   "skill.arcanum_visual_bridge.core_efficiency_1.name": "Mana Efficiency 1",
+   "arcanum_visual_bridge:core_efficiency_1.description": "Requires an innate mana reserve.",
+   "skill.arcanum_visual_bridge.core_efficiency_2.name": "Mana Efficiency 2",
+@@ -76,7 +76,7 @@
+   "arcanum_visual_bridge:core_wind_duration_5.description": "Requires an innate mana reserve.",
+   "arcanum_visual_bridge:arcanum_core": "Arcanum — Life and Defence",
+   "skill.arcanum_visual_bridge.schools_root.name": "Mana Studies",
+-  "arcanum_visual_bridge:schools_root.description": "Requires an innate mana reserve.",
++  "arcanum_visual_bridge:schools_root.description": "Adds 10 maximum mana using Iron's Spellbooks.",
+   "arcanum.school.fire": "Fire",
+   "attribute.arcanum_visual_bridge.fire_efficiency": "Fire Efficiency",
+   "skill.arcanum_visual_bridge.school_fire_1.name": "Fire Efficiency 1",
+diff --git a/arcanum-visual-bridge/src/main/resources/assets/arcanum_visual_bridge/lang/pt_br.json b/arcanum-visual-bridge/src/main/resources/assets/arcanum_visual_bridge/lang/pt_br.json
+--- a/arcanum-visual-bridge/src/main/resources/assets/arcanum_visual_bridge/lang/pt_br.json
++++ b/arcanum-visual-bridge/src/main/resources/assets/arcanum_visual_bridge/lang/pt_br.json
+@@ -10,25 +10,25 @@
+   "ars_nouveau.augment_desc.glyph_hurricane_glyph_extend_time": "Acrescenta cinco segundos por padrão, conforme os limites da maestria.",
+   "skill.arcanum_visual_bridge.core_root.name": "Vitalidade de Arcanum",
+   "skill.arcanum_visual_bridge.core_mana_1.name": "Reserva de mana 1",
+-  "arcanum_visual_bridge:core_mana_1.description": "Exige nascer com mana.",
++  "arcanum_visual_bridge:core_mana_1.description": "Concede 15 de mana máxima do Iron's Spellbooks.",
+   "skill.arcanum_visual_bridge.core_mana_2.name": "Reserva de mana 2",
+-  "arcanum_visual_bridge:core_mana_2.description": "Exige nascer com mana.",
++  "arcanum_visual_bridge:core_mana_2.description": "Concede 15 de mana máxima do Iron's Spellbooks.",
+   "skill.arcanum_visual_bridge.core_mana_3.name": "Reserva de mana 3",
+-  "arcanum_visual_bridge:core_mana_3.description": "Exige nascer com mana.",
++  "arcanum_visual_bridge:core_mana_3.description": "Concede 15 de mana máxima do Iron's Spellbooks.",
+   "skill.arcanum_visual_bridge.core_mana_4.name": "Reserva de mana 4",
+-  "arcanum_visual_bridge:core_mana_4.description": "Exige nascer com mana.",
++  "arcanum_visual_bridge:core_mana_4.description": "Concede 15 de mana máxima do Iron's Spellbooks.",
+   "skill.arcanum_visual_bridge.core_mana_5.name": "Reserva de mana 5",
+-  "arcanum_visual_bridge:core_mana_5.description": "Exige nascer com mana.",
++  "arcanum_visual_bridge:core_mana_5.description": "Concede 15 de mana máxima do Iron's Spellbooks.",
+   "skill.arcanum_visual_bridge.core_regeneration_1.name": "Fluxo de mana 1",
+-  "arcanum_visual_bridge:core_regeneration_1.description": "Exige nascer com mana.",
++  "arcanum_visual_bridge:core_regeneration_1.description": "Concede 0,3 de regeneração de mana do Iron's Spellbooks.",
+   "skill.arcanum_visual_bridge.core_regeneration_2.name": "Fluxo de mana 2",
+-  "arcanum_visual_bridge:core_regeneration_2.description": "Exige nascer com mana.",
++  "arcanum_visual_bridge:core_regeneration_2.description": "Concede 0,3 de regeneração de mana do Iron's Spellbooks.",
+   "skill.arcanum_visual_bridge.core_regeneration_3.name": "Fluxo de mana 3",
+-  "arcanum_visual_bridge:core_regeneration_3.description": "Exige nascer com mana.",
++  "arcanum_visual_bridge:core_regeneration_3.description": "Concede 0,3 de regeneração de mana do Iron's Spellbooks.",
+   "skill.arcanum_visual_bridge.core_regeneration_4.name": "Fluxo de mana 4",
+-  "arcanum_visual_bridge:core_regeneration_4.description": "Exige nascer com mana.",
++  "arcanum_visual_bridge:core_regeneration_4.description": "Concede 0,3 de regeneração de mana do Iron's Spellbooks.",
+   "skill.arcanum_visual_bridge.core_regeneration_5.name": "Fluxo de mana 5",
+-  "arcanum_visual_bridge:core_regeneration_5.description": "Exige nascer com mana.",
++  "arcanum_visual_bridge:core_regeneration_5.description": "Concede 0,3 de regeneração de mana do Iron's Spellbooks.",
+   "skill.arcanum_visual_bridge.core_efficiency_1.name": "Eficiência mágica 1",
+   "arcanum_visual_bridge:core_efficiency_1.description": "Exige nascer com mana.",
+   "skill.arcanum_visual_bridge.core_efficiency_2.name": "Eficiência mágica 2",
+@@ -76,7 +76,7 @@
+   "arcanum_visual_bridge:core_wind_duration_5.description": "Exige nascer com mana.",
+   "arcanum_visual_bridge:arcanum_core": "Arcanum — Vida e defesa",
+   "skill.arcanum_visual_bridge.schools_root.name": "Estudos de mana",
+-  "arcanum_visual_bridge:schools_root.description": "Exige nascer com mana.",
++  "arcanum_visual_bridge:schools_root.description": "Concede 10 de mana máxima do Iron's Spellbooks.",
+   "arcanum.school.fire": "Fogo",
+   "attribute.arcanum_visual_bridge.fire_efficiency": "Eficiência: Fogo",
+   "skill.arcanum_visual_bridge.school_fire_1.name": "Eficiência de Fogo 1",

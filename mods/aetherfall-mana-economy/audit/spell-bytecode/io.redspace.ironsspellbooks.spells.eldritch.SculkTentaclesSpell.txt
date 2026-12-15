@@ -1,0 +1,319 @@
+Compiled from "SculkTentaclesSpell.java"
+public class io.redspace.ironsspellbooks.spells.eldritch.SculkTentaclesSpell extends io.redspace.ironsspellbooks.api.spells.AbstractSpell {
+  private final net.minecraft.resources.ResourceLocation spellId;
+
+  private final io.redspace.ironsspellbooks.api.config.DefaultConfig defaultConfig;
+
+  public java.util.List<net.minecraft.network.chat.MutableComponent> getUniqueInfo(int, net.minecraft.world.entity.LivingEntity);
+    Code:
+       0: ldc           #1                  // String ui.irons_spellbooks.damage
+       2: iconst_1
+       3: anewarray     #3                  // class java/lang/Object
+       6: dup
+       7: iconst_0
+       8: aload_0
+       9: iload_1
+      10: aload_2
+      11: invokevirtual #5                  // Method getDamage:(ILnet/minecraft/world/entity/LivingEntity;)F
+      14: f2d
+      15: iconst_2
+      16: invokestatic  #11                 // Method io/redspace/ironsspellbooks/api/util/Utils.stringTruncation:(DI)Ljava/lang/String;
+      19: aastore
+      20: invokestatic  #17                 // InterfaceMethod net/minecraft/network/chat/Component.translatable:(Ljava/lang/String;[Ljava/lang/Object;)Lnet/minecraft/network/chat/MutableComponent;
+      23: ldc           #23                 // String ui.irons_spellbooks.radius
+      25: iconst_1
+      26: anewarray     #3                  // class java/lang/Object
+      29: dup
+      30: iconst_0
+      31: aload_0
+      32: iload_1
+      33: aload_2
+      34: invokevirtual #25                 // Method getRings:(ILnet/minecraft/world/entity/LivingEntity;)I
+      37: i2f
+      38: ldc           #29                 // float 1.3f
+      40: fmul
+      41: f2d
+      42: iconst_1
+      43: invokestatic  #11                 // Method io/redspace/ironsspellbooks/api/util/Utils.stringTruncation:(DI)Ljava/lang/String;
+      46: aastore
+      47: invokestatic  #17                 // InterfaceMethod net/minecraft/network/chat/Component.translatable:(Ljava/lang/String;[Ljava/lang/Object;)Lnet/minecraft/network/chat/MutableComponent;
+      50: invokestatic  #30                 // InterfaceMethod java/util/List.of:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/util/List;
+      53: areturn
+
+  public io.redspace.ironsspellbooks.spells.eldritch.SculkTentaclesSpell();
+    Code:
+       0: aload_0
+       1: invokespecial #36                 // Method io/redspace/ironsspellbooks/api/spells/AbstractSpell."<init>":()V
+       4: aload_0
+       5: ldc           #44                 // String irons_spellbooks
+       7: ldc           #46                 // String sculk_tentacles
+       9: invokestatic  #48                 // Method net/minecraft/resources/ResourceLocation.fromNamespaceAndPath:(Ljava/lang/String;Ljava/lang/String;)Lnet/minecraft/resources/ResourceLocation;
+      12: putfield      #54                 // Field spellId:Lnet/minecraft/resources/ResourceLocation;
+      15: aload_0
+      16: new           #58                 // class io/redspace/ironsspellbooks/api/config/DefaultConfig
+      19: dup
+      20: invokespecial #60                 // Method io/redspace/ironsspellbooks/api/config/DefaultConfig."<init>":()V
+      23: getstatic     #61                 // Field io/redspace/ironsspellbooks/api/spells/SpellRarity.LEGENDARY:Lio/redspace/ironsspellbooks/api/spells/SpellRarity;
+      26: invokevirtual #67                 // Method io/redspace/ironsspellbooks/api/config/DefaultConfig.setMinRarity:(Lio/redspace/ironsspellbooks/api/spells/SpellRarity;)Lio/redspace/ironsspellbooks/api/config/DefaultConfig;
+      29: getstatic     #71                 // Field io/redspace/ironsspellbooks/api/registry/SchoolRegistry.ELDRITCH_RESOURCE:Lnet/minecraft/resources/ResourceLocation;
+      32: invokevirtual #76                 // Method io/redspace/ironsspellbooks/api/config/DefaultConfig.setSchoolResource:(Lnet/minecraft/resources/ResourceLocation;)Lio/redspace/ironsspellbooks/api/config/DefaultConfig;
+      35: iconst_4
+      36: invokevirtual #80                 // Method io/redspace/ironsspellbooks/api/config/DefaultConfig.setMaxLevel:(I)Lio/redspace/ironsspellbooks/api/config/DefaultConfig;
+      39: ldc2_w        #84                 // double 30.0d
+      42: invokevirtual #86                 // Method io/redspace/ironsspellbooks/api/config/DefaultConfig.setCooldownSeconds:(D)Lio/redspace/ironsspellbooks/api/config/DefaultConfig;
+      45: invokevirtual #90                 // Method io/redspace/ironsspellbooks/api/config/DefaultConfig.build:()Lio/redspace/ironsspellbooks/api/config/DefaultConfig;
+      48: putfield      #94                 // Field defaultConfig:Lio/redspace/ironsspellbooks/api/config/DefaultConfig;
+      51: aload_0
+      52: bipush        50
+      54: putfield      #98                 // Field manaCostPerLevel:I
+      57: aload_0
+      58: bipush        8
+      60: putfield      #102                // Field baseSpellPower:I
+      63: aload_0
+      64: iconst_3
+      65: putfield      #105                // Field spellPowerPerLevel:I
+      68: aload_0
+      69: bipush        20
+      71: putfield      #108                // Field castTime:I
+      74: aload_0
+      75: sipush        150
+      78: putfield      #111                // Field baseManaCost:I
+      81: return
+
+  public io.redspace.ironsspellbooks.api.spells.CastType getCastType();
+    Code:
+       0: getstatic     #114                // Field io/redspace/ironsspellbooks/api/spells/CastType.LONG:Lio/redspace/ironsspellbooks/api/spells/CastType;
+       3: areturn
+
+  public io.redspace.ironsspellbooks.api.config.DefaultConfig getDefaultConfig();
+    Code:
+       0: aload_0
+       1: getfield      #94                 // Field defaultConfig:Lio/redspace/ironsspellbooks/api/config/DefaultConfig;
+       4: areturn
+
+  public net.minecraft.resources.ResourceLocation getSpellResource();
+    Code:
+       0: aload_0
+       1: getfield      #54                 // Field spellId:Lnet/minecraft/resources/ResourceLocation;
+       4: areturn
+
+  public java.util.Optional<net.minecraft.sounds.SoundEvent> getCastStartSound();
+    Code:
+       0: getstatic     #120                // Field io/redspace/ironsspellbooks/registries/SoundRegistry.VOID_TENTACLES_START:Lnet/neoforged/neoforge/registries/DeferredHolder;
+       3: invokevirtual #126                // Method net/neoforged/neoforge/registries/DeferredHolder.get:()Ljava/lang/Object;
+       6: checkcast     #132                // class net/minecraft/sounds/SoundEvent
+       9: invokestatic  #134                // Method java/util/Optional.of:(Ljava/lang/Object;)Ljava/util/Optional;
+      12: areturn
+
+  public java.util.Optional<net.minecraft.sounds.SoundEvent> getCastFinishSound();
+    Code:
+       0: getstatic     #139                // Field io/redspace/ironsspellbooks/registries/SoundRegistry.VOID_TENTACLES_FINISH:Lnet/neoforged/neoforge/registries/DeferredHolder;
+       3: invokevirtual #126                // Method net/neoforged/neoforge/registries/DeferredHolder.get:()Ljava/lang/Object;
+       6: checkcast     #132                // class net/minecraft/sounds/SoundEvent
+       9: invokestatic  #134                // Method java/util/Optional.of:(Ljava/lang/Object;)Ljava/util/Optional;
+      12: areturn
+
+  public boolean checkPreCastConditions(net.minecraft.world.level.Level, int, net.minecraft.world.entity.LivingEntity, io.redspace.ironsspellbooks.api.magic.MagicData);
+    Code:
+       0: aload_1
+       1: aload_3
+       2: aload         4
+       4: aload_0
+       5: bipush        32
+       7: ldc           #142                // float 0.15f
+       9: iconst_0
+      10: invokestatic  #143                // Method io/redspace/ironsspellbooks/api/util/Utils.preCastTargetHelper:(Lnet/minecraft/world/level/Level;Lnet/minecraft/world/entity/LivingEntity;Lio/redspace/ironsspellbooks/api/magic/MagicData;Lio/redspace/ironsspellbooks/api/spells/AbstractSpell;IFZ)Z
+      13: pop
+      14: iconst_1
+      15: ireturn
+
+  public void onCast(net.minecraft.world.level.Level, int, net.minecraft.world.entity.LivingEntity, io.redspace.ironsspellbooks.api.spells.CastSource, io.redspace.ironsspellbooks.api.magic.MagicData);
+    Code:
+       0: aload_0
+       1: iload_2
+       2: aload_3
+       3: invokevirtual #25                 // Method getRings:(ILnet/minecraft/world/entity/LivingEntity;)I
+       6: istore        6
+       8: iconst_2
+       9: istore        7
+      11: aconst_null
+      12: astore        8
+      14: aload         5
+      16: invokevirtual #147                // Method io/redspace/ironsspellbooks/api/magic/MagicData.getAdditionalCastData:()Lio/redspace/ironsspellbooks/api/spells/ICastData;
+      19: astore        10
+      21: aload         10
+      23: instanceof    #153                // class io/redspace/ironsspellbooks/capabilities/magic/TargetEntityCastData
+      26: ifeq          59
+      29: aload         10
+      31: checkcast     #153                // class io/redspace/ironsspellbooks/capabilities/magic/TargetEntityCastData
+      34: astore        9
+      36: aload         9
+      38: aload_1
+      39: checkcast     #155                // class net/minecraft/server/level/ServerLevel
+      42: invokevirtual #157                // Method io/redspace/ironsspellbooks/capabilities/magic/TargetEntityCastData.getTarget:(Lnet/minecraft/server/level/ServerLevel;)Lnet/minecraft/world/entity/LivingEntity;
+      45: astore        10
+      47: aload         10
+      49: ifnull        59
+      52: aload         10
+      54: invokevirtual #161                // Method net/minecraft/world/entity/LivingEntity.position:()Lnet/minecraft/world/phys/Vec3;
+      57: astore        8
+      59: aload         8
+      61: ifnonnull     101
+      64: aload_1
+      65: aload_3
+      66: invokestatic  #167                // Method io/redspace/ironsspellbooks/api/util/RaycastBuilder.begin:(Lnet/minecraft/world/level/Level;Lnet/minecraft/world/entity/Entity;)Lio/redspace/ironsspellbooks/api/util/RaycastBuilder;
+      69: ldc           #173                // float 48.0f
+      71: invokevirtual #174                // Method io/redspace/ironsspellbooks/api/util/RaycastBuilder.range:(F)Lio/redspace/ironsspellbooks/api/util/RaycastBuilder;
+      74: iconst_1
+      75: invokevirtual #178                // Method io/redspace/ironsspellbooks/api/util/RaycastBuilder.checkForBlocks:(Z)Lio/redspace/ironsspellbooks/api/util/RaycastBuilder;
+      78: ldc           #142                // float 0.15f
+      80: invokevirtual #182                // Method io/redspace/ironsspellbooks/api/util/RaycastBuilder.bbInflation:(F)Lio/redspace/ironsspellbooks/api/util/RaycastBuilder;
+      83: invokevirtual #185                // Method io/redspace/ironsspellbooks/api/util/RaycastBuilder.build:()Lnet/minecraft/world/phys/HitResult;
+      86: invokevirtual #188                // Method net/minecraft/world/phys/HitResult.getLocation:()Lnet/minecraft/world/phys/Vec3;
+      89: astore        8
+      91: aload_1
+      92: aload         8
+      94: bipush        6
+      96: invokestatic  #193                // Method io/redspace/ironsspellbooks/api/util/Utils.moveToRelativeGroundLevel:(Lnet/minecraft/world/level/Level;Lnet/minecraft/world/phys/Vec3;I)Lnet/minecraft/world/phys/Vec3;
+      99: astore        8
+     101: aload_1
+     102: aload_3
+     103: instanceof    #197                // class net/minecraft/world/entity/player/Player
+     106: ifeq          120
+     109: aload_3
+     110: checkcast     #197                // class net/minecraft/world/entity/player/Player
+     113: astore        9
+     115: aload         9
+     117: goto          121
+     120: aconst_null
+     121: aload         8
+     123: getfield      #199                // Field net/minecraft/world/phys/Vec3.x:D
+     126: aload         8
+     128: getfield      #205                // Field net/minecraft/world/phys/Vec3.y:D
+     131: aload         8
+     133: getfield      #208                // Field net/minecraft/world/phys/Vec3.z:D
+     136: getstatic     #139                // Field io/redspace/ironsspellbooks/registries/SoundRegistry.VOID_TENTACLES_FINISH:Lnet/neoforged/neoforge/registries/DeferredHolder;
+     139: invokevirtual #126                // Method net/neoforged/neoforge/registries/DeferredHolder.get:()Ljava/lang/Object;
+     142: checkcast     #132                // class net/minecraft/sounds/SoundEvent
+     145: getstatic     #211                // Field net/minecraft/sounds/SoundSource.AMBIENT:Lnet/minecraft/sounds/SoundSource;
+     148: fconst_1
+     149: fconst_1
+     150: invokevirtual #217                // Method net/minecraft/world/level/Level.playSound:(Lnet/minecraft/world/entity/player/Player;DDDLnet/minecraft/sounds/SoundEvent;Lnet/minecraft/sounds/SoundSource;FF)V
+     153: iconst_0
+     154: istore        9
+     156: iload         9
+     158: iload         6
+     160: if_icmpge     336
+     163: iload         7
+     165: iload         9
+     167: iconst_2
+     168: imul
+     169: iadd
+     170: i2f
+     171: fstore        10
+     173: iconst_0
+     174: istore        11
+     176: iload         11
+     178: i2f
+     179: fload         10
+     181: fcmpg
+     182: ifge          330
+     185: new           #200                // class net/minecraft/world/phys/Vec3
+     188: dup
+     189: dconst_1
+     190: invokestatic  #223                // Method io/redspace/ironsspellbooks/api/util/Utils.getRandomScaled:(D)D
+     193: dconst_1
+     194: invokestatic  #223                // Method io/redspace/ironsspellbooks/api/util/Utils.getRandomScaled:(D)D
+     197: dconst_1
+     198: invokestatic  #223                // Method io/redspace/ironsspellbooks/api/util/Utils.getRandomScaled:(D)D
+     201: invokespecial #227                // Method net/minecraft/world/phys/Vec3."<init>":(DDD)V
+     204: astore        12
+     206: aload         8
+     208: new           #200                // class net/minecraft/world/phys/Vec3
+     211: dup
+     212: dconst_0
+     213: dconst_0
+     214: ldc2_w        #230                // double 1.3d
+     217: iload         9
+     219: iconst_1
+     220: iadd
+     221: i2d
+     222: dmul
+     223: invokespecial #227                // Method net/minecraft/world/phys/Vec3."<init>":(DDD)V
+     226: ldc           #232                // float 6.281f
+     228: fload         10
+     230: fdiv
+     231: iload         11
+     233: i2f
+     234: fmul
+     235: invokevirtual #233                // Method net/minecraft/world/phys/Vec3.yRot:(F)Lnet/minecraft/world/phys/Vec3;
+     238: invokevirtual #237                // Method net/minecraft/world/phys/Vec3.add:(Lnet/minecraft/world/phys/Vec3;)Lnet/minecraft/world/phys/Vec3;
+     241: aload         12
+     243: invokevirtual #237                // Method net/minecraft/world/phys/Vec3.add:(Lnet/minecraft/world/phys/Vec3;)Lnet/minecraft/world/phys/Vec3;
+     246: astore        13
+     248: aload_1
+     249: aload         13
+     251: bipush        8
+     253: invokestatic  #193                // Method io/redspace/ironsspellbooks/api/util/Utils.moveToRelativeGroundLevel:(Lnet/minecraft/world/level/Level;Lnet/minecraft/world/phys/Vec3;I)Lnet/minecraft/world/phys/Vec3;
+     256: astore        13
+     258: aload_1
+     259: aload         13
+     261: invokestatic  #241                // Method net/minecraft/core/BlockPos.containing:(Lnet/minecraft/core/Position;)Lnet/minecraft/core/BlockPos;
+     264: invokevirtual #247                // Method net/minecraft/core/BlockPos.below:()Lnet/minecraft/core/BlockPos;
+     267: invokevirtual #251                // Method net/minecraft/world/level/Level.getBlockState:(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/block/state/BlockState;
+     270: invokevirtual #255                // Method net/minecraft/world/level/block/state/BlockState.isAir:()Z
+     273: ifne          324
+     276: new           #261                // class io/redspace/ironsspellbooks/entity/spells/void_tentacle/VoidTentacle
+     279: dup
+     280: aload_1
+     281: aload_3
+     282: aload_0
+     283: iload_2
+     284: aload_3
+     285: invokevirtual #5                  // Method getDamage:(ILnet/minecraft/world/entity/LivingEntity;)F
+     288: invokespecial #263                // Method io/redspace/ironsspellbooks/entity/spells/void_tentacle/VoidTentacle."<init>":(Lnet/minecraft/world/level/Level;Lnet/minecraft/world/entity/LivingEntity;F)V
+     291: astore        14
+     293: aload         14
+     295: aload         13
+     297: invokevirtual #266                // Method io/redspace/ironsspellbooks/entity/spells/void_tentacle/VoidTentacle.moveTo:(Lnet/minecraft/world/phys/Vec3;)V
+     300: aload         14
+     302: getstatic     #270                // Field io/redspace/ironsspellbooks/api/util/Utils.random:Lnet/minecraft/util/RandomSource;
+     305: sipush        360
+     308: invokeinterface #274,  2          // InterfaceMethod net/minecraft/util/RandomSource.nextInt:(I)I
+     313: i2f
+     314: invokevirtual #280                // Method io/redspace/ironsspellbooks/entity/spells/void_tentacle/VoidTentacle.setYRot:(F)V
+     317: aload_1
+     318: aload         14
+     320: invokevirtual #284                // Method net/minecraft/world/level/Level.addFreshEntity:(Lnet/minecraft/world/entity/Entity;)Z
+     323: pop
+     324: iinc          11, 1
+     327: goto          176
+     330: iinc          9, 1
+     333: goto          156
+     336: aload_0
+     337: aload_1
+     338: iload_2
+     339: aload_3
+     340: aload         4
+     342: aload         5
+     344: invokespecial #288                // Method io/redspace/ironsspellbooks/api/spells/AbstractSpell.onCast:(Lnet/minecraft/world/level/Level;ILnet/minecraft/world/entity/LivingEntity;Lio/redspace/ironsspellbooks/api/spells/CastSource;Lio/redspace/ironsspellbooks/api/magic/MagicData;)V
+     347: return
+
+  private float getDamage(int, net.minecraft.world.entity.LivingEntity);
+    Code:
+       0: aload_0
+       1: getfield      #102                // Field baseSpellPower:I
+       4: i2f
+       5: aload_0
+       6: aload_2
+       7: invokevirtual #292                // Method getEntityPowerMultiplier:(Lnet/minecraft/world/entity/LivingEntity;)F
+      10: fmul
+      11: freturn
+
+  private int getRings(int, net.minecraft.world.entity.LivingEntity);
+    Code:
+       0: iconst_1
+       1: iload_1
+       2: iadd
+       3: ireturn
+}

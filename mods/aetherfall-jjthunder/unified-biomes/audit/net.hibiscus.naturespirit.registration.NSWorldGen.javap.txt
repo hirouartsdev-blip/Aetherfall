@@ -1,0 +1,735 @@
+Compiled from "NSWorldGen.java"
+public class net.hibiscus.naturespirit.registration.NSWorldGen {
+  public static final net.neoforged.neoforge.registries.DeferredRegister<net.minecraft.world.level.levelgen.feature.trunkplacers.TrunkPlacerType<?>> TRUNK_PLACERS;
+
+  public static final java.util.function.Supplier<net.minecraft.world.level.levelgen.feature.trunkplacers.TrunkPlacerType<net.hibiscus.naturespirit.world.trunk.WisteriaTrunkPlacer>> WISTERIA_TRUNK_PLACER;
+
+  public static final java.util.function.Supplier<net.minecraft.world.level.levelgen.feature.trunkplacers.TrunkPlacerType<net.hibiscus.naturespirit.world.trunk.BushTrunkPlacer>> BUSH_TRUNK_PLACER;
+
+  public static final java.util.function.Supplier<net.minecraft.world.level.levelgen.feature.trunkplacers.TrunkPlacerType<net.hibiscus.naturespirit.world.trunk.SugiTrunkPlacer>> SUGI_TRUNK_PLACER;
+
+  public static final java.util.function.Supplier<net.minecraft.world.level.levelgen.feature.trunkplacers.TrunkPlacerType<net.hibiscus.naturespirit.world.trunk.OliveTrunkPlacer>> OLIVE_TRUNK_PLACER;
+
+  public static final java.util.function.Supplier<net.minecraft.world.level.levelgen.feature.trunkplacers.TrunkPlacerType<net.hibiscus.naturespirit.world.trunk.PaloVerdeTrunkPlacer>> PALO_VERDE_TRUNK_PLACER;
+
+  public static final java.util.function.Supplier<net.minecraft.world.level.levelgen.feature.trunkplacers.TrunkPlacerType<net.hibiscus.naturespirit.world.trunk.SaxaulTrunkPlacer>> SAXAUL_TRUNK_PLACER;
+
+  public static final java.util.function.Supplier<net.minecraft.world.level.levelgen.feature.trunkplacers.TrunkPlacerType<net.hibiscus.naturespirit.world.trunk.GhafTrunkPlacer>> GHAF_TRUNK_PLACER;
+
+  public static final java.util.function.Supplier<net.minecraft.world.level.levelgen.feature.trunkplacers.TrunkPlacerType<net.hibiscus.naturespirit.world.trunk.MapleTrunkPlacer>> MAPLE_TRUNK_PLACER;
+
+  public static final java.util.function.Supplier<net.minecraft.world.level.levelgen.feature.trunkplacers.TrunkPlacerType<net.hibiscus.naturespirit.world.trunk.MahoganyTrunkPlacer>> MAHOGANY_TRUNK_PLACER;
+
+  public static final java.util.function.Supplier<net.minecraft.world.level.levelgen.feature.trunkplacers.TrunkPlacerType<net.hibiscus.naturespirit.world.trunk.CoconutTrunkPlacer>> COCONUT_TRUNK_PLACER;
+
+  public static final java.util.function.Supplier<net.minecraft.world.level.levelgen.feature.trunkplacers.TrunkPlacerType<net.hibiscus.naturespirit.world.trunk.RedwoodTrunkPlacer>> REDWOOD_TRUNK_PLACER;
+
+  public static final net.neoforged.neoforge.registries.DeferredRegister<net.minecraft.world.level.levelgen.feature.treedecorators.TreeDecoratorType<?>> TREE_DECORATORS;
+
+  public static final java.util.function.Supplier<net.minecraft.world.level.levelgen.feature.treedecorators.TreeDecoratorType<net.hibiscus.naturespirit.world.tree_decorator.WisteriaVinesTreeDecorator>> WISTERIA_VINES_TREE_DECORATOR;
+
+  public static final java.util.function.Supplier<net.minecraft.world.level.levelgen.feature.treedecorators.TreeDecoratorType<net.hibiscus.naturespirit.world.tree_decorator.MapleGroundTreeDecorator>> MAPLE_GROUND_TREE_DECORATOR;
+
+  public static final java.util.function.Supplier<net.minecraft.world.level.levelgen.feature.treedecorators.TreeDecoratorType<net.hibiscus.naturespirit.world.tree_decorator.CoconutTreeDecorator>> COCONUT_TREE_DECORATOR;
+
+  public static final java.util.function.Supplier<net.minecraft.world.level.levelgen.feature.treedecorators.TreeDecoratorType<net.hibiscus.naturespirit.world.tree_decorator.RedwoodBranchTreeDecorator>> REDWOOD_BRANCH_DECORATOR;
+
+  public static final java.util.function.Supplier<net.minecraft.world.level.levelgen.feature.treedecorators.TreeDecoratorType<net.hibiscus.naturespirit.world.tree_decorator.OliveBranchTreeDecorator>> OLIVE_BRANCH_DECORATOR;
+
+  public static final java.util.function.Supplier<net.minecraft.world.level.levelgen.feature.treedecorators.TreeDecoratorType<net.hibiscus.naturespirit.world.tree_decorator.SnowTreeDecorator>> SNOW_DECORATOR;
+
+  public static final java.util.function.Supplier<net.minecraft.world.level.levelgen.feature.treedecorators.TreeDecoratorType<net.hibiscus.naturespirit.world.tree_decorator.PolyporeTreeDecorator>> POLYPORE_DECORATOR;
+
+  public static final net.neoforged.neoforge.registries.DeferredRegister<net.minecraft.world.level.levelgen.feature.foliageplacers.FoliagePlacerType<?>> FOLIAGE_PLACERS;
+
+  public static final java.util.function.Supplier<net.minecraft.world.level.levelgen.feature.foliageplacers.FoliagePlacerType<net.hibiscus.naturespirit.world.foliage_placer.WisteriaFoliagePlacer>> WISTERIA_FOLIAGE_PLACER_TYPE;
+
+  public static final java.util.function.Supplier<net.minecraft.world.level.levelgen.feature.foliageplacers.FoliagePlacerType<net.hibiscus.naturespirit.world.foliage_placer.SugiFoliagePlacer>> SUGI_FOLIAGE_PLACER_TYPE;
+
+  public static final java.util.function.Supplier<net.minecraft.world.level.levelgen.feature.foliageplacers.FoliagePlacerType<net.hibiscus.naturespirit.world.foliage_placer.AspenFoliagePlacer>> ASPEN_FOLIAGE_PLACER_TYPE;
+
+  public static final java.util.function.Supplier<net.minecraft.world.level.levelgen.feature.foliageplacers.FoliagePlacerType<net.hibiscus.naturespirit.world.foliage_placer.FirFoliagePlacer>> FIR_FOLIAGE_PLACER_TYPE;
+
+  public static final java.util.function.Supplier<net.minecraft.world.level.levelgen.feature.foliageplacers.FoliagePlacerType<net.hibiscus.naturespirit.world.foliage_placer.LarchFoliagePlacer>> LARCH_FOLIAGE_PLACER_TYPE;
+
+  public static final java.util.function.Supplier<net.minecraft.world.level.levelgen.feature.foliageplacers.FoliagePlacerType<net.hibiscus.naturespirit.world.foliage_placer.RedwoodFoliagePlacer>> REDWOOD_FOLIAGE_PLACER_TYPE;
+
+  public static final java.util.function.Supplier<net.minecraft.world.level.levelgen.feature.foliageplacers.FoliagePlacerType<net.hibiscus.naturespirit.world.foliage_placer.CypressFoliagePlacer>> CYPRESS_FOLIAGE_PLACER_TYPE;
+
+  public static final java.util.function.Supplier<net.minecraft.world.level.levelgen.feature.foliageplacers.FoliagePlacerType<net.hibiscus.naturespirit.world.foliage_placer.MapleFoliagePlacer>> MAPLE_FOLIAGE_PLACER_TYPE;
+
+  public static final java.util.function.Supplier<net.minecraft.world.level.levelgen.feature.foliageplacers.FoliagePlacerType<net.hibiscus.naturespirit.world.foliage_placer.CoconutFoliagePlacer>> COCONUT_FOLIAGE_PLACER_TYPE;
+
+  public static final java.util.function.Supplier<net.minecraft.world.level.levelgen.feature.foliageplacers.FoliagePlacerType<net.hibiscus.naturespirit.world.foliage_placer.BirchFoliagePlacer>> BIRCH_FOLIAGE_PLACER_TYPE;
+
+  public static final java.util.function.Supplier<net.minecraft.world.level.levelgen.feature.foliageplacers.FoliagePlacerType<net.hibiscus.naturespirit.world.foliage_placer.GroundedBushFoliagePlacer>> GROUNDED_BUSH_PLACER_TYPE;
+
+  public static final net.neoforged.neoforge.registries.DeferredRegister<net.minecraft.world.level.levelgen.carver.WorldCarver<?>> CARVERS;
+
+  public static final java.util.function.Supplier<net.hibiscus.naturespirit.world.carver.ReplaceableCaveCarver> REPLACEABLE_CAVE_CARVER;
+
+  public static final java.util.function.Supplier<net.hibiscus.naturespirit.world.carver.ReplaceableRavineCarver> REPLACEABLE_RAVINE_CARVER;
+
+  public static final net.minecraft.resources.ResourceKey<net.minecraft.world.level.levelgen.synth.NormalNoise$NoiseParameters> SUGI_PILLAR;
+
+  public static final net.minecraft.resources.ResourceKey<net.minecraft.world.level.levelgen.synth.NormalNoise$NoiseParameters> SUGI_PILLAR_ROOF;
+
+  public static final net.minecraft.resources.ResourceKey<net.minecraft.world.level.levelgen.synth.NormalNoise$NoiseParameters> SUGI_SURFACE;
+
+  public static final net.minecraft.resources.ResourceKey<net.minecraft.world.level.levelgen.synth.NormalNoise$NoiseParameters> STRATIFIED_DESERT_PILLAR;
+
+  public static final net.minecraft.resources.ResourceKey<net.minecraft.world.level.levelgen.synth.NormalNoise$NoiseParameters> STRATIFIED_DESERT_PILLAR_ROOF;
+
+  public static final net.minecraft.resources.ResourceKey<net.minecraft.world.level.levelgen.synth.NormalNoise$NoiseParameters> STRATIFIED_DESERT_SURFACE;
+
+  public static final net.neoforged.neoforge.registries.DeferredRegister<net.minecraft.world.level.levelgen.feature.Feature<?>> FEATURES;
+
+  public static final java.util.function.Supplier<net.hibiscus.naturespirit.world.feature.NSDeltaFeature> HIBISCUS_DELTA_FEATURE;
+
+  public static final java.util.function.Supplier<net.hibiscus.naturespirit.world.feature.PumpkinPatchFeature> HIBISCUS_PUMPKIN_PATCH_FEATURE;
+
+  public static final java.util.function.Supplier<net.hibiscus.naturespirit.world.feature.LargePumpkinFeature> HIBISCUS_LARGE_PUMPKIN_FEATURE;
+
+  public static final java.util.function.Supplier<net.hibiscus.naturespirit.world.feature.TurnipRootFeature> HIBISCUS_TURNIP_ROOT_FEATURE;
+
+  public static final java.util.function.Supplier<net.hibiscus.naturespirit.world.feature.JoshuaTreeFeature> JOSHUA_TREE_FEATURE;
+
+  public static final java.util.function.Supplier<net.hibiscus.naturespirit.world.feature.AlluaudiaFeature> ALLUAUDIA_FEATURE;
+
+  public static final java.util.function.Supplier<net.hibiscus.naturespirit.world.feature.HugeShiitakeMushroomFeature> HUGE_SHIITAKE_MUSHROOM_FEATURE;
+
+  public static final java.util.function.Supplier<net.hibiscus.naturespirit.world.feature.HugeRedMushroomFeature> HUGE_RED_MUSHROOM_FEATURE;
+
+  public static final java.util.function.Supplier<net.hibiscus.naturespirit.world.feature.HugeBrownMushroomFeature> HUGE_BROWN_MUSHROOM_FEATURE;
+
+  public static final java.util.function.Supplier<net.hibiscus.naturespirit.world.feature.PolyporeFeature> POLYPORE_FEATURE;
+
+  public static final java.util.function.Supplier<net.hibiscus.naturespirit.world.feature.LotusPlantFeature> LOTUS_PLANT_FEATURE;
+
+  public static final java.util.function.Supplier<net.hibiscus.naturespirit.world.feature.LeveledRandomPatch> LEVELED_RANDOM_PATCH_FEATURE;
+
+  public net.hibiscus.naturespirit.registration.NSWorldGen();
+    Code:
+       0: aload_0
+       1: invokespecial #3                  // Method java/lang/Object."<init>":()V
+       4: return
+
+  private static net.hibiscus.naturespirit.world.feature.LeveledRandomPatch lambda$static$42();
+    Code:
+       0: new           #9                  // class net/hibiscus/naturespirit/world/feature/LeveledRandomPatch
+       3: dup
+       4: getstatic     #11                 // Field net/minecraft/world/level/levelgen/feature/configurations/RandomPatchConfiguration.CODEC:Lcom/mojang/serialization/Codec;
+       7: invokespecial #17                 // Method net/hibiscus/naturespirit/world/feature/LeveledRandomPatch."<init>":(Lcom/mojang/serialization/Codec;)V
+      10: areturn
+
+  private static net.hibiscus.naturespirit.world.feature.LotusPlantFeature lambda$static$41();
+    Code:
+       0: new           #20                 // class net/hibiscus/naturespirit/world/feature/LotusPlantFeature
+       3: dup
+       4: getstatic     #22                 // Field net/minecraft/world/level/levelgen/feature/configurations/NoneFeatureConfiguration.CODEC:Lcom/mojang/serialization/Codec;
+       7: invokespecial #25                 // Method net/hibiscus/naturespirit/world/feature/LotusPlantFeature."<init>":(Lcom/mojang/serialization/Codec;)V
+      10: areturn
+
+  private static net.hibiscus.naturespirit.world.feature.PolyporeFeature lambda$static$40();
+    Code:
+       0: new           #26                 // class net/hibiscus/naturespirit/world/feature/PolyporeFeature
+       3: dup
+       4: getstatic     #22                 // Field net/minecraft/world/level/levelgen/feature/configurations/NoneFeatureConfiguration.CODEC:Lcom/mojang/serialization/Codec;
+       7: invokespecial #28                 // Method net/hibiscus/naturespirit/world/feature/PolyporeFeature."<init>":(Lcom/mojang/serialization/Codec;)V
+      10: areturn
+
+  private static net.hibiscus.naturespirit.world.feature.HugeBrownMushroomFeature lambda$static$39();
+    Code:
+       0: new           #29                 // class net/hibiscus/naturespirit/world/feature/HugeBrownMushroomFeature
+       3: dup
+       4: getstatic     #31                 // Field net/hibiscus/naturespirit/world/feature/HugeMushroomFeatureConfig.CODEC:Lcom/mojang/serialization/Codec;
+       7: invokespecial #34                 // Method net/hibiscus/naturespirit/world/feature/HugeBrownMushroomFeature."<init>":(Lcom/mojang/serialization/Codec;)V
+      10: areturn
+
+  private static net.hibiscus.naturespirit.world.feature.HugeRedMushroomFeature lambda$static$38();
+    Code:
+       0: new           #35                 // class net/hibiscus/naturespirit/world/feature/HugeRedMushroomFeature
+       3: dup
+       4: getstatic     #31                 // Field net/hibiscus/naturespirit/world/feature/HugeMushroomFeatureConfig.CODEC:Lcom/mojang/serialization/Codec;
+       7: invokespecial #37                 // Method net/hibiscus/naturespirit/world/feature/HugeRedMushroomFeature."<init>":(Lcom/mojang/serialization/Codec;)V
+      10: areturn
+
+  private static net.hibiscus.naturespirit.world.feature.HugeShiitakeMushroomFeature lambda$static$37();
+    Code:
+       0: new           #38                 // class net/hibiscus/naturespirit/world/feature/HugeShiitakeMushroomFeature
+       3: dup
+       4: getstatic     #40                 // Field net/minecraft/world/level/levelgen/feature/configurations/HugeMushroomFeatureConfiguration.CODEC:Lcom/mojang/serialization/Codec;
+       7: invokespecial #43                 // Method net/hibiscus/naturespirit/world/feature/HugeShiitakeMushroomFeature."<init>":(Lcom/mojang/serialization/Codec;)V
+      10: areturn
+
+  private static net.hibiscus.naturespirit.world.feature.AlluaudiaFeature lambda$static$36();
+    Code:
+       0: new           #44                 // class net/hibiscus/naturespirit/world/feature/AlluaudiaFeature
+       3: dup
+       4: getstatic     #22                 // Field net/minecraft/world/level/levelgen/feature/configurations/NoneFeatureConfiguration.CODEC:Lcom/mojang/serialization/Codec;
+       7: invokespecial #46                 // Method net/hibiscus/naturespirit/world/feature/AlluaudiaFeature."<init>":(Lcom/mojang/serialization/Codec;)V
+      10: areturn
+
+  private static net.hibiscus.naturespirit.world.feature.JoshuaTreeFeature lambda$static$35();
+    Code:
+       0: new           #47                 // class net/hibiscus/naturespirit/world/feature/JoshuaTreeFeature
+       3: dup
+       4: getstatic     #22                 // Field net/minecraft/world/level/levelgen/feature/configurations/NoneFeatureConfiguration.CODEC:Lcom/mojang/serialization/Codec;
+       7: invokespecial #49                 // Method net/hibiscus/naturespirit/world/feature/JoshuaTreeFeature."<init>":(Lcom/mojang/serialization/Codec;)V
+      10: areturn
+
+  private static net.hibiscus.naturespirit.world.feature.TurnipRootFeature lambda$static$34();
+    Code:
+       0: new           #50                 // class net/hibiscus/naturespirit/world/feature/TurnipRootFeature
+       3: dup
+       4: getstatic     #52                 // Field net/hibiscus/naturespirit/world/feature/TurnipRootFeatureConfig.CODEC:Lcom/mojang/serialization/Codec;
+       7: invokespecial #55                 // Method net/hibiscus/naturespirit/world/feature/TurnipRootFeature."<init>":(Lcom/mojang/serialization/Codec;)V
+      10: areturn
+
+  private static net.hibiscus.naturespirit.world.feature.LargePumpkinFeature lambda$static$33();
+    Code:
+       0: new           #56                 // class net/hibiscus/naturespirit/world/feature/LargePumpkinFeature
+       3: dup
+       4: getstatic     #58                 // Field net/minecraft/world/level/levelgen/feature/configurations/BlockPileConfiguration.CODEC:Lcom/mojang/serialization/Codec;
+       7: invokespecial #61                 // Method net/hibiscus/naturespirit/world/feature/LargePumpkinFeature."<init>":(Lcom/mojang/serialization/Codec;)V
+      10: areturn
+
+  private static net.hibiscus.naturespirit.world.feature.PumpkinPatchFeature lambda$static$32();
+    Code:
+       0: new           #62                 // class net/hibiscus/naturespirit/world/feature/PumpkinPatchFeature
+       3: dup
+       4: getstatic     #64                 // Field net/minecraft/world/level/levelgen/feature/configurations/OreConfiguration.CODEC:Lcom/mojang/serialization/Codec;
+       7: invokespecial #67                 // Method net/hibiscus/naturespirit/world/feature/PumpkinPatchFeature."<init>":(Lcom/mojang/serialization/Codec;)V
+      10: areturn
+
+  private static net.hibiscus.naturespirit.world.feature.NSDeltaFeature lambda$static$31();
+    Code:
+       0: new           #68                 // class net/hibiscus/naturespirit/world/feature/NSDeltaFeature
+       3: dup
+       4: getstatic     #70                 // Field net/minecraft/world/level/levelgen/feature/configurations/DeltaFeatureConfiguration.CODEC:Lcom/mojang/serialization/Codec;
+       7: invokespecial #73                 // Method net/hibiscus/naturespirit/world/feature/NSDeltaFeature."<init>":(Lcom/mojang/serialization/Codec;)V
+      10: areturn
+
+  private static net.hibiscus.naturespirit.world.carver.ReplaceableRavineCarver lambda$static$30();
+    Code:
+       0: new           #74                 // class net/hibiscus/naturespirit/world/carver/ReplaceableRavineCarver
+       3: dup
+       4: getstatic     #76                 // Field net/hibiscus/naturespirit/world/carver/ReplaceableRavineCarverConfig.RAVINE_CODEC:Lcom/mojang/serialization/Codec;
+       7: invokespecial #81                 // Method net/hibiscus/naturespirit/world/carver/ReplaceableRavineCarver."<init>":(Lcom/mojang/serialization/Codec;)V
+      10: areturn
+
+  private static net.hibiscus.naturespirit.world.carver.ReplaceableCaveCarver lambda$static$29();
+    Code:
+       0: new           #82                 // class net/hibiscus/naturespirit/world/carver/ReplaceableCaveCarver
+       3: dup
+       4: getstatic     #84                 // Field net/hibiscus/naturespirit/world/carver/ReplaceableCaveCarverConfig.CAVE_CODEC:Lcom/mojang/serialization/Codec;
+       7: invokespecial #89                 // Method net/hibiscus/naturespirit/world/carver/ReplaceableCaveCarver."<init>":(Lcom/mojang/serialization/Codec;)V
+      10: areturn
+
+  private static net.minecraft.world.level.levelgen.feature.foliageplacers.FoliagePlacerType lambda$static$28();
+    Code:
+       0: new           #90                 // class net/minecraft/world/level/levelgen/feature/foliageplacers/FoliagePlacerType
+       3: dup
+       4: getstatic     #92                 // Field net/hibiscus/naturespirit/world/foliage_placer/GroundedBushFoliagePlacer.CODEC:Lcom/mojang/serialization/MapCodec;
+       7: invokespecial #97                 // Method net/minecraft/world/level/levelgen/feature/foliageplacers/FoliagePlacerType."<init>":(Lcom/mojang/serialization/MapCodec;)V
+      10: areturn
+
+  private static net.minecraft.world.level.levelgen.feature.foliageplacers.FoliagePlacerType lambda$static$27();
+    Code:
+       0: new           #90                 // class net/minecraft/world/level/levelgen/feature/foliageplacers/FoliagePlacerType
+       3: dup
+       4: getstatic     #100                // Field net/hibiscus/naturespirit/world/foliage_placer/BirchFoliagePlacer.CODEC:Lcom/mojang/serialization/MapCodec;
+       7: invokespecial #97                 // Method net/minecraft/world/level/levelgen/feature/foliageplacers/FoliagePlacerType."<init>":(Lcom/mojang/serialization/MapCodec;)V
+      10: areturn
+
+  private static net.minecraft.world.level.levelgen.feature.foliageplacers.FoliagePlacerType lambda$static$26();
+    Code:
+       0: new           #90                 // class net/minecraft/world/level/levelgen/feature/foliageplacers/FoliagePlacerType
+       3: dup
+       4: getstatic     #103                // Field net/hibiscus/naturespirit/world/foliage_placer/CoconutFoliagePlacer.CODEC:Lcom/mojang/serialization/MapCodec;
+       7: invokespecial #97                 // Method net/minecraft/world/level/levelgen/feature/foliageplacers/FoliagePlacerType."<init>":(Lcom/mojang/serialization/MapCodec;)V
+      10: areturn
+
+  private static net.minecraft.world.level.levelgen.feature.foliageplacers.FoliagePlacerType lambda$static$25();
+    Code:
+       0: new           #90                 // class net/minecraft/world/level/levelgen/feature/foliageplacers/FoliagePlacerType
+       3: dup
+       4: getstatic     #106                // Field net/hibiscus/naturespirit/world/foliage_placer/MapleFoliagePlacer.CODEC:Lcom/mojang/serialization/MapCodec;
+       7: invokespecial #97                 // Method net/minecraft/world/level/levelgen/feature/foliageplacers/FoliagePlacerType."<init>":(Lcom/mojang/serialization/MapCodec;)V
+      10: areturn
+
+  private static net.minecraft.world.level.levelgen.feature.foliageplacers.FoliagePlacerType lambda$static$24();
+    Code:
+       0: new           #90                 // class net/minecraft/world/level/levelgen/feature/foliageplacers/FoliagePlacerType
+       3: dup
+       4: getstatic     #109                // Field net/hibiscus/naturespirit/world/foliage_placer/CypressFoliagePlacer.CODEC:Lcom/mojang/serialization/MapCodec;
+       7: invokespecial #97                 // Method net/minecraft/world/level/levelgen/feature/foliageplacers/FoliagePlacerType."<init>":(Lcom/mojang/serialization/MapCodec;)V
+      10: areturn
+
+  private static net.minecraft.world.level.levelgen.feature.foliageplacers.FoliagePlacerType lambda$static$23();
+    Code:
+       0: new           #90                 // class net/minecraft/world/level/levelgen/feature/foliageplacers/FoliagePlacerType
+       3: dup
+       4: getstatic     #112                // Field net/hibiscus/naturespirit/world/foliage_placer/RedwoodFoliagePlacer.CODEC:Lcom/mojang/serialization/MapCodec;
+       7: invokespecial #97                 // Method net/minecraft/world/level/levelgen/feature/foliageplacers/FoliagePlacerType."<init>":(Lcom/mojang/serialization/MapCodec;)V
+      10: areturn
+
+  private static net.minecraft.world.level.levelgen.feature.foliageplacers.FoliagePlacerType lambda$static$22();
+    Code:
+       0: new           #90                 // class net/minecraft/world/level/levelgen/feature/foliageplacers/FoliagePlacerType
+       3: dup
+       4: getstatic     #115                // Field net/hibiscus/naturespirit/world/foliage_placer/LarchFoliagePlacer.CODEC:Lcom/mojang/serialization/MapCodec;
+       7: invokespecial #97                 // Method net/minecraft/world/level/levelgen/feature/foliageplacers/FoliagePlacerType."<init>":(Lcom/mojang/serialization/MapCodec;)V
+      10: areturn
+
+  private static net.minecraft.world.level.levelgen.feature.foliageplacers.FoliagePlacerType lambda$static$21();
+    Code:
+       0: new           #90                 // class net/minecraft/world/level/levelgen/feature/foliageplacers/FoliagePlacerType
+       3: dup
+       4: getstatic     #118                // Field net/hibiscus/naturespirit/world/foliage_placer/FirFoliagePlacer.CODEC:Lcom/mojang/serialization/MapCodec;
+       7: invokespecial #97                 // Method net/minecraft/world/level/levelgen/feature/foliageplacers/FoliagePlacerType."<init>":(Lcom/mojang/serialization/MapCodec;)V
+      10: areturn
+
+  private static net.minecraft.world.level.levelgen.feature.foliageplacers.FoliagePlacerType lambda$static$20();
+    Code:
+       0: new           #90                 // class net/minecraft/world/level/levelgen/feature/foliageplacers/FoliagePlacerType
+       3: dup
+       4: getstatic     #121                // Field net/hibiscus/naturespirit/world/foliage_placer/AspenFoliagePlacer.CODEC:Lcom/mojang/serialization/MapCodec;
+       7: invokespecial #97                 // Method net/minecraft/world/level/levelgen/feature/foliageplacers/FoliagePlacerType."<init>":(Lcom/mojang/serialization/MapCodec;)V
+      10: areturn
+
+  private static net.minecraft.world.level.levelgen.feature.foliageplacers.FoliagePlacerType lambda$static$19();
+    Code:
+       0: new           #90                 // class net/minecraft/world/level/levelgen/feature/foliageplacers/FoliagePlacerType
+       3: dup
+       4: getstatic     #124                // Field net/hibiscus/naturespirit/world/foliage_placer/SugiFoliagePlacer.CODEC:Lcom/mojang/serialization/MapCodec;
+       7: invokespecial #97                 // Method net/minecraft/world/level/levelgen/feature/foliageplacers/FoliagePlacerType."<init>":(Lcom/mojang/serialization/MapCodec;)V
+      10: areturn
+
+  private static net.minecraft.world.level.levelgen.feature.foliageplacers.FoliagePlacerType lambda$static$18();
+    Code:
+       0: new           #90                 // class net/minecraft/world/level/levelgen/feature/foliageplacers/FoliagePlacerType
+       3: dup
+       4: getstatic     #127                // Field net/hibiscus/naturespirit/world/foliage_placer/WisteriaFoliagePlacer.CODEC:Lcom/mojang/serialization/MapCodec;
+       7: invokespecial #97                 // Method net/minecraft/world/level/levelgen/feature/foliageplacers/FoliagePlacerType."<init>":(Lcom/mojang/serialization/MapCodec;)V
+      10: areturn
+
+  private static net.minecraft.world.level.levelgen.feature.treedecorators.TreeDecoratorType lambda$static$17();
+    Code:
+       0: new           #130                // class net/minecraft/world/level/levelgen/feature/treedecorators/TreeDecoratorType
+       3: dup
+       4: getstatic     #132                // Field net/hibiscus/naturespirit/world/tree_decorator/PolyporeTreeDecorator.CODEC:Lcom/mojang/serialization/MapCodec;
+       7: invokespecial #135                // Method net/minecraft/world/level/levelgen/feature/treedecorators/TreeDecoratorType."<init>":(Lcom/mojang/serialization/MapCodec;)V
+      10: areturn
+
+  private static net.minecraft.world.level.levelgen.feature.treedecorators.TreeDecoratorType lambda$static$16();
+    Code:
+       0: new           #130                // class net/minecraft/world/level/levelgen/feature/treedecorators/TreeDecoratorType
+       3: dup
+       4: getstatic     #136                // Field net/hibiscus/naturespirit/world/tree_decorator/SnowTreeDecorator.CODEC:Lcom/mojang/serialization/MapCodec;
+       7: invokespecial #135                // Method net/minecraft/world/level/levelgen/feature/treedecorators/TreeDecoratorType."<init>":(Lcom/mojang/serialization/MapCodec;)V
+      10: areturn
+
+  private static net.minecraft.world.level.levelgen.feature.treedecorators.TreeDecoratorType lambda$static$15();
+    Code:
+       0: new           #130                // class net/minecraft/world/level/levelgen/feature/treedecorators/TreeDecoratorType
+       3: dup
+       4: getstatic     #139                // Field net/hibiscus/naturespirit/world/tree_decorator/OliveBranchTreeDecorator.CODEC:Lcom/mojang/serialization/MapCodec;
+       7: invokespecial #135                // Method net/minecraft/world/level/levelgen/feature/treedecorators/TreeDecoratorType."<init>":(Lcom/mojang/serialization/MapCodec;)V
+      10: areturn
+
+  private static net.minecraft.world.level.levelgen.feature.treedecorators.TreeDecoratorType lambda$static$14();
+    Code:
+       0: new           #130                // class net/minecraft/world/level/levelgen/feature/treedecorators/TreeDecoratorType
+       3: dup
+       4: getstatic     #142                // Field net/hibiscus/naturespirit/world/tree_decorator/RedwoodBranchTreeDecorator.CODEC:Lcom/mojang/serialization/MapCodec;
+       7: invokespecial #135                // Method net/minecraft/world/level/levelgen/feature/treedecorators/TreeDecoratorType."<init>":(Lcom/mojang/serialization/MapCodec;)V
+      10: areturn
+
+  private static net.minecraft.world.level.levelgen.feature.treedecorators.TreeDecoratorType lambda$static$13();
+    Code:
+       0: new           #130                // class net/minecraft/world/level/levelgen/feature/treedecorators/TreeDecoratorType
+       3: dup
+       4: getstatic     #145                // Field net/hibiscus/naturespirit/world/tree_decorator/CoconutTreeDecorator.CODEC:Lcom/mojang/serialization/MapCodec;
+       7: invokespecial #135                // Method net/minecraft/world/level/levelgen/feature/treedecorators/TreeDecoratorType."<init>":(Lcom/mojang/serialization/MapCodec;)V
+      10: areturn
+
+  private static net.minecraft.world.level.levelgen.feature.treedecorators.TreeDecoratorType lambda$static$12();
+    Code:
+       0: new           #130                // class net/minecraft/world/level/levelgen/feature/treedecorators/TreeDecoratorType
+       3: dup
+       4: getstatic     #148                // Field net/hibiscus/naturespirit/world/tree_decorator/MapleGroundTreeDecorator.CODEC:Lcom/mojang/serialization/MapCodec;
+       7: invokespecial #135                // Method net/minecraft/world/level/levelgen/feature/treedecorators/TreeDecoratorType."<init>":(Lcom/mojang/serialization/MapCodec;)V
+      10: areturn
+
+  private static net.minecraft.world.level.levelgen.feature.treedecorators.TreeDecoratorType lambda$static$11();
+    Code:
+       0: new           #130                // class net/minecraft/world/level/levelgen/feature/treedecorators/TreeDecoratorType
+       3: dup
+       4: getstatic     #151                // Field net/hibiscus/naturespirit/world/tree_decorator/WisteriaVinesTreeDecorator.CODEC:Lcom/mojang/serialization/MapCodec;
+       7: invokespecial #135                // Method net/minecraft/world/level/levelgen/feature/treedecorators/TreeDecoratorType."<init>":(Lcom/mojang/serialization/MapCodec;)V
+      10: areturn
+
+  private static net.minecraft.world.level.levelgen.feature.trunkplacers.TrunkPlacerType lambda$static$10();
+    Code:
+       0: new           #154                // class net/minecraft/world/level/levelgen/feature/trunkplacers/TrunkPlacerType
+       3: dup
+       4: getstatic     #156                // Field net/hibiscus/naturespirit/world/trunk/RedwoodTrunkPlacer.CODEC:Lcom/mojang/serialization/MapCodec;
+       7: invokespecial #159                // Method net/minecraft/world/level/levelgen/feature/trunkplacers/TrunkPlacerType."<init>":(Lcom/mojang/serialization/MapCodec;)V
+      10: areturn
+
+  private static net.minecraft.world.level.levelgen.feature.trunkplacers.TrunkPlacerType lambda$static$9();
+    Code:
+       0: new           #154                // class net/minecraft/world/level/levelgen/feature/trunkplacers/TrunkPlacerType
+       3: dup
+       4: getstatic     #160                // Field net/hibiscus/naturespirit/world/trunk/CoconutTrunkPlacer.CODEC:Lcom/mojang/serialization/MapCodec;
+       7: invokespecial #159                // Method net/minecraft/world/level/levelgen/feature/trunkplacers/TrunkPlacerType."<init>":(Lcom/mojang/serialization/MapCodec;)V
+      10: areturn
+
+  private static net.minecraft.world.level.levelgen.feature.trunkplacers.TrunkPlacerType lambda$static$8();
+    Code:
+       0: new           #154                // class net/minecraft/world/level/levelgen/feature/trunkplacers/TrunkPlacerType
+       3: dup
+       4: getstatic     #163                // Field net/hibiscus/naturespirit/world/trunk/MahoganyTrunkPlacer.CODEC:Lcom/mojang/serialization/MapCodec;
+       7: invokespecial #159                // Method net/minecraft/world/level/levelgen/feature/trunkplacers/TrunkPlacerType."<init>":(Lcom/mojang/serialization/MapCodec;)V
+      10: areturn
+
+  private static net.minecraft.world.level.levelgen.feature.trunkplacers.TrunkPlacerType lambda$static$7();
+    Code:
+       0: new           #154                // class net/minecraft/world/level/levelgen/feature/trunkplacers/TrunkPlacerType
+       3: dup
+       4: getstatic     #166                // Field net/hibiscus/naturespirit/world/trunk/MapleTrunkPlacer.CODEC:Lcom/mojang/serialization/MapCodec;
+       7: invokespecial #159                // Method net/minecraft/world/level/levelgen/feature/trunkplacers/TrunkPlacerType."<init>":(Lcom/mojang/serialization/MapCodec;)V
+      10: areturn
+
+  private static net.minecraft.world.level.levelgen.feature.trunkplacers.TrunkPlacerType lambda$static$6();
+    Code:
+       0: new           #154                // class net/minecraft/world/level/levelgen/feature/trunkplacers/TrunkPlacerType
+       3: dup
+       4: getstatic     #169                // Field net/hibiscus/naturespirit/world/trunk/GhafTrunkPlacer.CODEC:Lcom/mojang/serialization/MapCodec;
+       7: invokespecial #159                // Method net/minecraft/world/level/levelgen/feature/trunkplacers/TrunkPlacerType."<init>":(Lcom/mojang/serialization/MapCodec;)V
+      10: areturn
+
+  private static net.minecraft.world.level.levelgen.feature.trunkplacers.TrunkPlacerType lambda$static$5();
+    Code:
+       0: new           #154                // class net/minecraft/world/level/levelgen/feature/trunkplacers/TrunkPlacerType
+       3: dup
+       4: getstatic     #172                // Field net/hibiscus/naturespirit/world/trunk/SaxaulTrunkPlacer.CODEC:Lcom/mojang/serialization/MapCodec;
+       7: invokespecial #159                // Method net/minecraft/world/level/levelgen/feature/trunkplacers/TrunkPlacerType."<init>":(Lcom/mojang/serialization/MapCodec;)V
+      10: areturn
+
+  private static net.minecraft.world.level.levelgen.feature.trunkplacers.TrunkPlacerType lambda$static$4();
+    Code:
+       0: new           #154                // class net/minecraft/world/level/levelgen/feature/trunkplacers/TrunkPlacerType
+       3: dup
+       4: getstatic     #175                // Field net/hibiscus/naturespirit/world/trunk/PaloVerdeTrunkPlacer.CODEC:Lcom/mojang/serialization/MapCodec;
+       7: invokespecial #159                // Method net/minecraft/world/level/levelgen/feature/trunkplacers/TrunkPlacerType."<init>":(Lcom/mojang/serialization/MapCodec;)V
+      10: areturn
+
+  private static net.minecraft.world.level.levelgen.feature.trunkplacers.TrunkPlacerType lambda$static$3();
+    Code:
+       0: new           #154                // class net/minecraft/world/level/levelgen/feature/trunkplacers/TrunkPlacerType
+       3: dup
+       4: getstatic     #178                // Field net/hibiscus/naturespirit/world/trunk/OliveTrunkPlacer.CODEC:Lcom/mojang/serialization/MapCodec;
+       7: invokespecial #159                // Method net/minecraft/world/level/levelgen/feature/trunkplacers/TrunkPlacerType."<init>":(Lcom/mojang/serialization/MapCodec;)V
+      10: areturn
+
+  private static net.minecraft.world.level.levelgen.feature.trunkplacers.TrunkPlacerType lambda$static$2();
+    Code:
+       0: new           #154                // class net/minecraft/world/level/levelgen/feature/trunkplacers/TrunkPlacerType
+       3: dup
+       4: getstatic     #181                // Field net/hibiscus/naturespirit/world/trunk/SugiTrunkPlacer.CODEC:Lcom/mojang/serialization/MapCodec;
+       7: invokespecial #159                // Method net/minecraft/world/level/levelgen/feature/trunkplacers/TrunkPlacerType."<init>":(Lcom/mojang/serialization/MapCodec;)V
+      10: areturn
+
+  private static net.minecraft.world.level.levelgen.feature.trunkplacers.TrunkPlacerType lambda$static$1();
+    Code:
+       0: new           #154                // class net/minecraft/world/level/levelgen/feature/trunkplacers/TrunkPlacerType
+       3: dup
+       4: getstatic     #184                // Field net/hibiscus/naturespirit/world/trunk/BushTrunkPlacer.CODEC:Lcom/mojang/serialization/MapCodec;
+       7: invokespecial #159                // Method net/minecraft/world/level/levelgen/feature/trunkplacers/TrunkPlacerType."<init>":(Lcom/mojang/serialization/MapCodec;)V
+      10: areturn
+
+  private static net.minecraft.world.level.levelgen.feature.trunkplacers.TrunkPlacerType lambda$static$0();
+    Code:
+       0: new           #154                // class net/minecraft/world/level/levelgen/feature/trunkplacers/TrunkPlacerType
+       3: dup
+       4: getstatic     #187                // Field net/hibiscus/naturespirit/world/trunk/WisteriaTrunkPlacer.CODEC:Lcom/mojang/serialization/MapCodec;
+       7: invokespecial #159                // Method net/minecraft/world/level/levelgen/feature/trunkplacers/TrunkPlacerType."<init>":(Lcom/mojang/serialization/MapCodec;)V
+      10: areturn
+
+  static {};
+    Code:
+       0: getstatic     #190                // Field net/minecraft/core/registries/Registries.TRUNK_PLACER_TYPE:Lnet/minecraft/resources/ResourceKey;
+       3: ldc           #196                // String natures_spirit
+       5: invokestatic  #198                // Method net/neoforged/neoforge/registries/DeferredRegister.create:(Lnet/minecraft/resources/ResourceKey;Ljava/lang/String;)Lnet/neoforged/neoforge/registries/DeferredRegister;
+       8: putstatic     #204                // Field TRUNK_PLACERS:Lnet/neoforged/neoforge/registries/DeferredRegister;
+      11: getstatic     #204                // Field TRUNK_PLACERS:Lnet/neoforged/neoforge/registries/DeferredRegister;
+      14: ldc           #210                // String wisteria_trunk_placer
+      16: invokedynamic #212,  0            // InvokeDynamic #0:get:()Ljava/util/function/Supplier;
+      21: invokevirtual #216                // Method net/neoforged/neoforge/registries/DeferredRegister.register:(Ljava/lang/String;Ljava/util/function/Supplier;)Lnet/neoforged/neoforge/registries/DeferredHolder;
+      24: putstatic     #220                // Field WISTERIA_TRUNK_PLACER:Ljava/util/function/Supplier;
+      27: getstatic     #204                // Field TRUNK_PLACERS:Lnet/neoforged/neoforge/registries/DeferredRegister;
+      30: ldc           #224                // String bush_trunk_placer
+      32: invokedynamic #226,  0            // InvokeDynamic #1:get:()Ljava/util/function/Supplier;
+      37: invokevirtual #216                // Method net/neoforged/neoforge/registries/DeferredRegister.register:(Ljava/lang/String;Ljava/util/function/Supplier;)Lnet/neoforged/neoforge/registries/DeferredHolder;
+      40: putstatic     #227                // Field BUSH_TRUNK_PLACER:Ljava/util/function/Supplier;
+      43: getstatic     #204                // Field TRUNK_PLACERS:Lnet/neoforged/neoforge/registries/DeferredRegister;
+      46: ldc           #230                // String sugi_trunk_placer
+      48: invokedynamic #232,  0            // InvokeDynamic #2:get:()Ljava/util/function/Supplier;
+      53: invokevirtual #216                // Method net/neoforged/neoforge/registries/DeferredRegister.register:(Ljava/lang/String;Ljava/util/function/Supplier;)Lnet/neoforged/neoforge/registries/DeferredHolder;
+      56: putstatic     #233                // Field SUGI_TRUNK_PLACER:Ljava/util/function/Supplier;
+      59: getstatic     #204                // Field TRUNK_PLACERS:Lnet/neoforged/neoforge/registries/DeferredRegister;
+      62: ldc           #236                // String olive_trunk_placer
+      64: invokedynamic #238,  0            // InvokeDynamic #3:get:()Ljava/util/function/Supplier;
+      69: invokevirtual #216                // Method net/neoforged/neoforge/registries/DeferredRegister.register:(Ljava/lang/String;Ljava/util/function/Supplier;)Lnet/neoforged/neoforge/registries/DeferredHolder;
+      72: putstatic     #239                // Field OLIVE_TRUNK_PLACER:Ljava/util/function/Supplier;
+      75: getstatic     #204                // Field TRUNK_PLACERS:Lnet/neoforged/neoforge/registries/DeferredRegister;
+      78: ldc           #242                // String palo_verde_trunk_placer
+      80: invokedynamic #244,  0            // InvokeDynamic #4:get:()Ljava/util/function/Supplier;
+      85: invokevirtual #216                // Method net/neoforged/neoforge/registries/DeferredRegister.register:(Ljava/lang/String;Ljava/util/function/Supplier;)Lnet/neoforged/neoforge/registries/DeferredHolder;
+      88: putstatic     #245                // Field PALO_VERDE_TRUNK_PLACER:Ljava/util/function/Supplier;
+      91: getstatic     #204                // Field TRUNK_PLACERS:Lnet/neoforged/neoforge/registries/DeferredRegister;
+      94: ldc           #248                // String saxaul_trunk_placer
+      96: invokedynamic #250,  0            // InvokeDynamic #5:get:()Ljava/util/function/Supplier;
+     101: invokevirtual #216                // Method net/neoforged/neoforge/registries/DeferredRegister.register:(Ljava/lang/String;Ljava/util/function/Supplier;)Lnet/neoforged/neoforge/registries/DeferredHolder;
+     104: putstatic     #251                // Field SAXAUL_TRUNK_PLACER:Ljava/util/function/Supplier;
+     107: getstatic     #204                // Field TRUNK_PLACERS:Lnet/neoforged/neoforge/registries/DeferredRegister;
+     110: ldc           #254                // String ghaf_trunk_placer
+     112: invokedynamic #256,  0            // InvokeDynamic #6:get:()Ljava/util/function/Supplier;
+     117: invokevirtual #216                // Method net/neoforged/neoforge/registries/DeferredRegister.register:(Ljava/lang/String;Ljava/util/function/Supplier;)Lnet/neoforged/neoforge/registries/DeferredHolder;
+     120: putstatic     #257                // Field GHAF_TRUNK_PLACER:Ljava/util/function/Supplier;
+     123: getstatic     #204                // Field TRUNK_PLACERS:Lnet/neoforged/neoforge/registries/DeferredRegister;
+     126: ldc_w         #260                // String maple_trunk_placer
+     129: invokedynamic #262,  0            // InvokeDynamic #7:get:()Ljava/util/function/Supplier;
+     134: invokevirtual #216                // Method net/neoforged/neoforge/registries/DeferredRegister.register:(Ljava/lang/String;Ljava/util/function/Supplier;)Lnet/neoforged/neoforge/registries/DeferredHolder;
+     137: putstatic     #263                // Field MAPLE_TRUNK_PLACER:Ljava/util/function/Supplier;
+     140: getstatic     #204                // Field TRUNK_PLACERS:Lnet/neoforged/neoforge/registries/DeferredRegister;
+     143: ldc_w         #266                // String mahogany_trunk_placer
+     146: invokedynamic #268,  0            // InvokeDynamic #8:get:()Ljava/util/function/Supplier;
+     151: invokevirtual #216                // Method net/neoforged/neoforge/registries/DeferredRegister.register:(Ljava/lang/String;Ljava/util/function/Supplier;)Lnet/neoforged/neoforge/registries/DeferredHolder;
+     154: putstatic     #269                // Field MAHOGANY_TRUNK_PLACER:Ljava/util/function/Supplier;
+     157: getstatic     #204                // Field TRUNK_PLACERS:Lnet/neoforged/neoforge/registries/DeferredRegister;
+     160: ldc_w         #272                // String coconut_trunk_placer
+     163: invokedynamic #274,  0            // InvokeDynamic #9:get:()Ljava/util/function/Supplier;
+     168: invokevirtual #216                // Method net/neoforged/neoforge/registries/DeferredRegister.register:(Ljava/lang/String;Ljava/util/function/Supplier;)Lnet/neoforged/neoforge/registries/DeferredHolder;
+     171: putstatic     #275                // Field COCONUT_TRUNK_PLACER:Ljava/util/function/Supplier;
+     174: getstatic     #204                // Field TRUNK_PLACERS:Lnet/neoforged/neoforge/registries/DeferredRegister;
+     177: ldc_w         #278                // String redwood_trunk_placer
+     180: invokedynamic #280,  0            // InvokeDynamic #10:get:()Ljava/util/function/Supplier;
+     185: invokevirtual #216                // Method net/neoforged/neoforge/registries/DeferredRegister.register:(Ljava/lang/String;Ljava/util/function/Supplier;)Lnet/neoforged/neoforge/registries/DeferredHolder;
+     188: putstatic     #281                // Field REDWOOD_TRUNK_PLACER:Ljava/util/function/Supplier;
+     191: getstatic     #284                // Field net/minecraft/core/registries/Registries.TREE_DECORATOR_TYPE:Lnet/minecraft/resources/ResourceKey;
+     194: ldc           #196                // String natures_spirit
+     196: invokestatic  #198                // Method net/neoforged/neoforge/registries/DeferredRegister.create:(Lnet/minecraft/resources/ResourceKey;Ljava/lang/String;)Lnet/neoforged/neoforge/registries/DeferredRegister;
+     199: putstatic     #287                // Field TREE_DECORATORS:Lnet/neoforged/neoforge/registries/DeferredRegister;
+     202: getstatic     #287                // Field TREE_DECORATORS:Lnet/neoforged/neoforge/registries/DeferredRegister;
+     205: ldc_w         #290                // String wisteria_vines_tree_decorator
+     208: invokedynamic #292,  0            // InvokeDynamic #11:get:()Ljava/util/function/Supplier;
+     213: invokevirtual #216                // Method net/neoforged/neoforge/registries/DeferredRegister.register:(Ljava/lang/String;Ljava/util/function/Supplier;)Lnet/neoforged/neoforge/registries/DeferredHolder;
+     216: putstatic     #293                // Field WISTERIA_VINES_TREE_DECORATOR:Ljava/util/function/Supplier;
+     219: getstatic     #287                // Field TREE_DECORATORS:Lnet/neoforged/neoforge/registries/DeferredRegister;
+     222: ldc_w         #296                // String maple_ground_tree_decorator
+     225: invokedynamic #298,  0            // InvokeDynamic #12:get:()Ljava/util/function/Supplier;
+     230: invokevirtual #216                // Method net/neoforged/neoforge/registries/DeferredRegister.register:(Ljava/lang/String;Ljava/util/function/Supplier;)Lnet/neoforged/neoforge/registries/DeferredHolder;
+     233: putstatic     #299                // Field MAPLE_GROUND_TREE_DECORATOR:Ljava/util/function/Supplier;
+     236: getstatic     #287                // Field TREE_DECORATORS:Lnet/neoforged/neoforge/registries/DeferredRegister;
+     239: ldc_w         #302                // String coconut_tree_decorator
+     242: invokedynamic #304,  0            // InvokeDynamic #13:get:()Ljava/util/function/Supplier;
+     247: invokevirtual #216                // Method net/neoforged/neoforge/registries/DeferredRegister.register:(Ljava/lang/String;Ljava/util/function/Supplier;)Lnet/neoforged/neoforge/registries/DeferredHolder;
+     250: putstatic     #305                // Field COCONUT_TREE_DECORATOR:Ljava/util/function/Supplier;
+     253: getstatic     #287                // Field TREE_DECORATORS:Lnet/neoforged/neoforge/registries/DeferredRegister;
+     256: ldc_w         #308                // String redwood_branch_decorator
+     259: invokedynamic #310,  0            // InvokeDynamic #14:get:()Ljava/util/function/Supplier;
+     264: invokevirtual #216                // Method net/neoforged/neoforge/registries/DeferredRegister.register:(Ljava/lang/String;Ljava/util/function/Supplier;)Lnet/neoforged/neoforge/registries/DeferredHolder;
+     267: putstatic     #311                // Field REDWOOD_BRANCH_DECORATOR:Ljava/util/function/Supplier;
+     270: getstatic     #287                // Field TREE_DECORATORS:Lnet/neoforged/neoforge/registries/DeferredRegister;
+     273: ldc_w         #314                // String olive_branch_decorator
+     276: invokedynamic #316,  0            // InvokeDynamic #15:get:()Ljava/util/function/Supplier;
+     281: invokevirtual #216                // Method net/neoforged/neoforge/registries/DeferredRegister.register:(Ljava/lang/String;Ljava/util/function/Supplier;)Lnet/neoforged/neoforge/registries/DeferredHolder;
+     284: putstatic     #317                // Field OLIVE_BRANCH_DECORATOR:Ljava/util/function/Supplier;
+     287: getstatic     #287                // Field TREE_DECORATORS:Lnet/neoforged/neoforge/registries/DeferredRegister;
+     290: ldc_w         #320                // String snow_decorator
+     293: invokedynamic #322,  0            // InvokeDynamic #16:get:()Ljava/util/function/Supplier;
+     298: invokevirtual #216                // Method net/neoforged/neoforge/registries/DeferredRegister.register:(Ljava/lang/String;Ljava/util/function/Supplier;)Lnet/neoforged/neoforge/registries/DeferredHolder;
+     301: putstatic     #323                // Field SNOW_DECORATOR:Ljava/util/function/Supplier;
+     304: getstatic     #287                // Field TREE_DECORATORS:Lnet/neoforged/neoforge/registries/DeferredRegister;
+     307: ldc_w         #326                // String polypore_decorator
+     310: invokedynamic #328,  0            // InvokeDynamic #17:get:()Ljava/util/function/Supplier;
+     315: invokevirtual #216                // Method net/neoforged/neoforge/registries/DeferredRegister.register:(Ljava/lang/String;Ljava/util/function/Supplier;)Lnet/neoforged/neoforge/registries/DeferredHolder;
+     318: putstatic     #329                // Field POLYPORE_DECORATOR:Ljava/util/function/Supplier;
+     321: getstatic     #332                // Field net/minecraft/core/registries/Registries.FOLIAGE_PLACER_TYPE:Lnet/minecraft/resources/ResourceKey;
+     324: ldc           #196                // String natures_spirit
+     326: invokestatic  #198                // Method net/neoforged/neoforge/registries/DeferredRegister.create:(Lnet/minecraft/resources/ResourceKey;Ljava/lang/String;)Lnet/neoforged/neoforge/registries/DeferredRegister;
+     329: putstatic     #335                // Field FOLIAGE_PLACERS:Lnet/neoforged/neoforge/registries/DeferredRegister;
+     332: getstatic     #335                // Field FOLIAGE_PLACERS:Lnet/neoforged/neoforge/registries/DeferredRegister;
+     335: ldc_w         #338                // String wisteria_foliage_placer
+     338: invokedynamic #340,  0            // InvokeDynamic #18:get:()Ljava/util/function/Supplier;
+     343: invokevirtual #216                // Method net/neoforged/neoforge/registries/DeferredRegister.register:(Ljava/lang/String;Ljava/util/function/Supplier;)Lnet/neoforged/neoforge/registries/DeferredHolder;
+     346: putstatic     #341                // Field WISTERIA_FOLIAGE_PLACER_TYPE:Ljava/util/function/Supplier;
+     349: getstatic     #335                // Field FOLIAGE_PLACERS:Lnet/neoforged/neoforge/registries/DeferredRegister;
+     352: ldc_w         #344                // String sugi_foliage_placer
+     355: invokedynamic #346,  0            // InvokeDynamic #19:get:()Ljava/util/function/Supplier;
+     360: invokevirtual #216                // Method net/neoforged/neoforge/registries/DeferredRegister.register:(Ljava/lang/String;Ljava/util/function/Supplier;)Lnet/neoforged/neoforge/registries/DeferredHolder;
+     363: putstatic     #347                // Field SUGI_FOLIAGE_PLACER_TYPE:Ljava/util/function/Supplier;
+     366: getstatic     #335                // Field FOLIAGE_PLACERS:Lnet/neoforged/neoforge/registries/DeferredRegister;
+     369: ldc_w         #350                // String aspen_foliage_placer
+     372: invokedynamic #352,  0            // InvokeDynamic #20:get:()Ljava/util/function/Supplier;
+     377: invokevirtual #216                // Method net/neoforged/neoforge/registries/DeferredRegister.register:(Ljava/lang/String;Ljava/util/function/Supplier;)Lnet/neoforged/neoforge/registries/DeferredHolder;
+     380: putstatic     #353                // Field ASPEN_FOLIAGE_PLACER_TYPE:Ljava/util/function/Supplier;
+     383: getstatic     #335                // Field FOLIAGE_PLACERS:Lnet/neoforged/neoforge/registries/DeferredRegister;
+     386: ldc_w         #356                // String fir_foliage_placer
+     389: invokedynamic #358,  0            // InvokeDynamic #21:get:()Ljava/util/function/Supplier;
+     394: invokevirtual #216                // Method net/neoforged/neoforge/registries/DeferredRegister.register:(Ljava/lang/String;Ljava/util/function/Supplier;)Lnet/neoforged/neoforge/registries/DeferredHolder;
+     397: putstatic     #359                // Field FIR_FOLIAGE_PLACER_TYPE:Ljava/util/function/Supplier;
+     400: getstatic     #335                // Field FOLIAGE_PLACERS:Lnet/neoforged/neoforge/registries/DeferredRegister;
+     403: ldc_w         #362                // String larch_foliage_placer
+     406: invokedynamic #364,  0            // InvokeDynamic #22:get:()Ljava/util/function/Supplier;
+     411: invokevirtual #216                // Method net/neoforged/neoforge/registries/DeferredRegister.register:(Ljava/lang/String;Ljava/util/function/Supplier;)Lnet/neoforged/neoforge/registries/DeferredHolder;
+     414: putstatic     #365                // Field LARCH_FOLIAGE_PLACER_TYPE:Ljava/util/function/Supplier;
+     417: getstatic     #335                // Field FOLIAGE_PLACERS:Lnet/neoforged/neoforge/registries/DeferredRegister;
+     420: ldc_w         #368                // String redwood_foliage_placer
+     423: invokedynamic #370,  0            // InvokeDynamic #23:get:()Ljava/util/function/Supplier;
+     428: invokevirtual #216                // Method net/neoforged/neoforge/registries/DeferredRegister.register:(Ljava/lang/String;Ljava/util/function/Supplier;)Lnet/neoforged/neoforge/registries/DeferredHolder;
+     431: putstatic     #371                // Field REDWOOD_FOLIAGE_PLACER_TYPE:Ljava/util/function/Supplier;
+     434: getstatic     #335                // Field FOLIAGE_PLACERS:Lnet/neoforged/neoforge/registries/DeferredRegister;
+     437: ldc_w         #374                // String cypress_foliage_placer
+     440: invokedynamic #376,  0            // InvokeDynamic #24:get:()Ljava/util/function/Supplier;
+     445: invokevirtual #216                // Method net/neoforged/neoforge/registries/DeferredRegister.register:(Ljava/lang/String;Ljava/util/function/Supplier;)Lnet/neoforged/neoforge/registries/DeferredHolder;
+     448: putstatic     #377                // Field CYPRESS_FOLIAGE_PLACER_TYPE:Ljava/util/function/Supplier;
+     451: getstatic     #335                // Field FOLIAGE_PLACERS:Lnet/neoforged/neoforge/registries/DeferredRegister;
+     454: ldc_w         #380                // String maple_foliage_placer
+     457: invokedynamic #382,  0            // InvokeDynamic #25:get:()Ljava/util/function/Supplier;
+     462: invokevirtual #216                // Method net/neoforged/neoforge/registries/DeferredRegister.register:(Ljava/lang/String;Ljava/util/function/Supplier;)Lnet/neoforged/neoforge/registries/DeferredHolder;
+     465: putstatic     #383                // Field MAPLE_FOLIAGE_PLACER_TYPE:Ljava/util/function/Supplier;
+     468: getstatic     #335                // Field FOLIAGE_PLACERS:Lnet/neoforged/neoforge/registries/DeferredRegister;
+     471: ldc_w         #386                // String coconut_foliage_placer
+     474: invokedynamic #388,  0            // InvokeDynamic #26:get:()Ljava/util/function/Supplier;
+     479: invokevirtual #216                // Method net/neoforged/neoforge/registries/DeferredRegister.register:(Ljava/lang/String;Ljava/util/function/Supplier;)Lnet/neoforged/neoforge/registries/DeferredHolder;
+     482: putstatic     #389                // Field COCONUT_FOLIAGE_PLACER_TYPE:Ljava/util/function/Supplier;
+     485: getstatic     #335                // Field FOLIAGE_PLACERS:Lnet/neoforged/neoforge/registries/DeferredRegister;
+     488: ldc_w         #392                // String birch_foliage_placer
+     491: invokedynamic #394,  0            // InvokeDynamic #27:get:()Ljava/util/function/Supplier;
+     496: invokevirtual #216                // Method net/neoforged/neoforge/registries/DeferredRegister.register:(Ljava/lang/String;Ljava/util/function/Supplier;)Lnet/neoforged/neoforge/registries/DeferredHolder;
+     499: putstatic     #395                // Field BIRCH_FOLIAGE_PLACER_TYPE:Ljava/util/function/Supplier;
+     502: getstatic     #335                // Field FOLIAGE_PLACERS:Lnet/neoforged/neoforge/registries/DeferredRegister;
+     505: ldc_w         #398                // String grounded_bush_foliage_placer
+     508: invokedynamic #400,  0            // InvokeDynamic #28:get:()Ljava/util/function/Supplier;
+     513: invokevirtual #216                // Method net/neoforged/neoforge/registries/DeferredRegister.register:(Ljava/lang/String;Ljava/util/function/Supplier;)Lnet/neoforged/neoforge/registries/DeferredHolder;
+     516: putstatic     #401                // Field GROUNDED_BUSH_PLACER_TYPE:Ljava/util/function/Supplier;
+     519: getstatic     #404                // Field net/minecraft/core/registries/Registries.CARVER:Lnet/minecraft/resources/ResourceKey;
+     522: ldc           #196                // String natures_spirit
+     524: invokestatic  #198                // Method net/neoforged/neoforge/registries/DeferredRegister.create:(Lnet/minecraft/resources/ResourceKey;Ljava/lang/String;)Lnet/neoforged/neoforge/registries/DeferredRegister;
+     527: putstatic     #407                // Field CARVERS:Lnet/neoforged/neoforge/registries/DeferredRegister;
+     530: getstatic     #407                // Field CARVERS:Lnet/neoforged/neoforge/registries/DeferredRegister;
+     533: ldc_w         #410                // String replaceable_cave
+     536: invokedynamic #412,  0            // InvokeDynamic #29:get:()Ljava/util/function/Supplier;
+     541: invokevirtual #216                // Method net/neoforged/neoforge/registries/DeferredRegister.register:(Ljava/lang/String;Ljava/util/function/Supplier;)Lnet/neoforged/neoforge/registries/DeferredHolder;
+     544: putstatic     #413                // Field REPLACEABLE_CAVE_CARVER:Ljava/util/function/Supplier;
+     547: getstatic     #407                // Field CARVERS:Lnet/neoforged/neoforge/registries/DeferredRegister;
+     550: ldc_w         #416                // String replaceable_canyon
+     553: invokedynamic #418,  0            // InvokeDynamic #30:get:()Ljava/util/function/Supplier;
+     558: invokevirtual #216                // Method net/neoforged/neoforge/registries/DeferredRegister.register:(Ljava/lang/String;Ljava/util/function/Supplier;)Lnet/neoforged/neoforge/registries/DeferredHolder;
+     561: putstatic     #419                // Field REPLACEABLE_RAVINE_CARVER:Ljava/util/function/Supplier;
+     564: getstatic     #422                // Field net/minecraft/core/registries/Registries.NOISE:Lnet/minecraft/resources/ResourceKey;
+     567: ldc           #196                // String natures_spirit
+     569: ldc_w         #425                // String sugi_pillar
+     572: invokestatic  #427                // Method net/minecraft/resources/ResourceLocation.fromNamespaceAndPath:(Ljava/lang/String;Ljava/lang/String;)Lnet/minecraft/resources/ResourceLocation;
+     575: invokestatic  #433                // Method net/minecraft/resources/ResourceKey.create:(Lnet/minecraft/resources/ResourceKey;Lnet/minecraft/resources/ResourceLocation;)Lnet/minecraft/resources/ResourceKey;
+     578: putstatic     #438                // Field SUGI_PILLAR:Lnet/minecraft/resources/ResourceKey;
+     581: getstatic     #422                // Field net/minecraft/core/registries/Registries.NOISE:Lnet/minecraft/resources/ResourceKey;
+     584: ldc           #196                // String natures_spirit
+     586: ldc_w         #441                // String sugi_pillar_roof
+     589: invokestatic  #427                // Method net/minecraft/resources/ResourceLocation.fromNamespaceAndPath:(Ljava/lang/String;Ljava/lang/String;)Lnet/minecraft/resources/ResourceLocation;
+     592: invokestatic  #433                // Method net/minecraft/resources/ResourceKey.create:(Lnet/minecraft/resources/ResourceKey;Lnet/minecraft/resources/ResourceLocation;)Lnet/minecraft/resources/ResourceKey;
+     595: putstatic     #443                // Field SUGI_PILLAR_ROOF:Lnet/minecraft/resources/ResourceKey;
+     598: getstatic     #422                // Field net/minecraft/core/registries/Registries.NOISE:Lnet/minecraft/resources/ResourceKey;
+     601: ldc           #196                // String natures_spirit
+     603: ldc_w         #446                // String sugi_surface
+     606: invokestatic  #427                // Method net/minecraft/resources/ResourceLocation.fromNamespaceAndPath:(Ljava/lang/String;Ljava/lang/String;)Lnet/minecraft/resources/ResourceLocation;
+     609: invokestatic  #433                // Method net/minecraft/resources/ResourceKey.create:(Lnet/minecraft/resources/ResourceKey;Lnet/minecraft/resources/ResourceLocation;)Lnet/minecraft/resources/ResourceKey;
+     612: putstatic     #448                // Field SUGI_SURFACE:Lnet/minecraft/resources/ResourceKey;
+     615: getstatic     #422                // Field net/minecraft/core/registries/Registries.NOISE:Lnet/minecraft/resources/ResourceKey;
+     618: ldc           #196                // String natures_spirit
+     620: ldc_w         #451                // String stratified_desert_pillar
+     623: invokestatic  #427                // Method net/minecraft/resources/ResourceLocation.fromNamespaceAndPath:(Ljava/lang/String;Ljava/lang/String;)Lnet/minecraft/resources/ResourceLocation;
+     626: invokestatic  #433                // Method net/minecraft/resources/ResourceKey.create:(Lnet/minecraft/resources/ResourceKey;Lnet/minecraft/resources/ResourceLocation;)Lnet/minecraft/resources/ResourceKey;
+     629: putstatic     #453                // Field STRATIFIED_DESERT_PILLAR:Lnet/minecraft/resources/ResourceKey;
+     632: getstatic     #422                // Field net/minecraft/core/registries/Registries.NOISE:Lnet/minecraft/resources/ResourceKey;
+     635: ldc           #196                // String natures_spirit
+     637: ldc_w         #456                // String stratified_desert_pillar_roof
+     640: invokestatic  #427                // Method net/minecraft/resources/ResourceLocation.fromNamespaceAndPath:(Ljava/lang/String;Ljava/lang/String;)Lnet/minecraft/resources/ResourceLocation;
+     643: invokestatic  #433                // Method net/minecraft/resources/ResourceKey.create:(Lnet/minecraft/resources/ResourceKey;Lnet/minecraft/resources/ResourceLocation;)Lnet/minecraft/resources/ResourceKey;
+     646: putstatic     #458                // Field STRATIFIED_DESERT_PILLAR_ROOF:Lnet/minecraft/resources/ResourceKey;
+     649: getstatic     #422                // Field net/minecraft/core/registries/Registries.NOISE:Lnet/minecraft/resources/ResourceKey;
+     652: ldc           #196                // String natures_spirit
+     654: ldc_w         #461                // String stratified_desert_surface
+     657: invokestatic  #427                // Method net/minecraft/resources/ResourceLocation.fromNamespaceAndPath:(Ljava/lang/String;Ljava/lang/String;)Lnet/minecraft/resources/ResourceLocation;
+     660: invokestatic  #433                // Method net/minecraft/resources/ResourceKey.create:(Lnet/minecraft/resources/ResourceKey;Lnet/minecraft/resources/ResourceLocation;)Lnet/minecraft/resources/ResourceKey;
+     663: putstatic     #463                // Field STRATIFIED_DESERT_SURFACE:Lnet/minecraft/resources/ResourceKey;
+     666: getstatic     #466                // Field net/minecraft/core/registries/Registries.FEATURE:Lnet/minecraft/resources/ResourceKey;
+     669: ldc           #196                // String natures_spirit
+     671: invokestatic  #198                // Method net/neoforged/neoforge/registries/DeferredRegister.create:(Lnet/minecraft/resources/ResourceKey;Ljava/lang/String;)Lnet/neoforged/neoforge/registries/DeferredRegister;
+     674: putstatic     #469                // Field FEATURES:Lnet/neoforged/neoforge/registries/DeferredRegister;
+     677: getstatic     #469                // Field FEATURES:Lnet/neoforged/neoforge/registries/DeferredRegister;
+     680: ldc_w         #472                // String water_delta_feature
+     683: invokedynamic #474,  0            // InvokeDynamic #31:get:()Ljava/util/function/Supplier;
+     688: invokevirtual #216                // Method net/neoforged/neoforge/registries/DeferredRegister.register:(Ljava/lang/String;Ljava/util/function/Supplier;)Lnet/neoforged/neoforge/registries/DeferredHolder;
+     691: putstatic     #475                // Field HIBISCUS_DELTA_FEATURE:Ljava/util/function/Supplier;
+     694: getstatic     #469                // Field FEATURES:Lnet/neoforged/neoforge/registries/DeferredRegister;
+     697: ldc_w         #478                // String pumpkin_patch_feature
+     700: invokedynamic #480,  0            // InvokeDynamic #32:get:()Ljava/util/function/Supplier;
+     705: invokevirtual #216                // Method net/neoforged/neoforge/registries/DeferredRegister.register:(Ljava/lang/String;Ljava/util/function/Supplier;)Lnet/neoforged/neoforge/registries/DeferredHolder;
+     708: putstatic     #481                // Field HIBISCUS_PUMPKIN_PATCH_FEATURE:Ljava/util/function/Supplier;
+     711: getstatic     #469                // Field FEATURES:Lnet/neoforged/neoforge/registries/DeferredRegister;
+     714: ldc_w         #484                // String large_pumpkin_feature
+     717: invokedynamic #486,  0            // InvokeDynamic #33:get:()Ljava/util/function/Supplier;
+     722: invokevirtual #216                // Method net/neoforged/neoforge/registries/DeferredRegister.register:(Ljava/lang/String;Ljava/util/function/Supplier;)Lnet/neoforged/neoforge/registries/DeferredHolder;
+     725: putstatic     #487                // Field HIBISCUS_LARGE_PUMPKIN_FEATURE:Ljava/util/function/Supplier;
+     728: getstatic     #469                // Field FEATURES:Lnet/neoforged/neoforge/registries/DeferredRegister;
+     731: ldc_w         #490                // String turnip_root_feature
+     734: invokedynamic #492,  0            // InvokeDynamic #34:get:()Ljava/util/function/Supplier;
+     739: invokevirtual #216                // Method net/neoforged/neoforge/registries/DeferredRegister.register:(Ljava/lang/String;Ljava/util/function/Supplier;)Lnet/neoforged/neoforge/registries/DeferredHolder;
+     742: putstatic     #493                // Field HIBISCUS_TURNIP_ROOT_FEATURE:Ljava/util/function/Supplier;
+     745: getstatic     #469                // Field FEATURES:Lnet/neoforged/neoforge/registries/DeferredRegister;
+     748: ldc_w         #496                // String joshua_tree_feature
+     751: invokedynamic #498,  0            // InvokeDynamic #35:get:()Ljava/util/function/Supplier;
+     756: invokevirtual #216                // Method net/neoforged/neoforge/registries/DeferredRegister.register:(Ljava/lang/String;Ljava/util/function/Supplier;)Lnet/neoforged/neoforge/registries/DeferredHolder;
+     759: putstatic     #499                // Field JOSHUA_TREE_FEATURE:Ljava/util/function/Supplier;
+     762: getstatic     #469                // Field FEATURES:Lnet/neoforged/neoforge/registries/DeferredRegister;
+     765: ldc_w         #502                // String alluaudia_feature
+     768: invokedynamic #504,  0            // InvokeDynamic #36:get:()Ljava/util/function/Supplier;
+     773: invokevirtual #216                // Method net/neoforged/neoforge/registries/DeferredRegister.register:(Ljava/lang/String;Ljava/util/function/Supplier;)Lnet/neoforged/neoforge/registries/DeferredHolder;
+     776: putstatic     #505                // Field ALLUAUDIA_FEATURE:Ljava/util/function/Supplier;
+     779: getstatic     #469                // Field FEATURES:Lnet/neoforged/neoforge/registries/DeferredRegister;
+     782: ldc_w         #508                // String huge_shiitake_mushroom_feature
+     785: invokedynamic #510,  0            // InvokeDynamic #37:get:()Ljava/util/function/Supplier;
+     790: invokevirtual #216                // Method net/neoforged/neoforge/registries/DeferredRegister.register:(Ljava/lang/String;Ljava/util/function/Supplier;)Lnet/neoforged/neoforge/registries/DeferredHolder;
+     793: putstatic     #511                // Field HUGE_SHIITAKE_MUSHROOM_FEATURE:Ljava/util/function/Supplier;
+     796: getstatic     #469                // Field FEATURES:Lnet/neoforged/neoforge/registries/DeferredRegister;
+     799: ldc_w         #514                // String huge_red_mushroom_feature
+     802: invokedynamic #516,  0            // InvokeDynamic #38:get:()Ljava/util/function/Supplier;
+     807: invokevirtual #216                // Method net/neoforged/neoforge/registries/DeferredRegister.register:(Ljava/lang/String;Ljava/util/function/Supplier;)Lnet/neoforged/neoforge/registries/DeferredHolder;
+     810: putstatic     #517                // Field HUGE_RED_MUSHROOM_FEATURE:Ljava/util/function/Supplier;
+     813: getstatic     #469                // Field FEATURES:Lnet/neoforged/neoforge/registries/DeferredRegister;
+     816: ldc_w         #520                // String huge_brown_mushroom_feature
+     819: invokedynamic #522,  0            // InvokeDynamic #39:get:()Ljava/util/function/Supplier;
+     824: invokevirtual #216                // Method net/neoforged/neoforge/registries/DeferredRegister.register:(Ljava/lang/String;Ljava/util/function/Supplier;)Lnet/neoforged/neoforge/registries/DeferredHolder;
+     827: putstatic     #523                // Field HUGE_BROWN_MUSHROOM_FEATURE:Ljava/util/function/Supplier;
+     830: getstatic     #469                // Field FEATURES:Lnet/neoforged/neoforge/registries/DeferredRegister;
+     833: ldc_w         #526                // String polypore_feature
+     836: invokedynamic #528,  0            // InvokeDynamic #40:get:()Ljava/util/function/Supplier;
+     841: invokevirtual #216                // Method net/neoforged/neoforge/registries/DeferredRegister.register:(Ljava/lang/String;Ljava/util/function/Supplier;)Lnet/neoforged/neoforge/registries/DeferredHolder;
+     844: putstatic     #529                // Field POLYPORE_FEATURE:Ljava/util/function/Supplier;
+     847: getstatic     #469                // Field FEATURES:Lnet/neoforged/neoforge/registries/DeferredRegister;
+     850: ldc_w         #532                // String lotus_plant_feature
+     853: invokedynamic #534,  0            // InvokeDynamic #41:get:()Ljava/util/function/Supplier;
+     858: invokevirtual #216                // Method net/neoforged/neoforge/registries/DeferredRegister.register:(Ljava/lang/String;Ljava/util/function/Supplier;)Lnet/neoforged/neoforge/registries/DeferredHolder;
+     861: putstatic     #535                // Field LOTUS_PLANT_FEATURE:Ljava/util/function/Supplier;
+     864: getstatic     #469                // Field FEATURES:Lnet/neoforged/neoforge/registries/DeferredRegister;
+     867: ldc_w         #538                // String leveled_random_patch_feature
+     870: invokedynamic #540,  0            // InvokeDynamic #42:get:()Ljava/util/function/Supplier;
+     875: invokevirtual #216                // Method net/neoforged/neoforge/registries/DeferredRegister.register:(Ljava/lang/String;Ljava/util/function/Supplier;)Lnet/neoforged/neoforge/registries/DeferredHolder;
+     878: putstatic     #541                // Field LEVELED_RANDOM_PATCH_FEATURE:Ljava/util/function/Supplier;
+     881: return
+}

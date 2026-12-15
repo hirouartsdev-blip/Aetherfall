@@ -1,0 +1,33 @@
+{
+  "id": "arcanum_visual_bridge:agility_root",
+  "bonuses": [
+    {
+      "amount": 0.005,
+      "id": "arcanum_visual_bridge:agility_root",
+      "operation": 1,
+      "attribute": "minecraft:generic.movement_speed",
+      "type": "skilltree:attribute"
+    }
+  ],
+  "requirements": [],
+  "directConnections": [
+    "arcanum_visual_bridge:core_agility_1",
+    "arcanum_visual_bridge:core_agility_2",
+    "arcanum_visual_bridge:core_agility_3",
+    "arcanum_visual_bridge:core_agility_4",
+    "arcanum_visual_bridge:core_agility_5",
+    "arcanum_visual_bridge:agility_jump_1"
+  ],
+  "longConnections": [],
+  "oneWayConnections": [],
+  "tags": [],
+  "backgroundTexture": "skilltree:textures/icons/background/class.png",
+  "iconTexture": "arcanum:textures/skill_tree/icons/movement.png",
+  "borderTexture": "skilltree:textures/tooltip/lesser.png",
+  "positionX": 0,
+  "positionY": 0,
+  "buttonSize": 32,
+  "titleColor": "C9C77E",
+  "isStartingPoint": true,
+  "isAlwaysStartingPoint": false
+}

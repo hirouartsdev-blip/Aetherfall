@@ -1,0 +1,19 @@
+diff --git a/src/main/java/dev/arcanum/irons/skilltree/ArcanumIronsSkillTreeMod.java b/src/main/java/dev/arcanum/irons/skilltree/ArcanumIronsSkillTreeMod.java
+--- a/src/main/java/dev/arcanum/irons/skilltree/ArcanumIronsSkillTreeMod.java
++++ b/src/main/java/dev/arcanum/irons/skilltree/ArcanumIronsSkillTreeMod.java
+@@ -1,11 +1,14 @@
+ package dev.arcanum.irons.skilltree;
+ 
++import dev.arcanum.irons.tuning.TuningSpellAccess;
+ import net.neoforged.fml.common.Mod;
+ 
+ /** Container entrypoint for the isolated PST/Irons adapter and data resources. */
+ @Mod(ArcanumIronsSkillTreeMod.MOD_ID)
+ public final class ArcanumIronsSkillTreeMod {
+     public static final String MOD_ID = "arcanum_irons_skill_tree";
+ 
+-    public ArcanumIronsSkillTreeMod() {}
++    public ArcanumIronsSkillTreeMod() {
++        TuningSpellAccess.registerUnlockedLevelResolver(PstUnlockedSpellLevelResolver::resolve);
++    }
+ }

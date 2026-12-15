@@ -1,0 +1,33 @@
+{
+  "status": "PASS",
+  "time": "2026-10-11T17:13:14.323803800Z",
+  "world": "arcanum-crush-smoke-dc59a2a8-82f7-49b5-850d-0b42ef50433b",
+  "minecraft": "1.21.1",
+  "neoForge": "21.1.257",
+  "scope": "Real Minecraft client. Crush uses synthetic MARK/FALL/IMPACT payload; fire hurricane uses synthetic wind+fire field state. Neither is an Ars cast or damage test.",
+  "phaseTicks": {
+    "fallMinimumClientTicks": 20,
+    "markClientTicks": 12,
+    "fallRenderWaitCapClientTicks": 100
+  },
+  "targetHealthBefore": 20.0,
+  "targetHealthAfter": 20.0,
+  "renderedMassFrames": 30,
+  "afterEntitiesRenderEvents": 132,
+  "fallRenderCandidates": 30,
+  "frustumCulls": 0,
+  "impactEvents": 1,
+  "crushScreenshot": "screenshots/crush-mark-fall-iron-hammer.png",
+  "hurricaneScreenshot": "screenshots/fire-hurricane-synthetic.png",
+  "screenshotRequests": {
+    "hurricaneClientTicks": 64,
+    "crush": true,
+    "fireHurricane": true
+  },
+  "fireHurricane": {
+    "fireStyleSeen": true,
+    "windCloudFrames": 29200,
+    "particlesEmitted": 504
+  },
+  "failure": "none"
+}

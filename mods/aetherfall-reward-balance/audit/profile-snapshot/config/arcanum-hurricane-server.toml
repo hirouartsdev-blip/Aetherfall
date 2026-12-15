@@ -1,0 +1,61 @@
+[hurricane]
+	# Default: 3.0
+	# Range: 1.0 ~ 12.0
+	baseRadius = 3.0
+	# Default: 10.0
+	# Range: 3.0 ~ 24.0
+	baseHeight = 10.0
+	#Minimum lifetime; automatically extended to cover the complete slow journey plus twenty ticks.
+	# Default: 200
+	# Range: 20 ~ 1200
+	baseDurationTicks = 200
+	# Default: 1.5
+	# Range: 0.1 ~ 4.0
+	attraction = 1.5
+	# Default: 1.0
+	# Range: 0.1 ~ 3.0
+	rotation = 1.0
+	# Default: 1.0
+	# Range: 0.1 ~ 3.0
+	lift = 1.0
+	# Default: 0.86
+	# Range: 0.7 ~ 0.98
+	topReleaseHeight = 0.86
+	# Default: 16
+	# Range: 0 ~ 100
+	topDwellTicks = 16
+	#Effective weight capacity; entity volume and knockback resistance reduce response.
+	# Default: 3.0
+	# Range: 0.1 ~ 100.0
+	nativeWeightCapacity = 3.0
+	#Maximum additional native acceleration per tick; existing velocity is retained.
+	# Default: 0.28
+	# Range: 0.02 ~ 0.8
+	maximumNativeAcceleration = 0.28
+	# Default: 32
+	# Range: 1 ~ 64
+	maximumActive = 32
+	# Default: 2
+	# Range: 1 ~ 8
+	maximumPerCaster = 2
+	# Default: 128
+	# Range: 8 ~ 256
+	maximumEntitiesPerField = 128
+	# Default: 0.35
+	# Range: 0.1 ~ 1.2
+	travelSpeed = 0.35
+	#Maximum advance before range tuning. Legacy radius-three launch travelled 21.6 blocks.
+	# Default: 21.6
+	# Range: 1.0 ~ 40.0
+	baseDistance = 21.6
+	# Default: 20
+	# Range: 1 ~ 100
+	growthTicks = 20
+	#Refreshes vanilla burning only; this does not apply another hurt pulse.
+	# Default: 20
+	# Range: 5 ~ 200
+	firePulseTicks = 20
+	#Native port proposal: forty ticks of vanilla burning, refreshed while inside the fire funnel.
+	# Default: 40
+	# Range: 1 ~ 200
+	fireDurationTicks = 40

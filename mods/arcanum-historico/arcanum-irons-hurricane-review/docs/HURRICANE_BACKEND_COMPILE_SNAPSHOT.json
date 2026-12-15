@@ -1,0 +1,88 @@
+{
+  "backend": "NEXT1.2",
+  "purpose": "Compile dependency snapshot only; import authoritative backend handoff separately",
+  "source": "D:\\ALTERAÇÕES DE MODS\\mine magic\\arcanum-irons-tuning-next-review\\src\\main\\java\\dev\\arcanum\\irons\\tuning",
+  "changedFiles": [
+    "TuningCastSnapshot.java",
+    "TuningService.java",
+    "CrushTuning.java",
+    "CrushManaCost.java",
+    "HurricaneTuning.java",
+    "TuningCatalog.java",
+    "TuningSpellAccess.java"
+  ],
+  "allSourceHashes": [
+    {
+      "file": "ArcanumTuningComponents.java",
+      "sha256": "CF05616AA827DCE0A5A37E522CBC03971C98AE76B37FE9174E65502A339DC8F1"
+    },
+    {
+      "file": "BookSpellTuning.java",
+      "sha256": "238DFCFC0BC5E7B0ED80349E29F53BF240086FA380FB84BEDAFD852256D88676"
+    },
+    {
+      "file": "CrushManaCost.java",
+      "sha256": "394FC891F4A74CF5A47C5A70E8E8AA1E8A1C2A2022B5AB58EDC7531E8A11F0B1"
+    },
+    {
+      "file": "CrushTuning.java",
+      "sha256": "E326B561D02D0E392982075E15FB293E41D29A53EC59559CDCF75BD610C557C6"
+    },
+    {
+      "file": "FireballManaCost.java",
+      "sha256": "E51199FEDE9592F69B82E1BF2E7B068FC2BCA129080F80FE93F173DDADB9D719"
+    },
+    {
+      "file": "FireballTuning.java",
+      "sha256": "AE2A60872C72C82F50F932BA2249C3F8D8B7B9E2D04F042F1399B98AF16086BA"
+    },
+    {
+      "file": "HurricaneTuning.java",
+      "sha256": "E8555FE44B76063B6946E92D3D2D5FD87FD040BA08FFB2ED928F81FD8304FE90"
+    },
+    {
+      "file": "IronManaCostContext.java",
+      "sha256": "3192BE9ED32A8B87272D8AEDCFBC59EA2503FF5D9F8A172959228F948157DFFB"
+    },
+    {
+      "file": "SpellParameters.java",
+      "sha256": "68D44960631CFC690D09AE2DC57384DD36253EC12FC72BA7AA6A3E62394F6342"
+    },
+    {
+      "file": "TuningBackend.java",
+      "sha256": "EB40A28C8D1C44EB015399D90B0CB37ED367E02E52107570BD674871DE9A853D"
+    },
+    {
+      "file": "TuningCastSnapshot.java",
+      "sha256": "06CB0B3FE4B64C5E7DCFE2CE8212B1893C6F622C2CD75F03C143192B90C3385B"
+    },
+    {
+      "file": "TuningCatalog.java",
+      "sha256": "B6E0C351FC32F6B116AC9262FCE03F12028E74F6CCCF55BD444DC00E2A3ADCE2"
+    },
+    {
+      "file": "TuningNetwork.java",
+      "sha256": "8AE750B3C37B0FCE0326FC0C5C1A963065CF60AB531B7B684392A3A58E35FC83"
+    },
+    {
+      "file": "TuningRequestPayload.java",
+      "sha256": "E92BE32CCEAFB596303B96E3582629B6CB40F2ED381B44B7B78A3C4D895692F1"
+    },
+    {
+      "file": "TuningService.java",
+      "sha256": "25ADF236183EB599E9269B18A406EEDD7DEBF2BC9F39C2738538B0855B7DD80D"
+    },
+    {
+      "file": "TuningSpellAccess.java",
+      "sha256": "70EE662F4DF0EAE707CFA3EB1D202EDEFF9F91DAD00804BF6A3A9D0728B67C77"
+    },
+    {
+      "file": "TuningStatePayload.java",
+      "sha256": "8FCF39D2BBEC6E1D48FBAF1E69D9E5EEB0DD712C46311DBD50BF2AD6263233C3"
+    }
+  ],
+  "backendOwnerReportedCompileJava": "PASS",
+  "backendOwnerReportedJar": "PASS",
+  "backendOwnerReportedSourcesJar": "PASS",
+  "testsOrMinecraftRunByThisFront": false
+}

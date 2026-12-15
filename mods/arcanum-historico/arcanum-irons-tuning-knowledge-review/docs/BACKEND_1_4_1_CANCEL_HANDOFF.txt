@@ -1,0 +1,30 @@
+ARCANUM BACKEND 1.4.1 — CORREÇÃO DE CANCELAMENTO, HELD
+Data: 2026-10-12. Retomada autorizada por continue humano.
+
+ESCOPO
+Somente correção do cancelamento no TreeKnowledgeGateMixin da revisão 1.4. A integração/instalação do catálogo permanece guardada. Não alterar a canonical arcanum-irons-next-integration nem copiar a pasta tuning inteira.
+Baseline histórico: delivery/arcanum-irons-backend-v1.4-held.zip SHA256 56F9B1EDDFD6C5FF908CC7A6EFA451C9FD3509334334AE737AE138B9D5321E47, preservado.
+
+ALTERAÇÃO
+No HEAD de attemptInitiateCast, somente BOOK/servidor/ServerPlayer são considerados. Se MagicData.isCasting() já for true, o hook deixa o ramo original Iron cancelar a conjuração existente antes de avaliar conhecimento. Uma mudança de grant/condição durante a carga não impede mais esse cancelamento.
+Para iniciar uma conjuração nova, o gate de conhecimento continua obrigatório. Os guards de commit, pré-débito e pré-efeito e seus callbacks de encerramento permanecem idênticos ao pacote 1.4 guardado.
+Não cria uma nova conjuração, débito ou permissão no ramo de cancelamento. Nenhuma mudança em DTO/SPI/páginas/custos ou SCROLL.
+
+ENTREGA
+Um fonte alterado, no mesmo caminho de pacote: src/main/java/dev/arcanum/irons/tuning/mixin/TreeKnowledgeGateMixin.java.
+Patch desse arquivo contra o baseline HELD; biblioteca de compilação knowledge2 e sourcesJar para consumidores da API. O JAR de biblioteca não é um mod instalável.
+Os outros 28 fontes Java permanecem byte a byte iguais ao baseline HELD. Build harness version mudou para 0.2.0-backend-knowledge2.
+
+VERIFICAÇÃO
+compileJava/jar/sourcesJar --offline PASS20s, Java21/NeoForge21.1.257. Revisão independente somente de leitura confirmou o passthrough de cancelamento e composição de cancelled||rejected nas duas camadas.
+Nenhum teste, Minecraft, captura, mod do perfil ou staging foi alterado por esta frente. Aplicação conjunta dos mixins e comportamento em jogo ainda não comprovados por esta compilação.
+
+INTEGRAÇÃO FUTURA, SELETIVA
+A canonical0.4.5 ainda não possui a API/catálogo1.4 nem TreeKnowledgeGateMixin; validateCastState permanece privado. Esta correção não é um hotfix avulso para o core atual.
+Ao retomar a integração1.4, mesclar a extensão completa de forma seletiva e aplicar este delta no Tree gate, preservando alterações concorrentes de TuningService/TuningCatalog/ArcanumItems e do native lifecycle. Não copiar o snapshot antigo desses arquivos sobre o staging.
+O coordenador está mudando a cotação da Fireball nativa na0.4.5; a biblioteca1.4 usa a política histórica. Não usar sua TuningCatalog histórica para reverter a cotação atual.
+O perfil0.4.5 contém a correção de inicialização dos data accessors segundo recibo do integrador; latest.log0.4.3 é antigo e não comprova erro novo da0.4.5. Esta frente não iniciou QA runtime.
+Nova entrega PST native-unlocks-v1 usa tags arcanum:spell_unlock para irons_spellbooks:fireball; provider1.4 atual só lê GrantSpellSkillBonus de arcanum:fireball. Essa diferença de fontes deve ser reconciliada ao retomar catálogo/gate, sem alias entre IDs. Não foi expandida nesta correção.
+
+STATUS
+HELD, aguardando integração explícita após o fechamento da frente nativa. Assinaturas1.4 compatíveis; pacotes históricos preservados.

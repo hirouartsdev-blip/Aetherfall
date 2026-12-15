@@ -1,0 +1,54 @@
+Biolith: indexador de features — auditoria somente leitura, 16/10/2026
+
+O perfil usa Biolith 3.0.14 como mod separado. O arquivo real na versão NeoForge
+é defaultconfigs/biolith/general.json. O valor atual inspecionado é:
+  "force_resilient_feature_indexer": false
+
+Evidência por bytecode do JAR instalado:
+1. NeoForgePlatformHelper.getConfigDir chama FMLConfig.defaultConfigPath().
+2. BiolithConfigManager cria <getConfigDir>/biolith/general.json.
+3. BiolithGeneralConfig tem forceResilientFeatureIndexer false por padrão.
+4. MixinPlacedFeatureIndexer.biolith$wrapFeatureIndexer, offsets 0–27:
+   se a flag for true, chama ResilientPlacedFeatureIndexer.collectIndexedFeatures
+   diretamente, com os mesmos parâmetros usados pelo fallback.
+5. No mesmo método, offsets 90–120 tentam o indexador vanilla. O catch de
+   IllegalStateException, offsets 123–153, usa exatamente collectIndexedFeatures.
+6. O indexador resiliente preserva os nós de features. Para impedir ciclos,
+   verifica Graphs.reachableNodes antes de adicionar cada aresta de ordem.
+   Se a aresta criar ciclo, descarta só a restrição de ordem, não a feature.
+7. BiolithConfigManager.getGeneralConfig guarda a instância em cache. Portanto
+   alterar o JSON exige reiniciar o processo; recarregar mundo não é suficiente.
+
+O que o log da sessão lenta comprova:
+- 20:16:57.967: última mensagem antes de um gap de 167,812 segundos.
+- 20:19:45.779: ciclo detectado, fontes alexscaves:toxic_caves e
+  alexscaves:forlorn_hollows.
+- 20:19:45.780: vanilla falhou e Biolith iniciou seu indexador resiliente.
+- 20:19:46.085: descartou apenas a aresta
+  alexscaves:forlorn_hollows_brown_mushroom -> runic_arsenal:golden_underground_chest.
+O gap coincide com o trabalho anterior ao fallback; o log sozinho não atribui
+todos os 167,812 segundos ao diagnóstico. É hipótese forte para medir em JFR.
+
+Origem dos dados inspecionados:
+- Alex's Caves adiciona seus próprios features por biome modifiers à etapa
+  underground_decoration. Os mesmos recursos já aparecem em etapas originais
+  nos JSONs dos biomas. É uma possível fonte de restrições cruzadas após outros
+  modificadores; não remover esses recursos sem examinar a lista efetiva.
+- Runic Arsenal adiciona golden_underground_chest e underground_chest à etapa
+  underground_decoration de #minecraft:is_overworld, que inclui os dois biomas.
+- O pack JJ local normaliza apenas biomas data/minecraft/worldgen/biome.
+  Ele não reescreve os dois biomas alexscaves nem os modifiers Runic Arsenal.
+  Portanto não há evidência direta de que a normalização local criou o ciclo.
+- O log não fornece a cadeia completa do ciclo, apenas as fontes finais e uma
+  aresta descartada. Uma análise estática dos JSONs não substitui a lista efetiva
+  depois de modificadores programáticos de todos os mods.
+
+Experimento preferido:
+Ativar a opção já fornecida pelo Biolith para pular a tentativa vanilla que já
+falha neste perfil. Isso conserva o mesmo fallback e todos os conteúdos, sem
+reordenar árvores e estruturas à mão. Medir antes/depois com todos os mods.
+
+set_biolith_indexer.py faz dry-run por padrão. Com --apply, altera somente o
+boolean existente, salva backup idêntico em performance-fix-backups/biolith-*,
+valida o JSON e preserva as outras opções. Não foi aplicado ao perfil durante
+esta auditoria. Não reinicia ou interfere no jogo.

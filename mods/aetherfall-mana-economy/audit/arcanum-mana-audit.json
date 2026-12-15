@@ -1,0 +1,2393 @@
+{
+  "audit_date": "2026-10-18",
+  "mode": "read-only original profile; new audit files only",
+  "profile": "C:\\Users\\Alan\\curseforge\\minecraft\\Instances\\Aetherfall 2.0",
+  "installed_jar_count": 243,
+  "exact_sources": [
+    {
+      "jar": "arcanum-1.21.1-0.4.18.jar",
+      "installed": "C:\\Users\\Alan\\curseforge\\minecraft\\Instances\\Aetherfall 2.0\\mods\\arcanum-1.21.1-0.4.18.jar",
+      "project": "D:\\ALTERAÇÕES DE MODS\\mine magic\\arcanum-irons-next-integration",
+      "installed_sha256": "4abc2175bf206f3d17e406da583a6bd44c276f79ccb1b1208a8d190057d862a8",
+      "built_sha256": "4abc2175bf206f3d17e406da583a6bd44c276f79ccb1b1208a8d190057d862a8",
+      "exact_match": true
+    },
+    {
+      "jar": "skilltree-1.21.1-1.0.3-arcanum.6.jar",
+      "installed": "C:\\Users\\Alan\\curseforge\\minecraft\\Instances\\Aetherfall 2.0\\mods\\skilltree-1.21.1-1.0.3-arcanum.6.jar",
+      "project": "D:\\ALTERAÇÕES DE MODS\\mine magic\\passive-skill-tree-runtime",
+      "installed_sha256": "fcfa91850eabaf1207a77e8d4ab631189042d63d8f48459faeb108340c5d9d9a",
+      "built_sha256": "fcfa91850eabaf1207a77e8d4ab631189042d63d8f48459faeb108340c5d9d9a",
+      "exact_match": true
+    }
+  ],
+  "mana_skill_resource_counts": {
+    "arcanum_visual_bridge:mana_efficiency": 5,
+    "irons_spellbooks:max_mana": 131,
+    "irons_spellbooks:mana_regen": 131
+  },
+  "equipment_and_attribute_classes": [
+    {
+      "jar": "arcane-ward-1.21.1-0.4.0.jar",
+      "class": "dev/minezinho/ward/spell/WardMana.class",
+      "attributes": [
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "MAX_MANA",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ]
+      ]
+    },
+    {
+      "jar": "arcanum-1.21.1-0.4.18.jar",
+      "class": "dev/arcanum/irons/manabirth/ManaBirthController.class",
+      "attributes": [
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "MAX_MANA",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ]
+      ]
+    },
+    {
+      "jar": "arcanum-1.21.1-0.4.18.jar",
+      "class": "dev/arcanum/irons/manafamiliar/ManaFamiliarController.class",
+      "attributes": [
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "MAX_MANA",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ]
+      ]
+    },
+    {
+      "jar": "arcanum-1.21.1-0.4.18.jar",
+      "class": "dev/arcanum/irons/nativeportal/PortalRuntimeProbe.class",
+      "attributes": [
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "MAX_MANA",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ]
+      ]
+    },
+    {
+      "jar": "arcanum-1.21.1-0.4.18.jar",
+      "class": "dev/arcanum/irons/tuning/NativeBookRuntimeProbe.class",
+      "attributes": [
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "MAX_MANA",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ]
+      ]
+    },
+    {
+      "jar": "chronomancy-1.0.3.jar",
+      "class": "com/chronomancy/entity/ClocksmithEntity.class",
+      "attributes": [
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ]
+      ]
+    },
+    {
+      "jar": "chronomancy-1.0.3.jar",
+      "class": "com/chronomancy/item/ChronoCurioEvents.class",
+      "attributes": [
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "MAX_MANA",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ]
+      ]
+    },
+    {
+      "jar": "chronomancy-1.0.3.jar",
+      "class": "com/chronomancy/item/ClocksmithArmorItem.class",
+      "attributes": [
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "MAX_MANA",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ],
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ]
+      ]
+    },
+    {
+      "jar": "chronomancy-1.0.3.jar",
+      "class": "com/chronomancy/item/ClockworkKeyAcceleration.class",
+      "attributes": [
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ]
+      ]
+    },
+    {
+      "jar": "chronomancy-1.0.3.jar",
+      "class": "com/chronomancy/item/TimeManagementSpellBook.class",
+      "attributes": [
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "MAX_MANA",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ]
+      ]
+    },
+    {
+      "jar": "chronomancy-1.0.3.jar",
+      "class": "com/chronomancy/registry/ChronoSchools.class",
+      "attributes": [
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ]
+      ]
+    },
+    {
+      "jar": "chronomancy-1.0.3.jar",
+      "class": "com/chronomancy/spell/ChronoDoubleSpell.class",
+      "attributes": [
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ]
+      ]
+    },
+    {
+      "jar": "chronomancy-1.0.3.jar",
+      "class": "com/chronomancy/temporal/chronodouble/ChronoDoubleSpellEcho.class",
+      "attributes": [
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ]
+      ]
+    },
+    {
+      "jar": "crystal_chronicles-0.1.4-alpha.jar",
+      "class": "net/veroxuniverse/crystal_chronicles/item/armor/AnimatedSpellArmor.class",
+      "attributes": [
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "MAX_MANA",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ],
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ]
+      ]
+    },
+    {
+      "jar": "crystal_chronicles-0.1.4-alpha.jar",
+      "class": "net/veroxuniverse/crystal_chronicles/item/armor/blood/BloodKnightArmor.class",
+      "attributes": [
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "BLOOD_SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ]
+      ]
+    },
+    {
+      "jar": "crystal_chronicles-0.1.4-alpha.jar",
+      "class": "net/veroxuniverse/crystal_chronicles/item/armor/ender/EnderMageArmor.class",
+      "attributes": [
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "ENDER_SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ]
+      ]
+    },
+    {
+      "jar": "crystal_chronicles-0.1.4-alpha.jar",
+      "class": "net/veroxuniverse/crystal_chronicles/item/armor/evocation/EvocationKnightArmor.class",
+      "attributes": [
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "EVOCATION_SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ]
+      ]
+    },
+    {
+      "jar": "crystal_chronicles-0.1.4-alpha.jar",
+      "class": "net/veroxuniverse/crystal_chronicles/item/armor/fire/FireKnightArmor.class",
+      "attributes": [
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "FIRE_SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ]
+      ]
+    },
+    {
+      "jar": "crystal_chronicles-0.1.4-alpha.jar",
+      "class": "net/veroxuniverse/crystal_chronicles/item/armor/holy/HolyKnightArmor.class",
+      "attributes": [
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "HOLY_SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ]
+      ]
+    },
+    {
+      "jar": "crystal_chronicles-0.1.4-alpha.jar",
+      "class": "net/veroxuniverse/crystal_chronicles/item/armor/ice/IceKnightArmor.class",
+      "attributes": [
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "ICE_SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ]
+      ]
+    },
+    {
+      "jar": "crystal_chronicles-0.1.4-alpha.jar",
+      "class": "net/veroxuniverse/crystal_chronicles/item/armor/lightning/LightningKnightArmor.class",
+      "attributes": [
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "LIGHTNING_SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ]
+      ]
+    },
+    {
+      "jar": "crystal_chronicles-0.1.4-alpha.jar",
+      "class": "net/veroxuniverse/crystal_chronicles/item/armor/nature/NatureKnightArmor.class",
+      "attributes": [
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "NATURE_SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ]
+      ]
+    },
+    {
+      "jar": "crystal_chronicles-0.1.4-alpha.jar",
+      "class": "net/veroxuniverse/crystal_chronicles/item/curios/PrismaticSchoolRing.class",
+      "attributes": [
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "FIRE_SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ],
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "ICE_SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ],
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "LIGHTNING_SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ],
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "HOLY_SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ],
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "ENDER_SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ],
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "BLOOD_SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ],
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "EVOCATION_SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ],
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "NATURE_SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ]
+      ]
+    },
+    {
+      "jar": "crystal_chronicles-0.1.4-alpha.jar",
+      "class": "net/veroxuniverse/crystal_chronicles/lib/CCStaffTiers.class",
+      "attributes": [
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "ENDER_SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ],
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "MANA_REGEN",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ],
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ],
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "LIGHTNING_SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ]
+      ]
+    },
+    {
+      "jar": "crystal_chronicles-0.1.4-alpha.jar",
+      "class": "net/veroxuniverse/crystal_chronicles/lib/CCWeaponTiers.class",
+      "attributes": [
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "ENDER_SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ],
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "MANA_REGEN",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ],
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ],
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "CAST_TIME_REDUCTION",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ],
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "LIGHTNING_SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ],
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "HOLY_SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ],
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "NATURE_SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ],
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "FIRE_SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ],
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "BLOOD_SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ],
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "ICE_SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ],
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "EVOCATION_SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ]
+      ]
+    },
+    {
+      "jar": "ec_isasb_plugin-1.21.1-1.0.1.jar",
+      "class": "com/userofbricks/ecisasbplugin/item/ECISaSbItems.class",
+      "attributes": [
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "NATURE_SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ],
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "HOLY_SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ],
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "ENDER_SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ],
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "ICE_SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ],
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "BLOOD_SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ],
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "EVOCATION_SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ],
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "LIGHTNING_SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ],
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "FIRE_SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ]
+      ]
+    },
+    {
+      "jar": "irons_spellbooks-1.21.1-3.16.3.jar",
+      "class": "io/redspace/ironsspellbooks/api/magic/MagicData.class",
+      "attributes": [
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "MAX_MANA",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ]
+      ]
+    },
+    {
+      "jar": "irons_spellbooks-1.21.1-3.16.3.jar",
+      "class": "io/redspace/ironsspellbooks/api/registry/AttributeRegistry.class",
+      "attributes": [
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "MAX_MANA",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ],
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "MANA_REGEN",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ],
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ],
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "CAST_TIME_REDUCTION",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ],
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "FIRE_SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ],
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "ICE_SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ],
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "LIGHTNING_SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ],
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "HOLY_SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ],
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "ENDER_SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ],
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "BLOOD_SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ],
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "EVOCATION_SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ],
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "NATURE_SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ],
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "ELDRITCH_SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ]
+      ]
+    },
+    {
+      "jar": "irons_spellbooks-1.21.1-3.16.3.jar",
+      "class": "io/redspace/ironsspellbooks/api/registry/SchoolRegistry.class",
+      "attributes": [
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "FIRE_SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ],
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "ICE_SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ],
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "LIGHTNING_SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ],
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "HOLY_SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ],
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "ENDER_SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ],
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "BLOOD_SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ],
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "EVOCATION_SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ],
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "NATURE_SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ],
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "ELDRITCH_SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ]
+      ]
+    },
+    {
+      "jar": "irons_spellbooks-1.21.1-3.16.3.jar",
+      "class": "io/redspace/ironsspellbooks/api/spells/AbstractSpell.class",
+      "attributes": [
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ],
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "CAST_TIME_REDUCTION",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ]
+      ]
+    },
+    {
+      "jar": "irons_spellbooks-1.21.1-3.16.3.jar",
+      "class": "io/redspace/ironsspellbooks/capabilities/magic/MagicManager.class",
+      "attributes": [
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "MAX_MANA",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ],
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "MANA_REGEN",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ]
+      ]
+    },
+    {
+      "jar": "irons_spellbooks-1.21.1-3.16.3.jar",
+      "class": "io/redspace/ironsspellbooks/effect/ImmolateEffect.class",
+      "attributes": [
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ],
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "FIRE_SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ]
+      ]
+    },
+    {
+      "jar": "irons_spellbooks-1.21.1-3.16.3.jar",
+      "class": "io/redspace/ironsspellbooks/effect/InstantManaEffect.class",
+      "attributes": [
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "MAX_MANA",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ]
+      ]
+    },
+    {
+      "jar": "irons_spellbooks-1.21.1-3.16.3.jar",
+      "class": "io/redspace/ironsspellbooks/entity/mobs/dead_king_boss/DeadKingBoss.class",
+      "attributes": [
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ],
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "MAX_MANA",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ]
+      ]
+    },
+    {
+      "jar": "irons_spellbooks-1.21.1-3.16.3.jar",
+      "class": "io/redspace/ironsspellbooks/entity/mobs/necromancer/NecromancerEntity.class",
+      "attributes": [
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ]
+      ]
+    },
+    {
+      "jar": "irons_spellbooks-1.21.1-3.16.3.jar",
+      "class": "io/redspace/ironsspellbooks/entity/mobs/wizards/archevoker/ArchevokerEntity.class",
+      "attributes": [
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "CAST_TIME_REDUCTION",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ]
+      ]
+    },
+    {
+      "jar": "irons_spellbooks-1.21.1-3.16.3.jar",
+      "class": "io/redspace/ironsspellbooks/entity/mobs/wizards/cultist/CultistEntity.class",
+      "attributes": [
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "BLOOD_SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ]
+      ]
+    },
+    {
+      "jar": "irons_spellbooks-1.21.1-3.16.3.jar",
+      "class": "io/redspace/ironsspellbooks/entity/mobs/wizards/fire_boss/FireBossEntity.class",
+      "attributes": [
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "MAX_MANA",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ],
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ]
+      ]
+    },
+    {
+      "jar": "irons_spellbooks-1.21.1-3.16.3.jar",
+      "class": "io/redspace/ironsspellbooks/entity/mobs/wizards/fire_boss/goals/FireBossAttackGoal.class",
+      "attributes": [
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "CAST_TIME_REDUCTION",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ]
+      ]
+    },
+    {
+      "jar": "irons_spellbooks-1.21.1-3.16.3.jar",
+      "class": "io/redspace/ironsspellbooks/entity/mobs/wizards/priest/PriestEntity.class",
+      "attributes": [
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "CAST_TIME_REDUCTION",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ]
+      ]
+    },
+    {
+      "jar": "irons_spellbooks-1.21.1-3.16.3.jar",
+      "class": "io/redspace/ironsspellbooks/entity/spells/thrown_spear/ThrownSpear.class",
+      "attributes": [
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "LIGHTNING_SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ]
+      ]
+    },
+    {
+      "jar": "irons_spellbooks-1.21.1-3.16.3.jar",
+      "class": "io/redspace/ironsspellbooks/gui/overlays/ManaBarOverlay.class",
+      "attributes": [
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "MAX_MANA",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ]
+      ]
+    },
+    {
+      "jar": "irons_spellbooks-1.21.1-3.16.3.jar",
+      "class": "io/redspace/ironsspellbooks/item/armor/ArchevokerArmorItem.class",
+      "attributes": [
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "EVOCATION_SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ]
+      ]
+    },
+    {
+      "jar": "irons_spellbooks-1.21.1-3.16.3.jar",
+      "class": "io/redspace/ironsspellbooks/item/armor/BootsOfSpeedArmorItem.class",
+      "attributes": [
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "MAX_MANA",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ],
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ]
+      ]
+    },
+    {
+      "jar": "irons_spellbooks-1.21.1-3.16.3.jar",
+      "class": "io/redspace/ironsspellbooks/item/armor/CryomancerArmorItem.class",
+      "attributes": [
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "ICE_SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ]
+      ]
+    },
+    {
+      "jar": "irons_spellbooks-1.21.1-3.16.3.jar",
+      "class": "io/redspace/ironsspellbooks/item/armor/CultistArmorItem.class",
+      "attributes": [
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "BLOOD_SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ]
+      ]
+    },
+    {
+      "jar": "irons_spellbooks-1.21.1-3.16.3.jar",
+      "class": "io/redspace/ironsspellbooks/item/armor/ElectromancerArmorItem.class",
+      "attributes": [
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "LIGHTNING_SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ]
+      ]
+    },
+    {
+      "jar": "irons_spellbooks-1.21.1-3.16.3.jar",
+      "class": "io/redspace/ironsspellbooks/item/armor/ExtendedArmorItem.class",
+      "attributes": [
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "MAX_MANA",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ],
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ]
+      ]
+    },
+    {
+      "jar": "irons_spellbooks-1.21.1-3.16.3.jar",
+      "class": "io/redspace/ironsspellbooks/item/armor/GoldCrownArmorItem.class",
+      "attributes": [
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "MAX_MANA",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ]
+      ]
+    },
+    {
+      "jar": "irons_spellbooks-1.21.1-3.16.3.jar",
+      "class": "io/redspace/ironsspellbooks/item/armor/InfernalSorcererArmorItem.class",
+      "attributes": [
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "MAX_MANA",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ],
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ]
+      ]
+    },
+    {
+      "jar": "irons_spellbooks-1.21.1-3.16.3.jar",
+      "class": "io/redspace/ironsspellbooks/item/armor/PaladinArmorItem.class",
+      "attributes": [
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "MAX_MANA",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ],
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ]
+      ]
+    },
+    {
+      "jar": "irons_spellbooks-1.21.1-3.16.3.jar",
+      "class": "io/redspace/ironsspellbooks/item/armor/PlaguedArmorItem.class",
+      "attributes": [
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "NATURE_SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ]
+      ]
+    },
+    {
+      "jar": "irons_spellbooks-1.21.1-3.16.3.jar",
+      "class": "io/redspace/ironsspellbooks/item/armor/PriestArmorItem.class",
+      "attributes": [
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "HOLY_SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ]
+      ]
+    },
+    {
+      "jar": "irons_spellbooks-1.21.1-3.16.3.jar",
+      "class": "io/redspace/ironsspellbooks/item/armor/PyromancerArmorItem.class",
+      "attributes": [
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "FIRE_SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ]
+      ]
+    },
+    {
+      "jar": "irons_spellbooks-1.21.1-3.16.3.jar",
+      "class": "io/redspace/ironsspellbooks/item/armor/ShadowwalkerArmorItem.class",
+      "attributes": [
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "ENDER_SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ]
+      ]
+    },
+    {
+      "jar": "irons_spellbooks-1.21.1-3.16.3.jar",
+      "class": "io/redspace/ironsspellbooks/item/armor/TarnishedCrownArmorItem.class",
+      "attributes": [
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "MAX_MANA",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ],
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "MANA_REGEN",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ]
+      ]
+    },
+    {
+      "jar": "irons_spellbooks-1.21.1-3.16.3.jar",
+      "class": "io/redspace/ironsspellbooks/item/armor/UpgradeTypes.class",
+      "attributes": [
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "FIRE_SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ],
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "ICE_SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ],
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "LIGHTNING_SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ],
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "HOLY_SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ],
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "ENDER_SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ],
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "BLOOD_SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ],
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "EVOCATION_SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ],
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "NATURE_SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ],
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "MAX_MANA",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ]
+      ]
+    },
+    {
+      "jar": "irons_spellbooks-1.21.1-3.16.3.jar",
+      "class": "io/redspace/ironsspellbooks/item/curios/BetrayerSignetRingItem.class",
+      "attributes": [
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "MAX_MANA",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ]
+      ]
+    },
+    {
+      "jar": "irons_spellbooks-1.21.1-3.16.3.jar",
+      "class": "io/redspace/ironsspellbooks/item/curios/TeleportationAmuletItem.class",
+      "attributes": [
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "ENDER_SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ]
+      ]
+    },
+    {
+      "jar": "irons_spellbooks-1.21.1-3.16.3.jar",
+      "class": "io/redspace/ironsspellbooks/item/CursedDollSpellbookItem.class",
+      "attributes": [
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "BLOOD_SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ],
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "MAX_MANA",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ]
+      ]
+    },
+    {
+      "jar": "irons_spellbooks-1.21.1-3.16.3.jar",
+      "class": "io/redspace/ironsspellbooks/item/NecronomiconSpellBook.class",
+      "attributes": [
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "MAX_MANA",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ]
+      ]
+    },
+    {
+      "jar": "irons_spellbooks-1.21.1-3.16.3.jar",
+      "class": "io/redspace/ironsspellbooks/item/weapons/StaffOfTheNines.class",
+      "attributes": [
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ]
+      ]
+    },
+    {
+      "jar": "irons_spellbooks-1.21.1-3.16.3.jar",
+      "class": "io/redspace/ironsspellbooks/item/weapons/StaffTier.class",
+      "attributes": [
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ],
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "MANA_REGEN",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ],
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "CAST_TIME_REDUCTION",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ],
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "ICE_SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ],
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "LIGHTNING_SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ],
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "BLOOD_SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ],
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "FIRE_SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ]
+      ]
+    },
+    {
+      "jar": "irons_spellbooks-1.21.1-3.16.3.jar",
+      "class": "io/redspace/ironsspellbooks/player/ServerPlayerEvents.class",
+      "attributes": [
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "MAX_MANA",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ]
+      ]
+    },
+    {
+      "jar": "irons_spellbooks-1.21.1-3.16.3.jar",
+      "class": "io/redspace/ironsspellbooks/registries/ItemRegistry.class",
+      "attributes": [
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "ELDRITCH_SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ],
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "MANA_REGEN",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ],
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "CAST_TIME_REDUCTION",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ],
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "MAX_MANA",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ],
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "EVOCATION_SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ],
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "ICE_SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ],
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "HOLY_SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ],
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "NATURE_SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ],
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "ENDER_SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ],
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "FIRE_SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ]
+      ]
+    },
+    {
+      "jar": "irons_spellbooks-1.21.1-3.16.3.jar",
+      "class": "io/redspace/ironsspellbooks/registries/MobEffectRegistry.class",
+      "attributes": [
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "CAST_TIME_REDUCTION",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ],
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "LIGHTNING_SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ]
+      ]
+    },
+    {
+      "jar": "irons_spellbooks-1.21.1-3.16.3.jar",
+      "class": "io/redspace/ironsspellbooks/registries/UpgradeOrbTypeRegistry.class",
+      "attributes": [
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "FIRE_SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ],
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "ICE_SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ],
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "LIGHTNING_SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ],
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "HOLY_SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ],
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "ENDER_SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ],
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "BLOOD_SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ],
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "EVOCATION_SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ],
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "NATURE_SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ],
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "MAX_MANA",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ]
+      ]
+    },
+    {
+      "jar": "simplyswords-neoforge-1.70.2-1.21.1.jar",
+      "class": "net/sweenus/simplyswords/neoforge/ForgeHelperMethods.class",
+      "attributes": [
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ]
+      ]
+    },
+    {
+      "jar": "skilltree-1.21.1-1.0.3-arcanum.6.jar",
+      "class": "daripher/skilltree/compat/ironsspellbooks/skill/bonus/function/ManaLevelFunction.class",
+      "attributes": [
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "MAX_MANA",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ]
+      ]
+    },
+    {
+      "jar": "somakespells-1.0.9-fix.jar",
+      "class": "com/somake/somakespells/compat/MagicFromTheEastCompat.class",
+      "attributes": [
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "EVOCATION_SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ]
+      ]
+    },
+    {
+      "jar": "somakespells-1.0.9-fix.jar",
+      "class": "com/somake/somakespells/effect/ender/EnderCorruptionEffect.class",
+      "attributes": [
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "MAX_MANA",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ]
+      ]
+    },
+    {
+      "jar": "somakespells-1.0.9-fix.jar",
+      "class": "com/somake/somakespells/entity/RedEchoEntity.class",
+      "attributes": [
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "MAX_MANA",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ],
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "MANA_REGEN",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ],
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ],
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "CAST_TIME_REDUCTION",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ]
+      ]
+    },
+    {
+      "jar": "somakespells-1.0.9-fix.jar",
+      "class": "com/somake/somakespells/event/AttributeHandler.class",
+      "attributes": [
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "MAX_MANA",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ],
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ],
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "FIRE_SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ],
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "ICE_SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ],
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "LIGHTNING_SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ],
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "ENDER_SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ],
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "BLOOD_SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ],
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "NATURE_SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ],
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "HOLY_SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ],
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "EVOCATION_SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ],
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "ELDRITCH_SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ],
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "MANA_REGEN",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ],
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "CAST_TIME_REDUCTION",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ]
+      ]
+    },
+    {
+      "jar": "somakespells-1.0.9-fix.jar",
+      "class": "com/somake/somakespells/event/HeldElementalFireAttributeBonusHandler.class",
+      "attributes": [
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "FIRE_SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ]
+      ]
+    },
+    {
+      "jar": "somakespells-1.0.9-fix.jar",
+      "class": "com/somake/somakespells/item/AquamancerStaffItem.class",
+      "attributes": [
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "MANA_REGEN",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ],
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ]
+      ]
+    },
+    {
+      "jar": "somakespells-1.0.9-fix.jar",
+      "class": "com/somake/somakespells/item/ArchangelsStaffItem.class",
+      "attributes": [
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "HOLY_SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ],
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "MANA_REGEN",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ],
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ]
+      ]
+    },
+    {
+      "jar": "somakespells-1.0.9-fix.jar",
+      "class": "com/somake/somakespells/item/armor/AbyssiumArmorItem.class",
+      "attributes": [
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "MAX_MANA",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ],
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "ENDER_SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ],
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ]
+      ]
+    },
+    {
+      "jar": "somakespells-1.0.9-fix.jar",
+      "class": "com/somake/somakespells/item/armor/AquamancerArmorItem.class",
+      "attributes": [
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "MAX_MANA",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ],
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ]
+      ]
+    },
+    {
+      "jar": "somakespells-1.0.9-fix.jar",
+      "class": "com/somake/somakespells/item/armor/CeraniumArmorItem.class",
+      "attributes": [
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "MAX_MANA",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ],
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "LIGHTNING_SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ],
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ]
+      ]
+    },
+    {
+      "jar": "somakespells-1.0.9-fix.jar",
+      "class": "com/somake/somakespells/item/armor/DarkMetalBattlemageArmorItem.class",
+      "attributes": [
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "MAX_MANA",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ]
+      ]
+    },
+    {
+      "jar": "somakespells-1.0.9-fix.jar",
+      "class": "com/somake/somakespells/item/BoltcutterDaggerItem.class",
+      "attributes": [
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "LIGHTNING_SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ]
+      ]
+    },
+    {
+      "jar": "somakespells-1.0.9-fix.jar",
+      "class": "com/somake/somakespells/item/CentauriItem.class",
+      "attributes": [
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "BLOOD_SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ]
+      ]
+    },
+    {
+      "jar": "somakespells-1.0.9-fix.jar",
+      "class": "com/somake/somakespells/item/CopperGloveItem.class",
+      "attributes": [
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "FIRE_SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ]
+      ]
+    },
+    {
+      "jar": "somakespells-1.0.9-fix.jar",
+      "class": "com/somake/somakespells/item/CoreSplitterItem.class",
+      "attributes": [
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "LIGHTNING_SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ]
+      ]
+    },
+    {
+      "jar": "somakespells-1.0.9-fix.jar",
+      "class": "com/somake/somakespells/item/DormantGrimoireItem.class",
+      "attributes": [
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "CAST_TIME_REDUCTION",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ],
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ]
+      ]
+    },
+    {
+      "jar": "somakespells-1.0.9-fix.jar",
+      "class": "com/somake/somakespells/item/FragmentedSword1Item.class",
+      "attributes": [
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "BLOOD_SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ]
+      ]
+    },
+    {
+      "jar": "somakespells-1.0.9-fix.jar",
+      "class": "com/somake/somakespells/item/FragmentedSword2Item.class",
+      "attributes": [
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "BLOOD_SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ]
+      ]
+    },
+    {
+      "jar": "somakespells-1.0.9-fix.jar",
+      "class": "com/somake/somakespells/item/FragmentedSword3Item.class",
+      "attributes": [
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "BLOOD_SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ]
+      ]
+    },
+    {
+      "jar": "somakespells-1.0.9-fix.jar",
+      "class": "com/somake/somakespells/item/GlaciumGreataxeItem.class",
+      "attributes": [
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "ICE_SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ]
+      ]
+    },
+    {
+      "jar": "somakespells-1.0.9-fix.jar",
+      "class": "com/somake/somakespells/item/HallowSwordItem.class",
+      "attributes": [
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "HOLY_SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ]
+      ]
+    },
+    {
+      "jar": "somakespells-1.0.9-fix.jar",
+      "class": "com/somake/somakespells/item/IgnitiumStaffItem.class",
+      "attributes": [
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "FIRE_SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ],
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ]
+      ]
+    },
+    {
+      "jar": "somakespells-1.0.9-fix.jar",
+      "class": "com/somake/somakespells/item/InfernalFireIgnitiumStaffItem.class",
+      "attributes": [
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ]
+      ]
+    },
+    {
+      "jar": "somakespells-1.0.9-fix.jar",
+      "class": "com/somake/somakespells/item/LastMourningItem.class",
+      "attributes": [
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "EVOCATION_SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ]
+      ]
+    },
+    {
+      "jar": "somakespells-1.0.9-fix.jar",
+      "class": "com/somake/somakespells/item/LullabyFluteItem.class",
+      "attributes": [
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "MANA_REGEN",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ]
+      ]
+    },
+    {
+      "jar": "somakespells-1.0.9-fix.jar",
+      "class": "com/somake/somakespells/item/ProfaneGrimoireItem.class",
+      "attributes": [
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "BLOOD_SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ],
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ]
+      ]
+    },
+    {
+      "jar": "somakespells-1.0.9-fix.jar",
+      "class": "com/somake/somakespells/item/RadiantJudgmentItem.class",
+      "attributes": [
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "HOLY_SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ]
+      ]
+    },
+    {
+      "jar": "somakespells-1.0.9-fix.jar",
+      "class": "com/somake/somakespells/item/RuinedBladeItem.class",
+      "attributes": [
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "ELDRITCH_SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ]
+      ]
+    },
+    {
+      "jar": "somakespells-1.0.9-fix.jar",
+      "class": "com/somake/somakespells/item/SanctumGrimoireItem.class",
+      "attributes": [
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "HOLY_SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ],
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ]
+      ]
+    },
+    {
+      "jar": "somakespells-1.0.9-fix.jar",
+      "class": "com/somake/somakespells/item/ScornItem.class",
+      "attributes": [
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "BLOOD_SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ]
+      ]
+    },
+    {
+      "jar": "somakespells-1.0.9-fix.jar",
+      "class": "com/somake/somakespells/item/SculkborneAxeItem.class",
+      "attributes": [
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "ELDRITCH_SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ]
+      ]
+    },
+    {
+      "jar": "somakespells-1.0.9-fix.jar",
+      "class": "com/somake/somakespells/item/SoulFireIgnitiumStaffItem.class",
+      "attributes": [
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ]
+      ]
+    },
+    {
+      "jar": "somakespells-1.0.9-fix.jar",
+      "class": "com/somake/somakespells/item/spellbooks/AbstractAffinitySpellBook.class",
+      "attributes": [
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "MAX_MANA",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ]
+      ]
+    },
+    {
+      "jar": "somakespells-1.0.9-fix.jar",
+      "class": "com/somake/somakespells/item/spellbooks/AbstractOptionalAttributeSpellBook.class",
+      "attributes": [
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "MAX_MANA",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ]
+      ]
+    },
+    {
+      "jar": "somakespells-1.0.9-fix.jar",
+      "class": "com/somake/somakespells/item/spellbooks/AquamancerSpellBook.class",
+      "attributes": [
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "MAX_MANA",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ]
+      ]
+    },
+    {
+      "jar": "somakespells-1.0.9-fix.jar",
+      "class": "com/somake/somakespells/item/spellbooks/BurningMagma2SpellBook.class",
+      "attributes": [
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "FIRE_SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ]
+      ]
+    },
+    {
+      "jar": "somakespells-1.0.9-fix.jar",
+      "class": "com/somake/somakespells/item/spellbooks/BurningMagma3SpellBook.class",
+      "attributes": [
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "FIRE_SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ]
+      ]
+    },
+    {
+      "jar": "somakespells-1.0.9-fix.jar",
+      "class": "com/somake/somakespells/item/spellbooks/BurningMagmaSpellBook.class",
+      "attributes": [
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "FIRE_SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ]
+      ]
+    },
+    {
+      "jar": "somakespells-1.0.9-fix.jar",
+      "class": "com/somake/somakespells/item/spellbooks/DawnlitGospel2SpellBook.class",
+      "attributes": [
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "HOLY_SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ]
+      ]
+    },
+    {
+      "jar": "somakespells-1.0.9-fix.jar",
+      "class": "com/somake/somakespells/item/spellbooks/DawnlitGospel3SpellBook.class",
+      "attributes": [
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "HOLY_SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ]
+      ]
+    },
+    {
+      "jar": "somakespells-1.0.9-fix.jar",
+      "class": "com/somake/somakespells/item/spellbooks/DawnlitGospelSpellBook.class",
+      "attributes": [
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "HOLY_SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ]
+      ]
+    },
+    {
+      "jar": "somakespells-1.0.9-fix.jar",
+      "class": "com/somake/somakespells/item/spellbooks/FrostveinCodex2SpellBook.class",
+      "attributes": [
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "ICE_SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ]
+      ]
+    },
+    {
+      "jar": "somakespells-1.0.9-fix.jar",
+      "class": "com/somake/somakespells/item/spellbooks/FrostveinCodex3SpellBook.class",
+      "attributes": [
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "ICE_SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ]
+      ]
+    },
+    {
+      "jar": "somakespells-1.0.9-fix.jar",
+      "class": "com/somake/somakespells/item/spellbooks/FrostveinCodexSpellBook.class",
+      "attributes": [
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "ICE_SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ]
+      ]
+    },
+    {
+      "jar": "somakespells-1.0.9-fix.jar",
+      "class": "com/somake/somakespells/item/spellbooks/InvokerCanon2SpellBook.class",
+      "attributes": [
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "EVOCATION_SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ]
+      ]
+    },
+    {
+      "jar": "somakespells-1.0.9-fix.jar",
+      "class": "com/somake/somakespells/item/spellbooks/InvokerCanon3SpellBook.class",
+      "attributes": [
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "EVOCATION_SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ]
+      ]
+    },
+    {
+      "jar": "somakespells-1.0.9-fix.jar",
+      "class": "com/somake/somakespells/item/spellbooks/InvokerCanonSpellBook.class",
+      "attributes": [
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "EVOCATION_SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ]
+      ]
+    },
+    {
+      "jar": "somakespells-1.0.9-fix.jar",
+      "class": "com/somake/somakespells/item/spellbooks/SanguineTestament2SpellBook.class",
+      "attributes": [
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "BLOOD_SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ]
+      ]
+    },
+    {
+      "jar": "somakespells-1.0.9-fix.jar",
+      "class": "com/somake/somakespells/item/spellbooks/SanguineTestament3SpellBook.class",
+      "attributes": [
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "BLOOD_SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ]
+      ]
+    },
+    {
+      "jar": "somakespells-1.0.9-fix.jar",
+      "class": "com/somake/somakespells/item/spellbooks/SanguineTestamentSpellBook.class",
+      "attributes": [
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "BLOOD_SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ]
+      ]
+    },
+    {
+      "jar": "somakespells-1.0.9-fix.jar",
+      "class": "com/somake/somakespells/item/spellbooks/StarlessGrimoire2SpellBook.class",
+      "attributes": [
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "ELDRITCH_SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ]
+      ]
+    },
+    {
+      "jar": "somakespells-1.0.9-fix.jar",
+      "class": "com/somake/somakespells/item/spellbooks/StarlessGrimoire3SpellBook.class",
+      "attributes": [
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "ELDRITCH_SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ]
+      ]
+    },
+    {
+      "jar": "somakespells-1.0.9-fix.jar",
+      "class": "com/somake/somakespells/item/spellbooks/StarlessGrimoireSpellBook.class",
+      "attributes": [
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "ELDRITCH_SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ]
+      ]
+    },
+    {
+      "jar": "somakespells-1.0.9-fix.jar",
+      "class": "com/somake/somakespells/item/spellbooks/StormcallerLexicon2SpellBook.class",
+      "attributes": [
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "LIGHTNING_SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ]
+      ]
+    },
+    {
+      "jar": "somakespells-1.0.9-fix.jar",
+      "class": "com/somake/somakespells/item/spellbooks/StormcallerLexicon3SpellBook.class",
+      "attributes": [
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "LIGHTNING_SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ]
+      ]
+    },
+    {
+      "jar": "somakespells-1.0.9-fix.jar",
+      "class": "com/somake/somakespells/item/spellbooks/StormcallerLexiconSpellBook.class",
+      "attributes": [
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "LIGHTNING_SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ]
+      ]
+    },
+    {
+      "jar": "somakespells-1.0.9-fix.jar",
+      "class": "com/somake/somakespells/item/spellbooks/StormScripturesSpellBook.class",
+      "attributes": [
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "LIGHTNING_SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ],
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "MAX_MANA",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ]
+      ]
+    },
+    {
+      "jar": "somakespells-1.0.9-fix.jar",
+      "class": "com/somake/somakespells/item/spellbooks/VerdantTestament2SpellBook.class",
+      "attributes": [
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "NATURE_SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ]
+      ]
+    },
+    {
+      "jar": "somakespells-1.0.9-fix.jar",
+      "class": "com/somake/somakespells/item/spellbooks/VerdantTestament3SpellBook.class",
+      "attributes": [
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "NATURE_SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ]
+      ]
+    },
+    {
+      "jar": "somakespells-1.0.9-fix.jar",
+      "class": "com/somake/somakespells/item/spellbooks/VerdantTestamentSpellBook.class",
+      "attributes": [
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "NATURE_SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ]
+      ]
+    },
+    {
+      "jar": "somakespells-1.0.9-fix.jar",
+      "class": "com/somake/somakespells/item/spellbooks/VoidboundCodex2SpellBook.class",
+      "attributes": [
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "ENDER_SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ]
+      ]
+    },
+    {
+      "jar": "somakespells-1.0.9-fix.jar",
+      "class": "com/somake/somakespells/item/spellbooks/VoidboundCodex3SpellBook.class",
+      "attributes": [
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "ENDER_SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ]
+      ]
+    },
+    {
+      "jar": "somakespells-1.0.9-fix.jar",
+      "class": "com/somake/somakespells/item/spellbooks/VoidboundCodexSpellBook.class",
+      "attributes": [
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "ENDER_SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ]
+      ]
+    },
+    {
+      "jar": "somakespells-1.0.9-fix.jar",
+      "class": "com/somake/somakespells/item/SpiritStaffItem.class",
+      "attributes": [
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "MANA_REGEN",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ],
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ]
+      ]
+    },
+    {
+      "jar": "somakespells-1.0.9-fix.jar",
+      "class": "com/somake/somakespells/item/SymmetryStaffItem.class",
+      "attributes": [
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "MANA_REGEN",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ],
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ]
+      ]
+    },
+    {
+      "jar": "somakespells-1.0.9-fix.jar",
+      "class": "com/somake/somakespells/item/TotemDaggerItem.class",
+      "attributes": [
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "EVOCATION_SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ]
+      ]
+    },
+    {
+      "jar": "somakespells-1.0.9-fix.jar",
+      "class": "com/somake/somakespells/item/WitheredRoseStaffItem.class",
+      "attributes": [
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "BLOOD_SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ],
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "MANA_REGEN",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ],
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ]
+      ]
+    },
+    {
+      "jar": "somakespells-1.0.9-fix.jar",
+      "class": "com/somake/somakespells/item/WitheriteGlaiveItem.class",
+      "attributes": [
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "LIGHTNING_SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ]
+      ]
+    },
+    {
+      "jar": "somakespells-1.0.9-fix.jar",
+      "class": "com/somake/somakespells/registries/ModItems.class",
+      "attributes": [
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "NATURE_SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ],
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "ICE_SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ],
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "FIRE_SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ],
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "LIGHTNING_SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ],
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "ENDER_SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ]
+      ]
+    },
+    {
+      "jar": "somakespells-1.0.9-fix.jar",
+      "class": "com/somake/somakespells/registries/ModMobEffects.class",
+      "attributes": [
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "EVOCATION_SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ],
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "ELDRITCH_SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ],
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "ENDER_SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ],
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "BLOOD_SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ],
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "HOLY_SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ],
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "ICE_SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ],
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "NATURE_SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ],
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "FIRE_SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ]
+      ]
+    },
+    {
+      "jar": "wind_spellbooks-1.0.5.jar",
+      "class": "net/raptorzizi/wind_spellbooks/item/weapons/ModStaffTier.class",
+      "attributes": [
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "SPELL_POWER",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ]
+      ]
+    },
+    {
+      "jar": "wind_spellbooks-1.0.5.jar",
+      "class": "net/raptorzizi/wind_spellbooks/registries/ModItemsRegistry.class",
+      "attributes": [
+        [
+          "io/redspace/ironsspellbooks/api/registry/AttributeRegistry",
+          "MAX_MANA",
+          "Lnet/neoforged/neoforge/registries/DeferredHolder;"
+        ]
+      ]
+    }
+  ],
+  "simplyswords_weapon_mana_costs": {
+    "simplyswords:arcanethyst": 45,
+    "simplyswords:awakened_lichblade": 55,
+    "simplyswords:bloodwake": 15,
+    "simplyswords:bramblethorn": 45,
+    "simplyswords:brimstone_claymore": 45,
+    "simplyswords:caelestis": 150,
+    "simplyswords:chompolotl": 43,
+    "simplyswords:dawnquiver": 45,
+    "simplyswords:dreadwhisper": 45,
+    "simplyswords:emberblade": 15,
+    "simplyswords:emberlash": 20,
+    "simplyswords:enigma": 100,
+    "simplyswords:flamewind": 30,
+    "simplyswords:frostfall": 17,
+    "simplyswords:gloampiercer": 45,
+    "simplyswords:harbinger": 67,
+    "simplyswords:hearthflame": 25,
+    "simplyswords:hiveheart": 80,
+    "simplyswords:icewhisper": 45,
+    "simplyswords:ionbound_stormscale": 25,
+    "simplyswords:livyatan": 10,
+    "simplyswords:magiblade": 15,
+    "simplyswords:magiscythe": 77,
+    "simplyswords:magispear": 35,
+    "simplyswords:mjolnir": 55,
+    "simplyswords:molten_edge": 10,
+    "simplyswords:ribboncleaver": 10,
+    "simplyswords:riftmane": 60,
+    "simplyswords:shadowsting": 70,
+    "simplyswords:soulkeeper": 40,
+    "simplyswords:soulpyre": 115,
+    "simplyswords:soulrender": 10,
+    "simplyswords:soulstalker": 100,
+    "simplyswords:soulstealer": 60,
+    "simplyswords:stars_edge": 52,
+    "simplyswords:stormbringer": 10,
+    "simplyswords:storms_edge": 30,
+    "simplyswords:stormscale": 25,
+    "simplyswords:sunfire": 67,
+    "simplyswords:tempest": 20,
+    "simplyswords:the_devourer": 60,
+    "simplyswords:thunderbrand": 45,
+    "simplyswords:toxic_longsword": 0,
+    "simplyswords:twisted_blade": 20,
+    "simplyswords:waxweaver": 40,
+    "simplyswords:whisperwind": 40,
+    "simplyswords:wickpiercer": 3,
+    "simplyswords:wraithfang": 40,
+    "simplyswords:wraithmaw": 47
+  },
+  "config": {
+    "irons": {
+      "swordsConsumeMana": true,
+      "swordsCooldownMultiplier": 0.5,
+      "manaSpawnPercent": 0.0,
+      "manaRegenMultiplier": 1.0,
+      "creativeMana": false
+    },
+    "relevant_world_serverconfig": []
+  },
+  "critical_hooks": [
+    {
+      "owner": "dev.arcanum.irons.manabirth.ManaBirthController",
+      "methods": [
+        "profileFor",
+        "hasMana",
+        "apply",
+        "login",
+        "clonePlayer",
+        "respawn",
+        "dimension",
+        "tick",
+        "preCast",
+        "changeMana"
+      ],
+      "must_preserve": "Permanent no-mana profiles, initial birth assignment, native max attributes, physical compensation; no reroll on death/revive"
+    },
+    {
+      "owner": "dev.arcanum.irons.tuning.TuningCatalog",
+      "method": "quote(ResourceLocation,int,SpellParameters):int",
+      "reason": "Economic quote must be set before immutable snapshot used by affordability,event and debit guards"
+    },
+    {
+      "owner": "dev.arcanum.irons.nativefireball.NativeFireballPayment",
+      "methods": [
+        "approveEvent",
+        "beforePayment",
+        "afterPayment"
+      ],
+      "reason": "Rejects modified event cost or an intervening balance change"
+    },
+    {
+      "owner": "dev.arcanum.irons.nativetuning.NativeTuningPayment",
+      "methods": [
+        "approve",
+        "beforeDebit",
+        "afterDebit"
+      ],
+      "reason": "Same frozen-price contract; preserve native free recast"
+    },
+    {
+      "owner": "com.chronomancy.item.ChronoCurioEvents",
+      "method": "onPlayerTick(PlayerTickEvent.Post)",
+      "danger": "Hourglass of Focus refills full mana after 100 stationary ticks; must intercept that exact setMana only"
+    },
+    {
+      "owner": "net.veroxuniverse.crystal_chronicles.item.curios.PrismaticSchoolRing",
+      "method": "swapSchool(ItemStack,Player)",
+      "classification": "utility spend 50; not regeneration"
+    },
+    {
+      "owner": "net.sweenus.simplyswords.neoforge.ForgeHelperMethods",
+      "methods": [
+        "hasEnoughMana",
+        "spendMana"
+      ],
+      "classification": "weapon special ability direct mana debit outside AbstractSpell"
+    },
+    {
+      "owner": "com.somake.somakespells.entity.RedEchoEntity",
+      "method": "constructor",
+      "classification": "NPC own mana refill, preserve"
+    }
+  ],
+  "licenses": {
+    "arcanum": "Private personal addon; author Alan",
+    "irons_spellbooks": "All Rights Reserved; use API and narrow interoperability mixins, do not copy/bundle",
+    "skilltree": "MIT"
+  },
+  "offline_policy_confirmed": "Normal rate; no hunger bonus",
+  "limitations": [
+    "Static method-reference scan omits reflection and mixin target strings; inspect effective transformed runtime",
+    "conditional resources do not prove their external mods are installed",
+    "current source in arcanum-mana-review is legacy Ars system and must not be reintroduced"
+  ]
+}

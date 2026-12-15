@@ -1,0 +1,93 @@
+COMPATIBILIDADE DO FEIXE DO PORTAL — INSPEÇÃO ESTÁTICA
+Data: 27/10/2026
+Projeto: Aetherfall Expeditions 1.21.1-0.1.4
+
+Perfil consultado somente para leitura:
+C:\Users\Alan\curseforge\minecraft\Instances\Aetherfall 2.0 - Epic Fight (beta)
+
+ESCOPO E LIMITE DA VERIFICAÇÃO
+Foram inspecionados os fontes locais de Minecraft/NeoForge, o bytecode dos
+JARs efetivamente presentes no perfil e os arquivos do shader instalado.
+Nenhum adaptador Iris, alteração de configuração ou alteração do perfil foi
+feito nesta inspeção. O cliente não foi executado por esta verificação.
+A aparência, o alcance percebido e o bloom com o shader ativo ainda dependem
+de validação visual em execução; esta análise não comprova esse resultado.
+
+IRIS E BSL
+Iris instalado: iris-neoforge-1.8.14-beta.1+mc1.21.1.jar.
+config\iris.properties registra enableShaders=true e
+shaderPack=BSL_v10.1.1 + Clrwl_1.0.5.zip.
+
+A chamada estática de BeaconRenderer.renderBeaconBeam feita pelo renderer
+da entidade conserva a cadeia nativa:
+  BeaconRenderer.renderBeaconBeam
+  -> MultiBufferSource.getBuffer(RenderType.beaconBeam(texture, false/true))
+  -> RenderType.BEACON_BEAM com RENDERTYPE_BEACON_BEAM_SHADER
+  -> GameRenderer.getRendertypeBeaconBeamShader
+  -> Iris MixinGameRenderer.iris$overrideBeaconBeamShader
+  -> ShaderKey.BEACON
+  -> ProgramId.BeaconBeam, LightingModel.FULLBRIGHT.
+
+O hook específico de beacon do Iris não exige fase de block entity e não
+consulta isBlockEntities/isEntities para selecionar esse programa. O wrapper
+iris:entity marca o contexto da entidade, mas não converte o programa de
+beacon em gbuffers_entities. MixinBeaconRenderer apenas cancela o feixe na
+passagem de sombras; essa injeção também vale para a chamada estática.
+Não foi encontrada necessidade de wrapper/reflexão ou dependência adicional
+do Iris para encaminhar esse feixe ao programa correto.
+
+No shader ativo, shaders/program/gbuffers_beaconbeam.glsl aplica
+pow(albedo.rgb, vec3(2.2)) * 4.0. Há, portanto, tratamento HDR próprio para
+beacons no código do BSL. O halo final depende do pós-processamento e das
+opções do shader; não equivale a colocar blocos luminosos no mundo.
+
+ENTITYCULLING E DISTÂNCIA
+EntityCulling instalado: entityculling-neoforge-1.11.3-mc1.21.1.jar.
+NMSCullingHelper.getCullingBox(Entity) usa Entity.getBoundingBoxForCulling(),
+com uma exceção específica para armor stands marker. A caixa capturada não
+fica limitada à caixa física retornada por getBoundingBox().
+
+O PortalEntity 0.1.4 inclui o feixe na própria getBoundingBoxForCulling():
+1024 blocos acima da entrada exterior, com início 3,1 blocos acima da base;
+os retornos internos usam 12 blocos, com início a 2,5 blocos da base.
+O perfil tem hitboxLimit=50. CullTask marca a entidade como não ocultada
+quando qualquer dimensão dessa caixa supera o limite. Assim, o feixe
+exterior expandido não depende de manter o pequeno corpo do portal visível
+para passar por essa verificação de oclusão.
+
+Há alternativas específicas já oferecidas pelo EntityCulling, caso alguma
+validação futura demonstre necessidade: entityWhitelist aceita o ID
+aetherfall_expeditions:expedition_portal; a API pública também oferece
+EntityCullingModBase.instance.addDynamicEntityWhitelist(Function<Entity,Boolean>).
+Nenhuma dessas alternativas foi aplicada. Nenhuma opção global foi desligada.
+
+MoreCulling não foi encontrado entre os mods desse perfil.
+BetterFPSDist instalado: betterfpsdist-1.21.1-6.1.jar, affectEntities=true,
+verticalScaling=2.0 e horizontalScaling=1.1. Seu EntityRenderDistMixin calcula
+a distância ajustada e chama Entity.shouldRenderAtSqrDistance(), preservando
+o limite personalizado dessa entidade. O 0.1.4 usa alcance visual de 256
+blocos em distância horizontal; rastreamento do servidor e carregamento de
+chunks continuam sendo condições separadas para a entidade estar disponível.
+
+IDENTIFICAÇÃO DOS ARQUIVOS INSPECIONADOS — SHA-256
+mods\iris-neoforge-1.8.14-beta.1+mc1.21.1.jar
+60d5f8bf52f25e9986440f4a4270a6bd986d9cff994510e1108ac1547063b314
+
+mods\entityculling-neoforge-1.11.3-mc1.21.1.jar
+fa73ac70a3766568203b730a1573b4b54d88fb48dff4a33d8c4a80be9b8d17d5
+
+mods\betterfpsdist-1.21.1-6.1.jar
+0c9a93977f574563b3fa425a8ea934333ce8ae4e282771dd3bcd4248d56f1b03
+
+shaderpacks\BSL_v10.1.1 + Clrwl_1.0.5.zip
+470149b7ffa292a715abc27ecfdd3cffb6a4ccd4b69c221f82fe3ffd3a6bc3fa
+
+Arquivos do clone aetherfall-expeditions-beacon-signal:
+src\main\java\dev\aetherfall\expeditions\PortalEntity.java
+815875e16d9747cbd618a6189b6aab88124dfd0f7f24ba80c73560859234ee41
+
+src\main\java\dev\aetherfall\expeditions\client\ExpeditionPortalRenderer.java
+5f3e0a89fd07fd9439b4adb3d1cc516487ce27bb5bc51f64b386bc5e7a3eec38
+
+build\libs\aetherfall-expeditions-1.21.1-0.1.4.jar
+bd5997d89565643218a41441883ab4054158de1c6405e2ed8d89215ff4a00fd7

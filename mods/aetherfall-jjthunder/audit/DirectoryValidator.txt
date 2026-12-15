@@ -1,0 +1,9 @@
+Compiled from "SourceFile"
+public class net.minecraft.world.level.validation.DirectoryValidator {
+  private final java.nio.file.PathMatcher symlinkTargetAllowList;
+  public net.minecraft.world.level.validation.DirectoryValidator(java.nio.file.PathMatcher);
+  public void validateSymlink(java.nio.file.Path, java.util.List<net.minecraft.world.level.validation.ForbiddenSymlinkInfo>) throws java.io.IOException;
+  public java.util.List<net.minecraft.world.level.validation.ForbiddenSymlinkInfo> validateSymlink(java.nio.file.Path) throws java.io.IOException;
+  public java.util.List<net.minecraft.world.level.validation.ForbiddenSymlinkInfo> validateDirectory(java.nio.file.Path, boolean) throws java.io.IOException;
+  public void validateKnownDirectory(java.nio.file.Path, java.util.List<net.minecraft.world.level.validation.ForbiddenSymlinkInfo>) throws java.io.IOException;
+}

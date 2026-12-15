@@ -1,0 +1,219 @@
+{
+  "renderer": "Orthographic software rasterization of actual Bedrock cubes and UVs",
+  "cloth_texture": "D:\\ALTERAÇÕES DE MODS\\mine magic\\arcanum-irons-elemental-robes\\src\\main\\resources\\assets\\arcanum\\textures\\models\\armor\\elemental_tailoring.png",
+  "texture_size": [
+    96,
+    96
+  ],
+  "accessory_materials": {
+    "wool": {
+      "texture": "minecraft:textures/block/white_wool.png",
+      "tint": "FFFFFF",
+      "dyeable": true
+    },
+    "leather": {
+      "texture": "minecraft:textures/block/white_wool.png",
+      "tint": "63452F",
+      "dyeable": true
+    },
+    "leaves": {
+      "texture": "minecraft:textures/block/oak_leaves.png",
+      "tint": "669A45",
+      "dyeable": true
+    },
+    "petals": {
+      "texture": "minecraft:textures/block/white_wool.png",
+      "tint": "E9ADCA",
+      "dyeable": true
+    },
+    "netherwart": {
+      "texture": "minecraft:textures/block/nether_wart_stage2.png",
+      "tint": "FFFFFF",
+      "dyeable": false
+    },
+    "netherrack": {
+      "texture": "minecraft:textures/block/netherrack.png",
+      "tint": "FFFFFF",
+      "dyeable": false
+    },
+    "obsidian": {
+      "texture": "minecraft:textures/block/obsidian.png",
+      "tint": "FFFFFF",
+      "dyeable": false
+    },
+    "gold": {
+      "texture": "minecraft:textures/block/iron_block.png",
+      "tint": "E7C46B",
+      "dyeable": true
+    },
+    "bone": {
+      "texture": "minecraft:textures/block/bone_block_side.png",
+      "tint": "FFFFFF",
+      "dyeable": true
+    },
+    "crystal": {
+      "texture": "minecraft:textures/block/white_wool.png",
+      "tint": "9BCBDD",
+      "dyeable": true
+    },
+    "clock": {
+      "texture": "minecraft:textures/item/clock_00.png",
+      "tint": "FFFFFF",
+      "dyeable": false
+    },
+    "glass": {
+      "texture": "minecraft:textures/block/glass.png",
+      "tint": "B1DDE8",
+      "dyeable": true
+    },
+    "feather": {
+      "texture": "minecraft:textures/item/feather.png",
+      "tint": "FFFFFF",
+      "dyeable": true
+    },
+    "soul": {
+      "texture": "minecraft:textures/block/white_wool.png",
+      "tint": "91CCAC",
+      "dyeable": true
+    },
+    "squid": {
+      "texture": "minecraft:textures/block/white_wool.png",
+      "tint": "435B76",
+      "dyeable": true
+    },
+    "scroll": {
+      "texture": "minecraft:textures/block/white_wool.png",
+      "tint": "E8D9B4",
+      "dyeable": true
+    },
+    "dark": {
+      "texture": "minecraft:textures/block/white_wool.png",
+      "tint": "171821",
+      "dyeable": false
+    },
+    "violet": {
+      "texture": "minecraft:textures/block/white_wool.png",
+      "tint": "A48BCF",
+      "dyeable": true
+    },
+    "moss": {
+      "texture": "minecraft:textures/block/white_wool.png",
+      "tint": "738D54",
+      "dyeable": true
+    }
+  },
+  "accessory_bones": 181,
+  "accessory_tint": null,
+  "geometry": [
+    "assets/arcanum/geo/arcane_robe_armor.geo.json",
+    "assets/arcanum/geo/arcane_robe_hat.geo.json",
+    "assets/arcanum/geo/earth_robe_armor.geo.json",
+    "assets/arcanum/geo/earth_robe_hat.geo.json",
+    "assets/arcanum/geo/fire_robe_armor.geo.json",
+    "assets/arcanum/geo/fire_robe_hat.geo.json",
+    "assets/arcanum/geo/gravity_robe_armor.geo.json",
+    "assets/arcanum/geo/gravity_robe_hat.geo.json",
+    "assets/arcanum/geo/holy_robe_armor.geo.json",
+    "assets/arcanum/geo/holy_robe_hat.geo.json",
+    "assets/arcanum/geo/ice_robe_armor.geo.json",
+    "assets/arcanum/geo/ice_robe_hat.geo.json",
+    "assets/arcanum/geo/lightning_robe_armor.geo.json",
+    "assets/arcanum/geo/lightning_robe_hat.geo.json",
+    "assets/arcanum/geo/nature_robe_armor.geo.json",
+    "assets/arcanum/geo/nature_robe_hat.geo.json",
+    "assets/arcanum/geo/necromancy_robe_armor.geo.json",
+    "assets/arcanum/geo/necromancy_robe_hat.geo.json",
+    "assets/arcanum/geo/summoning_robe_armor.geo.json",
+    "assets/arcanum/geo/summoning_robe_hat.geo.json",
+    "assets/arcanum/geo/time_robe_armor.geo.json",
+    "assets/arcanum/geo/time_robe_hat.geo.json",
+    "assets/arcanum/geo/void_robe_armor.geo.json",
+    "assets/arcanum/geo/void_robe_hat.geo.json",
+    "assets/arcanum/geo/water_robe_armor.geo.json",
+    "assets/arcanum/geo/water_robe_hat.geo.json",
+    "assets/arcanum/geo/wind_robe_armor.geo.json",
+    "assets/arcanum/geo/wind_robe_hat.geo.json"
+  ],
+  "notes": [
+    "Full armor outfit shown, body helmet/hood hidden in favor of equipped hat.",
+    "A full neutral block mannequin is included under the equipped armor.",
+    "Nearest-neighbor texture sampling; simple orthographic shading.",
+    "Accessory UVs use external Minecraft textures with the runtime material tint; a custom dye replaces the default tint on dyeable materials.",
+    "The shipped local tailoring atlas supplies all elemental cloth and native trim faces.",
+    "Front, three-quarter and back views use the same real equipped geometry, without added illustration or post-painted ornaments.",
+    "UV atlas previews show the shipped texture with cloth/detail region tint modulation; exported only as inspection images.",
+    "Actual game lighting and player animation may differ."
+  ],
+  "schools": {
+    "arcane": {
+      "label": "Arcano",
+      "cloth_tint": "#7047AE",
+      "detail_tint": "#D3AE67"
+    },
+    "earth": {
+      "label": "Terra",
+      "cloth_tint": "#916548",
+      "detail_tint": "#738D54"
+    },
+    "fire": {
+      "label": "Fogo",
+      "cloth_tint": "#81384B",
+      "detail_tint": "#F2B255"
+    },
+    "gravity": {
+      "label": "Gravidade",
+      "cloth_tint": "#503879",
+      "detail_tint": "#C7ADD9"
+    },
+    "holy": {
+      "label": "Sagrado",
+      "cloth_tint": "#ECE6CD",
+      "detail_tint": "#F2CD66"
+    },
+    "ice": {
+      "label": "Gelo",
+      "cloth_tint": "#8AD7E3",
+      "detail_tint": "#E5F8FF"
+    },
+    "lightning": {
+      "label": "Raio",
+      "cloth_tint": "#243C69",
+      "detail_tint": "#E8BC49"
+    },
+    "nature": {
+      "label": "Natureza",
+      "cloth_tint": "#71A349",
+      "detail_tint": "#D7D2AA"
+    },
+    "necromancy": {
+      "label": "Necromancia",
+      "cloth_tint": "#29262D",
+      "detail_tint": "#D8CEB5"
+    },
+    "summoning": {
+      "label": "Invocação",
+      "cloth_tint": "#3A8A80",
+      "detail_tint": "#EDD2A7"
+    },
+    "time": {
+      "label": "Tempo",
+      "cloth_tint": "#CC9158",
+      "detail_tint": "#EAD293"
+    },
+    "void": {
+      "label": "Vazio",
+      "cloth_tint": "#201A2B",
+      "detail_tint": "#A677B4"
+    },
+    "water": {
+      "label": "Água",
+      "cloth_tint": "#326ABA",
+      "detail_tint": "#82C8E5"
+    },
+    "wind": {
+      "label": "Vento",
+      "cloth_tint": "#C9D6DB",
+      "detail_tint": "#809FAF"
+    }
+  }
+}

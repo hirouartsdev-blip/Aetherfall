@@ -1,0 +1,18 @@
+Aetherfall Pack Fixes is a compatibility add-on prepared for Alan's local Aetherfall instance.
+
+Patched animation resources originate from Choup's Drakvyrn Mod v3.0.4
+(embedded mod version 3.0.3). Only invalid animation channels were restored
+from the same installed mod's darkyrn.animation.json; valid variant channels
+remain unchanged. Original animation/model authors retain their rights.
+
+The Antique Atlas savana texture-set alias copies the native savanna texture-set
+definition from Antique Atlas 8.0.1. Original textures are not included.
+
+The Integrated Dungeons Arise 2.1.3 map trade data retains its existing trades
+and changes only invalid map decoration identifiers. Vital Delight 4.0.0's
+tea recipe changes the incorrect ingredient namespace to the native Vital Herbs
+7.0.0 item and adds conditions for its required recipe mods.
+
+No third-party mod JARs are bundled in this add-on. Original authors retain
+the rights and license terms for their resource data. Java compatibility/cache
+code and the local validation harness were created for this add-on.

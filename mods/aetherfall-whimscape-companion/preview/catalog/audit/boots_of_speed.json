@@ -1,0 +1,45 @@
+{
+  "name": "boots_of_speed",
+  "sourceJar": "C:\\Users\\Alan\\curseforge\\minecraft\\Instances\\Aetherfall 2.0\\mods\\irons_spellbooks-1.21.1-3.16.3.jar",
+  "model": "assets/irons_spellbooks/geo/boots_of_speed.geo.json",
+  "texture": "assets/irons_spellbooks/textures/models/armor/boots_of_speed.png",
+  "modelPath": "assets/irons_spellbooks/geo/boots_of_speed.geo.json",
+  "texturePath": "assets/irons_spellbooks/textures/models/armor/boots_of_speed.png",
+  "logicalAtlasSize": [
+    48,
+    48
+  ],
+  "pngSize": [
+    48,
+    48
+  ],
+  "bones": 14,
+  "cubes": 6,
+  "faces": 36,
+  "modelSha256": "2a7aee3fa509fba811b96ed5ebd5c98408bc5e885d9a723b50701eeb5ca89438",
+  "textureSha256": "250f4577b0722ce6c9b17bb796f0b37cc78fad44cc1f87dca529ee21ad1a8d23",
+  "dyeBones": [],
+  "defaultDye": null,
+  "activeRoots": [
+    "armorRightBoot",
+    "armorLeftBoot"
+  ],
+  "cape": null,
+  "capeIncludedInModelPreview": false,
+  "alphaHistogram": {
+    "0": 1674,
+    "255": 630
+  },
+  "protection": {
+    "rule": "Keep original transparent texels transparent. Component rectangles are guides, not masks; preserve listed pixels, not all pixels inside the rectangles.",
+    "scope": "Front-facing head quads overlapping the neutral wearer head region. No claim of animated occlusion parity.",
+    "nativePngSize": [
+      48,
+      48
+    ],
+    "protectedPixelCount": 0,
+    "protectedPixelsXY": [],
+    "headFrontFaces": []
+  },
+  "runtimeTest": false
+}

@@ -1,0 +1,221 @@
+﻿id;ativa_perfil;nivel_max_configurado;custo_atual;custo_proposto;tipo;inicial;por_pulso;intervalo_ticks;por_segundo_20tps;justificativa;fonte
+arcane_ward:mana_transfer;True;1;0;0;CONTINUOUS;0;0;10;0;Sem taxa adicional de conjuração: transfere saldo pessoal real, até 20 por pulso, limitado pelo espaço no altar.;audit/runtime-spells-baseline.json
+chronomancy:accelerated_zone;True;5;150;20;LONG;20;;;;"Zona acelera inimigos mas aumenta dano recebido e causa dano nas bordas; combina risco e área.";audit/runtime-spells-baseline.json
+chronomancy:backtrack;True;5;40;10;INSTANT;10;;;;"Retorno a posição anterior oferece evasão; menor alcance de utilidade que parada global.";audit/runtime-spells-baseline.json
+chronomancy:borrowed_future;True;5;300;20;LONG;20;;;;Benefício emprestado antecipa poder com consequência nativa posterior preservada.;audit/runtime-spells-baseline.json
+chronomancy:chrono_double;True;1;500;20;LONG;20;;;;Duplo temporal multiplica presença ou ações persistentes, com custo de invocação forte.;audit/runtime-spells-baseline.json
+chronomancy:rewind;True;3;180;20;INSTANT;20;;;;Rebobina condições anteriores com forte utilidade de sobrevivência e recuperação.;audit/runtime-spells-baseline.json
+chronomancy:rift;True;1;80;20;INSTANT;20;;;;Fenda temporal produz efeito de área ou deslocamento prolongado.;audit/runtime-spells-baseline.json
+chronomancy:sands_of_time;True;5;6;2;CONTINUOUS;0;2;10;4;"Canal causa dano crescente e estase ao completar; paga por pulso e recompensa manutenção.";audit/runtime-spells-baseline.json
+chronomancy:temporal_stasis_beam;True;5;100;20;INSTANT;20;;;;"Feixe de estase é INSTANT no addon instalado; custo único pelo controle, sem supor canalização pelo nome.";audit/runtime-spells-baseline.json
+chronomancy:the_world_stop;True;1;1200;50;LONG;50;;;;"Parada global começa com seis segundos e escala com poder; domina o campo inteiro e custa o teto.";audit/runtime-spells-baseline.json
+chronomancy:time_dilation_field;True;5;150;20;LONG;20;;;;Campo desacelera inimigos e controla uma região durante a duração.;audit/runtime-spells-baseline.json
+chronomancy:time_piercing_needle;True;5;25;5;INSTANT;5;;;;"Agulha temporal dirigida; custo considera penetração sem igualar parada global.";audit/runtime-spells-baseline.json
+chronomancy:time_walk;True;5;40;10;INSTANT;10;;;;Caminhada temporal reposiciona com utilidade de sobrevivência, acima de salto comum.;audit/runtime-spells-baseline.json
+crystal_chronicles:prismatic_portal;True;1;150;20;LONG;20;;;;"Portal de deslocamento com utilidade logística; custo superior a um salto curto.";audit/runtime-spells-baseline.json
+irons_spellbooks:abyssal_shroud;True;3;300;20;INSTANT;20;;;;Manto defensivo excepcional altera a sobrevivência durante a duração.;audit/runtime-spells-baseline.json
+irons_spellbooks:acid_orb;True;8;40;10;LONG;10;;;;"Orbe ácido aplica dano e área debilitante; preço inclui o efeito posterior.";audit/runtime-spells-baseline.json
+irons_spellbooks:acupuncture;True;10;25;10;INSTANT;10;;;;"Rajada de perfurações de sangue sobre o alvo; valoriza o conjunto de acertos.";audit/runtime-spells-baseline.json
+irons_spellbooks:angel_wing;True;5;80;20;INSTANT;20;;;;Voo e mobilidade aérea alteram exploração e segurança durante a duração.;audit/runtime-spells-baseline.json
+irons_spellbooks:arcane_shackle;True;8;40;10;LONG;10;;;;Prende um alvo a uma área, restringindo suas ações durante a duração.;audit/runtime-spells-baseline.json
+irons_spellbooks:arrow_volley;True;6;40;20;LONG;20;;;;Múltiplas fileiras de flechas cobrem uma área e somam grande quantidade de acertos.;audit/runtime-spells-baseline.json
+irons_spellbooks:ascension;True;10;50;10;INSTANT;10;;;;"Ascensão combina impulso e dano; vantagem ofensiva e de mobilidade.";audit/runtime-spells-baseline.json
+irons_spellbooks:ball_lightning;True;10;20;10;INSTANT;10;;;;Esfera elétrica continua ameaçando a região após o lançamento.;audit/runtime-spells-baseline.json
+irons_spellbooks:black_hole;True;6;300;50;LONG;50;;;;Grande concentração de dano e atração em área, efeito excepcional de controle do campo.;audit/runtime-spells-baseline.json
+irons_spellbooks:blaze_storm;True;10;5;3;CONTINUOUS;0;3;10;6;"Projéteis repetidos durante a manutenção; taxa por pulso corresponde à chuva de fogo.";audit/runtime-spells-baseline.json
+irons_spellbooks:blessing_of_life;True;10;10;5;LONG;5;;;;"Cura sagrada direcionada em conjuração LONG, sem a abrangência do círculo de cura; preço reduzido para suporte pontual.";audit/runtime-spells-baseline.json
+irons_spellbooks:blight;True;8;60;10;LONG;10;;;;"Praga prolongada enfraquece o alvo; custo inclui intensidade e duração.";audit/runtime-spells-baseline.json
+irons_spellbooks:blizzard;True;8;40;20;LONG;20;;;;Nevasca mantém dano e controle em área ao longo da duração.;audit/runtime-spells-baseline.json
+irons_spellbooks:blood_needles;True;10;25;5;INSTANT;5;;;;"Múltiplas agulhas de dano direto; quantidade cresce com o nível.";audit/runtime-spells-baseline.json
+irons_spellbooks:blood_slash;True;5;25;3;INSTANT;3;;;;Corte frontal simples com alcance limitado, permite alternar com arma.;audit/runtime-spells-baseline.json
+irons_spellbooks:blood_step;True;5;30;5;INSTANT;5;;;;"Reposicionamento curto de sangue; cobra utilidade de escapar sem preço de portal.";audit/runtime-spells-baseline.json
+irons_spellbooks:burning_dash;True;10;20;5;INSTANT;5;;;;Investida causa dano durante deslocamento, mais útil que movimento isolado.;audit/runtime-spells-baseline.json
+irons_spellbooks:chain_creeper;True;6;40;20;LONG;20;;;;"Sequência de explosões amplia cobertura e dano total; custo avalia todos os projéteis.";audit/runtime-spells-baseline.json
+irons_spellbooks:chain_lightning;True;10;25;20;INSTANT;20;;;;"Raio salta entre inimigos; custo acompanha dano acumulado e cobertura.";audit/runtime-spells-baseline.json
+irons_spellbooks:charge;True;3;50;5;INSTANT;5;;;;"Carga elétrica temporária prepara ações posteriores; custo moderado pela duração.";audit/runtime-spells-baseline.json
+irons_spellbooks:cleanse;True;1;100;5;LONG;5;;;;"Remove efeitos negativos em área delimitada; utilidade reativa sem dano direto.";audit/runtime-spells-baseline.json
+irons_spellbooks:cloud_of_regeneration;False;5;10;2;CONTINUOUS;0;2;10;4;"Cura recorrente sustentada; preço por pulso limita manutenção indefinida do grupo.";audit/runtime-spells-baseline.json
+irons_spellbooks:cone_of_cold;True;10;5;2;CONTINUOUS;0;2;10;4;"Cone sustentado combina dano e controle de gelo; cobra enquanto for mantido.";audit/runtime-spells-baseline.json
+irons_spellbooks:counterspell;True;1;50;5;INSTANT;5;;;;"Interrompe uma ação inimiga; custo moderado para premiar reação precisa.";audit/runtime-spells-baseline.json
+irons_spellbooks:devour;True;10;25;10;INSTANT;10;;;;"Mordida causa dano e aumenta vida máxima ao matar; o ganho persistente justifica custo acima de corte simples.";audit/runtime-spells-baseline.json
+irons_spellbooks:divine_smite;True;5;30;10;LONG;10;;;;"Golpe sagrado forte para um confronto próximo; impacto pontual elevado.";audit/runtime-spells-baseline.json
+irons_spellbooks:dragon_breath;True;10;5;3;CONTINUOUS;0;3;10;6;"Sopro sustentado distribui dano em área; cobra por cada pulso durante a canalização.";audit/runtime-spells-baseline.json
+irons_spellbooks:earthquake;True;10;50;20;LONG;20;;;;Terremoto atinge área extensa em múltiplos momentos, com impacto no controle de grupo.;audit/runtime-spells-baseline.json
+irons_spellbooks:echoing_strikes;True;5;50;10;INSTANT;10;;;;"Benefício ofensivo nas ações seguintes; cobra pela duração e pelos ataques ampliados.";audit/runtime-spells-baseline.json
+irons_spellbooks:eldritch_blast;True;5;90;10;INSTANT;10;;;;"Disparo eldritch de alto dano concentrado; acima de projéteis iniciais.";audit/runtime-spells-baseline.json
+irons_spellbooks:electrocute;True;10;3;2;CONTINUOUS;0;2;10;4;"Dano elétrico sustentado a cada pulso; duração de uso determina a despesa.";audit/runtime-spells-baseline.json
+irons_spellbooks:evasion;True;5;40;10;INSTANT;10;;;;"Defesa temporária permite evitar dano; preço considera a janela de proteção.";audit/runtime-spells-baseline.json
+irons_spellbooks:fang_strike;True;10;30;3;LONG;3;;;;"Presas atingem uma faixa delimitada; ataque direto de pequena escala.";audit/runtime-spells-baseline.json
+irons_spellbooks:fang_swirl;True;8;55;10;LONG;10;;;;Presas cobrem o entorno do conjurador, remunerando o alcance em vários alvos.;audit/runtime-spells-baseline.json
+irons_spellbooks:fang_ward;True;8;45;10;LONG;10;;;;Defesa de presas cobre a proximidade do conjurador e pode atingir vários inimigos.;audit/runtime-spells-baseline.json
+irons_spellbooks:fire_arrow;True;10;40;3;LONG;3;;;;"Flecha incendiária combina disparo direcionado e fogo; pequena escala.";audit/runtime-spells-baseline.json
+irons_spellbooks:fire_breath;True;10;5;2;CONTINUOUS;0;2;10;4;"Sopro curto de dano repetido; cobra cada pulso mantido em vez de uma taxa única.";audit/runtime-spells-baseline.json
+irons_spellbooks:fireball;True;5;60;10;LONG;10;;;;"Explosão com raio e dano escaláveis; preço considera área e destruição nativa.";audit/runtime-spells-baseline.json
+irons_spellbooks:firebolt;True;10;10;2;INSTANT;2;;;;"Disparo de fogo simples de pequena escala; opção inicial econômica.";audit/runtime-spells-baseline.json
+irons_spellbooks:firecracker;True;10;20;2;INSTANT;2;;;;"Pequena explosão ou distração; ferramenta ofensiva leve, sem campo persistente.";audit/runtime-spells-baseline.json
+irons_spellbooks:firefly_swarm;True;10;40;10;LONG;10;;;;"Enxame causa vários acertos ou pressão persistente; remunera a sequência.";audit/runtime-spells-baseline.json
+irons_spellbooks:flaming_barrage;True;5;80;20;INSTANT;20;;;;"Barragem soma múltiplos projéteis; cobra a sequência completa de dano.";audit/runtime-spells-baseline.json
+irons_spellbooks:flaming_strike;True;5;30;5;LONG;5;;;;"Golpe de fogo voltado ao combate próximo; custo menor pela exposição do usuário.";audit/runtime-spells-baseline.json
+irons_spellbooks:fortify;True;10;80;10;LONG;10;;;;"Concede absorção em área, podendo proteger vários aliados; custo acima de um escudo individual.";audit/runtime-spells-baseline.json
+irons_spellbooks:frost_step;True;8;15;5;INSTANT;5;;;;"Reposicionamento com efeito de gelo; vantagem defensiva de curta distância.";audit/runtime-spells-baseline.json
+irons_spellbooks:frostbite;True;5;80;5;INSTANT;5;;;;Debilitação de gelo com dano ou duração, acima do projétil de menor escala.;audit/runtime-spells-baseline.json
+irons_spellbooks:frostwave;True;8;50;10;LONG;10;;;;Onda de gelo afeta uma faixa ampla e controla vários inimigos.;audit/runtime-spells-baseline.json
+irons_spellbooks:gluttony;True;5;35;5;INSTANT;5;;;;"Converte alimento em mana durante um efeito temporário. Desabilitada por política até definição adicional para bônus por comer; custo proposto só para revisão.";audit/runtime-spells-baseline.json
+irons_spellbooks:gravity_fissure;True;5;150;20;LONG;20;;;;Fissura combina dano e deslocamento de múltiplos alvos em uma linha ou área.;audit/runtime-spells-baseline.json
+irons_spellbooks:greater_heal;True;1;100;20;LONG;20;;;;"Restauração imediata expressiva pode reverter combate; custo acima da cura básica.";audit/runtime-spells-baseline.json
+irons_spellbooks:guiding_bolt;True;10;20;5;INSTANT;5;;;;"Projétil sagrado com benefício de marcação ou direcionamento; impacto localizado.";audit/runtime-spells-baseline.json
+irons_spellbooks:gust;True;10;30;3;LONG;3;;;;"Empurrão de curta duração; cobra controle momentâneo, não dano persistente.";audit/runtime-spells-baseline.json
+irons_spellbooks:haste;True;4;50;10;LONG;10;;;;"Aceleração temporária aumenta produtividade e combate; preço considera toda a duração.";audit/runtime-spells-baseline.json
+irons_spellbooks:heal;True;8;30;5;INSTANT;5;;;;"Cura direta simples; permite recuperar vida sem a abrangência da grande cura.";audit/runtime-spells-baseline.json
+irons_spellbooks:healing_circle;True;10;40;20;LONG;20;;;;Círculo de cura persistente pode beneficiar vários aliados ao longo do tempo.;audit/runtime-spells-baseline.json
+irons_spellbooks:heartstop;True;5;100;20;INSTANT;20;;;;"Efeito de sangue defensivo/ofensivo com duração; custo inclui a vantagem mantida após a conjuração.";audit/runtime-spells-baseline.json
+irons_spellbooks:heat_surge;True;6;50;10;LONG;10;;;;"Surto em área aplica rend durante uma duração, aumentando dano posterior; controle do preço pela área e intensidade.";audit/runtime-spells-baseline.json
+irons_spellbooks:ice_block;True;6;40;10;LONG;10;;;;Proteção de gelo oferece janela defensiva forte, acima de ataque básico.;audit/runtime-spells-baseline.json
+irons_spellbooks:ice_spikes;True;10;30;10;INSTANT;10;;;;"Espinhos de gelo cobrem uma área; potencial de múltiplos acertos eleva o preço.";audit/runtime-spells-baseline.json
+irons_spellbooks:ice_tomb;True;8;30;10;INSTANT;10;;;;"Protege e aprisiona o próprio usuário em gelo enquanto cura; preço considera sobrevivência e imobilidade própria.";audit/runtime-spells-baseline.json
+irons_spellbooks:icicle;True;10;10;2;INSTANT;2;;;;Projétil de gelo direto, econômico para uso pontual.;audit/runtime-spells-baseline.json
+irons_spellbooks:invisibility;True;6;35;10;LONG;10;;;;"Ocultação prolongada facilita infiltração e evasão; não deve ter preço de disparo básico.";audit/runtime-spells-baseline.json
+irons_spellbooks:lightning_bolt;True;10;75;10;INSTANT;10;;;;Descarga dirigida de alto impacto, acima de um disparo básico.;audit/runtime-spells-baseline.json
+irons_spellbooks:lightning_lance;True;10;50;10;LONG;10;;;;Lança elétrica concentra dano e penetração em uma direção.;audit/runtime-spells-baseline.json
+irons_spellbooks:lob_creeper;True;10;20;10;INSTANT;10;;;;"Explosivo lançado com dano de área; custo superior à magia de alvo único.";audit/runtime-spells-baseline.json
+irons_spellbooks:magic_arrow;True;10;40;2;LONG;2;;;;"Projétil básico de alvo único; opção econômica para ataques ocasionais.";audit/runtime-spells-baseline.json
+irons_spellbooks:magic_missile;True;10;10;3;INSTANT;3;;;;Projétil mágico com direcionamento e acerto consistente, acima da flecha básica.;audit/runtime-spells-baseline.json
+irons_spellbooks:magma_bomb;True;8;30;20;LONG;20;;;;Bomba de magma agrega explosão e ameaça de área após o lançamento.;audit/runtime-spells-baseline.json
+irons_spellbooks:oakskin;True;8;25;10;INSTANT;10;;;;Defesa corporal temporária permanece útil durante vários ataques recebidos.;audit/runtime-spells-baseline.json
+irons_spellbooks:planar_sight;True;3;150;5;INSTANT;5;;;;Visão especial oferece informação e exploração sem dano direto.;audit/runtime-spells-baseline.json
+irons_spellbooks:pocket_dimension;True;1;300;50;LONG;50;;;;Acesso a dimensão própria fornece logística e segurança excepcionais.;audit/runtime-spells-baseline.json
+irons_spellbooks:poison_arrow;True;10;40;3;LONG;3;;;;"Projétil venenoso localizado com dano posterior; intermediário entre ataque básico e área.";audit/runtime-spells-baseline.json
+irons_spellbooks:poison_breath;True;10;5;2;CONTINUOUS;0;2;10;4;"Sopro sustentado cobre alvos próximos com veneno; cobra cada pulso.";audit/runtime-spells-baseline.json
+irons_spellbooks:poison_splash;True;10;40;5;LONG;5;;;;"Salpico atinge uma pequena área; menor custo que grandes campos persistentes.";audit/runtime-spells-baseline.json
+irons_spellbooks:portal;True;3;200;20;INSTANT;20;;;;"Conexão persistente entre pontos com utilidade para o grupo; custo único significativo.";audit/runtime-spells-baseline.json
+irons_spellbooks:raise_dead;True;6;50;20;LONG;20;;;;"Invocação mantém aliados atacando após a conjuração; preço inclui ação persistente.";audit/runtime-spells-baseline.json
+irons_spellbooks:raise_hell;True;5;90;50;LONG;50;;;;"Ataque de grande escala com forte impacto persistente; uso excepcional e caro.";audit/runtime-spells-baseline.json
+irons_spellbooks:ray_of_frost;True;5;25;3;INSTANT;3;;;;"Feixe de gelo direcionado; custo distingue controle e alcance do projétil simples.";audit/runtime-spells-baseline.json
+irons_spellbooks:ray_of_siphoning;True;10;8;2;CONTINUOUS;0;2;10;4;"Raio sustentado causa dano e drena vida; cobrança por pulso acompanha o tempo mantido.";audit/runtime-spells-baseline.json
+irons_spellbooks:recall;True;1;100;10;LONG;10;;;;"Retorno a um ponto vinculado pode evitar trajetos e riscos; preço acima do teleporte curto.";audit/runtime-spells-baseline.json
+irons_spellbooks:root;True;10;45;5;LONG;5;;;;"Enraizamento restringe movimento de um alvo; recompensa o uso tático preciso.";audit/runtime-spells-baseline.json
+irons_spellbooks:sacrifice;True;5;25;10;INSTANT;10;;;;"Conversão de sacrifício com utilidade de combate; mantém custos e riscos nativos separados da mana.";audit/runtime-spells-baseline.json
+irons_spellbooks:scapegoat;True;3;30;10;INSTANT;10;;;;Proteção por substituição ou distração oferece saída tática além do dano básico.;audit/runtime-spells-baseline.json
+irons_spellbooks:scorch;True;10;50;5;LONG;5;;;;Ataque de queimadura localizado, entre projétil básico e grande explosão.;audit/runtime-spells-baseline.json
+irons_spellbooks:sculk_tentacles;True;4;150;20;LONG;20;;;;Tentáculos persistentes cobrem uma região e pressionam múltiplos alvos.;audit/runtime-spells-baseline.json
+irons_spellbooks:shadow_slash;True;5;30;5;INSTANT;5;;;;"Corte ofensivo de sombra com alcance restrito; mantém alternativa acessível ao combate armado.";audit/runtime-spells-baseline.json
+irons_spellbooks:shield;True;10;35;5;INSTANT;5;;;;Proteção frontal exige posicionamento, oferecendo defesa econômica e localizada.;audit/runtime-spells-baseline.json
+irons_spellbooks:shockwave;True;8;70;10;LONG;10;;;;Onda elétrica afeta múltiplos alvos próximos e abre espaço defensivo.;audit/runtime-spells-baseline.json
+irons_spellbooks:slow;True;4;50;5;LONG;5;;;;Redução temporária de movimento facilita controle do alvo sem grande dano direto.;audit/runtime-spells-baseline.json
+irons_spellbooks:snowball;True;5;40;5;LONG;5;;;;"Bola de neve cria efeito de área com raio e duração próprios; custa mais que um projétil básico de dano.";audit/runtime-spells-baseline.json
+irons_spellbooks:sonic_boom;True;3;110;20;LONG;20;;;;"Ataque sônico de forte alcance e penetração; custo de magia forte.";audit/runtime-spells-baseline.json
+irons_spellbooks:spectral_hammer;True;5;15;5;INSTANT;5;;;;"Ferramenta de mineração em volume a até 16 blocos; substitui trabalho com ferramentas, sem ser golpe de combate.";audit/runtime-spells-baseline.json
+irons_spellbooks:spider_aspect;True;8;35;10;INSTANT;10;;;;"Efeito duradouro aumenta dano contra alvos envenenados; cobra a janela ofensiva e sinergia de veneno.";audit/runtime-spells-baseline.json
+irons_spellbooks:starfall;True;10;5;3;CONTINUOUS;0;3;10;6;"Chuva sustentada de projéteis sobre área; preço por pulso evita pagar só a abertura.";audit/runtime-spells-baseline.json
+irons_spellbooks:stomp;True;5;50;5;LONG;5;;;;"Impacto próximo exige exposição; dano e controle concentrados ao redor do usuário.";audit/runtime-spells-baseline.json
+irons_spellbooks:summon_ender_chest;True;1;25;5;INSTANT;5;;;;"Acesso remoto ao inventário; utilidade logística sem dano ou controle de grupo.";audit/runtime-spells-baseline.json
+irons_spellbooks:summon_horse;True;5;50;10;LONG;10;;;;"Montaria invocada mantém mobilidade após o lançamento; custo único pela persistência.";audit/runtime-spells-baseline.json
+irons_spellbooks:summon_polar_bear;True;10;50;20;LONG;20;;;;"Invocação de combatente persistente; custo contempla duração e dano autônomo.";audit/runtime-spells-baseline.json
+irons_spellbooks:summon_swords;True;5;80;20;LONG;20;;;;"Armas invocadas produzem dano adicional persistente; custo inclui autonomia após conjurar.";audit/runtime-spells-baseline.json
+irons_spellbooks:summon_vex;True;5;50;20;LONG;20;;;;"Invoca combatentes autônomos que continuam atacando; inclui duração e quantidade.";audit/runtime-spells-baseline.json
+irons_spellbooks:sunbeam;True;10;40;20;INSTANT;20;;;;Feixe sagrado concentrado com alto impacto sobre alvos na linha.;audit/runtime-spells-baseline.json
+irons_spellbooks:telekinesis;True;5;25;2;CONTINUOUS;0;2;10;4;"Manipulação sustentada mantém um alvo sob controle; cobra pelo tempo ativo.";audit/runtime-spells-baseline.json
+irons_spellbooks:teleport;True;5;20;5;INSTANT;5;;;;"Teleporte de curto alcance para reposicionar; não equivale a portal duradouro.";audit/runtime-spells-baseline.json
+irons_spellbooks:throw;True;5;10;5;LONG;5;;;;Arremesso reposiciona um alvo, combinando controle e oportunidade de dano ambiental.;audit/runtime-spells-baseline.json
+irons_spellbooks:thunderstorm;True;8;70;20;LONG;20;;;;Tempestade persistente produz descargas repetidas sobre área.;audit/runtime-spells-baseline.json
+irons_spellbooks:touch_dig;True;3;15;3;INSTANT;3;;;;"Mineração ao toque economiza ferramentas e tempo; utilidade localizada, sem grande área ofensiva.";audit/runtime-spells-baseline.json
+irons_spellbooks:volt_strike;True;10;30;5;INSTANT;5;;;;Golpe elétrico pontual, acessível sem equiparar-se à tempestade.;audit/runtime-spells-baseline.json
+irons_spellbooks:wall_of_fire;True;5;30;20;INSTANT;20;;;;"Parede persistente bloqueia rotas e aplica dano; custo inclui duração e extensão.";audit/runtime-spells-baseline.json
+irons_spellbooks:wisp;True;10;15;10;LONG;10;;;;"Entidade ou projétil sagrado com ação após conjurar; paga a utilidade prolongada.";audit/runtime-spells-baseline.json
+irons_spellbooks:wither_skull;True;10;20;10;INSTANT;10;;;;Projétil explosivo com efeito de wither, mais impacto que disparo básico.;audit/runtime-spells-baseline.json
+irons_spellbooks:wololo;True;1;10;5;LONG;5;;;;"Transformação utilitária especializada; preço baixo sem torná-la ação gratuita.";audit/runtime-spells-baseline.json
+ironsable:downburst;True;6;50;20;LONG;20;;;;"Coluna de impacto desloca estruturas em área e altura; grande vantagem de controle físico.";audit/runtime-spells-baseline.json
+ironsable:elastic_tether;True;6;22;10;INSTANT;10;;;;Liga dois pontos por oito segundos, permitindo manobras físicas e controle temporário.;audit/runtime-spells-baseline.json
+ironsable:gyroscopic_spin;True;6;30;2;CONTINUOUS;0;2;10;4;"Torque sustentado acelera estrutura até um limite; despesa acompanha o tempo de giro.";audit/runtime-spells-baseline.json
+ironsable:kinetic_barrier;True;6;50;3;CONTINUOUS;0;3;10;6;"Barreira cinética é CONTINUOUS: envolve estrutura e repele outras enquanto mantida; preço por pulso.";audit/runtime-spells-baseline.json
+ironsable:maelstrom;True;8;35;10;INSTANT;10;;;;"Maelstrom é INSTANT no addon instalado; aplica atração a entidades e estruturas, com custo único.";audit/runtime-spells-baseline.json
+ironsable:puppet_chains;True;5;50;2;CONTINUOUS;0;2;10;4;"Correntes sustentam captura com duração máxima por nível; cobra manutenção efetiva.";audit/runtime-spells-baseline.json
+ironsable:stasis_lock;True;6;45;2;CONTINUOUS;0;2;10;4;"Freio contínuo remove velocidade linear e angular de estruturas; paga manutenção por pulso.";audit/runtime-spells-baseline.json
+ironsable:tempests_grasp;True;6;60;2;CONTINUOUS;0;2;10;4;"Captura sustentada de criatura ou estrutura aplica atração; paga cada pulso mantido.";audit/runtime-spells-baseline.json
+iss_sable_additions:arcane_burner;True;5;40;10;INSTANT;10;;;;"Queimador é INSTANT e grava força/duração; custo único por impulso persistente, sem falsa taxa de canalização.";audit/runtime-spells-baseline.json
+iss_sable_additions:ascension_current;True;5;6;2;CONTINUOUS;0;2;10;4;"Elevação sustentada da embarcação controla movimento vertical; paga por pulso ativo.";audit/runtime-spells-baseline.json
+iss_sable_additions:boarding_wind;True;3;60;10;LONG;10;;;;Abordagem desloca usuário entre estruturas, com utilidade tática e logística.;audit/runtime-spells-baseline.json
+iss_sable_additions:descent_current;True;1;20;5;INSTANT;5;;;;Descida ou interrupção de elevação é ferramenta breve de controle e segurança.;audit/runtime-spells-baseline.json
+iss_sable_additions:featherweight;True;3;85;10;LONG;10;;;;Altera peso efetivo da embarcação durante a duração, facilitando manobras físicas.;audit/runtime-spells-baseline.json
+iss_sable_additions:flame_jet;True;5;5;2;CONTINUOUS;0;2;10;4;"Jato sustentado aplica força à estrutura e efeitos de fogo; cobra manutenção.";audit/runtime-spells-baseline.json
+iss_sable_additions:gyroscopic_balance;True;5;10;5;INSTANT;5;;;;Estabilização INSTANT da orientação da embarcação tem utilidade de navegação, sem dano ou grande área ofensiva.;audit/runtime-spells-baseline.json
+iss_sable_additions:phantom_vessel;True;3;110;20;LONG;20;;;;Estado fantasma da embarcação oferece segurança e acesso incomuns durante a duração.;audit/runtime-spells-baseline.json
+iss_sable_additions:sailing_wind;True;5;30;10;INSTANT;10;;;;Vento de navegação fornece impulso persistente sem manutenção contínua.;audit/runtime-spells-baseline.json
+iss_sable_additions:veil_of_air;True;3;140;20;LONG;20;;;;Véu defensivo envolve a embarcação e protege uma região durante a duração.;audit/runtime-spells-baseline.json
+iss_sable_additions:wind_draft;True;5;3;2;CONTINUOUS;0;2;10;4;Corrente de vento sustentada impulsiona uma estrutura durante a canalização.;audit/runtime-spells-baseline.json
+somakespells:abyssal_burn;True;10;50;20;LONG;20;;;;Queimadura abissal mantém dano ou debilitação de grande impacto.;audit/runtime-spells-baseline.json
+somakespells:abyssal_orbs;True;8;30;20;LONG;20;;;;Orbes abissais mantêm ameaça múltipla de alto impacto após conjurar.;audit/runtime-spells-baseline.json
+somakespells:apocalyptic_burst;True;10;100;50;LONG;50;;;;"Explosão apocalíptica cobre grande área e dano; teto reservado a efeito excepcional.";audit/runtime-spells-baseline.json
+somakespells:axe_cleave;True;8;30;5;INSTANT;5;;;;Cutilada de machado cobre arco próximo, pagando menos pela exposição do conjurador.;audit/runtime-spells-baseline.json
+somakespells:blessed_connection;True;5;45;20;LONG;20;;;;"Vínculo benéfico pode sustentar mais de um aliado; cobra sinergia e duração.";audit/runtime-spells-baseline.json
+somakespells:blessing;True;3;50;10;INSTANT;10;;;;Bênção oferece vantagem continuada, remunerando a duração em vez de um ataque único.;audit/runtime-spells-baseline.json
+somakespells:blood_cut;True;5;50;3;INSTANT;3;;;;"Corte de sangue direto e localizado; opção econômica ofensiva.";audit/runtime-spells-baseline.json
+somakespells:blood_rush;True;3;50;5;INSTANT;5;;;;Arrancada de sangue fornece mobilidade de combate com exposição próxima.;audit/runtime-spells-baseline.json
+somakespells:bloodbound_blade;True;5;35;10;LONG;10;;;;"Lâmina vinculada oferece poder continuado ao combate armado; custo de benefício persistente.";audit/runtime-spells-baseline.json
+somakespells:bloodmark;True;5;18;10;INSTANT;10;;;;"Marca de sangue potencializa ações posteriores; custo inclui a janela de exploração.";audit/runtime-spells-baseline.json
+somakespells:bloody_legacy;True;5;40;20;LONG;20;;;;Legado de sangue mantém benefício ou ameaça após o lançamento.;audit/runtime-spells-baseline.json
+somakespells:chain_connection;True;5;50;20;LONG;20;;;;Correntes interligam alvos e sustentam controle, escalando a utilidade de grupo.;audit/runtime-spells-baseline.json
+somakespells:combustion;True;3;50;10;INSTANT;10;;;;Explosão de combustão causa dano concentrado e potencial de área.;audit/runtime-spells-baseline.json
+somakespells:comforting_lullaby;True;4;3;2;CONTINUOUS;0;2;10;4;"Canção canalizada cura em área e aplica efeito durante a manutenção; paga por pulso, sem cobrança inicial adicional.";audit/runtime-spells-baseline.json
+somakespells:cursed_connection;True;5;45;20;LONG;20;;;;Conexão amaldiçoada amplia controle ou dano entre alvos durante a duração.;audit/runtime-spells-baseline.json
+somakespells:custodia_caeli;True;5;150;20;LONG;20;;;;"Proteção celestial de grande utilidade defensiva; custo de efeito forte persistente.";audit/runtime-spells-baseline.json
+somakespells:damned_demomans;True;5;50;20;INSTANT;20;;;;Invocação explosiva multiplica fontes de dano e pressão persistente.;audit/runtime-spells-baseline.json
+somakespells:desert_wrath;True;5;100;20;LONG;20;;;;Fúria do deserto oferece ataque forte de área com efeitos após conjurar.;audit/runtime-spells-baseline.json
+somakespells:earthbound;True;3;50;10;INSTANT;10;;;;"Efeito terrestre impõe controle de posicionamento; custo considera a restrição do alvo.";audit/runtime-spells-baseline.json
+somakespells:eldritch_gambit;True;3;50;20;INSTANT;20;;;;Gambito eldritch traz benefício de alto impacto com riscos nativos preservados.;audit/runtime-spells-baseline.json
+somakespells:ender_corruption;True;3;50;20;INSTANT;20;;;;Corrupção prolongada de ender impõe ameaça ou debilitação persistente.;audit/runtime-spells-baseline.json
+somakespells:eruption;True;5;60;20;LONG;20;;;;"Erupção atinge área com múltiplos impactos; preço de ataque forte.";audit/runtime-spells-baseline.json
+somakespells:evocation_fortitude;True;3;50;10;INSTANT;10;;;;Fortitude temporária reforça defesa e sobrevivência sem criar uma grande área ofensiva.;audit/runtime-spells-baseline.json
+somakespells:fire_blast;True;10;10;3;INSTANT;3;;;;"Disparo de fogo direto com custo nativo inicial 10; proposta de ataque simples, sem o grande raio e duração do vórtice.";audit/runtime-spells-baseline.json
+somakespells:fire_orbs;True;8;30;10;LONG;10;;;;Múltiplos orbes de fogo somam pressão e dano além de um projétil simples.;audit/runtime-spells-baseline.json
+somakespells:firestorm_vortex;True;5;55;50;LONG;50;;;;"Vórtice de tempestade combina extensa cobertura e dano persistente; gasto excepcional.";audit/runtime-spells-baseline.json
+somakespells:fragmented_requiem;True;5;40;20;LONG;20;;;;"Sequência fragmentada produz múltiplos efeitos ou acertos; preço pelo conjunto.";audit/runtime-spells-baseline.json
+somakespells:funeral_bloom;True;5;110;20;LONG;20;;;;Florescimento ofensivo cobre área e efeitos posteriores, com custo de magia forte.;audit/runtime-spells-baseline.json
+somakespells:guardian_connection;True;5;60;20;LONG;20;;;;Vínculo de guarda protege aliados ao longo do tempo, acima de proteção pontual.;audit/runtime-spells-baseline.json
+somakespells:halberd_strike;True;8;30;10;LONG;10;;;;Golpe de alabarda espectral concentra impacto em linha ou combate próximo.;audit/runtime-spells-baseline.json
+somakespells:hydro_slash;True;10;25;5;INSTANT;5;;;;Corte aquático localizado favorece combate próximo, com custo intermediário.;audit/runtime-spells-baseline.json
+somakespells:ignis_shield;True;5;50;20;INSTANT;20;;;;Escudo de fogo oferece proteção e resposta ofensiva durante a duração.;audit/runtime-spells-baseline.json
+somakespells:incinerator_slash;True;5;75;10;INSTANT;10;;;;"Corte incendiário forte em combate próximo; combina impacto e queimadura.";audit/runtime-spells-baseline.json
+somakespells:jingle_bell;True;5;34;10;LONG;10;;;;Efeito sonoro oferece utilidade repetida ou de área, sem preço excepcional de tempestade.;audit/runtime-spells-baseline.json
+somakespells:lightning_ball;True;5;60;10;LONG;10;;;;Esfera elétrica gera ameaça contínua ou múltiplos contatos após conjurar.;audit/runtime-spells-baseline.json
+somakespells:lightning_cut;True;5;30;5;INSTANT;5;;;;Corte elétrico próximo exige exposição e afeta região limitada.;audit/runtime-spells-baseline.json
+somakespells:lightning_dance;True;8;50;10;INSTANT;10;;;;Dança elétrica combina movimento e ofensiva, com benefício além de um projétil simples.;audit/runtime-spells-baseline.json
+somakespells:lightning_field;True;5;50;20;INSTANT;20;;;;Campo elétrico persistente cobre múltiplos inimigos e mantém pressão.;audit/runtime-spells-baseline.json
+somakespells:lightning_lash;True;5;25;5;INSTANT;5;;;;"Chicote elétrico tem alcance delimitado; preço entre disparo leve e grande área.";audit/runtime-spells-baseline.json
+somakespells:lightning_spark;True;10;10;2;INSTANT;2;;;;Faísca é a opção elétrica leve para ataque pontual econômico.;audit/runtime-spells-baseline.json
+somakespells:lightning_spear;True;10;40;5;LONG;5;;;;Lança elétrica direcionada, menor cobertura que um campo de raios.;audit/runtime-spells-baseline.json
+somakespells:lightning_strike;True;5;30;10;INSTANT;10;;;;Descarga elétrica concentrada de alto impacto, sem a abrangência de todo um campo.;audit/runtime-spells-baseline.json
+somakespells:lightning_swarm;True;10;60;20;INSTANT;20;;;;Enxame elétrico soma múltiplos agentes ou acertos, com custo pelo dano agregado.;audit/runtime-spells-baseline.json
+somakespells:overgrowth;True;3;50;20;INSTANT;20;;;;"Crescimento cria área persistente de controle; custo considera tempo e cobertura.";audit/runtime-spells-baseline.json
+somakespells:permafrost;True;3;50;20;INSTANT;20;;;;Gelo duradouro controla região e reduz liberdade de vários alvos.;audit/runtime-spells-baseline.json
+somakespells:phantom_barrage;True;10;25;20;INSTANT;20;;;;Barragem de múltiplos disparos soma dano, cobertura e pressão.;audit/runtime-spells-baseline.json
+somakespells:pumpkin_bomb;True;5;20;5;LONG;5;;;;"Explosivo pontual de pequena escala; abaixo de tempestades e rituais.";audit/runtime-spells-baseline.json
+somakespells:ram_tchum;True;5;30;10;LONG;10;;;;"Sequência sonora ofensiva soma acertos; custo intermediário pelo conjunto.";audit/runtime-spells-baseline.json
+somakespells:render_rush;True;5;20;10;INSTANT;10;;;;Investida ofensiva combina deslocamento e sequência de dano.;audit/runtime-spells-baseline.json
+somakespells:resonant_pulse;True;5;20;5;INSTANT;5;;;;Pulso sônico localizado, com custo menor que controle prolongado por melodia.;audit/runtime-spells-baseline.json
+somakespells:reverberation;True;3;50;10;INSTANT;10;;;;Reverberação sônica soma impactos ou efeito posterior, acima de um pulso simples.;audit/runtime-spells-baseline.json
+somakespells:ritual_flame;True;1;8;3;INSTANT;3;;;;"Ritual utilitário exige alvo e receita válidos; não é tempestade ofensiva. Preço pequeno sobre consumo nativo de ingredientes preservado.";audit/runtime-spells-baseline.json
+somakespells:rose_secret;True;5;120;10;INSTANT;10;;;;Rosa com utilidade ofensiva ou efeito persistente localizado, abaixo de grande vórtice.;audit/runtime-spells-baseline.json
+somakespells:sea_serpent;True;5;50;20;LONG;20;;;;Serpente aquática causa pressão prolongada ou múltiplos impactos após o lançamento.;audit/runtime-spells-baseline.json
+somakespells:sea_serpent_jet;True;5;40;10;LONG;10;;;;"Jato da serpente é conjuração LONG de 20 ticks com dano dirigido; taxa única, não cobrança contínua.";audit/runtime-spells-baseline.json
+somakespells:slumber_melody;True;5;25;20;LONG;20;;;;"Melodia de sono neutraliza alvos; controle forte justifica preço acima de dano básico.";audit/runtime-spells-baseline.json
+somakespells:soul_grab;True;8;30;10;LONG;10;;;;"Captura de alma restringe ou aproxima um alvo; valoriza controle direcionado.";audit/runtime-spells-baseline.json
+somakespells:sovereign_armory;True;8;50;20;LONG;20;;;;Armaria invocada soma fontes de ataque e utilidade persistente.;audit/runtime-spells-baseline.json
+somakespells:storm_aura;True;5;50;20;LONG;20;;;;Aura de tempestade mantém dano ou proteção ao redor durante a duração.;audit/runtime-spells-baseline.json
+somakespells:submerge;True;3;50;10;INSTANT;10;;;;Submersão altera mobilidade e segurança durante uma janela de uso.;audit/runtime-spells-baseline.json
+somakespells:summon_drowned;True;10;50;20;LONG;20;;;;"Afogados invocados continuam atacando de modo autônomo; custo inclui quantidade e duração.";audit/runtime-spells-baseline.json
+somakespells:thunder_cloud;True;10;50;3;CONTINUOUS;0;3;10;6;Nuvem canalizada causa dano repetido. Cada pulso de dez ticks paga a manutenção, sem taxa separada de abertura.;audit/runtime-spells-baseline.json
+somakespells:tidal_dash;True;6;40;5;LONG;5;;;;Investida aquática combina mobilidade curta e dano, abaixo do tsunami.;audit/runtime-spells-baseline.json
+somakespells:tidal_grasp;True;6;40;10;LONG;10;;;;Captura aquática restringe o alvo e cria oportunidade de dano.;audit/runtime-spells-baseline.json
+somakespells:tsunami;True;5;80;50;LONG;50;;;;"Onda extensa afeta vários alvos e deslocamento; grande alteração do campo de combate.";audit/runtime-spells-baseline.json
+somakespells:water_ball;True;5;50;5;LONG;5;;;;Esfera aquática tem dano e raio próprios, mas escala menor que a onda extensa.;audit/runtime-spells-baseline.json
+somakespells:water_control;True;5;35;10;LONG;10;;;;Manipulação de água tem utilidade de controle e área, superior a um disparo isolado.;audit/runtime-spells-baseline.json
+somakespells:water_spear;True;10;20;3;LONG;3;;;;Lança de água direcionada, de pequena escala e sem grande persistência.;audit/runtime-spells-baseline.json
+somakespells:withered_rose_vortex;True;5;70;20;LONG;20;;;;Vórtice de rosas aplica pressão e dano repetido em área.;audit/runtime-spells-baseline.json
+wind_spellbooks:aeropic;True;4;30;5;INSTANT;5;;;;Acrobacia com impulso direcional e dano, expõe o usuário ao combate próximo.;audit/runtime-spells-baseline.json
+wind_spellbooks:almighty_push;True;10;40;10;INSTANT;10;;;;Campo de repulsão afeta vários alvos e mantém utilidade defensiva após conjurar.;audit/runtime-spells-baseline.json
+wind_spellbooks:iron_slash;True;5;30;5;LONG;5;;;;"Combina deslocamento e corte ofensivo; cobra mais que salto puramente utilitário.";audit/runtime-spells-baseline.json
+wind_spellbooks:tailwind;True;3;50;5;INSTANT;5;;;;"Melhoria temporária de movimento; custo único remunera a duração do benefício.";audit/runtime-spells-baseline.json
+wind_spellbooks:tornado;True;5;200;20;LONG;20;;;;Controle de área, atração e dano recorrente durante a existência do tornado.;audit/runtime-spells-baseline.json
+wind_spellbooks:wind_blade;True;10;15;3;INSTANT;3;;;;Projétil de vento direto, sem o controle persistente do tornado.;audit/runtime-spells-baseline.json
+wind_spellbooks:wind_jump;True;3;30;3;INSTANT;3;;;;"Impulso de mobilidade com queda lenta; não causa uma explosão persistente.";audit/runtime-spells-baseline.json

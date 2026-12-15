@@ -1,0 +1,55 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\n  \"current_mode\": \"animate\",\n  \"modes\": [\n    {\n      \"id\": \"ai_scratchpad\",\n      \"name\": \"AI Scratchpad\",\n      \"available\": false,\n      \"selected\": false\n    },\n    {\n      \"id\": \"animate\",\n      \"name\": \"Animate\",\n      \"available\": true,\n      \"selected\": true\n    },\n    {\n      \"id\": \"display\",\n      \"name\": \"Display\",\n      \"available\": false,\n      \"selected\": false\n    },\n    {\n      \"id\": \"edit\",\n      \"name\": \"Edit\",\n      \"available\": true,\n      \"selected\": false\n    },\n    {\n      \"id\": \"minecraft_title_render\",\n      \"name\": \"Render\",\n      \"available\": false,\n      \"selected\": false\n    },\n    {\n      \"id\": \"paint\",\n      \"name\": \"Paint\",\n      \"available\": true,\n      \"selected\": false\n    },\n    {\n      \"id\": \"pose\",\n      \"name\": \"Pose\",\n      \"available\": false,\n      \"selected\": false\n    }\n  ]\n}"
+    }
+  ],
+  "structuredContent": {
+    "current_mode": "animate",
+    "modes": [
+      {
+        "id": "ai_scratchpad",
+        "name": "AI Scratchpad",
+        "available": false,
+        "selected": false
+      },
+      {
+        "id": "animate",
+        "name": "Animate",
+        "available": true,
+        "selected": true
+      },
+      {
+        "id": "display",
+        "name": "Display",
+        "available": false,
+        "selected": false
+      },
+      {
+        "id": "edit",
+        "name": "Edit",
+        "available": true,
+        "selected": false
+      },
+      {
+        "id": "minecraft_title_render",
+        "name": "Render",
+        "available": false,
+        "selected": false
+      },
+      {
+        "id": "paint",
+        "name": "Paint",
+        "available": true,
+        "selected": false
+      },
+      {
+        "id": "pose",
+        "name": "Pose",
+        "available": false,
+        "selected": false
+      }
+    ]
+  }
+}

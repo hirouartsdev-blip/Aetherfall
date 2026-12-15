@@ -1,0 +1,129 @@
+Compiled from "CancelCastPacket.java"
+public class io.redspace.ironsspellbooks.network.casting.CancelCastPacket implements net.minecraft.network.protocol.common.custom.CustomPacketPayload {
+  private final boolean triggerCooldown;
+
+  public static final net.minecraft.network.protocol.common.custom.CustomPacketPayload$Type<io.redspace.ironsspellbooks.network.casting.CancelCastPacket> TYPE;
+
+  public static final net.minecraft.network.codec.StreamCodec<net.minecraft.network.RegistryFriendlyByteBuf, io.redspace.ironsspellbooks.network.casting.CancelCastPacket> STREAM_CODEC;
+
+  public io.redspace.ironsspellbooks.network.casting.CancelCastPacket(boolean);
+    Code:
+       0: aload_0
+       1: invokespecial #1                  // Method java/lang/Object."<init>":()V
+       4: aload_0
+       5: iload_1
+       6: putfield      #7                  // Field triggerCooldown:Z
+       9: return
+
+  public io.redspace.ironsspellbooks.network.casting.CancelCastPacket(net.minecraft.network.FriendlyByteBuf);
+    Code:
+       0: aload_0
+       1: invokespecial #1                  // Method java/lang/Object."<init>":()V
+       4: aload_0
+       5: aload_1
+       6: invokevirtual #13                 // Method net/minecraft/network/FriendlyByteBuf.readBoolean:()Z
+       9: putfield      #7                  // Field triggerCooldown:Z
+      12: return
+
+  public void write(net.minecraft.network.FriendlyByteBuf);
+    Code:
+       0: aload_1
+       1: aload_0
+       2: getfield      #7                  // Field triggerCooldown:Z
+       5: invokevirtual #19                 // Method net/minecraft/network/FriendlyByteBuf.writeBoolean:(Z)Lnet/minecraft/network/FriendlyByteBuf;
+       8: pop
+       9: return
+
+  public static void cancelCast(net.minecraft.server.level.ServerPlayer, boolean);
+    Code:
+       0: aload_0
+       1: ifnull        90
+       4: aload_0
+       5: invokestatic  #23                 // Method io/redspace/ironsspellbooks/api/magic/MagicData.getPlayerMagicData:(Lnet/minecraft/world/entity/LivingEntity;)Lio/redspace/ironsspellbooks/api/magic/MagicData;
+       8: astore_2
+       9: aload_2
+      10: invokevirtual #29                 // Method io/redspace/ironsspellbooks/api/magic/MagicData.isCasting:()Z
+      13: ifeq          90
+      16: aload_2
+      17: invokevirtual #32                 // Method io/redspace/ironsspellbooks/api/magic/MagicData.getCastingSpell:()Lio/redspace/ironsspellbooks/api/spells/SpellData;
+      20: astore_3
+      21: iload_1
+      22: ifeq          42
+      25: getstatic     #36                 // Field io/redspace/ironsspellbooks/api/magic/MagicHelper.MAGIC_MANAGER:Lio/redspace/ironsspellbooks/api/magic/IMagicManager;
+      28: aload_0
+      29: aload_3
+      30: invokevirtual #42                 // Method io/redspace/ironsspellbooks/api/spells/SpellData.getSpell:()Lio/redspace/ironsspellbooks/api/spells/AbstractSpell;
+      33: aload_2
+      34: invokevirtual #48                 // Method io/redspace/ironsspellbooks/api/magic/MagicData.getCastSource:()Lio/redspace/ironsspellbooks/api/spells/CastSource;
+      37: invokeinterface #52,  4           // InterfaceMethod io/redspace/ironsspellbooks/api/magic/IMagicManager.addCooldown:(Lnet/minecraft/server/level/ServerPlayer;Lio/redspace/ironsspellbooks/api/spells/AbstractSpell;Lio/redspace/ironsspellbooks/api/spells/CastSource;)V
+      42: aload_2
+      43: invokevirtual #48                 // Method io/redspace/ironsspellbooks/api/magic/MagicData.getCastSource:()Lio/redspace/ironsspellbooks/api/spells/CastSource;
+      46: getstatic     #58                 // Field io/redspace/ironsspellbooks/api/spells/CastSource.SCROLL:Lio/redspace/ironsspellbooks/api/spells/CastSource;
+      49: if_acmpne     69
+      52: aload_3
+      53: invokevirtual #42                 // Method io/redspace/ironsspellbooks/api/spells/SpellData.getSpell:()Lio/redspace/ironsspellbooks/api/spells/AbstractSpell;
+      56: invokevirtual #64                 // Method io/redspace/ironsspellbooks/api/spells/AbstractSpell.getCastType:()Lio/redspace/ironsspellbooks/api/spells/CastType;
+      59: getstatic     #70                 // Field io/redspace/ironsspellbooks/api/spells/CastType.CONTINUOUS:Lio/redspace/ironsspellbooks/api/spells/CastType;
+      62: if_acmpne     69
+      65: aload_0
+      66: invokestatic  #76                 // Method io/redspace/ironsspellbooks/item/Scroll.attemptRemoveScrollAfterCast:(Lnet/minecraft/server/level/ServerPlayer;)V
+      69: aload_2
+      70: invokevirtual #32                 // Method io/redspace/ironsspellbooks/api/magic/MagicData.getCastingSpell:()Lio/redspace/ironsspellbooks/api/spells/SpellData;
+      73: invokevirtual #42                 // Method io/redspace/ironsspellbooks/api/spells/SpellData.getSpell:()Lio/redspace/ironsspellbooks/api/spells/AbstractSpell;
+      76: aload_0
+      77: getfield      #82                 // Field net/minecraft/server/level/ServerPlayer.level:Lnet/minecraft/world/level/Level;
+      80: aload_3
+      81: invokevirtual #88                 // Method io/redspace/ironsspellbooks/api/spells/SpellData.getLevel:()I
+      84: aload_0
+      85: aload_2
+      86: iconst_1
+      87: invokevirtual #92                 // Method io/redspace/ironsspellbooks/api/spells/AbstractSpell.onServerCastComplete:(Lnet/minecraft/world/level/Level;ILnet/minecraft/world/entity/LivingEntity;Lio/redspace/ironsspellbooks/api/magic/MagicData;Z)V
+      90: return
+
+  public static void handle(io.redspace.ironsspellbooks.network.casting.CancelCastPacket, net.neoforged.neoforge.network.handling.IPayloadContext);
+    Code:
+       0: aload_1
+       1: aload_1
+       2: aload_0
+       3: invokedynamic #96,  0             // InvokeDynamic #0:run:(Lnet/neoforged/neoforge/network/handling/IPayloadContext;Lio/redspace/ironsspellbooks/network/casting/CancelCastPacket;)Ljava/lang/Runnable;
+       8: invokeinterface #100,  2          // InterfaceMethod net/neoforged/neoforge/network/handling/IPayloadContext.enqueueWork:(Ljava/lang/Runnable;)Ljava/util/concurrent/CompletableFuture;
+      13: pop
+      14: return
+
+  public net.minecraft.network.protocol.common.custom.CustomPacketPayload$Type<? extends net.minecraft.network.protocol.common.custom.CustomPacketPayload> type();
+    Code:
+       0: getstatic     #106                // Field TYPE:Lnet/minecraft/network/protocol/common/custom/CustomPacketPayload$Type;
+       3: areturn
+
+  private static void lambda$handle$0(net.neoforged.neoforge.network.handling.IPayloadContext, io.redspace.ironsspellbooks.network.casting.CancelCastPacket);
+    Code:
+       0: aload_0
+       1: invokeinterface #110,  1          // InterfaceMethod net/neoforged/neoforge/network/handling/IPayloadContext.player:()Lnet/minecraft/world/entity/player/Player;
+       6: astore_3
+       7: aload_3
+       8: instanceof    #83                 // class net/minecraft/server/level/ServerPlayer
+      11: ifeq          27
+      14: aload_3
+      15: checkcast     #83                 // class net/minecraft/server/level/ServerPlayer
+      18: astore_2
+      19: aload_2
+      20: aload_1
+      21: getfield      #7                  // Field triggerCooldown:Z
+      24: invokestatic  #114                // Method cancelCast:(Lnet/minecraft/server/level/ServerPlayer;Z)V
+      27: return
+
+  static {};
+    Code:
+       0: new           #118                // class net/minecraft/network/protocol/common/custom/CustomPacketPayload$Type
+       3: dup
+       4: ldc           #122                // String irons_spellbooks
+       6: ldc           #124                // String cancel_cast
+       8: invokestatic  #126                // Method net/minecraft/resources/ResourceLocation.fromNamespaceAndPath:(Ljava/lang/String;Ljava/lang/String;)Lnet/minecraft/resources/ResourceLocation;
+      11: invokespecial #132                // Method net/minecraft/network/protocol/common/custom/CustomPacketPayload$Type."<init>":(Lnet/minecraft/resources/ResourceLocation;)V
+      14: putstatic     #106                // Field TYPE:Lnet/minecraft/network/protocol/common/custom/CustomPacketPayload$Type;
+      17: invokedynamic #135,  0            // InvokeDynamic #1:encode:()Lnet/minecraft/network/codec/StreamMemberEncoder;
+      22: invokedynamic #139,  0            // InvokeDynamic #2:decode:()Lnet/minecraft/network/codec/StreamDecoder;
+      27: invokestatic  #143                // InterfaceMethod net/minecraft/network/protocol/common/custom/CustomPacketPayload.codec:(Lnet/minecraft/network/codec/StreamMemberEncoder;Lnet/minecraft/network/codec/StreamDecoder;)Lnet/minecraft/network/codec/StreamCodec;
+      30: putstatic     #149                // Field STREAM_CODEC:Lnet/minecraft/network/codec/StreamCodec;
+      33: return
+}

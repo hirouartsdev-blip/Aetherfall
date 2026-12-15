@@ -1,0 +1,105 @@
+ARCANUM IRON'S — BACKEND DO GRIMÓRIO / CONTRATO 1.1
+Data: 2026-10-11
+Base: Minecraft 1.21.1, NeoForge 21.1.257, Iron's Spells 3.16.3.
+Namespace arcanum; spell piloto arcanum:fireball.
+
+ESCOPO
+Biblioteca de integração, sem @Mod ou mod metadata próprios. Copiar somente
+src/main/java/dev/arcanum/irons/tuning/** para o módulo central arcanum-irons-core.
+O JAR desta revisão NÃO é um mod instalável. Bootstrap, grimório, comando, spell,
+entidade, renderer e tela pertencem às outras frentes. Nenhum perfil alterado.
+Fontes de progression/PST ficam preservados na cópia de estudo; não entram no
+JAR/ZIP do backend e não são conectados ao piloto.
+
+PARÂMETROS E CUSTO
+size: 0.5..2.0; speed: 0.5..2.0; range: 0.5..3.0; passo 0.1; defaults 1.
+Todos são multiplicadores. Chaves exatas size/speed/range, sem extras.
+Fórmula aprovada pelo designer:
+ceil(baseIronMana * (0.5 + 0.5 * size² * speed * range)).
+Base vem da spell Iron, incluindo configuração e nível efetivo do servidor.
+Não hardcode 60; valor nativo legítimo 0 resulta 0.
+A implementação usa décimos inteiros, ceiling exato e saturação int.
+Para base60: defaults=60, mínimos=32, máximos=750.
+Preparo/cooldown seguem Iron; UI nunca calcula o preço.
+
+PERSISTÊNCIA
+Data component arcanum:spell_tuning; schemaVersion1, UUID bookId do servidor,
+revision e mapa spellId->SpellParameters. Limites: 64 spells,16 campos/spell.
+CODEC de save tolera entradas malformadas e preserva IDs desconhecidos.
+Schema futuro é somente leitura; não sobrescrito pela versão1.
+Stream codecs estritos limitam tamanhos e rejeitam duplicatas/nonfinite.
+API server-only TuningService.initializeBook(ItemStack)->BookSpellTuning:
+chamar depois de instalar o ISpellContainer no livro criado pelo comando.
+
+EDITOR/REDE
+TuningBackend.register(IEventBus modBus) uma vez no construtor do mod central.
+Registra data component, payloads e limpeza em logout/server stop.
+OPEN resolve livro próprio namespacearcanum da mão principal, depois secundária,
+senão livro do Curios spellbook0. SAVE/PREVIEW mantêm referência física, token,
+UUID/revisão e conferem spell realmente contida. Trocar livro invalida sessão.
+Sessão expira em6000ticks. SAVE é recusado durante cast.
+Páginas são slots reais; spells sem tuning ficam somente leitura.
+lock significa trava de remoção Iron e não impede editar parâmetros do piloto.
+PREVIEW não grava item. SAVED é o único ACK de gravação, com revisão incrementada.
+Cliente não envia custo nem nível. Request/state têm requestId para fila deACK.
+TuningNetwork.CLIENT_STATE: Consumer<TuningStatePayload> instalado pelo client.
+TuningNetwork.open()->UUIDrequest.
+preview(state,spellId,Map<String,Double>)->UUIDrequest.
+save(state,spellId,map)->UUIDrequest. close(sessionToken)->void.
+State: requestId/status/reason/sessionToken/bookId/revision/selectedSpell/pages.
+Status OPENED,PREVIEWED,SAVED,CLOSED,REJECTED. Cada página:
+slot/spellId/level/locked/editable/parameters/descriptors/quotedCost.
+Descriptor: key/min/max/step/defaultValue/unit("multiplier").
+Razões de recusa são códigos estáveis; UI deve traduzir para o jogador.
+
+CAST: SEQUÊNCIA OBRIGATÓRIA
+Somente CastSource.SPELLBOOK recebe tuning neste piloto one-shot.
+1) Resolver nível efetivo Iron e base super.getManaCost(level) no servidor,
+   antes de abrir qualquer contexto.
+2) TuningService.prepareCast(ServerPlayer,ResourceLocation,int effectiveLevel,
+   int baseManaIron)->TuningCastSnapshot. Resolve Curios0 ESTRITAMENTE,
+   valida presença da spell e congela bookId/revision/parâmetros/custo.
+3) Com snapshot.openCostContext() envolver super.attemptInitiateCast(...).
+   Override getManaCost(level) usa IronManaCostContext.currentCost(id,level,
+   ()->super.getManaCost(level)). Falha inicial limpa clearCast(player,snapshot).
+   Nunca alterar baseManaCost de singleton nem debitar no início.
+4) Finish chama TuningService.executeNativeCast(AbstractSpell,Level,ServerPlayer,
+   TuningCastSnapshot,CastSource,boolean triggerCooldown)->boolean.
+   Não chamar super.castSpell em seguida.
+5) onCast consulta TuningService.currentCast(player) enquanto helper está ativo;
+   aplica parâmetros à entidade. Retorno true do helper confirma onCast retornou,
+   não comprova spawn bem-sucedido. Spell é responsável por reconhecer spawn.
+6) onServerCastComplete chama consumeRejectedFinish(player) UMA vez e encaminha
+   cancelled||rejected ao super. Limpeza clearCast é idempotente.
+   Não chamar Utils.serverSideCancelCast dentro finish: MagicManager completa
+   depois do cast e isso pode duplicar conclusão.
+
+VALIDAÇÃO E COBRANÇA
+validateFinish(player,snapshot)->boolean valida snapshot ativo, identidade física
+do Curios0, UUID/revisão/nível base do livro, player vivo, nativeMagicData.isCasting,
+ID/nível/CastSource correspondentes e saldo suficiente segundo creative config.
+Guarda de reentrada protege evento/onCast e não limpa snapshot do dono externo.
+executeNativeCast é um ADAPTADOR estreito do cast de Iron3.16.3, não uma chamada
+inalterada a super.castSpell. Publica UMA vez SpellOnCastEvent, revalida DEPOIS
+do evento e ANTES do único débito MagicData.setMana/SyncManaPacket.
+Se outro addon mudar preço ou nível do evento, rejeita antes de cobrar/criar efeito;
+preserva cotação==cobrança. Não há segundo débito nem preflight com evento duplicado.
+Recast existente é recusado no piloto. Cooldown/client packet usam o fluxo nativo.
+Eventos externos ainda podem ter efeitos próprios; a recusa impede o débito e
+onCast deste piloto, não desfaz efeitos já feitos por outro addon.
+Exceção de onCast após débito tem o mesmo limite do fluxo Iron; sem refund artificial.
+Revalidar este adaptador antes de atualizar Iron para outra versão.
+
+ARTE
+Consultar IRON_RESOURCE_AUDIT.txt: modelos/texturas/som/partículas nativas estão
+presentes na dependência. getSpellIconResource é final e exige um ícone resolvível
+em assets/arcanum/textures/gui/spell_icons/fireball.png. Fallback só na tela não
+cobre HUD/roda Iron. Integração resolverá com recurso original Arcanum existente;
+não copiar arte nativa. Entidade própria exige registrar renderer com escala.
+Set04 e todas as artes anteriores preservados.
+
+EVIDÊNCIA E LIMITES
+Compilação Java e empacotamento offline no harness. Não executados testes ou jogo.
+Fontes de testes focais existentes preservados; expectativas da fórmula alinhadas.
+Nenhuma instalação no Minezinho, nenhuma edição em Ars/Iron/PST originais.
+ZIP entregue contém somente tuning sources, documentos e JARs da biblioteca.

@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_stone": {"trigger": "minecraft:inventory_changed", "conditions": {"items": [{"items": "minecraft:polished_blackstone_bricks"}]}},
+    "has_the_recipe": {"trigger": "minecraft:recipe_unlocked", "conditions": {"recipe": "arcane_ward:stone_totem"}}
+  },
+  "requirements": [["has_stone", "has_the_recipe"]],
+  "rewards": {"recipes": ["arcane_ward:stone_totem"]}
+}

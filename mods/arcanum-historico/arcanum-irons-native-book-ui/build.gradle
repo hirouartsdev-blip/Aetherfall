@@ -1,0 +1,24 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev' version '2.0.141'
+}
+group = 'dev.arcanum'
+version = '1.21.1-ui-review'
+base.archivesName = 'arcanum_irons_grimoire_ui_review'
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+sourceSets {
+    contracts { java.srcDirs = ['compile-contracts'] }
+    main { compileClasspath += sourceSets.contracts.output }
+}
+configurations { contractsImplementation.extendsFrom implementation }
+
+dependencies {
+    // Original dependency JARs remain external; never bundled with the UI patch.
+    implementation fileTree(dir: 'local-mods', include: ['*.jar'])
+}
+neoForge {
+    version = project.neo_version
+    addModdingDependenciesTo(sourceSets.contracts)
+}
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }

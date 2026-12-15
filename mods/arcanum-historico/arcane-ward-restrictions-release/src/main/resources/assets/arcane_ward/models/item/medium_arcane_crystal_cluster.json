@@ -1,0 +1,73 @@
+{
+  "parent": "minecraft:block/block",
+  "loader": "neoforge:obj",
+  "model": "arcane_ward:models/block/medium_arcane_crystal_cluster.obj",
+  "automatic_culling": false,
+  "shade_quads": false,
+  "emissive_ambient": true,
+  "ambientocclusion": false,
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "particle": "arcane_ward:block/crystal_cluster_facets"
+  },
+  "display": {
+    "gui": {
+      "rotation": [
+        25,
+        225,
+        0
+      ],
+      "translation": [
+        0,
+        -3.6756756756756754,
+        0
+      ],
+      "scale": [
+        0.4594594594594594,
+        0.4594594594594594,
+        0.4594594594594594
+      ]
+    },
+    "ground": {
+      "translation": [
+        0,
+        3,
+        0
+      ],
+      "scale": [
+        0.2162162162162162,
+        0.2162162162162162,
+        0.2162162162162162
+      ]
+    },
+    "fixed": {
+      "rotation": [
+        0,
+        180,
+        0
+      ],
+      "scale": [
+        0.3513513513513513,
+        0.3513513513513513,
+        0.3513513513513513
+      ]
+    },
+    "thirdperson_righthand": {
+      "rotation": [
+        75,
+        45,
+        0
+      ],
+      "translation": [
+        0,
+        2.5,
+        0
+      ],
+      "scale": [
+        0.2027027027027027,
+        0.2027027027027027,
+        0.2027027027027027
+      ]
+    }
+  }
+}

@@ -1,0 +1,229 @@
+Classfile jar:file:///D:/ALTERAÇÕES%20DE%20MODS/mine%20magic/aetherfall-animation-compat/staging/emf_compat_better_combat_neoforge_1.21.1_2.1.1.jar!/strm/emfcompat/bettercombat/compat/AttackPauseOverride.class
+  Last modified 1 de fev. de 1980; size 2040 bytes
+  SHA-256 checksum c507d77bb0ace0147da661f096952aa41271eff01f59d2f1aa0bf0d09b62803d
+  Compiled from "AttackPauseOverride.java"
+public final class strm.emfcompat.bettercombat.compat.AttackPauseOverride
+  minor version: 0
+  major version: 65
+  flags: (0x0031) ACC_PUBLIC, ACC_FINAL, ACC_SUPER
+  this_class: #8                          // strm/emfcompat/bettercombat/compat/AttackPauseOverride
+  super_class: #2                         // java/lang/Object
+  interfaces: 0, fields: 2, methods: 6, attributes: 3
+Constant pool:
+   #1 = Methodref          #2.#3          // java/lang/Object."<init>":()V
+   #2 = Class              #4             // java/lang/Object
+   #3 = NameAndType        #5:#6          // "<init>":()V
+   #4 = Utf8               java/lang/Object
+   #5 = Utf8               <init>
+   #6 = Utf8               ()V
+   #7 = Fieldref           #8.#9          // strm/emfcompat/bettercombat/compat/AttackPauseOverride.COOLDOWN_TICKS:Ljava/util/Map;
+   #8 = Class              #10            // strm/emfcompat/bettercombat/compat/AttackPauseOverride
+   #9 = NameAndType        #11:#12        // COOLDOWN_TICKS:Ljava/util/Map;
+  #10 = Utf8               strm/emfcompat/bettercombat/compat/AttackPauseOverride
+  #11 = Utf8               COOLDOWN_TICKS
+  #12 = Utf8               Ljava/util/Map;
+  #13 = Methodref          #14.#15        // java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+  #14 = Class              #16            // java/lang/Integer
+  #15 = NameAndType        #17:#18        // valueOf:(I)Ljava/lang/Integer;
+  #16 = Utf8               java/lang/Integer
+  #17 = Utf8               valueOf
+  #18 = Utf8               (I)Ljava/lang/Integer;
+  #19 = InterfaceMethodref #20.#21        // java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+  #20 = Class              #22            // java/util/Map
+  #21 = NameAndType        #23:#24        // put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+  #22 = Utf8               java/util/Map
+  #23 = Utf8               put
+  #24 = Utf8               (Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+  #25 = InvokeDynamic      #0:#26         // #0:apply:()Ljava/util/function/BiFunction;
+  #26 = NameAndType        #27:#28        // apply:()Ljava/util/function/BiFunction;
+  #27 = Utf8               apply
+  #28 = Utf8               ()Ljava/util/function/BiFunction;
+  #29 = InterfaceMethodref #20.#30        // java/util/Map.computeIfPresent:(Ljava/lang/Object;Ljava/util/function/BiFunction;)Ljava/lang/Object;
+  #30 = NameAndType        #31:#32        // computeIfPresent:(Ljava/lang/Object;Ljava/util/function/BiFunction;)Ljava/lang/Object;
+  #31 = Utf8               computeIfPresent
+  #32 = Utf8               (Ljava/lang/Object;Ljava/util/function/BiFunction;)Ljava/lang/Object;
+  #33 = InterfaceMethodref #20.#34        // java/util/Map.containsKey:(Ljava/lang/Object;)Z
+  #34 = NameAndType        #35:#36        // containsKey:(Ljava/lang/Object;)Z
+  #35 = Utf8               containsKey
+  #36 = Utf8               (Ljava/lang/Object;)Z
+  #37 = Methodref          #14.#38        // java/lang/Integer.intValue:()I
+  #38 = NameAndType        #39:#40        // intValue:()I
+  #39 = Utf8               intValue
+  #40 = Utf8               ()I
+  #41 = Class              #42            // java/util/HashMap
+  #42 = Utf8               java/util/HashMap
+  #43 = Methodref          #41.#3         // java/util/HashMap."<init>":()V
+  #44 = Utf8               LINGER_FRAMES
+  #45 = Utf8               I
+  #46 = Utf8               ConstantValue
+  #47 = Integer            3
+  #48 = Utf8               Signature
+  #49 = Utf8               Ljava/util/Map<Ljava/util/UUID;Ljava/lang/Integer;>;
+  #50 = Utf8               Code
+  #51 = Utf8               LineNumberTable
+  #52 = Utf8               LocalVariableTable
+  #53 = Utf8               this
+  #54 = Utf8               Lstrm/emfcompat/bettercombat/compat/AttackPauseOverride;
+  #55 = Utf8               markAttackActive
+  #56 = Utf8               (Ljava/util/UUID;)V
+  #57 = Utf8               uuid
+  #58 = Utf8               Ljava/util/UUID;
+  #59 = Utf8               tickCooldown
+  #60 = Utf8               isUnpaused
+  #61 = Utf8               (Ljava/util/UUID;)Z
+  #62 = Utf8               lambda$tickCooldown$0
+  #63 = Utf8               (Ljava/util/UUID;Ljava/lang/Integer;)Ljava/lang/Integer;
+  #64 = Utf8               u
+  #65 = Utf8               ticks
+  #66 = Utf8               Ljava/lang/Integer;
+  #67 = Utf8               StackMapTable
+  #68 = Utf8               <clinit>
+  #69 = Utf8               SourceFile
+  #70 = Utf8               AttackPauseOverride.java
+  #71 = Utf8               BootstrapMethods
+  #72 = MethodType         #24            //  (Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+  #73 = MethodHandle       6:#74          // REF_invokeStatic strm/emfcompat/bettercombat/compat/AttackPauseOverride.lambda$tickCooldown$0:(Ljava/util/UUID;Ljava/lang/Integer;)Ljava/lang/Integer;
+  #74 = Methodref          #8.#75         // strm/emfcompat/bettercombat/compat/AttackPauseOverride.lambda$tickCooldown$0:(Ljava/util/UUID;Ljava/lang/Integer;)Ljava/lang/Integer;
+  #75 = NameAndType        #62:#63        // lambda$tickCooldown$0:(Ljava/util/UUID;Ljava/lang/Integer;)Ljava/lang/Integer;
+  #76 = MethodType         #63            //  (Ljava/util/UUID;Ljava/lang/Integer;)Ljava/lang/Integer;
+  #77 = MethodHandle       6:#78          // REF_invokeStatic java/lang/invoke/LambdaMetafactory.metafactory:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;
+  #78 = Methodref          #79.#80        // java/lang/invoke/LambdaMetafactory.metafactory:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;
+  #79 = Class              #81            // java/lang/invoke/LambdaMetafactory
+  #80 = NameAndType        #82:#83        // metafactory:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;
+  #81 = Utf8               java/lang/invoke/LambdaMetafactory
+  #82 = Utf8               metafactory
+  #83 = Utf8               (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;
+  #84 = Utf8               InnerClasses
+  #85 = Class              #86            // java/lang/invoke/MethodHandles$Lookup
+  #86 = Utf8               java/lang/invoke/MethodHandles$Lookup
+  #87 = Class              #88            // java/lang/invoke/MethodHandles
+  #88 = Utf8               java/lang/invoke/MethodHandles
+  #89 = Utf8               Lookup
+{
+  private static final int LINGER_FRAMES;
+    descriptor: I
+    flags: (0x001a) ACC_PRIVATE, ACC_STATIC, ACC_FINAL
+    ConstantValue: int 3
+
+  private static final java.util.Map<java.util.UUID, java.lang.Integer> COOLDOWN_TICKS;
+    descriptor: Ljava/util/Map;
+    flags: (0x001a) ACC_PRIVATE, ACC_STATIC, ACC_FINAL
+    Signature: #49                          // Ljava/util/Map<Ljava/util/UUID;Ljava/lang/Integer;>;
+
+  private strm.emfcompat.bettercombat.compat.AttackPauseOverride();
+    descriptor: ()V
+    flags: (0x0002) ACC_PRIVATE
+    Code:
+      stack=1, locals=1, args_size=1
+         0: aload_0
+         1: invokespecial #1                  // Method java/lang/Object."<init>":()V
+         4: return
+      LineNumberTable:
+        line 18: 0
+        line 19: 4
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0       5     0  this   Lstrm/emfcompat/bettercombat/compat/AttackPauseOverride;
+
+  public static void markAttackActive(java.util.UUID);
+    descriptor: (Ljava/util/UUID;)V
+    flags: (0x0009) ACC_PUBLIC, ACC_STATIC
+    Code:
+      stack=3, locals=1, args_size=1
+         0: getstatic     #7                  // Field COOLDOWN_TICKS:Ljava/util/Map;
+         3: aload_0
+         4: iconst_3
+         5: invokestatic  #13                 // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+         8: invokeinterface #19,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+        13: pop
+        14: return
+      LineNumberTable:
+        line 28: 0
+        line 29: 14
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      15     0  uuid   Ljava/util/UUID;
+
+  public static void tickCooldown(java.util.UUID);
+    descriptor: (Ljava/util/UUID;)V
+    flags: (0x0009) ACC_PUBLIC, ACC_STATIC
+    Code:
+      stack=3, locals=1, args_size=1
+         0: getstatic     #7                  // Field COOLDOWN_TICKS:Ljava/util/Map;
+         3: aload_0
+         4: invokedynamic #25,  0             // InvokeDynamic #0:apply:()Ljava/util/function/BiFunction;
+         9: invokeinterface #29,  3           // InterfaceMethod java/util/Map.computeIfPresent:(Ljava/lang/Object;Ljava/util/function/BiFunction;)Ljava/lang/Object;
+        14: pop
+        15: return
+      LineNumberTable:
+        line 36: 0
+        line 37: 15
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      16     0  uuid   Ljava/util/UUID;
+
+  public static boolean isUnpaused(java.util.UUID);
+    descriptor: (Ljava/util/UUID;)Z
+    flags: (0x0009) ACC_PUBLIC, ACC_STATIC
+    Code:
+      stack=2, locals=1, args_size=1
+         0: getstatic     #7                  // Field COOLDOWN_TICKS:Ljava/util/Map;
+         3: aload_0
+         4: invokeinterface #33,  2           // InterfaceMethod java/util/Map.containsKey:(Ljava/lang/Object;)Z
+         9: ireturn
+      LineNumberTable:
+        line 43: 0
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      10     0  uuid   Ljava/util/UUID;
+
+  private static java.lang.Integer lambda$tickCooldown$0(java.util.UUID, java.lang.Integer);
+    descriptor: (Ljava/util/UUID;Ljava/lang/Integer;)Ljava/lang/Integer;
+    flags: (0x100a) ACC_PRIVATE, ACC_STATIC, ACC_SYNTHETIC
+    Code:
+      stack=2, locals=2, args_size=2
+         0: aload_1
+         1: invokevirtual #37                 // Method java/lang/Integer.intValue:()I
+         4: iconst_1
+         5: if_icmpgt     12
+         8: aconst_null
+         9: goto          21
+        12: aload_1
+        13: invokevirtual #37                 // Method java/lang/Integer.intValue:()I
+        16: iconst_1
+        17: isub
+        18: invokestatic  #13                 // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+        21: areturn
+      LineNumberTable:
+        line 36: 0
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      22     0     u   Ljava/util/UUID;
+            0      22     1 ticks   Ljava/lang/Integer;
+      StackMapTable: number_of_entries = 2
+        frame_type = 12 /* same */
+        frame_type = 72 /* same_locals_1_stack_item */
+          stack = [ class java/lang/Integer ]
+
+  static {};
+    descriptor: ()V
+    flags: (0x0008) ACC_STATIC
+    Code:
+      stack=2, locals=0, args_size=0
+         0: new           #41                 // class java/util/HashMap
+         3: dup
+         4: invokespecial #43                 // Method java/util/HashMap."<init>":()V
+         7: putstatic     #7                  // Field COOLDOWN_TICKS:Ljava/util/Map;
+        10: return
+      LineNumberTable:
+        line 22: 0
+}
+SourceFile: "AttackPauseOverride.java"
+BootstrapMethods:
+  0: #77 REF_invokeStatic java/lang/invoke/LambdaMetafactory.metafactory:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;
+    Method arguments:
+      #72 (Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+      #73 REF_invokeStatic strm/emfcompat/bettercombat/compat/AttackPauseOverride.lambda$tickCooldown$0:(Ljava/util/UUID;Ljava/lang/Integer;)Ljava/lang/Integer;
+      #76 (Ljava/util/UUID;Ljava/lang/Integer;)Ljava/lang/Integer;
+InnerClasses:
+  public static final #89= #85 of #87;    // Lookup=class java/lang/invoke/MethodHandles$Lookup of class java/lang/invoke/MethodHandles

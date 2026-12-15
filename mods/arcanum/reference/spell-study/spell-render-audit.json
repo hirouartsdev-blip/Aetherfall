@@ -1,0 +1,40 @@
+{
+  "status": "implementation_compiles_and_CPU_acceptance_passed_client_runtime_pending",
+  "coverage": {
+    "native_entity_geometry": "EntityRenderDispatcher wraps only spell effect renderer call; parent shadows outside scope",
+    "native_tornado": "wind_spellbooks:TornadoRenderer uses GeoEntityRenderer and RenderType.breezeWind; wind/fire texture transition and alpha intact",
+    "native_chain": "Iron's EnderChain entity covered through dispatcher",
+    "ironsable_direct": [
+      "PuppetChains -> ChainRenderer.drawChain",
+      "ElasticTether -> GlueRenderer.drawTube",
+      "TempestsGrasp -> GraspRenderer.drawColumn",
+      "KineticBarrier -> BarrierRenderer.drawFilm/drawGrid"
+    ],
+    "stasis_lock": "server particles; root particle pipeline responsibility",
+    "vanilla_magic": "Projectile, LightningBolt and EvokerFangs require authoritative SpellEffectColors.colorFor snapshot"
+  },
+  "ownership": [
+    "src/main/java/dev/arcanum/irons/client/color/spell/*",
+    "src/main/java/dev/arcanum/irons/mixin/client/spellcolor/*",
+    "src/main/resources/arcanum.spell-mana-render.mixins.json",
+    "src/test/java/dev/arcanum/irons/client/color/spell/*"
+  ],
+  "contracts": {
+    "lifecycle": "SpellManaRenderLifecycle.register(IEventBus)",
+    "buffers": "new SpellManaBuffers(MultiBufferSource, ManaCastColor)",
+    "caster_identity": "native payload integer entity ID; Glue key is caster UUID.hashCode() resolved only by synchronized cache, ambiguous hashes rejected"
+  },
+  "limits": [
+    "127 is catalogue coverage, not a claim of 127 separate in-game visual approvals.",
+    "Generic texture remap is bounded to 192 textures / 4194304 pixels, 384 RenderType entries; max cache falls back to original texture and scoped vertex tint.",
+    "Runtime atlases and .mcmeta-animated textures remain native to retain animation; they receive vertex tint. Shader samplers ignoring vertex RGB require specific handling if such animated source is encountered.",
+    "Ironsable direct renderer mixins are optional and version-sensitive; descriptors verified against installed 1.2.1 bytecode but runtime transformation with full Sable/addons still needs client validation.",
+    "Native physical mobs, summoned creatures, summoned metal weapons, thrown item/spear skins and Fireball approved pipeline are deliberately outside generic material remap; root particle pipeline can recolor magic particles around them.",
+    "Ironsable payloads do not carry RGB snapshots; state object is associated with authenticated owner and captures synchronized color at receipt/first available lookup. Simultaneous later casts by same owner with changed profile color need game-level verification.",
+    "No ShaderColor global was changed; native texture-binding state is localized to decorated RenderType setup and queued geometry."
+  ],
+  "tests": {
+    "CPU": "9472 ABGR texture samples (exact alpha/value), native hue variation, VertexConsumer geometry/UV/light/normal forwarding, two-caster tint, context nesting/exception restoration",
+    "command": ".\\gradlew.bat -I build/grimoire-book-review/spell-study/render-acceptance.init.gradle spellManaRenderAcceptance --console=plain"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "required": true,
+  "minVersion": "0.8.7",
+  "package": "dev.aetherfall.rewards.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "plugin": "dev.aetherfall.rewards.mixin.OptionalMixins",
+  "mixins": [
+    "LootTableMixin",
+    "MerchantOfferAccessor",
+    "MerchantStockMixin",
+    "MerchantClickMixin",
+    "MerchantShiftMixin",
+    "BountifulRewardMixin",
+    "OwnedPickupMixin",
+    "ExpeditionBudgetMixin",
+    "GoblinStockMixin",
+    "FinalDropsMixin",
+    "MerchantPreviewMixin",
+    "MerchantRestockMixin",
+    "PreparedBossMixin",
+    "StashUseMixin",
+    "StashPlacementMixin",
+    "LootrFreshMixin",
+    "VanillaFreshMixin",
+    "SimplySwordsPityMixin",
+    "SeasonalGiftMixin",
+    "TelepathicDeliveryMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

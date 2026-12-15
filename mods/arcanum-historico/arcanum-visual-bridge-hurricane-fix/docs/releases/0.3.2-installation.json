@@ -1,0 +1,66 @@
+{
+  "project": "Arcanum Visual Bridge",
+  "version": "0.3.2",
+  "installedAtUtc": "2026-10-11T20:13:43.3526642Z",
+  "status": "INSTALLED",
+  "build": "assemble -x test --offline: SUCCESS",
+  "testsRunForThisDelivery": false,
+  "clientRunForThisDelivery": false,
+  "sourceArtifact": "D:\\ALTERAÇÕES DE MODS\\mine magic\\arcanum-visual-bridge\\build\\libs\\arcanum_visual_bridge-1.21.1-0.3.2.jar",
+  "installedArtifact": "C:\\Users\\Alan\\curseforge\\minecraft\\Instances\\Minezinho\\mods\\arcanum_visual_bridge-1.21.1-0.3.2.jar",
+  "sha256": "01D9F9641D702A36A4A84970E6388BFD4EC94B4BE785F319D9F89D34A50D9859",
+  "artifactBytes": 585194,
+  "activeAddonCount": 1,
+  "backup": "C:\\Users\\Alan\\curseforge\\minecraft\\Instances\\Minezinho\\arcanum-backups\\install-0.3.2-20261011-201343-128",
+  "previousArtifacts": [
+    {
+      "name": "arcanum_visual_bridge-1.21.1-0.3.1.jar",
+      "source": "C:\\Users\\Alan\\curseforge\\minecraft\\Instances\\Minezinho\\mods\\arcanum_visual_bridge-1.21.1-0.3.1.jar",
+      "sha256": "C09598CECC8DF4B2B517D27DFEC6BE35D3906DD079B7610677CE4F329FFCED6C",
+      "backup": "C:\\Users\\Alan\\curseforge\\minecraft\\Instances\\Minezinho\\arcanum-backups\\install-0.3.2-20261011-201343-128\\arcanum_visual_bridge-1.21.1-0.3.1.jar"
+    }
+  ],
+  "configurationBackups": [
+    "C:\\Users\\Alan\\curseforge\\minecraft\\Instances\\Minezinho\\arcanum-backups\\install-0.3.2-20261011-201343-128\\config\\arcanum_visual_bridge-client.toml",
+    "C:\\Users\\Alan\\curseforge\\minecraft\\Instances\\Minezinho\\arcanum-backups\\install-0.3.2-20261011-201343-128\\config\\arcanum-hurricane-server.toml",
+    "C:\\Users\\Alan\\curseforge\\minecraft\\Instances\\Minezinho\\arcanum-backups\\install-0.3.2-20261011-201343-128\\config\\arcanum-mana-server.toml",
+    "C:\\Users\\Alan\\curseforge\\minecraft\\Instances\\Minezinho\\arcanum-backups\\install-0.3.2-20261011-201343-128\\config\\arcanum-physics-server.toml",
+    "C:\\Users\\Alan\\curseforge\\minecraft\\Instances\\Minezinho\\arcanum-backups\\install-0.3.2-20261011-201343-128\\config\\arcanum-sustained-server.toml"
+  ],
+  "sourceSnapshot": "D:\\ALTERAÇÕES DE MODS\\mine magic\\arcanum-backups\\integration-0.3.2-20261011-200749",
+  "integrationManifest": "D:\\ALTERAÇÕES DE MODS\\mine magic\\arcanum-visual-bridge\\docs\\INTEGRACAO_0_3_2.json",
+  "presets": [
+    "/arcanum testar",
+    "/arcanum testar set01",
+    "/arcanum testar visuais",
+    "/arcanum testar listar"
+  ],
+  "recipes": [
+    "Projectile -> Crush",
+    "Projectile -> arcanum_visual_bridge:glyph_hurricane",
+    "Projectile -> arcanum_visual_bridge:glyph_hurricane -> Ignite",
+    "Projectile -> Ignite through existing hurricane",
+    "Self -> arcanum_visual_bridge:glyph_wind_ward"
+  ],
+  "inheritedGameplayEvidence": [
+    "crush-gameplay-smoke-report.json: PASS from mechanics branch",
+    "hurricane-fire-gameplay-smoke-report.json: PASS 2026-10-11T18:47:49.196571200Z from mechanics branch"
+  ],
+  "limitations": [
+    "Delivery 0.3.2 was compiled and packaged; newly combined visual rendering and presets were not validated in game.",
+    "Restart Minecraft to load the new JAR; no Minecraft process was stopped.",
+    "Geomancy Set 04 is not included in this build; dynamic presets omit unavailable glyphs.",
+    "Inherited gameplay smoke used an isolated world with Sable present and Aeronautics absent; it does not validate a real Aeronautics vehicle or Minezinho saves.",
+    "All casting retains Ars mana and progression; preset command requires operator permission level 2."
+  ],
+  "filesIntegrated": [
+    "Corrected mechanics server and same network/action protocol from frozen mechanics snapshot",
+    "CrushVisualRenderer mass/anvil and client mark/impact",
+    "TornadoVisuals/VortexCloudParticle and vortex sprite assets",
+    "WindWard descriptions and glyph selection UI",
+    "Three custom glyph item models/textures",
+    "ElementalProjectileModels: ice chips, LightningLance model, wind ribbons, holy halo",
+    "SustainedVisuals: wind ward ribbon texture and opacity",
+    "SpellPresetCommands with immutable Spell.add result retained"
+  ]
+}

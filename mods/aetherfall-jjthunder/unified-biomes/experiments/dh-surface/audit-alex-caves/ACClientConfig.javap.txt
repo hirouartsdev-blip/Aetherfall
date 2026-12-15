@@ -1,0 +1,228 @@
+Compiled from "ACClientConfig.java"
+public class com.github.alexmodguy.alexscaves.client.config.ACClientConfig {
+  public static final com.github.alexmodguy.alexscaves.client.config.ACClientConfig INSTANCE;
+
+  public static final net.neoforged.neoforge.common.ModConfigSpec SPEC;
+
+  public final net.neoforged.neoforge.common.ModConfigSpec$BooleanValue caveMapsVisibleInThirdPerson;
+
+  public final net.neoforged.neoforge.common.ModConfigSpec$BooleanValue screenShaking;
+
+  public final net.neoforged.neoforge.common.ModConfigSpec$BooleanValue emissiveBlockModels;
+
+  public final net.neoforged.neoforge.common.ModConfigSpec$BooleanValue nuclearBombFlash;
+
+  public final net.neoforged.neoforge.common.ModConfigSpec$BooleanValue biomeAmbientLight;
+
+  public final net.neoforged.neoforge.common.ModConfigSpec$BooleanValue biomeAmbientLightColoring;
+
+  public final net.neoforged.neoforge.common.ModConfigSpec$BooleanValue biomeSkyOverrides;
+
+  public final net.neoforged.neoforge.common.ModConfigSpec$BooleanValue biomeSkyFogOverrides;
+
+  public final net.neoforged.neoforge.common.ModConfigSpec$BooleanValue biomeWaterFogOverrides;
+
+  public final net.neoforged.neoforge.common.ModConfigSpec$BooleanValue ambersolShines;
+
+  public final net.neoforged.neoforge.common.ModConfigSpec$BooleanValue radiationGlowEffect;
+
+  public final net.neoforged.neoforge.common.ModConfigSpec$BooleanValue sugarRushSaturationEffect;
+
+  public final net.neoforged.neoforge.common.ModConfigSpec$IntValue subterranodonIndicatorX;
+
+  public final net.neoforged.neoforge.common.ModConfigSpec$IntValue subterranodonIndicatorY;
+
+  public final net.neoforged.neoforge.common.ModConfigSpec$BooleanValue nuclearBombMufflesSounds;
+
+  public com.github.alexmodguy.alexscaves.client.config.ACClientConfig(net.neoforged.neoforge.common.ModConfigSpec$Builder);
+    Code:
+       0: aload_0
+       1: invokespecial #1                  // Method java/lang/Object."<init>":()V
+       4: aload_1
+       5: ldc           #7                  // String visuals
+       7: invokevirtual #9                  // Method net/neoforged/neoforge/common/ModConfigSpec$Builder.push:(Ljava/lang/String;)Lnet/neoforged/neoforge/common/ModConfigSpec$Builder;
+      10: pop
+      11: aload_0
+      12: aload_1
+      13: ldc           #15                 // String whether to cave maps are visible when held by players from the third-person perspective.
+      15: invokevirtual #17                 // Method net/neoforged/neoforge/common/ModConfigSpec$Builder.comment:(Ljava/lang/String;)Lnet/neoforged/neoforge/common/ModConfigSpec$Builder;
+      18: ldc           #20                 // String cave_maps_visible_in_third_person
+      20: invokevirtual #22                 // Method net/neoforged/neoforge/common/ModConfigSpec$Builder.translation:(Ljava/lang/String;)Lnet/neoforged/neoforge/common/ModConfigSpec$Builder;
+      23: ldc           #20                 // String cave_maps_visible_in_third_person
+      25: iconst_1
+      26: invokevirtual #25                 // Method net/neoforged/neoforge/common/ModConfigSpec$Builder.define:(Ljava/lang/String;Z)Lnet/neoforged/neoforge/common/ModConfigSpec$BooleanValue;
+      29: putfield      #29                 // Field caveMapsVisibleInThirdPerson:Lnet/neoforged/neoforge/common/ModConfigSpec$BooleanValue;
+      32: aload_0
+      33: aload_1
+      34: ldc           #35                 // String whether to shake the screen from tremorsaurus stomping, nuclear explosions, etc.
+      36: invokevirtual #17                 // Method net/neoforged/neoforge/common/ModConfigSpec$Builder.comment:(Ljava/lang/String;)Lnet/neoforged/neoforge/common/ModConfigSpec$Builder;
+      39: ldc           #37                 // String screen_shaking
+      41: invokevirtual #22                 // Method net/neoforged/neoforge/common/ModConfigSpec$Builder.translation:(Ljava/lang/String;)Lnet/neoforged/neoforge/common/ModConfigSpec$Builder;
+      44: ldc           #37                 // String screen_shaking
+      46: iconst_1
+      47: invokevirtual #25                 // Method net/neoforged/neoforge/common/ModConfigSpec$Builder.define:(Ljava/lang/String;Z)Lnet/neoforged/neoforge/common/ModConfigSpec$BooleanValue;
+      50: putfield      #39                 // Field screenShaking:Lnet/neoforged/neoforge/common/ModConfigSpec$BooleanValue;
+      53: aload_0
+      54: aload_1
+      55: ldc           #42                 // String true if some block models, like uranium ore or abyssmarine bricks render as fullbright. May increase load time, no gameplay performance impact.
+      57: invokevirtual #17                 // Method net/neoforged/neoforge/common/ModConfigSpec$Builder.comment:(Ljava/lang/String;)Lnet/neoforged/neoforge/common/ModConfigSpec$Builder;
+      60: ldc           #44                 // String emissive_block_models
+      62: invokevirtual #22                 // Method net/neoforged/neoforge/common/ModConfigSpec$Builder.translation:(Ljava/lang/String;)Lnet/neoforged/neoforge/common/ModConfigSpec$Builder;
+      65: ldc           #44                 // String emissive_block_models
+      67: iconst_1
+      68: invokevirtual #25                 // Method net/neoforged/neoforge/common/ModConfigSpec$Builder.define:(Ljava/lang/String;Z)Lnet/neoforged/neoforge/common/ModConfigSpec$BooleanValue;
+      71: putfield      #46                 // Field emissiveBlockModels:Lnet/neoforged/neoforge/common/ModConfigSpec$BooleanValue;
+      74: aload_0
+      75: aload_1
+      76: ldc           #49                 // String whether to make the screen flash white during nuclear explosions.
+      78: invokevirtual #17                 // Method net/neoforged/neoforge/common/ModConfigSpec$Builder.comment:(Ljava/lang/String;)Lnet/neoforged/neoforge/common/ModConfigSpec$Builder;
+      81: ldc           #51                 // String nuclear_bomb_flash
+      83: invokevirtual #22                 // Method net/neoforged/neoforge/common/ModConfigSpec$Builder.translation:(Ljava/lang/String;)Lnet/neoforged/neoforge/common/ModConfigSpec$Builder;
+      86: ldc           #51                 // String nuclear_bomb_flash
+      88: iconst_1
+      89: invokevirtual #25                 // Method net/neoforged/neoforge/common/ModConfigSpec$Builder.define:(Ljava/lang/String;Z)Lnet/neoforged/neoforge/common/ModConfigSpec$BooleanValue;
+      92: putfield      #53                 // Field nuclearBombFlash:Lnet/neoforged/neoforge/common/ModConfigSpec$BooleanValue;
+      95: aload_0
+      96: aload_1
+      97: ldc           #56                 // String true if some biomes, such as primordial caves, have ambient light that makes the biome easier to see in.
+      99: invokevirtual #17                 // Method net/neoforged/neoforge/common/ModConfigSpec$Builder.comment:(Ljava/lang/String;)Lnet/neoforged/neoforge/common/ModConfigSpec$Builder;
+     102: ldc           #58                 // String biome_ambient_light
+     104: invokevirtual #22                 // Method net/neoforged/neoforge/common/ModConfigSpec$Builder.translation:(Ljava/lang/String;)Lnet/neoforged/neoforge/common/ModConfigSpec$Builder;
+     107: ldc           #58                 // String biome_ambient_light
+     109: iconst_1
+     110: invokevirtual #25                 // Method net/neoforged/neoforge/common/ModConfigSpec$Builder.define:(Ljava/lang/String;Z)Lnet/neoforged/neoforge/common/ModConfigSpec$BooleanValue;
+     113: putfield      #60                 // Field biomeAmbientLight:Lnet/neoforged/neoforge/common/ModConfigSpec$BooleanValue;
+     116: aload_0
+     117: aload_1
+     118: ldc           #63                 // String true if some biomes, such as toxic caves, apply a color to ambient light. May conflict with shaders.
+     120: invokevirtual #17                 // Method net/neoforged/neoforge/common/ModConfigSpec$Builder.comment:(Ljava/lang/String;)Lnet/neoforged/neoforge/common/ModConfigSpec$Builder;
+     123: ldc           #65                 // String biome_ambient_light_coloring
+     125: invokevirtual #22                 // Method net/neoforged/neoforge/common/ModConfigSpec$Builder.translation:(Ljava/lang/String;)Lnet/neoforged/neoforge/common/ModConfigSpec$Builder;
+     128: ldc           #65                 // String biome_ambient_light_coloring
+     130: iconst_1
+     131: invokevirtual #25                 // Method net/neoforged/neoforge/common/ModConfigSpec$Builder.define:(Ljava/lang/String;Z)Lnet/neoforged/neoforge/common/ModConfigSpec$BooleanValue;
+     134: putfield      #67                 // Field biomeAmbientLightColoring:Lnet/neoforged/neoforge/common/ModConfigSpec$BooleanValue;
+     137: aload_0
+     138: aload_1
+     139: ldc           #70                 // String true if some biomes, such as primordial caves, have an always well-lit sky when in them. May conflict with shaders.
+     141: invokevirtual #17                 // Method net/neoforged/neoforge/common/ModConfigSpec$Builder.comment:(Ljava/lang/String;)Lnet/neoforged/neoforge/common/ModConfigSpec$Builder;
+     144: ldc           #72                 // String biome_sky_overrides
+     146: invokevirtual #22                 // Method net/neoforged/neoforge/common/ModConfigSpec$Builder.translation:(Ljava/lang/String;)Lnet/neoforged/neoforge/common/ModConfigSpec$Builder;
+     149: ldc           #72                 // String biome_sky_overrides
+     151: iconst_1
+     152: invokevirtual #25                 // Method net/neoforged/neoforge/common/ModConfigSpec$Builder.define:(Ljava/lang/String;Z)Lnet/neoforged/neoforge/common/ModConfigSpec$BooleanValue;
+     155: putfield      #74                 // Field biomeSkyOverrides:Lnet/neoforged/neoforge/common/ModConfigSpec$BooleanValue;
+     158: aload_0
+     159: aload_1
+     160: ldc           #77                 // String true if some biomes, such as toxic caves, have an thicker fog to them. May conflict with shaders.
+     162: invokevirtual #17                 // Method net/neoforged/neoforge/common/ModConfigSpec$Builder.comment:(Ljava/lang/String;)Lnet/neoforged/neoforge/common/ModConfigSpec$Builder;
+     165: ldc           #79                 // String biome_sky_fog_overrides
+     167: invokevirtual #22                 // Method net/neoforged/neoforge/common/ModConfigSpec$Builder.translation:(Ljava/lang/String;)Lnet/neoforged/neoforge/common/ModConfigSpec$Builder;
+     170: ldc           #79                 // String biome_sky_fog_overrides
+     172: iconst_1
+     173: invokevirtual #25                 // Method net/neoforged/neoforge/common/ModConfigSpec$Builder.define:(Ljava/lang/String;Z)Lnet/neoforged/neoforge/common/ModConfigSpec$BooleanValue;
+     176: putfield      #81                 // Field biomeSkyFogOverrides:Lnet/neoforged/neoforge/common/ModConfigSpec$BooleanValue;
+     179: aload_0
+     180: aload_1
+     181: ldc           #84                 // String true if some biomes, such as abyssal chasm, have an thicker water fog to them. May conflict with shaders.
+     183: invokevirtual #17                 // Method net/neoforged/neoforge/common/ModConfigSpec$Builder.comment:(Ljava/lang/String;)Lnet/neoforged/neoforge/common/ModConfigSpec$Builder;
+     186: ldc           #86                 // String biome_water_fog_overrides
+     188: invokevirtual #22                 // Method net/neoforged/neoforge/common/ModConfigSpec$Builder.translation:(Ljava/lang/String;)Lnet/neoforged/neoforge/common/ModConfigSpec$Builder;
+     191: ldc           #79                 // String biome_sky_fog_overrides
+     193: iconst_1
+     194: invokevirtual #25                 // Method net/neoforged/neoforge/common/ModConfigSpec$Builder.define:(Ljava/lang/String;Z)Lnet/neoforged/neoforge/common/ModConfigSpec$BooleanValue;
+     197: putfield      #88                 // Field biomeWaterFogOverrides:Lnet/neoforged/neoforge/common/ModConfigSpec$BooleanValue;
+     200: aload_0
+     201: aload_1
+     202: ldc           #91                 // String true if ambersol block renders with rays of light emerging from it.
+     204: invokevirtual #17                 // Method net/neoforged/neoforge/common/ModConfigSpec$Builder.comment:(Ljava/lang/String;)Lnet/neoforged/neoforge/common/ModConfigSpec$Builder;
+     207: ldc           #93                 // String ambersol_shines
+     209: invokevirtual #22                 // Method net/neoforged/neoforge/common/ModConfigSpec$Builder.translation:(Ljava/lang/String;)Lnet/neoforged/neoforge/common/ModConfigSpec$Builder;
+     212: ldc           #93                 // String ambersol_shines
+     214: iconst_1
+     215: invokevirtual #25                 // Method net/neoforged/neoforge/common/ModConfigSpec$Builder.define:(Ljava/lang/String;Z)Lnet/neoforged/neoforge/common/ModConfigSpec$BooleanValue;
+     218: putfield      #95                 // Field ambersolShines:Lnet/neoforged/neoforge/common/ModConfigSpec$BooleanValue;
+     221: aload_0
+     222: aload_1
+     223: ldc           #98                 // String true if irradiated effect makes mobs glow. May conflict with shaders.
+     225: invokevirtual #17                 // Method net/neoforged/neoforge/common/ModConfigSpec$Builder.comment:(Ljava/lang/String;)Lnet/neoforged/neoforge/common/ModConfigSpec$Builder;
+     228: ldc           #100                // String radiation_glow_effect
+     230: invokevirtual #22                 // Method net/neoforged/neoforge/common/ModConfigSpec$Builder.translation:(Ljava/lang/String;)Lnet/neoforged/neoforge/common/ModConfigSpec$Builder;
+     233: ldc           #100                // String radiation_glow_effect
+     235: iconst_1
+     236: invokevirtual #25                 // Method net/neoforged/neoforge/common/ModConfigSpec$Builder.define:(Ljava/lang/String;Z)Lnet/neoforged/neoforge/common/ModConfigSpec$BooleanValue;
+     239: putfield      #102                // Field radiationGlowEffect:Lnet/neoforged/neoforge/common/ModConfigSpec$BooleanValue;
+     242: aload_0
+     243: aload_1
+     244: ldc           #105                // String determines how far to the left the subterranodon flight indicator renders on the screen when mounted. Negative numbers will render it on the right.
+     246: invokevirtual #17                 // Method net/neoforged/neoforge/common/ModConfigSpec$Builder.comment:(Ljava/lang/String;)Lnet/neoforged/neoforge/common/ModConfigSpec$Builder;
+     249: ldc           #107                // String subterranodon_indicator_x
+     251: invokevirtual #22                 // Method net/neoforged/neoforge/common/ModConfigSpec$Builder.translation:(Ljava/lang/String;)Lnet/neoforged/neoforge/common/ModConfigSpec$Builder;
+     254: ldc           #107                // String subterranodon_indicator_x
+     256: bipush        22
+     258: sipush        -12000
+     261: sipush        12000
+     264: invokevirtual #109                // Method net/neoforged/neoforge/common/ModConfigSpec$Builder.defineInRange:(Ljava/lang/String;III)Lnet/neoforged/neoforge/common/ModConfigSpec$IntValue;
+     267: putfield      #113                // Field subterranodonIndicatorX:Lnet/neoforged/neoforge/common/ModConfigSpec$IntValue;
+     270: aload_0
+     271: aload_1
+     272: ldc           #117                // String determines how far from bottom the subterranodon flight indicator renders on the screen when mounted.
+     274: invokevirtual #17                 // Method net/neoforged/neoforge/common/ModConfigSpec$Builder.comment:(Ljava/lang/String;)Lnet/neoforged/neoforge/common/ModConfigSpec$Builder;
+     277: ldc           #119                // String subterranodon_indicator_y
+     279: invokevirtual #22                 // Method net/neoforged/neoforge/common/ModConfigSpec$Builder.translation:(Ljava/lang/String;)Lnet/neoforged/neoforge/common/ModConfigSpec$Builder;
+     282: ldc           #119                // String subterranodon_indicator_y
+     284: bipush        6
+     286: sipush        -12000
+     289: sipush        12000
+     292: invokevirtual #109                // Method net/neoforged/neoforge/common/ModConfigSpec$Builder.defineInRange:(Ljava/lang/String;III)Lnet/neoforged/neoforge/common/ModConfigSpec$IntValue;
+     295: putfield      #121                // Field subterranodonIndicatorY:Lnet/neoforged/neoforge/common/ModConfigSpec$IntValue;
+     298: aload_0
+     299: aload_1
+     300: ldc           #124                // String true if sugar rush makes the world more saturated. May conflict with shaders.
+     302: invokevirtual #17                 // Method net/neoforged/neoforge/common/ModConfigSpec$Builder.comment:(Ljava/lang/String;)Lnet/neoforged/neoforge/common/ModConfigSpec$Builder;
+     305: ldc           #126                // String sugar_rush_saturation_effect
+     307: invokevirtual #22                 // Method net/neoforged/neoforge/common/ModConfigSpec$Builder.translation:(Ljava/lang/String;)Lnet/neoforged/neoforge/common/ModConfigSpec$Builder;
+     310: ldc           #126                // String sugar_rush_saturation_effect
+     312: iconst_1
+     313: invokevirtual #25                 // Method net/neoforged/neoforge/common/ModConfigSpec$Builder.define:(Ljava/lang/String;Z)Lnet/neoforged/neoforge/common/ModConfigSpec$BooleanValue;
+     316: putfield      #128                // Field sugarRushSaturationEffect:Lnet/neoforged/neoforge/common/ModConfigSpec$BooleanValue;
+     319: aload_1
+     320: invokevirtual #131                // Method net/neoforged/neoforge/common/ModConfigSpec$Builder.pop:()Lnet/neoforged/neoforge/common/ModConfigSpec$Builder;
+     323: pop
+     324: aload_1
+     325: ldc           #135                // String audio
+     327: invokevirtual #9                  // Method net/neoforged/neoforge/common/ModConfigSpec$Builder.push:(Ljava/lang/String;)Lnet/neoforged/neoforge/common/ModConfigSpec$Builder;
+     330: pop
+     331: aload_0
+     332: aload_1
+     333: ldc           #137                // String whether nuclear explosions briefly muffle other sounds.
+     335: invokevirtual #17                 // Method net/neoforged/neoforge/common/ModConfigSpec$Builder.comment:(Ljava/lang/String;)Lnet/neoforged/neoforge/common/ModConfigSpec$Builder;
+     338: ldc           #139                // String nuclear_bomb_muffles_sounds
+     340: invokevirtual #22                 // Method net/neoforged/neoforge/common/ModConfigSpec$Builder.translation:(Ljava/lang/String;)Lnet/neoforged/neoforge/common/ModConfigSpec$Builder;
+     343: ldc           #139                // String nuclear_bomb_muffles_sounds
+     345: iconst_1
+     346: invokevirtual #25                 // Method net/neoforged/neoforge/common/ModConfigSpec$Builder.define:(Ljava/lang/String;Z)Lnet/neoforged/neoforge/common/ModConfigSpec$BooleanValue;
+     349: putfield      #141                // Field nuclearBombMufflesSounds:Lnet/neoforged/neoforge/common/ModConfigSpec$BooleanValue;
+     352: aload_1
+     353: invokevirtual #131                // Method net/neoforged/neoforge/common/ModConfigSpec$Builder.pop:()Lnet/neoforged/neoforge/common/ModConfigSpec$Builder;
+     356: pop
+     357: return
+
+  static {};
+    Code:
+       0: new           #10                 // class net/neoforged/neoforge/common/ModConfigSpec$Builder
+       3: dup
+       4: invokespecial #144                // Method net/neoforged/neoforge/common/ModConfigSpec$Builder."<init>":()V
+       7: invokedynamic #145,  0            // InvokeDynamic #0:apply:()Ljava/util/function/Function;
+      12: invokevirtual #149                // Method net/neoforged/neoforge/common/ModConfigSpec$Builder.configure:(Ljava/util/function/Function;)Lorg/apache/commons/lang3/tuple/Pair;
+      15: astore_0
+      16: aload_0
+      17: invokevirtual #153                // Method org/apache/commons/lang3/tuple/Pair.getLeft:()Ljava/lang/Object;
+      20: checkcast     #30                 // class com/github/alexmodguy/alexscaves/client/config/ACClientConfig
+      23: putstatic     #159                // Field INSTANCE:Lcom/github/alexmodguy/alexscaves/client/config/ACClientConfig;
+      26: aload_0
+      27: invokevirtual #163                // Method org/apache/commons/lang3/tuple/Pair.getRight:()Ljava/lang/Object;
+      30: checkcast     #166                // class net/neoforged/neoforge/common/ModConfigSpec
+      33: putstatic     #168                // Field SPEC:Lnet/neoforged/neoforge/common/ModConfigSpec;
+      36: return
+}

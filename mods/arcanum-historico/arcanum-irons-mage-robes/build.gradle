@@ -1,0 +1,32 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev' version '2.0.141'
+}
+
+group = 'dev.arcanum'
+version = "${minecraft_version}-${mod_version}"
+base.archivesName = 'arcanum-irons-mage-robes'
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+java.withSourcesJar()
+
+repositories { mavenCentral() }
+
+dependencies {
+    // Iron's, GeckoLib and Curios are compile-time contracts from the neighboring core checkout.
+    // They remain external runtime mods and are never shaded or copied into this patch.
+    compileOnly fileTree(dir: '../arcanum-irons-core/local-mods', include: ['*.jar'])
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.10.2'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+neoForge {
+    version = project.neo_version
+    mods {
+        arcanum { sourceSet sourceSets.main }
+    }
+}
+
+sourceSets.test.compileClasspath += sourceSets.main.compileClasspath
+sourceSets.test.runtimeClasspath += sourceSets.main.runtimeClasspath
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
+tasks.withType(Test).configureEach { useJUnitPlatform() }

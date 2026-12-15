@@ -1,0 +1,392 @@
+{
+  "name": "plagued",
+  "sourceJar": "C:\\Users\\Alan\\curseforge\\minecraft\\Instances\\Aetherfall 2.0\\mods\\irons_spellbooks-1.21.1-3.16.3.jar",
+  "model": "assets/irons_spellbooks/geo/plagued_armor.geo.json",
+  "texture": "assets/irons_spellbooks/textures/models/armor/plagued.png",
+  "modelPath": "assets/irons_spellbooks/geo/plagued_armor.geo.json",
+  "texturePath": "assets/irons_spellbooks/textures/models/armor/plagued.png",
+  "logicalAtlasSize": [
+    96,
+    96
+  ],
+  "pngSize": [
+    96,
+    96
+  ],
+  "bones": 20,
+  "cubes": 23,
+  "faces": 110,
+  "modelSha256": "08d0e357e025b483d42ad85321f68bde3604bce223724ab7a9cc43e7e343e8be",
+  "textureSha256": "270dc315cc390b8df2e33dbf18f0a402fa85034224dd08e5edbbf0fa8d411523",
+  "dyeBones": [],
+  "defaultDye": null,
+  "activeRoots": "all wearable slots",
+  "cape": null,
+  "capeIncludedInModelPreview": false,
+  "alphaHistogram": {
+    "0": 7213,
+    "255": 2003
+  },
+  "protection": {
+    "rule": "Keep original transparent texels transparent. Component rectangles are guides, not masks; preserve listed pixels, not all pixels inside the rectangles.",
+    "scope": "Front-facing head quads overlapping the neutral wearer head region. No claim of animated occlusion parity.",
+    "nativePngSize": [
+      96,
+      96
+    ],
+    "protectedPixelCount": 36,
+    "protectedPixelsXY": [
+      [
+        11,
+        10
+      ],
+      [
+        12,
+        10
+      ],
+      [
+        10,
+        11
+      ],
+      [
+        11,
+        11
+      ],
+      [
+        12,
+        11
+      ],
+      [
+        13,
+        11
+      ],
+      [
+        10,
+        12
+      ],
+      [
+        11,
+        12
+      ],
+      [
+        12,
+        12
+      ],
+      [
+        13,
+        12
+      ],
+      [
+        9,
+        13
+      ],
+      [
+        10,
+        13
+      ],
+      [
+        11,
+        13
+      ],
+      [
+        12,
+        13
+      ],
+      [
+        13,
+        13
+      ],
+      [
+        14,
+        13
+      ],
+      [
+        9,
+        14
+      ],
+      [
+        10,
+        14
+      ],
+      [
+        11,
+        14
+      ],
+      [
+        12,
+        14
+      ],
+      [
+        13,
+        14
+      ],
+      [
+        14,
+        14
+      ],
+      [
+        63,
+        14
+      ],
+      [
+        64,
+        14
+      ],
+      [
+        9,
+        15
+      ],
+      [
+        10,
+        15
+      ],
+      [
+        11,
+        15
+      ],
+      [
+        12,
+        15
+      ],
+      [
+        13,
+        15
+      ],
+      [
+        14,
+        15
+      ],
+      [
+        62,
+        15
+      ],
+      [
+        63,
+        15
+      ],
+      [
+        64,
+        15
+      ],
+      [
+        62,
+        16
+      ],
+      [
+        63,
+        16
+      ],
+      [
+        64,
+        16
+      ]
+    ],
+    "headFrontFaces": [
+      {
+        "bone": "armorHead",
+        "face": "north",
+        "faceIndex": 0,
+        "uvBoundsPixelsXYXY": [
+          8,
+          8,
+          16,
+          16
+        ],
+        "transparentComponents": [
+          {
+            "boundsXYXY": [
+              9,
+              10,
+              15,
+              16
+            ],
+            "pixelCount": 28,
+            "pixelsXY": [
+              [
+                11,
+                10
+              ],
+              [
+                12,
+                10
+              ],
+              [
+                11,
+                11
+              ],
+              [
+                12,
+                11
+              ],
+              [
+                10,
+                11
+              ],
+              [
+                11,
+                12
+              ],
+              [
+                13,
+                11
+              ],
+              [
+                12,
+                12
+              ],
+              [
+                10,
+                12
+              ],
+              [
+                11,
+                13
+              ],
+              [
+                13,
+                12
+              ],
+              [
+                12,
+                13
+              ],
+              [
+                10,
+                13
+              ],
+              [
+                11,
+                14
+              ],
+              [
+                13,
+                13
+              ],
+              [
+                12,
+                14
+              ],
+              [
+                9,
+                13
+              ],
+              [
+                10,
+                14
+              ],
+              [
+                11,
+                15
+              ],
+              [
+                14,
+                13
+              ],
+              [
+                13,
+                14
+              ],
+              [
+                12,
+                15
+              ],
+              [
+                9,
+                14
+              ],
+              [
+                10,
+                15
+              ],
+              [
+                14,
+                14
+              ],
+              [
+                13,
+                15
+              ],
+              [
+                9,
+                15
+              ],
+              [
+                14,
+                15
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "bone": "mask",
+        "face": "north",
+        "faceIndex": 11,
+        "uvBoundsPixelsXYXY": [
+          44,
+          8,
+          52,
+          16
+        ],
+        "transparentComponents": []
+      },
+      {
+        "bone": "beak",
+        "face": "north",
+        "faceIndex": 13,
+        "uvBoundsPixelsXYXY": [
+          62,
+          14,
+          65,
+          17
+        ],
+        "transparentComponents": [
+          {
+            "boundsXYXY": [
+              62,
+              14,
+              65,
+              17
+            ],
+            "pixelCount": 8,
+            "pixelsXY": [
+              [
+                63,
+                14
+              ],
+              [
+                64,
+                14
+              ],
+              [
+                63,
+                15
+              ],
+              [
+                64,
+                15
+              ],
+              [
+                62,
+                15
+              ],
+              [
+                63,
+                16
+              ],
+              [
+                64,
+                16
+              ],
+              [
+                62,
+                16
+              ]
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "runtimeTest": false
+}

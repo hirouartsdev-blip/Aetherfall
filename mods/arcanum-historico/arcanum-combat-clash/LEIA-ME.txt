@@ -1,0 +1,33 @@
+ARCANUM — CHOQUE DE ARMAS — 0.4.18.1-clash-alpha.1
+
+Candidato de desenvolvimento a partir do Arcanum 0.4.18. Substitui o JAR Arcanum; não carregar as duas versões juntas. Mantém a guarda anterior e os sistemas do Arcanum.
+
+CONTROLES
+Ataque normalmente com Better Combat. Dois golpes corpo a corpo com janelas próximas, armas elegíveis, participantes no chão e de frente podem iniciar o choque. Durante a disputa, pressione repetidamente o botão configurado para atacar. A barra se move para a direita quando você ganha força e para a esquerda quando perde. Segurar não repete. O servidor limita a frequência aceita.
+O perdedor recua e fica brevemente sem atacar; o vencedor ganha a abertura. Se outro dano atingir um participante, o choque termina e esse dano segue o comportamento normal.
+Na disputa, armas comuns usam uma mão e armas marcadas como de duas mãos pelo Better Combat usam ambas, para jogadores e inimigos. Os centros dos participantes ficam separados por pelo menos dois blocos, com espaço entre os corpos. O pequeno recuo de entrada só acontece quando há chão e caminho livres; junto a obstáculos ou bordas, o ataque continua normalmente se não houver lugar seguro para a disputa.
+A barra da disputa tem 160 pixels de largura e 5 de altura na escala da interface, sem textos e com um marcador branco quadrado. A direita representa sua vantagem.
+SALTO CARREGADO E ATAQUE DESCENDENTE
+No chão, com arma elegível, segure o botão de pular (Espaço por padrão) para carregar a barra e solte para saltar. As teclas de movimento escolhem a direção relativa à câmera, inclusive para trás; sem direção pressionada, o impulso segue o olhar. Olhar para cima favorece a subida vertical. Um toque curto executa o pulo comum ao soltar.
+Durante a breve janela após decolar, olhe para baixo e pressione o botão de ataque para mergulhar. Sem esse ataque, o personagem apenas completa o salto: não existe queda ofensiva automática. Os braços seguram a arma com as duas mãos; na descida, mãos e arma apontam para o chão, com corpo e pernas inclinados para trás, sem cambalhota.
+Valores iniciais: carga mínima de 0,3 segundo, carga completa de 1 segundo e janela de 0,6 segundo após decolar para iniciar o mergulho. A mira precisa apontar pelo menos 50 graus para baixo. A recarga é de 8 segundos; durante a recarga conhecida, o botão de pulo usa o salto comum. Esses valores podem ser ajustados pelo servidor.
+O impacto causa dano de área a inimigos válidos e gera fragmentos visuais; não modifica o terreno. Não exige Epic Fight nem usa uma tecla separada de habilidade. Os comandos respeitam as teclas remapeadas de pulo e ataque. Esta versão disponibiliza a mecânica diretamente; não acrescenta progressão por livros.
+
+CONFIGURAÇÃO
+<save>/serverconfig/arcanum-combat-clash-server.toml: janela (4 ticks), duração (80), intervalo entre choques (100), abertura do perdedor (18), intervalo mínimo dos cliques (2), força dos cliques e distância máxima.
+<save>/serverconfig/arcanum-ground-slam-server.toml: opções do salto/impacto, dano, raio e recarga.
+config/arcanum-combat-clash-client.toml: visibilidade/posição da barra e poses de repouso.
+As poses usam categorias do Better Combat e tags de datapack: arcanum:combat_clash_heavy, combat_clash_rapier, combat_clash_one_handed, combat_clash_denied. Um item precisa de atributos de ataque válidos do Better Combat. Coloque os IDs exatos das armas nos JSONs de tags para ajustar a categoria. A tag arcanum:combat_clash_humanoids define entidades admitidas; adicionar uma entidade não garante que seu modelo customizado suporte a pose.
+
+COMPATIBILIDADE E ESCOPO
+Minecraft 1.21.1, NeoForge 21.1.257+, Better Combat 2.4.0+1.21.1 e Better Mob Combat Reimagined 1.1.17 são os contratos auditados. Os hooks de choque ficam inativos em versões desconhecidas desses mods. Ambos os jogadores precisam desta versão para a disputa PvP.
+Exige mão secundária vazia. Mobs precisam portar arma elegível e usar o sistema Better Mob Combat. Bosses e modelos não humanoides não são admitidos por padrão.
+As poses de repouso são de terceira pessoa e cedem lugar ao movimento, aos golpes e ao uso de itens. Em primeira pessoa, itens customizados/3D preservam a renderização nativa; suas empunhaduras exigem calibração específica. Não há novos combos de giro genéricos nesta versão.
+Fiery Combat e Epic Fight serviram como referências de mecânica/pose. Os movimentos deste candidato são originais; nenhum asset desses projetos foi copiado. O FA+Player fornecido permanece externo e intacto.
+
+VALIDAÇÃO
+Compilação do código e das fontes: passou.
+Testes de disputa: limite de cliques, repetição de pacotes, ordem de chegada, vitórias simétricas e empate por tempo passaram.
+Testes de trajetória/aterrissagem do impacto e transformações/empunhadura são executados junto do candidato. A contagem e o resultado finais ficam no relatório de validação.
+Regressões da guarda anterior: lógica, movimento, gestos de ataque, regras de arma, EMF, primeira pessoa e punho passaram.
+O estado dos testes reais do cliente/servidor está em audit/validation-status.json. Testes matemáticos não demonstram a aparência dentro do jogo. A pasta runs/clash-qa é independente do perfil CurseForge.

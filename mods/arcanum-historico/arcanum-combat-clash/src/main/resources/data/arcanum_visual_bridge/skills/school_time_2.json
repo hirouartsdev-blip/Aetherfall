@@ -1,0 +1,45 @@
+{
+  "id": "arcanum_visual_bridge:school_time_2",
+  "bonuses": [
+    {
+      "amount": 0.005,
+      "id": "arcanum_visual_bridge:school_time_2",
+      "operation": 0,
+      "attribute": "arcanum_visual_bridge:time_efficiency",
+      "type": "skilltree:attribute"
+    }
+  ],
+  "requirements": [
+    {
+      "logic": "AT_LEAST",
+      "required_value": 1,
+      "value_provider": {
+        "type": "skilltree:attribute_value",
+        "attribute": "arcanum_visual_bridge:mana_access"
+      },
+      "type": "skilltree:numeric_value"
+    }
+  ],
+  "directConnections": [
+    "arcanum_visual_bridge:school_time_discovery_2"
+  ],
+  "longConnections": [],
+  "oneWayConnections": [],
+  "tags": [
+    "arcanum_mana_required"
+  ],
+  "backgroundTexture": "skilltree:textures/icons/background/lesser.png",
+  "iconTexture": "arcanum:textures/skill_tree/icons/time.png",
+  "borderTexture": "skilltree:textures/tooltip/lesser.png",
+  "positionX": 41.57,
+  "positionY": -24.0,
+  "buttonSize": 16,
+  "titleColor": "DABCF1",
+  "isStartingPoint": false,
+  "isAlwaysStartingPoint": false,
+  "description": [
+    {
+      "translate": "arcanum_visual_bridge:school_time_2.description"
+    }
+  ]
+}

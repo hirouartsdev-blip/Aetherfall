@@ -1,0 +1,43 @@
+Compiled from "ImbuableChestplateArmorItem.java"
+public abstract class io.redspace.ironsspellbooks.item.armor.ImbuableChestplateArmorItem extends io.redspace.ironsspellbooks.item.armor.ExtendedArmorItem implements io.redspace.ironsspellbooks.api.spells.IPresetSpellContainer {
+  public io.redspace.ironsspellbooks.item.armor.ImbuableChestplateArmorItem(net.minecraft.core.Holder<net.minecraft.world.item.ArmorMaterial>, net.minecraft.world.item.ArmorItem$Type, net.minecraft.world.item.Item$Properties, io.redspace.ironsspellbooks.item.weapons.AttributeContainer...);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: aload_2
+       3: aload_3
+       4: aload         4
+       6: invokespecial #1                  // Method io/redspace/ironsspellbooks/item/armor/ExtendedArmorItem."<init>":(Lnet/minecraft/core/Holder;Lnet/minecraft/world/item/ArmorItem$Type;Lnet/minecraft/world/item/Item$Properties;[Lio/redspace/ironsspellbooks/item/weapons/AttributeContainer;)V
+       9: return
+
+  public void initializeSpellContainer(net.minecraft.world.item.ItemStack);
+    Code:
+       0: aload_1
+       1: ifnonnull     5
+       4: return
+       5: aload_1
+       6: invokevirtual #7                  // Method net/minecraft/world/item/ItemStack.getItem:()Lnet/minecraft/world/item/Item;
+       9: astore_3
+      10: aload_3
+      11: instanceof    #13                 // class net/minecraft/world/item/ArmorItem
+      14: ifeq          51
+      17: aload_3
+      18: checkcast     #13                 // class net/minecraft/world/item/ArmorItem
+      21: astore_2
+      22: aload_2
+      23: invokevirtual #15                 // Method net/minecraft/world/item/ArmorItem.getType:()Lnet/minecraft/world/item/ArmorItem$Type;
+      26: getstatic     #19                 // Field net/minecraft/world/item/ArmorItem$Type.CHESTPLATE:Lnet/minecraft/world/item/ArmorItem$Type;
+      29: if_acmpne     51
+      32: aload_1
+      33: invokestatic  #25                 // InterfaceMethod io/redspace/ironsspellbooks/api/spells/ISpellContainer.isSpellContainer:(Lnet/minecraft/world/item/ItemStack;)Z
+      36: ifne          51
+      39: iconst_1
+      40: iconst_1
+      41: iconst_1
+      42: invokestatic  #31                 // InterfaceMethod io/redspace/ironsspellbooks/api/spells/ISpellContainer.create:(IZZ)Lio/redspace/ironsspellbooks/api/spells/ISpellContainer;
+      45: astore_3
+      46: aload_1
+      47: aload_3
+      48: invokestatic  #35                 // InterfaceMethod io/redspace/ironsspellbooks/api/spells/ISpellContainer.set:(Lnet/minecraft/world/item/ItemStack;Lio/redspace/ironsspellbooks/api/spells/ISpellContainer;)V
+      51: return
+}

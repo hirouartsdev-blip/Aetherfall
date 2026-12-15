@@ -1,0 +1,43 @@
+Teste privado de geração completa, sem renderização de cliente.
+
+prepare.py apenas compila e prepara uma pasta nova em runs. Não executa Minecraft.
+run.py executa somente uma pasta preparada, nunca o perfil jogável.
+
+Exemplo de preparo (não executado pelo autor do harness):
+python prepare.py --fusion <caminho-do-jar> --label baseline
+Use o campo runtime retornado no próximo passo.
+
+Primeiro verifique a fase que faltava no probe antigo:
+python run.py <runtime> --initialize-only
+
+Para geração completa, prepare OUTRA pasta nova e execute:
+python run.py <runtime> --chunks "0,-256" --timeout 600
+
+O teste executa ServerModLoader.load, WorldLoader e uma subclasse de MinecraftServer
+com a thread atual. A fase handleServerAboutToStart aplica biome modifiers reais,
+atualiza ordem de features e dispara eventos antes de criar ServerLevels. Os eventos
+Starting/Started são disparados após criar níveis. O teste não chama DedicatedServer,
+GameTestServer.create (que força mundo plano), MinecraftServer.runServer, publicação
+ou abertura de conexão. Mixins adicionais abortam em qualquer tentativa de bind
+TCP/memory-channel ou leitura de EULA. Nenhuma aceitação de EULA é escrita.
+
+PrimaryLevelData já inicializado e spawnChunkRadius=0 evitam busca de spawn e carga
+automática da região inicial. Não há ticks de simulação. O ChunkMap real recebe
+getChunk(x,z,FULL,true), incluindo toda a vizinhança exigida por estruturas, carvers,
+árvores e luz. Mesmo um chunk FULL pode gerar muitas dezenas/centenas de chunks
+parciais ao redor; timeout preserva dados e logs. Não executar várias cargas de
+geração ao mesmo tempo no computador do usuário.
+
+O relatório registra status final, luz, hash de todos estados de blocos, quantidade
+de ramos/folhas, namespaces e estruturas válidas. Contagem de árvores pode ser zero
+em oceano/deserto; escolha um chunk florestal conhecido para validar árvores.
+O tempo full_generation_ms termina antes da coleta/hashing, mas inclui vizinhos
+exigidos por esse pedido. Pedidos adjacentes aproveitam trabalho anterior: compare
+variantes na mesma ordem e em pastas NOVAS. Regiões já geradas não medem geração fria.
+
+O carregamento de mods/configs nesta fixture é o subconjunto do test-server (fusão,
+GlitchCore, TerraBlender, Lithostitched, Quark, Zeta). Isso testa a fusão e suas
+dependências; não mede o modpack inteiro, shader, GPU, rede nem renderização.
+
+Os arquivos full-world-probe.jar, mixins e mundos de runs são somente teste.
+NUNCA copiar esse mod para um perfil jogável.

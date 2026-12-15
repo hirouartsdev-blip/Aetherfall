@@ -1,0 +1,985 @@
+Compiled from "VesselSpellState.java"
+public final class dev.iss_sable_additions.utility.VesselSpellState {
+  private static final java.util.Map<net.minecraft.server.level.ServerLevel, dev.iss_sable_additions.utility.VesselSpellState$Scene> SCENES;
+
+  public dev.iss_sable_additions.utility.VesselSpellState();
+    Code:
+       0: aload_0
+       1: invokespecial #1                  // Method java/lang/Object."<init>":()V
+       4: return
+
+  private static dev.iss_sable_additions.utility.VesselSpellState$Scene scene(net.minecraft.server.level.ServerLevel);
+    Code:
+       0: getstatic     #7                  // Field SCENES:Ljava/util/Map;
+       3: aload_0
+       4: invokedynamic #13,  0             // InvokeDynamic #0:apply:()Ljava/util/function/Function;
+       9: invokeinterface #17,  3           // InterfaceMethod java/util/Map.computeIfAbsent:(Ljava/lang/Object;Ljava/util/function/Function;)Ljava/lang/Object;
+      14: checkcast     #23                 // class dev/iss_sable_additions/utility/VesselSpellState$Scene
+      17: areturn
+
+  public static void board(net.minecraft.server.level.ServerLevel, dev.ryanhcode.sable.sublevel.ServerSubLevel, java.util.UUID, net.minecraft.world.phys.Vec3, net.minecraft.world.phys.Vec3, int);
+    Code:
+       0: aload_0
+       1: invokestatic  #25                 // Method scene:(Lnet/minecraft/server/level/ServerLevel;)Ldev/iss_sable_additions/utility/VesselSpellState$Scene;
+       4: getfield      #29                 // Field dev/iss_sable_additions/utility/VesselSpellState$Scene.routes:Ljava/util/Map;
+       7: aload_1
+       8: invokevirtual #32                 // Method dev/ryanhcode/sable/sublevel/ServerSubLevel.getUniqueId:()Ljava/util/UUID;
+      11: new           #38                 // class dev/iss_sable_additions/utility/BoardingRoute
+      14: dup
+      15: aload_1
+      16: invokevirtual #32                 // Method dev/ryanhcode/sable/sublevel/ServerSubLevel.getUniqueId:()Ljava/util/UUID;
+      19: aload_2
+      20: aload_3
+      21: aload         4
+      23: iload         5
+      25: aload_0
+      26: invokevirtual #40                 // Method net/minecraft/server/level/ServerLevel.getGameTime:()J
+      29: getstatic     #46                 // Field dev/iss_sable_additions/utility/UtilitySpell$Kind.BOARDING:Ldev/iss_sable_additions/utility/UtilitySpell$Kind;
+      32: iload         5
+      34: invokevirtual #52                 // Method dev/iss_sable_additions/utility/UtilitySpell$Kind.duration:(I)I
+      37: i2l
+      38: ladd
+      39: invokespecial #56                 // Method dev/iss_sable_additions/utility/BoardingRoute."<init>":(Ljava/util/UUID;Ljava/util/UUID;Lnet/minecraft/world/phys/Vec3;Lnet/minecraft/world/phys/Vec3;IJ)V
+      42: invokeinterface #59,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+      47: pop
+      48: aload_0
+      49: aload_1
+      50: invokestatic  #63                 // Method sweep:(Lnet/minecraft/server/level/ServerLevel;Ldev/ryanhcode/sable/sublevel/ServerSubLevel;)V
+      53: aload_0
+      54: invokestatic  #67                 // Method sync:(Lnet/minecraft/server/level/ServerLevel;)V
+      57: return
+
+  public static void cloak(net.minecraft.server.level.ServerLevel, dev.ryanhcode.sable.sublevel.ServerSubLevel, int);
+    Code:
+       0: aload_1
+       1: invokestatic  #71                 // Method dev/ryanhcode/sable/api/SubLevelHelper.getConnectedChain:(Ldev/ryanhcode/sable/sublevel/SubLevel;)Ljava/util/Collection;
+       4: invokeinterface #77,  1           // InterfaceMethod java/util/Collection.iterator:()Ljava/util/Iterator;
+       9: astore_3
+      10: aload_3
+      11: invokeinterface #83,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+      16: ifeq          117
+      19: aload_3
+      20: invokeinterface #89,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      25: checkcast     #93                 // class dev/ryanhcode/sable/sublevel/SubLevel
+      28: astore        4
+      30: aload         4
+      32: instanceof    #33                 // class dev/ryanhcode/sable/sublevel/ServerSubLevel
+      35: ifeq          114
+      38: aload         4
+      40: checkcast     #33                 // class dev/ryanhcode/sable/sublevel/ServerSubLevel
+      43: astore        5
+      45: aload         5
+      47: invokevirtual #95                 // Method dev/ryanhcode/sable/sublevel/ServerSubLevel.isRemoved:()Z
+      50: ifne          114
+      53: aload_0
+      54: invokestatic  #25                 // Method scene:(Lnet/minecraft/server/level/ServerLevel;)Ldev/iss_sable_additions/utility/VesselSpellState$Scene;
+      57: getfield      #98                 // Field dev/iss_sable_additions/utility/VesselSpellState$Scene.cloaks:Ljava/util/Map;
+      60: aload         5
+      62: invokevirtual #32                 // Method dev/ryanhcode/sable/sublevel/ServerSubLevel.getUniqueId:()Ljava/util/UUID;
+      65: aload_0
+      66: invokevirtual #40                 // Method net/minecraft/server/level/ServerLevel.getGameTime:()J
+      69: getstatic     #101                // Field dev/iss_sable_additions/utility/UtilitySpell$Kind.VEIL:Ldev/iss_sable_additions/utility/UtilitySpell$Kind;
+      72: iload_2
+      73: invokevirtual #52                 // Method dev/iss_sable_additions/utility/UtilitySpell$Kind.duration:(I)I
+      76: i2l
+      77: ladd
+      78: invokestatic  #104                // Method java/lang/Long.valueOf:(J)Ljava/lang/Long;
+      81: invokedynamic #110,  0            // InvokeDynamic #1:apply:()Ljava/util/function/BiFunction;
+      86: invokeinterface #113,  4          // InterfaceMethod java/util/Map.merge:(Ljava/lang/Object;Ljava/lang/Object;Ljava/util/function/BiFunction;)Ljava/lang/Object;
+      91: pop
+      92: aload_0
+      93: invokestatic  #25                 // Method scene:(Lnet/minecraft/server/level/ServerLevel;)Ldev/iss_sable_additions/utility/VesselSpellState$Scene;
+      96: getfield      #117                // Field dev/iss_sable_additions/utility/VesselSpellState$Scene.cloakGroups:Ljava/util/Map;
+      99: aload         5
+     101: invokevirtual #32                 // Method dev/ryanhcode/sable/sublevel/ServerSubLevel.getUniqueId:()Ljava/util/UUID;
+     104: aload_1
+     105: invokevirtual #32                 // Method dev/ryanhcode/sable/sublevel/ServerSubLevel.getUniqueId:()Ljava/util/UUID;
+     108: invokeinterface #59,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+     113: pop
+     114: goto          10
+     117: aload_0
+     118: invokestatic  #25                 // Method scene:(Lnet/minecraft/server/level/ServerLevel;)Ldev/iss_sable_additions/utility/VesselSpellState$Scene;
+     121: getfield      #98                 // Field dev/iss_sable_additions/utility/VesselSpellState$Scene.cloaks:Ljava/util/Map;
+     124: aload_1
+     125: invokevirtual #32                 // Method dev/ryanhcode/sable/sublevel/ServerSubLevel.getUniqueId:()Ljava/util/UUID;
+     128: aload_0
+     129: invokevirtual #40                 // Method net/minecraft/server/level/ServerLevel.getGameTime:()J
+     132: getstatic     #101                // Field dev/iss_sable_additions/utility/UtilitySpell$Kind.VEIL:Ldev/iss_sable_additions/utility/UtilitySpell$Kind;
+     135: iload_2
+     136: invokevirtual #52                 // Method dev/iss_sable_additions/utility/UtilitySpell$Kind.duration:(I)I
+     139: i2l
+     140: ladd
+     141: invokestatic  #104                // Method java/lang/Long.valueOf:(J)Ljava/lang/Long;
+     144: invokedynamic #110,  0            // InvokeDynamic #1:apply:()Ljava/util/function/BiFunction;
+     149: invokeinterface #113,  4          // InterfaceMethod java/util/Map.merge:(Ljava/lang/Object;Ljava/lang/Object;Ljava/util/function/BiFunction;)Ljava/lang/Object;
+     154: pop
+     155: aload_0
+     156: invokestatic  #25                 // Method scene:(Lnet/minecraft/server/level/ServerLevel;)Ldev/iss_sable_additions/utility/VesselSpellState$Scene;
+     159: getfield      #117                // Field dev/iss_sable_additions/utility/VesselSpellState$Scene.cloakGroups:Ljava/util/Map;
+     162: aload_1
+     163: invokevirtual #32                 // Method dev/ryanhcode/sable/sublevel/ServerSubLevel.getUniqueId:()Ljava/util/UUID;
+     166: aload_1
+     167: invokevirtual #32                 // Method dev/ryanhcode/sable/sublevel/ServerSubLevel.getUniqueId:()Ljava/util/UUID;
+     170: invokeinterface #59,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+     175: pop
+     176: aload_0
+     177: aload_1
+     178: invokestatic  #63                 // Method sweep:(Lnet/minecraft/server/level/ServerLevel;Ldev/ryanhcode/sable/sublevel/ServerSubLevel;)V
+     181: aload_0
+     182: invokestatic  #67                 // Method sync:(Lnet/minecraft/server/level/ServerLevel;)V
+     185: return
+
+  public static void feather(net.minecraft.server.level.ServerLevel, dev.ryanhcode.sable.sublevel.ServerSubLevel, int);
+    Code:
+       0: aload_0
+       1: invokestatic  #25                 // Method scene:(Lnet/minecraft/server/level/ServerLevel;)Ldev/iss_sable_additions/utility/VesselSpellState$Scene;
+       4: getfield      #120                // Field dev/iss_sable_additions/utility/VesselSpellState$Scene.feathers:Ljava/util/Map;
+       7: aload_1
+       8: invokevirtual #32                 // Method dev/ryanhcode/sable/sublevel/ServerSubLevel.getUniqueId:()Ljava/util/UUID;
+      11: invokedynamic #123,  0            // InvokeDynamic #2:apply:()Ljava/util/function/Function;
+      16: invokeinterface #17,  3           // InterfaceMethod java/util/Map.computeIfAbsent:(Ljava/lang/Object;Ljava/util/function/Function;)Ljava/lang/Object;
+      21: checkcast     #124                // class dev/iss_sable_additions/utility/VesselSpellState$Feather
+      24: astore_3
+      25: iload_2
+      26: i2l
+      27: iconst_1
+      28: iconst_3
+      29: invokestatic  #126                // Method java/lang/Math.clamp:(JII)I
+      32: iconst_1
+      33: isub
+      34: istore        4
+      36: aload_3
+      37: getfield      #132                // Field dev/iss_sable_additions/utility/VesselSpellState$Feather.expiry:[J
+      40: iload         4
+      42: aload_3
+      43: getfield      #132                // Field dev/iss_sable_additions/utility/VesselSpellState$Feather.expiry:[J
+      46: iload         4
+      48: laload
+      49: aload_0
+      50: invokevirtual #40                 // Method net/minecraft/server/level/ServerLevel.getGameTime:()J
+      53: getstatic     #136                // Field dev/iss_sable_additions/utility/UtilitySpell$Kind.FEATHER:Ldev/iss_sable_additions/utility/UtilitySpell$Kind;
+      56: iload_2
+      57: invokevirtual #52                 // Method dev/iss_sable_additions/utility/UtilitySpell$Kind.duration:(I)I
+      60: i2l
+      61: ladd
+      62: invokestatic  #139                // Method java/lang/Math.max:(JJ)J
+      65: lastore
+      66: aload_0
+      67: aload_1
+      68: aload_3
+      69: invokestatic  #143                // Method updateFeather:(Lnet/minecraft/server/level/ServerLevel;Ldev/ryanhcode/sable/sublevel/ServerSubLevel;Ldev/iss_sable_additions/utility/VesselSpellState$Feather;)V
+      72: aload_0
+      73: aload_1
+      74: invokestatic  #63                 // Method sweep:(Lnet/minecraft/server/level/ServerLevel;Ldev/ryanhcode/sable/sublevel/ServerSubLevel;)V
+      77: aload_0
+      78: invokestatic  #67                 // Method sync:(Lnet/minecraft/server/level/ServerLevel;)V
+      81: return
+
+  public static void phantom(net.minecraft.server.level.ServerLevel, dev.ryanhcode.sable.sublevel.ServerSubLevel, int);
+    Code:
+       0: aload_1
+       1: invokevirtual #147                // Method dev/ryanhcode/sable/sublevel/ServerSubLevel.logicalPose:()Ldev/ryanhcode/sable/companion/math/Pose3d;
+       4: astore_3
+       5: new           #151                // class net/minecraft/nbt/CompoundTag
+       8: dup
+       9: invokespecial #153                // Method net/minecraft/nbt/CompoundTag."<init>":()V
+      12: astore        4
+      14: aload         4
+      16: ldc           #154                // String p
+      18: new           #156                // class net/minecraft/world/phys/Vec3
+      21: dup
+      22: aload_3
+      23: invokevirtual #158                // Method dev/ryanhcode/sable/companion/math/Pose3d.position:()Lorg/joml/Vector3d;
+      26: invokevirtual #164                // Method org/joml/Vector3d.x:()D
+      29: aload_3
+      30: invokevirtual #158                // Method dev/ryanhcode/sable/companion/math/Pose3d.position:()Lorg/joml/Vector3d;
+      33: invokevirtual #170                // Method org/joml/Vector3d.y:()D
+      36: aload_3
+      37: invokevirtual #158                // Method dev/ryanhcode/sable/companion/math/Pose3d.position:()Lorg/joml/Vector3d;
+      40: invokevirtual #173                // Method org/joml/Vector3d.z:()D
+      43: invokespecial #176                // Method net/minecraft/world/phys/Vec3."<init>":(DDD)V
+      46: invokestatic  #179                // Method putVector:(Lnet/minecraft/nbt/CompoundTag;Ljava/lang/String;Lnet/minecraft/world/phys/Vec3;)V
+      49: aload         4
+      51: ldc           #183                // String r
+      53: new           #156                // class net/minecraft/world/phys/Vec3
+      56: dup
+      57: aload_3
+      58: invokevirtual #185                // Method dev/ryanhcode/sable/companion/math/Pose3d.rotationPoint:()Lorg/joml/Vector3d;
+      61: invokevirtual #164                // Method org/joml/Vector3d.x:()D
+      64: aload_3
+      65: invokevirtual #185                // Method dev/ryanhcode/sable/companion/math/Pose3d.rotationPoint:()Lorg/joml/Vector3d;
+      68: invokevirtual #170                // Method org/joml/Vector3d.y:()D
+      71: aload_3
+      72: invokevirtual #185                // Method dev/ryanhcode/sable/companion/math/Pose3d.rotationPoint:()Lorg/joml/Vector3d;
+      75: invokevirtual #173                // Method org/joml/Vector3d.z:()D
+      78: invokespecial #176                // Method net/minecraft/world/phys/Vec3."<init>":(DDD)V
+      81: invokestatic  #179                // Method putVector:(Lnet/minecraft/nbt/CompoundTag;Ljava/lang/String;Lnet/minecraft/world/phys/Vec3;)V
+      84: aload_3
+      85: invokevirtual #188                // Method dev/ryanhcode/sable/companion/math/Pose3d.orientation:()Lorg/joml/Quaterniond;
+      88: astore        5
+      90: aload         4
+      92: ldc           #192                // String qx
+      94: aload         5
+      96: invokevirtual #194                // Method org/joml/Quaterniond.x:()D
+      99: invokevirtual #197                // Method net/minecraft/nbt/CompoundTag.putDouble:(Ljava/lang/String;D)V
+     102: aload         4
+     104: ldc           #201                // String qy
+     106: aload         5
+     108: invokevirtual #203                // Method org/joml/Quaterniond.y:()D
+     111: invokevirtual #197                // Method net/minecraft/nbt/CompoundTag.putDouble:(Ljava/lang/String;D)V
+     114: aload         4
+     116: ldc           #204                // String qz
+     118: aload         5
+     120: invokevirtual #206                // Method org/joml/Quaterniond.z:()D
+     123: invokevirtual #197                // Method net/minecraft/nbt/CompoundTag.putDouble:(Ljava/lang/String;D)V
+     126: aload         4
+     128: ldc           #207                // String qw
+     130: aload         5
+     132: invokevirtual #209                // Method org/joml/Quaterniond.w:()D
+     135: invokevirtual #197                // Method net/minecraft/nbt/CompoundTag.putDouble:(Ljava/lang/String;D)V
+     138: aload_0
+     139: invokevirtual #40                 // Method net/minecraft/server/level/ServerLevel.getGameTime:()J
+     142: lstore        6
+     144: aload_0
+     145: invokestatic  #25                 // Method scene:(Lnet/minecraft/server/level/ServerLevel;)Ldev/iss_sable_additions/utility/VesselSpellState$Scene;
+     148: getfield      #212                // Field dev/iss_sable_additions/utility/VesselSpellState$Scene.phantoms:Ljava/util/Map;
+     151: aload_1
+     152: invokevirtual #32                 // Method dev/ryanhcode/sable/sublevel/ServerSubLevel.getUniqueId:()Ljava/util/UUID;
+     155: new           #215                // class dev/iss_sable_additions/utility/VesselSpellState$Phantom
+     158: dup
+     159: aload_1
+     160: invokevirtual #32                 // Method dev/ryanhcode/sable/sublevel/ServerSubLevel.getUniqueId:()Ljava/util/UUID;
+     163: lload         6
+     165: lload         6
+     167: getstatic     #217                // Field dev/iss_sable_additions/utility/UtilitySpell$Kind.PHANTOM:Ldev/iss_sable_additions/utility/UtilitySpell$Kind;
+     170: iload_2
+     171: invokevirtual #52                 // Method dev/iss_sable_additions/utility/UtilitySpell$Kind.duration:(I)I
+     174: i2l
+     175: ladd
+     176: aload         4
+     178: new           #156                // class net/minecraft/world/phys/Vec3
+     181: dup
+     182: aload_1
+     183: getfield      #220                // Field dev/ryanhcode/sable/sublevel/ServerSubLevel.latestLinearVelocity:Lorg/joml/Vector3d;
+     186: getfield      #224                // Field org/joml/Vector3d.x:D
+     189: aload_1
+     190: getfield      #220                // Field dev/ryanhcode/sable/sublevel/ServerSubLevel.latestLinearVelocity:Lorg/joml/Vector3d;
+     193: getfield      #227                // Field org/joml/Vector3d.y:D
+     196: aload_1
+     197: getfield      #220                // Field dev/ryanhcode/sable/sublevel/ServerSubLevel.latestLinearVelocity:Lorg/joml/Vector3d;
+     200: getfield      #229                // Field org/joml/Vector3d.z:D
+     203: invokespecial #176                // Method net/minecraft/world/phys/Vec3."<init>":(DDD)V
+     206: invokespecial #231                // Method dev/iss_sable_additions/utility/VesselSpellState$Phantom."<init>":(Ljava/util/UUID;JJLnet/minecraft/nbt/CompoundTag;Lnet/minecraft/world/phys/Vec3;)V
+     209: invokeinterface #59,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+     214: pop
+     215: aload_0
+     216: aload_1
+     217: invokestatic  #63                 // Method sweep:(Lnet/minecraft/server/level/ServerLevel;Ldev/ryanhcode/sable/sublevel/ServerSubLevel;)V
+     220: aload_0
+     221: invokestatic  #67                 // Method sync:(Lnet/minecraft/server/level/ServerLevel;)V
+     224: return
+
+  public static dev.ryanhcode.sable.api.physics.mass.MassData massView(dev.ryanhcode.sable.sublevel.ServerSubLevel, dev.ryanhcode.sable.api.physics.mass.MassData);
+    Code:
+       0: getstatic     #7                  // Field SCENES:Ljava/util/Map;
+       3: aload_0
+       4: invokevirtual #234                // Method dev/ryanhcode/sable/sublevel/ServerSubLevel.getLevel:()Lnet/minecraft/server/level/ServerLevel;
+       7: invokeinterface #238,  2          // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+      12: checkcast     #23                 // class dev/iss_sable_additions/utility/VesselSpellState$Scene
+      15: astore_2
+      16: aload_2
+      17: ifnonnull     22
+      20: aload_1
+      21: areturn
+      22: aload_2
+      23: getfield      #120                // Field dev/iss_sable_additions/utility/VesselSpellState$Scene.feathers:Ljava/util/Map;
+      26: aload_0
+      27: invokevirtual #32                 // Method dev/ryanhcode/sable/sublevel/ServerSubLevel.getUniqueId:()Ljava/util/UUID;
+      30: invokeinterface #238,  2          // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+      35: checkcast     #124                // class dev/iss_sable_additions/utility/VesselSpellState$Feather
+      38: astore_3
+      39: aload_3
+      40: ifnull        52
+      43: aload_3
+      44: getfield      #242                // Field dev/iss_sable_additions/utility/VesselSpellState$Feather.mass:D
+      47: dconst_1
+      48: dcmpl
+      49: ifne          54
+      52: aload_1
+      53: areturn
+      54: aload_3
+      55: getfield      #245                // Field dev/iss_sable_additions/utility/VesselSpellState$Feather.original:Ldev/ryanhcode/sable/api/physics/mass/MassData;
+      58: aload_1
+      59: if_acmpne     69
+      62: aload_3
+      63: getfield      #249                // Field dev/iss_sable_additions/utility/VesselSpellState$Feather.view:Ldev/ryanhcode/sable/api/physics/mass/MassData;
+      66: ifnonnull     94
+      69: aload_3
+      70: aload_1
+      71: putfield      #245                // Field dev/iss_sable_additions/utility/VesselSpellState$Feather.original:Ldev/ryanhcode/sable/api/physics/mass/MassData;
+      74: aload_3
+      75: new           #252                // class dev/iss_sable_additions/utility/FeatherMass
+      78: dup
+      79: aload_1
+      80: aload_3
+      81: getfield      #242                // Field dev/iss_sable_additions/utility/VesselSpellState$Feather.mass:D
+      84: aload_3
+      85: getfield      #254                // Field dev/iss_sable_additions/utility/VesselSpellState$Feather.inertia:D
+      88: invokespecial #257                // Method dev/iss_sable_additions/utility/FeatherMass."<init>":(Ldev/ryanhcode/sable/api/physics/mass/MassData;DD)V
+      91: putfield      #249                // Field dev/iss_sable_additions/utility/VesselSpellState$Feather.view:Ldev/ryanhcode/sable/api/physics/mass/MassData;
+      94: aload_3
+      95: getfield      #249                // Field dev/iss_sable_additions/utility/VesselSpellState$Feather.view:Ldev/ryanhcode/sable/api/physics/mass/MassData;
+      98: areturn
+
+  private static void updateFeather(net.minecraft.server.level.ServerLevel, dev.ryanhcode.sable.sublevel.ServerSubLevel, dev.iss_sable_additions.utility.VesselSpellState$Feather);
+    Code:
+       0: aload_0
+       1: invokevirtual #40                 // Method net/minecraft/server/level/ServerLevel.getGameTime:()J
+       4: lstore_3
+       5: dconst_1
+       6: dstore        5
+       8: dconst_1
+       9: dstore        7
+      11: iconst_0
+      12: istore        9
+      14: iload         9
+      16: iconst_3
+      17: if_icmpge     89
+      20: aload_2
+      21: getfield      #132                // Field dev/iss_sable_additions/utility/VesselSpellState$Feather.expiry:[J
+      24: iload         9
+      26: laload
+      27: lload_3
+      28: lsub
+      29: l2d
+      30: ldc2_w        #260                // double 20.0d
+      33: ddiv
+      34: dconst_0
+      35: dconst_1
+      36: invokestatic  #262                // Method java/lang/Math.clamp:(DDD)D
+      39: dstore        10
+      41: dload         5
+      43: dconst_1
+      44: dconst_1
+      45: iload         9
+      47: iconst_1
+      48: iadd
+      49: invokestatic  #265                // Method dev/iss_sable_additions/utility/FeatherMass.mass:(I)D
+      52: dsub
+      53: dload         10
+      55: dmul
+      56: dsub
+      57: invokestatic  #268                // Method java/lang/Math.min:(DD)D
+      60: dstore        5
+      62: dload         7
+      64: dconst_1
+      65: dconst_1
+      66: iload         9
+      68: iconst_1
+      69: iadd
+      70: invokestatic  #272                // Method dev/iss_sable_additions/utility/FeatherMass.inertia:(I)D
+      73: dsub
+      74: dload         10
+      76: dmul
+      77: dsub
+      78: invokestatic  #268                // Method java/lang/Math.min:(DD)D
+      81: dstore        7
+      83: iinc          9, 1
+      86: goto          14
+      89: dload         5
+      91: aload_2
+      92: getfield      #242                // Field dev/iss_sable_additions/utility/VesselSpellState$Feather.mass:D
+      95: dsub
+      96: invokestatic  #274                // Method java/lang/Math.abs:(D)D
+      99: ldc2_w        #278                // double 1.0E-9d
+     102: dcmpl
+     103: ifgt          123
+     106: dload         7
+     108: aload_2
+     109: getfield      #254                // Field dev/iss_sable_additions/utility/VesselSpellState$Feather.inertia:D
+     112: dsub
+     113: invokestatic  #274                // Method java/lang/Math.abs:(D)D
+     116: ldc2_w        #278                // double 1.0E-9d
+     119: dcmpl
+     120: ifle          174
+     123: aload_2
+     124: dload         5
+     126: putfield      #242                // Field dev/iss_sable_additions/utility/VesselSpellState$Feather.mass:D
+     129: aload_2
+     130: dload         7
+     132: putfield      #254                // Field dev/iss_sable_additions/utility/VesselSpellState$Feather.inertia:D
+     135: aload_2
+     136: aconst_null
+     137: putfield      #249                // Field dev/iss_sable_additions/utility/VesselSpellState$Feather.view:Ldev/ryanhcode/sable/api/physics/mass/MassData;
+     140: aload_1
+     141: invokevirtual #280                // Method dev/ryanhcode/sable/sublevel/ServerSubLevel.getMassTracker:()Ldev/ryanhcode/sable/api/physics/mass/MassData;
+     144: astore        9
+     146: aload         9
+     148: ifnull        174
+     151: aload         9
+     153: invokeinterface #284,  1          // InterfaceMethod dev/ryanhcode/sable/api/physics/mass/MassData.isInvalid:()Z
+     158: ifne          174
+     161: aload_0
+     162: invokestatic  #289                // Method dev/ryanhcode/sable/sublevel/system/SubLevelPhysicsSystem.get:(Lnet/minecraft/world/level/Level;)Ldev/ryanhcode/sable/sublevel/system/SubLevelPhysicsSystem;
+     165: invokevirtual #294                // Method dev/ryanhcode/sable/sublevel/system/SubLevelPhysicsSystem.getPipeline:()Ldev/ryanhcode/sable/api/physics/PhysicsPipeline;
+     168: aload_1
+     169: invokeinterface #298,  2          // InterfaceMethod dev/ryanhcode/sable/api/physics/PhysicsPipeline.onStatsChanged:(Ldev/ryanhcode/sable/sublevel/ServerSubLevel;)V
+     174: return
+
+  public static void tick(net.neoforged.neoforge.event.tick.LevelTickEvent$Post);
+    Code:
+       0: aload_0
+       1: invokevirtual #304                // Method net/neoforged/neoforge/event/tick/LevelTickEvent$Post.getLevel:()Lnet/minecraft/world/level/Level;
+       4: astore_2
+       5: aload_2
+       6: instanceof    #41                 // class net/minecraft/server/level/ServerLevel
+       9: ifeq          20
+      12: aload_2
+      13: checkcast     #41                 // class net/minecraft/server/level/ServerLevel
+      16: astore_1
+      17: goto          21
+      20: return
+      21: getstatic     #7                  // Field SCENES:Ljava/util/Map;
+      24: aload_1
+      25: invokeinterface #238,  2          // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+      30: checkcast     #23                 // class dev/iss_sable_additions/utility/VesselSpellState$Scene
+      33: astore_2
+      34: aload_2
+      35: ifnonnull     39
+      38: return
+      39: aload_1
+      40: invokevirtual #40                 // Method net/minecraft/server/level/ServerLevel.getGameTime:()J
+      43: lstore_3
+      44: aload_2
+      45: getfield      #98                 // Field dev/iss_sable_additions/utility/VesselSpellState$Scene.cloaks:Ljava/util/Map;
+      48: invokeinterface #309,  1          // InterfaceMethod java/util/Map.entrySet:()Ljava/util/Set;
+      53: lload_3
+      54: aload_1
+      55: invokedynamic #313,  0            // InvokeDynamic #3:test:(JLnet/minecraft/server/level/ServerLevel;)Ljava/util/function/Predicate;
+      60: invokeinterface #317,  2          // InterfaceMethod java/util/Set.removeIf:(Ljava/util/function/Predicate;)Z
+      65: pop
+      66: aload_2
+      67: getfield      #117                // Field dev/iss_sable_additions/utility/VesselSpellState$Scene.cloakGroups:Ljava/util/Map;
+      70: invokeinterface #323,  1          // InterfaceMethod java/util/Map.keySet:()Ljava/util/Set;
+      75: aload_2
+      76: getfield      #98                 // Field dev/iss_sable_additions/utility/VesselSpellState$Scene.cloaks:Ljava/util/Map;
+      79: invokeinterface #323,  1          // InterfaceMethod java/util/Map.keySet:()Ljava/util/Set;
+      84: invokeinterface #326,  2          // InterfaceMethod java/util/Set.retainAll:(Ljava/util/Collection;)Z
+      89: pop
+      90: aload_2
+      91: getfield      #212                // Field dev/iss_sable_additions/utility/VesselSpellState$Scene.phantoms:Ljava/util/Map;
+      94: invokeinterface #309,  1          // InterfaceMethod java/util/Map.entrySet:()Ljava/util/Set;
+      99: lload_3
+     100: aload_1
+     101: invokedynamic #330,  0            // InvokeDynamic #4:test:(JLnet/minecraft/server/level/ServerLevel;)Ljava/util/function/Predicate;
+     106: invokeinterface #317,  2          // InterfaceMethod java/util/Set.removeIf:(Ljava/util/function/Predicate;)Z
+     111: pop
+     112: aload_2
+     113: getfield      #29                 // Field dev/iss_sable_additions/utility/VesselSpellState$Scene.routes:Ljava/util/Map;
+     116: invokeinterface #331,  1          // InterfaceMethod java/util/Map.values:()Ljava/util/Collection;
+     121: aload_1
+     122: invokedynamic #335,  0            // InvokeDynamic #5:test:(Lnet/minecraft/server/level/ServerLevel;)Ljava/util/function/Predicate;
+     127: invokeinterface #338,  2          // InterfaceMethod java/util/Collection.removeIf:(Ljava/util/function/Predicate;)Z
+     132: pop
+     133: aload_2
+     134: getfield      #120                // Field dev/iss_sable_additions/utility/VesselSpellState$Scene.feathers:Ljava/util/Map;
+     137: invokeinterface #309,  1          // InterfaceMethod java/util/Map.entrySet:()Ljava/util/Set;
+     142: invokeinterface #339,  1          // InterfaceMethod java/util/Set.iterator:()Ljava/util/Iterator;
+     147: astore        5
+     149: aload         5
+     151: invokeinterface #83,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+     156: ifeq          352
+     159: aload         5
+     161: invokeinterface #89,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+     166: checkcast     #340                // class java/util/Map$Entry
+     169: astore        6
+     171: aload_1
+     172: aload         6
+     174: invokeinterface #342,  1          // InterfaceMethod java/util/Map$Entry.getKey:()Ljava/lang/Object;
+     179: checkcast     #345                // class java/util/UUID
+     182: invokestatic  #347                // Method dev/iss_sable_additions/utility/ShipUtility.resolve:(Lnet/minecraft/world/level/Level;Ljava/util/UUID;)Ldev/ryanhcode/sable/sublevel/SubLevel;
+     185: astore        8
+     187: aload         8
+     189: instanceof    #33                 // class dev/ryanhcode/sable/sublevel/ServerSubLevel
+     192: ifeq          205
+     195: aload         8
+     197: checkcast     #33                 // class dev/ryanhcode/sable/sublevel/ServerSubLevel
+     200: astore        7
+     202: goto          215
+     205: aload         5
+     207: invokeinterface #353,  1          // InterfaceMethod java/util/Iterator.remove:()V
+     212: goto          149
+     215: aload         6
+     217: invokeinterface #356,  1          // InterfaceMethod java/util/Map$Entry.getValue:()Ljava/lang/Object;
+     222: checkcast     #124                // class dev/iss_sable_additions/utility/VesselSpellState$Feather
+     225: astore        8
+     227: aload_1
+     228: aload         7
+     230: aload         8
+     232: invokestatic  #143                // Method updateFeather:(Lnet/minecraft/server/level/ServerLevel;Ldev/ryanhcode/sable/sublevel/ServerSubLevel;Ldev/iss_sable_additions/utility/VesselSpellState$Feather;)V
+     235: aload         8
+     237: getfield      #242                // Field dev/iss_sable_additions/utility/VesselSpellState$Feather.mass:D
+     240: dconst_1
+     241: dcmpl
+     242: ifne          255
+     245: aload         5
+     247: invokeinterface #353,  1          // InterfaceMethod java/util/Iterator.remove:()V
+     252: goto          149
+     255: lload_3
+     256: ldc2_w        #359                // long 15l
+     259: lrem
+     260: lconst_0
+     261: lcmp
+     262: ifne          349
+     265: aload_2
+     266: getfield      #98                 // Field dev/iss_sable_additions/utility/VesselSpellState$Scene.cloaks:Ljava/util/Map;
+     269: aload         6
+     271: invokeinterface #342,  1          // InterfaceMethod java/util/Map$Entry.getKey:()Ljava/lang/Object;
+     276: invokeinterface #361,  2          // InterfaceMethod java/util/Map.containsKey:(Ljava/lang/Object;)Z
+     281: ifne          349
+     284: aload         7
+     286: invokevirtual #365                // Method dev/ryanhcode/sable/sublevel/ServerSubLevel.boundingBox:()Ldev/ryanhcode/sable/companion/math/BoundingBox3dc;
+     289: astore        9
+     291: aload_1
+     292: getstatic     #369                // Field net/minecraft/core/particles/ParticleTypes.CLOUD:Lnet/minecraft/core/particles/SimpleParticleType;
+     295: aload         9
+     297: invokeinterface #375,  1          // InterfaceMethod dev/ryanhcode/sable/companion/math/BoundingBox3dc.minX:()D
+     302: aload         9
+     304: invokeinterface #380,  1          // InterfaceMethod dev/ryanhcode/sable/companion/math/BoundingBox3dc.maxX:()D
+     309: dadd
+     310: ldc2_w        #383                // double 2.0d
+     313: ddiv
+     314: aload         9
+     316: invokeinterface #385,  1          // InterfaceMethod dev/ryanhcode/sable/companion/math/BoundingBox3dc.minY:()D
+     321: ldc2_w        #388                // double 0.2d
+     324: dadd
+     325: aload         9
+     327: invokeinterface #390,  1          // InterfaceMethod dev/ryanhcode/sable/companion/math/BoundingBox3dc.minZ:()D
+     332: iconst_1
+     333: ldc2_w        #393                // double 0.3d
+     336: ldc2_w        #395                // double 0.1d
+     339: ldc2_w        #393                // double 0.3d
+     342: ldc2_w        #397                // double 0.015d
+     345: invokevirtual #399                // Method net/minecraft/server/level/ServerLevel.sendParticles:(Lnet/minecraft/core/particles/ParticleOptions;DDDIDDDD)I
+     348: pop
+     349: goto          149
+     352: lload_3
+     353: ldc2_w        #403                // long 10l
+     356: lrem
+     357: lconst_0
+     358: lcmp
+     359: ifne          366
+     362: aload_1
+     363: invokestatic  #67                 // Method sync:(Lnet/minecraft/server/level/ServerLevel;)V
+     366: aload_2
+     367: getfield      #98                 // Field dev/iss_sable_additions/utility/VesselSpellState$Scene.cloaks:Ljava/util/Map;
+     370: invokeinterface #405,  1          // InterfaceMethod java/util/Map.isEmpty:()Z
+     375: ifeq          428
+     378: aload_2
+     379: getfield      #212                // Field dev/iss_sable_additions/utility/VesselSpellState$Scene.phantoms:Ljava/util/Map;
+     382: invokeinterface #405,  1          // InterfaceMethod java/util/Map.isEmpty:()Z
+     387: ifeq          428
+     390: aload_2
+     391: getfield      #29                 // Field dev/iss_sable_additions/utility/VesselSpellState$Scene.routes:Ljava/util/Map;
+     394: invokeinterface #405,  1          // InterfaceMethod java/util/Map.isEmpty:()Z
+     399: ifeq          428
+     402: aload_2
+     403: getfield      #120                // Field dev/iss_sable_additions/utility/VesselSpellState$Scene.feathers:Ljava/util/Map;
+     406: invokeinterface #405,  1          // InterfaceMethod java/util/Map.isEmpty:()Z
+     411: ifeq          428
+     414: aload_1
+     415: invokestatic  #67                 // Method sync:(Lnet/minecraft/server/level/ServerLevel;)V
+     418: getstatic     #7                  // Field SCENES:Ljava/util/Map;
+     421: aload_1
+     422: invokeinterface #408,  2          // InterfaceMethod java/util/Map.remove:(Ljava/lang/Object;)Ljava/lang/Object;
+     427: pop
+     428: return
+
+  private static void sweep(net.minecraft.server.level.ServerLevel, dev.ryanhcode.sable.sublevel.ServerSubLevel);
+    Code:
+       0: aload_1
+       1: invokevirtual #365                // Method dev/ryanhcode/sable/sublevel/ServerSubLevel.boundingBox:()Ldev/ryanhcode/sable/companion/math/BoundingBox3dc;
+       4: astore_2
+       5: iconst_0
+       6: istore_3
+       7: iload_3
+       8: bipush        10
+      10: if_icmpge     108
+      13: iload_3
+      14: i2d
+      15: ldc2_w        #410                // double 0.5d
+      18: dadd
+      19: ldc2_w        #412                // double 10.0d
+      22: ddiv
+      23: dstore        4
+      25: aload_0
+      26: getstatic     #369                // Field net/minecraft/core/particles/ParticleTypes.CLOUD:Lnet/minecraft/core/particles/SimpleParticleType;
+      29: aload_2
+      30: invokeinterface #375,  1          // InterfaceMethod dev/ryanhcode/sable/companion/math/BoundingBox3dc.minX:()D
+      35: aload_2
+      36: invokeinterface #380,  1          // InterfaceMethod dev/ryanhcode/sable/companion/math/BoundingBox3dc.maxX:()D
+      41: aload_2
+      42: invokeinterface #375,  1          // InterfaceMethod dev/ryanhcode/sable/companion/math/BoundingBox3dc.minX:()D
+      47: dsub
+      48: dload         4
+      50: dmul
+      51: dadd
+      52: aload_2
+      53: invokeinterface #414,  1          // InterfaceMethod dev/ryanhcode/sable/companion/math/BoundingBox3dc.maxY:()D
+      58: ldc2_w        #388                // double 0.2d
+      61: dadd
+      62: aload_2
+      63: invokeinterface #390,  1          // InterfaceMethod dev/ryanhcode/sable/companion/math/BoundingBox3dc.minZ:()D
+      68: aload_2
+      69: invokeinterface #417,  1          // InterfaceMethod dev/ryanhcode/sable/companion/math/BoundingBox3dc.maxZ:()D
+      74: aload_2
+      75: invokeinterface #390,  1          // InterfaceMethod dev/ryanhcode/sable/companion/math/BoundingBox3dc.minZ:()D
+      80: dsub
+      81: dload         4
+      83: dmul
+      84: dadd
+      85: iconst_1
+      86: ldc2_w        #395                // double 0.1d
+      89: ldc2_w        #395                // double 0.1d
+      92: ldc2_w        #395                // double 0.1d
+      95: ldc2_w        #420                // double 0.035d
+      98: invokevirtual #399                // Method net/minecraft/server/level/ServerLevel.sendParticles:(Lnet/minecraft/core/particles/ParticleOptions;DDDIDDDD)I
+     101: pop
+     102: iinc          3, 1
+     105: goto          7
+     108: return
+
+  public static void unload(net.neoforged.neoforge.event.level.LevelEvent$Unload);
+    Code:
+       0: aload_0
+       1: invokevirtual #422                // Method net/neoforged/neoforge/event/level/LevelEvent$Unload.getLevel:()Lnet/minecraft/world/level/LevelAccessor;
+       4: astore_2
+       5: aload_2
+       6: instanceof    #41                 // class net/minecraft/server/level/ServerLevel
+       9: ifeq          27
+      12: aload_2
+      13: checkcast     #41                 // class net/minecraft/server/level/ServerLevel
+      16: astore_1
+      17: getstatic     #7                  // Field SCENES:Ljava/util/Map;
+      20: aload_1
+      21: invokeinterface #408,  2          // InterfaceMethod java/util/Map.remove:(Ljava/lang/Object;)Ljava/lang/Object;
+      26: pop
+      27: return
+
+  public static net.minecraft.nbt.CompoundTag snapshot(net.minecraft.server.level.ServerLevel);
+    Code:
+       0: getstatic     #7                  // Field SCENES:Ljava/util/Map;
+       3: aload_0
+       4: invokeinterface #238,  2          // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+       9: checkcast     #23                 // class dev/iss_sable_additions/utility/VesselSpellState$Scene
+      12: astore_1
+      13: new           #151                // class net/minecraft/nbt/CompoundTag
+      16: dup
+      17: invokespecial #153                // Method net/minecraft/nbt/CompoundTag."<init>":()V
+      20: astore_2
+      21: aload_2
+      22: ldc_w         #427                // String now
+      25: aload_0
+      26: invokevirtual #40                 // Method net/minecraft/server/level/ServerLevel.getGameTime:()J
+      29: invokevirtual #429                // Method net/minecraft/nbt/CompoundTag.putLong:(Ljava/lang/String;J)V
+      32: aload_2
+      33: ldc_w         #433                // String dimension
+      36: aload_0
+      37: invokevirtual #435                // Method net/minecraft/server/level/ServerLevel.dimension:()Lnet/minecraft/resources/ResourceKey;
+      40: invokevirtual #438                // Method net/minecraft/resources/ResourceKey.location:()Lnet/minecraft/resources/ResourceLocation;
+      43: invokevirtual #444                // Method net/minecraft/resources/ResourceLocation.toString:()Ljava/lang/String;
+      46: invokevirtual #450                // Method net/minecraft/nbt/CompoundTag.putString:(Ljava/lang/String;Ljava/lang/String;)V
+      49: aload_1
+      50: ifnonnull     55
+      53: aload_2
+      54: areturn
+      55: new           #454                // class net/minecraft/nbt/ListTag
+      58: dup
+      59: invokespecial #456                // Method net/minecraft/nbt/ListTag."<init>":()V
+      62: astore_3
+      63: new           #454                // class net/minecraft/nbt/ListTag
+      66: dup
+      67: invokespecial #456                // Method net/minecraft/nbt/ListTag."<init>":()V
+      70: astore        4
+      72: new           #454                // class net/minecraft/nbt/ListTag
+      75: dup
+      76: invokespecial #456                // Method net/minecraft/nbt/ListTag."<init>":()V
+      79: astore        5
+      81: new           #454                // class net/minecraft/nbt/ListTag
+      84: dup
+      85: invokespecial #456                // Method net/minecraft/nbt/ListTag."<init>":()V
+      88: astore        6
+      90: aload_1
+      91: getfield      #98                 // Field dev/iss_sable_additions/utility/VesselSpellState$Scene.cloaks:Ljava/util/Map;
+      94: aload_1
+      95: aload_3
+      96: invokedynamic #457,  0            // InvokeDynamic #6:accept:(Ldev/iss_sable_additions/utility/VesselSpellState$Scene;Lnet/minecraft/nbt/ListTag;)Ljava/util/function/BiConsumer;
+     101: invokeinterface #461,  2          // InterfaceMethod java/util/Map.forEach:(Ljava/util/function/BiConsumer;)V
+     106: aload_1
+     107: getfield      #120                // Field dev/iss_sable_additions/utility/VesselSpellState$Scene.feathers:Ljava/util/Map;
+     110: aload         4
+     112: invokedynamic #465,  0            // InvokeDynamic #7:accept:(Lnet/minecraft/nbt/ListTag;)Ljava/util/function/BiConsumer;
+     117: invokeinterface #461,  2          // InterfaceMethod java/util/Map.forEach:(Ljava/util/function/BiConsumer;)V
+     122: aload_1
+     123: getfield      #212                // Field dev/iss_sable_additions/utility/VesselSpellState$Scene.phantoms:Ljava/util/Map;
+     126: invokeinterface #331,  1          // InterfaceMethod java/util/Map.values:()Ljava/util/Collection;
+     131: aload         5
+     133: invokedynamic #468,  0            // InvokeDynamic #8:accept:(Lnet/minecraft/nbt/ListTag;)Ljava/util/function/Consumer;
+     138: invokeinterface #471,  2          // InterfaceMethod java/util/Collection.forEach:(Ljava/util/function/Consumer;)V
+     143: aload_1
+     144: getfield      #29                 // Field dev/iss_sable_additions/utility/VesselSpellState$Scene.routes:Ljava/util/Map;
+     147: invokeinterface #331,  1          // InterfaceMethod java/util/Map.values:()Ljava/util/Collection;
+     152: aload         6
+     154: invokedynamic #474,  0            // InvokeDynamic #9:accept:(Lnet/minecraft/nbt/ListTag;)Ljava/util/function/Consumer;
+     159: invokeinterface #471,  2          // InterfaceMethod java/util/Collection.forEach:(Ljava/util/function/Consumer;)V
+     164: aload_2
+     165: ldc_w         #475                // String cloaks
+     168: aload_3
+     169: invokevirtual #476                // Method net/minecraft/nbt/CompoundTag.put:(Ljava/lang/String;Lnet/minecraft/nbt/Tag;)Lnet/minecraft/nbt/Tag;
+     172: pop
+     173: aload_2
+     174: ldc_w         #479                // String feathers
+     177: aload         4
+     179: invokevirtual #476                // Method net/minecraft/nbt/CompoundTag.put:(Ljava/lang/String;Lnet/minecraft/nbt/Tag;)Lnet/minecraft/nbt/Tag;
+     182: pop
+     183: aload_2
+     184: ldc_w         #480                // String phantoms
+     187: aload         5
+     189: invokevirtual #476                // Method net/minecraft/nbt/CompoundTag.put:(Ljava/lang/String;Lnet/minecraft/nbt/Tag;)Lnet/minecraft/nbt/Tag;
+     192: pop
+     193: aload_2
+     194: ldc_w         #481                // String routes
+     197: aload         6
+     199: invokevirtual #476                // Method net/minecraft/nbt/CompoundTag.put:(Ljava/lang/String;Lnet/minecraft/nbt/Tag;)Lnet/minecraft/nbt/Tag;
+     202: pop
+     203: aload_2
+     204: areturn
+
+  private static void sync(net.minecraft.server.level.ServerLevel);
+    Code:
+       0: aload_0
+       1: new           #482                // class dev/iss_sable_additions/utility/VesselPayload
+       4: dup
+       5: aload_0
+       6: invokestatic  #484                // Method snapshot:(Lnet/minecraft/server/level/ServerLevel;)Lnet/minecraft/nbt/CompoundTag;
+       9: invokespecial #488                // Method dev/iss_sable_additions/utility/VesselPayload."<init>":(Lnet/minecraft/nbt/CompoundTag;)V
+      12: iconst_0
+      13: anewarray     #491                // class net/minecraft/network/protocol/common/custom/CustomPacketPayload
+      16: invokestatic  #493                // Method net/neoforged/neoforge/network/PacketDistributor.sendToPlayersInDimension:(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/network/protocol/common/custom/CustomPacketPayload;[Lnet/minecraft/network/protocol/common/custom/CustomPacketPayload;)V
+      19: return
+
+  public static void putVector(net.minecraft.nbt.CompoundTag, java.lang.String, net.minecraft.world.phys.Vec3);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: invokedynamic #499,  0            // InvokeDynamic #10:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+       7: aload_2
+       8: getfield      #503                // Field net/minecraft/world/phys/Vec3.x:D
+      11: invokevirtual #197                // Method net/minecraft/nbt/CompoundTag.putDouble:(Ljava/lang/String;D)V
+      14: aload_0
+      15: aload_1
+      16: invokedynamic #504,  0            // InvokeDynamic #11:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+      21: aload_2
+      22: getfield      #505                // Field net/minecraft/world/phys/Vec3.y:D
+      25: invokevirtual #197                // Method net/minecraft/nbt/CompoundTag.putDouble:(Ljava/lang/String;D)V
+      28: aload_0
+      29: aload_1
+      30: invokedynamic #506,  0            // InvokeDynamic #12:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+      35: aload_2
+      36: getfield      #507                // Field net/minecraft/world/phys/Vec3.z:D
+      39: invokevirtual #197                // Method net/minecraft/nbt/CompoundTag.putDouble:(Ljava/lang/String;D)V
+      42: return
+
+  public static net.minecraft.world.phys.Vec3 vector(net.minecraft.nbt.CompoundTag, java.lang.String);
+    Code:
+       0: new           #156                // class net/minecraft/world/phys/Vec3
+       3: dup
+       4: aload_0
+       5: aload_1
+       6: invokedynamic #499,  0            // InvokeDynamic #10:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+      11: invokevirtual #508                // Method net/minecraft/nbt/CompoundTag.getDouble:(Ljava/lang/String;)D
+      14: aload_0
+      15: aload_1
+      16: invokedynamic #504,  0            // InvokeDynamic #11:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+      21: invokevirtual #508                // Method net/minecraft/nbt/CompoundTag.getDouble:(Ljava/lang/String;)D
+      24: aload_0
+      25: aload_1
+      26: invokedynamic #506,  0            // InvokeDynamic #12:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+      31: invokevirtual #508                // Method net/minecraft/nbt/CompoundTag.getDouble:(Ljava/lang/String;)D
+      34: invokespecial #176                // Method net/minecraft/world/phys/Vec3."<init>":(DDD)V
+      37: areturn
+
+  private static void lambda$snapshot$8(net.minecraft.nbt.ListTag, dev.iss_sable_additions.utility.BoardingRoute);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: invokevirtual #512                // Method dev/iss_sable_additions/utility/BoardingRoute.snapshot:()Lnet/minecraft/nbt/CompoundTag;
+       5: invokevirtual #515                // Method net/minecraft/nbt/ListTag.add:(Ljava/lang/Object;)Z
+       8: pop
+       9: return
+
+  private static void lambda$snapshot$7(net.minecraft.nbt.ListTag, dev.iss_sable_additions.utility.VesselSpellState$Phantom);
+    Code:
+       0: aload_1
+       1: getfield      #518                // Field dev/iss_sable_additions/utility/VesselSpellState$Phantom.pose:Lnet/minecraft/nbt/CompoundTag;
+       4: invokevirtual #522                // Method net/minecraft/nbt/CompoundTag.copy:()Lnet/minecraft/nbt/CompoundTag;
+       7: astore_2
+       8: aload_2
+       9: ldc_w         #525                // String id
+      12: aload_1
+      13: getfield      #527                // Field dev/iss_sable_additions/utility/VesselSpellState$Phantom.ship:Ljava/util/UUID;
+      16: invokevirtual #531                // Method net/minecraft/nbt/CompoundTag.putUUID:(Ljava/lang/String;Ljava/util/UUID;)V
+      19: aload_2
+      20: ldc_w         #535                // String start
+      23: aload_1
+      24: getfield      #537                // Field dev/iss_sable_additions/utility/VesselSpellState$Phantom.start:J
+      27: invokevirtual #429                // Method net/minecraft/nbt/CompoundTag.putLong:(Ljava/lang/String;J)V
+      30: aload_2
+      31: ldc_w         #540                // String end
+      34: aload_1
+      35: getfield      #542                // Field dev/iss_sable_additions/utility/VesselSpellState$Phantom.expires:J
+      38: invokevirtual #429                // Method net/minecraft/nbt/CompoundTag.putLong:(Ljava/lang/String;J)V
+      41: aload_2
+      42: ldc_w         #545                // String v
+      45: aload_1
+      46: getfield      #547                // Field dev/iss_sable_additions/utility/VesselSpellState$Phantom.velocity:Lnet/minecraft/world/phys/Vec3;
+      49: invokestatic  #179                // Method putVector:(Lnet/minecraft/nbt/CompoundTag;Ljava/lang/String;Lnet/minecraft/world/phys/Vec3;)V
+      52: aload_0
+      53: aload_2
+      54: invokevirtual #515                // Method net/minecraft/nbt/ListTag.add:(Ljava/lang/Object;)Z
+      57: pop
+      58: return
+
+  private static void lambda$snapshot$6(net.minecraft.nbt.ListTag, java.util.UUID, dev.iss_sable_additions.utility.VesselSpellState$Feather);
+    Code:
+       0: new           #151                // class net/minecraft/nbt/CompoundTag
+       3: dup
+       4: invokespecial #153                // Method net/minecraft/nbt/CompoundTag."<init>":()V
+       7: astore_3
+       8: aload_3
+       9: ldc_w         #525                // String id
+      12: aload_1
+      13: invokevirtual #531                // Method net/minecraft/nbt/CompoundTag.putUUID:(Ljava/lang/String;Ljava/util/UUID;)V
+      16: aload_3
+      17: ldc_w         #540                // String end
+      20: aload_2
+      21: getfield      #132                // Field dev/iss_sable_additions/utility/VesselSpellState$Feather.expiry:[J
+      24: invokestatic  #551                // Method java/util/Arrays.stream:([J)Ljava/util/stream/LongStream;
+      27: invokeinterface #557,  1          // InterfaceMethod java/util/stream/LongStream.max:()Ljava/util/OptionalLong;
+      32: lconst_0
+      33: invokevirtual #562                // Method java/util/OptionalLong.orElse:(J)J
+      36: invokevirtual #429                // Method net/minecraft/nbt/CompoundTag.putLong:(Ljava/lang/String;J)V
+      39: aload_3
+      40: ldc_w         #568                // String mass
+      43: aload_2
+      44: getfield      #242                // Field dev/iss_sable_additions/utility/VesselSpellState$Feather.mass:D
+      47: invokevirtual #197                // Method net/minecraft/nbt/CompoundTag.putDouble:(Ljava/lang/String;D)V
+      50: aload_0
+      51: aload_3
+      52: invokevirtual #515                // Method net/minecraft/nbt/ListTag.add:(Ljava/lang/Object;)Z
+      55: pop
+      56: return
+
+  private static void lambda$snapshot$5(dev.iss_sable_additions.utility.VesselSpellState$Scene, net.minecraft.nbt.ListTag, java.util.UUID, java.lang.Long);
+    Code:
+       0: new           #151                // class net/minecraft/nbt/CompoundTag
+       3: dup
+       4: invokespecial #153                // Method net/minecraft/nbt/CompoundTag."<init>":()V
+       7: astore        4
+       9: aload         4
+      11: ldc_w         #525                // String id
+      14: aload_2
+      15: invokevirtual #531                // Method net/minecraft/nbt/CompoundTag.putUUID:(Ljava/lang/String;Ljava/util/UUID;)V
+      18: aload         4
+      20: ldc_w         #569                // String group
+      23: aload_0
+      24: getfield      #117                // Field dev/iss_sable_additions/utility/VesselSpellState$Scene.cloakGroups:Ljava/util/Map;
+      27: aload_2
+      28: aload_2
+      29: invokeinterface #571,  3          // InterfaceMethod java/util/Map.getOrDefault:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+      34: checkcast     #345                // class java/util/UUID
+      37: invokevirtual #531                // Method net/minecraft/nbt/CompoundTag.putUUID:(Ljava/lang/String;Ljava/util/UUID;)V
+      40: aload         4
+      42: ldc_w         #540                // String end
+      45: aload_3
+      46: invokevirtual #574                // Method java/lang/Long.longValue:()J
+      49: invokevirtual #429                // Method net/minecraft/nbt/CompoundTag.putLong:(Ljava/lang/String;J)V
+      52: aload_1
+      53: aload         4
+      55: invokevirtual #515                // Method net/minecraft/nbt/ListTag.add:(Ljava/lang/Object;)Z
+      58: pop
+      59: return
+
+  private static boolean lambda$tick$4(net.minecraft.server.level.ServerLevel, dev.iss_sable_additions.utility.BoardingRoute);
+    Code:
+       0: aload_1
+       1: aload_0
+       2: invokevirtual #577                // Method dev/iss_sable_additions/utility/BoardingRoute.tick:(Lnet/minecraft/server/level/ServerLevel;)Z
+       5: ifne          12
+       8: iconst_1
+       9: goto          13
+      12: iconst_0
+      13: ireturn
+
+  private static boolean lambda$tick$3(long, net.minecraft.server.level.ServerLevel, java.util.Map$Entry);
+    Code:
+       0: aload_3
+       1: invokeinterface #356,  1          // InterfaceMethod java/util/Map$Entry.getValue:()Ljava/lang/Object;
+       6: checkcast     #215                // class dev/iss_sable_additions/utility/VesselSpellState$Phantom
+       9: getfield      #542                // Field dev/iss_sable_additions/utility/VesselSpellState$Phantom.expires:J
+      12: lload_0
+      13: lcmp
+      14: ifle          33
+      17: aload_2
+      18: aload_3
+      19: invokeinterface #342,  1          // InterfaceMethod java/util/Map$Entry.getKey:()Ljava/lang/Object;
+      24: checkcast     #345                // class java/util/UUID
+      27: invokestatic  #347                // Method dev/iss_sable_additions/utility/ShipUtility.resolve:(Lnet/minecraft/world/level/Level;Ljava/util/UUID;)Ldev/ryanhcode/sable/sublevel/SubLevel;
+      30: ifnonnull     37
+      33: iconst_1
+      34: goto          38
+      37: iconst_0
+      38: ireturn
+
+  private static boolean lambda$tick$2(long, net.minecraft.server.level.ServerLevel, java.util.Map$Entry);
+    Code:
+       0: aload_3
+       1: invokeinterface #356,  1          // InterfaceMethod java/util/Map$Entry.getValue:()Ljava/lang/Object;
+       6: checkcast     #105                // class java/lang/Long
+       9: invokevirtual #574                // Method java/lang/Long.longValue:()J
+      12: lload_0
+      13: lcmp
+      14: ifle          33
+      17: aload_2
+      18: aload_3
+      19: invokeinterface #342,  1          // InterfaceMethod java/util/Map$Entry.getKey:()Ljava/lang/Object;
+      24: checkcast     #345                // class java/util/UUID
+      27: invokestatic  #347                // Method dev/iss_sable_additions/utility/ShipUtility.resolve:(Lnet/minecraft/world/level/Level;Ljava/util/UUID;)Ldev/ryanhcode/sable/sublevel/SubLevel;
+      30: ifnonnull     37
+      33: iconst_1
+      34: goto          38
+      37: iconst_0
+      38: ireturn
+
+  private static dev.iss_sable_additions.utility.VesselSpellState$Feather lambda$feather$1(java.util.UUID);
+    Code:
+       0: new           #124                // class dev/iss_sable_additions/utility/VesselSpellState$Feather
+       3: dup
+       4: invokespecial #581                // Method dev/iss_sable_additions/utility/VesselSpellState$Feather."<init>":()V
+       7: areturn
+
+  private static dev.iss_sable_additions.utility.VesselSpellState$Scene lambda$scene$0(net.minecraft.server.level.ServerLevel);
+    Code:
+       0: new           #23                 // class dev/iss_sable_additions/utility/VesselSpellState$Scene
+       3: dup
+       4: invokespecial #582                // Method dev/iss_sable_additions/utility/VesselSpellState$Scene."<init>":()V
+       7: areturn
+
+  static {};
+    Code:
+       0: new           #583                // class java/util/IdentityHashMap
+       3: dup
+       4: invokespecial #585                // Method java/util/IdentityHashMap."<init>":()V
+       7: putstatic     #7                  // Field SCENES:Ljava/util/Map;
+      10: return
+}

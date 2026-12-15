@@ -1,0 +1,7 @@
+Compiled from "IDisableJacket.java"
+public interface io.redspace.ironsspellbooks.item.armor.IDisableJacket {
+  public default boolean disableForSlot(net.minecraft.world.entity.EquipmentSlot);
+    Code:
+       0: iconst_1
+       1: ireturn
+}

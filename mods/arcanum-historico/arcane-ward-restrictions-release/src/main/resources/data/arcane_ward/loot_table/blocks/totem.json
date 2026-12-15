@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:block",
+  "pools": [{"rolls": 1, "entries": [{"type": "minecraft:item", "name": "arcane_ward:totem"}], "conditions": [
+    {"condition": "minecraft:survives_explosion"},
+    {"condition": "minecraft:any_of", "terms": [
+      {"condition": "minecraft:block_state_property", "block": "arcane_ward:totem", "properties": {"part": "0"}},
+      {"condition": "minecraft:block_state_property", "block": "arcane_ward:totem", "properties": {"part": "1"}}
+    ]}
+  ]}]
+}

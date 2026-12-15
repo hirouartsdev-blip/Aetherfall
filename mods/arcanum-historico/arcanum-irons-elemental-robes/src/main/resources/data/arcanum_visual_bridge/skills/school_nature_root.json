@@ -1,0 +1,50 @@
+{
+  "id": "arcanum_visual_bridge:school_nature_root",
+  "bonuses": [
+    {
+      "amount": 0.005,
+      "id": "arcanum_visual_bridge:school_nature_root",
+      "operation": 0,
+      "attribute": "arcanum_visual_bridge:nature_efficiency",
+      "type": "skilltree:attribute"
+    }
+  ],
+  "requirements": [
+    {
+      "logic": "AT_LEAST",
+      "required_value": 1,
+      "value_provider": {
+        "type": "skilltree:attribute_value",
+        "attribute": "arcanum_visual_bridge:mana_access"
+      },
+      "type": "skilltree:numeric_value"
+    }
+  ],
+  "directConnections": [
+    "arcanum_visual_bridge:school_nature_1",
+    "arcanum_visual_bridge:school_nature_2",
+    "arcanum_visual_bridge:school_nature_3",
+    "arcanum_visual_bridge:school_nature_discovery_1",
+    "arcanum_visual_bridge:school_nature_4",
+    "arcanum_visual_bridge:school_nature_5"
+  ],
+  "longConnections": [],
+  "oneWayConnections": [],
+  "tags": [
+    "arcanum_mana_required"
+  ],
+  "backgroundTexture": "skilltree:textures/icons/background/class.png",
+  "iconTexture": "arcanum:textures/skill_tree/icons/nature.png",
+  "borderTexture": "skilltree:textures/tooltip/lesser.png",
+  "positionX": 0,
+  "positionY": 0,
+  "buttonSize": 32,
+  "titleColor": "88BD70",
+  "isStartingPoint": true,
+  "isAlwaysStartingPoint": false,
+  "description": [
+    {
+      "translate": "arcanum_visual_bridge:school_nature_root.description"
+    }
+  ]
+}

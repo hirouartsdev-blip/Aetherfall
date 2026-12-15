@@ -1,0 +1,349 @@
+{
+  "source_version": "0.9.0",
+  "target_minecraft": "1.21.1",
+  "unchanged_terrain_function_files": 180,
+  "schema_changes": [
+    {
+      "file": "data/minecraft/dimension_type/overworld.json",
+      "change": "use author 1.21.1 dimension schema, -64..2031"
+    },
+    {
+      "file": "data/minecraft/worldgen/biome/badlands.json",
+      "change": "omit newer decorative placed feature",
+      "feature": "minecraft:patch_dry_grass_badlands"
+    },
+    {
+      "file": "data/minecraft/worldgen/biome/badlands.json",
+      "change": "omit newer decorative placed feature",
+      "feature": "minecraft:patch_firefly_bush_near_water"
+    },
+    {
+      "file": "data/minecraft/worldgen/biome/bamboo_jungle.json",
+      "change": "omit newer decorative placed feature",
+      "feature": "minecraft:patch_firefly_bush_near_water"
+    },
+    {
+      "file": "data/minecraft/worldgen/biome/birch_forest.json",
+      "change": "omit newer decorative placed feature",
+      "feature": "minecraft:wildflowers_birch_forest"
+    },
+    {
+      "file": "data/minecraft/worldgen/biome/birch_forest.json",
+      "change": "omit newer decorative placed feature",
+      "feature": "minecraft:patch_bush"
+    },
+    {
+      "file": "data/minecraft/worldgen/biome/birch_forest.json",
+      "change": "omit newer decorative placed feature",
+      "feature": "minecraft:patch_firefly_bush_near_water"
+    },
+    {
+      "file": "data/minecraft/worldgen/biome/dark_forest.json",
+      "change": "omit newer decorative placed feature",
+      "feature": "minecraft:patch_leaf_litter"
+    },
+    {
+      "file": "data/minecraft/worldgen/biome/dark_forest.json",
+      "change": "omit newer decorative placed feature",
+      "feature": "minecraft:patch_firefly_bush_near_water"
+    },
+    {
+      "file": "data/minecraft/worldgen/biome/desert.json",
+      "change": "omit newer decorative placed feature",
+      "feature": "minecraft:patch_dry_grass_desert"
+    },
+    {
+      "file": "data/minecraft/worldgen/biome/eroded_badlands.json",
+      "change": "omit newer decorative placed feature",
+      "feature": "minecraft:patch_dry_grass_badlands"
+    },
+    {
+      "file": "data/minecraft/worldgen/biome/eroded_badlands.json",
+      "change": "omit newer decorative placed feature",
+      "feature": "minecraft:patch_firefly_bush_near_water"
+    },
+    {
+      "file": "data/minecraft/worldgen/biome/flower_forest.json",
+      "change": "omit newer decorative placed feature",
+      "feature": "minecraft:patch_firefly_bush_near_water"
+    },
+    {
+      "file": "data/minecraft/worldgen/biome/forest.json",
+      "change": "omit newer decorative placed feature",
+      "feature": "minecraft:trees_birch_and_oak_leaf_litter"
+    },
+    {
+      "file": "data/minecraft/worldgen/biome/forest.json",
+      "change": "omit newer decorative placed feature",
+      "feature": "minecraft:patch_bush"
+    },
+    {
+      "file": "data/minecraft/worldgen/biome/forest.json",
+      "change": "omit newer decorative placed feature",
+      "feature": "minecraft:patch_firefly_bush_near_water"
+    },
+    {
+      "file": "data/minecraft/worldgen/biome/frozen_river.json",
+      "change": "omit newer decorative placed feature",
+      "feature": "minecraft:patch_bush"
+    },
+    {
+      "file": "data/minecraft/worldgen/biome/frozen_river.json",
+      "change": "omit newer decorative placed feature",
+      "feature": "minecraft:patch_firefly_bush_near_water"
+    },
+    {
+      "file": "data/minecraft/worldgen/biome/jungle.json",
+      "change": "omit newer decorative placed feature",
+      "feature": "minecraft:patch_firefly_bush_near_water"
+    },
+    {
+      "file": "data/minecraft/worldgen/biome/mangrove_swamp.json",
+      "change": "omit newer decorative placed feature",
+      "feature": "minecraft:patch_firefly_bush_near_water"
+    },
+    {
+      "file": "data/minecraft/worldgen/biome/meadow.json",
+      "change": "omit newer decorative placed feature",
+      "feature": "minecraft:patch_grass_meadow"
+    },
+    {
+      "file": "data/minecraft/worldgen/biome/meadow.json",
+      "change": "omit newer decorative placed feature",
+      "feature": "minecraft:wildflowers_meadow"
+    },
+    {
+      "file": "data/minecraft/worldgen/biome/mushroom_fields.json",
+      "change": "omit newer decorative placed feature",
+      "feature": "minecraft:patch_firefly_bush_near_water"
+    },
+    {
+      "file": "data/minecraft/worldgen/biome/old_growth_birch_forest.json",
+      "change": "omit newer decorative placed feature",
+      "feature": "minecraft:wildflowers_birch_forest"
+    },
+    {
+      "file": "data/minecraft/worldgen/biome/old_growth_birch_forest.json",
+      "change": "omit newer decorative placed feature",
+      "feature": "minecraft:patch_bush"
+    },
+    {
+      "file": "data/minecraft/worldgen/biome/old_growth_birch_forest.json",
+      "change": "omit newer decorative placed feature",
+      "feature": "minecraft:patch_firefly_bush_near_water"
+    },
+    {
+      "file": "data/minecraft/worldgen/biome/old_growth_pine_taiga.json",
+      "change": "omit newer decorative placed feature",
+      "feature": "minecraft:patch_firefly_bush_near_water"
+    },
+    {
+      "file": "data/minecraft/worldgen/biome/old_growth_spruce_taiga.json",
+      "change": "omit newer decorative placed feature",
+      "feature": "minecraft:patch_firefly_bush_near_water"
+    },
+    {
+      "file": "data/minecraft/worldgen/biome/pale_garden.json",
+      "change": "Pale Garden unavailable in 1.21.1; climate slot uses dark forest"
+    },
+    {
+      "file": "data/minecraft/worldgen/biome/plains.json",
+      "change": "omit newer decorative placed feature",
+      "feature": "minecraft:patch_bush"
+    },
+    {
+      "file": "data/minecraft/worldgen/biome/plains.json",
+      "change": "omit newer decorative placed feature",
+      "feature": "minecraft:patch_firefly_bush_near_water"
+    },
+    {
+      "file": "data/minecraft/worldgen/biome/river.json",
+      "change": "omit newer decorative placed feature",
+      "feature": "minecraft:patch_bush"
+    },
+    {
+      "file": "data/minecraft/worldgen/biome/river.json",
+      "change": "omit newer decorative placed feature",
+      "feature": "minecraft:patch_firefly_bush_near_water"
+    },
+    {
+      "file": "data/minecraft/worldgen/biome/savanna.json",
+      "change": "omit newer decorative placed feature",
+      "feature": "minecraft:patch_firefly_bush_near_water"
+    },
+    {
+      "file": "data/minecraft/worldgen/biome/savanna_plateau.json",
+      "change": "omit newer decorative placed feature",
+      "feature": "minecraft:patch_firefly_bush_near_water"
+    },
+    {
+      "file": "data/minecraft/worldgen/biome/sparse_jungle.json",
+      "change": "omit newer decorative placed feature",
+      "feature": "minecraft:patch_firefly_bush_near_water"
+    },
+    {
+      "file": "data/minecraft/worldgen/biome/stony_shore.json",
+      "change": "omit newer decorative placed feature",
+      "feature": "minecraft:patch_firefly_bush_near_water"
+    },
+    {
+      "file": "data/minecraft/worldgen/biome/sunflower_plains.json",
+      "change": "omit newer decorative placed feature",
+      "feature": "minecraft:patch_firefly_bush_near_water"
+    },
+    {
+      "file": "data/minecraft/worldgen/biome/swamp.json",
+      "change": "omit newer decorative placed feature",
+      "feature": "minecraft:patch_firefly_bush_swamp"
+    },
+    {
+      "file": "data/minecraft/worldgen/biome/swamp.json",
+      "change": "omit newer decorative placed feature",
+      "feature": "minecraft:patch_firefly_bush_near_water_swamp"
+    },
+    {
+      "file": "data/minecraft/worldgen/biome/taiga.json",
+      "change": "omit newer decorative placed feature",
+      "feature": "minecraft:patch_firefly_bush_near_water"
+    },
+    {
+      "file": "data/minecraft/worldgen/biome/windswept_forest.json",
+      "change": "omit newer decorative placed feature",
+      "feature": "minecraft:patch_bush"
+    },
+    {
+      "file": "data/minecraft/worldgen/biome/windswept_forest.json",
+      "change": "omit newer decorative placed feature",
+      "feature": "minecraft:patch_firefly_bush_near_water"
+    },
+    {
+      "file": "data/minecraft/worldgen/biome/windswept_gravelly_hills.json",
+      "change": "omit newer decorative placed feature",
+      "feature": "minecraft:patch_bush"
+    },
+    {
+      "file": "data/minecraft/worldgen/biome/windswept_gravelly_hills.json",
+      "change": "omit newer decorative placed feature",
+      "feature": "minecraft:patch_firefly_bush_near_water"
+    },
+    {
+      "file": "data/minecraft/worldgen/biome/windswept_hills.json",
+      "change": "omit newer decorative placed feature",
+      "feature": "minecraft:patch_bush"
+    },
+    {
+      "file": "data/minecraft/worldgen/biome/windswept_hills.json",
+      "change": "omit newer decorative placed feature",
+      "feature": "minecraft:patch_firefly_bush_near_water"
+    },
+    {
+      "file": "data/minecraft/worldgen/biome/windswept_savanna.json",
+      "change": "omit newer decorative placed feature",
+      "feature": "minecraft:patch_firefly_bush_near_water"
+    },
+    {
+      "file": "data/minecraft/worldgen/biome/wooded_badlands.json",
+      "change": "omit newer decorative placed feature",
+      "feature": "minecraft:patch_dry_grass_badlands"
+    },
+    {
+      "file": "data/minecraft/worldgen/biome/wooded_badlands.json",
+      "change": "omit newer decorative placed feature",
+      "feature": "minecraft:patch_firefly_bush_near_water"
+    },
+    {
+      "file": "data/minecraft/worldgen/noise_settings/overworld.json",
+      "change": "replace new surface-estimator schema with 1.21.1 initial_density_without_jaggedness"
+    },
+    {
+      "file": "data/minecraft/worldgen/biome/bamboo_jungle.json",
+      "change": "normalize decoration order to 1.21.1; retain all features"
+    },
+    {
+      "file": "data/minecraft/worldgen/biome/birch_forest.json",
+      "change": "normalize decoration order to 1.21.1; retain all features"
+    },
+    {
+      "file": "data/minecraft/worldgen/biome/dark_forest.json",
+      "change": "normalize decoration order to 1.21.1; retain all features"
+    },
+    {
+      "file": "data/minecraft/worldgen/biome/flower_forest.json",
+      "change": "normalize decoration order to 1.21.1; retain all features"
+    },
+    {
+      "file": "data/minecraft/worldgen/biome/forest.json",
+      "change": "normalize decoration order to 1.21.1; retain all features"
+    },
+    {
+      "file": "data/minecraft/worldgen/biome/frozen_river.json",
+      "change": "normalize decoration order to 1.21.1; retain all features"
+    },
+    {
+      "file": "data/minecraft/worldgen/biome/jungle.json",
+      "change": "normalize decoration order to 1.21.1; retain all features"
+    },
+    {
+      "file": "data/minecraft/worldgen/biome/old_growth_birch_forest.json",
+      "change": "normalize decoration order to 1.21.1; retain all features"
+    },
+    {
+      "file": "data/minecraft/worldgen/biome/old_growth_pine_taiga.json",
+      "change": "normalize decoration order to 1.21.1; retain all features"
+    },
+    {
+      "file": "data/minecraft/worldgen/biome/old_growth_spruce_taiga.json",
+      "change": "normalize decoration order to 1.21.1; retain all features"
+    },
+    {
+      "file": "data/minecraft/worldgen/biome/plains.json",
+      "change": "normalize decoration order to 1.21.1; retain all features"
+    },
+    {
+      "file": "data/minecraft/worldgen/biome/river.json",
+      "change": "normalize decoration order to 1.21.1; retain all features"
+    },
+    {
+      "file": "data/minecraft/worldgen/biome/savanna.json",
+      "change": "normalize decoration order to 1.21.1; retain all features"
+    },
+    {
+      "file": "data/minecraft/worldgen/biome/savanna_plateau.json",
+      "change": "normalize decoration order to 1.21.1; retain all features"
+    },
+    {
+      "file": "data/minecraft/worldgen/biome/sparse_jungle.json",
+      "change": "normalize decoration order to 1.21.1; retain all features"
+    },
+    {
+      "file": "data/minecraft/worldgen/biome/stony_shore.json",
+      "change": "normalize decoration order to 1.21.1; retain all features"
+    },
+    {
+      "file": "data/minecraft/worldgen/biome/sunflower_plains.json",
+      "change": "normalize decoration order to 1.21.1; retain all features"
+    },
+    {
+      "file": "data/minecraft/worldgen/biome/taiga.json",
+      "change": "normalize decoration order to 1.21.1; retain all features"
+    },
+    {
+      "file": "data/minecraft/worldgen/biome/windswept_forest.json",
+      "change": "normalize decoration order to 1.21.1; retain all features"
+    },
+    {
+      "file": "data/minecraft/worldgen/biome/windswept_gravelly_hills.json",
+      "change": "normalize decoration order to 1.21.1; retain all features"
+    },
+    {
+      "file": "data/minecraft/worldgen/biome/windswept_hills.json",
+      "change": "normalize decoration order to 1.21.1; retain all features"
+    },
+    {
+      "file": "data/minecraft/worldgen/biome/windswept_savanna.json",
+      "change": "normalize decoration order to 1.21.1; retain all features"
+    }
+  ],
+  "validation": "passed actual Minecraft 1.21.1 registry loading, feature order, terrain column evaluation and river-biome detection",
+  "full_modded_client_visual_test": "pending"
+}

@@ -1,0 +1,994 @@
+ESTUDO DAS MAGIAS E DOS CONTROLES DO GRIMÓRIO — 12/10/2026
+
+O problema de Parameter 3/4/5 não se resolve renomeando posições: cada linha deve corresponder a uma propriedade real da magia e a um backend de edição implementado.
+
+COBERTURA VALIDADA
+Iron's 3.16.3: 113 classes concretas de magia no JAR, 111 registradas; soulfire_ray e thunder_step estão presentes mas sem registro. NoneSpell é sentinela e foi excluída.
+Todas as 113 classes concretas têm fonte no ZIP fornecido, e os IDs literais foram conferidos no constant pool dos arquivos .class.
+Tradução Iron's: 108/113 nomes e 108/113 descrições .guide presentes em pt_br no JAR.
+Ironsable 1.2.1: 8 magias registradas; registro confirmado no bytecode, sem pt_br no JAR. Ironsable Wind e Ironssablecompat não acrescentam magias.
+Wind Spellbooks 1.0.5 encontrado no perfil: 7 magias registradas com nome e descrição em pt_br, incluindo o Tornado nativo.
+Total registrado ativo no escopo: 126 magias nativas/addons + 1 Fireball Arcanum = 127. Inventário completo com 2 classes inativas e 3 magias Arcanum removidas: 132 entradas.
+Nuvem de Regeneração integra a contagem por ter registro, mas a fonte marca deprecated. Configuração/disponibilidade no jogo ainda devem ser conferidas.
+Esmagar, Furacão e Furacão de Fogo do Arcanum foram classificados como legado removido por ordem do usuário e ficam fora da contagem ativa.
+
+O QUE JÁ É CONTROLE E O QUE É PROPOSTA
+Fireball Arcanum e Fireball nativa: size/speed/range implementados no código existente. Tamanho afeta também o raio da explosão; alcance significa distância de voo.
+Portal size: implementado no código desta revisão (1x a 3x, passo 0,1). Aumenta abertura e caixa atravessável; par conserva tamanho capturado e mana nativa. Validação no jogo é responsabilidade do integrador. Duração e alcance de posicionamento continuam propostas.
+Todos os demais campos do inventário são propostas com referência de código. Nada nesta subtarefa acrescenta sliders, mecânicas ou custos ao mod.
+
+FURACÃO NATIVO PARA A PRÓXIMA TAREFA
+wind_spellbooks:tornado — Tornado: o candidato mais direto. Nome e guia oficiais em português; onCast cria TornadoEntity e define raio, dano e duração. Nenhuma modificação feita nesta magia.
+ironsable:tempests_grasp — Tempest's Grasp: guia menciona tornado e bytecode contém drawTornado; alternativa canalizada, distinta do Tornado oficial do Wind Spellbooks.
+ironsable:maelstrom — Maelstrom: cone de atração oposto de Gust; nome sugere redemoinho, mas não é o mesmo comportamento de Tempest's Grasp.
+
+PLANO PARA EDITORES COMPREENSÍVEIS
+1. Mostrar nome e descrição reais por ID; esconder linha sem descriptor validado e sem backend funcional. Nunca preencher Parameter 3/4/5.
+2. Para controles funcionais, fornecer rótulo específico, significado em tooltip, unidade, mínimo, máximo, passo e cotação de mana do servidor.
+3. Separar tamanho visual, raio da área, velocidade de deslocamento, alcance de alvo e duração: só combinar quando o backend efetivamente combina, como Fireball size.
+4. Tratar Portal size nos dois destinos e em colisão/teletransporte, persistência e renderer; preservar o caminho de molduras de blocos.
+5. Implementar família por família após validação do JAR: projéteis; áreas; efeitos; invocações; mobilidade/utilidade; física Ironsable.
+6. Invocações exigem limites inteiros de quantidade e expiração coordenada; evitar confundir recast para dispensar com quantidade de criaturas.
+7. Buffs/debuffs exigem parâmetros próprios do efeito; nível e amplifier nativos nem sempre equivalem a força independente.
+8. Magias utilitárias podem permanecer informativas; não criar tamanho/velocidade/dano genéricos sem significado verificável.
+9. Furacão nativo fica para tarefa futura; o candidato mais direto é wind_spellbooks:tornado. Confirmar visual/ID com o usuário antes de alterar.
+
+LIMITES DO ESTUDO
+- Estudo estático; não houve lançamento de Minecraft nem validação de jogabilidade nesta subtarefa.
+- IDs, classes, métodos candidatos e registro Iron's conferidos no JAR; sem equivalência byte-a-byte entre fórmulas do ZIP e bytecode de cada método.
+- Fontes podem corresponder a checkout diferente da versão compilada; nenhuma fórmula candidata é tratada como parâmetro funcional sem integração e teste.
+- Nomes/descrições Iron's vêm do pt_br do JAR alvo; ausências registradas como null e fallback inglês preservado.
+- Ironsable e Wind Spellbooks não têm fonte fornecido; estudo usa declarações e instruções javap. Ironsable só fornece en_us; Wind Spellbooks também fornece pt_br completo.
+- Propostas não definem automaticamente limites, passos ou custo de mana; balanceamento precisa ser estabelecido por magia e validado no servidor.
+- Mapeamento inclui magias registradas, mesmo que a configuração do perfil possa desativá-las ou o jogador ainda não as tenha desbloqueado.
+- Catálogo cobre os quatro addons verificados, não todos os outros mods externos potencialmente instalados.
+
+INVENTÁRIO POR MAGIA
+
+Esmagar | arcanum:crush | removida_por_ordem_usuario_legado
+Escola: irons_spellbooks:evocation; família: queda_alvo; classe: dev.arcanum.irons.spells.crush.ArcanumCrushSpell
+Descrição .guide: ausente no idioma/fonte deste item; não inventada
+Controles Arcanum implementados: nenhum nesta entrada.
+Propostas numéricas nesta etapa: nenhuma.
+Nota: Registros/mecânicas de legado excluídos do catálogo ativo por ordem explícita do usuário nesta revisão.
+
+Furacão de Fogo | arcanum:fire_hurricane | removida_por_ordem_usuario_legado
+Escola: irons_spellbooks:fire; família: area_movel_controle; classe: dev.arcanum.irons.hurricane.HurricaneSpell
+Descrição .guide: ausente no idioma/fonte deste item; não inventada
+Controles Arcanum implementados: nenhum nesta entrada.
+Propostas numéricas nesta etapa: nenhuma.
+Nota: Registros/mecânicas de legado excluídos do catálogo ativo por ordem explícita do usuário nesta revisão.
+
+Bola de fogo | arcanum:fireball | ativa
+Escola: irons_spellbooks:fire; família: projetil_area; classe: dev.arcanum.irons.spells.ArcanumFireballSpell
+Descrição .guide: ausente no idioma/fonte deste item; não inventada
+Controles implementados: Tamanho da bola e da explosão (size): Aumenta dimensões do projétil e raio da explosão.; Velocidade do projétil (speed): Multiplica a velocidade do projétil.; Distância máxima de voo (range): Multiplica o alcance de voo; não é o raio da explosão.
+Propostas numéricas nesta etapa: nenhuma.
+
+Furacão | arcanum:hurricane | removida_por_ordem_usuario_legado
+Escola: irons_spellbooks:evocation; família: area_movel_controle; classe: dev.arcanum.irons.hurricane.HurricaneSpell
+Descrição .guide: ausente no idioma/fonte deste item; não inventada
+Controles Arcanum implementados: nenhum nesta entrada.
+Propostas numéricas nesta etapa: nenhuma.
+Nota: Registros/mecânicas de legado excluídos do catálogo ativo por ordem explícita do usuário nesta revisão.
+
+Manto Abissal | irons_spellbooks:abyssal_shroud | ativa
+Escola: Ancestral; família: efeito_pessoal; classe: io.redspace.ironsspellbooks.spells.eldritch.AbyssalShroudSpell
+Descrição .guide: Cubra-se com as sombras do abismo, concedendo a habilidade de evadir qualquer ataque por um curto período de tempo.
+Controles Arcanum implementados: nenhum nesta entrada.
+Proposta: Duração do manto [ticks] — irons-spells-n-spellbooks-1.21/src/main/java/io/redspace/ironsspellbooks/spells/eldritch/AbyssalShroudSpell.java:73; ainda requer backend, limites e cotação próprios.
+
+Orbe Ácido | irons_spellbooks:acid_orb | ativa
+Escola: Natureza; família: projetil_area_efeito; classe: io.redspace.ironsspellbooks.spells.nature.AcidOrbSpell
+Descrição .guide: Cuspa um orbe de ácido, espirrando em um raio no impacto e corroendo as criaturas atingidas, derretendo e reduzindo sua armadura
+Controles Arcanum implementados: nenhum nesta entrada.
+Proposta: Raio do ácido [blocos] — irons-spells-n-spellbooks-1.21/src/main/java/io/redspace/ironsspellbooks/spells/nature/AcidOrbSpell.java:88; ainda requer backend, limites e cotação próprios.
+Proposta: Duração da fragilidade [ticks] — irons-spells-n-spellbooks-1.21/src/main/java/io/redspace/ironsspellbooks/spells/nature/AcidOrbSpell.java:96; ainda requer backend, limites e cotação próprios.
+Proposta: Intensidade da fragilidade [nível do efeito] — irons-spells-n-spellbooks-1.21/src/main/java/io/redspace/ironsspellbooks/spells/nature/AcidOrbSpell.java:92; ainda requer backend, limites e cotação próprios.
+
+Acupuntura | irons_spellbooks:acupuncture | ativa
+Escola: Sangue; família: projeteis_multiplos; classe: io.redspace.ironsspellbooks.spells.blood.AcupunctureSpell
+Descrição .guide: Ao redor de uma criatura alvo, crie um campo de agulhas de sangue em todas as direções, disparando para baixo e curando você em 25% do dano causado
+Controles Arcanum implementados: nenhum nesta entrada.
+Proposta: Quantidade de agulhas [agulhas] — irons-spells-n-spellbooks-1.21/src/main/java/io/redspace/ironsspellbooks/spells/blood/AcupunctureSpell.java:97; ainda requer backend, limites e cotação próprios.
+Proposta: Dano de cada agulha [pontos] — irons-spells-n-spellbooks-1.21/src/main/java/io/redspace/ironsspellbooks/spells/blood/AcupunctureSpell.java:101; ainda requer backend, limites e cotação próprios.
+
+Asas de Anjo | irons_spellbooks:angel_wing | ativa
+Escola: Sagrado; família: mobilidade_voo; classe: io.redspace.ironsspellbooks.spells.holy.AngelWingsSpell
+Descrição .guide: Conjure para ganhar asas feitas de energia sagrada, agindo como um elytra, por um breve período de tempo.
+Controles Arcanum implementados: nenhum nesta entrada.
+Proposta: Duração do voo [ticks] — irons-spells-n-spellbooks-1.21/src/main/java/io/redspace/ironsspellbooks/spells/holy/AngelWingsSpell.java:54; ainda requer backend, limites e cotação próprios.
+
+Arcane Shackle | irons_spellbooks:arcane_shackle | ativa
+Escola: Ender; família: projetil_controle; classe: io.redspace.ironsspellbooks.spells.ender.ArcaneShackleSpell
+Descrição .guide: Hurl a bundle of arcane chains. Upon hitting a creature, cause three chains to bind it to the ground, each applying a tethering force. On miss, three chains lash out to unique nearby creatures. Chains can be damaged or dispelled.
+Controles Arcanum implementados: nenhum nesta entrada.
+Proposta: Resistência da corrente [pontos de vida] — irons-spells-n-spellbooks-1.21/src/main/java/io/redspace/ironsspellbooks/spells/ender/ArcaneShackleSpell.java:88; ainda requer backend, limites e cotação próprios.
+Proposta: Duração da prisão [ticks] — irons-spells-n-spellbooks-1.21/src/main/java/io/redspace/ironsspellbooks/spells/ender/ArcaneShackleSpell.java:92; ainda requer backend, limites e cotação próprios.
+Proposta: Distância permitida ao preso [blocos] — irons-spells-n-spellbooks-1.21/src/main/java/io/redspace/ironsspellbooks/spells/ender/ArcaneShackleSpell.java:96; ainda requer backend, limites e cotação próprios.
+
+Saraivada de Flechas | irons_spellbooks:arrow_volley | ativa
+Escola: Evocação; família: bombardeio_area; classe: io.redspace.ironsspellbooks.spells.evocation.ArrowVolleySpell
+Descrição .guide: Ao redor de uma criatura ou bloco alvo, invoque uma onda contínua de flechas mágicas do céu.
+Controles Arcanum implementados: nenhum nesta entrada.
+Proposta: Quantidade de flechas [flechas] — irons-spells-n-spellbooks-1.21/src/main/java/io/redspace/ironsspellbooks/spells/evocation/ArrowVolleySpell.java:123; ainda requer backend, limites e cotação próprios.
+Proposta: Quantidade de fileiras [fileiras] — irons-spells-n-spellbooks-1.21/src/main/java/io/redspace/ironsspellbooks/spells/evocation/ArrowVolleySpell.java:127; ainda requer backend, limites e cotação próprios.
+Proposta: Dano de cada flecha [pontos] — irons-spells-n-spellbooks-1.21/src/main/java/io/redspace/ironsspellbooks/spells/evocation/ArrowVolleySpell.java:135; ainda requer backend, limites e cotação próprios.
+Nota: Quantidade total e fileiras são acopladas pela fórmula nativa; escolher uma parametrização consistente, sem botões redundantes que prometam independência.
+
+Ascensão | irons_spellbooks:ascension | ativa
+Escola: Raio; família: mobilidade_ataque; classe: io.redspace.ironsspellbooks.spells.lightning.AscensionSpell
+Descrição .guide: Conjure para lançar um raio aos seus pés e ascender rapidamente no ar, e ganhar gravidade reduzida por um curto período. O raio causa dano e repele as criaturas atingidas.
+Controles Arcanum implementados: nenhum nesta entrada.
+Proposta: Dano da ascensão [pontos] — irons-spells-n-spellbooks-1.21/src/main/java/io/redspace/ironsspellbooks/spells/lightning/AscensionSpell.java:125; ainda requer backend, limites e cotação próprios.
+
+Esfera de Raio | irons_spellbooks:ball_lightning | ativa
+Escola: Raio; família: projetil; classe: io.redspace.ironsspellbooks.spells.lightning.BallLightningSpell
+Descrição .guide: Conjure um orbe de raio que se move lentamente para frente, danificando criaturas que atravessa e ricocheteando em blocos.
+Controles Arcanum implementados: nenhum nesta entrada.
+Proposta: Dano da esfera [pontos] — irons-spells-n-spellbooks-1.21/src/main/java/io/redspace/ironsspellbooks/spells/lightning/BallLightningSpell.java:71; ainda requer backend, limites e cotação próprios.
+
+Buraco Negro | irons_spellbooks:black_hole | ativa
+Escola: Ender; família: area_controle; classe: io.redspace.ironsspellbooks.spells.ender.BlackHoleSpell
+Descrição .guide: Ao redor de um local alvo, crie uma fissura no vazio, manifestando um buraco negro que sugará criaturas próximas e as esmagará lentamente até a morte
+Controles Arcanum implementados: nenhum nesta entrada.
+Proposta: Raio do buraco negro [blocos] — irons-spells-n-spellbooks-1.21/src/main/java/io/redspace/ironsspellbooks/spells/ender/BlackHoleSpell.java:112; ainda requer backend, limites e cotação próprios.
+Proposta: Dano do buraco negro [pontos] — irons-spells-n-spellbooks-1.21/src/main/java/io/redspace/ironsspellbooks/spells/ender/BlackHoleSpell.java:108; ainda requer backend, limites e cotação próprios.
+
+Tempestade de Chamas | irons_spellbooks:blaze_storm | ativa
+Escola: Fogo; família: projeteis_canalizados; classe: io.redspace.ironsspellbooks.spells.fire.BlazeStormSpell
+Descrição .guide: Segure para liberar uma barragem de bolas de fogo de blaze, disparando rapidamente, mas de forma selvagem à sua frente e incendiando quaisquer criaturas ou blocos atingidos.
+Controles Arcanum implementados: nenhum nesta entrada.
+Proposta: Dano de cada projétil [pontos] — irons-spells-n-spellbooks-1.21/src/main/java/io/redspace/ironsspellbooks/spells/fire/BlazeStormSpell.java:94; ainda requer backend, limites e cotação próprios.
+
+Bênção da Vida | irons_spellbooks:blessing_of_life | ativa
+Escola: Sagrado; família: cura_alvo; classe: io.redspace.ironsspellbooks.spells.holy.BlessingOfLifeSpell
+Descrição .guide: Conjure para mirar em qualquer criatura, mostrando um contorno brilhante. Completar a conjuração curará esta criatura.
+Controles Arcanum implementados: nenhum nesta entrada.
+Proposta: Cura do alvo [pontos de vida] — irons-spells-n-spellbooks-1.21/src/main/java/io/redspace/ironsspellbooks/spells/holy/BlessingOfLifeSpell.java:81; ainda requer backend, limites e cotação próprios.
+
+Praga | irons_spellbooks:blight | ativa
+Escola: Natureza; família: efeito_alvo; classe: io.redspace.ironsspellbooks.spells.nature.BlightSpell
+Descrição .guide: Mire em uma criatura para amaldiçoá-la, reduzindo sua cura recebida e dano causado
+Controles Arcanum implementados: nenhum nesta entrada.
+Proposta: Duração da praga [ticks] — irons-spells-n-spellbooks-1.21/src/main/java/io/redspace/ironsspellbooks/spells/nature/BlightSpell.java:102; ainda requer backend, limites e cotação próprios.
+Proposta: Intensidade da praga [nível do efeito] — irons-spells-n-spellbooks-1.21/src/main/java/io/redspace/ironsspellbooks/spells/nature/BlightSpell.java:98; ainda requer backend, limites e cotação próprios.
+
+Blizzard | irons_spellbooks:blizzard | ativa
+Escola: Gelo; família: area_movel; classe: io.redspace.ironsspellbooks.spells.ice.BlizzardSpell
+Descrição .guide: Channel a slow-moving, swirling blizzard at a targeted location, causing freezing wind and snow to pull creatures into the center of the vortex.
+Controles Arcanum implementados: nenhum nesta entrada.
+Proposta: Raio da nevasca [blocos] — irons-spells-n-spellbooks-1.21/src/main/java/io/redspace/ironsspellbooks/spells/ice/BlizzardSpell.java:124; ainda requer backend, limites e cotação próprios.
+Proposta: Duração da nevasca [ticks] — irons-spells-n-spellbooks-1.21/src/main/java/io/redspace/ironsspellbooks/spells/ice/BlizzardSpell.java:120; ainda requer backend, limites e cotação próprios.
+Proposta: Velocidade de avanço [blocos/tick] — irons-spells-n-spellbooks-1.21/src/main/java/io/redspace/ironsspellbooks/spells/ice/BlizzardSpell.java:114; ainda requer backend, limites e cotação próprios.
+
+Agulhas de Sangue | irons_spellbooks:blood_needles | ativa
+Escola: Sangue; família: projeteis_multiplos; classe: io.redspace.ironsspellbooks.spells.blood.BloodNeedlesSpell
+Descrição .guide: Crie um anel de agulhas feitas de sangue e dispare-as para frente, espetando alvos e curando você em 25% do dano causado
+Controles Arcanum implementados: nenhum nesta entrada.
+Proposta: Quantidade de agulhas [agulhas] — irons-spells-n-spellbooks-1.21/src/main/java/io/redspace/ironsspellbooks/spells/blood/BloodNeedlesSpell.java:92; ainda requer backend, limites e cotação próprios.
+Proposta: Dano de cada agulha [pontos] — irons-spells-n-spellbooks-1.21/src/main/java/io/redspace/ironsspellbooks/spells/blood/BloodNeedlesSpell.java:96; ainda requer backend, limites e cotação próprios.
+Proposta: Roubo de vida [proporção] — irons-spells-n-spellbooks-1.21/src/main/java/io/redspace/ironsspellbooks/spells/blood/BloodNeedlesSpell.java:89; ainda requer backend, limites e cotação próprios.
+
+Talho de Sangue | irons_spellbooks:blood_slash | ativa
+Escola: Sangue; família: projetil; classe: io.redspace.ironsspellbooks.spells.blood.BloodSlashSpell
+Descrição .guide: Corte para frente para enviar uma lâmina concentrada de sangue, fatiando criaturas e curando 15% do dano causado.
+Controles Arcanum implementados: nenhum nesta entrada.
+Proposta: Dano do corte [pontos] — irons-spells-n-spellbooks-1.21/src/main/java/io/redspace/ironsspellbooks/spells/blood/BloodSlashSpell.java:64; ainda requer backend, limites e cotação próprios.
+Proposta: Roubo de vida [proporção] — irons-spells-n-spellbooks-1.21/src/main/java/io/redspace/ironsspellbooks/spells/blood/BloodSlashSpell.java:71; ainda requer backend, limites e cotação próprios.
+
+Passo de Sangue | irons_spellbooks:blood_step | ativa
+Escola: Sangue; família: mobilidade; classe: io.redspace.ironsspellbooks.spells.blood.BloodStepSpell
+Descrição .guide: Teletransporte-se instantaneamente para onde você está olhando, ou diretamente para trás de qualquer criatura alvo. Ganhe uma curta duração de invisibilidade verdadeira ao chegar ao seu destino.
+Controles Arcanum implementados: nenhum nesta entrada.
+Proposta: Distância do teletransporte [blocos] — irons-spells-n-spellbooks-1.21/src/main/java/io/redspace/ironsspellbooks/spells/blood/BloodStepSpell.java:140; ainda requer backend, limites e cotação próprios.
+Proposta: Duração da invisibilidade [ticks] — irons-spells-n-spellbooks-1.21/src/main/java/io/redspace/ironsspellbooks/spells/blood/BloodStepSpell.java:134; ainda requer backend, limites e cotação próprios.
+
+Investida Flamejante | irons_spellbooks:burning_dash | ativa
+Escola: Fogo; família: mobilidade_ataque; classe: io.redspace.ironsspellbooks.spells.fire.BurningDashSpell
+Descrição .guide: Lance-se rapidamente para frente em uma névoa de fogo, queimando criaturas que atravessar enquanto estiver em chamas.
+Controles Arcanum implementados: nenhum nesta entrada.
+Proposta: Dano da investida [pontos] — irons-spells-n-spellbooks-1.21/src/main/java/io/redspace/ironsspellbooks/spells/fire/BurningDashSpell.java:124; ainda requer backend, limites e cotação próprios.
+
+Creeper em Cadeia | irons_spellbooks:chain_creeper | ativa
+Escola: Evocação; família: projeteis_multiplos; classe: io.redspace.ironsspellbooks.spells.evocation.ChainCreeperSpell
+Descrição .guide: Ao redor de uma criatura ou bloco alvo, conjure um anel de cabeças de creeper que cai no chão e explode. Qualquer criatura morta por esta explosão conjurará outro anel menor de cabeças de creeper. Isso pode acontecer em cadeia várias vezes.
+Controles Arcanum implementados: nenhum nesta entrada.
+Proposta: Quantidade de cabeças [cabeças] — irons-spells-n-spellbooks-1.21/src/main/java/io/redspace/ironsspellbooks/spells/evocation/ChainCreeperSpell.java:132; ainda requer backend, limites e cotação próprios.
+Proposta: Dano de cada cabeça [pontos] — irons-spells-n-spellbooks-1.21/src/main/java/io/redspace/ironsspellbooks/spells/evocation/ChainCreeperSpell.java:136; ainda requer backend, limites e cotação próprios.
+
+Corrente de Raios | irons_spellbooks:chain_lightning | ativa
+Escola: Raio; família: raio_em_cadeia; classe: io.redspace.ironsspellbooks.spells.lightning.ChainLightningSpell
+Descrição .guide: Inicie uma corrente de raios a partir de uma criatura alvo, fazendo com que ondas de magia elétrica em cascata atinjam criaturas próximas
+Controles Arcanum implementados: nenhum nesta entrada.
+Proposta: Dano de cada raio [pontos] — irons-spells-n-spellbooks-1.21/src/main/java/io/redspace/ironsspellbooks/spells/lightning/ChainLightningSpell.java:86; ainda requer backend, limites e cotação próprios.
+Proposta: Máximo de alvos conectados [conexões] — irons-spells-n-spellbooks-1.21/src/main/java/io/redspace/ironsspellbooks/spells/lightning/ChainLightningSpell.java:90; ainda requer backend, limites e cotação próprios.
+Proposta: Distância para ligar o próximo alvo [blocos] — irons-spells-n-spellbooks-1.21/src/main/java/io/redspace/ironsspellbooks/spells/lightning/ChainLightningSpell.java:94; ainda requer backend, limites e cotação próprios.
+
+Carga | irons_spellbooks:charge | ativa
+Escola: Raio; família: efeito_pessoal; classe: io.redspace.ironsspellbooks.spells.lightning.ChargeSpell
+Descrição .guide: Imbua-se com o poder do raio, aumentando sua velocidade e habilidades de combate.
+Controles Arcanum implementados: nenhum nesta entrada.
+Proposta: Duração da carga [ticks] — irons-spells-n-spellbooks-1.21/src/main/java/io/redspace/ironsspellbooks/spells/lightning/ChargeSpell.java:85; ainda requer backend, limites e cotação próprios.
+Nota: Potência/intensidade depende de amplifier e de código do efeito. Duração tem significado direto; percentuais independentes exigem revisão e adaptação do MobEffect, sem reaproveitar indiscriminadamente o nível da magia.
+
+Purificar | irons_spellbooks:cleanse | ativa
+Escola: Sagrado; família: area_utilidade; classe: io.redspace.ironsspellbooks.spells.holy.CleanseSpell
+Descrição .guide: Reze para uma magia divina para purificar a si mesmo e aliados próximos de efeitos de status prejudiciais.
+Controles Arcanum implementados: nenhum nesta entrada.
+Proposta: Raio da purificação [blocos] — irons-spells-n-spellbooks-1.21/src/main/java/io/redspace/ironsspellbooks/spells/holy/CleanseSpell.java:76; ainda requer backend, limites e cotação próprios.
+
+Nuvem de Regeneração | irons_spellbooks:cloud_of_regeneration | ativa
+Escola: Sagrado; família: cura_area; classe: io.redspace.ironsspellbooks.spells.holy.CloudOfRegenerationSpell
+Descrição .guide: Segure para curar lentamente criaturas amigáveis dentro de um raio ao seu redor.
+Controles Arcanum implementados: nenhum nesta entrada.
+Proposta: Cura por pulso [pontos de vida] — irons-spells-n-spellbooks-1.21/src/main/java/io/redspace/ironsspellbooks/spells/holy/CloudOfRegenerationSpell.java:72; ainda requer backend, limites e cotação próprios.
+Proposta: Raio da cura [blocos] — irons-spells-n-spellbooks-1.21/src/main/java/io/redspace/ironsspellbooks/spells/holy/CloudOfRegenerationSpell.java:39; ainda requer backend, limites e cotação próprios.
+Nota: DefaultConfig da fonte marca esta magia como deprecated; registrada não significa obtível normalmente no perfil. Confirmar configuração/disponibilidade antes de incluir como página adquirível.
+
+Cone de Frio | irons_spellbooks:cone_of_cold | ativa
+Escola: Gelo; família: sopro_canalizado; classe: io.redspace.ironsspellbooks.spells.ice.ConeOfColdSpell
+Descrição .guide: Segure para lançar um cone de energia fria, congelando criaturas em seu caminho.
+Controles Arcanum implementados: nenhum nesta entrada.
+Proposta: Dano do cone de frio [pontos] — irons-spells-n-spellbooks-1.21/src/main/java/io/redspace/ironsspellbooks/spells/ice/ConeOfColdSpell.java:101; ainda requer backend, limites e cotação próprios.
+
+Contrafeitiço | irons_spellbooks:counterspell | ativa
+Escola: Ender; família: alvo_utilidade; classe: io.redspace.ironsspellbooks.spells.ender.CounterspellSpell
+Descrição .guide: Conjure para interromper qualquer processo mágico alvo, como uma criatura conjurando ou um projétil mágico.
+Controles Arcanum implementados: nenhum nesta entrada.
+Proposta: Alcance para interromper [blocos] — irons-spells-n-spellbooks-1.21/src/main/java/io/redspace/ironsspellbooks/spells/ender/CounterspellSpell.java:69; ainda requer backend, limites e cotação próprios.
+
+Devorar | irons_spellbooks:devour | ativa
+Escola: Sangue; família: projetil; classe: io.redspace.ironsspellbooks.spells.blood.DevourSpell
+Descrição .guide: Puxe uma criatura próxima e ataque-a com uma mordida, drenando 15% do dano causado como vida. Se a criatura for morta, você ganha temporariamente vida máxima adicional. Criado pelo Mago Ancestral conhecido como Yorhavich.
+Controles Arcanum implementados: nenhum nesta entrada.
+Proposta: Dano da mordida [pontos] — irons-spells-n-spellbooks-1.21/src/main/java/io/redspace/ironsspellbooks/spells/blood/DevourSpell.java:93; ainda requer backend, limites e cotação próprios.
+Proposta: Bônus de vida ao abater [pontos] — irons-spells-n-spellbooks-1.21/src/main/java/io/redspace/ironsspellbooks/spells/blood/DevourSpell.java:97; ainda requer backend, limites e cotação próprios.
+
+Golpe Divino | irons_spellbooks:divine_smite | ativa
+Escola: Sagrado; família: ataque_proximo; classe: io.redspace.ironsspellbooks.spells.holy.DivineSmiteSpell
+Descrição .guide: Com um fervor de energia sagrada, balance sua arma, fazendo um ataque corpo a corpo em área. Este feitiço é ininterruptível. O dano escala com o dano corpo a corpo e encantamentos da sua arma segurada.
+Controles Arcanum implementados: nenhum nesta entrada.
+Proposta: Dano do golpe [pontos] — irons-spells-n-spellbooks-1.21/src/main/java/io/redspace/ironsspellbooks/spells/holy/DivineSmiteSpell.java:121; ainda requer backend, limites e cotação próprios.
+
+Sopro de Dragão | irons_spellbooks:dragon_breath | ativa
+Escola: Ender; família: sopro_canalizado; classe: io.redspace.ironsspellbooks.spells.ender.DragonBreathSpell
+Descrição .guide: Segure para cuspir um cone de sopro de dragão para frente. Cada vez que uma criatura é atingida, há uma chance de criar uma poça de sopro de dragão aos seus pés.
+Controles Arcanum implementados: nenhum nesta entrada.
+Proposta: Dano do sopro [pontos] — irons-spells-n-spellbooks-1.21/src/main/java/io/redspace/ironsspellbooks/spells/ender/DragonBreathSpell.java:95; ainda requer backend, limites e cotação próprios.
+
+Terremoto | irons_spellbooks:earthquake | ativa
+Escola: Natureza; família: area_persistente; classe: io.redspace.ironsspellbooks.spells.nature.EarthquakeSpell
+Descrição .guide: Conjure um terremoto ao redor de uma criatura ou local alvo, fazendo com que tremores se espalhem pelo chão, danificando e desacelerando criaturas na área.
+Controles Arcanum implementados: nenhum nesta entrada.
+Proposta: Raio do terremoto [blocos] — irons-spells-n-spellbooks-1.21/src/main/java/io/redspace/ironsspellbooks/spells/nature/EarthquakeSpell.java:125; ainda requer backend, limites e cotação próprios.
+Proposta: Dano do terremoto [pontos] — irons-spells-n-spellbooks-1.21/src/main/java/io/redspace/ironsspellbooks/spells/nature/EarthquakeSpell.java:121; ainda requer backend, limites e cotação próprios.
+Proposta: Intensidade da lentidão [nível do efeito] — irons-spells-n-spellbooks-1.21/src/main/java/io/redspace/ironsspellbooks/spells/nature/EarthquakeSpell.java:129; ainda requer backend, limites e cotação próprios.
+
+Golpes Ecoantes | irons_spellbooks:echoing_strikes | ativa
+Escola: Ender; família: efeito_pessoal; classe: io.redspace.ironsspellbooks.spells.ender.EchoingStrikesSpell
+Descrição .guide: Sob os efeitos do feitiço, ataques não mágicos deixarão um eco de energia do ender para trás, explodindo logo em seguida com um eco do dano do ataque original.
+Controles Arcanum implementados: nenhum nesta entrada.
+Proposta: Quantidade de golpes extras [golpes] — irons-spells-n-spellbooks-1.21/src/main/java/io/redspace/ironsspellbooks/spells/ender/EchoingStrikesSpell.java:102; ainda requer backend, limites e cotação próprios.
+Proposta: Duração dos golpes ecoantes [ticks] — irons-spells-n-spellbooks-1.21/src/main/java/io/redspace/ironsspellbooks/spells/ender/EchoingStrikesSpell.java:85; ainda requer backend, limites e cotação próprios.
+
+Explosão Ancestral | irons_spellbooks:eldritch_blast | ativa
+Escola: Ancestral; família: raio_instantaneo; classe: io.redspace.ironsspellbooks.spells.eldritch.EldritchBlastSpell
+Descrição .guide: Dispare raios de energia pura e devastadora.
+Controles Arcanum implementados: nenhum nesta entrada.
+Proposta: Alcance do raio [blocos] — irons-spells-n-spellbooks-1.21/src/main/java/io/redspace/ironsspellbooks/spells/eldritch/EldritchBlastSpell.java:112; ainda requer backend, limites e cotação próprios.
+Proposta: Dano do raio [pontos] — irons-spells-n-spellbooks-1.21/src/main/java/io/redspace/ironsspellbooks/spells/eldritch/EldritchBlastSpell.java:116; ainda requer backend, limites e cotação próprios.
+Proposta: Quantidade de disparos [disparos] — irons-spells-n-spellbooks-1.21/src/main/java/io/redspace/ironsspellbooks/spells/eldritch/EldritchBlastSpell.java:86; ainda requer backend, limites e cotação próprios.
+
+Eletrocutar | irons_spellbooks:electrocute | ativa
+Escola: Raio; família: sopro_canalizado; classe: io.redspace.ironsspellbooks.spells.lightning.ElectrocuteSpell
+Descrição .guide: Segure para manifestar um cone de energia elétrica, danificando criaturas em seu caminho.
+Controles Arcanum implementados: nenhum nesta entrada.
+Proposta: Dano da eletricidade [pontos] — irons-spells-n-spellbooks-1.21/src/main/java/io/redspace/ironsspellbooks/spells/lightning/ElectrocuteSpell.java:92; ainda requer backend, limites e cotação próprios.
+
+Evasão | irons_spellbooks:evasion | ativa
+Escola: Ender; família: efeito_pessoal; classe: io.redspace.ironsspellbooks.spells.ender.EvasionSpell
+Descrição .guide: Conjure para se imbuir com energia do ender. Ao ser atacado sob seus efeitos, você se teletransportará imediatamente para um raio curto e evitará receber qualquer dano. Apenas uma quantidade finita de golpes pode ser evitada antes que o efeito desapareça imediatamente.
+Controles Arcanum implementados: nenhum nesta entrada.
+Proposta: Duração da evasão [ticks] — irons-spells-n-spellbooks-1.21/src/main/java/io/redspace/ironsspellbooks/spells/ender/EvasionSpell.java:61; ainda requer backend, limites e cotação próprios.
+Proposta: Quantidade de esquivas [esquivas] — irons-spells-n-spellbooks-1.21/src/main/java/io/redspace/ironsspellbooks/spells/ender/EvasionSpell.java:61; ainda requer backend, limites e cotação próprios.
+
+Golpe de Presas | irons_spellbooks:fang_strike | ativa
+Escola: Evocação; família: area_linha; classe: io.redspace.ironsspellbooks.spells.evocation.FangStrikeSpell
+Descrição .guide: Conjure uma linha de presas de evocador à sua frente, no estilo clássico dos illagers.
+Controles Arcanum implementados: nenhum nesta entrada.
+Proposta: Quantidade de presas [presas] — irons-spells-n-spellbooks-1.21/src/main/java/io/redspace/ironsspellbooks/spells/evocation/FangStrikeSpell.java:110; ainda requer backend, limites e cotação próprios.
+Proposta: Dano das presas [pontos] — irons-spells-n-spellbooks-1.21/src/main/java/io/redspace/ironsspellbooks/spells/evocation/FangStrikeSpell.java:114; ainda requer backend, limites e cotação próprios.
+
+Redemoinho de Presas | irons_spellbooks:fang_swirl | ativa
+Escola: Evocação; família: area_persistente; classe: io.redspace.ironsspellbooks.spells.evocation.FangSwirlSpell
+Descrição .guide: Mire em uma criatura ou bloco para conjurar uma zona espiral de presas de invocador em um raio.
+Controles Arcanum implementados: nenhum nesta entrada.
+Proposta: Alcance para posicionar [blocos] — irons-spells-n-spellbooks-1.21/src/main/java/io/redspace/ironsspellbooks/spells/evocation/FangSwirlSpell.java:128; ainda requer backend, limites e cotação próprios.
+Proposta: Raio do redemoinho [blocos] — irons-spells-n-spellbooks-1.21/src/main/java/io/redspace/ironsspellbooks/spells/evocation/FangSwirlSpell.java:132; ainda requer backend, limites e cotação próprios.
+Proposta: Duração do redemoinho [ticks] — irons-spells-n-spellbooks-1.21/src/main/java/io/redspace/ironsspellbooks/spells/evocation/FangSwirlSpell.java:136; ainda requer backend, limites e cotação próprios.
+Proposta: Dano das presas [pontos] — irons-spells-n-spellbooks-1.21/src/main/java/io/redspace/ironsspellbooks/spells/evocation/FangSwirlSpell.java:140; ainda requer backend, limites e cotação próprios.
+
+Proteção de Presas | irons_spellbooks:fang_ward | ativa
+Escola: Evocação; família: area_em_aneis; classe: io.redspace.ironsspellbooks.spells.evocation.FangWardSpell
+Descrição .guide: Conjure anéis protetores de presas de evocador ao seu redor, no estilo clássico dos illagers.
+Controles Arcanum implementados: nenhum nesta entrada.
+Proposta: Quantidade de anéis [anéis] — irons-spells-n-spellbooks-1.21/src/main/java/io/redspace/ironsspellbooks/spells/evocation/FangWardSpell.java:114; ainda requer backend, limites e cotação próprios.
+Proposta: Dano das presas [pontos] — irons-spells-n-spellbooks-1.21/src/main/java/io/redspace/ironsspellbooks/spells/evocation/FangWardSpell.java:110; ainda requer backend, limites e cotação próprios.
+
+Flecha de Fogo | irons_spellbooks:fire_arrow | ativa
+Escola: Fogo; família: projetil_area; classe: io.redspace.ironsspellbooks.spells.fire.FireArrowSpell
+Descrição .guide: Mire uma flecha feita de magia ígnea que causará dano direto no impacto e explodirá por metade do dano em um pequeno raio ao redor. Ela voa reto por um período antes que a gravidade a afete.
+Controles Arcanum implementados: nenhum nesta entrada.
+Proposta: Dano da flecha [pontos] — irons-spells-n-spellbooks-1.21/src/main/java/io/redspace/ironsspellbooks/spells/fire/FireArrowSpell.java:83; ainda requer backend, limites e cotação próprios.
+Proposta: Raio da explosão [blocos] — irons-spells-n-spellbooks-1.21/src/main/java/io/redspace/ironsspellbooks/spells/fire/FireArrowSpell.java:87; ainda requer backend, limites e cotação próprios.
+
+Sopro de Fogo | irons_spellbooks:fire_breath | ativa
+Escola: Fogo; família: sopro_canalizado; classe: io.redspace.ironsspellbooks.spells.fire.FireBreathSpell
+Descrição .guide: Segure para cuspir um cone de fogo, incendiando criaturas e blocos em seu caminho.
+Controles Arcanum implementados: nenhum nesta entrada.
+Proposta: Dano do sopro [pontos] — irons-spells-n-spellbooks-1.21/src/main/java/io/redspace/ironsspellbooks/spells/fire/FireBreathSpell.java:90; ainda requer backend, limites e cotação próprios.
+
+Bola de Fogo | irons_spellbooks:fireball | ativa
+Escola: Fogo; família: projetil_area; classe: io.redspace.ironsspellbooks.spells.fire.FireballSpell
+Descrição .guide: Manifeste e arremesse uma bola de fogo, explodindo e causando dano massivo no impacto.
+Controles implementados: Tamanho da bola e da explosão (size): Aumenta dimensões do projétil e raio da explosão.; Velocidade do projétil (speed): Multiplica a velocidade do projétil.; Distância máxima de voo (range): Multiplica o alcance de voo; não é o raio da explosão.
+Proposta: Dano da explosão [pontos] — irons-spells-n-spellbooks-1.21/src/main/java/io/redspace/ironsspellbooks/spells/fire/FireballSpell.java:87; ainda requer backend, limites e cotação próprios.
+Proposta: Raio da explosão [blocos] — irons-spells-n-spellbooks-1.21/src/main/java/io/redspace/ironsspellbooks/spells/fire/FireballSpell.java:91; ainda requer backend, limites e cotação próprios.
+Nota: Tamanho já agrega dimensões e raio da explosão; não expor um segundo botão de raio antes de decidir se ficará independente do tamanho. Propostas damage/explosion_radius são futuras alternativas de esquema.
+
+Seta de Fogo | irons_spellbooks:firebolt | ativa
+Escola: Fogo; família: projetil; classe: io.redspace.ironsspellbooks.spells.fire.FireboltSpell
+Descrição .guide: Dispare um pequeno projétil de fogo, incendiando o que atingir.
+Controles Arcanum implementados: nenhum nesta entrada.
+Proposta: Dano da seta [pontos] — irons-spells-n-spellbooks-1.21/src/main/java/io/redspace/ironsspellbooks/spells/fire/FireboltSpell.java:77; ainda requer backend, limites e cotação próprios.
+
+Estalinho | irons_spellbooks:firecracker | ativa
+Escola: Evocação; família: projetil; classe: io.redspace.ironsspellbooks.spells.evocation.FirecrackerSpell
+Descrição .guide: Conjure instantaneamente um fogo de artifício onde você olha que explode em um pequeno raio ao seu redor.
+Controles Arcanum implementados: nenhum nesta entrada.
+Proposta: Alcance do estalinho [blocos] — irons-spells-n-spellbooks-1.21/src/main/java/io/redspace/ironsspellbooks/spells/evocation/FirecrackerSpell.java:83; ainda requer backend, limites e cotação próprios.
+Proposta: Dano do estalinho [pontos] — irons-spells-n-spellbooks-1.21/src/main/java/io/redspace/ironsspellbooks/spells/evocation/FirecrackerSpell.java:87; ainda requer backend, limites e cotação próprios.
+
+Enxame de Vaga-lumes | irons_spellbooks:firefly_swarm | ativa
+Escola: Natureza; família: projetil_guiado; classe: io.redspace.ironsspellbooks.spells.nature.FireflySwarmSpell
+Descrição .guide: Emane um enxame de vaga-lumes violentos, seguindo uma criatura alvo e causando dano em área. Se o alvo inicial morrer, a última criatura ferida será o alvo.
+Controles Arcanum implementados: nenhum nesta entrada.
+Proposta: Dano do enxame [pontos] — irons-spells-n-spellbooks-1.21/src/main/java/io/redspace/ironsspellbooks/spells/nature/FireflySwarmSpell.java:111; ainda requer backend, limites e cotação próprios.
+
+Barragem Flamejante | irons_spellbooks:flaming_barrage | ativa
+Escola: Fogo; família: projeteis_multiplos; classe: io.redspace.ironsspellbooks.spells.fire.FlamingBarrageSpell
+Descrição .guide: Conjure para selecionar alvos, que no final da reconjuração, estarão cada um sob uma barragem de pequenas bolas de fogo.
+Controles Arcanum implementados: nenhum nesta entrada.
+Proposta: Quantidade de disparos [disparos] — irons-spells-n-spellbooks-1.21/src/main/java/io/redspace/ironsspellbooks/spells/fire/FlamingBarrageSpell.java:63; ainda requer backend, limites e cotação próprios.
+Proposta: Dano de cada projétil [pontos] — irons-spells-n-spellbooks-1.21/src/main/java/io/redspace/ironsspellbooks/spells/fire/FlamingBarrageSpell.java:85; ainda requer backend, limites e cotação próprios.
+
+Golpe Flamejante | irons_spellbooks:flaming_strike | ativa
+Escola: Fogo; família: ataque_proximo; classe: io.redspace.ironsspellbooks.spells.fire.FlamingStrikeSpell
+Descrição .guide: Desfira um ataque corpo a corpo abrangente na forma de uma coroa de chamas. Este feitiço é ininterruptível. O dano escala com o dano corpo a corpo e encantamentos da sua arma segurada.
+Controles Arcanum implementados: nenhum nesta entrada.
+Proposta: Dano do golpe [pontos] — irons-spells-n-spellbooks-1.21/src/main/java/io/redspace/ironsspellbooks/spells/fire/FlamingStrikeSpell.java:125; ainda requer backend, limites e cotação próprios.
+
+Fortificar | irons_spellbooks:fortify | ativa
+Escola: Sagrado; família: area_efeito; classe: io.redspace.ironsspellbooks.spells.holy.FortifySpell
+Descrição .guide: Ao conjurar, fortifique todas as criaturas amigáveis dentro de um raio ao seu redor, dando-lhes vida temporária.
+Controles Arcanum implementados: nenhum nesta entrada.
+Proposta: Raio da fortificação [blocos] — irons-spells-n-spellbooks-1.21/src/main/java/io/redspace/ironsspellbooks/spells/holy/FortifySpell.java:43; ainda requer backend, limites e cotação próprios.
+Proposta: Duração da fortificação [ticks] — irons-spells-n-spellbooks-1.21/src/main/java/io/redspace/ironsspellbooks/spells/holy/FortifySpell.java:93; ainda requer backend, limites e cotação próprios.
+
+Passo de Gelo | irons_spellbooks:frost_step | ativa
+Escola: Gelo; família: mobilidade_ataque; classe: io.redspace.ironsspellbooks.spells.ice.FrostStepSpell
+Descrição .guide: Teletransporte-se para onde você está olhando, deixando para trás uma sombra de gelo. Esta sombra atrairá a agressão próxima e se estilhaçará em sincelos após 5 segundos ou ao receber qualquer dano.
+Controles Arcanum implementados: nenhum nesta entrada.
+Proposta: Distância do passo [blocos] — irons-spells-n-spellbooks-1.21/src/main/java/io/redspace/ironsspellbooks/spells/ice/FrostStepSpell.java:143; ainda requer backend, limites e cotação próprios.
+Proposta: Dano na chegada [pontos] — irons-spells-n-spellbooks-1.21/src/main/java/io/redspace/ironsspellbooks/spells/ice/FrostStepSpell.java:148; ainda requer backend, limites e cotação próprios.
+
+Geladura | irons_spellbooks:frostbite | ativa
+Escola: Gelo; família: efeito_pessoal; classe: io.redspace.ironsspellbooks.spells.ice.FrostbiteSpell
+Descrição .guide: Imbua-se com um poder mágico de Geladura, fazendo com que qualquer criatura totalmente congelada que você matar se transforme em uma Sombra de Gelo. Sombras de Gelo se estilhaçam em sincelos após 5 segundos ou ao receber qualquer dano.
+Controles Arcanum implementados: nenhum nesta entrada.
+Proposta: Duração da geladura [ticks] — irons-spells-n-spellbooks-1.21/src/main/java/io/redspace/ironsspellbooks/spells/ice/FrostbiteSpell.java:72; ainda requer backend, limites e cotação próprios.
+Proposta: Dano adicional de gelo [pontos] — irons-spells-n-spellbooks-1.21/src/main/java/io/redspace/ironsspellbooks/spells/ice/FrostbiteSpell.java:78; ainda requer backend, limites e cotação próprios.
+Nota: Dano do getDamage é exibido no tooltip; o dano efetivo é aplicado por FrostbiteEffect.getDamageForAmplifier ao quebrar o clone de gelo. Adaptação precisa alcançar o efeito, não apenas o texto do tooltip.
+
+Onda de Gelo | irons_spellbooks:frostwave | ativa
+Escola: Gelo; família: area_efeito; classe: io.redspace.ironsspellbooks.spells.ice.FrostwaveSpell
+Descrição .guide: Cascateie uma onda de magia de gelo em um raio ao seu redor, afligindo criaturas com resfriado. Criaturas resfriadas ficam envoltas em gelo quando totalmente congeladas.
+Controles Arcanum implementados: nenhum nesta entrada.
+Proposta: Raio da onda de gelo [blocos] — irons-spells-n-spellbooks-1.21/src/main/java/io/redspace/ironsspellbooks/spells/ice/FrostwaveSpell.java:94; ainda requer backend, limites e cotação próprios.
+Proposta: Duração do resfriamento [ticks] — irons-spells-n-spellbooks-1.21/src/main/java/io/redspace/ironsspellbooks/spells/ice/FrostwaveSpell.java:98; ainda requer backend, limites e cotação próprios.
+
+Gula | irons_spellbooks:gluttony | ativa
+Escola: Natureza; família: efeito_pessoal; classe: io.redspace.ironsspellbooks.spells.nature.GluttonySpell
+Descrição .guide: Transforme seu estômago em uma fornalha arcana, convertendo comida consumida em mana por um período.
+Controles Arcanum implementados: nenhum nesta entrada.
+Proposta: Duração da gula [ticks] — irons-spells-n-spellbooks-1.21/src/main/java/io/redspace/ironsspellbooks/spells/nature/GluttonySpell.java:64; ainda requer backend, limites e cotação próprios.
+Nota: Potência/intensidade depende de amplifier e de código do efeito. Duração tem significado direto; percentuais independentes exigem revisão e adaptação do MobEffect, sem reaproveitar indiscriminadamente o nível da magia.
+
+Gravity Fissure | irons_spellbooks:gravity_fissure | ativa
+Escola: Ender; família: area_movel_controle; classe: io.redspace.ironsspellbooks.spells.ender.GravityFissureSpell
+Descrição .guide: Split from the air a miniature Black Hole that moves forward in a line, pulling nearby creatures into its gravity well, but dealing no damage.
+Controles Arcanum implementados: nenhum nesta entrada.
+Proposta: Raio da fissura [blocos] — irons-spells-n-spellbooks-1.21/src/main/java/io/redspace/ironsspellbooks/spells/ender/GravityFissureSpell.java:92; ainda requer backend, limites e cotação próprios.
+Proposta: Duração da fissura [ticks] — irons-spells-n-spellbooks-1.21/src/main/java/io/redspace/ironsspellbooks/spells/ender/GravityFissureSpell.java:96; ainda requer backend, limites e cotação próprios.
+Proposta: Velocidade de avanço [blocos/tick] — irons-spells-n-spellbooks-1.21/src/main/java/io/redspace/ironsspellbooks/spells/ender/GravityFissureSpell.java:87; ainda requer backend, limites e cotação próprios.
+
+Cura Maior | irons_spellbooks:greater_heal | ativa
+Escola: Sagrado; família: cura_pessoal; classe: io.redspace.ironsspellbooks.spells.holy.GreaterHealSpell
+Descrição .guide: Uma versão mais poderosa, mas muito mais lenta de curar, este feitiço irá curá-lo completamente ao ser conjurado.
+Controles Arcanum implementados: nenhum nesta entrada.
+Propostas numéricas nesta etapa: nenhuma.
+Nota: Sem parâmetro numérico independente recomendado nesta etapa: preservar a mecânica nativa e usar página informativa.
+Nota: Cura Maior já cura toda a vida; Retorno usa destino registrado; Dimensão de Bolso e Baú do Ender abrem utilidades. Não oferecer tamanho/velocidade genéricos.
+
+Seta Guiada | irons_spellbooks:guiding_bolt | ativa
+Escola: Sagrado; família: projetil; classe: io.redspace.ironsspellbooks.spells.holy.GuidingBoltSpell
+Descrição .guide: Dispare um raio lento de energia sagrada. As criaturas atingidas ganharão o efeito Guiado, atraindo projéteis próximos em sua direção
+Controles Arcanum implementados: nenhum nesta entrada.
+Proposta: Dano da seta [pontos] — irons-spells-n-spellbooks-1.21/src/main/java/io/redspace/ironsspellbooks/spells/holy/GuidingBoltSpell.java:83; ainda requer backend, limites e cotação próprios.
+
+Rajada | irons_spellbooks:gust | ativa
+Escola: Evocação; família: projetil_controle; classe: io.redspace.ironsspellbooks.spells.evocation.GustSpell
+Descrição .guide: Conjure uma forte rajada de vento, repelindo criaturas em forma cônica, causando dano se impactarem uma parede
+Controles Arcanum implementados: nenhum nesta entrada.
+Proposta: Alcance da rajada [blocos] — irons-spells-n-spellbooks-1.21/src/main/java/io/redspace/ironsspellbooks/spells/evocation/GustSpell.java:101; ainda requer backend, limites e cotação próprios.
+Proposta: Força de empurrão [intensidade] — irons-spells-n-spellbooks-1.21/src/main/java/io/redspace/ironsspellbooks/spells/evocation/GustSpell.java:105; ainda requer backend, limites e cotação próprios.
+Nota: Há helpers antigos sem uso mecânico nesta classe; eles foram excluídos das propostas. Só nome de método não prova que alterar esse helper mudará a magia.
+
+Pressa | irons_spellbooks:haste | ativa
+Escola: Sagrado; família: efeito_alvo; classe: io.redspace.ironsspellbooks.spells.holy.HasteSpell
+Descrição .guide: Em um raio ao redor de uma criatura alvo, ou de si mesmo se nenhuma criatura for alvo, aplique o efeito Acelerado, aumentando a velocidade de movimento, velocidade de ataque, velocidade de mineração, regeneração de mana e redução do tempo de conjuração por um período.
+Controles Arcanum implementados: nenhum nesta entrada.
+Proposta: Duração da pressa [ticks] — irons-spells-n-spellbooks-1.21/src/main/java/io/redspace/ironsspellbooks/spells/holy/HasteSpell.java:108; ainda requer backend, limites e cotação próprios.
+Proposta: Intensidade da pressa [nível do efeito] — irons-spells-n-spellbooks-1.21/src/main/java/io/redspace/ironsspellbooks/spells/holy/HasteSpell.java:103; ainda requer backend, limites e cotação próprios.
+
+Curar | irons_spellbooks:heal | ativa
+Escola: Sagrado; família: cura_pessoal; classe: io.redspace.ironsspellbooks.spells.holy.HealSpell
+Descrição .guide: Conjure para se infundir com energia sagrada e recuperar vida imediatamente.
+Controles Arcanum implementados: nenhum nesta entrada.
+Proposta: Vida recuperada [pontos de vida] — irons-spells-n-spellbooks-1.21/src/main/java/io/redspace/ironsspellbooks/spells/holy/HealSpell.java:64; ainda requer backend, limites e cotação próprios.
+
+Círculo de Cura | irons_spellbooks:healing_circle | ativa
+Escola: Sagrado; família: cura_area_persistente; classe: io.redspace.ironsspellbooks.spells.holy.HealingCircleSpell
+Descrição .guide: Ao redor de uma criatura ou bloco alvo, coloque um círculo estacionário de magia sagrada que cura aliados dentro dele
+Controles Arcanum implementados: nenhum nesta entrada.
+Proposta: Cura por pulso [pontos de vida] — irons-spells-n-spellbooks-1.21/src/main/java/io/redspace/ironsspellbooks/spells/holy/HealingCircleSpell.java:120; ainda requer backend, limites e cotação próprios.
+Proposta: Raio do círculo [blocos] — irons-spells-n-spellbooks-1.21/src/main/java/io/redspace/ironsspellbooks/spells/holy/HealingCircleSpell.java:124; ainda requer backend, limites e cotação próprios.
+Proposta: Duração do círculo [ticks] — irons-spells-n-spellbooks-1.21/src/main/java/io/redspace/ironsspellbooks/spells/holy/HealingCircleSpell.java:128; ainda requer backend, limites e cotação próprios.
+
+Parada Cardíaca | irons_spellbooks:heartstop | ativa
+Escola: Sangue; família: efeito_pessoal; classe: io.redspace.ironsspellbooks.spells.blood.HeartstopSpell
+Descrição .guide: Conjure para se infligir Parada Cardíaca, um efeito que o torna temporariamente invulnerável. No entanto, quando passa, você recebe 50% de todo o dano acumulado sob seus efeitos.
+Controles Arcanum implementados: nenhum nesta entrada.
+Proposta: Duração de Parada Cardíaca [ticks] — irons-spells-n-spellbooks-1.21/src/main/java/io/redspace/ironsspellbooks/spells/blood/HeartstopSpell.java:79; ainda requer backend, limites e cotação próprios.
+
+Onda de Calor | irons_spellbooks:heat_surge | ativa
+Escola: Fogo; família: area_efeito; classe: io.redspace.ironsspellbooks.spells.fire.HeatSurgeSpell
+Descrição .guide: Emane uma onda de magia ígnea, incendiando e corroendo criaturas em um raio ao seu redor. Criaturas corroídas têm armadura reduzida.
+Controles Arcanum implementados: nenhum nesta entrada.
+Proposta: Raio da onda de calor [blocos] — irons-spells-n-spellbooks-1.21/src/main/java/io/redspace/ironsspellbooks/spells/fire/HeatSurgeSpell.java:96; ainda requer backend, limites e cotação próprios.
+Proposta: Duração da fragilidade [ticks] — irons-spells-n-spellbooks-1.21/src/main/java/io/redspace/ironsspellbooks/spells/fire/HeatSurgeSpell.java:100; ainda requer backend, limites e cotação próprios.
+Proposta: Intensidade da fragilidade [nível do efeito] — irons-spells-n-spellbooks-1.21/src/main/java/io/redspace/ironsspellbooks/spells/fire/HeatSurgeSpell.java:104; ainda requer backend, limites e cotação próprios.
+
+Bloco de Gelo | irons_spellbooks:ice_block | ativa
+Escola: Gelo; família: queda_alvo; classe: io.redspace.ironsspellbooks.spells.ice.IceBlockSpell
+Descrição .guide: Conjure um grande pedaço de gelo acima de uma criatura ou bloco alvo. Após um curto atraso, ele cairá e explodirá causando dano de gelo em área, causando dano adicional a qualquer criatura atingida no caminho.
+Controles Arcanum implementados: nenhum nesta entrada.
+Proposta: Dano do bloco [pontos] — irons-spells-n-spellbooks-1.21/src/main/java/io/redspace/ironsspellbooks/spells/ice/IceBlockSpell.java:137; ainda requer backend, limites e cotação próprios.
+
+Espinhos de Gelo | irons_spellbooks:ice_spikes | ativa
+Escola: Gelo; família: area_linha; classe: io.redspace.ironsspellbooks.spells.ice.IceSpikesSpell
+Descrição .guide: Libere uma linha cascata de magia de gelo, criando cristais de gelo que emergem do chão. O espinho final causa dano total e emergirá mais cedo se uma criatura dentro do alcance for alvo.
+Controles Arcanum implementados: nenhum nesta entrada.
+Proposta: Quantidade de espinhos [espinhos] — irons-spells-n-spellbooks-1.21/src/main/java/io/redspace/ironsspellbooks/spells/ice/IceSpikesSpell.java:135; ainda requer backend, limites e cotação próprios.
+Proposta: Dano do espinho final [pontos] — irons-spells-n-spellbooks-1.21/src/main/java/io/redspace/ironsspellbooks/spells/ice/IceSpikesSpell.java:139; ainda requer backend, limites e cotação próprios.
+Nota: O código aplica metade do dano aos espinhos intermediários e dano completo ao último; o texto do controle deve explicar a diferença.
+
+Tumba de Gelo | irons_spellbooks:ice_tomb | ativa
+Escola: Gelo; família: barreira_cura; classe: io.redspace.ironsspellbooks.spells.ice.IceTombSpell
+Descrição .guide: Envolva-se em uma tumba protetora de gelo, fornecendo cura enquanto dentro, absorvendo um golpe ou contrafeitiço antes de quebrar. Desmonte para sair da tumba.
+Controles Arcanum implementados: nenhum nesta entrada.
+Proposta: Duração da tumba [ticks] — irons-spells-n-spellbooks-1.21/src/main/java/io/redspace/ironsspellbooks/spells/ice/IceTombSpell.java:74; ainda requer backend, limites e cotação próprios.
+Proposta: Vida recuperada na tumba [pontos de vida] — irons-spells-n-spellbooks-1.21/src/main/java/io/redspace/ironsspellbooks/spells/ice/IceTombSpell.java:78; ainda requer backend, limites e cotação próprios.
+
+Estalactite de Gelo | irons_spellbooks:icicle | ativa
+Escola: Gelo; família: projetil; classe: io.redspace.ironsspellbooks.spells.ice.IcicleSpell
+Descrição .guide: Dispare um raio perfurante de energia fria na forma de um sincelo, congelando quem tocar.
+Controles Arcanum implementados: nenhum nesta entrada.
+Proposta: Dano da estalactite [pontos] — irons-spells-n-spellbooks-1.21/src/main/java/io/redspace/ironsspellbooks/spells/ice/IcicleSpell.java:73; ainda requer backend, limites e cotação próprios.
+
+Invisibilidade | irons_spellbooks:invisibility | ativa
+Escola: Evocação; família: efeito_pessoal; classe: io.redspace.ironsspellbooks.spells.evocation.InvisibilitySpell
+Descrição .guide: Conjure para conceder a si mesmo invisibilidade verdadeira por um breve período, que esconde armadura e itens segurados, mas desaparece imediatamente ao causar dano. Mobs também perdem a agressividade.
+Controles Arcanum implementados: nenhum nesta entrada.
+Proposta: Duração da invisibilidade [ticks] — irons-spells-n-spellbooks-1.21/src/main/java/io/redspace/ironsspellbooks/spells/evocation/InvisibilitySpell.java:84; ainda requer backend, limites e cotação próprios.
+
+Relâmpago | irons_spellbooks:lightning_bolt | ativa
+Escola: Raio; família: area_alvo; classe: io.redspace.ironsspellbooks.spells.lightning.LightningBoltSpell
+Descrição .guide: Dos céus, invoque um raio.
+Controles Arcanum implementados: nenhum nesta entrada.
+Proposta: Dano central do relâmpago [pontos] — irons-spells-n-spellbooks-1.21/src/main/java/io/redspace/ironsspellbooks/spells/lightning/LightningBoltSpell.java:97; ainda requer backend, limites e cotação próprios.
+Proposta: Raio de impacto [blocos] — irons-spells-n-spellbooks-1.21/src/main/java/io/redspace/ironsspellbooks/spells/lightning/LightningBoltSpell.java:96; ainda requer backend, limites e cotação próprios.
+
+Lança Relâmpago | irons_spellbooks:lightning_lance | ativa
+Escola: Raio; família: projetil; classe: io.redspace.ironsspellbooks.spells.lightning.LightningLanceSpell
+Descrição .guide: Segure para carregar uma lança feita de raio. Solte para arremessá-la como um dardo, causando alto dano à criatura que atingir.
+Controles Arcanum implementados: nenhum nesta entrada.
+Proposta: Dano da lança [pontos] — irons-spells-n-spellbooks-1.21/src/main/java/io/redspace/ironsspellbooks/spells/lightning/LightningLanceSpell.java:75; ainda requer backend, limites e cotação próprios.
+
+Arremessar Creeper | irons_spellbooks:lob_creeper | ativa
+Escola: Evocação; família: projetil; classe: io.redspace.ironsspellbooks.spells.evocation.LobCreeperSpell
+Descrição .guide: Arremesse a cabeça de um creeper para frente que explode em um raio médio ao redor do impacto. Quanto maior o nível, mais rápido o projétil.
+Controles Arcanum implementados: nenhum nesta entrada.
+Proposta: Dano da explosão [pontos] — irons-spells-n-spellbooks-1.21/src/main/java/io/redspace/ironsspellbooks/spells/evocation/LobCreeperSpell.java:93; ainda requer backend, limites e cotação próprios.
+
+Flecha Mágica | irons_spellbooks:magic_arrow | ativa
+Escola: Ender; família: projetil; classe: io.redspace.ironsspellbooks.spells.ender.MagicArrowSpell
+Descrição .guide: Segure para carregar uma flecha perfurante feita de energia arcana. Esta flecha não tem gravidade e pode atravessar blocos.
+Controles Arcanum implementados: nenhum nesta entrada.
+Proposta: Dano da flecha [pontos] — irons-spells-n-spellbooks-1.21/src/main/java/io/redspace/ironsspellbooks/spells/ender/MagicArrowSpell.java:75; ainda requer backend, limites e cotação próprios.
+
+Míssil Mágico | irons_spellbooks:magic_missile | ativa
+Escola: Ender; família: projetil; classe: io.redspace.ironsspellbooks.spells.ender.MagicMissileSpell
+Descrição .guide: Dispare um raio de magia arcana concentrada. Também uma marca registrada de todo mago.
+Controles Arcanum implementados: nenhum nesta entrada.
+Proposta: Dano do míssil [pontos] — irons-spells-n-spellbooks-1.21/src/main/java/io/redspace/ironsspellbooks/spells/ender/MagicMissileSpell.java:69; ainda requer backend, limites e cotação próprios.
+
+Bomba de Magma | irons_spellbooks:magma_bomb | ativa
+Escola: Fogo; família: projetil_area; classe: io.redspace.ironsspellbooks.spells.fire.MagmaBombSpell
+Descrição .guide: Lance uma bomba feita de magma, explodindo no impacto e deixando um campo de fogo onde aterrissa
+Controles Arcanum implementados: nenhum nesta entrada.
+Proposta: Dano do impacto [pontos] — irons-spells-n-spellbooks-1.21/src/main/java/io/redspace/ironsspellbooks/spells/fire/MagmaBombSpell.java:91; ainda requer backend, limites e cotação próprios.
+Proposta: Raio da área de magma [blocos] — irons-spells-n-spellbooks-1.21/src/main/java/io/redspace/ironsspellbooks/spells/fire/MagmaBombSpell.java:87; ainda requer backend, limites e cotação próprios.
+Proposta: Dano da área de magma [pontos] — irons-spells-n-spellbooks-1.21/src/main/java/io/redspace/ironsspellbooks/spells/fire/MagmaBombSpell.java:95; ainda requer backend, limites e cotação próprios.
+
+Pele de Carvalho | irons_spellbooks:oakskin | ativa
+Escola: Natureza; família: efeito_pessoal; classe: io.redspace.ironsspellbooks.spells.nature.OakskinSpell
+Descrição .guide: O grande poder do carvalho se infunde em sua pele, concedendo redução de dano de qualquer dano recebido por um período.
+Controles Arcanum implementados: nenhum nesta entrada.
+Proposta: Duração da pele de carvalho [ticks] — irons-spells-n-spellbooks-1.21/src/main/java/io/redspace/ironsspellbooks/spells/nature/OakskinSpell.java:90; ainda requer backend, limites e cotação próprios.
+Nota: Potência/intensidade depende de amplifier e de código do efeito. Duração tem significado direto; percentuais independentes exigem revisão e adaptação do MobEffect, sem reaproveitar indiscriminadamente o nível da magia.
+
+Visão Planar | irons_spellbooks:planar_sight | ativa
+Escola: Ancestral; família: percepcao; classe: io.redspace.ironsspellbooks.spells.eldritch.PlanarSightSpell
+Descrição .guide: Mude sua visão entre os planos, ganhando a habilidade de ver criaturas através de material sólido.
+Controles Arcanum implementados: nenhum nesta entrada.
+Proposta: Duração da visão [ticks] — irons-spells-n-spellbooks-1.21/src/main/java/io/redspace/ironsspellbooks/spells/eldritch/PlanarSightSpell.java:75; ainda requer backend, limites e cotação próprios.
+Nota: Potência/intensidade depende de amplifier e de código do efeito. Duração tem significado direto; percentuais independentes exigem revisão e adaptação do MobEffect, sem reaproveitar indiscriminadamente o nível da magia.
+
+Dimensão de Bolso | irons_spellbooks:pocket_dimension | ativa
+Escola: Ancestral; família: utilidade_dimensional; classe: io.redspace.ironsspellbooks.spells.eldritch.PocketDimensionSpell
+Descrição .guide: Conjure para se transportar para uma dimensão de bolso pessoal que só você pode acessar, oferecendo uma pequena área livre.
+Controles Arcanum implementados: nenhum nesta entrada.
+Propostas numéricas nesta etapa: nenhuma.
+Nota: Sem parâmetro numérico independente recomendado nesta etapa: preservar a mecânica nativa e usar página informativa.
+Nota: Cura Maior já cura toda a vida; Retorno usa destino registrado; Dimensão de Bolso e Baú do Ender abrem utilidades. Não oferecer tamanho/velocidade genéricos.
+
+Flecha Venenosa | irons_spellbooks:poison_arrow | ativa
+Escola: Natureza; família: projetil_area; classe: io.redspace.ironsspellbooks.spells.nature.PoisonArrowSpell
+Descrição .guide: Carregue uma flecha poderosa, imbuída com magia venenosa, que liberará uma nuvem venenosa no impacto
+Controles Arcanum implementados: nenhum nesta entrada.
+Proposta: Dano do impacto da flecha [pontos] — irons-spells-n-spellbooks-1.21/src/main/java/io/redspace/ironsspellbooks/spells/nature/PoisonArrowSpell.java:82; ainda requer backend, limites e cotação próprios.
+Proposta: Dano da área venenosa [pontos] — irons-spells-n-spellbooks-1.21/src/main/java/io/redspace/ironsspellbooks/spells/nature/PoisonArrowSpell.java:86; ainda requer backend, limites e cotação próprios.
+
+Sopro Venenoso | irons_spellbooks:poison_breath | ativa
+Escola: Natureza; família: sopro_canalizado; classe: io.redspace.ironsspellbooks.spells.nature.PoisonBreathSpell
+Descrição .guide: Cuspa um cone de veneno, danificando e envenenando criaturas em seu alcance
+Controles Arcanum implementados: nenhum nesta entrada.
+Proposta: Dano do sopro [pontos] — irons-spells-n-spellbooks-1.21/src/main/java/io/redspace/ironsspellbooks/spells/nature/PoisonBreathSpell.java:92; ainda requer backend, limites e cotação próprios.
+
+Salpico Venenoso | irons_spellbooks:poison_splash | ativa
+Escola: Natureza; família: area_cone; classe: io.redspace.ironsspellbooks.spells.nature.PoisonSplashSpell
+Descrição .guide: Ao redor de uma criatura ou bloco alvo, conjure uma onda de magia venenosa que espirra, danificando criaturas atingidas e deixando para trás uma nuvem venenosa
+Controles Arcanum implementados: nenhum nesta entrada.
+Proposta: Dano do salpico [pontos] — irons-spells-n-spellbooks-1.21/src/main/java/io/redspace/ironsspellbooks/spells/nature/PoisonSplashSpell.java:116; ainda requer backend, limites e cotação próprios.
+Proposta: Duração do veneno [ticks] — irons-spells-n-spellbooks-1.21/src/main/java/io/redspace/ironsspellbooks/spells/nature/PoisonSplashSpell.java:120; ainda requer backend, limites e cotação próprios.
+
+Portal | irons_spellbooks:portal | ativa
+Escola: Ender; família: portal_duplo; classe: io.redspace.ironsspellbooks.spells.ender.PortalSpell
+Descrição .guide: Cria dois portais que permitem aos jogadores viajar de um lado para o outro entre eles.
+Controles implementados: Tamanho do portal (size): Amplia abertura visual e caixa atravessável dos portais entidade, conservando o mesmo tamanho nos dois destinos e o custo de mana nativo.
+Proposta: Duração do par de portais [ticks] — irons-spells-n-spellbooks-1.21/src/main/java/io/redspace/ironsspellbooks/spells/ender/PortalSpell.java:235; ainda requer backend, limites e cotação próprios.
+Proposta: Alcance para posicionar [blocos] — irons-spells-n-spellbooks-1.21/src/main/java/io/redspace/ironsspellbooks/spells/ender/PortalSpell.java:239; ainda requer backend, limites e cotação próprios.
+Nota: Tamanho solicitado pelo usuário foi implementado no código desta revisão. Duração e alcance permanecem propostas. Portal entidade e moldura de blocos são caminhos distintos; o tamanho do portal entidade controla a abertura visual, caixa de teletransporte e persistência dos dois destinos. Molduras de blocos preservam a estrutura nativa.
+
+Reanimar os Mortos | irons_spellbooks:raise_dead | ativa
+Escola: Sangue; família: invocacao; classe: io.redspace.ironsspellbooks.spells.blood.RaiseDeadSpell
+Descrição .guide: Conjure para invocar lacaios mortos-vivos da terra sob você. Quanto maior o poder, melhor o equipamento que eles terão.
+Controles Arcanum implementados: nenhum nesta entrada.
+Proposta: Quantidade de mortos-vivos [criaturas] — irons-spells-n-spellbooks-1.21/src/main/java/io/redspace/ironsspellbooks/spells/blood/RaiseDeadSpell.java:86; ainda requer backend, limites e cotação próprios.
+Proposta: Duração da invocação [ticks] — irons-spells-n-spellbooks-1.21/src/main/java/io/redspace/ironsspellbooks/spells/blood/RaiseDeadSpell.java:117; ainda requer backend, limites e cotação próprios.
+
+Invocar o Inferno | irons_spellbooks:raise_hell | ativa
+Escola: Fogo; família: area_multiplos_pilares; classe: io.redspace.ironsspellbooks.spells.fire.RaiseHellSpell
+Descrição .guide: Bata sua arma no chão para criar uma onda de choque ígnea em um grande raio ao seu redor. O dano escala com base na arma segurada.
+Controles Arcanum implementados: nenhum nesta entrada.
+Proposta: Quantidade de conjurações [conjurações] — irons-spells-n-spellbooks-1.21/src/main/java/io/redspace/ironsspellbooks/spells/fire/RaiseHellSpell.java:103; ainda requer backend, limites e cotação próprios.
+Proposta: Raio do pilar [blocos] — irons-spells-n-spellbooks-1.21/src/main/java/io/redspace/ironsspellbooks/spells/fire/RaiseHellSpell.java:129; ainda requer backend, limites e cotação próprios.
+Proposta: Dano do pilar [pontos] — irons-spells-n-spellbooks-1.21/src/main/java/io/redspace/ironsspellbooks/spells/fire/RaiseHellSpell.java:125; ainda requer backend, limites e cotação próprios.
+
+Raio de Gelo | irons_spellbooks:ray_of_frost | ativa
+Escola: Gelo; família: raio_instantaneo; classe: io.redspace.ironsspellbooks.spells.ice.RayOfFrostSpell
+Descrição .guide: Dispare um feixe de energia fria, causando pouco dano, mas aplicando congelamento imediato à criatura atingida.
+Controles Arcanum implementados: nenhum nesta entrada.
+Proposta: Alcance do raio [blocos] — irons-spells-n-spellbooks-1.21/src/main/java/io/redspace/ironsspellbooks/spells/ice/RayOfFrostSpell.java:102; ainda requer backend, limites e cotação próprios.
+Proposta: Dano do raio [pontos] — irons-spells-n-spellbooks-1.21/src/main/java/io/redspace/ironsspellbooks/spells/ice/RayOfFrostSpell.java:106; ainda requer backend, limites e cotação próprios.
+Proposta: Tempo de congelamento aplicado [ticks] — irons-spells-n-spellbooks-1.21/src/main/java/io/redspace/ironsspellbooks/spells/ice/RayOfFrostSpell.java:110; ainda requer backend, limites e cotação próprios.
+
+Raio Sifão | irons_spellbooks:ray_of_siphoning | ativa
+Escola: Sangue; família: feixe_canalizado; classe: io.redspace.ironsspellbooks.spells.blood.RayOfSiphoningSpell
+Descrição .guide: Segure para lançar um raio de energia necrótica que suga a vida das criaturas que atinge, danificando-as e curando você em 100% do dano causado.
+Controles Arcanum implementados: nenhum nesta entrada.
+Proposta: Alcance do raio [blocos] — irons-spells-n-spellbooks-1.21/src/main/java/io/redspace/ironsspellbooks/spells/blood/RayOfSiphoningSpell.java:130; ainda requer backend, limites e cotação próprios.
+Proposta: Dano de cada pulso [pontos] — irons-spells-n-spellbooks-1.21/src/main/java/io/redspace/ironsspellbooks/spells/blood/RayOfSiphoningSpell.java:134; ainda requer backend, limites e cotação próprios.
+
+Retorno | irons_spellbooks:recall | ativa
+Escola: Ender; família: utilidade_dimensional; classe: io.redspace.ironsspellbooks.spells.ender.RecallSpell
+Descrição .guide: Teletransporta você de volta para sua localização de renascimento, ou para o ponto de surgimento do mundo se não houver nenhum.
+Controles Arcanum implementados: nenhum nesta entrada.
+Propostas numéricas nesta etapa: nenhuma.
+Nota: Sem parâmetro numérico independente recomendado nesta etapa: preservar a mecânica nativa e usar página informativa.
+Nota: Cura Maior já cura toda a vida; Retorno usa destino registrado; Dimensão de Bolso e Baú do Ender abrem utilidades. Não oferecer tamanho/velocidade genéricos.
+
+Enraizar | irons_spellbooks:root | ativa
+Escola: Natureza; família: controle_alvo; classe: io.redspace.ironsspellbooks.spells.nature.RootSpell
+Descrição .guide: Ao redor de uma criatura alvo, brote raízes mágicas que a emaranham e impedem completamente o movimento não mágico
+Controles Arcanum implementados: nenhum nesta entrada.
+Proposta: Duração das raízes [ticks] — irons-spells-n-spellbooks-1.21/src/main/java/io/redspace/ironsspellbooks/spells/nature/RootSpell.java:107; ainda requer backend, limites e cotação próprios.
+Proposta: Resistência das raízes [pontos de vida] — irons-spells-n-spellbooks-1.21/src/main/java/io/redspace/ironsspellbooks/spells/nature/RootSpell.java:111; ainda requer backend, limites e cotação próprios.
+
+Sacrifício | irons_spellbooks:sacrifice | ativa
+Escola: Sangue; família: alvo_area; classe: io.redspace.ironsspellbooks.spells.blood.SacrificeSpell
+Descrição .guide: Mire em uma de suas invocações mágicas para fazê-la explodir, matando-a instantaneamente e causando grande dano na área ao redor. A vida restante da invocação aumenta o dano causado e o raio da explosão.
+Controles Arcanum implementados: nenhum nesta entrada.
+Proposta: Dano do sacrifício [pontos] — irons-spells-n-spellbooks-1.21/src/main/java/io/redspace/ironsspellbooks/spells/blood/SacrificeSpell.java:151; ainda requer backend, limites e cotação próprios.
+Proposta: Raio do sacrifício [blocos] — irons-spells-n-spellbooks-1.21/src/main/java/io/redspace/ironsspellbooks/spells/blood/SacrificeSpell.java:156; ainda requer backend, limites e cotação próprios.
+
+Scapegoat | irons_spellbooks:scapegoat | ativa
+Escola: Evocação; família: invocacao_controle; classe: io.redspace.ironsspellbooks.spells.evocation.ScapegoatSpell
+Descrição .guide: Conjure a magical decoy in the form of a goat, which takes aggro from nearby hostile mobs and runs off into the distance, taunting them for a duration.
+Controles Arcanum implementados: nenhum nesta entrada.
+Proposta: Alcance para posicionar o bode [blocos] — irons-spells-n-spellbooks-1.21/src/main/java/io/redspace/ironsspellbooks/spells/evocation/ScapegoatSpell.java:89; ainda requer backend, limites e cotação próprios.
+Proposta: Vida do bode [pontos] — irons-spells-n-spellbooks-1.21/src/main/java/io/redspace/ironsspellbooks/spells/evocation/ScapegoatSpell.java:97; ainda requer backend, limites e cotação próprios.
+Proposta: Duração da invocação [ticks] — irons-spells-n-spellbooks-1.21/src/main/java/io/redspace/ironsspellbooks/spells/evocation/ScapegoatSpell.java:83; ainda requer backend, limites e cotação próprios.
+Nota: tauntRange aparece como tooltip nesta classe, sem setter correspondente no onCast. Não propor esse campo como controle funcional até revisar a IA da entidade.
+
+Chamuscar | irons_spellbooks:scorch | ativa
+Escola: Fogo; família: area_persistente; classe: io.redspace.ironsspellbooks.spells.fire.ScorchSpell
+Descrição .guide: Em uma área alvo, irrompa uma chama de magia ígnea, danificando criaturas na zona e deixando um campo de fogo.
+Controles Arcanum implementados: nenhum nesta entrada.
+Proposta: Dano do impacto [pontos] — irons-spells-n-spellbooks-1.21/src/main/java/io/redspace/ironsspellbooks/spells/fire/ScorchSpell.java:147; ainda requer backend, limites e cotação próprios.
+Proposta: Raio da área incendiada [blocos] — irons-spells-n-spellbooks-1.21/src/main/java/io/redspace/ironsspellbooks/spells/fire/ScorchSpell.java:151; ainda requer backend, limites e cotação próprios.
+Proposta: Duração do fogo no chão [ticks] — irons-spells-n-spellbooks-1.21/src/main/java/io/redspace/ironsspellbooks/spells/fire/ScorchSpell.java:125; ainda requer backend, limites e cotação próprios.
+
+Tentáculos de Sculk | irons_spellbooks:sculk_tentacles | ativa
+Escola: Ancestral; família: area_em_aneis; classe: io.redspace.ironsspellbooks.spells.eldritch.SculkTentaclesSpell
+Descrição .guide: De onde você olha, irrompa uma massa de energia de sculk na forma de tentáculos uivantes, danificando e cegando criaturas pegas no caos.
+Controles Arcanum implementados: nenhum nesta entrada.
+Proposta: Dano dos tentáculos [pontos] — irons-spells-n-spellbooks-1.21/src/main/java/io/redspace/ironsspellbooks/spells/eldritch/SculkTentaclesSpell.java:127; ainda requer backend, limites e cotação próprios.
+Proposta: Quantidade de anéis [anéis] — irons-spells-n-spellbooks-1.21/src/main/java/io/redspace/ironsspellbooks/spells/eldritch/SculkTentaclesSpell.java:131; ainda requer backend, limites e cotação próprios.
+
+Corte Sombrio | irons_spellbooks:shadow_slash | ativa
+Escola: Ender; família: mobilidade_ataque; classe: io.redspace.ironsspellbooks.spells.ender.ShadowSlashSpell
+Descrição .guide: Avance com um corte em arco de energia arcana, atingindo criaturas em uma área. Projéteis atingidos são defletidos. Escala com o dano corpo a corpo e encantamentos da arma em sua mão.
+Controles Arcanum implementados: nenhum nesta entrada.
+Proposta: Dano do corte sombrio [pontos] — irons-spells-n-spellbooks-1.21/src/main/java/io/redspace/ironsspellbooks/spells/ender/ShadowSlashSpell.java:175; ainda requer backend, limites e cotação próprios.
+
+Escudo | irons_spellbooks:shield | ativa
+Escola: Evocação; família: barreira; classe: io.redspace.ironsspellbooks.spells.evocation.ShieldSpell
+Descrição .guide: Conjure um escudo estacionário de energia arcana onde você olha que bloqueará projéteis e impedirá a passagem de criaturas.
+Controles Arcanum implementados: nenhum nesta entrada.
+Proposta: Resistência do escudo [pontos de vida] — irons-spells-n-spellbooks-1.21/src/main/java/io/redspace/ironsspellbooks/spells/evocation/ShieldSpell.java:90; ainda requer backend, limites e cotação próprios.
+
+Onda de Choque | irons_spellbooks:shockwave | ativa
+Escola: Raio; família: area_pessoal; classe: io.redspace.ironsspellbooks.spells.lightning.ShockwaveSpell
+Descrição .guide: Acumule uma onda de poder elétrico e libere-a em uma onda de choque devastadora, explodindo criaturas expostas.
+Controles Arcanum implementados: nenhum nesta entrada.
+Proposta: Raio da onda de choque [blocos] — irons-spells-n-spellbooks-1.21/src/main/java/io/redspace/ironsspellbooks/spells/lightning/ShockwaveSpell.java:126; ainda requer backend, limites e cotação próprios.
+Proposta: Dano da onda de choque [pontos] — irons-spells-n-spellbooks-1.21/src/main/java/io/redspace/ironsspellbooks/spells/lightning/ShockwaveSpell.java:130; ainda requer backend, limites e cotação próprios.
+
+Lento | irons_spellbooks:slow | ativa
+Escola: Evocação; família: efeito_alvo; classe: io.redspace.ironsspellbooks.spells.evocation.SlowSpell
+Descrição .guide: Em um raio ao redor de uma criatura alvo, aplique o efeito Desacelerado aos inimigos, diminuindo a velocidade de movimento, velocidade de ataque, velocidade de mineração, regeneração de mana e tempo de conjuração por um período.
+Controles Arcanum implementados: nenhum nesta entrada.
+Proposta: Duração da lentidão [ticks] — irons-spells-n-spellbooks-1.21/src/main/java/io/redspace/ironsspellbooks/spells/evocation/SlowSpell.java:99; ainda requer backend, limites e cotação próprios.
+Proposta: Intensidade da lentidão [nível do efeito] — irons-spells-n-spellbooks-1.21/src/main/java/io/redspace/ironsspellbooks/spells/evocation/SlowSpell.java:94; ainda requer backend, limites e cotação próprios.
+
+Bola de Neve | irons_spellbooks:snowball | ativa
+Escola: Gelo; família: projetil_area_efeito; classe: io.redspace.ironsspellbooks.spells.ice.SnowballSpell
+Descrição .guide: Conjure uma bola de neve gigante e arremesse-a para frente, explodindo em um campo gelado e Resfriando criaturas em um raio circundante no impacto. Criaturas resfriadas ficam envoltas em gelo quando totalmente congeladas.
+Controles Arcanum implementados: nenhum nesta entrada.
+Proposta: Raio do resfriamento [blocos] — irons-spells-n-spellbooks-1.21/src/main/java/io/redspace/ironsspellbooks/spells/ice/SnowballSpell.java:82; ainda requer backend, limites e cotação próprios.
+Proposta: Duração do resfriamento [ticks] — irons-spells-n-spellbooks-1.21/src/main/java/io/redspace/ironsspellbooks/spells/ice/SnowballSpell.java:86; ainda requer backend, limites e cotação próprios.
+
+Onda Sônica | irons_spellbooks:sonic_boom | ativa
+Escola: Ancestral; família: raio_instantaneo; classe: io.redspace.ironsspellbooks.spells.eldritch.SonicBoomSpell
+Descrição .guide: Dispare uma onda sônica de imenso poder, passando através de material sólido e ferindo todas as criaturas em seu caminho.
+Controles Arcanum implementados: nenhum nesta entrada.
+Proposta: Alcance da onda sônica [blocos] — irons-spells-n-spellbooks-1.21/src/main/java/io/redspace/ironsspellbooks/spells/eldritch/SonicBoomSpell.java:115; ainda requer backend, limites e cotação próprios.
+Proposta: Dano da onda sônica [pontos] — irons-spells-n-spellbooks-1.21/src/main/java/io/redspace/ironsspellbooks/spells/eldritch/SonicBoomSpell.java:119; ainda requer backend, limites e cotação próprios.
+
+soulfire_ray | irons_spellbooks:soulfire_ray | classe_presente_sem_registro
+Escola: Fogo; família: raio_instantaneo; classe: io.redspace.ironsspellbooks.spells.fire.SoulfireRaySpell
+Descrição .guide: ausente no idioma/fonte deste item; não inventada
+Controles Arcanum implementados: nenhum nesta entrada.
+Proposta: Alcance do raio [blocos] — irons-spells-n-spellbooks-1.21/src/main/java/io/redspace/ironsspellbooks/spells/fire/SoulfireRaySpell.java:104; ainda requer backend, limites e cotação próprios.
+Proposta: Dano do raio [pontos] — irons-spells-n-spellbooks-1.21/src/main/java/io/redspace/ironsspellbooks/spells/fire/SoulfireRaySpell.java:108; ainda requer backend, limites e cotação próprios.
+
+Martelo Espectral | irons_spellbooks:spectral_hammer | ativa
+Escola: Evocação; família: utilidade_escavacao; classe: io.redspace.ironsspellbooks.spells.evocation.SpectralHammerSpell
+Descrição .guide: Conjure um martelo espectral de onde você olha que minerará todos os blocos de pedra conectados em um cubo onde atingir, deixando para trás apenas minérios e destroços.
+Controles Arcanum implementados: nenhum nesta entrada.
+Proposta: Profundidade da escavação [blocos] — irons-spells-n-spellbooks-1.21/src/main/java/io/redspace/ironsspellbooks/spells/evocation/SpectralHammerSpell.java:110; ainda requer backend, limites e cotação próprios.
+Proposta: Raio da escavação [blocos] — irons-spells-n-spellbooks-1.21/src/main/java/io/redspace/ironsspellbooks/spells/evocation/SpectralHammerSpell.java:114; ainda requer backend, limites e cotação próprios.
+
+Aspecto da Aranha | irons_spellbooks:spider_aspect | ativa
+Escola: Natureza; família: efeito_pessoal; classe: io.redspace.ironsspellbooks.spells.nature.SpiderAspectSpell
+Descrição .guide: Instile em si mesmo magia venenosa, causando dano adicional corpo a corpo, à distância ou de feitiço em criaturas que estão envenenadas
+Controles Arcanum implementados: nenhum nesta entrada.
+Proposta: Duração do aspecto da aranha [ticks] — irons-spells-n-spellbooks-1.21/src/main/java/io/redspace/ironsspellbooks/spells/nature/SpiderAspectSpell.java:77; ainda requer backend, limites e cotação próprios.
+Nota: Potência/intensidade depende de amplifier e de código do efeito. Duração tem significado direto; percentuais independentes exigem revisão e adaptação do MobEffect, sem reaproveitar indiscriminadamente o nível da magia.
+
+Chuva de Estrelas | irons_spellbooks:starfall | ativa
+Escola: Ender; família: bombardeio_area; classe: io.redspace.ironsspellbooks.spells.ender.StarfallSpell
+Descrição .guide: Mire em uma única área e chova continuamente cometas arcanos de cima durante a duração do feitiço
+Controles Arcanum implementados: nenhum nesta entrada.
+Proposta: Dano de cada estrela [pontos] — irons-spells-n-spellbooks-1.21/src/main/java/io/redspace/ironsspellbooks/spells/ender/StarfallSpell.java:139; ainda requer backend, limites e cotação próprios.
+Proposta: Raio da área marcada [blocos] — irons-spells-n-spellbooks-1.21/src/main/java/io/redspace/ironsspellbooks/spells/ender/StarfallSpell.java:143; ainda requer backend, limites e cotação próprios.
+Nota: Raio da área marcada e raio da explosão de cada estrela são conceitos distintos; getRadius desta classe é área de alvos, não tamanho do projétil.
+
+Pisada | irons_spellbooks:stomp | ativa
+Escola: Natureza; família: area_linha; classe: io.redspace.ironsspellbooks.spells.nature.StompSpell
+Descrição .guide: Com uma força mágica, pise no chão à sua frente e envie um pequeno tremor para frente através do chão, danificando criaturas em seu caminho.
+Controles Arcanum implementados: nenhum nesta entrada.
+Proposta: Alcance do tremor [blocos] — irons-spells-n-spellbooks-1.21/src/main/java/io/redspace/ironsspellbooks/spells/nature/StompSpell.java:108; ainda requer backend, limites e cotação próprios.
+Proposta: Dano do tremor [pontos] — irons-spells-n-spellbooks-1.21/src/main/java/io/redspace/ironsspellbooks/spells/nature/StompSpell.java:104; ainda requer backend, limites e cotação próprios.
+
+Invocar Baú do Ender | irons_spellbooks:summon_ender_chest | ativa
+Escola: Ender; família: utilidade_inventario; classe: io.redspace.ironsspellbooks.spells.ender.SummonEnderChestSpell
+Descrição .guide: Faça aparecer seu inventário do Baú do Ender ao conjurar.
+Controles Arcanum implementados: nenhum nesta entrada.
+Propostas numéricas nesta etapa: nenhuma.
+Nota: Sem parâmetro numérico independente recomendado nesta etapa: preservar a mecânica nativa e usar página informativa.
+Nota: Cura Maior já cura toda a vida; Retorno usa destino registrado; Dimensão de Bolso e Baú do Ender abrem utilidades. Não oferecer tamanho/velocidade genéricos.
+
+Invocar Cavalo | irons_spellbooks:summon_horse | ativa
+Escola: Evocação; família: invocacao_montaria; classe: io.redspace.ironsspellbooks.spells.evocation.SummonHorseSpell
+Descrição .guide: Conjure um corcel espectral que o seguirá e só permitirá que você o monte. A velocidade, vida e altura do pulo do cavalo escalam com o poder do feitiço.
+Controles Arcanum implementados: nenhum nesta entrada.
+Proposta: Velocidade do cavalo [atributo de movimento] — irons-spells-n-spellbooks-1.21/src/main/java/io/redspace/ironsspellbooks/spells/evocation/SummonHorseSpell.java:110; ainda requer backend, limites e cotação próprios.
+Proposta: Força do salto [atributo de salto] — irons-spells-n-spellbooks-1.21/src/main/java/io/redspace/ironsspellbooks/spells/evocation/SummonHorseSpell.java:111; ainda requer backend, limites e cotação próprios.
+Proposta: Vida do cavalo [pontos] — irons-spells-n-spellbooks-1.21/src/main/java/io/redspace/ironsspellbooks/spells/evocation/SummonHorseSpell.java:112; ainda requer backend, limites e cotação próprios.
+Proposta: Duração da invocação [ticks] — irons-spells-n-spellbooks-1.21/src/main/java/io/redspace/ironsspellbooks/spells/evocation/SummonHorseSpell.java:90; ainda requer backend, limites e cotação próprios.
+
+Invocar Urso Polar | irons_spellbooks:summon_polar_bear | ativa
+Escola: Gelo; família: invocacao; classe: io.redspace.ironsspellbooks.spells.ice.SummonPolarBearSpell
+Descrição .guide: Conjure para invocar um urso polar que irá segui-lo, protegê-lo e lutar por você, além de fornecer uma montaria.
+Controles Arcanum implementados: nenhum nesta entrada.
+Proposta: Vida do urso [pontos] — irons-spells-n-spellbooks-1.21/src/main/java/io/redspace/ironsspellbooks/spells/ice/SummonPolarBearSpell.java:114; ainda requer backend, limites e cotação próprios.
+Proposta: Dano do urso [pontos] — irons-spells-n-spellbooks-1.21/src/main/java/io/redspace/ironsspellbooks/spells/ice/SummonPolarBearSpell.java:118; ainda requer backend, limites e cotação próprios.
+Proposta: Duração da invocação [ticks] — irons-spells-n-spellbooks-1.21/src/main/java/io/redspace/ironsspellbooks/spells/ice/SummonPolarBearSpell.java:95; ainda requer backend, limites e cotação próprios.
+
+Invocar Espadas | irons_spellbooks:summon_swords | ativa
+Escola: Ender; família: invocacao; classe: io.redspace.ironsspellbooks.spells.ender.SummonSwordsSpell
+Descrição .guide: Conjure um trio de armamentos espectrais para ajudar na batalha: uma espada curta de combate, uma rapieira rápida e uma claymore resistente. Criado pelo Mago Ancestral conhecido como Hazentouvel.
+Controles Arcanum implementados: nenhum nesta entrada.
+Proposta: Bônus de vida das espadas [pontos] — irons-spells-n-spellbooks-1.21/src/main/java/io/redspace/ironsspellbooks/spells/ender/SummonSwordsSpell.java:86; ainda requer backend, limites e cotação próprios.
+Proposta: Bônus de dano das espadas [pontos] — irons-spells-n-spellbooks-1.21/src/main/java/io/redspace/ironsspellbooks/spells/ender/SummonSwordsSpell.java:91; ainda requer backend, limites e cotação próprios.
+
+Invocar Vex | irons_spellbooks:summon_vex | ativa
+Escola: Evocação; família: invocacao; classe: io.redspace.ironsspellbooks.spells.evocation.SummonVexSpell
+Descrição .guide: Conjure para invocar vexes que seguirão, protegerão e lutarão por você.
+Controles Arcanum implementados: nenhum nesta entrada.
+Proposta: Quantidade de Vex [criaturas] — irons-spells-n-spellbooks-1.21/src/main/java/io/redspace/ironsspellbooks/spells/evocation/SummonVexSpell.java:99; ainda requer backend, limites e cotação próprios.
+Proposta: Duração da invocação [ticks] — irons-spells-n-spellbooks-1.21/src/main/java/io/redspace/ironsspellbooks/spells/evocation/SummonVexSpell.java:108; ainda requer backend, limites e cotação próprios.
+
+Raio de Sol | irons_spellbooks:sunbeam | ativa
+Escola: Sagrado; família: feixe_persistente; classe: io.redspace.ironsspellbooks.spells.holy.SunbeamSpell
+Descrição .guide: Canalize o poder dos céus em um feixe de energia sagrada vindo de cima, punindo alvos em uma área.
+Controles Arcanum implementados: nenhum nesta entrada.
+Proposta: Dano do raio solar [pontos] — irons-spells-n-spellbooks-1.21/src/main/java/io/redspace/ironsspellbooks/spells/holy/SunbeamSpell.java:105; ainda requer backend, limites e cotação próprios.
+Nota: Há helpers antigos sem uso mecânico nesta classe; eles foram excluídos das propostas. Só nome de método não prova que alterar esse helper mudará a magia.
+
+Telecinese | irons_spellbooks:telekinesis | ativa
+Escola: Ancestral; família: controle_canalizado; classe: io.redspace.ironsspellbooks.spells.eldritch.TelekinesisSpell
+Descrição .guide: Estenda uma força espectral e agarre uma criatura, forçando-a em direção ao seu olhar. Criaturas são suscetíveis a dano cinético.
+Controles Arcanum implementados: nenhum nesta entrada.
+Proposta: Alcance para agarrar [blocos] — irons-spells-n-spellbooks-1.21/src/main/java/io/redspace/ironsspellbooks/spells/eldritch/TelekinesisSpell.java:159; ainda requer backend, limites e cotação próprios.
+
+Teletransporte | irons_spellbooks:teleport | ativa
+Escola: Ender; família: mobilidade; classe: io.redspace.ironsspellbooks.spells.ender.TeleportSpell
+Descrição .guide: Teletransporte-se instantaneamente para onde está olhando, deixando para trás apenas uma nuvem de energia do ender.
+Controles Arcanum implementados: nenhum nesta entrada.
+Proposta: Distância do teletransporte [blocos] — irons-spells-n-spellbooks-1.21/src/main/java/io/redspace/ironsspellbooks/spells/ender/TeleportSpell.java:149; ainda requer backend, limites e cotação próprios.
+
+Arremessar | irons_spellbooks:throw | ativa
+Escola: Evocação; família: projetil_item; classe: io.redspace.ironsspellbooks.spells.evocation.ThrowSpell
+Descrição .guide: Conjure para arremessar o item em sua mão, causando um dano base mais o dano normalmente infligido pelo item.
+Controles Arcanum implementados: nenhum nesta entrada.
+Proposta: Dano do item arremessado [pontos] — irons-spells-n-spellbooks-1.21/src/main/java/io/redspace/ironsspellbooks/spells/evocation/ThrowSpell.java:98; ainda requer backend, limites e cotação próprios.
+
+Passo Trovejante | irons_spellbooks:thunder_step | classe_presente_sem_registro
+Escola: Raio; família: mobilidade_projetil; classe: io.redspace.ironsspellbooks.spells.lightning.ThunderStepSpell
+Descrição .guide: Teletransporte-se uma curta distância para frente, criando um rastro de raio que danifica criaturas pelas quais você se teletransporta.
+Controles Arcanum implementados: nenhum nesta entrada.
+Proposta: Dano do passo [pontos] — irons-spells-n-spellbooks-1.21/src/main/java/io/redspace/ironsspellbooks/spells/lightning/ThunderStepSpell.java:152; ainda requer backend, limites e cotação próprios.
+
+Tempestade de Raios | irons_spellbooks:thunderstorm | ativa
+Escola: Raio; família: efeito_pessoal_area; classe: io.redspace.ironsspellbooks.spells.lightning.ThunderstormSpell
+Descrição .guide: Conjure para criar uma tempestade de raios centrada em você, que atinge criaturas próximas à vista com um pequeno raio a cada 2 segundos durante a duração do feitiço.
+Controles Arcanum implementados: nenhum nesta entrada.
+Proposta: Duração da tempestade [ticks] — irons-spells-n-spellbooks-1.21/src/main/java/io/redspace/ironsspellbooks/spells/lightning/ThunderstormSpell.java:97; ainda requer backend, limites e cotação próprios.
+Nota: Potência/intensidade depende de amplifier e de código do efeito. Duração tem significado direto; percentuais independentes exigem revisão e adaptação do MobEffect, sem reaproveitar indiscriminadamente o nível da magia.
+
+Toque de Escavação | irons_spellbooks:touch_dig | ativa
+Escola: Natureza; família: utilidade_escavacao; classe: io.redspace.ironsspellbooks.spells.nature.TouchDigSpell
+Descrição .guide: Use magia para quebrar um bloco. Itens segurados afetam os drops.
+Controles Arcanum implementados: nenhum nesta entrada.
+Proposta: Alcance da escavação [blocos] — irons-spells-n-spellbooks-1.21/src/main/java/io/redspace/ironsspellbooks/spells/nature/TouchDigSpell.java:44; ainda requer backend, limites e cotação próprios.
+
+Golpe Voltaico | irons_spellbooks:volt_strike | ativa
+Escola: Raio; família: mobilidade_ataque; classe: io.redspace.ironsspellbooks.spells.lightning.VoltStrikeSpell
+Descrição .guide: Salte para frente em um ataque voltaico giratório, atingindo a primeira criatura ou superfície que encontrar e causando uma explosão residual em uma pequena área ao redor do impacto.
+Controles Arcanum implementados: nenhum nesta entrada.
+Proposta: Dano da investida voltaica [pontos] — irons-spells-n-spellbooks-1.21/src/main/java/io/redspace/ironsspellbooks/spells/lightning/VoltStrikeSpell.java:100; ainda requer backend, limites e cotação próprios.
+
+Muralha de Fogo | irons_spellbooks:wall_of_fire | ativa
+Escola: Fogo; família: barreira_area; classe: io.redspace.ironsspellbooks.spells.fire.WallOfFireSpell
+Descrição .guide: Reconjure para colocar pontos de âncora, que irrompem em uma muralha de fogo quando a conjuração termina, ou quando o comprimento máximo é atingido. Esta muralha bloqueia projéteis e incendeia criaturas que a atravessam.
+Controles Arcanum implementados: nenhum nesta entrada.
+Proposta: Comprimento da muralha [blocos] — irons-spells-n-spellbooks-1.21/src/main/java/io/redspace/ironsspellbooks/spells/fire/WallOfFireSpell.java:132; ainda requer backend, limites e cotação próprios.
+Proposta: Dano da muralha [pontos] — irons-spells-n-spellbooks-1.21/src/main/java/io/redspace/ironsspellbooks/spells/fire/WallOfFireSpell.java:136; ainda requer backend, limites e cotação próprios.
+
+Fogo-Fátuo | irons_spellbooks:wisp | ativa
+Escola: Sagrado; família: projetil_guiado; classe: io.redspace.ironsspellbooks.spells.holy.WispSpell
+Descrição .guide: Conjure um projétil de energia sagrada que flutuará em direção a alvos próximos e causará dano no impacto.
+Controles Arcanum implementados: nenhum nesta entrada.
+Proposta: Alcance para selecionar alvo [blocos] — irons-spells-n-spellbooks-1.21/src/main/java/io/redspace/ironsspellbooks/spells/holy/WispSpell.java:84; ainda requer backend, limites e cotação próprios.
+Proposta: Dano do fogo-fátuo [pontos] — irons-spells-n-spellbooks-1.21/src/main/java/io/redspace/ironsspellbooks/spells/holy/WispSpell.java:91; ainda requer backend, limites e cotação próprios.
+Nota: Há helpers antigos sem uso mecânico nesta classe; eles foram excluídos das propostas. Só nome de método não prova que alterar esse helper mudará a magia.
+
+Crânio de Wither | irons_spellbooks:wither_skull | ativa
+Escola: Sangue; família: projetil; classe: io.redspace.ironsspellbooks.spells.blood.WitherSkullSpell
+Descrição .guide: Lance um crânio de wither para frente que explode em um pequeno raio ao redor do impacto. Quanto maior o nível, mais rápido o projétil.
+Controles Arcanum implementados: nenhum nesta entrada.
+Proposta: Dano do crânio [pontos] — irons-spells-n-spellbooks-1.21/src/main/java/io/redspace/ironsspellbooks/spells/blood/WitherSkullSpell.java:88; ainda requer backend, limites e cotação próprios.
+
+Wololo | irons_spellbooks:wololo | ativa
+Escola: Evocação; família: utilidade_cor; classe: io.redspace.ironsspellbooks.spells.evocation.WololoSpell
+Descrição .guide: Wololo!
+Controles Arcanum implementados: nenhum nesta entrada.
+Proposta: Cor da lã [cor] — irons-spells-n-spellbooks-1.21/src/main/java/io/redspace/ironsspellbooks/spells/evocation/WololoSpell.java:75; ainda requer backend, limites e cotação próprios.
+Nota: Cor é escolha categórica; o protocolo atual SpellParameters só armazena double. Não expor enum como número sem editor apropriado.
+
+Downburst | ironsable:downburst | ativa
+Escola: wind_spellbooks:wind; família: area_coluna_estruturas; classe: com.ironsable.spells.DownburstSpell
+Descrição .guide: Charges for a moment, marking the ground where it will land, then slams every assembled structure in that zone straight down — including one hovering out of reach. Anything of yours caught in it is not spared. Range, radius and force grow with spell level.
+Controles Arcanum implementados: nenhum nesta entrada.
+Proposta: Alcance para posicionar [blocos] — ironsable-bytecode.txt:1186; ainda requer backend, limites e cotação próprios.
+Proposta: Raio da coluna [blocos] — ironsable-bytecode.txt:1190; ainda requer backend, limites e cotação próprios.
+Proposta: Altura da coluna [blocos] — ironsable-bytecode.txt:1194; ainda requer backend, limites e cotação próprios.
+Proposta: Força do impacto para baixo [intensidade] — ironsable-bytecode.txt:1212; ainda requer backend, limites e cotação próprios.
+Nota: Este JAR não fornece pt_br.json; o nome e a descrição nativos atuais são em inglês. Rótulos de controle em português acima são propostas editoriais, não traduções já presentes no addon.
+Nota: Maelstrom, Tempest's Grasp e Downburst consultam WindSchool.orEvocation; com wind_spellbooks instalado usam wind_spellbooks:wind, sem ele usam Evocação.
+
+Elastic Tether | ironsable:elastic_tether | ativa
+Escola: Ender; família: vinculo_estruturas; classe: com.ironsable.spells.ElasticTetherSpell
+Descrição .guide: Arcane glue, in three casts. First cast marks the spot you are aiming at — a hull, a contraption, or plain terrain. Second cast marks a second spot, and the glue hauls the two marked spots together until they meet: two ships close block to block, while terrain never moves, so a ship glued to the ground locks there. Third cast snaps it. Lets go on its own after eight seconds. Reach grows with spell level.
+Controles Arcanum implementados: nenhum nesta entrada.
+Proposta: Alcance dos pontos de vínculo [blocos] — ironsable-bytecode.txt:2971; ainda requer backend, limites e cotação próprios.
+Proposta: Duração do vínculo [ticks] — ironsable-bytecode.txt:2967; ainda requer backend, limites e cotação próprios.
+Nota: Este JAR não fornece pt_br.json; o nome e a descrição nativos atuais são em inglês. Rótulos de controle em português acima são propostas editoriais, não traduções já presentes no addon.
+Nota: Maelstrom, Tempest's Grasp e Downburst consultam WindSchool.orEvocation; com wind_spellbooks instalado usam wind_spellbooks:wind, sem ele usam Evocação.
+
+Gyroscopic Spin | ironsable:gyroscopic_spin | ativa
+Escola: Raio; família: rotacao_estrutura_canalizada; classe: com.ironsable.spells.GyroscopicSpinSpell
+Descrição .guide: Channel to spin an assembled structure on its vertical axis without moving it an inch — the longer you hold, the faster it whirls. Aim to either side of the hull's centre to choose the direction. Reach and torque grow with spell level.
+Controles Arcanum implementados: nenhum nesta entrada.
+Proposta: Alcance da estrutura [blocos] — ironsable-bytecode.txt:1912; ainda requer backend, limites e cotação próprios.
+Proposta: Aceleração do giro [intensidade] — ironsable-bytecode.txt:1918; ainda requer backend, limites e cotação próprios.
+Proposta: Velocidade máxima de giro [voltas/segundo] — ironsable-bytecode.txt:1922; ainda requer backend, limites e cotação próprios.
+Nota: Este JAR não fornece pt_br.json; o nome e a descrição nativos atuais são em inglês. Rótulos de controle em português acima são propostas editoriais, não traduções já presentes no addon.
+Nota: Maelstrom, Tempest's Grasp e Downburst consultam WindSchool.orEvocation; com wind_spellbooks instalado usam wind_spellbooks:wind, sem ele usam Evocação.
+
+Kinetic Barrier | ironsable:kinetic_barrier | ativa
+Escola: Evocação; família: barreira_estrutura_canalizada; classe: com.ironsable.spells.KineticBarrierSpell
+Descrição .guide: Channel to raise a translucent blue force sphere over the ship you are standing on, shoving away any other structure that drifts too close. Does nothing if you are not aboard. The field always encloses the hull; its reach grows with spell level.
+Controles Arcanum implementados: nenhum nesta entrada.
+Proposta: Raio mínimo da barreira [blocos] — ironsable-bytecode.txt:2628; ainda requer backend, limites e cotação próprios.
+Proposta: Força de repulsão [intensidade] — ironsable-bytecode.txt:2634; ainda requer backend, limites e cotação próprios.
+Nota: Este JAR não fornece pt_br.json; o nome e a descrição nativos atuais são em inglês. Rótulos de controle em português acima são propostas editoriais, não traduções já presentes no addon.
+Nota: Maelstrom, Tempest's Grasp e Downburst consultam WindSchool.orEvocation; com wind_spellbooks instalado usam wind_spellbooks:wind, sem ele usam Evocação.
+
+Maelstrom | ironsable:maelstrom | ativa
+Escola: wind_spellbooks:wind; família: área_cone_atracao; classe: com.ironsable.spells.MaelstromSpell
+Descrição .guide: The mirror of Gust: where Gust blows everything ahead of you away, Maelstrom drags it all in — creatures and assembled structures alike. Range grows with spell level.
+Controles Arcanum implementados: nenhum nesta entrada.
+Proposta: Alcance da atração [blocos] — ironsable-bytecode.txt:189; ainda requer backend, limites e cotação próprios.
+Proposta: Força de atração de criaturas [intensidade] — ironsable-bytecode.txt:199; ainda requer backend, limites e cotação próprios.
+Proposta: Força de atração de estruturas [intensidade] — ironsable-bytecode.txt:203; ainda requer backend, limites e cotação próprios.
+Nota: Este JAR não fornece pt_br.json; o nome e a descrição nativos atuais são em inglês. Rótulos de controle em português acima são propostas editoriais, não traduções já presentes no addon.
+Nota: Maelstrom, Tempest's Grasp e Downburst consultam WindSchool.orEvocation; com wind_spellbooks instalado usam wind_spellbooks:wind, sem ele usam Evocação.
+
+Puppet Chains | ironsable:puppet_chains | ativa
+Escola: Evocação; família: controle_canalizado; classe: com.ironsable.spells.PuppetChainsSpell
+Descrição .guide: Hurls a chain from your hand. It coils loosely around the first creature, player or small structure it meets, then snaps tight and locks it down: no moving, no attacking, no casting. While you channel, your catch is dragged toward wherever you look — walk it around, set it down gently, or whip your aim and slam it into a wall for damage that grows with the speed of the impact. Scroll to reel it in or push it away. Let go and it keeps whatever momentum it had. Sturdier creatures thrash free sooner, and a captured player can hammer their movement keys to break out. Hold duration and the size of structure you can lift both grow with spell level.
+Controles Arcanum implementados: nenhum nesta entrada.
+Proposta: Duração máxima da captura [ticks] — ironsable-bytecode.txt:2928; ainda requer backend, limites e cotação próprios.
+Nota: Este JAR não fornece pt_br.json; o nome e a descrição nativos atuais são em inglês. Rótulos de controle em português acima são propostas editoriais, não traduções já presentes no addon.
+Nota: Maelstrom, Tempest's Grasp e Downburst consultam WindSchool.orEvocation; com wind_spellbooks instalado usam wind_spellbooks:wind, sem ele usam Evocação.
+
+Stasis Lock | ironsable:stasis_lock | ativa
+Escola: Ender; família: imobilizacao_estrutura_canalizada; classe: com.ironsable.spells.StasisLockSpell
+Descrição .guide: Channel to seize the structure you are looking at: it sheds all speed and spin in a fraction of a second and hangs frozen in place, gravity included. A haze of ender motes marks what you hold, thickening with the motion you strip away. Release and it drifts free again. Reach grows with spell level.
+Controles Arcanum implementados: nenhum nesta entrada.
+Proposta: Alcance da estrutura [blocos] — ironsable-bytecode.txt:2235; ainda requer backend, limites e cotação próprios.
+Proposta: Freio do movimento [intensidade] — ironsable-bytecode.txt:2239; ainda requer backend, limites e cotação próprios.
+Proposta: Freio da rotação [intensidade] — ironsable-bytecode.txt:2241; ainda requer backend, limites e cotação próprios.
+Nota: Este JAR não fornece pt_br.json; o nome e a descrição nativos atuais são em inglês. Rótulos de controle em português acima são propostas editoriais, não traduções já presentes no addon.
+Nota: Maelstrom, Tempest's Grasp e Downburst consultam WindSchool.orEvocation; com wind_spellbooks instalado usam wind_spellbooks:wind, sem ele usam Evocação.
+
+Tempest's Grasp | ironsable:tempests_grasp | ativa
+Escola: wind_spellbooks:wind; família: tornado_controle_canalizado; classe: com.ironsable.spells.TempestsGraspSpell
+Descrição .guide: Raises a tornado on a distant structure or creature and hauls it toward you while you channel. Aim slightly off-centre to spin a hull. Reach and pull grow with spell level.
+Controles Arcanum implementados: nenhum nesta entrada.
+Proposta: Alcance para agarrar [blocos] — ironsable-bytecode.txt:626; ainda requer backend, limites e cotação próprios.
+Proposta: Força de atração [intensidade] — ironsable-bytecode.txt:630; ainda requer backend, limites e cotação próprios.
+Nota: Este JAR não fornece pt_br.json; o nome e a descrição nativos atuais são em inglês. Rótulos de controle em português acima são propostas editoriais, não traduções já presentes no addon.
+Nota: Maelstrom, Tempest's Grasp e Downburst consultam WindSchool.orEvocation; com wind_spellbooks instalado usam wind_spellbooks:wind, sem ele usam Evocação.
+
+Aerópico | wind_spellbooks:aeropic | ativa
+Escola: Vento; família: mobilidade_ataque; classe: net.raptorzizi.wind_spellbooks.spells.wind.AeropicSpell
+Descrição .guide: Salte para frente em um ataque giratório e voltaico que danificará seu primeiro alvo e o lançará no ar. Enquanto acertar o alvo, o ataque pode ser repetido.
+Controles Arcanum implementados: nenhum nesta entrada.
+Proposta: Dano do ataque [pontos] — wind-spellbooks-bytecode.txt:1351; ainda requer backend, limites e cotação próprios.
+Proposta: Quantidade de repetições [conjurações] — wind-spellbooks-bytecode.txt:1128; ainda requer backend, limites e cotação próprios.
+Nota: Addon identificado no perfil ao conferir a integração de vento. Incluído para cobrir o Tornado nativo; nenhuma mecânica desta família foi modificada nesta etapa.
+
+Empurrão Supremo | wind_spellbooks:almighty_push | ativa
+Escola: Vento; família: area_pessoal_controle; classe: net.raptorzizi.wind_spellbooks.spells.wind.AlmightyPushSpell
+Descrição .guide: Cria uma área de vento ao seu redor repelindo criaturas em todas as direções, causando dano se elas baterem em uma parede
+Controles Arcanum implementados: nenhum nesta entrada.
+Proposta: Alcance do empurrão [blocos] — wind-spellbooks-bytecode.txt:1567; ainda requer backend, limites e cotação próprios.
+Proposta: Força do empurrão [intensidade] — wind-spellbooks-bytecode.txt:1577; ainda requer backend, limites e cotação próprios.
+Proposta: Duração do campo [ticks] — wind-spellbooks-bytecode.txt:1597; ainda requer backend, limites e cotação próprios.
+Nota: Addon identificado no perfil ao conferir a integração de vento. Incluído para cobrir o Tornado nativo; nenhuma mecânica desta família foi modificada nesta etapa.
+
+Golpe de Ferro | wind_spellbooks:iron_slash | ativa
+Escola: Vento; família: mobilidade_ataque; classe: net.raptorzizi.wind_spellbooks.spells.wind.IronSlashSpell
+Descrição .guide: Concentre-se antes de realizar uma grande investida que corta seus inimigos
+Controles Arcanum implementados: nenhum nesta entrada.
+Proposta: Distância da investida [blocos] — wind-spellbooks-bytecode.txt:989; ainda requer backend, limites e cotação próprios.
+Proposta: Dano do corte [pontos] — wind-spellbooks-bytecode.txt:999; ainda requer backend, limites e cotação próprios.
+Nota: Addon identificado no perfil ao conferir a integração de vento. Incluído para cobrir o Tornado nativo; nenhuma mecânica desta família foi modificada nesta etapa.
+
+Vento Favorável | wind_spellbooks:tailwind | ativa
+Escola: Vento; família: efeito_pessoal_mobilidade; classe: net.raptorzizi.wind_spellbooks.spells.wind.TailwindSpell
+Descrição .guide: Impregne-se com a força do vento, aumentando sua velocidade e mobilidade no ar.
+Controles Arcanum implementados: nenhum nesta entrada.
+Proposta: Duração do vento favorável [ticks] — wind-spellbooks-bytecode.txt:1888; ainda requer backend, limites e cotação próprios.
+Nota: Addon identificado no perfil ao conferir a integração de vento. Incluído para cobrir o Tornado nativo; nenhuma mecânica desta família foi modificada nesta etapa.
+
+Tornado | wind_spellbooks:tornado | ativa
+Escola: Vento; família: tornado_area; classe: net.raptorzizi.wind_spellbooks.spells.wind.TornadoSpell
+Descrição .guide: Ao redor de um local alvo, cria um tornado que sugará criaturas próximas e as lançará pelos ares
+Controles Arcanum implementados: nenhum nesta entrada.
+Proposta: Raio do tornado [blocos] — wind-spellbooks-bytecode.txt:587; ainda requer backend, limites e cotação próprios.
+Proposta: Dano do tornado [pontos] — wind-spellbooks-bytecode.txt:577; ainda requer backend, limites e cotação próprios.
+Proposta: Duração do tornado [ticks] — wind-spellbooks-bytecode.txt:604; ainda requer backend, limites e cotação próprios.
+Nota: Addon identificado no perfil ao conferir a integração de vento. Incluído para cobrir o Tornado nativo; nenhuma mecânica desta família foi modificada nesta etapa.
+
+Lâmina do Vento | wind_spellbooks:wind_blade | ativa
+Escola: Vento; família: projetil; classe: net.raptorzizi.wind_spellbooks.spells.wind.WindBladeSpell
+Descrição .guide: Corte para frente para lançar uma lâmina de vento concentrada que fatia criaturas
+Controles Arcanum implementados: nenhum nesta entrada.
+Proposta: Dano da lâmina [pontos] — wind-spellbooks-bytecode.txt:1746; ainda requer backend, limites e cotação próprios.
+Nota: Addon identificado no perfil ao conferir a integração de vento. Incluído para cobrir o Tornado nativo; nenhuma mecânica desta família foi modificada nesta etapa.
+
+Salto do Vento | wind_spellbooks:wind_jump | ativa
+Escola: Vento; família: mobilidade_salto; classe: net.raptorzizi.wind_spellbooks.spells.wind.WindJumpSpell
+Descrição .guide: Propulse-se pelos ares
+Controles Arcanum implementados: nenhum nesta entrada.
+Proposta: Força do salto [intensidade] — wind-spellbooks-bytecode.txt:366; ainda requer backend, limites e cotação próprios.
+Proposta: Duração da queda lenta [ticks] — wind-spellbooks-bytecode.txt:387; ainda requer backend, limites e cotação próprios.
+Nota: Addon identificado no perfil ao conferir a integração de vento. Incluído para cobrir o Tornado nativo; nenhuma mecânica desta família foi modificada nesta etapa.

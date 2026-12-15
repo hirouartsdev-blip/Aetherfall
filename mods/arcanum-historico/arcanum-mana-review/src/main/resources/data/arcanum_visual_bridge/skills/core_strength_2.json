@@ -1,0 +1,28 @@
+{
+  "id": "arcanum_visual_bridge:core_strength_2",
+  "bonuses": [
+    {
+      "amount": 0.5,
+      "id": "arcanum_visual_bridge:core_strength_2",
+      "operation": 0,
+      "attribute": "minecraft:generic.attack_damage",
+      "type": "skilltree:attribute"
+    }
+  ],
+  "requirements": [],
+  "directConnections": [
+    "arcanum_visual_bridge:core_strength_1"
+  ],
+  "longConnections": [],
+  "oneWayConnections": [],
+  "tags": [],
+  "backgroundTexture": "skilltree:textures/icons/background/lesser.png",
+  "iconTexture": "minecraft:textures/item/iron_sword.png",
+  "borderTexture": "skilltree:textures/tooltip/lesser.png",
+  "positionX": 0.0,
+  "positionY": -98.0,
+  "buttonSize": 16,
+  "titleColor": "DCA979",
+  "isStartingPoint": false,
+  "isAlwaysStartingPoint": false
+}

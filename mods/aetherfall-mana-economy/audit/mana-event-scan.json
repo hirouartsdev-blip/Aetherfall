@@ -1,0 +1,80 @@
+[
+  {
+    "jar": "arcane-ward-1.21.1-0.4.0.jar",
+    "class": "dev/minezinho/ward/spell/WardMana.class",
+    "hits": [
+      "ChangeManaEvent"
+    ]
+  },
+  {
+    "jar": "arcanum-1.21.1-0.4.18.jar",
+    "class": "dev/arcanum/irons/manabirth/ManaBirthController.class",
+    "hits": [
+      "ChangeManaEvent"
+    ]
+  },
+  {
+    "jar": "arcanum-1.21.1-0.4.18.jar",
+    "class": "dev/arcanum/irons/tuning/NativeBookRuntimeProbe.class",
+    "hits": [
+      "ChangeManaEvent"
+    ]
+  },
+  {
+    "jar": "chronomancy-1.0.3.jar",
+    "class": "com/chronomancy/ChronomancyMod.class",
+    "hits": [
+      "ChangeManaEvent"
+    ]
+  },
+  {
+    "jar": "chronomancy-1.0.3.jar",
+    "class": "com/chronomancy/mixin/PersonalTimeMagicManagerMixin.class",
+    "hits": [
+      "regenPlayerMana"
+    ]
+  },
+  {
+    "jar": "chronomancy-1.0.3.jar",
+    "class": "com/chronomancy/temporal/PersonalTimeMana.class",
+    "hits": [
+      "regenPlayerMana"
+    ]
+  },
+  {
+    "jar": "chronomancy-1.0.3.jar",
+    "class": "com/chronomancy/temporal/worldstop/WorldStopEvents.class",
+    "hits": [
+      "ChangeManaEvent"
+    ]
+  },
+  {
+    "jar": "irons_apothic-2.2.6.jar",
+    "class": "dev/muon/irons_apothic/affix/AffixEventHandler.class",
+    "hits": [
+      "ChangeManaEvent"
+    ]
+  },
+  {
+    "jar": "irons_spellbooks-1.21.1-3.16.3.jar",
+    "class": "io/redspace/ironsspellbooks/api/events/ChangeManaEvent.class",
+    "hits": [
+      "ChangeManaEvent"
+    ]
+  },
+  {
+    "jar": "irons_spellbooks-1.21.1-3.16.3.jar",
+    "class": "io/redspace/ironsspellbooks/api/magic/MagicData.class",
+    "hits": [
+      "ChangeManaEvent"
+    ]
+  },
+  {
+    "jar": "irons_spellbooks-1.21.1-3.16.3.jar",
+    "class": "io/redspace/ironsspellbooks/capabilities/magic/MagicManager.class",
+    "hits": [
+      "playerManaRegen",
+      "regenPlayerMana"
+    ]
+  }
+]

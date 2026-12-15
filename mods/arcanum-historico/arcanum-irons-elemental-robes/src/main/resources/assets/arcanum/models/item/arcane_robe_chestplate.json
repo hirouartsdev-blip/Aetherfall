@@ -1,0 +1,17 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "arcanum:item/robes/arcane_chestplate_cloth",
+    "layer1": "arcanum:item/robes/arcane_chestplate_detail",
+    "layer2": "arcanum:item/robes/arcane_chestplate_fixed",
+    "layer3": "arcanum:item/robes/arcane_chestplate_accessories"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "arcanum:accessory_dyed": 1
+      },
+      "model": "arcanum:item/arcane_robe_chestplate_accessory_dyed"
+    }
+  ]
+}

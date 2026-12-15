@@ -1,0 +1,87 @@
+AETHERFALL MANA ECONOMY — 1.21.1-0.1.0
+
+Mod separado. Desenvolvimento e testes em diretórios próprios. Não instalado no perfil Aetherfall 2.0 e nenhum mundo de produção foi aberto por este projeto.
+
+DECISÕES CONFIRMADAS
+
+Recuperação normal: mana máxima / 28.800 por segundo real. Reservas 50, 100 e 400 recuperam respectivamente 6,25; 12,5 e 50 pontos por hora. A reserva enche em oito horas quando o máximo permanece constante e não existe um efeito especial que bloqueie ganhos de mana.
+
+Online, os incrementos se SOMAM à taxa normal: multiplicador total = 1 + bônus de fome + bônus de descanso. Fome exatamente 20 acrescenta 0,5; descansar deitado em uma cama acrescenta 0,5. Não se multiplicam dois fatores de 1,5 e não se somam dois fatores inteiros de 1,5. Comer não concede outro bônus instantâneo.
+
+Sem os dois bônus: taxa 1, recuperação completa em oito horas. Somente fome cheia OU somente descanso na cama: taxa 1,5, recuperação completa em cinco horas e vinte minutos. Fome cheia E descanso: taxa 2, recuperação completa em quatro horas. Para máximo 400, isso corresponde respectivamente a 50, 75 e 100 pontos por hora. Esses tempos pressupõem a condição mantida, máximo constante e ausência de bloqueio especial de mana. A configuração bedRestAdditionalMultiplier define apenas o incremento de descanso; o padrão é 0,5.
+
+DESCANSO DIURNO E SONO NOTURNO
+
+Camas normais e camas de mods compatíveis com o gancho nativo isBed podem ser usadas para deitar durante o dia. Isso usa a pose e a câmera normais da cama. Só uma entrada aceita recebe a marca de descanso diurno. As checagens originais de alcance, obstrução, dimensão, monstros próximos, cama ocupada e vetos dos mods continuam valendo; a integração retira somente a recusa por horário diurno. A lógica de explosão de camas não é substituída.
+
+Descansar durante o dia NÃO pula o dia, NÃO entra na contagem de jogadores dormindo para avançar o horário e NÃO recebe recuperação de um trecho de noite pulado. O jogador continua contando no total de jogadores ativos usado pelo percentual de sono em multiplayer. Descanso diurno também não concede o avanço/estatística nativos de dormir nem reinicia a estatística de tempo desde o último sono. Escuridão de tempestade durante o dia continua sendo tratada como descanso diurno, sem pular o dia.
+
+Ao anoitecer, quem permanece deitado passa ao sono noturno normal. O contador de sono é reiniciado: os cem ticks necessários devem transcorrer durante a noite, sem aproveitar as horas já deitado durante o dia. Nesse ponto são aplicadas as estatísticas/avançamentos normais de começar a dormir. Sair da cama, ter o descanso cancelado ou perder a cama remove a condição. Não se mantém jogador ou chunk carregado para descansar offline.
+
+Comforts 9.0.5 usa uma rota própria de interação, além da entrada normal de camas. A integração cobre essa rota preservando suas verificações e vetos. No perfil auditado, o saco de dormir pode descansar durante o dia e passar ao sono normal à noite. A rede configurada como DAY permite descanso diurno sem pular o dia e acorda ao anoitecer, respeitando sua restrição de uso noturno. Alterar a configuração do Comforts continua sendo uma decisão separada.
+
+Offline: o usuário confirmou taxa NORMAL, sem bônus de fome nem de descanso: multiplicador 1, recuperação completa em oito horas. O crédito é calculado no retorno; nenhum jogador ou chunk permanece carregado. O relógio usa milissegundos reais, independentemente do TPS. A conta guarda double e só publica o float representável no Iron. A barra nativa continua mostrando o inteiro truncado; isso não elimina a fração da conta.
+
+Sono noturno: a regra inicial de conceder três minutos fixos FOI SUBSTITUÍDA pela recuperação correspondente SOMENTE ao trecho de noite efetivamente pulado. O evento vanilla de pular a noite precisa ocorrer, o novo horário deve avançar e o jogador precisa estar no sono noturno válido há pelo menos cem ticks. Descanso diurno é excluído, inclusive durante uma tempestade.
+
+Fórmula do crédito de sono: mana máxima / 28.800 × (novo horário − horário atual) / 20 × (1 + bônus de descanso + bônus de fome cheia). Os vinte ticks por segundo são a duração NOMINAL do relógio do jogo para converter apenas esse salto de horário; não se usa o TPS observado do servidor para ampliar o crédito. A opção sleepSkipSecondsPerGameTick define essa conversão; padrão 0,05 segundo por tick pulado. O resultado é limitado à mana faltante.
+
+Exemplo: máximo 400, fome cheia e descanso, salto de 18.000 para 24.000 ticks. Foram pulados 6.000 ticks = 300 segundos nominais; taxa total 2. Crédito: 8,333333 pontos. Entrar apenas em 23.000 e pular para 24.000 rende o equivalente a cinquenta segundos, não à noite inteira. Sem fome cheia, esse último caso rende 1,041666 ponto para máximo 400 e descanso a 1,5.
+
+Enquanto um amigo permanece acordado e o percentual necessário ainda não foi alcançado, o tempo real continua recuperando mana pela taxa de descanso. Quando a noite enfim é pulada, só o intervalo que ainda faltava é creditado: o período já transcorrido não entra novamente nesse salto. Não é necessário que todos durmam caso a regra vanilla de percentual do servidor permita uma fração menor.
+
+Entrar e sair da cama, cancelar o sono ou repetir o mesmo evento de despertar não concede outro crédito. A conta persiste o maior dia de despertar já premiado. Mundos com passagem do dia desligada ou sistemas que não disparem o evento de salto não concedem esse crédito adicional; a recuperação normal por tempo real continua funcionando.
+
+Equipamento: a mana existente é absoluta, nunca uma porcentagem que se multiplica ao equipar algo. Para um intervalo durante o qual o máximo mudou, usa-se conservadoramente o menor máximo observado nas duas pontas. O máximo novo vale para o futuro. Reduzir o máximo limita imediatamente o saldo. Assim, reconectar usando equipamento melhor não recalcula todas as horas offline na capacidade nova.
+
+A entrada espera que a armadura vanilla e os acessórios Curios restaurem seus modificadores antes de abrir a conta. O saldo nativo é capturado antes do limite temporário do Arcanum, inclusive na primeira instalação. Durante esse breve carregamento, conjurações e transferências são bloqueadas; comandos informam que devem ser repetidos. Recuperação de poção recebida nesse intervalo fica pendente no mesmo registro e é aplicada uma vez após a restauração, limitada à reserva. Isso evita transformar um máximo equipado de 400 em um limite temporário de 100 durante a reconexão.
+
+POÇÕES
+
+Os valores aprovados são 2 / 4 / 6 / 8 pontos fixos para os quatro níveis. Ganho limitado à mana faltante; frações e intensidade de impacto são preservadas. A versão original examinada ignorava a intensidade de arremesso; esta integração aplica a atenuação acordada. Uma nuvem persistente só concede UMA exposição por jogador, gravada na própria entidade para sobreviver ao salvamento. Nuvem nova permite outra exposição. Contato com reserva cheia também consome essa exposição.
+
+Para máximo 400, oito pontos equivalem a 2% da reserva e 9min36s de recuperação normal. Para máximo 50, equivalem a 16% e 1h16min48s. Receitas e loot não foram alterados.
+
+MAGIAS E O EDITOR DO ARCANUM
+
+O sistema de modificar magias foi localizado no Arcanum 1.21.1-0.4.18; o JAR corresponde exatamente às fontes arcanum-irons-next-integration. O novo catálogo troca o custo BASE antes do cálculo dos parâmetros do grimório. Tamanho, velocidade, alcance, duração e outros controles continuam passando pelo cálculo do Arcanum. Exemplo verificado no código de teste: Bola de Fogo base 10, apenas tamanho 2, resulta em 25.
+
+O catálogo cobre 220 identificadores registrados, dos quais 219 estão habilitados, e 1.353 níveis nativos disponíveis. O baseline completo, obtido após a sincronização dos datapacks, mantém níveis ativos de 1 a 10 conforme cada magia nativa; a informação anterior de que todas estavam limitadas ao nível um era incompleta e foi corrigida. Cloud of Regeneration está desabilitada/depreciada no perfil instalado. Este projeto não muda níveis, aprendizado ou essa condição de habilitação. A justificativa é individual e os custos propostos ficam sujeitos à revisão de balanceamento. Nenhum redutor percentual genérico foi aplicado aos ganhos de mana.
+
+A tabela informa o preço por pulso das canalizações. O despachante nativo cobra a cada dez ticks; em vinte TPS isso normalmente significa dois pulsos por segundo. TPS baixo desacelera esses pulsos nativos, mas não altera a recuperação medida em tempo real. Recasts gratuitos, pergaminhos nativamente sem cobrança de mana e as exceções de criativo continuam usando as regras nativas. O ataque físico continua disponível sem mana.
+
+O evento do SERVIDOR aprova o preço final após acessórios, por exemplo o anel geminado e o livro atemporal. O contrato congelado do Arcanum mantém identidade, revisão, parâmetros e verificação do débito efetivo. A ponte permite esse preço final do evento, sem cobrar duas vezes. Se a reserva não paga o custo efetivo, a magia é cancelada antes do efeito; não se usa um pagamento parcial que simplesmente zere a barra.
+
+O desconto por escola do Iron's Apothic continua funcionando em magias nativas fora do contrato de pagamento congelado. Durante o contrato de um grimório, prevalece o preço já aprovado; o desconto tardio em ChangeManaEvent é suprimido para não invalidar o débito exato. Doações também não recebem esse desconto.
+
+ALTAR
+
+Mantidos: capacidade 1.600, referência de consumo 200 em oito horas (25 por hora no raio inicial 96), raio máximo 256, quatro totens por dono/dimensão. Nenhuma taxa da barreira foi rebalanceada.
+
+Mana Transfer mantém taxa de conjuração ZERO. A doação em si retira até vinte pontos por pulso nativo de dez ticks. A transação original verifica capacidade, doador, distância, linha de visão, eventos e restituição. A integração congela temporariamente a recuperação dentro dessa transação e observa os saldos efetivamente confirmados, inclusive as gravações diretas que não passam por setMana.
+
+OUTRAS FONTES
+
+Regeneração antiga do Iron, atributos de regeneração de equipamentos/árvore e aceleração de ticks do Chronomancy não se somam à taxa nova. Esses atributos legados permanecem registrados, mas deixam de acelerar a regeneração; habilidades já compradas não foram removidas ou redistribuídas. Capacidade máxima e outros atributos continuam funcionando.
+
+Glutonaria, cuja função é converter comida em mana, fica indisponível com uma mensagem explícita. Sua conversão ao terminar comida também é bloqueada para efeitos já existentes. Fome e saturação normais continuam funcionando. A ampulheta de foco não enche mais toda a reserva ao ficar parado por cinco segundos; somente essa escrita de mana foi removida, mantendo as demais funções do Chronomancy.
+
+World Stop do Chronomancy pode bloquear ganhos de mana fora de uma ilha de tempo. Esse efeito especial existente continua sendo respeitado por ChangeManaEvent; não é tratado como taxa normal. A restauração instantânea mantém o contexto próprio desse mod. Ganhos explícitos por comando, restituições e transferências não recebem um redutor genérico. O anel prismático continua pagando cinquenta pontos para trocar escola. A mana de criaturas não é alterada.
+
+Morte e revive usam os eventos e valores originais: o perfil instalado define manaSpawnPercent=0. Uma morte cancelada pelo revive não aplica o reset nem muda o potencial de nascimento do Arcanum. O registro não restaura uma reserva antiga por cima da regra de respawn.
+
+PERSISTÊNCIA E LIMITES
+
+Registros próprios: <mundo>/data/aetherfall-mana/<UUID>.json. Cada transação observada é gravada por substituição atômica após forçar o arquivo temporário ao disco; a recuperação natural tem checkpoints de trinta segundos, além de login, logout e encerramento normal. Reinício/reconexão usam a mesma referência persistida, sem conceder novamente o mesmo intervalo. Um relógio que recue não concede tempo duplicado.
+
+Falha de gravação bloqueia a conta e a reconexão com um arquivo .locked. Uma falha que impeça também gravar o bloqueio encerra a instância para impedir novas transações sem registro. Não remover esse bloqueio para recuperar saldo por tentativa: restaurar um backup consistente.
+
+Não existe uma transação única de disco abrangendo simultaneamente o registro pessoal, NBT do jogador e os dados originais da barreira. O débito do doador é gravado antes do crédito ao receptor; falha conservadora pode exigir restauração. Queda de energia no meio de gravações independentes não tem garantia universal de atomicidade. Backup e reversão precisam abranger o mundo inteiro, não somente um arquivo de mana.
+
+FONTES E LICENÇAS
+
+Arcanum e Arcane Ward: fontes locais e hashes idênticos ao instalado. Skill Tree: fonte local MIT idêntica. Iron's Spells: fontes de referência e assinaturas críticas conferidas contra 3.16.3; licença permite addon dependente e restringe redistribuição de suas classes/assets.
+
+Não foram localizadas fontes Java completas de Chronomancy 1.0.3, Crystal Chronicles 0.1.4-alpha, Iron's Jewelry 2.0.2, Iron's Artifice 1.1.0, Simply Swords 1.70.2 e SomakeSpells 1.0.9-fix. A compatibilidade relevante foi examinada nos dados e no bytecode instalado. Os JARs dessas dependências não foram modificados nem incluídos no pacote distribuível.
+
+Auditorias detalhadas e resultados executados acompanham a entrega. Dumps brutos de classes e recursos de terceiros ficam apenas na área privada de inspeção. Este projeto não altera loot e não inclui corpos offline ou artefatos guardiões.

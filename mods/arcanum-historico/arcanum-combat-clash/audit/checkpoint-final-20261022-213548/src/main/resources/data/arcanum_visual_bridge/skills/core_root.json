@@ -1,0 +1,33 @@
+{
+  "id": "arcanum_visual_bridge:core_root",
+  "bonuses": [
+    {
+      "amount": 0.5,
+      "id": "arcanum_visual_bridge:core_root",
+      "operation": 0,
+      "attribute": "minecraft:generic.max_health",
+      "type": "skilltree:attribute"
+    }
+  ],
+  "requirements": [],
+  "directConnections": [
+    "arcanum_visual_bridge:core_vitality_1",
+    "arcanum_visual_bridge:core_vitality_2",
+    "arcanum_visual_bridge:core_vitality_3",
+    "arcanum_visual_bridge:core_vitality_4",
+    "arcanum_visual_bridge:core_vitality_5",
+    "arcanum_visual_bridge:defence_health_percent_1"
+  ],
+  "longConnections": [],
+  "oneWayConnections": [],
+  "tags": [],
+  "backgroundTexture": "skilltree:textures/icons/background/class.png",
+  "iconTexture": "arcanum:textures/skill_tree/icons/health.png",
+  "borderTexture": "skilltree:textures/tooltip/lesser.png",
+  "positionX": 0,
+  "positionY": 0,
+  "buttonSize": 32,
+  "titleColor": "DB8F94",
+  "isStartingPoint": true,
+  "isAlwaysStartingPoint": false
+}

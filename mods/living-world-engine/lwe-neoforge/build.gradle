@@ -54,6 +54,12 @@ neoForge {
             gameDirectory = project.file('run-swords')
             systemProperty 'neoforge.enabledGameTestNamespaces', mod_id
         }
+        // Barreira Arcana do dono (arcane-ward 0.4.0 do pack) com o Iron's: ./gradlew :lwe-neoforge:runGameTestServerWard -PlweModsDir=<pasta>
+        gameTestServerWard {
+            type = 'gameTestServer'
+            gameDirectory = project.file('run-ward')
+            systemProperty 'neoforge.enabledGameTestNamespaces', 'livingworld_ward'
+        }
         configureEach {
             systemProperty 'forge.logging.markers', 'REGISTRIES'
             logLevel = org.slf4j.event.Level.INFO
@@ -115,6 +121,12 @@ var syncIafMods = tasks.register('syncIafMods', Sync) {
     into project.file('run-iaf/mods')
 }
 tasks.matching { it.name == 'runGameTestServerIaf' }.configureEach { dependsOn syncIafMods }
+var syncWardMods = tasks.register('syncWardMods', Sync) {
+    from(configurations.magicMods)
+    from(fileTree(project.findProperty('lweModsDir') ?: 'run-ward/none') { include 'arcane-ward-*.jar' })
+    into project.file('run-ward/mods')
+}
+tasks.matching { it.name == 'runGameTestServerWard' }.configureEach { dependsOn syncWardMods }
 // Aeronautics, Simulated e o "companion" do Sable vêm dentro de outros jars (jar-in-jar): tira para fora.
 var extractCompatJars = tasks.register('extractCompatJars', Sync) {
     from(configurations.compatJars)

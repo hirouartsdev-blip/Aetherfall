@@ -1,0 +1,457 @@
+Classfile jar:file:///D:/ALTERAÇÕES%20DE%20MODS/mine%20magic/aetherfall-animation-compat/staging/emf_compat_better_combat_neoforge_1.21.1_2.1.1.jar!/strm/emfcompat/bettercombat/mixin/AttackAnimationSubStackMixin.class
+  Last modified 1 de fev. de 1980; size 4901 bytes
+  SHA-256 checksum 5e8ea9006ea08b6157f5860eb96210326d095fbdef7d7fea58c92ef75b2f3e42
+  Compiled from "AttackAnimationSubStackMixin.java"
+public class strm.emfcompat.bettercombat.mixin.AttackAnimationSubStackMixin
+  minor version: 0
+  major version: 65
+  flags: (0x0021) ACC_PUBLIC, ACC_SUPER
+  this_class: #14                         // strm/emfcompat/bettercombat/mixin/AttackAnimationSubStackMixin
+  super_class: #2                         // java/lang/Object
+  interfaces: 0, fields: 2, methods: 5, attributes: 4
+Constant pool:
+    #1 = Methodref          #2.#3         // java/lang/Object."<init>":()V
+    #2 = Class              #4            // java/lang/Object
+    #3 = NameAndType        #5:#6         // "<init>":()V
+    #4 = Utf8               java/lang/Object
+    #5 = Utf8               <init>
+    #6 = Utf8               ()V
+    #7 = Methodref          #8.#9         // strm/emfcompat/bettercombat/EMFCompatBetterCombatMod.isEnabled:()Z
+    #8 = Class              #10           // strm/emfcompat/bettercombat/EMFCompatBetterCombatMod
+    #9 = NameAndType        #11:#12       // isEnabled:()Z
+   #10 = Utf8               strm/emfcompat/bettercombat/EMFCompatBetterCombatMod
+   #11 = Utf8               isEnabled
+   #12 = Utf8               ()Z
+   #13 = Methodref          #14.#15       // strm/emfcompat/bettercombat/mixin/AttackAnimationSubStackMixin.getAdjustmentSource:(Ldev/kosmx/playerAnim/api/layered/modifier/AdjustmentModifier;)Ljava/util/function/Function;
+   #14 = Class              #16           // strm/emfcompat/bettercombat/mixin/AttackAnimationSubStackMixin
+   #15 = NameAndType        #17:#18       // getAdjustmentSource:(Ldev/kosmx/playerAnim/api/layered/modifier/AdjustmentModifier;)Ljava/util/function/Function;
+   #16 = Utf8               strm/emfcompat/bettercombat/mixin/AttackAnimationSubStackMixin
+   #17 = Utf8               getAdjustmentSource
+   #18 = Utf8               (Ldev/kosmx/playerAnim/api/layered/modifier/AdjustmentModifier;)Ljava/util/function/Function;
+   #19 = Class              #20           // dev/kosmx/playerAnim/api/layered/modifier/AdjustmentModifier
+   #20 = Utf8               dev/kosmx/playerAnim/api/layered/modifier/AdjustmentModifier
+   #21 = InvokeDynamic      #0:#22        // #0:apply:(Ljava/util/function/Function;)Ljava/util/function/Function;
+   #22 = NameAndType        #23:#24       // apply:(Ljava/util/function/Function;)Ljava/util/function/Function;
+   #23 = Utf8               apply
+   #24 = Utf8               (Ljava/util/function/Function;)Ljava/util/function/Function;
+   #25 = Methodref          #19.#26       // dev/kosmx/playerAnim/api/layered/modifier/AdjustmentModifier."<init>":(Ljava/util/function/Function;)V
+   #26 = NameAndType        #5:#27        // "<init>":(Ljava/util/function/Function;)V
+   #27 = Utf8               (Ljava/util/function/Function;)V
+   #28 = Fieldref           #14.#29       // strm/emfcompat/bettercombat/mixin/AttackAnimationSubStackMixin.ADJUSTMENT_SOURCE_FIELD:Ljava/lang/reflect/Field;
+   #29 = NameAndType        #30:#31       // ADJUSTMENT_SOURCE_FIELD:Ljava/lang/reflect/Field;
+   #30 = Utf8               ADJUSTMENT_SOURCE_FIELD
+   #31 = Utf8               Ljava/lang/reflect/Field;
+   #32 = Methodref          #33.#34       // java/lang/reflect/Field.get:(Ljava/lang/Object;)Ljava/lang/Object;
+   #33 = Class              #35           // java/lang/reflect/Field
+   #34 = NameAndType        #36:#37       // get:(Ljava/lang/Object;)Ljava/lang/Object;
+   #35 = Utf8               java/lang/reflect/Field
+   #36 = Utf8               get
+   #37 = Utf8               (Ljava/lang/Object;)Ljava/lang/Object;
+   #38 = Class              #39           // java/util/function/Function
+   #39 = Utf8               java/util/function/Function
+   #40 = Class              #41           // java/lang/IllegalAccessException
+   #41 = Utf8               java/lang/IllegalAccessException
+   #42 = InterfaceMethodref #38.#43       // java/util/function/Function.apply:(Ljava/lang/Object;)Ljava/lang/Object;
+   #43 = NameAndType        #23:#37       // apply:(Ljava/lang/Object;)Ljava/lang/Object;
+   #44 = Class              #45           // java/util/Optional
+   #45 = Utf8               java/util/Optional
+   #46 = Methodref          #44.#47       // java/util/Optional.isEmpty:()Z
+   #47 = NameAndType        #48:#12       // isEmpty:()Z
+   #48 = Utf8               isEmpty
+   #49 = String             #50           // body
+   #50 = Utf8               body
+   #51 = Methodref          #52.#53       // java/lang/String.equals:(Ljava/lang/Object;)Z
+   #52 = Class              #54           // java/lang/String
+   #53 = NameAndType        #55:#56       // equals:(Ljava/lang/Object;)Z
+   #54 = Utf8               java/lang/String
+   #55 = Utf8               equals
+   #56 = Utf8               (Ljava/lang/Object;)Z
+   #57 = Methodref          #58.#59       // dev/kosmx/playerAnim/api/firstPerson/FirstPersonMode.isFirstPersonPass:()Z
+   #58 = Class              #60           // dev/kosmx/playerAnim/api/firstPerson/FirstPersonMode
+   #59 = NameAndType        #61:#12       // isFirstPersonPass:()Z
+   #60 = Utf8               dev/kosmx/playerAnim/api/firstPerson/FirstPersonMode
+   #61 = Utf8               isFirstPersonPass
+   #62 = Methodref          #44.#63       // java/util/Optional.get:()Ljava/lang/Object;
+   #63 = NameAndType        #36:#64       // get:()Ljava/lang/Object;
+   #64 = Utf8               ()Ljava/lang/Object;
+   #65 = Class              #66           // dev/kosmx/playerAnim/api/layered/modifier/AdjustmentModifier$PartModifier
+   #66 = Utf8               dev/kosmx/playerAnim/api/layered/modifier/AdjustmentModifier$PartModifier
+   #67 = Methodref          #65.#68       // dev/kosmx/playerAnim/api/layered/modifier/AdjustmentModifier$PartModifier.rotation:()Ldev/kosmx/playerAnim/core/util/Vec3f;
+   #68 = NameAndType        #69:#70       // rotation:()Ldev/kosmx/playerAnim/core/util/Vec3f;
+   #69 = Utf8               rotation
+   #70 = Utf8               ()Ldev/kosmx/playerAnim/core/util/Vec3f;
+   #71 = Class              #72           // dev/kosmx/playerAnim/core/util/Vec3f
+   #72 = Utf8               dev/kosmx/playerAnim/core/util/Vec3f
+   #73 = Methodref          #71.#74       // dev/kosmx/playerAnim/core/util/Vec3f.getX:()Ljava/lang/Number;
+   #74 = NameAndType        #75:#76       // getX:()Ljava/lang/Number;
+   #75 = Utf8               getX
+   #76 = Utf8               ()Ljava/lang/Number;
+   #77 = Class              #78           // java/lang/Float
+   #78 = Utf8               java/lang/Float
+   #79 = Methodref          #77.#80       // java/lang/Float.floatValue:()F
+   #80 = NameAndType        #81:#82       // floatValue:()F
+   #81 = Utf8               floatValue
+   #82 = Utf8               ()F
+   #83 = Float              0.06666667f
+   #84 = Methodref          #71.#85       // dev/kosmx/playerAnim/core/util/Vec3f.getY:()Ljava/lang/Number;
+   #85 = NameAndType        #86:#76       // getY:()Ljava/lang/Number;
+   #86 = Utf8               getY
+   #87 = Methodref          #71.#88       // dev/kosmx/playerAnim/core/util/Vec3f.getZ:()Ljava/lang/Number;
+   #88 = NameAndType        #89:#76       // getZ:()Ljava/lang/Number;
+   #89 = Utf8               getZ
+   #90 = Methodref          #71.#91       // dev/kosmx/playerAnim/core/util/Vec3f."<init>":(FFF)V
+   #91 = NameAndType        #5:#92        // "<init>":(FFF)V
+   #92 = Utf8               (FFF)V
+   #93 = Methodref          #65.#94       // dev/kosmx/playerAnim/api/layered/modifier/AdjustmentModifier$PartModifier.scale:()Ldev/kosmx/playerAnim/core/util/Vec3f;
+   #94 = NameAndType        #95:#70       // scale:()Ldev/kosmx/playerAnim/core/util/Vec3f;
+   #95 = Utf8               scale
+   #96 = Methodref          #65.#97       // dev/kosmx/playerAnim/api/layered/modifier/AdjustmentModifier$PartModifier.offset:()Ldev/kosmx/playerAnim/core/util/Vec3f;
+   #97 = NameAndType        #98:#70       // offset:()Ldev/kosmx/playerAnim/core/util/Vec3f;
+   #98 = Utf8               offset
+   #99 = Methodref          #65.#100      // dev/kosmx/playerAnim/api/layered/modifier/AdjustmentModifier$PartModifier."<init>":(Ldev/kosmx/playerAnim/core/util/Vec3f;Ldev/kosmx/playerAnim/core/util/Vec3f;Ldev/kosmx/playerAnim/core/util/Vec3f;)V
+  #100 = NameAndType        #5:#101       // "<init>":(Ldev/kosmx/playerAnim/core/util/Vec3f;Ldev/kosmx/playerAnim/core/util/Vec3f;Ldev/kosmx/playerAnim/core/util/Vec3f;)V
+  #101 = Utf8               (Ldev/kosmx/playerAnim/core/util/Vec3f;Ldev/kosmx/playerAnim/core/util/Vec3f;Ldev/kosmx/playerAnim/core/util/Vec3f;)V
+  #102 = Methodref          #44.#103      // java/util/Optional.of:(Ljava/lang/Object;)Ljava/util/Optional;
+  #103 = NameAndType        #104:#105     // of:(Ljava/lang/Object;)Ljava/util/Optional;
+  #104 = Utf8               of
+  #105 = Utf8               (Ljava/lang/Object;)Ljava/util/Optional;
+  #106 = String             #107          // source
+  #107 = Utf8               source
+  #108 = Methodref          #109.#110     // java/lang/Class.getDeclaredField:(Ljava/lang/String;)Ljava/lang/reflect/Field;
+  #109 = Class              #111          // java/lang/Class
+  #110 = NameAndType        #112:#113     // getDeclaredField:(Ljava/lang/String;)Ljava/lang/reflect/Field;
+  #111 = Utf8               java/lang/Class
+  #112 = Utf8               getDeclaredField
+  #113 = Utf8               (Ljava/lang/String;)Ljava/lang/reflect/Field;
+  #114 = Methodref          #33.#115      // java/lang/reflect/Field.setAccessible:(Z)V
+  #115 = NameAndType        #116:#117     // setAccessible:(Z)V
+  #116 = Utf8               setAccessible
+  #117 = Utf8               (Z)V
+  #118 = Class              #119          // java/lang/NoSuchFieldException
+  #119 = Utf8               java/lang/NoSuchFieldException
+  #120 = Utf8               BODY_PITCH_FACTOR
+  #121 = Utf8               F
+  #122 = Utf8               ConstantValue
+  #123 = Utf8               Code
+  #124 = Utf8               LineNumberTable
+  #125 = Utf8               LocalVariableTable
+  #126 = Utf8               this
+  #127 = Utf8               Lstrm/emfcompat/bettercombat/mixin/AttackAnimationSubStackMixin;
+  #128 = Utf8               emfcompat$reduceGlobalAttackAdjustment
+  #129 = Utf8               (Ldev/kosmx/playerAnim/api/layered/modifier/AdjustmentModifier;)Ldev/kosmx/playerAnim/api/layered/modifier/AdjustmentModifier;
+  #130 = Utf8               original
+  #131 = Utf8               Ldev/kosmx/playerAnim/api/layered/modifier/AdjustmentModifier;
+  #132 = Utf8               Ljava/util/function/Function;
+  #133 = Utf8               LocalVariableTypeTable
+  #134 = Utf8               Ljava/util/function/Function<Ljava/lang/String;Ljava/util/Optional<Ldev/kosmx/playerAnim/api/layered/modifier/AdjustmentModifier$PartModifier;>;>;
+  #135 = Utf8               StackMapTable
+  #136 = Utf8               RuntimeVisibleAnnotations
+  #137 = Utf8               Lorg/spongepowered/asm/mixin/injection/ModifyVariable;
+  #138 = Utf8               method
+  #139 = Utf8               at
+  #140 = Utf8               Lorg/spongepowered/asm/mixin/injection/At;
+  #141 = Utf8               value
+  #142 = Utf8               HEAD
+  #143 = Utf8               argsOnly
+  #144 = Integer            1
+  #145 = Utf8               e
+  #146 = Utf8               Ljava/lang/IllegalAccessException;
+  #147 = Utf8               modifier
+  #148 = Utf8               Signature
+  #149 = Utf8               (Ldev/kosmx/playerAnim/api/layered/modifier/AdjustmentModifier;)Ljava/util/function/Function<Ljava/lang/String;Ljava/util/Optional<Ldev/kosmx/playerAnim/api/layered/modifier/AdjustmentModifier$PartModifier;>;>;
+  #150 = Utf8               lambda$emfcompat$reduceGlobalAttackAdjustment$0
+  #151 = Utf8               (Ljava/util/function/Function;Ljava/lang/String;)Ljava/util/Optional;
+  #152 = Utf8               partName
+  #153 = Utf8               Ljava/lang/String;
+  #154 = Utf8               result
+  #155 = Utf8               Ljava/util/Optional;
+  #156 = Utf8               Ldev/kosmx/playerAnim/api/layered/modifier/AdjustmentModifier$PartModifier;
+  #157 = Utf8               Ldev/kosmx/playerAnim/core/util/Vec3f;
+  #158 = Utf8               reducedRotation
+  #159 = Utf8               Ljava/util/Optional<Ldev/kosmx/playerAnim/api/layered/modifier/AdjustmentModifier$PartModifier;>;
+  #160 = Utf8               <clinit>
+  #161 = Utf8               field
+  #162 = Utf8               Ljava/lang/NoSuchFieldException;
+  #163 = Utf8               SourceFile
+  #164 = Utf8               AttackAnimationSubStackMixin.java
+  #165 = Utf8               RuntimeInvisibleAnnotations
+  #166 = Utf8               Lorg/spongepowered/asm/mixin/Mixin;
+  #167 = Utf8               Lnet/bettercombat/client/animation/AttackAnimationSubStack;
+  #168 = Utf8               BootstrapMethods
+  #169 = MethodType         #37           //  (Ljava/lang/Object;)Ljava/lang/Object;
+  #170 = MethodHandle       6:#171        // REF_invokeStatic strm/emfcompat/bettercombat/mixin/AttackAnimationSubStackMixin.lambda$emfcompat$reduceGlobalAttackAdjustment$0:(Ljava/util/function/Function;Ljava/lang/String;)Ljava/util/Optional;
+  #171 = Methodref          #14.#172      // strm/emfcompat/bettercombat/mixin/AttackAnimationSubStackMixin.lambda$emfcompat$reduceGlobalAttackAdjustment$0:(Ljava/util/function/Function;Ljava/lang/String;)Ljava/util/Optional;
+  #172 = NameAndType        #150:#151     // lambda$emfcompat$reduceGlobalAttackAdjustment$0:(Ljava/util/function/Function;Ljava/lang/String;)Ljava/util/Optional;
+  #173 = MethodType         #174          //  (Ljava/lang/String;)Ljava/util/Optional;
+  #174 = Utf8               (Ljava/lang/String;)Ljava/util/Optional;
+  #175 = MethodHandle       6:#176        // REF_invokeStatic java/lang/invoke/LambdaMetafactory.metafactory:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;
+  #176 = Methodref          #177.#178     // java/lang/invoke/LambdaMetafactory.metafactory:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;
+  #177 = Class              #179          // java/lang/invoke/LambdaMetafactory
+  #178 = NameAndType        #180:#181     // metafactory:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;
+  #179 = Utf8               java/lang/invoke/LambdaMetafactory
+  #180 = Utf8               metafactory
+  #181 = Utf8               (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;
+  #182 = Utf8               InnerClasses
+  #183 = Utf8               PartModifier
+  #184 = Class              #185          // java/lang/invoke/MethodHandles$Lookup
+  #185 = Utf8               java/lang/invoke/MethodHandles$Lookup
+  #186 = Class              #187          // java/lang/invoke/MethodHandles
+  #187 = Utf8               java/lang/invoke/MethodHandles
+  #188 = Utf8               Lookup
+{
+  private static final float BODY_PITCH_FACTOR;
+    descriptor: F
+    flags: (0x001a) ACC_PRIVATE, ACC_STATIC, ACC_FINAL
+    ConstantValue: float 0.06666667f
+
+  private static final java.lang.reflect.Field ADJUSTMENT_SOURCE_FIELD;
+    descriptor: Ljava/lang/reflect/Field;
+    flags: (0x001a) ACC_PRIVATE, ACC_STATIC, ACC_FINAL
+
+  public strm.emfcompat.bettercombat.mixin.AttackAnimationSubStackMixin();
+    descriptor: ()V
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=1, locals=1, args_size=1
+         0: aload_0
+         1: invokespecial #1                  // Method java/lang/Object."<init>":()V
+         4: return
+      LineNumberTable:
+        line 29: 0
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0       5     0  this   Lstrm/emfcompat/bettercombat/mixin/AttackAnimationSubStackMixin;
+
+  private static dev.kosmx.playerAnim.api.layered.modifier.AdjustmentModifier emfcompat$reduceGlobalAttackAdjustment(dev.kosmx.playerAnim.api.layered.modifier.AdjustmentModifier);
+    descriptor: (Ldev/kosmx/playerAnim/api/layered/modifier/AdjustmentModifier;)Ldev/kosmx/playerAnim/api/layered/modifier/AdjustmentModifier;
+    flags: (0x000a) ACC_PRIVATE, ACC_STATIC
+    Code:
+      stack=3, locals=2, args_size=1
+         0: invokestatic  #7                  // Method strm/emfcompat/bettercombat/EMFCompatBetterCombatMod.isEnabled:()Z
+         3: ifne          8
+         6: aload_0
+         7: areturn
+         8: aload_0
+         9: invokestatic  #13                 // Method getAdjustmentSource:(Ldev/kosmx/playerAnim/api/layered/modifier/AdjustmentModifier;)Ljava/util/function/Function;
+        12: astore_1
+        13: aload_1
+        14: ifnonnull     19
+        17: aload_0
+        18: areturn
+        19: new           #19                 // class dev/kosmx/playerAnim/api/layered/modifier/AdjustmentModifier
+        22: dup
+        23: aload_1
+        24: invokedynamic #21,  0             // InvokeDynamic #0:apply:(Ljava/util/function/Function;)Ljava/util/function/Function;
+        29: invokespecial #25                 // Method dev/kosmx/playerAnim/api/layered/modifier/AdjustmentModifier."<init>":(Ljava/util/function/Function;)V
+        32: areturn
+      LineNumberTable:
+        line 52: 0
+        line 53: 6
+        line 55: 8
+        line 56: 13
+        line 57: 17
+        line 60: 19
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      33     0 original   Ldev/kosmx/playerAnim/api/layered/modifier/AdjustmentModifier;
+           13      20     1 source   Ljava/util/function/Function;
+      LocalVariableTypeTable:
+        Start  Length  Slot  Name   Signature
+           13      20     1 source   Ljava/util/function/Function<Ljava/lang/String;Ljava/util/Optional<Ldev/kosmx/playerAnim/api/layered/modifier/AdjustmentModifier$PartModifier;>;>;
+      StackMapTable: number_of_entries = 2
+        frame_type = 8 /* same */
+        frame_type = 252 /* append */
+          offset_delta = 10
+          locals = [ class java/util/function/Function ]
+    RuntimeVisibleAnnotations:
+      0: #137(#138=[s#5],#139=@#140(#141=s#142),#143=Z#144)
+        org.spongepowered.asm.mixin.injection.ModifyVariable(
+          method=["<init>"]
+          at=@org.spongepowered.asm.mixin.injection.At(
+            value="HEAD"
+          )
+          argsOnly=true
+        )
+
+  private static java.util.function.Function<java.lang.String, java.util.Optional<dev.kosmx.playerAnim.api.layered.modifier.AdjustmentModifier$PartModifier>> getAdjustmentSource(dev.kosmx.playerAnim.api.layered.modifier.AdjustmentModifier);
+    descriptor: (Ldev/kosmx/playerAnim/api/layered/modifier/AdjustmentModifier;)Ljava/util/function/Function;
+    flags: (0x000a) ACC_PRIVATE, ACC_STATIC
+    Code:
+      stack=2, locals=2, args_size=1
+         0: getstatic     #28                 // Field ADJUSTMENT_SOURCE_FIELD:Ljava/lang/reflect/Field;
+         3: ifnonnull     8
+         6: aconst_null
+         7: areturn
+         8: getstatic     #28                 // Field ADJUSTMENT_SOURCE_FIELD:Ljava/lang/reflect/Field;
+        11: aload_0
+        12: invokevirtual #32                 // Method java/lang/reflect/Field.get:(Ljava/lang/Object;)Ljava/lang/Object;
+        15: checkcast     #38                 // class java/util/function/Function
+        18: areturn
+        19: astore_1
+        20: aconst_null
+        21: areturn
+      Exception table:
+         from    to  target type
+             8    18    19   Class java/lang/IllegalAccessException
+      LineNumberTable:
+        line 85: 0
+        line 86: 6
+        line 89: 8
+        line 90: 19
+        line 91: 20
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+           20       2     1     e   Ljava/lang/IllegalAccessException;
+            0      22     0 modifier   Ldev/kosmx/playerAnim/api/layered/modifier/AdjustmentModifier;
+      StackMapTable: number_of_entries = 2
+        frame_type = 8 /* same */
+        frame_type = 74 /* same_locals_1_stack_item */
+          stack = [ class java/lang/IllegalAccessException ]
+    Signature: #149                         // (Ldev/kosmx/playerAnim/api/layered/modifier/AdjustmentModifier;)Ljava/util/function/Function<Ljava/lang/String;Ljava/util/Optional<Ldev/kosmx/playerAnim/api/layered/modifier/AdjustmentModifier$PartModifier;>;>;
+
+  private static java.util.Optional lambda$emfcompat$reduceGlobalAttackAdjustment$0(java.util.function.Function, java.lang.String);
+    descriptor: (Ljava/util/function/Function;Ljava/lang/String;)Ljava/util/Optional;
+    flags: (0x100a) ACC_PRIVATE, ACC_STATIC, ACC_SYNTHETIC
+    Code:
+      stack=5, locals=6, args_size=2
+         0: aload_0
+         1: aload_1
+         2: invokeinterface #42,  2           // InterfaceMethod java/util/function/Function.apply:(Ljava/lang/Object;)Ljava/lang/Object;
+         7: checkcast     #44                 // class java/util/Optional
+        10: astore_2
+        11: aload_2
+        12: invokevirtual #46                 // Method java/util/Optional.isEmpty:()Z
+        15: ifne          33
+        18: ldc           #49                 // String body
+        20: aload_1
+        21: invokevirtual #51                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+        24: ifeq          33
+        27: invokestatic  #57                 // Method dev/kosmx/playerAnim/api/firstPerson/FirstPersonMode.isFirstPersonPass:()Z
+        30: ifeq          35
+        33: aload_2
+        34: areturn
+        35: aload_2
+        36: invokevirtual #62                 // Method java/util/Optional.get:()Ljava/lang/Object;
+        39: checkcast     #65                 // class dev/kosmx/playerAnim/api/layered/modifier/AdjustmentModifier$PartModifier
+        42: astore_3
+        43: aload_3
+        44: invokevirtual #67                 // Method dev/kosmx/playerAnim/api/layered/modifier/AdjustmentModifier$PartModifier.rotation:()Ldev/kosmx/playerAnim/core/util/Vec3f;
+        47: astore        4
+        49: new           #71                 // class dev/kosmx/playerAnim/core/util/Vec3f
+        52: dup
+        53: aload         4
+        55: invokevirtual #73                 // Method dev/kosmx/playerAnim/core/util/Vec3f.getX:()Ljava/lang/Number;
+        58: checkcast     #77                 // class java/lang/Float
+        61: invokevirtual #79                 // Method java/lang/Float.floatValue:()F
+        64: ldc           #83                 // float 0.06666667f
+        66: fmul
+        67: aload         4
+        69: invokevirtual #84                 // Method dev/kosmx/playerAnim/core/util/Vec3f.getY:()Ljava/lang/Number;
+        72: checkcast     #77                 // class java/lang/Float
+        75: invokevirtual #79                 // Method java/lang/Float.floatValue:()F
+        78: aload         4
+        80: invokevirtual #87                 // Method dev/kosmx/playerAnim/core/util/Vec3f.getZ:()Ljava/lang/Number;
+        83: checkcast     #77                 // class java/lang/Float
+        86: invokevirtual #79                 // Method java/lang/Float.floatValue:()F
+        89: invokespecial #90                 // Method dev/kosmx/playerAnim/core/util/Vec3f."<init>":(FFF)V
+        92: astore        5
+        94: new           #65                 // class dev/kosmx/playerAnim/api/layered/modifier/AdjustmentModifier$PartModifier
+        97: dup
+        98: aload         5
+       100: aload_3
+       101: invokevirtual #93                 // Method dev/kosmx/playerAnim/api/layered/modifier/AdjustmentModifier$PartModifier.scale:()Ldev/kosmx/playerAnim/core/util/Vec3f;
+       104: aload_3
+       105: invokevirtual #96                 // Method dev/kosmx/playerAnim/api/layered/modifier/AdjustmentModifier$PartModifier.offset:()Ldev/kosmx/playerAnim/core/util/Vec3f;
+       108: invokespecial #99                 // Method dev/kosmx/playerAnim/api/layered/modifier/AdjustmentModifier$PartModifier."<init>":(Ldev/kosmx/playerAnim/core/util/Vec3f;Ldev/kosmx/playerAnim/core/util/Vec3f;Ldev/kosmx/playerAnim/core/util/Vec3f;)V
+       111: invokestatic  #102                // Method java/util/Optional.of:(Ljava/lang/Object;)Ljava/util/Optional;
+       114: areturn
+      LineNumberTable:
+        line 61: 0
+        line 62: 11
+        line 63: 21
+        line 64: 27
+        line 65: 33
+        line 68: 35
+        line 69: 43
+        line 70: 49
+        line 71: 55
+        line 72: 69
+        line 73: 80
+        line 75: 94
+        line 77: 101
+        line 78: 105
+        line 75: 111
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0     115     0 source   Ljava/util/function/Function;
+            0     115     1 partName   Ljava/lang/String;
+           11     104     2 result   Ljava/util/Optional;
+           43      72     3 modifier   Ldev/kosmx/playerAnim/api/layered/modifier/AdjustmentModifier$PartModifier;
+           49      66     4 rotation   Ldev/kosmx/playerAnim/core/util/Vec3f;
+           94      21     5 reducedRotation   Ldev/kosmx/playerAnim/core/util/Vec3f;
+      LocalVariableTypeTable:
+        Start  Length  Slot  Name   Signature
+           11     104     2 result   Ljava/util/Optional<Ldev/kosmx/playerAnim/api/layered/modifier/AdjustmentModifier$PartModifier;>;
+      StackMapTable: number_of_entries = 2
+        frame_type = 252 /* append */
+          offset_delta = 33
+          locals = [ class java/util/Optional ]
+        frame_type = 1 /* same */
+
+  static {};
+    descriptor: ()V
+    flags: (0x0008) ACC_STATIC
+    Code:
+      stack=2, locals=2, args_size=0
+         0: ldc           #19                 // class dev/kosmx/playerAnim/api/layered/modifier/AdjustmentModifier
+         2: ldc           #106                // String source
+         4: invokevirtual #108                // Method java/lang/Class.getDeclaredField:(Ljava/lang/String;)Ljava/lang/reflect/Field;
+         7: astore_0
+         8: aload_0
+         9: iconst_1
+        10: invokevirtual #114                // Method java/lang/reflect/Field.setAccessible:(Z)V
+        13: goto          19
+        16: astore_1
+        17: aconst_null
+        18: astore_0
+        19: aload_0
+        20: putstatic     #28                 // Field ADJUSTMENT_SOURCE_FIELD:Ljava/lang/reflect/Field;
+        23: return
+      Exception table:
+         from    to  target type
+             0    13    16   Class java/lang/NoSuchFieldException
+      LineNumberTable:
+        line 38: 0
+        line 39: 8
+        line 42: 13
+        line 40: 16
+        line 41: 17
+        line 43: 19
+        line 44: 23
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            8       8     0 field   Ljava/lang/reflect/Field;
+           17       2     1     e   Ljava/lang/NoSuchFieldException;
+           19       4     0 field   Ljava/lang/reflect/Field;
+      StackMapTable: number_of_entries = 2
+        frame_type = 80 /* same_locals_1_stack_item */
+          stack = [ class java/lang/NoSuchFieldException ]
+        frame_type = 252 /* append */
+          offset_delta = 2
+          locals = [ class java/lang/reflect/Field ]
+}
+SourceFile: "AttackAnimationSubStackMixin.java"
+RuntimeInvisibleAnnotations:
+  0: #166(#141=[c#167])
+    org.spongepowered.asm.mixin.Mixin(
+      value=[class Lnet/bettercombat/client/animation/AttackAnimationSubStack;]
+    )
+BootstrapMethods:
+  0: #175 REF_invokeStatic java/lang/invoke/LambdaMetafactory.metafactory:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;
+    Method arguments:
+      #169 (Ljava/lang/Object;)Ljava/lang/Object;
+      #170 REF_invokeStatic strm/emfcompat/bettercombat/mixin/AttackAnimationSubStackMixin.lambda$emfcompat$reduceGlobalAttackAdjustment$0:(Ljava/util/function/Function;Ljava/lang/String;)Ljava/util/Optional;
+      #173 (Ljava/lang/String;)Ljava/util/Optional;
+InnerClasses:
+  public static final #183= #65 of #19;   // PartModifier=class dev/kosmx/playerAnim/api/layered/modifier/AdjustmentModifier$PartModifier of class dev/kosmx/playerAnim/api/layered/modifier/AdjustmentModifier
+  public static final #188= #184 of #186; // Lookup=class java/lang/invoke/MethodHandles$Lookup of class java/lang/invoke/MethodHandles
