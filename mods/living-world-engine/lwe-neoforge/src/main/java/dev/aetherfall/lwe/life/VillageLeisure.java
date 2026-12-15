@@ -175,6 +175,7 @@ public final class VillageLeisure {
         }
         if (MEAL_START.size() > 512) MEAL_START.clear();
         if (PLACES.size() > 256) PLACES.clear();
+        if (LAST_PARTY.size() > 256) LAST_PARTY.clear();
     }
 
     /** Saiu do lazer/refeição (foi trabalhar, dormir, fugir): levanta, larga o banco e sai da roda. */
@@ -209,6 +210,17 @@ public final class VillageLeisure {
     public static void leisure(CivilianBody body, ServerLevel level, WorldSim sim, Settlement home, Persona p, long now) {
         sweep(now);
         Places pl = places(level, home, now);
+        // Enterro (no dia da morte, todos) e luto (família e amigos, 2 dias): vão ao túmulo e ficam quietos lá.
+        Optional<BlockPos> grave = graveToVisit(sim, home, p, now);
+        if (grave.isPresent()) { visitGrave(body, level, grave.get(), p, now); return; }
+        // Festa ou feira: todos na praça, mais conversa, e alegria no ar.
+        if (sim.life().festival(home, now).isPresent() || sim.life().marketDay(home, now)) {
+            celebrate(level, home, pl, now, sim.life().festival(home, now).isPresent());
+            Circle c = CIRCLES.get(p.id()) != null ? CIRCLES.get(p.id()) : startCircle(body, level, sim, home, p, now);
+            if (c != null && chat(body, level, sim, p, c, now)) return;
+            gatherAround(body, level, home, pl, p, now, (p.id().getLeastSignificantBits() & 3) == 0);
+            return;
+        }
         Circle mine = CIRCLES.get(p.id());
         // Alguém chamou para conversar: vai (a roda manda mais que o plano do minuto).
         if (mine != null && chat(body, level, sim, p, mine, now)) return;
@@ -226,6 +238,80 @@ public final class VillageLeisure {
             case STROLL -> stroll(body, level, home, pl, p, now);
         }
     }
+
+    // ------------------------------------------------------------------ crianças, enterro, festa
+
+    /**
+     * Criança brincando: pega-pega com outra criança da vila (corre atrás, depois foge), senão corre em volta dos pais
+     * ou da fogueira. Sempre correndo, sempre perto de casa.
+     */
+    public static void play(CivilianBody body, ServerLevel level, WorldSim sim, Settlement home, Persona p, long now) {
+        sweep(now);
+        body.releaseHands(CivilianBody.HANDS_SIT);
+        body.releaseHands(CivilianBody.HANDS_TALK);
+        Places pl = places(level, home, now);
+        CivilianBody friend = null;
+        double bd = Double.MAX_VALUE;
+        for (CivilianBody b : level.getEntitiesOfClass(CivilianBody.class, body.getBoundingBox().inflate(20, 4, 20),
+                b -> b != body && b.isAlive() && b.isChild() && b.isAlly(body))) {
+            double d = b.distanceToSqr(body);
+            if (d < bd) { bd = d; friend = b; }
+        }
+        Vec3 center = gathering(home, pl);
+        if (friend != null) {
+            // Quem pega troca a cada 10 s: ora corre atrás, ora foge para longe dele.
+            boolean chasing = ((now / 200) + (p.id().getLeastSignificantBits() & 1)) % 2 == 0;
+            Vec3 to = chasing ? friend.position()
+                    : body.position().add(body.position().subtract(friend.position()).normalize().scale(6));
+            if (to.distanceToSqr(center) > 20 * 20) to = center; // não sai da vila
+            walk(body, level, to, 0.95f);
+            return;
+        }
+        if (!body.getNavigation().isInProgress()) {
+            double a = body.getRandom().nextDouble() * Math.PI * 2, r = 2 + body.getRandom().nextDouble() * 8;
+            walk(body, level, center.add(Math.cos(a) * r, 0, Math.sin(a) * r), 0.9f);
+        }
+    }
+
+    /** O túmulo que esta pessoa visita agora: o do dia (enterro, todos vão) ou o de quem ela chora (luto). */
+    static Optional<BlockPos> graveToVisit(WorldSim sim, Settlement home, Persona p, long now) {
+        var graves = sim.life().book().gravesOf(home.id());
+        dev.aetherfall.lwe.sim.life.LifeBook.Grave best = null;
+        boolean mourning = sim.life().mourning(p.id(), now);
+        for (var g : graves) {
+            if (!g.placed()) continue;
+            boolean funeral = now - g.died() < dev.aetherfall.lwe.sim.time.SimTime.TICKS_PER_DAY;
+            if (!funeral && !(mourning && now - g.died() < dev.aetherfall.lwe.sim.world.LifeService.MOURNING_DAYS
+                    * dev.aetherfall.lwe.sim.time.SimTime.TICKS_PER_DAY)) continue;
+            if (best == null || g.died() > best.died()) best = g;
+        }
+        return best == null ? Optional.empty() : Optional.of(new BlockPos(best.x(), best.y(), best.z()));
+    }
+
+    /** Em pé perto do túmulo, cabeça baixa, olhando para a lápide. Sem conversa. */
+    private static void visitGrave(CivilianBody body, ServerLevel level, BlockPos grave, Persona p, long now) {
+        body.releaseHands(CivilianBody.HANDS_SIT);
+        body.releaseHands(CivilianBody.HANDS_TALK);
+        Vec3 c = Vec3.atBottomCenterOf(grave);
+        Vec3 spot = ringSpot(level, c, p, 1.8, 3.2);
+        if (spot == null) return;
+        if (horizontalSqr(spot, body.position()) > ARRIVED) { walk(body, level, spot, 0.45f); return; }
+        body.getNavigation().stop();
+        body.getLookControl().setLookAt(c.x, c.y, c.z); // olha para baixo, para a lápide
+    }
+
+    /** Festa: bolinhas de alegria e notas no ar sobre a praça (feira é mais calma: só gente e conversa). */
+    private static void celebrate(ServerLevel level, Settlement home, Places pl, long now, boolean festival) {
+        if (!festival) return;
+        Long last = LAST_PARTY.get(home.id());
+        if (last != null && now - last < 40) return;
+        LAST_PARTY.put(home.id(), now);
+        Vec3 c = gathering(home, pl);
+        level.sendParticles(net.minecraft.core.particles.ParticleTypes.HAPPY_VILLAGER, c.x, c.y + 1.5, c.z, 8, 3, 1, 3, 0);
+        level.sendParticles(net.minecraft.core.particles.ParticleTypes.NOTE, c.x, c.y + 2.2, c.z, 3, 2, 0.5, 2, 1);
+    }
+
+    private static final Map<UUID, Long> LAST_PARTY = new HashMap<>();
 
     /** Refeição: vai até a fogueira/centro, senta (banco perto ou no chão, em roda) e come junto com os outros. */
     public static void meal(CivilianBody body, ServerLevel level, WorldSim sim, Settlement home, Persona p, long now) {

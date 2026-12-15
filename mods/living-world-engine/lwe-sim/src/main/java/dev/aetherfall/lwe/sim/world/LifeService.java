@@ -236,6 +236,7 @@ public final class LifeService {
     void leave(Persona p, Settlement from, Settlement to, long now, String why) {
         long travel = (long) Math.ceil(from.center().horizontalDistance(to.center()) / WALK_SPEED);
         sim.communities().moveOut(from, p.id());
+        p.setHome(Optional.empty()); // no caminho não mora em lugar nenhum
         book().widow(p.id());
         book().migrate(new LifeBook.Migration(p.id(), from.id(), to.id(), now, now + travel, why));
         sim.bus().publish(new SimEvents.Migrated(now, from.id(), to.id(), p.id(), why));

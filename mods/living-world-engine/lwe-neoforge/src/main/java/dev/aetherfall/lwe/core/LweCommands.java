@@ -512,6 +512,7 @@ public final class LweCommands {
                     + (s.tier().ordinal() < dev.aetherfall.lwe.sim.settlement.SettlementTier.HAMLET.ordinal() ? " (só visita a partir de Aldeia)" : "")));
         }
         src.sendSystemMessage(Component.literal("Próxima obra: " + sim.nextBuildingStatus(s)));
+        src.sendSystemMessage(Component.literal("Vida: " + String.join(" · ", sim.life().describe(s, src.getLevel().getGameTime()))));
         for (var b : s.buildings()) {
             src.sendSystemMessage(Component.literal(String.format(Locale.ROOT, "Obra %s · %s · %d/%d no papel · %d no mundo · lote %d, %s, %d%s",
                     b.plan().path(), b.stage().name().toLowerCase(Locale.ROOT), b.done(), b.steps(), b.placed(), b.x(),

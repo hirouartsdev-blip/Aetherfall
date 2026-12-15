@@ -49,6 +49,22 @@ final class VillagerPlayerModel extends PlayerModel<CivilianBody> {
             leftArm.xRot = -40 * d;
             rightArm.yRot = -30 * d;
             leftArm.yRot = 30 * d;
+        } else if (hands == CivilianBody.HANDS_SIT && limbAmount < 0.05f) {
+            // Sentado no banco ou no chão (lazer da vila): pernas para a frente, mãos nas coxas; come sentado também.
+            rightLeg.xRot = -86 * d;
+            leftLeg.xRot = -86 * d;
+            rightLeg.yRot = 9 * d;
+            leftLeg.yRot = -9 * d;
+            rightArm.xRot = (e.isEating() ? -95 + 8 * Mth.sin(age * 0.5f) : -32) * d;
+            rightArm.yRot = (e.isEating() ? -25 : 0) * d;
+            leftArm.xRot = -32 * d;
+        } else if (hands == CivilianBody.HANDS_TALK) {
+            // Conversa: a mão direita gesticula, a cabeça acompanha.
+            float t = age * 0.25f;
+            rightArm.xRot = (-35 - 15 * Mth.sin(t)) * d;
+            rightArm.yRot = (-10 + 12 * Mth.sin(t * 0.7f)) * d;
+            rightArm.zRot = 8 * d;
+            head.xRot += 3 * Mth.sin(t * 1.5f) * d;
         } else if (e.isEating()) {
             rightArm.xRot = (-95 + 8 * Mth.sin(age * 0.5f)) * d;
             rightArm.yRot = -25 * d;

@@ -82,6 +82,18 @@ public class RoutineStep extends ExtendedBehaviour<CivilianBody> {
             expedition(body, level, sim, expedition.get(), gameTime);
             return;
         }
+        // De mudança (fome ou refúgio): vai andando até a vila nova, em etapas, pelo chão (item 2.4).
+        var moving = sim.life().destination(p.id());
+        if (moving.isPresent()) {
+            body.setActivity(Activity.WORK);
+            dev.aetherfall.lwe.life.VillageLeisure.leave(body);
+            if (body.getTarget() != null) return;
+            Vec3 to = new Vec3(moving.get().x(), moving.get().y(), moving.get().z());
+            Vec3 d = to.subtract(body.position());
+            double len = Math.sqrt(d.x * d.x + d.z * d.z);
+            walk(body, level, len <= 24 ? to : body.position().add(d.x / len * 24, 0, d.z / len * 24), 0.75f);
+            return;
+        }
         Activity activity = sim.activityOf(p, gameTime);
         Optional<Settlement> home = sim.homeOf(p);
         // Alerta do vigia com a ameaça perto da vila: quem não luta corre para casa (para a cama, como de noite).
@@ -151,7 +163,8 @@ public class RoutineStep extends ExtendedBehaviour<CivilianBody> {
             }
             case LEISURE -> {
                 // Folga de verdade (bug 18-1 e item 2.2): passear, sentar no banco, conversar em roda, ficar no fogo.
-                if (home.isPresent()) dev.aetherfall.lwe.life.VillageLeisure.leisure(body, level, sim, home.get(), p, gameTime);
+                if (home.isPresent() && body.isChild()) dev.aetherfall.lwe.life.VillageLeisure.play(body, level, sim, home.get(), p, gameTime);
+                else if (home.isPresent()) dev.aetherfall.lwe.life.VillageLeisure.leisure(body, level, sim, home.get(), p, gameTime);
                 else if (body.getRandom().nextBoolean()) walk(body, level, random(body, anchor, radius * 0.5), 0.5f);
             }
         }

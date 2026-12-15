@@ -73,6 +73,12 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
     public static final byte HANDS_REST = 7;
     /** Lazer da vila ({@link dev.aetherfall.lwe.life.VillageLeisure}): sentado (banco, escada ou no chão) e conversando. */
     public static final byte HANDS_SIT = 20, HANDS_TALK = 21;
+    /** Criança da vila (item 2.2): o corpo aparece menor e brinca em vez de trabalhar. */
+    private static final EntityDataAccessor<Boolean> CHILD = SynchedEntityData.defineId(CivilianBody.class, EntityDataSerializers.BOOLEAN);
+
+    public boolean isChild() {
+        return entityData.get(CHILD);
+    }
     /** Vigia: luneta e arma de longe. */
     public final LookoutArcher.State archer = new LookoutArcher.State();
     /** Mago em luta (ver {@link dev.aetherfall.lwe.magic.MageCombat}). */
@@ -168,6 +174,7 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
     protected void defineSynchedData(SynchedEntityData.Builder builder) {
         super.defineSynchedData(builder);
         builder.define(ACTIVITY, (byte) -1);
+        builder.define(CHILD, false);
         builder.define(EATING, false);
         builder.define(ON_ROPE, false);
         builder.define(HANDS, (byte) 0);
@@ -400,6 +407,7 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
             else if (pose.equals("SIT")) busyHands(HANDS_SIT, Integer.MAX_VALUE);
             else if (pose.equals("SIT_EAT")) { busyHands(HANDS_SIT, Integer.MAX_VALUE); startEating(Integer.MAX_VALUE); }
             else if (pose.equals("TALK")) busyHands(HANDS_TALK, Integer.MAX_VALUE);
+            if (tag.getBoolean("LweChild")) entityData.set(CHILD, true); // prévia: corpo de criança
             else for (Activity a : Activity.values()) if (a.name().equals(pose)) setActivity(a);
         }
     }
@@ -767,8 +775,11 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
         // Fora de luta, sara meio coração a cada 10 segundos (o mob comum não sara sozinho).
         if (tickCount % 200 == 0 && getHealth() < getMaxHealth() && getLastHurtByMobTimestamp() + 200 < tickCount
                 && getTarget() == null) heal(1f);
-        if (tickCount % 100 == 7 && level() instanceof net.minecraft.server.level.ServerLevel sl)
+        if (tickCount % 100 == 7 && level() instanceof net.minecraft.server.level.ServerLevel sl) {
             dev.aetherfall.lwe.life.IdleWatch.sample(this, sl.getGameTime());
+            boolean child = sim().flatMap(w -> persona().map(p -> w.life().isChild(p, sl.getGameTime()))).orElse(false);
+            if (child != isChild()) entityData.set(CHILD, child);
+        }
         if (dutyPost != null) {
             tickDuty();
             return;
