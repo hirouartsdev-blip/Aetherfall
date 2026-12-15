@@ -76,7 +76,21 @@ final class ShipDirector {
         boolean armed = (ship.paper ? ship.paperGuns > 0 : !ship.cannons.isEmpty()) && ship.ammo > 0;
         boolean rope = ship.paper ? ship.paperRope : ship.winch != null && ship.hook != null;
         ShipMission m = null;
-        if (armed && !enemies.isEmpty() && level.random.nextFloat() < militarism) {
+        // Dia de feira numa vila amiga (de manhã, antes das 15h): uma nave mercante vai vender lá e passa a tarde.
+        Settlement fair = fairToday(level, sim, friends, now);
+        if (fair != null && level.random.nextFloat() < 0.8f) {
+            m = new ShipMission(ShipMission.Kind.TRADE);
+            m.stops.add(over(level, home, 0));
+            m.stops.add(over(level, fair, 0));
+            m.cargo = ShipTrade.STOCK;
+            m.leg = 1;
+            long dayTime = Math.floorMod(level.getDayTime(), 24000L);
+            m.fairUntil = now + Math.max(0, FAIR_END - dayTime);
+            FAIR_SENT.put(fair.id(), dev.aetherfall.lwe.sim.time.SimTime.day(now));
+            LivingWorld.LOG.info("Living World: nave {} ({}) sai de {} para a feira de {}", ship.id, f.get(), home.name(), fair.name());
+            ShipNews.tell(dev.aetherfall.lwe.sim.chronicle.NewsKind.TRADE_ROUTE, fair.id(),
+                    "Uma nave mercante de " + home.name() + " está a caminho da feira de " + fair.name() + ".");
+        } else if (armed && !enemies.isEmpty() && level.random.nextFloat() < militarism) {
             Settlement t = enemies.get(0);
             m = new ShipMission(ShipMission.Kind.RAID);
             RAIDED.put(t.id(), now + RAID_REST);
@@ -119,6 +133,21 @@ final class ShipDirector {
         ship.target = m.stops.get(m.leg);
         ship.manualHelm = Float.NaN;
         AeroShips.dirty();
+    }
+
+    /** Fim da feira: 21h (tempo do dia do Minecraft; 0 = 6h). Depois das 15h (9000) a nave já não sai para ela. */
+    static final long FAIR_END = 15000, FAIR_LAST_DEPARTURE = 9000;
+    /** Vila que já recebeu uma nave mercante na feira de hoje (vila → dia). Não é salvo. */
+    static final java.util.Map<UUID, Long> FAIR_SENT = new java.util.HashMap<>();
+
+    /** A vila amiga mais perto com feira hoje que ainda não tem nave mercante a caminho; null se nenhuma. */
+    @javax.annotation.Nullable
+    static Settlement fairToday(ServerLevel level, WorldSim sim, List<Settlement> friends, long now) {
+        if (Math.floorMod(level.getDayTime(), 24000L) >= FAIR_LAST_DEPARTURE) return null;
+        long day = dev.aetherfall.lwe.sim.time.SimTime.day(now);
+        for (Settlement s : friends) // já em ordem de distância
+            if (sim.life().marketDay(s, now) && FAIR_SENT.getOrDefault(s.id(), -1L) != day) return s;
+        return null;
     }
 
     /** Ponto sobre o centro da vila, {@code above} blocos acima do chão. */
