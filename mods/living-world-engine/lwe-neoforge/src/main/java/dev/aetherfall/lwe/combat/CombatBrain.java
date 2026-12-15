@@ -28,11 +28,38 @@ public final class CombatBrain {
         }
         ShieldReflex.tick(b, st);
         SquadArcher.tick(b, st, level);
+        long now = level.getGameTime();
+        if (b.getTarget() != null && b.getTarget().isAlive()) st.battleUntil = now + 400;
+        else if (b.tickCount % 20 == 11 && now < st.battleUntil && b.isFighter() && !b.retreating()) mopUp(b, level);
+        if (now >= st.battleUntil) st.flankDone = false;
         var style = CombatRoles.style(b);
         if (style == CombatStyle.SWARM) Brawlers.goblin(b, st, level);
         else if (style == CombatStyle.BRUTE) Brawlers.ogre(b, st, level);
         if (b.tickCount % 10 == 3 && b.getTarget() != null) dev.aetherfall.lwe.compat.SimplySwordsCompat.tick(b, level);
         if (st.slot != null && !st.inFormation(level.getGameTime())) st.clearOrder();
+    }
+
+    /**
+     * Acabou o inimigo da frente, mas a batalha não: vai atrás do inimigo mais perto que ainda está de pé (até 40
+     * blocos), como os arqueiros no morro. Ninguém vai embora com inimigo à vista.
+     */
+    static void mopUp(CivilianBody b, ServerLevel level) {
+        LivingEntity best = null;
+        double bestD = 40 * 40;
+        for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, b.getBoundingBox().inflate(40, 12, 40),
+                e -> e != b && e.isAlive() && b.isThreat(e))) {
+            double d = e.distanceToSqr(b);
+            if (d < bestD) {
+                bestD = d;
+                best = e;
+            }
+        }
+        if (best != null) b.engage(best);
+    }
+
+    /** Lutou há pouco: o alvo vale até 40 blocos (não larga o arqueiro no morro). */
+    public static boolean inBattle(CivilianBody b) {
+        return b.level().getGameTime() < b.combat.battleUntil;
     }
 
     /** O combate tático decide para onde este corpo anda agora (não corre direto para o alvo). */
@@ -50,6 +77,15 @@ public final class CombatBrain {
         // Atirador no alto (morro, muro) com o alvo ao alcance: fica lá em cima atirando, não desce para a formação.
         if (CombatRoles.ranged(b) && t != null && t.isAlive() && b.getY() - t.getY() >= 1.5 && b.distanceToSqr(t) < 34 * 34)
             return new double[] {b.getX(), b.getY(), b.getZ(), 0};
+        if (st.inFormation(now) && st.flank) {
+            // Indo pelo flanco: corre até o ponto de lado; chegou (ou o inimigo está colado), luta solto.
+            if (b.distanceToSqr(st.slot) < 2.5 * 2.5 || t != null && t.isAlive() && b.distanceToSqr(t) < 3.5 * 3.5) {
+                st.flankDone = true;
+                st.clearOrder();
+                return null;
+            }
+            return new double[] {st.slot.x, st.slot.y, st.slot.z, 1.3};
+        }
         if (st.inFormation(now)) {
             Vec3 s = st.slot;
             // O lugar dele na formação é lá embaixo, mas ele já está no alto: fica e atira de cima.

@@ -177,18 +177,27 @@ public final class CombatStage {
         return List.of(new Side(v, vs), new Side(p, ps));
     }
 
-    /** Bando Goblin (6 guerreiros) e um Ogro contra 4 guardas Villager. */
+    /**
+     * Ataque Goblin: 8 Goblins em bando e 2 Ogros contra 6 guardas Villager de escudo e 2 arqueiros num morro. Os
+     * Goblins e Ogros não fazem formação (enxame e investida); os Villagers fazem.
+     */
     public static List<Side> goblinRaid(ServerLevel level, Vec3 center) {
         long now = level.getGameTime();
         war(GUILD, CLAN, now);
         Settlement v = camp(level, GUILD, center.add(-40, 0, 0), "Vila da Encenação", SettlementTier.VILLAGE);
         Settlement g = camp(level, CLAN, center.add(40, 0, 0), "Toca da Encenação", SettlementTier.VILLAGE);
         List<CivilianBody> vs = new ArrayList<>(), gs = new ArrayList<>();
-        for (int i = 0; i < 4; i++)
-            vs.add(fighter(level, v, Key.lwe("villager"), "guard", ground(level, center.x - 6, center.z + (i - 1.5) * 2), 4, false));
         for (int i = 0; i < 6; i++)
-            gs.add(fighter(level, g, Key.lwe("goblin"), "warrior", ground(level, center.x + 6 + (i % 3), center.z + (i / 3 - 0.5) * 3), 0));
-        gs.add(fighter(level, g, Key.lwe("ogre"), "warrior", ground(level, center.x + 10, center.z), 4));
+            vs.add(fighter(level, v, Key.lwe("villager"), "guard", ground(level, center.x - 10 - (i / 3) * 2, center.z + (i % 3 - 1) * 2.5),
+                    i == 0 ? 5 : 0, false));
+        hill(level, center.x - 17, center.z, -1);
+        for (int i = 0; i < 2; i++)
+            vs.add(fighter(level, v, Key.lwe("villager"), "guard", ground(level, center.x - 17.5, center.z + (i - 0.5) * 3), 0, true));
+        for (int i = 0; i < 8; i++)
+            gs.add(fighter(level, g, Key.lwe("goblin"), "warrior", ground(level, center.x + 10 + (i % 4), center.z + (i / 4 - 0.5) * 3 + (i % 2)), 0));
+        gs.add(fighter(level, g, Key.lwe("ogre"), "warrior", ground(level, center.x + 15, center.z - 3), 4));
+        gs.add(fighter(level, g, Key.lwe("ogre"), "warrior", ground(level, center.x + 15, center.z + 3), 4));
+        hold(level, vs, gs, 60);
         return List.of(new Side(v, vs), new Side(g, gs));
     }
 

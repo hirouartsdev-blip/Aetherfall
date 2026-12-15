@@ -41,7 +41,7 @@ import java.util.WeakHashMap;
  * também não.
  */
 public final class SquadManager {
-    static final double LINK = 10, SCAN = 32;
+    static final double LINK = 10, SCAN = 40;
     static final int PERIOD = 10, ORDER_TICKS = 25;
 
     /** O que cada grupo lembra entre uma conta e outra (pelo líder). */
@@ -140,7 +140,10 @@ public final class SquadManager {
         }
         threatMean = threatMean.scale(1.0 / threats.size());
         LivingEntity isolated = isolated(threats, center);
-        var sit = new Tactics.Situation(group.size(), hp, bearings, isolated != null);
+        int rangedThreats = (int) threats.stream().filter(SquadManager::shooter).count();
+        boolean contact = false;
+        for (CivilianBody b : group) for (LivingEntity t : threats) if (!shooter(t) && t.distanceToSqr(b) < 4 * 4) contact = true;
+        var sit = new Tactics.Situation(group.size(), hp, bearings, isolated != null, rangedThreats, contact);
         Formation wanted = memo.brokenUntil > now ? Formation.NONE : Tactics.choose(style, sit);
         Formation shape = Tactics.keep(memo.shape, wanted, (int) (now - memo.since));
         if (shape != memo.shape) {
@@ -156,6 +159,8 @@ public final class SquadManager {
         // Ponto e frente da formação.
         LivingEntity focus = isolated != null ? isolated : leader.getTarget() != null && leader.getTarget().isAlive() ? leader.getTarget()
                 : nearest(threats, center);
+        // Só sobraram atiradores: o cerco vai no atirador mais perto.
+        if (shape == Formation.WEDGE && rangedThreats == threats.size()) focus = nearest(threats, center);
         Vec3 anchor = memo.anchor != null ? memo.anchor : center;
         double facing;
         switch (shape) {
@@ -168,6 +173,14 @@ public final class SquadManager {
                 facing = Math.atan2(threatMean.z - anchor.z, threatMean.x - anchor.x);
             }
             case RING -> facing = Tactics.meanBearing(bearings);
+            case TESTUDO -> {
+                // A tartaruga anda devagar, de escudos levantados, até o inimigo mais perto.
+                LivingEntity near = nearest(threats, anchor);
+                Vec3 to = near.position().subtract(anchor).multiply(1, 0, 1);
+                double d = to.length();
+                if (d > 3.0) anchor = anchor.add(to.normalize().scale(Math.min(0.35, d - 3.0)));
+                facing = Math.atan2(threatMean.z - anchor.z, threatMean.x - anchor.x);
+            }
             case WEDGE -> {
                 anchor = focus.position();
                 facing = Math.atan2(focus.getZ() - center.z, focus.getX() - center.x);
@@ -212,10 +225,48 @@ public final class SquadManager {
             release(group);
             return;
         }
+        // Flanco (Pillager em linha): os das pontas da linha dão a volta e batem de lado.
+        java.util.Set<CivilianBody> flank = new java.util.HashSet<>();
+        int melee = (int) roles.stream().filter(r -> r == Formation.Role.SHIELD || r == Formation.Role.MELEE).count();
+        int nFlank = Tactics.flankers(style, shape, melee);
+        if (nFlank > 0) {
+            double sx = -Math.sin(facing), sz = Math.cos(facing);
+            final Vec3 a0 = anchor;
+            List<CivilianBody> ends = new ArrayList<>(group.stream().filter(b -> !CombatRoles.ranged(b)).toList());
+            ends.sort(Comparator.comparingDouble(b -> -Math.abs((b.getX() - a0.x) * sx + (b.getZ() - a0.z) * sz)));
+            flank.addAll(ends.subList(0, Math.min(nFlank, ends.size())));
+        }
+        // Fogo contra fogo: metade dos atiradores mira nos atiradores do outro lado.
+        List<LivingEntity> enemyShooters = threats.stream().filter(SquadManager::shooter).toList();
+        int rangedIndex = 0;
         for (int i = 0; i < group.size(); i++) {
             CivilianBody b = group.get(i);
             CombatState st = b.combat;
             Formation.Slot s = slots.get(pick[i] < 0 ? i : pick[i]);
+            if (flank.contains(b) && !st.flankDone) {
+                // Ponto de lado e um pouco atrás do inimigo, do lado em que ele já está.
+                double sx = -Math.sin(facing), sz = Math.cos(facing), fx = Math.cos(facing), fz = Math.sin(facing);
+                double side = Math.signum((b.getX() - anchor.x) * sx + (b.getZ() - anchor.z) * sz);
+                if (side == 0) side = 1;
+                double px = threatMean.x + sx * side * 7 + fx * 2, pz = threatMean.z + sz * side * 7 + fz * 2;
+                Double y = stand(level, px, pz, b.getY());
+                if (y != null) {
+                    st.slot = new Vec3(px, y, pz);
+                    st.shape = shape;
+                    st.role = Formation.Role.MELEE;
+                    st.flank = true;
+                    st.orderUntil = now + ORDER_TICKS;
+                    continue;
+                }
+            }
+            if (flank.contains(b) && st.flankDone) {
+                // Chegou no flanco: luta solto, batendo de lado.
+                st.clearOrder();
+                LivingEntity t = nearest(threats, b.position());
+                if (b.getTarget() == null || !b.getTarget().isAlive()) b.engage(t);
+                continue;
+            }
+            st.flank = false;
             if (spots[i] == null) {
                 st.clearOrder();
             } else {
@@ -231,11 +282,22 @@ public final class SquadManager {
             Vec3 from = spots[i] != null ? spots[i] : b.position();
             LivingEntity t;
             if (shape == Formation.WEDGE && s.role() != Formation.Role.RANGED) t = focus;
-            else if (s.role() == Formation.Role.RANGED) t = nearestVisible(b, threats);
+            else if (s.role() == Formation.Role.RANGED) {
+                t = Tactics.counterBattery(rangedIndex++, enemyShooters.size()) ? nearestVisible(b, enemyShooters) : null;
+                if (t == null) t = nearestVisible(b, threats);
+            }
             else t = nearest(threats, from);
             if (t != null && t != b.getTarget() && (b.getTarget() == null || !b.getTarget().isAlive()
                     || shape == Formation.WEDGE || t.distanceToSqr(from) + 4 < b.getTarget().distanceToSqr(from))) b.engage(t);
         }
+    }
+
+    /** Inimigo que luta de longe (arco, besta, atirador do grupo, esqueleto...). */
+    static boolean shooter(LivingEntity e) {
+        if (e instanceof CivilianBody c) return CombatRoles.ranged(c) || c.isLookout();
+        if (e instanceof net.minecraft.world.entity.monster.RangedAttackMob) return true;
+        var m = e.getMainHandItem();
+        return m.getItem() instanceof net.minecraft.world.item.ProjectileWeaponItem;
     }
 
     static boolean hostileToGroup(List<CivilianBody> group, LivingEntity e) {
@@ -303,6 +365,7 @@ public final class SquadManager {
             case RING -> pillager ? "Fechem a roda!" : "Em roda! Costas com costas!";
             case WEDGE -> pillager ? "Cerquem!" : "Cerquem ele!";
             case RETREAT -> pillager ? "Recuar, protejam os feridos!" : "Recuar em ordem! Cubram os feridos!";
+            case TESTUDO -> "Tartaruga! Escudos no alto, avançar!";
             default -> "";
         };
         if (pillager) level.playSound(null, leader.getX(), leader.getY(), leader.getZ(),
@@ -338,6 +401,7 @@ public final class SquadManager {
             case RING -> "roda";
             case WEDGE -> "cerco";
             case RETREAT -> "recuo em ordem";
+            case TESTUDO -> "tartaruga de escudos";
         };
     }
 }

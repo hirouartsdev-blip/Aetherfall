@@ -198,7 +198,8 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
 
     /** Alvo que não vale manter: morto, longe, ou o NPC não luta (quem não luta foge, ver FleeDanger). */
     boolean staleTarget(LivingEntity t) {
-        double leash = dev.aetherfall.lwe.combat.CombatRoles.ranged(this) ? 34 : 24; // atirador mira de mais longe
+        // Atirador mira de mais longe; em batalha, ninguém larga o inimigo a 40 blocos (arqueiro no morro).
+        double leash = dev.aetherfall.lwe.combat.CombatBrain.inBattle(this) ? 40 : dev.aetherfall.lwe.combat.CombatRoles.ranged(this) ? 34 : 24;
         return !t.isAlive() || distanceToSqr(t) > leash * leash || !isFighter();
     }
 
@@ -1082,7 +1083,7 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
     public BrainActivityGroup<? extends CivilianBody> getFightTasks() {
         return BrainActivityGroup.fightTasks(
                 new InvalidateAttackTarget<CivilianBody>().invalidateIf((self, target) -> !target.isAlive() || self.distanceToSqr(target)
-                        > (dev.aetherfall.lwe.combat.CombatRoles.ranged(self) ? 34 * 34 : 24 * 24)),
+                        > (dev.aetherfall.lwe.combat.CombatBrain.inBattle(self) ? 40 * 40 : dev.aetherfall.lwe.combat.CombatRoles.ranged(self) ? 34 * 34 : 24 * 24)),
                 // O mago não corre para bater: fica a meia distância e lança magia (MageCombat).
                 // Combate tático: quem está em formação, o besteiro e o Goblin no enxame andam pelo TacticalMove.
                 new dev.aetherfall.lwe.combat.TacticalMove(),
