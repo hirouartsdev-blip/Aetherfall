@@ -461,16 +461,53 @@ public final class VillageLeisure {
      */
     public static boolean walk(CivilianBody body, ServerLevel level, Vec3 target, float speed) {
         Vec3 dry = dryGround(level, target);
+        Vec3 from = body.position();
         if (dry == null) {
-            Vec3 from = body.position();
+            // Ponto na água: primeiro a margem de cá, no caminho até lá.
             for (double f : new double[] {0.75, 0.5, 0.25}) {
                 dry = dryGround(level, from.add(target.subtract(from).scale(f)));
                 if (dry != null) break;
             }
         }
+        if (dry == null) dry = farShore(level, from, target);
         if (dry == null) return false;
         BrainUtils.setMemory(body, MemoryModuleType.WALK_TARGET, new WalkTarget(dry, speed, 0));
         return true;
+    }
+
+    /**
+     * Já está na água (ou o caminho todo é água): a margem do outro lado, seguindo na mesma direção, até 32 blocos além
+     * do ponto. Lá o caminho atravessa nadando, como um morador de verdade faria. Era assim que o grupo de mineração
+     * ficava boiando parado num lago no caminho da mina (rodada no pack, 2026-12-14).
+     */
+    @javax.annotation.Nullable
+    public static Vec3 farShore(ServerLevel level, Vec3 from, Vec3 target) {
+        Vec3 d = target.subtract(from);
+        double len = Math.sqrt(d.x * d.x + d.z * d.z);
+        if (len < 0.5) return null;
+        Vec3 dir = new Vec3(d.x / len, 0, d.z / len);
+        for (double step = 2; step <= 32; step += 2) {
+            Vec3 dry = dryGround(level, target.add(dir.scale(step)));
+            if (dry != null) return dry;
+        }
+        return null;
+    }
+
+    /** A margem seca mais perto de quem está na água, olhando em anéis até {@code maxRadius} blocos. */
+    @javax.annotation.Nullable
+    public static Vec3 nearestShore(ServerLevel level, Vec3 at, int maxRadius) {
+        for (int r = 4; r <= maxRadius; r += 4) {
+            Vec3 best = null;
+            double bd = Double.MAX_VALUE;
+            int n = Math.max(8, r * 2);
+            for (int i = 0; i < n; i++) {
+                double a = i * Math.PI * 2 / n;
+                Vec3 dry = dryGround(level, at.add(Math.cos(a) * r, 0, Math.sin(a) * r));
+                if (dry != null && dry.distanceToSqr(at) < bd) { bd = dry.distanceToSqr(at); best = dry; }
+            }
+            if (best != null) return best;
+        }
+        return null;
     }
 
     /**
