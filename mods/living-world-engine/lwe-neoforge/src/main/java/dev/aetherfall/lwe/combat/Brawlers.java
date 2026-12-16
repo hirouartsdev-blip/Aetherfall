@@ -64,6 +64,8 @@ public final class Brawlers {
             level.playSound(null, b.getX(), b.getY(), b.getZ(), SoundEvents.PIGLIN_RETREAT, b.getSoundSource(), 1f, 1.5f);
             level.sendParticles(ParticleTypes.SPLASH, b.getX(), b.getY() + 2.0, b.getZ(), 6, 0.2, 0.1, 0.2, 0.05);
             runAway(b, level);
+            dev.aetherfall.lwe.LivingWorld.LOG.info("Living World: {} (Goblin) foge: bando {} de {}, inimigos {}", b.getName().getString(),
+                    band.size(), st.bandPeak, enemies);
             return;
         }
         // Enxame: todos no mesmo alvo, o que mais Goblins do bando já atacam (empate: o mais ferido).

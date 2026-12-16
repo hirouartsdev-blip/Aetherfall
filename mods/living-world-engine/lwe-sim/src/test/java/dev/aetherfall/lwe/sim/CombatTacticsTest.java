@@ -77,8 +77,10 @@ class CombatTacticsTest {
     void formationsHoldForAWhileExceptForDanger() {
         assertEquals(Formation.LINE, Tactics.keep(Formation.LINE, Formation.WEDGE, 10));
         assertEquals(Formation.WEDGE, Tactics.keep(Formation.LINE, Formation.WEDGE, Tactics.HOLD_TICKS));
-        assertEquals(Formation.RING, Tactics.keep(Formation.LINE, Formation.RING, 1));
-        assertEquals(Formation.RETREAT, Tactics.keep(Formation.WEDGE, Formation.RETREAT, 1));
+        assertEquals(Formation.LINE, Tactics.keep(Formation.LINE, Formation.RING, 1), "nem a roda troca antes de 1 s");
+        assertEquals(Formation.RING, Tactics.keep(Formation.LINE, Formation.RING, Tactics.MIN_SWITCH));
+        assertEquals(Formation.RETREAT, Tactics.keep(Formation.WEDGE, Formation.RETREAT, Tactics.MIN_SWITCH));
+        assertEquals(Formation.LINE, Tactics.keep(Formation.NONE, Formation.LINE, 0), "formar do zero é na hora");
     }
 
     @Test
@@ -219,7 +221,97 @@ class CombatTacticsTest {
         // Chegou no inimigo: desfaz a tartaruga.
         var contact = new Tactics.Situation(8, 1f, b, false, 3, true);
         assertEquals(Formation.LINE, Tactics.choose(CombatStyle.DISCIPLINED, contact));
-        assertEquals(Formation.LINE, Tactics.keep(Formation.TESTUDO, Formation.LINE, 1), "tartaruga desfaz na hora do choque");
+        assertEquals(Formation.LINE, Tactics.keep(Formation.TESTUDO, Formation.LINE, Tactics.MIN_SWITCH), "tartaruga desfaz logo no choque");
+    }
+
+    /**
+     * O choque de verdade: o contato pisca (o golpe empurra o inimigo para longe e ele volta). Antes a tartaruga desfazia
+     * e voltava várias vezes; agora troca uma vez só.
+     */
+    @Test
+    void theTortoiseDoesNotFlipFlopDuringTheClash() {
+        double[] b = {0, Math.toRadians(10), Math.toRadians(20), Math.toRadians(5)};
+        Formation shape = Formation.NONE;
+        long since = 0, lastContact = 0;
+        int switches = 0;
+        for (long t = 1; t <= 1200; t += 10) {
+            // Primeiro 10 s de flechas sem contato; depois encosta e solta a cada 1,5 s (golpe e empurrão).
+            boolean touching = t > 200 && (t / 30) % 2 == 0;
+            if (touching) lastContact = t;
+            var sit = new Tactics.Situation(8, 0.9f, b, false, 3, Tactics.inContact(touching, t, lastContact));
+            Formation next = Tactics.keep(shape, Tactics.choose(CombatStyle.DISCIPLINED, sit), (int) (t - since));
+            if (next != shape) {
+                switches++;
+                shape = next;
+                since = t;
+            }
+        }
+        assertEquals(Formation.LINE, shape);
+        assertEquals(2, switches, "forma a tartaruga, troca para a parede no choque e fica");
+    }
+
+    /** Recuando, o grupo não volta para a parede só porque um ferido saiu do grupo (vida média sobe um pouco). */
+    @Test
+    void aRetreatingGroupOnlyTurnsBackWhenItReallyRecovered() {
+        double[] b = {0, Math.toRadians(15)};
+        var hurt = new Tactics.Situation(5, 0.38f, b, false, 0, true);
+        var aBitBetter = new Tactics.Situation(5, 0.45f, b, false, 0, true);
+        var recovered = new Tactics.Situation(5, 0.6f, b, false, 0, true);
+        assertEquals(Formation.RETREAT, Tactics.choose(CombatStyle.DISCIPLINED, hurt));
+        assertEquals(Formation.LINE, Tactics.choose(CombatStyle.DISCIPLINED, aBitBetter), "quem não está recuando não recua com 45%");
+        assertEquals(Formation.RETREAT, Tactics.choose(CombatStyle.DISCIPLINED, aBitBetter, Formation.RETREAT), "quem já recua continua");
+        assertEquals(Formation.LINE, Tactics.choose(CombatStyle.DISCIPLINED, recovered, Formation.RETREAT));
+        assertEquals(Formation.RETREAT, Tactics.keep(Formation.RETREAT, Formation.LINE, Tactics.HOLD_TICKS), "volta só depois de se recompor");
+        assertEquals(Formation.LINE, Tactics.keep(Formation.RETREAT, Formation.LINE, Tactics.RETREAT_HOLD));
+    }
+
+    /**
+     * Os besteiros no morro: a formação se desfaz por instantes (terreno ruim, inimigo fora de vista) e o que eles
+     * querem alterna entre roda e linha. Antes cada desfeita zerava a espera e a ordem mudava a cada 2 a 5 s.
+     */
+    @Test
+    void shortBreaksDoNotResetTheFormationClock() {
+        var clock = new dev.aetherfall.lwe.sim.combat.FormationClock();
+        int orders = 0;
+        for (long t = 0; t < 1200; t += 5) {
+            long phase = t % 50;
+            Formation wanted = phase < 10 ? Formation.NONE : (t / 50) % 2 == 0 ? Formation.LINE : Formation.RING;
+            if (wanted == Formation.NONE) {
+                clock.drop();
+                continue;
+            }
+            if (clock.step(wanted, t).changed()) orders++;
+        }
+        // 60 s de "quer roda, quer linha" alternando: a roda vale na hora (perigo), a linha só depois de 3 s na roda.
+        assertTrue(orders <= 12, "ordens demais: " + orders);
+        // Sem as desfeitas o grupo não grita a mesma ordem duas vezes seguidas.
+        var c2 = new dev.aetherfall.lwe.sim.combat.FormationClock();
+        assertTrue(c2.step(Formation.LINE, 0).changed());
+        c2.drop();
+        assertFalse(c2.step(Formation.LINE, 40).changed(), "volta à mesma formação sem nova ordem");
+        assertEquals(Formation.LINE, c2.step(Formation.WEDGE, 50).shape(), "a espera conta desde o começo da linha");
+        assertEquals(Formation.WEDGE, c2.step(Formation.WEDGE, Tactics.HOLD_TICKS).shape());
+        c2.drop();
+        assertTrue(c2.step(Formation.LINE, Tactics.HOLD_TICKS + dev.aetherfall.lwe.sim.combat.FormationClock.RESUME_TICKS + 1).changed(),
+                "depois de muito tempo desfeita, é formação nova");
+    }
+
+    @Test
+    void goingBackToTheFormationJustLeftWaits() {
+        var c = new dev.aetherfall.lwe.sim.combat.FormationClock();
+        c.step(Formation.RING, 0);
+        assertEquals(Formation.LINE, c.step(Formation.LINE, Tactics.RING_HOLD).shape());
+        assertEquals(Formation.LINE, c.step(Formation.RING, Tactics.RING_HOLD + Tactics.MIN_SWITCH).shape(),
+                "a roda que acabou de abrir não fecha de novo em 1 s");
+        assertEquals(Formation.RING, c.step(Formation.RING, Tactics.RING_HOLD + Tactics.HOLD_TICKS).shape());
+    }
+
+    @Test
+    void contactIsRememberedForAWhile() {
+        assertTrue(Tactics.inContact(true, 100, 0));
+        assertTrue(Tactics.inContact(false, 150, 100));
+        assertFalse(Tactics.inContact(false, 100 + Tactics.CONTACT_MEMORY, 100));
+        assertFalse(Tactics.inContact(false, 50, 0), "nunca encostou");
     }
 
     @Test

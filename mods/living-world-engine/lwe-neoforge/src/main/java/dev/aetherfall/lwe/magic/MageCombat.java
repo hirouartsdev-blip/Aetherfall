@@ -33,6 +33,8 @@ import java.util.UUID;
  */
 public final class MageCombat {
     static final double NEAR = 6, FAR = 14;
+    /** Até onde o mago lança no plano (a vantagem de altura aumenta). */
+    public static final double CAST_RANGE = FAR + 6;
     /** Alcance a bordo de nave: o de rodear de costado (50 blocos entre os cascos) com folga. */
     public static final double ABOARD_RANGE = 56;
     /** Espera entre magias por grau (Aprendiz ... Arquimago). */
@@ -93,11 +95,13 @@ public final class MageCombat {
         if (p == null) return;
         double d = Math.sqrt(b.distanceToSqr(target));
         UUID ship = ShipLine.shipOf(b);
-        position(b, target, d, ship != null);
+        // Vantagem de altura: no muro, na torre ou no morro o mago alcança mais longe (e embaixo, menos).
+        double hf = dev.aetherfall.lwe.sim.combat.HighGround.factor(b.getY() - target.getY(), dev.aetherfall.lwe.core.LweConfig.highGround());
+        position(b, target, d, ship != null, hf);
         b.getLookControl().setLookAt(target, 30f, 30f);
         long now = level.getGameTime();
         // A bordo de nave a luta é de longe (de amurada a amurada): até 56 blocos.
-        if (now < st.next || d > (ship != null ? ABOARD_RANGE : FAR + 6) || !b.hasLineOfSight(target)) return;
+        if (now < st.next || d > (ship != null ? ABOARD_RANGE : (FAR + 6) * hf) || !b.hasLineOfSight(target)) return;
 
         MagicService magic = sim.magic();
         Circle circle = magic.circle(p);
@@ -120,7 +124,8 @@ public final class MageCombat {
         if (pick.role() == Role.ATTACK && ship != null
                 && ShipLine.blockedByOwn(level, b.getEyePosition(), target.getEyePosition(), ship)) return;
         int lvl = builtin ? 1 + circle.ordinal() / 2 : magic.levelOf(p, pick);
-        LivingEntity aim = pick.role() == Role.ATTACK ? target : b;
+        LivingEntity helped = pick.role() == Role.SUPPORT ? ally(b) : null;
+        LivingEntity aim = pick.role() == Role.ATTACK ? target : helped != null ? helped : b;
         if (!caster.begin(b, level, pick, lvl, aim)) {
             st.ready.put(pick.id(), now + 40); // não deu agora (alvo fora do alcance da magia): tenta outra
             return;
@@ -162,6 +167,8 @@ public final class MageCombat {
     static SpellInfo choose(CivilianBody b, State st, List<SpellInfo> known, LivingEntity target, long now, boolean aboard) {
         float hp = b.getHealth() / b.getMaxHealth();
         List<Role> wanted = new ArrayList<>();
+        // Defensor do portão ferido: cura ele primeiro (ver GateWar).
+        if (ally(b) != null) wanted.add(Role.SUPPORT);
         if (hp < 0.5f) {
             wanted.add(Role.SUPPORT);
             wanted.add(Role.DEFENSE);
@@ -182,14 +189,30 @@ public final class MageCombat {
         return null;
     }
 
+    /** Aliado que o mago deve curar agora (defensor do portão ferido, a até 16 blocos e à vista), ou nulo. */
+    @Nullable
+    static LivingEntity ally(CivilianBody b) {
+        LivingEntity a = b.combat.supportTarget;
+        if (a == null || !a.isAlive() || a == b || a.getHealth() >= a.getMaxHealth() * 0.6f || a.distanceToSqr(b) > 16 * 16
+                || !b.hasLineOfSight(a)) return null;
+        return a;
+    }
+
     private static boolean allyNear(CivilianBody b, LivingEntity target) {
         return !b.level().getEntitiesOfClass(CivilianBody.class, target.getBoundingBox().inflate(3),
                 o -> o != b && o.isAlly(b)).isEmpty();
     }
 
     /** Meia distância: chega perto se está longe ou sem ver o alvo; recua se o alvo está perto. A bordo, fica onde está. */
-    private static void position(CivilianBody b, LivingEntity target, double d, boolean aboard) {
+    private static void position(CivilianBody b, LivingEntity target, double d, boolean aboard, double heightFactor) {
         if (aboard || b.onDuty()) return;
+        // Subindo para um lugar alto (muro, torre, morro): quem anda é o combate tático.
+        if (b.combat.highSpot != null) return;
+        // No alto (muro, torre, morro) com o alvo ao alcance e à vista: fica lá em cima, não desce para chegar perto.
+        if (dev.aetherfall.lwe.sim.combat.HighGround.above(b.getY() - target.getY()) && d <= FAR * heightFactor && b.hasLineOfSight(target)) {
+            if (b.getNavigation().isInProgress() && b.tickCount % 10 == 0) b.getNavigation().stop();
+            return;
+        }
         if (d > FAR || !b.hasLineOfSight(target)) {
             if (b.tickCount % 10 == 0) b.getNavigation().moveTo(target, 1.0);
         } else if (d < NEAR) {

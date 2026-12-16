@@ -28,6 +28,7 @@ public final class CombatEvents {
         bus.addListener((LevelTickEvent.Post e) -> {
             if (e.getLevel() instanceof ServerLevel sl) {
                 SquadManager.tick(sl);
+                GateWar.tick(sl);
                 CombatStage.tick(sl);
             }
         });

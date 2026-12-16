@@ -17,6 +17,8 @@ neoForge {
             client()
             gameDirectory = project.file(project.findProperty('lweClientDir') ?: 'run-client')
             programArguments.addAll '--username', (project.findProperty('lweUser') ?: 'Tester'), '--width', '1280', '--height', '720'
+            // Memória do cliente de teste (o pack inteiro precisa de mais): -PlweXmx=6G
+            if (project.hasProperty('lweXmx')) jvmArguments.add('-Xmx' + project.property('lweXmx'))
             // Teste multiplayer (ferramenta de desenvolvimento): -PlweJoin=host:porta
             if (project.hasProperty('lweJoin')) {
                 programArguments.addAll '--quickPlayMultiplayer', project.property('lweJoin')
