@@ -583,6 +583,48 @@ public final class CombatGameTests {
         });
     }
 
+    /**
+     * Aventura: o grupo entra na masmorra, abre o baú, veste o peitoral de diamante (melhor que a cota de malha), não
+     * veste o capacete amaldiçoado, e leva o pão para o estoque e o capacete para a tesouraria da vila.
+     */
+    @GameTest(template = "arena_tall", timeoutTicks = 800, batch = "combat_adventurerslootthedungeonchest")
+    public static void adventurersLootTheDungeonChest(GameTestHelper h) {
+        Scene sc = Scene.of(h);
+        Settlement v = sc.camp(CombatStage.GUILD);
+        v.stockpile().setSlots(Math.max(4, v.stockpile().slots()));
+        var t = dungeon(h, v, "teste-aventura");
+        h.setBlock(new BlockPos(21, 2, 13), net.minecraft.world.level.block.Blocks.AIR); // sem spawner: só o baú
+        h.setBlock(new BlockPos(23, 2, 15), net.minecraft.world.level.block.Blocks.CHEST);
+        var chest = (net.minecraft.world.level.block.entity.ChestBlockEntity) h.getBlockEntity(new BlockPos(23, 2, 15));
+        ItemStack helmet = new ItemStack(Items.IRON_HELMET);
+        helmet.enchant(h.getLevel().registryAccess().registryOrThrow(net.minecraft.core.registries.Registries.ENCHANTMENT)
+                .getHolderOrThrow(net.minecraft.world.item.enchantment.Enchantments.BINDING_CURSE), 1);
+        chest.setItem(0, new ItemStack(Items.DIAMOND_CHESTPLATE));
+        chest.setItem(1, helmet);
+        chest.setItem(2, new ItemStack(Items.BREAD, 5));
+        List<CivilianBody> party = new ArrayList<>();
+        for (int i = 0; i < 2; i++) party.add(CombatStage.fighter(h.getLevel(), v, VILLAGER, "guard", sc.at(6, 12 + i * 2), 0, false));
+        List<dev.aetherfall.lwe.combat.raid.DungeonRaid.Outcome> out = new ArrayList<>();
+        java.util.function.Consumer<dev.aetherfall.lwe.combat.raid.DungeonRaid.Outcome> l = out::add;
+        dev.aetherfall.lwe.combat.raid.DungeonRaid.addResultListener(l);
+        h.runAfterDelay(20, () -> h.assertTrue(dev.aetherfall.lwe.combat.raid.DungeonRaid.request(h.getLevel(), t,
+                dev.aetherfall.lwe.sim.combat.RaidRules.Mode.ADVENTURE, true), "a aventura não saiu"));
+        h.succeedWhen(() -> {
+            h.assertTrue(out.stream().anyMatch(o -> o.result() == dev.aetherfall.lwe.combat.raid.DungeonRaid.Result.LOOTED), "sem resultado");
+            h.assertTrue(chest.isEmpty(), "o baú não foi esvaziado");
+            h.assertTrue(party.stream().anyMatch(b -> b.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.CHEST).is(Items.DIAMOND_CHESTPLATE)),
+                    "ninguém vestiu o peitoral de diamante");
+            h.assertTrue(party.stream().noneMatch(b -> b.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.HEAD).is(Items.IRON_HELMET)
+                    && dev.aetherfall.lwe.combat.loot.LootJudge.cursed(b.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.HEAD))),
+                    "vestiram o capacete amaldiçoado");
+            h.assertTrue(v.stockpile().count(Key.of("minecraft", "bread")) == 5, "o pão não foi para o estoque");
+            var treasury = dev.aetherfall.lwe.combat.loot.LootSavedData.get(h.getLevel().getServer()).treasury(v.id());
+            h.assertTrue(treasury.stream().anyMatch(dev.aetherfall.lwe.combat.loot.LootJudge::cursed), "o capacete amaldiçoado não foi para a tesouraria");
+            dev.aetherfall.lwe.combat.raid.DungeonRaid.removeResultListener(l);
+            sc.done();
+        });
+    }
+
     /** Bando de 5 Goblins: todos no mesmo alvo; perdendo 3, os que sobram fogem. */
     @GameTest(template = "arena", timeoutTicks = 500, batch = "combat_goblinsswarmandflee")
     public static void goblinsSwarmAndFlee(GameTestHelper h) {

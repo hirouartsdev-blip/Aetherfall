@@ -57,10 +57,17 @@ public final class DungeonRaid {
         }
     }
 
-    public enum Result { SEALED, CLEARED, FAILED_NO_MATERIAL, RETREATED }
+    public enum Result { SEALED, CLEARED, LOOTED, FAILED_NO_MATERIAL, RETREATED }
 
-    /** Resultado de uma incursão (para a vila atualizar o registro dela). */
-    public record Outcome(UUID settlement, String targetId, Result result) {}
+    /**
+     * Resultado de uma incursão (para a vila atualizar o registro dela). {@code loot}: o que voltou para a vila (já
+     * depositado: o comum no estoque, o especial na tesouraria).
+     */
+    public record Outcome(UUID settlement, String targetId, Result result, List<net.minecraft.world.item.ItemStack> loot) {
+        public Outcome(UUID settlement, String targetId, Result result) {
+            this(settlement, targetId, result, List.of());
+        }
+    }
 
     enum Phase { MARCH, WORK, RETURN }
 
@@ -73,6 +80,10 @@ public final class DungeonRaid {
         int progress;        // ticks quebrando o spawner atual
         long started, lastBlock;
         @Nullable List<BlockPos> sealQueue;
+        /** Aventura: baús que faltam abrir, o baú aberto agora e a mochila do grupo. */
+        @Nullable List<BlockPos> chests;
+        int openTicks;
+        final List<net.minecraft.world.item.ItemStack> bag = new ArrayList<>();
 
         Raid(Target t, Mode mode, long now) {
             this.t = t;
@@ -183,7 +194,7 @@ public final class DungeonRaid {
         }
         switch (r.mode) {
             case SEAL -> seal(level, r, squad, now, fighting);
-            case CLEAR -> clear(level, r, squad, now, fighting);
+            case CLEAR, ADVENTURE -> clear(level, r, squad, now, fighting);
         }
     }
 
@@ -231,7 +242,8 @@ public final class DungeonRaid {
             r.progress = 0;
         }
         if (r.step >= r.t.spawners().size()) {
-            finish(level, r, squad, Result.CLEARED);
+            if (r.mode == Mode.ADVENTURE) loot(level, r, squad, now, fighting);
+            else finish(level, r, squad, Result.CLEARED);
             return;
         }
         BlockPos sp = r.t.spawners().get(r.step);
@@ -293,11 +305,58 @@ public final class DungeonRaid {
         }
     }
 
+    // ------------------------------------------------------------------ aventura: os baús
+
+    static void loot(ServerLevel level, Raid r, List<CivilianBody> squad, long now, boolean fighting) {
+        if (r.chests == null) r.chests = Treasure.containers(level, r.t.bounds(), r.t.entrances().isEmpty() ? null : r.t.entrances().get(0));
+        if (r.chests.isEmpty()) {
+            finish(level, r, squad, Result.LOOTED);
+            return;
+        }
+        BlockPos c = r.chests.get(0);
+        if (!Treasure.isContainer(level, c)) {
+            r.chests.remove(0);
+            r.openTicks = 0;
+            return;
+        }
+        BlockPos stand = standNear(level, c);
+        if (stand == null) {
+            r.chests.remove(0); // não dá para chegar
+            return;
+        }
+        post(squad, Vec3.atBottomCenterOf(stand), Vec3.atCenterOf(c), fighting);
+        if (fighting) return;
+        CivilianBody worker = squad.stream().min(Comparator.comparingDouble(b -> b.distanceToSqr(Vec3.atCenterOf(c)))).orElseThrow();
+        if (worker.distanceToSqr(Vec3.atCenterOf(c)) > 2.8 * 2.8) return; // ainda chegando
+        worker.getLookControl().setLookAt(Vec3.atCenterOf(c));
+        if (r.openTicks == 0) Treasure.lid(level, c, true);
+        r.openTicks += PERIOD;
+        if (r.openTicks < 20) return; // olhando o que tem dentro, como um jogador
+        // Pega tudo; cada um do grupo olha se serve para ele (melhor armadura, arma, acessório).
+        List<net.minecraft.world.item.ItemStack> found = Treasure.take(level, c, worker);
+        for (net.minecraft.world.item.ItemStack st : found) {
+            List<net.minecraft.world.item.ItemStack> left = List.of(st);
+            for (CivilianBody b : squad) {
+                if (left.isEmpty()) break;
+                List<net.minecraft.world.item.ItemStack> next = new ArrayList<>();
+                for (var x : left) next.addAll(dev.aetherfall.lwe.combat.loot.Adventurer.offer(b, x));
+                left = next;
+            }
+            r.bag.addAll(left);
+        }
+        Treasure.lid(level, c, false);
+        LivingWorld.LOG.info("Living World: {} abriu um baú em {} ({} itens)", worker.getName().getString(), c.toShortString(), found.size());
+        r.chests.remove(0);
+        r.openTicks = 0;
+    }
+
     static void finish(ServerLevel level, Raid r, List<CivilianBody> squad, Result result) {
         RAIDS.remove(r.t.id());
         for (CivilianBody b : squad) b.setDuty(null, null); // volta para a rotina (que leva para casa)
         LivingWorld.LOG.info("Living World: incursão em {} terminou: {}", r.t.id(), result);
-        Outcome o = new Outcome(r.t.settlement(), r.t.id(), result);
+        List<net.minecraft.world.item.ItemStack> brought = Treasure.deposit(level, r.t.settlement(), r.bag);
+        r.bag.clear();
+        Outcome o = new Outcome(r.t.settlement(), r.t.id(), result, brought);
         for (Consumer<Outcome> l : LISTENERS) l.accept(o);
     }
 

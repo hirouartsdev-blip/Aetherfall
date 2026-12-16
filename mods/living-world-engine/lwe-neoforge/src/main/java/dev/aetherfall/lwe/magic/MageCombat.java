@@ -182,6 +182,8 @@ public final class MageCombat {
                 if (s.role() != role || st.ready.getOrDefault(s.id(), 0L) > now) continue;
                 // Poção de veneno ou lentidão pega em quem está do lado do alvo: com aliado perto, só a de dano.
                 if (allyNearTarget && (s == PotionCaster.POISON || s == PotionCaster.SLOW)) continue;
+                // Morto-vivo (zumbi, esqueleto) não sente veneno: o mago sabe e não gasta a poção.
+                if (s == PotionCaster.POISON && target != null && target.isInvertedHealAndHarm()) continue;
                 options.add(s);
             }
             if (!options.isEmpty()) return options.get(b.getRandom().nextInt(options.size()));

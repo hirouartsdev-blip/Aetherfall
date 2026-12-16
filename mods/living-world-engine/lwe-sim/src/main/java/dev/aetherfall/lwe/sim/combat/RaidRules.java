@@ -6,7 +6,8 @@ package dev.aetherfall.lwe.sim.combat;
  * spawners e põe tochas. Só regras, sem Minecraft.
  */
 public final class RaidRules {
-    public enum Mode { SEAL, CLEAR }
+    /** Tapar as entradas; limpar os spawners; aventura (limpar e pegar o que tem nos baús, descendo os andares). */
+    public enum Mode { SEAL, CLEAR, ADVENTURE }
 
     /** Força necessária por spawner para entrar e limpar. */
     public static final double STRENGTH_PER_SPAWNER = 3;

@@ -463,8 +463,21 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
                 if (kit.armorless()) add(Attributes.ARMOR, 6);
                 if (workItemTicks > 0) workItemTicks = 0;
             }
+            // Equipamento pessoal (achado na masmorra e melhor que o da vila): fica no lugar do kit.
+            var personal = personalGear();
+            if (personal != null) dev.aetherfall.lwe.compat.CuriosCompat.restore(this, personal.curios);
+            if (personal != null) for (var pe : personal.slots.entrySet()) {
+                var slot = pe.getKey();
+                if (isLookout() && (slot == net.minecraft.world.entity.EquipmentSlot.MAINHAND || slot == net.minecraft.world.entity.EquipmentSlot.OFFHAND)) continue;
+                if (!net.minecraft.world.item.ItemStack.matches(getItemBySlot(slot), pe.getValue())) {
+                    setItemSlot(slot, pe.getValue().copy());
+                    setDropChance(slot, 0f);
+                }
+                kitSlots.add(slot);
+            }
             for (var e : kit.items().entrySet()) {
                 var slot = e.getKey();
+                if (personal != null && personal.slots.containsKey(slot)) continue;
                 var cur = getItemBySlot(slot);
                 if (cur.is(e.getValue())) continue;
                 if (slot == net.minecraft.world.entity.EquipmentSlot.MAINHAND && cur.is(net.minecraft.world.item.Items.SPYGLASS)) continue;
@@ -476,7 +489,7 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
             // Peça que saiu do kit (mudou de corpo): tira.
             for (var it = kitSlots.iterator(); it.hasNext(); ) {
                 var slot = it.next();
-                if (kit.items().containsKey(slot)) continue;
+                if (kit.items().containsKey(slot) || personal != null && personal.slots.containsKey(slot)) continue;
                 if (isLookout() && (slot == net.minecraft.world.entity.EquipmentSlot.MAINHAND || slot == net.minecraft.world.entity.EquipmentSlot.OFFHAND)) {
                     it.remove();
                     continue;
@@ -497,6 +510,14 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
             kitSlots.clear();
             retreating = false;
         }
+    }
+
+    /** Equipamento pessoal salvo (o que este NPC achou e vestiu), ou nulo. */
+    @javax.annotation.Nullable
+    public dev.aetherfall.lwe.combat.loot.LootSavedData.Gear personalGear() {
+        if (!(level() instanceof net.minecraft.server.level.ServerLevel sl)) return null;
+        var id = personaId().orElse(null);
+        return id == null ? null : dev.aetherfall.lwe.combat.loot.LootSavedData.get(sl.getServer()).gearOf(id);
     }
 
     /** Material do equipamento: patente de cada um (experiência) e teto do nível da vila. Sem Persona (prévia): ferro. */
