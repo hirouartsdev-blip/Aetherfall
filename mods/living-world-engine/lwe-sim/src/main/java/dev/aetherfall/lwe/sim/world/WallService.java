@@ -48,7 +48,7 @@ public final class WallService {
     /** Folga entre as casas e o muro, e quanto os vãos são fechados. */
     public static final int MARGIN = 8, CLOSE = 12, PLAZA = 8;
     /** Blocos estimados por coluna de muro e por torre. */
-    static final int PER_COLUMN = 8, PER_TOWER = 110, TOWER_EVERY = 24;
+    static final int PER_COLUMN = 8, PER_TOWER = 110, TOWER_EVERY = 45;
     /** Blocos por dia de cada construtor (até 3): livre e com casa em obra. */
     static final int PER_BUILDER_FREE = 90, PER_BUILDER_BUSY = 30;
 

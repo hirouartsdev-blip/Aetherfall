@@ -161,7 +161,7 @@ public final class WallDesign {
         return best;
     }
 
-    /** Torres nas curvas mais fortes, a pelo menos 18 colunas uma da outra e no máximo 36 sem torre; longe do portão. */
+    /** Torres só nas curvas bem fortes, a pelo menos 30 colunas uma da outra e no máximo 60 sem torre (pedido do dono: não precisa de tantas); longe do portão. */
     private static void markTowers(List<Col> ring, int gate) {
         int n = ring.size();
         double[] turn = new double[n];
@@ -176,8 +176,8 @@ public final class WallDesign {
         for (int i = 0; i < n; i++) order[i] = i;
         java.util.Arrays.sort(order, (p, q) -> Double.compare(turn[q], turn[p]));
         for (int i : order) {
-            if (turn[i] < Math.toRadians(45)) break;
-            if (near(i, gate, n, 8) || nearAny(tower, i, n, 18)) continue;
+            if (turn[i] < Math.toRadians(60)) break;
+            if (near(i, gate, n, 10) || nearAny(tower, i, n, 30)) continue;
             tower[i] = true;
         }
         // Trechos longos sem torre ganham uma no meio.
@@ -194,7 +194,7 @@ public final class WallDesign {
                     gapLen = 0;
                 }
             }
-            if (bestLen <= 36) break;
+            if (bestLen <= 60) break;
             int mid = (bestStart + bestLen / 2) % n;
             if (near(mid, gate, n, 7)) mid = (mid + 8) % n;
             tower[mid] = true;

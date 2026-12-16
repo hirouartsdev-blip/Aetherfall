@@ -151,6 +151,8 @@ public final class LweCommands {
                                         .then(Commands.argument("amount", IntegerArgumentType.integer(-100_000, 100_000))
                                                 .executes(LweCommands::settlementStock)))))
                 .then(Commands.literal("wall")
+                        .then(Commands.literal("start").executes(LweCommands::wallStart))
+                        .then(Commands.literal("finish").executes(LweCommands::wallFinish))
                         .then(Commands.literal("preview")
                                 .then(Commands.argument("style", StringArgumentType.word())
                                         .suggests((c, b) -> SharedSuggestionProvider.suggest(java.util.Arrays.stream(
@@ -519,6 +521,10 @@ public final class LweCommands {
                     + (s.tier().ordinal() < dev.aetherfall.lwe.sim.settlement.SettlementTier.HAMLET.ordinal() ? " (só visita a partir de Aldeia)" : "")));
         }
         src.sendSystemMessage(Component.literal("Próxima obra: " + sim.nextBuildingStatus(s)));
+        sim.communities().wall(s.id()).ifPresentOrElse(
+                w -> LweServer.get().flatMap(LweServer::walls).ifPresent(b -> src.sendSystemMessage(Component.literal(b.status(src.getLevel(), s, w)))),
+                () -> src.sendSystemMessage(Component.literal(String.format(java.util.Locale.ROOT, "Muralha: ainda não (perigo %.2f; no mínimo %d construções prontas)",
+                        sim.walls().threat(s, src.getLevel().getGameTime()), dev.aetherfall.lwe.sim.world.WallService.MIN_BUILDINGS))));
         src.sendSystemMessage(Component.literal("Vida: " + String.join(" · ", sim.life().describe(s, src.getLevel().getGameTime()))));
         for (var b : s.buildings()) {
             src.sendSystemMessage(Component.literal(String.format(Locale.ROOT, "Obra %s · %s · %d/%d no papel · %d no mundo · lote %d, %s, %d%s",
@@ -700,6 +706,31 @@ public final class LweCommands {
         c.getSource().sendSuccess(() -> Component.literal("Muralha " + name + " em " + at.toShortString() + ": " + plan.pieces().size() + " blocos, "
                 + plan.firingSpots().size() + " lugares de tiro, " + plan.stairs().size() + " escadas, " + plan.towerTops().size() + " torres, "
                 + plan.gates().size() + " portão · " + mats), true);
+        return 1;
+    }
+
+    /** A vila onde você está começa a muralha agora (sem esperar o sorteio nem as 5 construções). */
+    private static int wallStart(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
+        WorldSim sim = sim();
+        Settlement s = settlementHere(c, sim);
+        var species = sim.dominantSpecies(s).orElseThrow(() -> new SimpleCommandExceptionType(Component.literal("Ninguém mora aqui")).create());
+        var old = sim.communities().wall(s.id());
+        var w = sim.walls().start(s, species, old.map(o -> o.generation() + 1).orElse(1),
+                old.map(dev.aetherfall.lwe.sim.settlement.WallWork::stage).orElse(dev.aetherfall.lwe.sim.settlement.WallWork.Stage.PALISADE),
+                old.filter(o -> o.placed() > 0).map(o -> new java.util.ArrayList<>(o.loop())).orElse(new java.util.ArrayList<>()), now(c));
+        c.getSource().sendSuccess(() -> Component.literal(s.name() + " começou a muralha: " + w.loop().size() + " colunas, " + w.total() + " blocos"), true);
+        return 1;
+    }
+
+    /** Termina no papel a muralha em obra da vila onde você está (os blocos aparecem aos poucos com alguém perto). */
+    private static int wallFinish(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
+        WorldSim sim = sim();
+        Settlement s = settlementHere(c, sim);
+        var w = sim.communities().wall(s.id()).orElseThrow(() -> new SimpleCommandExceptionType(Component.literal(s.name() + " não tem muralha")).create());
+        w.advance(w.total(), now(c));
+        LweServer.get().ifPresent(LweServer::markDirty);
+        dev.aetherfall.lwe.LivingWorld.LOG.info("Living World: administrador terminou a muralha de {} no papel", s.name());
+        c.getSource().sendSuccess(() -> Component.literal("Muralha de " + s.name() + " pronta no papel; os blocos aparecem aos poucos"), true);
         return 1;
     }
 
