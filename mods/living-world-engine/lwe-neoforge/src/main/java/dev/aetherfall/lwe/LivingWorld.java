@@ -33,6 +33,7 @@ public final class LivingWorld {
 
     public LivingWorld(IEventBus modBus, ModContainer container) {
         container.registerConfig(ModConfig.Type.SERVER, LweConfig.SPEC);
+        container.registerConfig(ModConfig.Type.CLIENT, dev.aetherfall.lwe.core.LweClientConfig.SPEC);
         container.registerConfig(ModConfig.Type.SERVER, dev.aetherfall.lwe.beast.BeastConfig.SPEC, "livingworld-beasts-server.toml");
         LweEntities.register(modBus);
         dev.aetherfall.lwe.block.LweBlocks.register(modBus);

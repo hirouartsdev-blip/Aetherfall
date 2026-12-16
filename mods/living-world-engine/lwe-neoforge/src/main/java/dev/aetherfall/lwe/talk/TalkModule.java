@@ -36,6 +36,12 @@ public final class TalkModule {
         bus.addListener((PlayerInteractEvent.EntityInteract e) -> {
             if (e.getLevel().isClientSide() || !(e.getTarget() instanceof PersonaBody body)
                     || !(e.getEntity() instanceof ServerPlayer player)) return;
+            if (Conversations.busy(player)) {
+                // Já está numa conversa (ou um NPC está vindo): o clique não abre outra.
+                e.setCancellationResult(InteractionResult.SUCCESS);
+                e.setCanceled(true);
+                return;
+            }
             boolean used = player.isShiftKeyDown() ? Talk.thoughts(player, body, e.getHand()) : Talk.interact(player, body, e.getHand());
             if (used) {
                 e.setCancellationResult(InteractionResult.SUCCESS);
@@ -46,14 +52,30 @@ public final class TalkModule {
             Requests.register(e.getDispatcher());
             ChronicleBook.register(e.getDispatcher());
             Justice.register(e.getDispatcher());
+            ConvoCommands.register(e.getDispatcher());
         });
         bus.addListener((LivingDeathEvent e) -> Requests.onDeath(e));
+        // Conversa automática: limpeza em todos os casos de segurança (nunca deixa o jogador preso numa conversa).
+        bus.addListener((LivingDeathEvent e) -> {
+            if (e.getEntity() instanceof ServerPlayer sp) Conversations.onPlayerGone(sp, dev.aetherfall.lwe.sim.talk.ConversationBook.EndReason.DEATH);
+            else if (!e.getEntity().level().isClientSide()) Conversations.onNpcGone(e.getEntity());
+        });
+        bus.addListener((net.neoforged.neoforge.event.entity.player.PlayerEvent.PlayerLoggedOutEvent e) -> {
+            if (e.getEntity() instanceof ServerPlayer sp) Conversations.onPlayerGone(sp, dev.aetherfall.lwe.sim.talk.ConversationBook.EndReason.DISCONNECT);
+        });
+        bus.addListener((net.neoforged.neoforge.event.entity.player.PlayerEvent.PlayerChangedDimensionEvent e) -> {
+            if (e.getEntity() instanceof ServerPlayer sp) Conversations.onPlayerGone(sp, dev.aetherfall.lwe.sim.talk.ConversationBook.EndReason.DIMENSION);
+        });
+        bus.addListener((net.neoforged.neoforge.event.entity.EntityLeaveLevelEvent e) -> {
+            if (!e.getLevel().isClientSide()) Conversations.onNpcGone(e.getEntity()); // NPC removido ou descarregado
+        });
         // Falas dos NPCs (data/<mod>/livingworld_dialogue/*.json).
         bus.addListener((net.neoforged.neoforge.event.AddReloadListenerEvent e) -> e.addListener(new Dialogue.Loader()));
         bus.addListener((ServerTickEvent.Post e) -> {
             Requests.tick(e.getServer());
             Justice.tick(e.getServer());
             Talk.tick(e.getServer().overworld().getGameTime());
+            Conversations.tick(e.getServer());
             HouseLooks.tick(e.getServer());
         });
         // Casas dos jogadores (ponto de renascer: cama ou âncora) que os exploradores podem achar.
@@ -64,6 +86,8 @@ public final class TalkModule {
             ChronicleBook.clear();
             Justice.clear();
             Dialogue.clear();
+            Conversations.clear();
+            GreetScript.clear();
         });
     }
 }

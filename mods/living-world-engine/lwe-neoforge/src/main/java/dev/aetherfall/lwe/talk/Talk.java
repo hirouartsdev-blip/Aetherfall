@@ -228,7 +228,7 @@ public final class Talk {
         }
     }
 
-    private static String greeting(Mood mood, ServerPlayer player, Optional<Settlement> home, boolean heardOf) {
+    static String greeting(Mood mood, ServerPlayer player, Optional<Settlement> home, boolean heardOf) {
         String name = player.getGameProfile().getName();
         String place = home.map(Settlement::name).orElse("estas terras");
         int pick = (int) (Math.abs(player.getUUID().getLeastSignificantBits() + player.tickCount / 200) % 3);
@@ -248,7 +248,7 @@ public final class Talk {
     }
 
     /** Lembrança leve de "conheci esta pessoa", no máximo uma vez por dia (dá familiaridade). */
-    private static void meet(WorldSim sim, Persona p, Subject who, ServerPlayer player, long now) {
+    static void meet(WorldSim sim, Persona p, Subject who, ServerPlayer player, long now) {
         String key = p.id() + "|" + player.getUUID();
         Long last = lastMet.get(key);
         if (last != null && now - last < SimTime.TICKS_PER_DAY) return;
@@ -314,7 +314,7 @@ public final class Talk {
         return s;
     }
 
-    private static String smallTalk(WorldSim sim, Settlement home, long now) {
+    static String smallTalk(WorldSim sim, Settlement home, long now) {
         if (sim.reserveDays(home) < 1f) return "A comida anda curta por aqui. Tomara que a colheita venha logo.";
         if (home.activeBuilding().isPresent()) return "Estamos trabalhando numa obra nova. Muito trabalho!";
         return "Nada de novo por aqui. Dia tranquilo.";
