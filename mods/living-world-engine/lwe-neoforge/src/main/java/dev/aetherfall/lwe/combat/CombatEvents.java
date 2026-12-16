@@ -30,6 +30,7 @@ public final class CombatEvents {
                 SquadManager.tick(sl);
                 GateWar.tick(sl);
                 dev.aetherfall.lwe.combat.raid.DungeonRaid.tick(sl);
+                dev.aetherfall.lwe.combat.raid.AdventureScheduler.tick(sl);
                 CombatStage.tick(sl);
             }
         });

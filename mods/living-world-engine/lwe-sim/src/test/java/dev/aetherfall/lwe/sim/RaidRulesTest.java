@@ -24,4 +24,12 @@ class RaidRulesTest {
         assertTrue(RaidRules.losses(4, 2, 4, 0.5) >= RaidRules.losses(12, 2, 4, 0.5), "força pouca, mais mortos");
         assertEquals(0, RaidRules.losses(30, 1, 4, 0.0));
     }
+
+    @Test
+    void theGroupComesBackWhenThingsGetUgly() {
+        assertFalse(RaidRules.retreat(0.8f, 4, 4));
+        assertTrue(RaidRules.retreat(0.35f, 4, 4), "muito ferido");
+        assertTrue(RaidRules.retreat(0.9f, 2, 4), "perdeu metade");
+        assertFalse(RaidRules.retreat(0.9f, 3, 4));
+    }
 }

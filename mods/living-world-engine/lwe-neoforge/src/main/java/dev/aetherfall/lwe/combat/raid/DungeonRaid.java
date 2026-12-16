@@ -79,6 +79,11 @@ public final class DungeonRaid {
         int step;            // entrada ou spawner atual
         int progress;        // ticks quebrando o spawner atual
         long started, lastBlock;
+        /** Quantos foram e desde quando tenta chegar no baú/spawner atual. */
+        int startCount;
+        long stepSince;
+        int lastStep = -1;
+        @Nullable BlockPos lastChest;
         @Nullable List<BlockPos> sealQueue;
         /** Aventura: baús que faltam abrir, o baú aberto agora e a mochila do grupo. */
         @Nullable List<BlockPos> chests;
@@ -159,6 +164,7 @@ public final class DungeonRaid {
                 .limit(RaidRules.MAX_SQUAD).toList();
         if (squad.size() < RaidRules.MIN_SQUAD) return false;
         for (CivilianBody b : squad) r.squad.add(b.getUUID());
+        r.startCount = squad.size();
         if (mode == Mode.ADVENTURE) giveBackpack(level, squad.get(0));
         RAIDS.put(t.id(), r);
         LivingWorld.LOG.info("Living World: incursão {} em {} com {} soldados", mode == Mode.SEAL ? "para tapar" : "para limpar",
@@ -180,6 +186,15 @@ public final class DungeonRaid {
         for (UUID id : r.squad)
             if (level.getEntity(id) instanceof CivilianBody b && b.isAlive()) squad.add(b);
         if (squad.isEmpty() || now - r.started > TIMEOUT) {
+            finish(level, r, squad, Result.RETREATED);
+            return;
+        }
+        // A coisa ficou feia (muito ferido ou perdeu metade): volta para casa com o que já pegou.
+        float hp = 0;
+        for (CivilianBody b : squad) hp += b.getHealth() / b.getMaxHealth();
+        if (RaidRules.retreat(hp / squad.size(), squad.size(), r.startCount)) {
+            LivingWorld.LOG.info("Living World: a coisa ficou feia em {}: o grupo volta com o que pegou", r.t.id());
+            for (CivilianBody b : squad) b.dropTarget();
             finish(level, r, squad, Result.RETREATED);
             return;
         }
@@ -248,6 +263,14 @@ public final class DungeonRaid {
             return;
         }
         BlockPos sp = r.t.spawners().get(r.step);
+        if (r.lastStep != r.step) {
+            r.lastStep = r.step;
+            r.stepSince = now;
+        }
+        if (now - r.stepSince > RaidRules.REACH_TIMEOUT && r.progress == 0) { // não acha caminho: pula este
+            r.step++;
+            return;
+        }
         BlockPos stand = standNear(level, sp);
         if (stand == null) stand = sp.above();
         post(squad, Vec3.atBottomCenterOf(stand), Vec3.atCenterOf(sp), fighting);
@@ -329,6 +352,14 @@ public final class DungeonRaid {
             return;
         }
         BlockPos c = r.chests.get(0);
+        if (!c.equals(r.lastChest)) {
+            r.lastChest = c;
+            r.stepSince = now;
+        }
+        if (now - r.stepSince > RaidRules.REACH_TIMEOUT && r.openTicks == 0) { // não acha caminho: pula este baú
+            r.chests.remove(0);
+            return;
+        }
         if (!Treasure.isContainer(level, c)) {
             r.chests.remove(0);
             r.openTicks = 0;
@@ -402,11 +433,21 @@ public final class DungeonRaid {
             int squad = Math.min(RaidRules.MAX_SQUAD, fighters.size());
             int dead = RaidRules.losses(strength, r.t.spawners().size(), squad, rnd.nextDouble());
             for (int i = 0; i < dead && i < fighters.size(); i++) sim.killPersona(fighters.get(i), level.getGameTime());
-            result = ok ? Result.CLEARED : Result.RETREATED;
+            result = ok ? (r.mode == Mode.ADVENTURE ? Result.LOOTED : Result.CLEARED) : Result.RETREATED;
             if (ok) PENDING.put(r.t.id(), r);
+            // Aventura em números: o saque sai da tabela de baú de masmorra do jogo (um baú por spawner, no mínimo 2).
+            if (ok && r.mode == Mode.ADVENTURE) {
+                var table = level.getServer().reloadableRegistries().getLootTable(net.minecraft.world.level.storage.loot.BuiltInLootTables.SIMPLE_DUNGEON);
+                var params = new net.minecraft.world.level.storage.loot.LootParams.Builder(level)
+                        .withParameter(net.minecraft.world.level.storage.loot.parameters.LootContextParams.ORIGIN, r.t.bounds().getCenter().getCenter())
+                        .create(net.minecraft.world.level.storage.loot.parameters.LootContextParamSets.CHEST);
+                for (int i = 0; i < Math.max(2, r.t.spawners().size()); i++) r.bag.addAll(table.getRandomItems(params));
+            }
         }
+        List<net.minecraft.world.item.ItemStack> brought = Treasure.deposit(level, r.t.settlement(), r.bag);
+        r.bag.clear();
         LivingWorld.LOG.info("Living World: incursão em {} resolvida em números: {}", r.t.id(), result);
-        Outcome o = new Outcome(r.t.settlement(), r.t.id(), result);
+        Outcome o = new Outcome(r.t.settlement(), r.t.id(), result, brought);
         for (Consumer<Outcome> l : LISTENERS) l.accept(o);
         return true;
     }

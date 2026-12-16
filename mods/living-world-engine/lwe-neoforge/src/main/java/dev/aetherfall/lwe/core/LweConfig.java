@@ -73,6 +73,8 @@ public final class LweConfig {
     public static final ModConfigSpec.BooleanValue GOBLIN_LOOT;
     public static final ModConfigSpec.BooleanValue GATE_BREAKING;
     public static final ModConfigSpec.BooleanValue BACKPACK_THEFT;
+    public static final ModConfigSpec.IntValue ADVENTURE_EVERY_DAYS;
+    public static final ModConfigSpec.ConfigValue<java.util.List<? extends String>> ADVENTURE_STRUCTURES;
     public static final ModConfigSpec.DoubleValue HIGH_GROUND_BONUS, HIGH_GROUND_MAX_BONUS, HIGH_GROUND_PENALTY, HIGH_GROUND_MAX_PENALTY;
     public static final ModConfigSpec.BooleanValue SIMPLY_SWORDS_ARMS;
     public static final ModConfigSpec.BooleanValue SIMPLY_SWORDS_ABILITIES;
@@ -219,6 +221,12 @@ public final class LweConfig {
                 .define("goblinLoot", true);
         GATE_BREAKING = b.comment("Inimigos quebram o portão da vila (só os blocos que a vila registrou como portão; a vila repõe",
                 "pela obra). Desligado: batem, mas o portão não quebra.").define("gateBreaking", true);
+        ADVENTURE_EVERY_DAYS = b.comment("A cada quantos dias de jogo uma vila (nível Vila ou mais, 3+ lutadores) manda aventureiros à",
+                "masmorra mais perto (até 96 blocos): explora e saqueia se tiver força, senão tapa as entradas. 0 desliga.")
+                .defineInRange("adventureEveryDays", 3, 0, 365);
+        ADVENTURE_STRUCTURES = b.comment("Estruturas que contam como masmorra para os aventureiros (id da estrutura).")
+                .defineListAllowEmpty("adventureStructures", java.util.List.of("dungeoncrawl:dungeon"), () -> "dungeoncrawl:dungeon",
+                        o -> o instanceof String);
         BACKPACK_THEFT = b.comment("Quem tenta mexer (agachado, por trás) na mochila de um NPC aventureiro tem o item da mão roubado.")
                 .define("backpackTheft", true);
         HIGH_GROUND_BONUS = b.comment("Vantagem de altura: arqueiro, besteiro, vigia e mago acima do alvo (muro, torre, morro) alcançam",

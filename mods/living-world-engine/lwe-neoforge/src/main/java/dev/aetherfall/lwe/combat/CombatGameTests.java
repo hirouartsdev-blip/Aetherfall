@@ -688,6 +688,30 @@ public final class CombatGameTests {
         });
     }
 
+    /** "Quando eles veem que a coisa ficou feia, eles voltam": grupo muito ferido desiste e volta. */
+    @GameTest(template = "arena_tall", timeoutTicks = 200, batch = "combat_ahurtpartyturnsback")
+    public static void aHurtPartyTurnsBack(GameTestHelper h) {
+        Scene sc = Scene.of(h);
+        Settlement v = sc.camp(CombatStage.GUILD);
+        var t = dungeon(h, v, "teste-feio");
+        List<CivilianBody> party = new ArrayList<>();
+        for (int i = 0; i < 3; i++) party.add(CombatStage.fighter(h.getLevel(), v, VILLAGER, "guard", sc.at(6, 11 + i * 2), 0, false));
+        List<dev.aetherfall.lwe.combat.raid.DungeonRaid.Outcome> out = new ArrayList<>();
+        java.util.function.Consumer<dev.aetherfall.lwe.combat.raid.DungeonRaid.Outcome> l = out::add;
+        dev.aetherfall.lwe.combat.raid.DungeonRaid.addResultListener(l);
+        h.runAfterDelay(20, () -> {
+            h.assertTrue(dev.aetherfall.lwe.combat.raid.DungeonRaid.request(h.getLevel(), t,
+                    dev.aetherfall.lwe.sim.combat.RaidRules.Mode.ADVENTURE, true), "a aventura não saiu");
+            for (CivilianBody b : party) b.setHealth(b.getMaxHealth() * 0.3f); // apanharam feio
+        });
+        h.succeedWhen(() -> {
+            h.assertTrue(out.stream().anyMatch(o -> o.result() == dev.aetherfall.lwe.combat.raid.DungeonRaid.Result.RETREATED), "não voltaram");
+            h.assertTrue(!dev.aetherfall.lwe.combat.raid.DungeonRaid.active("teste-feio"), "a incursão continua");
+            dev.aetherfall.lwe.combat.raid.DungeonRaid.removeResultListener(l);
+            sc.done();
+        });
+    }
+
     /** Bando de 5 Goblins: todos no mesmo alvo; perdendo 3, os que sobram fogem. */
     @GameTest(template = "arena", timeoutTicks = 500, batch = "combat_goblinsswarmandflee")
     public static void goblinsSwarmAndFlee(GameTestHelper h) {

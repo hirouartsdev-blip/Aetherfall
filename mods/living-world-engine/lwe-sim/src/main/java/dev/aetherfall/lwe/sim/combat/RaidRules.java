@@ -44,6 +44,17 @@ public final class RaidRules {
         return Math.max(0.05, Math.min(0.95, 0.7 + (ratio - 1) * 0.25));
     }
 
+    /**
+     * "Quando eles veem que a coisa ficou feia, eles voltam" (pedido do dono): o grupo volta para casa com o que já pegou
+     * se a vida média caiu abaixo de 40% ou se perdeu metade de quem foi.
+     */
+    public static boolean retreat(float averageHealth, int alive, int started) {
+        return alive <= 0 || averageHealth < 0.4f || started > 1 && alive * 2 <= started;
+    }
+
+    /** Tempo máximo tentando chegar num baú ou spawner (ticks): sem caminho, desiste daquele e vai para o próximo. */
+    public static final int REACH_TIMEOUT = 600;
+
     /** Longe dos jogadores: quantos soldados morrem numa limpeza (perdas reais, mais quando a força é pouca). */
     public static int losses(double strength, int spawners, int squad, double roll) {
         if (spawners <= 0 || squad <= 0) return 0;
