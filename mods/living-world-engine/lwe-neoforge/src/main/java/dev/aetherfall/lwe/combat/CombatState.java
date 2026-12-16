@@ -31,6 +31,11 @@ public final class CombatState {
     // ---- besteiro do grupo
     int charge;
 
+    // ---- lugar alto (atirador e mago)
+    /** Lugar alto escolhido para atirar de cima (nulo: nenhum). */
+    @Nullable public Vec3 highSpot;
+    long nextHighSearch;
+
     // ---- Goblin
     int bandPeak;
     long fleeUntil;

@@ -33,6 +33,8 @@ import java.util.UUID;
  */
 public final class MageCombat {
     static final double NEAR = 6, FAR = 14;
+    /** Até onde o mago lança no plano (a vantagem de altura aumenta). */
+    public static final double CAST_RANGE = FAR + 6;
     /** Alcance a bordo de nave: o de rodear de costado (50 blocos entre os cascos) com folga. */
     public static final double ABOARD_RANGE = 56;
     /** Espera entre magias por grau (Aprendiz ... Arquimago). */
@@ -192,6 +194,8 @@ public final class MageCombat {
     /** Meia distância: chega perto se está longe ou sem ver o alvo; recua se o alvo está perto. A bordo, fica onde está. */
     private static void position(CivilianBody b, LivingEntity target, double d, boolean aboard, double heightFactor) {
         if (aboard || b.onDuty()) return;
+        // Subindo para um lugar alto (muro, torre, morro): quem anda é o combate tático.
+        if (b.combat.highSpot != null) return;
         // No alto (muro, torre, morro) com o alvo ao alcance e à vista: fica lá em cima, não desce para chegar perto.
         if (dev.aetherfall.lwe.sim.combat.HighGround.above(b.getY() - target.getY()) && d <= FAR * heightFactor && b.hasLineOfSight(target)) {
             if (b.getNavigation().isInProgress() && b.tickCount % 10 == 0) b.getNavigation().stop();

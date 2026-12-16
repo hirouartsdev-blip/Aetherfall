@@ -279,7 +279,10 @@ public final class GuardGameTests {
                 .thenExecute(() -> mage.setTarget(z))
                 .thenWaitUntil(() -> {
                     if (mage.getTarget() == null) mage.setTarget(z);
-                    h.assertTrue(z.getHealth() < z.getMaxHealth(), "o zumbi não levou dano de magia");
+                    h.assertTrue(z.getHealth() < z.getMaxHealth(), "o zumbi não levou dano de magia · lugar alto=" + mage.combat.highSpot
+                            + " alvo=" + mage.getTarget() + " d=" + mage.distanceTo(z) + " vê=" + mage.hasLineOfSight(z) + " mana="
+                            + mage.mageState().mana + " nav=" + mage.getNavigation().isInProgress() + " pos=" + h.relativePos(mage.blockPosition())
+                            + " zpos=" + h.relativePos(z.blockPosition()) + " movesOwn=" + dev.aetherfall.lwe.combat.CombatBrain.movesOnItsOwn(mage));
                 })
                 .thenExecute(() -> {
                     h.assertTrue(mage.distanceTo(z) > 3, "o mago foi bater de perto");

@@ -248,16 +248,15 @@ public final class CombatGameTests {
         });
     }
 
-    /** Pilar de pedra de {@code height} blocos com um topo 3x3 cercado de barreira (o vigia não cai). */
+    /** Pilar de pedra de {@code height} blocos com um topo 3x3. */
     static Vec3 pillar(GameTestHelper h, int x, int z, int height) {
         var stone = net.minecraft.world.level.block.Blocks.STONE.defaultBlockState();
-        var barrier = net.minecraft.world.level.block.Blocks.BARRIER.defaultBlockState();
-        for (int y = 2; y < 2 + height; y++) h.setBlock(new BlockPos(x, y, z), stone);
-        int top = 2 + height;
+        for (int y = 1; y < 1 + height; y++) h.setBlock(new BlockPos(x, y, z), stone);
+        int top = 1 + height; // o piso da arena é y=0: no chão fica-se em y=1
         for (int dx = -1; dx <= 1; dx++)
             for (int dz = -1; dz <= 1; dz++) {
                 h.setBlock(new BlockPos(x + dx, top - 1, z + dz), stone);
-                if (dx != 0 || dz != 0) for (int y = top; y < top + 2; y++) h.setBlock(new BlockPos(x + dx, y, z + dz), barrier);
+
             }
         return Vec3.atBottomCenterOf(h.absolutePos(new BlockPos(x, top, z)));
     }
@@ -266,13 +265,14 @@ public final class CombatGameTests {
      * Vantagem de altura: o vigia (alcance 20 no plano) em cima de um pilar de 10 blocos acerta um zumbi a 23 blocos
      * (do alto alcança 28).
      */
-    @GameTest(template = "arena", timeoutTicks = 300, batch = "combat_fromhighgroundthelookoutreachesfarther")
+    @GameTest(template = "arena_tall", timeoutTicks = 300, batch = "combat_fromhighgroundthelookoutreachesfarther")
     public static void fromHighGroundTheLookoutReachesFarther(GameTestHelper h) {
         Scene sc = Scene.of(h);
         Settlement v = sc.camp(CombatStage.GUILD);
         Vec3 top = pillar(h, 2, 16, 10);
         CivilianBody guard = CombatStage.fighter(h.getLevel(), v, VILLAGER, "guard", top, 0, false);
         guard.setItemSlot(net.minecraft.world.entity.EquipmentSlot.MAINHAND, new net.minecraft.world.item.ItemStack(Items.SPYGLASS));
+        guard.setDutyWalk(top, null); // fica no posto, como o vigia da torre
         Zombie z = sc.dummy(25, 16);
         h.succeedWhen(() -> {
             h.assertTrue(z.getHealth() < 500, "o vigia no alto não acertou o zumbi a 23 blocos · alvo "
@@ -283,19 +283,53 @@ public final class CombatGameTests {
     }
 
     /** O mesmo vigia no chão não alcança o zumbi a 23 blocos (alcance 20). */
-    @GameTest(template = "arena", timeoutTicks = 200, batch = "combat_onthegroundthelookoutdoesnotreachasfar")
+    @GameTest(template = "arena_tall", timeoutTicks = 200, batch = "combat_onthegroundthelookoutdoesnotreachasfar")
     public static void onTheGroundTheLookoutDoesNotReachAsFar(GameTestHelper h) {
         Scene sc = Scene.of(h);
         Settlement v = sc.camp(CombatStage.GUILD);
         Vec3 spot = pillar(h, 2, 16, 0);
         CivilianBody guard = CombatStage.fighter(h.getLevel(), v, VILLAGER, "guard", spot, 0, false);
         guard.setItemSlot(net.minecraft.world.entity.EquipmentSlot.MAINHAND, new net.minecraft.world.item.ItemStack(Items.SPYGLASS));
+        guard.setDutyWalk(spot, null);
         Zombie z = sc.dummy(25, 16);
         h.runAfterDelay(140, () -> {
             h.assertTrue(z.getHealth() >= 500, "o vigia no chão acertou de longe demais");
             h.assertTrue(guard.archer.target() == null, "o vigia no chão mirou além do alcance");
             sc.done();
             h.succeed();
+        });
+    }
+
+    /**
+     * Morro de pedra com degraus: plataforma 5x5 de 5 blocos de altura (x 20 a 24) e uma rampa de degraus de 1 bloco
+     * subindo do x 15 ao 19. Devolve o ponto no topo.
+     */
+    static int hillWithSteps(GameTestHelper h) {
+        var stone = net.minecraft.world.level.block.Blocks.STONE.defaultBlockState();
+        for (int x = 20; x <= 24; x++)
+            for (int z = 14; z <= 18; z++)
+                for (int y = 1; y < 6; y++) h.setBlock(new BlockPos(x, y, z), stone);
+        for (int x = 15; x <= 19; x++)
+            for (int z = 15; z <= 17; z++)
+                for (int y = 1; y < 1 + (x - 14); y++) h.setBlock(new BlockPos(x, y, z), stone);
+        return h.absolutePos(new BlockPos(0, 6, 0)).getY();
+    }
+
+    /** Besteiro no chão, morro com degraus perto: ele sobe e atira de cima no zumbi do outro lado. */
+    @GameTest(template = "arena_tall", timeoutTicks = 400, batch = "combat_thecrossbowmanclimbsthehilltoshoot")
+    public static void theCrossbowmanClimbsTheHillToShoot(GameTestHelper h) {
+        Scene sc = Scene.of(h);
+        Settlement p = sc.camp(CombatStage.LEGION);
+        int topY = hillWithSteps(h);
+        CivilianBody scout = sc.fighter(p, ILLAGER, "scout", 9, 16, true);
+        Zombie z = sc.dummy(28, 4);
+        h.runAfterDelay(20, () -> scout.engage(z));
+        h.succeedWhen(() -> {
+            h.assertTrue(scout.getY() >= topY - 1.01, "o besteiro não subiu no morro · altura " + (scout.getY() - z.getY())
+                    + " · lugar " + scout.combat.highSpot + " · em " + h.relativePos(scout.blockPosition()).toShortString()
+                    + " · busca: " + HighGroundSeeker.lastSearch);
+            h.assertTrue(z.getHealth() < 500, "subiu, mas não acertou o zumbi");
+            sc.done();
         });
     }
 
