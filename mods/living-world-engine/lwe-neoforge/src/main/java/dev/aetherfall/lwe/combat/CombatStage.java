@@ -189,6 +189,67 @@ public final class CombatStage {
         return List.of(new Side(v, vs), new Side(g, gs));
     }
 
+    /**
+     * Cerco (para ver o portão na tela): muro de pedra de 4 blocos com portão de 3 (portões de cerca fechados), rampas
+     * por dentro e lugares de tiro em cima. Dentro: 4 guardas, 2 besteiros e 1 mago. Fora: 2 Ogros e 6 Goblins. O
+     * muro vai de leste a oeste no meio da cena; a vila fica ao norte.
+     */
+    public static List<Side> siege(ServerLevel level, Vec3 center) {
+        long now = level.getGameTime();
+        war(GUILD, CLAN, now);
+        Settlement v = camp(level, GUILD, center.add(0, 0, -40), "Vila da Encenação", SettlementTier.TOWN);
+        Settlement g = camp(level, CLAN, center.add(0, 0, 40), "Toca da Encenação", SettlementTier.VILLAGE);
+        int cx = (int) Math.floor(center.x), cz = (int) Math.floor(center.z), y = (int) center.y;
+        var wall = net.minecraft.world.level.block.Blocks.STONE_BRICKS.defaultBlockState();
+        List<net.minecraft.core.BlockPos> gateBlocks = new ArrayList<>();
+        for (int x = cx - 12; x <= cx + 12; x++)
+            for (int k = 0; k < 4; k++) {
+                var pos = new net.minecraft.core.BlockPos(x, y + k, cz);
+                if (Math.abs(x - cx) <= 1 && k < 2) {
+                    place(level, pos, net.minecraft.world.level.block.Blocks.OAK_FENCE_GATE.defaultBlockState()
+                            .setValue(net.minecraft.world.level.block.FenceGateBlock.FACING, net.minecraft.core.Direction.SOUTH));
+                    gateBlocks.add(pos);
+                } else place(level, pos, wall);
+            }
+        // Rampas por dentro (norte do muro), dos dois lados do portão.
+        List<dev.aetherfall.lwe.combat.site.DefenseSite.Stairs> stairs = new ArrayList<>();
+        for (int side : new int[] {-1, 1}) {
+            for (int i = 1; i <= 4; i++)
+                for (int k = 0; k < i; k++) place(level, new net.minecraft.core.BlockPos(cx + side * (4 + i), y + k, cz - 1), wall);
+            stairs.add(new dev.aetherfall.lwe.combat.site.DefenseSite.Stairs(new net.minecraft.core.BlockPos(cx + side * 4, y, cz - 1),
+                    new net.minecraft.core.BlockPos(cx + side * 8, y + 4, cz - 1)));
+        }
+        List<dev.aetherfall.lwe.combat.site.DefenseSite.FiringSpot> spots = new ArrayList<>();
+        for (int x = cx - 11; x <= cx + 11; x++)
+            if (Math.abs(x - cx) >= 2)
+                spots.add(new dev.aetherfall.lwe.combat.site.DefenseSite.FiringSpot(new net.minecraft.core.BlockPos(x, y + 4, cz),
+                        net.minecraft.core.Direction.SOUTH));
+        var gate = new dev.aetherfall.lwe.combat.site.GateInfo("encenacao/portao", new net.minecraft.core.BlockPos(cx, y, cz),
+                net.minecraft.core.Direction.SOUTH, 3, gateBlocks);
+        dev.aetherfall.lwe.combat.site.DefenseSites.register(v.id(), new dev.aetherfall.lwe.combat.site.DefenseSite(v.id(),
+                level.dimension(), List.of(gate), spots, stairs, List.of()));
+        sieged.add(v.id());
+        List<CivilianBody> vs = new ArrayList<>(), gs = new ArrayList<>();
+        for (int i = 0; i < 4; i++)
+            vs.add(fighter(level, v, Key.lwe("villager"), "guard", ground(level, cx - 3 + i * 2, cz - 6), i == 0 ? 5 : 0, false));
+        for (int i = 0; i < 2; i++)
+            vs.add(fighter(level, v, Key.lwe("villager"), "guard", ground(level, cx - 6 + i * 12, cz - 8), 0, true));
+        vs.add(fighter(level, v, Key.lwe("villager"), "mage", ground(level, cx, cz - 9), 0));
+        for (int i = 0; i < 2; i++)
+            gs.add(fighter(level, g, Key.lwe("ogre"), "warrior", ground(level, cx - 2 + i * 4, cz + 14), 4));
+        for (int i = 0; i < 6; i++)
+            gs.add(fighter(level, g, Key.lwe("goblin"), "warrior", ground(level, cx - 5 + i * 2, cz + 17), 0));
+        hold(level, vs, gs, 60);
+        return List.of(new Side(v, vs), new Side(g, gs));
+    }
+
+    private static final List<java.util.UUID> sieged = new ArrayList<>();
+
+    private static void place(ServerLevel level, net.minecraft.core.BlockPos pos, net.minecraft.world.level.block.state.BlockState state) {
+        level.setBlockAndUpdate(pos, state);
+        placed.add(pos);
+    }
+
     private static final List<CivilianBody> lastChampion = new ArrayList<>();
 
     /** O que cada um da cena do Campeão tem na mão (para o comando mostrar). */
@@ -318,6 +379,8 @@ public final class CombatStage {
     /** Apaga tudo o que foi encenado e devolve a diplomacia. */
     public static int clear(long now) {
         lastChampion.clear();
+        for (java.util.UUID id : sieged) dev.aetherfall.lwe.combat.site.DefenseSites.unregister(id);
+        sieged.clear();
         int n = people.size();
         for (Persona p : people) {
             bodies().unpin(p.id());

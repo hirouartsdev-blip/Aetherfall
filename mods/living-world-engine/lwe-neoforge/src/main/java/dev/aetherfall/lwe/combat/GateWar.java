@@ -121,7 +121,7 @@ public final class GateWar {
         }
         melee.sort(Comparator.comparingDouble(b -> b.distanceToSqr(c)));
         if (melee.size() > 12) melee = melee.subList(0, 12);
-        var posts = GateTactics.posts(state, g.width(), melee.size());
+        var posts = GateTactics.posts(state, !g.blocks().isEmpty(), g.width(), melee.size());
         Direction out = g.outward();
         Direction along = out.getClockWise();
         float face = out.toYRot();

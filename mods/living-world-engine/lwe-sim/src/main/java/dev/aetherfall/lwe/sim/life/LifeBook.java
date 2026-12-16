@@ -148,13 +148,13 @@ public final class LifeBook {
 
     private final List<Grave> graves = new ArrayList<>();
     private final List<Couple> couples = new ArrayList<>();
-    private final Map<UUID, Parents> parents = new HashMap<>();
-    private final Map<UUID, Migration> migrations = new HashMap<>();
+    private final Map<UUID, Parents> parents = new java.util.LinkedHashMap<>(); // ordem fixa: o save volta igual
+    private final Map<UUID, Migration> migrations = new java.util.LinkedHashMap<>(); // ordem fixa: o save volta igual
     private final List<Festival> festivals = new ArrayList<>();
-    private final Map<UUID, Long> mourning = new HashMap<>();
+    private final Map<UUID, Long> mourning = new java.util.LinkedHashMap<>(); // ordem fixa: o save volta igual
     private final List<Fair> fairs = new ArrayList<>();
-    private final Map<UUID, Adopted> adopted = new HashMap<>();
-    private final Map<UUID, Native> natives = new HashMap<>();
+    private final Map<UUID, Adopted> adopted = new java.util.LinkedHashMap<>(); // ordem fixa: o save volta igual
+    private final Map<UUID, Native> natives = new java.util.LinkedHashMap<>(); // ordem fixa: o save volta igual
     private final Map<UUID, UUID> nativeByEntity = new HashMap<>();
 
     // ------------------------------------------------------------------ vilas antigas adotadas
