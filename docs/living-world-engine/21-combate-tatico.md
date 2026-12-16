@@ -247,6 +247,11 @@ morro [...] Os guardas esperam atrás do portão, e se não tiver portão eles e
 - Para o chat das naves ("se soltar quando preso"): `CombatBrain.holdsPosition` diz quem está parado de propósito pelo
   combate.
 
+![Cerco visto de fora: Ogro no portão, besteiros no muro, portão quebrado](img/combate/cerco-de-frente.jpg)
+
+Vídeo: [cerco com o pack inteiro](video/combate-cerco-portao.mp4). Depois de entrar pelo portão quebrado, alguns Ogros e
+Goblins sobem a rampa de dentro atrás dos besteiros do muro (pergunta para o dono: deixar assim?).
+
 ### Como ver
 - `/lwe combat stage siege`: muro com portão, rampas e lugares de tiro; dentro 4 guardas, 2 besteiros e 1 mago; fora 2
   Ogros e 6 Goblins.
