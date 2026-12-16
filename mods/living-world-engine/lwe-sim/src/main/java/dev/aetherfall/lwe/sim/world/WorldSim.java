@@ -190,6 +190,19 @@ public final class WorldSim {
     public long dayTimeOf(long tick) { return dayTime.applyAsLong(tick); }
     /** Se a Persona está fora de casa (tropa, mineração, exploração, caravana). */
     public boolean isAway(UUID persona) {
+        if (isAwayElsewhere(persona)) return true;
+        for (Predicate<UUID> h : awayChecks) if (h.test(persona)) return true;
+        return false;
+    }
+
+    /** Outros módulos que também tiram a Persona de casa (festa dos Goblins...). */
+    private final java.util.List<Predicate<UUID>> awayChecks = new java.util.concurrent.CopyOnWriteArrayList<>();
+
+    /** Junta uma regra de "fora de casa" (o módulo é dono dela; a simulação só pergunta). */
+    public void addAwayCheck(Predicate<UUID> check) { awayChecks.add(check); }
+
+    /** Fora de casa pelos serviços da própria simulação (sem os módulos de {@link #addAwayCheck}). */
+    public boolean isAwayElsewhere(UUID persona) {
         return war.bandOf(persona).isPresent() || mining.of(persona).isPresent()
                 || exploration != null && exploration.away(persona) || caravans.of(persona).isPresent()
                 || justice != null && justice.away(persona) || life.migrating(persona);
