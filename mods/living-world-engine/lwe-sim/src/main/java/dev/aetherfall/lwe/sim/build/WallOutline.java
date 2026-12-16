@@ -77,10 +77,42 @@ public final class WallOutline {
         // 3. Só a parte que tem a praça; buracos preenchidos (o que não alcança a borda pelo lado de fora).
         g = keepComponent(g, W, D, cx - ox, cz - oz);
         g = fillHoles(g, W, D);
+        // 4. Sem muro estreito (pedido do dono, 2026-12-16): onde a mancha é fina demais (menos de 2·close de largura),
+        //    ela engorda até ficar redonda. Encolhe e dilata de novo (tira os "pescoços") e junta com a mancha.
+        boolean[] round = morph(morph(g, W, D, close, false), W, D, close + 2, true);
+        for (int i = 0; i < g.length; i++) g[i] |= round[i];
+        g = fillHoles(g, W, D);
         List<int[]> loop = trace(g, W, D, ox, oz);
         Set<Long> inside = new HashSet<>();
         for (int x = 0; x < W; x++) for (int z = 0; z < D; z++) if (g[x * D + z]) inside.add(key(x + ox, z + oz));
         return new Result(loop, inside, ox, oz, ox + W - 1, oz + D - 1);
+    }
+
+    /**
+     * Lotes de construções futuras em volta das que já existem: cada tamanho {largura, fundo} vai para o lugar livre mais
+     * perto do centro, a {@code gap} blocos das outras (casas e lotes já reservados).
+     */
+    public static List<Rect> futureLots(List<Rect> existing, int cx, int cz, List<int[]> sizes, int gap) {
+        List<Rect> all = new ArrayList<>(existing), out = new ArrayList<>();
+        for (int[] sz : sizes) {
+            Rect best = null;
+            double bestD = Double.MAX_VALUE;
+            for (int r = 0; r <= 60 && best == null; r += 2) {
+                for (int dx = -r; dx <= r; dx += 2) for (int dz = -r; dz <= r; dz += 2) {
+                    if (Math.max(Math.abs(dx), Math.abs(dz)) != r) continue;
+                    Rect c = new Rect(cx + dx - sz[0] / 2, cz + dz - sz[1] / 2, sz[0], sz[1]);
+                    boolean free = true;
+                    for (Rect o : all) if (c.x < o.x + o.w + gap && o.x < c.x + c.w + gap && c.z < o.z + o.d + gap && o.z < c.z + c.d + gap) { free = false; break; }
+                    if (!free) continue;
+                    double d = Math.hypot(dx, dz);
+                    if (d < bestD) { bestD = d; best = c; }
+                }
+            }
+            if (best == null) continue;
+            all.add(best);
+            out.add(best);
+        }
+        return out;
     }
 
     private static boolean[] morph(boolean[] g, int W, int D, int r, boolean dilate) {

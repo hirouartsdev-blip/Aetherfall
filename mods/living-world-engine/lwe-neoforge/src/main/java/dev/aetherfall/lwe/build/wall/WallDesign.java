@@ -105,7 +105,7 @@ public final class WallDesign {
         WallDesign d = new WallDesign(style, ground, seed);
         d.free = free;
         List<Col> ring = loopRing(loop, inside);
-        int gate = pickGate(ring, inside, towardX, towardZ, free);
+        int gate = pickGate(ring, inside, towardX, towardZ, free, ground);
         markTowers(ring, gate);
         return d.run(ring, inside, gate);
     }
@@ -129,7 +129,7 @@ public final class WallDesign {
 
     /** Portão: trecho reto de 5 colunas com a área livre atrás, o mais virado para {@code toward}. */
     private static int pickGate(List<Col> ring, Inside inside, double tx, double tz,
-                                java.util.function.BiPredicate<Integer, Integer> free) {
+                                java.util.function.BiPredicate<Integer, Integer> free, Ground ground) {
         int n = ring.size(), best = -1;
         double bestScore = -1e9;
         double tl = Math.max(1e-6, Math.hypot(tx, tz));
@@ -147,7 +147,15 @@ public final class WallDesign {
                 int x = c.x + in.getStepX() * depth + c.along.getStepX() * w, z = c.z + in.getStepZ() * depth + c.along.getStepZ() * w;
                 if (!inside.at(x, z) || !free.test(x, z)) clear = false;
             }
-            double score = (c.out.getStepX() * tx + c.out.getStepZ() * tz) / tl + (clear ? 2 : 0);
+            // Chão plano no portão e na área de dentro: desnível pesa muito (portão no meio da descida fica com pilares
+            // enormes e a área dos guardas vira rampa).
+            int lo = Integer.MAX_VALUE, hi = Integer.MIN_VALUE;
+            for (int depth = -2; depth <= 5; depth++) for (int w = -3; w <= 3; w++) {
+                int x = c.x + in.getStepX() * depth + c.along.getStepX() * w, z = c.z + in.getStepZ() * depth + c.along.getStepZ() * w;
+                int g = ground.at(x, z);
+                lo = Math.min(lo, g); hi = Math.max(hi, g);
+            }
+            double score = (c.out.getStepX() * tx + c.out.getStepZ() * tz) / tl + (clear ? 2 : 0) - 1.5 * Math.max(0, hi - lo - 1);
             if (score > bestScore) { bestScore = score; best = i; }
         }
         return best;
@@ -223,6 +231,9 @@ public final class WallDesign {
             for (int i = 0; i < 2 * n; i++) { int a = i % n, b = (i + 1) % n; walk[b] = Math.max(walk[b], walk[a] - 1); }
             for (int i = 2 * n; i > 0; i--) { int a = i % n, b = (i - 1 + n) % n; walk[b] = Math.max(walk[b], walk[a] - 1); }
         }
+        // Morro íngreme: o muro acompanha o chão (no máximo 2 acima da altura normal), em vez de virar um paredão de 15
+        // blocos para manter a passarela nivelada (amostra de Trigal, 2026-12-16). Ali a passarela tem degraus maiores.
+        for (int i = 0; i < n; i++) walk[i] = Math.min(walk[i], base[i] + WALK + 2);
 
         List<DefenseSite.FiringSpot> firing = new ArrayList<>();
         List<DefenseSite.Stairs> stairs = new ArrayList<>();

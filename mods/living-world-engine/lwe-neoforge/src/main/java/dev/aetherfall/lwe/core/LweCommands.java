@@ -719,7 +719,9 @@ public final class LweCommands {
         var plan = dev.aetherfall.lwe.build.wall.WallPreview.buildAround(c.getSource().getLevel(), s, style, tx, tz);
         c.getSource().sendSuccess(() -> Component.literal("Muralha " + name + " em volta de " + s.name() + ": " + plan.pieces().size() + " blocos, "
                 + plan.firingSpots().size() + " lugares de tiro, " + plan.stairs().size() + " escadas, " + plan.towerTops().size() + " torres, "
-                + plan.gates().size() + " portão em " + plan.gates().stream().map(g -> g.center().toShortString()).toList()), true);
+                + plan.gates().size() + " portão em " + plan.gates().stream().map(g -> g.center().toShortString()).toList()
+                + " · espaço reservado para " + dev.aetherfall.lwe.build.wall.WallPreview.LAST_FUTURE.getOrDefault(s.id(), java.util.List.of()).size()
+                + " construções futuras"), true);
         return 1;
     }
 

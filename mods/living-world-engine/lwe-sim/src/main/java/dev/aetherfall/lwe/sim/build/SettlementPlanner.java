@@ -137,6 +137,65 @@ public final class SettlementPlanner {
         extras.addAll(1, first);
     }
 
+    /**
+     * Construções que a vila ainda vai querer (pedido do dono, 2026-12-16: "futuramente a gente vai fazer mais casa,
+     * criação de animais, plantações"): o tamanho {largura, fundo} de cada uma, para o muro já nascer com espaço. Casas
+     * para quem vai chegar no próximo nível (até 4), mais uma plantação, cercado, oficina, poço e mercado que faltarem.
+     * O rumo do líder pesa: o construtor reserva mais, o guerreiro prefere muro compacto; e um pouco de sorte, para nem
+     * toda vila fazer igual.
+     */
+    public static List<int[]> futureSizes(Settlement s, Blueprints bp, int residents, Key species, Optional<Agenda> agenda,
+                                          SplittableRandom random) {
+        int beds = 0;
+        boolean has[] = new boolean[BuildingFunction.values().length];
+        for (Building b : s.buildings()) {
+            BuildingPlan p = bp.plan(b.plan()).orElse(null);
+            if (p == null) continue;
+            has[p.def().function().ordinal()] = true;
+            if (p.def().function() == BuildingFunction.HOUSING) beds += p.beds();
+        }
+        var next = s.tier().next();
+        List<BuildingFunction> want = new ArrayList<>();
+        int target = Math.max(next.residents(), residents + 4);
+        int[] house = avgSize(bp, BuildingFunction.HOUSING, species, new int[] {9, 9});
+        double bedsPerHouse = Math.max(1, avgBeds(bp, species));
+        int houses = (int) Math.min(4, Math.ceil(Math.max(0, target - beds) / bedsPerHouse));
+        for (int i = 0; i < houses; i++) want.add(BuildingFunction.HOUSING);
+        want.add(BuildingFunction.FARM);
+        for (BuildingFunction f : new BuildingFunction[] {BuildingFunction.PEN, BuildingFunction.WORKSHOP, BuildingFunction.WELL,
+                BuildingFunction.MARKET})
+            if (!has[f.ordinal()] && bp.canBuild(f, species, next)) want.add(f);
+        double keep = agenda.map(a -> switch (a) {
+            case BUILDER -> 1.0;
+            case WARLIKE -> 0.4;
+            default -> 0.75;
+        }).orElse(0.75);
+        List<int[]> out = new ArrayList<>();
+        for (BuildingFunction f : want) {
+            if (random.nextDouble() > keep) continue;
+            out.add(f == BuildingFunction.HOUSING ? house : avgSize(bp, f, species, new int[] {11, 11}));
+        }
+        return out;
+    }
+
+    private static int[] avgSize(Blueprints bp, BuildingFunction f, Key species, int[] fallback) {
+        int n = 0, w = 0, d = 0;
+        for (BuildingPlan p : bp.plans()) {
+            if (p.def().function() != f || !p.buildable() || !p.def().builtBy(species)) continue;
+            n++; w += p.sizeX(); d += p.sizeZ();
+        }
+        return n == 0 ? fallback : new int[] {Math.max(3, w / n), Math.max(3, d / n)};
+    }
+
+    private static double avgBeds(Blueprints bp, Key species) {
+        int n = 0, b = 0;
+        for (BuildingPlan p : bp.plans()) {
+            if (p.def().function() != BuildingFunction.HOUSING || !p.buildable() || !p.def().builtBy(species) || p.beds() == 0) continue;
+            n++; b += p.beds();
+        }
+        return n == 0 ? 2 : b / (double) n;
+    }
+
     /** Casas prontas para morar (as que contam para o nível). */
     static int houses(Settlement s, Blueprints bp) {
         int n = 0;

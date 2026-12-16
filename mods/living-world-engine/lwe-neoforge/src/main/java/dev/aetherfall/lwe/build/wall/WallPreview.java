@@ -69,7 +69,25 @@ public final class WallPreview {
         // Amostra anterior desta vila: some antes da nova (só no comando de teste).
         java.util.List<BlockPos> old = LAST.remove(s.id());
         if (old != null) for (BlockPos q : old) level.setBlock(q, Blocks.AIR.defaultBlockState(), Block.UPDATE_CLIENTS);
-        var outline = dev.aetherfall.lwe.sim.build.WallOutline.of(rects, cx, cz, 5, 5, 7);
+        // Espaço para o que a vila ainda vai construir (casas, plantação, cercado...), conforme o rumo do líder.
+        java.util.List<dev.aetherfall.lwe.sim.build.WallOutline.Rect> future = java.util.List.of();
+        var simOpt = dev.aetherfall.lwe.core.LweServer.get().flatMap(dev.aetherfall.lwe.core.LweServer::sim);
+        if (simOpt.isPresent()) {
+            var sim = simOpt.get();
+            var species = sim.dominantSpecies(s);
+            if (species.isPresent()) {
+                int alive = (int) s.residentList().stream().filter(id -> sim.personas().get(id).filter(dev.aetherfall.lwe.sim.persona.Persona::alive).isPresent()).count();
+                var agenda = sim.leaders().leaderOf(s).isPresent() ? java.util.Optional.of(sim.leaders().agendaOf(s)) : java.util.Optional.<dev.aetherfall.lwe.sim.leader.Agenda>empty();
+                var sizes = dev.aetherfall.lwe.sim.build.SettlementPlanner.futureSizes(s, sim.blueprints(), alive, species.get(), agenda,
+                        new java.util.SplittableRandom(s.id().getLeastSignificantBits()));
+                future = dev.aetherfall.lwe.sim.build.WallOutline.futureLots(rects, cx, cz, sizes, 3);
+                LAST_FUTURE.put(s.id(), future);
+            }
+        }
+        java.util.List<dev.aetherfall.lwe.sim.build.WallOutline.Rect> all = new java.util.ArrayList<>(rects);
+        all.addAll(future);
+        // Folga larga (8) e forma redonda (fecha vãos de até 24): espaço de dentro para crescer, sem muro estreito.
+        var outline = dev.aetherfall.lwe.sim.build.WallOutline.of(all, cx, cz, 8, 8, 12);
         java.util.function.BiPredicate<Integer, Integer> free = (x, z) -> {
             for (var r : rects) if (x >= r.x() - 1 && x <= r.x() + r.w() && z >= r.z() - 1 && z <= r.z() + r.d()) return false;
             return true;
@@ -99,4 +117,6 @@ public final class WallPreview {
     }
 
     private static final java.util.Map<java.util.UUID, java.util.List<BlockPos>> LAST = new java.util.HashMap<>();
+    /** Lotes futuros da última amostra (para o comando contar). */
+    public static final java.util.Map<java.util.UUID, java.util.List<dev.aetherfall.lwe.sim.build.WallOutline.Rect>> LAST_FUTURE = new java.util.HashMap<>();
 }

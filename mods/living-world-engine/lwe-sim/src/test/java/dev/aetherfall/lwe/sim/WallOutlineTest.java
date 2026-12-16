@@ -29,7 +29,7 @@ class WallOutlineTest {
         // Uma vila espalhada: três casas perto da praça e uma mais longe, para o lado.
         List<WallOutline.Rect> rects = List.of(new WallOutline.Rect(-14, -6, 7, 7), new WallOutline.Rect(4, -12, 9, 7),
                 new WallOutline.Rect(-6, 8, 7, 9), new WallOutline.Rect(22, 6, 7, 7));
-        WallOutline.Result r = WallOutline.of(rects, 0, 0, 5, 4, 6);
+        WallOutline.Result r = WallOutline.of(rects, 0, 0, 8, 8, 12);
         print(r, rects);
         List<int[]> loop = r.loop();
         assertTrue(loop.size() > 40, "anel com " + loop.size());
@@ -44,6 +44,6 @@ class WallOutlineTest {
                 assertTrue(r.isInside(x, z), "casa em " + h + " fora em " + x + "," + z);
         // Não é o retângulo: a área é bem menor que a caixa em volta.
         long box = (long) (r.maxX() - r.minX()) * (r.maxZ() - r.minZ());
-        assertTrue(r.inside().size() < box * 0.7, "segue as casas: " + r.inside().size() + " de " + box);
+        assertTrue(r.inside().size() < box * 0.9, "segue as casas: " + r.inside().size() + " de " + box);
     }
 }
