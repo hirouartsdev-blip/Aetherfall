@@ -471,13 +471,20 @@ public final class CaravanService {
         if (hours <= 0) return 0;
         Location from = c.position();
         double dist = from.horizontalDistance(dest);
-        double step = Math.min(dist, config.speedPerHour() * hours);
+        // Pela estrada entre as duas vilas, a carroça anda 50% mais depressa (item 2.4).
+        double speed = config.speedPerHour() * (onHighway(c) ? 1.5 : 1.0);
+        double step = Math.min(dist, speed * hours);
         double f = dist <= 0 ? 1 : step / dist;
         Location next = new Location(from.dimension(), from.x() + (dest.x() - from.x()) * f,
                 from.y() + (dest.y() - from.y()) * f, from.z() + (dest.z() - from.z()) * f);
         c.setPosition(next, now);
         for (Persona p : alive) sim.movePersona(p, scatter(next, p.id()));
-        return (float) (step / Math.max(1, config.speedPerHour()));
+        return (float) (step / Math.max(1, speed));
+    }
+
+    /** A caravana anda entre duas vilas ligadas por estrada pronta. */
+    private boolean onHighway(Caravan c) {
+        return c.dest().filter(d -> sim.highways().linked(c.home(), d)).isPresent();
     }
 
     private static Location scatter(Location c, UUID id) {
@@ -503,7 +510,8 @@ public final class CaravanService {
         Settlement home = sim.communities().settlement(c.home()).orElse(null);
         if (home == null) return false;
         boolean night = isNight(now);
-        float wild = config.riskPerHour() * (night ? config.nightRisk() : 1f);
+        // Na estrada pronta entre as duas vilas, menos emboscada de monstro (chão limpo, gente passando).
+        float wild = config.riskPerHour() * (night ? config.nightRisk() : 1f) * (onHighway(c) ? 0.6f : 1f);
         List<Settlement> enemies = hostileNear(c, home);
         float raid = config.hostileRisk() * enemies.size();
         // Patrulha armada assusta bandido: só monstros arriscam.

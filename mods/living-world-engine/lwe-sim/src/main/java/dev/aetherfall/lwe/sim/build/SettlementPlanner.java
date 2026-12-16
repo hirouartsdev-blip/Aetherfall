@@ -1,6 +1,7 @@
 package dev.aetherfall.lwe.sim.build;
 
 import dev.aetherfall.lwe.sim.id.Key;
+import dev.aetherfall.lwe.sim.leader.Agenda;
 import dev.aetherfall.lwe.sim.settlement.Settlement;
 
 import java.util.ArrayList;
@@ -37,17 +38,40 @@ public final class SettlementPlanner {
 
     /** {@code extraBeds}: camas que já existiam (casas de uma vila antiga adotada). */
     public static Optional<Need> need(Settlement s, Blueprints bp, int residents, Key species, int extraBeds) {
-        int beds = extraBeds;
+        return need(s, bp, residents, species, new Context(extraBeds, 0, Optional.empty()));
+    }
+
+    /**
+     * O que vem de fora da lista de obras: camas e casas de uma vila antiga adotada e o rumo do líder.
+     *
+     * @param agenda vazio = a ordem de sempre (sem líder ou em testes)
+     */
+    public record Context(int extraBeds, int extraHouses, Optional<Agenda> agenda) {
+        public static final Context NONE = new Context(0, 0, Optional.empty());
+    }
+
+    /** Um prédio extra (além das camas e do que o próximo nível pede) e a partir de quantos moradores. */
+    private record Extra(BuildingFunction function, int minResidents, String why) {}
+
+    public static Optional<Need> need(Settlement s, Blueprints bp, int residents, Key species, Context ctx) {
+        int beds = ctx.extraBeds(), houses = ctx.extraHouses();
         boolean has[] = new boolean[BuildingFunction.values().length];
         for (Building b : s.buildings()) {
             BuildingPlan p = bp.plan(b.plan()).orElse(null);
             if (p == null) continue;
             has[p.def().function().ordinal()] = true;
-            if (p.usable(b) && p.def().function() == BuildingFunction.HOUSING) beds += p.beds();
+            if (p.usable(b) && p.def().function() == BuildingFunction.HOUSING) { beds += p.beds(); houses++; }
         }
+        var next = s.tier().next();
+        // A lavoura que o próximo nível pede não espera camas para todos: com as casas que o nível pede de pé (ou
+        // metade das camas), ela vem antes. Rodada de 7 dias no pack: o Vau das Pedras (8 moradores) fez casa atrás
+        // de casa para chegar a 8 camas e nunca começou a plantação, e não virou Aldeia.
+        if (beds < residents && next != s.tier() && next.buildings().contains(BuildingFunction.FARM)
+                && !has[BuildingFunction.FARM.ordinal()] && bp.canBuild(BuildingFunction.FARM, species, s.tier())
+                && (houses >= next.houses() || beds * 2 >= residents))
+            return Optional.of(new Need(BuildingFunction.FARM, "lavoura para virar " + next.label()));
         if (beds < residents) return Optional.of(new Need(BuildingFunction.HOUSING, beds + " camas para " + residents + " moradores"));
         // Os prédios que o próximo nível pede vêm antes dos extras.
-        var next = s.tier().next();
         // Mas se o próximo nível pede mais gente, as camas para quem vai chegar vêm primeiro: uma obra que espera
         // material raro (ferro do armeiro) não pode segurar o crescimento da vila (vilarejo de teste 5).
         if (next != s.tier() && next.residents() > residents && beds < Math.min(residents + 2, s.tier().maxResidents()))
@@ -59,26 +83,68 @@ public final class SettlementPlanner {
                 if (!has[f.ordinal()] && bp.canBuild(f, species, s.tier())) return Optional.of(new Need(f, "para virar " + next.label()));
             }
         }
-        if (residents >= 6 && !has[BuildingFunction.FARM.ordinal()] && bp.canBuild(BuildingFunction.FARM, species, s.tier())) return Optional.of(new Need(BuildingFunction.FARM, "lavoura construída"));
         boolean animals = s.farm().herds().stream().anyMatch(h -> h.adults() > 0);
-        if (animals && !has[BuildingFunction.PEN.ordinal()] && bp.canBuild(BuildingFunction.PEN, species, s.tier())) return Optional.of(new Need(BuildingFunction.PEN, "estábulo para os animais"));
-        if (residents >= 8 && !has[BuildingFunction.WORKSHOP.ordinal()] && bp.canBuild(BuildingFunction.WORKSHOP, species, s.tier())) return Optional.of(new Need(BuildingFunction.WORKSHOP, "oficina"));
-        if (residents >= 6 && !has[BuildingFunction.STORAGE.ordinal()] && bp.canBuild(BuildingFunction.STORAGE, species, s.tier()))
-            return Optional.of(new Need(BuildingFunction.STORAGE, "depósito"));
-        if (residents >= 6 && !has[BuildingFunction.WATCHTOWER.ordinal()] && bp.canBuild(BuildingFunction.WATCHTOWER, species, s.tier()))
-            return Optional.of(new Need(BuildingFunction.WATCHTOWER, "torre de vigia"));
         // Poço e mercado só se a espécie sabe construir: senão a fila parava num pedido que ninguém atende (Goblins e
         // Pillagers não tinham poço e nunca mais faziam casa).
-        if (residents >= 6 && !has[BuildingFunction.WELL.ordinal()] && bp.canBuild(BuildingFunction.WELL, species, s.tier()))
-            return Optional.of(new Need(BuildingFunction.WELL, "poço"));
-        if (residents >= 12 && !has[BuildingFunction.MARKET.ordinal()] && bp.canBuild(BuildingFunction.MARKET, species, s.tier()))
-            return Optional.of(new Need(BuildingFunction.MARKET, "banca de mercado"));
-        if (residents >= 20 && !has[BuildingFunction.LIBRARY.ordinal()] && bp.canBuild(BuildingFunction.LIBRARY, species, s.tier())) return Optional.of(new Need(BuildingFunction.LIBRARY, "biblioteca"));
-        if (residents >= 20 && !has[BuildingFunction.TEMPLE.ordinal()] && bp.canBuild(BuildingFunction.TEMPLE, species, s.tier())) return Optional.of(new Need(BuildingFunction.TEMPLE, "templo"));
+        List<Extra> extras = new ArrayList<>(List.of(
+                new Extra(BuildingFunction.FARM, 6, "lavoura construída"),
+                new Extra(BuildingFunction.PEN, 0, "estábulo para os animais"),
+                new Extra(BuildingFunction.WORKSHOP, 8, "oficina"),
+                new Extra(BuildingFunction.STORAGE, 6, "depósito"),
+                new Extra(BuildingFunction.WATCHTOWER, 6, "torre de vigia"),
+                new Extra(BuildingFunction.WELL, 6, "poço"),
+                new Extra(BuildingFunction.MARKET, 12, "banca de mercado"),
+                new Extra(BuildingFunction.LIBRARY, 20, "biblioteca"),
+                new Extra(BuildingFunction.TEMPLE, 20, "templo")));
+        int spare = 2;
+        if (ctx.agenda().isPresent()) {
+            Agenda a = ctx.agenda().get();
+            favor(extras, a);
+            if (a == Agenda.BUILDER) spare = 3;
+        }
+        int bedGoal = Math.min(residents + spare, s.tier().maxResidents());
+        for (Extra e : extras) {
+            if (e.function() == BuildingFunction.HOUSING) {
+                if (beds < bedGoal) return Optional.of(new Need(BuildingFunction.HOUSING, e.why()));
+                continue;
+            }
+            if (residents < e.minResidents() || has[e.function().ordinal()]) continue;
+            if (e.function() == BuildingFunction.PEN && !animals) continue;
+            if (bp.canBuild(e.function(), species, s.tier())) return Optional.of(new Need(e.function(), e.why()));
+        }
         // Camas sobrando chamam moradores novos (até o teto do nível).
-        if (beds < Math.min(residents + 2, s.tier().maxResidents()))
-            return Optional.of(new Need(BuildingFunction.HOUSING, "camas para quem vai chegar"));
+        if (beds < bedGoal) return Optional.of(new Need(BuildingFunction.HOUSING, "camas para quem vai chegar"));
         return Optional.empty();
+    }
+
+    /**
+     * O rumo do líder muda a ordem dos prédios extras (item 2.3): o que ele quer vem logo depois da lavoura e com menos
+     * moradores. A lavoura fica sempre primeiro (comida).
+     */
+    private static void favor(List<Extra> extras, Agenda a) {
+        List<Extra> first = switch (a) {
+            case WARLIKE -> List.of(new Extra(BuildingFunction.WATCHTOWER, 4, "torre de vigia (o líder quer defesas)"),
+                    new Extra(BuildingFunction.WORKSHOP, 6, "oficina (o líder quer armas)"));
+            case MERCHANT -> List.of(new Extra(BuildingFunction.MARKET, 8, "banca de mercado (o líder quer comerciar)"),
+                    new Extra(BuildingFunction.STORAGE, 6, "depósito (o líder quer comerciar)"));
+            case BUILDER -> List.of(new Extra(BuildingFunction.PEN, 0, "estábulo para os animais"),
+                    new Extra(BuildingFunction.WELL, 6, "poço (o líder quer crescer)"),
+                    new Extra(BuildingFunction.HOUSING, 0, "casas para gente nova (o líder quer crescer)"));
+            case EXPLORER -> List.of(new Extra(BuildingFunction.LIBRARY, 12, "biblioteca e mapas (o líder quer explorar)"),
+                    new Extra(BuildingFunction.WATCHTOWER, 6, "torre de vigia (o líder quer ver longe)"));
+        };
+        for (Extra e : first) extras.removeIf(x -> x.function() == e.function());
+        extras.addAll(1, first);
+    }
+
+    /** Casas prontas para morar (as que contam para o nível). */
+    static int houses(Settlement s, Blueprints bp) {
+        int n = 0;
+        for (Building b : s.buildings()) {
+            BuildingPlan p = bp.plan(b.plan()).orElse(null);
+            if (p != null && p.def().function() == BuildingFunction.HOUSING && p.usable(b)) n++;
+        }
+        return n;
     }
 
     /**
@@ -103,8 +169,15 @@ public final class SettlementPlanner {
     /** Como o anterior, só em lotes que passam em {@code lot} (fora dos que o mundo já recusou). */
     public static Optional<Building> next(Settlement s, Blueprints bp, int residents, Key species, Optional<Key> wood,
                                           Predicate<BuildingPlan> feasible, SplittableRandom random, long now, LotCheck lot) {
+        return next(s, bp, residents, species, wood, feasible, random, now, lot, Context.NONE);
+    }
+
+    /** Como o anterior, com as camas de vila antiga e o rumo do líder ({@link Context}). */
+    public static Optional<Building> next(Settlement s, Blueprints bp, int residents, Key species, Optional<Key> wood,
+                                          Predicate<BuildingPlan> feasible, SplittableRandom random, long now, LotCheck lot,
+                                          Context ctx) {
         if (s.activeBuilding().filter(b -> !b.parked()).isPresent()) return Optional.empty();
-        Optional<Need> need = need(s, bp, residents, species);
+        Optional<Need> need = need(s, bp, residents, species, ctx);
         if (need.isEmpty()) return Optional.empty();
         BuildingFunction f = need.get().function();
         List<BuildingPlan> options = new ArrayList<>();
@@ -116,14 +189,23 @@ public final class SettlementPlanner {
             else if (local != p && feasible.test(p)) options.add(p); // sem a madeira da região, vai de carvalho
         }
         if (options.isEmpty()) return Optional.empty();
-        // Aldeia pequena começa pelo mais simples; aldeia grande prefere os prédios maiores.
-        Comparator<BuildingPlan> cost = Comparator.comparingInt(p -> p.materials().values().stream().mapToInt(Integer::intValue).sum());
-        Comparator<BuildingPlan> byPriority = Comparator.comparingInt(p -> p.def().priority());
         // Variedade: a planta que a aldeia já tem menos vezes vem antes (não repete a mesma casa em fila).
         java.util.Map<Key, Integer> built = new java.util.HashMap<>();
         for (Building b : s.buildings()) built.merge(b.plan(), 1, Integer::sum);
-        Comparator<BuildingPlan> fresh = Comparator.comparingInt(p -> built.getOrDefault(p.id(), 0));
-        options.sort(fresh.thenComparing(residents < 10 ? byPriority.thenComparing(cost) : byPriority.reversed().thenComparing(cost)));
+        if (small(s, residents)) {
+            // Vila que ainda não é Vila (Acampamento e Aldeia): o que sai mais depressa. Casa pelo custo de cada cama
+            // (o pescador, 323 blocos por 1 cama, não vem antes da casa pequena, 153 por 1). Cada vez que a vila já tem
+            // a planta, ela custa 50% a mais na conta: varia sem escolher a casa de 530 blocos só por ser nova (7 dias no
+            // pack: o Vau das Pedras escolheu a casa média por ser a única que ainda não tinha).
+            options.sort(Comparator.comparingDouble((BuildingPlan p) -> quickCost(p, f) * (1 + 0.5 * built.getOrDefault(p.id(), 0)))
+                    .thenComparing(BuildingPlan::id, Comparator.comparing(Key::toString)));
+        } else {
+            // Aldeia grande prefere os prédios maiores.
+            Comparator<BuildingPlan> cost = Comparator.comparingInt(SettlementPlanner::cost);
+            Comparator<BuildingPlan> byPriority = Comparator.comparingInt(p -> p.def().priority());
+            Comparator<BuildingPlan> fresh = Comparator.comparingInt(p -> built.getOrDefault(p.id(), 0));
+            options.sort(fresh.thenComparing(byPriority.reversed().thenComparing(cost)));
+        }
         for (BuildingPlan p : options) {
             Optional<Key> used = bp.plan(p.id()).filter(orig -> orig != p).isPresent() ? Blueprints.woodFor(p, wood) : Optional.empty();
             Optional<Building> placed = spot(s, p, random, null, lot)
@@ -134,6 +216,21 @@ public final class SettlementPlanner {
             }
         }
         return Optional.empty();
+    }
+
+    /** Vila pequena para o planejador: abaixo do nível Vila, ou com menos de 10 moradores. */
+    static boolean small(Settlement s, int residents) {
+        return residents < 10 || s.tier().ordinal() < dev.aetherfall.lwe.sim.settlement.SettlementTier.VILLAGE.ordinal();
+    }
+
+    static int cost(BuildingPlan p) {
+        return p.materials().values().stream().mapToInt(Integer::intValue).sum();
+    }
+
+    /** Blocos da obra; para moradia, blocos por cama. */
+    static double quickCost(BuildingPlan p, BuildingFunction f) {
+        int c = Math.max(1, cost(p));
+        return f == BuildingFunction.HOUSING ? c / (double) Math.max(1, p.beds()) : c;
     }
 
     /** Confere um lote no mundo de verdade (terreno, árvores, água, blocos de jogadores). */

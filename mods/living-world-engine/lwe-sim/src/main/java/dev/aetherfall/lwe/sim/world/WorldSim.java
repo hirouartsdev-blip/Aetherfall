@@ -104,6 +104,7 @@ public final class WorldSim {
     private final dev.aetherfall.lwe.sim.leader.LeaderService leaders = new dev.aetherfall.lwe.sim.leader.LeaderService(this);
     /** Caravanas, patrulhas e diplomacia (área C: economia e diplomacia). */
     private final dev.aetherfall.lwe.sim.caravan.CaravanService caravans;
+    private final HighwayService highways = new HighwayService(this);
     private final dev.aetherfall.lwe.sim.diplomacy.DiplomacyService diplomacyService;
 
     public WorldSim(Definitions defs, SimConfig config, WorldData data, BudgetScheduler scheduler) {
@@ -179,6 +180,8 @@ public final class WorldSim {
     /** Multas e cobranças. */
     public dev.aetherfall.lwe.sim.justice.JusticeService justice() { return justice; }
     public dev.aetherfall.lwe.sim.caravan.CaravanService caravans() { return caravans; }
+    /** Estradas entre vilas amigas (item 2.4). */
+    public HighwayService highways() { return highways; }
     public dev.aetherfall.lwe.sim.diplomacy.DiplomacyService diplomacyService() { return diplomacyService; }
     /** Hora do relógio do mundo (dayTime do Minecraft) num tick. */
     public long dayTimeOf(long tick) { return dayTime.applyAsLong(tick); }
@@ -798,6 +801,7 @@ public final class WorldSim {
             makeRoom(s, now);
             parkStalled(s, now);
             planBuilding(s, now, random);
+            highways.day(s, now);
             rebalanceJobs(s);
         }
         return r;
@@ -958,7 +962,7 @@ public final class WorldSim {
         int alive = (int) s.residentList().stream().filter(id -> data.personas.get(id).filter(Persona::alive).isPresent()).count();
         SettlementEconomy econ = economyOf(s);
         var b = dev.aetherfall.lwe.sim.build.SettlementPlanner.next(s, blueprints, alive, species.get(), regionalWood(s),
-                plan -> feasible(s, plan, econ), random, now, (ox, oz, w, d, r) -> !badLot(s, ox, oz, w, d));
+                plan -> feasible(s, plan, econ), random, now, (ox, oz, w, d, r) -> !badLot(s, ox, oz, w, d), plannerContext(s));
         b.ifPresent(x -> bus.publish(new SimEvents.BuildingPlanned(now, s.id(), x.id(), x.plan())));
         return b;
     }
@@ -1063,6 +1067,18 @@ public final class WorldSim {
     }
 
     /**
+     * Camas e casas de vila antiga adotada e o rumo do líder, para o planejador de obras. Sem líder vivo, a ordem de
+     * sempre (o rumo só muda a fila quando alguém decide).
+     */
+    private dev.aetherfall.lwe.sim.build.SettlementPlanner.Context plannerContext(Settlement s) {
+        var adopted = life.book().adoptedOf(s.id());
+        Optional<dev.aetherfall.lwe.sim.leader.Agenda> agenda = leaders().leaderOf(s).isPresent()
+                ? Optional.of(leaders().agendaOf(s)) : Optional.empty();
+        return new dev.aetherfall.lwe.sim.build.SettlementPlanner.Context(adopted.map(a -> a.beds()).orElse(0),
+                adopted.map(a -> a.houses()).orElse(0), agenda);
+    }
+
+    /**
      * Para o comando de informação: o que a vila quer construir agora e, se não começa, por quê.
      */
     public String nextBuildingStatus(Settlement s) {
@@ -1071,8 +1087,7 @@ public final class WorldSim {
         Optional<Key> species = dominantSpecies(s);
         if (species.isEmpty()) return "ninguém vivo";
         int alive = (int) s.residentList().stream().filter(id -> data.personas.get(id).filter(Persona::alive).isPresent()).count();
-        var need = dev.aetherfall.lwe.sim.build.SettlementPlanner.need(s, blueprints, alive, species.get(),
-                life.book().adoptedOf(s.id()).map(a -> a.beds()).orElse(0)); // camas das casas de vila antiga
+        var need = dev.aetherfall.lwe.sim.build.SettlementPlanner.need(s, blueprints, alive, species.get(), plannerContext(s));
         if (need.isEmpty()) return "nada a construir";
         var f = need.get().function();
         SettlementEconomy econ = economyOf(s);

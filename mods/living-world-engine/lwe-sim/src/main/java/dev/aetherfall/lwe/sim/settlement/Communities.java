@@ -17,17 +17,21 @@ import java.util.UUID;
 public final class Communities {
     public static final Codec<Communities> CODEC = RecordCodecBuilder.create(i -> i.group(
             Settlement.CODEC.listOf().optionalFieldOf("settlements", List.of()).forGetter(c -> List.copyOf(c.settlements.values())),
-            Group.CODEC.listOf().optionalFieldOf("groups", List.of()).forGetter(c -> List.copyOf(c.groups.values()))
+            Group.CODEC.listOf().optionalFieldOf("groups", List.of()).forGetter(c -> List.copyOf(c.groups.values())),
+            // Estradas entre vilas (campo novo e opcional: saves antigos começam sem nenhuma).
+            Highway.CODEC.listOf().optionalFieldOf("highways", List.of()).forGetter(c -> List.copyOf(c.highways))
     ).apply(i, Communities::new));
 
     private final Map<UUID, Settlement> settlements = new LinkedHashMap<>();
     private final Map<UUID, Group> groups = new LinkedHashMap<>();
     private final Map<UUID, List<UUID>> groupsOfPersona = new HashMap<>();
+    private final List<Highway> highways = new ArrayList<>();
     private long epoch;
 
     public Communities() {}
 
-    private Communities(List<Settlement> s, List<Group> g) {
+    private Communities(List<Settlement> s, List<Group> g, List<Highway> h) {
+        highways.addAll(h);
         for (Settlement x : s) settlements.put(x.id(), x);
         for (Group x : g) {
             groups.put(x.id(), x);
@@ -56,6 +60,16 @@ public final class Communities {
         groups.put(g.id(), g);
         for (UUID m : g.members()) groupsOfPersona.computeIfAbsent(m, k -> new ArrayList<>()).add(g.id());
         epoch++;
+    }
+
+    /** Estradas entre vilas (prontas e em obra). */
+    public List<Highway> highways() {
+        return highways;
+    }
+
+    public Optional<Highway> highway(UUID a, UUID b) {
+        for (Highway h : highways) if (h.links(a, b)) return Optional.of(h);
+        return Optional.empty();
     }
 
     public Optional<Settlement> settlement(UUID id) {
