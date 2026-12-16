@@ -260,6 +260,34 @@ Goblins sobem a rampa de dentro atrás dos besteiros do muro (pergunta para o do
   frente da abertura sem portão; Goblins vão para a outra entrada. Todos passam (74 testes no jogo).
 - Na simulação: `HighGroundTest`, `HighSpotTest`, `GateTacticsTest`.
 
+## Incursão em estrutura perigosa (2026-12-16)
+
+Pedido do dono (pelo chat das vilas): vila perto de ruína, masmorra ou estrutura de mod aproveita o lugar. Se tiver
+gaiola de monstros (spawner) e a vila ainda não tem força, **tapa as entradas**; quando tiver soldados e equipamento,
+**entra, quebra os spawners e põe tochas**.
+
+Divisão combinada: o chat das vilas acha a estrutura, decide quando ir e conta o saque; o combate faz a ida
+(`combat/raid/DungeonRaid`).
+
+- **Força da vila:** cada lutador vale 1, mais meio ponto por patente e meio por material da armadura. Limpar exige
+  força de pelo menos 3 por spawner; com menos, a vila tapa.
+- **Tapar:** o pelotão (2 a 6 soldados) vai até cada entrada, fica do lado de fora e fecha o vão (até 3x3) com
+  pedregulho do estoque, um bloco a cada 0,4 s, como um jogador. Sem pedregulho, desiste e avisa.
+- **Limpar:** o pelotão entra, luta com o que aparecer (a luta de sempre), e um soldado quebra cada spawner em 5 s,
+  com as rachaduras aparecendo; depois põe uma tocha do estoque do lado.
+- **Longe dos jogadores:** tudo em números (chance pela força, mortos de verdade quando a força é pouca). Os blocos
+  só mudam quando o lugar carrega sem ninguém olhando. Nunca força carregamento de chunk.
+- Avisos para a vila: `DungeonRaid.addResultListener` (tapado, limpo, sem material, recuou).
+- Testes no jogo: vila fraca tapa a masmorra (9 pedregulhos do estoque, ninguém preso dentro); soldados quebram o
+  spawner no tempo de um jogador e põem a tocha. Os dois passam. Na simulação: `RaidRulesTest`.
+- Falta: o registro de estruturas do chat das vilas (`NearbyStructures`) chamar `DungeonRaid.request`; vídeo.
+
+### Mudança pequena fora da minha área (incursão)
+- `world/Founder.java`: a procura de lugar para fundar vila ignora o bloco barreira (bloco de administrador). Com as
+  arenas altas dos testes de combate ao lado, o teste "campo de grama serve" via a barreira do vizinho como construção.
+- Teste instável de outra parte: "a lápide não achou lugar" (vida da vila) pinta grama numa área grande em volta e
+  procura lugar a 20 blocos, então depende do teste que fica ao lado. Avisado ao chat das vilas.
+
 ## O que não foi testado ou falta
 
 - **Cliente real com servidor dedicado:** o cliente de teste não entra no servidor dedicado do pack por causa de um

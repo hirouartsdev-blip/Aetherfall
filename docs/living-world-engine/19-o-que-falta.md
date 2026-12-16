@@ -194,6 +194,9 @@ O dono não quer guerra toda hora. Regras para todo o sistema:
   altura, atiradores e magos sobem no alto, guardas no portão (atrás dele fechado, parede no vão aberto), mago no muro
   cura e ataca quem quebra, Ogro quebra portão, Goblins procuram outra entrada. Falta: as muralhas reais do chat das
   construções registrarem no `DefenseSites` (combinado).
+- ✅ **Incursão em estrutura perigosa (2026-12-16, [21](21-combate-tatico.md#incursão-em-estrutura-perigosa-2026-12-16))**:
+  tapar entradas com pedregulho do estoque ou entrar, quebrar spawner no tempo de um jogador e pôr tocha; em números
+  longe dos jogadores. Falta o chat das vilas ligar o registro de estruturas e o vídeo.
 
 ---
 

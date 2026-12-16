@@ -225,6 +225,8 @@ public final class Founder {
             int top = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z);
             BlockPos ground = new BlockPos(x, top - 1, z);
             BlockState g = level.getBlockState(ground);
+            // Barreira é bloco de administrador (limite de mapa, cerca dos testes), não construção nem chão.
+            if (g.is(net.minecraft.world.level.block.Blocks.BARRIER)) continue;
             boolean tree = BuildPlacer.tree(g), wet = !g.getFluidState().isEmpty();
             // Na volta, só coisa natural (árvores e água contam). Sinal de gente (plantação, tábua, cerca,
             // porta, baú...) recusa na hora. Bloco estranho de mod (pedrinha, chapéu de cogumelo gigante,
