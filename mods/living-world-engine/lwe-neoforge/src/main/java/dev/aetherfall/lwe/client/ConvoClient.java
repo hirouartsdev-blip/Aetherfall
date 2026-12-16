@@ -127,7 +127,8 @@ public final class ConvoClient {
             Vec3 d = target.subtract(eye);
             double flat = Math.sqrt(d.x * d.x + d.z * d.z);
             npcYaw = (float) (Mth.atan2(d.z, d.x) * Mth.RAD_TO_DEG) - 90f;
-            npcPitch = (float) -(Mth.atan2(d.y, flat) * Mth.RAD_TO_DEG);
+            // Um pouco abaixo do rosto: o NPC aparece na parte de cima da tela, acima do painel da conversa.
+            npcPitch = Mth.clamp((float) -(Mth.atan2(d.y, flat) * Mth.RAD_TO_DEG) + 14f, -90f, 90f);
         }
         float t = blend * blend * (3 - 2 * blend); // suave
         e.setYaw(Mth.rotLerp(t, e.getYaw(), npcYaw));

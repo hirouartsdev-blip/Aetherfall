@@ -77,12 +77,14 @@ final class ConvoCommands {
 
     private static int porter(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
         ServerPlayer p = EntityArgument.getPlayer(c, "jogador");
-        PersonaBody g = nearest(p, 8, true).orElse(null);
+        PersonaBody g = nearest(p, 32, true).orElse(null);
         if (g == null) {
-            c.getSource().sendFailure(Component.literal("Nenhum goblin a 8 blocos."));
+            c.getSource().sendFailure(Component.literal("Nenhum goblin a 32 blocos."));
             return 0;
         }
-        boolean ok = Conversations.startInPlace(p, g, PorterScript.TOPIC);
+        // Perto: fala ali mesmo, sem mexer no posto. Longe: vem a pé até o jogador (teste; na festa ele já está na porta).
+        boolean ok = g.distanceTo(p) <= Conversations.TALK_RANGE ? Conversations.startInPlace(p, g, PorterScript.TOPIC)
+                : Conversations.start(p, g, PorterScript.TOPIC, true);
         c.getSource().sendSuccess(() -> Component.literal(ok ? "O porteiro " + g.getName().getString() + " fala com você."
                 : "Não começou (alguém ocupado, esperando, longe, ou cliente sem o mod)."), true);
         return ok ? 1 : 0;

@@ -42,34 +42,51 @@ public final class ConvoScreen extends Screen {
         return false;
     }
 
-    private int panelTop() {
-        int rows = page.closing() ? 1 : page.choices().size();
-        return height - 12 - rows * 22 - 12 - 4 * 11 - 22;
+    /** Quantas linhas de botões (duas colunas quando há mais de 3 opções). */
+    private int buttonRows() {
+        if (page.closing()) return 1;
+        int n = page.choices().size();
+        return n > 3 ? (n + 1) / 2 : n;
     }
+
+    private int panelTop() {
+        return height - 8 - buttonRows() * 18 - 6 - TEXT_ROWS * 10 - 18;
+    }
+
+    /** Linhas de fala visíveis (as mais novas). */
+    private static final int TEXT_ROWS = 3;
 
     @Override
     protected void init() {
         icons.clear();
         choiceButtons.clear();
-        int w = Math.min(320, width - 40);
+        int w = Math.min(330, width - 24) - 16;
         int x = (width - w) / 2;
-        int y = height - 12;
+        int bottom = height - 8;
         if (page.closing()) {
-            y -= 22;
-            addRenderableWidget(Button.builder(Component.literal("Fechar"), b -> onClose()).bounds(x, y, w, 20).build());
+            addRenderableWidget(Button.builder(Component.literal("Fechar"), b -> onClose()).bounds(x, bottom - 16, w, 16).build());
             return;
         }
         List<ConvoNet.Choice> cs = page.choices();
-        y -= cs.size() * 22;
+        int rows = buttonRows();
+        boolean two = cs.size() > 3;
+        int bw = two ? (w - 4) / 2 : w;
+        int top = bottom - rows * 18 + 2;
         for (int i = 0; i < cs.size(); i++) {
             ConvoNet.Choice c = cs.get(i);
             ItemStack icon = icon(c.item());
             icons.add(icon);
-            String label = (i + 1) + ". " + (icon.isEmpty() || !c.label().isEmpty() && c.item().isEmpty() ? c.label()
-                    : icon.getHoverName().getString());
+            String text = icon.isEmpty() || !c.item().isEmpty() && c.label().isEmpty() ? c.label() : icon.getHoverName().getString();
+            if (!icon.isEmpty()) text = icon.getHoverName().getString();
+            String label = (i + 1) + ". " + text;
+            int room = bw - 8 - (icon.isEmpty() ? 0 : 18);
+            if (font.width(label) > room) label = font.plainSubstrByWidth(label, room - font.width("…")) + "…";
             if (!icon.isEmpty()) label = "    " + label;
+            int col = two ? i % 2 : 0, row = two ? i / 2 : i;
             String id = c.id();
-            Button b = Button.builder(Component.literal(label), btn -> pick(id)).bounds(x, y + i * 22, w, 20).build();
+            Button b = Button.builder(Component.literal(label), btn -> pick(id))
+                    .tooltip(net.minecraft.client.gui.components.Tooltip.create(Component.literal(text)))
+                    .bounds(x + col * (bw + 4), top + row * 18, bw, 16).build();
             choiceButtons.add(addRenderableWidget(b));
         }
     }
@@ -97,12 +114,12 @@ public final class ConvoScreen extends Screen {
 
     @Override
     public void render(GuiGraphics g, int mouseX, int mouseY, float partial) {
-        int w = Math.min(340, width - 24);
+        int w = Math.min(330, width - 24);
         int x = (width - w) / 2;
         int top = panelTop();
         g.fill(x, top, x + w, height - 6, 0xB0101018);
         g.fill(x, top, x + w, top + 1, 0xFFE0B040);
-        g.drawString(font, page.npcName(), x + 8, top + 6, 0xFFE0B040);
+        g.drawString(font, page.npcName(), x + 8, top + 5, 0xFFE0B040);
         // As últimas falas que cabem (as mais novas embaixo).
         List<FormattedCharSequence> rows = new ArrayList<>();
         List<Integer> colors = new ArrayList<>();
@@ -113,18 +130,26 @@ public final class ConvoScreen extends Screen {
                 colors.add(l.npc() ? 0xFFFFFFFF : 0xFFA0C8FF);
             }
         }
-        int max = 4;
-        int from = Math.max(0, rows.size() - max);
-        int y = top + 20;
+        int from = Math.max(0, rows.size() - TEXT_ROWS);
+        int y = top + 17;
         for (int i = from; i < rows.size(); i++) {
             g.drawString(font, rows.get(i), x + 8, y, colors.get(i));
-            y += 11;
+            y += 10;
         }
         super.render(g, mouseX, mouseY, partial);
         for (int i = 0; i < choiceButtons.size() && i < icons.size(); i++) {
             ItemStack st = icons.get(i);
-            if (!st.isEmpty()) g.renderItem(st, choiceButtons.get(i).getX() + 4, choiceButtons.get(i).getY() + 2);
+            if (!st.isEmpty()) g.renderItem(st, choiceButtons.get(i).getX() + 3, choiceButtons.get(i).getY());
         }
+    }
+
+    /** Escolhe a opção {@code i} (0 = primeira), como um clique. */
+    void pickIndex(int i) {
+        if (page.closing()) {
+            onClose();
+            return;
+        }
+        if (i >= 0 && i < page.choices().size()) pick(page.choices().get(i).id());
     }
 
     @Override
