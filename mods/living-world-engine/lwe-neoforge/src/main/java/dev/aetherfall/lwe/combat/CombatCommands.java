@@ -35,6 +35,12 @@ public final class CombatCommands {
                         .then(Commands.literal("goblinrout").executes(c -> stage(c, null, false, true)))
                         .then(Commands.literal("siege").executes(c -> { siegeNext = true; return stage(c, null, false, false); }))
                         .then(Commands.literal("dungeon").executes(c -> { dungeonNext = true; return stage(c, null, false, false); }))
+                        .then(Commands.literal("adventure").executes(c -> {
+                            var src = c.getSource();
+                            var sides = CombatStage.adventure(src.getLevel(), src.getPosition());
+                            src.sendSuccess(() -> Component.literal("Vila dos Aventureiros com " + sides.get(0).bodies().size() + " guardas."), false);
+                            return 1;
+                        }))
                         .then(Commands.literal("clear").executes(CombatCommands::clear)))));
     }
 

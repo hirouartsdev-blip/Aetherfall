@@ -297,6 +297,21 @@ public final class CombatStage {
         return List.of(new Side(v, vs));
     }
 
+    /**
+     * Vila de aventureiros onde o comando foi chamado (nível Cidade, 4 guardas veteranos, tochas no estoque), que manda o
+     * grupo à masmorra mais perto (Dungeon Crawl ou outra da configuração), como a vila faria sozinha.
+     */
+    public static List<Side> adventure(ServerLevel level, Vec3 at) {
+        Settlement v = camp(level, GUILD, at, "Vila dos Aventureiros", SettlementTier.TOWN);
+        v.stockpile().setSlots(Math.max(8, v.stockpile().slots()));
+        v.stockpile().add(Key.of("minecraft", "torch"), 16);
+        v.stockpile().add(Key.of("minecraft", "cobblestone"), 64);
+        List<CivilianBody> vs = new ArrayList<>();
+        for (int i = 0; i < 4; i++) vs.add(fighter(level, v, Key.lwe("villager"), "guard", ground(level, at.x + (i - 1.5) * 2, at.z + 2), 12, false));
+        dev.aetherfall.lwe.combat.raid.AdventureScheduler.sendNow(level, v, level.getGameTime());
+        return List.of(new Side(v, vs));
+    }
+
     private static final List<java.util.UUID> sieged = new ArrayList<>();
 
     private static void place(ServerLevel level, net.minecraft.core.BlockPos pos, net.minecraft.world.level.block.state.BlockState state) {
