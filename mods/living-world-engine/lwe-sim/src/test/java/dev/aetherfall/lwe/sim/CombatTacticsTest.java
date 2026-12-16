@@ -297,6 +297,16 @@ class CombatTacticsTest {
     }
 
     @Test
+    void goingBackToTheFormationJustLeftWaits() {
+        var c = new dev.aetherfall.lwe.sim.combat.FormationClock();
+        c.step(Formation.RING, 0);
+        assertEquals(Formation.LINE, c.step(Formation.LINE, Tactics.RING_HOLD).shape());
+        assertEquals(Formation.LINE, c.step(Formation.RING, Tactics.RING_HOLD + Tactics.MIN_SWITCH).shape(),
+                "a roda que acabou de abrir não fecha de novo em 1 s");
+        assertEquals(Formation.RING, c.step(Formation.RING, Tactics.RING_HOLD + Tactics.HOLD_TICKS).shape());
+    }
+
+    @Test
     void contactIsRememberedForAWhile() {
         assertTrue(Tactics.inContact(true, 100, 0));
         assertTrue(Tactics.inContact(false, 150, 100));

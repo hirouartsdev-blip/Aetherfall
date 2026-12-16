@@ -335,6 +335,20 @@ public final class CombatStage {
         placed.clear();
         for (Settlement s : camps) sim().abandonSettlement(s);
         camps.clear();
+        // Sobras de uma encenação de antes de o servidor reiniciar (a lista acima some ao reiniciar; o save não).
+        for (Settlement s : List.copyOf(sim().communities().settlements())) {
+            if (!s.name().endsWith("da Encenação")) continue;
+            for (java.util.UUID id : List.copyOf(s.residents())) {
+                sim().personas().get(id).ifPresent(p -> {
+                    bodies().unpin(id);
+                    bodies().body(id).ifPresent(b -> ((net.minecraft.world.entity.Entity) b).discard());
+                    if (p.alive()) sim().killPersona(p, now);
+                    sim().personas().remove(id);
+                });
+                n++;
+            }
+            sim().abandonSettlement(s);
+        }
         for (var e : saved.entrySet()) {
             Key[] pair = savedPairs.get(e.getKey());
             sim().diplomacy().set(pair[0], pair[1], e.getValue().status(), e.getValue().score(), now);

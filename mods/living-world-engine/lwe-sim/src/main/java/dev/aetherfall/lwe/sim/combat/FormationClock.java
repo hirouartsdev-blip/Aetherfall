@@ -13,6 +13,8 @@ public final class FormationClock {
     private Formation shape = Formation.NONE;
     private long since;
     private Formation held = Formation.NONE;
+    /** A formação de antes da atual, e quando o grupo saiu dela. */
+    private Formation previous = Formation.NONE;
     private long heldSince, lastActive = Long.MIN_VALUE / 2;
 
     /** Resultado de um passo: a formação agora e se é uma ordem nova (para o líder gritar). */
@@ -28,7 +30,11 @@ public final class FormationClock {
             resuming = true;
         }
         Formation next = Tactics.keep(cur, wanted, (int) Math.min(Integer.MAX_VALUE, now - from));
+        // Voltar para a formação que acabou de deixar espera {@link Tactics#HOLD_TICKS}, mesmo a roda: senão a ordem
+        // "em linha" e "fechem a roda" saíam com 1 segundo de diferença.
+        if (next != cur && next == previous && cur != Formation.NONE && now - from < Tactics.HOLD_TICKS) next = cur;
         boolean changed = next != cur;
+        if (changed && cur != Formation.NONE) previous = cur;
         if (changed) since = now;
         else if (resuming) since = from;
         shape = next;
