@@ -672,6 +672,22 @@ public final class CombatGameTests {
         });
     }
 
+    /** Guarda sentado (lazer da vila) que entra em luta levanta na hora; não fica sentado na formação. */
+    @GameTest(template = "arena", timeoutTicks = 100, batch = "combat_aseatedguardstandsupforthefight")
+    public static void aSeatedGuardStandsUpForTheFight(GameTestHelper h) {
+        Scene sc = Scene.of(h);
+        Settlement v = sc.camp(CombatStage.GUILD);
+        CivilianBody g = sc.fighter(v, VILLAGER, "guard", 8, 16, false);
+        g.busyHands(CivilianBody.HANDS_SIT, 100);
+        Zombie z = sc.dummy(14, 16);
+        g.engage(z);
+        h.runAfterDelay(5, () -> {
+            h.assertTrue(g.hands() != CivilianBody.HANDS_SIT, "o guarda continua sentado na luta");
+            sc.done();
+            h.succeed();
+        });
+    }
+
     /** Bando de 5 Goblins: todos no mesmo alvo; perdendo 3, os que sobram fogem. */
     @GameTest(template = "arena", timeoutTicks = 500, batch = "combat_goblinsswarmandflee")
     public static void goblinsSwarmAndFlee(GameTestHelper h) {

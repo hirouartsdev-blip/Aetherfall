@@ -319,7 +319,8 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
      * fica parado com as mãos livres: a animação de trabalho só toca quando há trabalho de verdade.
      */
     public void busyHands(byte kind, int ticks) {
-        handsTicks = Math.max(handsTicks, ticks);
+        // Mesma pose: estende. Pose nova: vale o tempo dela (antes o tempo longo de uma pose passava para a outra).
+        handsTicks = entityData.get(HANDS) == kind ? Math.max(handsTicks, ticks) : ticks;
         if (entityData.get(HANDS) != kind) entityData.set(HANDS, kind);
     }
 

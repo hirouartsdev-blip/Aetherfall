@@ -21,6 +21,12 @@ public final class CombatBrain {
     public static void tick(CivilianBody b) {
         if (!(b.level() instanceof ServerLevel level)) return;
         CombatState st = b.combat;
+        // Em luta ou segurando posição: levanta na hora (o "sentado" do lazer da vila ficava ligado até 5 segundos e o
+        // guarda aparecia sentado na formação, no portão e na masmorra).
+        if (b.hands() == CivilianBody.HANDS_SIT && (b.getTarget() != null || holdsPosition(b))) {
+            dev.aetherfall.lwe.life.VillageLeisure.leave(b);
+            b.releaseHands(CivilianBody.HANDS_SIT);
+        }
         if (!dev.aetherfall.lwe.core.LweConfig.COMBAT_TACTICS.get()) {
             st.clearOrder();
             ShieldReflex.tick(b, st);
