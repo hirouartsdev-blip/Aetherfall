@@ -47,7 +47,7 @@ public final class SquadManager {
     /** O que cada grupo lembra entre uma conta e outra (pelo líder). */
     static final class Memo {
         Formation shape = Formation.NONE;
-        long since, seen, brokenUntil;
+        long since, seen, brokenUntil, lastContact;
         @Nullable Vec3 anchor;
         double facing;
         int size;
@@ -143,8 +143,11 @@ public final class SquadManager {
         int rangedThreats = (int) threats.stream().filter(SquadManager::shooter).count();
         boolean contact = false;
         for (CivilianBody b : group) for (LivingEntity t : threats) if (!shooter(t) && t.distanceToSqr(b) < 4 * 4) contact = true;
+        // O empurrão de um golpe afasta o inimigo por um instante: o contato "dura" um pouco depois do choque.
+        if (contact) memo.lastContact = now;
+        contact = Tactics.inContact(contact, now, memo.lastContact);
         var sit = new Tactics.Situation(group.size(), hp, bearings, isolated != null, rangedThreats, contact);
-        Formation wanted = memo.brokenUntil > now ? Formation.NONE : Tactics.choose(style, sit);
+        Formation wanted = memo.brokenUntil > now ? Formation.NONE : Tactics.choose(style, sit, memo.shape);
         Formation shape = Tactics.keep(memo.shape, wanted, (int) (now - memo.since));
         if (shape != memo.shape) {
             memo.since = now;

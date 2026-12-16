@@ -77,8 +77,10 @@ class CombatTacticsTest {
     void formationsHoldForAWhileExceptForDanger() {
         assertEquals(Formation.LINE, Tactics.keep(Formation.LINE, Formation.WEDGE, 10));
         assertEquals(Formation.WEDGE, Tactics.keep(Formation.LINE, Formation.WEDGE, Tactics.HOLD_TICKS));
-        assertEquals(Formation.RING, Tactics.keep(Formation.LINE, Formation.RING, 1));
-        assertEquals(Formation.RETREAT, Tactics.keep(Formation.WEDGE, Formation.RETREAT, 1));
+        assertEquals(Formation.LINE, Tactics.keep(Formation.LINE, Formation.RING, 1), "nem a roda troca antes de 1 s");
+        assertEquals(Formation.RING, Tactics.keep(Formation.LINE, Formation.RING, Tactics.MIN_SWITCH));
+        assertEquals(Formation.RETREAT, Tactics.keep(Formation.WEDGE, Formation.RETREAT, Tactics.MIN_SWITCH));
+        assertEquals(Formation.LINE, Tactics.keep(Formation.NONE, Formation.LINE, 0), "formar do zero é na hora");
     }
 
     @Test
@@ -219,7 +221,56 @@ class CombatTacticsTest {
         // Chegou no inimigo: desfaz a tartaruga.
         var contact = new Tactics.Situation(8, 1f, b, false, 3, true);
         assertEquals(Formation.LINE, Tactics.choose(CombatStyle.DISCIPLINED, contact));
-        assertEquals(Formation.LINE, Tactics.keep(Formation.TESTUDO, Formation.LINE, 1), "tartaruga desfaz na hora do choque");
+        assertEquals(Formation.LINE, Tactics.keep(Formation.TESTUDO, Formation.LINE, Tactics.MIN_SWITCH), "tartaruga desfaz logo no choque");
+    }
+
+    /**
+     * O choque de verdade: o contato pisca (o golpe empurra o inimigo para longe e ele volta). Antes a tartaruga desfazia
+     * e voltava várias vezes; agora troca uma vez só.
+     */
+    @Test
+    void theTortoiseDoesNotFlipFlopDuringTheClash() {
+        double[] b = {0, Math.toRadians(10), Math.toRadians(20), Math.toRadians(5)};
+        Formation shape = Formation.NONE;
+        long since = 0, lastContact = 0;
+        int switches = 0;
+        for (long t = 1; t <= 1200; t += 10) {
+            // Primeiro 10 s de flechas sem contato; depois encosta e solta a cada 1,5 s (golpe e empurrão).
+            boolean touching = t > 200 && (t / 30) % 2 == 0;
+            if (touching) lastContact = t;
+            var sit = new Tactics.Situation(8, 0.9f, b, false, 3, Tactics.inContact(touching, t, lastContact));
+            Formation next = Tactics.keep(shape, Tactics.choose(CombatStyle.DISCIPLINED, sit), (int) (t - since));
+            if (next != shape) {
+                switches++;
+                shape = next;
+                since = t;
+            }
+        }
+        assertEquals(Formation.LINE, shape);
+        assertEquals(2, switches, "forma a tartaruga, troca para a parede no choque e fica");
+    }
+
+    /** Recuando, o grupo não volta para a parede só porque um ferido saiu do grupo (vida média sobe um pouco). */
+    @Test
+    void aRetreatingGroupOnlyTurnsBackWhenItReallyRecovered() {
+        double[] b = {0, Math.toRadians(15)};
+        var hurt = new Tactics.Situation(5, 0.38f, b, false, 0, true);
+        var aBitBetter = new Tactics.Situation(5, 0.45f, b, false, 0, true);
+        var recovered = new Tactics.Situation(5, 0.6f, b, false, 0, true);
+        assertEquals(Formation.RETREAT, Tactics.choose(CombatStyle.DISCIPLINED, hurt));
+        assertEquals(Formation.LINE, Tactics.choose(CombatStyle.DISCIPLINED, aBitBetter), "quem não está recuando não recua com 45%");
+        assertEquals(Formation.RETREAT, Tactics.choose(CombatStyle.DISCIPLINED, aBitBetter, Formation.RETREAT), "quem já recua continua");
+        assertEquals(Formation.LINE, Tactics.choose(CombatStyle.DISCIPLINED, recovered, Formation.RETREAT));
+        assertEquals(Formation.RETREAT, Tactics.keep(Formation.RETREAT, Formation.LINE, Tactics.HOLD_TICKS), "volta só depois de se recompor");
+        assertEquals(Formation.LINE, Tactics.keep(Formation.RETREAT, Formation.LINE, Tactics.RETREAT_HOLD));
+    }
+
+    @Test
+    void contactIsRememberedForAWhile() {
+        assertTrue(Tactics.inContact(true, 100, 0));
+        assertTrue(Tactics.inContact(false, 150, 100));
+        assertFalse(Tactics.inContact(false, 100 + Tactics.CONTACT_MEMORY, 100));
+        assertFalse(Tactics.inContact(false, 50, 0), "nunca encostou");
     }
 
     @Test
