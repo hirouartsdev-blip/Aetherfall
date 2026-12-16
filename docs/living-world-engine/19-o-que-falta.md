@@ -313,3 +313,20 @@ Iron's jogam poções.
 5. 8.1 a 8.3 e 8.7 (Ice and Fire: ameaças e reconstrução).
 6. 9.1, 9.2 e 9.4 (Iron's: mana, recursos, defesa).
 7. Resto, conforme o dono pedir.
+
+---
+
+## 13. Plano do dono de 2026-12-16 (goblins, ogros, diálogo, famílias, música)
+
+Plano completo em [25](25-plano-goblins-ogros-dialogo.md). Dividido entre chats (cada um com o seu branch):
+
+| Item | O quê | Chat / branch | Estado |
+|---|---|---|---|
+| 13.1 | Conversa automática com NPCs: sessão única, "Deixa pra lá", sem reabrir, câmera e tela, NPC sem vontade não abre nada | Diálogo — `claude/lwe-dialogo` | ⬜ |
+| 13.2 | Porteiro goblin e convite falso (falas do dono, item mostrado não é gasto, memória do item real) | Diálogo — `claude/lwe-dialogo` | ⬜ |
+| 13.3 | Goblins: alvo único de travessuras, descobrir a casa do jogador, festa goblin a pé, comandos `/lwe goblins` | Goblins — `claude/lwe-goblins` | ⬜ |
+| 13.4 | Ogros: cultura, falas do dono, pesca com lança, caça em grupo, banquete; comandos `/lwe ogres` | Ogros e música — `claude/lwe-ogros-musica` | ⬜ |
+| 13.5 | Música (Immersive Melodies opcional, sem áudio duplicado), palmas e dança; comandos `/lwe music` | Ogros e música — `claude/lwe-ogros-musica` | ⬜ |
+| 13.6 | Famílias e gerações (primeiro só na simulação, sem modelo novo sem aprovação) | Famílias — `claude/lwe-familias` | ⬜ |
+| 13.7 | Alertas de desempenho: `BudgetScheduler` e `EmbodimentManager` estourando o orçamento | Vilas — `claude/lwe-vilas-v2` | ⬜ |
+| 13.8 | Corda e missão de transporte das naves | Naves — `claude/clever-ritchie-p9qhdb` (itens 1.1/1.2) | 🟡 |
