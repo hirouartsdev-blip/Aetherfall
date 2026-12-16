@@ -111,6 +111,7 @@ public final class ShipRope {
         int nudges;
         int settle;
         String status = "corda recolhida";
+        @Nullable Vec3 lastVel;
     }
 
     private static final Map<Integer, Op> OPS = new HashMap<>();
@@ -220,13 +221,16 @@ public final class ShipRope {
         if (b != null) return b;
         BlockState base = block("simulated:rope_winch");
         if (base.hasProperty(DirectionalBlock.FACING)) base = base.setValue(DirectionalBlock.FACING, Direction.DOWN);
-        java.util.Set<BlockPos> deck = new java.util.HashSet<>(ship.deck);
+        // Só o convés aonde se chega andando do timão. A Starter tem uma plataforma solta do lado (em cima da carga da
+        // hélice), sem chão até o convés: o carretel ia para lá (o lugar mais longe do timão) e ninguém alcançava a
+        // portinhola; a nave ficava parada esperando (teste no pack, 2026-12-16).
+        java.util.Set<BlockPos> deck = walkableDeck(level, ship);
         BlockPos best = null, bestCrank = null, bestStand = null;
         Direction bestDir = null;
         double bestScore = -1;
         // Carretel do lado de fora da amurada, com a queda livre embaixo; o eixo dele aponta para dentro do barco,
         // a manivela fica no convés, encostada nele, e quem gira fica de pé no convés, atrás da manivela.
-        for (BlockPos d : ship.deck) {
+        for (BlockPos d : deck) {
             for (Direction dir : Direction.Plane.HORIZONTAL) {
                 BlockPos w = d.relative(dir);
                 // Cerca, lanterna, alçapão da amurada: sai para dar lugar ao carretel (vira a portinhola).
@@ -250,10 +254,12 @@ public final class ShipRope {
         if (best == null) {
             // Casco mais largo que o convés (a gôndola do Akis tem cabine embaixo): o carretel fica dois blocos para
             // fora, a manivela no lugar da amurada, e quem gira fica de pé no convés.
-            for (BlockPos d : ship.deck) {
+            for (BlockPos d : deck) {
                 for (Direction dir : Direction.Plane.HORIZONTAL) {
                     BlockPos c = d.relative(dir), w = c.relative(dir);
-                    if (!decor(level.getBlockState(c)) || !level.getBlockState(c.above()).isAir() || !decor(level.getBlockState(w))) continue;
+                    // A manivela pode ficar no lugar da amurada fina (painel do Create, na Starter): o convés de três
+                    // casas da Starter não tem outro lugar com queda livre do lado (teste no pack, 2026-12-16).
+                    if (!(decor(level.getBlockState(c)) || railing(level.getBlockState(c))) || !level.getBlockState(c.above()).isAir() || !decor(level.getBlockState(w))) continue;
                     boolean clear = true;
                     for (int k = 1; k <= 10 && clear; k++) clear = level.getBlockState(w.below(k)).isAir();
                     if (!clear || d.equals(ship.post) || d.equals(ship.helm) || !standable(level, d)) continue;
@@ -271,7 +277,7 @@ public final class ShipRope {
         if (best == null) {
             // Convés estreito (a Starter: só o topo do baú de carga, dois blocos de largura): não cabe quem gira atrás
             // da manivela. A manivela fica na beirada, presa no carretel por fora, e quem gira fica ao lado dela.
-            for (BlockPos d : ship.deck) {
+            for (BlockPos d : deck) {
                 for (Direction dir : Direction.Plane.HORIZONTAL) {
                     BlockPos w = d.relative(dir);
                     if (!decor(level.getBlockState(w)) || d.equals(ship.post) || d.equals(ship.helm)) continue;
@@ -321,6 +327,38 @@ public final class ShipRope {
     }
 
     /**
+     * As casas do convés ligadas, andando, à que fica mais perto do posto do capitão (vizinhas de lado, subindo ou
+     * descendo um bloco). Sem posto, o convés inteiro.
+     */
+    static java.util.Set<BlockPos> walkableDeck(ServerLevel level, AeroShip ship) {
+        java.util.Set<BlockPos> all = new java.util.HashSet<>(ship.deck);
+        if (ship.post == null || all.isEmpty()) return all;
+        // O lugar do capitão e os vizinhos dele não estão na lista do convés (são só dele), mas passa-se por ali.
+        java.util.Set<BlockPos> graph = new java.util.HashSet<>(all);
+        graph.add(ship.post);
+        for (Direction dir : Direction.Plane.HORIZONTAL) graph.add(ship.post.relative(dir));
+        java.util.Set<BlockPos> seen = new java.util.HashSet<>();
+        Deque<BlockPos> todo = new ArrayDeque<>();
+        todo.add(ship.post);
+        seen.add(ship.post);
+        while (!todo.isEmpty()) {
+            BlockPos c = todo.poll();
+            for (Direction dir : Direction.Plane.HORIZONTAL)
+                for (int dy = -1; dy <= 1; dy++) {
+                    BlockPos n = c.relative(dir).offset(0, dy, 0);
+                    if (graph.contains(n) && seen.add(n)) todo.add(n);
+                }
+        }
+        seen.retainAll(all);
+        // Mais o mapa de andar da tripulação (ShipWalk), que já é só a parte ligada ao timão. Na Starter a lista do
+        // convés só tinha a plataforma solta; o piso de verdade, na frente do timão, está só no mapa.
+        ShipWalk.Grid g = ShipWalk.grid(level, ship, level.getGameTime());
+        if (g != null) for (BlockPos c : g.cells) if (!c.equals(ship.post)) seen.add(c);
+        // Nada ligado (mapa estranho): fica com o convés inteiro, como antes.
+        return seen.isEmpty() ? all : seen;
+    }
+
+    /**
      * Carretel pendurado embaixo da borda do balão, por fora da amurada: a corda passa rente ao convés e quem sobe
      * só dá um passo para dentro. Como o carretel fica lá em cima, a manivela fica no convés e o giro sobe por um eixo
      * vertical até uma caixa de engrenagens ao lado do carretel. Nulo se o balão não sobra por fora do casco.
@@ -337,6 +375,11 @@ public final class ShipRope {
     }
 
     /** Enfeite que pode sair para abrir passagem (portinhola na amurada): cerca, corrente, lanterna, alçapão, grade. */
+    /** Amurada fina que a manivela pode substituir (painel do Create). */
+    private static boolean railing(BlockState st) {
+        return BuiltInRegistries.BLOCK.getKey(st.getBlock()).getPath().equals("copycat_panel");
+    }
+
     private static boolean decor(BlockState st) {
         if (st.isAir()) return true;
         String id = BuiltInRegistries.BLOCK.getKey(st.getBlock()).getPath();
@@ -360,12 +403,12 @@ public final class ShipRope {
     private static String installUnderBalloon(ServerLevel level, AeroShip ship) {
         Map<String, Integer> why = new java.util.TreeMap<>();
         BlockState base = block("simulated:rope_winch");
-        java.util.Set<BlockPos> deck = new java.util.HashSet<>(ship.deck);
+        java.util.Set<BlockPos> deck = walkableDeck(level, ship);
         BlockPos bestD = null;
         Direction bestDir = null, bestSide = null;
         int bestTop = 0;
         double bestScore = -1;
-        for (BlockPos d : ship.deck) {
+        for (BlockPos d : deck) {
             if (d.equals(ship.post) || d.equals(ship.helm)) continue;
             for (Direction dir : Direction.Plane.HORIZONTAL) {
                 BlockPos floor = d.below(), out = d.relative(dir);
@@ -481,8 +524,19 @@ public final class ShipRope {
         Op o = op(ship);
         if (ship.winch == null || ship.hook == null) return "a nave não tem corda com gancho";
         if (o.phase != Phase.STOWED) return "a corda já está em uso (" + o.status + ")";
+        if (ship.board != null && ship.moorPost == null && !walkableDeck(level, ship).contains(ship.board)) {
+            // Portinhola num pedaço do convés aonde não se chega andando (save antigo): reinstala antes de descer.
+            String r = remove(level, ship) + "; " + install(level, ship);
+            LivingWorld.LOG.info("Living World: nave {}: portinhola sem caminho do timão; corda reinstalada ({})", ship.id, r);
+            if (ship.winch == null || ship.hook == null) return "a corda não coube no convés: " + r;
+        }
+        // Passageiros (transporte) não são tripulação: nunca giram a manivela nem vão no gancho, e só descem quando
+        // vêm em {@code first} (no destino deles). Antes, na parada para reabastecer, um passageiro ia no gancho e
+        // outro girava a manivela, e os dois ficavam em terra como se fossem marinheiros (teste no pack, 2026-12-16).
+        Set<UUID> riders = ship.mission == null ? Set.of() : Set.copyOf(ship.mission.passengers);
         List<UUID> crew = new ArrayList<>();
-        for (UUID id : ship.crew) if (body(id) != null && !first.contains(id) && !ship.fallen.contains(id)) crew.add(id); // quem caiu está em terra
+        for (UUID id : ship.crew)
+            if (body(id) != null && !first.contains(id) && !riders.contains(id) && !ship.fallen.contains(id)) crew.add(id); // quem caiu está em terra
         if (crew.size() < 2) return "tripulação pequena demais: precisa de alguém na manivela e de quem desça";
         // Todos podem descer, até o capitão; só quem gira a manivela (o último) fica no convés para puxar a corda.
         // Quem desce no gancho é o penúltimo; numa nave de dois, é o próprio capitão (ele pilota a descida antes).
@@ -600,8 +654,19 @@ public final class ShipRope {
             ship.moorPost = null;
             AeroShips.dirty();
         }
+        if (idle && ship.moorPost == null && ship.board != null && ship.winch != null && (now % 200) == 23
+                && ship.hook != null && FreeRope.isHook(level, ship.hook) && !walkableDeck(level, ship).contains(ship.board)) {
+            // Save de antes da correção: a corda foi instalada num pedaço do convés aonde não se chega andando (a
+            // plataforma solta da Starter). Tira e instala de novo no convés do timão.
+            BlockPos old = ship.board;
+            String r = remove(level, ship);
+            LivingWorld.LOG.info("Living World: nave {}: a portinhola em {} não tem caminho do timão; corda reinstalada ({}; {})", ship.id,
+                    old.toShortString(), r, install(level, ship));
+            return;
+        }
         if (idle && ship.moorPost == null && (now % 40) == 11) o = reelHanging(level, ship, o);
         if (o == null || o.phase == Phase.STOWED || ship.winch == null) return;
+        if ((now % 5) == 0) jolt(level, ship, o);
         Optional<Vec3> winch = AeroShips.worldPos(level, ship, ship.winch);
         if (winch.isEmpty()) return;
         switch (o.phase) {
@@ -615,6 +680,24 @@ public final class ShipRope {
             case RAISING -> raising(level, ship, o);
             default -> { }
         }
+    }
+
+    /**
+     * Fiscal de tranco: durante a manobra da corda, avisa no log quando a nave inclina muito ou muda de velocidade de
+     * repente (gente cai do convés num tranco). Só diagnóstico.
+     */
+    private static void jolt(ServerLevel level, AeroShip ship, Op o) {
+        var body = AeroShips.body(level, ship).orElse(null);
+        if (body == null) return;
+        org.joml.Vector3d up = body.logicalPose().orientation().transform(new org.joml.Vector3d(0, 1, 0));
+        double tilt = Math.toDegrees(Math.acos(Math.max(-1, Math.min(1, up.y))));
+        Vec3 v = AeroShips.velocity(body);
+        double dv = o.lastVel == null ? 0 : v.subtract(o.lastVel).length();
+        o.lastVel = v;
+        if (tilt > 8 || dv > 0.25)
+            LivingWorld.LOG.info("Living World: nave {}: tranco na corda ({}): inclinada {}°, velocidade {} (mudou {} em 5 ticks)", ship.id, o.phase,
+                    String.format(java.util.Locale.ROOT, "%.0f", tilt), String.format(java.util.Locale.ROOT, "%.2f %.2f %.2f", v.x, v.y, v.z),
+                    String.format(java.util.Locale.ROOT, "%.2f", dv));
     }
 
     /** Altura boa para ancorar: o convés (os pés de quem está nele) a tantos blocos do chão. */
@@ -767,9 +850,22 @@ public final class ShipRope {
         crankerStandBy(level, ship, o);
         if (!o.riderAtEdge) {
             // Primeiro anda pelo convés até a beirada da portinhola, com os pés no chão.
-            o.status = name(o.rider) + " indo até a portinhola";
             r.keepAboard();
-            if (!atEdge(level, ship, r, hook.get())) return;
+            o.timer++;
+            Vec3 edge = ShipCrew.at(level, ship, board(ship));
+            double dh = edge == null ? 99 : Math.hypot(r.getX() - edge.x, r.getZ() - edge.z), dy = edge == null ? 99 : r.getY() - edge.y;
+            o.status = String.format(java.util.Locale.ROOT, "%s indo até a portinhola (a %.1f blocos, %.1f de altura)", name(o.rider), dh, dy);
+            if (!atEdge(level, ship, r, hook.get())) {
+                // Teste no pack (2026-12-16): o capitão de uma nave pequena parava a meio bloco da beirada (o lugar
+                // exato é colado no de quem gira a manivela) e a nave esperava para sempre. Perto já serve depois de
+                // 20 s; sem chegar perto em 90 s, desiste desta descida (quem chamou tenta de novo ou segue viagem).
+                if (o.timer > 400 && dh < 1.3 && Math.abs(dy) < 1.0) {
+                    LivingWorld.LOG.info("Living World: nave {}: {} perto da portinhola ({} blocos); vai assim mesmo", ship.id, name(o.rider), String.format(java.util.Locale.ROOT, "%.1f", dh));
+                } else if (o.timer > 1800) {
+                    abort(level, ship, o, String.format(java.util.Locale.ROOT, "%s não alcançou a portinhola (ficou a %.1f blocos, %.1f de altura)", name(o.rider), dh, dy));
+                    return;
+                } else return;
+            }
             o.riderAtEdge = true;
         }
         // Da beirada, um passo para o gancho (que está ali, na portinhola), agarrado na corda acima dele.
@@ -1298,7 +1394,13 @@ public final class ShipRope {
         }
         o.status = "parou: " + why;
         o.phase = o.ashore.isEmpty() ? Phase.STOWED : Phase.MOORED;
-        if (o.phase == Phase.STOWED) restoreCruise(ship, o);
+        if (o.phase == Phase.STOWED) {
+            // Ninguém mais desce por esta corda. Antes a fila de descida ficava cheia: a missão achava que ainda havia
+            // gente descendo e esperava para sempre no ponto, à deriva (o "transporte travado" do teste no pack).
+            o.down.clear();
+            o.climbing.removeIf(c -> c.down);
+            restoreCruise(ship, o);
+        }
     }
 
     /** Um lugar de pé ao lado do poste (base em {@code base}), o mais perto de {@code from}. */

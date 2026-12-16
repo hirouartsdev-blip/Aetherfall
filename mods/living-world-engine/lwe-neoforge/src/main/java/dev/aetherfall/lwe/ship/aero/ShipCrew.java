@@ -68,6 +68,14 @@ final class ShipCrew {
         promoteNearest(level, ship, sim, emb);
         orderGuns(level, ship, body.get(), now);
         List<UUID> dead = new ArrayList<>();
+        // Passageiros (transporte) não são tripulação: não pegam canhão, luneta nem besta, e no ataque se escondem
+        // (pedido do dono, 2026-12-16). Só assumem o timão se não sobrar nenhum tripulante vivo.
+        java.util.Set<UUID> riders = ship.mission == null ? java.util.Set.of() : java.util.Set.copyOf(ship.mission.passengers);
+        boolean crewLeft = false;
+        for (UUID id : ship.crew)
+            if (!riders.contains(id) && !ship.fallen.contains(id) && sim.personas().get(id).filter(Persona::alive).isPresent()) { crewLeft = true; break; }
+        List<CivilianBody> hiders = new ArrayList<>();
+        List<UUID> hiderIds = new ArrayList<>();
         for (UUID id : ship.crew) {
             Optional<Persona> p = sim.personas().get(id).filter(Persona::alive);
             if (p.isEmpty()) {
@@ -88,8 +96,14 @@ final class ShipCrew {
                 ship.fallen.remove(id);
                 AeroShips.dirty();
             }
+            boolean rider = riders.contains(id);
             BlockPos where;
-            if (captain == null) where = ship.post;
+            if (rider && (captain != null || crewLeft)) {
+                List<BlockPos> main = new ArrayList<>();
+                for (BlockPos f : free) if (f.getY() == ship.post.getY()) main.add(f);
+                if (main.isEmpty()) main = free;
+                where = main.isEmpty() ? ship.post : main.get(Math.floorMod(id.hashCode(), main.size()));
+            } else if (captain == null) where = ship.post;
             else if (lookout == null && ship.lookout != null) where = ship.lookout;
             else if (gunners.size() < ship.cannons.size()) where = gun(ship, gunners.size()).post();
             else {
@@ -121,7 +135,11 @@ final class ShipCrew {
                         b.blockPosition().toShortString(), ShipLife.describe(ship, id));
                 continue;
             }
-            if (captain == null) {
+            if (rider && (captain != null || crewLeft)) {
+                hiders.add(b);
+                hiderIds.add(id);
+                hold(b, null);
+            } else if (captain == null) {
                 captain = b;
                 // De pé um pouco atrás do timão, para não entrar no manche.
                 // Já perto do volante: fica nele direto. Antes ele alternava entre "ir para o posto" e "ficar atrás do
@@ -196,6 +214,17 @@ final class ShipCrew {
             } else {
                 ShipLife.calm(ship, others.get(i), otherIds.get(i));
                 idle(level, ship, others.get(i), otherIds.get(i), free);
+            }
+        }
+        for (int i = 0; i < hiders.size(); i++) {
+            if (foe instanceof net.minecraft.world.entity.LivingEntity le && le.isAlive()) {
+                ship.jobs.remove(hiderIds.get(i));
+                ShipLife.hide(level, ship, hiders.get(i), hiderIds.get(i), le, now);
+            } else {
+                // Calmo: passeia pelo convés (sem pegar serviço de conserto, que é da tripulação).
+                ShipLife.calm(ship, hiders.get(i), hiderIds.get(i));
+                BlockPos spot = free.isEmpty() ? ship.post : idleSpot(level, ship, hiderIds.get(i), free);
+                if (!ShipLife.idle(level, ship, hiders.get(i), hiderIds.get(i), now)) hiders.get(i).setDuty(at(level, ship, spot), null);
             }
         }
         if (alive == 0) {

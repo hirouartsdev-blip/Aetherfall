@@ -134,6 +134,19 @@ public final class ShipCommands {
                                     AeroShip s = ship(c);
                                     ShipWalk.Grid g = ShipWalk.grid(c.getSource().getLevel(), s, c.getSource().getLevel().getGameTime());
                                     String m = g == null ? "sem mapa" : ShipWalk.draw(c.getSource().getLevel(), s, g);
+                                    StringBuilder dk = new StringBuilder("\nconvés (do posto do capitão; * = alcançável andando):");
+                                    var reach = ShipRope.walkableDeck(c.getSource().getLevel(), s);
+                                    for (net.minecraft.core.BlockPos dp : s.deck) dk.append(' ').append(dp.getX() - s.post.getX()).append(',').append(dp.getY() - s.post.getY()).append(',').append(dp.getZ() - s.post.getZ()).append(reach.contains(dp) ? "*" : "");
+                                    if (s.board != null) dk.append("\nportinhola: ").append(s.board.getX() - s.post.getX()).append(',').append(s.board.getY() - s.post.getY()).append(',').append(s.board.getZ() - s.post.getZ());
+                                    if (g != null) for (net.minecraft.core.BlockPos cp : g.cells) {
+                                        var lv = c.getSource().getLevel();
+                                        dk.append("\n  casa ").append(cp.getX() - s.post.getX()).append(',').append(cp.getY() - s.post.getY()).append(',').append(cp.getZ() - s.post.getZ()).append(": embaixo ")
+                                                .append(net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(lv.getBlockState(cp.below()).getBlock()).getPath());
+                                        for (net.minecraft.core.Direction dd : net.minecraft.core.Direction.Plane.HORIZONTAL)
+                                            dk.append(", ").append(dd.getName()).append(' ').append(net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(lv.getBlockState(cp.relative(dd)).getBlock()).getPath())
+                                                    .append("/").append(net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(lv.getBlockState(cp.relative(dd).below()).getBlock()).getPath());
+                                    }
+                                    m += dk;
                                     dev.aetherfall.lwe.LivingWorld.LOG.info("Living World: nave {}: mapa do convés{}", s.id, m);
                                     c.getSource().sendSuccess(() -> Component.literal("Mapa da nave " + s.id + " no log do servidor"), false);
                                     return 1;
@@ -363,6 +376,12 @@ public final class ShipCommands {
             var sim = lwe.sim().orElseThrow(() -> fail("Living World não está ativo"));
             CivilianBodyRef cap = captainPersona(s);
             if (cap == null) throw fail("A nave precisa de tripulação antes de levar passageiros");
+            if (s.maxCrew > 0) {
+                int free = Math.max(0, s.maxCrew - s.crew.size());
+                if (free == 0) throw fail("A nave " + s.id + " não tem lugar para passageiros (cabem " + s.maxCrew + " pessoas, todas da tripulação)");
+                if (passengers > free) note.append(" · só cabem ").append(free).append(" passageiro(s)");
+                passengers = Math.min(passengers, free);
+            }
             Vec3 at = AeroShips.worldPos(level, s, s.post).orElseThrow(() -> fail("Nave " + s.id + " não está no mundo carregado"));
             for (int i = 0; i < passengers; i++) {
                 String name = "Passageiro " + (sim.personas().size() + 1);

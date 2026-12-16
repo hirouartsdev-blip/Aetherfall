@@ -58,6 +58,8 @@ public final class ShipMission {
     static final double TRADE_SINK = 1.0;
     /** Já mandou descer pela corda nesta parada. */
     boolean unloading;
+    /** Descidas que falharam nesta parada (transporte); transitório. */
+    transient int lowerTries;
     /** Mercador indo para a feira de uma vila amiga: fica lá até este tick (fim da feira) e depois volta para casa. 0 = não. */
     public long fairUntil;
 
@@ -317,6 +319,21 @@ public final class ShipMission {
             return;
         }
         if (ph != ShipRope.Phase.STOWED) return; // subindo ainda
+        boolean leftBehind = !ship.fallen.isEmpty();
+        if (hasRope && m.lowerTries < 3 && (leftBehind || m.kind == Kind.TRANSPORT && destination && !m.passengers.isEmpty())) {
+            // A descida falhou (ninguém chegou ao gancho, corda curta...) e os passageiros continuam a bordo: tenta de
+            // novo antes de ir embora com eles (teste no pack, 2026-12-16).
+            m.lowerTries++;
+            m.unloading = false;
+            m.dockUntil = now + DOCK_TICKS;
+            // Ou alguém caiu do convés aqui (tranco ao recolher a corda): a nave ancora de novo para ele subir, em vez
+            // de ir embora deixando gente (até passageiro) para trás.
+            LivingWorld.LOG.info("Living World: nave {}: {}; ancorando de novo ({}ª vez)", ship.id,
+                    leftBehind ? ship.fallen.size() + " caíram do convés e ficaram em terra" : "os passageiros não desceram", m.lowerTries + 1);
+            AeroShips.dirty();
+            return;
+        }
+        m.lowerTries = 0;
         m.dockUntil = -1;
         if (m.kind == Kind.TRADE) ShipTrade.leaving(level, ship);
         advance(ship, m);
