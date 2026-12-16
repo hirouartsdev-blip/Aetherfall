@@ -248,6 +248,57 @@ public final class CombatGameTests {
         });
     }
 
+    /** Pilar de pedra de {@code height} blocos com um topo 3x3 cercado de barreira (o vigia não cai). */
+    static Vec3 pillar(GameTestHelper h, int x, int z, int height) {
+        var stone = net.minecraft.world.level.block.Blocks.STONE.defaultBlockState();
+        var barrier = net.minecraft.world.level.block.Blocks.BARRIER.defaultBlockState();
+        for (int y = 2; y < 2 + height; y++) h.setBlock(new BlockPos(x, y, z), stone);
+        int top = 2 + height;
+        for (int dx = -1; dx <= 1; dx++)
+            for (int dz = -1; dz <= 1; dz++) {
+                h.setBlock(new BlockPos(x + dx, top - 1, z + dz), stone);
+                if (dx != 0 || dz != 0) for (int y = top; y < top + 2; y++) h.setBlock(new BlockPos(x + dx, y, z + dz), barrier);
+            }
+        return Vec3.atBottomCenterOf(h.absolutePos(new BlockPos(x, top, z)));
+    }
+
+    /**
+     * Vantagem de altura: o vigia (alcance 20 no plano) em cima de um pilar de 10 blocos acerta um zumbi a 23 blocos
+     * (do alto alcança 28).
+     */
+    @GameTest(template = "arena", timeoutTicks = 300, batch = "combat_fromhighgroundthelookoutreachesfarther")
+    public static void fromHighGroundTheLookoutReachesFarther(GameTestHelper h) {
+        Scene sc = Scene.of(h);
+        Settlement v = sc.camp(CombatStage.GUILD);
+        Vec3 top = pillar(h, 2, 16, 10);
+        CivilianBody guard = CombatStage.fighter(h.getLevel(), v, VILLAGER, "guard", top, 0, false);
+        guard.setItemSlot(net.minecraft.world.entity.EquipmentSlot.MAINHAND, new net.minecraft.world.item.ItemStack(Items.SPYGLASS));
+        Zombie z = sc.dummy(25, 16);
+        h.succeedWhen(() -> {
+            h.assertTrue(z.getHealth() < 500, "o vigia no alto não acertou o zumbi a 23 blocos · alvo "
+                    + (guard.archer.target() == null ? "-" : guard.archer.target().getType()) + " · mão " + guard.getMainHandItem()
+                    + " · altura " + (guard.getY() - z.getY()));
+            sc.done();
+        });
+    }
+
+    /** O mesmo vigia no chão não alcança o zumbi a 23 blocos (alcance 20). */
+    @GameTest(template = "arena", timeoutTicks = 200, batch = "combat_onthegroundthelookoutdoesnotreachasfar")
+    public static void onTheGroundTheLookoutDoesNotReachAsFar(GameTestHelper h) {
+        Scene sc = Scene.of(h);
+        Settlement v = sc.camp(CombatStage.GUILD);
+        Vec3 spot = pillar(h, 2, 16, 0);
+        CivilianBody guard = CombatStage.fighter(h.getLevel(), v, VILLAGER, "guard", spot, 0, false);
+        guard.setItemSlot(net.minecraft.world.entity.EquipmentSlot.MAINHAND, new net.minecraft.world.item.ItemStack(Items.SPYGLASS));
+        Zombie z = sc.dummy(25, 16);
+        h.runAfterDelay(140, () -> {
+            h.assertTrue(z.getHealth() >= 500, "o vigia no chão acertou de longe demais");
+            h.assertTrue(guard.archer.target() == null, "o vigia no chão mirou além do alcance");
+            sc.done();
+            h.succeed();
+        });
+    }
+
     /** Bando de 5 Goblins: todos no mesmo alvo; perdendo 3, os que sobram fogem. */
     @GameTest(template = "arena", timeoutTicks = 500, batch = "combat_goblinsswarmandflee")
     public static void goblinsSwarmAndFlee(GameTestHelper h) {

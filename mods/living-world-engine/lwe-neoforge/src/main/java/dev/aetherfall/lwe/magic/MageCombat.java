@@ -93,11 +93,13 @@ public final class MageCombat {
         if (p == null) return;
         double d = Math.sqrt(b.distanceToSqr(target));
         UUID ship = ShipLine.shipOf(b);
-        position(b, target, d, ship != null);
+        // Vantagem de altura: no muro, na torre ou no morro o mago alcança mais longe (e embaixo, menos).
+        double hf = dev.aetherfall.lwe.sim.combat.HighGround.factor(b.getY() - target.getY(), dev.aetherfall.lwe.core.LweConfig.highGround());
+        position(b, target, d, ship != null, hf);
         b.getLookControl().setLookAt(target, 30f, 30f);
         long now = level.getGameTime();
         // A bordo de nave a luta é de longe (de amurada a amurada): até 56 blocos.
-        if (now < st.next || d > (ship != null ? ABOARD_RANGE : FAR + 6) || !b.hasLineOfSight(target)) return;
+        if (now < st.next || d > (ship != null ? ABOARD_RANGE : (FAR + 6) * hf) || !b.hasLineOfSight(target)) return;
 
         MagicService magic = sim.magic();
         Circle circle = magic.circle(p);
@@ -188,8 +190,13 @@ public final class MageCombat {
     }
 
     /** Meia distância: chega perto se está longe ou sem ver o alvo; recua se o alvo está perto. A bordo, fica onde está. */
-    private static void position(CivilianBody b, LivingEntity target, double d, boolean aboard) {
+    private static void position(CivilianBody b, LivingEntity target, double d, boolean aboard, double heightFactor) {
         if (aboard || b.onDuty()) return;
+        // No alto (muro, torre, morro) com o alvo ao alcance e à vista: fica lá em cima, não desce para chegar perto.
+        if (dev.aetherfall.lwe.sim.combat.HighGround.above(b.getY() - target.getY()) && d <= FAR * heightFactor && b.hasLineOfSight(target)) {
+            if (b.getNavigation().isInProgress() && b.tickCount % 10 == 0) b.getNavigation().stop();
+            return;
+        }
         if (d > FAR || !b.hasLineOfSight(target)) {
             if (b.tickCount % 10 == 0) b.getNavigation().moveTo(target, 1.0);
         } else if (d < NEAR) {

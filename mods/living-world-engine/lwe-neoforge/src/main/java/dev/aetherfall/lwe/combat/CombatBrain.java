@@ -75,7 +75,8 @@ public final class CombatBrain {
         long now = b.level().getGameTime();
         LivingEntity t = b.getTarget();
         // Atirador no alto (morro, muro) com o alvo ao alcance: fica lá em cima atirando, não desce para a formação.
-        if (CombatRoles.ranged(b) && t != null && t.isAlive() && b.getY() - t.getY() >= 1.5 && b.distanceToSqr(t) < 34 * 34)
+        if (CombatRoles.ranged(b) && t != null && t.isAlive() && dev.aetherfall.lwe.sim.combat.HighGround.above(b.getY() - t.getY())
+                && b.distanceToSqr(t) < sq(SquadArcher.range(b, t) + 2))
             return new double[] {b.getX(), b.getY(), b.getZ(), 0};
         if (st.inFormation(now) && st.flank) {
             // Indo pelo flanco: corre até o ponto de lado; chegou (ou o inimigo está colado), luta solto.
@@ -109,6 +110,10 @@ public final class CombatBrain {
             if (g != null) return new double[] {g.x, g.y, g.z, 1.25};
         }
         return null;
+    }
+
+    private static double sq(double v) {
+        return v * v;
     }
 
     /** Põe o destino na memória do cérebro (usado pelo comportamento {@code TacticalMove}). */

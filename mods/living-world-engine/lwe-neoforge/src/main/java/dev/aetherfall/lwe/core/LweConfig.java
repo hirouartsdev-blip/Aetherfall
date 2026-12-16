@@ -71,6 +71,7 @@ public final class LweConfig {
     // Combate tático (formações, escudo, bando Goblin, Ogro, Simply Swords)
     public static final ModConfigSpec.BooleanValue COMBAT_TACTICS;
     public static final ModConfigSpec.BooleanValue GOBLIN_LOOT;
+    public static final ModConfigSpec.DoubleValue HIGH_GROUND_BONUS, HIGH_GROUND_MAX_BONUS, HIGH_GROUND_PENALTY, HIGH_GROUND_MAX_PENALTY;
     public static final ModConfigSpec.BooleanValue SIMPLY_SWORDS_ARMS;
     public static final ModConfigSpec.BooleanValue SIMPLY_SWORDS_ABILITIES;
 
@@ -214,6 +215,15 @@ public final class LweConfig {
                 "(o escudo continua levantando).").define("tactics", true);
         GOBLIN_LOOT = b.comment("Goblins lutadores catam do chão itens que ninguém jogou (cai de volta se o Goblin morrer).")
                 .define("goblinLoot", true);
+        HIGH_GROUND_BONUS = b.comment("Vantagem de altura: arqueiro, besteiro, vigia e mago acima do alvo (muro, torre, morro) alcançam",
+                "mais longe. Ganho de alcance por bloco de altura (0.04 = 4% por bloco). 0 desliga.")
+                .defineInRange("highGroundBonusPerBlock", 0.04, 0.0, 0.5);
+        HIGH_GROUND_MAX_BONUS = b.comment("Ganho máximo de alcance pela altura (0.5 = +50%).")
+                .defineInRange("highGroundMaxBonus", 0.5, 0.0, 3.0);
+        HIGH_GROUND_PENALTY = b.comment("Quem está embaixo alcança menos para cima: perda por bloco (0.03 = 3% por bloco). 0 desliga.")
+                .defineInRange("lowGroundPenaltyPerBlock", 0.03, 0.0, 0.5);
+        HIGH_GROUND_MAX_PENALTY = b.comment("Perda máxima de alcance para quem atira para cima (0.3 = -30%).")
+                .defineInRange("lowGroundMaxPenalty", 0.3, 0.0, 0.9);
         SIMPLY_SWORDS_ARMS = b.comment("Com o Simply Swords instalado: veteranos e campeões usam armas dele, pela facção e pelo nível.")
                 .define("simplySwordsArms", true);
         SIMPLY_SWORDS_ABILITIES = b.comment("Com o Simply Swords instalado: NPCs usam os efeitos e habilidades especiais das armas.")
@@ -224,6 +234,16 @@ public final class LweConfig {
     }
 
     private LweConfig() {}
+
+    /** Regra da vantagem de altura, da configuração (a padrão se a configuração ainda não carregou). */
+    public static dev.aetherfall.lwe.sim.combat.HighGround.Settings highGround() {
+        try {
+            return new dev.aetherfall.lwe.sim.combat.HighGround.Settings(HIGH_GROUND_BONUS.get(), HIGH_GROUND_MAX_BONUS.get(),
+                    HIGH_GROUND_PENALTY.get(), HIGH_GROUND_MAX_PENALTY.get());
+        } catch (IllegalStateException notLoaded) {
+            return dev.aetherfall.lwe.sim.combat.HighGround.Settings.DEFAULT;
+        }
+    }
 
     public static dev.aetherfall.lwe.sim.life.LifeConfig lifeConfig() {
         return dev.aetherfall.lwe.sim.life.LifeConfig.of(HOURS_UNTIL_HUNGRY.get(), DAYS_TO_STARVE.get());
