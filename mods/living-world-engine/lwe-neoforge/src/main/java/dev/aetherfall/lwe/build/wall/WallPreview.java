@@ -133,9 +133,30 @@ public final class WallPreview {
     /** Lotes futuros da última amostra (para o comando contar). */
     public static final java.util.Map<java.util.UUID, java.util.List<dev.aetherfall.lwe.sim.build.WallOutline.Rect>> LAST_FUTURE = new java.util.HashMap<>();
 
-    /** Bloco de construção (não é chão natural, árvore, água nem ar). */
+    /**
+     * Bloco feito por alguém: tábua, cerca, porta, cama, vidro, lã, tijolo, pedra lavrada, baú e o que tem bloco de
+     * dados. Pedra do morro (calcita, rochedos do Terralith de laje e escada de pedra bruta) não conta: na primeira
+     * versão ela contava e o muro de Trigal fez uma volta enorme para "cercar" o morro (2026-12-16).
+     */
     static boolean built(BlockState st) {
-        return !st.isAir() && st.getFluidState().isEmpty() && !BuildPlacer.tree(st) && !BuildPlacer.natural(st);
+        if (st.isAir() || !st.getFluidState().isEmpty() || BuildPlacer.tree(st)) return false;
+        if (st.hasBlockEntity()) return true;
+        var b = st.getBlock();
+        if (b instanceof net.minecraft.world.level.block.CropBlock || b instanceof net.minecraft.world.level.block.FarmBlock
+                || b instanceof net.minecraft.world.level.block.TorchBlock || b instanceof net.minecraft.world.level.block.LanternBlock) return true;
+        String path = net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(b).getPath();
+        boolean crafted = path.contains("brick") || path.contains("polished") || path.contains("planks") || path.contains("tile")
+                || path.contains("smooth") || path.contains("chiseled") || path.contains("cut_");
+        if (st.is(net.minecraft.tags.BlockTags.SLABS) || st.is(net.minecraft.tags.BlockTags.STAIRS) || st.is(net.minecraft.tags.BlockTags.WALLS))
+            return crafted || st.is(net.minecraft.tags.BlockTags.WOODEN_SLABS) || st.is(net.minecraft.tags.BlockTags.WOODEN_STAIRS);
+        return crafted || st.is(net.minecraft.tags.BlockTags.PLANKS) || st.is(net.minecraft.tags.BlockTags.FENCES)
+                || st.is(net.minecraft.tags.BlockTags.FENCE_GATES) || st.is(net.minecraft.tags.BlockTags.DOORS)
+                || st.is(net.minecraft.tags.BlockTags.TRAPDOORS) || st.is(net.minecraft.tags.BlockTags.BEDS)
+                || st.is(net.minecraft.tags.BlockTags.WOOL) || st.is(net.minecraft.tags.BlockTags.WOOL_CARPETS)
+                || st.is(net.minecraft.tags.BlockTags.RAILS) || st.is(net.minecraft.tags.BlockTags.BANNERS)
+                || st.is(net.neoforged.neoforge.common.Tags.Blocks.GLASS_BLOCKS) || st.is(net.neoforged.neoforge.common.Tags.Blocks.GLASS_PANES)
+                || (st.is(net.minecraft.tags.BlockTags.LOGS) && st.hasProperty(net.minecraft.world.level.block.RotatedPillarBlock.AXIS)
+                    && st.getValue(net.minecraft.world.level.block.RotatedPillarBlock.AXIS) != net.minecraft.core.Direction.Axis.Y);
     }
 
     /**

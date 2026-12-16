@@ -153,6 +153,7 @@ public final class LweCommands {
                 .then(Commands.literal("wall")
                         .then(Commands.literal("start").executes(LweCommands::wallStart))
                         .then(Commands.literal("finish").executes(LweCommands::wallFinish))
+                        .then(Commands.literal("clear").executes(LweCommands::wallClear))
                         .then(Commands.literal("preview")
                                 .then(Commands.argument("style", StringArgumentType.word())
                                         .suggests((c, b) -> SharedSuggestionProvider.suggest(java.util.Arrays.stream(
@@ -719,6 +720,40 @@ public final class LweCommands {
                 old.map(dev.aetherfall.lwe.sim.settlement.WallWork::stage).orElse(dev.aetherfall.lwe.sim.settlement.WallWork.Stage.PALISADE),
                 old.filter(o -> o.placed() > 0).map(o -> new java.util.ArrayList<>(o.loop())).orElse(new java.util.ArrayList<>()), now(c));
         c.getSource().sendSuccess(() -> Component.literal(s.name() + " começou a muralha: " + w.loop().size() + " colunas, " + w.total() + " blocos"), true);
+        return 1;
+    }
+
+    /**
+     * Teste: tira do mundo tudo que é bloco de construção até 3 colunas da linha do muro desta vila (o muro posto, de
+     * qualquer versão do desenho) e apaga a muralha do papel. As casas ficam a 8 da linha e não são tocadas.
+     */
+    private static int wallClear(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
+        WorldSim sim = sim();
+        Settlement s = settlementHere(c, sim);
+        var w = sim.communities().wall(s.id()).orElseThrow(() -> new SimpleCommandExceptionType(Component.literal(s.name() + " não tem muralha")).create());
+        var level = c.getSource().getLevel();
+        java.util.Set<Long> cols = new java.util.HashSet<>();
+        java.util.List<Long> all = new java.util.ArrayList<>(w.loop());
+        all.addAll(w.oldLoop());
+        for (long k : all) for (int dx = -3; dx <= 3; dx++) for (int dz = -3; dz <= 3; dz++)
+            cols.add(net.minecraft.core.BlockPos.asLong(dev.aetherfall.lwe.sim.settlement.WallWork.x(k) + dx, 0, dev.aetherfall.lwe.sim.settlement.WallWork.z(k) + dz));
+        int removed = 0;
+        var p = new net.minecraft.core.BlockPos.MutableBlockPos();
+        for (long col : cols) {
+            int x = net.minecraft.core.BlockPos.getX(col), z = net.minecraft.core.BlockPos.getZ(col);
+            if (!level.hasChunk(x >> 4, z >> 4)) continue;
+            int top = level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING, x, z) + 4;
+            for (int y = top; y > top - 30; y--) {
+                var st = level.getBlockState(p.set(x, y, z));
+                if (st.isAir() || !st.getFluidState().isEmpty() || dev.aetherfall.lwe.build.BuildPlacer.tree(st) || dev.aetherfall.lwe.build.BuildPlacer.natural(st)) continue;
+                level.setBlock(p, net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(), 2);
+                removed++;
+            }
+        }
+        sim.communities().removeWall(s.id());
+        dev.aetherfall.lwe.combat.site.DefenseSites.unregister(s.id());
+        final int r = removed;
+        c.getSource().sendSuccess(() -> Component.literal("Muralha de " + s.name() + " desmanchada: " + r + " blocos"), true);
         return 1;
     }
 

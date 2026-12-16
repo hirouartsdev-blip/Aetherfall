@@ -71,6 +71,10 @@ public final class Communities {
         return Optional.ofNullable(walls.get(settlement));
     }
 
+    public void removeWall(UUID settlement) {
+        walls.remove(settlement);
+    }
+
     public void putWall(WallWork w) {
         walls.put(w.settlement(), w);
     }
