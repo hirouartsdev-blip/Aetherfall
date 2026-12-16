@@ -63,6 +63,8 @@ public final class MageCombat {
         Spellcaster caster = Spellcaster.get();
         LivingEntity target = b.getTarget();
         if (b.tickCount % 20 == 0) regen(b, st, sim);
+        // Em qualquer luta (não só no portão): o aliado lutador mais ferido por perto é quem o mago cura primeiro.
+        if (b.tickCount % 20 == 5 && b.combat.gateUntil <= level.getGameTime()) b.combat.supportTarget = mostHurtAlly(b, level);
         // Esgotado: larga a luta, recua para longe do inimigo e só volta com metade da mana.
         if (st.mana.exhausted() && !st.casting) {
             if (target != null) {
@@ -189,6 +191,22 @@ public final class MageCombat {
             if (!options.isEmpty()) return options.get(b.getRandom().nextInt(options.size()));
         }
         return null;
+    }
+
+    /** O aliado lutador mais ferido (abaixo de 60%) a até 16 blocos e à vista, ou nulo. */
+    @Nullable
+    static LivingEntity mostHurtAlly(CivilianBody b, ServerLevel level) {
+        CivilianBody best = null;
+        float worst = 0.6f;
+        for (CivilianBody o : level.getEntitiesOfClass(CivilianBody.class, b.getBoundingBox().inflate(16, 6, 16),
+                o -> o != b && o.isAlive() && o.isAlly(b) && o.isFighter())) {
+            float f = o.getHealth() / o.getMaxHealth();
+            if (f < worst && b.hasLineOfSight(o)) {
+                worst = f;
+                best = o;
+            }
+        }
+        return best;
     }
 
     /** Aliado que o mago deve curar agora (defensor do portão ferido, a até 16 blocos e à vista), ou nulo. */

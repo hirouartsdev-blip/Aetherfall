@@ -654,6 +654,24 @@ public final class CombatGameTests {
         h.succeed();
     }
 
+    /** Em qualquer luta, o mago cura o guarda ferido ao lado dele (sem o Iron's: poção de regeneração arremessada). */
+    @GameTest(template = "arena", timeoutTicks = 300, batch = "combat_themagehealsahurtguard")
+    public static void theMageHealsAHurtGuard(GameTestHelper h) {
+        Scene sc = Scene.of(h);
+        Settlement v = sc.camp(CombatStage.GUILD);
+        CivilianBody mage = CombatStage.fighter(h.getLevel(), v, VILLAGER, "mage", sc.at(8, 16), 0);
+        CivilianBody guard = sc.fighter(v, VILLAGER, "guard", 11, 16, false);
+        guard.setNoAi(true);
+        guard.setHealth(guard.getMaxHealth() * 0.3f);
+        Zombie z = sc.dummy(24, 16);
+        h.runAfterDelay(10, () -> mage.engage(z));
+        h.succeedWhen(() -> {
+            h.assertTrue(guard.hasEffect(net.minecraft.world.effect.MobEffects.REGENERATION) || guard.getHealth() > guard.getMaxHealth() * 0.45f,
+                    "o mago não curou o guarda · ajuda=" + mage.combat.supportTarget);
+            sc.done();
+        });
+    }
+
     /** Bando de 5 Goblins: todos no mesmo alvo; perdendo 3, os que sobram fogem. */
     @GameTest(template = "arena", timeoutTicks = 500, batch = "combat_goblinsswarmandflee")
     public static void goblinsSwarmAndFlee(GameTestHelper h) {
