@@ -46,4 +46,57 @@ public final class WallPreview {
         for (WallDesign.Piece piece : plan.pieces()) level.setBlock(piece.pos(), piece.state(), Block.UPDATE_CLIENTS);
         return plan;
     }
+
+    /**
+     * Monta na hora a muralha torta em volta das construções de uma vila (amostra para fotos). Tira árvores e mato só
+     * perto da linha do muro.
+     */
+    public static WallDesign.Plan buildAround(ServerLevel level, dev.aetherfall.lwe.sim.settlement.Settlement s, WallDesign.Style style,
+                                              double towardX, double towardZ) {
+        java.util.List<dev.aetherfall.lwe.sim.build.WallOutline.Rect> rects = new java.util.ArrayList<>();
+        for (var b : s.buildings()) if (b.sited()) rects.add(new dev.aetherfall.lwe.sim.build.WallOutline.Rect(b.x(), b.z(), b.sizeX(), b.sizeZ()));
+        int cx = (int) Math.floor(s.center().x()), cz = (int) Math.floor(s.center().z());
+        // A praça só entra se estiver perto das casas; senão o centro do muro é o meio das construções (Trigal: as casas
+        // ficaram 40 blocos ao sul do ponto de fundação e o muro fazia um "rabo" para ir buscar a praça).
+        if (!rects.isEmpty()) {
+            double near = Double.MAX_VALUE, mx = 0, mz = 0;
+            for (var r : rects) {
+                near = Math.min(near, Math.hypot(r.x() + r.w() / 2.0 - cx, r.z() + r.d() / 2.0 - cz));
+                mx += r.x() + r.w() / 2.0; mz += r.z() + r.d() / 2.0;
+            }
+            if (near > 20) { cx = (int) Math.round(mx / rects.size()); cz = (int) Math.round(mz / rects.size()); }
+        }
+        // Amostra anterior desta vila: some antes da nova (só no comando de teste).
+        java.util.List<BlockPos> old = LAST.remove(s.id());
+        if (old != null) for (BlockPos q : old) level.setBlock(q, Blocks.AIR.defaultBlockState(), Block.UPDATE_CLIENTS);
+        var outline = dev.aetherfall.lwe.sim.build.WallOutline.of(rects, cx, cz, 5, 5, 7);
+        java.util.function.BiPredicate<Integer, Integer> free = (x, z) -> {
+            for (var r : rects) if (x >= r.x() - 1 && x <= r.x() + r.w() && z >= r.z() - 1 && z <= r.z() + r.d()) return false;
+            return true;
+        };
+        BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
+        java.util.Set<Long> done = new java.util.HashSet<>();
+        for (int[] c : outline.loop()) for (int dx = -4; dx <= 4; dx++) for (int dz = -4; dz <= 4; dz++) {
+            int x = c[0] + dx, z = c[1] + dz;
+            if (!done.add(BlockPos.asLong(x, 0, z))) continue;
+            int top = level.getHeight(Heightmap.Types.MOTION_BLOCKING, x, z) + 2;
+            int g = ground(level, x, z);
+            for (int y = top; y > g; y--) {
+                BlockState st = level.getBlockState(p.set(x, y, z));
+                if (!st.isAir() && (BuildPlacer.tree(st) || st.canBeReplaced()) && st.getFluidState().isEmpty())
+                    level.setBlock(p, Blocks.AIR.defaultBlockState(), Block.UPDATE_CLIENTS);
+            }
+        }
+        WallDesign.Plan plan = WallDesign.designLoop(style, outline.loop(), outline::isInside, towardX, towardZ, free,
+                (x, z) -> ground(level, x, z), s.id().getMostSignificantBits());
+        java.util.List<BlockPos> placed = new java.util.ArrayList<>();
+        for (WallDesign.Piece piece : plan.pieces()) {
+            level.setBlock(piece.pos(), piece.state(), Block.UPDATE_CLIENTS);
+            if (piece.role() != WallDesign.Role.PATH) placed.add(piece.pos());
+        }
+        LAST.put(s.id(), placed);
+        return plan;
+    }
+
+    private static final java.util.Map<java.util.UUID, java.util.List<BlockPos>> LAST = new java.util.HashMap<>();
 }

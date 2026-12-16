@@ -155,7 +155,8 @@ public final class LweCommands {
                                 .then(Commands.argument("style", StringArgumentType.word())
                                         .suggests((c, b) -> SharedSuggestionProvider.suggest(java.util.Arrays.stream(
                                                 dev.aetherfall.lwe.build.wall.WallDesign.Style.values()).map(v -> v.name().toLowerCase(java.util.Locale.ROOT)), b))
-                                        .executes(LweCommands::wallPreview))))
+                                        .executes(LweCommands::wallPreview)
+                                        .then(Commands.literal("village").executes(LweCommands::wallPreviewVillage)))))
                 .then(Commands.literal("building")
                         .then(Commands.literal("list").executes(LweCommands::buildingList))
                         .then(Commands.literal("plan")
@@ -699,6 +700,26 @@ public final class LweCommands {
         c.getSource().sendSuccess(() -> Component.literal("Muralha " + name + " em " + at.toShortString() + ": " + plan.pieces().size() + " blocos, "
                 + plan.firingSpots().size() + " lugares de tiro, " + plan.stairs().size() + " escadas, " + plan.towerTops().size() + " torres, "
                 + plan.gates().size() + " portão · " + mats), true);
+        return 1;
+    }
+
+    /** Muralha torta em volta das casas da vila onde o comando roda (amostra montada na hora). */
+    private static int wallPreviewVillage(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
+        String name = StringArgumentType.getString(c, "style").toUpperCase(java.util.Locale.ROOT);
+        var style = dev.aetherfall.lwe.build.wall.WallDesign.Style.valueOf(name);
+        WorldSim sim = sim();
+        Settlement s = settlementHere(c, sim);
+        // Portão virado para a vila amiga mais perto (por onde vai a estrada); sem nenhuma, para o sul.
+        double tx = 0, tz = 1, best = Double.MAX_VALUE;
+        for (Settlement o : sim.communities().settlements()) {
+            if (o == s || !o.center().dimension().equals(s.center().dimension())) continue;
+            double d = o.center().horizontalDistance(s.center());
+            if (d < best) { best = d; tx = o.center().x() - s.center().x(); tz = o.center().z() - s.center().z(); }
+        }
+        var plan = dev.aetherfall.lwe.build.wall.WallPreview.buildAround(c.getSource().getLevel(), s, style, tx, tz);
+        c.getSource().sendSuccess(() -> Component.literal("Muralha " + name + " em volta de " + s.name() + ": " + plan.pieces().size() + " blocos, "
+                + plan.firingSpots().size() + " lugares de tiro, " + plan.stairs().size() + " escadas, " + plan.towerTops().size() + " torres, "
+                + plan.gates().size() + " portão em " + plan.gates().stream().map(g -> g.center().toShortString()).toList()), true);
         return 1;
     }
 

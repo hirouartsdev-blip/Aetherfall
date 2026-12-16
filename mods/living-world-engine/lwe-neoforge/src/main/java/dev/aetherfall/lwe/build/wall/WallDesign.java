@@ -80,16 +80,141 @@ public final class WallDesign {
      * {@code gateSide}.
      */
     public static Plan design(Style style, int x0, int z0, int x1, int z1, Direction gateSide, Ground ground, long seed) {
-        return new WallDesign(style, ground, seed).run(x0, z0, x1, z1, gateSide);
+        WallDesign d = new WallDesign(style, ground, seed);
+        List<Col> ring = ring(x0, z0, x1, z1);
+        int gate = -1;
+        List<Integer> side = new ArrayList<>();
+        for (int i = 0; i < ring.size(); i++) if (ring.get(i).out == gateSide && !ring.get(i).corner) side.add(i);
+        if (!side.isEmpty()) gate = side.get(side.size() / 2);
+        return d.run(ring, (x, z) -> x > x0 && x < x1 && z > z0 && z < z1, gate);
+    }
+
+    /** O que fica dentro do muro. */
+    @FunctionalInterface
+    public interface Inside {
+        boolean at(int x, int z);
+    }
+
+    /**
+     * Muralha torta e curva pela linha {@code loop} (em ordem, cada passo 1 bloco para um lado; ver
+     * {@code WallOutline}). As torres vão nas curvas mais fortes; o portão, num trecho reto virado para {@code toward}
+     * (dx, dz), com uma área livre de 5 de fundo e 7 de largura por dentro ({@code free}) para os guardas.
+     */
+    public static Plan designLoop(Style style, List<int[]> loop, Inside inside, double towardX, double towardZ,
+                                  java.util.function.BiPredicate<Integer, Integer> free, Ground ground, long seed) {
+        WallDesign d = new WallDesign(style, ground, seed);
+        d.free = free;
+        List<Col> ring = loopRing(loop, inside);
+        int gate = pickGate(ring, inside, towardX, towardZ, free);
+        markTowers(ring, gate);
+        return d.run(ring, inside, gate);
+    }
+
+    /** Colunas da linha torta: para onde ela anda e qual lado é fora (o vizinho que não está dentro). */
+    private static List<Col> loopRing(List<int[]> loop, Inside inside) {
+        int n = loop.size();
+        List<Col> r = new ArrayList<>(n);
+        for (int i = 0; i < n; i++) {
+            int[] a = loop.get(i), b = loop.get((i + 1) % n);
+            Direction along = Direction.getNearest(b[0] - a[0], 0, b[1] - a[1]);
+            Direction out = along.getCounterClockWise();
+            if (inside.at(a[0] + out.getStepX(), a[1] + out.getStepZ()) && !inside.at(a[0] - out.getStepX(), a[1] - out.getStepZ()))
+                out = out.getOpposite();
+            if (inside.at(a[0] + out.getStepX(), a[1] + out.getStepZ()))
+                for (Direction d : Direction.Plane.HORIZONTAL) if (!inside.at(a[0] + d.getStepX(), a[1] + d.getStepZ())) { out = d; break; }
+            r.add(new Col(a[0], a[1], out, along, false));
+        }
+        return r;
+    }
+
+    /** Portão: trecho reto de 5 colunas com a área livre atrás, o mais virado para {@code toward}. */
+    private static int pickGate(List<Col> ring, Inside inside, double tx, double tz,
+                                java.util.function.BiPredicate<Integer, Integer> free) {
+        int n = ring.size(), best = -1;
+        double bestScore = -1e9;
+        double tl = Math.max(1e-6, Math.hypot(tx, tz));
+        for (int i = 0; i < n; i++) {
+            Col c = ring.get(i);
+            boolean straight = true;
+            for (int k = -2; k <= 2 && straight; k++) {
+                Col o = ring.get((i + k + n) % n);
+                if (o.out != c.out || o.along != c.along) straight = false;
+            }
+            if (!straight) continue;
+            Direction in = c.out.getOpposite();
+            boolean clear = true;
+            for (int depth = 1; depth <= 5 && clear; depth++) for (int w = -3; w <= 3 && clear; w++) {
+                int x = c.x + in.getStepX() * depth + c.along.getStepX() * w, z = c.z + in.getStepZ() * depth + c.along.getStepZ() * w;
+                if (!inside.at(x, z) || !free.test(x, z)) clear = false;
+            }
+            double score = (c.out.getStepX() * tx + c.out.getStepZ() * tz) / tl + (clear ? 2 : 0);
+            if (score > bestScore) { bestScore = score; best = i; }
+        }
+        return best;
+    }
+
+    /** Torres nas curvas mais fortes, a pelo menos 18 colunas uma da outra e no máximo 36 sem torre; longe do portão. */
+    private static void markTowers(List<Col> ring, int gate) {
+        int n = ring.size();
+        double[] turn = new double[n];
+        for (int i = 0; i < n; i++) {
+            Col a = ring.get((i - 7 + n) % n), b = ring.get(i), c = ring.get((i + 7) % n);
+            double ux = b.x - a.x, uz = b.z - a.z, vx = c.x - b.x, vz = c.z - b.z;
+            double lu = Math.hypot(ux, uz), lv = Math.hypot(vx, vz);
+            turn[i] = lu == 0 || lv == 0 ? 0 : Math.acos(Math.max(-1, Math.min(1, (ux * vx + uz * vz) / (lu * lv))));
+        }
+        boolean[] tower = new boolean[n];
+        Integer[] order = new Integer[n];
+        for (int i = 0; i < n; i++) order[i] = i;
+        java.util.Arrays.sort(order, (p, q) -> Double.compare(turn[q], turn[p]));
+        for (int i : order) {
+            if (turn[i] < Math.toRadians(45)) break;
+            if (near(i, gate, n, 8) || nearAny(tower, i, n, 18)) continue;
+            tower[i] = true;
+        }
+        // Trechos longos sem torre ganham uma no meio.
+        for (int guard = 0; guard < n; guard++) {
+            int gapStart = -1, gapLen = 0, bestStart = -1, bestLen = 0;
+            int first = -1;
+            for (int i = 0; i < n; i++) if (tower[i]) { first = i; break; }
+            if (first < 0) { tower[gate >= 0 ? (gate + n / 2) % n : 0] = true; continue; }
+            for (int k = 1; k <= n; k++) {
+                int i = (first + k) % n;
+                gapLen++;
+                if (tower[i]) {
+                    if (gapLen > bestLen) { bestLen = gapLen; bestStart = (i - gapLen + n) % n; }
+                    gapLen = 0;
+                }
+            }
+            if (bestLen <= 36) break;
+            int mid = (bestStart + bestLen / 2) % n;
+            if (near(mid, gate, n, 7)) mid = (mid + 8) % n;
+            tower[mid] = true;
+        }
+        for (int i = 0; i < n; i++) if (tower[i]) { Col c = ring.get(i); ring.set(i, new Col(c.x, c.z, c.out, c.along, true)); }
+    }
+
+    private static boolean near(int i, int j, int n, int d) {
+        if (j < 0) return false;
+        int k = Math.abs(i - j);
+        return Math.min(k, n - k) <= d;
+    }
+
+    private static boolean nearAny(boolean[] t, int i, int n, int d) {
+        for (int k = -d; k <= d; k++) if (t[(i + k + n) % n]) return true;
+        return false;
     }
 
     // ------------------------------------------------------------------ contorno
 
     private record Col(int x, int z, Direction out, Direction along, boolean corner) {}
 
-    private Plan run(int x0, int z0, int x1, int z1, Direction gateSide) {
-        List<Col> ring = ring(x0, z0, x1, z1);
+    private Plan run(List<Col> ring, Inside inside, int gate) {
         int n = ring.size();
+        java.util.Set<Long> wallCells = new java.util.HashSet<>();
+        for (Col c : ring) wallCells.add(BlockPos.asLong(c.x, 0, c.z));
+        this.inside = inside;
+        this.wallCells = wallCells;
         int[] base = new int[n], walk = new int[n];
         for (int i = 0; i < n; i++) base[i] = ground.at(ring.get(i).x, ring.get(i).z);
         // Passarela no máximo um degrau entre vizinhos, sempre pelo menos WALK acima do chão. A Goblin varia (torta).
@@ -98,11 +223,6 @@ public final class WallDesign {
             for (int i = 0; i < 2 * n; i++) { int a = i % n, b = (i + 1) % n; walk[b] = Math.max(walk[b], walk[a] - 1); }
             for (int i = 2 * n; i > 0; i--) { int a = i % n, b = (i - 1 + n) % n; walk[b] = Math.max(walk[b], walk[a] - 1); }
         }
-        // Portão: no meio do lado escolhido.
-        int gate = -1;
-        List<Integer> side = new ArrayList<>();
-        for (int i = 0; i < n; i++) if (ring.get(i).out == gateSide && !ring.get(i).corner) side.add(i);
-        if (!side.isEmpty()) gate = side.get(side.size() / 2);
 
         List<DefenseSite.FiringSpot> firing = new ArrayList<>();
         List<DefenseSite.Stairs> stairs = new ArrayList<>();
@@ -116,13 +236,20 @@ public final class WallDesign {
             if (inGate) continue;
             column(c, i, base[i], walk[i], firing);
         }
+        walkwayBand(ring, walk, gate);
         for (int i = 0; i < n; i++) if (ring.get(i).corner) towers.add(tower(ring.get(i), walk[i]));
         if (gate >= 0) gates.add(gate(ring, gate, base, walk));
         // Escadas: uma de cada lado do portão (pouco depois dele) e uma no lado oposto.
         if (gate >= 0) {
-            stair(ring, base, walk, (gate + GATE_WIDTH / 2 + 4) % n, +1).ifPresent(stairs::add);
-            stair(ring, base, walk, (gate - GATE_WIDTH / 2 - 4 + n) % n, -1).ifPresent(stairs::add);
-            stair(ring, base, walk, (gate + n / 2) % n, +1).ifPresent(stairs::add);
+            // Uma de cada lado do portão (fora da área livre) e uma do outro lado da vila; se o lugar não serve, tenta adiante.
+            int[][] wants = {{gate + GATE_WIDTH / 2 + 5, +1}, {gate - GATE_WIDTH / 2 - 5, -1}, {gate + n / 2, +1}};
+            for (int[] w : wants) {
+                for (int t = 0; t < 12; t++) {
+                    int at = ((w[0] + w[1] * t) % n + n) % n;
+                    var st = stair(ring, base, walk, at, w[1]);
+                    if (st.isPresent()) { stairs.add(st.get()); break; }
+                }
+            }
         }
         if (style == Style.GOBLIN) stakes(ring, base, gate);
         List<Piece> pieces = new ArrayList<>(out.values());
@@ -159,19 +286,44 @@ public final class WallDesign {
         for (int y = base; y > base - 4 && y >= walk - 12; y--) if (ground.at(c.x, c.z) < y) put(c.x, y, c.z, foundation(), Role.FOUNDATION);
         // Topo: ponta, ameia ou lanterna.
         if (!loophole) cap(c, top, post);
-        // Passarela por dentro: tábuas (pedra: tábuas também, como nas fotos) e suportes até o chão.
         int ix = c.x + in.getStepX(), iz = c.z + in.getStepZ();
-        put(ix, walk - 1, iz, walkway(), Role.WALKWAY);
-        if (i % 3 == 0) {
-            int g = ground.at(ix, iz);
-            for (int y = g + 1; y < walk - 1; y++) put(ix, y, iz, support(), Role.WALKWAY);
-        }
         // Lado de fora: tocha a cada 8 colunas (pedra: lanterna no muro).
         if (i % 8 == 4 && style != Style.GOBLIN) {
             put(c.x + c.out.getStepX(), walk - 1, c.z + c.out.getStepZ(),
                     Blocks.WALL_TORCH.defaultBlockState().setValue(WallTorchBlock.FACING, c.out), Role.DECOR);
         }
-        if (loophole) firing.add(new DefenseSite.FiringSpot(new BlockPos(ix, walk, iz), c.out));
+        if (loophole && inside.at(ix, iz) && !wallCells.contains(BlockPos.asLong(ix, 0, iz)))
+            firing.add(new DefenseSite.FiringSpot(new BlockPos(ix, walk, iz), c.out));
+    }
+
+    private Inside inside = (x, z) -> true;
+    private java.util.Set<Long> wallCells = java.util.Set.of();
+
+    /**
+     * Passarela por dentro: toda célula de dentro encostada (lado a lado) no muro, na altura da coluna de muro vizinha
+     * mais alta. Nas curvas ela acompanha a linha torta sem buraco. Escoras de 3 em 3.
+     */
+    private void walkwayBand(List<Col> ring, int[] walk, int gate) {
+        int n = ring.size();
+        Map<Long, Integer> band = new LinkedHashMap<>();
+        for (int i = 0; i < n; i++) {
+            Col c = ring.get(i);
+            for (Direction d : Direction.Plane.HORIZONTAL) {
+                int x = c.x + d.getStepX(), z = c.z + d.getStepZ();
+                long k = BlockPos.asLong(x, 0, z);
+                if (!inside.at(x, z) || wallCells.contains(k)) continue;
+                band.merge(k, walk[i], Math::max);
+            }
+        }
+        int k = 0;
+        for (Map.Entry<Long, Integer> e : band.entrySet()) {
+            int x = BlockPos.getX(e.getKey()), z = BlockPos.getZ(e.getKey()), w = e.getValue();
+            put(x, w - 1, z, walkway(), Role.WALKWAY);
+            if (k++ % 3 == 0) {
+                int g = ground.at(x, z);
+                for (int y = g + 1; y < w - 1; y++) put(x, y, z, support(), Role.WALKWAY);
+            }
+        }
     }
 
     private void cap(Col c, int top, boolean post) {
@@ -396,26 +548,42 @@ public final class WallDesign {
      * o pé e o topo.
      */
     private java.util.Optional<DefenseSite.Stairs> stair(List<Col> ring, int[] base, int[] walk, int at, int dir) {
-        int n = ring.size();
         Col c = ring.get(at);
         if (c.corner) return java.util.Optional.empty();
         Direction in = c.out.getOpposite();
         Direction run = dir > 0 ? c.along.getOpposite() : c.along; // desce para longe do ponto de chegada
         int lx = c.x + in.getStepX() * 2, lz = c.z + in.getStepZ() * 2;
         int top = walk[at] - 1;
-        put(lx, top, lz, walkway(), Role.STAIRS); // patamar ao lado da passarela
+        // Primeiro confere o caminho todo (dentro, fora do muro, da passarela e das casas); só então põe os blocos.
+        List<int[]> steps = new ArrayList<>();
         BlockPos bottom = null;
+        if (!usable(lx, lz)) return java.util.Optional.empty();
         for (int k = 1; k < 12; k++) {
             int x = lx + run.getStepX() * k, z = lz + run.getStepZ() * k, y = top - k;
+            if (!usable(x, z)) return java.util.Optional.empty();
             int g = ground.at(x, z);
             if (y <= g) { bottom = new BlockPos(x, g + 1, z); break; }
-            put(x, y, z, stairsOf(run.getOpposite()), Role.STAIRS);
-            for (int f = g + 1; f < y; f++) put(x, f, z, f == y - 1 ? walkway() : support(), Role.STAIRS);
+            steps.add(new int[] {x, y, z, g});
             bottom = new BlockPos(x, y + 1, z);
         }
         if (bottom == null) return java.util.Optional.empty();
+        put(lx, top, lz, walkway(), Role.STAIRS); // patamar ao lado da passarela
+        for (int[] st : steps) {
+            put(st[0], st[1], st[2], stairsOf(run.getOpposite()), Role.STAIRS);
+            for (int f = st[3] + 1; f < st[1]; f++) put(st[0], f, st[2], f == st[1] - 1 ? walkway() : support(), Role.STAIRS);
+        }
         return java.util.Optional.of(new DefenseSite.Stairs(bottom, new BlockPos(lx, top + 1, lz)));
     }
+
+    /** Coluna onde se pode pôr escada: dentro, fora do muro e da passarela, sem casa nem a área livre do portão. */
+    private boolean usable(int x, int z) {
+        long k = BlockPos.asLong(x, 0, z);
+        if (!inside.at(x, z) || wallCells.contains(k)) return false;
+        for (Direction d : Direction.Plane.HORIZONTAL) if (wallCells.contains(BlockPos.asLong(x + d.getStepX(), 0, z + d.getStepZ()))) return false;
+        return free.test(x, z);
+    }
+
+    private java.util.function.BiPredicate<Integer, Integer> free = (x, z) -> true;
 
     /** Estacas dos Goblins do lado de fora: troncos curtos com ponta, a cada 4 colunas, 2 blocos fora do muro. */
     private void stakes(List<Col> ring, int[] base, int gate) {

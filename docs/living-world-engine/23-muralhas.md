@@ -35,6 +35,30 @@ Comando de administrador para ver: `/lwe wall preview <palisade|stone|pillager|g
 
 As imagens são geradas dos blocos do mundo; o renderizador mostra pontas e cercas de forma simplificada.
 
+## Muro torto em volta das casas (2026-12-16)
+
+Pedido do dono: o muro não precisa ser quadrado nem reto. Ele cerca as casas que já existem, fazendo curva para pegar a
+casa que ficou mais de fora, e fecha o anel. `lwe-sim/.../build/WallOutline.java` faz uma "mancha" em volta das
+construções: cada uma com 5 blocos de folga, um corredor até a praça e os vãos estreitos entre elas fechados. O muro
+segue a borda da mancha (teste `WallOutlineTest`). As torres vão nas curvas mais fortes, a pelo menos 18 colunas uma da
+outra. O portão fica num trecho reto virado para a vila amiga mais perto, com 5×7 livres por dentro para os guardas. A
+passarela acompanha a curva por dentro. Se a praça ficou longe das casas, o centro do muro é o meio das construções.
+
+Teste: `/lwe wall preview palisade village` em volta de Trigal (4 casas e a plantação): 7 torres, 40 lugares de tiro,
+3 escadas e 1 portão.
+
+![Paliçada torta em volta de Trigal](img/muralha-trigal-torta.png)
+![Outro lado](img/muralha-trigal-torta-2.png)
+
+Regras do dono para a obra de verdade:
+- **No mínimo** 5 construções antes do primeiro muro. Depois disso, a vila decide pelo perigo por perto, pelo material
+  e gente sobrando e pelo rumo do líder (o guerreiro cedo, o construtor depois).
+- Com o muro pronto, a vila prefere pôr casas, plantações e oficinas novas nos espaços vazios de dentro.
+- Casas novas do lado de fora fazem a vila levantar um anel maior em volta de tudo e só depois desmanchar o antigo
+  (material de volta ao estoque).
+- O dono pediu "um molho a mais": o muro envelhece (musgo, rachadura, madeira escura), fica com marcas de ataque e
+  remendos visíveis, tem braseiros acesos à noite, estandartes da facção e sino na torre do portão.
+
 ## Falta
 
 - Aprovação do dono do desenho (e mudanças que ele pedir).
