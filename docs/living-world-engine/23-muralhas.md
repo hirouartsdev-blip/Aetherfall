@@ -59,6 +59,31 @@ Regras do dono para a obra de verdade:
 - O dono pediu "um molho a mais": o muro envelhece (musgo, rachadura, madeira escura), fica com marcas de ataque e
   remendos visíveis, tem braseiros acesos à noite, estandartes da facção e sino na torre do portão.
 
+## Anel largo, espaço para o futuro e nada por cima de construção (2026-12-16)
+
+Pedidos do dono depois da primeira amostra torta:
+- **Sem muro estreito:** a folga entre as casas e o muro passou de 5 para 8 blocos. Vãos de até 24 blocos são
+  fechados, e as partes finas da mancha engordam até ficarem redondas.
+- **Espaço para construções futuras:** antes de desenhar, a vila reserva lotes para o que ainda vai querer
+  (`SettlementPlanner.futureSizes`): casas para quem vai chegar no próximo nível (até 4), mais uma plantação, e o
+  cercado, a oficina, o poço e o mercado que faltarem. O líder construtor reserva tudo; o guerreiro, só 40% (muro
+  compacto); os outros, 75%, com sorte. Os lotes vão para o lugar livre mais perto do centro
+  (`WallOutline.futureLots`).
+- **Nunca por cima de construção:** a segunda amostra passou por cima da torre de pedra que já existia no mapa (ela
+  não é da vila). Agora o muro procura, ao longo da linha, blocos de construção do mundo (de jogador, de outro mod,
+  ruína) e cerca o grupo inteiro, refazendo o contorno até não encostar em nada (`WallPreview.obstacles`).
+- **Morro íngreme:** o muro acompanha o chão, no máximo 2 blocos acima da altura normal (antes virava um paredão de
+  15 blocos). O portão prefere trecho plano.
+
+Amostra em Trigal: 9 torres, 71 lugares de tiro, 2 escadas, portão, espaço para 5 construções futuras, a torre de pedra
+dentro do anel.
+
+![Anel largo em Trigal](img/muralha-trigal-larga.png)
+![Outro lado](img/muralha-trigal-larga-2.png)
+
+Atenção (teste): para limpar as amostras antigas usei `/fill ... replace` em blocos da área, e isso tirou o pedregulho
+das casas de Trigal no mundo de teste. Daqui em diante o comando de amostra desmancha só o que ele mesmo pôs.
+
 ## Falta
 
 - Aprovação do dono do desenho (e mudanças que ele pedir).

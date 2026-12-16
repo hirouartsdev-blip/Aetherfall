@@ -88,13 +88,26 @@ public final class WallPreview {
         all.addAll(future);
         // Folga larga (8) e forma redonda (fecha vãos de até 24): espaço de dentro para crescer, sem muro estreito.
         var outline = dev.aetherfall.lwe.sim.build.WallOutline.of(all, cx, cz, 8, 8, 12);
+        // O muro nunca passa por cima de construção que já existia no mundo (de jogador, de outro mod, ruína): o que ele
+        // encosta vira mais uma construção a cercar, e o contorno é refeito (teste em Trigal, 2026-12-16: passou por
+        // cima da torre de pedra que já estava no mapa).
+        java.util.Set<Long> known = new java.util.HashSet<>();
+        for (int round = 0; round < 4; round++) {
+            java.util.List<dev.aetherfall.lwe.sim.build.WallOutline.Rect> hit = obstacles(level, outline.loop(), known);
+            if (hit.isEmpty()) break;
+            all.addAll(hit);
+            outline = dev.aetherfall.lwe.sim.build.WallOutline.of(all, cx, cz, 8, 8, 12);
+        }
+        final var fo = outline;
+        rects = new java.util.ArrayList<>(all); // escada e passarela também desviam deles
+        final var rectsF = rects;
         java.util.function.BiPredicate<Integer, Integer> free = (x, z) -> {
-            for (var r : rects) if (x >= r.x() - 1 && x <= r.x() + r.w() && z >= r.z() - 1 && z <= r.z() + r.d()) return false;
+            for (var r : rectsF) if (x >= r.x() - 1 && x <= r.x() + r.w() && z >= r.z() - 1 && z <= r.z() + r.d()) return false;
             return true;
         };
         BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
         java.util.Set<Long> done = new java.util.HashSet<>();
-        for (int[] c : outline.loop()) for (int dx = -4; dx <= 4; dx++) for (int dz = -4; dz <= 4; dz++) {
+        for (int[] c : fo.loop()) for (int dx = -4; dx <= 4; dx++) for (int dz = -4; dz <= 4; dz++) {
             int x = c[0] + dx, z = c[1] + dz;
             if (!done.add(BlockPos.asLong(x, 0, z))) continue;
             int top = level.getHeight(Heightmap.Types.MOTION_BLOCKING, x, z) + 2;
@@ -105,7 +118,7 @@ public final class WallPreview {
                     level.setBlock(p, Blocks.AIR.defaultBlockState(), Block.UPDATE_CLIENTS);
             }
         }
-        WallDesign.Plan plan = WallDesign.designLoop(style, outline.loop(), outline::isInside, towardX, towardZ, free,
+        WallDesign.Plan plan = WallDesign.designLoop(style, fo.loop(), fo::isInside, towardX, towardZ, free,
                 (x, z) -> ground(level, x, z), s.id().getMostSignificantBits());
         java.util.List<BlockPos> placed = new java.util.ArrayList<>();
         for (WallDesign.Piece piece : plan.pieces()) {
@@ -119,4 +132,51 @@ public final class WallPreview {
     private static final java.util.Map<java.util.UUID, java.util.List<BlockPos>> LAST = new java.util.HashMap<>();
     /** Lotes futuros da última amostra (para o comando contar). */
     public static final java.util.Map<java.util.UUID, java.util.List<dev.aetherfall.lwe.sim.build.WallOutline.Rect>> LAST_FUTURE = new java.util.HashMap<>();
+
+    /** Bloco de construção (não é chão natural, árvore, água nem ar). */
+    static boolean built(BlockState st) {
+        return !st.isAir() && st.getFluidState().isEmpty() && !BuildPlacer.tree(st) && !BuildPlacer.natural(st);
+    }
+
+    /**
+     * Construções do mundo que a linha do muro (com 3 blocos de folga para a passarela e as torres) encosta: o retângulo
+     * em volta de cada grupo de blocos de construção, achado a partir do bloco encostado (até 48 de lado).
+     */
+    static java.util.List<dev.aetherfall.lwe.sim.build.WallOutline.Rect> obstacles(ServerLevel level, java.util.List<int[]> loop, java.util.Set<Long> known) {
+        java.util.List<dev.aetherfall.lwe.sim.build.WallOutline.Rect> out = new java.util.ArrayList<>();
+        java.util.Set<Long> checked = new java.util.HashSet<>();
+        BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
+        for (int[] c : loop) for (int dx = -3; dx <= 3; dx++) for (int dz = -3; dz <= 3; dz++) {
+            int x = c[0] + dx, z = c[1] + dz;
+            long k = BlockPos.asLong(x, 0, z);
+            if (!checked.add(k) || known.contains(k)) continue;
+            if (!level.hasChunk(x >> 4, z >> 4) || !builtColumn(level, p, x, z)) continue;
+            // Junta o grupo (colunas vizinhas com bloco de construção).
+            int minX = x, maxX = x, minZ = z, maxZ = z;
+            java.util.ArrayDeque<long[]> q = new java.util.ArrayDeque<>();
+            q.add(new long[] {x, z});
+            known.add(k);
+            while (!q.isEmpty()) {
+                long[] cur = q.poll();
+                for (int[] d : new int[][] {{1, 0}, {-1, 0}, {0, 1}, {0, -1}}) {
+                    int nx = (int) cur[0] + d[0], nz = (int) cur[1] + d[1];
+                    long nk = BlockPos.asLong(nx, 0, nz);
+                    if (known.contains(nk) || Math.abs(nx - x) > 48 || Math.abs(nz - z) > 48) continue;
+                    if (!level.hasChunk(nx >> 4, nz >> 4) || !builtColumn(level, p, nx, nz)) continue;
+                    known.add(nk);
+                    minX = Math.min(minX, nx); maxX = Math.max(maxX, nx); minZ = Math.min(minZ, nz); maxZ = Math.max(maxZ, nz);
+                    q.add(new long[] {nx, nz});
+                }
+            }
+            out.add(new dev.aetherfall.lwe.sim.build.WallOutline.Rect(minX, minZ, maxX - minX + 1, maxZ - minZ + 1));
+        }
+        return out;
+    }
+
+    /** A coluna tem bloco de construção perto do chão (até 10 acima)? */
+    private static boolean builtColumn(ServerLevel level, BlockPos.MutableBlockPos p, int x, int z) {
+        int g = ground(level, x, z);
+        for (int y = g - 1; y <= g + 10; y++) if (built(level.getBlockState(p.set(x, y, z)))) return true;
+        return false;
+    }
 }
