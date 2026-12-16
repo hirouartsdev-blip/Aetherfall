@@ -272,7 +272,8 @@ Divisão combinada: o chat das vilas acha a estrutura, decide quando ir e conta 
 - **Força da vila:** cada lutador vale 1, mais meio ponto por patente e meio por material da armadura. Limpar exige
   força de pelo menos 3 por spawner; com menos, a vila tapa.
 - **Tapar:** o pelotão (2 a 6 soldados) vai até cada entrada, fica do lado de fora e fecha o vão (até 3x3) com
-  pedregulho do estoque, um bloco a cada 0,4 s, como um jogador. Sem pedregulho, desiste e avisa.
+  pedregulho do estoque e, quando acaba, com tábua, um bloco a cada 0,4 s, como um jogador. Sem nenhum dos dois, desiste
+  e avisa (em números, não gasta nada se não dá para tapar tudo).
 - **Limpar:** o pelotão entra, luta com o que aparecer (a luta de sempre), e um soldado quebra cada spawner em 5 s,
   com as rachaduras aparecendo; depois põe uma tocha do estoque do lado.
 - **Longe dos jogadores:** tudo em números (chance pela força, mortos de verdade quando a força é pouca). Os blocos

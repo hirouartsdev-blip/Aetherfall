@@ -212,13 +212,14 @@ public final class DungeonRaid {
         BlockPos p = r.sealQueue.get(0);
         if (!level.getEntitiesOfClass(LivingEntity.class, new AABB(p)).isEmpty()) return; // tem alguém no lugar
         Settlement home = sim().communities().settlement(r.t.settlement()).orElse(null);
-        if (home == null || home.stockpile().remove(COBBLE, 1) < 1) {
+        BlockState block = home == null ? null : takeSealBlock(home);
+        if (block == null) {
             finish(level, r, squad, Result.FAILED_NO_MATERIAL);
             return;
         }
         r.sealQueue.remove(0);
         r.lastBlock = now;
-        level.setBlockAndUpdate(p, Blocks.COBBLESTONE.defaultBlockState());
+        level.setBlockAndUpdate(p, block);
         worker.getLookControl().setLookAt(Vec3.atCenterOf(p));
         worker.swing(InteractionHand.MAIN_HAND);
         level.playSound(null, p, SoundEvents.STONE_PLACE, SoundSource.BLOCKS, 1f, 0.9f);
@@ -254,6 +255,21 @@ public final class DungeonRaid {
         LivingWorld.LOG.info("Living World: {} quebrou um spawner em {}", worker.getName().getString(), sp.toShortString());
         r.step++;
         r.progress = 0;
+    }
+
+    /** Tira do estoque um bloco para tapar: pedregulho primeiro, depois qualquer tábua (combinado com o chat das vilas). */
+    @Nullable
+    static BlockState takeSealBlock(Settlement home) {
+        if (home.stockpile().remove(COBBLE, 1) == 1) return Blocks.COBBLESTONE.defaultBlockState();
+        Key plank = home.stockpile().first(DungeonRaid::isPlank);
+        if (plank == null || home.stockpile().remove(plank, 1) < 1) return null;
+        var item = net.minecraft.core.registries.BuiltInRegistries.ITEM.get(net.minecraft.resources.ResourceLocation.parse(plank.toString()));
+        return ((net.minecraft.world.item.BlockItem) item).getBlock().defaultBlockState();
+    }
+
+    static boolean isPlank(Key k) {
+        var item = net.minecraft.core.registries.BuiltInRegistries.ITEM.get(net.minecraft.resources.ResourceLocation.parse(k.toString()));
+        return item instanceof net.minecraft.world.item.BlockItem bi && bi.getBlock().defaultBlockState().is(net.minecraft.tags.BlockTags.PLANKS);
     }
 
     /** Tocha do estoque no chão onde o soldado ficou (se tiver tocha e o lugar servir). */
@@ -295,9 +311,11 @@ public final class DungeonRaid {
         Result result;
         if (r.mode == Mode.SEAL) {
             int need = r.t.entrances().size() * 9;
-            if (home.stockpile().count(COBBLE) < need) result = Result.FAILED_NO_MATERIAL;
+            int have = home.stockpile().count(COBBLE);
+            for (Key k : home.stockpile().items()) if (isPlank(k)) have += home.stockpile().count(k);
+            if (have < need) result = Result.FAILED_NO_MATERIAL; // não gasta nada se não dá para tapar tudo
             else {
-                home.stockpile().remove(COBBLE, need);
+                for (int i = 0; i < need; i++) takeSealBlock(home);
                 result = Result.SEALED;
                 PENDING.put(r.t.id(), r);
             }

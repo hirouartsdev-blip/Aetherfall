@@ -528,7 +528,9 @@ public final class CombatGameTests {
         Scene sc = Scene.of(h);
         Settlement v = sc.camp(CombatStage.GUILD);
         v.stockpile().setSlots(Math.max(4, v.stockpile().slots()));
-        v.stockpile().add(Key.of("minecraft", "cobblestone"), 20);
+        // 5 pedregulhos e tábuas: acaba o pedregulho e continua com tábua (combinado com o chat das vilas).
+        v.stockpile().add(Key.of("minecraft", "cobblestone"), 5);
+        v.stockpile().add(Key.of("minecraft", "oak_planks"), 10);
         var t = dungeon(h, v, "teste-tapar");
         List<CivilianBody> guards = new ArrayList<>();
         for (int i = 0; i < 2; i++) guards.add(CombatStage.fighter(h.getLevel(), v, VILLAGER, "guard", sc.at(6, 12 + i * 2), 0, false));
@@ -540,11 +542,13 @@ public final class CombatGameTests {
         h.succeedWhen(() -> {
             for (int z = 12; z <= 14; z++)
                 for (int y = 2; y <= 4; y++)
-                    h.assertTrue(h.getBlockState(new BlockPos(18, y, z)).is(net.minecraft.world.level.block.Blocks.COBBLESTONE),
+                    h.assertTrue(h.getBlockState(new BlockPos(18, y, z)).is(net.minecraft.world.level.block.Blocks.COBBLESTONE)
+                                    || h.getBlockState(new BlockPos(18, y, z)).is(net.minecraft.world.level.block.Blocks.OAK_PLANKS),
                             "a entrada ainda está aberta em z=" + z + " y=" + y);
             h.assertTrue(out.stream().anyMatch(o -> o.result() == dev.aetherfall.lwe.combat.raid.DungeonRaid.Result.SEALED), "sem resultado");
             for (CivilianBody g : guards) h.assertTrue(g.getX() < h.absolutePos(new BlockPos(18, 2, 13)).getX(), "um guarda ficou preso lá dentro");
-            h.assertTrue(v.stockpile().count(Key.of("minecraft", "cobblestone")) == 11, "não gastou 9 pedregulhos do estoque");
+            h.assertTrue(v.stockpile().count(Key.of("minecraft", "cobblestone")) == 0 && v.stockpile().count(Key.of("minecraft", "oak_planks")) == 6,
+                    "não gastou 5 pedregulhos e 4 tábuas do estoque");
             dev.aetherfall.lwe.combat.raid.DungeonRaid.removeResultListener(l);
             sc.done();
         });
