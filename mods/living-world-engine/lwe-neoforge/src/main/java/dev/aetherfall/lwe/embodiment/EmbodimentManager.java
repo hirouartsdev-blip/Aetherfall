@@ -182,7 +182,9 @@ public final class EmbodimentManager {
         double y = p.location().y();
         // A posição de quem marchava em números é aproximada: o corpo aparece no chão daquele ponto.
         if (sim.isAway(p.id())) { // tropa, mineração ou caravana
-            y = level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING, pos.getX(), pos.getZ());
+            // Chão sem as folhas: com elas, na floresta do Dynamic Trees o corpo nascia em cima da copa e ficava preso
+            // (teste no pack, 2026-12-16: os mineiros de Trigal passaram dias em cima dos abetos).
+            y = level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, pos.getX(), pos.getZ());
         }
         body.moveTo(p.location().x(), y, p.location().z(), level.random.nextFloat() * 360f, 0f);
         // Nunca nascer dentro de um bloco (copa de árvore, parede que a obra pôs depois): sobe até achar espaço.

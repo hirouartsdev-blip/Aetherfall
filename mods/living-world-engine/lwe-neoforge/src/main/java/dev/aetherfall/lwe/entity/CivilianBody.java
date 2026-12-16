@@ -812,6 +812,9 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
                 && getTarget() == null) heal(1f);
         if (tickCount % 100 == 7 && level() instanceof net.minecraft.server.level.ServerLevel sl) {
             dev.aetherfall.lwe.life.IdleWatch.sample(this, sl.getGameTime());
+            // Preso numa caverna embaixo da vila ou em cima de uma copa: confere aqui, porque quem dorme ou come não
+            // passa pela rotina (teste no pack, 2026-12-16).
+            sim().ifPresent(w -> persona().ifPresent(p -> dev.aetherfall.lwe.entity.ai.RoutineStep.rescue(this, sl, w, p, sl.getGameTime())));
             boolean child = sim().flatMap(w -> persona().map(p -> w.life().isChild(p, sl.getGameTime()))).orElse(false);
             if (child != isChild()) entityData.set(CHILD, child);
         }

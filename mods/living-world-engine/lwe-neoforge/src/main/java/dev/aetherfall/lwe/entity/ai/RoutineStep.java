@@ -306,6 +306,67 @@ public class RoutineStep extends ExtendedBehaviour<CivilianBody> {
     static final long TRIP_STALL_TICKS = 600;
 
     /** Põe o corpo no chão de outro ponto, só se aquele chunk já estiver carregado e for seco. */
+    /** Desde quando cada morador está preso no subsolo (só em memória). */
+    private static final java.util.Map<UUID, Long> UNDERGROUND = new java.util.HashMap<>();
+    /** Tempo preso no subsolo antes de voltar para a superfície (30 s). */
+    static final long CAVE_RESCUE_TICKS = 600;
+
+    /**
+     * Morador que caiu numa caverna embaixo da vila (teste no pack, 2026-12-16: Trigal nasceu numa floresta em cima de
+     * uma caverna e 5 dos 8 moradores passaram dias presos 20 blocos abaixo, sem trabalhar nem minerar). Sem céu em
+     * cima, mais de 6 blocos abaixo do chão, fora das construções (toca), por 30 s, e ninguém vendo: volta para o chão da vila. Quem está
+     * num grupo de mineração (dentro da mina de propósito) ou numa tropa não conta.
+     */
+    public static boolean rescue(CivilianBody body, ServerLevel level, WorldSim sim, Persona p, long now) {
+        UUID id = p.id();
+        Settlement home = sim.homeOf(p).orElse(null);
+        // Em cima da copa de uma árvore (folha do Dynamic Trees), mais de 3 blocos acima do chão: também está preso.
+        boolean canopy = home != null && body.onGround()
+                && dev.aetherfall.lwe.build.BuildPlacer.tree(level.getBlockState(body.blockPosition().below()))
+                && !level.getBlockState(body.blockPosition().below()).is(net.minecraft.tags.BlockTags.LOGS)
+                && body.getY() > level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, body.getBlockX(), body.getBlockZ()) + 3;
+        if (canopy) {
+            long since = UNDERGROUND.computeIfAbsent(id, k -> now);
+            if (now - since < CAVE_RESCUE_TICKS || !dev.aetherfall.lwe.life.Sight.of(body).mayHop()) return false;
+            Vec3 dry = dev.aetherfall.lwe.life.VillageLeisure.dryGround(level, new Vec3(body.getX(),
+                    level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, body.getBlockX(), body.getBlockZ()), body.getZ()));
+            if (dry == null) return false;
+            double oy = body.getY();
+            body.getNavigation().stop();
+            body.teleportTo(dry.x, dry.y, dry.z);
+            UNDERGROUND.remove(id);
+            dev.aetherfall.lwe.LivingWorld.LOG.info("Living World: {} desceu da copa de uma árvore ({} → {})", p.name(), (int) oy, (int) dry.y);
+            return true;
+        }
+        boolean trapped = home != null && sim.mining().of(id).isEmpty() && sim.war().bandOf(id).isEmpty()
+                && !level.canSeeSky(body.blockPosition().above())
+                && home.buildings().stream().noneMatch(b -> b.sited() && body.getBlockX() >= b.x() - 1 && body.getBlockX() <= b.x() + b.sizeX()
+                        && body.getBlockZ() >= b.z() - 1 && body.getBlockZ() <= b.z() + b.sizeZ()) // toca escavada dos Goblins
+                && body.getY() < level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, body.getBlockX(), body.getBlockZ()) - 6
+                && body.position().subtract(home.center().x(), body.getY(), home.center().z()).horizontalDistance() <= home.radius() * 1.5;
+        if (home != null && body.getY() < home.center().y() - 6 && Boolean.getBoolean("lwe.debugRescue"))
+            dev.aetherfall.lwe.LivingWorld.LOG.info("DEBUG resgate {}: trapped={} mining={} band={} sky={} y={} h={} cy={} dist={} r={} sight={}",
+                    p.name(), trapped, sim.mining().of(id).isPresent(), sim.war().bandOf(id).isPresent(), level.canSeeSky(body.blockPosition().above()),
+                    (int) body.getY(), level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, body.getBlockX(), body.getBlockZ()), (int) home.center().y(),
+                    (int) body.position().subtract(home.center().x(), body.getY(), home.center().z()).horizontalDistance(), home.radius(),
+                    dev.aetherfall.lwe.life.Sight.of(body));
+        if (!trapped) { UNDERGROUND.remove(id); return false; }
+        long since = UNDERGROUND.computeIfAbsent(id, k -> now);
+        if (now - since < CAVE_RESCUE_TICKS || !dev.aetherfall.lwe.life.Sight.of(body).mayHop()) return false;
+        Vec3 spot = spot(id, new Vec3(home.center().x(), home.center().y(), home.center().z()), 3, 8);
+        Vec3 dry = dev.aetherfall.lwe.life.VillageLeisure.dryGround(level, spot);
+        // Na superfície (debaixo de copa de árvore a luz do céu não chega inteira, então não serve olhar o céu).
+        if (dry == null || dry.y < level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, (int) Math.floor(dry.x), (int) Math.floor(dry.z)) - 1) return false;
+        double ox = body.getX(), oy = body.getY(), oz = body.getZ();
+        body.getNavigation().stop();
+        body.teleportTo(dry.x, dry.y, dry.z);
+        if (dev.aetherfall.lwe.embodiment.EmbodimentManager.insideBlock(level, body)) { body.teleportTo(ox, oy, oz); return false; }
+        UNDERGROUND.remove(id);
+        dev.aetherfall.lwe.LivingWorld.LOG.info("Living World: {} saiu da caverna embaixo de {} ({} {} {} → {} {} {})", p.name(), home.name(),
+                (int) ox, (int) oy, (int) oz, (int) dry.x, (int) dry.y, (int) dry.z);
+        return true;
+    }
+
     private static void hop(CivilianBody body, ServerLevel level, Vec3 target) {
         BlockPos column = BlockPos.containing(target);
         if (!level.hasChunk(column.getX() >> 4, column.getZ() >> 4)) return;
@@ -319,7 +380,9 @@ public class RoutineStep extends ExtendedBehaviour<CivilianBody> {
             hop(body, level, shore);
             return;
         }
-        if (level.getBlockState(ground).is(net.minecraft.tags.BlockTags.LEAVES)) return; // em cima de árvore, não
+        // Em cima de árvore, não. As folhas do Dynamic Trees não têm a etiqueta de folha do jogo: teste no pack (2026-12-16),
+        // os mineiros de Trigal "pularam" para cima das copas dos abetos e ficaram lá dias, sem chegar à mina.
+        if (dev.aetherfall.lwe.build.BuildPlacer.tree(level.getBlockState(ground))) return;
         double ox = body.getX(), oy = body.getY(), oz = body.getZ();
         body.getNavigation().stop();
         body.teleportTo(target.x, y, target.z);

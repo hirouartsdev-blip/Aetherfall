@@ -199,7 +199,10 @@ public final class MiningService {
         Optional<MineSite> best = home.survey().mines().stream()
                 .filter(m -> !bad.contains(siteKey(m.at())))
                 .filter(m -> m.at().horizontalDistance(home.center()) <= config.maxDistance())
-                .max(Comparator.comparingDouble(m -> m.score() / (1 + m.at().horizontalDistance(home.center()) / 64)));
+                // Subir ou descer muito custa como andar: um paredão 20 blocos acima da praça vale menos que uma
+                // encosta na mesma altura.
+                .max(Comparator.comparingDouble(m -> m.score() / (1 + m.at().horizontalDistance(home.center()) / 64
+                        + Math.abs(m.at().y() - home.center().y()) / 8)));
         if (best.isPresent()) return best;
         Location c = home.center();
         double r = Math.max(16, home.radius() + 8);

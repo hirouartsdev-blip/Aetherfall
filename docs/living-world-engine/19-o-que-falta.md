@@ -39,7 +39,7 @@ essa ordem: primeiro um mundo que cresce e muda; guerra só quando tem motivo, e
 |---|---|---|---|
 | 1.1 | **Missão de transporte das naves trava no pack.** A nave chega, mostra "ancora 19 blocos mais alto" e fica parada; os passageiros não descem. | `ship/aero/` (ciclo da corda e missão), doc [14](14-pendencias-e-planos.md) item 1 | No servidor com o pack, 2 passageiros descem pela corda, ficam na vila de destino e a nave volta. |
 | 1.2 | **Operação da corda não é salva** ao reiniciar o servidor. | `ship/aero/` | Reiniciar no meio da descida e a nave termina ou desfaz a operação sem perder ninguém. |
-| 1.3 | ✅ **Feito (2026-12-15, [20](20-vida-da-vila.md))**: 7 dias seguidos sem erro do mod + 2 rodadas depois das correções; nenhuma vila chegou a Aldeia ainda (falta plantação no Vau das Pedras). — **Rodada longa no pack:** 7 dias de jogo seguidos com 3 povoados (Goblin, Pillager, Villager) sem reiniciar. As rodadas até agora foram de 2 a 3 dias. | `tick sprint` no servidor de teste | Alguém chega a Vila; uma obra parada troca de madeira sozinha; nenhum erro no log. |
+| 1.3 | ✅ **Feito (2026-12-15, [20](20-vida-da-vila.md))**: 7 dias seguidos sem erro do mod. ✅ **Aldeia no pack (2026-12-16, [22](22-vila-ate-aldeia.md))**: Trigal (Villagers) virou Aldeia com 4 casas e a plantação, e chegou a 13 moradores; corrigidos a ordem das obras, mineiros presos nas copas e moradores presos em caverna. — **Rodada longa no pack:** 7 dias de jogo seguidos com 3 povoados (Goblin, Pillager, Villager) sem reiniciar. As rodadas até agora foram de 2 a 3 dias. | `tick sprint` no servidor de teste | Alguém chega a Vila; uma obra parada troca de madeira sozinha; nenhum erro no log. |
 | 1.4 | ✅ **Feito (2026-12-15, [20](20-vida-da-vila.md))** — **Progresso de obra se perde ao reiniciar** (`buildingProgress` é transitório). Uma obra parada nunca acumula os 2 dias para trocar de madeira se o servidor reinicia todo dia. | `WorldSim` (salvar o contador de dias parados na `Building`) | Teste: salvar, carregar e o contador continua. |
 | 1.5 | ✅ **Feito (2026-12-15)**: no pack um povoado Goblin surgiu sozinho a ~100 blocos do jogador; rochedos do Terralith e plantas de mods não bloqueiam mais. — **Vilas surgem sozinhas** no mundo novo (fundação automática) só foi vista em teste curto. Conferir ritmo e lugares no pack. | `Founder` | Em 5 dias de jogo surgem 1 ou 2 povoados em lugares planos, longe de outras vilas. |
 | 1.6 | ✅ **Feito (2026-12-15, [20](20-vida-da-vila.md))**: folga de verdade, nunca destino na água, rede de segurança de 30 s, fiscal `/lwe diag idle`. — **Villagers parados, boiando ou atravessando o chão** ([18](18-bugs-da-vila-para-revisar.md)). Parte foi corrigida (morador sem tarefa anda e sai da água; "squeeze" desligado). Falta: trocar `setDuty` de longe por `setDutyWalk`, lazer virar passeio/conversa, destino nunca dentro d'água. | `entity/ai/RoutineStep.java`, `CivilianBody`, `gather/*` | Gravar 1 dia de vila: ninguém parado mais de 1 minuto sem motivo, ninguém na água. |
@@ -74,14 +74,14 @@ comerciante novo, ruína reocupada, notícia de algo que aconteceu longe.
 - Nascimentos: crianças que crescem e ganham profissão (a população hoje cresce por chegada de moradores;
   falta família).
 
-### 2.3 Líderes e personalidade do povoado — ✅ FEITO em parte ([20](20-mundo-vivo.md)): líder, rumo, sucessão na crônica; falta o rumo mudar a ordem das obras
+### 2.3 Líderes e personalidade do povoado — ✅ FEITO ([20](20-mundo-vivo.md), [22](22-vila-ate-aldeia.md)): líder, rumo, sucessão na crônica; o rumo muda a ordem das obras (2026-12-16)
 - Cada povoado com um líder (chefe Goblin, prefeito Villager, capitão Pillager) que é uma Persona.
 - O líder decide prioridades (crescer, armar, comerciar) conforme a personalidade dele.
 - Sucessão quando o líder morre: pode mudar o rumo da vila (vila pacífica vira militarista).
 - Jogador pode conhecer o líder; a opinião do líder pesa na reputação da vila inteira.
 
 ### 2.4 Crescimento e decadência
-> ✅ **Feito em 2026-12-15 ([20](20-vida-da-vila.md))**: migração por fome (a pé), refugiados depois de batalha perdida, teto de povoados por região. Falta: estradas entre vilas, refugiados sem vila amiga fundarem vila nova.
+> ✅ **Feito em 2026-12-15 ([20](20-vida-da-vila.md))**: migração por fome (a pé), refugiados depois de batalha perdida, teto de povoados por região. 🟡 **Estradas entre vilas (2026-12-16, [22](22-vila-ate-aldeia.md))**: feitas na simulação (obra, crônica, caravana mais rápida); falta pôr os blocos no mundo. Falta: refugiados sem vila amiga fundarem vila nova.
 
 - Vila sem comida perde gente (migram para vila vizinha da mesma facção, não somem).
 - Vila destruída gera **refugiados** que vão para outra vila ou fundam outra.
