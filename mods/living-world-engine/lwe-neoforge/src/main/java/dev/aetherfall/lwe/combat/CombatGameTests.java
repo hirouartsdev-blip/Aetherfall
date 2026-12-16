@@ -341,12 +341,12 @@ public final class CombatGameTests {
      * blocos; em cada vão, portões de cerca de 2 de altura (fechados, abertos ou nenhum). Registra os portões para o
      * povoado {@code home}. Devolve os portões na ordem dos vãos.
      */
-    static List<dev.aetherfall.lwe.combat.site.DefenseSites.Gate> wallWithGates(GameTestHelper h, Settlement home, String key,
-                                                                                 int[] gapStartX, String[] kind) {
+    static List<dev.aetherfall.lwe.combat.site.GateInfo> wallWithGates(GameTestHelper h, Settlement home, String key,
+                                                                        int[] gapStartX, String[] kind) {
         var stone = net.minecraft.world.level.block.Blocks.STONE.defaultBlockState();
         for (int x = 0; x < 32; x++)
             for (int y = 2; y <= 5; y++) h.setBlock(new BlockPos(x, y, 16), stone);
-        List<dev.aetherfall.lwe.combat.site.DefenseSites.Gate> gates = new ArrayList<>();
+        List<dev.aetherfall.lwe.combat.site.GateInfo> gates = new ArrayList<>();
         for (int i = 0; i < gapStartX.length; i++) {
             List<BlockPos> blocks = new ArrayList<>();
             for (int x = gapStartX[i]; x < gapStartX[i] + 3; x++)
@@ -358,16 +358,16 @@ public final class CombatGameTests {
                     h.setBlock(rel, kind[i].equals("none") ? net.minecraft.world.level.block.Blocks.AIR.defaultBlockState() : gate);
                     blocks.add(h.absolutePos(rel));
                 }
-            gates.add(new dev.aetherfall.lwe.combat.site.DefenseSites.Gate(key + "/" + i, h.absolutePos(new BlockPos(gapStartX[i] + 1, 2, 16)),
+            gates.add(new dev.aetherfall.lwe.combat.site.GateInfo(key + "/" + i, h.absolutePos(new BlockPos(gapStartX[i] + 1, 2, 16)),
                     net.minecraft.core.Direction.SOUTH, 3, blocks));
         }
-        dev.aetherfall.lwe.combat.site.DefenseSites.register(h.getLevel(), key,
-                new dev.aetherfall.lwe.combat.site.DefenseSites.Site(home.id(), List.of(), gates));
+        dev.aetherfall.lwe.combat.site.DefenseSites.register(home.id(), new dev.aetherfall.lwe.combat.site.DefenseSite(home.id(),
+                h.getLevel().dimension(), gates, List.of(), List.of(), List.of()));
         return gates;
     }
 
     /** Quanto o corpo está para fora do portão (positivo = fora da vila). */
-    static double depth(net.minecraft.world.entity.Entity e, dev.aetherfall.lwe.combat.site.DefenseSites.Gate g) {
+    static double depth(net.minecraft.world.entity.Entity e, dev.aetherfall.lwe.combat.site.GateInfo g) {
         return e.getZ() - (g.center().getZ() + 0.5);
     }
 
@@ -382,6 +382,9 @@ public final class CombatGameTests {
         Settlement v = sc.camp(CombatStage.GUILD), p = sc.camp(CombatStage.LEGION);
         CombatStage.war(CombatStage.GUILD, CombatStage.LEGION, h.getLevel().getGameTime());
         var gate = wallWithGates(h, v, "teste-portao-fechado", new int[] {14}, new String[] {"closed"}).get(0);
+        java.util.concurrent.atomic.AtomicBoolean askedToClose = new java.util.concurrent.atomic.AtomicBoolean();
+        java.util.function.BiConsumer<java.util.UUID, Boolean> listener = (id, close) -> { if (id.equals(v.id()) && close) askedToClose.set(true); };
+        dev.aetherfall.lwe.combat.site.DefenseSites.addCloseListener(listener);
         List<CivilianBody> guards = new ArrayList<>();
         for (int i = 0; i < 3; i++) guards.add(CombatStage.fighter(h.getLevel(), v, VILLAGER, "guard", at1(h, 11 + i * 4, 6), 0, false));
         for (int i = 0; i < 2; i++) CombatStage.fighter(h.getLevel(), p, ILLAGER, "soldier", at1(h, 14 + i * 2, 26), 0, false);
@@ -393,7 +396,9 @@ public final class CombatGameTests {
                 h.assertTrue(Math.abs(g.getX() - (gate.center().getX() + 0.5)) < 4, g.getName().getString() + " longe do portão");
             }
             h.assertTrue(GateWar.damage(h.getLevel(), gate.id()) > 0, "os Pillagers não bateram no portão");
-            dev.aetherfall.lwe.combat.site.DefenseSites.unregister(h.getLevel(), "teste-portao-fechado");
+            h.assertTrue(askedToClose.get(), "o combate não pediu para fechar os portões");
+            dev.aetherfall.lwe.combat.site.DefenseSites.removeCloseListener(listener);
+            dev.aetherfall.lwe.combat.site.DefenseSites.unregister(v.id());
             sc.done();
         });
     }
@@ -414,7 +419,7 @@ public final class CombatGameTests {
                             + " · ordem até " + ogre.combat.gateUntil + " (agora " + h.getLevel().getGameTime() + ") lugar " + ogre.combat.slot
                             + " · alvo " + ogre.getTarget() + " · lutador " + ogre.isFighter());
             h.assertTrue(h.getBlockState(new BlockPos(13, 3, 16)).is(net.minecraft.world.level.block.Blocks.STONE), "o muro quebrou junto");
-            dev.aetherfall.lwe.combat.site.DefenseSites.unregister(h.getLevel(), "teste-ogro");
+            dev.aetherfall.lwe.combat.site.DefenseSites.unregister(v.id());
             sc.done();
         });
     }
@@ -442,7 +447,33 @@ public final class CombatGameTests {
             }
             // Três num vão de três se empurram: dois no lugar já fecham a passagem.
             h.assertTrue(there >= 2, "a parede no vão não fechou: " + far);
-            dev.aetherfall.lwe.combat.site.DefenseSites.unregister(h.getLevel(), "teste-sem-portao");
+            dev.aetherfall.lwe.combat.site.DefenseSites.unregister(v.id());
+            sc.done();
+        });
+    }
+
+    /** Besteiro da vila no ataque: sobe a rampa e fica no lugar de tiro registrado em cima do muro. */
+    @GameTest(template = "arena_tall", timeoutTicks = 500, batch = "combat_thecrossbowmangoesupthewall")
+    public static void theCrossbowmanGoesUpTheWall(GameTestHelper h) {
+        Scene sc = Scene.of(h);
+        Settlement v = sc.camp(CombatStage.GUILD), p = sc.camp(CombatStage.LEGION);
+        CombatStage.war(CombatStage.GUILD, CombatStage.LEGION, h.getLevel().getGameTime());
+        var gates = wallWithGates(h, v, "teste-muro", new int[] {8}, new String[] {"closed"});
+        // Rampa de dentro até o alto do muro (muro de y 2 a 5: em cima fica-se em y 6).
+        var stone = net.minecraft.world.level.block.Blocks.STONE.defaultBlockState();
+        for (int x = 20; x <= 23; x++)
+            for (int y = 2; y < 2 + (x - 19); y++) h.setBlock(new BlockPos(x, y, 15), stone);
+        BlockPos spot = h.absolutePos(new BlockPos(25, 6, 16));
+        dev.aetherfall.lwe.combat.site.DefenseSites.register(v.id(), new dev.aetherfall.lwe.combat.site.DefenseSite(v.id(),
+                h.getLevel().dimension(), gates, List.of(new dev.aetherfall.lwe.combat.site.DefenseSite.FiringSpot(spot, net.minecraft.core.Direction.SOUTH)),
+                List.of(new dev.aetherfall.lwe.combat.site.DefenseSite.Stairs(h.absolutePos(new BlockPos(19, 2, 15)), h.absolutePos(new BlockPos(23, 6, 15)))),
+                List.of()));
+        CivilianBody archer = CombatStage.fighter(h.getLevel(), v, VILLAGER, "guard", at1(h, 18, 8), 0, true);
+        CombatStage.fighter(h.getLevel(), p, ILLAGER, "soldier", at1(h, 24, 27), 0, false).setNoAi(true);
+        h.succeedWhen(() -> {
+            h.assertTrue(archer.getY() >= spot.getY() - 0.05, "o besteiro não subiu no muro · em " + archer.blockPosition().toShortString()
+                    + " · lugar " + archer.combat.highSpot + " · busca: " + HighGroundSeeker.lastSearch);
+            dev.aetherfall.lwe.combat.site.DefenseSites.unregister(v.id());
             sc.done();
         });
     }
@@ -465,7 +496,7 @@ public final class CombatGameTests {
             long through = gobs.stream().filter(x -> x.isAlive() && (depth(x, gates.get(1)) < 0 || x.position().distanceTo(other) < 4)).count();
             h.assertTrue(through >= 2, "os Goblins não foram para a outra entrada: " + gobs.stream()
                     .map(x -> String.format("(%.0f, %.0f)", x.getX() - gates.get(0).center().getX(), depth(x, gates.get(0)))).toList());
-            dev.aetherfall.lwe.combat.site.DefenseSites.unregister(h.getLevel(), "teste-goblins");
+            dev.aetherfall.lwe.combat.site.DefenseSites.unregister(v.id());
             sc.done();
         });
     }

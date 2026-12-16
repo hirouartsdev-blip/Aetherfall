@@ -1,7 +1,8 @@
 package dev.aetherfall.lwe.combat;
 
 import dev.aetherfall.lwe.combat.site.DefenseSites;
-import dev.aetherfall.lwe.combat.site.DefenseSites.Gate;
+import dev.aetherfall.lwe.combat.site.DefenseSite;
+import dev.aetherfall.lwe.combat.site.GateInfo;
 import dev.aetherfall.lwe.core.LweConfig;
 import dev.aetherfall.lwe.entity.CivilianBody;
 import dev.aetherfall.lwe.magic.MageCombat;
@@ -50,17 +51,38 @@ public final class GateWar {
 
     private GateWar() {}
 
+    /** Último tick com inimigo perto de algum portão de cada povoado (para pedir fechar e depois deixar abrir). */
+    private static final Map<UUID, Long> ALERT_SINCE = new java.util.concurrent.ConcurrentHashMap<>();
+    /** Tempo sem inimigo até deixar abrir os portões de novo (ticks). */
+    static final int CALM = 200;
+
     public static void tick(ServerLevel level) {
         long now = level.getGameTime();
         if (now % PERIOD != 0 || !LweConfig.COMBAT_TACTICS.get()) return;
-        for (DefenseSites.Site site : DefenseSites.sites(level))
-            for (Gate g : site.gates()) {
+        for (DefenseSite site : DefenseSites.sites(level)) {
+            for (GateInfo g : site.gates()) {
                 if (!level.hasChunkAt(g.center())) continue; // nunca carrega chunk
                 handle(level, site, g, now);
             }
+            Long last = ALERT_SINCE.get(site.settlement());
+            if (last != null && now - last > CALM) {
+                ALERT_SINCE.remove(site.settlement());
+                DefenseSites.requestClose(site.settlement(), false); // passou o perigo: pode abrir
+            }
+        }
     }
 
-    static void handle(ServerLevel level, DefenseSites.Site site, Gate g, long now) {
+    /** Estado do portão para a luta: o do registro, ou quebrado se os inimigos quebraram um portão do Create. */
+    static State state(ServerLevel level, GateInfo g) {
+        State s = DefenseSites.state(level, g);
+        if (g.create() && s == State.CLOSED && BROKEN_CREATE.getOrDefault(g.id(), Long.MIN_VALUE) + 6000 > level.getGameTime()) return State.BROKEN;
+        return s;
+    }
+
+    /** Portões do Create quebrados (os blocos não somem; vale até quem constrói atualizar, no máximo 5 minutos). */
+    private static final Map<String, Long> BROKEN_CREATE = new java.util.concurrent.ConcurrentHashMap<>();
+
+    static void handle(ServerLevel level, DefenseSite site, GateInfo g, long now) {
         Vec3 c = Vec3.atBottomCenterOf(g.center());
         AABB area = new AABB(c, c).inflate(ALERT, 12, ALERT);
         List<CivilianBody> defenders = new ArrayList<>();
@@ -73,14 +95,16 @@ public final class GateWar {
         CivilianBody ref = defenders.get(0);
         List<LivingEntity> enemies = level.getEntitiesOfClass(LivingEntity.class, area, e -> e.isAlive() && ref.isThreat(e));
         if (enemies.isEmpty()) return;
-        State state = DefenseSites.state(level, g);
+        // Inimigo chegando: pede para fechar os portões (uma vez por ataque).
+        if (ALERT_SINCE.put(site.settlement(), now) == null) DefenseSites.requestClose(site.settlement(), true);
+        State state = state(level, g);
         defend(level, g, state, c, defenders, enemies, now);
         if (state == State.CLOSED) assault(level, site, g, c, defenders, enemies, now);
     }
 
     // ------------------------------------------------------------------ defesa
 
-    static void defend(ServerLevel level, Gate g, State state, Vec3 c, List<CivilianBody> defenders, List<LivingEntity> enemies, long now) {
+    static void defend(ServerLevel level, GateInfo g, State state, Vec3 c, List<CivilianBody> defenders, List<LivingEntity> enemies, long now) {
         List<CivilianBody> melee = new ArrayList<>();
         List<CivilianBody> holders = new ArrayList<>();
         for (CivilianBody b : defenders) {
@@ -188,7 +212,7 @@ public final class GateWar {
 
     // ------------------------------------------------------------------ ataque
 
-    static void assault(ServerLevel level, DefenseSites.Site site, Gate g, Vec3 c, List<CivilianBody> defenders,
+    static void assault(ServerLevel level, DefenseSite site, GateInfo g, Vec3 c, List<CivilianBody> defenders,
                         List<LivingEntity> enemies, long now) {
         Direction out = g.outward();
         Direction along = out.getClockWise();
@@ -225,15 +249,15 @@ public final class GateWar {
             st.flank = false;
             st.orderUntil = now + ORDER;
             st.gateUntil = now + ORDER;
-            if (a.distanceToSqr(st.slot) < 2.4 * 2.4 && now >= st.nextGateHit) hit(level, g, a, style, c, now);
+            if (a.distanceToSqr(st.slot) < 2.4 * 2.4 && now >= st.nextGateHit) hit(level, site, g, a, style, c, now);
         }
     }
 
     /** O Goblin não bate em portão: vai para outra entrada (portão aberto ou quebrado) ou espera de longe provocando. */
-    static void goblinWay(ServerLevel level, DefenseSites.Site site, Gate g, CivilianBody a, Vec3 c, long now) {
-        Gate other = null;
-        for (Gate o : site.gates())
-            if (o != g && DefenseSites.state(level, o) != State.CLOSED
+    static void goblinWay(ServerLevel level, DefenseSite site, GateInfo g, CivilianBody a, Vec3 c, long now) {
+        GateInfo other = null;
+        for (GateInfo o : site.gates())
+            if (o != g && state(level, o) != State.CLOSED
                     && (other == null || a.distanceToSqr(Vec3.atBottomCenterOf(o.center())) < a.distanceToSqr(Vec3.atBottomCenterOf(other.center()))))
                 other = o;
         CombatState st = a.combat;
@@ -258,7 +282,7 @@ public final class GateWar {
         st.gateUntil = now + ORDER;
     }
 
-    static void hit(ServerLevel level, Gate g, CivilianBody a, CombatStyle style, Vec3 c, long now) {
+    static void hit(ServerLevel level, DefenseSite site, GateInfo g, CivilianBody a, CombatStyle style, Vec3 c, long now) {
         boolean ogre = style == CombatStyle.BRUTE;
         int power = GateTactics.hitPower(ogre, a.getMainHandItem().getItem() instanceof AxeItem);
         a.combat.nextGateHit = now + (ogre ? 30 : 20);
@@ -272,7 +296,9 @@ public final class GateWar {
         int total = dmg.merge(g.id(), power, Integer::sum);
         if (total < GateTactics.hp(g.blocks().size()) || !LweConfig.GATE_BREAKING.get()) return;
         dmg.remove(g.id());
-        for (BlockPos p : g.blocks()) if (!level.getBlockState(p).isAir()) level.destroyBlock(p, false, a);
+        if (g.create()) BROKEN_CREATE.put(g.id(), now); // portão do Create: os blocos ficam, quem constrói decide
+        else for (BlockPos p : g.blocks()) if (!level.getBlockState(p).isAir()) level.destroyBlock(p, false, a);
+        DefenseSites.notifyBroken(site.settlement(), g.id());
         dev.aetherfall.lwe.LivingWorld.LOG.info("Living World: o portão {} foi quebrado por {}", g.id(), a.getName().getString());
     }
 

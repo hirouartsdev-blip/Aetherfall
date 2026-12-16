@@ -113,11 +113,11 @@ public final class HighGroundSeeker {
         Set<BlockPos> spots = new LinkedHashSet<>();
         BlockPos at = b.blockPosition();
         BlockPos.MutableBlockPos m = new BlockPos.MutableBlockPos();
-        for (DefenseSites.FiringSpot f : DefenseSites.firingSpotsNear(level, at, RADIUS)) spots.add(f.stand());
+        spots.addAll(DefenseSites.firingSpotsNear(level, at, RADIUS));
         // Defendendo um portão: as ameias perto dele, mesmo um pouco mais longe.
         CombatState cs = b.combat;
         if (cs.gateFocus != null && cs.gateUntil > now)
-            for (DefenseSites.FiringSpot f : DefenseSites.firingSpotsNear(level, cs.gateFocus, 16)) spots.add(f.stand());
+            spots.addAll(DefenseSites.firingSpotsNear(level, cs.gateFocus, 16));
         for (int dx = -RADIUS; dx <= RADIUS; dx++)
             for (int dz = -RADIUS; dz <= RADIUS; dz++) {
                 if (dx * dx + dz * dz > RADIUS * RADIUS) continue;
