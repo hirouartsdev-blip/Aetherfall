@@ -63,6 +63,16 @@ public final class CombatBrain {
         return b.level().getGameTime() < b.combat.battleUntil;
     }
 
+    /**
+     * O corpo está parado de propósito pelo combate (segurando o portão, atacando o portão, em formação, no alto atirando
+     * ou no meio de uma batalha): outros sistemas (por exemplo "se soltar quando preso") devem deixá-lo em paz.
+     */
+    public static boolean holdsPosition(CivilianBody b) {
+        long now = b.level().getGameTime();
+        CombatState st = b.combat;
+        return st.gateUntil > now || st.inFormation(now) || st.highSpot != null || now < st.battleUntil;
+    }
+
     /** O combate tático decide para onde este corpo anda agora (não corre direto para o alvo). */
     public static boolean movesOnItsOwn(CivilianBody b) {
         return goal(b) != null;

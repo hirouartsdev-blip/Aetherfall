@@ -85,7 +85,8 @@ public final class SquadArcher {
      */
     public static double aim(double flat, double dy, float speed, boolean lob) {
         double best = Math.atan2(dy, flat), bestErr = Double.MAX_VALUE;
-        for (int i = -10; i <= 70; i++) {
+        // De -80° (do alto do muro, atirando bem para baixo) até 70° (arco alto).
+        for (int i = -80; i <= 70; i++) {
             double a = Math.toRadians(i);
             if (lob && i < 25) continue;
             double vx = Math.cos(a) * speed, vy = Math.sin(a) * speed, x = 0, y = 0;

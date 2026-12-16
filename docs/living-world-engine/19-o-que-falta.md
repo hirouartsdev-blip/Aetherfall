@@ -190,6 +190,10 @@ O dono não quer guerra toda hora. Regras para todo o sistema:
 - ✅ **Formação não troca mais rápido demais**: esperas mínimas entre trocas, contato do choque com memória, recuo e roda
   demoram para desfazer.
 - Falta: armas saindo do estoque da vila (economia); cliente real entrando no servidor dedicado com o pack.
+- ✅ **Usar as construções (2026-12-16, [21](21-combate-tatico.md#usar-as-construções-a-seu-favor-2026-12-16))**: vantagem de
+  altura, atiradores e magos sobem no alto, guardas no portão (atrás dele fechado, parede no vão aberto), mago no muro
+  cura e ataca quem quebra, Ogro quebra portão, Goblins procuram outra entrada. Falta: as muralhas reais do chat das
+  construções registrarem no `DefenseSites` (combinado).
 
 ---
 

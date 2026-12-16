@@ -192,6 +192,69 @@ normal.
 - Na batalha grande com o pack, os Pillagers venceram com folga duas vezes. Pode ser o equilíbrio das armas de outros
   mods (os Pillagers pegam armas maiores). Vale observar mais antes de mexer.
 
+## Usar as construções a seu favor (2026-12-16)
+
+Pedido do dono: "eles ganharem mais alcance que o padrão quando estão em cima de uma estrutura alta ou em cima de um
+morro [...] Os guardas esperam atrás do portão, e se não tiver portão eles esperam na frente dele fazendo uma barreira
+[...] O mago também usa o muro de forma estratégica. Inimigos quebrando portões."
+
+### Vantagem de altura
+- Arqueiro, besteiro, vigia da torre e mago **alcançam mais longe de cima** e **menos de baixo para cima**.
+- A diferença de altura precisa ser de pelo menos 1,5 bloco (um degrau não conta).
+- De cima: **+4% de alcance por bloco**, no máximo +50%. O vigia (alcance 20 no plano) num muro de 10 blocos alcança 28.
+- De baixo: **-3% por bloco**, no máximo -30%.
+- Tudo configurável em `[combat]`: `highGroundBonusPerBlock`, `highGroundMaxBonus`, `lowGroundPenaltyPerBlock`,
+  `lowGroundMaxPenalty` (0 desliga).
+- O vigia agora mira contando a queda da flecha (a mesma conta do besteiro), para acertar de longe e do alto. A conta
+  passou a tentar ângulos de até 80° para baixo (antes parava em 10°, e do alto do muro a flecha passava por cima).
+- Mago no alto com o alvo ao alcance **não desce** para chegar perto.
+
+### Procurar lugar alto
+- Na luta, atiradores e magos procuram um lugar **pelo menos 3 blocos mais alto que o inimigo**, a até 14 blocos deles:
+  passarela do muro, topo da torre, morro, telhado. Olham também os andares cobertos (passarela com telhado).
+- O lugar precisa: dar para ficar em pé, ter caminho (escada de bloco ou rampa: o Minecraft não planeja caminho por
+  escada de mão), o inimigo à vista e ao alcance de lá, e nenhum inimigo de perto a menos de 5 blocos.
+- Lugares de tiro registrados pelas construções (ameias, topo de torre) valem mais.
+- Cada lugar é de um atirador só. **Descem** se um inimigo de perto chega no lugar (o lugar fica proibido por 10 s) ou
+  se o mago fica sem mana.
+
+### Portão e muro
+- **Com portão (fechado, aberto ou quebrado):** os guardas de corpo a corpo fazem fila **dentro, 4 blocos para trás do
+  portão**, mais larga que o vão, escudos na frente: quem passar pelo portão dá de cara com a parede de escudos.
+- **Sem portão construído (só a abertura):** a fila fica **do lado de fora, 3 blocos na frente**, como uma barreira.
+- **Nunca no vão** (pedido do dono: no vão "fica tudo agrupadinho e parece que estão bugados").
+- Cada guarda fica com o seu lugar (não trocam o tempo todo).
+- **Atiradores e magos sobem no muro** perto do portão.
+- **O mago** ataca quem está quebrando o portão e **cura quem segura o portão** (ferido abaixo de 60%). Sem o Iron's,
+  joga poção de regeneração no aliado; com o Iron's, lança a magia de apoio mirando no aliado.
+- **Inimigos com a vila fechada:**
+  - Pillagers e Ogros **batem no portão** até quebrar. Força do golpe: Ogro 4, machado 2, resto 1. Um portão de 6
+    blocos aguenta 36: um Ogro sozinho quebra em uns 15 segundos.
+  - **Goblins não batem no portão:** vão para outra entrada (portão aberto ou quebrado); sem outra, esperam a uns 8
+    blocos provocando.
+  - **Atiradores inimigos miram em quem está no muro.**
+- Só quebram os blocos registrados como portão (nunca o muro, nunca construção de jogador). A vila repõe pela obra.
+  Configuração `gateBreaking` (desligado: batem, mas não quebra).
+- Quando o inimigo chega a 40 blocos de um portão, o combate **pede à vila para fechar os portões**; 10 segundos sem
+  inimigo, deixa abrir.
+
+### Combinado com o chat das construções
+- Registro em `combat/site/`: `DefenseSite` (portões, lugares de tiro, escadas/rampas, topos de torre) e `GateInfo`
+  (centro, lado de fora, largura, blocos do portão, se é do Create, estado). `DefenseSites.register` e `unregister`.
+- Pedido de fechar: `DefenseSites.addCloseListener`. Aviso de portão quebrado: `DefenseSites.addBrokenListener`.
+- Portão do Create: os blocos não somem; o chat das construções decide.
+- Enquanto as muralhas deles não chegam, testei com muros e portões montados nos testes.
+- Para o chat das naves ("se soltar quando preso"): `CombatBrain.holdsPosition` diz quem está parado de propósito pelo
+  combate.
+
+### Como ver
+- `/lwe combat stage siege`: muro com portão, rampas e lugares de tiro; dentro 4 guardas, 2 besteiros e 1 mago; fora 2
+  Ogros e 6 Goblins.
+- Testes novos no jogo (arena alta `arena_tall`): vigia no alto alcança mais, no chão não; besteiro sobe o morro;
+  besteiro sobe no muro; guardas na fila atrás do portão fechado (e o pedido de fechar); Ogro quebra o portão; fila na
+  frente da abertura sem portão; Goblins vão para a outra entrada. Todos passam (74 testes no jogo).
+- Na simulação: `HighGroundTest`, `HighSpotTest`, `GateTacticsTest`.
+
 ## O que não foi testado ou falta
 
 - **Cliente real com servidor dedicado:** o cliente de teste não entra no servidor dedicado do pack por causa de um
@@ -205,8 +268,14 @@ normal.
 
 ## Mudanças fora da minha área (pequenas)
 
-Em 2026-12-16: `lwe-neoforge/build.gradle` ganhou `-PlweXmx=6G` (memória do cliente de teste, que com o pack inteiro
-precisa de mais). Nada mais fora do combate.
+Em 2026-12-16:
+- `lwe-neoforge/build.gradle` ganhou `-PlweXmx=6G` (memória do cliente de teste, que com o pack inteiro precisa de mais).
+- `lwe-sim/.../life/LifeBook.java` (vida da vila): os mapas que vão no save (pais, migrações, luto, vilas adotadas,
+  moradores antigos) passaram de `HashMap` para `LinkedHashMap`. Os dados não se perdiam, mas a ordem mudava ao salvar e
+  carregar, e o teste do save (`worldDataSurvivesNbt`) falhava quando havia 3 ou mais pessoas de luto (os testes de
+  combate novos matam mais lutadores). O formato do save não mudou; saves antigos abrem igual.
+- `gametest/LweGameTests.java`: o teste do save agora diz qual parte voltou diferente.
+- `entity/LookoutArcher.java`: o vigia mira contando a queda da flecha.
 
 Em 2026-12-15:
 

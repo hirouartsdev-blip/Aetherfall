@@ -356,7 +356,7 @@ public final class CombatGameTests {
                             .setValue(net.minecraft.world.level.block.FenceGateBlock.FACING, net.minecraft.core.Direction.SOUTH)
                             .setValue(net.minecraft.world.level.block.FenceGateBlock.OPEN, kind[i].equals("open"));
                     h.setBlock(rel, kind[i].equals("none") ? net.minecraft.world.level.block.Blocks.AIR.defaultBlockState() : gate);
-                    blocks.add(h.absolutePos(rel));
+                    if (!kind[i].equals("none")) blocks.add(h.absolutePos(rel)); // sem portão: só a abertura
                 }
             gates.add(new dev.aetherfall.lwe.combat.site.GateInfo(key + "/" + i, h.absolutePos(new BlockPos(gapStartX[i] + 1, 2, 16)),
                     net.minecraft.core.Direction.SOUTH, 3, blocks));
@@ -391,9 +391,9 @@ public final class CombatGameTests {
         h.succeedWhen(() -> {
             for (CivilianBody g : guards) {
                 double d = depth(g, gate);
-                h.assertTrue(d < -1.2 && d > -6, g.getName().getString() + " não está atrás do portão: " + String.format("%.1f", d)
+                h.assertTrue(d < -3 && d > -8, g.getName().getString() + " não está na fila atrás do portão: " + String.format("%.1f", d)
                         + " · ordem " + g.combat.gateUntil + " lugar " + g.combat.slot);
-                h.assertTrue(Math.abs(g.getX() - (gate.center().getX() + 0.5)) < 4, g.getName().getString() + " longe do portão");
+                h.assertTrue(Math.abs(g.getX() - (gate.center().getX() + 0.5)) < 5, g.getName().getString() + " longe do portão");
             }
             h.assertTrue(GateWar.damage(h.getLevel(), gate.id()) > 0, "os Pillagers não bateram no portão");
             h.assertTrue(askedToClose.get(), "o combate não pediu para fechar os portões");
@@ -424,7 +424,7 @@ public final class CombatGameTests {
         });
     }
 
-    /** Sem portão (ou quebrado): os guardas de escudo fecham o vão com uma parede de escudos. */
+    /** Sem portão construído (só a abertura): os guardas fazem a fila do lado de fora, na frente, nunca no vão. */
     @GameTest(template = "arena_tall", timeoutTicks = 400, batch = "combat_withoutagatetheguardswallthegap")
     public static void withoutAGateTheGuardsWallTheGap(GameTestHelper h) {
         Scene sc = Scene.of(h);
@@ -439,14 +439,13 @@ public final class CombatGameTests {
             int there = 0;
             StringBuilder far = new StringBuilder();
             for (CivilianBody g : guards) {
-                h.assertTrue(g.combat.slot != null && Math.abs(g.combat.slot.z - (gate.center().getZ() + 0.5)) < 0.8,
-                        g.getName().getString() + " não tem lugar no vão: " + g.combat.slot);
+                h.assertTrue(g.combat.slot != null && g.combat.slot.z - (gate.center().getZ() + 0.5) >= 2.9,
+                        g.getName().getString() + " não tem lugar na fila de fora: " + g.combat.slot);
                 double d = g.position().distanceTo(g.combat.slot);
                 if (d < 1.5) there++;
                 else far.append(g.getName().getString()).append(String.format(" a %.1f (fundo %.1f) ", d, depth(g, gate)));
             }
-            // Três num vão de três se empurram: dois no lugar já fecham a passagem.
-            h.assertTrue(there >= 2, "a parede no vão não fechou: " + far);
+            h.assertTrue(there >= 2, "a fila na frente da abertura não se formou: " + far);
             dev.aetherfall.lwe.combat.site.DefenseSites.unregister(v.id());
             sc.done();
         });

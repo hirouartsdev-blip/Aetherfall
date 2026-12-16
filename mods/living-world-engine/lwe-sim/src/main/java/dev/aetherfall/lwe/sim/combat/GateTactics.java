@@ -43,24 +43,39 @@ public final class GateTactics {
      */
     public record Post(double along, double depth) {}
 
+    /** Quanto a fila de dentro fica atrás do portão (blocos): longe o bastante para ninguém se amontoar na portinha. */
+    public static final double INSIDE_LINE = 4;
+    /** Sem portão construído: a fila fica esta distância do lado de fora da abertura. */
+    public static final double OUTSIDE_LINE = 3;
+
     /**
-     * Lugares dos defensores de corpo a corpo.
+     * Lugares dos defensores de corpo a corpo (pedido do dono, 2026-12-16: "não pode ser no vão do portão, senão fica tudo
+     * agrupadinho e parece que estão bugados").
      * <ul>
-     *   <li>Portão fechado: duas fileiras atrás dele (2 e 3,5 blocos para dentro), um pouco mais largas que o portão.</li>
-     *   <li>Aberto, quebrado ou abertura sem portão: parede de escudos na abertura (fila no vão), o resto logo atrás.</li>
+     *   <li>Com portão (fechado, aberto ou quebrado): fila de dentro, {@link #INSIDE_LINE} blocos para trás, mais larga
+     *   que o vão (quem passar dá de cara com a parede de escudos); a segunda fila 1,5 bloco atrás.</li>
+     *   <li>Sem portão construído (só a abertura): fila do lado de fora, {@link #OUTSIDE_LINE} blocos na frente, como
+     *   uma barreira.</li>
      * </ul>
+     * Nunca no vão.
      */
-    public static List<Post> posts(State s, int width, int n) {
+    public static List<Post> posts(State s, boolean hasGate, int width, int n) {
         List<Post> out = new ArrayList<>();
-        boolean closed = s == State.CLOSED;
-        int perRow = Math.max(1, closed ? width + 2 : width);
-        double[] rows = closed ? new double[] {-2, -3.5, -5} : new double[] {0, -1.5, -3};
+        int perRow = Math.max(3, width + 4);
+        double[] rows = hasGate ? new double[] {-INSIDE_LINE, -INSIDE_LINE - 1.5, -INSIDE_LINE - 3}
+                : new double[] {OUTSIDE_LINE, OUTSIDE_LINE + 1.5, OUTSIDE_LINE + 3};
         for (int i = 0; i < n; i++) {
             int row = Math.min(rows.length - 1, i / perRow), col = i % perRow;
-            double along = (col - (perRow - 1) / 2.0) * (closed ? 1.2 : 1.0);
-            out.add(new Post(along, rows[row]));
+            // Do meio para as pontas: 0, +1, -1, +2, -2...
+            int k = (col + 1) / 2 * (col % 2 == 1 ? 1 : -1);
+            out.add(new Post(k * 1.3, rows[row]));
         }
         return out;
+    }
+
+    /** Compatível com quem não sabe se há portão: com portão. */
+    public static List<Post> posts(State s, int width, int n) {
+        return posts(s, true, width, n);
     }
 
     /** Está do lado de fora do portão ({@code depth} positivo, no sistema do portão). */
