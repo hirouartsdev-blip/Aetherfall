@@ -335,6 +335,13 @@ Vídeo: [aventureiros na masmorra](video/aventureiros-masmorra.mp4).
   contrário (gelo contra o de fogo, fogo contra o de gelo e o de gelo negro; nada de raio contra o de raio). Testado nas
   regras (`DragonMagicTest`); falta ver contra um dragão de verdade (precisa do Ice and Fire e do Iron's juntos no teste).
 
+## Correção: guardas sentados no meio da luta (2026-12-16)
+O dono viu guardas sentados na masmorra e na formação. Causa: quando o morador senta (banco, refeição, roda em volta da
+fogueira), o "sentado" fica ligado até 5 segundos, e ninguém desligava quando a luta começava; parado na formação, no
+portão ou no posto, o modelo desenhava o guarda sentado. Agora quem está em luta ou segurando posição levanta na hora e sai
+do lazer. Também: uma pose nova das mãos não herda mais o tempo longo da anterior. Teste no jogo: "guarda sentado levanta
+para a luta" (passa).
+
 ## O que não foi testado ou falta
 
 - **Cliente real com servidor dedicado:** o cliente de teste não entra no servidor dedicado do pack por causa de um
