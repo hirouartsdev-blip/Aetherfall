@@ -20,6 +20,12 @@ final class VillagerPlayerModel extends PlayerModel<CivilianBody> {
 
     @Override
     public void setupAnim(CivilianBody e, float limb, float limbAmount, float age, float headYaw, float headPitch) {
+        // Sentado (banco, chão, dormindo sentado): a pose do próprio jogador sentado (a de montaria), e só parado de
+        // verdade. Pedido do dono: as animações são as do jogador, e ele não pode andar na pose de sentado.
+        boolean still = limbAmount < 0.05f && e.getDeltaMovement().horizontalDistanceSqr() < 1e-4;
+        boolean seated = still && (e.hands() == CivilianBody.HANDS_SIT
+                || e.activity().orElse(null) == Activity.SLEEP && e.hands() == 0);
+        if (seated) riding = true;
         super.setupAnim(e, limb, limbAmount, age, headYaw, headPitch);
         float d = Mth.DEG_TO_RAD;
         byte hands = e.hands();
@@ -49,15 +55,10 @@ final class VillagerPlayerModel extends PlayerModel<CivilianBody> {
             leftArm.xRot = -40 * d;
             rightArm.yRot = -30 * d;
             leftArm.yRot = 30 * d;
-        } else if (hands == CivilianBody.HANDS_SIT && limbAmount < 0.05f) {
-            // Sentado no banco ou no chão (lazer da vila): pernas para a frente, mãos nas coxas; come sentado também.
-            rightLeg.xRot = -86 * d;
-            leftLeg.xRot = -86 * d;
-            rightLeg.yRot = 9 * d;
-            leftLeg.yRot = -9 * d;
-            rightArm.xRot = (e.isEating() ? -95 + 8 * Mth.sin(age * 0.5f) : -32) * d;
-            rightArm.yRot = (e.isEating() ? -25 : 0) * d;
-            leftArm.xRot = -32 * d;
+        } else if (hands == CivilianBody.HANDS_SIT && seated && e.isEating()) {
+            // Come sentado: só a mão com a comida (as pernas são as do jogador sentado).
+            rightArm.xRot = (-95 + 8 * Mth.sin(age * 0.5f)) * d;
+            rightArm.yRot = -25 * d;
         } else if (hands == CivilianBody.HANDS_TALK) {
             // Conversa: a mão direita gesticula, a cabeça acompanha.
             float t = age * 0.25f;
@@ -70,14 +71,7 @@ final class VillagerPlayerModel extends PlayerModel<CivilianBody> {
             rightArm.yRot = -25 * d;
             head.xRot = 10 * d;
         }
-        if (e.activity().orElse(null) == Activity.SLEEP && limbAmount < 0.05f && hands == 0) {
-            // Dorme sentado no chão, cabeça caída.
-            rightLeg.xRot = -80 * d;
-            leftLeg.xRot = -80 * d;
-            rightLeg.yRot = 15 * d;
-            leftLeg.yRot = -15 * d;
-            head.xRot = 30 * d;
-        }
+        if (seated && e.activity().orElse(null) == Activity.SLEEP) head.xRot = 30 * d; // cochilando sentado: cabeça caída
         hat.copyFrom(head);
         jacket.copyFrom(body);
         leftSleeve.copyFrom(leftArm);

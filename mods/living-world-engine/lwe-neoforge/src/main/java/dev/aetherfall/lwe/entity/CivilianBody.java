@@ -318,6 +318,12 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
      * Mãos ocupadas por mais {@code ticks} (quem está fazendo algo chama de novo enquanto faz). Sem isso o corpo
      * fica parado com as mãos livres: a animação de trabalho só toca quando há trabalho de verdade.
      */
+    /** Começou a andar: levanta (ninguém anda na pose de sentado). Chamado a cada tick no servidor. */
+    void standUpIfWalking() {
+        if (hands() == HANDS_SIT && (getNavigation().isInProgress() || getDeltaMovement().horizontalDistanceSqr() > 0.004))
+            releaseHands(HANDS_SIT);
+    }
+
     public void busyHands(byte kind, int ticks) {
         // Mesma pose: estende. Pose nova: vale o tempo dela (antes o tempo longo de uma pose passava para a outra).
         handsTicks = entityData.get(HANDS) == kind ? Math.max(handsTicks, ticks) : ticks;
@@ -674,6 +680,7 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
     private void tickShield() {
         // Escudo de verdade (combate tático): levanta contra besta mirando, flecha vindo e golpe de perto; baixa para
         // contra-atacar; machado desliga por 5 s. Também cuida dos besteiros, do bando Goblin e do Ogro.
+        standUpIfWalking();
         dev.aetherfall.lwe.combat.CombatBrain.tick(this);
     }
 

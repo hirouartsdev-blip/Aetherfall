@@ -170,10 +170,10 @@ final class VillagerPlayerRenderer extends HumanoidMobRenderer<CivilianBody, Pla
         // O modelo do jogador tem 1,8 bloco; o Villager tem 1,95 (o Campeão é maior).
         float k = 0.9375f * 1.0833f * scale;
         // Dormindo sentado: o corpo desce até o chão (aqui o eixo Y aponta para baixo).
-        if (e.activity().orElse(null) == dev.aetherfall.lwe.sim.life.Activity.SLEEP && e.hands() == 0
-                && e.getDeltaMovement().horizontalDistanceSqr() < 1e-4) pose.translate(0, 0.62 * k, 0);
-        // Sentado (banco ou chão): o quadril desce até o assento.
-        if (e.hands() == CivilianBody.HANDS_SIT && e.getDeltaMovement().horizontalDistanceSqr() < 1e-4)
+        // Sentado (banco, chão, cochilando): o quadril desce até o assento, só parado de verdade (como no modelo).
+        boolean still = e.walkAnimation.speed() < 0.05f && e.getDeltaMovement().horizontalDistanceSqr() < 1e-4;
+        if (still && (e.hands() == CivilianBody.HANDS_SIT
+                || e.activity().orElse(null) == dev.aetherfall.lwe.sim.life.Activity.SLEEP && e.hands() == 0))
             pose.translate(0, 0.62 * k * (e.isChild() ? 0.6 : 1), 0);
         if (e.isChild()) k *= 0.6f; // criança da vila
         pose.scale(k, k, k);
