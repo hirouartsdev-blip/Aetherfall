@@ -159,6 +159,7 @@ public final class DungeonRaid {
                 .limit(RaidRules.MAX_SQUAD).toList();
         if (squad.size() < RaidRules.MIN_SQUAD) return false;
         for (CivilianBody b : squad) r.squad.add(b.getUUID());
+        if (mode == Mode.ADVENTURE) giveBackpack(level, squad.get(0));
         RAIDS.put(t.id(), r);
         LivingWorld.LOG.info("Living World: incursão {} em {} com {} soldados", mode == Mode.SEAL ? "para tapar" : "para limpar",
                 t.id(), squad.size());
@@ -303,6 +304,20 @@ public final class DungeonRaid {
             side = side.lengthSqr() < 1e-6 ? new Vec3(1, 0, 0) : side.normalize();
             b.setDutyWalk(at.add(side.scale(off)), look);
         }
+    }
+
+    /**
+     * Quem carrega o saque ganha uma mochila (Sophisticated Backpacks, se instalado) e fica com ela: vira o aventureiro
+     * de mochila da vila.
+     */
+    static void giveBackpack(ServerLevel level, CivilianBody carrier) {
+        var id = net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("sophisticatedbackpacks", "backpack");
+        if (!net.minecraft.core.registries.BuiltInRegistries.ITEM.containsKey(id)) return;
+        UUID persona = carrier.personaId().orElse(null);
+        if (persona == null) return;
+        var gear = dev.aetherfall.lwe.combat.loot.LootSavedData.get(level.getServer()).gearFor(persona);
+        if (gear.backpack.isEmpty()) gear.backpack = new net.minecraft.world.item.ItemStack(net.minecraft.core.registries.BuiltInRegistries.ITEM.get(id));
+        carrier.setBackpack(gear.backpack);
     }
 
     // ------------------------------------------------------------------ aventura: os baús

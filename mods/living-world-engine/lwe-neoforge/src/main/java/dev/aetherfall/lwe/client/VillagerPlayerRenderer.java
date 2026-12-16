@@ -88,6 +88,37 @@ final class VillagerPlayerRenderer extends HumanoidMobRenderer<CivilianBody, Pla
         addLayer(new HumanoidArmorLayer<>(this, new HumanoidArmorModel<>(ctx.bakeLayer(ModelLayers.ZOMBIE_VILLAGER_INNER_ARMOR)),
                 new HumanoidArmorModel<>(ctx.bakeLayer(ModelLayers.ZOMBIE_VILLAGER_OUTER_ARMOR)), ctx.getModelManager()));
         addLayer(new HeadLayer(this, ctx.bakeLayer(HEAD), look));
+        addLayer(new BackpackLayer(this));
+    }
+
+    /**
+     * Mochila nas costas: quem desenha é o próprio Sophisticated Backpacks ({@code BackpackLayerRenderer.renderBackpack},
+     * método público estático conferido com javap no jar 3.26.23), chamado por reflexão. Sem o mod, nada aparece.
+     */
+    static final class BackpackLayer extends RenderLayer<CivilianBody, PlayerModel<CivilianBody>> {
+        private static java.lang.reflect.Method render;
+        private static boolean missing;
+
+        BackpackLayer(RenderLayerParent<CivilianBody, PlayerModel<CivilianBody>> parent) {
+            super(parent);
+        }
+
+        @Override
+        public void render(PoseStack pose, MultiBufferSource buf, int light, CivilianBody e, float limb, float limbAmount,
+                           float partial, float age, float headYaw, float headPitch) {
+            var stack = e.backpack();
+            if (stack.isEmpty() || e.isInvisible() || missing) return;
+            try {
+                if (render == null) render = Class.forName("net.p3pp3rf1y.sophisticatedbackpacks.client.render.BackpackLayerRenderer")
+                        .getMethod("renderBackpack", net.minecraft.client.model.EntityModel.class, net.minecraft.world.entity.LivingEntity.class,
+                                PoseStack.class, MultiBufferSource.class, int.class, net.minecraft.world.item.ItemStack.class, boolean.class);
+                render.invoke(null, getParentModel(), e, pose, buf, light, stack,
+                        !e.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.CHEST).isEmpty());
+            } catch (ReflectiveOperationException | LinkageError ex) {
+                missing = true;
+                dev.aetherfall.lwe.LivingWorld.LOG.warn("Living World: não consegui desenhar a mochila do NPC: {}", ex.toString());
+            }
+        }
     }
 
     /** Cabeça do Villager (8x10x8 com o nariz), no mesmo arranjo de textura do Villager do jogo. */

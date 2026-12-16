@@ -98,6 +98,9 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
     }
     /** Ângulo do timão em graus (o mesmo que o capitão manda para o volante), para os braços girarem junto. */
     private static final EntityDataAccessor<Float> HELM_ANGLE = SynchedEntityData.defineId(CivilianBody.class, EntityDataSerializers.FLOAT);
+    /** Mochila nas costas (aventureiro; desenhada pelo Sophisticated Backpacks, se instalado). */
+    private static final EntityDataAccessor<net.minecraft.world.item.ItemStack> BACKPACK =
+            SynchedEntityData.defineId(CivilianBody.class, EntityDataSerializers.ITEM_STACK);
 
     static final RawAnimation IDLE = RawAnimation.begin().thenLoop("idle");
     static final RawAnimation WALK = RawAnimation.begin().thenLoop("walk");
@@ -182,6 +185,16 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
         builder.define(HANDS, (byte) 0);
         builder.define(CASTING, "");
         builder.define(HELM_ANGLE, 0f);
+        builder.define(BACKPACK, net.minecraft.world.item.ItemStack.EMPTY);
+    }
+
+    /** Mochila nas costas (vazia: nenhuma). */
+    public net.minecraft.world.item.ItemStack backpack() {
+        return entityData.get(BACKPACK);
+    }
+
+    public void setBackpack(net.minecraft.world.item.ItemStack st) {
+        if (!net.minecraft.world.item.ItemStack.matches(backpack(), st)) entityData.set(BACKPACK, st.copy());
     }
 
     @Override
@@ -466,6 +479,7 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
             // Equipamento pessoal (achado na masmorra e melhor que o da vila): fica no lugar do kit.
             var personal = personalGear();
             if (personal != null) dev.aetherfall.lwe.compat.CuriosCompat.restore(this, personal.curios);
+            setBackpack(personal != null ? personal.backpack : net.minecraft.world.item.ItemStack.EMPTY);
             if (personal != null) for (var pe : personal.slots.entrySet()) {
                 var slot = pe.getKey();
                 if (isLookout() && (slot == net.minecraft.world.entity.EquipmentSlot.MAINHAND || slot == net.minecraft.world.entity.EquipmentSlot.OFFHAND)) continue;

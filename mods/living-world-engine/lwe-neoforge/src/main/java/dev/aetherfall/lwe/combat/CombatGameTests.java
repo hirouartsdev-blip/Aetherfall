@@ -67,6 +67,8 @@ public final class CombatGameTests {
             Zombie zb = mob(EntityType.ZOMBIE, x, z, false);
             zb.getAttribute(Attributes.MAX_HEALTH).setBaseValue(500);
             zb.setHealth(500);
+            // Não pega fogo no sol (senão perde vida sem ninguém atacar e o teste acredita que acertaram).
+            zb.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.FIRE_RESISTANCE, -1, 0, false, false));
             return zb;
         }
 
@@ -623,6 +625,33 @@ public final class CombatGameTests {
             dev.aetherfall.lwe.combat.raid.DungeonRaid.removeResultListener(l);
             sc.done();
         });
+    }
+
+    /** Mexer agachado, por trás, na mochila do aventureiro: ele pega o que o jogador tinha na mão. De frente, não. */
+    @GameTest(template = "arena", timeoutTicks = 100, batch = "combat_touchingthebackpackgetsyourobbed")
+    public static void touchingTheBackpackGetsYouRobbed(GameTestHelper h) {
+        Scene sc = Scene.of(h);
+        Settlement v = sc.camp(CombatStage.GUILD);
+        CivilianBody b = sc.fighter(v, VILLAGER, "guard", 16, 16, false);
+        b.setNoAi(true);
+        b.setYRot(0);
+        b.setYHeadRot(0);
+        b.setBackpack(new ItemStack(Items.BUNDLE));
+        var p = h.makeMockPlayer(net.minecraft.world.level.GameType.SURVIVAL);
+        p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.DIAMOND));
+        // De frente (sul, +z é para onde ele olha): nada acontece.
+        p.setPos(b.getX(), b.getY(), b.getZ() + 1.5);
+        p.setShiftKeyDown(true);
+        dev.aetherfall.lwe.combat.loot.BackpackTheft.interact(new net.neoforged.neoforge.event.entity.player.PlayerInteractEvent.EntityInteract(p, InteractionHand.MAIN_HAND, b));
+        h.assertTrue(p.getMainHandItem().is(Items.DIAMOND), "roubou de frente");
+        // Por trás: leva o diamante.
+        p.setPos(b.getX(), b.getY(), b.getZ() - 1.5);
+        dev.aetherfall.lwe.combat.loot.BackpackTheft.interact(new net.neoforged.neoforge.event.entity.player.PlayerInteractEvent.EntityInteract(p, InteractionHand.MAIN_HAND, b));
+        h.assertTrue(p.getMainHandItem().isEmpty(), "não roubou por trás");
+        h.assertTrue(dev.aetherfall.lwe.combat.loot.LootSavedData.get(h.getLevel().getServer()).treasury(v.id()).stream()
+                .anyMatch(s -> s.is(Items.DIAMOND)), "o diamante não foi para a vila");
+        sc.done();
+        h.succeed();
     }
 
     /** Bando de 5 Goblins: todos no mesmo alvo; perdendo 3, os que sobram fogem. */

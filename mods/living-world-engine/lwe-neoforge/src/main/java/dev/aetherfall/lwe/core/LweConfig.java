@@ -72,6 +72,7 @@ public final class LweConfig {
     public static final ModConfigSpec.BooleanValue COMBAT_TACTICS;
     public static final ModConfigSpec.BooleanValue GOBLIN_LOOT;
     public static final ModConfigSpec.BooleanValue GATE_BREAKING;
+    public static final ModConfigSpec.BooleanValue BACKPACK_THEFT;
     public static final ModConfigSpec.DoubleValue HIGH_GROUND_BONUS, HIGH_GROUND_MAX_BONUS, HIGH_GROUND_PENALTY, HIGH_GROUND_MAX_PENALTY;
     public static final ModConfigSpec.BooleanValue SIMPLY_SWORDS_ARMS;
     public static final ModConfigSpec.BooleanValue SIMPLY_SWORDS_ABILITIES;
@@ -218,6 +219,8 @@ public final class LweConfig {
                 .define("goblinLoot", true);
         GATE_BREAKING = b.comment("Inimigos quebram o portão da vila (só os blocos que a vila registrou como portão; a vila repõe",
                 "pela obra). Desligado: batem, mas o portão não quebra.").define("gateBreaking", true);
+        BACKPACK_THEFT = b.comment("Quem tenta mexer (agachado, por trás) na mochila de um NPC aventureiro tem o item da mão roubado.")
+                .define("backpackTheft", true);
         HIGH_GROUND_BONUS = b.comment("Vantagem de altura: arqueiro, besteiro, vigia e mago acima do alvo (muro, torre, morro) alcançam",
                 "mais longe. Ganho de alcance por bloco de altura (0.04 = 4% por bloco). 0 desliga.")
                 .defineInRange("highGroundBonusPerBlock", 0.04, 0.0, 0.5);
