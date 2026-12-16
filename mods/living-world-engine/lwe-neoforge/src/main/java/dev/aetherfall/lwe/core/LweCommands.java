@@ -150,6 +150,12 @@ public final class LweCommands {
                                         .suggests((c, b) -> SharedSuggestionProvider.suggestResource(BuiltInRegistries.ITEM.keySet(), b))
                                         .then(Commands.argument("amount", IntegerArgumentType.integer(-100_000, 100_000))
                                                 .executes(LweCommands::settlementStock)))))
+                .then(Commands.literal("wall")
+                        .then(Commands.literal("preview")
+                                .then(Commands.argument("style", StringArgumentType.word())
+                                        .suggests((c, b) -> SharedSuggestionProvider.suggest(java.util.Arrays.stream(
+                                                dev.aetherfall.lwe.build.wall.WallDesign.Style.values()).map(v -> v.name().toLowerCase(java.util.Locale.ROOT)), b))
+                                        .executes(LweCommands::wallPreview))))
                 .then(Commands.literal("building")
                         .then(Commands.literal("list").executes(LweCommands::buildingList))
                         .then(Commands.literal("plan")
@@ -681,6 +687,21 @@ public final class LweCommands {
     }
 
     /** Tenta fundar um povoado exatamente aqui, com as mesmas regras do surgimento natural (menos a distância do jogador). */
+    /** Monta na hora uma muralha de amostra (25×25) em volta de onde o comando roda, para ver o desenho. */
+    private static int wallPreview(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
+        String name = StringArgumentType.getString(c, "style").toUpperCase(java.util.Locale.ROOT);
+        dev.aetherfall.lwe.build.wall.WallDesign.Style style;
+        try { style = dev.aetherfall.lwe.build.wall.WallDesign.Style.valueOf(name); }
+        catch (IllegalArgumentException e) { throw new SimpleCommandExceptionType(Component.literal("Estilo desconhecido: " + name)).create(); }
+        BlockPos at = BlockPos.containing(c.getSource().getPosition());
+        var plan = dev.aetherfall.lwe.build.wall.WallPreview.build(c.getSource().getLevel(), at, style, 12, net.minecraft.core.Direction.SOUTH);
+        var mats = dev.aetherfall.lwe.build.wall.WallDesign.materials(plan);
+        c.getSource().sendSuccess(() -> Component.literal("Muralha " + name + " em " + at.toShortString() + ": " + plan.pieces().size() + " blocos, "
+                + plan.firingSpots().size() + " lugares de tiro, " + plan.stairs().size() + " escadas, " + plan.towerTops().size() + " torres, "
+                + plan.gates().size() + " portão · " + mats), true);
+        return 1;
+    }
+
     private static int foundHere(CommandContext<CommandSourceStack> c, net.minecraft.resources.ResourceLocation faction) throws CommandSyntaxException {
         var founder = LweServer.get().flatMap(LweServer::founder).orElseThrow(() -> new SimpleCommandExceptionType(Component.literal("Simulação desligada")).create());
         BlockPos at = BlockPos.containing(c.getSource().getPosition());
