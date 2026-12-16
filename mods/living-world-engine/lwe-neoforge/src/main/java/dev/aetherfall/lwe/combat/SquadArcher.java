@@ -29,7 +29,8 @@ public final class SquadArcher {
             return;
         }
         LivingEntity t = b.getTarget();
-        if (t == null || !t.isAlive() || t.distanceToSqr(b) > RANGE * RANGE || b.retreating()) {
+        double range = range(b, t);
+        if (t == null || !t.isAlive() || t.distanceToSqr(b) > range * range || b.retreating()) {
             st.charge = 0;
             return;
         }
@@ -43,6 +44,12 @@ public final class SquadArcher {
         if (!b.hasLineOfSight(t)) return;   // segura carregada até ver o alvo
         shoot(b, level, t, crossbow, friendInTheWay(b, level, t));
         st.charge = 0;
+    }
+
+    /** Alcance contra este alvo, com a vantagem de altura (de cima do muro ou do morro alcança mais longe). */
+    public static double range(CivilianBody b, @org.jetbrains.annotations.Nullable LivingEntity t) {
+        if (t == null) return RANGE;
+        return dev.aetherfall.lwe.sim.combat.HighGround.range(RANGE, b.getY() - t.getY(), dev.aetherfall.lwe.core.LweConfig.highGround());
     }
 
     /** Algum aliado na linha de tiro (até 1 bloco de lado). */
@@ -76,7 +83,7 @@ public final class SquadArcher {
      * Ângulo de tiro (radianos) para a flecha cair no alvo a {@code flat} blocos e {@code dy} de altura, simulando a
      * queda (0,05 por tick) e o freio do ar (0,99) do Minecraft. {@code lob}: o ângulo alto (por cima dos amigos).
      */
-    static double aim(double flat, double dy, float speed, boolean lob) {
+    public static double aim(double flat, double dy, float speed, boolean lob) {
         double best = Math.atan2(dy, flat), bestErr = Double.MAX_VALUE;
         for (int i = -10; i <= 70; i++) {
             double a = Math.toRadians(i);

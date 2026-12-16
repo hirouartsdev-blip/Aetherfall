@@ -59,11 +59,24 @@ public final class Tactics {
 
     /** Formação para o estilo e a situação. Goblin e Ogro nunca formam. */
     public static Formation choose(CombatStyle style, Situation s) {
+        return choose(style, s, Formation.NONE);
+    }
+
+    /**
+     * Como {@link #choose(CombatStyle, Situation)}, sabendo a formação atual: quem já está recuando só volta a
+     * avançar quando melhorou de verdade (vida 15 pontos acima do limite, ou a conta de gente bem melhor). Sem isso,
+     * o grupo trocava entre recuo e parede a cada 3 segundos, porque um ferido entrava ou saía do grupo.
+     */
+    public static Formation choose(CombatStyle style, Situation s, Formation current) {
         if (!style.formations() || s.allies() < MIN_SQUAD || s.threats() == 0) return Formation.NONE;
         boolean disciplined = style == CombatStyle.DISCIPLINED;
         // Recuo em ordem: o grupo está muito ferido ou em muito menos gente. O Pillager aguenta mais antes de recuar.
         float hurt = disciplined ? 0.4f : 0.28f;
         double outnumbered = disciplined ? 2.0 : 2.6;
+        if (current == Formation.RETREAT) {
+            hurt += 0.15f;
+            outnumbered *= 0.75;
+        }
         // Só sobraram atiradores inimigos (sem ninguém de perto para protegê-los): todos para cima deles.
         int melee = s.threats() - s.rangedThreats();
         if (melee <= 0 && s.rangedThreats() > 0 && s.healthFraction() >= hurt) return Formation.WEDGE;
@@ -84,14 +97,41 @@ public final class Tactics {
         return Formation.LINE;
     }
 
+    /** Espera mínima entre duas trocas quaisquer, até as de perigo (ticks): um segundo, para a ordem chegar a todos. */
+    public static final int MIN_SWITCH = 20;
+    /** Para fechar a tartaruga é preciso estar mais tempo na formação atual (ela é lenta de montar). */
+    public static final int TESTUDO_HOLD = HOLD_TICKS * 2;
+    /** Tempo mínimo recuando antes de voltar a avançar (ticks). */
+    public static final int RETREAT_HOLD = HOLD_TICKS * 2;
+    /** Tempo mínimo na roda antes de abrir para outra formação (ticks). */
+    public static final int RING_HOLD = HOLD_TICKS * 2;
     /**
-     * Com histerese: só troca de formação depois de {@link #HOLD_TICKS} na atual, menos para recuar ou formar a roda
-     * (perigo de verdade muda na hora).
+     * Depois do choque, o grupo continua "em contato" por este tempo (ticks), mesmo que o empurrão de um golpe afaste o
+     * inimigo por um instante. Sem isso a tartaruga desfazia e voltava várias vezes no choque.
+     */
+    public static final int CONTACT_MEMORY = 200;
+
+    /**
+     * Com histerese: só troca de formação depois de {@link #HOLD_TICKS} na atual. Recuar, formar a roda e desfazer a
+     * tartaruga no choque são mais rápidos (perigo de verdade), mas mesmo assim esperam {@link #MIN_SWITCH}. Fechar a
+     * tartaruga espera {@link #TESTUDO_HOLD}. Desfazer tudo (sem inimigo, terreno ruim) é na hora.
      */
     public static Formation keep(Formation current, Formation wanted, int ticksInCurrent) {
         if (wanted == current) return current;
-        if (wanted == Formation.RETREAT || wanted == Formation.RING || wanted == Formation.NONE || current == Formation.TESTUDO) return wanted;
+        if (wanted == Formation.NONE || current == Formation.NONE) return wanted;
+        if (ticksInCurrent < MIN_SWITCH) return current;
+        if (wanted == Formation.RETREAT || wanted == Formation.RING || current == Formation.TESTUDO) return wanted;
+        // Parar de recuar: a ordem de voltar demora mais (o grupo precisa se recompor antes).
+        if (current == Formation.RETREAT) return ticksInCurrent >= RETREAT_HOLD ? wanted : current;
+        // Desfazer a roda também demora: entrar é rápido (inimigo pelas costas), sair só com 6 s na roda.
+        if (current == Formation.RING) return ticksInCurrent >= RING_HOLD ? wanted : current;
+        if (wanted == Formation.TESTUDO) return ticksInCurrent >= TESTUDO_HOLD ? wanted : current;
         return ticksInCurrent >= HOLD_TICKS ? wanted : current;
+    }
+
+    /** O grupo está em contato: alguém de perto encostou agora, ou encostou há menos de {@link #CONTACT_MEMORY}. */
+    public static boolean inContact(boolean touchingNow, long now, long lastContact) {
+        return touchingNow || (lastContact > 0 && now - lastContact < CONTACT_MEMORY);
     }
 
     /**

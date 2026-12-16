@@ -150,6 +150,15 @@ public final class LweCommands {
                                         .suggests((c, b) -> SharedSuggestionProvider.suggestResource(BuiltInRegistries.ITEM.keySet(), b))
                                         .then(Commands.argument("amount", IntegerArgumentType.integer(-100_000, 100_000))
                                                 .executes(LweCommands::settlementStock)))))
+                .then(Commands.literal("wall")
+                        .then(Commands.literal("start").executes(LweCommands::wallStart))
+                        .then(Commands.literal("finish").executes(LweCommands::wallFinish))
+                        .then(Commands.literal("preview")
+                                .then(Commands.argument("style", StringArgumentType.word())
+                                        .suggests((c, b) -> SharedSuggestionProvider.suggest(java.util.Arrays.stream(
+                                                dev.aetherfall.lwe.build.wall.WallDesign.Style.values()).map(v -> v.name().toLowerCase(java.util.Locale.ROOT)), b))
+                                        .executes(LweCommands::wallPreview)
+                                        .then(Commands.literal("village").executes(LweCommands::wallPreviewVillage)))))
                 .then(Commands.literal("building")
                         .then(Commands.literal("list").executes(LweCommands::buildingList))
                         .then(Commands.literal("plan")
@@ -512,6 +521,10 @@ public final class LweCommands {
                     + (s.tier().ordinal() < dev.aetherfall.lwe.sim.settlement.SettlementTier.HAMLET.ordinal() ? " (só visita a partir de Aldeia)" : "")));
         }
         src.sendSystemMessage(Component.literal("Próxima obra: " + sim.nextBuildingStatus(s)));
+        sim.communities().wall(s.id()).ifPresentOrElse(
+                w -> LweServer.get().flatMap(LweServer::walls).ifPresent(b -> src.sendSystemMessage(Component.literal(b.status(src.getLevel(), s, w)))),
+                () -> src.sendSystemMessage(Component.literal(String.format(java.util.Locale.ROOT, "Muralha: ainda não (perigo %.2f; no mínimo %d construções prontas)",
+                        sim.walls().threat(s, src.getLevel().getGameTime()), dev.aetherfall.lwe.sim.world.WallService.MIN_BUILDINGS))));
         src.sendSystemMessage(Component.literal("Vida: " + String.join(" · ", sim.life().describe(s, src.getLevel().getGameTime()))));
         for (var b : s.buildings()) {
             src.sendSystemMessage(Component.literal(String.format(Locale.ROOT, "Obra %s · %s · %d/%d no papel · %d no mundo · lote %d, %s, %d%s",
@@ -681,6 +694,68 @@ public final class LweCommands {
     }
 
     /** Tenta fundar um povoado exatamente aqui, com as mesmas regras do surgimento natural (menos a distância do jogador). */
+    /** Monta na hora uma muralha de amostra (25×25) em volta de onde o comando roda, para ver o desenho. */
+    private static int wallPreview(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
+        String name = StringArgumentType.getString(c, "style").toUpperCase(java.util.Locale.ROOT);
+        dev.aetherfall.lwe.build.wall.WallDesign.Style style;
+        try { style = dev.aetherfall.lwe.build.wall.WallDesign.Style.valueOf(name); }
+        catch (IllegalArgumentException e) { throw new SimpleCommandExceptionType(Component.literal("Estilo desconhecido: " + name)).create(); }
+        BlockPos at = BlockPos.containing(c.getSource().getPosition());
+        var plan = dev.aetherfall.lwe.build.wall.WallPreview.build(c.getSource().getLevel(), at, style, 12, net.minecraft.core.Direction.SOUTH);
+        var mats = dev.aetherfall.lwe.build.wall.WallDesign.materials(plan);
+        c.getSource().sendSuccess(() -> Component.literal("Muralha " + name + " em " + at.toShortString() + ": " + plan.pieces().size() + " blocos, "
+                + plan.firingSpots().size() + " lugares de tiro, " + plan.stairs().size() + " escadas, " + plan.towerTops().size() + " torres, "
+                + plan.gates().size() + " portão · " + mats), true);
+        return 1;
+    }
+
+    /** A vila onde você está começa a muralha agora (sem esperar o sorteio nem as 5 construções). */
+    private static int wallStart(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
+        WorldSim sim = sim();
+        Settlement s = settlementHere(c, sim);
+        var species = sim.dominantSpecies(s).orElseThrow(() -> new SimpleCommandExceptionType(Component.literal("Ninguém mora aqui")).create());
+        var old = sim.communities().wall(s.id());
+        var w = sim.walls().start(s, species, old.map(o -> o.generation() + 1).orElse(1),
+                old.map(dev.aetherfall.lwe.sim.settlement.WallWork::stage).orElse(dev.aetherfall.lwe.sim.settlement.WallWork.Stage.PALISADE),
+                old.filter(o -> o.placed() > 0).map(o -> new java.util.ArrayList<>(o.loop())).orElse(new java.util.ArrayList<>()), now(c));
+        c.getSource().sendSuccess(() -> Component.literal(s.name() + " começou a muralha: " + w.loop().size() + " colunas, " + w.total() + " blocos"), true);
+        return 1;
+    }
+
+    /** Termina no papel a muralha em obra da vila onde você está (os blocos aparecem aos poucos com alguém perto). */
+    private static int wallFinish(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
+        WorldSim sim = sim();
+        Settlement s = settlementHere(c, sim);
+        var w = sim.communities().wall(s.id()).orElseThrow(() -> new SimpleCommandExceptionType(Component.literal(s.name() + " não tem muralha")).create());
+        w.advance(w.total(), now(c));
+        LweServer.get().ifPresent(LweServer::markDirty);
+        dev.aetherfall.lwe.LivingWorld.LOG.info("Living World: administrador terminou a muralha de {} no papel", s.name());
+        c.getSource().sendSuccess(() -> Component.literal("Muralha de " + s.name() + " pronta no papel; os blocos aparecem aos poucos"), true);
+        return 1;
+    }
+
+    /** Muralha torta em volta das casas da vila onde o comando roda (amostra montada na hora). */
+    private static int wallPreviewVillage(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
+        String name = StringArgumentType.getString(c, "style").toUpperCase(java.util.Locale.ROOT);
+        var style = dev.aetherfall.lwe.build.wall.WallDesign.Style.valueOf(name);
+        WorldSim sim = sim();
+        Settlement s = settlementHere(c, sim);
+        // Portão virado para a vila amiga mais perto (por onde vai a estrada); sem nenhuma, para o sul.
+        double tx = 0, tz = 1, best = Double.MAX_VALUE;
+        for (Settlement o : sim.communities().settlements()) {
+            if (o == s || !o.center().dimension().equals(s.center().dimension())) continue;
+            double d = o.center().horizontalDistance(s.center());
+            if (d < best) { best = d; tx = o.center().x() - s.center().x(); tz = o.center().z() - s.center().z(); }
+        }
+        var plan = dev.aetherfall.lwe.build.wall.WallPreview.buildAround(c.getSource().getLevel(), s, style, tx, tz);
+        c.getSource().sendSuccess(() -> Component.literal("Muralha " + name + " em volta de " + s.name() + ": " + plan.pieces().size() + " blocos, "
+                + plan.firingSpots().size() + " lugares de tiro, " + plan.stairs().size() + " escadas, " + plan.towerTops().size() + " torres, "
+                + plan.gates().size() + " portão em " + plan.gates().stream().map(g -> g.center().toShortString()).toList()
+                + " · espaço reservado para " + dev.aetherfall.lwe.build.wall.WallPreview.LAST_FUTURE.getOrDefault(s.id(), java.util.List.of()).size()
+                + " construções futuras"), true);
+        return 1;
+    }
+
     private static int foundHere(CommandContext<CommandSourceStack> c, net.minecraft.resources.ResourceLocation faction) throws CommandSyntaxException {
         var founder = LweServer.get().flatMap(LweServer::founder).orElseThrow(() -> new SimpleCommandExceptionType(Component.literal("Simulação desligada")).create());
         BlockPos at = BlockPos.containing(c.getSource().getPosition());

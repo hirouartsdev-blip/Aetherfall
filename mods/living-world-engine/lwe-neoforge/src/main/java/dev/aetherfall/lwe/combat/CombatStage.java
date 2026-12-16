@@ -148,6 +148,58 @@ public final class CombatStage {
     }
 
     /**
+     * Campeão com arma única (para ver o Simply Swords na tela): um Campeão Elite de uma Cidade, que ganha a arma única
+     * (Stars Edge, Sunfire, Hearthflame ou Frostfall), e 2 guardas, contra 5 soldados Pillager veteranos de uma Cidade
+     * (armas brutas de diamante do Simply Swords). Sem o Simply Swords, todos usam armas comuns.
+     */
+    public static List<Side> champion(ServerLevel level, Vec3 center) {
+        long now = level.getGameTime();
+        war(GUILD, LEGION, now);
+        Settlement v = camp(level, GUILD, center.add(-40, 0, 0), "Cidade da Encenação", SettlementTier.TOWN);
+        Settlement p = camp(level, LEGION, center.add(40, 0, 0), "Forte da Encenação", SettlementTier.TOWN);
+        List<CivilianBody> vs = new ArrayList<>(), ps = new ArrayList<>();
+        vs.add(fighter(level, v, Key.lwe("villager"), "champion", ground(level, center.x - 6, center.z), 30, null));
+        for (int i = 0; i < 2; i++)
+            vs.add(fighter(level, v, Key.lwe("villager"), "guard", ground(level, center.x - 8, center.z + (i == 0 ? -2.5 : 2.5)), 4, false));
+        for (int i = 0; i < 5; i++)
+            ps.add(fighter(level, p, Key.lwe("illager"), "soldier", ground(level, center.x + 6 + (i % 2) * 2, center.z + (i - 2) * 2), 12, false));
+        hold(level, vs, ps, 60);
+        lastChampion.clear();
+        lastChampion.addAll(vs);
+        lastChampion.addAll(ps);
+        return List.of(new Side(v, vs), new Side(p, ps));
+    }
+
+    /**
+     * Bando Goblin que perde a coragem (para ver a fuga): 7 Goblins, sem Ogro, contra o Campeão e 5 guardas. Quando o
+     * bando perde 40% de quem começou, ou fica em menos gente, foge gritando.
+     */
+    public static List<Side> goblinRout(ServerLevel level, Vec3 center) {
+        long now = level.getGameTime();
+        war(GUILD, CLAN, now);
+        Settlement v = camp(level, GUILD, center.add(-40, 0, 0), "Vila da Encenação", SettlementTier.VILLAGE);
+        Settlement g = camp(level, CLAN, center.add(40, 0, 0), "Toca da Encenação", SettlementTier.VILLAGE);
+        List<CivilianBody> vs = new ArrayList<>(), gs = new ArrayList<>();
+        vs.add(fighter(level, v, Key.lwe("villager"), "champion", ground(level, center.x - 6, center.z), 12, null));
+        for (int i = 0; i < 5; i++)
+            vs.add(fighter(level, v, Key.lwe("villager"), "guard", ground(level, center.x - 8 - (i / 3) * 2, center.z + (i % 3 - 1) * 2.5), 4, false));
+        for (int i = 0; i < 7; i++)
+            gs.add(fighter(level, g, Key.lwe("goblin"), "warrior", ground(level, center.x + 6 + (i % 4), center.z + (i / 4 - 0.5) * 3 + (i % 2)), 0));
+        hold(level, vs, gs, 60);
+        return List.of(new Side(v, vs), new Side(g, gs));
+    }
+
+    private static final List<CivilianBody> lastChampion = new ArrayList<>();
+
+    /** O que cada um da cena do Campeão tem na mão (para o comando mostrar). */
+    public static List<String> lastChampionWeapons() {
+        List<String> out = new ArrayList<>();
+        for (CivilianBody b : lastChampion)
+            out.add(b.getName().getString() + ": " + net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(b.getMainHandItem().getItem()));
+        return out;
+    }
+
+    /**
      * Batalha grande (pedido do dono): de cada lado 10 espadachins com escudo e 5 atiradores (Villager com arco,
      * Pillager com besta). Começam a 24 blocos, em duas filas de espadas e os atiradores atrás.
      */
@@ -265,6 +317,7 @@ public final class CombatStage {
 
     /** Apaga tudo o que foi encenado e devolve a diplomacia. */
     public static int clear(long now) {
+        lastChampion.clear();
         int n = people.size();
         for (Persona p : people) {
             bodies().unpin(p.id());
@@ -282,6 +335,20 @@ public final class CombatStage {
         placed.clear();
         for (Settlement s : camps) sim().abandonSettlement(s);
         camps.clear();
+        // Sobras de uma encenação de antes de o servidor reiniciar (a lista acima some ao reiniciar; o save não).
+        for (Settlement s : List.copyOf(sim().communities().settlements())) {
+            if (!s.name().endsWith("da Encenação")) continue;
+            for (java.util.UUID id : List.copyOf(s.residents())) {
+                sim().personas().get(id).ifPresent(p -> {
+                    bodies().unpin(id);
+                    bodies().body(id).ifPresent(b -> ((net.minecraft.world.entity.Entity) b).discard());
+                    if (p.alive()) sim().killPersona(p, now);
+                    sim().personas().remove(id);
+                });
+                n++;
+            }
+            sim().abandonSettlement(s);
+        }
         for (var e : saved.entrySet()) {
             Key[] pair = savedPairs.get(e.getKey());
             sim().diplomacy().set(pair[0], pair[1], e.getValue().status(), e.getValue().score(), now);

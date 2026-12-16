@@ -217,8 +217,11 @@ public final class RegionSurveyor {
                     if (!side.isAir()) continue;
                     faces++;
                     if (dev.aetherfall.lwe.gather.Miner.isOre(st)) ores.merge(kind.get(), 1, Integer::sum);
-                    // De pé no ar ao lado da pedra, com chão embaixo.
-                    if (stand == null && chunk.getBlockState(n.set(baseX + x + d[0], y - 1, baseZ + z + d[1])).isSolid()) {
+                    // De pé no ar ao lado da pedra, com chão embaixo e céu aberto em cima: um vão de caverna fechada,
+                    // sem entrada, não serve (teste no pack, 2026-12-16: Trigal mandou grupos a 12 "minas" no subsolo
+                    // e todos voltaram sem caminho; a casa ficou parada sem pedra).
+                    if (stand == null && chunk.getBlockState(n.set(baseX + x + d[0], y - 1, baseZ + z + d[1])).isSolid()
+                            && chunk.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x + d[0], z + d[1]) <= y) {
                         stand = new BlockPos(baseX + x + d[0], y, baseZ + z + d[1]);
                     }
                     break;

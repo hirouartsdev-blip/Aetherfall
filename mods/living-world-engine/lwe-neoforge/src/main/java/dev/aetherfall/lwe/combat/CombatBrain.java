@@ -28,6 +28,7 @@ public final class CombatBrain {
         }
         ShieldReflex.tick(b, st);
         SquadArcher.tick(b, st, level);
+        HighGroundSeeker.tick(b, st, level);
         long now = level.getGameTime();
         if (b.getTarget() != null && b.getTarget().isAlive()) st.battleUntil = now + 400;
         else if (b.tickCount % 20 == 11 && now < st.battleUntil && b.isFighter() && !b.retreating()) mopUp(b, level);
@@ -74,8 +75,16 @@ public final class CombatBrain {
         CombatState st = b.combat;
         long now = b.level().getGameTime();
         LivingEntity t = b.getTarget();
+        // Achou lugar alto (passarela do muro, torre, morro): sobe e fica lá atirando.
+        if (st.highSpot != null && t != null && t.isAlive()) {
+            Vec3 h = st.highSpot;
+            if (b.distanceToSqr(h) < 0.7 * 0.7 || Math.abs(b.getY() - h.y) < 0.6 && sq(b.getX() - h.x) + sq(b.getZ() - h.z) < 0.6)
+                return new double[] {b.getX(), b.getY(), b.getZ(), 0};
+            return new double[] {h.x, h.y, h.z, 1.25};
+        }
         // Atirador no alto (morro, muro) com o alvo ao alcance: fica lá em cima atirando, não desce para a formação.
-        if (CombatRoles.ranged(b) && t != null && t.isAlive() && b.getY() - t.getY() >= 1.5 && b.distanceToSqr(t) < 34 * 34)
+        if (CombatRoles.ranged(b) && t != null && t.isAlive() && dev.aetherfall.lwe.sim.combat.HighGround.above(b.getY() - t.getY())
+                && b.distanceToSqr(t) < sq(SquadArcher.range(b, t) + 2))
             return new double[] {b.getX(), b.getY(), b.getZ(), 0};
         if (st.inFormation(now) && st.flank) {
             // Indo pelo flanco: corre até o ponto de lado; chegou (ou o inimigo está colado), luta solto.
@@ -109,6 +118,10 @@ public final class CombatBrain {
             if (g != null) return new double[] {g.x, g.y, g.z, 1.25};
         }
         return null;
+    }
+
+    private static double sq(double v) {
+        return v * v;
     }
 
     /** Põe o destino na memória do cérebro (usado pelo comportamento {@code TacticalMove}). */

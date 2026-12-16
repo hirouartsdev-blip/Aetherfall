@@ -7,6 +7,8 @@ import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.Component;
 
+import java.util.List;
+
 /**
  * Comandos de teste do combate tático (operador):
  * <ul>
@@ -28,6 +30,8 @@ public final class CombatCommands {
                         .then(Commands.literal("villagers").executes(c -> stage(c, false)))
                         .then(Commands.literal("goblins").executes(c -> stage(c, true)))
                         .then(Commands.literal("battle").executes(c -> stage(c, null)))
+                        .then(Commands.literal("champion").executes(CombatCommands::stageChampion))
+                        .then(Commands.literal("goblinrout").executes(c -> stage(c, null, false, true)))
                         .then(Commands.literal("clear").executes(CombatCommands::clear)))));
     }
 
@@ -38,7 +42,17 @@ public final class CombatCommands {
         return lines.size();
     }
 
+    private static int stageChampion(CommandContext<CommandSourceStack> c) {
+        int n = stage(c, null, true, false);
+        if (n > 0) for (var b : CombatStage.lastChampionWeapons()) c.getSource().sendSuccess(() -> Component.literal(b), false);
+        return n;
+    }
+
     private static int stage(CommandContext<CommandSourceStack> c, Boolean goblins) {
+        return stage(c, goblins, false, false);
+    }
+
+    private static int stage(CommandContext<CommandSourceStack> c, Boolean goblins, boolean champion, boolean rout) {
         var src = c.getSource();
         var level = src.getLevel();
         var look = src.getRotation();
@@ -46,7 +60,19 @@ public final class CombatCommands {
         // A luta acontece 16 blocos à frente de quem chamou.
         double yaw = Math.toRadians(look.y);
         var center = CombatStage.ground(level, pos.x - Math.sin(yaw) * 16, pos.z + Math.cos(yaw) * 16);
-        var sides = goblins == null ? CombatStage.battle(level, center) : goblins ? CombatStage.goblinRaid(level, center) : CombatStage.villagersVsPillagers(level, center);
+        if (!level.isPositionEntityTicking(net.minecraft.core.BlockPos.containing(center))) {
+            src.sendFailure(Component.literal("O terreno ali ainda está carregando. Tente de novo em alguns segundos."));
+            return 0;
+        }
+        List<CombatStage.Side> sides;
+        try {
+            sides = rout ? CombatStage.goblinRout(level, center) : champion ? CombatStage.champion(level, center) : goblins == null ? CombatStage.battle(level, center) : goblins ? CombatStage.goblinRaid(level, center) : CombatStage.villagersVsPillagers(level, center);
+        } catch (java.util.NoSuchElementException e) {
+            // Algum lutador não coube (chão ainda carregando ou bloco no lugar): desfaz o que já tinha aparecido.
+            CombatStage.clear(level.getGameTime());
+            src.sendFailure(Component.literal("Não deu para pôr todos os lutadores (terreno carregando ou sem espaço). Tente de novo."));
+            return 0;
+        }
         int n = sides.stream().mapToInt(s -> s.bodies().size()).sum();
         src.sendSuccess(() -> Component.literal("Encenação: " + n + " lutadores em " + (int) center.x + " " + (int) center.y + " "
                 + (int) center.z + ". Use /lwe combat stage clear para apagar."), true);

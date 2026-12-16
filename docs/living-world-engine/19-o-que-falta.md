@@ -39,7 +39,7 @@ essa ordem: primeiro um mundo que cresce e muda; guerra só quando tem motivo, e
 |---|---|---|---|
 | 1.1 | 🟡 **Em andamento (2026-12-16, doc [13](13-naves.md) "Transporte no pack")**: a causa da nave parada para sempre foi achada e corrigida, junto com 8 outros defeitos da corda. Nave presa em árvore (pedido do dono): a tripulação corta a copa (de mão, na velocidade de jogador, se há jogador vendo; direto, se ninguém vê) — testado com fotos; e o capitão que parava do lado do timão sem "chegar" (nave que nunca partia) foi corrigido. Falta uma viagem completa de Vila A a Vila B no teste. — **Missão de transporte das naves trava no pack.** A nave chega, mostra "ancora 19 blocos mais alto" e fica parada; os passageiros não descem. | `ship/aero/` (ciclo da corda e missão), doc [14](14-pendencias-e-planos.md) item 1 | No servidor com o pack, 2 passageiros descem pela corda, ficam na vila de destino e a nave volta. |
 | 1.2 | ✅ **Feito (2026-12-16)**: testado no pack reiniciando no meio da descida; a nave desfaz a operação, tenta descer de novo e ninguém se perde. — **Operação da corda não é salva** ao reiniciar o servidor. | `ship/aero/` | Reiniciar no meio da descida e a nave termina ou desfaz a operação sem perder ninguém. |
-| 1.3 | ✅ **Feito (2026-12-15, [20](20-vida-da-vila.md))**: 7 dias seguidos sem erro do mod + 2 rodadas depois das correções; nenhuma vila chegou a Aldeia ainda (falta plantação no Vau das Pedras). — **Rodada longa no pack:** 7 dias de jogo seguidos com 3 povoados (Goblin, Pillager, Villager) sem reiniciar. As rodadas até agora foram de 2 a 3 dias. | `tick sprint` no servidor de teste | Alguém chega a Vila; uma obra parada troca de madeira sozinha; nenhum erro no log. |
+| 1.3 | ✅ **Feito (2026-12-15, [20](20-vida-da-vila.md))**: 7 dias seguidos sem erro do mod. ✅ **Aldeia no pack (2026-12-16, [22](22-vila-ate-aldeia.md))**: Trigal (Villagers) virou Aldeia com 4 casas e a plantação, e chegou a 13 moradores; corrigidos a ordem das obras, mineiros presos nas copas e moradores presos em caverna. — **Rodada longa no pack:** 7 dias de jogo seguidos com 3 povoados (Goblin, Pillager, Villager) sem reiniciar. As rodadas até agora foram de 2 a 3 dias. | `tick sprint` no servidor de teste | Alguém chega a Vila; uma obra parada troca de madeira sozinha; nenhum erro no log. |
 | 1.4 | ✅ **Feito (2026-12-15, [20](20-vida-da-vila.md))** — **Progresso de obra se perde ao reiniciar** (`buildingProgress` é transitório). Uma obra parada nunca acumula os 2 dias para trocar de madeira se o servidor reinicia todo dia. | `WorldSim` (salvar o contador de dias parados na `Building`) | Teste: salvar, carregar e o contador continua. |
 | 1.5 | ✅ **Feito (2026-12-15)**: no pack um povoado Goblin surgiu sozinho a ~100 blocos do jogador; rochedos do Terralith e plantas de mods não bloqueiam mais. — **Vilas surgem sozinhas** no mundo novo (fundação automática) só foi vista em teste curto. Conferir ritmo e lugares no pack. | `Founder` | Em 5 dias de jogo surgem 1 ou 2 povoados em lugares planos, longe de outras vilas. |
 | 1.6 | ✅ **Feito (2026-12-15, [20](20-vida-da-vila.md))**: folga de verdade, nunca destino na água, rede de segurança de 30 s, fiscal `/lwe diag idle`. — **Villagers parados, boiando ou atravessando o chão** ([18](18-bugs-da-vila-para-revisar.md)). Parte foi corrigida (morador sem tarefa anda e sai da água; "squeeze" desligado). Falta: trocar `setDuty` de longe por `setDutyWalk`, lazer virar passeio/conversa, destino nunca dentro d'água. | `entity/ai/RoutineStep.java`, `CivilianBody`, `gather/*` | Gravar 1 dia de vila: ninguém parado mais de 1 minuto sem motivo, ninguém na água. |
@@ -74,14 +74,14 @@ comerciante novo, ruína reocupada, notícia de algo que aconteceu longe.
 - Nascimentos: crianças que crescem e ganham profissão (a população hoje cresce por chegada de moradores;
   falta família).
 
-### 2.3 Líderes e personalidade do povoado — ✅ FEITO em parte ([20](20-mundo-vivo.md)): líder, rumo, sucessão na crônica; falta o rumo mudar a ordem das obras
+### 2.3 Líderes e personalidade do povoado — ✅ FEITO ([20](20-mundo-vivo.md), [22](22-vila-ate-aldeia.md)): líder, rumo, sucessão na crônica; o rumo muda a ordem das obras (2026-12-16)
 - Cada povoado com um líder (chefe Goblin, prefeito Villager, capitão Pillager) que é uma Persona.
 - O líder decide prioridades (crescer, armar, comerciar) conforme a personalidade dele.
 - Sucessão quando o líder morre: pode mudar o rumo da vila (vila pacífica vira militarista).
 - Jogador pode conhecer o líder; a opinião do líder pesa na reputação da vila inteira.
 
 ### 2.4 Crescimento e decadência
-> ✅ **Feito em 2026-12-15 ([20](20-vida-da-vila.md))**: migração por fome (a pé), refugiados depois de batalha perdida, teto de povoados por região. Falta: estradas entre vilas, refugiados sem vila amiga fundarem vila nova.
+> ✅ **Feito em 2026-12-15 ([20](20-vida-da-vila.md))**: migração por fome (a pé), refugiados depois de batalha perdida, teto de povoados por região. 🟡 **Estradas entre vilas (2026-12-16, [22](22-vila-ate-aldeia.md))**: feitas na simulação (obra, crônica, caravana mais rápida); falta pôr os blocos no mundo. Falta: refugiados sem vila amiga fundarem vila nova.
 
 - Vila sem comida perde gente (migram para vila vizinha da mesma facção, não somem).
 - Vila destruída gera **refugiados** que vão para outra vila ou fundam outra.
@@ -165,9 +165,10 @@ O dono não quer guerra toda hora. Regras para todo o sistema:
 
 ## 7. Unidades, combate e aparência (sessão dos guardas — detalhe em [17](17-guardas-e-campeao.md))
 
-- Campeão Villager (feito em parte), Pillager bombado, mecânico, estudioso, mago e Golem dos Pillagers.
+- Campeão Villager (feito; testado com o pack em 2026-12-16, arma única Stars Edge na tela), Pillager bombado,
+  mecânico, estudioso, mago e Golem dos Pillagers (arte própria: mostrar ao dono antes).
 - Armaduras nos corpos; **Better Combat opcional**: se instalado, NPC usa as mesmas animações do jogador
-  por tipo de arma.
+  por tipo de arma. ✅ Conferido no pack inteiro (2026-12-16): os golpes chegam pelo Better Mob Combat.
 - Vigias com luneta (animação do jogador).
 - Roupa própria para Goblin e Ogro magos.
 - Entrada de 2 portas dos Ogros nas construções novas (feito nas casas dos Ogros; conferir nas outras).
@@ -182,7 +183,13 @@ O dono não quer guerra toda hora. Regras para todo o sistema:
   de longe, no alto e em fogo contra fogo.
 - Goblins em bando (enxame, fuga, provocação, catam itens) e Ogros brutos (investida, golpe em área).
 - Simply Swords opcional: armas por facção e patente, arma única do Campeão, habilidades nos NPCs.
-- Falta: teste com o pack inteiro; armas saindo do estoque da vila (economia); ver o efeito das armas únicas na tela.
+- ✅ **Teste com o pack inteiro (2026-12-16, [21](21-combate-tatico.md#teste-com-o-pack-inteiro-2026-12-16))**: sem erro;
+  golpes do Better Combat nos Villagers, Pillagers e Campeão (pelo Better Mob Combat); armas de outros mods; Goblins e
+  Ogros com o modelo próprio.
+- ✅ **Efeito da arma única na tela** (Stars Edge do Campeão) e **fuga do bando Goblin** gravados em vídeo.
+- ✅ **Formação não troca mais rápido demais**: esperas mínimas entre trocas, contato do choque com memória, recuo e roda
+  demoram para desfazer.
+- Falta: armas saindo do estoque da vila (economia); cliente real entrando no servidor dedicado com o pack.
 
 ---
 
