@@ -317,3 +317,34 @@ graus perto, 10 a meia distância, 22 no horizonte), amostra numa grade e junta 
 Entre um pacote e outro (2 s) a nave desliza em vez de pular. Volta ao mundo perto do jogador: tenta mais alturas e
 um pouco para os lados se o lugar estiver ocupado, espera 5 s entre tentativas e diz no log por que não conseguiu.
 Espectador não conta como jogador perto (a câmera de teste não monta naves), por isso de espectador se vê a silhueta.
+
+## Transporte no pack (2026-12-16)
+
+Testes no servidor com o pack inteiro (248 mods), mundo novo, airship com 4 tripulantes e 2 passageiros entre
+Vila A e Vila B.
+
+### Corrigido
+
+- **Nave parada para sempre** (o defeito do item 1.1): quando uma descida desistia, a fila de quem ia descer não
+  era limpa; a missão achava que ainda havia gente descendo e esperava sem fim, à deriva.
+- **Passageiros agiam como tripulação**: iam no gancho, giravam a manivela e assumiam o timão. Agora só descem no
+  destino deles. Em ataque, se abrigam no lado do convés contrário ao inimigo (usam o abrigo da tripulação).
+- **Corda instalada fora do alcance** (Starter): só lugares do convés ligados ao timão por caminho; a amurada de
+  painel serve de manivela. Save antigo com corda no lugar errado é reinstalado.
+- **Lugares**: transporte respeita `max_crew` (a Starter, com 2 lugares e 2 tripulantes, não leva passageiro).
+- **Gancho enroscado em árvore ao recolher**: a manivela puxava a nave para baixo, ela inclinava 64° e todos
+  escorregavam. Agora a tripulação dá folga; na terceira vez corta a corda e põe outra (testado: ninguém caiu).
+- **Quem começou a descer junto com a chamada de volta** ficava em terra e a nave partia sem ele. Agora sobe também.
+- **Manivelista fora do convés** pula de volta; **pulo do topo da corda** não trava mais (antes 4 minutos parado).
+- **Tempo de ajuste da posição** não conta mais contra quem anda até a portinhola (a descida desistia cedo).
+- **Quem caiu e ficou em terra**: a nave ancora de novo (até 3 vezes) para buscá-lo. Testado: "vem para a corda".
+- **Nave voltando do papel na beirada do mundo carregado** ficava congelada fora do mundo. Agora só volta onde as
+  entidades rodam e guarda a última posição.
+
+### Ainda falta
+
+- Viagem completa de Vila A a Vila B. O airship vira muito devagar (círculo de ~180 blocos) e, no teste, ancorava
+  em cima de floresta, encostava nas copas e ficava preso. Próximo passo: escolher para ancorar um lugar sem
+  árvore embaixo do casco inteiro, não só do gancho, e um ponto de partida já alinhado com o rumo.
+- Ver os passageiros se escondendo com imagem: o alarme disparou com Pillagers no teste, mas sem cliente gráfico não
+  deu para confirmar a postura.
