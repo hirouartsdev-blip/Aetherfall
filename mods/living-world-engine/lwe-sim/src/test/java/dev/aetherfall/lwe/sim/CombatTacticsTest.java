@@ -265,6 +265,37 @@ class CombatTacticsTest {
         assertEquals(Formation.LINE, Tactics.keep(Formation.RETREAT, Formation.LINE, Tactics.RETREAT_HOLD));
     }
 
+    /**
+     * Os besteiros no morro: a formação se desfaz por instantes (terreno ruim, inimigo fora de vista) e o que eles
+     * querem alterna entre roda e linha. Antes cada desfeita zerava a espera e a ordem mudava a cada 2 a 5 s.
+     */
+    @Test
+    void shortBreaksDoNotResetTheFormationClock() {
+        var clock = new dev.aetherfall.lwe.sim.combat.FormationClock();
+        int orders = 0;
+        for (long t = 0; t < 1200; t += 5) {
+            long phase = t % 50;
+            Formation wanted = phase < 10 ? Formation.NONE : (t / 50) % 2 == 0 ? Formation.LINE : Formation.RING;
+            if (wanted == Formation.NONE) {
+                clock.drop();
+                continue;
+            }
+            if (clock.step(wanted, t).changed()) orders++;
+        }
+        // 60 s de "quer roda, quer linha" alternando: a roda vale na hora (perigo), a linha só depois de 3 s na roda.
+        assertTrue(orders <= 12, "ordens demais: " + orders);
+        // Sem as desfeitas o grupo não grita a mesma ordem duas vezes seguidas.
+        var c2 = new dev.aetherfall.lwe.sim.combat.FormationClock();
+        assertTrue(c2.step(Formation.LINE, 0).changed());
+        c2.drop();
+        assertFalse(c2.step(Formation.LINE, 40).changed(), "volta à mesma formação sem nova ordem");
+        assertEquals(Formation.LINE, c2.step(Formation.WEDGE, 50).shape(), "a espera conta desde o começo da linha");
+        assertEquals(Formation.WEDGE, c2.step(Formation.WEDGE, Tactics.HOLD_TICKS).shape());
+        c2.drop();
+        assertTrue(c2.step(Formation.LINE, Tactics.HOLD_TICKS + dev.aetherfall.lwe.sim.combat.FormationClock.RESUME_TICKS + 1).changed(),
+                "depois de muito tempo desfeita, é formação nova");
+    }
+
     @Test
     void contactIsRememberedForAWhile() {
         assertTrue(Tactics.inContact(true, 100, 0));

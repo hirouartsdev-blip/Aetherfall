@@ -103,6 +103,8 @@ public final class Tactics {
     public static final int TESTUDO_HOLD = HOLD_TICKS * 2;
     /** Tempo mínimo recuando antes de voltar a avançar (ticks). */
     public static final int RETREAT_HOLD = HOLD_TICKS * 2;
+    /** Tempo mínimo na roda antes de abrir para outra formação (ticks). */
+    public static final int RING_HOLD = HOLD_TICKS * 2;
     /**
      * Depois do choque, o grupo continua "em contato" por este tempo (ticks), mesmo que o empurrão de um golpe afaste o
      * inimigo por um instante. Sem isso a tartaruga desfazia e voltava várias vezes no choque.
@@ -121,6 +123,8 @@ public final class Tactics {
         if (wanted == Formation.RETREAT || wanted == Formation.RING || current == Formation.TESTUDO) return wanted;
         // Parar de recuar: a ordem de voltar demora mais (o grupo precisa se recompor antes).
         if (current == Formation.RETREAT) return ticksInCurrent >= RETREAT_HOLD ? wanted : current;
+        // Desfazer a roda também demora: entrar é rápido (inimigo pelas costas), sair só com 6 s na roda.
+        if (current == Formation.RING) return ticksInCurrent >= RING_HOLD ? wanted : current;
         if (wanted == Formation.TESTUDO) return ticksInCurrent >= TESTUDO_HOLD ? wanted : current;
         return ticksInCurrent >= HOLD_TICKS ? wanted : current;
     }

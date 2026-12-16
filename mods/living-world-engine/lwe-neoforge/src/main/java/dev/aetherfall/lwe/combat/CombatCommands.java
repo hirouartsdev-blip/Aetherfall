@@ -30,6 +30,8 @@ public final class CombatCommands {
                         .then(Commands.literal("villagers").executes(c -> stage(c, false)))
                         .then(Commands.literal("goblins").executes(c -> stage(c, true)))
                         .then(Commands.literal("battle").executes(c -> stage(c, null)))
+                        .then(Commands.literal("champion").executes(CombatCommands::stageChampion))
+                        .then(Commands.literal("goblinrout").executes(c -> stage(c, null, false, true)))
                         .then(Commands.literal("clear").executes(CombatCommands::clear)))));
     }
 
@@ -40,7 +42,17 @@ public final class CombatCommands {
         return lines.size();
     }
 
+    private static int stageChampion(CommandContext<CommandSourceStack> c) {
+        int n = stage(c, null, true, false);
+        if (n > 0) for (var b : CombatStage.lastChampionWeapons()) c.getSource().sendSuccess(() -> Component.literal(b), false);
+        return n;
+    }
+
     private static int stage(CommandContext<CommandSourceStack> c, Boolean goblins) {
+        return stage(c, goblins, false, false);
+    }
+
+    private static int stage(CommandContext<CommandSourceStack> c, Boolean goblins, boolean champion, boolean rout) {
         var src = c.getSource();
         var level = src.getLevel();
         var look = src.getRotation();
@@ -54,7 +66,7 @@ public final class CombatCommands {
         }
         List<CombatStage.Side> sides;
         try {
-            sides = goblins == null ? CombatStage.battle(level, center) : goblins ? CombatStage.goblinRaid(level, center) : CombatStage.villagersVsPillagers(level, center);
+            sides = rout ? CombatStage.goblinRout(level, center) : champion ? CombatStage.champion(level, center) : goblins == null ? CombatStage.battle(level, center) : goblins ? CombatStage.goblinRaid(level, center) : CombatStage.villagersVsPillagers(level, center);
         } catch (java.util.NoSuchElementException e) {
             // Algum lutador não coube (chão ainda carregando ou bloco no lugar): desfaz o que já tinha aparecido.
             CombatStage.clear(level.getGameTime());

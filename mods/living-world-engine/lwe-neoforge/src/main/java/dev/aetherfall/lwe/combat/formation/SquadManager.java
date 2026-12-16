@@ -47,6 +47,7 @@ public final class SquadManager {
     /** O que cada grupo lembra entre uma conta e outra (pelo líder). */
     static final class Memo {
         Formation shape = Formation.NONE;
+        final dev.aetherfall.lwe.sim.combat.FormationClock clock = new dev.aetherfall.lwe.sim.combat.FormationClock();
         long since, seen, brokenUntil, lastContact;
         @Nullable Vec3 anchor;
         double facing;
@@ -128,6 +129,7 @@ public final class SquadManager {
         memo.leaderName = leader.getName().getString();
         if (threats.isEmpty()) {
             release(group);
+            memo.clock.drop();
             memo.shape = Formation.NONE;
             return;
         }
@@ -147,13 +149,12 @@ public final class SquadManager {
         if (contact) memo.lastContact = now;
         contact = Tactics.inContact(contact, now, memo.lastContact);
         var sit = new Tactics.Situation(group.size(), hp, bearings, isolated != null, rangedThreats, contact);
-        Formation wanted = memo.brokenUntil > now ? Formation.NONE : Tactics.choose(style, sit, memo.shape);
-        Formation shape = Tactics.keep(memo.shape, wanted, (int) (now - memo.since));
-        if (shape != memo.shape) {
-            memo.since = now;
-            memo.anchor = null;
-            announce(level, leader, style, shape);
-        }
+        Formation wanted = memo.brokenUntil > now ? Formation.NONE : Tactics.choose(style, sit, memo.clock.recent(now));
+        var order = memo.clock.step(wanted, now);
+        Formation shape = order.shape();
+        if (shape != memo.shape) memo.anchor = null;
+        if (order.changed()) announce(level, leader, style, shape);
+        memo.since = memo.clock.since();
         memo.shape = shape;
         if (shape == Formation.NONE) {
             release(group);
@@ -224,6 +225,7 @@ public final class SquadManager {
         if (lost * 2 > group.size()) {
             // O terreno não deixa (barranco, água, parede): desfaz e tenta de novo em 3 segundos.
             memo.brokenUntil = now + 60;
+            memo.clock.drop();
             memo.shape = Formation.NONE;
             release(group);
             return;
