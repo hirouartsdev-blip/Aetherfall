@@ -115,6 +115,42 @@ public final class WallOutline {
         return out;
     }
 
+    /**
+     * O que fica dentro de uma linha de muro já traçada (células {@code x<<32 | z}): tudo que não é alcançado de fora
+     * sem atravessar a linha. A linha conta como dentro.
+     */
+    public static Set<Long> insideOf(List<Long> loop) {
+        Set<Long> wall = new HashSet<>(loop);
+        if (loop.isEmpty()) return wall;
+        int minX = Integer.MAX_VALUE, minZ = Integer.MAX_VALUE, maxX = Integer.MIN_VALUE, maxZ = Integer.MIN_VALUE;
+        for (long c : loop) {
+            int x = (int) (c >> 32), z = (int) c;
+            minX = Math.min(minX, x); maxX = Math.max(maxX, x); minZ = Math.min(minZ, z); maxZ = Math.max(maxZ, z);
+        }
+        minX--; minZ--; maxX++; maxZ++;
+        Set<Long> outside = new HashSet<>();
+        ArrayDeque<long[]> q = new ArrayDeque<>();
+        q.add(new long[] {minX, minZ});
+        outside.add(key(minX, minZ));
+        int[][] n4 = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};
+        while (!q.isEmpty()) {
+            long[] c = q.poll();
+            for (int[] d : n4) {
+                int nx = (int) c[0] + d[0], nz = (int) c[1] + d[1];
+                if (nx < minX || nz < minZ || nx > maxX || nz > maxZ) continue;
+                long k = key(nx, nz);
+                if (wall.contains(k) || !outside.add(k)) continue;
+                q.add(new long[] {nx, nz});
+            }
+        }
+        Set<Long> in = new HashSet<>();
+        for (int x = minX; x <= maxX; x++) for (int z = minZ; z <= maxZ; z++) {
+            long k = key(x, z);
+            if (!outside.contains(k)) in.add(k);
+        }
+        return in;
+    }
+
     private static boolean[] morph(boolean[] g, int W, int D, int r, boolean dilate) {
         boolean[] out = new boolean[W * D];
         for (int x = 0; x < W; x++) for (int z = 0; z < D; z++) {

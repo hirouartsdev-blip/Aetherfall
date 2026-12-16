@@ -105,6 +105,7 @@ public final class WorldSim {
     /** Caravanas, patrulhas e diplomacia (área C: economia e diplomacia). */
     private final dev.aetherfall.lwe.sim.caravan.CaravanService caravans;
     private final HighwayService highways = new HighwayService(this);
+    private final WallService walls = new WallService(this);
     private final dev.aetherfall.lwe.sim.diplomacy.DiplomacyService diplomacyService;
 
     public WorldSim(Definitions defs, SimConfig config, WorldData data, BudgetScheduler scheduler) {
@@ -182,6 +183,8 @@ public final class WorldSim {
     public dev.aetherfall.lwe.sim.caravan.CaravanService caravans() { return caravans; }
     /** Estradas entre vilas amigas (item 2.4). */
     public HighwayService highways() { return highways; }
+    /** Muralhas das vilas. */
+    public WallService walls() { return walls; }
     public dev.aetherfall.lwe.sim.diplomacy.DiplomacyService diplomacyService() { return diplomacyService; }
     /** Hora do relógio do mundo (dayTime do Minecraft) num tick. */
     public long dayTimeOf(long tick) { return dayTime.applyAsLong(tick); }
@@ -802,6 +805,7 @@ public final class WorldSim {
             parkStalled(s, now);
             planBuilding(s, now, random);
             highways.day(s, now);
+            walls.day(s, now, random);
             rebalanceJobs(s);
         }
         return r;
@@ -1146,6 +1150,8 @@ public final class WorldSim {
         dev.aetherfall.lwe.sim.economy.PortReserve.of(s).forEach((k, v) -> reserve.merge(k, v, Integer::sum)); // naves
         Map<Key, Integer> supplies = reserve.isEmpty() ? new LinkedHashMap<>()
                 : blueprints.expand(reserve, k -> dev.aetherfall.lwe.sim.economy.PortReserve.have(s, k), econ::isRaw, here(s));
+        // O muro em obra pede troncos ou pedra.
+        walls.demand(s).forEach((k, v) -> supplies.merge(k, v, Integer::sum));
         var active = s.activeBuilding().orElse(null);
         if (active == null) return supplies;
         Map<Key, Integer> need = new LinkedHashMap<>(active.remaining());

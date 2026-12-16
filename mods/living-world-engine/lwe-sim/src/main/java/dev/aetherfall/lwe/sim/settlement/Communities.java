@@ -19,19 +19,23 @@ public final class Communities {
             Settlement.CODEC.listOf().optionalFieldOf("settlements", List.of()).forGetter(c -> List.copyOf(c.settlements.values())),
             Group.CODEC.listOf().optionalFieldOf("groups", List.of()).forGetter(c -> List.copyOf(c.groups.values())),
             // Estradas entre vilas (campo novo e opcional: saves antigos começam sem nenhuma).
-            Highway.CODEC.listOf().optionalFieldOf("highways", List.of()).forGetter(c -> List.copyOf(c.highways))
+            Highway.CODEC.listOf().optionalFieldOf("highways", List.of()).forGetter(c -> List.copyOf(c.highways)),
+            // Muralhas das vilas (campo novo e opcional).
+            WallWork.CODEC.listOf().optionalFieldOf("walls", List.of()).forGetter(c -> List.copyOf(c.walls.values()))
     ).apply(i, Communities::new));
 
     private final Map<UUID, Settlement> settlements = new LinkedHashMap<>();
     private final Map<UUID, Group> groups = new LinkedHashMap<>();
     private final Map<UUID, List<UUID>> groupsOfPersona = new HashMap<>();
     private final List<Highway> highways = new ArrayList<>();
+    private final Map<UUID, WallWork> walls = new LinkedHashMap<>();
     private long epoch;
 
     public Communities() {}
 
-    private Communities(List<Settlement> s, List<Group> g, List<Highway> h) {
+    private Communities(List<Settlement> s, List<Group> g, List<Highway> h, List<WallWork> w) {
         highways.addAll(h);
+        for (WallWork x : w) walls.put(x.settlement(), x);
         for (Settlement x : s) settlements.put(x.id(), x);
         for (Group x : g) {
             groups.put(x.id(), x);
@@ -60,6 +64,19 @@ public final class Communities {
         groups.put(g.id(), g);
         for (UUID m : g.members()) groupsOfPersona.computeIfAbsent(m, k -> new ArrayList<>()).add(g.id());
         epoch++;
+    }
+
+    /** A muralha da vila, se ela já começou uma. */
+    public Optional<WallWork> wall(UUID settlement) {
+        return Optional.ofNullable(walls.get(settlement));
+    }
+
+    public void putWall(WallWork w) {
+        walls.put(w.settlement(), w);
+    }
+
+    public Collection<WallWork> walls() {
+        return Collections.unmodifiableCollection(walls.values());
     }
 
     /** Estradas entre vilas (prontas e em obra). */
