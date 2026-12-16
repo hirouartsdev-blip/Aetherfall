@@ -188,9 +188,26 @@ public final class MageCombat {
                 if (s == PotionCaster.POISON && target != null && target.isInvertedHealAndHarm()) continue;
                 options.add(s);
             }
+            if (role == Role.ATTACK && target != null) options = againstDragon(options, target);
             if (!options.isEmpty()) return options.get(b.getRandom().nextInt(options.size()));
         }
         return null;
+    }
+
+    /**
+     * Contra dragão do Ice and Fire (9.9): tira as magias do mesmo elemento dele (não sente) e, se houver, fica só com as
+     * do elemento contrário (gelo contra o de fogo, fogo contra o de gelo).
+     */
+    static List<SpellInfo> againstDragon(List<SpellInfo> options, LivingEntity target) {
+        if (!dev.aetherfall.lwe.beast.Beasts.isDragon(target)) return options;
+        String dragon = net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(target.getType()).getPath();
+        List<SpellInfo> ok = new ArrayList<>(), strong = new ArrayList<>();
+        for (SpellInfo s : options) {
+            if (dev.aetherfall.lwe.sim.magic.DragonMagic.immune(dragon, s.school())) continue;
+            ok.add(s);
+            if (dev.aetherfall.lwe.sim.magic.DragonMagic.strongAgainst(dragon, s.school())) strong.add(s);
+        }
+        return !strong.isEmpty() ? strong : ok;
     }
 
     /** O aliado lutador mais ferido (abaixo de 60%) a até 16 blocos e à vista, ou nulo. */

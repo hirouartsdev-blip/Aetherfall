@@ -270,12 +270,12 @@ Iron's jogam poções.
 | 9.1 | ✅ **Feito** ([20](20-feras-e-mana.md)). **Mana e custo real:** mago sem mana para e recua; mana volta com descanso. Conferir se a API de mob conjurador do Iron's já controla mana para NPC. |
 | 9.2 | **Recursos de magia na economia:** essência arcana, pergaminhos, tinta; a vila precisa produzir ou comprar para formar magos e lançar magias fortes. IDs conferidos no jar. |
 | 9.3 | **Mesa de inscrição e biblioteca do Iron's** como construções funcionais da vila (se houver estrutura no pack; a torre de mago do Iron's já está no catálogo). |
-| 9.4 | ✅ **Feito em parte** ([20](20-feras-e-mana.md)): barreira arcana do dono na Cidade, abastecida pelos magos, sobe no ataque. Falta escudo/cura nos guardas e ward em construção. **Defesa mágica da cidade:** mago na muralha com escudo, cura em guardas, ward em construção importante durante ataque. |
+| 9.4 | ✅ **Feito em parte** ([20](20-feras-e-mana.md)): barreira arcana do dono na Cidade, abastecida pelos magos, sobe no ataque. ✅ Cura nos guardas em qualquer luta (2026-12-16). Falta escudo nos guardas e ward em construção. **Defesa mágica da cidade:** mago na muralha com escudo, cura em guardas, ward em construção importante durante ataque. |
 | 9.5 | **Pillager mago e Evocador** com escolas próprias (já há `evoker.json`); **Goblin xamã** com escolas da natureza/sangue. |
 | 9.6 | **Magos a bordo das naves** (sessão das naves): já não atiram através da própria nave; falta entrarem na tripulação. |
 | 9.7 | **Animação de magia** do jogador nos NPCs e roupa própria para Goblin/Ogro magos. |
 | 9.8 | **Comércio de magia:** mago da vila vende pergaminho ao jogador amigo; ensinar magia como recompensa de pedido (5.3). |
-| 9.9 | Magia contra dragões (8.1/8.4): magos de gelo contra dragão de fogo e vice-versa. |
+| 9.9 | ✅ **Feito nas regras (2026-12-16, [21](21-combate-tatico.md#magos-2026-12-16))**: elemento contrário, sem magia do mesmo elemento; falta ver contra dragão de verdade. Magia contra dragões (8.1/8.4): magos de gelo contra dragão de fogo e vice-versa. |
 
 ---
 

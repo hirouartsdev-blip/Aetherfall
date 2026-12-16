@@ -328,6 +328,13 @@ Vídeo: [aventureiros na masmorra](video/aventureiros-masmorra.mp4).
 - Também: o mago sem Iron's não joga mais veneno em morto-vivo (zumbi não sente veneno); o boneco dos testes não pega fogo
   no sol (dava acerto falso).
 
+## Magos (2026-12-16)
+- **Cura em qualquer luta:** a cada segundo o mago procura o aliado lutador mais ferido (abaixo de 60%, até 16 blocos, à
+  vista) e cura ele primeiro. Antes só curava quem segurava o portão. Teste no jogo: passa.
+- **Contra dragões (9.9):** o mago tira as magias do mesmo elemento do dragão (o de fogo não sente fogo) e prefere o
+  contrário (gelo contra o de fogo, fogo contra o de gelo e o de gelo negro; nada de raio contra o de raio). Testado nas
+  regras (`DragonMagicTest`); falta ver contra um dragão de verdade (precisa do Ice and Fire e do Iron's juntos no teste).
+
 ## O que não foi testado ou falta
 
 - **Cliente real com servidor dedicado:** o cliente de teste não entra no servidor dedicado do pack por causa de um
