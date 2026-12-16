@@ -38,6 +38,19 @@ public final class PotionCaster implements Spellcaster {
 
     @Override
     public boolean begin(CivilianBody mage, ServerLevel world, SpellInfo spell, int level, LivingEntity target) {
+        if (spell == MEND && target != mage) {
+            // Cura um aliado (o defensor do portão): poção de regeneração arremessada nele.
+            ItemStack heal = new ItemStack(Items.SPLASH_POTION);
+            heal.set(DataComponents.POTION_CONTENTS, new PotionContents(level >= 2 ? Potions.STRONG_REGENERATION : Potions.REGENERATION));
+            ThrownPotion t = new ThrownPotion(world, mage);
+            t.setItem(heal);
+            double hx = target.getX() - mage.getX(), hy = target.getY() - mage.getY(), hz = target.getZ() - mage.getZ();
+            double hf = Math.sqrt(hx * hx + hz * hz);
+            t.shoot(hx, hy + hf * 0.2, hz, 0.75f, 4f);
+            world.playSound(null, mage.getX(), mage.getY(), mage.getZ(), SoundEvents.WITCH_THROW, mage.getSoundSource(), 1f, 1f);
+            world.addFreshEntity(t);
+            return true;
+        }
         if (spell == MEND) {
             mage.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 100, Math.min(1, level - 1)));
             world.playSound(null, mage.getX(), mage.getY(), mage.getZ(), SoundEvents.WITCH_DRINK, mage.getSoundSource(), 1f, 1f);

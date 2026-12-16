@@ -124,7 +124,8 @@ public final class MageCombat {
         if (pick.role() == Role.ATTACK && ship != null
                 && ShipLine.blockedByOwn(level, b.getEyePosition(), target.getEyePosition(), ship)) return;
         int lvl = builtin ? 1 + circle.ordinal() / 2 : magic.levelOf(p, pick);
-        LivingEntity aim = pick.role() == Role.ATTACK ? target : b;
+        LivingEntity helped = pick.role() == Role.SUPPORT ? ally(b) : null;
+        LivingEntity aim = pick.role() == Role.ATTACK ? target : helped != null ? helped : b;
         if (!caster.begin(b, level, pick, lvl, aim)) {
             st.ready.put(pick.id(), now + 40); // não deu agora (alvo fora do alcance da magia): tenta outra
             return;
@@ -166,6 +167,8 @@ public final class MageCombat {
     static SpellInfo choose(CivilianBody b, State st, List<SpellInfo> known, LivingEntity target, long now, boolean aboard) {
         float hp = b.getHealth() / b.getMaxHealth();
         List<Role> wanted = new ArrayList<>();
+        // Defensor do portão ferido: cura ele primeiro (ver GateWar).
+        if (ally(b) != null) wanted.add(Role.SUPPORT);
         if (hp < 0.5f) {
             wanted.add(Role.SUPPORT);
             wanted.add(Role.DEFENSE);
@@ -184,6 +187,15 @@ public final class MageCombat {
             if (!options.isEmpty()) return options.get(b.getRandom().nextInt(options.size()));
         }
         return null;
+    }
+
+    /** Aliado que o mago deve curar agora (defensor do portão ferido, a até 16 blocos e à vista), ou nulo. */
+    @Nullable
+    static LivingEntity ally(CivilianBody b) {
+        LivingEntity a = b.combat.supportTarget;
+        if (a == null || !a.isAlive() || a == b || a.getHealth() >= a.getMaxHealth() * 0.6f || a.distanceToSqr(b) > 16 * 16
+                || !b.hasLineOfSight(a)) return null;
+        return a;
     }
 
     private static boolean allyNear(CivilianBody b, LivingEntity target) {

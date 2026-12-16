@@ -36,6 +36,15 @@ public final class CombatState {
     @Nullable public Vec3 highSpot;
     long nextHighSearch;
 
+    // ---- portão (ver GateWar)
+    /** Tem ordem do portão (defesa ou ataque) até este tick: fica fora das formações comuns. */
+    public long gateUntil;
+    /** Portão que o atirador/mago defende (procura lugar de tiro perto dele). */
+    @Nullable public net.minecraft.core.BlockPos gateFocus;
+    /** Quem o mago deve curar (defensor do portão ferido). */
+    @Nullable public LivingEntity supportTarget;
+    long nextGateHit;
+
     // ---- Goblin
     int bandPeak;
     long fleeUntil;

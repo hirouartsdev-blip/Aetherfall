@@ -76,6 +76,7 @@ public final class SquadManager {
 
     static boolean candidate(CivilianBody b) {
         return b.isAlive() && b.isFighter() && CombatRoles.style(b).formations() && !b.isLookout() && !b.retreating()
+                && b.combat.gateUntil <= b.level().getGameTime() // no portão: a ordem é do portão (GateWar)
                 && !b.onDuty() && !dev.aetherfall.lwe.magic.MageCombat.isMage(b) && b.persona().flatMap(p -> p.faction()).isPresent();
     }
 

@@ -3,6 +3,7 @@ package dev.aetherfall.lwe.combat;
 import dev.aetherfall.lwe.LivingWorld;
 import dev.aetherfall.lwe.entity.CivilianBody;
 import dev.aetherfall.lwe.sim.combat.Formation;
+import dev.aetherfall.lwe.sim.combat.GateTactics;
 import dev.aetherfall.lwe.sim.id.Key;
 import dev.aetherfall.lwe.sim.settlement.Settlement;
 import dev.aetherfall.lwe.sim.settlement.SettlementTier;
@@ -251,8 +252,8 @@ public final class CombatGameTests {
     /** Pilar de pedra de {@code height} blocos com um topo 3x3. */
     static Vec3 pillar(GameTestHelper h, int x, int z, int height) {
         var stone = net.minecraft.world.level.block.Blocks.STONE.defaultBlockState();
-        for (int y = 1; y < 1 + height; y++) h.setBlock(new BlockPos(x, y, z), stone);
-        int top = 1 + height; // o piso da arena é y=0: no chão fica-se em y=1
+        for (int y = 2; y < 2 + height; y++) h.setBlock(new BlockPos(x, y, z), stone);
+        int top = 2 + height; // no chão da arena fica-se em y=2 (como nos outros testes)
         for (int dx = -1; dx <= 1; dx++)
             for (int dz = -1; dz <= 1; dz++) {
                 h.setBlock(new BlockPos(x + dx, top - 1, z + dz), stone);
@@ -308,11 +309,11 @@ public final class CombatGameTests {
         var stone = net.minecraft.world.level.block.Blocks.STONE.defaultBlockState();
         for (int x = 20; x <= 24; x++)
             for (int z = 14; z <= 18; z++)
-                for (int y = 1; y < 6; y++) h.setBlock(new BlockPos(x, y, z), stone);
+                for (int y = 2; y < 7; y++) h.setBlock(new BlockPos(x, y, z), stone);
         for (int x = 15; x <= 19; x++)
             for (int z = 15; z <= 17; z++)
-                for (int y = 1; y < 1 + (x - 14); y++) h.setBlock(new BlockPos(x, y, z), stone);
-        return h.absolutePos(new BlockPos(0, 6, 0)).getY();
+                for (int y = 2; y < 2 + (x - 14); y++) h.setBlock(new BlockPos(x, y, z), stone);
+        return h.absolutePos(new BlockPos(0, 7, 0)).getY();
     }
 
     /** Besteiro no chão, morro com degraus perto: ele sobe e atira de cima no zumbi do outro lado. */
@@ -329,6 +330,142 @@ public final class CombatGameTests {
                     + " · lugar " + scout.combat.highSpot + " · em " + h.relativePos(scout.blockPosition()).toShortString()
                     + " · busca: " + HighGroundSeeker.lastSearch);
             h.assertTrue(z.getHealth() < 500, "subiu, mas não acertou o zumbi");
+            sc.done();
+        });
+    }
+
+    // ------------------------------------------------------------------ portão e muro (arena alta)
+
+    /**
+     * Muro de pedra de 4 blocos atravessando a arena em z=16 (dentro da vila: z menor; fora: z maior), com vãos de 3
+     * blocos; em cada vão, portões de cerca de 2 de altura (fechados, abertos ou nenhum). Registra os portões para o
+     * povoado {@code home}. Devolve os portões na ordem dos vãos.
+     */
+    static List<dev.aetherfall.lwe.combat.site.DefenseSites.Gate> wallWithGates(GameTestHelper h, Settlement home, String key,
+                                                                                 int[] gapStartX, String[] kind) {
+        var stone = net.minecraft.world.level.block.Blocks.STONE.defaultBlockState();
+        for (int x = 0; x < 32; x++)
+            for (int y = 2; y <= 5; y++) h.setBlock(new BlockPos(x, y, 16), stone);
+        List<dev.aetherfall.lwe.combat.site.DefenseSites.Gate> gates = new ArrayList<>();
+        for (int i = 0; i < gapStartX.length; i++) {
+            List<BlockPos> blocks = new ArrayList<>();
+            for (int x = gapStartX[i]; x < gapStartX[i] + 3; x++)
+                for (int y = 2; y <= 3; y++) {
+                    BlockPos rel = new BlockPos(x, y, 16);
+                    var gate = net.minecraft.world.level.block.Blocks.OAK_FENCE_GATE.defaultBlockState()
+                            .setValue(net.minecraft.world.level.block.FenceGateBlock.FACING, net.minecraft.core.Direction.SOUTH)
+                            .setValue(net.minecraft.world.level.block.FenceGateBlock.OPEN, kind[i].equals("open"));
+                    h.setBlock(rel, kind[i].equals("none") ? net.minecraft.world.level.block.Blocks.AIR.defaultBlockState() : gate);
+                    blocks.add(h.absolutePos(rel));
+                }
+            gates.add(new dev.aetherfall.lwe.combat.site.DefenseSites.Gate(key + "/" + i, h.absolutePos(new BlockPos(gapStartX[i] + 1, 2, 16)),
+                    net.minecraft.core.Direction.SOUTH, 3, blocks));
+        }
+        dev.aetherfall.lwe.combat.site.DefenseSites.register(h.getLevel(), key,
+                new dev.aetherfall.lwe.combat.site.DefenseSites.Site(home.id(), List.of(), gates));
+        return gates;
+    }
+
+    /** Quanto o corpo está para fora do portão (positivo = fora da vila). */
+    static double depth(net.minecraft.world.entity.Entity e, dev.aetherfall.lwe.combat.site.DefenseSites.Gate g) {
+        return e.getZ() - (g.center().getZ() + 0.5);
+    }
+
+    static Vec3 at1(GameTestHelper h, double x, double z) {
+        return Vec3.atBottomCenterOf(h.absolutePos(new BlockPos((int) x, 2, (int) z)));
+    }
+
+    /** Portão fechado: os guardas esperam atrás dele, e os Pillagers de fora batem no portão. */
+    @GameTest(template = "arena_tall", timeoutTicks = 500, batch = "combat_guardswaitbehindtheclosedgate")
+    public static void guardsWaitBehindTheClosedGate(GameTestHelper h) {
+        Scene sc = Scene.of(h);
+        Settlement v = sc.camp(CombatStage.GUILD), p = sc.camp(CombatStage.LEGION);
+        CombatStage.war(CombatStage.GUILD, CombatStage.LEGION, h.getLevel().getGameTime());
+        var gate = wallWithGates(h, v, "teste-portao-fechado", new int[] {14}, new String[] {"closed"}).get(0);
+        List<CivilianBody> guards = new ArrayList<>();
+        for (int i = 0; i < 3; i++) guards.add(CombatStage.fighter(h.getLevel(), v, VILLAGER, "guard", at1(h, 11 + i * 4, 6), 0, false));
+        for (int i = 0; i < 2; i++) CombatStage.fighter(h.getLevel(), p, ILLAGER, "soldier", at1(h, 14 + i * 2, 26), 0, false);
+        h.succeedWhen(() -> {
+            for (CivilianBody g : guards) {
+                double d = depth(g, gate);
+                h.assertTrue(d < -1.2 && d > -6, g.getName().getString() + " não está atrás do portão: " + String.format("%.1f", d)
+                        + " · ordem " + g.combat.gateUntil + " lugar " + g.combat.slot);
+                h.assertTrue(Math.abs(g.getX() - (gate.center().getX() + 0.5)) < 4, g.getName().getString() + " longe do portão");
+            }
+            h.assertTrue(GateWar.damage(h.getLevel(), gate.id()) > 0, "os Pillagers não bateram no portão");
+            dev.aetherfall.lwe.combat.site.DefenseSites.unregister(h.getLevel(), "teste-portao-fechado");
+            sc.done();
+        });
+    }
+
+    /** O Ogro quebra o portão fechado (só os blocos do portão; o muro fica). */
+    @GameTest(template = "arena_tall", timeoutTicks = 900, batch = "combat_anogrebreaksthegate")
+    public static void anOgreBreaksTheGate(GameTestHelper h) {
+        Scene sc = Scene.of(h);
+        Settlement v = sc.camp(CombatStage.GUILD), g = sc.camp(CombatStage.CLAN);
+        CombatStage.war(CombatStage.GUILD, CombatStage.CLAN, h.getLevel().getGameTime());
+        var gate = wallWithGates(h, v, "teste-ogro", new int[] {14}, new String[] {"closed"}).get(0);
+        for (int i = 0; i < 2; i++) CombatStage.fighter(h.getLevel(), v, VILLAGER, "guard", at1(h, 13 + i * 4, 8), 0, false);
+        CivilianBody ogre = CombatStage.fighter(h.getLevel(), g, OGRE, "warrior", at1(h, 15, 25), 4, null);
+        h.succeedWhen(() -> {
+            h.assertTrue(dev.aetherfall.lwe.combat.site.DefenseSites.state(h.getLevel(), gate) == GateTactics.State.BROKEN,
+                    "o portão ainda está de pé · dano " + GateWar.damage(h.getLevel(), gate.id()) + " · ogro fundo "
+                            + String.format("%.1f", depth(ogre, gate)) + " lado " + String.format("%.1f", ogre.getX() - gate.center().getX() - 0.5)
+                            + " · ordem até " + ogre.combat.gateUntil + " (agora " + h.getLevel().getGameTime() + ") lugar " + ogre.combat.slot
+                            + " · alvo " + ogre.getTarget() + " · lutador " + ogre.isFighter());
+            h.assertTrue(h.getBlockState(new BlockPos(13, 3, 16)).is(net.minecraft.world.level.block.Blocks.STONE), "o muro quebrou junto");
+            dev.aetherfall.lwe.combat.site.DefenseSites.unregister(h.getLevel(), "teste-ogro");
+            sc.done();
+        });
+    }
+
+    /** Sem portão (ou quebrado): os guardas de escudo fecham o vão com uma parede de escudos. */
+    @GameTest(template = "arena_tall", timeoutTicks = 400, batch = "combat_withoutagatetheguardswallthegap")
+    public static void withoutAGateTheGuardsWallTheGap(GameTestHelper h) {
+        Scene sc = Scene.of(h);
+        Settlement v = sc.camp(CombatStage.GUILD), p = sc.camp(CombatStage.LEGION);
+        CombatStage.war(CombatStage.GUILD, CombatStage.LEGION, h.getLevel().getGameTime());
+        var gate = wallWithGates(h, v, "teste-sem-portao", new int[] {14}, new String[] {"none"}).get(0);
+        List<CivilianBody> guards = new ArrayList<>();
+        for (int i = 0; i < 3; i++) guards.add(CombatStage.fighter(h.getLevel(), v, VILLAGER, "guard", at1(h, 11 + i * 4, 6), 0, false));
+        // Os Pillagers ficam parados lá fora (só para dar o alerta).
+        for (int i = 0; i < 2; i++) CombatStage.fighter(h.getLevel(), p, ILLAGER, "soldier", at1(h, 13 + i * 4, 29), 0, false).setNoAi(true);
+        h.succeedWhen(() -> {
+            int there = 0;
+            StringBuilder far = new StringBuilder();
+            for (CivilianBody g : guards) {
+                h.assertTrue(g.combat.slot != null && Math.abs(g.combat.slot.z - (gate.center().getZ() + 0.5)) < 0.8,
+                        g.getName().getString() + " não tem lugar no vão: " + g.combat.slot);
+                double d = g.position().distanceTo(g.combat.slot);
+                if (d < 1.5) there++;
+                else far.append(g.getName().getString()).append(String.format(" a %.1f (fundo %.1f) ", d, depth(g, gate)));
+            }
+            // Três num vão de três se empurram: dois no lugar já fecham a passagem.
+            h.assertTrue(there >= 2, "a parede no vão não fechou: " + far);
+            dev.aetherfall.lwe.combat.site.DefenseSites.unregister(h.getLevel(), "teste-sem-portao");
+            sc.done();
+        });
+    }
+
+    /** Goblins não batem no portão fechado: vão para a outra entrada (portão aberto). */
+    @GameTest(template = "arena_tall", timeoutTicks = 500, batch = "combat_goblinslookforanotherway")
+    public static void goblinsLookForAnotherWay(GameTestHelper h) {
+        Scene sc = Scene.of(h);
+        Settlement v = sc.camp(CombatStage.GUILD), g = sc.camp(CombatStage.CLAN);
+        CombatStage.war(CombatStage.GUILD, CombatStage.CLAN, h.getLevel().getGameTime());
+        var gates = wallWithGates(h, v, "teste-goblins", new int[] {4, 24}, new String[] {"closed", "open"});
+        CivilianBody guard = CombatStage.fighter(h.getLevel(), v, VILLAGER, "guard", at1(h, 6, 8), 0, false);
+        List<CivilianBody> gobs = new ArrayList<>();
+        for (int i = 0; i < 3; i++) gobs.add(CombatStage.fighter(h.getLevel(), g, GOBLIN, "warrior", at1(h, 4 + i * 2, 21), 0, null));
+        h.runAfterDelay(20, () -> gobs.forEach(x -> x.engage(guard)));
+        h.succeedWhen(() -> {
+            h.assertTrue(GateWar.damage(h.getLevel(), gates.get(0).id()) == 0, "Goblin bateu no portão fechado");
+            // Na outra entrada (lutando com quem fecha o vão) ou já do lado de dentro.
+            Vec3 other = Vec3.atBottomCenterOf(gates.get(1).center());
+            long through = gobs.stream().filter(x -> x.isAlive() && (depth(x, gates.get(1)) < 0 || x.position().distanceTo(other) < 4)).count();
+            h.assertTrue(through >= 2, "os Goblins não foram para a outra entrada: " + gobs.stream()
+                    .map(x -> String.format("(%.0f, %.0f)", x.getX() - gates.get(0).center().getX(), depth(x, gates.get(0)))).toList());
+            dev.aetherfall.lwe.combat.site.DefenseSites.unregister(h.getLevel(), "teste-goblins");
             sc.done();
         });
     }
