@@ -197,6 +197,9 @@ O dono não quer guerra toda hora. Regras para todo o sistema:
 - ✅ **Incursão em estrutura perigosa (2026-12-16, [21](21-combate-tatico.md#incursão-em-estrutura-perigosa-2026-12-16))**:
   tapar entradas com pedregulho do estoque ou entrar, quebrar spawner no tempo de um jogador e pôr tocha; em números
   longe dos jogadores. Falta o chat das vilas ligar o registro de estruturas e o vídeo.
+- ✅ **Aventureiros nas masmorras (2026-12-16, [21](21-combate-tatico.md#aventureiros-nas-masmorras-2026-12-16))**: abrem
+  baús (Lootr incluso), vestem o melhor, acessórios do Curios, maldição (mago tira), estoque e tesouraria, mochila e roubo
+  de quem mexe. Falta (chat das vilas): mercado, guilda e ferreiro forjando com os itens.
 
 ---
 

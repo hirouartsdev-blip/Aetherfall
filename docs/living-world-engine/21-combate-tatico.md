@@ -289,6 +289,45 @@ Divisão combinada: o chat das vilas acha a estrutura, decide quando ir e conta 
 - Teste instável de outra parte: "a lápide não achou lugar" (vida da vila) pinta grama numa área grande em volta e
   procura lugar a 20 blocos, então depende do teste que fica ao lado. Avisado ao chat das vilas.
 
+## Aventureiros nas masmorras (2026-12-16)
+
+Pedido do dono: grupos de aventureiros da vila vão às masmorras (Dungeon Crawl e as outras), abrem os baús, trazem
+os recursos para a vila, ficam com o equipamento mágico bom (armadura, anel, amuleto), mandam o item amaldiçoado para
+alguém tirar a maldição, andam de mochila cheia, e quem mexer na mochila leva o troco.
+
+- **Ida:** `DungeonRaid` no modo aventura. O grupo limpa os spawners (se tiver) e depois vai baú por baú, do mais
+  perto da entrada para o mais perto do anterior (assim desce os andares em ordem). Só olha baús em pedaços já
+  carregados.
+- **Abrir o baú:** chega perto, abre a tampa com o som, olha 1 segundo e pega tudo. **Baú do Lootr** (cada jogador tem o
+  seu saque): o NPC ganha a cópia dele, sorteada pela mesma tabela; o saque dos jogadores fica intacto.
+- **Avaliar:** cada item passa por todos do grupo:
+  - armadura ou arma melhor que a dele (proteção ou dano, mais meio ponto por nível de encantamento) e **sem maldição**:
+    veste e fica com ela;
+  - anel, amuleto, cinto (Curios: Artifacts, Relics, Iron's Jewelry...): põe se tiver vaga;
+  - item com maldição: **ninguém veste**.
+- **Equipamento pessoal:** o que cada um achou fica com ele (salvo em `world/data/livingworld_loot.dat`, separado do save
+  principal). O guarda não troca de volta pelo equipamento padrão da vila.
+- **Volta:** o comum (pão, ouro, pedra...) vai para o estoque da vila. O especial (encantado, de mod) vai para a
+  **tesouraria** da vila (no mesmo arquivo), para vender, forjar ou equipar alguém depois. Item amaldiçoado: se a vila
+  tem mago, ele **tira a maldição**; senão fica guardado amaldiçoado.
+- **Mochila:** quem carrega o saque ganha uma mochila do Sophisticated Backpacks (se instalado) e fica com ela. Quem
+  desenha a mochila nas costas é o próprio mod (método público dele, por reflexão).
+- **Mexer na mochila:** jogador agachado, por trás do NPC de mochila, clica nele: o NPC percebe e leva o item da mão do
+  jogador para a vila. De frente não acontece nada. Configuração `backpackTheft`.
+- **Fica com o chat das vilas:** achar as masmorras, decidir quando mandar o grupo, vender o saque no mercado, o prédio da
+  guilda e o ferreiro forjar armas melhores com os itens.
+- Testes no jogo: o grupo abre o baú, veste o peitoral de diamante, não veste o capacete amaldiçoado, pão no estoque e
+  capacete na tesouraria; mexer na mochila por trás rouba, de frente não. Todos passam (78 testes no jogo).
+- Cena: `/lwe combat stage dungeon`. Gravada com o pack inteiro: o Guarda Caio vestiu o peitoral de diamante e a espada
+  encantada, o Guarda Davi abriu o baú (5 itens), e a mochila apareceu nas costas.
+
+![Aventureiros na masmorra](img/combate/aventureiros-masmorra.jpg)
+![Aventureiro com peitoral de diamante e mochila](img/combate/aventureiro-mochila.jpg)
+
+Vídeo: [aventureiros na masmorra](video/aventureiros-masmorra.mp4).
+- Também: o mago sem Iron's não joga mais veneno em morto-vivo (zumbi não sente veneno); o boneco dos testes não pega fogo
+  no sol (dava acerto falso).
+
 ## O que não foi testado ou falta
 
 - **Cliente real com servidor dedicado:** o cliente de teste não entra no servidor dedicado do pack por causa de um

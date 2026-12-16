@@ -243,6 +243,60 @@ public final class CombatStage {
         return List.of(new Side(v, vs), new Side(g, gs));
     }
 
+    /**
+     * Masmorra para ver os aventureiros: sala de pedregulho musgoso com 2 zumbis e um baú (peitoral de diamante, espada
+     * encantada, capacete amaldiçoado, pão e ouro). 3 guardas da vila entram, lutam, abrem o baú, vestem o que serve e
+     * voltam. Quem carrega o saque ganha mochila (com o Sophisticated Backpacks).
+     */
+    public static List<Side> dungeon(ServerLevel level, Vec3 center) {
+        long now = level.getGameTime();
+        Settlement v = camp(level, GUILD, center.add(-40, 0, 0), "Vila da Encenação", SettlementTier.VILLAGE);
+        v.stockpile().setSlots(Math.max(8, v.stockpile().slots()));
+        int cx = (int) Math.floor(center.x), cz = (int) Math.floor(center.z), y = (int) center.y;
+        var wall = net.minecraft.world.level.block.Blocks.MOSSY_COBBLESTONE.defaultBlockState();
+        for (int x = cx; x <= cx + 8; x++)
+            for (int z = cz - 4; z <= cz + 4; z++)
+                for (int k = 0; k <= 4; k++) {
+                    boolean shell = x == cx || x == cx + 8 || Math.abs(z - cz) == 4 || k == 4;
+                    boolean door = x == cx && Math.abs(z - cz) <= 1 && k <= 2;
+                    var pos = new net.minecraft.core.BlockPos(x, y + k, z);
+                    if (shell && !door) place(level, pos, wall);
+                    else if (!shell) place(level, pos, net.minecraft.world.level.block.Blocks.AIR.defaultBlockState());
+                }
+        var chestPos = new net.minecraft.core.BlockPos(cx + 6, y, cz + 2);
+        place(level, chestPos, net.minecraft.world.level.block.Blocks.CHEST.defaultBlockState());
+        place(level, new net.minecraft.core.BlockPos(cx + 6, y + 3, cz), net.minecraft.world.level.block.Blocks.LANTERN.defaultBlockState()
+                .setValue(net.minecraft.world.level.block.LanternBlock.HANGING, true));
+        if (level.getBlockEntity(chestPos) instanceof net.minecraft.world.level.block.entity.ChestBlockEntity chest) {
+            var reg = level.registryAccess().registryOrThrow(net.minecraft.core.registries.Registries.ENCHANTMENT);
+            var sword = new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.IRON_SWORD);
+            sword.enchant(reg.getHolderOrThrow(net.minecraft.world.item.enchantment.Enchantments.SHARPNESS), 3);
+            var helmet = new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.DIAMOND_HELMET);
+            helmet.enchant(reg.getHolderOrThrow(net.minecraft.world.item.enchantment.Enchantments.BINDING_CURSE), 1);
+            chest.setItem(0, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.DIAMOND_CHESTPLATE));
+            chest.setItem(4, sword);
+            chest.setItem(8, helmet);
+            chest.setItem(13, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.BREAD, 12));
+            chest.setItem(20, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.GOLD_INGOT, 7));
+        }
+        for (int i = 0; i < 2; i++) {
+            var z = net.minecraft.world.entity.EntityType.ZOMBIE.create(level);
+            if (z != null) {
+                z.moveTo(cx + 5.5, y, cz - 2 + i * 2 + 0.5, 0, 0);
+                z.setPersistenceRequired();
+                level.addFreshEntity(z);
+            }
+        }
+        List<CivilianBody> vs = new ArrayList<>();
+        for (int i = 0; i < 3; i++)
+            vs.add(fighter(level, v, Key.lwe("villager"), "guard", ground(level, cx - 8, cz - 2 + i * 2), 4, false));
+        var t = new dev.aetherfall.lwe.combat.raid.DungeonRaid.Target("encenacao/masmorra", v.id(), level.dimension(),
+                net.minecraft.world.level.levelgen.structure.BoundingBox.fromCorners(new net.minecraft.core.BlockPos(cx, y, cz - 4),
+                        new net.minecraft.core.BlockPos(cx + 8, y + 4, cz + 4)), List.of(), List.of(new net.minecraft.core.BlockPos(cx, y, cz)));
+        dev.aetherfall.lwe.combat.raid.DungeonRaid.request(level, t, dev.aetherfall.lwe.sim.combat.RaidRules.Mode.ADVENTURE, true);
+        return List.of(new Side(v, vs));
+    }
+
     private static final List<java.util.UUID> sieged = new ArrayList<>();
 
     private static void place(ServerLevel level, net.minecraft.core.BlockPos pos, net.minecraft.world.level.block.state.BlockState state) {

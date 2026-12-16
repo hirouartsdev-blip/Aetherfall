@@ -33,6 +33,7 @@ public final class CombatCommands {
                         .then(Commands.literal("champion").executes(CombatCommands::stageChampion))
                         .then(Commands.literal("goblinrout").executes(c -> stage(c, null, false, true)))
                         .then(Commands.literal("siege").executes(c -> { siegeNext = true; return stage(c, null, false, false); }))
+                        .then(Commands.literal("dungeon").executes(c -> { dungeonNext = true; return stage(c, null, false, false); }))
                         .then(Commands.literal("clear").executes(CombatCommands::clear)))));
     }
 
@@ -43,7 +44,7 @@ public final class CombatCommands {
         return lines.size();
     }
 
-    private static boolean siegeNext;
+    private static boolean siegeNext, dungeonNext;
 
     private static int stageChampion(CommandContext<CommandSourceStack> c) {
         int n = stage(c, null, true, false);
@@ -69,9 +70,9 @@ public final class CombatCommands {
         }
         List<CombatStage.Side> sides;
         try {
-            boolean siege = siegeNext;
-            siegeNext = false;
-            sides = siege ? CombatStage.siege(level, center) : rout ? CombatStage.goblinRout(level, center) : champion ? CombatStage.champion(level, center) : goblins == null ? CombatStage.battle(level, center) : goblins ? CombatStage.goblinRaid(level, center) : CombatStage.villagersVsPillagers(level, center);
+            boolean siege = siegeNext, dungeon = dungeonNext;
+            siegeNext = dungeonNext = false;
+            sides = dungeon ? CombatStage.dungeon(level, center) : siege ? CombatStage.siege(level, center) : rout ? CombatStage.goblinRout(level, center) : champion ? CombatStage.champion(level, center) : goblins == null ? CombatStage.battle(level, center) : goblins ? CombatStage.goblinRaid(level, center) : CombatStage.villagersVsPillagers(level, center);
         } catch (java.util.NoSuchElementException e) {
             // Algum lutador não coube (chão ainda carregando ou bloco no lugar): desfaz o que já tinha aparecido.
             CombatStage.clear(level.getGameTime());
