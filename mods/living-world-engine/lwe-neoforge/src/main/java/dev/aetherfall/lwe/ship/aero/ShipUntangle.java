@@ -51,6 +51,22 @@ final class ShipUntangle {
     /** No máximo tantos blocos por vez (o resto é visto na próxima procura). */
     static final int MAX_SNAGS = 256;
 
+    /**
+     * Algum jogador está vendo a nave? O próprio casco esconde o capitão atrás da amurada, então olhar só para ele
+     * dava "ninguém vendo" com o jogador do lado. Vale qualquer jogador a até 64 blocos cujo olhar chega na nave
+     * (o raio bate em algo a menos de 12 blocos do centro dela, ou não bate em nada).
+     */
+    static boolean shipSeen(ServerLevel level, Vec3 center) {
+        for (var p : level.players()) {
+            if (p.isSpectator() || p.distanceToSqr(center) > 64 * 64) continue;
+            Vec3 eye = p.getEyePosition();
+            var hit = level.clip(new net.minecraft.world.level.ClipContext(eye, center, net.minecraft.world.level.ClipContext.Block.VISUAL,
+                    net.minecraft.world.level.ClipContext.Fluid.NONE, p));
+            if (hit.getType() == net.minecraft.world.phys.HitResult.Type.MISS || hit.getLocation().distanceToSqr(center) < 12 * 12) return true;
+        }
+        return false;
+    }
+
     private static final TagKey<Block> DT_BRANCHES = TagKey.create(Registries.BLOCK, ResourceLocation.fromNamespaceAndPath("dynamictrees", "branches"));
     private static final TagKey<Block> DT_LEAVES = TagKey.create(Registries.BLOCK, ResourceLocation.fromNamespaceAndPath("dynamictrees", "leaves"));
 
@@ -66,6 +82,7 @@ final class ShipUntangle {
         int walkT;
         boolean returning, climbed;
         int cut;
+        long noted;
     }
 
     private static final Map<Integer, Job> JOBS = new HashMap<>();
@@ -94,7 +111,9 @@ final class ShipUntangle {
             // Parada = andou menos de 1,5 bloco em 10 s (encostada nas folhas ela treme um pouco, 0,02 a 0,07 m/s).
             var p3 = body.logicalPose().position();
             Vec3 here = new Vec3(p3.x(), p3.y(), p3.z());
-            if (!wants || ropeBusy || v.length() > 0.3 || j.stillAt != null && j.stillAt.distanceTo(here) > 1.5) { j.stillSince = -1; j.stillAt = null; return; }
+            if (!wants || ropeBusy || v.length() > 0.3 || j.stillAt != null && j.stillAt.distanceTo(here) > 1.5) {
+                j.stillSince = -1; j.stillAt = null; return;
+            }
             if (j.stillSince < 0) { j.stillSince = now; j.stillAt = here; return; }
             if (now - j.stillSince < STUCK_TICKS) return;
             j.stillSince = now; // próxima procura daqui a 10 s, se esta não achar nada
@@ -114,13 +133,19 @@ final class ShipUntangle {
                 return;
             }
             Sight sight = captain != null ? Sight.of(captain) : Sight.SEEN;
-            if (sight.mayHop()) {
+            if (sight.mayHop() && !shipSeen(level, here)) {
                 for (BlockPos p : j.snags) level.destroyBlock(p, true);
                 LivingWorld.LOG.info("Living World: nave {}: presa na árvore; a tripulação cortou {} blocos (ninguém vendo)", ship.id, j.snags.size());
                 j.snags.clear();
                 return;
             }
-            if (candidates.isEmpty()) return;
+            if (candidates.isEmpty()) {
+                if (now - j.noted > 600) {
+                    j.noted = now;
+                    LivingWorld.LOG.info("Living World: nave {}: presa na árvore ({} blocos), mas só o capitão está a bordo para cortar", ship.id, j.snags.size());
+                }
+                return;
+            }
             j.cutter = candidateIds.get(candidates.size() - 1);
             j.target = null;
             j.perch = null;

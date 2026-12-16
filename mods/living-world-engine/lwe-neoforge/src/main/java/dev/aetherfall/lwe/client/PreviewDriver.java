@@ -68,6 +68,9 @@ public final class PreviewDriver {
                     return;
                 }
                 case "hud" -> mc.options.hideGui = arg.equals("off");
+                case "camera" -> mc.options.setCameraType(arg.equals("first")
+                        ? net.minecraft.client.CameraType.FIRST_PERSON
+                        : net.minecraft.client.CameraType.THIRD_PERSON_BACK);
                 case "shot" -> {
                     Screenshot.grab(mc.gameDirectory, arg + ".png", mc.getMainRenderTarget(),
                             msg -> LivingWorld.LOG.info("Prévia: {}", msg.getString()));

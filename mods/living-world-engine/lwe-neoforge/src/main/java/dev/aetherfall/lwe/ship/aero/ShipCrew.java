@@ -59,6 +59,7 @@ final class ShipCrew {
         // artilheiro por canhão e o resto (conserto e convés).
         int alive = 0;
         CivilianBody captain = null, lookout = null;
+        UUID lookoutId = null;
         List<CivilianBody> gunners = new ArrayList<>();
         List<UUID> gunnerIds = new ArrayList<>();
         List<CivilianBody> others = new ArrayList<>();
@@ -151,6 +152,7 @@ final class ShipCrew {
                 hold(b, null);
             } else if (lookout == null && ship.lookout != null && !isMage) {
                 lookout = b;
+                lookoutId = id;
             } else if (gunners.size() < ship.cannons.size() && !isMage) { // o mago luta com magia, não no canhão
                 gunners.add(b);
                 gunnerIds.add(id);
@@ -174,7 +176,9 @@ final class ShipCrew {
         }
         ship.aliveCrew = alive;
         ShipRepair.scan(level, ship);
-        if (lookout != null) ShipLookout.tick(level, ship, body.get(), lookout, now);
+        // O vigia que desceu para cortar a árvore (ShipUntangle) larga a vigia enquanto corta.
+        boolean lookoutCutting = lookoutId != null && lookoutId.equals(ShipUntangle.cutter(ship));
+        if (lookout != null && !lookoutCutting) ShipLookout.tick(level, ship, body.get(), lookout, now);
         else if (!gunners.isEmpty()) ShipLookout.selfWatch(level, ship, body.get(), gunners.get(0), now);
         boolean alarm = now < ship.alarmUntil;
         // Inimigo longe (um Illager lá no chão a 100 blocos): o vigia segue de olho, mas a tripulação não larga o conserto.
@@ -263,7 +267,7 @@ final class ShipCrew {
         if (fixer < 0 && capId != null && ShipRepair.controlDown(level, ship) && ship.repairStock > 0
                 && ShipRepair.work(level, ship, captain, capId, ship.post)) fixing = ship.status;
         else if (captain.climbing()) captain.setClimb(null); // terminou o conserto: desce e volta para trás do timão
-        if (fixing != null || captain.distanceToPostSqr() > HELM_REACH * HELM_REACH) {
+        if (fixing != null || (captain.distanceToPostSqr() > HELM_REACH * HELM_REACH && !byHelm(body.get(), ship, captain))) {
             // Regra 2: ninguém no timão = nave sem comando. A hélice para: sem ela a nave não sai voando sozinha.
             AeroShips.releaseHelm(level, ship);
             if (Boolean.TRUE.equals(AeroShips.engineLever(level, ship))) AeroShips.engineLever(level, ship, false);
@@ -288,6 +292,8 @@ final class ShipCrew {
             List<UUID> candIds = new ArrayList<>();
             for (int i = 0; i < others.size(); i++) if (i != fixer) { cand.add(others.get(i)); candIds.add(otherIds.get(i)); }
             if (cand.isEmpty()) { cand.addAll(gunners); candIds.addAll(gunnerIds); }
+            // Tripulação reduzida (os outros caíram ou morreram): o vigia larga a vigia e vai.
+            if (cand.isEmpty() && lookout != null) { cand.add(lookout); candIds.add(lookoutId); }
             String before = ship.status;
             ShipUntangle.tick(level, ship, body.get(), captain, cand, candIds, now);
             if (ShipUntangle.cutter(ship) == null) ship.status = before;
@@ -787,6 +793,16 @@ final class ShipCrew {
      * volante. Num modelo com posto do capitão marcado ({@code captain} no ship_layouts), fica de pé ali.
      */
     /** Para o log: onde está alguém em relação ao timão (casas do plot) e se está no chão, subindo ou agarrado. */
+    /**
+     * Encostado no próprio timão (a menos de 1,6 bloco dele no plano, no mesmo andar): alcança o leme como um
+     * jogador. O capitão às vezes parava do lado do timão, longe do ponto "atrás" dele, e a nave nunca partia.
+     */
+    static boolean byHelm(SubLevelAccess body, AeroShip ship, CivilianBody b) {
+        Vec3 r = body.logicalPose().transformPositionInverse(b.position());
+        double dx = r.x - ship.helm.getX() - 0.5, dz = r.z - ship.helm.getZ() - 0.5, dy = r.y - ship.helm.getY();
+        return dx * dx + dz * dz < 1.6 * 1.6 && dy > -1.5 && dy < 1.5 && !b.climbing();
+    }
+
     static String whereRel(SubLevelAccess body, AeroShip ship, CivilianBody b) {
         Vec3 r = body.logicalPose().transformPositionInverse(b.position());
         return String.format(java.util.Locale.ROOT, "; está em %.1f %.1f %.1f do timão%s%s%s", r.x - ship.helm.getX() - 0.5, r.y - ship.helm.getY(),
