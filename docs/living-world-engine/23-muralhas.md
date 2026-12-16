@@ -84,6 +84,27 @@ dentro do anel.
 Atenção (teste): para limpar as amostras antigas usei `/fill ... replace` em blocos da área, e isso tirou o pedregulho
 das casas de Trigal no mundo de teste. Daqui em diante o comando de amostra desmancha só o que ele mesmo pôs.
 
+## A vila levanta o muro sozinha (2026-12-16)
+
+- **Simulação** (`WallService`): no mínimo 5 construções prontas; depois a vila decide por perigo e rumo do líder.
+  A obra anda pelos construtores e gasta qualquer tronco (paliçada) ou pedra do estoque. O muro cresce em anel novo
+  quando a vila passa dele, e a paliçada vira pedra na Cidade (Goblin e Ogro nunca). Testes em `WallServiceTest`.
+- **Mundo** (`WallBuilder`): põe os blocos até onde a obra chegou, só com chão carregado, e confere antes as construções
+  que já existiam (só conta o que é feito por alguém: tábua, tijolo, cerca, vidro, baú; pedra do morro não). Usa a
+  madeira da região e a pedra que a vila tem e desmancha o anel velho. O portão abre de dia e fecha de noite e no
+  ataque, uma fileira por vez. Registra portão, lugares de tiro, escadas e torres para o combate.
+- **Menos torres** (pedido do dono): uma a cada 30 a 60 colunas, só nas curvas fortes.
+
+Teste no pack: vila nova "Colina Verde" (Villagers, neve), 5 casas, `/lwe wall start` e `finish`. O anel de 444
+colunas foi posto bloco a bloco pelo mod, com 8 torres.
+
+![Colina Verde de cima](img/muralha-colina-verde-cima.png)
+![Colina Verde](img/muralha-colina-verde.png)
+![Outro lado](img/muralha-colina-verde-2.png)
+
+Problemas vistos: em dois pontos o muro passa perto de uma casa (a folga de 8 conta do lote, e a casa às vezes muda de
+lote depois); o servidor de teste caiu duas vezes com o reinício do ambiente, e a obra continuou de onde parou.
+
 ## Falta
 
 - Aprovação do dono do desenho (e mudanças que ele pedir).
