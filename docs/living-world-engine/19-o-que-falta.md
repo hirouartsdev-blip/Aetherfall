@@ -165,9 +165,10 @@ O dono não quer guerra toda hora. Regras para todo o sistema:
 
 ## 7. Unidades, combate e aparência (sessão dos guardas — detalhe em [17](17-guardas-e-campeao.md))
 
-- Campeão Villager (feito em parte), Pillager bombado, mecânico, estudioso, mago e Golem dos Pillagers.
+- Campeão Villager (feito; testado com o pack em 2026-12-16, arma única Stars Edge na tela), Pillager bombado,
+  mecânico, estudioso, mago e Golem dos Pillagers (arte própria: mostrar ao dono antes).
 - Armaduras nos corpos; **Better Combat opcional**: se instalado, NPC usa as mesmas animações do jogador
-  por tipo de arma.
+  por tipo de arma. ✅ Conferido no pack inteiro (2026-12-16): os golpes chegam pelo Better Mob Combat.
 - Vigias com luneta (animação do jogador).
 - Roupa própria para Goblin e Ogro magos.
 - Entrada de 2 portas dos Ogros nas construções novas (feito nas casas dos Ogros; conferir nas outras).
@@ -182,7 +183,13 @@ O dono não quer guerra toda hora. Regras para todo o sistema:
   de longe, no alto e em fogo contra fogo.
 - Goblins em bando (enxame, fuga, provocação, catam itens) e Ogros brutos (investida, golpe em área).
 - Simply Swords opcional: armas por facção e patente, arma única do Campeão, habilidades nos NPCs.
-- Falta: teste com o pack inteiro; armas saindo do estoque da vila (economia); ver o efeito das armas únicas na tela.
+- ✅ **Teste com o pack inteiro (2026-12-16, [21](21-combate-tatico.md#teste-com-o-pack-inteiro-2026-12-16))**: sem erro;
+  golpes do Better Combat nos Villagers, Pillagers e Campeão (pelo Better Mob Combat); armas de outros mods; Goblins e
+  Ogros com o modelo próprio.
+- ✅ **Efeito da arma única na tela** (Stars Edge do Campeão) e **fuga do bando Goblin** gravados em vídeo.
+- ✅ **Formação não troca mais rápido demais**: esperas mínimas entre trocas, contato do choque com memória, recuo e roda
+  demoram para desfazer.
+- Falta: armas saindo do estoque da vila (economia); cliente real entrando no servidor dedicado com o pack.
 
 ---
 

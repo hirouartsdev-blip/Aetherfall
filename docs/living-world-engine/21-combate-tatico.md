@@ -109,19 +109,106 @@ terreno não deixa (barranco, água), a formação se desfaz por 3 segundos e te
 ![Atrás do morro dos Villagers](img/combate/batalha-morro.jpg)
 ![Goblins e Ogros](img/combate/goblins-ogros.jpg)
 
+## Teste com o pack inteiro (2026-12-16)
+
+Branch: `claude/lwe-combate-pack`. Feito com os 248 mods do pack (NeoForge 21.1.268):
+- **servidor dedicado** com o pack (só os mods de servidor);
+- **cliente com o pack** abrindo o mesmo mundo (para ver as animações). Fora do cliente de teste ficaram só Essential,
+  Shoulder Surfing e Do a Barrel Roll (câmera; o último quebra o mundo local no ambiente de teste).
+
+### O que deu certo
+- **Nenhum erro do nosso mod** no servidor nem no cliente durante as batalhas.
+- **Better Combat pelo Better Mob Combat:** o registro do Better Mob Combat (`debugLogging`) mostra os golpes do
+  Better Combat chegando nos nossos lutadores com corpo de jogador (guarda, Pillager, Campeão): corte para a direita e
+  para a esquerda, estocada, giro, golpe vertical e pancada com arma de duas mãos. As armas do Simply Swords usam as
+  animações próprias dele (estocada de alabarda, corte de glaive de guerra). Em 2 minutos de luta (duas cenas) foram 42 golpes
+  animados, de 14 animações diferentes.
+- **Armas de outros mods:** os guardas e Pillagers pegam armas de outros mods do pack (Runic Arsenal, Aquamirae, Born
+  in Chaos, Kings and Monsters, Drakvyrn): o mod achou 671 armas. Todas recebem o golpe certo pelo tipo.
+- **Arma única do Simply Swords:** o Campeão Elite de uma Cidade ganhou a **Stars Edge** e soltou as estrelas dela nos
+  Pillagers (foto abaixo). Os Pillagers veteranos usaram machadão e foice de diamante do Simply Swords.
+- **Fuga do bando Goblin:** nas duas cenas os Goblins perderam a coragem e fugiram correndo (registro: "Gax (Goblin)
+  foge: bando 5 de 7, inimigos 6").
+- **Goblins e Ogros (GeckoLib):** aparecem certos, com armas de outros mods na mão. O Better Mob Combat manda o golpe
+  para eles também, mas o modelo GeckoLib não usa animação de jogador: eles continuam com a animação própria (não
+  quebra nada).
+
+![Campeão com a Stars Edge](img/combate/pack-stars-edge.jpg)
+![Stars Edge acertando os Pillagers](img/combate/pack-stars-edge-2.jpg)
+![Goblins fugindo](img/combate/pack-goblins-fogem.jpg)
+![Ogro e Goblins com o pack](img/combate/pack-ogro-goblins.jpg)
+![6 contra 6 com os golpes do Better Combat](img/combate/pack-6x6-golpes.jpg)
+
+Vídeos: [Campeão, Goblins fugindo e 6 contra 6](video/combate-pack-campeao-goblins.mp4) ·
+[batalha grande](video/combate-pack-batalha.mp4) · [Goblins e Ogros](video/combate-pack-goblins-ogros.mp4). O jogo
+roda sem placa de vídeo aqui, então o vídeo fica aos pulos (poucos quadros por segundo); no computador do jogador é
+normal.
+
+### O que foi corrigido
+- **A formação trocava rápido demais** (tartaruga para parede e volta; recuo e parede a cada 3 s; besteiros no morro
+  entre roda e linha a cada 2 s). Agora:
+  - qualquer troca espera pelo menos **1 segundo**; trocas comuns, **3 segundos**;
+  - fechar a tartaruga, parar de recuar e abrir a roda esperam **6 segundos**;
+  - voltar para a formação que acabou de deixar espera **3 segundos**;
+  - depois do choque o grupo continua "em contato" por **10 segundos** (o empurrão do golpe afasta o inimigo por um
+    instante, e isso desfazia a tartaruga);
+  - quem já está recuando só volta a avançar com a vida bem melhor;
+  - se a formação se desfaz por um instante (terreno ruim, inimigo fora de vista), a conta não zera e o líder não grita
+    a mesma ordem de novo.
+  - Resultado na batalha grande com o pack: as ordens passaram a sair a cada 6 a 14 segundos, em vez de 1 a 3.
+- **`/lwe combat stage` dava erro** quando o chão ainda estava carregando (logo depois de entrar no mundo). Agora avisa
+  "o terreno ali ainda está carregando".
+- **`/lwe combat stage clear`** agora apaga também os lutadores de uma encenação feita antes de o servidor reiniciar.
+
+### Cenas novas para teste
+- `/lwe combat stage champion`: Campeão Elite de uma Cidade (com arma única se o Simply Swords estiver instalado) e 2
+  guardas contra 5 soldados Pillager veteranos. Mostra no chat a arma de cada um.
+- `/lwe combat stage goblinrout`: 7 Goblins contra o Campeão e 5 guardas, para ver a fuga do bando.
+
+### Testes automáticos
+- `./gradlew :lwe-sim:test`: todos passam (testes novos: tartaruga não fica trocando no choque, recuo com memória,
+  desfeita rápida não zera a conta, voltar para a formação que acabou de deixar).
+- `./gradlew :lwe-neoforge:runGameTestServer`: os testes de combate passam. Falham só testes de fora do combate: o do
+  criador com a vaca (já conhecido como instável) e, uma vez em duas, o do tempo livre dos moradores (parte das vilas).
+- `./gradlew :lwe-neoforge:runGameTestServerSwords`: os 11 testes de combate passam com o Simply Swords.
+
+### Como repetir o teste visual com o pack
+1. Baixar os mods (`ferramentas/testes/fetchall.py`) e montar uma pasta de cliente com todos eles (mods de servidor e de
+   cliente), menos Essential, Shoulder Surfing, CinematicShoulderFix e do_a_barrel_roll, e menos o jar do nosso mod (o
+   cliente de teste usa o código do projeto).
+2. Copiar um mundo (por exemplo o do servidor de teste, plano) para `<pasta>/saves/preview` e ligar os comandos no
+   `level.dat` (`allowCommands = 1`).
+3. Com o Xvfb ligado: `DISPLAY=:99 LIBGL_ALWAYS_SOFTWARE=1 ./gradlew :lwe-neoforge:runClient -PlweClientDir=<pasta>
+   -PlweXmx=9G -PlwePreview=<roteiro>` (roteiro de exemplo: `ferramentas/testes/roteiro-combate-pack.txt`; gravação:
+   `ferramentas/testes/rec-roteiro.sh <log> <saida.mp4>`).
+4. Para ver os golpes no registro: `debugLogging = true` em `config/better_mob_combat_reimagined-server.toml`.
+5. Neste ambiente o Maven Central às vezes responde "pedidos demais" (429); um espelho em `~/.gradle/init.d` resolve
+   (não muda nada no projeto).
+
+### Achados para outras partes (não mexi)
+- O Better Mob Combat do pack controla o ritmo do golpe de **todos** os mobs, inclusive os nossos (espera de 10 ticks
+  antes do golpe e 7 a mais depois). No pack os lutadores batem um pouco mais devagar do que nos testes sem o pack.
+  Não é erro; se o dono quiser golpes mais rápidos, é na configuração do Better Mob Combat.
+- Na batalha grande com o pack, os Pillagers venceram com folga duas vezes. Pode ser o equilíbrio das armas de outros
+  mods (os Pillagers pegam armas maiores). Vale observar mais antes de mexer.
+
 ## O que não foi testado ou falta
 
-- **Pack inteiro:** só testei no servidor de teste, sem o pack. Falta conferir com Better Combat e Better Mob Combat
-  (as animações de golpe) e com as armas de outros mods.
-- **Arma única do Simply Swords:** o efeito roda sem erro (teste automático), mas não vi o efeito na tela.
+- **Cliente real com servidor dedicado:** o cliente de teste não entra no servidor dedicado do pack por causa de um
+  detalhe da biblioteca owo no ambiente de teste (só no teste; o jogo normal não usa esse modo). Por isso o teste visual
+  foi com o mesmo mundo aberto no cliente.
 - **As armas não saem do estoque da vila** (a vila não precisa ter o ferro nem a espada guardados). É da economia,
   outra sessão.
-- **A formação troca rápido demais:** a tartaruga às vezes troca para parede e volta várias vezes no choque.
-- **Goblin fugindo:** a fuga do bando foi testada no teste automático, mas não apareceu no vídeo porque os Goblins
-  venceram.
+- **Pillager com arma única:** a arma única bruta (Soulrender etc.) só aparece quando existir o Pillager bombado (seção
+  7 do [19](19-o-que-falta.md)); hoje só o Campeão Villager é elite.
 - **Longe dos jogadores** a guerra continua em números (como antes); as formações só existem perto deles.
 
 ## Mudanças fora da minha área (pequenas)
+
+Em 2026-12-16: `lwe-neoforge/build.gradle` ganhou `-PlweXmx=6G` (memória do cliente de teste, que com o pack inteiro
+precisa de mais). Nada mais fora do combate.
+
+Em 2026-12-15:
 
 - `entity/CivilianBody.java`:
   - o escudo passa pelo combate tático;

@@ -10,7 +10,7 @@ case "$1" in
     rm -f server-dt.log
     java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.268/unix_args.txt nogui < console.in > server-dt.log 2>&1 &
     echo $! > java.pid
-    until grep -qaE 'Done \(|Crash|Failed to start' server-dt.log 2>/dev/null; do
+    until grep -qaE 'Done \(|seconds to load|Crash|Failed to start' server-dt.log 2>/dev/null; do
       kill -0 "$(cat java.pid)" 2>/dev/null || { echo "morreu"; tail -20 server-dt.log; exit 1; }
       sleep 3
     done
