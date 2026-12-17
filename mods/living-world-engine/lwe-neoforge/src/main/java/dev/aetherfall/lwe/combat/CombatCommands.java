@@ -26,7 +26,17 @@ public final class CombatCommands {
     public static void register(CommandDispatcher<CommandSourceStack> d) {
         d.register(Commands.literal("lwe").requires(s -> s.hasPermission(2)).then(Commands.literal("combat")
                 .then(Commands.literal("squads").executes(CombatCommands::squads))
-                .then(Commands.literal("adventure").executes(CombatCommands::adventure))
+                .then(Commands.literal("dungeons").executes(CombatCommands::dungeons))
+                .then(Commands.literal("probe").then(Commands.argument("pos", net.minecraft.commands.arguments.coordinates.BlockPosArgument.blockPos())
+                        .executes(c -> {
+                            var p = net.minecraft.commands.arguments.coordinates.BlockPosArgument.getBlockPos(c, "pos");
+                            String line = dev.aetherfall.lwe.combat.raid.DungeonRaid.probe(c.getSource().getLevel(), p);
+                            c.getSource().sendSuccess(() -> Component.literal(line), false);
+                            return 1;
+                        })))
+                .then(Commands.literal("adventure").executes(c -> adventure(c, null))
+                        .then(Commands.literal("explore").executes(c -> adventure(c, dev.aetherfall.lwe.sim.combat.RaidRules.Mode.ADVENTURE)))
+                        .then(Commands.literal("seal").executes(c -> adventure(c, dev.aetherfall.lwe.sim.combat.RaidRules.Mode.SEAL))))
                 .then(Commands.literal("stage")
                         .then(Commands.literal("villagers").executes(c -> stage(c, false)))
                         .then(Commands.literal("goblins").executes(c -> stage(c, true)))
@@ -45,23 +55,46 @@ public final class CombatCommands {
     }
 
     /** A vila mais perto de quem chamou manda aventureiros agora à masmorra mais perto dela. */
-    private static int adventure(CommandContext<CommandSourceStack> c) {
+    private static int adventure(CommandContext<CommandSourceStack> c, dev.aetherfall.lwe.sim.combat.RaidRules.Mode forced) {
         var level = c.getSource().getLevel();
         var pos = c.getSource().getPosition();
         var sim = dev.aetherfall.lwe.core.LweServer.get().flatMap(dev.aetherfall.lwe.core.LweServer::sim).orElse(null);
         if (sim == null) return 0;
         var dim = dev.aetherfall.lwe.world.DimensionKeys.dimension(level);
-        var s = sim.communities().settlements().stream().filter(x -> x.center().dimension().equals(dim))
-                .min(java.util.Comparator.comparingDouble(x -> Math.pow(x.center().x() - pos.x, 2) + Math.pow(x.center().z() - pos.z, 2))).orElse(null);
-        if (s == null) {
+        var list = sim.communities().settlements().stream().filter(x -> x.center().dimension().equals(dim))
+                .sorted(java.util.Comparator.comparingDouble(x -> Math.pow(x.center().x() - pos.x, 2) + Math.pow(x.center().z() - pos.z, 2))).toList();
+        if (list.isEmpty()) {
             c.getSource().sendFailure(Component.literal("Nenhuma vila por perto."));
             return 0;
         }
-        boolean ok = dev.aetherfall.lwe.combat.raid.AdventureScheduler.sendNow(level, s, level.getGameTime());
-        var targets = dev.aetherfall.lwe.combat.raid.DungeonFinder.near(level, s.id(), dev.aetherfall.lwe.world.DimensionKeys.blockPos(s.center()), 96);
-        c.getSource().sendSuccess(() -> Component.literal(s.name() + ": " + targets.size() + " masmorra(s) perto · "
-                + (ok ? "aventureiros a caminho" : "não saiu ninguém (sem masmorra, sem gente ou já foram)")), false);
+        // A vila mais perto que tem gente para ir (uma encenação antiga no mesmo lugar pode ter ficado sem ninguém).
+        var s = list.get(0);
+        boolean ok = false;
+        for (var x : list.subList(0, Math.min(6, list.size())))
+            if (dev.aetherfall.lwe.combat.raid.AdventureScheduler.sendNow(level, x, level.getGameTime(), forced)) {
+                s = x;
+                ok = true;
+                break;
+            }
+        var home = s;
+        var targets = dev.aetherfall.lwe.combat.raid.DungeonFinder.near(level, home.id(), dev.aetherfall.lwe.world.DimensionKeys.blockPos(home.center()), 96);
+        boolean sent = ok;
+        c.getSource().sendSuccess(() -> Component.literal(home.name() + ": " + targets.size() + " masmorra(s) perto · "
+                + (sent ? "aventureiros a caminho" : "não saiu ninguém (sem masmorra, sem gente ou já foram)")), false);
         return ok ? 1 : 0;
+    }
+
+    /** Masmorras perto de quem chamou: quantos spawners e baús o grupo consegue alcançar a pé, pelo mapa. */
+    private static int dungeons(CommandContext<CommandSourceStack> c) {
+        var level = c.getSource().getLevel();
+        var pos = net.minecraft.core.BlockPos.containing(c.getSource().getPosition());
+        var list = dev.aetherfall.lwe.combat.raid.DungeonFinder.near(level, new java.util.UUID(0, 0), pos, 128);
+        for (var t : list) {
+            String line = dev.aetherfall.lwe.combat.raid.DungeonRaid.describe(level, t);
+            c.getSource().sendSuccess(() -> Component.literal(line), false);
+        }
+        if (list.isEmpty()) c.getSource().sendSuccess(() -> Component.literal("Nenhuma masmorra perto."), false);
+        return list.size();
     }
 
     private static int squads(CommandContext<CommandSourceStack> c) {

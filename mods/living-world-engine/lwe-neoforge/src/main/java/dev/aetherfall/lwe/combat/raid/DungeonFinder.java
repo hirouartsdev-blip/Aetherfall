@@ -57,6 +57,9 @@ public final class DungeonFinder {
         return out;
     }
 
+    /** Começo do nome das masmorras achadas só pelos spawners (sem estrutura registrada). */
+    public static final String CLUSTER = "spawners@";
+
     /** Grupos de spawners a até 24 blocos um do outro, nos pedaços carregados; a caixa cobre o grupo com folga. */
     static List<DungeonRaid.Target> spawnerClusters(ServerLevel level, UUID settlement, BlockPos center, int radius, List<DungeonRaid.Target> known) {
         List<BlockPos> all = new ArrayList<>();
@@ -78,7 +81,9 @@ public final class DungeonFinder {
                 BlockPos g = group.get(i);
                 for (var it = all.iterator(); it.hasNext(); ) {
                     BlockPos q = it.next();
-                    if (q.distSqr(g) <= 24 * 24) {
+                    // Mesma masmorra: perto no plano (os andares do Dungeon Crawl ficam uns sobre os outros).
+                    long dx = q.getX() - g.getX(), dz = q.getZ() - g.getZ();
+                    if (dx * dx + dz * dz <= 32 * 32 && Math.abs(q.getY() - g.getY()) <= 64) {
                         group.add(q);
                         it.remove();
                     }
@@ -87,7 +92,7 @@ public final class DungeonFinder {
             BoundingBox box = BoundingBox.encapsulatingPositions(group).orElseThrow().inflatedBy(12, 6, 12);
             BlockPos c = box.getCenter();
             int y = level.hasChunkAt(c) ? level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, c.getX(), c.getZ()) : c.getY();
-            String key = "spawners@" + c.getX() + "," + c.getY() + "," + c.getZ();
+            String key = CLUSTER + c.getX() + "," + c.getY() + "," + c.getZ();
             out.add(new DungeonRaid.Target(key, settlement, level.dimension(), box, group, List.of(new BlockPos(c.getX(), y, c.getZ()))));
         }
         return out;

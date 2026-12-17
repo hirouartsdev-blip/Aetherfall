@@ -308,7 +308,7 @@ public final class CombatStage {
         v.stockpile().add(Key.of("minecraft", "cobblestone"), 64);
         List<CivilianBody> vs = new ArrayList<>();
         for (int i = 0; i < 4; i++) vs.add(fighter(level, v, Key.lwe("villager"), "guard", ground(level, at.x + (i - 1.5) * 2, at.z + 2), 12, false));
-        dev.aetherfall.lwe.combat.raid.AdventureScheduler.sendNow(level, v, level.getGameTime());
+        // Quem manda sair é o comando "/lwe combat adventure [explore|seal]" (ou a vila, no tempo dela).
         return List.of(new Side(v, vs));
     }
 

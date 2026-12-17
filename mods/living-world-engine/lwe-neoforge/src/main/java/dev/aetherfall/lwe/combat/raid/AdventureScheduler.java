@@ -45,24 +45,33 @@ public final class AdventureScheduler {
             if (s.tier().ordinal() < SettlementTier.VILLAGE.ordinal()) continue;
             if (!s.center().dimension().equals(DimensionKeys.dimension(level))) continue;
             Long last = LAST.get(s.id());
-            if (last != null && now - last < days * 24000L) continue;
+            if (last == null) { // vila que o servidor acabou de ver: a primeira saída é depois de um dia, não na hora
+                LAST.put(s.id(), now - (days - 1) * 24000L);
+                continue;
+            }
+            if (now - last < days * 24000L) continue;
             if (sendNow(level, s, now)) LAST.put(s.id(), now);
         }
     }
 
     /** Manda já o grupo da vila à masmorra mais perto (também usado pelo comando). Devolve se saiu. */
     public static boolean sendNow(ServerLevel level, Settlement s, long now) {
+        return sendNow(level, s, now, null);
+    }
+
+    /** {@code forced}: modo escolhido por quem mandou (comando de teste), em vez de pela força da vila. */
+    public static boolean sendNow(ServerLevel level, Settlement s, long now, @org.jetbrains.annotations.Nullable RaidRules.Mode forced) {
         BlockPos c = DimensionKeys.blockPos(s.center());
         for (DungeonRaid.Target t : DungeonFinder.near(level, s.id(), c, RADIUS)) {
             if (DONE.contains(t.id()) || DungeonRaid.active(t.id())) continue;
             double strength = DungeonRaid.strength(s.id());
-            RaidRules.Mode mode = RaidRules.decide(strength, t.spawners().size()) == RaidRules.Mode.CLEAR ? RaidRules.Mode.ADVENTURE : RaidRules.Mode.SEAL;
+            RaidRules.Mode mode = forced != null ? forced : RaidRules.decide(strength, t.spawners().size()) == RaidRules.Mode.CLEAR ? RaidRules.Mode.ADVENTURE : RaidRules.Mode.SEAL;
             if (DungeonRaid.request(level, t, mode)) {
                 LivingWorld.LOG.info("Living World: {} manda aventureiros a {} ({}, força {})", s.name(), t.id(),
                         mode == RaidRules.Mode.SEAL ? "tapar" : "explorar", String.format(java.util.Locale.ROOT, "%.1f", strength));
                 return true;
             }
-            return false;
+            // Não deu para esta (gente longe dela): tenta a próxima.
         }
         return false;
     }

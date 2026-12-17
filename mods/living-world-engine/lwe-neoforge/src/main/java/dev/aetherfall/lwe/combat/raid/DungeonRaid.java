@@ -24,6 +24,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
+import net.minecraft.tags.FluidTags;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
@@ -92,6 +93,28 @@ public final class DungeonRaid {
         /** Quantas coisas (baú, spawner, entrada) o grupo alcançou de verdade. */
         int reached;
         final List<net.minecraft.world.item.ItemStack> bag = new ArrayList<>();
+        /** O mapa da masmorra e o trecho que o grupo segue agora (pontos), o ponto atual e para onde vai. */
+        @Nullable DungeonRoute route;
+        /** O mapa quebrando grades: só para o que o mapa normal não alcança. */
+        @Nullable DungeonRoute routeBars;
+        /** O mapa usado no trecho de agora (um dos dois). */
+        @Nullable DungeonRoute using;
+        /** De onde o grupo partiu (o começo do mapa). */
+        BlockPos start = BlockPos.ZERO;
+        @Nullable List<BlockPos> path;
+        /** O mesmo trecho com todos os passos (quem nada segue bloco a bloco). */
+        List<BlockPos> full = List.of();
+        /** Desde quando está no ponto atual (para ver se empacou). */
+        long wpSince;
+        @Nullable List<BlockPos> wpPath;
+        int wp;
+        @Nullable BlockPos pathFor;
+        /** Saindo da masmorra (pelo mesmo caminho) antes de terminar de vez. */
+        boolean leaving;
+        long leaveSince;
+        Result leaveResult = Result.RETREATED;
+        /** Masmorra achada só pelos spawners: onde o caminho entra no subsolo (a boca da escada) e o que tapar ali. */
+        @Nullable List<Plug> plugs;
 
         Raid(Target t, Mode mode, long now) {
             this.t = t;
@@ -100,8 +123,11 @@ public final class DungeonRaid {
         }
     }
 
+    /** Boca de masmorra achada pelo mapa: onde ficar (do lado de fora) e os blocos que fecham a passagem. */
+    record Plug(BlockPos center, BlockPos stand, List<BlockPos> blocks) {}
+
     static final Key COBBLE = Key.of("minecraft", "cobblestone"), TORCH = Key.of("minecraft", "torch");
-    static final int PERIOD = 2, TIMEOUT = 6000, LOOK = 48;
+    static final int PERIOD = 2, TIMEOUT = 12000, LEAVE_TIMEOUT = 3600, LOOK = 48;
     private static final Map<String, Raid> RAIDS = new ConcurrentHashMap<>();
     private static final List<Consumer<Outcome>> LISTENERS = new CopyOnWriteArrayList<>();
     /** Mudanças em números esperando o lugar carregar (tapar ou limpar sem ninguém ver). */
@@ -139,6 +165,103 @@ public final class DungeonRaid {
         return total;
     }
 
+    /** Uma linha sobre a masmorra: spawners e baús alcançáveis a pé, e por onde se entra. */
+    public static String describe(ServerLevel level, Target t) {
+        DungeonRoute route = DungeonRoute.buildBreaking(level, t.bounds());
+        int sp = 0, ch = 0;
+        BlockPos deepest = null;
+        for (BlockPos p : t.spawners()) {
+            BlockPos cell = route.nearestCell(p);
+            if (cell != null) {
+                sp++;
+                if (deepest == null || cell.getY() < deepest.getY()) deepest = cell;
+            }
+        }
+        List<BlockPos> chests = Treasure.containers(level, t.bounds(), null);
+        for (BlockPos p : chests) if (route.nearestCell(p) != null) ch++;
+        String door = "";
+        if (deepest != null) {
+            List<BlockPos> up = route.rawUp(deepest);
+            if (up != null) door = " · entrada " + up.get(up.size() - 1).toShortString();
+        }
+        String inside = "";
+        if (sp == 0 && !t.spawners().isEmpty()) {
+            // De dentro para fora: até onde se sobe a pé, e o que tem em volta do ponto mais alto (diagnóstico).
+            List<BlockPos> seeds = new ArrayList<>();
+            for (BlockPos p : t.spawners()) {
+                BlockPos s = standNear(level, p);
+                if (s != null) seeds.add(s);
+            }
+            DungeonRoute in = DungeonRoute.build(level, t.bounds(), seeds);
+            BlockPos h = in.highest();
+            if (h != null) {
+                StringBuilder sb = new StringBuilder(" · de dentro: " + in.size() + " lugares, mais alto " + h.toShortString() + " [");
+                for (Direction d : Direction.Plane.HORIZONTAL)
+                    for (int dy = 0; dy <= 2; dy++)
+                        sb.append(d.getName().charAt(0)).append(dy).append('=')
+                                .append(net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(level.getBlockState(h.relative(d).above(dy)).getBlock()).getPath()).append(' ');
+                sb.append("up=").append(net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(level.getBlockState(h.above(2)).getBlock()).getPath()).append(']');
+                java.util.Map<String, Integer> edge = new java.util.HashMap<>();
+                int[] hist = new int[40];
+                for (long k : in.cells()) {
+                    BlockPos c0 = BlockPos.of(k);
+                    hist[Math.floorMod((c0.getY() + 64) / 10, 40)]++;
+                    for (Direction d : Direction.Plane.HORIZONTAL)
+                        for (int dy = 0; dy <= 1; dy++) {
+                            BlockPos q = c0.relative(d).above(dy);
+                            BlockState st = level.getBlockState(q);
+                            if (!DungeonRoute.passable(level, q) && !st.isCollisionShapeFullBlock(level, q))
+                                edge.merge(net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(st.getBlock()).getPath(), 1, Integer::sum);
+                        }
+                }
+                sb.append(" bordas ").append(edge.entrySet().stream().sorted((a, b) -> b.getValue() - a.getValue()).limit(8).toList());
+                int shown = 0;
+                java.util.function.Function<BlockPos, String> nm = q -> net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(level.getBlockState(q).getBlock()).getPath();
+                for (long k : in.cells()) {
+                    BlockPos c0 = BlockPos.of(k);
+                    if (shown >= 6) break;
+                    for (Direction d : Direction.Plane.HORIZONTAL) {
+                        BlockPos n = c0.relative(d);
+                        if (!level.getBlockState(n).is(net.minecraft.tags.BlockTags.STAIRS) || in.cells().contains(n.above().asLong())) continue;
+                        sb.append(" | ").append(c0.toShortString()).append(d.getName().charAt(0)).append(" n=").append(level.getBlockState(n))
+                                .append(" n+1=").append(nm.apply(n.above())).append(" n+2=").append(nm.apply(n.above(2)))
+                                .append(" c+2=").append(nm.apply(c0.above(2)));
+                        shown++;
+                        break;
+                    }
+                }
+                sb.append(" alturas ");
+                for (int i = 0; i < 40; i++) if (hist[i] > 0) sb.append(i * 10 - 64).append(':').append(hist[i]).append(' ');
+                int lo = Integer.MAX_VALUE, hi = Integer.MIN_VALUE;
+                for (BlockPos p : t.spawners()) { lo = Math.min(lo, p.getY()); hi = Math.max(hi, p.getY()); }
+                sb.append(" spawners y ").append(lo).append("..").append(hi).append(" caixa ").append(t.bounds());
+                inside = sb.toString();
+            }
+        }
+        return t.id() + ": spawners " + sp + "/" + t.spawners().size() + " · baús " + ch + "/" + chests.size()
+                + " · mapa " + route.size() + " lugares" + door + inside;
+    }
+
+    private static DungeonRoute probeRoute;
+    private static String probeFor;
+
+    /** Diagnóstico de um lugar para o mapa da masmorra. */
+    public static String probe(ServerLevel level, BlockPos p) {
+        BlockState below = level.getBlockState(p.below());
+        String inMap = "";
+        var near = DungeonFinder.near(level, new UUID(0, 0), p, 64);
+        if (!near.isEmpty()) {
+            if (probeRoute == null || !near.get(0).id().equals(probeFor)) {
+                probeRoute = DungeonRoute.build(level, near.get(0).bounds());
+                probeFor = near.get(0).id();
+            }
+            inMap = " mapa=" + probeRoute.cells().contains(p.asLong());
+        }
+        return p.toShortString() + inMap + ": pé=" + DungeonRoute.stand(level, p) + " chão=" + DungeonRoute.floor(level, p.below(), below)
+                + " teto=" + DungeonRoute.ceiling(level, p) + " parede=" + DungeonRoute.wall(level, p) + " baixo=" + below
+                + " aqui=" + level.getBlockState(p) + " cima=" + level.getBlockState(p.above()) + " cima2=" + level.getBlockState(p.above(2));
+    }
+
     /** O corpo já está numa incursão. */
     static boolean inRaid(UUID body) {
         for (Raid r : RAIDS.values()) if (r.squad.contains(body)) return true;
@@ -168,7 +291,7 @@ public final class DungeonRaid {
         boolean watched = level.hasChunkAt(first) && level.getNearestPlayer(first.getX(), first.getY(), first.getZ(), 96, false) != null;
         Raid r = new Raid(t, mode, now);
         if (!watched && !withBodies) return resolveInNumbers(level, r);
-        List<CivilianBody> squad = level.getEntitiesOfClass(CivilianBody.class, new AABB(first).inflate(LOOK * 2, 24, LOOK * 2),
+        List<CivilianBody> squad = level.getEntitiesOfClass(CivilianBody.class, new AABB(first).inflate(LOOK * 2, 64, LOOK * 2),
                         b -> b.isAlive() && b.isFighter() && !b.isLookout() && !b.retreating() && !inRaid(b.getUUID())
                                 && b.persona().flatMap(Persona::home).map(t.settlement()::equals).orElse(false)).stream()
                 .sorted(Comparator.comparingDouble(b -> b.distanceToSqr(Vec3.atCenterOf(first))))
@@ -196,19 +319,24 @@ public final class DungeonRaid {
         List<CivilianBody> squad = new ArrayList<>();
         for (UUID id : r.squad)
             if (level.getEntity(id) instanceof CivilianBody b && b.isAlive()) squad.add(b);
-        if (squad.isEmpty() || now - r.started > TIMEOUT) {
+        if (squad.isEmpty() || (r.leaving && now - r.leaveSince > LEAVE_TIMEOUT)) {
+            done(level, r, squad, r.leaving ? r.leaveResult : Result.RETREATED);
+            return;
+        }
+        if (!r.leaving && now - r.started > TIMEOUT) {
             finish(level, r, squad, Result.RETREATED);
             return;
         }
         // A coisa ficou feia (muito ferido ou perdeu metade): volta para casa com o que já pegou.
         float hp = 0;
         for (CivilianBody b : squad) hp += b.getHealth() / b.getMaxHealth();
-        if (RaidRules.retreat(hp / squad.size(), squad.size(), r.startCount)) {
+        if (!r.leaving && RaidRules.retreat(hp / squad.size(), squad.size(), r.startCount)) {
             LivingWorld.LOG.info("Living World: a coisa ficou feia em {}: o grupo volta com o que pegou", r.t.id());
             for (CivilianBody b : squad) b.dropTarget();
             finish(level, r, squad, Result.RETREATED);
             return;
         }
+        for (CivilianBody b : squad) dry(b, true);
         // Monstro perto: larga o posto e luta (a IA de luta de sempre); sem monstro, volta ao trabalho.
         boolean fighting = false;
         for (CivilianBody b : squad) {
@@ -219,6 +347,16 @@ public final class DungeonRaid {
                 fighting = true;
             }
         }
+        if (now % 200 == 0) {
+            CivilianBody b0 = squad.get(0);
+            LivingWorld.LOG.info("Living World: incursão {}: {} em {} (vida {}%), trecho {}/{}, luta={}, {} spawners e {} baús feitos",
+                    r.t.id(), b0.getName().getString(), b0.blockPosition().toShortString(), Math.round(hp * 100 / squad.size()),
+                    r.wp, r.path == null ? 0 : r.path.size(), fighting, r.mode == Mode.SEAL ? 0 : r.step, r.reached);
+        }
+        if (r.leaving) {
+            leave(level, r, squad, now, fighting);
+            return;
+        }
         switch (r.mode) {
             case SEAL -> seal(level, r, squad, now, fighting);
             case CLEAR, ADVENTURE -> clear(level, r, squad, now, fighting);
@@ -226,19 +364,41 @@ public final class DungeonRaid {
     }
 
     static void seal(ServerLevel level, Raid r, List<CivilianBody> squad, long now, boolean fighting) {
-        if (r.step >= r.t.entrances().size()) {
+        // Sem entrada conhecida (achada pelos spawners): o mapa mostra por onde se desce.
+        if (r.plugs == null && r.t.id().startsWith(DungeonFinder.CLUSTER)) {
+            r.start = squad.get(0).blockPosition();
+            r.route = DungeonRoute.fromHere(level, r.t.bounds(), r.start, false);
+            r.plugs = plugs(level, r);
+        }
+        int count = r.plugs != null ? r.plugs.size() : r.t.entrances().size();
+        if (r.step >= count) {
             finish(level, r, squad, Result.SEALED);
             return;
         }
-        BlockPos e = r.t.entrances().get(r.step);
-        Direction out = outward(r.t, e);
-        // Ficam do lado de fora, a 2 blocos da abertura, lado a lado.
-        Vec3 stand = Vec3.atBottomCenterOf(e.relative(out, 2));
+        BlockPos e;
+        Vec3 stand;
+        if (r.plugs != null) {
+            Plug pl = r.plugs.get(r.step);
+            e = pl.center();
+            stand = Vec3.atBottomCenterOf(pl.stand());
+            if (fighting) return;
+            Walk w = walk(level, r, squad, pl.stand(), now); // pelo mapa até a boca
+            if (w == Walk.NO_WAY) {
+                r.step++;
+                r.sealQueue = null;
+                return;
+            }
+            if (w == Walk.WALKING) return;
+        } else {
+            e = r.t.entrances().get(r.step);
+            // Ficam do lado de fora, a 2 blocos da abertura, lado a lado.
+            stand = Vec3.atBottomCenterOf(e.relative(outward(r.t, e), 2));
+        }
         post(squad, stand, Vec3.atCenterOf(e), fighting);
         if (fighting) return;
         CivilianBody worker = squad.stream().min(Comparator.comparingDouble(b -> b.distanceToSqr(stand))).orElseThrow();
         if (worker.distanceToSqr(stand) > 3.5 * 3.5) return; // ainda chegando
-        if (r.sealQueue == null) r.sealQueue = sealBlocks(level, r.t, e);
+        if (r.sealQueue == null) r.sealQueue = r.plugs != null ? new ArrayList<>(r.plugs.get(r.step).blocks()) : sealBlocks(level, r.t, e);
         if (now - r.lastBlock < RaidRules.SEAL_BLOCK_TICKS) return;
         // Pula o que já foi tapado (ou que alguém tapou).
         while (!r.sealQueue.isEmpty() && !level.getBlockState(r.sealQueue.get(0)).canBeReplaced()) r.sealQueue.remove(0);
@@ -265,6 +425,12 @@ public final class DungeonRaid {
     }
 
     static void clear(ServerLevel level, Raid r, List<CivilianBody> squad, long now, boolean fighting) {
+        // Aventureiros vão atrás do tesouro: os baús, do mais perto ao mais fundo (numa masmorra grande do Dungeon
+        // Crawl são quase cem spawners; quebrando todos antes, o tempo acabava sem abrir um baú). Quem limpa é o CLEAR.
+        if (r.mode == Mode.ADVENTURE) {
+            loot(level, r, squad, now, fighting);
+            return;
+        }
         while (r.step < r.t.spawners().size() && !level.getBlockState(r.t.spawners().get(r.step)).is(Blocks.SPAWNER)) {
             r.step++;
             r.progress = 0;
@@ -285,8 +451,14 @@ public final class DungeonRaid {
         }
         BlockPos stand = standNear(level, sp);
         if (stand == null) stand = sp.above();
-        post(squad, Vec3.atBottomCenterOf(stand), Vec3.atCenterOf(sp), fighting);
         if (fighting) return;
+        Walk w = walk(level, r, squad, stand, now);
+        if (w == Walk.NO_WAY) { // nenhum caminho até ele no mapa: pula este
+            r.step++;
+            return;
+        }
+        if (w == Walk.WALKING) return;
+        post(squad, Vec3.atBottomCenterOf(stand), Vec3.atCenterOf(sp), false);
         CivilianBody worker = squad.stream().min(Comparator.comparingDouble(b -> b.distanceToSqr(Vec3.atCenterOf(sp)))).orElseThrow();
         if (worker.distanceToSqr(Vec3.atCenterOf(sp)) > 3.2 * 3.2) return; // ainda chegando
         r.progress += PERIOD;
@@ -359,7 +531,20 @@ public final class DungeonRaid {
     // ------------------------------------------------------------------ aventura: os baús
 
     static void loot(ServerLevel level, Raid r, List<CivilianBody> squad, long now, boolean fighting) {
-        if (r.chests == null) r.chests = Treasure.containers(level, r.t.bounds(), r.t.entrances().isEmpty() ? null : r.t.entrances().get(0));
+        if (r.chests == null) {
+            ensureRoute(level, r, squad);
+            r.chests = new ArrayList<>(Treasure.containers(level, r.t.bounds(), r.t.entrances().isEmpty() ? null : r.t.entrances().get(0)));
+            // Com o mapa: só os baús que dá para alcançar, do mais perto da entrada para o mais fundo.
+            if (r.route != null) {
+                DungeonRoute route = r.route;
+                if (r.routeBars == null) r.routeBars = DungeonRoute.fromHere(level, r.t.bounds(), r.start, true);
+                DungeonRoute wide = r.routeBars;
+                r.chests.removeIf(c -> route.nearestCell(c) == null && wide.nearestCell(c) == null);
+                r.chests.sort(Comparator.comparingLong(c -> route.nearestCell(c) != null ? route.steps(route.nearestCell(c))
+                        : 100_000 + wide.steps(wide.nearestCell(c))));
+            }
+            LivingWorld.LOG.info("Living World: {} baús para abrir em {}", r.chests.size(), r.t.id());
+        }
         if (r.chests.isEmpty()) {
             finish(level, r, squad, Result.LOOTED);
             return;
@@ -383,8 +568,14 @@ public final class DungeonRaid {
             r.chests.remove(0); // não dá para chegar
             return;
         }
-        post(squad, Vec3.atBottomCenterOf(stand), Vec3.atCenterOf(c), fighting);
         if (fighting) return;
+        Walk w = walk(level, r, squad, stand, now);
+        if (w == Walk.NO_WAY) {
+            r.chests.remove(0);
+            return;
+        }
+        if (w == Walk.WALKING) return;
+        post(squad, Vec3.atBottomCenterOf(stand), Vec3.atCenterOf(c), false);
         CivilianBody worker = squad.stream().min(Comparator.comparingDouble(b -> b.distanceToSqr(Vec3.atCenterOf(c)))).orElseThrow();
         if (worker.distanceToSqr(Vec3.atCenterOf(c)) > 2.8 * 2.8) return; // ainda chegando
         worker.getLookControl().setLookAt(Vec3.atCenterOf(c));
@@ -410,11 +601,200 @@ public final class DungeonRaid {
         r.openTicks = 0;
     }
 
+    /** Acabou o trabalho (ou ficou feio): se alguém está lá embaixo, primeiro sobem pelo caminho; depois termina. */
     static void finish(ServerLevel level, Raid r, List<CivilianBody> squad, Result result) {
         // "Deu certo" sem ter alcançado nada (tudo pulado por falta de caminho): não é sucesso.
         if ((result == Result.LOOTED || result == Result.CLEARED || result == Result.SEALED) && r.reached == 0
                 && !(r.t.spawners().isEmpty() && r.mode != Mode.SEAL && r.chests != null && r.chests.isEmpty() && r.lastChest == null))
             result = Result.UNREACHABLE;
+        if (!r.leaving && r.route != null && squad.stream().anyMatch(b -> underground(level, b))) {
+            r.leaving = true;
+            r.leaveSince = level.getGameTime();
+            r.leaveResult = result;
+            r.pathFor = null;
+            r.path = null;
+            LivingWorld.LOG.info("Living World: o grupo sobe de volta pela masmorra {} ({})", r.t.id(), result);
+            return;
+        }
+        done(level, r, squad, result);
+    }
+
+    /** Está mais de 4 blocos abaixo do chão de fora. */
+    static boolean underground(ServerLevel level, CivilianBody b) {
+        return b.getBlockY() < level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, b.getBlockX(), b.getBlockZ()) - 4;
+    }
+
+    /** Subindo pelo mapa até a superfície (lutando no caminho, se aparecer monstro). */
+    static void leave(ServerLevel level, Raid r, List<CivilianBody> squad, long now, boolean fighting) {
+        if (squad.stream().noneMatch(b -> underground(level, b))) {
+            done(level, r, squad, r.leaveResult);
+            return;
+        }
+        if (fighting) return;
+        if (r.path == null) {
+            CivilianBody last = squad.stream().min(Comparator.comparingInt(CivilianBody::getBlockY)).orElseThrow();
+            DungeonRoute map = r.route.nearestCell(last.blockPosition()) != null || r.routeBars == null ? r.route : r.routeBars;
+            BlockPos cell = map.nearestCell(last.blockPosition());
+            r.path = cell == null ? null : map.up(cell);
+            r.full = DungeonRoute.lastFull;
+            r.wp = 0;
+            if (r.path == null) {
+                done(level, r, squad, r.leaveResult); // perdido no mapa: segue com a rotina
+                return;
+            }
+        }
+        if (follow(r, squad, now)) done(level, r, squad, r.leaveResult);
+    }
+
+    enum Walk { THERE, WALKING, NO_WAY }
+
+    /** O mapa da masmorra a partir de onde o grupo está (uma vez por incursão). */
+    static void ensureRoute(ServerLevel level, Raid r, List<CivilianBody> squad) {
+        if (r.route != null) return;
+        long t0 = System.nanoTime();
+        r.start = squad.get(0).blockPosition();
+        r.route = DungeonRoute.fromHere(level, r.t.bounds(), r.start, false);
+        LivingWorld.LOG.info("Living World: mapa da masmorra {}: {} lugares em {} ms", r.t.id(), r.route.size(),
+                (System.nanoTime() - t0) / 1_000_000);
+    }
+
+    /** Leva o grupo pelo mapa até perto de {@code stand}: THERE quando já está no último trecho. */
+    static Walk walk(ServerLevel level, Raid r, List<CivilianBody> squad, BlockPos stand, long now) {
+        ensureRoute(level, r, squad);
+        if (!stand.equals(r.pathFor)) {
+            r.pathFor = stand;
+            r.wp = 0;
+            DungeonRoute map = r.route;
+            BlockPos to = map.nearestCell(stand);
+            if (to == null) { // sem quebrar nada não chega: tenta o mapa que quebra grades
+                if (r.routeBars == null) r.routeBars = DungeonRoute.fromHere(level, r.t.bounds(), r.start, true);
+                map = r.routeBars;
+                to = map.nearestCell(stand);
+            }
+            if (to == null) {
+                r.path = null;
+                return Walk.NO_WAY;
+            }
+            r.using = map;
+            CivilianBody lead = squad.stream().min(Comparator.comparingDouble(b -> b.distanceToSqr(Vec3.atCenterOf(stand)))).orElseThrow();
+            BlockPos from = map.nearestCell(lead.blockPosition());
+            r.path = from == null ? map.down(to) : map.between(from, to);
+            r.full = DungeonRoute.lastFull;
+            if (r.path == null) return Walk.NO_WAY;
+            LivingWorld.LOG.info("Living World: caminho até {}: {} pontos, começa {}", stand.toShortString(), r.path.size(),
+                    r.path.subList(0, Math.min(4, r.path.size())).stream().map(BlockPos::toShortString).toList());
+            r.stepSince = now;
+        }
+        if (r.path == null) return Walk.NO_WAY;
+        int before = r.wp;
+        boolean there = follow(r, squad, now);
+        if (r.wp != before) r.stepSince = now; // andou: não conta como preso
+        return there ? Walk.THERE : Walk.WALKING;
+    }
+
+    /** Segue os pontos do trecho; todos vão para o ponto atual. Verdadeiro quando chegou no último. */
+    static boolean follow(Raid r, List<CivilianBody> squad, long now) {
+        List<BlockPos> path = r.path;
+        if (r.wpPath != path) {
+            r.wpPath = path;
+            r.wpSince = now;
+        }
+        while (r.wp < path.size() - 1) {
+            Vec3 at = Vec3.atBottomCenterOf(path.get(r.wp));
+            boolean reached = squad.stream().anyMatch(b -> b.position().distanceToSqr(at) < 2.2 * 2.2 && Math.abs(b.getY() - at.y) < 1.5);
+            if (!reached) break;
+            r.wp++;
+            r.wpSince = now;
+        }
+        if (r.wp >= path.size() - 1) return true;
+        Vec3 at = Vec3.atBottomCenterOf(path.get(r.wp));
+        breakBars(squad, at, now);
+        Vec3 look = Vec3.atCenterOf(path.get(r.wp + 1));
+        for (CivilianBody b : squad) {
+            dry(b, true);
+            // Nadando, o caminho do jogo se perde (ele não planeja nado): vai reto para o ponto, boiando, e na beirada
+            // dá o impulso para sair (ver dry). Em terra, caminho de verdade.
+            // Nadando, ou preso há 5 s no mesmo ponto (degrau de meia altura que o caminho do jogo não entende):
+            // segue o mapa bloco a bloco.
+            Vec3 swim = b.isInWater() || now - r.wpSince > 100 ? swimTarget(r.full, b) : null;
+            if (swim != null && climbOut(b, swim)) swim = null;
+            if (swim != null) b.setDuty(swim, look);
+            else b.setDutyWalk(at, look);
+        }
+        return false;
+    }
+
+    /** Quem vai na frente quebra a grade de ferro que fecha o caminho (uma a cada meio segundo, com o som da picareta). */
+    static void breakBars(List<CivilianBody> squad, Vec3 toward, long now) {
+        CivilianBody lead = squad.stream().min(Comparator.comparingDouble(b -> b.position().distanceToSqr(toward))).orElse(null);
+        if (lead == null || now % 10 != 0) return;
+        ServerLevel level = (ServerLevel) lead.level();
+        Vec3 dir = toward.subtract(lead.position());
+        dir = new Vec3(dir.x, 0, dir.z);
+        if (dir.lengthSqr() < 1e-4) return;
+        dir = dir.normalize();
+        for (double step = 0.6; step <= 1.6; step += 0.5)
+            for (int dy = 0; dy <= 1; dy++)
+                for (int side = -1; side <= 1; side++) {
+                    Vec3 q = lead.position().add(dir.scale(step)).add(-dir.z * side * 0.6, dy + 0.2, dir.x * side * 0.6);
+                    BlockPos p = BlockPos.containing(q);
+                    if (!DungeonRoute.isBars(level.getBlockState(p))) continue;
+                    lead.getLookControl().setLookAt(Vec3.atCenterOf(p));
+                    lead.swing(InteractionHand.MAIN_HAND);
+                    level.destroyBlock(p, false, lead);
+                    LivingWorld.LOG.info("Living World: {} quebrou uma grade em {}", lead.getName().getString(), p.toShortString());
+                    return;
+                }
+    }
+
+    /**
+     * Na incursão o grupo nada: o caminho pode cruzar água e quem está nela boia (o NPC sozinho afundava e se afogava
+     * no lago na frente da torre da masmorra). Volta ao normal quando a incursão acaba.
+     */
+    static void dry(CivilianBody b, boolean on) {
+        b.getNavigation().setCanFloat(on);
+        // Boia como o jogador segurando o pulo: na água, sobe até a cabeça ficar fora.
+        if (on && b.isInWater() && b.getFluidHeight(FluidTags.WATER) > b.getFluidJumpThreshold())
+            b.setDeltaMovement(b.getDeltaMovement().add(0, 0.08, 0)); // a cada 2 ticks
+        // Na água batendo numa beirada (a porta um degrau acima do lago): dá o impulso e sobe, como o jogador.
+        if (on && b.isInWater() && b.horizontalCollision && b.getDeltaMovement().y < 0.25)
+            b.setDeltaMovement(b.getDeltaMovement().x, 0.42, b.getDeltaMovement().z);
+    }
+
+    /**
+     * Sai da água para a beirada logo ao lado (até 1,6 bloco acima dos pés), como o jogador que nada até a borda e
+     * sobe: o impulso de pulo dentro d'água não chega (a água freia), então ele sobe direto para a beirada.
+     */
+    static boolean climbOut(CivilianBody b, Vec3 target) {
+        double dx = target.x - b.getX(), dz = target.z - b.getZ(), dy = target.y - b.getY();
+        if (dx * dx + dz * dz > 1.6 * 1.6 || dy < 0.3 || dy > 1.6) return false;
+        BlockPos at = BlockPos.containing(target);
+        if (!DungeonRoute.stand((ServerLevel) b.level(), at)) return false;
+        Vec3 step = new Vec3(b.getX() + dx * 0.6, target.y, b.getZ() + dz * 0.6);
+        if (!b.level().noCollision(b, b.getBoundingBox().move(step.subtract(b.position())))) step = target;
+        b.setPos(step.x, step.y, step.z);
+        b.setDeltaMovement(Vec3.ZERO);
+        return true;
+    }
+
+    /** Nadando: o passo do caminho dois blocos à frente do passo mais perto de quem nada (nulo se longe do caminho). */
+    @Nullable
+    static Vec3 swimTarget(List<BlockPos> full, CivilianBody b) {
+        int best = -1;
+        double bd = 9.0;
+        for (int i = 0; i < full.size(); i++) {
+            double d = Vec3.atBottomCenterOf(full.get(i)).distanceToSqr(b.position());
+            if (d < bd) {
+                bd = d;
+                best = i;
+            }
+        }
+        if (best < 0) return null;
+        return Vec3.atBottomCenterOf(full.get(Math.min(full.size() - 1, best + 2)));
+    }
+
+    static void done(ServerLevel level, Raid r, List<CivilianBody> squad, Result result) {
+        for (CivilianBody b : squad) dry(b, false);
         RAIDS.remove(r.t.id());
         for (CivilianBody b : squad) b.setDuty(null, null); // volta para a rotina (que leva para casa)
         LivingWorld.LOG.info("Living World: incursão em {} terminou: {}", r.t.id(), result);
@@ -496,6 +876,42 @@ public final class DungeonRaid {
         Vec3 c = t.bounds().getCenter().getCenter();
         double dx = e.getX() + 0.5 - c.x, dz = e.getZ() + 0.5 - c.z;
         return Math.abs(dx) > Math.abs(dz) ? (dx > 0 ? Direction.EAST : Direction.WEST) : (dz > 0 ? Direction.SOUTH : Direction.NORTH);
+    }
+
+    /**
+     * As bocas da masmorra pelo mapa: para cada spawner, o primeiro passo coberto (abaixo do chão de fora) no caminho
+     * que vem da superfície. Tapa a passagem ali (3 de largura, 3 de altura), ficando 3 passos antes, do lado de fora.
+     */
+    static List<Plug> plugs(ServerLevel level, Raid r) {
+        if (r.route == null) r.route = DungeonRoute.build(level, r.t.bounds());
+        List<Plug> out = new ArrayList<>();
+        for (BlockPos sp : r.t.spawners()) {
+            BlockPos cell = r.route.nearestCell(sp);
+            List<BlockPos> chain = cell == null ? null : r.route.rawUp(cell);
+            if (chain == null) continue;
+            java.util.Collections.reverse(chain); // da superfície para baixo
+            int i = 0;
+            while (i < chain.size() && !covered(level, chain.get(i))) i++;
+            if (i >= chain.size()) continue;
+            BlockPos c = chain.get(i);
+            if (out.stream().anyMatch(o -> o.center().distSqr(c) < 6 * 6)) continue;
+            List<BlockPos> blocks = new ArrayList<>();
+            for (int y = 0; y < 3; y++)
+                for (int dx = -1; dx <= 1; dx++)
+                    for (int dz = -1; dz <= 1; dz++) {
+                        BlockPos p = c.offset(dx, y, dz);
+                        BlockState st = level.getBlockState(p);
+                        if (st.canBeReplaced() && st.getFluidState().isEmpty() && (y > 0 || covered(level, p))) blocks.add(p);
+                    }
+            out.add(new Plug(c, chain.get(Math.max(0, i - 3)), blocks));
+        }
+        LivingWorld.LOG.info("Living World: {} boca(s) para tapar em {}", out.size(), r.t.id());
+        return out;
+    }
+
+    /** Tem bloco por cima (está dentro, não no chão aberto). */
+    static boolean covered(ServerLevel level, BlockPos p) {
+        return p.getY() < level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, p.getX(), p.getZ()) - 1;
     }
 
     /** Blocos para tapar a entrada: o vão de até 3 de largura e 3 de altura no plano da abertura. */
