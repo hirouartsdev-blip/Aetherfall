@@ -138,7 +138,7 @@ public final class WallPreview {
      * dados. Pedra do morro (calcita, rochedos do Terralith de laje e escada de pedra bruta) não conta: na primeira
      * versão ela contava e o muro de Trigal fez uma volta enorme para "cercar" o morro (2026-12-16).
      */
-    static boolean built(BlockState st) {
+    public static boolean built(BlockState st) {
         if (st.isAir() || !st.getFluidState().isEmpty() || BuildPlacer.tree(st)) return false;
         if (st.hasBlockEntity()) return true;
         var b = st.getBlock();

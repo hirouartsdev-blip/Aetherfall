@@ -93,6 +93,7 @@ public final class WallWork {
         loop.clear();
         loop.addAll(newLoop);
         setTotal(newTotal);
+        if (built >= total && finished < 0) finished = started; // já tinha material para tudo
         refined = true;
         return true;
     }
@@ -116,5 +117,5 @@ public final class WallWork {
     }
 
     /** Fração pronta no papel (0..1). */
-    public float progress() { return total <= 0 ? 0f : built / (float) total; }
+    public float progress() { return done() ? 1f : total <= 0 ? 0f : Math.min(1f, built / (float) total); }
 }

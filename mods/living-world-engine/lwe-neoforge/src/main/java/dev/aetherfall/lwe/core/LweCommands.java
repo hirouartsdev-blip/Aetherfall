@@ -735,8 +735,17 @@ public final class LweCommands {
         java.util.Set<Long> cols = new java.util.HashSet<>();
         java.util.List<Long> all = new java.util.ArrayList<>(w.loop());
         all.addAll(w.oldLoop());
-        for (long k : all) for (int dx = -3; dx <= 3; dx++) for (int dz = -3; dz <= 3; dz++)
-            cols.add(net.minecraft.core.BlockPos.asLong(dev.aetherfall.lwe.sim.settlement.WallWork.x(k) + dx, 0, dev.aetherfall.lwe.sim.settlement.WallWork.z(k) + dz));
+        // Toda a área do anel (e 8 em volta), menos as construções da vila (com 2 de folga): pega restos de desenhos antigos.
+        int minX = Integer.MAX_VALUE, minZ = Integer.MAX_VALUE, maxX = Integer.MIN_VALUE, maxZ = Integer.MIN_VALUE;
+        for (long k : all) {
+            int x = dev.aetherfall.lwe.sim.settlement.WallWork.x(k), z = dev.aetherfall.lwe.sim.settlement.WallWork.z(k);
+            minX = Math.min(minX, x); maxX = Math.max(maxX, x); minZ = Math.min(minZ, z); maxZ = Math.max(maxZ, z);
+        }
+        for (int x = minX - 8; x <= maxX + 8; x++) for (int z = minZ - 8; z <= maxZ + 8; z++) {
+            boolean house = false;
+            for (var b : s.buildings()) if (b.sited() && x >= b.x() - 2 && x < b.x() + b.sizeX() + 2 && z >= b.z() - 2 && z < b.z() + b.sizeZ() + 2) { house = true; break; }
+            if (!house) cols.add(net.minecraft.core.BlockPos.asLong(x, 0, z));
+        }
         int removed = 0;
         var p = new net.minecraft.core.BlockPos.MutableBlockPos();
         for (long col : cols) {
@@ -746,6 +755,7 @@ public final class LweCommands {
             for (int y = top; y > top - 30; y--) {
                 var st = level.getBlockState(p.set(x, y, z));
                 if (st.isAir() || !st.getFluidState().isEmpty() || dev.aetherfall.lwe.build.BuildPlacer.tree(st) || dev.aetherfall.lwe.build.BuildPlacer.natural(st)) continue;
+                if (!dev.aetherfall.lwe.build.wall.WallPreview.built(st) && !st.is(net.minecraft.tags.BlockTags.LOGS)) continue; // só restos de obra
                 level.setBlock(p, net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(), 2);
                 removed++;
             }
