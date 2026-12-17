@@ -125,6 +125,9 @@ public class RoutineStep extends ExtendedBehaviour<CivilianBody> {
 
         Vec3 anchor = home.map(s -> new Vec3(s.center().x(), s.center().y(), s.center().z())).orElse(body.position());
         double radius = home.map(Settlement::radius).orElse(12);
+        // Item que um jogador largou na vila: vai lá, pega e guarda no estoque (pedido do dono, 2026-12-17).
+        if (activity != Activity.SLEEP && body.pickupTarget() != null && home.isPresent()
+                && dev.aetherfall.lwe.economy.Gleaner.fetch(body, level, sim, home.get(), gameTime)) return;
         if (activity == Activity.WORK && body.treeTarget() != null) {
             chop(body, level, gameTime);
             return;
@@ -464,7 +467,7 @@ public class RoutineStep extends ExtendedBehaviour<CivilianBody> {
             dev.aetherfall.lwe.life.VillageLeisure.walk(body, level, random(body, near, 4), 0.5f);
     }
 
-    private static void walk(CivilianBody body, ServerLevel level, Vec3 target, float speed) {
+    public static void walk(CivilianBody body, ServerLevel level, Vec3 target, float speed) {
         BlockPos column = BlockPos.containing(target);
         // Nunca consultar a altura de um chunk descarregado: isso o carregaria (regra 16).
         if (!level.hasChunk(column.getX() >> 4, column.getZ() >> 4)) return;
