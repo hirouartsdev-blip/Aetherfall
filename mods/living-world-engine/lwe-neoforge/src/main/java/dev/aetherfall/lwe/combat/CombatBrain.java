@@ -27,6 +27,10 @@ public final class CombatBrain {
             dev.aetherfall.lwe.life.VillageLeisure.leave(b);
             b.releaseHands(CivilianBody.HANDS_SIT);
         }
+        // Em batalha ninguém está "dormindo": sem isso, o lutador parado na formação aparece sentado no chão (a pose
+        // de dormir sentado) e levanta toda vez que ergue o escudo.
+        if (fighting(b) && b.activity().orElse(null) == dev.aetherfall.lwe.sim.life.Activity.SLEEP)
+            b.setActivity(dev.aetherfall.lwe.sim.life.Activity.WORK);
         if (!dev.aetherfall.lwe.core.LweConfig.COMBAT_TACTICS.get()) {
             st.clearOrder();
             ShieldReflex.tick(b, st);
@@ -37,7 +41,10 @@ public final class CombatBrain {
         HighGroundSeeker.tick(b, st, level);
         long now = level.getGameTime();
         if (b.getTarget() != null && b.getTarget().isAlive()) st.battleUntil = now + 400;
-        else if (b.tickCount % 20 == 11 && now < st.battleUntil && b.isFighter() && !b.retreating()) mopUp(b, level);
+        else if (b.tickCount % 20 == 11 && b.isFighter() && !b.retreating() && !b.onDuty()) {
+            if (now < st.battleUntil) mopUp(b, level);
+            else spotArmy(b, level);
+        }
         if (now >= st.battleUntil) st.flankDone = false;
         var style = CombatRoles.style(b);
         if (style == CombatStyle.SWARM) Brawlers.goblin(b, st, level);
@@ -52,11 +59,34 @@ public final class CombatBrain {
      */
     static void mopUp(CivilianBody b, ServerLevel level) {
         LivingEntity best = null;
-        double bestD = 40 * 40;
-        for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, b.getBoundingBox().inflate(40, 12, 40),
-                e -> e != b && e.isAlive() && b.isThreat(e))) {
+        double bestD = SIGHT * SIGHT;
+        for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, b.getBoundingBox().inflate(SIGHT, 16, SIGHT),
+                e -> e != b && e.isAlive() && b.isThreat(e) && !GolemSupport.meleeSkips(b, e))) {
             double d = e.distanceToSqr(b);
-            if (d < bestD) {
+            if (d < bestD && (d < 24 * 24 || b.hasLineOfSight(e))) {
+                bestD = d;
+                best = e;
+            }
+        }
+        if (best != null) b.engage(best);
+    }
+
+    /** Até onde um lutador enxerga um exército inimigo em campo aberto (pedido do dono: 70 blocos). */
+    public static final double SIGHT = 70;
+
+    /**
+     * Olho de soldado: um exército de facção inimiga (NPCs, não monstros) à vista em campo aberto, até {@link #SIGHT}
+     * blocos, é notado mesmo longe; os olhos comuns do corpo só vão até 16. Monstros continuam com os olhos comuns
+     * (senão o guarda largaria a vila atrás de zumbi longe).
+     */
+    static void spotArmy(CivilianBody b, ServerLevel level) {
+        if (b.tickCount % 40 != 11) return;
+        CivilianBody best = null;
+        double bestD = SIGHT * SIGHT;
+        for (CivilianBody e : level.getEntitiesOfClass(CivilianBody.class, b.getBoundingBox().inflate(SIGHT, 16, SIGHT),
+                e -> e.isAlive() && e.isFighter() && b.hostileTo(e))) {
+            double d = e.distanceToSqr(b);
+            if (d < bestD && b.hasLineOfSight(e)) {
                 bestD = d;
                 best = e;
             }
@@ -65,6 +95,12 @@ public final class CombatBrain {
     }
 
     /** Lutou há pouco: o alvo vale até 40 blocos (não larga o arqueiro no morro). */
+    /** Lutando agora: com alvo vivo, em formação ou numa batalha há pouco. */
+    public static boolean fighting(CivilianBody b) {
+        var t = b.getTarget();
+        return t != null && t.isAlive() || inBattle(b) || b.combat.inFormation(b.level().getGameTime());
+    }
+
     public static boolean inBattle(CivilianBody b) {
         return b.level().getGameTime() < b.combat.battleUntil;
     }
@@ -91,6 +127,17 @@ public final class CombatBrain {
         CombatState st = b.combat;
         long now = b.level().getGameTime();
         LivingEntity t = b.getTarget();
+        // Magia de área do nosso mago vai cair aqui: sai da zona, para o lado de onde veio (busca cobertura).
+        MagicZones.Zone zone = MagicZones.inside(b);
+        if (zone != null && !dev.aetherfall.lwe.magic.MageCombat.isMage(b)) {
+            Vec3 out = b.position().subtract(zone.center()).multiply(1, 0, 1);
+            if (out.lengthSqr() < 1e-3) out = new Vec3(1, 0, 0);
+            Vec3 safe = zone.center().add(out.normalize().scale(zone.radius() + 2.5));
+            return new double[] {safe.x, b.getY(), safe.z, 1.35};
+        }
+        // Ninguém fica embaixo do golem aliado: sai do espaço dele primeiro.
+        Vec3 clear = GolemSupport.awayFromFriendly(b);
+        if (clear != null) return new double[] {clear.x, clear.y, clear.z, 1.2};
         // Achou lugar alto (passarela do muro, torre, morro): sobe e fica lá atirando.
         if (st.highSpot != null && t != null && t.isAlive()) {
             Vec3 h = st.highSpot;
