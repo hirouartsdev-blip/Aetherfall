@@ -200,6 +200,9 @@ O dono não quer guerra toda hora. Regras para todo o sistema:
 - ✅ **Aventureiros nas masmorras (2026-12-16, [21](21-combate-tatico.md#aventureiros-nas-masmorras-2026-12-16))**: abrem
   baús (Lootr incluso), vestem o melhor, acessórios do Curios, maldição (mago tira), estoque e tesouraria, mochila e roubo
   de quem mexe. Falta (chat das vilas): mercado, guilda e ferreiro forjando com os itens.
+- ✅ **Aventureiros no Dungeon Crawl de verdade (2026-12-17, [21](21-combate-tatico.md#aventureiros-no-dungeon-crawl-de-verdade-2026-12-17))**:
+  mapa da masmorra (escada em espiral, nado, grades), abrem os baús andar por andar, voltam pelo mesmo caminho quando
+  fica feio. Testado no pack: 11 baús em 10 minutos.
 
 ---
 

@@ -288,7 +288,7 @@ public final class DungeonRaid {
         if (RAIDS.values().stream().anyMatch(o -> o.t.settlement().equals(t.settlement()))) return false;
         long now = level.getGameTime();
         BlockPos first = t.entrances().isEmpty() ? t.bounds().getCenter() : t.entrances().get(0);
-        boolean watched = level.hasChunkAt(first) && level.getNearestPlayer(first.getX(), first.getY(), first.getZ(), 96, false) != null;
+        boolean watched = level.hasChunkAt(first) && level.getNearestPlayer(first.getX(), first.getY(), first.getZ(), 96, e -> true) != null; // qualquer jogador (espectador também vê)
         Raid r = new Raid(t, mode, now);
         if (!watched && !withBodies) return resolveInNumbers(level, r);
         List<CivilianBody> squad = level.getEntitiesOfClass(CivilianBody.class, new AABB(first).inflate(LOOK * 2, 64, LOOK * 2),
@@ -296,7 +296,10 @@ public final class DungeonRaid {
                                 && b.persona().flatMap(Persona::home).map(t.settlement()::equals).orElse(false)).stream()
                 .sorted(Comparator.comparingDouble(b -> b.distanceToSqr(Vec3.atCenterOf(first))))
                 .limit(RaidRules.MAX_SQUAD).toList();
-        if (squad.size() < RaidRules.MIN_SQUAD) return false;
+        if (squad.size() < RaidRules.MIN_SQUAD) {
+            LivingWorld.LOG.info("Living World: incursão em {} não saiu: {} lutador(es) da vila perto", t.id(), squad.size());
+            return false;
+        }
         for (CivilianBody b : squad) r.squad.add(b.getUUID());
         r.startCount = squad.size();
         if (mode == Mode.ADVENTURE) giveBackpack(level, squad.get(0));
@@ -854,7 +857,7 @@ public final class DungeonRaid {
     static void applyPending(ServerLevel level, Raid r) {
         if (!r.t.dimension().equals(level.dimension())) return;
         BlockPos c = r.t.bounds().getCenter();
-        if (!level.hasChunkAt(c) || level.getNearestPlayer(c.getX(), c.getY(), c.getZ(), 48, false) != null) return;
+        if (!level.hasChunkAt(c) || level.getNearestPlayer(c.getX(), c.getY(), c.getZ(), 48, e -> true) != null) return;
         PENDING.remove(r.t.id());
         if (r.mode == Mode.SEAL) {
             for (BlockPos e : r.t.entrances()) if (level.hasChunkAt(e)) for (BlockPos p : sealBlocks(level, r.t, e))

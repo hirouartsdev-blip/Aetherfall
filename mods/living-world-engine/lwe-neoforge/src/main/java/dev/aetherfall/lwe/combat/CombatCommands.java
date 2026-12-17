@@ -70,7 +70,7 @@ public final class CombatCommands {
         // A vila mais perto que tem gente para ir (uma encenação antiga no mesmo lugar pode ter ficado sem ninguém).
         var s = list.get(0);
         boolean ok = false;
-        for (var x : list.subList(0, Math.min(6, list.size())))
+        for (var x : list.stream().filter(x -> Math.pow(x.center().x() - pos.x, 2) + Math.pow(x.center().z() - pos.z, 2) < 256 * 256).toList())
             if (dev.aetherfall.lwe.combat.raid.AdventureScheduler.sendNow(level, x, level.getGameTime(), forced)) {
                 s = x;
                 ok = true;

@@ -36,7 +36,9 @@ public final class LootJudge {
     @Nullable
     public static EquipmentSlot slot(ItemStack st) {
         if (st.isEmpty()) return null;
-        if (st.getItem() instanceof ArmorItem a) return a.getEquipmentSlot();
+        // Só armadura de gente (cabeça, peito, pernas, pés): armadura de cavalo e de lobo vai para o estoque.
+        if (st.getItem() instanceof ArmorItem a)
+            return a.getEquipmentSlot().getType() == EquipmentSlot.Type.HUMANOID_ARMOR ? a.getEquipmentSlot() : null;
         if (attr(st, EquipmentSlot.MAINHAND, true) > 1.5) return EquipmentSlot.MAINHAND; // arma: dá dano na mão
         return null;
     }

@@ -328,6 +328,47 @@ Vídeo: [aventureiros na masmorra](video/aventureiros-masmorra.mp4).
 - Também: o mago sem Iron's não joga mais veneno em morto-vivo (zumbi não sente veneno); o boneco dos testes não pega fogo
   no sol (dava acerto falso).
 
+## Aventureiros no Dungeon Crawl de verdade (2026-12-17)
+
+Pedido do dono: "tem que ter as outras dungeons do Dungeon Crawl lá, deles fazendo assim, procurando recursos nela.
+Quando eles veem que a coisa ficou feia, eles voltam."
+
+Testado no servidor com o pack inteiro, numa masmorra do Dungeon Crawl gerada no mundo (97 spawners, 151 baús, andares
+descendo de y 63 até y -40). O que precisou mudar:
+
+- **Achar a masmorra:** quando a estrutura não está registrada no mundo (masmorra colocada por comando, ou de outro
+  mod), a vila acha pelos spawners: spawners perto no plano (até 32 blocos) e em qualquer andar viram uma masmorra só.
+  Comando `/lwe combat dungeons` lista as masmorras perto, quantos spawners e baús dá para alcançar a pé e por onde se
+  entra.
+- **Mapa da masmorra (`DungeonRoute`):** o caminho do jogo só enxerga uns 30 blocos; a masmorra desce 60 ou mais. O
+  grupo faz um mapa de todos os lugares onde se pisa, **a partir de onde está** (antes começava de qualquer chão de fora,
+  e o telhado da torre também é "chão" visto de cima), e desce de trecho em trecho. O mapa:
+  - mede **meia altura** como o jogo: a escada em espiral do Dungeon Crawl tem degrau virado em cima da cabeça, e o mapa
+    achava que ninguém cabia ali;
+  - **nada**: atravessa água na superfície e sobe na beirada (a porta da torre desta masmorra dava para um lago). Na
+    incursão o NPC boia e dá o impulso para sair da água, como o jogador; antes ele afundava e se afogava;
+  - **quebra grades de ferro** só quando não tem outro jeito (a sala no fim da escada é fechada com grades); o caminho
+    usa a porta de verdade sempre que dá;
+  - nunca lê pedaço do mundo que não está carregado.
+- **Aventureiro vai atrás do tesouro:** abre os baús do mais perto para o mais fundo (antes quebrava todos os spawners
+  primeiro e o tempo acabava sem abrir nenhum baú). Quem limpa spawners é a incursão de limpar.
+- **Volta:** quando acaba, quando o tempo acaba (10 minutos) ou quando **a coisa fica feia** (vida média abaixo de 40%
+  ou metade do grupo morta), o grupo **sobe de volta pelo mesmo caminho** antes de ir para casa, com o que já pegou.
+- **Tapar** (vila fraca): a boca da masmorra é achada no mapa (o primeiro passo coberto no caminho que desce) e é
+  fechada 3x3.
+- **Uma incursão por vila** de cada vez (antes o mesmo soldado ia a três masmorras ao mesmo tempo). "Deu certo" sem ter
+  alcançado nada agora é `UNREACHABLE` (sem caminho), não sucesso.
+- **Armadura de cavalo:** um guarda "vestiu" armadura de cavalo achada no baú; agora só armadura de gente é vestida (a
+  de cavalo vai para o estoque).
+
+Resultado no servidor (sem jogador perto da masmorra, então os spawners ficaram parados): **11 baús abertos em 10
+minutos**, nos andares 26, 25, 17 e 16; os guardas vestiram botas de cota de malha, calça de couro, espada de ferro;
+quebraram grades no caminho; ninguém morreu; no fim do tempo subiram de volta. Numa rodada anterior (antes do ajuste da
+água) a coisa ficou feia de verdade: dois guardas morreram e o grupo voltou (`RETREATED`).
+
+Comandos para testar: `/lwe combat stage adventure` (acampamento com 4 guardas onde você está) e depois
+`/lwe combat adventure explore` (ou `seal` para tapar; sem nada, a vila decide pela força).
+
 ## Magos (2026-12-16)
 - **Cura em qualquer luta:** a cada segundo o mago procura o aliado lutador mais ferido (abaixo de 60%, até 16 blocos, à
   vista) e cura ele primeiro. Antes só curava quem segurava o portão. Teste no jogo: passa.
