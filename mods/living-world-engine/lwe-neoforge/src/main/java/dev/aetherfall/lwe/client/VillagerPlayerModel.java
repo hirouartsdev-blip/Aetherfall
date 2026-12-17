@@ -65,6 +65,41 @@ final class VillagerPlayerModel extends PlayerModel<CivilianBody> {
             rightArm.yRot = (-10 + 12 * Mth.sin(t * 0.7f)) * d;
             rightArm.zRot = 8 * d;
             head.xRot += 3 * Mth.sin(t * 1.5f) * d;
+        } else if (hands == CivilianBody.HANDS_PLAY) {
+            // Com instrumento do Immersive Melodies na mão, a animação é a do próprio mod (a mesma do jogador), feita
+            // dentro do super.setupAnim: aqui não se mexe em nada. Sem o mod, a pose de dedilhar um alaúde.
+            if (!instrument(e)) {
+                float t = age * 0.9f;
+                rightArm.xRot = (-30 + 10 * Mth.sin(t)) * d;
+                rightArm.yRot = -35 * d;
+                leftArm.xRot = -55 * d;
+                leftArm.yRot = 40 * d;
+                head.xRot += 10 * d;
+            }
+        } else if (hands == CivilianBody.HANDS_DANCE && limbAmount < 0.05f) {
+            // Dança: braços para cima e para os lados no ritmo, pernas alternando, corpo balançando.
+            float t = age * 0.45f;
+            rightArm.zRot = (110 + 25 * Mth.sin(t)) * d;
+            leftArm.zRot = -(110 + 25 * Mth.sin(t + Mth.PI)) * d;
+            rightLeg.xRot = -25 * Math.max(0, Mth.sin(t)) * d;
+            leftLeg.xRot = -25 * Math.max(0, -Mth.sin(t)) * d;
+            body.yRot = 10 * Mth.sin(t * 0.5f) * d;
+            head.zRot = 8 * Mth.sin(t) * d;
+        } else if (hands == CivilianBody.HANDS_CLAP) {
+            // Palmas na frente do peito.
+            float c = Mth.abs(Mth.sin(age * 0.5f));
+            rightArm.xRot = -70 * d;
+            leftArm.xRot = -70 * d;
+            rightArm.yRot = (-10 - 25 * c) * d;
+            leftArm.yRot = (10 + 25 * c) * d;
+        } else if (hands == CivilianBody.HANDS_LAUGH) {
+            // Rindo: cabeça para trás, mão na barriga, ombros sacudindo.
+            float t = age * 1.4f;
+            head.xRot = (-20 + 4 * Mth.sin(t)) * d;
+            rightArm.xRot = (-30 + 5 * Mth.sin(t)) * d;
+            rightArm.yRot = 35 * d;
+            leftArm.zRot = (-8 + 3 * Mth.sin(t)) * d;
+            body.xRot = 3 * Mth.sin(t) * d;
         } else if (e.isEating()) {
             rightArm.xRot = (-95 + 8 * Mth.sin(age * 0.5f)) * d;
             rightArm.yRot = -25 * d;
@@ -84,5 +119,15 @@ final class VillagerPlayerModel extends PlayerModel<CivilianBody> {
         rightSleeve.copyFrom(rightArm);
         leftPants.copyFrom(leftLeg);
         rightPants.copyFrom(rightLeg);
+    }
+
+    /** Segura um instrumento do Immersive Melodies (a animação de tocar é a do mod). */
+    static boolean instrument(CivilianBody e) {
+        for (var s : e.getHandSlots()) {
+            if (s.isEmpty()) continue;
+            var id = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(s.getItem());
+            if (id.getNamespace().equals("immersive_melodies")) return true;
+        }
+        return false;
     }
 }

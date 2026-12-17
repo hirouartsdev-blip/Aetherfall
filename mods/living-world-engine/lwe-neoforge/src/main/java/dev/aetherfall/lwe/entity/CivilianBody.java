@@ -73,6 +73,13 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
     public static final byte HANDS_REST = 7;
     /** Lazer da vila ({@link dev.aetherfall.lwe.life.VillageLeisure}): sentado (banco, escada ou no chão) e conversando. */
     public static final byte HANDS_SIT = 20, HANDS_TALK = 21;
+    /**
+     * Música em grupo ({@link dev.aetherfall.lwe.music.GroupMusic}): tocando, dançando, batendo palma (ou cantando) e
+     * rindo. Tocando com instrumento do Immersive Melodies na mão, o corpo de jogador usa a animação do próprio mod.
+     */
+    public static final byte HANDS_PLAY = 22, HANDS_DANCE = 23, HANDS_CLAP = 24, HANDS_LAUGH = 25;
+    /** Ogro pescando com lança (parado na margem, golpe para baixo na água). */
+    public static final byte HANDS_SPEAR = 26;
     /** Criança da vila (item 2.2): o corpo aparece menor e brinca em vez de trabalhar. */
     private static final EntityDataAccessor<Boolean> CHILD = SynchedEntityData.defineId(CivilianBody.class, EntityDataSerializers.BOOLEAN);
 
@@ -112,6 +119,11 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
     static final RawAnimation SIT = RawAnimation.begin().thenLoop("sit");
     static final RawAnimation SIT_EAT = RawAnimation.begin().thenLoop("sit_eat");
     static final RawAnimation TALK = RawAnimation.begin().thenLoop("talk");
+    static final RawAnimation PLAY = RawAnimation.begin().thenLoop("play");
+    static final RawAnimation DANCE = RawAnimation.begin().thenLoop("dance");
+    static final RawAnimation CLAP = RawAnimation.begin().thenLoop("clap");
+    static final RawAnimation LAUGH = RawAnimation.begin().thenLoop("laugh");
+    static final RawAnimation SPEAR = RawAnimation.begin().thenLoop("spear");
 
     private final AnimatableInstanceCache geoCache = GeckoLibUtil.createInstanceCache(this);
     private int eatingTicks;
@@ -411,6 +423,11 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
             else if (pose.equals("SIT")) busyHands(HANDS_SIT, Integer.MAX_VALUE);
             else if (pose.equals("SIT_EAT")) { busyHands(HANDS_SIT, Integer.MAX_VALUE); startEating(Integer.MAX_VALUE); }
             else if (pose.equals("TALK")) busyHands(HANDS_TALK, Integer.MAX_VALUE);
+            else if (pose.equals("PLAY")) busyHands(HANDS_PLAY, Integer.MAX_VALUE);
+            else if (pose.equals("DANCE")) busyHands(HANDS_DANCE, Integer.MAX_VALUE);
+            else if (pose.equals("CLAP")) busyHands(HANDS_CLAP, Integer.MAX_VALUE);
+            else if (pose.equals("LAUGH")) busyHands(HANDS_LAUGH, Integer.MAX_VALUE);
+            else if (pose.equals("SPEAR")) busyHands(HANDS_SPEAR, Integer.MAX_VALUE);
             if (tag.getBoolean("LweChild")) entityData.set(CHILD, true); // prévia: corpo de criança
             else for (Activity a : Activity.values()) if (a.name().equals(pose)) setActivity(a);
         }
@@ -1236,6 +1253,11 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
             }
             if (a == Activity.SLEEP) return state.setAndContinue(SLEEP);
             if (hands() == HANDS_TALK) return state.setAndContinue(TALK);
+            if (hands() == HANDS_PLAY) return state.setAndContinue(PLAY);
+            if (hands() == HANDS_DANCE) return state.setAndContinue(DANCE);
+            if (hands() == HANDS_CLAP) return state.setAndContinue(CLAP);
+            if (hands() == HANDS_LAUGH) return state.setAndContinue(LAUGH);
+            if (hands() == HANDS_SPEAR) return state.setAndContinue(SPEAR);
             // Nada de martelar no ar: a única pose de trabalho em laço é girar uma manivela que está girando.
             if (hands() == HANDS_CRANK) return state.setAndContinue(CRANK);
             if (hands() == HANDS_FISH) return state.setAndContinue(FISH);
