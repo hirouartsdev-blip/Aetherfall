@@ -202,7 +202,8 @@ O dono não quer guerra toda hora. Regras para todo o sistema:
   de quem mexe. Falta (chat das vilas): mercado, guilda e ferreiro forjando com os itens.
 - ✅ **Aventureiros no Dungeon Crawl de verdade (2026-12-17, [21](21-combate-tatico.md#aventureiros-no-dungeon-crawl-de-verdade-2026-12-17))**:
   mapa da masmorra (escada em espiral, nado, grades), abrem os baús andar por andar, voltam pelo mesmo caminho quando
-  fica feio. Testado no pack: 11 baús em 10 minutos.
+  fica feio. Testado no pack: 11 baús em 10 minutos. Testes que montam o cenário do zero (porta do outro lado de um lago,
+  masmorra com escada descendo) para valer em qualquer mundo: passam.
 
 ---
 

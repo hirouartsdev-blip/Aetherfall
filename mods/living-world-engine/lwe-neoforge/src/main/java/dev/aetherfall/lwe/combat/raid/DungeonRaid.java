@@ -704,7 +704,12 @@ public final class DungeonRaid {
         }
         while (r.wp < path.size() - 1) {
             Vec3 at = Vec3.atBottomCenterOf(path.get(r.wp));
-            boolean reached = squad.stream().anyMatch(b -> b.position().distanceToSqr(at) < 2.2 * 2.2 && Math.abs(b.getY() - at.y) < 1.5);
+            // Chegou de verdade: perto no plano e na mesma altura. (Com 2,2 blocos de folga o guarda "chegava" na porta
+            // estando do lado de fora da parede, e ia direto ao baú dando a volta na sala sem achar a entrada.)
+            boolean reached = squad.stream().anyMatch(b -> {
+                double dx = b.getX() - at.x, dz = b.getZ() - at.z;
+                return dx * dx + dz * dz < 1.4 * 1.4 && Math.abs(b.getY() - at.y) < 1.1;
+            });
             if (!reached) break;
             r.wp++;
             r.wpSince = now;
@@ -719,9 +724,14 @@ public final class DungeonRaid {
             // dá o impulso para sair (ver dry). Em terra, caminho de verdade.
             // Nadando, ou preso há 5 s no mesmo ponto (degrau de meia altura que o caminho do jogo não entende):
             // segue o mapa bloco a bloco.
-            Vec3 swim = b.isInWater() || now - r.wpSince > 100 ? swimTarget(r.full, b) : null;
-            if (swim != null && climbOut(b, swim)) swim = null;
-            if (swim != null) b.setDuty(swim, look);
+            boolean wet = swimming(b);
+            Vec3 swim = wet || now - r.wpSince > 100 ? swimTarget(r.full, b) : null;
+            if (swim != null && wet) {
+                // Nadando como o jogador: fica no posto (a rotina da vila não assume) e dá a braçada para o próximo
+                // passo; na beirada, pula para fora.
+                b.setDuty(swim, look);
+                stroke(b, swim);
+            } else if (swim != null) b.setDuty(swim, look);
             else b.setDutyWalk(at, look);
         }
         return false;
@@ -765,23 +775,35 @@ public final class DungeonRaid {
     }
 
     /**
-     * Sai da água para a beirada logo ao lado (até 1,6 bloco acima dos pés), como o jogador: nada contra a borda e
-     * pula. O próprio jogo levanta quem bate na borda dentro d'água, com a animação de andar e de pulo. (Antes o corpo
-     * era posto em cima da beirada de uma vez, e na tela parecia deslizar sem mexer as pernas.)
+     * Braçada de quem nada: empurra para o próximo passo do caminho (como o jogador apertando para frente na água) e,
+     * com a beirada perto e mais alta, pula para fora. Move o corpo pela física do jogo, então as pernas balançam (antes
+     * ele era posto em cima da beirada de uma vez e parecia deslizar).
      */
-    static boolean climbOut(CivilianBody b, Vec3 target) {
-        double dx = target.x - b.getX(), dz = target.z - b.getZ(), dy = target.y - b.getY();
-        if (dx * dx + dz * dz > 1.6 * 1.6 || dy < 0.3 || dy > 1.6) return false;
-        BlockPos at = BlockPos.containing(target);
-        if (!DungeonRoute.stand((ServerLevel) b.level(), at)) return false;
-        // Sem posto por um instante: o posto parado segura o corpo no lugar e ele não empurraria a borda.
-        if (b.onDuty()) b.setDuty(null, null);
-        b.getMoveControl().setWantedPosition(target.x, target.y, target.z, 0.9);
-        b.getJumpControl().jump();
-        return true;
+    static void stroke(CivilianBody b, Vec3 target) {
+        Vec3 d = new Vec3(target.x - b.getX(), 0, target.z - b.getZ());
+        double len = d.length();
+        Vec3 v = b.getDeltaMovement();
+        if (len > 0.05) {
+            d = d.scale(Math.min(0.09, len * 0.5) / len);
+            v = new Vec3(v.x * 0.5 + d.x, v.y, v.z * 0.5 + d.z);
+            b.setYRot((float) Math.toDegrees(Math.atan2(-d.x, d.z)));
+            b.yBodyRot = b.getYRot();
+        }
+        double up = target.y - b.getY();
+        // Beirada perto e mais alta: impulso de pulo (a água freia, por isso forte) para cair em cima dela.
+        if (up > 0.3 && up < 1.7 && len < 1.4 && v.y < 0.3) v = new Vec3(v.x, 0.5, v.z);
+        b.setDeltaMovement(v);
     }
 
-    /** Nadando: o passo do caminho dois blocos à frente do passo mais perto de quem nada (nulo se longe do caminho). */
+    /** Na água ou boiando em cima dela (com os pés na superfície o jogo nem sempre diz "na água"). */
+    static boolean swimming(CivilianBody b) {
+        if (b.isInWater()) return true;
+        if (b.onGround()) return false;
+        BlockPos p = b.blockPosition();
+        return b.level().getFluidState(p).is(FluidTags.WATER) || b.level().getFluidState(p.below()).is(FluidTags.WATER);
+    }
+
+    /** Nadando: o próximo passo do caminho para quem nada (nulo se longe do caminho). */
     @Nullable
     static Vec3 swimTarget(List<BlockPos> full, CivilianBody b) {
         int best = -1;
@@ -794,7 +816,16 @@ public final class DungeonRaid {
             }
         }
         if (best < 0) return null;
-        return Vec3.atBottomCenterOf(full.get(Math.min(full.size() - 1, best + 2)));
+        // Fora do passo mais perto: primeiro entra nele (alinha na frente da porta, sem ir na diagonal contra a quina).
+        Vec3 here = Vec3.atBottomCenterOf(full.get(best));
+        double ox = here.x - b.getX(), oz = here.z - b.getZ();
+        if (ox * ox + oz * oz > 0.45 * 0.45) return here;
+        // No passo: o próximo é mais alto (sair da água, degrau)? vai nele; senão olha dois à frente.
+        // Perto de mudar de altura (sair da água, degrau, porta), um passo de cada vez; no plano, dois à frente.
+        int next = Math.min(full.size() - 1, best + 1), after = Math.min(full.size() - 1, best + 2);
+        if (full.get(next).getY() != full.get(best).getY() || full.get(after).getY() != full.get(best).getY())
+            return Vec3.atBottomCenterOf(full.get(next));
+        return Vec3.atBottomCenterOf(full.get(after));
     }
 
     static void done(ServerLevel level, Raid r, List<CivilianBody> squad, Result result) {

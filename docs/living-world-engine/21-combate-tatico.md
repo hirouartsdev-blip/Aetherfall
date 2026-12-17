@@ -398,6 +398,22 @@ primeiro andar (o Guarda Elias abriu 4 baús: 17, 9, 8 e 7 itens; o Guarda Bento
 
 Vídeo: [aventureiros no Dungeon Crawl](video/aventureiros-dungeon-crawl.mp4).
 
+### Pensando em qualquer mundo (2026-12-17)
+O dono lembrou: cada jogador joga num mundo próprio, gerado ao acaso; não adianta acertar só o mundo de teste. Por isso
+os casos que apareceram no meu mundo viraram **testes automáticos que montam o cenário do zero**:
+- **Porta do outro lado de um lago** (`adventurersCrossAPondToTheDoor`): lago de 2 de fundo cortando o caminho, sala
+  com a porta um bloco acima da água. O grupo nada, sai pela porta, abre o baú, ninguém se afoga.
+- **Masmorra embaixo da terra** (`adventurersWalkDownStairsToTheDungeon`): morro de pedra com uma escada descendo 10
+  blocos até a sala do baú.
+O teste do lago achou três defeitos gerais (valem para qualquer lago, rio ou pântano), todos corrigidos:
+- o grupo "chegava" num ponto do caminho estando a 2 blocos dele, do outro lado da parede, e ia direto ao baú dando
+  a volta na sala; agora precisa chegar de verdade (1,4 bloco, mesma altura);
+- quem nada ia na diagonal e batia na quina da porta; agora segue o caminho bloco a bloco perto de degrau e porta;
+- boiando com os pés na superfície o jogo nem sempre diz "na água", e o guarda ficava parado; agora nada como o
+  jogador (braçada para o próximo bloco e pulo na beirada), sem perder o posto (antes a rotina da vila assumia e ele ia
+  embora).
+Resultado: 84 testes no jogo, os dois novos passam em duas rodadas seguidas; só falham às vezes os antigos instáveis.
+
 ### Junção do combate tático de 15/12
 O branch `claude/lwe-combate-tatico` tinha 12 commits que não estavam aqui (aviso do chat Diálogo): golem aliado na
 frente com o grupo de reserva, mago atrás da parede de escudos, defesa que segura a posição e só avança quando o inimigo

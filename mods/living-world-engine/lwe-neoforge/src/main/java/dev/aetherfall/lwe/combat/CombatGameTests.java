@@ -688,6 +688,97 @@ public final class CombatGameTests {
         });
     }
 
+    /**
+     * Mundo aleatório (pedido do dono: "cada jogador vai jogar num mundo próprio"): a porta da masmorra fica do outro
+     * lado de um lago, um bloco acima da água (como a torre do Dungeon Crawl que caiu num pântano). O grupo nada, sai da
+     * água pela porta, abre o baú e ninguém se afoga.
+     */
+    @GameTest(template = "arena_tall", timeoutTicks = 1600, batch = "combat_adventurerscrossapondtothedoor")
+    public static void adventurersCrossAPondToTheDoor(GameTestHelper h) {
+        Scene sc = Scene.of(h);
+        Settlement v = sc.camp(CombatStage.GUILD);
+        v.stockpile().setSlots(Math.max(4, v.stockpile().slots()));
+        var dirt = net.minecraft.world.level.block.Blocks.DIRT.defaultBlockState();
+        var stone = net.minecraft.world.level.block.Blocks.STONE_BRICKS.defaultBlockState();
+        var water = net.minecraft.world.level.block.Blocks.WATER.defaultBlockState();
+        // Chão alto (pisa em y=4) com um lago de 2 de fundo que corta a arena de ponta a ponta.
+        for (int x = 1; x <= 30; x++)
+            for (int z = 1; z <= 30; z++)
+                for (int y = 2; y <= 3; y++)
+                    h.setBlock(new BlockPos(x, y, z), x >= 11 && x <= 16 ? water : dirt);
+        // Sala do outro lado: chão um bloco acima da água, parede, porta de frente para o lago.
+        for (int x = 17; x <= 23; x++)
+            for (int z = 10; z <= 16; z++)
+                for (int y = 4; y <= 8; y++) {
+                    boolean wall = x == 17 || x == 23 || z == 10 || z == 16 || y == 8 || y == 4;
+                    boolean door = x == 17 && z == 13 && (y == 5 || y == 6);
+                    h.setBlock(new BlockPos(x, y, z), wall && !door ? stone : net.minecraft.world.level.block.Blocks.AIR.defaultBlockState());
+                }
+        BlockPos chestAt = new BlockPos(21, 5, 13);
+        h.setBlock(chestAt, net.minecraft.world.level.block.Blocks.CHEST);
+        var chest = (net.minecraft.world.level.block.entity.ChestBlockEntity) h.getBlockEntity(chestAt);
+        chest.setItem(0, new ItemStack(Items.GOLD_INGOT, 3));
+        var t = new dev.aetherfall.lwe.combat.raid.DungeonRaid.Target("teste-lago", v.id(), h.getLevel().dimension(),
+                net.minecraft.world.level.levelgen.structure.BoundingBox.fromCorners(h.absolutePos(new BlockPos(17, 4, 10)), h.absolutePos(new BlockPos(23, 8, 16))),
+                List.of(), List.of(h.absolutePos(new BlockPos(17, 5, 13))));
+        List<CivilianBody> party = new ArrayList<>();
+        for (int i = 0; i < 2; i++) party.add(CombatStage.fighter(h.getLevel(), v, VILLAGER, "guard", sc.at(5, 12 + i * 2), 0, false));
+        return_adventure(h, sc, v, t, party, chest);
+    }
+
+    /** Mundo aleatório: a masmorra fica embaixo da terra, com uma escada (degraus de um bloco) descendo 10 andares. */
+    @GameTest(template = "arena_tall", timeoutTicks = 1600, batch = "combat_adventurerswalkdownstairstothedungeon")
+    public static void adventurersWalkDownStairsToTheDungeon(GameTestHelper h) {
+        Scene sc = Scene.of(h);
+        Settlement v = sc.camp(CombatStage.GUILD);
+        v.stockpile().setSlots(Math.max(4, v.stockpile().slots()));
+        var stone = net.minecraft.world.level.block.Blocks.STONE.defaultBlockState();
+        var air = net.minecraft.world.level.block.Blocks.AIR.defaultBlockState();
+        // Morro de pedra (topo em y=12) cobrindo quase toda a arena.
+        for (int x = 1; x <= 30; x++)
+            for (int z = 1; z <= 30; z++)
+                for (int y = 2; y <= 12; y++) h.setBlock(new BlockPos(x, y, z), stone);
+        // Escada: de x=6 (chão 12) descendo um bloco por passo até x=16 (chão 2), 3 de largura.
+        for (int i = 0; i <= 10; i++)
+            for (int z = 12; z <= 14; z++) {
+                int floor = 12 - i;
+                for (int y = floor + 1; y <= Math.min(floor + 3, 12); y++) h.setBlock(new BlockPos(6 + i, y, z), air);
+            }
+        // Sala embaixo da terra no fim da escada.
+        for (int x = 16; x <= 22; x++)
+            for (int z = 10; z <= 16; z++)
+                for (int y = 3; y <= 5; y++) h.setBlock(new BlockPos(x, y, z), air);
+        BlockPos chestAt = new BlockPos(21, 3, 13);
+        h.setBlock(chestAt, net.minecraft.world.level.block.Blocks.CHEST);
+        var chest = (net.minecraft.world.level.block.entity.ChestBlockEntity) h.getBlockEntity(chestAt);
+        chest.setItem(0, new ItemStack(Items.GOLD_INGOT, 3));
+        var t = new dev.aetherfall.lwe.combat.raid.DungeonRaid.Target("teste-escada", v.id(), h.getLevel().dimension(),
+                net.minecraft.world.level.levelgen.structure.BoundingBox.fromCorners(h.absolutePos(new BlockPos(16, 2, 10)), h.absolutePos(new BlockPos(22, 6, 16))),
+                List.of(), List.of(h.absolutePos(new BlockPos(6, 13, 13))));
+        List<CivilianBody> party = new ArrayList<>();
+        for (int i = 0; i < 2; i++)
+            party.add(CombatStage.fighter(h.getLevel(), v, VILLAGER, "guard", net.minecraft.world.phys.Vec3.atBottomCenterOf(h.absolutePos(new BlockPos(3, 13, 12 + i * 2))), 0, false));
+        return_adventure(h, sc, v, t, party, chest);
+    }
+
+    /** Manda a aventura e espera: baú aberto, resultado LOOTED, ninguém morto. */
+    static void return_adventure(GameTestHelper h, Scene sc, Settlement v, dev.aetherfall.lwe.combat.raid.DungeonRaid.Target t,
+                                 List<CivilianBody> party, net.minecraft.world.level.block.entity.ChestBlockEntity chest) {
+        List<dev.aetherfall.lwe.combat.raid.DungeonRaid.Outcome> out = new ArrayList<>();
+        java.util.function.Consumer<dev.aetherfall.lwe.combat.raid.DungeonRaid.Outcome> l = out::add;
+        dev.aetherfall.lwe.combat.raid.DungeonRaid.addResultListener(l);
+        h.runAfterDelay(20, () -> h.assertTrue(dev.aetherfall.lwe.combat.raid.DungeonRaid.request(h.getLevel(), t,
+                dev.aetherfall.lwe.sim.combat.RaidRules.Mode.ADVENTURE, true), "a aventura não saiu"));
+        h.succeedWhen(() -> {
+            h.assertTrue(party.stream().allMatch(CivilianBody::isAlive), "alguém morreu (afogado?)");
+            h.assertTrue(chest.isEmpty(), "o baú não foi aberto · grupo em " + party.stream()
+                    .map(b -> b.blockPosition().subtract(h.absolutePos(BlockPos.ZERO)).toShortString()).toList());
+            h.assertTrue(out.stream().anyMatch(o -> o.result() == dev.aetherfall.lwe.combat.raid.DungeonRaid.Result.LOOTED), "sem resultado LOOTED");
+            dev.aetherfall.lwe.combat.raid.DungeonRaid.removeResultListener(l);
+            sc.done();
+        });
+    }
+
     /** "Quando eles veem que a coisa ficou feia, eles voltam": grupo muito ferido desiste e volta. */
     @GameTest(template = "arena_tall", timeoutTicks = 200, batch = "combat_ahurtpartyturnsback")
     public static void aHurtPartyTurnsBack(GameTestHelper h) {
