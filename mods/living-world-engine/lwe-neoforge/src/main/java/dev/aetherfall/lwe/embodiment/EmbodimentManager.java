@@ -72,6 +72,16 @@ public final class EmbodimentManager {
         java.util.function.Predicate<UUID> before = placedElsewhere;
         placedElsewhere = id -> before.test(id) || test.test(id);
     }
+    /**
+     * Personas "fora de casa" cuja altura guardada é a certa (Goblin da festa já na porta da casa ou ainda na vila): o corpo
+     * aparece nessa altura, e não no topo da coluna (que seria o telhado da casa). Cada chamada soma à anterior.
+     */
+    private static java.util.function.Predicate<UUID> keepsHeight = id -> false;
+
+    public static synchronized void keepsHeight(java.util.function.Predicate<UUID> test) {
+        java.util.function.Predicate<UUID> before = keepsHeight;
+        keepsHeight = id -> before.test(id) || test.test(id);
+    }
     private long spawned, despawned, unloaded, skippedUnloadedChunk;
 
     public EmbodimentManager(MinecraftServer server, WorldSim sim, BudgetScheduler scheduler) {
@@ -181,7 +191,7 @@ public final class EmbodimentManager {
         if (body == null) return Optional.empty();
         double y = p.location().y();
         // A posição de quem marchava em números é aproximada: o corpo aparece no chão daquele ponto.
-        if (sim.isAway(p.id())) { // tropa, mineração ou caravana
+        if (sim.isAway(p.id()) && !keepsHeight.test(p.id())) { // tropa, mineração ou caravana
             // Chão sem as folhas: com elas, na floresta do Dynamic Trees o corpo nascia em cima da copa e ficava preso
             // (teste no pack, 2026-12-16: os mineiros de Trigal passaram dias em cima dos abetos).
             y = level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, pos.getX(), pos.getZ());

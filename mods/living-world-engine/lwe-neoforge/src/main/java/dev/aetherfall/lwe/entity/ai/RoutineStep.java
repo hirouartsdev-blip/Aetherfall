@@ -55,6 +55,8 @@ public class RoutineStep extends ExtendedBehaviour<CivilianBody> {
         WorldSim sim = body.sim().orElse(null);
         Persona p = body.persona().orElse(null);
         if (sim == null || p == null) return;
+        // Festa ou travessura dos Goblins na casa de um jogador (item 13.3): a festa cuida do corpo.
+        if (dev.aetherfall.lwe.goblin.PartyBody.step(level, body, sim, p, gameTime)) return;
         // Numa tropa de guerra, a rotina é marchar até o alvo (ou voltar para casa); quem luta é o alvo da IA.
         var band = sim.war().bandOf(p.id());
         if (band.isPresent()) {
@@ -418,7 +420,7 @@ public class RoutineStep extends ExtendedBehaviour<CivilianBody> {
         return true;
     }
 
-    private static void hop(CivilianBody body, ServerLevel level, Vec3 target) {
+    public static void hop(CivilianBody body, ServerLevel level, Vec3 target) {
         BlockPos column = BlockPos.containing(target);
         if (!level.hasChunk(column.getX() >> 4, column.getZ() >> 4)) return;
         // Altura com folhas: sem elas o corpo podia aparecer dentro de uma copa e sufocar (vilarejo de teste 7).

@@ -50,6 +50,9 @@ public final class LivingWorld {
         dev.aetherfall.lwe.talk.TalkModule.register(bus);
         // Combate tático: formações, escudo, besteiros, bando Goblin, Ogro e Simply Swords (opcional).
         dev.aetherfall.lwe.combat.CombatEvents.register(bus);
+        // Travessuras dos Goblins: alvo único, casa do jogador por pistas e a festa Goblin (item 13.3).
+        container.registerConfig(ModConfig.Type.SERVER, dev.aetherfall.lwe.goblin.GoblinConfig.SPEC, "livingworld-goblins-server.toml");
+        dev.aetherfall.lwe.goblin.Goblins.register(bus);
         bus.addListener((net.neoforged.neoforge.event.entity.living.LivingDeathEvent e) -> {
             if (!e.getEntity().level().isClientSide())
                 dev.aetherfall.lwe.core.LweServer.get().flatMap(dev.aetherfall.lwe.core.LweServer::herder).ifPresent(h -> h.onDeath(e));
