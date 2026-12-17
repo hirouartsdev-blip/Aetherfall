@@ -37,8 +37,8 @@ essa ordem: primeiro um mundo que cresce e muda; guerra só quando tem motivo, e
 
 | # | O que | Onde | Pronto quando |
 |---|---|---|---|
-| 1.1 | **Missão de transporte das naves trava no pack.** A nave chega, mostra "ancora 19 blocos mais alto" e fica parada; os passageiros não descem. | `ship/aero/` (ciclo da corda e missão), doc [14](14-pendencias-e-planos.md) item 1 | No servidor com o pack, 2 passageiros descem pela corda, ficam na vila de destino e a nave volta. |
-| 1.2 | **Operação da corda não é salva** ao reiniciar o servidor. | `ship/aero/` | Reiniciar no meio da descida e a nave termina ou desfaz a operação sem perder ninguém. |
+| 1.1 | 🟡 **Em andamento (2026-12-16, doc [13](13-naves.md) "Transporte no pack")**: a causa da nave parada para sempre foi achada e corrigida, junto com 8 outros defeitos da corda. Nave presa em árvore (pedido do dono): a tripulação corta a copa (de mão, na velocidade de jogador, se há jogador vendo; direto, se ninguém vê) — testado com fotos; e o capitão que parava do lado do timão sem "chegar" (nave que nunca partia) foi corrigido. Falta uma viagem completa de Vila A a Vila B no teste. — **Missão de transporte das naves trava no pack.** A nave chega, mostra "ancora 19 blocos mais alto" e fica parada; os passageiros não descem. | `ship/aero/` (ciclo da corda e missão), doc [14](14-pendencias-e-planos.md) item 1 | No servidor com o pack, 2 passageiros descem pela corda, ficam na vila de destino e a nave volta. |
+| 1.2 | ✅ **Feito (2026-12-16)**: testado no pack reiniciando no meio da descida; a nave desfaz a operação, tenta descer de novo e ninguém se perde. — **Operação da corda não é salva** ao reiniciar o servidor. | `ship/aero/` | Reiniciar no meio da descida e a nave termina ou desfaz a operação sem perder ninguém. |
 | 1.3 | ✅ **Feito (2026-12-15, [20](20-vida-da-vila.md))**: 7 dias seguidos sem erro do mod. ✅ **Aldeia no pack (2026-12-16, [22](22-vila-ate-aldeia.md))**: Trigal (Villagers) virou Aldeia com 4 casas e a plantação, e chegou a 13 moradores; corrigidos a ordem das obras, mineiros presos nas copas e moradores presos em caverna. — **Rodada longa no pack:** 7 dias de jogo seguidos com 3 povoados (Goblin, Pillager, Villager) sem reiniciar. As rodadas até agora foram de 2 a 3 dias. | `tick sprint` no servidor de teste | Alguém chega a Vila; uma obra parada troca de madeira sozinha; nenhum erro no log. |
 | 1.4 | ✅ **Feito (2026-12-15, [20](20-vida-da-vila.md))** — **Progresso de obra se perde ao reiniciar** (`buildingProgress` é transitório). Uma obra parada nunca acumula os 2 dias para trocar de madeira se o servidor reinicia todo dia. | `WorldSim` (salvar o contador de dias parados na `Building`) | Teste: salvar, carregar e o contador continua. |
 | 1.5 | ✅ **Feito (2026-12-15)**: no pack um povoado Goblin surgiu sozinho a ~100 blocos do jogador; rochedos do Terralith e plantas de mods não bloqueiam mais. — **Vilas surgem sozinhas** no mundo novo (fundação automática) só foi vista em teste curto. Conferir ritmo e lugares no pack. | `Founder` | Em 5 dias de jogo surgem 1 ou 2 povoados em lugares planos, longe de outras vilas. |
@@ -336,3 +336,21 @@ Iron's jogam poções.
 5. 8.1 a 8.3 e 8.7 (Ice and Fire: ameaças e reconstrução).
 6. 9.1, 9.2 e 9.4 (Iron's: mana, recursos, defesa).
 7. Resto, conforme o dono pedir.
+
+---
+
+## 13. Plano do dono de 2026-12-16 (goblins, ogros, diálogo, famílias, música)
+
+Plano completo em [25](25-plano-goblins-ogros-dialogo.md). Dividido entre chats (cada um com o seu branch):
+
+| Item | O quê | Chat / branch | Estado |
+|---|---|---|---|
+| 13.1 | Conversa automática com NPCs: sessão única, "Deixa pra lá", sem reabrir, câmera e tela, NPC sem vontade não abre nada | Diálogo — `claude/lwe-dialogo` | ✅ (2026-12-17, doc [26](26-conversa-com-npcs.md)): sessão no servidor com 21 testes de simulação e 5 GameTests; usa o painel de conversa do `lwe-mundo-vivo`; câmera centraliza o NPC acima do painel e volta sempre; NPC fica de frente; NPC amigo vem a pé. Fotos no doc. Falta: teste com 2 jogadores de verdade e no pack inteiro |
+| 13.2 | Porteiro goblin e convite falso (falas do dono, item mostrado não é gasto, memória do item real) | Diálogo — `claude/lwe-dialogo` | ✅ (2026-12-17, doc [26](26-conversa-com-npcs.md)): falas exatas, batata não gasta, memória guarda `minecraft:potato`, goblin volta a pé, reencontro "convite de batata" só se foi batata. Falta: ligar no gancho da festa do chat Goblins (`Goblins.onPlayerAtDoor`) depois de juntar os branches |
+| 13.3 | Goblins: alvo único de travessuras, descobrir a casa do jogador, festa goblin a pé, comandos `/lwe goblins` | Goblins — `claude/lwe-goblins` | ⬜ |
+| 13.4 | Ogros: cultura, falas do dono, pesca com lança, caça em grupo, banquete; comandos `/lwe ogres` | Ogros e música — `claude/lwe-ogros-musica` | ⬜ |
+| 13.5 | Música (Immersive Melodies opcional, sem áudio duplicado), palmas e dança; comandos `/lwe music` | Ogros e música — `claude/lwe-ogros-musica` | ⬜ |
+| 13.6 | Famílias e gerações (primeiro só na simulação, sem modelo novo sem aprovação) | Famílias — `claude/lwe-familias` | ⬜ |
+| 13.7 | Alertas de desempenho: `BudgetScheduler` e `EmbodimentManager` estourando o orçamento | Vilas — `claude/lwe-vilas-v2` | ⬜ |
+| 13.9 | **Juntar o que ficou de fora** (ver [27](27-mapa-dos-branches.md)): 12 commits do `claude/lwe-combate-tatico` (postura, magias, golem) não estavam em nenhum branch de hoje | IA de combate — `claude/lwe-combate-pack` | ✅ (2026-12-17, commit `ccfa588f`; conferido: nada faltando) |
+| 13.8 | Corda e missão de transporte das naves | Naves — `claude/clever-ritchie-p9qhdb` (itens 1.1/1.2) | 🟡 |

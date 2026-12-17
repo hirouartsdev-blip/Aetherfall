@@ -279,6 +279,7 @@ final class PaperShips {
         n.escortOf = s.escortOf;
         n.mission = s.mission;
         n.home = s.home;
+        n.paperPos = s.paperPos; // última posição conhecida: se o chão descarregar antes do primeiro tique, é aqui que ela é buscada
         if (n.mission != null) { n.mission.dockUntil = -1; n.mission.unloading = false; }
         for (int i : s.paperBroken)
             if (i >= 0 && i < n.designPos.size() && !n.designPos.get(i).equals(n.helm))
@@ -301,7 +302,10 @@ final class PaperShips {
             ShipNews.tell(dev.aetherfall.lwe.sim.chronicle.NewsKind.SHIP_LOST, s.home, "Uma nave de " + ShipNews.town(s.home) + " sumiu: a tripulação nunca voltou.");
             return;
         }
-        if (playerNear(level, s.paperPos, NEAR) && level.isLoaded(BlockPos.containing(s.paperPos)) && now >= s.unstowRetry) {
+        // Só monta onde o mundo está rodando de verdade (entidades andando), não na beirada carregada à toa: antes a
+        // nave voltava a 94 blocos do jogador com distância de simulação 6, o chão descarregava em seguida e ela ficava
+        // congelada fora do mundo, sem virar registro de novo.
+        if (playerNear(level, s.paperPos, NEAR) && level.isPositionEntityTicking(BlockPos.containing(s.paperPos)) && now >= s.unstowRetry) {
             if (unstow(level, s)) return;
             s.unstowRetry = now + 100; // não tenta montar a cada tick: 5 s até a próxima
         }

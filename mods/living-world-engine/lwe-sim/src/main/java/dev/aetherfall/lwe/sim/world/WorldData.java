@@ -22,13 +22,16 @@ public final class WorldData {
     public static final int SCHEMA = 1;
 
     /** Justiça das vilas e perfil dos jogadores (mundo vivo), guardados juntos. */
-    record Law(dev.aetherfall.lwe.sim.justice.JusticeBook justice, dev.aetherfall.lwe.sim.talk.PlayerBook players) {}
+    record Law(dev.aetherfall.lwe.sim.justice.JusticeBook justice, dev.aetherfall.lwe.sim.talk.PlayerBook players,
+               dev.aetherfall.lwe.sim.talk.TalkMemory talk) {}
 
     private static final Codec<Law> LAW = RecordCodecBuilder.create(i -> i.group(
             dev.aetherfall.lwe.sim.justice.JusticeBook.CODEC.optionalFieldOf("justice").forGetter(l -> java.util.Optional.of(l.justice())),
-            dev.aetherfall.lwe.sim.talk.PlayerBook.CODEC.optionalFieldOf("players").forGetter(l -> java.util.Optional.of(l.players()))
-    ).apply(i, (j, p) -> new Law(j.orElseGet(dev.aetherfall.lwe.sim.justice.JusticeBook::new),
-            p.orElseGet(dev.aetherfall.lwe.sim.talk.PlayerBook::new))));
+            dev.aetherfall.lwe.sim.talk.PlayerBook.CODEC.optionalFieldOf("players").forGetter(l -> java.util.Optional.of(l.players())),
+            // Casos de conversa que os NPCs lembram (convite falso...). Opcional: saves antigos começam vazios.
+            dev.aetherfall.lwe.sim.talk.TalkMemory.CODEC.optionalFieldOf("talk").forGetter(l -> java.util.Optional.of(l.talk()))
+    ).apply(i, (j, p, t) -> new Law(j.orElseGet(dev.aetherfall.lwe.sim.justice.JusticeBook::new),
+            p.orElseGet(dev.aetherfall.lwe.sim.talk.PlayerBook::new), t.orElseGet(dev.aetherfall.lwe.sim.talk.TalkMemory::new))));
 
     private static final Codec<WorldData> RAW = RecordCodecBuilder.create(i -> i.group(
             Codec.LONG.fieldOf("seed").forGetter(w -> w.seed),
@@ -46,7 +49,7 @@ public final class WorldData {
             dev.aetherfall.lwe.sim.caravan.CaravanBook.CODEC.optionalFieldOf("caravans").forGetter(w -> java.util.Optional.of(w.caravans)),
             dev.aetherfall.lwe.sim.diplomacy.RelationsBook.CODEC.optionalFieldOf("relations").forGetter(w -> java.util.Optional.of(w.relations)),
             // Multas e perfil dos jogadores juntos num campo só (o formato aceita no máximo 16 campos aqui).
-            LAW.optionalFieldOf("law").forGetter(w -> java.util.Optional.of(new Law(w.justice, w.players))),
+            LAW.optionalFieldOf("law").forGetter(w -> java.util.Optional.of(new Law(w.justice, w.players, w.talk))),
             // Vida da vila (túmulos, casais, filhos, mudanças, festas). Com este são 16 campos: o máximo do formato.
             // Campo novo daqui para a frente: junte num campo só, como o "law" acima.
             dev.aetherfall.lwe.sim.life.LifeBook.CODEC.optionalFieldOf("life").forGetter(w -> java.util.Optional.of(w.life))
@@ -64,6 +67,7 @@ public final class WorldData {
         law.ifPresent(x -> {
             w.justice = x.justice();
             w.players = x.players();
+            w.talk = x.talk();
         });
         life.ifPresent(l -> w.life = l);
         for (Persona p : personas) w.personas.restore(p);
@@ -95,6 +99,10 @@ public final class WorldData {
     dev.aetherfall.lwe.sim.talk.PlayerBook players = new dev.aetherfall.lwe.sim.talk.PlayerBook();
 
     public dev.aetherfall.lwe.sim.talk.PlayerBook players() { return players; }
+    /** Casos de conversa que os NPCs lembram, com o item de verdade (campo novo e opcional no save). */
+    dev.aetherfall.lwe.sim.talk.TalkMemory talk = new dev.aetherfall.lwe.sim.talk.TalkMemory();
+
+    public dev.aetherfall.lwe.sim.talk.TalkMemory talkMemory() { return talk; }
     dev.aetherfall.lwe.sim.caravan.CaravanBook caravans = new dev.aetherfall.lwe.sim.caravan.CaravanBook();
     dev.aetherfall.lwe.sim.diplomacy.RelationsBook relations = new dev.aetherfall.lwe.sim.diplomacy.RelationsBook();
 

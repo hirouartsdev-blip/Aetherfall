@@ -99,7 +99,7 @@ final class ShipDirector {
             m.leg = 1;
             LivingWorld.LOG.info("Living World: nave {} ({}) sai de {} para atacar {} ({})", ship.id, f.get(), home.name(), t.name(),
                     t.faction().map(Key::toString).orElse("?"));
-        } else if (rope && !friends.isEmpty() && home.residentList().size() >= 10 && level.random.nextFloat() < 0.3f) {
+        } else if (rope && seats(ship) > 0 && !friends.isEmpty() && home.residentList().size() >= 10 && level.random.nextFloat() < 0.3f) {
             // Moradores que vão morar na vila amiga: embarcam como passageiros e descem lá pela corda.
             Settlement t = friends.get(level.random.nextInt(Math.min(3, friends.size())));
             m = new ShipMission(ShipMission.Kind.TRANSPORT);
@@ -108,7 +108,7 @@ final class ShipDirector {
             List<UUID> taken = new ArrayList<>();
             for (AeroShip o : AeroShips.all()) taken.addAll(o.crew);
             for (UUID id : home.residentList()) {
-                if (m.passengers.size() >= 2) break;
+                if (m.passengers.size() >= Math.min(2, seats(ship))) break;
                 if (taken.contains(id) || home.leader().map(id::equals).orElse(false)) continue;
                 if (sim.personas().get(id).map(Persona::alive).orElse(false)) m.passengers.add(id);
             }
@@ -230,5 +230,14 @@ final class ShipDirector {
     private static double flat(Settlement a, Settlement b) {
         double dx = a.center().x() - b.center().x(), dz = a.center().z() - b.center().z();
         return Math.sqrt(dx * dx + dz * dz);
+    }
+
+    /**
+     * Lugares livres para passageiros: o que cabe a bordo ({@code max_crew} do modelo) menos a tripulação. A Starter
+     * (2 lugares) não leva passageiro: com 4 pessoas em 3 casas de convés alguém caía, e sem quem girasse a manivela
+     * ninguém descia (teste no pack, 2026-12-16). Modelo sem limite: 2.
+     */
+    static int seats(AeroShip ship) {
+        return ship.maxCrew > 0 ? Math.max(0, ship.maxCrew - ship.crew.size()) : 2;
     }
 }

@@ -59,6 +59,7 @@ final class ShipCrew {
         // artilheiro por canhão e o resto (conserto e convés).
         int alive = 0;
         CivilianBody captain = null, lookout = null;
+        UUID lookoutId = null;
         List<CivilianBody> gunners = new ArrayList<>();
         List<UUID> gunnerIds = new ArrayList<>();
         List<CivilianBody> others = new ArrayList<>();
@@ -68,6 +69,14 @@ final class ShipCrew {
         promoteNearest(level, ship, sim, emb);
         orderGuns(level, ship, body.get(), now);
         List<UUID> dead = new ArrayList<>();
+        // Passageiros (transporte) não são tripulação: não pegam canhão, luneta nem besta, e no ataque se escondem
+        // (pedido do dono, 2026-12-16). Só assumem o timão se não sobrar nenhum tripulante vivo.
+        java.util.Set<UUID> riders = ship.mission == null ? java.util.Set.of() : java.util.Set.copyOf(ship.mission.passengers);
+        boolean crewLeft = false;
+        for (UUID id : ship.crew)
+            if (!riders.contains(id) && !ship.fallen.contains(id) && sim.personas().get(id).filter(Persona::alive).isPresent()) { crewLeft = true; break; }
+        List<CivilianBody> hiders = new ArrayList<>();
+        List<UUID> hiderIds = new ArrayList<>();
         for (UUID id : ship.crew) {
             Optional<Persona> p = sim.personas().get(id).filter(Persona::alive);
             if (p.isEmpty()) {
@@ -88,8 +97,14 @@ final class ShipCrew {
                 ship.fallen.remove(id);
                 AeroShips.dirty();
             }
+            boolean rider = riders.contains(id);
             BlockPos where;
-            if (captain == null) where = ship.post;
+            if (rider && (captain != null || crewLeft)) {
+                List<BlockPos> main = new ArrayList<>();
+                for (BlockPos f : free) if (f.getY() == ship.post.getY()) main.add(f);
+                if (main.isEmpty()) main = free;
+                where = main.isEmpty() ? ship.post : main.get(Math.floorMod(id.hashCode(), main.size()));
+            } else if (captain == null) where = ship.post;
             else if (lookout == null && ship.lookout != null) where = ship.lookout;
             else if (gunners.size() < ship.cannons.size()) where = gun(ship, gunners.size()).post();
             else {
@@ -121,7 +136,11 @@ final class ShipCrew {
                         b.blockPosition().toShortString(), ShipLife.describe(ship, id));
                 continue;
             }
-            if (captain == null) {
+            if (rider && (captain != null || crewLeft)) {
+                hiders.add(b);
+                hiderIds.add(id);
+                hold(b, null);
+            } else if (captain == null) {
                 captain = b;
                 // De pé um pouco atrás do timão, para não entrar no manche.
                 // Já perto do volante: fica nele direto. Antes ele alternava entre "ir para o posto" e "ficar atrás do
@@ -133,6 +152,7 @@ final class ShipCrew {
                 hold(b, null);
             } else if (lookout == null && ship.lookout != null && !isMage) {
                 lookout = b;
+                lookoutId = id;
             } else if (gunners.size() < ship.cannons.size() && !isMage) { // o mago luta com magia, não no canhão
                 gunners.add(b);
                 gunnerIds.add(id);
@@ -156,7 +176,9 @@ final class ShipCrew {
         }
         ship.aliveCrew = alive;
         ShipRepair.scan(level, ship);
-        if (lookout != null) ShipLookout.tick(level, ship, body.get(), lookout, now);
+        // O vigia que desceu para cortar a árvore (ShipUntangle) larga a vigia enquanto corta.
+        boolean lookoutCutting = lookoutId != null && lookoutId.equals(ShipUntangle.cutter(ship));
+        if (lookout != null && !lookoutCutting) ShipLookout.tick(level, ship, body.get(), lookout, now);
         else if (!gunners.isEmpty()) ShipLookout.selfWatch(level, ship, body.get(), gunners.get(0), now);
         boolean alarm = now < ship.alarmUntil;
         // Inimigo longe (um Illager lá no chão a 100 blocos): o vigia segue de olho, mas a tripulação não larga o conserto.
@@ -175,7 +197,7 @@ final class ShipCrew {
                 g.setClimb(null);
                 if (ShipLife.station(level, ship, g, c.post(), center(level, ship, c.pos))) g.setDuty(at(level, ship, c.post()), center(level, ship, c.pos));
                 ShipGunnery.tick(level, ship, body.get(), c, g, now);
-            } else {
+            } else if (!gunnerIds.get(i).equals(ShipUntangle.cutter(ship))) {
                 // Sem inimigo à vista: pode sair do canhão, ajudar no conserto ou dar uma volta no convés.
                 idle(level, ship, g, gunnerIds.get(i), free);
             }
@@ -184,7 +206,9 @@ final class ShipCrew {
         net.minecraft.world.entity.Entity foe = alarm && ship.alarmTarget != null ? level.getEntity(ship.alarmTarget) : null;
         // Peça de comando arrancada (timão, acelerador, motor, queimador): mesmo em combate, um vai consertar já.
         int fixer = ShipRepair.controlDown(level, ship) && !others.isEmpty() && ship.repairStock > 0 ? others.size() - 1 : -1;
+        UUID cutter = alarm ? null : ShipUntangle.cutter(ship);
         for (int i = 0; i < others.size(); i++) {
+            if (otherIds.get(i).equals(cutter)) continue; // cortando a árvore que prendeu a nave (ShipUntangle)
             if (i == fixer) {
                 ShipLife.calm(ship, others.get(i), otherIds.get(i));
                 idle(level, ship, others.get(i), otherIds.get(i), free);
@@ -196,6 +220,17 @@ final class ShipCrew {
             } else {
                 ShipLife.calm(ship, others.get(i), otherIds.get(i));
                 idle(level, ship, others.get(i), otherIds.get(i), free);
+            }
+        }
+        for (int i = 0; i < hiders.size(); i++) {
+            if (foe instanceof net.minecraft.world.entity.LivingEntity le && le.isAlive()) {
+                ship.jobs.remove(hiderIds.get(i));
+                ShipLife.hide(level, ship, hiders.get(i), hiderIds.get(i), le, now);
+            } else {
+                // Calmo: passeia pelo convés (sem pegar serviço de conserto, que é da tripulação).
+                ShipLife.calm(ship, hiders.get(i), hiderIds.get(i));
+                BlockPos spot = free.isEmpty() ? ship.post : idleSpot(level, ship, hiderIds.get(i), free);
+                if (!ShipLife.idle(level, ship, hiders.get(i), hiderIds.get(i), now)) hiders.get(i).setDuty(at(level, ship, spot), null);
             }
         }
         if (alive == 0) {
@@ -232,7 +267,7 @@ final class ShipCrew {
         if (fixer < 0 && capId != null && ShipRepair.controlDown(level, ship) && ship.repairStock > 0
                 && ShipRepair.work(level, ship, captain, capId, ship.post)) fixing = ship.status;
         else if (captain.climbing()) captain.setClimb(null); // terminou o conserto: desce e volta para trás do timão
-        if (fixing != null || captain.distanceToPostSqr() > HELM_REACH * HELM_REACH) {
+        if (fixing != null || (captain.distanceToPostSqr() > HELM_REACH * HELM_REACH && !byHelm(body.get(), ship, captain))) {
             // Regra 2: ninguém no timão = nave sem comando. A hélice para: sem ela a nave não sai voando sozinha.
             AeroShips.releaseHelm(level, ship);
             if (Boolean.TRUE.equals(AeroShips.engineLever(level, ship))) AeroShips.engineLever(level, ship, false);
@@ -243,13 +278,26 @@ final class ShipCrew {
             ship.thrustWant = 0;
             altitude(level, ship, AeroShips.velocity(body.get()), p0.y(), ship.orphanY, now);
             ship.status = fixing != null ? fixing + " (o capitão)"
-                    : captain.getName().getString() + " indo para o timão (a " + String.format("%.1f", Math.sqrt(captain.distanceToPostSqr())) + " bloco)";
+                    : captain.getName().getString() + " indo para o timão (a " + String.format("%.1f", Math.sqrt(captain.distanceToPostSqr())) + " bloco"
+                    + whereRel(body.get(), ship, captain) + ")";
             return;
         }
         ship.orphanY = Double.NaN;
         float courage = sim.personas().get(capId).map(p -> p.personality().get(dev.aetherfall.lwe.sim.civ.Trait.COURAGE)).orElse(0.5f);
         ShipSupply.tick(level, ship, body.get(), sim, sim.personas().get(capId).flatMap(Persona::faction), now);
         pilot(level, ship, body.get(), now, captain, courage);
+        if (!alarm) {
+            // Presa em árvore: um da folga (ou um artilheiro, sem inimigo) corta os galhos (pedido do dono, 2026-12-16).
+            List<CivilianBody> cand = new ArrayList<>();
+            List<UUID> candIds = new ArrayList<>();
+            for (int i = 0; i < others.size(); i++) if (i != fixer) { cand.add(others.get(i)); candIds.add(otherIds.get(i)); }
+            if (cand.isEmpty()) { cand.addAll(gunners); candIds.addAll(gunnerIds); }
+            // Tripulação reduzida (os outros caíram ou morreram): o vigia larga a vigia e vai.
+            if (cand.isEmpty() && lookout != null) { cand.add(lookout); candIds.add(lookoutId); }
+            String before = ship.status;
+            ShipUntangle.tick(level, ship, body.get(), captain, cand, candIds, now);
+            if (ShipUntangle.cutter(ship) == null) ship.status = before;
+        }
     }
 
     /** O capitão no timão: aponta a proa para o destino, liga ou desliga a hélice e ajusta a altitude. */
@@ -744,6 +792,23 @@ final class ShipCrew {
      * ~0,8 bloco do centro); assim o corpo fica a uns 0,3 bloco do aro, sem atravessar o manche, e as mãos alcançam o
      * volante. Num modelo com posto do capitão marcado ({@code captain} no ship_layouts), fica de pé ali.
      */
+    /** Para o log: onde está alguém em relação ao timão (casas do plot) e se está no chão, subindo ou agarrado. */
+    /**
+     * Encostado no próprio timão (a menos de 1,6 bloco dele no plano, no mesmo andar): alcança o leme como um
+     * jogador. O capitão às vezes parava do lado do timão, longe do ponto "atrás" dele, e a nave nunca partia.
+     */
+    static boolean byHelm(SubLevelAccess body, AeroShip ship, CivilianBody b) {
+        Vec3 r = body.logicalPose().transformPositionInverse(b.position());
+        double dx = r.x - ship.helm.getX() - 0.5, dz = r.z - ship.helm.getZ() - 0.5, dy = r.y - ship.helm.getY();
+        return dx * dx + dz * dz < 1.6 * 1.6 && dy > -1.5 && dy < 1.5 && !b.climbing();
+    }
+
+    static String whereRel(SubLevelAccess body, AeroShip ship, CivilianBody b) {
+        Vec3 r = body.logicalPose().transformPositionInverse(b.position());
+        return String.format(java.util.Locale.ROOT, "; está em %.1f %.1f %.1f do timão%s%s%s", r.x - ship.helm.getX() - 0.5, r.y - ship.helm.getY(),
+                r.z - ship.helm.getZ() - 0.5, b.onGround() ? ", no chão" : ", no ar", b.climbing() ? ", escalando" : "", b.catching() ? ", agarrando" : "");
+    }
+
     /** Quanto o capitão fica atrás do centro do timão: de braços esticados, como um jogador pilotando. */
     static final double HELM_BACK = 1.5;
 
@@ -788,7 +853,7 @@ final class ShipCrew {
         for (BlockPos d : ship.deck) {
             BlockPos below = d.below();
             // Nunca em cima de um controle (timão, alavancas, motor) nem de um canhão.
-            boolean taken = d.equals(ship.post) || d.equals(ship.helm) || d.equals(ship.lookout)
+            boolean taken = d.equals(ship.post) || d.equals(ship.helm) || d.equals(ship.lookout) || d.equals(ship.captainSpot)
                     || below.equals(ship.helm) || below.equals(ship.throttle) || below.equals(ship.engineLever)
                     || below.equals(ship.engine) || below.equals(ship.burner)
                     || d.equals(ship.crank) || d.equals(ship.crankPost) || d.equals(ship.board); // manivela, quem gira e a portinhola

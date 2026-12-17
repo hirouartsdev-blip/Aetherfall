@@ -426,6 +426,20 @@ final class ShipLife {
         b.setTarget(enemy.distanceToSqr(b) < r * r ? enemy : null);
     }
 
+    /**
+     * Passageiro no ataque: não luta; se esconde agachado do lado do convés oposto ao inimigo e troca de abrigo quando
+     * é atingido (o mesmo abrigo da tripulação, {@link #cover}).
+     */
+    static void hide(ServerLevel level, AeroShip ship, CivilianBody b, UUID id, LivingEntity enemy, long now) {
+        ShipWalk.Grid g = ShipWalk.grid(level, ship, now);
+        Life l = ship.life.get(id);
+        if (g == null || g.cells.isEmpty()) {
+            b.setShiftKeyDown(true);
+            return;
+        }
+        cover(level, ship, g, b, id, l, enemy, b.hurtTime > 0, now);
+    }
+
     /** Abrigo durante o combate: um lugar do convés do lado oposto ao inimigo, longe dos colegas; agachado. */
     private static void cover(ServerLevel level, AeroShip ship, ShipWalk.Grid g, CivilianBody b, UUID id, @Nullable Life l, LivingEntity enemy, boolean hit, long now) {
         boolean repick = l == null || l.act != Act.COVER || hit && l.arrived || l.arrived && now >= l.until;

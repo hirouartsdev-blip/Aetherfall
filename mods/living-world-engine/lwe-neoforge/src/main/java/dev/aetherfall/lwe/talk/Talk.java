@@ -86,6 +86,22 @@ public final class Talk {
         }
         Mood mood = Mood.of(o);
         boolean neighbor = home.isPresent() && sim.justice().book().citizen(home.get().id(), player.getUUID());
+        boolean screen = DialoguePage.begin(player, body.getId(), p.name()).map(b -> {
+            hold(body, player, now);
+            b.subtitle(subtitle(sim, p, home));
+            b.mood(moodLabel(mood, neighbor), moodColor(mood));
+            return true;
+        }).orElse(false);
+        try {
+            talkTo(sim, player, body, p, home, who, mood, neighbor, heardOf, now, screen);
+        } finally {
+            DialoguePage.finish(player);
+        }
+        return true;
+    }
+
+    private static void talkTo(WorldSim sim, ServerPlayer player, PersonaBody body, Persona p, Optional<Settlement> home,
+                               Subject who, Mood mood, boolean neighbor, boolean heardOf, long now, boolean screen) {
         Dialogue.Scene scene = scene(sim, p, player, home);
         if (heardOf) scene.flag("heard");
         if (neighbor && mood != Mood.HOSTILE && mood != Mood.AFRAID) {
@@ -99,14 +115,72 @@ public final class Talk {
         meet(sim, p, who, player, now);
         if (mood == Mood.HOSTILE) callGuards(sim, player, body, p, home);
         if (mood == Mood.AFRAID) flee(body, player, now);
-        if (mood == Mood.HOSTILE || mood == Mood.AFRAID) return true;
+        if (mood == Mood.HOSTILE || mood == Mood.AFRAID) return;
 
         if (home.isPresent()) {
             Requests.handleTalk(sim, player, body, p, home.get(), mood, neighbor, now);
-            news(sim, player, p, home.get(), now, scene);
+            // Na tela, as novidades ficam num botão (conversa por escolhas); no chat, vêm direto como antes.
+            if (!screen) news(sim, player, p, home.get(), now, scene);
             ChronicleBook.offerIfScribe(sim, player, p, home.get());
         }
-        return true;
+        if (screen) menu(sim, player, body, p, home);
+    }
+
+    /** As perguntas de sempre na tela de conversa. */
+    static void menu(WorldSim sim, ServerPlayer player, PersonaBody body, Persona p, Optional<Settlement> home) {
+        DialoguePage.current(player).ifPresent(b -> {
+            String id = String.valueOf(body.getId());
+            b.option("Quais as novidades?", "conversa " + id + " novidades", 0);
+            if (home.isPresent()) b.option("Conte da vila", "conversa " + id + " vila", 0);
+            b.option("O que pensa de mim?", "conversa " + id + " opiniao", 0);
+            home.filter(h -> !sim.justice().book().citizen(h.id(), player.getUUID()))
+                    .filter(h -> bedInside(player, h))
+                    .ifPresent(h -> b.option("Quero morar aqui", "conversa " + id + " do vila morar", 1));
+        });
+    }
+
+    static boolean bedInside(ServerPlayer player, Settlement s) {
+        var bed = player.getRespawnPosition();
+        return bed != null && player.getRespawnDimension() == player.level().dimension()
+                && s.center().horizontalDistance(dev.aetherfall.lwe.world.DimensionKeys.location(player.level(),
+                net.minecraft.world.phys.Vec3.atCenterOf(bed))) <= s.radius() + 8;
+    }
+
+    static String subtitle(WorldSim sim, Persona p, Optional<Settlement> home) {
+        String prof = p.profession().map(k -> profession(k.path())).orElse("morador");
+        String species = switch (p.species().path()) {
+            case "goblin" -> "Goblin";
+            case "ogre" -> "Ogro";
+            case "illager" -> "Illager";
+            case "villager" -> "Villager";
+            default -> p.species().path();
+        };
+        String where = home.map(h -> h.name() + (h.leader().filter(p.id()::equals).isPresent() ? " (líder)" : "")).orElse("sem vila");
+        return prof + " · " + species + " · " + where;
+    }
+
+    static String profession(String path) {
+        return switch (path) {
+            case "farmer" -> "Fazendeiro"; case "builder" -> "Construtor"; case "cook" -> "Cozinheiro";
+            case "guard" -> "Guarda"; case "soldier" -> "Soldado"; case "champion" -> "Campeão"; case "warrior" -> "Guerreiro";
+            case "smith" -> "Ferreiro"; case "trader" -> "Comerciante"; case "herder" -> "Criador"; case "fisher" -> "Pescador";
+            case "gatherer" -> "Coletor"; case "hauler" -> "Carregador"; case "scout" -> "Batedor"; case "mage" -> "Mago";
+            case "evoker" -> "Evocador"; case "noble" -> "Nobre"; case "engineer" -> "Engenheiro"; case "mechanic" -> "Mecânico";
+            default -> path;
+        };
+    }
+
+    static String moodLabel(Mood m, boolean neighbor) {
+        if (neighbor && m != Mood.HOSTILE && m != Mood.AFRAID) return "Vizinho";
+        return switch (m) {
+            case HOSTILE -> "Rancor"; case AFRAID -> "Com medo"; case FRIEND -> "Amigo"; case KNOWN -> "Conhecido"; case STRANGER -> "Estranho";
+        };
+    }
+
+    static int moodColor(Mood m) {
+        return switch (m) {
+            case HOSTILE -> 0xFFC0392B; case AFRAID -> 0xFF8E6BBF; case FRIEND -> 0xFF4CAF50; case KNOWN -> 0xFF5B8DB8; case STRANGER -> 0xFF9E9E9E;
+        };
     }
 
     /**
@@ -123,25 +197,25 @@ public final class Talk {
         long now = srv.get().server().overworld().getGameTime();
         Subject who = Subject.player(player.getUUID());
         Opinion o = p.mind().opinionOf(who, p.personality(), now);
-        player.sendSystemMessage(Component.literal("— O que " + p.name() + " pensa de você —").withStyle(ChatFormatting.GOLD));
+        send(player, Component.literal("— O que " + p.name() + " pensa de você —").withStyle(ChatFormatting.GOLD));
         if (o.isUnknown()) {
-            player.sendSystemMessage(Component.literal("Não conhece você.").withStyle(ChatFormatting.GRAY));
+            send(player, Component.literal("Não conhece você.").withStyle(ChatFormatting.GRAY));
         } else {
-            player.sendSystemMessage(Component.literal(feelings(o)).withStyle(ChatFormatting.WHITE));
+            send(player, Component.literal(feelings(o)).withStyle(ChatFormatting.WHITE));
             List<Episode> about = new java.util.ArrayList<>(p.mind().memory().about(who));
             about.sort(java.util.Comparator.comparingDouble((Episode e) -> -Math.abs(e.intensity())));
             int shown = 0;
             for (Episode e : about) {
                 if (e.deed() == Deed.MET || shown >= 3) continue;
-                player.sendSystemMessage(Component.literal(" • " + memoryLine(e, now)).withStyle(ChatFormatting.GRAY));
+                send(player, Component.literal(" • " + memoryLine(e, now)).withStyle(ChatFormatting.GRAY));
                 shown++;
             }
         }
         p.home().flatMap(sim.communities()::settlement).ifPresent(home -> {
             Opinion c = sim.reputation().community(home.id(), who, now);
-            if (!c.isUnknown()) player.sendSystemMessage(Component.literal("Em " + home.name() + ", no geral: " + feelings(c))
+            if (!c.isUnknown()) send(player, Component.literal("Em " + home.name() + ", no geral: " + feelings(c))
                     .withStyle(ChatFormatting.DARK_AQUA));
-            sim.leaders().leaderOf(home).filter(l -> l.id().equals(p.id())).ifPresent(l -> player.sendSystemMessage(
+            sim.leaders().leaderOf(home).filter(l -> l.id().equals(p.id())).ifPresent(l -> send(player, 
                     Component.literal(p.name() + " lidera " + home.name() + " e quer " + sim.leaders().agendaOf(home).goal() + ".")
                             .withStyle(ChatFormatting.DARK_AQUA)));
         });
@@ -199,8 +273,44 @@ public final class Talk {
         fleeing.put(body, now + 100);
     }
 
+    /** NPCs parados conversando: corpo → (jogador, até quando). */
+    private static final Map<PersonaBody, Object[]> holding = new HashMap<>();
+
+    /** Durante a conversa o NPC para e olha para o jogador (até ele fechar a tela ou ir embora). */
+    static void hold(PersonaBody body, ServerPlayer player, long now) {
+        if (!(body instanceof dev.aetherfall.lwe.entity.CivilianBody c) || c.onDuty() && !holding.containsKey(body)) return;
+        c.setDuty(body.position(), player.getEyePosition());
+        holding.put(body, new Object[]{player, now + 20 * 60});
+    }
+
+    /** Com quem o NPC está conversando (conversa de clique), ou nulo. */
+    static ServerPlayer heldBy(PersonaBody body) {
+        if (holding.isEmpty()) return null;
+        Object[] v = holding.get(body);
+        return v == null ? null : (ServerPlayer) v[0];
+    }
+
+    /** O jogador está numa conversa que ele mesmo abriu (clique)? O NPC que tem motivo espera. */
+    static boolean talking(ServerPlayer player) {
+        for (Object[] v : holding.values()) if (v[0] == player) return true;
+        return false;
+    }
+
+    /** A conversa acabou: o NPC volta ao que fazia. */
+    static void release(PersonaBody body) {
+        if (holding.remove(body) != null && body instanceof dev.aetherfall.lwe.entity.CivilianBody c && !c.isRemoved()) c.setDuty(null, null);
+    }
+
     /** Solta quem já fugiu o bastante (chamado a cada tick do servidor). */
     public static void tick(long now) {
+        holding.entrySet().removeIf(e -> {
+            PersonaBody b = e.getKey();
+            ServerPlayer pl = (ServerPlayer) e.getValue()[0];
+            boolean done = b.isRemoved() || pl.isRemoved() || now > (Long) e.getValue()[1] || b.distanceTo(pl) > 10;
+            if (done && b instanceof dev.aetherfall.lwe.entity.CivilianBody c && !c.isRemoved()) c.setDuty(null, null);
+            else if (!done && b instanceof dev.aetherfall.lwe.entity.CivilianBody c && now % 10 == 0) c.setDuty(b.position(), pl.getEyePosition());
+            return done;
+        });
         fleeing.entrySet().removeIf(e -> {
             if (e.getKey().isRemoved()) return true;
             if (now < e.getValue()) return false;
@@ -228,7 +338,7 @@ public final class Talk {
         }
     }
 
-    private static String greeting(Mood mood, ServerPlayer player, Optional<Settlement> home, boolean heardOf) {
+    static String greeting(Mood mood, ServerPlayer player, Optional<Settlement> home, boolean heardOf) {
         String name = player.getGameProfile().getName();
         String place = home.map(Settlement::name).orElse("estas terras");
         int pick = (int) (Math.abs(player.getUUID().getLeastSignificantBits() + player.tickCount / 200) % 3);
@@ -248,13 +358,19 @@ public final class Talk {
     }
 
     /** Lembrança leve de "conheci esta pessoa", no máximo uma vez por dia (dá familiaridade). */
-    private static void meet(WorldSim sim, Persona p, Subject who, ServerPlayer player, long now) {
+    static void meet(WorldSim sim, Persona p, Subject who, ServerPlayer player, long now) {
         String key = p.id() + "|" + player.getUUID();
         Long last = lastMet.get(key);
         if (last != null && now - last < SimTime.TICKS_PER_DAY) return;
         lastMet.put(key, now);
         sim.remember(p, Episode.witnessed(Deed.MET, who, Closeness.SELF, now,
                 dev.aetherfall.lwe.world.DimensionKeys.location(player.level(), player.position()), 1f), now);
+    }
+
+    /** "Quais as novidades?": conta notícias agora (sem esperar o intervalo de sempre). */
+    static void newsNow(WorldSim sim, ServerPlayer player, Persona p, Settlement home, long now) {
+        lastNews.remove(p.id() + "|" + player.getUUID());
+        news(sim, player, p, home, now, scene(sim, p, player, Optional.of(home)));
     }
 
     /** A cena da conversa (para as falas do arquivo). */
@@ -314,7 +430,7 @@ public final class Talk {
         return s;
     }
 
-    private static String smallTalk(WorldSim sim, Settlement home, long now) {
+    static String smallTalk(WorldSim sim, Settlement home, long now) {
         if (sim.reserveDays(home) < 1f) return "A comida anda curta por aqui. Tomara que a colheita venha logo.";
         if (home.activeBuilding().isPresent()) return "Estamos trabalhando numa obra nova. Muito trabalho!";
         return "Nada de novo por aqui. Dia tranquilo.";
@@ -322,11 +438,18 @@ public final class Talk {
 
     // ------------------------------------------------------------------ mensagens
 
+    /** Mensagem do sistema da conversa: na tela, se ela está aberta; senão no chat. */
+    static void send(ServerPlayer player, Component text) {
+        if (DialoguePage.add(player, null, text)) return;
+        player.sendSystemMessage(text);
+    }
+
     static void say(ServerPlayer player, Persona p, String text) {
         say(player, p, Component.literal(text));
     }
 
     static void say(ServerPlayer player, Persona p, Component text) {
+        if (DialoguePage.add(player, p.name(), text)) return;
         player.sendSystemMessage(Component.literal("[" + p.name() + "] ").withStyle(ChatFormatting.YELLOW)
                 .append(text.copy().withStyle(s -> s.getColor() == null ? s.withColor(ChatFormatting.WHITE) : s)));
     }
@@ -375,6 +498,7 @@ public final class Talk {
 
     /** Esquece o estado de conversas (servidor parando). */
     public static void clear() {
+        holding.clear();
         fleeing.clear();
         lastClick.clear();
         lastNews.clear();
