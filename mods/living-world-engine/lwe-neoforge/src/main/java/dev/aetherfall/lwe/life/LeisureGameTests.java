@@ -146,10 +146,77 @@ public final class LeisureGameTests {
         });
         h.succeedWhen(() -> {
             for (Persona p : ps) h.assertTrue(p.needs().hunger() < 0.8f, p.name() + " não comeu");
-            h.assertTrue(sitEat[0], "ninguém comeu sentado");
+            h.assertTrue(sitEat[0], "ninguém comeu sentado; estado: " + bs.stream().map(b -> b.getName().getString() + " rel=" + h.relativeVec(b.position())
+                    + " mãos=" + b.hands() + " come=" + b.isEating() + " alvo=" + b.getTarget() + " ativ=" + b.activity() + " fome=" + b.persona().map(x -> x.needs().hunger())).toList());
             Vec3 fire = Vec3.atCenterOf(h.absolutePos(new BlockPos(4, FLOOR, 2)));
             for (CivilianBody b : bs) h.assertTrue(b.position().distanceTo(fire) < 7, b.getName().getString() + " comeu longe do fogo");
             cleanup(h, s, ps, pl);
+        });
+    }
+
+    /**
+     * Sem banco na praça ninguém senta: nem na folga nem no jantar (antes sentavam no chão em volta do fogo, e de longe
+     * parecia que tinham "sentado porque pararam de andar"). Pedido do dono: só senta quem está num assento de verdade.
+     */
+    @GameTest(template = "empty", timeoutTicks = 2400, batch = "leisure_nobench")
+    public static void withoutBenchesNobodySitsOnTheGround(GameTestHelper h) {
+        h.getLevel().setDayTime(12000); // jantar (18h às 19h), depois folga
+        Settlement s = square(h);
+        for (int x = 3; x <= 4; x++) h.setBlock(new BlockPos(x, FLOOR, 6), Blocks.AIR.defaultBlockState());
+        VillageLeisure.reset();
+        s.stockpile().add(BREAD, 10);
+        List<Persona> ps = people(h, s, 4);
+        for (Persona p : ps) p.needs().setHunger(0.8f);
+        ServerPlayer pl = watcher(h);
+        List<CivilianBody> bs = embody(h, ps);
+        String[] sat = {null};
+        h.onEachTick(() -> {
+            for (CivilianBody b : bs) if (b.hands() == CivilianBody.HANDS_SIT && sat[0] == null) sat[0] = b.getName().getString();
+        });
+        h.runAfterDelay(1000, () -> {
+            for (Persona p : ps) h.assertTrue(p.needs().hunger() < 0.8f, p.name() + " não comeu no jantar (em pé na roda)");
+            h.getLevel().setDayTime(13500);
+        });
+        h.runAfterDelay(2000, () -> {
+            h.assertTrue(sat[0] == null, sat[0] + " sentou no chão (não há banco)");
+            cleanup(h, s, ps, pl);
+            h.succeed();
+        });
+    }
+
+    /**
+     * De noite, na cama, o morador deita como o jogador (pose de dormir do jogo, não sentado no chão); de manhã levanta
+     * e fica de pé ao lado da cama. Outro não deita na mesma cama.
+     */
+    @GameTest(template = "empty", timeoutTicks = 800, batch = "leisure_bed")
+    public static void aResidentLiesInBedAtNightAndGetsUpInTheMorning(GameTestHelper h) {
+        h.getLevel().setDayTime(18000);
+        Settlement s = square(h);
+        BlockPos head = new BlockPos(1, FLOOR, 4), foot = head.south();
+        h.setBlock(foot, Blocks.RED_BED.defaultBlockState().setValue(net.minecraft.world.level.block.BedBlock.FACING, Direction.NORTH)
+                .setValue(net.minecraft.world.level.block.BedBlock.PART, net.minecraft.world.level.block.state.properties.BedPart.FOOT));
+        h.setBlock(head, Blocks.RED_BED.defaultBlockState().setValue(net.minecraft.world.level.block.BedBlock.FACING, Direction.NORTH)
+                .setValue(net.minecraft.world.level.block.BedBlock.PART, net.minecraft.world.level.block.state.properties.BedPart.HEAD));
+        BlockPos bed = h.absolutePos(head);
+        List<Persona> ps = people(h, s, 2);
+        ServerPlayer pl = watcher(h);
+        List<CivilianBody> bs = embody(h, ps);
+        CivilianBody a = bs.get(0), b = bs.get(1);
+        h.runAfterDelay(40, () -> {
+            h.assertTrue(a.activity().orElse(null) == dev.aetherfall.lwe.sim.life.Activity.SLEEP, "de noite a atividade é dormir");
+            h.assertTrue(a.lieInBed(bed), "não deitou na cama");
+            h.assertTrue(a.isSleeping() && a.hasPose(net.minecraft.world.entity.Pose.SLEEPING), "não está na pose de dormir do jogo");
+            h.assertTrue(a.hands() != CivilianBody.HANDS_SIT, "deitado não pode estar sentado");
+            h.assertFalse(h.getLevel().getBlockState(bed).getValue(net.minecraft.world.level.block.BedBlock.OCCUPIED), "a cama não fica marcada como ocupada");
+            h.assertFalse(b.lieInBed(bed), "dois na mesma cama");
+        });
+        h.runAfterDelay(200, () -> h.assertTrue(a.isSleeping(), "acordou no meio da noite sem motivo"));
+        h.runAfterDelay(201, () -> h.getLevel().setDayTime(3000)); // 9h: hora de trabalhar
+        h.runAfterDelay(500, () -> {
+            h.assertFalse(a.isSleeping(), "de manhã continuou deitado");
+            h.assertTrue(a.hasPose(net.minecraft.world.entity.Pose.STANDING), "levantou mas não ficou de pé: " + a.getPose());
+            cleanup(h, s, ps, pl);
+            h.succeed();
         });
     }
 }

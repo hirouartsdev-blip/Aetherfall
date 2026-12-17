@@ -35,8 +35,8 @@ import java.util.UUID;
 /**
  * Lazer e refeição da vila com corpo (itens 1.6 e 2.2): em vez de ficar em pé num ponto, o morador passeia, senta num
  * banco (escada ou laje das casas), conversa em roda com os vizinhos (balançando a mão e virando para quem fala) e
- * junta-se em volta da fogueira ou do centro da vila. Na hora de comer, vai até a fogueira/centro e come sentado com os
- * outros.
+ * junta-se em volta da fogueira ou do centro da vila. Na hora de comer, vai até a fogueira/centro e come com os outros
+ * (sentado se achar um banco perto, senão em pé na roda). Ninguém senta no chão: só senta quem está num assento.
  *
  * <p>Tudo físico e perto do jogador: só anda por caminho de verdade (nada de teleporte; o último meio bloco até o
  * assento é um encaixe, como quem senta). A conversa física conta como uma conversa da simulação: o boato passa de quem
@@ -233,7 +233,8 @@ public final class VillageLeisure {
                 gatherAround(body, level, home, pl, p, now, false);
             }
             case SIT -> {
-                if (!sit(body, level, pl, p, now, body.position(), 20)) groundSit(body, level, home, pl, p, now);
+                // Sem banco livre por perto: fica em pé na roda do fogo (ninguém senta no chão).
+                if (!sit(body, level, pl, p, now, body.position(), 20)) gatherAround(body, level, home, pl, p, now, false);
             }
             case FIRE -> gatherAround(body, level, home, pl, p, now, true);
             case STROLL -> stroll(body, level, home, pl, p, now);
@@ -314,7 +315,10 @@ public final class VillageLeisure {
 
     private static final Map<UUID, Long> LAST_PARTY = new HashMap<>();
 
-    /** Refeição: vai até a fogueira/centro, senta (banco perto ou no chão, em roda) e come junto com os outros. */
+    /**
+     * Refeição: vai até a fogueira/centro e come junto com os outros: sentado num banco perto, ou em pé na roda em
+     * volta do fogo (ninguém senta no chão: pedido do dono, só senta quem está num assento de verdade).
+     */
     public static void meal(CivilianBody body, ServerLevel level, WorldSim sim, Settlement home, Persona p, long now) {
         sweep(now);
         Places pl = places(level, home, now);
@@ -326,8 +330,10 @@ public final class VillageLeisure {
         boolean late = now - started > 400;
         if (!seated && !late) {
             body.releaseHands(CivilianBody.HANDS_TALK);
-            if (!sit(body, level, pl, p, now, spot, 7)) ringSit(body, level, spot, p, now, 2.6, 4.2);
-            if (body.hands() != CivilianBody.HANDS_SIT) return; // ainda indo
+            boolean there = sit(body, level, pl, p, now, spot, 7)
+                    ? body.hands() == CivilianBody.HANDS_SIT
+                    : ringStand(body, level, spot, p, now, 2.6, 4.2);
+            if (!there) return; // ainda indo
         }
         if (hungry && !body.isEating() && sim.eat(p, now) > 0) {
             body.getNavigation().stop();
@@ -460,8 +466,13 @@ public final class VillageLeisure {
             BrainUtils.setMemory(body, MemoryModuleType.WALK_TARGET, new WalkTarget(Vec3.atBottomCenterOf(mine), 0.55f, 1));
             return true;
         }
-        // Chegou: o último passo é sentar (encaixa no assento, virado para a frente dele).
+        // Chegou: o último passo é sentar (encaixa no assento, virado para a frente dele, sem embalo do andar: com
+        // embalo o corpo "andava sentado" até parar).
         body.getNavigation().stop();
+        // Apaga o "ande até o banco": parava a 1,6 bloco e o cérebro voltava a andar o último pedaço no tick seguinte,
+        // e quem anda levanta (sentava e levantava sem parar; ninguém ficava no banco).
+        BrainUtils.clearMemory(body, MemoryModuleType.WALK_TARGET);
+        body.setDeltaMovement(Vec3.ZERO);
         if (d > 0.05) body.moveTo(top.x, top.y, top.z, face.toYRot(), 0);
         body.setYBodyRot(face.toYRot());
         body.setYHeadRot(face.toYRot());
@@ -470,39 +481,69 @@ public final class VillageLeisure {
         return true;
     }
 
-    /** Sem banco: senta no chão, numa roda em volta da fogueira/centro. */
-    private static void groundSit(CivilianBody body, ServerLevel level, Settlement home, Places pl, Persona p, long now) {
-        ringSit(body, level, gathering(home, pl), p, now, 3.0, 5.0);
-    }
-
-    private static void ringSit(CivilianBody body, ServerLevel level, Vec3 center, Persona p, long now, double rMin, double rMax) {
+    /**
+     * Em pé numa roda em volta da fogueira/centro, virado para o fogo. Verdadeiro quando já chegou no seu lugar da roda.
+     * (Antes sentava no chão aqui; o dono pediu: só senta quem está num assento de verdade.)
+     */
+    private static boolean ringStand(CivilianBody body, ServerLevel level, Vec3 center, Persona p, long now, double rMin, double rMax) {
         Vec3 spot = ringSpot(level, center, p, rMin, rMax);
-        if (spot == null) { stroll(body, level, null, null, p, now); return; }
+        if (spot == null) { stroll(body, level, null, null, p, now); return false; }
         if (horizontalSqr(spot, body.position()) > ARRIVED) {
             body.releaseHands(CivilianBody.HANDS_SIT);
             walk(body, level, spot, 0.55f);
-            return;
+            return false;
         }
         body.getNavigation().stop();
+        if (sitIfOnSeat(body, level, p, now)) return true;
         body.getLookControl().setLookAt(center.x, center.y + 0.5, center.z);
         float yaw = (float) (Math.toDegrees(Math.atan2(center.z - body.getZ(), center.x - body.getX())) - 90);
         body.setYBodyRot(yaw);
-        body.busyHands(CivilianBody.HANDS_SIT, 100);
+        return true;
     }
 
-    /** Em pé em volta da fogueira (ou do centro), olhando o fogo; às vezes senta, às vezes puxa conversa. */
+    /**
+     * O lugar da roda caiu em cima de um banco (degrau, laje): senta nele de verdade, em vez de ficar em pé em cima do
+     * assento. Verdadeiro se sentou.
+     */
+    private static boolean sitIfOnSeat(CivilianBody body, ServerLevel level, Persona p, long now) {
+        // Em cima do degrau (meio bloco) ou em cima do encosto (bloco inteiro, aí o assento é o bloco de baixo).
+        BlockPos at = body.blockPosition();
+        Direction face = seat(level, at, level.getBlockState(at));
+        if (face == null) {
+            at = at.below();
+            face = seat(level, at, level.getBlockState(at));
+        }
+        if (face == null) return false;
+        Seat t = TAKEN.get(at);
+        if (t != null && !t.who.equals(p.id())) return false;
+        TAKEN.put(at.immutable(), new Seat(p.id(), now + 200));
+        BrainUtils.clearMemory(body, MemoryModuleType.WALK_TARGET);
+        body.setDeltaMovement(Vec3.ZERO);
+        body.moveTo(at.getX() + 0.5, at.getY() + 0.5, at.getZ() + 0.5, face.toYRot(), 0);
+        body.setYBodyRot(face.toYRot());
+        body.setYHeadRot(face.toYRot());
+        body.busyHands(CivilianBody.HANDS_SIT, 100);
+        return true;
+    }
+
+    /**
+     * Em pé em volta da fogueira (ou do centro), olhando o fogo; às vezes senta num banco perto do fogo (se houver),
+     * às vezes puxa conversa.
+     */
     private static void gatherAround(CivilianBody body, ServerLevel level, Settlement home, Places pl, Persona p, long now, boolean maySit) {
         Vec3 center = gathering(home, pl);
         boolean sits = maySit && (p.id().getMostSignificantBits() & 1) == 0;
-        if (sits) { ringSit(body, level, center, p, now, 2.6, 4.5); return; }
+        if (sits && sit(body, level, pl, p, now, center, 7)) return;
         Vec3 spot = ringSpot(level, center, p, 2.8, 5.0);
         if (spot == null) { stroll(body, level, home, pl, p, now); return; }
         if (horizontalSqr(spot, body.position()) > ARRIVED) {
+            body.releaseHands(CivilianBody.HANDS_SIT);
             body.releaseHands(CivilianBody.HANDS_TALK);
             walk(body, level, spot, 0.55f);
             return;
         }
         body.getNavigation().stop();
+        if (sitIfOnSeat(body, level, p, now)) { neighbourTalk(body, level, p, now, 4); return; }
         body.getLookControl().setLookAt(center.x, center.y + 0.6, center.z);
         neighbourTalk(body, level, p, now, 4);
     }

@@ -113,13 +113,17 @@ public class RoutineStep extends ExtendedBehaviour<CivilianBody> {
         // Lutando: não é hora de dormir (a luta manda; a rotina volta depois).
         if (activity == Activity.SLEEP && dev.aetherfall.lwe.combat.CombatBrain.fighting(body)) activity = Activity.WORK;
         Optional<Settlement> home = sim.homeOf(p);
-        // Alerta do vigia com a ameaça perto da vila: quem não luta corre para casa (para a cama, como de noite).
+        // Alerta do vigia com a ameaça perto da vila: quem não luta corre para casa (para a cama, como de noite), mas
+        // não deita: fica de pé, abrigado.
+        boolean sheltering = false;
         if (activity != Activity.SLEEP && !body.isFighter() && home.isPresent()) {
             Settlement h = home.get();
             double near = h.radius() + 48;
             if (dev.aetherfall.lwe.build.Lookout.alerted(h, gameTime)
-                    .filter(t -> t.distanceToSqr(h.center().x(), h.center().y(), h.center().z()) < near * near).isPresent())
+                    .filter(t -> t.distanceToSqr(h.center().x(), h.center().y(), h.center().z()) < near * near).isPresent()) {
                 activity = Activity.SLEEP;
+                sheltering = true;
+            }
         }
         body.setActivity(activity);
         // Saiu da folga e da refeição: levanta do banco e sai da roda de conversa.
@@ -150,12 +154,24 @@ public class RoutineStep extends ExtendedBehaviour<CivilianBody> {
                 // De noite, para dentro de casa: cada um vai para uma cama das construções da vila. Sem cama
                 // pronta, dormem juntos perto do centro (onde o guarda ronda).
                 var bed = home.flatMap(h -> dev.aetherfall.lwe.build.BuildPlacer.bedFor(level, h, p.id()));
-                if (bed.isPresent()) {
+                if (body.isSleeping()) {
+                    // Já deitado: fica (acordar é com o corpo, ver CivilianBody.wakeIfNeeded).
+                } else if (bed.isPresent()) {
+                    BlockPos bp = BlockPos.containing(bed.get());
                     // Altura exata da cama: a altura do terreno ali é a do telhado.
-                    if (bed.get().distanceToSqr(body.position()) > 2.25)
+                    boolean far = bed.get().distanceToSqr(body.position()) > 2.25;
+                    if (far && bedTaken(body, level, bp)) {
+                        // Já tem alguém deitado nela: fica de pé no chão ao lado (sem ir e voltar até a cama).
+                        standBeside(body, level, bp, spot(p.id(), anchor, radius * 0.2, 1));
+                    } else if (far)
                         BrainUtils.setMemory(body, MemoryModuleType.WALK_TARGET, new WalkTarget(bed.get(), 0.8f, 1));
-                    else body.getNavigation().stop();
+                    else {
+                        body.getNavigation().stop();
+                        // Chegou na cama: deita como o jogador (de noite; no alarme do vigia só se abriga, de pé).
+                        if (sheltering || !body.lieInBed(bp)) standBeside(body, level, bp, spot(p.id(), anchor, radius * 0.2, 1));
+                    }
                 }
+                // Sem cama pronta: de pé perto do centro (antes aparecia sentado no chão, "dormindo sentado").
                 else goTo(body, level, spot(p.id(), anchor, radius * 0.2, 1), 0.6f);
             }
             case EAT -> {
@@ -195,6 +211,39 @@ public class RoutineStep extends ExtendedBehaviour<CivilianBody> {
                 else if (body.getRandom().nextBoolean()) walk(body, level, random(body, anchor, radius * 0.5), 0.5f);
             }
         }
+    }
+
+    /** Outro corpo já está deitado nesta cama. */
+    private static boolean bedTaken(CivilianBody body, ServerLevel level, BlockPos bed) {
+        return !level.getEntitiesOfClass(CivilianBody.class, new net.minecraft.world.phys.AABB(bed).inflate(1.5),
+                b -> b != body && b.getSleepingPos().filter(bed::equals).isPresent()).isEmpty();
+    }
+
+    /**
+     * Cama ocupada (outro morador deitado nela) ou só se abrigando: fica de pé no chão ao lado da cama, em vez de ficar
+     * em pé em cima dela. Sem lugar livre do lado, volta para perto do centro como quem não tem cama.
+     */
+    private static void standBeside(CivilianBody body, ServerLevel level, BlockPos bed, Vec3 fallback) {
+        var st = level.getBlockState(bed);
+        if (!(st.getBlock() instanceof net.minecraft.world.level.block.BedBlock)) return;
+        BlockPos foot = bed.relative(st.getValue(net.minecraft.world.level.block.BedBlock.FACING).getOpposite());
+        Vec3 best = null;
+        double bd = Double.MAX_VALUE;
+        for (BlockPos part : new BlockPos[] {bed, foot}) {
+            for (net.minecraft.core.Direction d : net.minecraft.core.Direction.Plane.HORIZONTAL) {
+                BlockPos q = part.relative(d);
+                if (q.equals(bed) || q.equals(foot) || !level.hasChunkAt(q)) continue;
+                if (!level.getBlockState(q).getCollisionShape(level, q).isEmpty()
+                        || !level.getBlockState(q.above()).getCollisionShape(level, q.above()).isEmpty()
+                        || !level.getBlockState(q.below()).isFaceSturdy(level, q.below(), net.minecraft.core.Direction.UP)) continue;
+                Vec3 c = Vec3.atBottomCenterOf(q);
+                double dd = c.distanceToSqr(body.position());
+                if (dd < bd) { bd = dd; best = c; }
+            }
+        }
+        if (best == null) { goTo(body, level, fallback, 0.6f); return; }
+        double dx = best.x - body.getX(), dz = best.z - body.getZ();
+        if (dx * dx + dz * dz > 0.09) BrainUtils.setMemory(body, MemoryModuleType.WALK_TARGET, new WalkTarget(best, 0.6f, 0));
     }
 
     private static void expedition(CivilianBody body, ServerLevel level, WorldSim sim,

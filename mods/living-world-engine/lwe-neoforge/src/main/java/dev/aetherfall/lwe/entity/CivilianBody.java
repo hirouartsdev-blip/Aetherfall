@@ -71,7 +71,7 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
     public static final byte HANDS_BOW = 5, HANDS_CROSSBOW = 6;
     /** Mãos à vontade segurando o que tem (vigia com a luneta baixada, andando). */
     public static final byte HANDS_REST = 7;
-    /** Lazer da vila ({@link dev.aetherfall.lwe.life.VillageLeisure}): sentado (banco, escada ou no chão) e conversando. */
+    /** Lazer da vila ({@link dev.aetherfall.lwe.life.VillageLeisure}): sentado num assento de verdade (banco, escada, laje) e conversando. */
     public static final byte HANDS_SIT = 20, HANDS_TALK = 21;
     /** Criança da vila (item 2.2): o corpo aparece menor e brinca em vez de trabalhar. */
     private static final EntityDataAccessor<Boolean> CHILD = SynchedEntityData.defineId(CivilianBody.class, EntityDataSerializers.BOOLEAN);
@@ -105,7 +105,6 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
     static final RawAnimation IDLE = RawAnimation.begin().thenLoop("idle");
     static final RawAnimation WALK = RawAnimation.begin().thenLoop("walk");
     static final RawAnimation RUN = RawAnimation.begin().thenLoop("run");
-    static final RawAnimation SLEEP = RawAnimation.begin().thenLoop("sleep");
     static final RawAnimation EAT = RawAnimation.begin().thenLoop("eat");
     static final RawAnimation ATTACK = RawAnimation.begin().thenPlay("attack");
     static final RawAnimation CLIMB = RawAnimation.begin().thenLoop("climb");
@@ -318,10 +317,79 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
      * Mãos ocupadas por mais {@code ticks} (quem está fazendo algo chama de novo enquanto faz). Sem isso o corpo
      * fica parado com as mãos livres: a animação de trabalho só toca quando há trabalho de verdade.
      */
-    /** Começou a andar: levanta (ninguém anda na pose de sentado). Chamado a cada tick no servidor. */
+    /**
+     * Começou a andar: levanta (ninguém anda na pose de sentado). Chamado a cada tick no servidor. Também levanta quem
+     * foi empurrado, está na água ou montado, e acorda quem está deitado e precisa sair da cama.
+     */
     void standUpIfWalking() {
-        if (hands() == HANDS_SIT && (getNavigation().isInProgress() || getDeltaMovement().horizontalDistanceSqr() > 0.004))
+        if (hands() == HANDS_SIT && (getNavigation().isInProgress() || getDeltaMovement().horizontalDistanceSqr() > 0.004
+                || isInWater() || isPassenger()))
             releaseHands(HANDS_SIT);
+        wakeIfNeeded();
+    }
+
+    // ------------------------------------------------------------------ dormir na cama (a pose do jogador deitado)
+
+    /**
+     * Deita na cama (a cabeceira em {@code bed}) como o jogador: a pose de dormir do próprio jogo, e as animações de
+     * deitar dos pacotes de modelo (EMF) também valem. Não marca a cama como ocupada (o corpo pode sumir quando o
+     * jogador vai embora, e a cama ficaria "ocupada" para sempre). Falso se não deu: sem cama, cama de outro (alguém
+     * já deitado nela, morador ou jogador).
+     */
+    public boolean lieInBed(net.minecraft.core.BlockPos bed) {
+        if (isSleeping()) return getSleepingPos().filter(bed::equals).isPresent();
+        var st = level().getBlockState(bed);
+        if (!(st.getBlock() instanceof net.minecraft.world.level.block.BedBlock)
+                || st.getValue(net.minecraft.world.level.block.BedBlock.OCCUPIED)) return false;
+        if (!level().getEntitiesOfClass(CivilianBody.class, new net.minecraft.world.phys.AABB(bed).inflate(1.5),
+                b -> b != this && b.getSleepingPos().filter(bed::equals).isPresent()).isEmpty()) return false;
+        if (isPassenger()) stopRiding();
+        getNavigation().stop();
+        net.tslat.smartbrainlib.util.BrainUtils.clearMemory(this, net.minecraft.world.entity.ai.memory.MemoryModuleType.WALK_TARGET);
+        handsTicks = 0;
+        entityData.set(HANDS, (byte) 0);
+        // Deitado com a cabeça no travesseiro, olhando para o pé da cama (como o jogador).
+        float yaw = st.getValue(net.minecraft.world.level.block.BedBlock.FACING).getOpposite().toYRot();
+        setYRot(yaw);
+        yBodyRot = yaw;
+        yHeadRot = yaw;
+        setPose(net.minecraft.world.entity.Pose.SLEEPING);
+        setPos(bed.getX() + 0.5, bed.getY() + 0.6875, bed.getZ() + 0.5);
+        setSleepingPos(bed);
+        setDeltaMovement(net.minecraft.world.phys.Vec3.ZERO);
+        hasImpulse = true;
+        return true;
+    }
+
+    /** Levanta da cama e fica de pé ao lado dela (como o do jogo, mas sem mexer no "ocupada" da cama). */
+    @Override
+    public void stopSleeping() {
+        getSleepingPos().filter(level()::hasChunkAt).ifPresent(bed -> {
+            var st = level().getBlockState(bed);
+            if (st.getBlock() instanceof net.minecraft.world.level.block.BedBlock) {
+                net.minecraft.world.phys.Vec3 up = net.minecraft.world.level.block.BedBlock.findStandUpPosition(getType(), level(), bed,
+                        st.getValue(net.minecraft.world.level.block.BedBlock.FACING), getYRot())
+                        .orElseGet(() -> net.minecraft.world.phys.Vec3.atBottomCenterOf(bed.above()));
+                setPos(up.x, up.y, up.z);
+            }
+        });
+        setPose(net.minecraft.world.entity.Pose.STANDING);
+        clearSleepingPos();
+    }
+
+    /** Deitado, a cabeça não segue quem passa (ficava girando no travesseiro). */
+    @Override
+    public int getHeadRotSpeed() {
+        return isSleeping() ? 0 : super.getHeadRotSpeed();
+    }
+
+    /** Acorda quando não é mais hora de dormir ou quando algo o tira da cama (luta, caminho, fuga, posto, água). */
+    private void wakeIfNeeded() {
+        if (!isSleeping() || level().isClientSide) return;
+        if (activity().orElse(null) != Activity.SLEEP || getTarget() != null || onDuty() || isPassenger() || isInWater()
+                || getNavigation().isInProgress()
+                || net.tslat.smartbrainlib.util.BrainUtils.hasMemory(this, net.minecraft.world.entity.ai.memory.MemoryModuleType.WALK_TARGET))
+            stopSleeping();
     }
 
     public void busyHands(byte kind, int ticks) {
@@ -859,10 +927,14 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
             if (child != isChild()) entityData.set(CHILD, child);
         }
         if (dutyPost != null) {
+            wakeIfNeeded();
             tickDuty();
             return;
         }
         tickBrain(this);
+        // O cérebro pode ter mandado andar agora (fuga, caminho novo): levanta antes de o corpo se mexer neste tick
+        // (ninguém anda sentado nem desliza deitado).
+        standUpIfWalking();
     }
 
     // ------------------------------------------------------------------ posto (tripulação de nave)
@@ -1246,16 +1318,17 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
     public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
         controllers.add(new AnimationController<>(this, "main", 5, state -> {
             if (onRope()) return state.setAndContinue(CLIMB);
-            // Sentado no banco (ou no chão perto do fogo): come sentado também.
+            // Dorme só deitado numa cama de verdade: o corpo inteiro deita (como o jogador), com a pose parada. A animação
+            // "sleep" (cochilar sentado no chão) não é mais usada: qualquer parada de noite virava "sentar no chão".
+            if (isSleeping()) return state.setAndContinue(IDLE);
+            // Sentado no banco: come sentado também.
             if (hands() == HANDS_SIT && !state.isMoving()) return state.setAndContinue(isEating() ? SIT_EAT : SIT);
             if (isEating()) return state.setAndContinue(EAT);
             // No timão a nave carrega o capitão (o corpo "anda" com ela): a pose de segurar vem antes da de andar.
             if (hands() == HANDS_HELM) return state.setAndContinue(HELM);
-            Activity a = activity().orElse(null);
             if (state.isMoving()) {
                 return state.setAndContinue(getDeltaMovement().horizontalDistanceSqr() > 0.012 ? RUN : WALK);
             }
-            if (a == Activity.SLEEP) return state.setAndContinue(SLEEP);
             if (hands() == HANDS_TALK) return state.setAndContinue(TALK);
             // Nada de martelar no ar: a única pose de trabalho em laço é girar uma manivela que está girando.
             if (hands() == HANDS_CRANK) return state.setAndContinue(CRANK);
