@@ -346,6 +346,32 @@ class ConstructionTest {
         assertEquals(0, w.makeRoom(s, 0), "com espaço, não joga mais nada fora");
     }
 
+    /**
+     * Depósito cheio de pilhas pequenas (galhos, terra, troncos de outra madeira) e a casa sem tronco: o galho vira
+     * tronco ao entrar, e a vila joga fora pilhas inteiras do que ninguém pede até o tronco caber (teste no pack,
+     * 2026-12-17: Vau das Pedras parada com 27/27 pilhas).
+     */
+    @Test
+    void aStockpileFullOfSmallStacksMakesRoomForTheHouseLogs() {
+        WorldSim w = world(24, hut(2));
+        var gs = new java.util.ArrayList<>(w.gatherables());
+        gs.replaceAll(g -> g.item().equals(LOG) ? g.withBlocks(List.of("dtx:oak_branch")) : g);
+        w.setGatherables(gs);
+        Settlement s = village(w, FOREST_BEACH);
+        w.stockIn(s, Key.of("dtx", "oak_branch"), 5, dev.aetherfall.lwe.sim.economy.StockReason.GATHERED, 0);
+        assertEquals(0, s.stockpile().count(Key.of("dtx", "oak_branch")), "galho entra como tronco");
+        assertEquals(5, s.stockpile().count(LOG));
+        s.stockpile().remove(LOG, 5);
+        assertTrue(w.planBuilding(s, 0, new java.util.SplittableRandom(1)).isPresent(), w.nextBuildingStatus(s));
+        for (int i = 0; s.stockpile().usedSlots() < s.stockpile().slots(); i++)
+            s.stockpile().add(Key.of("dtx", "junk" + i + "_branch"), 3);
+        assertEquals(0, s.stockpile().room(LOG), "cheio: não cabe tronco");
+        assertTrue(w.makeRoom(s, 0) > 0, "jogou pilhas fora");
+        assertTrue(s.stockpile().room(LOG) > 0, "agora cabe tronco");
+        assertTrue(s.stockpile().slots() - s.stockpile().usedSlots() > WorldSim.MIN_FREE_SLOTS, "a coleta volta a andar");
+        assertTrue(s.stockpile().count(BREAD) > 0, "comida não sai");
+    }
+
     @Test
     void aBuildingWithNoGoodLotIsUndoneAndItsMaterialComesBack() {
         WorldSim w = world(29, hut(2));

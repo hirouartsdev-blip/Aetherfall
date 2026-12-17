@@ -667,6 +667,7 @@ public final class WorldSim {
 
     /** Guarda no estoque do assentamento e lança no livro. Devolve quanto coube. */
     public int stockIn(Settlement s, Key item, int amount, StockReason reason, long now) {
+        item = aliases.getOrDefault(item, item);
         int in = s.stockpile().add(item, amount);
         s.ledger().record(now, item, in, reason);
         return in;
@@ -724,7 +725,26 @@ public final class WorldSim {
     public List<GatherDef> gatherables() { return gatherables; }
     public dev.aetherfall.lwe.sim.build.Blueprints blueprints() { return blueprints; }
     public void setBlueprints(dev.aetherfall.lwe.sim.build.Blueprints b) { this.blueprints = b; economies.clear(); }
-    public void setGatherables(List<GatherDef> g) { this.gatherables = List.copyOf(g); economies.clear(); }
+    public void setGatherables(List<GatherDef> g) {
+        this.gatherables = List.copyOf(g);
+        economies.clear();
+        Map<Key, Key> a = new HashMap<>();
+        for (GatherDef d : gatherables) {
+            if (d.food()) continue;
+            for (String b : d.blocks()) {
+                if (!b.endsWith("_branch") || b.startsWith("#") || !b.contains(":")) continue;
+                Key k = Key.parse(b);
+                if (!k.equals(d.item())) a.putIfAbsent(k, d.item());
+            }
+        }
+        aliases = Map.copyOf(a);
+    }
+
+    /**
+     * Galho do Dynamic Trees que chega ao estoque vira o tronco dele (cada galho ocupava uma pilha à toa: teste no
+     * pack, 2026-12-17, Vau das Pedras com 27/27 pilhas e a casa parada sem lugar para o tronco de lariço).
+     */
+    private Map<Key, Key> aliases = Map.of();
     public EconomyConfig economyConfig() { return economyConfig; }
     public void setEconomyConfig(EconomyConfig c) { this.economyConfig = c; economies.clear(); }
 
@@ -860,6 +880,14 @@ public final class WorldSim {
      */
     public int makeRoom(Settlement s, long now) {
         var inv = s.stockpile();
+        // Galho guardado de antes vira tronco (junta com a pilha do tronco).
+        for (Key k : new ArrayList<>(inv.items())) {
+            Key to = aliases.get(k);
+            if (to == null) continue;
+            int n = stockOut(s, k, inv.count(k), StockReason.CRAFTED, now);
+            int in = stockIn(s, to, n, StockReason.CRAFTED, now);
+            if (in < n) stockIn(s, k, n - in, StockReason.RETURNED, now);
+        }
         if (inv.usedSlots() < inv.slots() - 2) return 0;
         Map<Key, Integer> keep = new HashMap<>(demandOf(s));
         int freed = 0;
@@ -872,8 +900,26 @@ public final class WorldSim {
             if (over <= 0) continue;
             freed += stockOut(s, k, over, StockReason.DISCARDED, now);
         }
+        // Ainda cheio de pilhas pequenas e a obra pede um material que nem tem lugar: joga fora pilhas inteiras do que
+        // ninguém pede (terra, areia, troncos de outra madeira...), das menores para as maiores, até a coleta voltar.
+        boolean needsSlot = keep.entrySet().stream().anyMatch(e -> e.getValue() > 0 && inv.count(e.getKey()) == 0);
+        if (needsSlot && inv.slots() - inv.usedSlots() <= MIN_FREE_SLOTS) {
+            List<Key> small = new ArrayList<>(inv.items());
+            small.sort(Comparator.comparingInt((Key k) -> inv.count(k)).thenComparing(Key::toString));
+            for (Key k : small) {
+                if (inv.slots() - inv.usedSlots() > MIN_FREE_SLOTS) break;
+                if (keep.getOrDefault(k, 0) > 0) continue;
+                GatherDef g = gatherables.stream().filter(x -> x.item().equals(k)).findFirst().orElse(null);
+                boolean branch = k.path().endsWith("_branch");
+                if ((g == null || g.food()) && !branch) continue;
+                freed += stockOut(s, k, inv.count(k), StockReason.DISCARDED, now);
+            }
+        }
         return freed;
     }
+
+    /** Pilhas livres que a coleta precisa (as últimas ficam para colheita e abate) mais uma para o material novo. */
+    public static final int MIN_FREE_SLOTS = 5;
 
     /** Dias sem avançar (nem receber material) antes de uma obra usável ir para o fim da fila. */
     public static final int PARK_AFTER_DAYS = 2;
