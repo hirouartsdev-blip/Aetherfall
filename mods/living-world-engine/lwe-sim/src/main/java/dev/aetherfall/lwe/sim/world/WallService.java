@@ -46,7 +46,7 @@ public final class WallService {
     /** Construções prontas antes do primeiro muro (o mínimo; depois disso a vila decide). */
     public static final int MIN_BUILDINGS = 5;
     /** Folga entre as casas e o muro, e quanto os vãos são fechados. */
-    public static final int MARGIN = 8, CLOSE = 12, PLAZA = 8;
+    public static final int MARGIN = 6, CLOSE = 14, PLAZA = 6;
     /** Blocos estimados por coluna de muro e por torre. */
     static final int PER_COLUMN = 8, PER_TOWER = 110, TOWER_EVERY = 45;
     /** Blocos por dia de cada construtor (até 3): livre e com casa em obra. */
@@ -130,7 +130,7 @@ public final class WallService {
         List<int[]> sizes = SettlementPlanner.futureSizes(s, sim.blueprints(), alive, species, agenda,
                 new SplittableRandom(s.id().getLeastSignificantBits()));
         List<WallOutline.Rect> all = new ArrayList<>(rects);
-        all.addAll(WallOutline.futureLots(rects, c[0], c[1], sizes, 3));
+        all.addAll(WallOutline.futureLots(rects, c[0], c[1], sizes.subList(0, Math.min(3, sizes.size())), 2));
         var r = WallOutline.of(all, c[0], c[1], PLAZA, MARGIN, CLOSE);
         List<Long> loop = new ArrayList<>(r.loop().size());
         for (int[] p : r.loop()) loop.add(WallWork.cell(p[0], p[1]));

@@ -82,6 +82,16 @@ public final class WallOutline {
         boolean[] round = morph(morph(g, W, D, close, false), W, D, close + 2, true);
         for (int i = 0; i < g.length; i++) g[i] |= round[i];
         g = fillHoles(g, W, D);
+        // 5. Borda lisa (pedido do dono, 2026-12-16: a linha tem que ser uma curva só, sem recortes nem "braços"): cada
+        //    célula fica dentro se a maioria do disco de raio 4 em volta dela está dentro. Duas passadas.
+        boolean[] must = new boolean[W * D];
+        for (Rect r : rects) for (int x = r.x - 3; x < r.x + r.w + 3; x++) for (int z = r.z - 3; z < r.z + r.d + 3; z++) {
+            int ix = x - ox, iz = z - oz;
+            if (ix >= 0 && iz >= 0 && ix < W && iz < D) must[ix * D + iz] = true;
+        }
+        for (int pass = 0; pass < 2; pass++) g = majority(g, W, D, 4, must);
+        g = keepComponent(g, W, D, cx - ox, cz - oz);
+        g = fillHoles(g, W, D);
         List<int[]> loop = trace(g, W, D, ox, oz);
         Set<Long> inside = new HashSet<>();
         for (int x = 0; x < W; x++) for (int z = 0; z < D; z++) if (g[x * D + z]) inside.add(key(x + ox, z + oz));
@@ -149,6 +159,23 @@ public final class WallOutline {
             if (!outside.contains(k)) in.add(k);
         }
         return in;
+    }
+
+    private static boolean[] majority(boolean[] g, int W, int D, int r, boolean[] must) {
+        boolean[] out = new boolean[W * D];
+        for (int x = 0; x < W; x++) for (int z = 0; z < D; z++) {
+            int in = 0, all = 0;
+            for (int dx = -r; dx <= r; dx++) for (int dz = -r; dz <= r; dz++) {
+                if (dx * dx + dz * dz > r * r) continue;
+                all++;
+                int nx = x + dx, nz = z + dz;
+                if (nx >= 0 && nz >= 0 && nx < W && nz < D && g[nx * D + nz]) in++;
+            }
+            out[x * D + z] = in * 2 > all;
+        }
+        // Nunca tira de dentro uma célula que já era construção (as casas ficam sempre dentro): só a borda muda.
+        for (int i = 0; i < out.length; i++) out[i] |= must[i];
+        return out;
     }
 
     private static boolean[] morph(boolean[] g, int W, int D, int r, boolean dilate) {

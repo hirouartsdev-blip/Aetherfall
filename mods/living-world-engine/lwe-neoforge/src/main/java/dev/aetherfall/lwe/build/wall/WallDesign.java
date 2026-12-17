@@ -225,15 +225,24 @@ public final class WallDesign {
         this.wallCells = wallCells;
         int[] base = new int[n], walk = new int[n];
         for (int i = 0; i < n; i++) base[i] = ground.at(ring.get(i).x, ring.get(i).z);
-        // Passarela no máximo um degrau entre vizinhos, sempre pelo menos WALK acima do chão. A Goblin varia (torta).
-        for (int i = 0; i < n; i++) walk[i] = base[i] + WALK + (style == Style.GOBLIN ? random.nextInt(2) : 0);
-        for (int pass = 0; pass < 3; pass++) {
-            for (int i = 0; i < 2 * n; i++) { int a = i % n, b = (i + 1) % n; walk[b] = Math.max(walk[b], walk[a] - 1); }
-            for (int i = 2 * n; i > 0; i--) { int a = i % n, b = (i - 1 + n) % n; walk[b] = Math.max(walk[b], walk[a] - 1); }
+        // Altura que acompanha o relevo (pedido do dono, 2026-12-16: "não tá descendo e subindo acompanhando o relevo"):
+        // o corredor fica WALK acima do chão médio das 5 colunas em volta, sobe e desce com o morro, e entre vizinhos o
+        // degrau é de no máximo 1 (vira degrau de escada no corredor). Nunca menos de 3 acima do chão da própria coluna.
+        for (int i = 0; i < n; i++) {
+            int sum = 0;
+            for (int k = -2; k <= 2; k++) sum += base[(i + k + n) % n];
+            walk[i] = Math.round(sum / 5f) + WALK + (style == Style.GOBLIN ? random.nextInt(2) : 0);
         }
-        // Morro íngreme: o muro acompanha o chão (no máximo 2 acima da altura normal), em vez de virar um paredão de 15
-        // blocos para manter a passarela nivelada (amostra de Trigal, 2026-12-16). Ali a passarela tem degraus maiores.
-        for (int i = 0; i < n; i++) walk[i] = Math.min(walk[i], base[i] + WALK + 2);
+        for (int pass = 0; pass < 8; pass++) {
+            boolean changed = false;
+            for (int i = 0; i < n; i++) {
+                int a = i, b = (i + 1) % n;
+                if (walk[b] - walk[a] > 1) { walk[b]--; walk[a]++; changed = true; }
+                else if (walk[a] - walk[b] > 1) { walk[a]--; walk[b]++; changed = true; }
+            }
+            if (!changed) break;
+        }
+        for (int i = 0; i < n; i++) walk[i] = Math.max(walk[i], base[i] + 3);
 
         List<DefenseSite.FiringSpot> firing = new ArrayList<>();
         List<DefenseSite.Stairs> stairs = new ArrayList<>();
@@ -288,18 +297,30 @@ public final class WallDesign {
     /** Uma coluna do muro: troncos (ou pedra) do chão até a altura do peito na passarela, com a passarela por dentro. */
     private void column(Col c, int i, int base, int walk, List<DefenseSite.FiringSpot> firing) {
         Direction in = c.out.getOpposite();
-        boolean loophole = i % 3 == 1;                  // abertura para atirar
-        boolean post = i % 4 == 0;                      // poste mais alto
+        boolean loophole = i % 3 == 1;                  // abertura para atirar (o parapeito fica na altura do corredor)
+        boolean post = i % 3 == 0;                      // poste escuro saindo para fora
         int top = loophole ? walk : walk + 1;
         if (style == Style.GOBLIN) top += random.nextInt(3) - 1;
         for (int y = base + 1; y <= top; y++) put(c.x, y, c.z, wallBlock(y, base, c), y == base + 1 ? Role.FOUNDATION : Role.WALL);
         // Alicerce: onde o chão afunda sob a parede, pedra até 4 blocos abaixo (nada pendurado).
         for (int y = base; y > base - 4 && y >= walk - 12; y--) if (ground.at(c.x, c.z) < y) put(c.x, y, c.z, foundation(), Role.FOUNDATION);
-        // Topo: ponta, ameia ou lanterna.
-        if (!loophole) cap(c, top, post);
+        if (!loophole) cap(c, top, i % 6 == 0);
+        // Poste de fora (contraforte): 1 bloco para fora, do chão até acima do parapeito, com ponta ou lanterna.
+        if (post && style != Style.STONE) {
+            int ox = c.x + c.out.getStepX(), oz = c.z + c.out.getStepZ();
+            int g = ground.at(ox, oz);
+            for (int y = g + 1; y <= walk + 2; y++) put(ox, y, oz, post(), Role.WALL);
+            put(ox, walk + 3, oz, i % 6 == 0 ? Blocks.LANTERN.defaultBlockState() : style == Style.GOBLIN ? Blocks.BONE_BLOCK.defaultBlockState()
+                    : style == Style.PILLAGER ? dripUp() : support(), Role.DECOR);
+        } else if (post) {
+            // Pedra: contraforte de pedra mais largo embaixo, com tocha.
+            int ox = c.x + c.out.getStepX(), oz = c.z + c.out.getStepZ();
+            int g = ground.at(ox, oz);
+            for (int y = g + 1; y <= walk - 1; y++) put(ox, y, oz, y < g + 3 ? Blocks.COBBLESTONE.defaultBlockState() : stoneBrick(), Role.WALL);
+            put(ox, walk, oz, Blocks.STONE_BRICK_STAIRS.defaultBlockState().setValue(StairBlock.FACING, in), Role.WALL);
+        }
         int ix = c.x + in.getStepX(), iz = c.z + in.getStepZ();
-        // Lado de fora: tocha a cada 8 colunas (pedra: lanterna no muro).
-        if (i % 8 == 4 && style != Style.GOBLIN) {
+        if (i % 6 == 3 && style != Style.GOBLIN) {
             put(c.x + c.out.getStepX(), walk - 1, c.z + c.out.getStepZ(),
                     Blocks.WALL_TORCH.defaultBlockState().setValue(WallTorchBlock.FACING, c.out), Role.DECOR);
         }
@@ -308,33 +329,89 @@ public final class WallDesign {
     }
 
     private Inside inside = (x, z) -> true;
+    private java.util.Set<Long> bandCells = java.util.Set.of(), innerCells = java.util.Set.of();
     private java.util.Set<Long> wallCells = java.util.Set.of();
 
     /**
-     * Passarela por dentro: toda célula de dentro encostada (lado a lado) no muro, na altura da coluna de muro vizinha
-     * mais alta. Nas curvas ela acompanha a linha torta sem buraco. Escoras de 3 em 3.
+     * Muro grosso de 3 (pedido do dono, 2026-12-16: "tem que ter um corredor no meio para os arqueiros"): a face de fora
+     * (a linha), o miolo cheio com o corredor de tábuas em cima e, por dentro, uma camada cheia com corrimão de cerca.
+     * O corredor sobe e desce com o muro: onde o vizinho está 1 acima, o piso vira degrau de escada. No vão do portão o
+     * miolo e a camada de dentro não descem até o chão (é ponte sobre a passagem).
      */
     private void walkwayBand(List<Col> ring, int[] walk, int gate) {
         int n = ring.size();
+        java.util.Set<Long> gateCells = new java.util.HashSet<>();
+        if (gate >= 0) for (int k = -GATE_WIDTH / 2 - 1; k <= GATE_WIDTH / 2 + 1; k++) {
+            Col g = ring.get((gate + k + n) % n);
+            gateCells.add(BlockPos.asLong(g.x, 0, g.z));
+        }
         Map<Long, Integer> band = new LinkedHashMap<>();
+        java.util.Set<Long> overGate = new java.util.HashSet<>();
         for (int i = 0; i < n; i++) {
             Col c = ring.get(i);
+            boolean g = gateCells.contains(BlockPos.asLong(c.x, 0, c.z));
             for (Direction d : Direction.Plane.HORIZONTAL) {
                 int x = c.x + d.getStepX(), z = c.z + d.getStepZ();
                 long k = BlockPos.asLong(x, 0, z);
                 if (!inside.at(x, z) || wallCells.contains(k)) continue;
                 band.merge(k, walk[i], Math::max);
+                if (g) overGate.add(k);
             }
         }
-        int k = 0;
+        // Camada de dentro: vizinha do corredor, dentro, fora do muro e do corredor.
+        Map<Long, Integer> inner = new LinkedHashMap<>();
+        java.util.Set<Long> innerGate = new java.util.HashSet<>();
+        for (Map.Entry<Long, Integer> e : band.entrySet()) {
+            int x = BlockPos.getX(e.getKey()), z = BlockPos.getZ(e.getKey());
+            for (Direction d : Direction.Plane.HORIZONTAL) {
+                int nx = x + d.getStepX(), nz = z + d.getStepZ();
+                long k = BlockPos.asLong(nx, 0, nz);
+                if (!inside.at(nx, nz) || wallCells.contains(k) || band.containsKey(k)) continue;
+                inner.merge(k, e.getValue(), Math::max);
+                if (overGate.contains(e.getKey())) innerGate.add(k);
+            }
+        }
+        bandCells = new java.util.HashSet<>(band.keySet());
+        innerCells = new java.util.HashSet<>(inner.keySet());
         for (Map.Entry<Long, Integer> e : band.entrySet()) {
             int x = BlockPos.getX(e.getKey()), z = BlockPos.getZ(e.getKey()), w = e.getValue();
-            put(x, w - 1, z, walkway(), Role.WALKWAY);
-            if (k++ % 3 == 0) {
-                int g = ground.at(x, z);
-                for (int y = g + 1; y < w - 1; y++) put(x, y, z, support(), Role.WALKWAY);
+            int g = ground.at(x, z);
+            boolean bridge = overGate.contains(e.getKey());
+            if (!bridge) for (int y = g + 1; y < w - 1; y++) put(x, y, z, core(y, g), Role.WALL);
+            // Piso do corredor; degrau de escada onde o vizinho do corredor está 1 acima.
+            BlockState floor = walkway();
+            for (Direction d : Direction.Plane.HORIZONTAL) {
+                Integer nw = band.get(BlockPos.asLong(x + d.getStepX(), 0, z + d.getStepZ()));
+                if (nw != null && nw == w + 1) { floor = stairsOf(d); break; }
             }
+            put(x, w - 1, z, floor, Role.WALKWAY);
         }
+        for (Map.Entry<Long, Integer> e : inner.entrySet()) {
+            int x = BlockPos.getX(e.getKey()), z = BlockPos.getZ(e.getKey()), w = e.getValue();
+            int g = ground.at(x, z);
+            if (innerGate.contains(e.getKey())) continue; // passagem do portão livre
+            for (int y = g + 1; y < w; y++) put(x, y, z, y == w - 1 ? beamOf() : core(y, g), Role.WALL);
+            put(x, w, z, support(), Role.WALKWAY); // corrimão
+        }
+    }
+
+    /** Miolo do muro: a vista de dentro (troncos ou pedra). */
+    private BlockState core(int y, int g) {
+        return switch (style) {
+            case STONE -> y <= g + 1 ? Blocks.COBBLESTONE.defaultBlockState() : stoneBrick();
+            case PILLAGER -> Blocks.DARK_OAK_PLANKS.defaultBlockState();
+            case GOBLIN -> random.nextInt(3) == 0 ? Blocks.MUD_BRICKS.defaultBlockState() : Blocks.OAK_PLANKS.defaultBlockState();
+            default -> Blocks.SPRUCE_PLANKS.defaultBlockState();
+        };
+    }
+
+    /** Viga deitada no alto da camada de dentro. */
+    private BlockState beamOf() {
+        return switch (style) {
+            case PILLAGER -> Blocks.DARK_OAK_LOG.defaultBlockState();
+            case STONE -> Blocks.SPRUCE_LOG.defaultBlockState();
+            default -> Blocks.SPRUCE_LOG.defaultBlockState();
+        };
     }
 
     private void cap(Col c, int top, boolean post) {
@@ -563,14 +640,14 @@ public final class WallDesign {
         if (c.corner) return java.util.Optional.empty();
         Direction in = c.out.getOpposite();
         Direction run = dir > 0 ? c.along.getOpposite() : c.along; // desce para longe do ponto de chegada
+        // Patamar: a camada de dentro (2 para dentro) perde o corrimão ali; os degraus descem na fileira seguinte (3).
         int lx = c.x + in.getStepX() * 2, lz = c.z + in.getStepZ() * 2;
+        int sx = c.x + in.getStepX() * 3, sz = c.z + in.getStepZ() * 3;
         int top = walk[at] - 1;
-        // Primeiro confere o caminho todo (dentro, fora do muro, da passarela e das casas); só então põe os blocos.
         List<int[]> steps = new ArrayList<>();
         BlockPos bottom = null;
-        if (!usable(lx, lz)) return java.util.Optional.empty();
-        for (int k = 1; k < 12; k++) {
-            int x = lx + run.getStepX() * k, z = lz + run.getStepZ() * k, y = top - k;
+        for (int k = 0; k < 12; k++) {
+            int x = sx + run.getStepX() * k, z = sz + run.getStepZ() * k, y = top - 1 - k;
             if (!usable(x, z)) return java.util.Optional.empty();
             int g = ground.at(x, z);
             if (y <= g) { bottom = new BlockPos(x, g + 1, z); break; }
@@ -578,9 +655,11 @@ public final class WallDesign {
             bottom = new BlockPos(x, y + 1, z);
         }
         if (bottom == null) return java.util.Optional.empty();
-        put(lx, top, lz, walkway(), Role.STAIRS); // patamar ao lado da passarela
+        put(lx, top, lz, walkway(), Role.STAIRS);
+        put(lx, top + 1, lz, Blocks.AIR.defaultBlockState(), Role.STAIRS); // abre o corrimão
+        Direction up = steps.isEmpty() ? in.getOpposite() : run.getOpposite();
         for (int[] st : steps) {
-            put(st[0], st[1], st[2], stairsOf(run.getOpposite()), Role.STAIRS);
+            put(st[0], st[1], st[2], stairsOf(up), Role.STAIRS);
             for (int f = st[3] + 1; f < st[1]; f++) put(st[0], f, st[2], f == st[1] - 1 ? walkway() : support(), Role.STAIRS);
         }
         return java.util.Optional.of(new DefenseSite.Stairs(bottom, new BlockPos(lx, top + 1, lz)));
@@ -589,7 +668,7 @@ public final class WallDesign {
     /** Coluna onde se pode pôr escada: dentro, fora do muro e da passarela, sem casa nem a área livre do portão. */
     private boolean usable(int x, int z) {
         long k = BlockPos.asLong(x, 0, z);
-        if (!inside.at(x, z) || wallCells.contains(k)) return false;
+        if (!inside.at(x, z) || wallCells.contains(k) || bandCells.contains(k) || innerCells.contains(k)) return false;
         for (Direction d : Direction.Plane.HORIZONTAL) if (wallCells.contains(BlockPos.asLong(x + d.getStepX(), 0, z + d.getStepZ()))) return false;
         return free.test(x, z);
     }
