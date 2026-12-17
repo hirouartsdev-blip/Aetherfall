@@ -30,6 +30,7 @@ public final class AdventureScheduler {
 
     static {
         DungeonRaid.addResultListener(o -> {
+            // Limpa, tapada ou sem caminho: não volta lá. Recuou ou faltou material: tenta de novo outro dia.
             if (o.result() != DungeonRaid.Result.RETREATED && o.result() != DungeonRaid.Result.FAILED_NO_MATERIAL) DONE.add(o.targetId());
         });
     }

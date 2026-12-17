@@ -50,7 +50,46 @@ public final class DungeonFinder {
                     out.add(new DungeonRaid.Target(key, settlement, level.dimension(), box, spawners(level, box), List.of(entrance(level, start))));
                 }
             }
+        // Também pelos spawners: grupo de gaiolas de monstro (masmorra comum, colocada por comando, ou de mod que não
+        // registra a estrutura) que não está dentro de nenhuma já achada.
+        out.addAll(spawnerClusters(level, settlement, center, radius, out));
         out.sort(java.util.Comparator.comparingDouble(t -> t.bounds().getCenter().distSqr(center)));
+        return out;
+    }
+
+    /** Grupos de spawners a até 24 blocos um do outro, nos pedaços carregados; a caixa cobre o grupo com folga. */
+    static List<DungeonRaid.Target> spawnerClusters(ServerLevel level, UUID settlement, BlockPos center, int radius, List<DungeonRaid.Target> known) {
+        List<BlockPos> all = new ArrayList<>();
+        int r = radius >> 4;
+        for (int cx = (center.getX() >> 4) - r; cx <= (center.getX() >> 4) + r; cx++)
+            for (int cz = (center.getZ() >> 4) - r; cz <= (center.getZ() >> 4) + r; cz++) {
+                if (!level.hasChunk(cx, cz)) continue;
+                for (BlockEntity be : level.getChunk(cx, cz).getBlockEntities().values())
+                    if (be instanceof SpawnerBlockEntity) {
+                        BlockPos p = be.getBlockPos().immutable();
+                        if (known.stream().noneMatch(t -> t.bounds().isInside(p))) all.add(p);
+                    }
+            }
+        List<DungeonRaid.Target> out = new ArrayList<>();
+        while (!all.isEmpty()) {
+            List<BlockPos> group = new ArrayList<>();
+            group.add(all.remove(0));
+            for (int i = 0; i < group.size(); i++) {
+                BlockPos g = group.get(i);
+                for (var it = all.iterator(); it.hasNext(); ) {
+                    BlockPos q = it.next();
+                    if (q.distSqr(g) <= 24 * 24) {
+                        group.add(q);
+                        it.remove();
+                    }
+                }
+            }
+            BoundingBox box = BoundingBox.encapsulatingPositions(group).orElseThrow().inflatedBy(12, 6, 12);
+            BlockPos c = box.getCenter();
+            int y = level.hasChunkAt(c) ? level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, c.getX(), c.getZ()) : c.getY();
+            String key = "spawners@" + c.getX() + "," + c.getY() + "," + c.getZ();
+            out.add(new DungeonRaid.Target(key, settlement, level.dimension(), box, group, List.of(new BlockPos(c.getX(), y, c.getZ()))));
+        }
         return out;
     }
 

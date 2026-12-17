@@ -57,7 +57,8 @@ public final class DungeonRaid {
         }
     }
 
-    public enum Result { SEALED, CLEARED, LOOTED, FAILED_NO_MATERIAL, RETREATED }
+    /** UNREACHABLE: não achou caminho até nada lá dentro (andar fundo demais, sem escada que o jogo enxergue). */
+    public enum Result { SEALED, CLEARED, LOOTED, FAILED_NO_MATERIAL, RETREATED, UNREACHABLE }
 
     /**
      * Resultado de uma incursão (para a vila atualizar o registro dela). {@code loot}: o que voltou para a vila (já
@@ -88,6 +89,8 @@ public final class DungeonRaid {
         /** Aventura: baús que faltam abrir, o baú aberto agora e a mochila do grupo. */
         @Nullable List<BlockPos> chests;
         int openTicks;
+        /** Quantas coisas (baú, spawner, entrada) o grupo alcançou de verdade. */
+        int reached;
         final List<net.minecraft.world.item.ItemStack> bag = new ArrayList<>();
 
         Raid(Target t, Mode mode, long now) {
@@ -136,6 +139,12 @@ public final class DungeonRaid {
         return total;
     }
 
+    /** O corpo já está numa incursão. */
+    static boolean inRaid(UUID body) {
+        for (Raid r : RAIDS.values()) if (r.squad.contains(body)) return true;
+        return false;
+    }
+
     /** A incursão está em andamento. */
     public static boolean active(String targetId) {
         return RAIDS.containsKey(targetId);
@@ -152,13 +161,15 @@ public final class DungeonRaid {
     /** {@code withBodies}: vai com os corpos mesmo sem jogador perto (testes e encenação). */
     public static boolean request(ServerLevel level, Target t, Mode mode, boolean withBodies) {
         if (RAIDS.containsKey(t.id()) || !t.dimension().equals(level.dimension())) return false;
+        // Uma incursão por vila de cada vez (o mesmo soldado não vai a duas masmorras).
+        if (RAIDS.values().stream().anyMatch(o -> o.t.settlement().equals(t.settlement()))) return false;
         long now = level.getGameTime();
         BlockPos first = t.entrances().isEmpty() ? t.bounds().getCenter() : t.entrances().get(0);
         boolean watched = level.hasChunkAt(first) && level.getNearestPlayer(first.getX(), first.getY(), first.getZ(), 96, false) != null;
         Raid r = new Raid(t, mode, now);
         if (!watched && !withBodies) return resolveInNumbers(level, r);
         List<CivilianBody> squad = level.getEntitiesOfClass(CivilianBody.class, new AABB(first).inflate(LOOK * 2, 24, LOOK * 2),
-                        b -> b.isAlive() && b.isFighter() && !b.isLookout() && !b.retreating()
+                        b -> b.isAlive() && b.isFighter() && !b.isLookout() && !b.retreating() && !inRaid(b.getUUID())
                                 && b.persona().flatMap(Persona::home).map(t.settlement()::equals).orElse(false)).stream()
                 .sorted(Comparator.comparingDouble(b -> b.distanceToSqr(Vec3.atCenterOf(first))))
                 .limit(RaidRules.MAX_SQUAD).toList();
@@ -246,6 +257,7 @@ public final class DungeonRaid {
         }
         r.sealQueue.remove(0);
         r.lastBlock = now;
+        r.reached++;
         level.setBlockAndUpdate(p, block);
         worker.getLookControl().setLookAt(Vec3.atCenterOf(p));
         worker.swing(InteractionHand.MAIN_HAND);
@@ -287,6 +299,7 @@ public final class DungeonRaid {
         if (r.progress < RaidRules.SPAWNER_BREAK_TICKS) return;
         level.destroyBlockProgress(worker.getId(), sp, -1);
         level.destroyBlock(sp, false, worker);
+        r.reached++;
         torch(level, r.t.settlement(), stand);
         LivingWorld.LOG.info("Living World: {} quebrou um spawner em {}", worker.getName().getString(), sp.toShortString());
         r.step++;
@@ -391,12 +404,17 @@ public final class DungeonRaid {
             r.bag.addAll(left);
         }
         Treasure.lid(level, c, false);
+        r.reached++;
         LivingWorld.LOG.info("Living World: {} abriu um baú em {} ({} itens)", worker.getName().getString(), c.toShortString(), found.size());
         r.chests.remove(0);
         r.openTicks = 0;
     }
 
     static void finish(ServerLevel level, Raid r, List<CivilianBody> squad, Result result) {
+        // "Deu certo" sem ter alcançado nada (tudo pulado por falta de caminho): não é sucesso.
+        if ((result == Result.LOOTED || result == Result.CLEARED || result == Result.SEALED) && r.reached == 0
+                && !(r.t.spawners().isEmpty() && r.mode != Mode.SEAL && r.chests != null && r.chests.isEmpty() && r.lastChest == null))
+            result = Result.UNREACHABLE;
         RAIDS.remove(r.t.id());
         for (CivilianBody b : squad) b.setDuty(null, null); // volta para a rotina (que leva para casa)
         LivingWorld.LOG.info("Living World: incursão em {} terminou: {}", r.t.id(), result);
