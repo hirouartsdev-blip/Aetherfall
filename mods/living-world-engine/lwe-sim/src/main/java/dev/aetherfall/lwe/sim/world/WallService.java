@@ -29,7 +29,8 @@ import java.util.UUID;
  * Muralhas das vilas, nos números (pedido do dono, 2026-12-16).
  *
  * <ul>
- *   <li><b>Quando começa:</b> no mínimo com 5 construções prontas. Daí em diante, a cada dia há uma chance que cresce
+ *   <li><b>Quando começa:</b> no mínimo com 5 casas, 15 moradores, uma plantação e um criadouro prontos (2026-12-17).
+ *   O primeiro muro é pequeno, colado nas casas; com 25 moradores vira a paliçada com corredor, num anel maior. Daí em diante, a cada dia há uma chance que cresce
  *   com o perigo (ataques registrados na crônica nos últimos 7 dias, vilas hostis até 600 blocos) e com o rumo do líder
  *   (guerreiro cedo, construtor mais tarde).</li>
  *   <li><b>Por onde passa:</b> em volta das construções, torta e larga ({@link WallOutline}), com espaço reservado para
@@ -43,10 +44,17 @@ import java.util.UUID;
  * </ul>
  */
 public final class WallService {
-    /** Construções prontas antes do primeiro muro (o mínimo; depois disso a vila decide). */
-    public static final int MIN_BUILDINGS = 5;
-    /** Moradores antes do primeiro muro (pedido do dono, 2026-12-16: "depois de no mínimo 15 villagers vem o muro"). */
+    /**
+     * O mínimo para a vila pensar no muro (pedido do dono, 2026-12-17): 5 casas, 15 moradores, plantação e criadouro.
+     * É o mínimo: depois disso ela decide (sorteio pelo perigo e pelo rumo do líder). O primeiro muro é pequeno,
+     * colado nas casas; ele cresce com a vila.
+     */
+    public static final int MIN_HOUSES = 5;
     public static final int MIN_RESIDENTS = 15;
+    /** Mantido para o comando de informação. */
+    public static final int MIN_BUILDINGS = MIN_HOUSES;
+    /** Moradores para trocar o muro pequeno pela paliçada grossa com corredor de arqueiros, num anel maior. */
+    public static final int PALISADE_RESIDENTS = 25;
     /** Folga entre as casas e o muro, e quanto os vãos são fechados. */
     public static final int MARGIN = 6, CLOSE = 14, PLAZA = 6;
     /** Blocos estimados por coluna de muro e por torre. */
@@ -83,18 +91,18 @@ public final class WallService {
         if (species.isEmpty()) return;
         WallWork w = sim.communities().wall(s.id()).orElse(null);
         if (w == null) {
-            // Primeiro a cerca básica, colada nas casas; a paliçada só com 15 moradores.
-            if (doneBuildings(s) < MIN_BUILDINGS) return;
+            // O mínimo: 5 casas, 15 moradores, plantação e criadouro. Começa pequeno, colado nas casas.
+            if (!ready(s)) return;
             if (random.nextFloat() >= startChance(s, now)) return;
-            start(s, species.get(), 1, alive(s) >= MIN_RESIDENTS ? WallWork.Stage.PALISADE : WallWork.Stage.FENCE, List.of(), now);
+            start(s, species.get(), 1, WallWork.Stage.FENCE, List.of(), now);
             return;
         }
         if (!w.done()) {
             work(s, w, now);
             return;
         }
-        // Cerca pronta e a vila chegou a 15 moradores: paliçada com corredor, num anel maior; a cerca é desmanchada.
-        if (w.stage() == WallWork.Stage.FENCE && alive(s) >= MIN_RESIDENTS) {
+        // Muro pequeno pronto e a vila chegou a 25 moradores: paliçada com corredor, num anel maior; o pequeno é desmanchado.
+        if (w.stage() == WallWork.Stage.FENCE && alive(s) >= PALISADE_RESIDENTS) {
             start(s, species.get(), w.generation() + 1, WallWork.Stage.PALISADE, new ArrayList<>(w.loop()), now);
             return;
         }
@@ -212,6 +220,33 @@ public final class WallService {
             if (o.center().horizontalDistance(s.center()) <= 600 && sim.war().hostile(s, o)) hostile++;
         }
         return Math.min(1f, attacks * 0.35f + hostile * 0.25f);
+    }
+
+    /** Já pode pensar no muro? 5 casas, 15 moradores, uma plantação e um criadouro prontos. */
+    public boolean ready(Settlement s) {
+        return done(s, BuildingFunction.HOUSING) >= MIN_HOUSES && alive(s) >= MIN_RESIDENTS
+                && done(s, BuildingFunction.FARM) > 0 && done(s, BuildingFunction.PEN) > 0;
+    }
+
+    /** O que falta para pensar no muro, em texto. */
+    public String missing(Settlement s) {
+        List<String> m = new ArrayList<>();
+        int h = done(s, BuildingFunction.HOUSING), r = alive(s);
+        if (h < MIN_HOUSES) m.add((MIN_HOUSES - h) + " casa(s)");
+        if (r < MIN_RESIDENTS) m.add((MIN_RESIDENTS - r) + " morador(es)");
+        if (done(s, BuildingFunction.FARM) == 0) m.add("plantação");
+        if (done(s, BuildingFunction.PEN) == 0) m.add("criadouro");
+        return m.isEmpty() ? "nada (a vila decide)" : String.join(", ", m);
+    }
+
+    int done(Settlement s, BuildingFunction f) {
+        int n = 0;
+        for (Building b : s.buildings()) {
+            if (b.stage() != Building.Stage.DONE) continue;
+            BuildingPlan p = sim.blueprints().plan(b.plan()).orElse(null);
+            if (p != null && p.def().function() == f) n++;
+        }
+        return n;
     }
 
     int doneBuildings(Settlement s) {

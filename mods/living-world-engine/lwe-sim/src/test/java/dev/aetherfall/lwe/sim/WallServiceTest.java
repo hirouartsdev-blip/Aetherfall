@@ -35,31 +35,41 @@ class WallServiceTest {
         for (int d = from; d < from + n; d++) w.walls().day(s, (long) d * SimTime.TICKS_PER_DAY, r);
     }
 
+    static BuildingPlan of(String id, dev.aetherfall.lwe.sim.build.BuildingFunction f) {
+        return HamletGrowthTest.plan(id, f, 0, 0, 40, 40);
+    }
+
     @Test
-    void aFenceFirstThenThePalisadeWithFifteenResidents() {
-        BuildingPlan hut = hut(2);
-        WorldSim w = world(81, hut);
+    void theWallWaitsForFiveHousesFifteenResidentsAFarmAndAPen() {
+        BuildingPlan hut = hut(2), field = of("field", dev.aetherfall.lwe.sim.build.BuildingFunction.FARM),
+                pen = of("pen", dev.aetherfall.lwe.sim.build.BuildingFunction.PEN);
+        WorldSim w = world(81, hut, field, pen);
         Settlement s = village(w, FOREST_BEACH); // 10 moradores
-        for (int i = 0; i < 4; i++) house(s, hut, 12 * i - 18, 10);
+        for (int i = 0; i < 5; i++) house(s, hut, 12 * (i % 3) - 12, 12 * (i / 3) - 6);
         days(w, s, 0, 60);
-        assertTrue(w.walls().of(s).isEmpty(), "4 construções: nada de muro, nem em 60 dias");
-        house(s, hut, -6, -16);
-        days(w, s, 60, 60);
-        WallWork fence = w.walls().of(s).orElseThrow();
-        assertEquals(WallWork.Stage.FENCE, fence.stage(), "vila pequena: primeiro a cerca básica");
-        WallWork wide = w.walls().trace(s, GOBLIN, WallWork.Stage.PALISADE).size() > 0
-                ? new WallWork(s.id(), 0, WallWork.Stage.PALISADE, w.walls().trace(s, GOBLIN, WallWork.Stage.PALISADE), 0) : null;
-        assertTrue(fence.loop().size() < wide.loop().size(), "a cerca é colada nas casas, menor que a paliçada: "
-                + fence.loop().size() + " contra " + wide.loop().size());
-        fence.advance(fence.total(), 200 * SimTime.TICKS_PER_DAY);
-        days(w, s, 200, 3);
-        assertEquals(WallWork.Stage.FENCE, w.walls().of(s).orElseThrow().stage(), "com 10 moradores continua a cerca");
+        assertTrue(w.walls().of(s).isEmpty(), "5 casas e 10 moradores: ainda não");
         for (int i = 0; i < 5; i++) resident(w, s, "m" + i, GOBLIN);
-        days(w, s, 210, 1);
+        days(w, s, 60, 60);
+        assertTrue(w.walls().of(s).isEmpty(), "15 moradores sem plantação nem criadouro: ainda não");
+        house(s, field, 24, 6);
+        days(w, s, 120, 60);
+        assertTrue(w.walls().of(s).isEmpty(), "sem criadouro: ainda não");
+        house(s, pen, 24, -10);
+        assertTrue(w.walls().ready(s), w.walls().missing(s));
+        days(w, s, 180, 120);
+        WallWork first = w.walls().of(s).orElseThrow();
+        assertEquals(WallWork.Stage.FENCE, first.stage(), "começa pequeno");
+        int wide = w.walls().trace(s, GOBLIN, WallWork.Stage.PALISADE).size();
+        assertTrue(first.loop().size() < wide, "o primeiro é colado nas casas, menor que a paliçada: " + first.loop().size() + " contra " + wide);
+        first.advance(first.total(), 400 * SimTime.TICKS_PER_DAY);
+        days(w, s, 400, 3);
+        assertEquals(WallWork.Stage.FENCE, w.walls().of(s).orElseThrow().stage(), "com 15 moradores continua o pequeno");
+        for (int i = 0; i < 10; i++) resident(w, s, "n" + i, GOBLIN);
+        days(w, s, 410, 1);
         WallWork pal = w.walls().of(s).orElseThrow();
-        assertEquals(WallWork.Stage.PALISADE, pal.stage(), "15 moradores: paliçada com corredor");
+        assertEquals(WallWork.Stage.PALISADE, pal.stage(), "25 moradores: paliçada com corredor, maior");
         assertEquals(2, pal.generation());
-        assertEquals(fence.loop(), pal.oldLoop(), "a cerca velha é desmanchada depois");
+        assertEquals(first.loop(), pal.oldLoop(), "o muro pequeno é desmanchado depois");
     }
 
     @Test

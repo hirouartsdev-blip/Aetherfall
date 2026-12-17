@@ -113,8 +113,8 @@ com o muro, aí tem que ser um muro bem básico"; castelos e fortalezas depois, 
 
 | Etapa | Quando | Como é |
 |---|---|---|
-| Cerca básica | a partir de 5 construções | postes de tronco a cada 3 colunas, cerca de 2 de altura entre eles, cancela de 3; colada nas casas (folga 1), sem espaço reservado; a parede da casa faz parte do muro onde a linha encosta |
-| Paliçada com corredor | 15 moradores | muro grosso de 3, corredor dos arqueiros em cima, corrimão, postes saindo para fora; anel maior com até 3 lotes futuros; a cerca é desmanchada |
+| Muro pequeno (cerca básica) | no mínimo 5 casas, 15 moradores, plantação e criadouro (2026-12-17); é o mínimo, daí a vila decide | postes de tronco a cada 3 colunas, cerca de 2 de altura entre eles, cancela de 3; colada nas casas (folga 1), sem espaço reservado; a parede da casa faz parte do muro onde a linha encosta |
+| Paliçada com corredor | 25 moradores | muro grosso de 3, corredor dos arqueiros em cima, corrimão, postes saindo para fora; anel maior com até 3 lotes futuros; a cerca é desmanchada |
 | Pedra | Cidade (Goblin e Ogro nunca) | a paliçada vira pedra trecho por trecho |
 | Castelo / fortaleza | depois | a fazer, sem exagero |
 
@@ -125,8 +125,12 @@ com o muro, aí tem que ser um muro bem básico"; castelos e fortalezas depois, 
   1 no corredor (vira degrau de escada).
 - **Menos torres:** uma a cada 45 a 80 colunas.
 
-Teste no pack: vila nova "Campina Alta", num morro, com 3 casas (o terreno recusou os outros lotes), `/lwe wall
-start` + `finish`. A cerca saiu com 144 colunas e 398 blocos, todos postos.
+Regra nova (2026-12-17, dono): "o muro pode ficar grande, mas eles têm que começar pequeno"; no começo podem morar
+juntos; o requisito mínimo para pensar no muro é 5 casas e 15 moradores, com plantação e criadouro. O comando de
+informação da vila mostra o que falta ("Muralha: ainda não (... falta 2 casa(s), criadouro)").
+
+Teste no pack (antes da regra nova, forçado pelo comando): vila nova "Campina Alta", num morro, com 3 casas e 8
+moradores (6 camas), `/lwe wall start` + `finish`. Pela regra, essa vila ainda não teria muro. A cerca saiu com 144 colunas e 398 blocos, todos postos.
 
 ![Cerca de Campina Alta](img/cerca-campina-alta.png)
 ![Outro lado](img/cerca-campina-alta-2.png)

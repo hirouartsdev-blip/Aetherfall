@@ -524,8 +524,8 @@ public final class LweCommands {
         src.sendSystemMessage(Component.literal("Próxima obra: " + sim.nextBuildingStatus(s)));
         sim.communities().wall(s.id()).ifPresentOrElse(
                 w -> LweServer.get().flatMap(LweServer::walls).ifPresent(b -> src.sendSystemMessage(Component.literal(b.status(src.getLevel(), s, w)))),
-                () -> src.sendSystemMessage(Component.literal(String.format(java.util.Locale.ROOT, "Muralha: ainda não (perigo %.2f; no mínimo %d construções prontas)",
-                        sim.walls().threat(s, src.getLevel().getGameTime()), dev.aetherfall.lwe.sim.world.WallService.MIN_BUILDINGS))));
+                () -> src.sendSystemMessage(Component.literal(String.format(java.util.Locale.ROOT, "Muralha: ainda não (perigo %.2f; falta %s)",
+                        sim.walls().threat(s, src.getLevel().getGameTime()), sim.walls().missing(s)))));
         src.sendSystemMessage(Component.literal("Vida: " + String.join(" · ", sim.life().describe(s, src.getLevel().getGameTime()))));
         for (var b : s.buildings()) {
             src.sendSystemMessage(Component.literal(String.format(Locale.ROOT, "Obra %s · %s · %d/%d no papel · %d no mundo · lote %d, %s, %d%s",
@@ -717,7 +717,7 @@ public final class LweCommands {
         var species = sim.dominantSpecies(s).orElseThrow(() -> new SimpleCommandExceptionType(Component.literal("Ninguém mora aqui")).create());
         var old = sim.communities().wall(s.id());
         var w = sim.walls().start(s, species, old.map(o -> o.generation() + 1).orElse(1),
-                old.map(dev.aetherfall.lwe.sim.settlement.WallWork::stage).orElse(s.residentList().size() >= dev.aetherfall.lwe.sim.world.WallService.MIN_RESIDENTS
+                old.map(dev.aetherfall.lwe.sim.settlement.WallWork::stage).orElse(s.residentList().size() >= dev.aetherfall.lwe.sim.world.WallService.PALISADE_RESIDENTS
                         ? dev.aetherfall.lwe.sim.settlement.WallWork.Stage.PALISADE : dev.aetherfall.lwe.sim.settlement.WallWork.Stage.FENCE),
                 old.filter(o -> o.placed() > 0).map(o -> new java.util.ArrayList<>(o.loop())).orElse(new java.util.ArrayList<>()), now(c));
         c.getSource().sendSuccess(() -> Component.literal(s.name() + " começou a muralha: " + w.loop().size() + " colunas, " + w.total() + " blocos"), true);
