@@ -1093,7 +1093,28 @@ public final class WorldSim {
 
     /** Matéria-prima que dá para coletar na região deste assentamento (pelo levantamento). */
     java.util.function.Predicate<Key> here(Settlement s) {
-        return k -> gatherables.stream().anyMatch(g -> g.item().equals(k) && g.availability(s.survey()) > 0f);
+        return new dev.aetherfall.lwe.sim.build.Blueprints.Abundance() {
+            private final Map<Key, Boolean> has = new HashMap<>();
+            private final Map<Key, Double> much = new HashMap<>();
+            @Override public boolean test(Key k) {
+                return has.computeIfAbsent(k, x -> gatherables.stream().anyMatch(g -> g.item().equals(x) && g.availability(s.survey()) > 0f));
+            }
+            /** Quanto por dia: a cota diária (madeira) ou, sem cota, a disponibilidade vezes a coleta por hora. */
+            @Override public double amount(Key k) {
+                return much.computeIfAbsent(k, this::compute);
+            }
+            private double compute(Key k) {
+                double most = 0;
+                for (GatherDef g : gatherables) {
+                    if (!g.item().equals(k)) continue;
+                    float av = g.availability(s.survey());
+                    if (av <= 0f) continue;
+                    int q = g.dailyQuota(s.survey());
+                    most = Math.max(most, q == Integer.MAX_VALUE ? av * g.perWorkerHour() * 24 : q);
+                }
+                return most;
+            }
+        };
     }
 
     /** O primeiro material que impede a obra (e por quê), ou vazio se ela cabe na região. */
