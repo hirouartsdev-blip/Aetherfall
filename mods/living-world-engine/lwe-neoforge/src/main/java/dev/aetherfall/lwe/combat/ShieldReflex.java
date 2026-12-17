@@ -30,6 +30,8 @@ import net.tslat.smartbrainlib.util.BrainUtils;
  */
 public final class ShieldReflex {
     static final double LOOK = 24, PROJECTILE_LOOK = 16, MELEE_CLOSE = 3.5;
+    /** Quanto o escudo fica no alto depois de levantar (1,5 s). */
+    static final int HOLD = 30;
 
     private ShieldReflex() {}
 
@@ -58,6 +60,10 @@ public final class ShieldReflex {
         var sense = new ShieldSense.Sense(st.sawAim, st.sawProjectile, close, canStrike, inReach, disabled);
         boolean raised = b.isUsingItem() && b.getUsedItemHand() == InteractionHand.OFF_HAND;
         boolean want = ShieldSense.raise(sense);
+        // Levantou: segura no alto pelo menos {@link #HOLD} ticks (sem ficar subindo e descendo toda hora conforme o
+        // arqueiro mira e desmira). Só desce antes para bater, ou se o machado desligou.
+        if (want) st.shieldUntil = now + HOLD;
+        else if (!disabled && now < st.shieldUntil && !(inReach && canStrike)) want = true;
         slow(b, want);
         if (want) {
             if (!raised) b.startUsingItem(InteractionHand.OFF_HAND);

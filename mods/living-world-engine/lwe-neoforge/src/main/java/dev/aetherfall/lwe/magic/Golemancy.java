@@ -51,12 +51,14 @@ public final class Golemancy {
 
     static final String MOD_ID = "aethergolems";
     static final Key SEED = Key.of(MOD_ID, "ancient_seed");
+    /** Golem de pedra: Totem da Imortalidade, como o jogador faz com a magia "Despertar Golem". */
+    static final Key TOTEM = Key.of("minecraft", "totem_of_undying");
     static final long RITUAL = 50;
     static final long COOLDOWN = 20 * 180;
     /** Tamanho do golem na versão que cresce (1 = o grande de 21 blocos): médio, uns 12 blocos. */
     static final double SCALE = 0.55;
 
-    private record Ritual(long start, UUID target, Vec3 ground, float yaw) {}
+    private record Ritual(long start, UUID target, Vec3 ground, float yaw, boolean stone) {}
 
     private static final Map<UUID, Ritual> rituals = new HashMap<>();
     /** Vila → golem de agora. */
@@ -90,17 +92,21 @@ public final class Golemancy {
         if (now - lastGolem.getOrDefault(home.id(), -COOLDOWN) < COOLDOWN) return false;
         double d = mage.distanceTo(target);
         if (d < 8 || d > 40) return false;
-        if (!haveSeed(sim, home, now)) return false;
+        // Com Totem da Imortalidade no estoque: golem de pedra (fica, não vira folhas). Senão, o da Natureza (semente).
+        boolean stone = home.stockpile().count(TOTEM) > 0;
+        if (!stone && !haveSeed(sim, home, now)) return false;
         Vec3 toward = target.position().subtract(mage.position()).multiply(1, 0, 1);
         Vec3 spot = mage.position().add(toward.scale(0.4));
         int y = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, (int) Math.floor(spot.x), (int) Math.floor(spot.z));
         float yaw = (float) Math.toDegrees(Math.atan2(-toward.x, toward.z));
-        rituals.put(mage.getUUID(), new Ritual(now, target.getUUID(), new Vec3(spot.x, y, spot.z), yaw));
-        sim.stockOut(home, SEED, 1, StockReason.CONSUMED, now);
-        Item seed = BuiltInRegistries.ITEM.get(ResourceLocation.fromNamespaceAndPath(MOD_ID, "ancient_seed"));
+        rituals.put(mage.getUUID(), new Ritual(now, target.getUUID(), new Vec3(spot.x, y, spot.z), yaw, stone));
+        sim.stockOut(home, stone ? TOTEM : SEED, 1, StockReason.CONSUMED, now);
+        Item seed = stone ? net.minecraft.world.item.Items.TOTEM_OF_UNDYING
+                : BuiltInRegistries.ITEM.get(ResourceLocation.fromNamespaceAndPath(MOD_ID, "ancient_seed"));
         mage.setItemInHand(InteractionHand.OFF_HAND, new ItemStack(seed));
         level.playSound(null, mage.blockPosition(), SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.NEUTRAL, 1.5f, 0.7f);
-        LivingWorld.LOG.info("Living World: 🌳 {} de {} começa a despertar o Golem da Natureza", p.name(), home.name());
+        LivingWorld.LOG.info("Living World: 🌳 {} de {} começa a despertar o Golem {} (totens no estoque: {})", p.name(), home.name(),
+                stone ? "de Pedra" : "da Natureza", home.stockpile().count(TOTEM));
         return true;
     }
 
@@ -111,16 +117,16 @@ public final class Golemancy {
         double rad = 2 + 4 * Math.min(1, t / (double) RITUAL);
         for (int i = 0; i < 24; i++) {
             double a = 2 * Math.PI * i / 24 + t * 0.1;
-            level.sendParticles(ParticleTypes.HAPPY_VILLAGER, r.ground().x + Math.cos(a) * rad, r.ground().y + 0.2,
+            level.sendParticles(r.stone() ? ParticleTypes.ENCHANT : ParticleTypes.HAPPY_VILLAGER, r.ground().x + Math.cos(a) * rad, r.ground().y + 0.2,
                     r.ground().z + Math.sin(a) * rad, 1, 0, 0.05, 0, 0);
         }
-        level.sendParticles(ParticleTypes.SPORE_BLOSSOM_AIR, r.ground().x, r.ground().y + 1, r.ground().z, 6, 1.0, 1.0, 1.0, 0);
+        level.sendParticles(r.stone() ? ParticleTypes.TOTEM_OF_UNDYING : ParticleTypes.SPORE_BLOSSOM_AIR, r.ground().x, r.ground().y + 1, r.ground().z, 6, 1.0, 1.0, 1.0, 0);
         if (t % 10 == 0) mage.swing(InteractionHand.MAIN_HAND);
         if (t < RITUAL) return true;
         rituals.remove(mage.getUUID());
         Persona p = mage.persona().orElse(null);
         int spellLevel = p == null ? 1 : Math.max(1, 1 + sim.magic().circle(p).ordinal() / 2);
-        Entity golem = summon(level, mage, spellLevel, r.ground(), r.yaw());
+        Entity golem = summon(level, mage, spellLevel, r.ground(), r.yaw(), r.stone());
         mage.setItemInHand(InteractionHand.OFF_HAND, ItemStack.EMPTY);
         if (golem == null) {
             LivingWorld.LOG.info("Living World: 🌳 o Golem da Natureza não brotou (sem chão ou API mudou)");
@@ -130,7 +136,7 @@ public final class Golemancy {
         lastGolem.put(home.id(), now);
         Entity target = level.getEntity(r.target());
         if (target instanceof LivingEntity le && le.isAlive()) attack(golem, le);
-        LivingWorld.LOG.info("Living World: 🌳 {} despertou um Golem da Natureza em {}", home.name(), BlockPos.containing(r.ground()).toShortString());
+        LivingWorld.LOG.info("Living World: 🌳 {} despertou um Golem {} em {}", home.name(), r.stone() ? "de Pedra" : "da Natureza", BlockPos.containing(r.ground()).toShortString());
         return false;
     }
 
@@ -158,9 +164,18 @@ public final class Golemancy {
     // ------------------------------------------------------------------ API do Aether Golems (reflexão)
 
     private static Object natureSpell() {
+        return spell("AWAKEN_NATURE_GOLEM");
+    }
+
+    /** A magia do golem de pedra ("Despertar Golem"); nulo nas versões que não têm. */
+    private static Object stoneSpell() {
+        return spell("AWAKEN_GOLEM");
+    }
+
+    private static Object spell(String field) {
         try {
             Class<?> mod = Class.forName("dev.aetherfall.golems.AetherGolems");
-            Object supplier = mod.getField("AWAKEN_NATURE_GOLEM").get(null);
+            Object supplier = mod.getField(field).get(null);
             return ((java.util.function.Supplier<?>) supplier).get();
         } catch (ReflectiveOperationException | LinkageError | RuntimeException e) {
             return null;
@@ -173,7 +188,11 @@ public final class Golemancy {
      * dono, GolemKind.NATURE)} e a madeira do bioma, como a magia dela faz.
      */
     static Entity summon(ServerLevel level, LivingEntity mage, int spellLevel, Vec3 ground, float yaw) {
-        Object spell = natureSpell();
+        return summon(level, mage, spellLevel, ground, yaw, false);
+    }
+
+    static Entity summon(ServerLevel level, LivingEntity mage, int spellLevel, Vec3 ground, float yaw, boolean stone) {
+        Object spell = stone && stoneSpell() != null ? stoneSpell() : natureSpell();
         if (spell == null) return null;
         try {
             Method m = spell.getClass().getMethod("summon", ServerLevel.class, LivingEntity.class, int.class, double.class, Vec3.class, float.class);

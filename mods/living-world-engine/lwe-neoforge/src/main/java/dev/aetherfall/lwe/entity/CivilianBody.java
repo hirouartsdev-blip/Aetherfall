@@ -224,7 +224,7 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
     /** Alvo que não vale manter: morto, longe, ou o NPC não luta (quem não luta foge, ver FleeDanger). */
     boolean staleTarget(LivingEntity t) {
         // Atirador mira de mais longe; em batalha, ninguém larga o inimigo a 40 blocos (arqueiro no morro).
-        double leash = dev.aetherfall.lwe.combat.CombatBrain.inBattle(this) ? 40 : dev.aetherfall.lwe.combat.CombatRoles.ranged(this) ? 34 : 24;
+        double leash = dev.aetherfall.lwe.combat.CombatBrain.inBattle(this) ? dev.aetherfall.lwe.combat.CombatBrain.SIGHT : dev.aetherfall.lwe.combat.CombatRoles.ranged(this) ? 34 : 24;
         return !t.isAlive() || distanceToSqr(t) > leash * leash || !isFighter();
     }
 
@@ -583,7 +583,7 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
                 map.put(net.minecraft.world.entity.EquipmentSlot.MAINHAND, dev.aetherfall.lwe.combat.CombatRoles.crossbowman(b)
                         ? net.minecraft.world.item.Items.BOW : weapon(b, m, sword(m)));
                 // Arma grande é de duas mãos: sem escudo.
-                if (!WeaponPool.large(map.get(net.minecraft.world.entity.EquipmentSlot.MAINHAND))
+                if (!(WeaponPool.large(map.get(net.minecraft.world.entity.EquipmentSlot.MAINHAND)) || dev.aetherfall.lwe.compat.SimplySwordsCompat.twoHanded(map.get(net.minecraft.world.entity.EquipmentSlot.MAINHAND)))
                         && map.get(net.minecraft.world.entity.EquipmentSlot.MAINHAND) != net.minecraft.world.item.Items.BOW)
                     map.put(net.minecraft.world.entity.EquipmentSlot.OFFHAND, net.minecraft.world.item.Items.SHIELD);
                 for (var slot : List.of(net.minecraft.world.entity.EquipmentSlot.HEAD, net.minecraft.world.entity.EquipmentSlot.CHEST,
@@ -610,7 +610,7 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
             // Escudo na outra mão (quem tem corpo de gente, menos o Goblin; o Pillager também, pedido do dono para a
             // parede de escudos). Arma grande e besta são de duas mãos.
             var main = map.get(net.minecraft.world.entity.EquipmentSlot.MAINHAND);
-            if (t != LweEntities.GOBLIN.get() && main != net.minecraft.world.item.Items.CROSSBOW && !WeaponPool.large(main))
+            if (t != LweEntities.GOBLIN.get() && main != net.minecraft.world.item.Items.CROSSBOW && !WeaponPool.large(main) && !dev.aetherfall.lwe.compat.SimplySwordsCompat.twoHanded(main))
                 map.put(net.minecraft.world.entity.EquipmentSlot.OFFHAND, net.minecraft.world.item.Items.SHIELD);
             return new Kit(map, false);
         }
@@ -1188,7 +1188,7 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
     public BrainActivityGroup<? extends CivilianBody> getFightTasks() {
         return BrainActivityGroup.fightTasks(
                 new InvalidateAttackTarget<CivilianBody>().invalidateIf((self, target) -> !target.isAlive() || self.distanceToSqr(target)
-                        > (dev.aetherfall.lwe.combat.CombatBrain.inBattle(self) ? 40 * 40 : dev.aetherfall.lwe.combat.CombatRoles.ranged(self) ? 34 * 34 : 24 * 24)),
+                        > (dev.aetherfall.lwe.combat.CombatBrain.inBattle(self) ? 70 * 70 : dev.aetherfall.lwe.combat.CombatRoles.ranged(self) ? 34 * 34 : 24 * 24)),
                 // O mago não corre para bater: fica a meia distância e lança magia (MageCombat).
                 // Combate tático: quem está em formação, o besteiro e o Goblin no enxame andam pelo TacticalMove.
                 new dev.aetherfall.lwe.combat.TacticalMove(),
@@ -1209,6 +1209,8 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
     public boolean isThreat(LivingEntity e) {
         if (!e.isAlive()) return false;
         if (e instanceof CivilianBody other) return hostileTo(other);
+        // Golem do Aether Golems: inimigo se quem o despertou é de facção inimiga (combate tático).
+        if (dev.aetherfall.lwe.combat.GolemSupport.isGolem(e)) return dev.aetherfall.lwe.combat.GolemSupport.hostile(this, e);
         // Feras do Ice and Fire: dragão e serpente são "animais" no jogo; acordados e soltos, são perigo para todos.
         if (dev.aetherfall.lwe.beast.Beasts.family(e).isPresent()) return dev.aetherfall.lwe.beast.Beasts.isThreat(e);
         // Neutro (Enderman, Piglin zumbificado...) só é ameaça quando está bravo: provocar um Enderman

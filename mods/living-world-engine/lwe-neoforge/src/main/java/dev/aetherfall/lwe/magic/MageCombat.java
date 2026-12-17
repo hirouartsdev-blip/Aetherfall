@@ -78,12 +78,38 @@ public final class MageCombat {
             }
             return;
         }
+        // Golem inimigo por perto: é o alvo do mago (o maior perigo); o raio mira nas juntas dele (combate tático).
+        if (b.tickCount % 20 == 7 && !st.casting && (target == null || !dev.aetherfall.lwe.combat.GolemSupport.isGolem(target))) {
+            for (LivingEntity g : level.getEntitiesOfClass(LivingEntity.class, b.getBoundingBox().inflate(40, 24, 40),
+                    dev.aetherfall.lwe.combat.GolemSupport::isGolem)) {
+                if (dev.aetherfall.lwe.combat.GolemSupport.hostile(b, g)) {
+                    b.engage(g);
+                    target = g;
+                    break;
+                }
+            }
+        }
         if (st.casting) {
             if (target != null && !target.isAlive()) target = null;
+            if (target != null && dev.aetherfall.lwe.combat.GolemSupport.isGolem(target))
+                dev.aetherfall.lwe.combat.GolemSupport.aimAtPart(b, target);
+            // Zoltraak: solta o raio quando chega na força que o mago escolheu para este tiro.
+            if (dev.aetherfall.lwe.combat.GolemSupport.release(b)) {
+                caster.cancel(b, level);
+                st.casting = false;
+                b.combat.chargeWanted = -1;
+                return;
+            }
             st.casting = caster.tick(b, level, st.castTarget == b ? b : target);
             if (st.casting && st.castTarget != b && target == null) {
                 caster.cancel(b, level);
                 st.casting = false;
+            }
+            // Raio contínuo e um aliado entrou na frente: corta o raio (combate tático: cuidado com os aliados).
+            if (st.casting && st.castTarget != b && target != null && dev.aetherfall.lwe.combat.FireLine.allyInTheWay(b, target)) {
+                caster.cancel(b, level);
+                st.casting = false;
+                dev.aetherfall.lwe.combat.FireLine.sidestep(b, target);
             }
             if (st.casting) {
                 b.getNavigation().stop();
@@ -99,11 +125,19 @@ public final class MageCombat {
         UUID ship = ShipLine.shipOf(b);
         // Vantagem de altura: no muro, na torre ou no morro o mago alcança mais longe (e embaixo, menos).
         double hf = dev.aetherfall.lwe.sim.combat.HighGround.factor(b.getY() - target.getY(), dev.aetherfall.lwe.core.LweConfig.highGround());
-        position(b, target, d, ship != null, hf);
+        // Todos os magos mantêm distância (combate tático); a bordo, ou segurando um lugar alto/posto, o jeito antigo
+        // (o espaçamento tirava o mago de cima do muro).
+        if (ship != null || dev.aetherfall.lwe.combat.CombatBrain.holdsPosition(b) || !dev.aetherfall.lwe.combat.MageSpacing.position(b, target))
+            position(b, target, d, ship != null, hf);
         b.getLookControl().setLookAt(target, 30f, 30f);
         long now = level.getGameTime();
         // A bordo de nave a luta é de longe (de amurada a amurada): até 56 blocos.
-        if (now < st.next || d > (ship != null ? ABOARD_RANGE : (FAR + 6) * hf) || !b.hasLineOfSight(target)) return;
+        // Alcance pelo chão (o núcleo do golem fica no alto); com o combate tático o mago fica a 14–20 e lança até 26.
+        double flat = Math.sqrt(Math.pow(target.getX() - b.getX(), 2) + Math.pow(target.getZ() - b.getZ(), 2));
+        double reach = (dev.aetherfall.lwe.core.LweConfig.COMBAT_TACTICS.get() ? dev.aetherfall.lwe.combat.MageSpacing.MAX + 6 : FAR + 6) * hf;
+        // O núcleo do golem fica dentro do corpo dele: contra golem basta enxergar o golem (não o núcleo).
+        boolean sees = b.hasLineOfSight(target) || dev.aetherfall.lwe.combat.GolemSupport.isGolem(target);
+        if (now < st.next || (ship != null ? d > ABOARD_RANGE : flat > reach) || !sees) return;
 
         MagicService magic = sim.magic();
         Circle circle = magic.circle(p);
@@ -121,19 +155,43 @@ public final class MageCombat {
             if (st.mana.exhaust()) exhausted(b, level);
             return;
         }
-        SpellInfo pick = choose(b, st, affordable, target, now, ship != null);
+        // Combate tático: escolha pela forma de cada magia, sem ferir aliados (SpellTactics); a bordo e com poções, a antiga.
+        boolean tactics = !builtin && ship == null && dev.aetherfall.lwe.combat.SpellTactics.enabled();
+        SpellInfo pick = tactics ? dev.aetherfall.lwe.combat.SpellTactics.choose(b, affordable, target,
+                id -> st.ready.getOrDefault(id, 0L) <= now, now - st.summonedAt <= 600) : choose(b, st, affordable, target, now, ship != null);
         if (pick == null) return;
         if (pick.role() == Role.ATTACK && ship != null
                 && ShipLine.blockedByOwn(level, b.getEyePosition(), target.getEyePosition(), ship)) return;
+        // Companheiro na linha de tiro: não dispara; passo de lado e tenta de novo (combate tático).
+        if (pick.role() == Role.ATTACK && dev.aetherfall.lwe.combat.FireLine.allyInTheWay(b, target)) {
+            dev.aetherfall.lwe.combat.FireLine.sidestep(b, target);
+            st.next = now + 15;
+            return;
+        }
+        // Contra golem: o raio sai para onde o mago olha; mira na parte da vez (pernas, braços, núcleo).
+        if (pick.role() == Role.ATTACK) {
+            boolean zoltraak = pick.id().equals("aethergolems:zoltraak");
+            String part = dev.aetherfall.lwe.combat.GolemSupport.newShot(b, target, zoltraak);
+            dev.aetherfall.lwe.combat.GolemSupport.aimAtPart(b, target);
+            if (zoltraak) dev.aetherfall.lwe.LivingWorld.LOG.info("Living World: {} carrega o Zoltraak ({}%) mirando em {}",
+                    b.getName().getString(), b.combat.chargeWanted * 100 / 60, dev.aetherfall.lwe.combat.GolemSupport.isGolem(target) ? part : target.getName().getString());
+        } else b.combat.chargeWanted = -1;
         int lvl = builtin ? 1 + circle.ordinal() / 2 : magic.levelOf(p, pick);
         LivingEntity helped = pick.role() == Role.SUPPORT ? ally(b) : null;
-        LivingEntity aim = pick.role() == Role.ATTACK ? target : helped != null ? helped : b;
+        LivingEntity aim = helped != null ? helped
+                : tactics ? dev.aetherfall.lwe.combat.SpellTactics.aim(b, pick, target) : pick.role() == Role.ATTACK ? target : b;
         if (!caster.begin(b, level, pick, lvl, aim)) {
             st.ready.put(pick.id(), now + 40); // não deu agora (alvo fora do alcance da magia): tenta outra
             return;
         }
         st.mana.pay(circle, caster.manaCost(pick, lvl));
-        dev.aetherfall.lwe.LivingWorld.LOG.debug("Living World: {} lança {} em {} a {} blocos{}", b.getName().getString(), pick.id(),
+        if (tactics) dev.aetherfall.lwe.combat.SpellTactics.onCast(b, pick, aim, target, 40);
+        // Círculo mágico do Aether Golems no NPC, como no jogador (combate tático).
+        if (!builtin) dev.aetherfall.lwe.combat.SpellVisuals.cast(b, pick.id(), pick.school());
+        if (dev.aetherfall.lwe.combat.CombatStage.active())
+            dev.aetherfall.lwe.LivingWorld.LOG.info("Living World: {} lança {} em {} a {} blocos", b.getName().getString(), pick.id(),
+                    aim.getName().getString(), Math.round(d));
+        else dev.aetherfall.lwe.LivingWorld.LOG.debug("Living World: {} lança {} em {} a {} blocos{}", b.getName().getString(), pick.id(),
                 aim.getName().getString(), Math.round(d), ship != null ? " (a bordo)" : "");
         st.casting = !builtin && dev.aetherfall.lwe.magic.Spellcaster.get() != null && b.isCastingSpell();
         st.castTarget = aim;

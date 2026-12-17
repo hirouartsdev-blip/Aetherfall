@@ -216,7 +216,9 @@ final class IronsSpellcaster implements Spellcaster {
 
     /** Olha para o alvo na hora (cabeça, corpo e mira), como os magos do Iron's. */
     static void look(CivilianBody mage, LivingEntity target) {
-        mage.lookAt(EntityAnchorArgument.Anchor.EYES, target.getEyePosition());
+        // Contra golem (combate tático): mira na junta da vez (perna, braço, núcleo), não no meio do golem.
+        var part = dev.aetherfall.lwe.combat.GolemSupport.partPoint(mage, target);
+        mage.lookAt(EntityAnchorArgument.Anchor.EYES, part != null ? part : target.getEyePosition());
         mage.setYHeadRot(mage.getYRot());
         mage.setYBodyRot(mage.getYRot());
         mage.yRotO = mage.getYRot();
