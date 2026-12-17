@@ -717,7 +717,8 @@ public final class LweCommands {
         var species = sim.dominantSpecies(s).orElseThrow(() -> new SimpleCommandExceptionType(Component.literal("Ninguém mora aqui")).create());
         var old = sim.communities().wall(s.id());
         var w = sim.walls().start(s, species, old.map(o -> o.generation() + 1).orElse(1),
-                old.map(dev.aetherfall.lwe.sim.settlement.WallWork::stage).orElse(dev.aetherfall.lwe.sim.settlement.WallWork.Stage.PALISADE),
+                old.map(dev.aetherfall.lwe.sim.settlement.WallWork::stage).orElse(s.residentList().size() >= dev.aetherfall.lwe.sim.world.WallService.MIN_RESIDENTS
+                        ? dev.aetherfall.lwe.sim.settlement.WallWork.Stage.PALISADE : dev.aetherfall.lwe.sim.settlement.WallWork.Stage.FENCE),
                 old.filter(o -> o.placed() > 0).map(o -> new java.util.ArrayList<>(o.loop())).orElse(new java.util.ArrayList<>()), now(c));
         c.getSource().sendSuccess(() -> Component.literal(s.name() + " começou a muralha: " + w.loop().size() + " colunas, " + w.total() + " blocos"), true);
         return 1;

@@ -110,6 +110,82 @@ public final class WallDesign {
         return d.run(ring, inside, gate);
     }
 
+    /**
+     * Cerca básica da vila pequena (pedido do dono, 2026-12-16: "pode até começar com casas que são conectadas com o
+     * muro; aí tem que ser um muro bem básico"): postes de tronco a cada 3 colunas, cerca de 2 de altura entre eles,
+     * portão de cancela de 3 virado para {@code toward}. Onde a linha passa por dentro de uma casa ({@code house}), não
+     * põe nada: a parede da casa faz o papel do muro. Sem corredor nem torre.
+     */
+    public static Plan designFence(Style style, List<int[]> loop, Inside inside, double towardX, double towardZ,
+                                   java.util.function.BiPredicate<Integer, Integer> free, Inside house, Ground ground, long seed) {
+        WallDesign d = new WallDesign(style, ground, seed);
+        List<Col> ring = loopRing(loop, inside);
+        int gate = pickGate(ring, inside, towardX, towardZ, free, ground);
+        int n = ring.size();
+        List<GateInfo> gates = new ArrayList<>();
+        java.util.Set<Integer> gateIdx = new java.util.HashSet<>();
+        if (gate >= 0) for (int k = -1; k <= 1; k++) gateIdx.add((gate + k + n) % n);
+        for (int i = 0; i < n; i++) {
+            Col c = ring.get(i);
+            if (house.at(c.x, c.z) || gateIdx.contains(i)) continue;
+            int g = ground.at(c.x, c.z);
+            boolean post = i % 3 == 0;
+            if (post) {
+                int h = style == Style.GOBLIN ? 2 + d.random.nextInt(2) : 3;
+                for (int y = g + 1; y <= g + h; y++) d.put(c.x, y, c.z, d.post(), Role.WALL);
+                BlockState top = switch (style) {
+                    case GOBLIN -> d.random.nextInt(4) == 0 ? Blocks.SKELETON_SKULL.defaultBlockState() : Blocks.BONE_BLOCK.defaultBlockState();
+                    case PILLAGER -> dripUp();
+                    default -> i % 9 == 0 ? Blocks.LANTERN.defaultBlockState() : d.support();
+                };
+                d.put(c.x, g + h + 1, c.z, top, Role.DECOR);
+            } else {
+                for (int y = g + 1; y <= g + 2; y++) d.put(c.x, y, c.z, d.support(), Role.WALL);
+            }
+        }
+        if (gate >= 0) {
+            Col c = ring.get(gate);
+            List<BlockPos> blocks = new ArrayList<>();
+            int floor = Integer.MAX_VALUE;
+            for (int k = -1; k <= 1; k++) floor = Math.min(floor, ground.at(ring.get((gate + k + n) % n).x, ring.get((gate + k + n) % n).z));
+            for (int k = -1; k <= 1; k++) {
+                Col col = ring.get((gate + k + n) % n);
+                BlockPos p = new BlockPos(col.x, floor + 1, col.z);
+                d.put(col.x, floor + 1, col.z, d.fenceGate(c.along), Role.GATE);
+                blocks.add(p);
+                for (int dist = 0; dist <= 4; dist++) {
+                    int px = col.x + c.out.getStepX() * dist, pz = col.z + c.out.getStepZ() * dist;
+                    d.put(px, ground.at(px, pz), pz, Blocks.DIRT_PATH.defaultBlockState(), Role.PATH);
+                }
+            }
+            // Dois postes mais altos no portão, com lanterna.
+            for (int side : new int[] {-2, 2}) {
+                Col col = ring.get((gate + side + n) % n);
+                if (house.at(col.x, col.z)) continue;
+                int g = ground.at(col.x, col.z);
+                for (int y = g + 1; y <= g + 4; y++) d.put(col.x, y, col.z, d.post(), Role.GATE_FRAME);
+                d.put(col.x, g + 5, col.z, style == Style.GOBLIN ? Blocks.SKELETON_SKULL.defaultBlockState() : Blocks.LANTERN.defaultBlockState(), Role.DECOR);
+            }
+            gates.add(new GateInfo("main", new BlockPos(c.x, floor + 1, c.z), c.out, 3, blocks, false, GateTactics.State.CLOSED));
+        }
+        List<Piece> pieces = new ArrayList<>(d.out.values());
+        pieces.sort((a, b) -> {
+            int da = attached(a.state) ? 1 : 0, db = attached(b.state) ? 1 : 0;
+            if (da != db) return da - db;
+            return Integer.compare(a.pos.getY(), b.pos.getY());
+        });
+        return new Plan(pieces, gates, List.of(), List.of(), List.of());
+    }
+
+    private BlockState fenceGate(Direction along) {
+        Block b = switch (style) {
+            case PILLAGER -> Blocks.DARK_OAK_FENCE_GATE;
+            case GOBLIN -> Blocks.OAK_FENCE_GATE;
+            default -> Blocks.SPRUCE_FENCE_GATE;
+        };
+        return b.defaultBlockState().setValue(net.minecraft.world.level.block.FenceGateBlock.FACING, along.getClockWise());
+    }
+
     /** Colunas da linha torta: para onde ela anda e qual lado é fora (o vizinho que não está dentro). */
     private static List<Col> loopRing(List<int[]> loop, Inside inside) {
         int n = loop.size();

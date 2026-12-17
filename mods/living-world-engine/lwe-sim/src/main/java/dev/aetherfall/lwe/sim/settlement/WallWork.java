@@ -18,8 +18,12 @@ import java.util.UUID;
  * opcional).
  */
 public final class WallWork {
-    /** Do que é o muro agora. A paliçada vira pedra trecho por trecho quando a vila chega a Cidade (só quem sabe). */
-    public enum Stage { PALISADE, STONE }
+    /**
+     * Do que é o muro agora: cerca básica colada nas casas (vila pequena), paliçada com corredor (15 moradores), pedra
+     * (Cidade, só quem sabe). Pedido do dono, 2026-12-16: "um vilarejo simples começa com um muro e terreno pequeno e
+     * depois vai expandindo".
+     */
+    public enum Stage { FENCE, PALISADE, STONE }
 
     public static final Codec<Stage> STAGE_CODEC = Codecs.enumCodec(Stage.class);
 

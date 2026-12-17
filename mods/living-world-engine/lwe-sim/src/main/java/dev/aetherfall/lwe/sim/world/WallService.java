@@ -83,13 +83,19 @@ public final class WallService {
         if (species.isEmpty()) return;
         WallWork w = sim.communities().wall(s.id()).orElse(null);
         if (w == null) {
-            if (doneBuildings(s) < MIN_BUILDINGS || alive(s) < MIN_RESIDENTS) return;
+            // Primeiro a cerca básica, colada nas casas; a paliçada só com 15 moradores.
+            if (doneBuildings(s) < MIN_BUILDINGS) return;
             if (random.nextFloat() >= startChance(s, now)) return;
-            start(s, species.get(), 1, WallWork.Stage.PALISADE, List.of(), now);
+            start(s, species.get(), 1, alive(s) >= MIN_RESIDENTS ? WallWork.Stage.PALISADE : WallWork.Stage.FENCE, List.of(), now);
             return;
         }
         if (!w.done()) {
             work(s, w, now);
+            return;
+        }
+        // Cerca pronta e a vila chegou a 15 moradores: paliçada com corredor, num anel maior; a cerca é desmanchada.
+        if (w.stage() == WallWork.Stage.FENCE && alive(s) >= MIN_RESIDENTS) {
+            start(s, species.get(), w.generation() + 1, WallWork.Stage.PALISADE, new ArrayList<>(w.loop()), now);
             return;
         }
         // Cresceu para fora do muro: anel novo, maior.
@@ -107,14 +113,16 @@ public final class WallService {
 
     /** Começa uma muralha (ou um anel novo) agora, sem sorteio. Para comandos e testes. */
     public WallWork start(Settlement s, Key species, int generation, WallWork.Stage stage, List<Long> oldLoop, long now) {
-        List<Long> loop = trace(s, species);
+        List<Long> loop = trace(s, species, stage);
         WallWork w = new WallWork(s.id(), generation, stage, loop, now);
         w.oldLoop().addAll(oldLoop);
-        w.setTotal(estimate(loop.size()));
+        w.setTotal(estimate(loop.size(), stage));
         sim.communities().putWall(w);
-        String what = NO_STONE.contains(species) ? "uma paliçada de troncos" : stage == WallWork.Stage.STONE ? "uma muralha de pedra" : "uma paliçada";
+        String what = stage == WallWork.Stage.FENCE ? "uma cerca" : NO_STONE.contains(species) ? "uma paliçada de troncos"
+                : stage == WallWork.Stage.STONE ? "uma muralha de pedra" : "uma paliçada";
         sim.chronicle().record(NewsKind.BUILT, s.id(), generation == 1
                 ? s.name() + " começou a levantar " + what + " em volta da vila."
+                : stage == WallWork.Stage.PALISADE && oldLoop.size() > 0 ? s.name() + " cresceu e começou a trocar a cerca por uma paliçada, maior."
                 : s.name() + " cresceu além do muro e começou um anel novo, maior.", 2, now);
         return w;
     }
@@ -123,10 +131,29 @@ public final class WallService {
         return columns * PER_COLUMN + Math.max(3, columns / TOWER_EVERY) * PER_TOWER;
     }
 
+    /** Blocos estimados: a cerca é baixa e sem torre (3 por coluna). */
+    public static int estimate(int columns, WallWork.Stage stage) {
+        return stage == WallWork.Stage.FENCE ? columns * 3 : estimate(columns);
+    }
+
     /** Linha do muro em volta das construções (e do espaço para as futuras). */
     public List<Long> trace(Settlement s, Key species) {
+        return trace(s, species, WallWork.Stage.PALISADE);
+    }
+
+    /**
+     * Linha do muro. A cerca básica passa colada nas casas (folga 1, sem espaço para o futuro: a parede da casa vira parte
+     * do muro onde encosta); a paliçada e a pedra, largas e com espaço reservado.
+     */
+    public List<Long> trace(Settlement s, Key species, WallWork.Stage stage) {
         List<WallOutline.Rect> rects = rects(s);
         int[] c = center(s, rects);
+        if (stage == WallWork.Stage.FENCE) {
+            var r = WallOutline.of(rects, c[0], c[1], 4, 1, 6);
+            List<Long> loop = new ArrayList<>(r.loop().size());
+            for (int[] p : r.loop()) loop.add(WallWork.cell(p[0], p[1]));
+            return loop;
+        }
         int alive = alive(s);
         Optional<Agenda> agenda = sim.leaders().leaderOf(s).isPresent() ? Optional.of(sim.leaders().agendaOf(s)) : Optional.empty();
         List<int[]> sizes = SettlementPlanner.futureSizes(s, sim.blueprints(), alive, species, agenda,

@@ -36,19 +36,30 @@ class WallServiceTest {
     }
 
     @Test
-    void noWallBeforeTheFifthBuilding() {
+    void aFenceFirstThenThePalisadeWithFifteenResidents() {
         BuildingPlan hut = hut(2);
         WorldSim w = world(81, hut);
-        Settlement s = village(w, FOREST_BEACH);
+        Settlement s = village(w, FOREST_BEACH); // 10 moradores
         for (int i = 0; i < 4; i++) house(s, hut, 12 * i - 18, 10);
         days(w, s, 0, 60);
         assertTrue(w.walls().of(s).isEmpty(), "4 construções: nada de muro, nem em 60 dias");
         house(s, hut, -6, -16);
         days(w, s, 60, 60);
-        assertTrue(w.walls().of(s).isEmpty(), "5 construções e 10 moradores: ainda não (o mínimo é 15 moradores)");
+        WallWork fence = w.walls().of(s).orElseThrow();
+        assertEquals(WallWork.Stage.FENCE, fence.stage(), "vila pequena: primeiro a cerca básica");
+        WallWork wide = w.walls().trace(s, GOBLIN, WallWork.Stage.PALISADE).size() > 0
+                ? new WallWork(s.id(), 0, WallWork.Stage.PALISADE, w.walls().trace(s, GOBLIN, WallWork.Stage.PALISADE), 0) : null;
+        assertTrue(fence.loop().size() < wide.loop().size(), "a cerca é colada nas casas, menor que a paliçada: "
+                + fence.loop().size() + " contra " + wide.loop().size());
+        fence.advance(fence.total(), 200 * SimTime.TICKS_PER_DAY);
+        days(w, s, 200, 3);
+        assertEquals(WallWork.Stage.FENCE, w.walls().of(s).orElseThrow().stage(), "com 10 moradores continua a cerca");
         for (int i = 0; i < 5; i++) resident(w, s, "m" + i, GOBLIN);
-        days(w, s, 120, 60);
-        assertTrue(w.walls().of(s).isPresent(), "com 5 construções, em 60 dias a vila começa o muro");
+        days(w, s, 210, 1);
+        WallWork pal = w.walls().of(s).orElseThrow();
+        assertEquals(WallWork.Stage.PALISADE, pal.stage(), "15 moradores: paliçada com corredor");
+        assertEquals(2, pal.generation());
+        assertEquals(fence.loop(), pal.oldLoop(), "a cerca velha é desmanchada depois");
     }
 
     @Test

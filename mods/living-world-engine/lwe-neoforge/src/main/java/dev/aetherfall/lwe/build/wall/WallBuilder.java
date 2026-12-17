@@ -170,14 +170,15 @@ public final class WallBuilder {
             if (hit.isEmpty()) break;
             all.addAll(hit);
             // Mantém a área do papel (com os lotes futuros) somando um retângulo por célula de canto da linha antiga.
-            var r = WallOutline.of(withArea(all, w.loop()), c[0], c[1], WallService.PLAZA, WallService.MARGIN, WallService.CLOSE);
+            var r = w.stage() == WallWork.Stage.FENCE ? WallOutline.of(withArea(all, w.loop()), c[0], c[1], 4, 1, 6)
+                    : WallOutline.of(withArea(all, w.loop()), c[0], c[1], WallService.PLAZA, WallService.MARGIN, WallService.CLOSE);
             loop = r.loop();
             changed = true;
         }
         if (changed) {
             List<Long> cells = new ArrayList<>();
             for (int[] p : loop) cells.add(WallWork.cell(p[0], p[1]));
-            w.refine(cells, (int) (cells.size() * 8L + Math.max(3, cells.size() / 24) * 110L));
+            w.refine(cells, WallService.estimate(cells.size(), w.stage()));
             LivingWorld.LOG.info("Living World: muro de {} desviou de construções que já existiam ({} colunas)", s.name(), cells.size());
         } else w.refine(new ArrayList<>(w.loop()), w.total());
     }
@@ -218,6 +219,12 @@ public final class WallBuilder {
             return true;
         };
         WallDesign.Style style = style(sim.dominantSpecies(s), stage);
+        if (stage == WallWork.Stage.FENCE) {
+            WallDesign.Plan fence = WallDesign.designFence(style, loop, (x, z) -> inside.contains(WallOutline.key(x, z)), tx, tz, free,
+                    (x, z) -> { for (var r : rects) if (x >= r.x() && x < r.x() + r.w() && z >= r.z() && z < r.z() + r.d()) return true; return false; },
+                    (x, z) -> WallPreview.ground(level, x, z), s.id().getMostSignificantBits());
+            return material(s, fence, style);
+        }
         WallDesign.Plan plan = WallDesign.designLoop(style, loop, (x, z) -> inside.contains(WallOutline.key(x, z)),
                 tx, tz, free, (x, z) -> WallPreview.ground(level, x, z), s.id().getMostSignificantBits());
         return material(s, plan, style);
