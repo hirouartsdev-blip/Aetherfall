@@ -53,6 +53,7 @@ public final class TalkModule {
             ChronicleBook.register(e.getDispatcher());
             Justice.register(e.getDispatcher());
             ConvoCommands.register(e.getDispatcher());
+            Conversation.register(e.getDispatcher());
         });
         bus.addListener((LivingDeathEvent e) -> Requests.onDeath(e));
         // Conversa automática: limpeza em todos os casos de segurança (nunca deixa o jogador preso numa conversa).
@@ -65,6 +66,9 @@ public final class TalkModule {
         });
         bus.addListener((net.neoforged.neoforge.event.entity.player.PlayerEvent.PlayerChangedDimensionEvent e) -> {
             if (e.getEntity() instanceof ServerPlayer sp) Conversations.onPlayerGone(sp, dev.aetherfall.lwe.sim.talk.ConversationBook.EndReason.DIMENSION);
+        });
+        bus.addListener((net.neoforged.neoforge.event.tick.EntityTickEvent.Post e) -> {
+            if (!e.getEntity().level().isClientSide()) Conversations.afterNpcTick(e.getEntity());
         });
         bus.addListener((net.neoforged.neoforge.event.entity.EntityLeaveLevelEvent e) -> {
             if (!e.getLevel().isClientSide()) Conversations.onNpcGone(e.getEntity()); // NPC removido ou descarregado

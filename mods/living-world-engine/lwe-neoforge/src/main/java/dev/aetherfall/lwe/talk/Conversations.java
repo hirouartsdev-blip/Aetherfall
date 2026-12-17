@@ -265,17 +265,32 @@ public final class Conversations {
     // ------------------------------------------------------------------ páginas
 
     private static void show(Live l, ConvoScript.Step step) {
+        // Só a troca de agora (o que o jogador disse e a resposta): o painel não cresce até cobrir a tela.
+        l.transcript.clear();
         if (!step.said.isEmpty()) l.transcript.add(new ConvoNet.Line(false, step.said));
         for (String t : step.npc) l.transcript.add(new ConvoNet.Line(true, t));
-        while (l.transcript.size() > 12) l.transcript.remove(0);
         List<ConvoNet.Choice> options = new ArrayList<>(step.options);
         boolean closing = step.end;
         if (!closing && options.stream().noneMatch(c -> c.id().equals(ConvoNet.LEAVE))) {
             options.add(new ConvoNet.Choice(ConvoNet.LEAVE, dev.aetherfall.lwe.sim.talk.PorterTalk.LEAVE, "")); // sempre há saída
         }
         String name = l.ctx.persona.map(Persona::name).orElse(l.ctx.npc.getName().getString());
-        ConvoNet.Page page = new ConvoNet.Page(l.s.id(), l.ctx.npc.getId(), name, List.copyOf(l.transcript),
-                closing ? List.of() : options, closing);
+        String sub = "", moodLabel = "";
+        int moodColor = 0xFFAAAAAA;
+        if (l.ctx.persona.isPresent() && l.ctx.sim.isPresent()) {
+            // Quem é e o que acha do jogador, como no painel de conversa de sempre.
+            Persona p = l.ctx.persona.get();
+            WorldSim sim = l.ctx.sim.get();
+            var home = p.home().flatMap(sim.communities()::settlement);
+            sub = Talk.subtitle(sim, p, home);
+            Talk.Mood m = Talk.Mood.of(p.mind().opinionOf(dev.aetherfall.lwe.sim.memory.Subject.player(l.ctx.player.getUUID()),
+                    p.personality(), now(l.ctx.player.getServer())));
+            boolean neighbor = home.isPresent() && sim.justice().book().citizen(home.get().id(), l.ctx.player.getUUID());
+            moodLabel = Talk.moodLabel(m, neighbor);
+            moodColor = Talk.moodColor(m);
+        }
+        ConvoNet.Page page = new ConvoNet.Page(l.s.id(), l.ctx.npc.getId(), name, sub, moodLabel, moodColor,
+                List.copyOf(l.transcript), closing ? List.of() : options, closing);
         l.lastPage = page;
         send(l.ctx.player, page);
         if (closing) finish(l.s.id(), EndReason.NPC_ENDED, false);
@@ -387,9 +402,6 @@ public final class Conversations {
         if (now % 5 == 0) {
             for (Live l : List.copyOf(live.values())) check(l, now);
         }
-        for (Live l : live.values()) {
-            if (l.s.state() == ConversationBook.State.ACTIVE && !l.ctx.npc.isRemoved()) face(l);
-        }
         // Detector: cada jogador a cada 2 s (espalhado), só se não está conversando.
         for (ServerPlayer p : server.getPlayerList().getPlayers()) {
             long at = nextLook.getOrDefault(p.getUUID(), now + (p.getUUID().hashCode() & 31));
@@ -452,7 +464,6 @@ public final class Conversations {
                 finish(l.s.id(), EndReason.NPC_ENDED);
                 return;
             }
-            face(l);
         }
     }
 
@@ -461,20 +472,44 @@ public final class Conversations {
      * Chamado a cada tick.
      */
     private static void face(Live l) {
+        face(l.ctx.npc, l.ctx.player);
         PersonaBody npc = l.ctx.npc;
         ServerPlayer p = l.ctx.player;
-        npc.getLookControl().setLookAt(p, 30f, 30f);
-        double dx = p.getX() - npc.getX(), dz = p.getZ() - npc.getZ();
-        if (dx * dx + dz * dz > 0.01) {
-            float yaw = (float) (Math.atan2(dz, dx) * 180 / Math.PI) - 90f;
-            float body = net.minecraft.util.Mth.approachDegrees(npc.yBodyRot, yaw, 20f);
-            npc.setYBodyRot(body);
-            npc.setYRot(body);
-        }
         // O posto de conversa guarda para onde olhar: atualiza (sem recalcular caminho) para seguir o jogador.
         if (l.ownsPost && npc instanceof CivilianBody c && c.onDuty() && npc.tickCount % 5 == 0) {
             c.setDutyWalk(c.position(), p.getEyePosition());
         }
+    }
+
+    /** Cabeça e corpo do NPC virados para o jogador (suave). */
+    static void face(PersonaBody npc, ServerPlayer p) {
+        npc.getLookControl().setLookAt(p, 40f, 40f);
+        double dx = p.getX() - npc.getX(), dz = p.getZ() - npc.getZ();
+        if (dx * dx + dz * dz > 0.01) {
+            float yaw = (float) (Math.atan2(dz, dx) * 180 / Math.PI) - 90f;
+            float body = net.minecraft.util.Mth.approachDegrees(npc.getYRot(), yaw, 25f);
+            npc.setYRot(body);
+            npc.setYBodyRot(body);
+            npc.setYHeadRot(net.minecraft.util.Mth.approachDegrees(npc.getYHeadRot(), yaw, 40f));
+        }
+    }
+
+    /**
+     * Logo depois do tick do NPC (antes de o jogo mandar a posição aos jogadores): se ele está numa conversa, fica de
+     * frente para o jogador. Assim a IA dele não desvira o corpo antes de os clientes verem.
+     */
+    public static void afterNpcTick(net.minecraft.world.entity.Entity e) {
+        if (!(e instanceof PersonaBody b)) return;
+        ServerPlayer clicked = Talk.heldBy(b); // conversa de clique (painel de sempre): também fica de frente
+        if (clicked != null) {
+            face(b, clicked);
+            return;
+        }
+        if (live.isEmpty()) return;
+        Session s = BOOK.ofNpc(b.getUUID()).orElse(null);
+        if (s == null || s.state() != ConversationBook.State.ACTIVE) return;
+        Live l = live.get(s.id());
+        if (l != null && l.ctx.npc == b) face(l);
     }
 
     /** O jogador está em luta ou levou dano há pouco: NPC não puxa conversa. */
@@ -485,7 +520,7 @@ public final class Conversations {
 
     /** Procura um NPC perto com motivo para falar com o jogador. */
     private static void look(ServerPlayer p, long now) {
-        if (BOOK.busy(p.getUUID()) || reasons.isEmpty() || !canShow(p) || inTrouble(p, now) || !p.isAlive()) return;
+        if (BOOK.busy(p.getUUID()) || Talk.talking(p) || reasons.isEmpty() || !canShow(p) || inTrouble(p, now) || !p.isAlive()) return;
         WorldSim sim = LweServer.get().flatMap(LweServer::sim).orElse(null);
         if (sim == null) return;
         AABB box = p.getBoundingBox().inflate(LOOK_RADIUS, 4, LOOK_RADIUS);

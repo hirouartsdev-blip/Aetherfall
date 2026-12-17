@@ -162,9 +162,13 @@ public final class Justice {
             Fine f = sim.justice().demand(s, player.getUUID(), player.getGameProfile().getName(), now).orElse(null);
             if (f == null) continue;
             lastShown.put(s.id() + "|" + player.getUUID(), now);
+            // Na tela de conversa: o guarda que veio cobrar aparece ali, ao vivo.
+            DialoguePage.begin(player, guard.getId(), gp.name()).ifPresent(b -> b.subtitle(Talk.subtitle(sim, gp, Optional.of(s)))
+                    .mood("Cobrança", 0xFFB03A2E));
             Talk.say(player, gp, (close ? "" : "Ei! ") + scene(sim, gp, player, s, f).line("fine_village",
                     "Alto lá, {nome}! {vila} tem uma queixa contra {o_tratamento}: {motivo}. Pela lei de {lider}, deve pagar multa de {valor} esmeraldas."));
             options(player, f, false);
+            DialoguePage.finish(player);
         }
     }
 
@@ -182,7 +186,7 @@ public final class Justice {
                     MutableComponent m = Component.literal("(Ainda dá para pagar a multa de " + f.remaining() + " esmeraldas: ");
                     m.append(Talk.button("Pagar", "/multa pagar " + f.number(), "Pagar com esmeraldas")).append(" ")
                             .append(Talk.button("Pechinchar", "/multa pechinchar " + f.number(), "Oferecer outras coisas de valor")).append(")");
-                    player.sendSystemMessage(m);
+                    Talk.send(player, m);
                 }
             });
         }
@@ -224,7 +228,7 @@ public final class Justice {
                 .withClickEvent(new net.minecraft.network.chat.ClickEvent(net.minecraft.network.chat.ClickEvent.Action.RUN_COMMAND, "/multa recusar " + f.number()))
                 .withHoverEvent(new net.minecraft.network.chat.HoverEvent(net.minecraft.network.chat.HoverEvent.Action.SHOW_TEXT,
                         Component.literal("Recusar: os guardas desta vila vão te tratar como fora da lei")))));
-        player.sendSystemMessage(m);
+        Talk.send(player, m);
     }
 
     // ------------------------------------------------------------------ na porta de casa
@@ -262,10 +266,13 @@ public final class Justice {
             if (near && spoke.add(f.id())) {
                 Persona speaker = bodies.get(0).personaId().flatMap(sim.personas()::get).orElse(null);
                 if (speaker == null) continue;
+                DialoguePage.begin(player, bodies.get(0).getId(), speaker.name()).ifPresent(b -> b
+                        .subtitle("Guardas de " + s.name() + " · na porta da sua casa").mood("Cobrança", 0xFFB03A2E));
                 Talk.say(player, speaker, scene(sim, speaker, player, s, f).line("fine_door",
                         "Salve, {nome}. Viemos de {vila}, por ordem de {lider}. Recebemos denúncia de que {o_tratamento} {motivo}. "
                                 + "Por isso, {lider} lhe impõe multa de {valor} esmeraldas."));
                 options(player, f, true);
+                DialoguePage.finish(player);
             }
         }
     }
@@ -327,7 +334,7 @@ public final class Justice {
         WorldSim sim = sim();
         if (sim == null) return 0;
         var home = sim.justice().book().homeOf(player.getUUID()).flatMap(sim.communities()::settlement);
-        player.sendSystemMessage(Component.literal(home.map(s -> "Você mora em " + s.name() + ".")
+        Talk.send(player, Component.literal(home.map(s -> "Você mora em " + s.name() + ".")
                 .orElse("Você não mora em nenhuma vila. Ponha sua cama dentro de uma vila e use /vila morar.")));
         return home.isPresent() ? 1 : 0;
     }
@@ -338,24 +345,24 @@ public final class Justice {
         if (sim == null) return 0;
         Settlement s = Requests.settlementAt(sim, player).orElse(null);
         if (s == null) {
-            player.sendSystemMessage(Component.literal("Você precisa estar dentro de uma vila.").withStyle(ChatFormatting.RED));
+            Talk.send(player, Component.literal("Você precisa estar dentro de uma vila.").withStyle(ChatFormatting.RED));
             return 0;
         }
         var bed = player.getRespawnPosition();
         boolean inside = bed != null && player.getRespawnDimension() == player.level().dimension()
                 && s.center().horizontalDistance(DimensionKeys.location(player.level(), Vec3.atCenterOf(bed))) <= s.radius() + 8;
         if (!inside) {
-            player.sendSystemMessage(Component.literal("Para morar em " + s.name() + ", durma numa cama sua dentro da vila primeiro.")
+            Talk.send(player, Component.literal("Para morar em " + s.name() + ", durma numa cama sua dentro da vila primeiro.")
                     .withStyle(ChatFormatting.RED));
             return 0;
         }
         long now = player.server.overworld().getGameTime();
         Optional<String> why = sim.justice().settle(s, player.getUUID(), player.getGameProfile().getName(), now);
         if (why.isPresent()) {
-            player.sendSystemMessage(Component.literal(why.get()).withStyle(ChatFormatting.RED));
+            Talk.send(player, Component.literal(why.get()).withStyle(ChatFormatting.RED));
             return 0;
         }
-        player.sendSystemMessage(Component.literal("Agora você mora em " + s.name() + ". Os vizinhos vão te tratar como um deles.")
+        Talk.send(player, Component.literal("Agora você mora em " + s.name() + ". Os vizinhos vão te tratar como um deles.")
                 .withStyle(ChatFormatting.GREEN));
         return 1;
     }
@@ -371,7 +378,7 @@ public final class Justice {
             default -> dev.aetherfall.lwe.sim.talk.PlayerBook.Address.SENHOR;
         };
         sim.data().players().setAddress(player.getUUID(), a);
-        player.sendSystemMessage(Component.literal("Os moradores vão chamar você de " + switch (a) {
+        Talk.send(player, Component.literal("Os moradores vão chamar você de " + switch (a) {
             case SENHOR -> "\"senhor\"";
             case SENHORA -> "\"senhora\"";
             case NOME -> "pelo seu nome";
@@ -386,7 +393,7 @@ public final class Justice {
         var home = sim.justice().book().homeOf(player.getUUID()).flatMap(sim.communities()::settlement).orElse(null);
         if (home == null) return 0;
         sim.justice().leave(home, player.getUUID(), player.getGameProfile().getName(), player.server.overworld().getGameTime());
-        player.sendSystemMessage(Component.literal("Você deixou de morar em " + home.name() + "."));
+        Talk.send(player, Component.literal("Você deixou de morar em " + home.name() + "."));
         return 1;
     }
 
@@ -403,7 +410,7 @@ public final class Justice {
         if (sim == null) return Optional.empty();
         Fine f = sim.justice().book().byNumber(number).filter(x -> x.player().equals(player.getUUID()) && x.state().open()).orElse(null);
         if (f == null) {
-            player.sendSystemMessage(Component.literal("Você não tem essa multa em aberto.").withStyle(ChatFormatting.RED));
+            Talk.send(player, Component.literal("Você não tem essa multa em aberto.").withStyle(ChatFormatting.RED));
             return Optional.empty();
         }
         Settlement s = sim.communities().settlement(f.settlement()).orElse(null);
@@ -416,7 +423,7 @@ public final class Justice {
             }
         }
         if (collector == null) {
-            player.sendSystemMessage(Component.literal("Ninguém de " + s.name() + " está perto para receber. Vá até a vila.")
+            Talk.send(player, Component.literal("Ninguém de " + s.name() + " está perto para receber. Vá até a vila.")
                     .withStyle(ChatFormatting.RED));
             return Optional.empty();
         }
@@ -428,7 +435,7 @@ public final class Justice {
         WorldSim sim = sim();
         if (sim == null) return 0;
         var mine = sim.justice().book().openOf(player.getUUID());
-        if (mine.isEmpty()) player.sendSystemMessage(Component.literal("Você não deve nada a ninguém.").withStyle(ChatFormatting.GRAY));
+        if (mine.isEmpty()) Talk.send(player, Component.literal("Você não deve nada a ninguém.").withStyle(ChatFormatting.GRAY));
         for (Fine f : mine) {
             String place = sim.communities().settlement(f.settlement()).map(Settlement::name).orElse("?");
             String st = switch (f.state()) {
@@ -437,7 +444,7 @@ public final class Justice {
                 case REFUSED -> "FORA DA LEI";
                 case PAID -> "paga";
             };
-            player.sendSystemMessage(Component.literal(" Multa nº" + f.number() + " de " + place + ": " + f.remaining()
+            Talk.send(player, Component.literal(" Multa nº" + f.number() + " de " + place + ": " + f.remaining()
                     + " esmeraldas (" + st + ") — " + f.reason()));
         }
         return mine.size();
@@ -495,7 +502,7 @@ public final class Justice {
             float v = value(x.sim(), x.s(), e.getKey());
             int needed = Math.min(e.getValue(), (int) Math.ceil(x.fine().remaining() / v));
             float total = needed * v;
-            x.player().sendSystemMessage(Component.literal("  ").append(Talk.button("Dar " + needed + "× ", "/multa dar " + x.fine().number() + " " + e.getKey(),
+            Talk.send(x.player(), Component.literal("  ").append(Talk.button("Dar " + needed + "× ", "/multa dar " + x.fine().number() + " " + e.getKey(),
                             "Abate " + String.format(java.util.Locale.ROOT, "%.1f", total) + " esmeraldas da multa").append(Talk.itemName(e.getKey())))
                     .append(Component.literal(" (vale " + String.format(java.util.Locale.ROOT, "%.1f", total) + ")").withStyle(ChatFormatting.GRAY)));
         }

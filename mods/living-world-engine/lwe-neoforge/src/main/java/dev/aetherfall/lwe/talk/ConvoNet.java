@@ -34,13 +34,16 @@ public final class ConvoNet {
      * @param entity  número da entidade do NPC no cliente (para a câmera virar para ele)
      * @param closing última página: o NPC encerrou; o cliente mostra e fecha sem mandar nada
      */
-    public record Page(long session, int entity, String npcName, List<Line> lines, List<Choice> choices, boolean closing)
-            implements CustomPacketPayload {
+    public record Page(long session, int entity, String npcName, String subtitle, String mood, int moodColor, List<Line> lines,
+                       List<Choice> choices, boolean closing) implements CustomPacketPayload {
         public static final Type<Page> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(LivingWorld.MOD_ID, "convo_page"));
         public static final StreamCodec<RegistryFriendlyByteBuf, Page> CODEC = StreamCodec.of((buf, p) -> {
             buf.writeLong(p.session);
             buf.writeVarInt(p.entity);
             buf.writeUtf(p.npcName, 256);
+            buf.writeUtf(p.subtitle, 256);
+            buf.writeUtf(p.mood, 64);
+            buf.writeInt(p.moodColor);
             buf.writeVarInt(p.lines.size());
             for (Line l : p.lines) {
                 buf.writeBoolean(l.npc);
@@ -57,13 +60,16 @@ public final class ConvoNet {
             long s = buf.readLong();
             int e = buf.readVarInt();
             String name = buf.readUtf(256);
+            String sub = buf.readUtf(256);
+            String mood = buf.readUtf(64);
+            int moodColor = buf.readInt();
             int n = Math.min(buf.readVarInt(), 64);
             List<Line> lines = new ArrayList<>(n);
             for (int i = 0; i < n; i++) lines.add(new Line(buf.readBoolean(), buf.readUtf(2048)));
             int m = Math.min(buf.readVarInt(), 32);
             List<Choice> ch = new ArrayList<>(m);
             for (int i = 0; i < m; i++) ch.add(new Choice(buf.readUtf(64), buf.readUtf(512), buf.readUtf(256)));
-            return new Page(s, e, name, lines, ch, buf.readBoolean());
+            return new Page(s, e, name, sub, mood, moodColor, lines, ch, buf.readBoolean());
         });
 
         @Override

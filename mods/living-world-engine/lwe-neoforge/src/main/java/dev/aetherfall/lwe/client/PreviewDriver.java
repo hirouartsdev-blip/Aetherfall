@@ -48,7 +48,7 @@ public final class PreviewDriver {
         }
         if (waitTicks-- > 0) return;
         if (convoWaitLeft > 0) {
-            if (!(mc.screen instanceof ConvoScreen) && --convoWaitLeft > 0) return;
+            if (!(mc.screen instanceof DialogueScreen) && --convoWaitLeft > 0) return;
             convoWaitLeft = 0;
         }
         if (sprintWait) {
@@ -80,7 +80,7 @@ public final class PreviewDriver {
                 }
                 // Conversa: escolhe a opção N (1 = primeira) ou fecha com Esc.
                 case "convo" -> {
-                    if (mc.screen instanceof ConvoScreen cs) cs.pickIndex(Integer.parseInt(arg) - 1);
+                    if (mc.screen instanceof DialogueScreen ds) ds.pickIndex(Integer.parseInt(arg) - 1);
                     else LivingWorld.LOG.warn("Prévia: nenhuma conversa aberta");
                 }
                 case "waitconvo" -> {

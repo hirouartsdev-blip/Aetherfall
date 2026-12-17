@@ -94,19 +94,27 @@ Nascem de necessidades reais:
   passaram por ela, os moradores comentam: "O senhor é quem mora a leste daqui, não é? Nossos exploradores
   viram sua casa: uma casa grande de pedra, com muitas janelas e uma horta. Muito bonita!"
 
-### Interface (plano, esperando aprovação)
-Hoje tudo é no chat, com botões clicáveis. O plano é uma **tela de conversa** própria, em pergaminho, com o
-jogo visível atrás:
-- à esquerda, o rosto do NPC e o humor dele (♥ grato, ⚔ cobrança, ☹ magoado...);
-- nome, ofício, vila e quem lidera;
-- a fala, aparecendo letra por letra;
-- botões de escolha (teclas 1 a 6): "Quais as novidades?", "Precisam de ajuda?", "Conte da vila", "O que
-  pensa de mim?", "Quero morar aqui", "Até logo"; numa cobrança: Pagar, Pechinchar, Vou buscar, Recusar;
-- um cartão ao lado com o pedido ou a pechincha.
+### Tela de conversa (feita, 2026-12-15)
+Clicar num NPC abre uma tela de conversa **dentro do jogo**:
+- o mundo continua aparecendo atrás (sem escurecer nem borrar) e o NPC **para e olha para o jogador** enquanto
+  conversam (volta ao que fazia quando a tela fecha ou o jogador se afasta);
+- no retrato, um **close no rosto do próprio NPC**, desenhado ao vivo (acompanha o mouse quando ele passa por
+  cima); o enquadramento se ajusta ao tamanho de cada um (Goblin pequeno, Villager, Ogro grande);
+- nome, humor (Estranho, Conhecido, Amigo, Vizinho, Rancor, Com medo, Cobrança), ofício, espécie e vila;
+- a fala aparece aos poucos (Espaço, Enter ou clique mostram tudo);
+- botões do próprio Minecraft, teclas 1 a 9: "Quais as novidades?", "Conte da vila", "O que pensa de mim?",
+  "Quero morar aqui" (com a cama dentro da vila), "Pedir a Crônica", "Aceitar" pedido, Pagar/Pechinchar/Vou
+  buscar/Recusar multa, "Até logo";
+- chat, barra de itens e vida somem enquanto a tela está aberta.
 
-Desenhos: [conversa](img/interface-conversa.png) e [multa na porta](img/interface-multa.png). O chat continua
-funcionando para quem preferir. Os desenhos são só de CSS (nenhum asset de fora); o rosto do NPC na tela de
-verdade seria o próprio modelo do NPC desenhado ao vivo, como no inventário.
+A tela também abre sozinha quando o guarda vem cobrar a multa e quando os guardas chegam na porta de casa.
+Quem entra sem o mod no cliente continua vendo tudo no chat, com botões clicáveis.
+
+Fotos do jogo de verdade: [Villager](img/interface-conversa.png), [Goblin](img/interface-goblin.png),
+[Ogro](img/interface-ogro.png), ["Conte da vila"](img/interface-vila.png).
+
+`/lwe conversa demo [goblin|ogre|villager]` (administrador) cria uma vila de teste com um morador na frente e abre
+a conversa, para ver a tela.
 
 ## O que acontece longe do jogador
 

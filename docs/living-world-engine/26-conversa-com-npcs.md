@@ -6,7 +6,10 @@ Branch: `claude/lwe-dialogo`.
 ## O que o jogador vê
 
 - Um NPC que **tem motivo** vem andando até o jogador (navegação normal, sem teleporte). Quando chega, a câmera
-  vira devagar para o rosto dele e aparece um painel embaixo da tela, com as falas e as opções (clique ou teclas 1–9).
+  vira devagar e deixa os olhos do NPC **na parte da tela acima do painel** (o painel nunca cobre ele), e abre o
+  **painel de conversa do `claude/lwe-mundo-vivo`** (retrato, humor, botões 1–9). O NPC fica de frente para o
+  jogador a conversa toda, mesmo se o jogador andar em volta. A câmera centraliza assim em qualquer conversa do
+  painel, também na de clique.
 - Se o NPC **não quer falar** (rancor, medo, ocupado, em combate, de serviço), **nada acontece**: sem painel, sem
   câmera, sem o NPC sair do que estava fazendo.
 - A conversa acaba quando o **NPC encerra** ou quando o jogador escolhe **"Deixa pra lá"** (ou aperta Esc).
@@ -89,7 +92,7 @@ Conversations.onEnd((session, ctx) -> { /* session.topic(), session.endReason() 
 ```
 
 `Ctx` tem `player`, `npc` (PersonaBody), `persona`, `sim`, `now()` e `state` (guarda o que quiser entre as páginas).
-Opção com ícone de item: `.option(id, texto, "minecraft:potato")`.
+Opção de item: `.option(id, texto, "minecraft:potato")` (o painel mostra o nome do item no idioma do jogador).
 
 Porteiro (chat Goblins): `PorterScript.worldHandler = (ctx, outcome) -> { ...; return true; }` troca o que acontece
 no mundo depois (`LET_IN`, `WENT_HOME`, `LEFT`); devolvendo `true`, o padrão daqui (passo para o lado / ir a pé
@@ -103,9 +106,26 @@ para a vila) não roda. `PorterScript.hired` (jogador contratado como músico) �
 - `lwe-sim/.../talk/TalkMemory.java` — casos lembrados com o item real (no save, dentro de `law`).
 - `lwe-neoforge/.../talk/Conversations.java` — servidor: começa, valida, encerra, limpa, detector, NPC vindo a pé.
 - `ConvoNet` (pacotes), `ConvoScript` (roteiro), `GreetScript`, `PorterScript`, `NpcWalks`, `ConvoCommands`.
-- `lwe-neoforge/.../client/ConvoClient.java` (câmera) e `ConvoScreen.java` (painel).
+- `lwe-neoforge/.../client/ConvoClient.java` (câmera e ligação com o painel) e `DialogueScreen.java` (o painel do
+  `lwe-mundo-vivo`, que agora também mostra a conversa automática).
 - GameTests: `ConvoGameTests` (porteiro com batata, "Deixa pra lá", limpeza, NPC sem vontade, NPC vindo a pé).
 
-## Testes e resultado
+## Testes e resultado (2026-12-17)
 
-Ver o fim deste documento (atualizado a cada rodada).
+- `lwe-sim`: **301 testes, 0 falhas** (21 novos em `ConversationTest`).
+- GameTests: os **5 de conversa passaram** (porteiro com batata, "Deixa pra lá" sem reabrir, limpeza em
+  morte/saída/troca de mundo/NPC removido, NPC sem vontade não abre nada, NPC vem a pé e só então abre). Na mesma
+  rodada falhou 1 teste de combate que já falhava às vezes antes (`onthegroundthelookoutdoesnotreachasfar`); a
+  conversa não mexe no vigia.
+- Cliente de verdade (tela virtual, fotos abaixo): o goblin vem a pé, a câmera vira e põe ele acima do painel,
+  ele fica de frente quando o jogador anda, o convite falso vai até o fim, a batata continua no inventário, o goblin
+  sai andando e a câmera volta. Na conversa de clique (Marta, `/lwe conversa demo`) a câmera também centraliza.
+
+| | |
+|---|---|
+| ![porteiro](img/conversa/04-porteiro.jpg) | ![andei e ele me olha](img/conversa/04b-andei-e-ele-me-olha.jpg) |
+| ![mostrar item](img/conversa/07-mostrar-item.jpg) | ![vou pra casa](img/conversa/10-vou-pra-casa.jpg) |
+| ![câmera voltou](img/conversa/11-camera-voltou.jpg) | ![clique: Marta me olha](img/conversa/14-clique-ele-me-olha.jpg) |
+
+Limitações conhecidas: o painel não mostra o ícone do item (só o nome); o 😡 e o 🤨 aparecem como carinha simples
+(a fonte do Minecraft não tem emoji colorido); NPC colado no jogador (menos de 1 bloco) aparece grande demais.

@@ -123,7 +123,7 @@ public final class ChronicleBook {
             }
         }
         if (scribe == null) {
-            player.sendSystemMessage(Component.literal("Chegue perto de quem guarda a história da vila (o líder).").withStyle(ChatFormatting.RED));
+            Talk.send(player, Component.literal("Chegue perto de quem guarda a história da vila (o líder).").withStyle(ChatFormatting.RED));
             return 0;
         }
         Long last = lastBook.get(player.getUUID());
