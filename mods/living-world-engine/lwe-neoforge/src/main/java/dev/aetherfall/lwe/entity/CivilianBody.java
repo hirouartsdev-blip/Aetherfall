@@ -245,6 +245,13 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
         getBrain().eraseMemory(net.minecraft.world.entity.ai.memory.MemoryModuleType.ATTACK_TARGET);
     }
 
+    /** Item largado por um jogador que este aldeão foi buscar ({@link dev.aetherfall.lwe.economy.Gleaner}); não é salvo. */
+    @javax.annotation.Nullable private java.util.UUID pickupTarget;
+
+    public void assignPickup(@javax.annotation.Nullable java.util.UUID item) { pickupTarget = item; }
+
+    @javax.annotation.Nullable public java.util.UUID pickupTarget() { return pickupTarget; }
+
     /** Árvore que o coletor foi mandado cortar (não é salva: some se o corpo sair do mundo). */
     @javax.annotation.Nullable private net.minecraft.core.BlockPos treeTarget;
     private long choppingSince = -1;

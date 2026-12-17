@@ -78,6 +78,7 @@ public final class LweServer {
         if (sim != null) new dev.aetherfall.lwe.life.GravePlacer(server, sim, scheduler); // cemitério da vila
         if (sim != null) new dev.aetherfall.lwe.world.VillageAdopter(server, sim, scheduler); // vilas antigas do mundo
         if (sim != null) new dev.aetherfall.lwe.world.LooseVillagers(server, sim, scheduler); // villager do ovo vira aldeão do mod
+        if (sim != null) new dev.aetherfall.lwe.economy.Gleaner(server, sim, scheduler); // item largado por jogador na vila: aldeão pega
         this.herder = sim == null ? null : new dev.aetherfall.lwe.gather.Herder(server, sim, scheduler);
         this.founder = sim == null ? null : new dev.aetherfall.lwe.world.Founder(server, sim, scheduler);
         if (sim != null) {
