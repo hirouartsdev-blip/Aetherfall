@@ -1198,6 +1198,14 @@ public final class WorldSim {
                 : blueprints.expand(reserve, k -> dev.aetherfall.lwe.sim.economy.PortReserve.have(s, k), econ::isRaw, here(s));
         // O muro em obra pede troncos ou pedra.
         walls.demand(s).forEach((k, v) -> supplies.merge(k, v, Integer::sum));
+        // Obra começada e parada esperando material (ex.: a casa a 2 blocos do fim esperando o baú) continua pedindo o
+        // que falta: senão ninguém fabrica o baú e a casa nunca fica pronta (teste no pack, 2026-12-17, Vau das Pedras).
+        Map<Key, Integer> parkedNeed = new LinkedHashMap<>();
+        for (var b : s.buildings())
+            if (b.parked() && b.done() > 0 && b.stage() != dev.aetherfall.lwe.sim.build.Building.Stage.DONE)
+                b.remaining().forEach((k, v) -> parkedNeed.merge(k, v, Integer::sum));
+        if (!parkedNeed.isEmpty())
+            blueprints.expand(parkedNeed, k -> s.stockpile().count(k), econ::isRaw, here(s)).forEach((k, v) -> supplies.merge(k, v, Integer::sum));
         var active = s.activeBuilding().orElse(null);
         if (active == null) return supplies;
         Map<Key, Integer> need = new LinkedHashMap<>(active.remaining());

@@ -244,6 +244,23 @@ class ConstructionTest {
         assertFalse(w.mining().buildingWaitsForMined(s), "sem obra, ninguém espera pedra");
     }
 
+    /** A casa parada no fim esperando uma porta continua pedindo a porta: os artesãos fazem e ela fica pronta. */
+    @Test
+    void aParkedBuildingStillAsksForWhatItLacks() {
+        BuildingPlan h = hut(2);
+        WorldSim w = world(42, new BuildingPlan(h.def(), 7, 5, 7, 120, h.materials(), h.stations(), 2, 27, Set.of(), 90));
+        Settlement s = settlement(w, "Porta", MOSSFANG_CLAN, 0, 0);
+        Building stuck = new Building(java.util.UUID.randomUUID(), Key.lwe("hut"), 0, 64, 0, 0, 7, 7, 120, 118,
+                Map.of(DOOR, 1), Map.of(), Building.Stage.BUILDING, 0);
+        stuck.parked(true);
+        s.buildings().add(stuck);
+        s.buildings().add(new Building(java.util.UUID.randomUUID(), Key.lwe("hut"), 20, 64, 0, 0, 7, 7, 120, 0,
+                Map.of(COBBLE, 40), Map.of(), Building.Stage.PLANNED, 0));
+        var demand = w.demandOf(s);
+        assertTrue(demand.getOrDefault(DOOR, 0) >= 1, "a porta da casa parada continua no pedido: " + demand);
+        assertTrue(demand.getOrDefault(COBBLE, 0) >= 40, "e a obra da vez também: " + demand);
+    }
+
     @Test
     void aUsableBuildingStuckOnMaterialGoesToTheBackOfTheQueue() {
         // Vilarejo de teste 6: o armeiro, já de pé, esperou 2 barras de ferro e a Vila parou de crescer.
