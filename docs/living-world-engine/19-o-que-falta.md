@@ -176,6 +176,22 @@ O dono não quer guerra toda hora. Regras para todo o sistema:
 
 ---
 
+## 7c. Animações dos NPCs (sentar, dormir, andar) — ✅ FEITO (2026-12-17, ver [22](22-animacoes-dos-npcs.md))
+
+- ✅ Só senta quem está num assento de verdade (banco, degrau, laje) e parado; nunca no chão porque parou de andar.
+- ✅ Ninguém anda na pose de sentado: levanta ao andar, ser empurrado, entrar na água ou montar; uma decisão só de
+  "sentado" por quadro (corpo, pernas e FA+Player/Fresh Moves concordam).
+- ✅ Dormir é deitar na cama com a pose de dormir do jogador; de manhã (ou atacado, chamado, fugindo) levanta.
+  Sem cama: de pé perto do centro. Cama de outro: de pé ao lado.
+- ✅ Corrigido junto: quem chegava no banco levantava no tick seguinte (o "ande até o banco" continuava ligado).
+- Falta: **moradores não abrem portas** (não chegam na cama de casa com a porta fechada; no teste tirei a porta).
+  Fora da área das animações; ver doc 22.
+- Falta o dono conferir no jogo dele: guarda andando com o FA+Player/Fresh Moves balança as pernas? (No computador de
+  teste o pack roda a 2 quadros por segundo e não deu para medir.) Se ainda deslizar, opção: desligar as animações do
+  pacote só nos moradores enquanto andam (decisão do dono).
+
+---
+
 ## 7b. Combate tático — ✅ FEITO (2026-12-15, ver [21](21-combate-tatico.md))
 
 - Escudo como o do jogador (contra besta mirando, flecha e golpe; machado desliga; escudo levantado deixa lento).

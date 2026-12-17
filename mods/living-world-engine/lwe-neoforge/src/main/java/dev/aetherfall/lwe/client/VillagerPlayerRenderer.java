@@ -169,11 +169,11 @@ final class VillagerPlayerRenderer extends HumanoidMobRenderer<CivilianBody, Pla
     protected void scale(CivilianBody e, PoseStack pose, float partial) {
         // O modelo do jogador tem 1,8 bloco; o Villager tem 1,95 (o Campeão é maior).
         float k = 0.9375f * 1.0833f * scale;
-        // Dormindo sentado: o corpo desce até o chão (aqui o eixo Y aponta para baixo).
-        // Sentado (banco, chão, cochilando): o quadril desce até o assento, só parado de verdade (como no modelo).
-        boolean still = e.walkAnimation.speed() < 0.05f && e.getDeltaMovement().horizontalDistanceSqr() < 1e-4;
-        if (still && (e.hands() == CivilianBody.HANDS_SIT
-                || e.activity().orElse(null) == dev.aetherfall.lwe.sim.life.Activity.SLEEP && e.hands() == 0))
+        // Sentado num assento: o quadril desce até o assento (aqui o eixo Y aponta para baixo). A mesma decisão do
+        // modelo, tomada uma vez neste quadro (antes cada um decidia do seu jeito e, na beira, as pernas de sentado
+        // apareciam em pé ou o corpo em pé afundava no chão).
+        boolean seated = getModel() instanceof VillagerPlayerModel v ? v.seated : VillagerPlayerModel.seated(e);
+        if (seated)
             pose.translate(0, 0.62 * k * (e.isChild() ? 0.6 : 1), 0);
         if (e.isChild()) k *= 0.6f; // criança da vila
         pose.scale(k, k, k);
@@ -182,6 +182,7 @@ final class VillagerPlayerRenderer extends HumanoidMobRenderer<CivilianBody, Pla
     @Override
     public void render(CivilianBody e, float yaw, float partial, PoseStack pose, MultiBufferSource buf, int light) {
         PlayerModel<CivilianBody> m = getModel();
+        if (m instanceof VillagerPlayerModel v) v.seated = VillagerPlayerModel.seated(e);
         m.rightArmPose = armPose(e, InteractionHand.MAIN_HAND);
         m.leftArmPose = armPose(e, InteractionHand.OFF_HAND);
         // A cabeça do jogador some: no lugar dela vai a do Villager (HeadLayer).

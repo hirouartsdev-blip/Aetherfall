@@ -1,0 +1,68 @@
+# Teste das animações dos moradores (doc 22). Mundo plano novo, comandos ligados, cliente com o pack inteiro.
+# Monta a vila "Teste": fogueira, 4 degraus de banco, 6 lavradores, 2 guardas e uma casa com cama (a porta é tirada
+# porque os moradores ainda não abrem portas). Depois filma dia, jantar, folga, noite na cama e manhã.
+# Modo criativo (no espectador os moradores não aparecem: o mod só cria corpos perto de quem joga).
+wait 700
+cmd gamemode creative
+cmd difficulty peaceful
+cmd gamerule doDaylightCycle false
+cmd time set 6000
+cmd setblock 0 -60 0 minecraft:campfire
+cmd setblock -2 -60 3 minecraft:oak_stairs[facing=south]
+cmd setblock -1 -60 3 minecraft:oak_stairs[facing=south]
+cmd setblock 1 -60 3 minecraft:oak_stairs[facing=south]
+cmd setblock 2 -60 3 minecraft:oak_stairs[facing=south]
+cmd execute positioned 0 -60 0 run lwe settlement create Teste livingworld:merchant_guild
+wait 20
+cmd execute positioned 0 -60 0 run lwe settlement populate livingworld:villager livingworld:farmer 6
+cmd execute positioned 0 -60 0 run lwe settlement populate livingworld:villager livingworld:guard 2
+cmd execute positioned 0 -60 0 run lwe building plan livingworld:ctov_plains_small_1
+cmd execute positioned 0 -60 0 run lwe building complete
+wait 600
+# A casa cai num lugar sorteado: confira a cama e a porta com "lwe building list" e ajuste as linhas abaixo.
+cmd fill -9 -61 9 -9 -60 9 minecraft:air
+cmd time set 6000
+cmd weather clear
+cmd tp @s 0.5 -60 -7 0 12
+wait 300
+hud off
+shot rec-start
+shot dia-00
+wait 200
+shot dia-01
+wait 200
+shot dia-02
+cmd tp @s 0.5 -60 -2.2 0 24
+cmd time set 12100
+wait 250
+shot jantar-00
+wait 250
+shot jantar-01
+wait 250
+shot jantar-02
+wait 250
+shot jantar-03
+cmd time set 13500
+wait 250
+shot lazer-00
+wait 250
+shot lazer-01
+wait 250
+shot lazer-02
+wait 250
+shot lazer-03
+cmd time set 18000
+cmd tp @s -5.5 -61 9.9 facing -5.5 -61 7.3
+wait 300
+shot noite-00
+cmd execute positioned -5 -61 7 run data get entity @e[type=livingworld:villager,sort=nearest,limit=1] SleepingX
+wait 200
+shot noite-01
+cmd time set 1000
+wait 200
+shot manha-00
+cmd tp @s 0.5 -60 -7 0 12
+wait 100
+shot manha-01
+shot rec-end
+quit

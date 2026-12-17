@@ -1,30 +1,43 @@
 package dev.aetherfall.lwe.client;
 
 import dev.aetherfall.lwe.entity.CivilianBody;
-import dev.aetherfall.lwe.sim.life.Activity;
 import net.minecraft.client.model.PlayerModel;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.util.Mth;
 
 /**
  * O modelo do jogador com as poses que só os nossos NPCs têm, por cima das poses do jogador: timão da nave (os braços
- * giram com o volante), corda (braços para cima, pernas puxando), manivela, comer, dormir sentado e pescar com as duas
- * mãos na vara. Andar, correr, golpe, escudo, arco, besta e luneta são os do próprio jogador.
+ * giram com o volante), corda (braços para cima, pernas puxando), manivela, comer e pescar com as duas mãos na vara.
+ * Andar, correr, sentar (a pose do jogador montado), dormir deitado na cama, golpe, escudo, arco, besta e luneta são os
+ * do próprio jogador.
  *
  * <p>Pacotes de modelo animado (EMF, como FA+Player) podem animar por cima destas poses: o que eles fazem vem depois.
  */
 final class VillagerPlayerModel extends PlayerModel<CivilianBody> {
+    /** Sentado neste quadro (o desenhista decide uma vez por quadro, ver {@link #seated(CivilianBody)}). */
+    boolean seated;
+
     VillagerPlayerModel(ModelPart root) {
         super(root, false);
     }
 
+    /**
+     * Sentado de verdade: num assento (banco, escada, laje: o servidor só liga {@code HANDS_SIT} lá) e parado de
+     * verdade. Parado é o que o cliente vê: o corpo não saiu do lugar desde o tick anterior e as pernas não estão
+     * balançando. Pedido do dono: as animações são as do jogador; ele não anda na pose de sentado e não senta no chão
+     * só porque parou de andar (antes, "dormir" de noite, ou qualquer parada no caminho para casa, virava sentar no
+     * chão; e a velocidade que o cliente recebe dos corpos dos outros costuma chegar atrasada, então o corpo ainda
+     * andando aparecia sentado).
+     */
+    static boolean seated(CivilianBody e) {
+        if (e.hands() != CivilianBody.HANDS_SIT || e.isSleeping() || e.isPassenger() || e.isInWater() || e.onRope()) return false;
+        double dx = e.getX() - e.xo, dz = e.getZ() - e.zo;
+        return dx * dx + dz * dz < 1e-4 && e.walkAnimation.speed() < 0.1f;
+    }
+
     @Override
     public void setupAnim(CivilianBody e, float limb, float limbAmount, float age, float headYaw, float headPitch) {
-        // Sentado (banco, chão, dormindo sentado): a pose do próprio jogador sentado (a de montaria), e só parado de
-        // verdade. Pedido do dono: as animações são as do jogador, e ele não pode andar na pose de sentado.
-        boolean still = limbAmount < 0.05f && e.getDeltaMovement().horizontalDistanceSqr() < 1e-4;
-        boolean seated = still && (e.hands() == CivilianBody.HANDS_SIT
-                || e.activity().orElse(null) == Activity.SLEEP && e.hands() == 0);
+        // Sentado: a pose do próprio jogador sentado (a de montaria).
         if (seated) riding = true;
         super.setupAnim(e, limb, limbAmount, age, headYaw, headPitch);
         float d = Mth.DEG_TO_RAD;
@@ -71,7 +84,6 @@ final class VillagerPlayerModel extends PlayerModel<CivilianBody> {
             rightArm.yRot = -25 * d;
             head.xRot = 10 * d;
         }
-        if (seated && e.activity().orElse(null) == Activity.SLEEP) head.xRot = 30 * d; // cochilando sentado: cabeça caída
         hat.copyFrom(head);
         jacket.copyFrom(body);
         leftSleeve.copyFrom(leftArm);
