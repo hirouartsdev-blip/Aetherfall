@@ -334,7 +334,7 @@ public final class WallBuilder {
     public String status(ServerLevel level, Settlement s, WallWork w) {
         WallDesign.Plan plan = plan(level, s, w);
         return String.format(java.util.Locale.ROOT, "Muralha: %s %s (anel %d) · %d colunas · papel %d/%d (%.0f%%) · no mundo %d/%d blocos%s",
-                style(sim.dominantSpecies(s), w.stage()).name().toLowerCase(java.util.Locale.ROOT), w.done() ? "pronta" : "em obra",
+                switch (w.stage()) { case FENCE -> "cerca básica"; case PALISADE -> "paliçada"; case STONE -> "pedra"; }, w.done() ? "pronta" : "em obra",
                 w.generation(), w.loop().size(), w.built(), w.total(), w.progress() * 100, w.placed(), plan.pieces().size(),
                 w.oldLoop().isEmpty() ? "" : " · desmanchando o anel velho");
     }
