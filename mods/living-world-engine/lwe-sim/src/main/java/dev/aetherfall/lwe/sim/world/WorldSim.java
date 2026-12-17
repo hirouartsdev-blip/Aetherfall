@@ -962,30 +962,52 @@ public final class WorldSim {
         if (plan.def().asIs() || plan.def().wood().isPresent()) return false;
         Key cur = b.wood().orElse(OAK_LOG);
         SettlementEconomy econ = economyOf(s);
-        var need = blueprints.expand(new LinkedHashMap<>(b.remaining()), k -> s.stockpile().count(k), econ::isRaw, here(s));
-        boolean stuck = need.getOrDefault(cur, 0) > 0 && s.stockpile().count(cur) < need.get(cur) && !here(s).test(cur);
-        if (!stuck) return false;
+        var region = here(s);
+        var need = blueprints.expand(new LinkedHashMap<>(b.remaining()), k -> s.stockpile().count(k), econ::isRaw, region);
+        // Madeira que trava a obra: não existe na região, ou a região dá tão pouco que levaria mais de SCARCE_DAYS dias
+        // (teste no pack, 2026-12-17: casa taiga pedindo 54 troncos de abeto numa mata que dá 1 abeto por dia).
+        List<Key> scarce = new ArrayList<>();
+        for (Key w : woodChoices()) {
+            int missing = need.getOrDefault(w, 0) - s.stockpile().count(w);
+            if (missing <= 0) continue;
+            if (!region.test(w) || ((dev.aetherfall.lwe.sim.build.Blueprints.Abundance) region).amount(w) * SCARCE_DAYS < missing) scarce.add(w);
+        }
+        if (scarce.isEmpty()) return false;
         Key target = null;
         int best = 0;
         for (Key w : woodChoices()) {
-            if (w.equals(cur)) continue;
+            if (scarce.contains(w)) continue;
             int n = woodAmount(s, w);
             if (n > best) { best = n; target = w; }
         }
         if (target == null) return false;
-        // Do que a obra usa agora para carvalho, e do carvalho para a madeira nova.
-        Map<Key, Key> map = new HashMap<>();
-        Map<Key, Key> back = new HashMap<>();
-        if (!cur.equals(OAK_LOG)) blueprints.palette(cur).forEach((oak, w) -> back.put(w, oak));
+        // Cada madeira escassa: da peça dela para a de carvalho, e do carvalho para a madeira nova.
         Map<Key, Key> fwd = target.equals(OAK_LOG) ? Map.of() : blueprints.palette(target);
-        for (Key k : b.remaining().keySet()) {
-            Key oak = back.getOrDefault(k, k);
-            Key to = fwd.getOrDefault(oak, oak);
-            if (!to.equals(k)) map.put(k, to);
+        Map<Key, Key> map = new HashMap<>();
+        for (Key w : scarce) {
+            Map<Key, Key> back = new HashMap<>();
+            if (!w.equals(OAK_LOG)) blueprints.palette(w).forEach((oak, x) -> back.put(x, oak));
+            for (Key k : b.remaining().keySet()) {
+                Key oak;
+                if (w.equals(OAK_LOG)) {
+                    if (!fwd.containsKey(k) && !k.equals(OAK_LOG)) continue; // só as peças de carvalho
+                    oak = k;
+                } else {
+                    if (!back.containsKey(k)) continue;              // só as peças desta madeira
+                    oak = back.get(k);
+                }
+                Key to = fwd.getOrDefault(oak, oak);
+                if (!to.equals(k)) map.put(k, to);
+            }
         }
-        b.rewood(target.equals(OAK_LOG) ? Optional.empty() : Optional.of(target), map);
+        if (map.isEmpty()) return false;
+        Optional<Key> wood = scarce.contains(cur) ? (target.equals(OAK_LOG) ? Optional.empty() : Optional.of(target)) : b.wood();
+        b.rewood(wood, map);
         return true;
     }
+
+    /** Madeira que levaria mais que isso em dias de reposição da região para a obra conta como escassa. */
+    static final int SCARCE_DAYS = 6;
 
     static final Key OAK_LOG = Key.of("minecraft", "oak_log");
 
