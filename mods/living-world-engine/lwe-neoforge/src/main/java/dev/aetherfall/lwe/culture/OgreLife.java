@@ -205,6 +205,8 @@ public final class OgreLife {
             int same = level.getEntitiesOfClass(a.getClass(), a.getBoundingBox().inflate(24, 8, 24), x -> x.getType() == a.getType() && x.isAlive()).size();
             var prey = new OgreCulture.Prey(same, false, a.hasCustomName(), a.isLeashed(), a.isBaby(), nearPlayerHome(level, a), penned(level, a));
             if (!OgreCulture.mayHunt(prey, killedToday)) continue;
+            // O criador de outra vila já foi buscar esse bicho: é dele.
+            if (!level.getEntitiesOfClass(CivilianBody.class, a.getBoundingBox().inflate(48, 12, 48), b -> b.captureTarget() == a).isEmpty()) continue;
             double d = a.distanceToSqr(from);
             if (d < bd) { bd = d; best = a; }
         }
@@ -376,6 +378,11 @@ public final class OgreLife {
     static void dropSpear(CivilianBody b) {
         if (b.getMainHandItem().is(Items.TRIDENT)) b.setItemSlot(EquipmentSlot.MAINHAND, ItemStack.EMPTY);
         b.releaseHands(CivilianBody.HANDS_SPEAR);
+    }
+
+    /** Está numa caçada agora. */
+    public static boolean hunting(CivilianBody b) {
+        return HUNTER.containsKey(b.getUUID());
     }
 
     /** Saiu do trabalho (foi comer, dormir, lutar): larga a lança e a caçada. */

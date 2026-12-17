@@ -91,7 +91,7 @@ public final class ImmersiveMelodiesCompat {
         if (!present()) return out;
         try {
             Object m = datapackMelodies.invoke(null);
-            if (m instanceof Map<?, ?> map) for (Object k : map.keySet()) if (k instanceof ResourceLocation rl) out.add(rl.getPath());
+            if (m instanceof Map<?, ?> map) for (Object k : map.keySet()) if (k instanceof ResourceLocation rl) out.add(shortName(rl));
         } catch (ReflectiveOperationException | RuntimeException e) {
             LivingWorld.LOG.debug("Living World: lista de músicas do Immersive Melodies falhou: {}", e.toString());
         }
@@ -104,9 +104,21 @@ public final class ImmersiveMelodiesCompat {
         try {
             Object m = datapackMelodies.invoke(null);
             if (m instanceof Map<?, ?> map) for (Object k : map.keySet())
-                if (k instanceof ResourceLocation rl && rl.getPath().equals(name)) return Optional.of(rl);
+                if (k instanceof ResourceLocation rl && shortName(rl).equals(name)) return Optional.of(rl);
         } catch (ReflectiveOperationException | RuntimeException ignored) {}
         return Optional.empty();
+    }
+
+    /**
+     * Nome curto da música. No jar 0.8.0 as chaves vêm como {@code immersive_melodies:melody/the_whistler.midi} (visto
+     * no teste com o mod): tira a pasta e a extensão.
+     */
+    static String shortName(ResourceLocation rl) {
+        String p = rl.getPath();
+        int slash = p.lastIndexOf('/');
+        if (slash >= 0) p = p.substring(slash + 1);
+        int dot = p.lastIndexOf('.');
+        return dot > 0 ? p.substring(0, dot) : p;
     }
 
     /** Quantas faixas a música tem (0 se não souber). */

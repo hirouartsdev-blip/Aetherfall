@@ -129,6 +129,9 @@ public class RoutineStep extends ExtendedBehaviour<CivilianBody> {
             return;
         }
         if (activity != Activity.WORK) dev.aetherfall.lwe.culture.OgreLife.leave(body);
+        // Ogro numa caçada: segue a presa mesmo fora da vila (a caçada tem tempo e distância limitados).
+        else if (home.isPresent() && dev.aetherfall.lwe.culture.OgreLife.hunting(body)
+                && dev.aetherfall.lwe.culture.OgreLife.work(body, level, sim, home.get(), p, gameTime)) return;
 
         Vec3 anchor = home.map(s -> new Vec3(s.center().x(), s.center().y(), s.center().z())).orElse(body.position());
         double radius = home.map(Settlement::radius).orElse(12);
