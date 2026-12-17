@@ -386,7 +386,29 @@ quebraram grades no caminho; ninguém morreu; no fim do tempo subiram de volta. 
 água) a coisa ficou feia de verdade: dois guardas morreram e o grupo voltou (`RETREATED`).
 
 Comandos para testar: `/lwe combat stage adventure` (acampamento com 4 guardas onde você está) e depois
-`/lwe combat adventure explore` (ou `seal` para tapar; sem nada, a vila decide pela força).
+`/lwe combat adventure explore` (ou `seal` para tapar; sem nada, a vila decide pela força). Jogador em modo espectador
+também conta como "alguém olhando" (antes a aventura era resolvida em números quando só tinha a câmera perto).
+
+Gravado com o cliente do pack: o grupo atravessa o lago nadando até a porta da torre, desce a escada e abre os baús do
+primeiro andar (o Guarda Elias abriu 4 baús: 17, 9, 8 e 7 itens; o Guarda Bento pegou um machado de pedra).
+
+![Guardas chegando nadando na porta da torre](img/combate/dc-porta-do-lago.jpg)
+![Guarda de mochila nadando no lago](img/combate/dc-nadando.jpg)
+![Guarda armado numa sala da masmorra](img/combate/dc-guarda-na-sala.jpg)
+
+Vídeo: [aventureiros no Dungeon Crawl](video/aventureiros-dungeon-crawl.mp4).
+
+### Junção do combate tático de 15/12
+O branch `claude/lwe-combate-tatico` tinha 12 commits que não estavam aqui (aviso do chat Diálogo): golem aliado na
+frente com o grupo de reserva, mago atrás da parede de escudos, defesa que segura a posição e só avança quando o inimigo
+chega, ataque em formação, magos com todas as magias do Iron's sem ferir aliados, Simply Swords com todas as armas,
+conjuração com a animação do jogador, mira do Zoltraak, cena `arsenal`, testes `PostureTest` e `SpellUseTest`. Juntei
+tudo. Conflitos resolvidos assim: a formação usa o relógio novo (sem ficar trocando) junto com a postura e o golem; o
+mago no alto do muro continua lá (o espaçamento do mago só vale no chão) e o alcance cresce com a altura; quem luta
+levanta do banco e sai do "dormindo". Testes: regras todas passam; no jogo 82 testes, falham só 4 antigos que já
+falhavam às vezes (vaca, guarda na casa do jogador, coletor olhando o zumbi, lápide). A rodada com o Simply Swords
+falha igual antes e depois da junção (o Simply Swords recusa mandar uma mensagem dele para o jogador falso dos testes);
+não é da junção.
 
 ## Magos (2026-12-16)
 - **Cura em qualquer luta:** a cada segundo o mago procura o aliado lutador mais ferido (abaixo de 60%, até 16 blocos, à
