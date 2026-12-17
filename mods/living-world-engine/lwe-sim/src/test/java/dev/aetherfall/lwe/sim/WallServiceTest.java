@@ -45,6 +45,9 @@ class WallServiceTest {
         assertTrue(w.walls().of(s).isEmpty(), "4 construções: nada de muro, nem em 60 dias");
         house(s, hut, -6, -16);
         days(w, s, 60, 60);
+        assertTrue(w.walls().of(s).isEmpty(), "5 construções e 10 moradores: ainda não (o mínimo é 15 moradores)");
+        for (int i = 0; i < 5; i++) resident(w, s, "m" + i, GOBLIN);
+        days(w, s, 120, 60);
         assertTrue(w.walls().of(s).isPresent(), "com 5 construções, em 60 dias a vila começa o muro");
     }
 

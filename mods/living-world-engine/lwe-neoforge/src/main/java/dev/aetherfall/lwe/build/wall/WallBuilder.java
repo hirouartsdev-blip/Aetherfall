@@ -53,7 +53,7 @@ import java.util.UUID;
  */
 public final class WallBuilder {
     /** Blocos por passada (a cada 2 s) por vila. */
-    static final int PER_PASS = 6;
+    static final int PER_PASS = Integer.getInteger("lwe.wallPerPass", 6); // teste: -Dlwe.wallPerPass=60
 
     private final MinecraftServer server;
     private final WorldSim sim;

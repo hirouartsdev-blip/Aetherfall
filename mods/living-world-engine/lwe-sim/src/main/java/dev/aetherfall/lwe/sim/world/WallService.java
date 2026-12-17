@@ -45,6 +45,8 @@ import java.util.UUID;
 public final class WallService {
     /** Construções prontas antes do primeiro muro (o mínimo; depois disso a vila decide). */
     public static final int MIN_BUILDINGS = 5;
+    /** Moradores antes do primeiro muro (pedido do dono, 2026-12-16: "depois de no mínimo 15 villagers vem o muro"). */
+    public static final int MIN_RESIDENTS = 15;
     /** Folga entre as casas e o muro, e quanto os vãos são fechados. */
     public static final int MARGIN = 6, CLOSE = 14, PLAZA = 6;
     /** Blocos estimados por coluna de muro e por torre. */
@@ -81,7 +83,7 @@ public final class WallService {
         if (species.isEmpty()) return;
         WallWork w = sim.communities().wall(s.id()).orElse(null);
         if (w == null) {
-            if (doneBuildings(s) < MIN_BUILDINGS) return;
+            if (doneBuildings(s) < MIN_BUILDINGS || alive(s) < MIN_RESIDENTS) return;
             if (random.nextFloat() >= startChance(s, now)) return;
             start(s, species.get(), 1, WallWork.Stage.PALISADE, List.of(), now);
             return;

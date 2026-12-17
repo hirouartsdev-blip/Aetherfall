@@ -357,12 +357,27 @@ public final class SettlementPlanner {
                 if (free) spots.add(new int[] {ox, oz});
             }
         }
-        // Mudando de lugar (o terreno perto do primeiro lote não serviu): os lotes a examinar vêm espalhados
-        // pela vila toda, não só o anel seguinte, que costuma ter o mesmo morro ou a mesma mata.
-        if (ignore != null)
-            for (int i = spots.size() - 1; i > 0; i--) { int j = random.nextInt(i + 1); int[] t = spots.get(i); spots.set(i, spots.get(j)); spots.set(j, t); }
+        // Casas agrupadas (pedido do dono, 2026-12-16: "casas mais agrupadas no começo e depois vai expandindo"): os
+        // lotes vêm do mais perto para o mais longe da praça e das casas que já existem. Mudando de lugar, a mesma
+        // ordem: o lote seguinte é o vizinho livre mais perto, não um ponto sorteado na vila toda (era isso que
+        // espalhava as casas de Colina Verde por 90 blocos).
+        double[] mid = cluster(s, cx, cz);
+        spots.sort(java.util.Comparator.comparingDouble(v -> Math.hypot(v[0] + w / 2.0 - mid[0], v[1] + d / 2.0 - mid[1])));
         for (int[] v : spots) if (check.ok(v[0], v[1], w, d, rotation)) return Optional.of(new int[] {v[0], v[1], rotation});
         return Optional.empty();
+    }
+
+    /** Centro do grupo de casas: a praça puxa metade, o meio das construções a outra metade. */
+    private static double[] cluster(Settlement s, int cx, int cz) {
+        double mx = 0, mz = 0;
+        int n = 0;
+        for (Building b : s.buildings()) {
+            if (!b.sited()) continue;
+            mx += b.x() + b.sizeX() / 2.0; mz += b.z() + b.sizeZ() / 2.0;
+            n++;
+        }
+        if (n == 0) return new double[] {cx, cz};
+        return new double[] {(cx + mx / n) / 2, (cz + mz / n) / 2};
     }
 
     /** Até onde, além do raio da vila, uma toca escavada pode ficar. */
