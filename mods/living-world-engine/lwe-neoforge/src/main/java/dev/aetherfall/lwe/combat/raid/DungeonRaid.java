@@ -765,18 +765,19 @@ public final class DungeonRaid {
     }
 
     /**
-     * Sai da água para a beirada logo ao lado (até 1,6 bloco acima dos pés), como o jogador que nada até a borda e
-     * sobe: o impulso de pulo dentro d'água não chega (a água freia), então ele sobe direto para a beirada.
+     * Sai da água para a beirada logo ao lado (até 1,6 bloco acima dos pés), como o jogador: nada contra a borda e
+     * pula. O próprio jogo levanta quem bate na borda dentro d'água, com a animação de andar e de pulo. (Antes o corpo
+     * era posto em cima da beirada de uma vez, e na tela parecia deslizar sem mexer as pernas.)
      */
     static boolean climbOut(CivilianBody b, Vec3 target) {
         double dx = target.x - b.getX(), dz = target.z - b.getZ(), dy = target.y - b.getY();
         if (dx * dx + dz * dz > 1.6 * 1.6 || dy < 0.3 || dy > 1.6) return false;
         BlockPos at = BlockPos.containing(target);
         if (!DungeonRoute.stand((ServerLevel) b.level(), at)) return false;
-        Vec3 step = new Vec3(b.getX() + dx * 0.6, target.y, b.getZ() + dz * 0.6);
-        if (!b.level().noCollision(b, b.getBoundingBox().move(step.subtract(b.position())))) step = target;
-        b.setPos(step.x, step.y, step.z);
-        b.setDeltaMovement(Vec3.ZERO);
+        // Sem posto por um instante: o posto parado segura o corpo no lugar e ele não empurraria a borda.
+        if (b.onDuty()) b.setDuty(null, null);
+        b.getMoveControl().setWantedPosition(target.x, target.y, target.z, 0.9);
+        b.getJumpControl().jump();
         return true;
     }
 
