@@ -105,6 +105,32 @@ colunas foi posto bloco a bloco pelo mod, com 8 torres.
 Problemas vistos: em dois pontos o muro passa perto de uma casa (a folga de 8 conta do lote, e a casa às vezes muda de
 lote depois); o servidor de teste caiu duas vezes com o reinício do ambiente, e a obra continuou de onde parou.
 
+## Muro por etapas e casas agrupadas (2026-12-17)
+
+Pedidos do dono: o muro de Colina Verde ficou grande demais para 4 casas; casas mais agrupadas no começo; "um
+vilarejo simples começa com um muro e terreno pequeno e depois vai expandindo, pode até começar com casas conectadas
+com o muro, aí tem que ser um muro bem básico"; castelos e fortalezas depois, sem exagero.
+
+| Etapa | Quando | Como é |
+|---|---|---|
+| Cerca básica | a partir de 5 construções | postes de tronco a cada 3 colunas, cerca de 2 de altura entre eles, cancela de 3; colada nas casas (folga 1), sem espaço reservado; a parede da casa faz parte do muro onde a linha encosta |
+| Paliçada com corredor | 15 moradores | muro grosso de 3, corredor dos arqueiros em cima, corrimão, postes saindo para fora; anel maior com até 3 lotes futuros; a cerca é desmanchada |
+| Pedra | Cidade (Goblin e Ogro nunca) | a paliçada vira pedra trecho por trecho |
+| Castelo / fortaleza | depois | a fazer, sem exagero |
+
+- **Casas agrupadas:** o lote da obra nova (e o lote seguinte, quando o terreno não serve) é o livre mais perto da
+  praça e das casas que já existem. Antes, a troca de lote sorteava um ponto na vila toda e espalhava as casas por 90
+  blocos.
+- **Altura:** o muro acompanha o chão médio das 5 colunas em volta (sobe e desce com o morro), com degrau de no máximo
+  1 no corredor (vira degrau de escada).
+- **Menos torres:** uma a cada 45 a 80 colunas.
+
+Teste no pack: vila nova "Campina Alta", num morro, com 3 casas (o terreno recusou os outros lotes), `/lwe wall
+start` + `finish`. A cerca saiu com 144 colunas e 398 blocos, todos postos.
+
+![Cerca de Campina Alta](img/cerca-campina-alta.png)
+![Outro lado](img/cerca-campina-alta-2.png)
+
 ## Falta
 
 - Aprovação do dono do desenho (e mudanças que ele pedir).
