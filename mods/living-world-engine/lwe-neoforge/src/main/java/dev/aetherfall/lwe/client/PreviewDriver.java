@@ -20,7 +20,7 @@ import java.util.Deque;
  * {@code -Dlivingworld.preview=<arquivo>}; sem isso não faz nada.
  *
  * <p>Roteiro, uma instrução por linha: {@code wait <ticks>}, {@code cmd <comando sem barra>},
- * {@code shot <nome>}, {@code hud on|off}, {@code sprintwait} (espera o {@code /tick sprint} do mundo local acabar), {@code quit}.
+ * {@code shot <nome>}, {@code hud on|off}, {@code camera third|front|first}, {@code sprintwait} (espera o {@code /tick sprint} do mundo local acabar), {@code quit}.
  */
 @EventBusSubscriber(modid = LivingWorld.MOD_ID, value = Dist.CLIENT)
 public final class PreviewDriver {
@@ -68,6 +68,12 @@ public final class PreviewDriver {
                     return;
                 }
                 case "hud" -> mc.options.hideGui = arg.equals("off");
+                // Câmera: "camera third" (atrás de quem a câmera segue, como o F5), "camera front" ou "camera first".
+                case "camera" -> mc.options.setCameraType(switch (arg) {
+                    case "third" -> net.minecraft.client.CameraType.THIRD_PERSON_BACK;
+                    case "front" -> net.minecraft.client.CameraType.THIRD_PERSON_FRONT;
+                    default -> net.minecraft.client.CameraType.FIRST_PERSON;
+                });
                 case "shot" -> {
                     Screenshot.grab(mc.gameDirectory, arg + ".png", mc.getMainRenderTarget(),
                             msg -> LivingWorld.LOG.info("Prévia: {}", msg.getString()));
