@@ -8,7 +8,7 @@ que junta vilas, combate e naves). "Fora" = commits que não estão em nenhum do
 | Branch | Último commit | O que tem | Situação |
 |---|---|---|---|
 | `claude/lwe-mundo-vivo` | 15/12 | **Painel de conversa** (retrato do NPC ao vivo, humor, botões 1–9, "Quais as novidades?", "Conte da vila", "O que pensa de mim?"), `/lwe conversa demo` | ✅ **Juntado no `claude/lwe-dialogo`** (17/12): a conversa automática e o porteiro usam este painel |
-| `claude/lwe-combate-tatico` | 15/12 | 12 commits de combate: mago atrás da parede de escudos, defesa segura a posição e só avança quando o inimigo chega, ataque em formação, magos usam todas as magias do Iron's sem ferir aliados, Simply Swords com todas as armas, conjuração com a animação do jogador, mira natural do Zoltraak, golem aliado na frente com reserva, cena "arsenal", testes `PostureTest` e `SpellUseTest` | ⚠️ **Ainda fora de todos** (nem no `clever-ritchie`, nem no `lwe-combate-pack`). Quem deve juntar: chat de combate (`claude/lwe-combate-pack`), com cuidado para não estragar a IA de combate |
+| `claude/lwe-combate-tatico` | 15/12 | 12 commits de combate: mago atrás da parede de escudos, defesa segura a posição e só avança quando o inimigo chega, ataque em formação, magos usam todas as magias do Iron's sem ferir aliados, Simply Swords com todas as armas, conjuração com a animação do jogador, mira natural do Zoltraak, golem aliado na frente com reserva, cena "arsenal", testes `PostureTest` e `SpellUseTest` | ✅ **Juntado no `claude/lwe-combate-pack`** (17/12, commit `ccfa588f`, pelo chat de combate; conferido com `git cherry`: 0 faltando) |
 
 ## Branches de trabalho de hoje (cada chat junta no seu)
 
