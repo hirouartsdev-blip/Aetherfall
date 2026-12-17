@@ -123,12 +123,18 @@ public final class ConvoClient {
         if (blend <= 0f) return;
         if (want) {
             Vec3 eye = e.getCamera().getPosition();
-            Vec3 target = npc.getEyePosition((float) e.getPartialTick());
+            // Mira no meio entre os olhos e o peito do NPC...
+            Vec3 target = npc.getEyePosition((float) e.getPartialTick()).subtract(0, npc.getBbHeight() * 0.18, 0);
             Vec3 d = target.subtract(eye);
             double flat = Math.sqrt(d.x * d.x + d.z * d.z);
             npcYaw = (float) (Mth.atan2(d.z, d.x) * Mth.RAD_TO_DEG) - 90f;
-            // Um pouco abaixo do rosto: o NPC aparece na parte de cima da tela, acima do painel da conversa.
-            npcPitch = Mth.clamp((float) -(Mth.atan2(d.y, flat) * Mth.RAD_TO_DEG) + 14f, -90f, 90f);
+            // ...e põe esse ponto no centro da parte da tela que o painel deixa livre (acima dele), para o painel
+            // nunca cobrir o NPC. Conta com o campo de visão do jogador.
+            float free = mc.screen instanceof ConvoScreen cs ? cs.freeFraction() : 0.55f;
+            float y = free / 2f; // centro da área livre, em fração da altura (0 = topo)
+            double halfFov = Math.toRadians(mc.options.fov().get() * mc.player.getFieldOfViewModifier() / 2.0);
+            float shift = (float) Math.toDegrees(Math.atan((1 - 2 * y) * Math.tan(halfFov)));
+            npcPitch = Mth.clamp((float) -(Mth.atan2(d.y, flat) * Mth.RAD_TO_DEG) + shift, -90f, 90f);
         }
         float t = blend * blend * (3 - 2 * blend); // suave
         e.setYaw(Mth.rotLerp(t, e.getYaw(), npcYaw));

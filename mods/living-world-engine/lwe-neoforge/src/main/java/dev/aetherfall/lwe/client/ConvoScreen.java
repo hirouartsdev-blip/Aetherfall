@@ -8,6 +8,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.FormattedCharSequence;
+import net.minecraft.util.Mth;
 import net.minecraft.world.item.ItemStack;
 import org.lwjgl.glfw.GLFW;
 
@@ -47,6 +48,11 @@ public final class ConvoScreen extends Screen {
         if (page.closing()) return 1;
         int n = page.choices().size();
         return n > 3 ? (n + 1) / 2 : n;
+    }
+
+    /** Fração da altura da tela acima do painel (onde o NPC deve aparecer). */
+    float freeFraction() {
+        return height <= 0 ? 0.55f : Mth.clamp(panelTop() / (float) height, 0.25f, 1f);
     }
 
     private int panelTop() {

@@ -387,6 +387,9 @@ public final class Conversations {
         if (now % 5 == 0) {
             for (Live l : List.copyOf(live.values())) check(l, now);
         }
+        for (Live l : live.values()) {
+            if (l.s.state() == ConversationBook.State.ACTIVE && !l.ctx.npc.isRemoved()) face(l);
+        }
         // Detector: cada jogador a cada 2 s (espalhado), só se não está conversando.
         for (ServerPlayer p : server.getPlayerList().getPlayers()) {
             long at = nextLook.getOrDefault(p.getUUID(), now + (p.getUUID().hashCode() & 31));
@@ -449,7 +452,28 @@ public final class Conversations {
                 finish(l.s.id(), EndReason.NPC_ENDED);
                 return;
             }
-            npc.getLookControl().setLookAt(p);
+            face(l);
+        }
+    }
+
+    /**
+     * Durante a conversa o NPC fica de frente para o jogador (cabeça e corpo), mesmo se o jogador andar em volta dele.
+     * Chamado a cada tick.
+     */
+    private static void face(Live l) {
+        PersonaBody npc = l.ctx.npc;
+        ServerPlayer p = l.ctx.player;
+        npc.getLookControl().setLookAt(p, 30f, 30f);
+        double dx = p.getX() - npc.getX(), dz = p.getZ() - npc.getZ();
+        if (dx * dx + dz * dz > 0.01) {
+            float yaw = (float) (Math.atan2(dz, dx) * 180 / Math.PI) - 90f;
+            float body = net.minecraft.util.Mth.approachDegrees(npc.yBodyRot, yaw, 20f);
+            npc.setYBodyRot(body);
+            npc.setYRot(body);
+        }
+        // O posto de conversa guarda para onde olhar: atualiza (sem recalcular caminho) para seguir o jogador.
+        if (l.ownsPost && npc instanceof CivilianBody c && c.onDuty() && npc.tickCount % 5 == 0) {
+            c.setDutyWalk(c.position(), p.getEyePosition());
         }
     }
 
