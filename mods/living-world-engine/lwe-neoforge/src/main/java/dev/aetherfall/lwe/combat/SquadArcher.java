@@ -18,7 +18,12 @@ import net.minecraft.world.phys.Vec3;
  * de acertar as costas do amigo. As flechas não podem ser recolhidas (como as do vigia).
  */
 public final class SquadArcher {
-    static final int LOAD = 30, BOW_DRAW = 22;
+    /**
+     * Ritmo de gente, não de metralhadora (pedido do dono): a besta recarrega devagar (2,5 s) e o arco é puxado em ~1 s;
+     * depois de cada tiro, um tempo para pegar outra flecha da aljava ou firmar o virote (1 a 2 s, sorteado para cada
+     * tiro, para os atiradores não dispararem todos juntos). Uns 2,5 s por flecha e 3,5 s por virote.
+     */
+    static final int LOAD = 50, BOW_DRAW = 22, RECOVER_BOW = 24, RECOVER_CROSSBOW = 20, RECOVER_JITTER = 20;
     static final double RANGE = 32, KEEP_MIN = 14, KEEP_MAX = 24;
 
     private SquadArcher() {}
@@ -36,6 +41,10 @@ public final class SquadArcher {
         }
         boolean crossbow = b.getMainHandItem().is(Items.CROSSBOW);
         b.getLookControl().setLookAt(t, 30f, 30f);
+        if (st.recover > 0) {
+            st.recover--;   // pegando outra flecha
+            return;
+        }
         b.busyHands(crossbow ? CivilianBody.HANDS_CROSSBOW : CivilianBody.HANDS_BOW, 10);
         if (st.charge == 0 && crossbow)
             level.playSound(null, b.getX(), b.getY(), b.getZ(), SoundEvents.CROSSBOW_LOADING_START.value(), b.getSoundSource(), 0.5f, 1f);
@@ -44,6 +53,7 @@ public final class SquadArcher {
         if (!b.hasLineOfSight(t)) return;   // segura carregada até ver o alvo
         shoot(b, level, t, crossbow, friendInTheWay(b, level, t));
         st.charge = 0;
+        st.recover = (crossbow ? RECOVER_CROSSBOW : RECOVER_BOW) + b.getRandom().nextInt(RECOVER_JITTER + 1);
     }
 
     /** Alcance contra este alvo, com a vantagem de altura (de cima do muro ou do morro alcança mais longe). */
@@ -85,7 +95,8 @@ public final class SquadArcher {
      */
     public static double aim(double flat, double dy, float speed, boolean lob) {
         double best = Math.atan2(dy, flat), bestErr = Double.MAX_VALUE;
-        for (int i = -10; i <= 70; i++) {
+        // De -80° (do alto do muro, atirando bem para baixo) até 70° (arco alto).
+        for (int i = -80; i <= 70; i++) {
             double a = Math.toRadians(i);
             if (lob && i < 25) continue;
             double vx = Math.cos(a) * speed, vy = Math.sin(a) * speed, x = 0, y = 0;

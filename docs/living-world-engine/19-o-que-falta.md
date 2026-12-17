@@ -176,6 +176,22 @@ O dono não quer guerra toda hora. Regras para todo o sistema:
 
 ---
 
+## 7c. Animações dos NPCs (sentar, dormir, andar) — ✅ FEITO (2026-12-17, ver [22](22-animacoes-dos-npcs.md))
+
+- ✅ Só senta quem está num assento de verdade (banco, degrau, laje) e parado; nunca no chão porque parou de andar.
+- ✅ Ninguém anda na pose de sentado: levanta ao andar, ser empurrado, entrar na água ou montar; uma decisão só de
+  "sentado" por quadro (corpo, pernas e FA+Player/Fresh Moves concordam).
+- ✅ Dormir é deitar na cama com a pose de dormir do jogador; de manhã (ou atacado, chamado, fugindo) levanta.
+  Sem cama: de pé perto do centro. Cama de outro: de pé ao lado.
+- ✅ Corrigido junto: quem chegava no banco levantava no tick seguinte (o "ande até o banco" continuava ligado).
+- Falta: **moradores não abrem portas** (não chegam na cama de casa com a porta fechada; no teste tirei a porta).
+  Fora da área das animações; ver doc 22.
+- Falta o dono conferir no jogo dele: guarda andando com o FA+Player/Fresh Moves balança as pernas? (No computador de
+  teste o pack roda a 2 quadros por segundo e não deu para medir.) Se ainda deslizar, opção: desligar as animações do
+  pacote só nos moradores enquanto andam (decisão do dono).
+
+---
+
 ## 7b. Combate tático — ✅ FEITO (2026-12-15, ver [21](21-combate-tatico.md))
 
 - Escudo como o do jogador (contra besta mirando, flecha e golpe; machado desliga; escudo levantado deixa lento).
@@ -190,6 +206,20 @@ O dono não quer guerra toda hora. Regras para todo o sistema:
 - ✅ **Formação não troca mais rápido demais**: esperas mínimas entre trocas, contato do choque com memória, recuo e roda
   demoram para desfazer.
 - Falta: armas saindo do estoque da vila (economia); cliente real entrando no servidor dedicado com o pack.
+- ✅ **Usar as construções (2026-12-16, [21](21-combate-tatico.md#usar-as-construções-a-seu-favor-2026-12-16))**: vantagem de
+  altura, atiradores e magos sobem no alto, guardas no portão (atrás dele fechado, parede no vão aberto), mago no muro
+  cura e ataca quem quebra, Ogro quebra portão, Goblins procuram outra entrada. Falta: as muralhas reais do chat das
+  construções registrarem no `DefenseSites` (combinado).
+- ✅ **Incursão em estrutura perigosa (2026-12-16, [21](21-combate-tatico.md#incursão-em-estrutura-perigosa-2026-12-16))**:
+  tapar entradas com pedregulho do estoque ou entrar, quebrar spawner no tempo de um jogador e pôr tocha; em números
+  longe dos jogadores. Falta o chat das vilas ligar o registro de estruturas e o vídeo.
+- ✅ **Aventureiros nas masmorras (2026-12-16, [21](21-combate-tatico.md#aventureiros-nas-masmorras-2026-12-16))**: abrem
+  baús (Lootr incluso), vestem o melhor, acessórios do Curios, maldição (mago tira), estoque e tesouraria, mochila e roubo
+  de quem mexe. Falta (chat das vilas): mercado, guilda e ferreiro forjando com os itens.
+- ✅ **Aventureiros no Dungeon Crawl de verdade (2026-12-17, [21](21-combate-tatico.md#aventureiros-no-dungeon-crawl-de-verdade-2026-12-17))**:
+  mapa da masmorra (escada em espiral, nado, grades), abrem os baús andar por andar, voltam pelo mesmo caminho quando
+  fica feio. Testado no pack: 11 baús em 10 minutos. Testes que montam o cenário do zero (porta do outro lado de um lago,
+  masmorra com escada descendo) para valer em qualquer mundo: passam.
 
 ---
 
@@ -260,12 +290,12 @@ Iron's jogam poções.
 | 9.1 | ✅ **Feito** ([20](20-feras-e-mana.md)). **Mana e custo real:** mago sem mana para e recua; mana volta com descanso. Conferir se a API de mob conjurador do Iron's já controla mana para NPC. |
 | 9.2 | **Recursos de magia na economia:** essência arcana, pergaminhos, tinta; a vila precisa produzir ou comprar para formar magos e lançar magias fortes. IDs conferidos no jar. |
 | 9.3 | **Mesa de inscrição e biblioteca do Iron's** como construções funcionais da vila (se houver estrutura no pack; a torre de mago do Iron's já está no catálogo). |
-| 9.4 | ✅ **Feito em parte** ([20](20-feras-e-mana.md)): barreira arcana do dono na Cidade, abastecida pelos magos, sobe no ataque. Falta escudo/cura nos guardas e ward em construção. **Defesa mágica da cidade:** mago na muralha com escudo, cura em guardas, ward em construção importante durante ataque. |
+| 9.4 | ✅ **Feito em parte** ([20](20-feras-e-mana.md)): barreira arcana do dono na Cidade, abastecida pelos magos, sobe no ataque. ✅ Cura nos guardas em qualquer luta (2026-12-16). Falta escudo nos guardas e ward em construção. **Defesa mágica da cidade:** mago na muralha com escudo, cura em guardas, ward em construção importante durante ataque. |
 | 9.5 | **Pillager mago e Evocador** com escolas próprias (já há `evoker.json`); **Goblin xamã** com escolas da natureza/sangue. |
 | 9.6 | **Magos a bordo das naves** (sessão das naves): já não atiram através da própria nave; falta entrarem na tripulação. |
 | 9.7 | **Animação de magia** do jogador nos NPCs e roupa própria para Goblin/Ogro magos. |
 | 9.8 | **Comércio de magia:** mago da vila vende pergaminho ao jogador amigo; ensinar magia como recompensa de pedido (5.3). |
-| 9.9 | Magia contra dragões (8.1/8.4): magos de gelo contra dragão de fogo e vice-versa. |
+| 9.9 | ✅ **Feito nas regras (2026-12-16, [21](21-combate-tatico.md#magos-2026-12-16))**: elemento contrário, sem magia do mesmo elemento; falta ver contra dragão de verdade. Magia contra dragões (8.1/8.4): magos de gelo contra dragão de fogo e vice-versa. |
 
 ---
 

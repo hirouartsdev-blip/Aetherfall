@@ -19,9 +19,19 @@ final class SimplySwordsAbilities {
         SimplySwordsAPI.applyEntityWeaponPostHit(attacker.getMainHandItem(), attacker, target, damage);
     }
 
+    static boolean twoHanded(net.minecraft.world.item.Item it) {
+        return it instanceof net.sweenus.simplyswords.item.interfaces.TwoHandedWeapon;
+    }
+
     static void tryActive(CivilianBody b, ServerLevel level) {
         LivingEntity t = b.getTarget();
         if (t == null || !t.isAlive() || b.distanceToSqr(t) > 10 * 10) return;
+        // Sem ferir aliados: muitas habilidades pegam em área (no alvo ou em volta de quem usa).
+        boolean allyClose = !level.getEntitiesOfClass(CivilianBody.class, t.getBoundingBox().inflate(6),
+                c -> c != b && c.isAlive() && c.isAlly(b)).isEmpty()
+                || !level.getEntitiesOfClass(CivilianBody.class, b.getBoundingBox().inflate(4),
+                c -> c != b && c.isAlive() && c.isAlly(b)).isEmpty();
+        if (allyClose) return;
         long now = level.getGameTime();
         if (now < b.combat.nextAbilityTick()) return;
         b.combat.nextAbility(now + 100 + b.getRandom().nextInt(100));

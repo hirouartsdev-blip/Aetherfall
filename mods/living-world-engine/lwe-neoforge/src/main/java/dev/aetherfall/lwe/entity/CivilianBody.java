@@ -71,7 +71,7 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
     public static final byte HANDS_BOW = 5, HANDS_CROSSBOW = 6;
     /** Mãos à vontade segurando o que tem (vigia com a luneta baixada, andando). */
     public static final byte HANDS_REST = 7;
-    /** Lazer da vila ({@link dev.aetherfall.lwe.life.VillageLeisure}): sentado (banco, escada ou no chão) e conversando. */
+    /** Lazer da vila ({@link dev.aetherfall.lwe.life.VillageLeisure}): sentado num assento de verdade (banco, escada, laje) e conversando. */
     public static final byte HANDS_SIT = 20, HANDS_TALK = 21;
     /** Criança da vila (item 2.2): o corpo aparece menor e brinca em vez de trabalhar. */
     private static final EntityDataAccessor<Boolean> CHILD = SynchedEntityData.defineId(CivilianBody.class, EntityDataSerializers.BOOLEAN);
@@ -98,11 +98,13 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
     }
     /** Ângulo do timão em graus (o mesmo que o capitão manda para o volante), para os braços girarem junto. */
     private static final EntityDataAccessor<Float> HELM_ANGLE = SynchedEntityData.defineId(CivilianBody.class, EntityDataSerializers.FLOAT);
+    /** Mochila nas costas (aventureiro; desenhada pelo Sophisticated Backpacks, se instalado). */
+    private static final EntityDataAccessor<net.minecraft.world.item.ItemStack> BACKPACK =
+            SynchedEntityData.defineId(CivilianBody.class, EntityDataSerializers.ITEM_STACK);
 
     static final RawAnimation IDLE = RawAnimation.begin().thenLoop("idle");
     static final RawAnimation WALK = RawAnimation.begin().thenLoop("walk");
     static final RawAnimation RUN = RawAnimation.begin().thenLoop("run");
-    static final RawAnimation SLEEP = RawAnimation.begin().thenLoop("sleep");
     static final RawAnimation EAT = RawAnimation.begin().thenLoop("eat");
     static final RawAnimation ATTACK = RawAnimation.begin().thenPlay("attack");
     static final RawAnimation CLIMB = RawAnimation.begin().thenLoop("climb");
@@ -182,6 +184,16 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
         builder.define(HANDS, (byte) 0);
         builder.define(CASTING, "");
         builder.define(HELM_ANGLE, 0f);
+        builder.define(BACKPACK, net.minecraft.world.item.ItemStack.EMPTY);
+    }
+
+    /** Mochila nas costas (vazia: nenhuma). */
+    public net.minecraft.world.item.ItemStack backpack() {
+        return entityData.get(BACKPACK);
+    }
+
+    public void setBackpack(net.minecraft.world.item.ItemStack st) {
+        if (!net.minecraft.world.item.ItemStack.matches(backpack(), st)) entityData.set(BACKPACK, st.copy());
     }
 
     @Override
@@ -211,7 +223,7 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
     /** Alvo que não vale manter: morto, longe, ou o NPC não luta (quem não luta foge, ver FleeDanger). */
     boolean staleTarget(LivingEntity t) {
         // Atirador mira de mais longe; em batalha, ninguém larga o inimigo a 40 blocos (arqueiro no morro).
-        double leash = dev.aetherfall.lwe.combat.CombatBrain.inBattle(this) ? 40 : dev.aetherfall.lwe.combat.CombatRoles.ranged(this) ? 34 : 24;
+        double leash = dev.aetherfall.lwe.combat.CombatBrain.inBattle(this) ? dev.aetherfall.lwe.combat.CombatBrain.SIGHT : dev.aetherfall.lwe.combat.CombatRoles.ranged(this) ? 34 : 24;
         return !t.isAlive() || distanceToSqr(t) > leash * leash || !isFighter();
     }
 
@@ -305,8 +317,84 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
      * Mãos ocupadas por mais {@code ticks} (quem está fazendo algo chama de novo enquanto faz). Sem isso o corpo
      * fica parado com as mãos livres: a animação de trabalho só toca quando há trabalho de verdade.
      */
+    /**
+     * Começou a andar: levanta (ninguém anda na pose de sentado). Chamado a cada tick no servidor. Também levanta quem
+     * foi empurrado, está na água ou montado, e acorda quem está deitado e precisa sair da cama.
+     */
+    void standUpIfWalking() {
+        if (hands() == HANDS_SIT && (getNavigation().isInProgress() || getDeltaMovement().horizontalDistanceSqr() > 0.004
+                || isInWater() || isPassenger()))
+            releaseHands(HANDS_SIT);
+        wakeIfNeeded();
+    }
+
+    // ------------------------------------------------------------------ dormir na cama (a pose do jogador deitado)
+
+    /**
+     * Deita na cama (a cabeceira em {@code bed}) como o jogador: a pose de dormir do próprio jogo, e as animações de
+     * deitar dos pacotes de modelo (EMF) também valem. Não marca a cama como ocupada (o corpo pode sumir quando o
+     * jogador vai embora, e a cama ficaria "ocupada" para sempre). Falso se não deu: sem cama, cama de outro (alguém
+     * já deitado nela, morador ou jogador).
+     */
+    public boolean lieInBed(net.minecraft.core.BlockPos bed) {
+        if (isSleeping()) return getSleepingPos().filter(bed::equals).isPresent();
+        var st = level().getBlockState(bed);
+        if (!(st.getBlock() instanceof net.minecraft.world.level.block.BedBlock)
+                || st.getValue(net.minecraft.world.level.block.BedBlock.OCCUPIED)) return false;
+        if (!level().getEntitiesOfClass(CivilianBody.class, new net.minecraft.world.phys.AABB(bed).inflate(1.5),
+                b -> b != this && b.getSleepingPos().filter(bed::equals).isPresent()).isEmpty()) return false;
+        if (isPassenger()) stopRiding();
+        getNavigation().stop();
+        net.tslat.smartbrainlib.util.BrainUtils.clearMemory(this, net.minecraft.world.entity.ai.memory.MemoryModuleType.WALK_TARGET);
+        handsTicks = 0;
+        entityData.set(HANDS, (byte) 0);
+        // Deitado com a cabeça no travesseiro, olhando para o pé da cama (como o jogador).
+        float yaw = st.getValue(net.minecraft.world.level.block.BedBlock.FACING).getOpposite().toYRot();
+        setYRot(yaw);
+        yBodyRot = yaw;
+        yHeadRot = yaw;
+        setPose(net.minecraft.world.entity.Pose.SLEEPING);
+        setPos(bed.getX() + 0.5, bed.getY() + 0.6875, bed.getZ() + 0.5);
+        setSleepingPos(bed);
+        setDeltaMovement(net.minecraft.world.phys.Vec3.ZERO);
+        hasImpulse = true;
+        return true;
+    }
+
+    /** Levanta da cama e fica de pé ao lado dela (como o do jogo, mas sem mexer no "ocupada" da cama). */
+    @Override
+    public void stopSleeping() {
+        getSleepingPos().filter(level()::hasChunkAt).ifPresent(bed -> {
+            var st = level().getBlockState(bed);
+            if (st.getBlock() instanceof net.minecraft.world.level.block.BedBlock) {
+                net.minecraft.world.phys.Vec3 up = net.minecraft.world.level.block.BedBlock.findStandUpPosition(getType(), level(), bed,
+                        st.getValue(net.minecraft.world.level.block.BedBlock.FACING), getYRot())
+                        .orElseGet(() -> net.minecraft.world.phys.Vec3.atBottomCenterOf(bed.above()));
+                setPos(up.x, up.y, up.z);
+            }
+        });
+        setPose(net.minecraft.world.entity.Pose.STANDING);
+        clearSleepingPos();
+    }
+
+    /** Deitado, a cabeça não segue quem passa (ficava girando no travesseiro). */
+    @Override
+    public int getHeadRotSpeed() {
+        return isSleeping() ? 0 : super.getHeadRotSpeed();
+    }
+
+    /** Acorda quando não é mais hora de dormir ou quando algo o tira da cama (luta, caminho, fuga, posto, água). */
+    private void wakeIfNeeded() {
+        if (!isSleeping() || level().isClientSide) return;
+        if (activity().orElse(null) != Activity.SLEEP || getTarget() != null || onDuty() || isPassenger() || isInWater()
+                || getNavigation().isInProgress()
+                || net.tslat.smartbrainlib.util.BrainUtils.hasMemory(this, net.minecraft.world.entity.ai.memory.MemoryModuleType.WALK_TARGET))
+            stopSleeping();
+    }
+
     public void busyHands(byte kind, int ticks) {
-        handsTicks = Math.max(handsTicks, ticks);
+        // Mesma pose: estende. Pose nova: vale o tempo dela (antes o tempo longo de uma pose passava para a outra).
+        handsTicks = entityData.get(HANDS) == kind ? Math.max(handsTicks, ticks) : ticks;
         if (entityData.get(HANDS) != kind) entityData.set(HANDS, kind);
     }
 
@@ -463,8 +551,22 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
                 if (kit.armorless()) add(Attributes.ARMOR, 6);
                 if (workItemTicks > 0) workItemTicks = 0;
             }
+            // Equipamento pessoal (achado na masmorra e melhor que o da vila): fica no lugar do kit.
+            var personal = personalGear();
+            if (personal != null) dev.aetherfall.lwe.compat.CuriosCompat.restore(this, personal.curios);
+            setBackpack(personal != null ? personal.backpack : net.minecraft.world.item.ItemStack.EMPTY);
+            if (personal != null) for (var pe : personal.slots.entrySet()) {
+                var slot = pe.getKey();
+                if (isLookout() && (slot == net.minecraft.world.entity.EquipmentSlot.MAINHAND || slot == net.minecraft.world.entity.EquipmentSlot.OFFHAND)) continue;
+                if (!net.minecraft.world.item.ItemStack.matches(getItemBySlot(slot), pe.getValue())) {
+                    setItemSlot(slot, pe.getValue().copy());
+                    setDropChance(slot, 0f);
+                }
+                kitSlots.add(slot);
+            }
             for (var e : kit.items().entrySet()) {
                 var slot = e.getKey();
+                if (personal != null && personal.slots.containsKey(slot)) continue;
                 var cur = getItemBySlot(slot);
                 if (cur.is(e.getValue())) continue;
                 if (slot == net.minecraft.world.entity.EquipmentSlot.MAINHAND && cur.is(net.minecraft.world.item.Items.SPYGLASS)) continue;
@@ -476,7 +578,7 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
             // Peça que saiu do kit (mudou de corpo): tira.
             for (var it = kitSlots.iterator(); it.hasNext(); ) {
                 var slot = it.next();
-                if (kit.items().containsKey(slot)) continue;
+                if (kit.items().containsKey(slot) || personal != null && personal.slots.containsKey(slot)) continue;
                 if (isLookout() && (slot == net.minecraft.world.entity.EquipmentSlot.MAINHAND || slot == net.minecraft.world.entity.EquipmentSlot.OFFHAND)) {
                     it.remove();
                     continue;
@@ -497,6 +599,14 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
             kitSlots.clear();
             retreating = false;
         }
+    }
+
+    /** Equipamento pessoal salvo (o que este NPC achou e vestiu), ou nulo. */
+    @javax.annotation.Nullable
+    public dev.aetherfall.lwe.combat.loot.LootSavedData.Gear personalGear() {
+        if (!(level() instanceof net.minecraft.server.level.ServerLevel sl)) return null;
+        var id = personaId().orElse(null);
+        return id == null ? null : dev.aetherfall.lwe.combat.loot.LootSavedData.get(sl.getServer()).gearOf(id);
     }
 
     /** Material do equipamento: patente de cada um (experiência) e teto do nível da vila. Sem Persona (prévia): ferro. */
@@ -541,7 +651,7 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
                 map.put(net.minecraft.world.entity.EquipmentSlot.MAINHAND, dev.aetherfall.lwe.combat.CombatRoles.crossbowman(b)
                         ? net.minecraft.world.item.Items.BOW : weapon(b, m, sword(m)));
                 // Arma grande é de duas mãos: sem escudo.
-                if (!WeaponPool.large(map.get(net.minecraft.world.entity.EquipmentSlot.MAINHAND))
+                if (!(WeaponPool.large(map.get(net.minecraft.world.entity.EquipmentSlot.MAINHAND)) || dev.aetherfall.lwe.compat.SimplySwordsCompat.twoHanded(map.get(net.minecraft.world.entity.EquipmentSlot.MAINHAND)))
                         && map.get(net.minecraft.world.entity.EquipmentSlot.MAINHAND) != net.minecraft.world.item.Items.BOW)
                     map.put(net.minecraft.world.entity.EquipmentSlot.OFFHAND, net.minecraft.world.item.Items.SHIELD);
                 for (var slot : List.of(net.minecraft.world.entity.EquipmentSlot.HEAD, net.minecraft.world.entity.EquipmentSlot.CHEST,
@@ -568,7 +678,7 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
             // Escudo na outra mão (quem tem corpo de gente, menos o Goblin; o Pillager também, pedido do dono para a
             // parede de escudos). Arma grande e besta são de duas mãos.
             var main = map.get(net.minecraft.world.entity.EquipmentSlot.MAINHAND);
-            if (t != LweEntities.GOBLIN.get() && main != net.minecraft.world.item.Items.CROSSBOW && !WeaponPool.large(main))
+            if (t != LweEntities.GOBLIN.get() && main != net.minecraft.world.item.Items.CROSSBOW && !WeaponPool.large(main) && !dev.aetherfall.lwe.compat.SimplySwordsCompat.twoHanded(main))
                 map.put(net.minecraft.world.entity.EquipmentSlot.OFFHAND, net.minecraft.world.item.Items.SHIELD);
             return new Kit(map, false);
         }
@@ -638,6 +748,7 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
     private void tickShield() {
         // Escudo de verdade (combate tático): levanta contra besta mirando, flecha vindo e golpe de perto; baixa para
         // contra-atacar; machado desliga por 5 s. Também cuida dos besteiros, do bando Goblin e do Ogro.
+        standUpIfWalking();
         dev.aetherfall.lwe.combat.CombatBrain.tick(this);
     }
 
@@ -819,10 +930,14 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
             if (child != isChild()) entityData.set(CHILD, child);
         }
         if (dutyPost != null) {
+            wakeIfNeeded();
             tickDuty();
             return;
         }
         tickBrain(this);
+        // O cérebro pode ter mandado andar agora (fuga, caminho novo): levanta antes de o corpo se mexer neste tick
+        // (ninguém anda sentado nem desliza deitado).
+        standUpIfWalking();
     }
 
     // ------------------------------------------------------------------ posto (tripulação de nave)
@@ -1148,7 +1263,7 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
     public BrainActivityGroup<? extends CivilianBody> getFightTasks() {
         return BrainActivityGroup.fightTasks(
                 new InvalidateAttackTarget<CivilianBody>().invalidateIf((self, target) -> !target.isAlive() || self.distanceToSqr(target)
-                        > (dev.aetherfall.lwe.combat.CombatBrain.inBattle(self) ? 40 * 40 : dev.aetherfall.lwe.combat.CombatRoles.ranged(self) ? 34 * 34 : 24 * 24)),
+                        > (dev.aetherfall.lwe.combat.CombatBrain.inBattle(self) ? 70 * 70 : dev.aetherfall.lwe.combat.CombatRoles.ranged(self) ? 34 * 34 : 24 * 24)),
                 // O mago não corre para bater: fica a meia distância e lança magia (MageCombat).
                 // Combate tático: quem está em formação, o besteiro e o Goblin no enxame andam pelo TacticalMove.
                 new dev.aetherfall.lwe.combat.TacticalMove(),
@@ -1169,6 +1284,8 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
     public boolean isThreat(LivingEntity e) {
         if (!e.isAlive()) return false;
         if (e instanceof CivilianBody other) return hostileTo(other);
+        // Golem do Aether Golems: inimigo se quem o despertou é de facção inimiga (combate tático).
+        if (dev.aetherfall.lwe.combat.GolemSupport.isGolem(e)) return dev.aetherfall.lwe.combat.GolemSupport.hostile(this, e);
         // Feras do Ice and Fire: dragão e serpente são "animais" no jogo; acordados e soltos, são perigo para todos.
         if (dev.aetherfall.lwe.beast.Beasts.family(e).isPresent()) return dev.aetherfall.lwe.beast.Beasts.isThreat(e);
         // Neutro (Enderman, Piglin zumbificado...) só é ameaça quando está bravo: provocar um Enderman
@@ -1204,16 +1321,17 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
     public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
         controllers.add(new AnimationController<>(this, "main", 5, state -> {
             if (onRope()) return state.setAndContinue(CLIMB);
-            // Sentado no banco (ou no chão perto do fogo): come sentado também.
+            // Dorme só deitado numa cama de verdade: o corpo inteiro deita (como o jogador), com a pose parada. A animação
+            // "sleep" (cochilar sentado no chão) não é mais usada: qualquer parada de noite virava "sentar no chão".
+            if (isSleeping()) return state.setAndContinue(IDLE);
+            // Sentado no banco: come sentado também.
             if (hands() == HANDS_SIT && !state.isMoving()) return state.setAndContinue(isEating() ? SIT_EAT : SIT);
             if (isEating()) return state.setAndContinue(EAT);
             // No timão a nave carrega o capitão (o corpo "anda" com ela): a pose de segurar vem antes da de andar.
             if (hands() == HANDS_HELM) return state.setAndContinue(HELM);
-            Activity a = activity().orElse(null);
             if (state.isMoving()) {
                 return state.setAndContinue(getDeltaMovement().horizontalDistanceSqr() > 0.012 ? RUN : WALK);
             }
-            if (a == Activity.SLEEP) return state.setAndContinue(SLEEP);
             if (hands() == HANDS_TALK) return state.setAndContinue(TALK);
             // Nada de martelar no ar: a única pose de trabalho em laço é girar uma manivela que está girando.
             if (hands() == HANDS_CRANK) return state.setAndContinue(CRANK);

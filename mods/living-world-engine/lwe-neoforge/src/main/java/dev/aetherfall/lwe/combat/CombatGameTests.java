@@ -67,6 +67,8 @@ public final class CombatGameTests {
             Zombie zb = mob(EntityType.ZOMBIE, x, z, false);
             zb.getAttribute(Attributes.MAX_HEALTH).setBaseValue(500);
             zb.setHealth(500);
+            // Não pega fogo no sol (senão perde vida sem ninguém atacar e o teste acredita que acertaram).
+            zb.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.FIRE_RESISTANCE, -1, 0, false, false));
             return zb;
         }
 
@@ -356,7 +358,7 @@ public final class CombatGameTests {
                             .setValue(net.minecraft.world.level.block.FenceGateBlock.FACING, net.minecraft.core.Direction.SOUTH)
                             .setValue(net.minecraft.world.level.block.FenceGateBlock.OPEN, kind[i].equals("open"));
                     h.setBlock(rel, kind[i].equals("none") ? net.minecraft.world.level.block.Blocks.AIR.defaultBlockState() : gate);
-                    blocks.add(h.absolutePos(rel));
+                    if (!kind[i].equals("none")) blocks.add(h.absolutePos(rel)); // sem portão: só a abertura
                 }
             gates.add(new dev.aetherfall.lwe.combat.site.GateInfo(key + "/" + i, h.absolutePos(new BlockPos(gapStartX[i] + 1, 2, 16)),
                     net.minecraft.core.Direction.SOUTH, 3, blocks));
@@ -391,9 +393,9 @@ public final class CombatGameTests {
         h.succeedWhen(() -> {
             for (CivilianBody g : guards) {
                 double d = depth(g, gate);
-                h.assertTrue(d < -1.2 && d > -6, g.getName().getString() + " não está atrás do portão: " + String.format("%.1f", d)
+                h.assertTrue(d < -3 && d > -8, g.getName().getString() + " não está na fila atrás do portão: " + String.format("%.1f", d)
                         + " · ordem " + g.combat.gateUntil + " lugar " + g.combat.slot);
-                h.assertTrue(Math.abs(g.getX() - (gate.center().getX() + 0.5)) < 4, g.getName().getString() + " longe do portão");
+                h.assertTrue(Math.abs(g.getX() - (gate.center().getX() + 0.5)) < 5, g.getName().getString() + " longe do portão");
             }
             h.assertTrue(GateWar.damage(h.getLevel(), gate.id()) > 0, "os Pillagers não bateram no portão");
             h.assertTrue(askedToClose.get(), "o combate não pediu para fechar os portões");
@@ -424,7 +426,7 @@ public final class CombatGameTests {
         });
     }
 
-    /** Sem portão (ou quebrado): os guardas de escudo fecham o vão com uma parede de escudos. */
+    /** Sem portão construído (só a abertura): os guardas fazem a fila do lado de fora, na frente, nunca no vão. */
     @GameTest(template = "arena_tall", timeoutTicks = 400, batch = "combat_withoutagatetheguardswallthegap")
     public static void withoutAGateTheGuardsWallTheGap(GameTestHelper h) {
         Scene sc = Scene.of(h);
@@ -439,14 +441,13 @@ public final class CombatGameTests {
             int there = 0;
             StringBuilder far = new StringBuilder();
             for (CivilianBody g : guards) {
-                h.assertTrue(g.combat.slot != null && Math.abs(g.combat.slot.z - (gate.center().getZ() + 0.5)) < 0.8,
-                        g.getName().getString() + " não tem lugar no vão: " + g.combat.slot);
+                h.assertTrue(g.combat.slot != null && g.combat.slot.z - (gate.center().getZ() + 0.5) >= 2.9,
+                        g.getName().getString() + " não tem lugar na fila de fora: " + g.combat.slot);
                 double d = g.position().distanceTo(g.combat.slot);
                 if (d < 1.5) there++;
                 else far.append(g.getName().getString()).append(String.format(" a %.1f (fundo %.1f) ", d, depth(g, gate)));
             }
-            // Três num vão de três se empurram: dois no lugar já fecham a passagem.
-            h.assertTrue(there >= 2, "a parede no vão não fechou: " + far);
+            h.assertTrue(there >= 2, "a fila na frente da abertura não se formou: " + far);
             dev.aetherfall.lwe.combat.site.DefenseSites.unregister(v.id());
             sc.done();
         });
@@ -497,6 +498,307 @@ public final class CombatGameTests {
             h.assertTrue(through >= 2, "os Goblins não foram para a outra entrada: " + gobs.stream()
                     .map(x -> String.format("(%.0f, %.0f)", x.getX() - gates.get(0).center().getX(), depth(x, gates.get(0)))).toList());
             dev.aetherfall.lwe.combat.site.DefenseSites.unregister(v.id());
+            sc.done();
+        });
+    }
+
+    // ------------------------------------------------------------------ incursão em estrutura perigosa
+
+    /**
+     * Masmorra de teste: sala de pedregulho de 7x7 (x 18 a 24, z 10 a 16, paredes de y 2 a 5, teto em 6) com um spawner
+     * vazio no meio e uma entrada de 3x3 na parede oeste (x 18).
+     */
+    static dev.aetherfall.lwe.combat.raid.DungeonRaid.Target dungeon(GameTestHelper h, Settlement home, String id) {
+        var cobble = net.minecraft.world.level.block.Blocks.MOSSY_COBBLESTONE.defaultBlockState();
+        for (int x = 18; x <= 24; x++)
+            for (int z = 10; z <= 16; z++)
+                for (int y = 2; y <= 6; y++) {
+                    boolean wall = x == 18 || x == 24 || z == 10 || z == 16 || y == 6;
+                    boolean door = x == 18 && z >= 12 && z <= 14 && y <= 4;
+                    if (wall && !door) h.setBlock(new BlockPos(x, y, z), cobble);
+                }
+        h.setBlock(new BlockPos(21, 2, 13), net.minecraft.world.level.block.Blocks.SPAWNER.defaultBlockState());
+        BlockPos a = h.absolutePos(new BlockPos(18, 2, 10)), b = h.absolutePos(new BlockPos(24, 6, 16));
+        return new dev.aetherfall.lwe.combat.raid.DungeonRaid.Target(id, home.id(), h.getLevel().dimension(),
+                net.minecraft.world.level.levelgen.structure.BoundingBox.fromCorners(a, b),
+                List.of(h.absolutePos(new BlockPos(21, 2, 13))), List.of(h.absolutePos(new BlockPos(18, 2, 13))));
+    }
+
+    /** Vila sem força: o pelotão tapa a entrada bloco a bloco com pedregulho do estoque, do lado de fora. */
+    @GameTest(template = "arena_tall", timeoutTicks = 600, batch = "combat_aweakvillagesealsthedungeon")
+    public static void aWeakVillageSealsTheDungeon(GameTestHelper h) {
+        Scene sc = Scene.of(h);
+        Settlement v = sc.camp(CombatStage.GUILD);
+        v.stockpile().setSlots(Math.max(4, v.stockpile().slots()));
+        // 5 pedregulhos e tábuas: acaba o pedregulho e continua com tábua (combinado com o chat das vilas).
+        v.stockpile().add(Key.of("minecraft", "cobblestone"), 5);
+        v.stockpile().add(Key.of("minecraft", "oak_planks"), 10);
+        var t = dungeon(h, v, "teste-tapar");
+        List<CivilianBody> guards = new ArrayList<>();
+        for (int i = 0; i < 2; i++) guards.add(CombatStage.fighter(h.getLevel(), v, VILLAGER, "guard", sc.at(6, 12 + i * 2), 0, false));
+        List<dev.aetherfall.lwe.combat.raid.DungeonRaid.Outcome> out = new ArrayList<>();
+        java.util.function.Consumer<dev.aetherfall.lwe.combat.raid.DungeonRaid.Outcome> l = out::add;
+        dev.aetherfall.lwe.combat.raid.DungeonRaid.addResultListener(l);
+        h.runAfterDelay(20, () -> h.assertTrue(dev.aetherfall.lwe.combat.raid.DungeonRaid.request(h.getLevel(), t,
+                dev.aetherfall.lwe.sim.combat.RaidRules.Mode.SEAL, true), "a incursão não saiu"));
+        h.succeedWhen(() -> {
+            for (int z = 12; z <= 14; z++)
+                for (int y = 2; y <= 4; y++)
+                    h.assertTrue(h.getBlockState(new BlockPos(18, y, z)).is(net.minecraft.world.level.block.Blocks.COBBLESTONE)
+                                    || h.getBlockState(new BlockPos(18, y, z)).is(net.minecraft.world.level.block.Blocks.OAK_PLANKS),
+                            "a entrada ainda está aberta em z=" + z + " y=" + y);
+            h.assertTrue(out.stream().anyMatch(o -> o.result() == dev.aetherfall.lwe.combat.raid.DungeonRaid.Result.SEALED), "sem resultado");
+            for (CivilianBody g : guards) h.assertTrue(g.getX() < h.absolutePos(new BlockPos(18, 2, 13)).getX(), "um guarda ficou preso lá dentro");
+            h.assertTrue(v.stockpile().count(Key.of("minecraft", "cobblestone")) == 0 && v.stockpile().count(Key.of("minecraft", "oak_planks")) == 6,
+                    "não gastou 5 pedregulhos e 4 tábuas do estoque");
+            dev.aetherfall.lwe.combat.raid.DungeonRaid.removeResultListener(l);
+            sc.done();
+        });
+    }
+
+    /** Vila com força: o pelotão entra, quebra o spawner no tempo de um jogador e põe uma tocha. */
+    @GameTest(template = "arena_tall", timeoutTicks = 800, batch = "combat_soldiersbreakthespawner")
+    public static void soldiersBreakTheSpawner(GameTestHelper h) {
+        Scene sc = Scene.of(h);
+        Settlement v = sc.camp(CombatStage.GUILD);
+        v.stockpile().setSlots(Math.max(4, v.stockpile().slots()));
+        v.stockpile().add(Key.of("minecraft", "torch"), 4);
+        var t = dungeon(h, v, "teste-limpar");
+        for (int i = 0; i < 3; i++) CombatStage.fighter(h.getLevel(), v, VILLAGER, "guard", sc.at(6, 11 + i * 2), 12, false);
+        List<dev.aetherfall.lwe.combat.raid.DungeonRaid.Outcome> out = new ArrayList<>();
+        java.util.function.Consumer<dev.aetherfall.lwe.combat.raid.DungeonRaid.Outcome> l = out::add;
+        dev.aetherfall.lwe.combat.raid.DungeonRaid.addResultListener(l);
+        long[] asked = {0};
+        h.runAfterDelay(20, () -> {
+            asked[0] = h.getLevel().getGameTime();
+            h.assertTrue(dev.aetherfall.lwe.combat.raid.DungeonRaid.request(h.getLevel(), t,
+                    dev.aetherfall.lwe.sim.combat.RaidRules.Mode.CLEAR, true), "a incursão não saiu");
+        });
+        h.succeedWhen(() -> {
+            h.assertTrue(!h.getBlockState(new BlockPos(21, 2, 13)).is(net.minecraft.world.level.block.Blocks.SPAWNER), "o spawner continua lá");
+            h.assertTrue(out.stream().anyMatch(o -> o.result() == dev.aetherfall.lwe.combat.raid.DungeonRaid.Result.CLEARED), "sem resultado");
+            h.assertTrue(v.stockpile().count(Key.of("minecraft", "torch")) == 3, "não pôs a tocha");
+            h.assertTrue(h.getLevel().getGameTime() - asked[0] >= dev.aetherfall.lwe.sim.combat.RaidRules.SPAWNER_BREAK_TICKS,
+                    "quebrou rápido demais (tem que ser no tempo de um jogador)");
+            dev.aetherfall.lwe.combat.raid.DungeonRaid.removeResultListener(l);
+            sc.done();
+        });
+    }
+
+    /**
+     * Aventura: o grupo entra na masmorra, abre o baú, veste o peitoral de diamante (melhor que a cota de malha), não
+     * veste o capacete amaldiçoado, e leva o pão para o estoque e o capacete para a tesouraria da vila.
+     */
+    @GameTest(template = "arena_tall", timeoutTicks = 800, batch = "combat_adventurerslootthedungeonchest")
+    public static void adventurersLootTheDungeonChest(GameTestHelper h) {
+        Scene sc = Scene.of(h);
+        Settlement v = sc.camp(CombatStage.GUILD);
+        v.stockpile().setSlots(Math.max(4, v.stockpile().slots()));
+        var t = dungeon(h, v, "teste-aventura");
+        h.setBlock(new BlockPos(21, 2, 13), net.minecraft.world.level.block.Blocks.AIR); // sem spawner: só o baú
+        h.setBlock(new BlockPos(23, 2, 15), net.minecraft.world.level.block.Blocks.CHEST);
+        var chest = (net.minecraft.world.level.block.entity.ChestBlockEntity) h.getBlockEntity(new BlockPos(23, 2, 15));
+        ItemStack helmet = new ItemStack(Items.IRON_HELMET);
+        helmet.enchant(h.getLevel().registryAccess().registryOrThrow(net.minecraft.core.registries.Registries.ENCHANTMENT)
+                .getHolderOrThrow(net.minecraft.world.item.enchantment.Enchantments.BINDING_CURSE), 1);
+        chest.setItem(0, new ItemStack(Items.DIAMOND_CHESTPLATE));
+        chest.setItem(1, helmet);
+        chest.setItem(2, new ItemStack(Items.BREAD, 5));
+        List<CivilianBody> party = new ArrayList<>();
+        for (int i = 0; i < 2; i++) party.add(CombatStage.fighter(h.getLevel(), v, VILLAGER, "guard", sc.at(6, 12 + i * 2), 0, false));
+        List<dev.aetherfall.lwe.combat.raid.DungeonRaid.Outcome> out = new ArrayList<>();
+        java.util.function.Consumer<dev.aetherfall.lwe.combat.raid.DungeonRaid.Outcome> l = out::add;
+        dev.aetherfall.lwe.combat.raid.DungeonRaid.addResultListener(l);
+        h.runAfterDelay(20, () -> h.assertTrue(dev.aetherfall.lwe.combat.raid.DungeonRaid.request(h.getLevel(), t,
+                dev.aetherfall.lwe.sim.combat.RaidRules.Mode.ADVENTURE, true), "a aventura não saiu"));
+        h.succeedWhen(() -> {
+            h.assertTrue(out.stream().anyMatch(o -> o.result() == dev.aetherfall.lwe.combat.raid.DungeonRaid.Result.LOOTED), "sem resultado");
+            h.assertTrue(chest.isEmpty(), "o baú não foi esvaziado");
+            h.assertTrue(party.stream().anyMatch(b -> b.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.CHEST).is(Items.DIAMOND_CHESTPLATE)),
+                    "ninguém vestiu o peitoral de diamante");
+            h.assertTrue(party.stream().noneMatch(b -> b.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.HEAD).is(Items.IRON_HELMET)
+                    && dev.aetherfall.lwe.combat.loot.LootJudge.cursed(b.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.HEAD))),
+                    "vestiram o capacete amaldiçoado");
+            h.assertTrue(v.stockpile().count(Key.of("minecraft", "bread")) == 5, "o pão não foi para o estoque");
+            var treasury = dev.aetherfall.lwe.combat.loot.LootSavedData.get(h.getLevel().getServer()).treasury(v.id());
+            h.assertTrue(treasury.stream().anyMatch(dev.aetherfall.lwe.combat.loot.LootJudge::cursed), "o capacete amaldiçoado não foi para a tesouraria");
+            dev.aetherfall.lwe.combat.raid.DungeonRaid.removeResultListener(l);
+            sc.done();
+        });
+    }
+
+    /** Mexer agachado, por trás, na mochila do aventureiro: ele pega o que o jogador tinha na mão. De frente, não. */
+    @GameTest(template = "arena", timeoutTicks = 100, batch = "combat_touchingthebackpackgetsyourobbed")
+    public static void touchingTheBackpackGetsYouRobbed(GameTestHelper h) {
+        Scene sc = Scene.of(h);
+        Settlement v = sc.camp(CombatStage.GUILD);
+        CivilianBody b = sc.fighter(v, VILLAGER, "guard", 16, 16, false);
+        b.setNoAi(true);
+        b.setYRot(0);
+        b.setYHeadRot(0);
+        b.setBackpack(new ItemStack(Items.BUNDLE));
+        var p = h.makeMockPlayer(net.minecraft.world.level.GameType.SURVIVAL);
+        p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.DIAMOND));
+        // De frente (sul, +z é para onde ele olha): nada acontece.
+        p.setPos(b.getX(), b.getY(), b.getZ() + 1.5);
+        p.setShiftKeyDown(true);
+        dev.aetherfall.lwe.combat.loot.BackpackTheft.interact(new net.neoforged.neoforge.event.entity.player.PlayerInteractEvent.EntityInteract(p, InteractionHand.MAIN_HAND, b));
+        h.assertTrue(p.getMainHandItem().is(Items.DIAMOND), "roubou de frente");
+        // Por trás: leva o diamante.
+        p.setPos(b.getX(), b.getY(), b.getZ() - 1.5);
+        dev.aetherfall.lwe.combat.loot.BackpackTheft.interact(new net.neoforged.neoforge.event.entity.player.PlayerInteractEvent.EntityInteract(p, InteractionHand.MAIN_HAND, b));
+        h.assertTrue(p.getMainHandItem().isEmpty(), "não roubou por trás");
+        h.assertTrue(dev.aetherfall.lwe.combat.loot.LootSavedData.get(h.getLevel().getServer()).treasury(v.id()).stream()
+                .anyMatch(s -> s.is(Items.DIAMOND)), "o diamante não foi para a vila");
+        sc.done();
+        h.succeed();
+    }
+
+    /** Em qualquer luta, o mago cura o guarda ferido ao lado dele (sem o Iron's: poção de regeneração arremessada). */
+    @GameTest(template = "arena", timeoutTicks = 300, batch = "combat_themagehealsahurtguard")
+    public static void theMageHealsAHurtGuard(GameTestHelper h) {
+        Scene sc = Scene.of(h);
+        Settlement v = sc.camp(CombatStage.GUILD);
+        CivilianBody mage = CombatStage.fighter(h.getLevel(), v, VILLAGER, "mage", sc.at(8, 16), 0);
+        CivilianBody guard = sc.fighter(v, VILLAGER, "guard", 11, 16, false);
+        guard.setNoAi(true);
+        guard.setHealth(guard.getMaxHealth() * 0.3f);
+        Zombie z = sc.dummy(24, 16);
+        h.runAfterDelay(10, () -> mage.engage(z));
+        h.succeedWhen(() -> {
+            h.assertTrue(guard.hasEffect(net.minecraft.world.effect.MobEffects.REGENERATION) || guard.getHealth() > guard.getMaxHealth() * 0.45f,
+                    "o mago não curou o guarda · ajuda=" + mage.combat.supportTarget);
+            sc.done();
+        });
+    }
+
+    /** Guarda sentado (lazer da vila) que entra em luta levanta na hora; não fica sentado na formação. */
+    @GameTest(template = "arena", timeoutTicks = 100, batch = "combat_aseatedguardstandsupforthefight")
+    public static void aSeatedGuardStandsUpForTheFight(GameTestHelper h) {
+        Scene sc = Scene.of(h);
+        Settlement v = sc.camp(CombatStage.GUILD);
+        CivilianBody g = sc.fighter(v, VILLAGER, "guard", 8, 16, false);
+        g.busyHands(CivilianBody.HANDS_SIT, 100);
+        Zombie z = sc.dummy(14, 16);
+        g.engage(z);
+        h.runAfterDelay(5, () -> {
+            h.assertTrue(g.hands() != CivilianBody.HANDS_SIT, "o guarda continua sentado na luta");
+            sc.done();
+            h.succeed();
+        });
+    }
+
+    /**
+     * Mundo aleatório (pedido do dono: "cada jogador vai jogar num mundo próprio"): a porta da masmorra fica do outro
+     * lado de um lago, um bloco acima da água (como a torre do Dungeon Crawl que caiu num pântano). O grupo nada, sai da
+     * água pela porta, abre o baú e ninguém se afoga.
+     */
+    @GameTest(template = "arena_tall", timeoutTicks = 1600, batch = "combat_adventurerscrossapondtothedoor")
+    public static void adventurersCrossAPondToTheDoor(GameTestHelper h) {
+        Scene sc = Scene.of(h);
+        Settlement v = sc.camp(CombatStage.GUILD);
+        v.stockpile().setSlots(Math.max(4, v.stockpile().slots()));
+        var dirt = net.minecraft.world.level.block.Blocks.DIRT.defaultBlockState();
+        var stone = net.minecraft.world.level.block.Blocks.STONE_BRICKS.defaultBlockState();
+        var water = net.minecraft.world.level.block.Blocks.WATER.defaultBlockState();
+        // Chão alto (pisa em y=4) com um lago de 2 de fundo que corta a arena de ponta a ponta.
+        for (int x = 1; x <= 30; x++)
+            for (int z = 1; z <= 30; z++)
+                for (int y = 2; y <= 3; y++)
+                    h.setBlock(new BlockPos(x, y, z), x >= 11 && x <= 16 ? water : dirt);
+        // Sala do outro lado: chão um bloco acima da água, parede, porta de frente para o lago.
+        for (int x = 17; x <= 23; x++)
+            for (int z = 10; z <= 16; z++)
+                for (int y = 4; y <= 8; y++) {
+                    boolean wall = x == 17 || x == 23 || z == 10 || z == 16 || y == 8 || y == 4;
+                    boolean door = x == 17 && z == 13 && (y == 5 || y == 6);
+                    h.setBlock(new BlockPos(x, y, z), wall && !door ? stone : net.minecraft.world.level.block.Blocks.AIR.defaultBlockState());
+                }
+        BlockPos chestAt = new BlockPos(21, 5, 13);
+        h.setBlock(chestAt, net.minecraft.world.level.block.Blocks.CHEST);
+        var chest = (net.minecraft.world.level.block.entity.ChestBlockEntity) h.getBlockEntity(chestAt);
+        chest.setItem(0, new ItemStack(Items.GOLD_INGOT, 3));
+        var t = new dev.aetherfall.lwe.combat.raid.DungeonRaid.Target("teste-lago", v.id(), h.getLevel().dimension(),
+                net.minecraft.world.level.levelgen.structure.BoundingBox.fromCorners(h.absolutePos(new BlockPos(17, 4, 10)), h.absolutePos(new BlockPos(23, 8, 16))),
+                List.of(), List.of(h.absolutePos(new BlockPos(17, 5, 13))));
+        List<CivilianBody> party = new ArrayList<>();
+        for (int i = 0; i < 2; i++) party.add(CombatStage.fighter(h.getLevel(), v, VILLAGER, "guard", sc.at(5, 12 + i * 2), 0, false));
+        return_adventure(h, sc, v, t, party, chest);
+    }
+
+    /** Mundo aleatório: a masmorra fica embaixo da terra, com uma escada (degraus de um bloco) descendo 10 andares. */
+    @GameTest(template = "arena_tall", timeoutTicks = 1600, batch = "combat_adventurerswalkdownstairstothedungeon")
+    public static void adventurersWalkDownStairsToTheDungeon(GameTestHelper h) {
+        Scene sc = Scene.of(h);
+        Settlement v = sc.camp(CombatStage.GUILD);
+        v.stockpile().setSlots(Math.max(4, v.stockpile().slots()));
+        var stone = net.minecraft.world.level.block.Blocks.STONE.defaultBlockState();
+        var air = net.minecraft.world.level.block.Blocks.AIR.defaultBlockState();
+        // Morro de pedra (topo em y=12) cobrindo quase toda a arena.
+        for (int x = 1; x <= 30; x++)
+            for (int z = 1; z <= 30; z++)
+                for (int y = 2; y <= 12; y++) h.setBlock(new BlockPos(x, y, z), stone);
+        // Escada: de x=6 (chão 12) descendo um bloco por passo até x=16 (chão 2), 3 de largura.
+        for (int i = 0; i <= 10; i++)
+            for (int z = 12; z <= 14; z++) {
+                int floor = 12 - i;
+                for (int y = floor + 1; y <= Math.min(floor + 3, 12); y++) h.setBlock(new BlockPos(6 + i, y, z), air);
+            }
+        // Sala embaixo da terra no fim da escada.
+        for (int x = 16; x <= 22; x++)
+            for (int z = 10; z <= 16; z++)
+                for (int y = 3; y <= 5; y++) h.setBlock(new BlockPos(x, y, z), air);
+        BlockPos chestAt = new BlockPos(21, 3, 13);
+        h.setBlock(chestAt, net.minecraft.world.level.block.Blocks.CHEST);
+        var chest = (net.minecraft.world.level.block.entity.ChestBlockEntity) h.getBlockEntity(chestAt);
+        chest.setItem(0, new ItemStack(Items.GOLD_INGOT, 3));
+        var t = new dev.aetherfall.lwe.combat.raid.DungeonRaid.Target("teste-escada", v.id(), h.getLevel().dimension(),
+                net.minecraft.world.level.levelgen.structure.BoundingBox.fromCorners(h.absolutePos(new BlockPos(16, 2, 10)), h.absolutePos(new BlockPos(22, 6, 16))),
+                List.of(), List.of(h.absolutePos(new BlockPos(6, 13, 13))));
+        List<CivilianBody> party = new ArrayList<>();
+        for (int i = 0; i < 2; i++)
+            party.add(CombatStage.fighter(h.getLevel(), v, VILLAGER, "guard", net.minecraft.world.phys.Vec3.atBottomCenterOf(h.absolutePos(new BlockPos(3, 13, 12 + i * 2))), 0, false));
+        return_adventure(h, sc, v, t, party, chest);
+    }
+
+    /** Manda a aventura e espera: baú aberto, resultado LOOTED, ninguém morto. */
+    static void return_adventure(GameTestHelper h, Scene sc, Settlement v, dev.aetherfall.lwe.combat.raid.DungeonRaid.Target t,
+                                 List<CivilianBody> party, net.minecraft.world.level.block.entity.ChestBlockEntity chest) {
+        List<dev.aetherfall.lwe.combat.raid.DungeonRaid.Outcome> out = new ArrayList<>();
+        java.util.function.Consumer<dev.aetherfall.lwe.combat.raid.DungeonRaid.Outcome> l = out::add;
+        dev.aetherfall.lwe.combat.raid.DungeonRaid.addResultListener(l);
+        h.runAfterDelay(20, () -> h.assertTrue(dev.aetherfall.lwe.combat.raid.DungeonRaid.request(h.getLevel(), t,
+                dev.aetherfall.lwe.sim.combat.RaidRules.Mode.ADVENTURE, true), "a aventura não saiu"));
+        h.succeedWhen(() -> {
+            h.assertTrue(party.stream().allMatch(CivilianBody::isAlive), "alguém morreu (afogado?)");
+            h.assertTrue(chest.isEmpty(), "o baú não foi aberto · grupo em " + party.stream()
+                    .map(b -> b.blockPosition().subtract(h.absolutePos(BlockPos.ZERO)).toShortString()).toList());
+            h.assertTrue(out.stream().anyMatch(o -> o.result() == dev.aetherfall.lwe.combat.raid.DungeonRaid.Result.LOOTED), "sem resultado LOOTED");
+            dev.aetherfall.lwe.combat.raid.DungeonRaid.removeResultListener(l);
+            sc.done();
+        });
+    }
+
+    /** "Quando eles veem que a coisa ficou feia, eles voltam": grupo muito ferido desiste e volta. */
+    @GameTest(template = "arena_tall", timeoutTicks = 200, batch = "combat_ahurtpartyturnsback")
+    public static void aHurtPartyTurnsBack(GameTestHelper h) {
+        Scene sc = Scene.of(h);
+        Settlement v = sc.camp(CombatStage.GUILD);
+        var t = dungeon(h, v, "teste-feio");
+        List<CivilianBody> party = new ArrayList<>();
+        for (int i = 0; i < 3; i++) party.add(CombatStage.fighter(h.getLevel(), v, VILLAGER, "guard", sc.at(6, 11 + i * 2), 0, false));
+        List<dev.aetherfall.lwe.combat.raid.DungeonRaid.Outcome> out = new ArrayList<>();
+        java.util.function.Consumer<dev.aetherfall.lwe.combat.raid.DungeonRaid.Outcome> l = out::add;
+        dev.aetherfall.lwe.combat.raid.DungeonRaid.addResultListener(l);
+        h.runAfterDelay(20, () -> {
+            h.assertTrue(dev.aetherfall.lwe.combat.raid.DungeonRaid.request(h.getLevel(), t,
+                    dev.aetherfall.lwe.sim.combat.RaidRules.Mode.ADVENTURE, true), "a aventura não saiu");
+            for (CivilianBody b : party) b.setHealth(b.getMaxHealth() * 0.3f); // apanharam feio
+        });
+        h.succeedWhen(() -> {
+            h.assertTrue(out.stream().anyMatch(o -> o.result() == dev.aetherfall.lwe.combat.raid.DungeonRaid.Result.RETREATED), "não voltaram");
+            h.assertTrue(!dev.aetherfall.lwe.combat.raid.DungeonRaid.active("teste-feio"), "a incursão continua");
+            dev.aetherfall.lwe.combat.raid.DungeonRaid.removeResultListener(l);
             sc.done();
         });
     }
@@ -590,8 +892,9 @@ public final class CombatGameTests {
                 .thenWaitUntil(() -> {
                     var id = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(champ.getMainHandItem().getItem());
                     h.assertTrue(id.getNamespace().equals("simplyswords"), "Campeão sem arma do Simply Swords: " + id);
-                    h.assertTrue(java.util.List.of("stars_edge", "sunfire", "hearthflame", "frostfall").contains(id.getPath()),
-                            "Campeão Villager devia ter arma única nobre: " + id);
+                    h.assertTrue(!id.getPath().matches("^(iron|gold|diamond|netherite|runic)_.*")
+                            && dev.aetherfall.lwe.compat.SimplySwordsCompat.DARK.stream().noneMatch(id.getPath()::contains),
+                            "Campeão Villager devia ter arma única de luz/fogo/gelo/tempestade: " + id);
                     var vid = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(vet.getMainHandItem().getItem()).getPath();
                     h.assertTrue(vid.startsWith("diamond_"), "veterano numa Cidade: arma de diamante do Simply Swords: " + vid);
                     var bid = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(brute.getMainHandItem().getItem()).getPath();
@@ -606,5 +909,38 @@ public final class CombatGameTests {
                         "a habilidade da arma deu erro (ver o log) e foi desligada"))
                 .thenExecute(sc::done)
                 .thenSucceed();
+    }
+
+    /**
+     * Cerco: os Pillagers atacam, a vila defende. Os Villagers formam a parede e esperam no lugar; os Pillagers é que
+     * andam até eles (quando chegam perto, a vila vai para cima).
+     */
+    @GameTest(template = "arena", timeoutTicks = 500, batch = "combat_thevillageholdswhilepillagerscome")
+    public static void theVillageHoldsWhilePillagersCome(GameTestHelper h) {
+        Scene sc = Scene.of(h);
+        CombatStage.war(CombatStage.GUILD, CombatStage.LEGION, h.getLevel().getGameTime());
+        Settlement v = sc.camp(CombatStage.GUILD), p = sc.camp(CombatStage.LEGION);
+        List<CivilianBody> vs = new ArrayList<>(), ps = new ArrayList<>();
+        for (int i = 0; i < 4; i++) vs.add(sc.fighter(v, VILLAGER, "guard", 5, 11 + i * 3, false));
+        for (int i = 0; i < 4; i++) ps.add(sc.fighter(p, ILLAGER, "soldier", 27, 11 + i * 3, false));
+        for (CivilianBody c : vs) CombatStage.order(c, dev.aetherfall.lwe.sim.combat.Posture.DEFEND);
+        for (CivilianBody c : ps) CombatStage.order(c, dev.aetherfall.lwe.sim.combat.Posture.ATTACK);
+        double v0 = vs.stream().mapToDouble(CivilianBody::getX).average().orElse(0);
+        double p0 = ps.stream().mapToDouble(CivilianBody::getX).average().orElse(0);
+        h.runAfterDelay(20, () -> CombatStage.engageAll(vs, ps));
+        double[] worst = {0};
+        h.succeedWhen(() -> {
+            double vx = vs.stream().filter(CivilianBody::isAlive).mapToDouble(CivilianBody::getX).average().orElse(v0);
+            double px = ps.stream().filter(CivilianBody::isAlive).mapToDouble(CivilianBody::getX).average().orElse(p0);
+            // Enquanto os Pillagers estão longe, a vila espera no lugar (nunca mais que 3 blocos à frente).
+            double gap = ps.stream().filter(CivilianBody::isAlive).mapToDouble(c -> c.getX() - v0).min().orElse(99);
+            if (gap > dev.aetherfall.lwe.sim.combat.Posture.CHARGE_AT + 3) worst[0] = Math.max(worst[0], vx - v0);
+            h.assertTrue(worst[0] <= 3, "a vila saiu da posição antes da hora: " + worst[0]);
+            h.assertTrue(vs.stream().anyMatch(c -> c.combat.shape == Formation.LINE || c.combat.shape == Formation.TESTUDO),
+                    "a vila não formou: " + vs.stream().map(c -> c.combat.shape.name()).toList());
+            // Os Pillagers andaram até a vila.
+            h.assertTrue(p0 - px > 10, "os Pillagers não vieram: andaram " + (p0 - px));
+            sc.done();
+        });
     }
 }

@@ -29,6 +29,8 @@ public final class CombatEvents {
             if (e.getLevel() instanceof ServerLevel sl) {
                 SquadManager.tick(sl);
                 GateWar.tick(sl);
+                dev.aetherfall.lwe.combat.raid.DungeonRaid.tick(sl);
+                dev.aetherfall.lwe.combat.raid.AdventureScheduler.tick(sl);
                 CombatStage.tick(sl);
             }
         });

@@ -18,13 +18,18 @@ class GateTacticsTest {
     }
 
     @Test
-    void behindAClosedGateInTheGapWhenItIsOpen() {
-        var closed = GateTactics.posts(State.CLOSED, 3, 6);
-        assertTrue(closed.stream().allMatch(p -> p.depth() <= -2), "todos atrás do portão fechado");
-        var open = GateTactics.posts(State.BROKEN, 3, 6);
-        assertEquals(3, open.stream().filter(p -> p.depth() == 0).count(), "3 escudos no vão de 3 blocos");
-        assertTrue(open.stream().allMatch(p -> Math.abs(p.along()) <= 1.5), "a parede fecha o vão, sem sobrar para os lados");
-        assertTrue(open.stream().noneMatch(p -> GateTactics.outside(p.depth())), "ninguém sai pela abertura");
+    void neverInTheGapInsideBackOrOutsideInFront() {
+        for (State st : State.values()) {
+            var inside = GateTactics.posts(st, true, 3, 8);
+            assertTrue(inside.stream().allMatch(p -> p.depth() <= -GateTactics.INSIDE_LINE), "com portão: fila lá dentro, para trás");
+            assertTrue(inside.stream().anyMatch(p -> Math.abs(p.along()) > 2), "a fila é mais larga que o vão");
+        }
+        var outside = GateTactics.posts(State.BROKEN, false, 3, 6);
+        assertTrue(outside.stream().allMatch(p -> p.depth() >= GateTactics.OUTSIDE_LINE), "sem portão: fila do lado de fora");
+        assertTrue(GateTactics.posts(State.OPEN, true, 3, 10).stream().noneMatch(p -> Math.abs(p.depth()) < 2), "ninguém no vão");
+        // Sem dois no mesmo lugar.
+        var ps = GateTactics.posts(State.CLOSED, true, 3, 12);
+        assertEquals(ps.size(), ps.stream().distinct().count());
     }
 
     @Test

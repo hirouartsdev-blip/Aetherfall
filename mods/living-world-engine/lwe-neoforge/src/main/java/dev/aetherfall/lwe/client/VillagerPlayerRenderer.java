@@ -88,6 +88,37 @@ final class VillagerPlayerRenderer extends HumanoidMobRenderer<CivilianBody, Pla
         addLayer(new HumanoidArmorLayer<>(this, new HumanoidArmorModel<>(ctx.bakeLayer(ModelLayers.ZOMBIE_VILLAGER_INNER_ARMOR)),
                 new HumanoidArmorModel<>(ctx.bakeLayer(ModelLayers.ZOMBIE_VILLAGER_OUTER_ARMOR)), ctx.getModelManager()));
         addLayer(new HeadLayer(this, ctx.bakeLayer(HEAD), look));
+        addLayer(new BackpackLayer(this));
+    }
+
+    /**
+     * Mochila nas costas: quem desenha é o próprio Sophisticated Backpacks ({@code BackpackLayerRenderer.renderBackpack},
+     * método público estático conferido com javap no jar 3.26.23), chamado por reflexão. Sem o mod, nada aparece.
+     */
+    static final class BackpackLayer extends RenderLayer<CivilianBody, PlayerModel<CivilianBody>> {
+        private static java.lang.reflect.Method render;
+        private static boolean missing;
+
+        BackpackLayer(RenderLayerParent<CivilianBody, PlayerModel<CivilianBody>> parent) {
+            super(parent);
+        }
+
+        @Override
+        public void render(PoseStack pose, MultiBufferSource buf, int light, CivilianBody e, float limb, float limbAmount,
+                           float partial, float age, float headYaw, float headPitch) {
+            var stack = e.backpack();
+            if (stack.isEmpty() || e.isInvisible() || missing) return;
+            try {
+                if (render == null) render = Class.forName("net.p3pp3rf1y.sophisticatedbackpacks.client.render.BackpackLayerRenderer")
+                        .getMethod("renderBackpack", net.minecraft.client.model.EntityModel.class, net.minecraft.world.entity.LivingEntity.class,
+                                PoseStack.class, MultiBufferSource.class, int.class, net.minecraft.world.item.ItemStack.class, boolean.class);
+                render.invoke(null, getParentModel(), e, pose, buf, light, stack,
+                        !e.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.CHEST).isEmpty());
+            } catch (ReflectiveOperationException | LinkageError ex) {
+                missing = true;
+                dev.aetherfall.lwe.LivingWorld.LOG.warn("Living World: não consegui desenhar a mochila do NPC: {}", ex.toString());
+            }
+        }
     }
 
     /** Cabeça do Villager (8x10x8 com o nariz), no mesmo arranjo de textura do Villager do jogo. */
@@ -138,11 +169,11 @@ final class VillagerPlayerRenderer extends HumanoidMobRenderer<CivilianBody, Pla
     protected void scale(CivilianBody e, PoseStack pose, float partial) {
         // O modelo do jogador tem 1,8 bloco; o Villager tem 1,95 (o Campeão é maior).
         float k = 0.9375f * 1.0833f * scale;
-        // Dormindo sentado: o corpo desce até o chão (aqui o eixo Y aponta para baixo).
-        if (e.activity().orElse(null) == dev.aetherfall.lwe.sim.life.Activity.SLEEP && e.hands() == 0
-                && e.getDeltaMovement().horizontalDistanceSqr() < 1e-4) pose.translate(0, 0.62 * k, 0);
-        // Sentado (banco ou chão): o quadril desce até o assento.
-        if (e.hands() == CivilianBody.HANDS_SIT && e.getDeltaMovement().horizontalDistanceSqr() < 1e-4)
+        // Sentado num assento: o quadril desce até o assento (aqui o eixo Y aponta para baixo). A mesma decisão do
+        // modelo, tomada uma vez neste quadro (antes cada um decidia do seu jeito e, na beira, as pernas de sentado
+        // apareciam em pé ou o corpo em pé afundava no chão).
+        boolean seated = getModel() instanceof VillagerPlayerModel v ? v.seated : VillagerPlayerModel.seated(e);
+        if (seated)
             pose.translate(0, 0.62 * k * (e.isChild() ? 0.6 : 1), 0);
         if (e.isChild()) k *= 0.6f; // criança da vila
         pose.scale(k, k, k);
@@ -151,6 +182,7 @@ final class VillagerPlayerRenderer extends HumanoidMobRenderer<CivilianBody, Pla
     @Override
     public void render(CivilianBody e, float yaw, float partial, PoseStack pose, MultiBufferSource buf, int light) {
         PlayerModel<CivilianBody> m = getModel();
+        if (m instanceof VillagerPlayerModel v) v.seated = VillagerPlayerModel.seated(e);
         m.rightArmPose = armPose(e, InteractionHand.MAIN_HAND);
         m.leftArmPose = armPose(e, InteractionHand.OFF_HAND);
         // A cabeça do jogador some: no lugar dela vai a do Villager (HeadLayer).
