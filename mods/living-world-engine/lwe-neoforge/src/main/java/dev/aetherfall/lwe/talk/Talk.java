@@ -65,6 +65,8 @@ public final class Talk {
         Persona p = sim.personas().get(body.personaId().get()).filter(Persona::alive).orElse(null);
         if (p == null) return false;
         long now = srv.get().server().overworld().getGameTime();
+        // Ogro com uma história de verdade sobre o gato deste jogador (só se o gato morreu mesmo perto da aldeia).
+        if (body instanceof dev.aetherfall.lwe.entity.CivilianBody cb && dev.aetherfall.lwe.culture.OgreLife.onTalk(player, cb)) return true;
         Long last = lastClick.get(player.getUUID());
         if (last != null && now - last < CLICK_GAP) return true;
         lastClick.put(player.getUUID(), now);

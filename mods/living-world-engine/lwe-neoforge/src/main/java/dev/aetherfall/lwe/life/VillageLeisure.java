@@ -777,5 +777,10 @@ public final class VillageLeisure {
         MEAL_START.clear();
     }
 
+    /** Ponto de encontro da vila (fogueira mais perto do centro, ou o centro), para festas e banquetes. */
+    public static Vec3 gatheringOf(ServerLevel level, Settlement s, long now) {
+        return gathering(s, places(level, s, now));
+    }
+
     static Optional<Places> placesOf(UUID settlement) { return Optional.ofNullable(PLACES.get(settlement)); }
 }

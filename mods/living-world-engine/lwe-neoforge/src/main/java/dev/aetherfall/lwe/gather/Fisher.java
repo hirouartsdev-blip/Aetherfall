@@ -208,6 +208,11 @@ public final class Fisher {
     // ------------------------------------------------------------------ beira da água
 
     /** Lugares de pesca da vila (guardados por 5 minutos). */
+    /** Para a pesca com lança dos ogros: lugares da vila (onde ficar em pé, ponto da água). */
+    public static List<BlockPos[]> standAndWater(ServerLevel level, Settlement home, long now) {
+        return spots(level, home, now).stream().map(s -> new BlockPos[] {s.stand(), s.water()}).toList();
+    }
+
     static List<Spot> spots(ServerLevel level, Settlement home, long now) {
         Found f = FOUND.get(home.id());
         if (f != null && now - f.at() < 6000) return f.spots();

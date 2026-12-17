@@ -74,6 +74,12 @@ neoForge {
             gameDirectory = project.file('run-dragonship')
             systemProperty 'neoforge.enabledGameTestNamespaces', 'livingworld_dragonship'
         }
+        // Música com o Immersive Melodies 0.8.0 do pack (instrumentos de verdade): ./gradlew :lwe-neoforge:runGameTestServerMelodies
+        gameTestServerMelodies {
+            type = 'gameTestServer'
+            gameDirectory = project.file('run-melodies')
+            systemProperty 'neoforge.enabledGameTestNamespaces', mod_id
+        }
         configureEach {
             systemProperty 'forge.logging.markers', 'REGISTRIES'
             logLevel = org.slf4j.event.Level.INFO
@@ -115,6 +121,14 @@ dependencies {
     // Combate tático: Simply Swords 1.70.2 (a versão do Aetherfall). Só a API pública (armas e habilidades em NPCs).
     compatJars 'maven.modrinth:bK3Ubu9p:nS0Yahr5'
 }
+// Mods do teste da música: Immersive Melodies 0.8.0+1.21.1 (a versão do Aetherfall; só na pasta run-melodies, nunca no jar).
+configurations { melodyMods { transitive = false } }
+dependencies { melodyMods 'maven.modrinth:TaSmHw8V:RLpigSXC' }
+var syncMelodyMods = tasks.register('syncMelodyMods', Sync) {
+    from(configurations.melodyMods)
+    into project.file('run-melodies/mods')
+}
+tasks.matching { it.name == 'runGameTestServerMelodies' }.configureEach { dependsOn syncMelodyMods }
 // Mods do teste dos magos (só na pasta run-magic, nunca no jar do mod).
 configurations { magicMods { transitive = false } }
 dependencies {

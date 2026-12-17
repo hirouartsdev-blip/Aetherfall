@@ -130,6 +130,16 @@ public class RoutineStep extends ExtendedBehaviour<CivilianBody> {
         body.setActivity(activity);
         // Saiu da folga e da refeição: levanta do banco e sai da roda de conversa.
         if (activity != Activity.LEISURE && activity != Activity.EAT) dev.aetherfall.lwe.life.VillageLeisure.leave(body);
+        // Música em grupo (festa, feira, funeral, banquete dos ogros): quem participa vai para o seu lugar na roda.
+        if (activity == Activity.SLEEP) dev.aetherfall.lwe.music.GroupMusic.leave(body);
+        else if (dev.aetherfall.lwe.music.GroupMusic.step(body, level, gameTime)) {
+            dev.aetherfall.lwe.culture.OgreLife.leave(body);
+            return;
+        }
+        if (activity != Activity.WORK) dev.aetherfall.lwe.culture.OgreLife.leave(body);
+        // Ogro numa caçada: segue a presa mesmo fora da vila (a caçada tem tempo e distância limitados).
+        else if (home.isPresent() && dev.aetherfall.lwe.culture.OgreLife.hunting(body)
+                && dev.aetherfall.lwe.culture.OgreLife.work(body, level, sim, home.get(), p, gameTime)) return;
 
         Vec3 anchor = home.map(s -> new Vec3(s.center().x(), s.center().y(), s.center().z())).orElse(body.position());
         double radius = home.map(Settlement::radius).orElse(12);
@@ -203,6 +213,8 @@ public class RoutineStep extends ExtendedBehaviour<CivilianBody> {
                     if (home.isPresent()) patrol(body, level, sim, home.get(), p, gameTime);
                     else walk(body, level, random(body, anchor, radius), 0.6f);
                 }
+                // Ogro sem tarefa: caça em grupo ou pesca com lança (cultura ogra, item 13.4).
+                else if (home.isPresent() && dev.aetherfall.lwe.culture.OgreLife.work(body, level, sim, home.get(), p, gameTime)) return;
                 // Sem tarefa agora: não fica em pé parado num ponto (bug 18-1); anda em volta do seu canto da vila.
                 else potter(body, level, spot(p.id(), anchor, radius * 0.6, 2));
             }

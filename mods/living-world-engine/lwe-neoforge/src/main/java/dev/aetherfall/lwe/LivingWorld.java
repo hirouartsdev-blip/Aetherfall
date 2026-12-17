@@ -53,6 +53,8 @@ public final class LivingWorld {
         // Travessuras dos Goblins: alvo único, casa do jogador por pistas e a festa Goblin (item 13.3).
         container.registerConfig(ModConfig.Type.SERVER, dev.aetherfall.lwe.goblin.GoblinConfig.SPEC, "livingworld-goblins-server.toml");
         dev.aetherfall.lwe.goblin.Goblins.register(bus);
+        // Cultura dos ogros (caça, pesca com lança, banquete) e música em grupo (festa, feira, funeral, banda na rua).
+        dev.aetherfall.lwe.culture.CultureModule.register(bus);
         bus.addListener((net.neoforged.neoforge.event.entity.living.LivingDeathEvent e) -> {
             if (!e.getEntity().level().isClientSide())
                 dev.aetherfall.lwe.core.LweServer.get().flatMap(dev.aetherfall.lwe.core.LweServer::herder).ifPresent(h -> h.onDeath(e));
