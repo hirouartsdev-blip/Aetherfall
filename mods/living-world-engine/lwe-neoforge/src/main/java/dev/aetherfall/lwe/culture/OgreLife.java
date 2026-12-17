@@ -380,6 +380,7 @@ public final class OgreLife {
 
     /** Saiu do trabalho (foi comer, dormir, lutar): larga a lança e a caçada. */
     public static void leave(CivilianBody b) {
+        if (!SPEAR_NEXT.containsKey(b.getUUID()) && !HUNTER.containsKey(b.getUUID()) && b.hands() != CivilianBody.HANDS_SPEAR) return;
         SPEAR_NEXT.remove(b.getUUID());
         UUID h = HUNTER.remove(b.getUUID());
         if (h != null) {
@@ -423,7 +424,7 @@ public final class OgreLife {
     }
 
     static boolean dimensionOf(ServerLevel level, Settlement s) {
-        return dev.aetherfall.lwe.world.DimensionKeys.key(level).equals(s.center().dimension());
+        return dev.aetherfall.lwe.world.DimensionKeys.dimension(level).equals(s.center().dimension());
     }
 
     /** Comida que conta para o banquete: carne e peixe (crus ou assados) do estoque. */

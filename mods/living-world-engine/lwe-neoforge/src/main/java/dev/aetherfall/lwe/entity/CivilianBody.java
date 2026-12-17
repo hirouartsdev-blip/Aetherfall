@@ -1207,6 +1207,8 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
     public boolean isThreat(LivingEntity e) {
         if (!e.isAlive()) return false;
         if (e instanceof CivilianBody other) return hostileTo(other);
+        // Ogro nunca ataca bicho de estimação de jogador (pedido do dono, item 13.4), nem quando ele morde.
+        if (e instanceof net.minecraft.world.entity.TamableAnimal t && t.isTame() && dev.aetherfall.lwe.culture.OgreLife.isOgre(this)) return false;
         // Feras do Ice and Fire: dragão e serpente são "animais" no jogo; acordados e soltos, são perigo para todos.
         if (dev.aetherfall.lwe.beast.Beasts.family(e).isPresent()) return dev.aetherfall.lwe.beast.Beasts.isThreat(e);
         // Neutro (Enderman, Piglin zumbificado...) só é ameaça quando está bravo: provocar um Enderman
