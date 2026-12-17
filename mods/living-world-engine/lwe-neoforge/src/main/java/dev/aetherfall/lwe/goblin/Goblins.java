@@ -70,6 +70,20 @@ public final class Goblins {
     private static final List<BiConsumer<ServerPlayer, UUID>> AT_DOOR = new java.util.concurrent.CopyOnWriteArrayList<>();
     private static final Map<UUID, Long> AT_DOOR_LAST = new HashMap<>();
     private static long lastLine = -1000;
+    private static boolean heightHooked;
+
+    /** Goblin da festa perto da casa ou dentro da vila: a altura guardada é a do chão de verdade. */
+    static boolean exactHeight(UUID persona) {
+        PrankService s = service;
+        if (s == null || !s.involved(persona)) return false;
+        GoblinParty p = s.party().orElse(null);
+        var sim = LweServer.get().flatMap(LweServer::sim).orElse(null);
+        if (p == null || sim == null) return false;
+        Location at = sim.personas().get(persona).map(Persona::location).orElse(null);
+        if (at == null) return false;
+        if (at.horizontalDistance(p.house()) <= 20) return true;
+        return sim.communities().settlement(p.settlement()).filter(h -> at.horizontalDistance(h.center()) <= h.radius() + 8).isPresent();
+    }
     private static String lastPhase = "";
 
     private Goblins() {}
@@ -97,6 +111,10 @@ public final class Goblins {
         service = new PrankService(sim, saved.book());
         service.setConfig(GoblinConfig.service());
         sim.addAwayCheck(service.awayCheck());
+        if (!heightHooked) {
+            heightHooked = true;
+            dev.aetherfall.lwe.embodiment.EmbodimentManager.keepsHeight(Goblins::exactHeight);
+        }
         lwe.scheduler().register("livingworld:goblins", 20, 11, (tick, budget) -> {
             pass(server, tick);
             return true;

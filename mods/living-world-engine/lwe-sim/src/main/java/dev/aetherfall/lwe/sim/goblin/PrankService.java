@@ -464,6 +464,12 @@ public final class PrankService {
         return true;
     }
 
+    /** Apaga a festa e o alvo na hora, sem caminhada de volta (testes e limpeza de admin). */
+    public void forget() {
+        book.party = Optional.empty();
+        book.target = Optional.empty();
+    }
+
     /** Algo deu errado lá na casa (jogador bateu num Goblin, ficaram presos): a festa acaba e eles vão embora. */
     public void interrupt(String reason, long now) {
         book.party.ifPresent(p -> end(p, reason, now));
