@@ -28,6 +28,10 @@ Longe dos jogadores, continua tudo em números (desempenho). A troca entre os do
 | A10 | **Goblins e Ogros num lugar apertado ficaram sem construir nada.** | Se o lugar não tem espaço, o grupo procura outro lugar e se muda (andando), em vez de ficar parado para sempre. Fundação só onde cabem as primeiras casas. |
 | A11 | **Conversas no chat confusas.** | Falas curtas, de quem fala com quem fica claro (nome do NPC), sem repetir, sem encher o chat. Conversa entre NPCs aparece como balão sobre a cabeça ou só para quem está perto, não como spam no chat. |
 | A12 | **NPCs não interagem entre si.** | Param para conversar em dupla, se olham, gesticulam; entregam coisas um para o outro; ajudam na mesma tarefa (um corta, outro carrega). |
+| A13 | **~10 villagers travados num muro de casa tentando pôr um bloco que faltava**, enquanto o jogador olhava. O dono quebrou tudo em volta e não achou o defeito. Quando ele se afastou (corpos sumiram), a simulação pôs o bloco e a casa ficou pronta. Provável causa: um NPC em pé no lugar do bloco (ou no caminho) e todos os outros esperando o mesmo bloco. | **Um bloco = um trabalhador.** Os outros pegam outros blocos ou outra tarefa. Se o lugar do bloco está ocupado por entidade, o NPC espera poucos segundos, pede passagem (o outro sai) ou pula o bloco e volta depois. Se o bloco não pode ser posto em ~30 s, é marcado e colocado depois, nunca prende a equipe. Ninguém fica de pé em cima de lote de bloco que falta. |
+| A14 | **NPCs se enroscando uns nos outros** (empurra-empurra, presos em fila). | Desviar uns dos outros, não escolher o mesmo destino que outro já ocupa, espalhar a equipe pelo canteiro. Preso empurrando por mais de ~5 s: escolher outro ponto. |
+| A15 | **Mensagens da vila no chat toda hora** ("o sino tocou", "o ogro chegou", "a fera foi embora", "a fera voltou"). Não têm a ver com o jogador. | Notícias da vila vão para a **crônica** e para conversa com NPC, **não para o chat**. No chat só o que é para aquele jogador (alguém fala com ele, multa, pedido, perigo **perto dele**). Nunca repetir a mesma notícia em sequência. Admin pode ligar um modo de depuração com tudo. |
+| A16 | **A vila via um Ogro/troll ("fera") que o jogador não achava**; os que ele achou estavam muito longe. | O alarme só toca para ameaça **de verdade e perto** (dentro do alcance de vista dos vigias, tipo até 48 blocos, ou 150 com vigia na torre). Mostrar de onde vem (o vigia aponta, guardas vão naquela direção). Não ficar "chegou/foi embora" piscando: só dizer que foi embora depois de um tempo sem ver a ameaça. |
 
 ## Como trabalhar cada ação (modelo)
 
@@ -51,9 +55,11 @@ Se um passo falhar (sem caminho, sem ferramenta, bloco protegido), o NPC desiste
   conversa entre NPCs.
 - **Teste de dar item:** jogador joga espada e escudo no chão; o guarda pega e equipa em menos de 3 s.
 - **Teste da casa:** casa pequena com material no estoque, pronta em 1 dia de jogo, sem quebrar nada pronto.
+- **Teste do bloco preso:** um NPC em pé no lugar de um bloco que falta; a obra continua com os outros e o bloco é posto quando ele sai.
+- **Teste do chat:** 1 dia de jogo dentro da vila sem nenhuma mensagem da vila no chat que não seja para o jogador.
 - Usar `/lwe diag idle` (já existe) para contar quem ficou parado.
 
 ## Prioridade
 
 Este alinhamento vem **antes** de funções novas. Não adianta ter guerra, dragão e nave se o jogador olha a vila
-e ela parece falsa. Ordem: A1, A2, A3, A4, A5, A7, A8, depois o resto.
+e ela parece falsa. Ordem: A13, A15, A1, A2, A3, A14, A4, A5, A7, A8, A16, depois o resto.
