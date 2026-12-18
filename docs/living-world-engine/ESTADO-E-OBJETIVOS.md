@@ -2,6 +2,8 @@
 
 Atualizado em 2026-12-13 (fim do dia). Leia este arquivo primeiro. Depois, [README.md](README.md) (decisões) e [aprovacoes.md](aprovacoes.md) (tudo o que o dono do pack aprovou ou rejeitou).
 
+**Leia antes de tudo: [ALINHAMENTO-NPCS-COMO-JOGADOR](ALINHAMENTO-NPCS-COMO-JOGADOR.md)** (NPCs agindo como um jogador; vale para todas as IAs).
+
 ## Onde está
 
 - **Repositório:** `hirouartsdev-blip/Aetherfall` (GitHub).
