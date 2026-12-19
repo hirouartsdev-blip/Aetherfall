@@ -36,6 +36,9 @@ public final class TargetGameTests {
         Persona p = sim.createPersona("Mineiro", Key.lwe("villager"), Optional.of(Key.lwe("merchant_guild")),
                 DimensionKeys.location(h.getLevel(), at), h.getLevel().getGameTime()).orElseThrow();
         if (!sim.assignProfession(p, Key.lwe("gatherer"))) throw new AssertionError("profissão recusada");
+        // Um jogador perto, para o corpo não ser recolhido (sem ninguém olhando, o corpo volta à simulação).
+        net.minecraft.server.level.ServerPlayer pl = h.makeMockServerPlayerInLevel();
+        pl.moveTo(at.x + 1, at.y, at.z + 1);
         CivilianBody body = (CivilianBody) bodies.embody(h.getLevel(), p).orElseThrow();
         Zombie z = h.spawn(EntityType.ZOMBIE, new BlockPos(7, 2, 7));
         z.setNoAi(true);
@@ -47,6 +50,7 @@ public final class TargetGameTests {
             h.assertTrue(body.getBrain().getMemory(MemoryModuleType.ATTACK_TARGET).isEmpty(), "o alvo ficou na memória");
             body.discard();
             z.discard();
+            h.getLevel().removePlayerImmediately(pl, net.minecraft.world.entity.Entity.RemovalReason.DISCARDED);
             sim.killPersona(p, 0);
             sim.personas().remove(p.id());
         });

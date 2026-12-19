@@ -195,7 +195,11 @@ public final class JusticeGameTests {
             w.exploration().finish(trip, now);
             h.assertTrue(w.exploration().book().placesOf(s.id()).stream().anyMatch(p -> p.owner().isPresent()), "acharam a casa");
             // A casa "achada" foi num ponto do caminho; para o teste, a visita vai até a casa de verdade.
-            Fine f = w.justice().demand(s, pl.getUUID(), "Teste", now).orElseThrow(() -> new AssertionError("sem multa"));
+            Persona victim = people.get(0);
+            Fine f = w.justice().demand(s, pl.getUUID(), "Teste", now).orElseThrow(() -> new AssertionError("sem multa (vítima viva "
+                    + victim.alive() + ", mora na vila " + s.residentList().contains(victim.id()) + ", lembranças do jogador "
+                    + victim.mind().memory().about(dev.aetherfall.lwe.sim.memory.Subject.player(pl.getUUID())).size()
+                    + ", acerto até " + w.justice().book().settledUntil(s.id(), pl.getUUID()) + ", agora " + now + ")"));
             w.justice().refuse(f, now, "ignorou");
             JusticeBook.Visit v = w.justice().planVisit(f, now).orElseThrow(() -> new AssertionError("não mandou guardas"));
             JusticeBook.Visit here = new JusticeBook.Visit(v.fine(), v.settlement(), v.guards(), houseLoc, v.depart(), now, 0, JusticeBook.Visit.Phase.GOING);

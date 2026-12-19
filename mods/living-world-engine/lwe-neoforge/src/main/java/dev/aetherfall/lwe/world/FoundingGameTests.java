@@ -68,6 +68,11 @@ public final class FoundingGameTests {
     public static void aNewGroupMovesIntoTheRuins(GameTestHelper h) {
         var server = dev.aetherfall.lwe.core.LweServer.get().orElseThrow();
         var sim = server.sim().orElseThrow();
+        // Jogadores de teste que outros testes (lotes anteriores) esqueceram no mundo contam como "jogador perto";
+        // este lote roda sozinho, então tirá-los não atrapalha ninguém.
+        for (var pl : java.util.List.copyOf(h.getLevel().players()))
+            if (pl.getGameProfile().getName().startsWith("test-mock-player"))
+                h.getLevel().removePlayerImmediately(pl, net.minecraft.world.entity.Entity.RemovalReason.DISCARDED);
         var at = DimensionKeys.location(h.getLevel(), net.minecraft.world.phys.Vec3.atBottomCenterOf(h.absolutePos(new BlockPos(4, 2, 4))));
         var ruin = new dev.aetherfall.lwe.sim.settlement.Settlement(java.util.UUID.randomUUID(), "Ruínas de teste", java.util.Optional.empty(),
                 at, 32, java.util.List.of(), java.util.Optional.empty());

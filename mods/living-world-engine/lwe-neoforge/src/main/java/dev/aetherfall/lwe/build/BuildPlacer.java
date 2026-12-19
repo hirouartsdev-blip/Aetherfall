@@ -126,9 +126,26 @@ public final class BuildPlacer {
         // construtor com corpo por perto, a obra anda devagar (alguém fora de vista trabalhando).
         boolean watched = watched(level, b);
         List<dev.aetherfall.lwe.entity.CivilianBody> crew = watched ? crew(level, s, b) : List.of();
-        if (watched) quota = crew.isEmpty() ? 1 : Math.min(quota, 2 * crew.size());
+        if (DEBUG && watched && level.getGameTime() - lastDebug >= 100 && (lastDebug = level.getGameTime()) > 0)
+            LivingWorld.LOG.info("Living World [obra]: {} {} · equipe {} · terreno pronto {} · {}/{} no mundo · perto {}", s.name(), b.plan(),
+                    crew.size(), terrainReady.contains(b.id()), b.placed(), b.steps(),
+                    crew.stream().map(c -> c.getName().getString() + (c.handWork() != null ? "(cavando)" : "") + "@" + c.blockPosition().toShortString()).toList());
+        // Com jogador olhando e nenhum construtor por perto (comendo, dormindo, em outra tarefa), nada muda no lote:
+        // nenhum bloco aparece ou some sozinho. A obra continua quando eles voltam.
+        if (watched && crew.isEmpty()) return 0;
+        if (watched) quota = Math.min(quota, 2 * crew.size());
         // Primeiro o terreno: aplainar, encher o vão embaixo do piso e fazer a rampa em volta.
         // A toca na encosta não mexe no terreno em volta: primeiro cava o vão de dentro, bloco a bloco.
+        if (dug && !terrainReady.contains(b.id()) && watched) {
+            // A toca, com jogador olhando: cada construtor cava um bloco do vão com a ferramenta, como o jogador.
+            List<Terrain.Change> todo = carvePlan(level, bp.get(), b, 64);
+            if (todo.isEmpty()) terrainReady.add(b.id());
+            else {
+                int done = terrainByCrew(level, s, b, crew, todo);
+                if (done > 0 || !stalled(level, b)) return done;
+                return Terrain.apply(level, todo.subList(0, 1));
+            }
+        }
         if (dug && !terrainReady.contains(b.id())) {
             int done = carve(level, bp.get(), b, watched ? quota : Math.max(4, quota / 2));
             if (done > 0) {
@@ -190,7 +207,8 @@ public final class BuildPlacer {
             placedNow = placeByCrew(level, b, bp.get(), crew, budget);
             // Ninguém alcançou o próximo bloco há 1 min (caminho fechado...): a obra anda um bloco para não travar.
             if (placedNow == 0 && stalled(level, b)) placedNow = place(level, b, bp.get(), 1, budget);
-        } else placedNow = place(level, b, bp.get(), quota, budget);
+        } else if (watched) placedNow = 0; // com jogador olhando, bloco só aparece pela mão de um construtor
+        else placedNow = place(level, b, bp.get(), quota, budget);
         if (placedNow > 0) lastWork.put(b.id(), level.getGameTime());
         if (placedNow > 0) LweServer.get().ifPresent(LweServer::markDirty);
         return placedNow;
@@ -251,6 +269,9 @@ public final class BuildPlacer {
     /** Um jogador a até tanto do lote vê a obra: os blocos só aparecem pela mão de um construtor. */
     static final int WATCH = 48;
     /** Quão longe do bloco o construtor pode estar (ele fica fora do lote, na beira). */
+    static final boolean DEBUG = Boolean.getBoolean("livingworld.debugBuild");
+    private static long lastDebug;
+
     /** Alcance do braço, como o do jogador (medido do olho até o meio do bloco). */
     static final double REACH = 4.5;
     /** Até onde a equipe procura um lugar para ficar em pé perto do bloco. */
@@ -280,9 +301,27 @@ public final class BuildPlacer {
         Vec3 spot = standNear(level, b, at, body);
         workSpot.put(id, spot);
         workSpotAt.put(id, level.getGameTime());
-        if (!inReach(body, at) && (body.getNavigation().isDone() || body.tickCount % 20 == 0))
+        if (inReach(body, at)) { stuck.remove(id); return; }
+        // Sem avançar até o lugar há 15 s (caminho que o navegador não acha: degrau, cerca, terreno cavado), esse
+        // lugar fica marcado como ruim por 2 min e ele procura outro em volta do bloco (sem teleporte).
+        double d = body.position().distanceToSqr(spot);
+        long now = level.getGameTime();
+        long[] st = stuck.get(id);
+        if (st == null || d < st[0] / 100.0 - 1.0) stuck.put(id, new long[]{(long) (d * 100), now});
+        else if (now - st[1] > 300) {
+            badSpots.put(BlockPos.containing(spot), now + 2400);
+            stuck.remove(id);
+            spot = standNear(level, b, at, body);
+            workSpot.put(id, spot);
+            body.getNavigation().moveTo(spot.x, spot.y, spot.z, 0.8);
+            return;
+        }
+        if (body.getNavigation().isDone() || body.tickCount % 20 == 0)
             body.getNavigation().moveTo(spot.x, spot.y, spot.z, 0.8);
     }
+
+    private static final java.util.Map<BlockPos, Long> badSpots = new java.util.concurrent.ConcurrentHashMap<>();
+    private static final java.util.Map<java.util.UUID, long[]> stuck = new java.util.concurrent.ConcurrentHashMap<>();
 
     /**
      * Um lugar para ficar em pé (chão firme, dois blocos de ar) de onde o braço alcança {@code at}. Prefere fora do
@@ -300,6 +339,11 @@ public final class BuildPlacer {
                 if (!level.getBlockState(m.set(x, y - 1, z)).isFaceSturdy(level, m, net.minecraft.core.Direction.UP)) continue;
                 if (!level.getBlockState(m.set(x, y, z)).getCollisionShape(level, m).isEmpty()) continue;
                 if (!level.getBlockState(m.set(x, y + 1, z)).getCollisionShape(level, m).isEmpty()) continue;
+                Long bad = badSpots.get(m.set(x, y, z));
+                if (bad != null) {
+                    if (bad > level.getGameTime()) break;
+                    badSpots.remove(m.immutable());
+                }
                 Vec3 feet = new Vec3(x + 0.5, y, z + 0.5);
                 if (feet.add(0, 1.6, 0).distanceToSqr(Vec3.atCenterOf(at)) > (REACH - 0.3) * (REACH - 0.3)) continue;
                 boolean inside = x >= b.x() && x < b.x() + b.sizeX() && z >= b.z() && z < b.z() + b.sizeZ();
@@ -806,6 +850,20 @@ public final class BuildPlacer {
     }
 
     /** Cava (vira ar) até {@code limit} blocos naturais do vão de dentro da toca, de cima para baixo. */
+    /** O que falta cavar na toca, como mudanças de terreno (virar ar). */
+    static List<Terrain.Change> carvePlan(ServerLevel level, Blueprint bp, Building b, int limit) {
+        Placement pl = new Placement(bp.size(), b);
+        List<Terrain.Change> out = new ArrayList<>();
+        for (BlockPos local : bp.clear()) {
+            if (out.size() >= limit) break;
+            BlockPos at = pl.world(local);
+            BlockState st = level.getBlockState(at);
+            if (st.isAir() || !st.getFluidState().isEmpty() || tree(st) || !natural(st)) continue;
+            out.add(new Terrain.Change(at, Blocks.AIR.defaultBlockState()));
+        }
+        return out;
+    }
+
     static int carve(ServerLevel level, Blueprint bp, Building b, int limit) {
         Placement pl = new Placement(bp.size(), b);
         int n = 0;

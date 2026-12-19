@@ -169,6 +169,7 @@ public final class LweCommands {
                                                         .map(p -> DimensionKeys.rl(p.id()))).orElse(java.util.stream.Stream.empty()), b))
                                         .executes(LweCommands::buildingPlan)))
                         .then(Commands.literal("complete").executes(LweCommands::buildingComplete))
+                        .then(Commands.literal("watch").executes(LweCommands::buildingWatch))
                         .then(Commands.literal("info")
                                 .then(Commands.argument("id", ResourceLocationArgument.id())
                                         .suggests((c, b) -> SharedSuggestionProvider.suggestResource(
@@ -625,6 +626,25 @@ public final class LweCommands {
                 .orElseThrow(() -> new SimpleCommandExceptionType(Component.literal("Já há uma obra em andamento ou não cabe no assentamento")).create());
         LweServer.get().ifPresent(LweServer::markDirty);
         c.getSource().sendSuccess(() -> Component.literal("Obra " + p.id() + " planejada em " + b.x() + ", " + b.z()), true);
+        return 1;
+    }
+
+    /** Leva quem rodou o comando para perto da obra em andamento, olhando para ela (prévias e vídeos). */
+    private static int buildingWatch(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
+        WorldSim sim = sim();
+        Settlement s = settlementHere(c, sim);
+        var b = s.buildings().stream().filter(x -> x.sited() && x.toPlace() > 0).findFirst()
+                .or(() -> s.buildings().stream().filter(x -> x.toPlace() > 0).findFirst())
+                .orElseThrow(() -> new SimpleCommandExceptionType(Component.literal("Nenhuma obra faltando no mundo")).create());
+        var pl = c.getSource().getPlayerOrException();
+        double cx = b.x() + b.sizeX() / 2.0, cz = b.z() + b.sizeZ() / 2.0;
+        int by = b.sited() ? b.y() : (int) pl.getY();
+        double x = cx - b.sizeX() - 4, z = cz - b.sizeZ() - 4, y = by + 9;
+        double dx = cx - x, dz = cz - z, dy = by + 2 - y;
+        float yaw = (float) (Math.toDegrees(Math.atan2(-dx, dz)));
+        float pitch = (float) (-Math.toDegrees(Math.atan2(dy, Math.sqrt(dx * dx + dz * dz))));
+        pl.teleportTo(c.getSource().getLevel(), x, y, z, yaw, pitch);
+        c.getSource().sendSuccess(() -> Component.literal("Olhando a obra " + b.plan() + " em " + b.x() + ", " + b.z()), false);
         return 1;
     }
 

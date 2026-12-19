@@ -27,6 +27,7 @@ neoForge {
             if (project.hasProperty('lwePreview')) {
                 if (!project.hasProperty('lweJoin')) programArguments.addAll '--quickPlaySingleplayer', (project.findProperty('lwePreviewWorld') ?: 'preview')
                 systemProperty 'livingworld.preview', project.property('lwePreview')
+                systemProperty 'livingworld.debugBuild', 'true'
             }
             systemProperty 'neoforge.enabledGameTestNamespaces', mod_id
         }
