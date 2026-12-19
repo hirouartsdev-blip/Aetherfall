@@ -39,6 +39,7 @@ public final class LootJudge {
         // Só armadura de gente (cabeça, peito, pernas, pés): armadura de cavalo e de lobo vai para o estoque.
         if (st.getItem() instanceof ArmorItem a)
             return a.getEquipmentSlot().getType() == EquipmentSlot.Type.HUMANOID_ARMOR ? a.getEquipmentSlot() : null;
+        if (st.getItem() instanceof net.minecraft.world.item.ShieldItem) return EquipmentSlot.OFFHAND; // escudo na outra mão
         if (attr(st, EquipmentSlot.MAINHAND, true) > 1.5) return EquipmentSlot.MAINHAND; // arma: dá dano na mão
         return null;
     }
@@ -56,6 +57,8 @@ public final class LootJudge {
     /** Vale trocar: o novo é melhor (com folga) e não tem maldição. */
     public static boolean better(ItemStack found, ItemStack current, EquipmentSlot slot) {
         if (found.isEmpty() || cursed(found)) return false;
+        if (slot == EquipmentSlot.OFFHAND) // escudo: vale se a outra mão não tem escudo (ou o novo é encantado e o velho não)
+            return !(current.getItem() instanceof net.minecraft.world.item.ShieldItem) || value(found, slot) > value(current, slot) + 0.25;
         return value(found, slot) > value(current, slot) + 0.25;
     }
 

@@ -78,6 +78,8 @@ public final class Gleaner {
                 double bestD = REACH * REACH;
                 for (CivilianBody b : bodies) {
                     if (b.pickupTarget() != null) continue;
+                    // Arma, escudo ou armadura: quem vai buscar é um guarda (pega e já equipa).
+                    if (gear(item.getItem()) && !b.isFighter()) continue;
                     double d = b.distanceToSqr(item);
                     if (d < bestD) { bestD = d; best = b; }
                 }
@@ -92,9 +94,17 @@ public final class Gleaner {
     /** Largado por jogador, parado no chão há um tempo, sem dado próprio. */
     static boolean wanted(ItemEntity i) {
         if (!(i.getOwner() instanceof Player)) return false;
-        if (i.getAge() < SETTLE_TICKS || !i.onGround()) return false;
         ItemStack st = i.getItem();
-        return !st.isEmpty() && st.getComponentsPatch().isEmpty();
+        if (st.isEmpty()) return false;
+        // Equipamento dado pelo jogador: o guarda vai buscar logo (1 s), mesmo encantado ou com nome.
+        if (gear(st)) return i.getAge() >= 20 && i.onGround();
+        if (i.getAge() < SETTLE_TICKS || !i.onGround()) return false;
+        return st.getComponentsPatch().isEmpty();
+    }
+
+    /** Arma, escudo ou peça de armadura (vai no corpo, não no estoque). */
+    static boolean gear(ItemStack st) {
+        return dev.aetherfall.lwe.combat.loot.LootJudge.slot(st) != null && !dev.aetherfall.lwe.combat.loot.LootJudge.cursed(st);
     }
 
     private boolean livesIn(CivilianBody b, Settlement s) {
@@ -120,6 +130,19 @@ public final class Gleaner {
         body.getLookControl().setLookAt(item);
         body.swing(InteractionHand.MAIN_HAND);
         ItemStack st = item.getItem();
+        // Guarda pegando equipamento: veste na hora se for melhor (alinhamento A7); o que não serve vai ao estoque.
+        if (gear(st) && body.isFighter()) {
+            ItemStack one = st.copyWithCount(1);
+            var left = dev.aetherfall.lwe.combat.loot.Adventurer.offer(body, one);
+            if (left.isEmpty()) {
+                level.playSound(null, body.blockPosition(), net.minecraft.sounds.SoundEvents.ARMOR_EQUIP_GENERIC.value(),
+                        net.minecraft.sounds.SoundSource.NEUTRAL, 1f, 1f);
+                if (st.getCount() <= 1) item.discard(); else item.setItem(st.copyWithCount(st.getCount() - 1));
+                body.assignPickup(null);
+                return true;
+            }
+            if (!st.getComponentsPatch().isEmpty()) { body.assignPickup(null); return true; } // encantado e pior: fica no chão
+        }
         ResourceLocation rl = BuiltInRegistries.ITEM.getKey(st.getItem());
         int in = sim.stockIn(home, Key.of(rl.getNamespace(), rl.getPath()), st.getCount(), StockReason.DONATED, now);
         if (in >= st.getCount()) item.discard();

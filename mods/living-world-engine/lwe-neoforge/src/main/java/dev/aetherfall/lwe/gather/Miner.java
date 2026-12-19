@@ -91,6 +91,12 @@ public final class Miner {
 
     /** O melhor bloco para minerar perto de {@code site}: minério primeiro, depois o mais perto. */
     public static Optional<BlockPos> pick(ServerLevel level, WorldSim sim, BlockPos site, BlockPos from) {
+        return pick(level, sim, site, from, st -> true);
+    }
+
+    /** Como o outro, só com blocos que a ferramenta do grupo consegue tirar ({@code canMine}). */
+    public static Optional<BlockPos> pick(ServerLevel level, WorldSim sim, BlockPos site, BlockPos from,
+                                          java.util.function.Predicate<BlockState> canMine) {
         BlockPos best = null;
         double bestScore = Double.MAX_VALUE;
         BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
@@ -102,7 +108,7 @@ public final class Miner {
                 p.set(x, site.getY() + dy, z);
                 BlockState st = level.getBlockState(p);
                 Optional<Key> k = kind(st);
-                if (k.isEmpty() || !minable(level, p)) continue;
+                if (k.isEmpty() || !canMine.test(st) || !minable(level, p)) continue;
                 double score = p.distSqr(from) - (isOre(st) ? 400 : 0);
                 if (score < bestScore) { bestScore = score; best = p.immutable(); }
             }

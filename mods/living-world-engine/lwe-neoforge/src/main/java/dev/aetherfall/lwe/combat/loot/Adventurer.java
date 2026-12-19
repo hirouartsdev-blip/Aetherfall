@@ -31,7 +31,8 @@ public final class Adventurer {
         EquipmentSlot slot = LootJudge.slot(found);
         boolean twoHandedShield = slot == EquipmentSlot.MAINHAND && b.getOffhandItem().is(net.minecraft.world.item.Items.SHIELD)
                 && found.getItem() instanceof net.minecraft.world.item.AxeItem;
-        if (slot != null && !twoHandedShield && !(slot == EquipmentSlot.MAINHAND && b.isLookout())
+        if (slot != null && !twoHandedShield && !((slot == EquipmentSlot.MAINHAND || slot == EquipmentSlot.OFFHAND) && b.isLookout())
+                && !(slot == EquipmentSlot.MAINHAND && dev.aetherfall.lwe.combat.CombatRoles.ranged(b))
                 && LootJudge.better(found, b.getItemBySlot(slot), slot)) {
             var gear = data.gearFor(id);
             ItemStack old = gear.slots.put(slot, found.copy());

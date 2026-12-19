@@ -303,7 +303,9 @@ public class RoutineStep extends ExtendedBehaviour<CivilianBody> {
         }
         BlockPos t = body.mineTarget();
         if (t == null) {
-            var pick = dev.aetherfall.lwe.gather.Miner.pick(level, sim, site, body.blockPosition());
+            var tool0 = dev.aetherfall.lwe.entity.HandWork.pickaxe(body.persona().flatMap(sim::homeOf).orElse(null));
+            var pick = dev.aetherfall.lwe.gather.Miner.pick(level, sim, site, body.blockPosition(),
+                    st -> dev.aetherfall.lwe.entity.HandWork.canHarvest(tool0, st));
             if (pick.isEmpty()) {
                 if (body.getNavigation().isDone()) walkExact(body, random(body, to, 4), 0.6f);
                 return;
@@ -317,16 +319,16 @@ public class RoutineStep extends ExtendedBehaviour<CivilianBody> {
             else if (now - body.choppingSince() > 400) body.clearMineTarget();
             return;
         }
-        body.getNavigation().stop();
-        body.getLookControl().setLookAt(Vec3.atCenterOf(t));
-        body.triggerAnim("action", "attack");
-        if (body.choppingSince() < 0 || now - body.choppingSince() > 400) {
-            body.startChopping(now);
+        // Picareta na mão, olhando o bloco, batendo até rachar e quebrar (HandWork, como um jogador).
+        var tool = dev.aetherfall.lwe.entity.HandWork.pickaxe(body.persona().flatMap(sim::homeOf).orElse(null));
+        if (!dev.aetherfall.lwe.entity.HandWork.canHarvest(tool, level.getBlockState(t))) {
+            body.clearMineTarget(); // precisa de picareta melhor do que a vila tem
             return;
         }
-        if (now - body.choppingSince() >= dev.aetherfall.lwe.gather.Miner.MINE_TICKS) {
-            dev.aetherfall.lwe.gather.Miner.mineBy(body, sim, e, t);
-        }
+        final BlockPos target = t;
+        if (body.handWork() == null || !body.handWork().pos().equals(t))
+            body.startHandWork(dev.aetherfall.lwe.entity.HandWork.of(t, tool,
+                    b -> dev.aetherfall.lwe.gather.Miner.mineBy(b, sim, e, target)));
     }
 
     /** Ticks sem chegar 2 blocos mais perto da mina antes de desviar (30 s). */
@@ -474,17 +476,12 @@ public class RoutineStep extends ExtendedBehaviour<CivilianBody> {
             walk(body, level, Vec3.atBottomCenterOf(t), 0.75f);
             return;
         }
-        body.getNavigation().stop();
-        body.getLookControl().setLookAt(Vec3.atCenterOf(t.above()));
-        if (body.choppingSince() < 0) {
-            body.startChopping(now);
-            body.triggerAnim("action", "attack");
-            return;
-        }
-        body.triggerAnim("action", "attack");
-        if (now - body.choppingSince() >= CHOP_TICKS) {
-            dev.aetherfall.lwe.core.LweServer.get().flatMap(dev.aetherfall.lwe.core.LweServer::woodCutter)
-                    .ifPresentOrElse(w -> w.fellBy(body, t), body::clearTreeTarget);
+        // Machado na mão, batendo no pé da árvore até o tronco quebrar; aí a árvore cai inteira e é replantada.
+        if (body.handWork() == null || !body.handWork().pos().equals(t)) {
+            var home = body.sim().flatMap(w -> body.persona().flatMap(w::homeOf)).orElse(null);
+            body.startHandWork(dev.aetherfall.lwe.entity.HandWork.of(t, dev.aetherfall.lwe.entity.HandWork.axe(home),
+                    b -> dev.aetherfall.lwe.core.LweServer.get().flatMap(dev.aetherfall.lwe.core.LweServer::woodCutter)
+                            .ifPresentOrElse(w -> w.fellBy(b, t), b::clearTreeTarget)));
         }
     }
 

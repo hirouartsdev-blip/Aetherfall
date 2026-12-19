@@ -254,6 +254,22 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
 
     /** Árvore que o coletor foi mandado cortar (não é salva: some se o corpo sair do mundo). */
     @javax.annotation.Nullable private net.minecraft.core.BlockPos treeTarget;
+    /** Bloco que está quebrando com a ferramenta, como um jogador ({@link HandWork}). */
+    @javax.annotation.Nullable private HandWork handWork;
+
+    @javax.annotation.Nullable public HandWork handWork() { return handWork; }
+
+    /** Começa a quebrar {@code work.pos()} (troca o trabalho anterior, se era outro bloco). */
+    public void startHandWork(HandWork work) {
+        if (handWork != null && handWork.pos().equals(work.pos())) return;
+        if (handWork != null && level() instanceof net.minecraft.server.level.ServerLevel sl) handWork.stop(sl, this);
+        handWork = work;
+    }
+
+    public void stopHandWork() {
+        if (handWork != null && level() instanceof net.minecraft.server.level.ServerLevel sl) handWork.stop(sl, this);
+        handWork = null;
+    }
     private long choppingSince = -1;
 
     public void assignTree(net.minecraft.core.BlockPos base) {
@@ -926,6 +942,9 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
         // Arma e armadura já no primeiro tick: ninguém aparece desarmado e se arma 2 s depois.
         if (tickCount % 40 == 0 || tickCount == 1) refreshArms();
         if (tickCount % 10 == 0) tickRetreat();
+        if (handWork != null && (getTarget() != null || !handWork.tick(this))) {
+            if (getTarget() != null) stopHandWork(); else handWork = null;
+        }
         tickShield();
         if (tickCount % 20 == 0) tickLeaveWater();
         // Ninguém fica parado no ar: sem posto, sem escalada e fora da corda, o corpo tem peso (o "sem gravidade" fica
