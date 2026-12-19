@@ -206,7 +206,7 @@ public class RoutineStep extends ExtendedBehaviour<CivilianBody> {
                         && dev.aetherfall.lwe.gather.Herder.step(body, level, sim, home.get(), gameTime)) return;
                 if (kind == WorkKind.BUILD && home.isPresent()) {
                     // No canteiro: fica na beira do lote, do lado do próximo bloco (quem põe é o BuildPlacer).
-                    var site = dev.aetherfall.lwe.build.BuildPlacer.crewSpot(level, home.get());
+                    var site = dev.aetherfall.lwe.build.BuildPlacer.crewSpot(level, home.get(), p.id());
                     if (site.isPresent()) {
                         goTo(body, level, site.get(), 0.7f);
                         return;

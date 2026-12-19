@@ -65,6 +65,13 @@ public final class BuildPlacer {
     private int cursor;
     /** Obras com o terreno já preparado (não precisa ir para o save: o plano é refeito a partir do mundo). */
     private final java.util.Set<java.util.UUID> terrainReady = new java.util.HashSet<>();
+    /** Bloco da obra com alguém em pé no lugar: desde quando (tick) está ocupado. */
+    private static final java.util.Map<java.util.UUID, Long> occupiedSince = new java.util.HashMap<>();
+    /** Blocos que ficaram para depois (alguém não saía do lugar): postos assim que o lugar fica livre. */
+    private static final java.util.Map<java.util.UUID, java.util.List<Deferred>> deferred = new java.util.HashMap<>();
+    record Deferred(BlockPos at, BlockState state) {}
+    /** Quanto tempo a obra espera alguém sair do lugar de um bloco antes de deixá-lo para depois (30 s). */
+    static final long WAIT_OCCUPIED = 20 * 30;
 
     public BuildPlacer(MinecraftServer server, WorldSim sim, BudgetScheduler scheduler) {
         this.server = server;
@@ -74,6 +81,7 @@ public final class BuildPlacer {
 
     private boolean pass(long tick, Budget budget) {
         if (!LweConfig.BUILDING_ENABLED.get()) return true;
+        if (tick % 20 == 0) retryDeferred();
         int quota = Math.max(1, LweConfig.BLOCKS_PER_SECOND.get() / 2); // duas passadas por segundo
         List<Settlement> all = new ArrayList<>(sim.communities().settlements());
         for (int n = 0; n < all.size() && quota > 0; n++) {
@@ -158,7 +166,9 @@ public final class BuildPlacer {
         List<Blueprint.Block> blocks = bp.blocks();
         while (placedNow < quota && b.toPlace() > 0 && budget.hasTime()) {
             Step st = placeOne(level, b, blocks.get(b.placed()), pl, woods);
-            if (st == Step.BLOCKED || st == Step.OCCUPIED) return placedNow;
+            if (st == Step.OCCUPIED && !waitOrDefer(level, b, blocks.get(b.placed()), pl, woods)) return placedNow;
+            if (st == Step.BLOCKED) return placedNow;
+            if (st == Step.PLACED) occupiedSince.remove(b.id());
             placedNow++;
         }
         return placedNow;
@@ -246,7 +256,12 @@ public final class BuildPlacer {
                     if (dx * dx + dz * dz > REACH * REACH || Math.abs(at.getY() - body.getY()) > 7) break;
                 }
                 Step st = placeOne(level, b, blk, pl, woods);
-                if (st == Step.BLOCKED || st == Step.OCCUPIED) return placed;
+                if (st == Step.OCCUPIED) {
+                    if (waitOrDefer(level, b, blk, pl, woods)) continue;
+                    return placed;
+                }
+                if (st == Step.BLOCKED) return placed;
+                occupiedSince.remove(b.id());
                 if (st == Step.SKIPPED) {
                     if (++free > 32) break;
                     continue;
@@ -267,10 +282,72 @@ public final class BuildPlacer {
     }
 
     /**
+     * Alguém está em pé no lugar do próximo bloco. Morador da vila: sai do lote andando (os outros continuam).
+     * Se o lugar não fica livre em {@link #WAIT_OCCUPIED}, o bloco fica para depois e a obra segue: antes, um
+     * aldeão parado no lugar de um bloco prendia a equipe inteira (bug A13). Devolve true se o bloco foi adiado.
+     */
+    static boolean waitOrDefer(ServerLevel level, Building b, Blueprint.Block blk, Placement pl, WoodPalettes woods) {
+        BlockPos at = pl.world(blk.pos());
+        for (var e : level.getEntitiesOfClass(dev.aetherfall.lwe.entity.CivilianBody.class, new AABB(at))) {
+            Vec3 out = outside(b, at);
+            e.getNavigation().moveTo(out.x, out.y, out.z, 0.8);
+        }
+        long now = level.getGameTime();
+        long since = occupiedSince.computeIfAbsent(b.id(), k -> now);
+        if (now - since < WAIT_OCCUPIED) return false;
+        occupiedSince.remove(b.id());
+        deferred.computeIfAbsent(b.id(), k -> new java.util.ArrayList<>()).add(new Deferred(at.immutable(), wanted(blk, pl, b, woods)));
+        b.markPlaced(1);
+        LivingWorld.LOG.info("Living World: obra {}: bloco em {} ocupado há 30 s, fica para depois", b.plan(), at.toShortString());
+        return true;
+    }
+
+    /** Põe os blocos adiados cujo lugar já está livre. */
+    private void retryDeferred() {
+        var it = deferred.entrySet().iterator();
+        while (it.hasNext()) {
+            var en = it.next();
+            ServerLevel level = null;
+            for (Settlement s : sim.communities().settlements())
+                for (Building b : s.buildings())
+                    if (b.id().equals(en.getKey())) level = server.getLevel(DimensionKeys.levelKey(s.center().dimension()));
+            if (level == null) level = server.overworld();
+            final ServerLevel lv = level;
+            en.getValue().removeIf(d -> {
+                if (!lv.isLoaded(d.at())) return false;
+                if (!lv.getEntitiesOfClass(net.minecraft.world.entity.LivingEntity.class, new AABB(d.at())).isEmpty()) return false;
+                BlockState here = lv.getBlockState(d.at());
+                if (!here.is(d.state().getBlock()) && (natural(here) || here.isAir())) lv.setBlock(d.at(), d.state(), Block.UPDATE_ALL);
+                return true;
+            });
+            if (en.getValue().isEmpty()) it.remove();
+        }
+    }
+
+    /** Um ponto fora do lote, do lado mais perto de {@code at}. */
+    static Vec3 outside(Building b, BlockPos at) {
+        int x0 = b.x() - 2, x1 = b.x() + b.sizeX() + 1, z0 = b.z() - 2, z1 = b.z() + b.sizeZ() + 1;
+        int dW = at.getX() - x0, dE = x1 - at.getX(), dN = at.getZ() - z0, dS = z1 - at.getZ();
+        int m = Math.min(Math.min(dW, dE), Math.min(dN, dS));
+        double x = at.getX() + 0.5, z = at.getZ() + 0.5;
+        if (m == dW) x = x0 + 0.5; else if (m == dE) x = x1 + 0.5; else if (m == dN) z = z0 + 0.5; else z = z1 + 0.5;
+        return new Vec3(x, b.sited() ? b.y() : at.getY(), z);
+    }
+
+    /**
      * Para onde o construtor vai: a beira do lote mais perto do próximo bloco, do lado de fora (ninguém
      * fica emparedado dentro da casa subindo). Vazio: nada a pôr com jogador olhando.
      */
     public static java.util.Optional<Vec3> crewSpot(ServerLevel level, Settlement s) {
+        return crewSpot(level, s, null);
+    }
+
+    /**
+     * Como {@link #crewSpot(ServerLevel, Settlement)}, mas cada construtor tem o seu lugar na beira, espalhados
+     * até 4 blocos para os lados (antes todos iam para o mesmo ponto e se enroscavam, bug A14).
+     */
+    public static java.util.Optional<Vec3> crewSpot(ServerLevel level, Settlement s, @javax.annotation.Nullable java.util.UUID who) {
+        int slot = who == null ? 0 : Math.floorMod(who.hashCode(), 9) - 4;
         for (Building b : s.buildings()) {
             if (!b.sited() || b.toPlace() <= 0) continue;
             var bp = LweServer.get().flatMap(x -> x.blueprintBlocks(b.plan())).orElse(null);
@@ -281,7 +358,13 @@ public final class BuildPlacer {
             int dW = at.getX() - x0, dE = x1 - at.getX(), dN = at.getZ() - z0, dS = z1 - at.getZ();
             int m = Math.min(Math.min(dW, dE), Math.min(dN, dS));
             double x = at.getX() + 0.5, z = at.getZ() + 0.5;
-            if (m == dW) x = x0 + 0.5; else if (m == dE) x = x1 + 0.5; else if (m == dN) z = z0 + 0.5; else z = z1 + 0.5;
+            if (m == dW || m == dE) {
+                x = m == dW ? x0 + 0.5 : x1 + 0.5;
+                z = Math.max(z0 + 0.5, Math.min(z1 + 0.5, z + slot));
+            } else {
+                z = m == dN ? z0 + 0.5 : z1 + 0.5;
+                x = Math.max(x0 + 0.5, Math.min(x1 + 0.5, x + slot));
+            }
             return java.util.Optional.of(new Vec3(x, b.y(), z));
         }
         return java.util.Optional.empty();
