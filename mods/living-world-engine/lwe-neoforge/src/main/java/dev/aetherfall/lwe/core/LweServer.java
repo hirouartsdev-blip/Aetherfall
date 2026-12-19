@@ -81,6 +81,7 @@ public final class LweServer {
         if (sim != null) new dev.aetherfall.lwe.economy.Gleaner(server, sim, scheduler); // item largado por jogador na vila: aldeão pega
         this.herder = sim == null ? null : new dev.aetherfall.lwe.gather.Herder(server, sim, scheduler);
         this.founder = sim == null ? null : new dev.aetherfall.lwe.world.Founder(server, sim, scheduler);
+        if (sim != null) new dev.aetherfall.lwe.world.CampMover(server, sim, scheduler);
         if (sim != null) {
             sim.setCatalog(ItemCatalogs.fromRegistry());
             sim.setLifeConfig(LweConfig.lifeConfig());

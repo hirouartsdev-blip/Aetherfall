@@ -97,10 +97,13 @@ public final class BuildGameTests {
     public static void buildingNeverEatsTreesOrPlayerWork(GameTestHelper h) {
         Blueprint bp = hut();
         Building b = building(h, bp, 0, bp.blocks().size(), 0);
+        // Árvore de verdade: tronco com copa (tronco solto sem folhas é pilar de alguém, não árvore).
         h.setBlock(new BlockPos(4, FLOOR, 4), Blocks.OAK_LOG);
+        h.setBlock(new BlockPos(4, FLOOR + 1, 4), Blocks.OAK_LEAVES);
         var site = BuildPlacer.evaluate(h.getLevel(), bp, b.x(), b.z(), 0);
         h.assertTrue(!site.ok() && site.why().contains("árvore"), "árvore no lote: muda de lote — " + site.why());
         h.setBlock(new BlockPos(4, FLOOR, 4), Blocks.AIR);
+        h.setBlock(new BlockPos(4, FLOOR + 1, 4), Blocks.AIR);
         h.setBlock(new BlockPos(2, FLOOR, 2), Blocks.CHEST);
         site = BuildPlacer.evaluate(h.getLevel(), bp, b.x(), b.z(), 0);
         h.assertTrue(!site.ok() && site.why().contains("construção"), "baú de alguém no lote: muda de lote — " + site.why());

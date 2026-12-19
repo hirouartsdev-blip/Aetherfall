@@ -33,6 +33,32 @@ Longe dos jogadores, continua tudo em números (desempenho). A troca entre os do
 | A15 | **Mensagens da vila no chat toda hora** ("o sino tocou", "o ogro chegou", "a fera foi embora", "a fera voltou"). Não têm a ver com o jogador. | Notícias da vila vão para a **crônica** e para conversa com NPC, **não para o chat**. No chat só o que é para aquele jogador (alguém fala com ele, multa, pedido, perigo **perto dele**). Nunca repetir a mesma notícia em sequência. Admin pode ligar um modo de depuração com tudo. |
 | A16 | **A vila via um Ogro/troll ("fera") que o jogador não achava**; os que ele achou estavam muito longe. | O alarme só toca para ameaça **de verdade e perto** (dentro do alcance de vista dos vigias, tipo até 48 blocos, ou 150 com vigia na torre). Mostrar de onde vem (o vigia aponta, guardas vão naquela direção). Não ficar "chegou/foi embora" piscando: só dizer que foi embora depois de um tempo sem ver a ameaça. |
 
+## Situação (19/12, branch `claude/living-world-engine-phase-1-kpfpn4`)
+
+Compilado; 344 testes da simulação passam; os 97 testes dentro do jogo passaram numa rodada (a suíte tem testes
+instáveis que falham ao acaso, também na versão anterior às mudanças). **Ainda não testado no servidor com o pack.**
+
+| # | Situação | O que foi feito |
+|---|---|---|
+| A1 | ✅ feito | A rotina vem antes de olhar o jogador; só olha o jogador a até 3 blocos e se ele estiver olhando para o NPC (`CivilianBody.noticesPlayer`). |
+| A2 | ⚠️ em parte | Parar de olhar o jogador destrava a rotina. Falta revisar o tempo de espera entre tarefas. |
+| A3 | ✅ feito (mesma causa do A1) | Com o jogador perto, a rotina não ficava presa olhando para ele. |
+| A4 | ✅ feito | `entity/HandWork`: o NPC anda até o bloco, segura a ferramenta, olha para o bloco e bate; aparecem as rachaduras e o som; o tempo segue a dureza do bloco e a ferramenta, como no jogador. |
+| A5 | ✅ feito | Corte com machado pelo mesmo `HandWork` no pé da árvore; depois a árvore cai inteira e é replantada (Dynamic Trees cai inteira). Falta: árvore comum tronco por tronco. |
+| A6 | ✅ feito | A melhor picareta/machado que a vila tem no estoque (pedra sempre); bloco que a ferramenta não colhe é deixado de lado. |
+| A7 | ✅ feito | Arma/armadura/escudo no chão: quem luta pega em 1 s e equipa se for melhor (som de equipar); vigia não troca o que segura; arqueiro não troca a arma. |
+| A8 | ✅ feito | O corte de árvores do lote não toca em bloco de outra construção nem em tronco sem copa natural (pilar). |
+| A9 | ❌ falta | Medir e acelerar a casa pequena (meta: 1 dia de jogo com material). |
+| A10 | ✅ feito | `world/CampMover`: povoado sem nenhuma construção pronta e com menos de 10 blocos postos em 2 dias se muda para um lugar com espaço a 32–96 blocos (só área carregada), com o estoque. |
+| A11 | ⚠️ em parte | Falas de Goblins e Ogros viram balão sobre a cabeça (`talk/Bubble`). Falta revisar a conversa com o jogador. |
+| A12 | ❌ falta | Já existe a conversa nas horas livres (`VillageLeisure`); falta interação durante o trabalho. |
+| A13 | ✅ feito | Quem está em cima do bloco que falta é mandado sair; após 30 s o bloco fica para depois e a obra segue; os construtores se espalham pela borda do lote. |
+| A14 | ⚠️ em parte | Construtores espalhados (A13). Falta desvio geral entre NPCs. |
+| A15 | ✅ feito | Sino, fera, guerra e dragão saem do chat; vão para o log. Opção `simulation.adminChat` (desligada) para o admin ver no chat. |
+| A16 | ✅ feito | Alarme a 24 blocos da borda (era 64) e só se a fera estiver dentro da vila ou à vista de um morador; aviso repetido no máximo a cada 2 min. |
+
+Também: o raio de uma vila fica sempre entre 8 e 2048 (fora disso o servidor caía ao salvar).
+
 ## Como trabalhar cada ação (modelo)
 
 Toda ação física de um NPC perto de jogador segue estes passos:

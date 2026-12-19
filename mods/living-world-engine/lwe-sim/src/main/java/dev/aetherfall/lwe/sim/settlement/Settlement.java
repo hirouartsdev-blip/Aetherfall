@@ -97,7 +97,8 @@ public final class Settlement {
         this.name = name;
         this.faction = faction;
         this.center = center;
-        this.radius = radius;
+        // O save só aceita 8..2048: fora disso o servidor cairia ao salvar.
+        this.radius = Math.max(8, Math.min(2048, radius));
         this.residents = new LinkedHashSet<>(residents);
         this.leader = leader;
         this.stockpile = stockpile;

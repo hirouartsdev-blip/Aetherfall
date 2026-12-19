@@ -115,6 +115,28 @@ public final class Founding {
         return Optional.of(ruin);
     }
 
+    /**
+     * O acampamento não conseguiu construir nada onde nasceu (lugar apertado): o grupo se muda para {@code at}.
+     * Nasce um povoado com o mesmo nome e a mesma facção, o estoque vai junto e os moradores passam a morar lá (perto de jogadores, andam até a vila nova); o lugar velho
+     * deixa de existir (nada foi construído lá).
+     */
+    public static Optional<Settlement> relocate(WorldSim sim, Settlement old, Location at, long now) {
+        if (old.abandoned() || old.faction().isEmpty()) return Optional.empty();
+        Settlement s = new Settlement(UUID.randomUUID(), old.name(), old.faction(), at, old.radius(), List.of(), Optional.empty());
+        sim.communities().addSettlement(s);
+        for (Key k : new ArrayList<>(old.stockpile().items())) {
+            int n = old.stockpile().count(k);
+            int moved = sim.stockIn(s, k, n, dev.aetherfall.lwe.sim.economy.StockReason.RETURNED, now);
+            sim.stockOut(old, k, moved, dev.aetherfall.lwe.sim.economy.StockReason.WITHDRAWN, now);
+        }
+        for (UUID id : new ArrayList<>(old.residentList())) {
+            sim.personas().get(id).filter(Persona::alive)
+                    .ifPresent(p -> { sim.communities().moveOut(old, p.id()); sim.moveIn(s, p); });
+        }
+        sim.abandonSettlement(old);
+        return Optional.of(s);
+    }
+
     /** Há quanto tempo (em ticks) a vila está vazia; -1 se não está. */
     public static long ruinAge(Settlement s, long now) {
         return s.abandoned() ? now - s.emptySince() : -1;
