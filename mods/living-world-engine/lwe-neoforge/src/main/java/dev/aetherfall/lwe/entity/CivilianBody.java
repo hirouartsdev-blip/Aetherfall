@@ -1249,6 +1249,14 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
         dutySqueeze = false;
     }
 
+    /** O jogador está a até 3 blocos, olhando para este NPC, e o NPC não está num trabalho com posto. */
+    static boolean noticesPlayer(CivilianBody self, net.minecraft.world.entity.player.Player player) {
+        if (player.isSpectator() || self.distanceToSqr(player) > 9) return false;
+        if (self.dutyLook != null || self.isUsingItem()) return false;
+        net.minecraft.world.phys.Vec3 to = self.getEyePosition().subtract(player.getEyePosition()).normalize();
+        return player.getViewVector(1f).dot(to) > 0.9;
+    }
+
     @Override
     public List<? extends ExtendedSensor<? extends CivilianBody>> getSensors() {
         return List.of(
@@ -1278,9 +1286,13 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
                                 .isAllyIf((self, other) -> other instanceof CivilianBody c && self.isAlly(c))
                                 .alertAlliesWhen((self, attacker) -> true)
                                 .startCondition(b -> b.isFighter() && !b.retreating() && !b.isLookout()),
-                        new SetPlayerLookTarget<CivilianBody>().lookPredicate((self, player) -> self.distanceToSqr(player) < 36)
-                                .cooldownForBetween(40, 120),
-                        new RoutineStep()));
+                        // A rotina vem antes: perto do jogador o NPC continua trabalhando (antes, com um jogador a
+                        // 6 blocos, olhar para ele ganhava da rotina e a vila parava para encarar quem assistia).
+                        new RoutineStep(),
+                        // Só olha para o jogador quando ele está bem perto E olhando para o NPC (como gente que
+                        // percebe que alguém a encara), e nunca no meio de um trabalho com posto.
+                        new SetPlayerLookTarget<CivilianBody>().lookPredicate(CivilianBody::noticesPlayer)
+                                .cooldownForBetween(200, 400)));
     }
 
     @Override
