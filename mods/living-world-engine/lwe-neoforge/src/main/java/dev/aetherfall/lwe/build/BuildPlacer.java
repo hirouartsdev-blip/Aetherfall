@@ -145,6 +145,17 @@ public final class BuildPlacer {
                 return felled;
             }
         }
+        if (!dug && !terrainReady.contains(b.id()) && watched && !crew.isEmpty()) {
+            // Com jogador olhando: cada construtor anda até um bloco do chão, cava com pá ou picareta (rachando,
+            // como o jogador) ou põe a terra com o bloco na mão. Nada muda sozinho de longe.
+            List<Terrain.Change> todo = Terrain.plan(level, bp.get(), b, 64);
+            if (todo.isEmpty()) terrainReady.add(b.id());
+            else {
+                int done = terrainByCrew(level, s, b, crew, todo);
+                if (done > 0 || !stalled(level, b)) return done;
+                return Terrain.apply(level, todo.subList(0, 1)); // ninguém alcança há 1 min: anda um bloco
+            }
+        }
         if (!dug && !terrainReady.contains(b.id())) {
             int done = Terrain.apply(level, Terrain.plan(level, bp.get(), b, watched ? quota : Math.max(4, quota / 2)));
             if (done > 0) {
@@ -153,7 +164,13 @@ public final class BuildPlacer {
             }
             terrainReady.add(b.id());
         }
-        int placedNow = watched && !crew.isEmpty() ? placeByCrew(level, b, bp.get(), crew, budget) : place(level, b, bp.get(), quota, budget);
+        int placedNow;
+        if (watched && !crew.isEmpty()) {
+            placedNow = placeByCrew(level, b, bp.get(), crew, budget);
+            // Ninguém alcançou o próximo bloco há 1 min (caminho fechado...): a obra anda um bloco para não travar.
+            if (placedNow == 0 && stalled(level, b)) placedNow = place(level, b, bp.get(), 1, budget);
+        } else placedNow = place(level, b, bp.get(), quota, budget);
+        if (placedNow > 0) lastWork.put(b.id(), level.getGameTime());
         if (placedNow > 0) LweServer.get().ifPresent(LweServer::markDirty);
         return placedNow;
     }
@@ -213,7 +230,117 @@ public final class BuildPlacer {
     /** Um jogador a até tanto do lote vê a obra: os blocos só aparecem pela mão de um construtor. */
     static final int WATCH = 48;
     /** Quão longe do bloco o construtor pode estar (ele fica fora do lote, na beira). */
-    static final double REACH = 9.5;
+    /** Alcance do braço, como o do jogador (medido do olho até o meio do bloco). */
+    static final double REACH = 4.5;
+    /** Até onde a equipe procura um lugar para ficar em pé perto do bloco. */
+    static final int STAND_SEARCH = 3;
+    /** Onde cada construtor (pela Persona) deve ficar agora, e quando foi pedido. */
+    static final java.util.Map<java.util.UUID, Vec3> workSpot = new java.util.concurrent.ConcurrentHashMap<>();
+    static final java.util.Map<java.util.UUID, Long> workSpotAt = new java.util.concurrent.ConcurrentHashMap<>();
+    /** Último tick em que a obra andou com a equipe olhada. */
+    static final java.util.Map<java.util.UUID, Long> lastWork = new java.util.concurrent.ConcurrentHashMap<>();
+
+    static boolean stalled(ServerLevel level, Building b) {
+        long now = level.getGameTime();
+        long last = lastWork.computeIfAbsent(b.id(), k -> now);
+        if (now - last < 1200) return false;
+        lastWork.put(b.id(), now);
+        return true;
+    }
+
+    static boolean inReach(dev.aetherfall.lwe.entity.CivilianBody body, BlockPos at) {
+        return body.getEyePosition().distanceToSqr(Vec3.atCenterOf(at)) <= REACH * REACH;
+    }
+
+    /** Manda o construtor para perto de {@code at} (um lugar onde ele fica em pé e alcança o bloco). */
+    static void sendTo(ServerLevel level, Building b, dev.aetherfall.lwe.entity.CivilianBody body, BlockPos at) {
+        var id = body.persona().map(dev.aetherfall.lwe.sim.persona.Persona::id).orElse(null);
+        if (id == null) return;
+        Vec3 spot = standNear(level, b, at, body);
+        workSpot.put(id, spot);
+        workSpotAt.put(id, level.getGameTime());
+        if (!inReach(body, at) && (body.getNavigation().isDone() || body.tickCount % 20 == 0))
+            body.getNavigation().moveTo(spot.x, spot.y, spot.z, 0.8);
+    }
+
+    /**
+     * Um lugar para ficar em pé (chão firme, dois blocos de ar) de onde o braço alcança {@code at}. Prefere fora do
+     * lote e perto de onde o construtor já está; não fica em cima do próprio bloco.
+     */
+    static Vec3 standNear(ServerLevel level, Building b, BlockPos at, dev.aetherfall.lwe.entity.CivilianBody body) {
+        Vec3 best = null;
+        double bestScore = Double.MAX_VALUE;
+        BlockPos.MutableBlockPos m = new BlockPos.MutableBlockPos();
+        for (int dx = -STAND_SEARCH; dx <= STAND_SEARCH; dx++) for (int dz = -STAND_SEARCH; dz <= STAND_SEARCH; dz++) {
+            if (dx == 0 && dz == 0) continue;
+            for (int dy = 1; dy >= -5; dy--) {
+                int x = at.getX() + dx, y = at.getY() + dy, z = at.getZ() + dz;
+                if (!level.isLoaded(m.set(x, y, z))) continue;
+                if (!level.getBlockState(m.set(x, y - 1, z)).isFaceSturdy(level, m, net.minecraft.core.Direction.UP)) continue;
+                if (!level.getBlockState(m.set(x, y, z)).getCollisionShape(level, m).isEmpty()) continue;
+                if (!level.getBlockState(m.set(x, y + 1, z)).getCollisionShape(level, m).isEmpty()) continue;
+                Vec3 feet = new Vec3(x + 0.5, y, z + 0.5);
+                if (feet.add(0, 1.6, 0).distanceToSqr(Vec3.atCenterOf(at)) > (REACH - 0.3) * (REACH - 0.3)) continue;
+                boolean inside = x >= b.x() && x < b.x() + b.sizeX() && z >= b.z() && z < b.z() + b.sizeZ();
+                double score = (inside ? 4 : 0) + feet.distanceTo(body.position()) * 0.3 + Math.abs(dy) * 0.5;
+                if (score < bestScore) { bestScore = score; best = feet; }
+                break; // um chão por coluna
+            }
+        }
+        return best != null ? best : outside(b, at);
+    }
+
+    /** O preparo do chão feito pelos construtores, um bloco por vez cada um. */
+    static int terrainByCrew(ServerLevel level, Settlement s, Building b, List<dev.aetherfall.lwe.entity.CivilianBody> crew,
+                             List<Terrain.Change> todo) {
+        java.util.Set<BlockPos> taken = new java.util.HashSet<>();
+        for (var body : crew) if (body.handWork() != null) taken.add(body.handWork().pos());
+        int done = 0;
+        for (var body : crew) {
+            if (body.handWork() != null) { // já cavando
+                sendTo(level, b, body, body.handWork().pos());
+                continue;
+            }
+            Terrain.Change pick = null;
+            double bd = Double.MAX_VALUE;
+            for (Terrain.Change ch : todo) {
+                if (taken.contains(ch.pos())) continue;
+                double d = ch.pos().distToCenterSqr(body.position());
+                if (d < bd) { bd = d; pick = ch; }
+            }
+            if (pick == null) break;
+            taken.add(pick.pos());
+            sendTo(level, b, body, pick.pos());
+            if (!inReach(body, pick.pos())) continue;
+            BlockState here = level.getBlockState(pick.pos());
+            final Terrain.Change ch = pick;
+            if (pick.state().isAir() && !here.isAir() && here.getDestroySpeed(level, pick.pos()) >= 0) {
+                // Cavar: pá na terra, picareta na pedra; o bloco racha até sair.
+                body.startHandWork(dev.aetherfall.lwe.entity.HandWork.of(pick.pos(),
+                        dev.aetherfall.lwe.entity.HandWork.toolFor(here, s), w -> {
+                            level.setBlock(ch.pos(), ch.state(), Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE);
+                            var snd = here.getSoundType(level, ch.pos(), w);
+                            level.playSound(null, ch.pos(), snd.getBreakSound(), net.minecraft.sounds.SoundSource.BLOCKS, snd.getVolume(), snd.getPitch());
+                            lastWork.put(b.id(), level.getGameTime());
+                        }));
+                continue;
+            }
+            // Encher o vão ou trocar o chão: com o bloco na mão, olhando para o lugar.
+            level.setBlock(pick.pos(), pick.state(), Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE);
+            body.getLookControl().setLookAt(Vec3.atCenterOf(pick.pos()));
+            body.swing(net.minecraft.world.InteractionHand.MAIN_HAND);
+            body.triggerAnim("action", "attack");
+            var item = pick.state().getBlock().asItem();
+            if (item != net.minecraft.world.item.Items.AIR) body.holdForWork(new net.minecraft.world.item.ItemStack(item));
+            if (!pick.state().isAir()) {
+                var snd = pick.state().getSoundType(level, pick.pos(), body);
+                level.playSound(null, pick.pos(), snd.getPlaceSound(), net.minecraft.sounds.SoundSource.BLOCKS, (snd.getVolume() + 1f) / 2f, snd.getPitch() * 0.8f);
+            }
+            done++;
+        }
+        if (done > 0) lastWork.put(b.id(), level.getGameTime());
+        return done;
+    }
 
     static boolean watched(ServerLevel level, Building b) {
         double cx = b.x() + b.sizeX() / 2.0, cz = b.z() + b.sizeZ() / 2.0;
@@ -245,16 +372,21 @@ public final class BuildPlacer {
         WoodPalettes woods = LweServer.get().map(LweServer::woodPalettes).orElse(null);
         List<Blueprint.Block> blocks = bp.blocks();
         int placed = 0, free = 0;
+        // Cada construtor vai para perto de um dos próximos blocos (não todos para o mesmo), como jogadores
+        // trabalhando juntos; quem chega perto o bastante põe com o bloco na mão.
+        List<dev.aetherfall.lwe.entity.CivilianBody> order = new java.util.ArrayList<>(crew);
+        order.sort(java.util.Comparator.comparing(e -> e.getUUID()));
+        for (int i = 0; i < order.size(); i++) {
+            int idx = nextSolid(level, b, bp, pl, woods, b.placed(), i * 3);
+            if (idx >= 0) sendTo(level, b, order.get(i), pl.world(blocks.get(idx).pos()));
+        }
         for (var body : crew) {
             while (b.toPlace() > 0 && budget.hasTime()) {
                 Blueprint.Block blk = blocks.get(b.placed());
                 BlockPos at = pl.world(blk.pos());
                 BlockState want = wanted(blk, pl, b, woods);
                 boolean cheap = want.isAir() || level.getBlockState(at).is(want.getBlock());
-                if (!cheap) {
-                    double dx = at.getX() + 0.5 - body.getX(), dz = at.getZ() + 0.5 - body.getZ();
-                    if (dx * dx + dz * dz > REACH * REACH || Math.abs(at.getY() - body.getY()) > 7) break;
-                }
+                if (!cheap && !inReach(body, at)) break;
                 Step st = placeOne(level, b, blk, pl, woods);
                 if (st == Step.OCCUPIED) {
                     if (waitOrDefer(level, b, blk, pl, woods)) continue;
@@ -279,6 +411,20 @@ public final class BuildPlacer {
             }
         }
         return placed;
+    }
+
+    /** O índice do {@code skip}-ésimo bloco de verdade (não ar, ainda não no lugar) a partir de {@code from}; -1 se não há. */
+    static int nextSolid(ServerLevel level, Building b, Blueprint bp, Placement pl, WoodPalettes woods, int from, int skip) {
+        List<Blueprint.Block> blocks = bp.blocks();
+        int seen = 0, last = -1;
+        for (int i = from; i < blocks.size() && i < from + 200; i++) {
+            Blueprint.Block blk = blocks.get(i);
+            BlockState want = wanted(blk, pl, b, woods);
+            if (want.isAir() || level.getBlockState(pl.world(blk.pos())).is(want.getBlock())) continue;
+            last = i;
+            if (seen++ >= skip) return i;
+        }
+        return last;
     }
 
     /**
@@ -347,7 +493,12 @@ public final class BuildPlacer {
      * até 4 blocos para os lados (antes todos iam para o mesmo ponto e se enroscavam, bug A14).
      */
     public static java.util.Optional<Vec3> crewSpot(ServerLevel level, Settlement s, @javax.annotation.Nullable java.util.UUID who) {
-        int slot = who == null ? 0 : Math.floorMod(who.hashCode(), 9) - 4;
+        if (who != null) {
+            Vec3 mine = workSpot.get(who);
+            Long at = workSpotAt.get(who);
+            if (mine != null && at != null && level.getGameTime() - at < 200) return java.util.Optional.of(mine);
+        }
+        int slot = who == null ? 0 : Math.floorMod(who.hashCode(), 5) - 2;
         for (Building b : s.buildings()) {
             if (!b.sited() || b.toPlace() <= 0) continue;
             var bp = LweServer.get().flatMap(x -> x.blueprintBlocks(b.plan())).orElse(null);

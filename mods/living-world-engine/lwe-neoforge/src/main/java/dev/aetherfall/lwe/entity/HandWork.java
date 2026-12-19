@@ -89,10 +89,13 @@ public final class HandWork {
     private static final List<Item> AXES = List.of(Items.NETHERITE_AXE, Items.DIAMOND_AXE, Items.IRON_AXE, Items.STONE_AXE,
             Items.WOODEN_AXE);
 
+    private static final List<Item> SHOVELS = List.of(Items.NETHERITE_SHOVEL, Items.DIAMOND_SHOVEL, Items.IRON_SHOVEL,
+            Items.STONE_SHOVEL, Items.WOODEN_SHOVEL);
+
     /** A melhor ferramenta que a vila tem no estoque; de pedra e de madeira ela sempre faz. */
     static ItemStack best(List<Item> tools, Settlement home) {
         for (Item t : tools) {
-            if (t == Items.STONE_PICKAXE || t == Items.STONE_AXE) return new ItemStack(t);
+            if (t == Items.STONE_PICKAXE || t == Items.STONE_AXE || t == Items.STONE_SHOVEL) return new ItemStack(t);
             var id = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(t);
             if (home != null && home.stockpile().count(Key.of(id.getNamespace(), id.getPath())) > 0) return new ItemStack(t);
         }
@@ -102,6 +105,15 @@ public final class HandWork {
     public static ItemStack pickaxe(Settlement home) { return best(PICKAXES, home); }
 
     public static ItemStack axe(Settlement home) { return best(AXES, home); }
+
+    public static ItemStack shovel(Settlement home) { return best(SHOVELS, home); }
+
+    /** A ferramenta certa para cavar o bloco: pá para terra, areia e cascalho; machado para madeira; senão picareta. */
+    public static ItemStack toolFor(BlockState st, Settlement home) {
+        if (st.is(net.minecraft.tags.BlockTags.MINEABLE_WITH_SHOVEL)) return shovel(home);
+        if (st.is(net.minecraft.tags.BlockTags.MINEABLE_WITH_AXE)) return axe(home);
+        return pickaxe(home);
+    }
 
     /** A ferramenta consegue tirar o bloco (ferro precisa de picareta de pedra, diamante de ferro...). */
     public static boolean canHarvest(ItemStack tool, BlockState st) {

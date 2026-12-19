@@ -31,6 +31,7 @@ Longe dos jogadores, continua tudo em números (desempenho). A troca entre os do
 | A13 | **~10 villagers travados num muro de casa tentando pôr um bloco que faltava**, enquanto o jogador olhava. O dono quebrou tudo em volta e não achou o defeito. Quando ele se afastou (corpos sumiram), a simulação pôs o bloco e a casa ficou pronta. Provável causa: um NPC em pé no lugar do bloco (ou no caminho) e todos os outros esperando o mesmo bloco. | **Um bloco = um trabalhador.** Os outros pegam outros blocos ou outra tarefa. Se o lugar do bloco está ocupado por entidade, o NPC espera poucos segundos, pede passagem (o outro sai) ou pula o bloco e volta depois. Se o bloco não pode ser posto em ~30 s, é marcado e colocado depois, nunca prende a equipe. Ninguém fica de pé em cima de lote de bloco que falta. |
 | A14 | **NPCs se enroscando uns nos outros** (empurra-empurra, presos em fila). | Desviar uns dos outros, não escolher o mesmo destino que outro já ocupa, espalhar a equipe pelo canteiro. Preso empurrando por mais de ~5 s: escolher outro ponto. |
 | A15 | **Mensagens da vila no chat toda hora** ("o sino tocou", "o ogro chegou", "a fera foi embora", "a fera voltou"). Não têm a ver com o jogador. | Notícias da vila vão para a **crônica** e para conversa com NPC, **não para o chat**. No chat só o que é para aquele jogador (alguém fala com ele, multa, pedido, perigo **perto dele**). Nunca repetir a mesma notícia em sequência. Admin pode ligar um modo de depuração com tudo. |
+| A17 | **Não dava para achar quem construía:** o bloco aparecia de até 9 blocos de distância e o chão era aplainado sozinho. | Construir de perto, como o jogador: anda até ficar a um braço (4,5 blocos) do bloco, com o bloco na mão; o chão é cavado com pá (terra) ou picareta (pedra), rachando, e o vão é enchido com terra na mão. |
 | A16 | **A vila via um Ogro/troll ("fera") que o jogador não achava**; os que ele achou estavam muito longe. | O alarme só toca para ameaça **de verdade e perto** (dentro do alcance de vista dos vigias, tipo até 48 blocos, ou 150 com vigia na torre). Mostrar de onde vem (o vigia aponta, guardas vão naquela direção). Não ficar "chegou/foi embora" piscando: só dizer que foi embora depois de um tempo sem ver a ameaça. |
 
 ## Situação (19/12, branch `claude/living-world-engine-phase-1-kpfpn4`)
@@ -56,6 +57,8 @@ instáveis que falham ao acaso, também na versão anterior às mudanças). **Ai
 | A14 | ⚠️ em parte | Construtores espalhados (A13). Falta desvio geral entre NPCs. |
 | A15 | ✅ feito | Sino, fera, guerra e dragão saem do chat; vão para o log. Opção `simulation.adminChat` (desligada) para o admin ver no chat. |
 | A16 | ✅ feito | Alarme a 24 blocos da borda (era 64) e só se a fera estiver dentro da vila ou à vista de um morador; aviso repetido no máximo a cada 2 min. |
+
+| A17 | ✅ feito | `BuildPlacer`: alcance de 4,5 blocos do olho; cada construtor vai para um lugar em pé perto de um dos próximos blocos (não todos no mesmo); terreno cavado com `HandWork` (pá/picareta conforme o bloco) e aterro posto na mão. Se em 1 min ninguém alcança, a obra anda 1 bloco para não travar. Falta: a árvore do lote ainda é derrubada de uma vez. |
 
 Também: o raio de uma vila fica sempre entre 8 e 2048 (fora disso o servidor caía ao salvar).
 
