@@ -1,0 +1,59 @@
+ARCANUM BACKEND1.3 — FIREBALL NATIVA / 2026-10-11
+Base1.2.1 congelada. Delta mínimo3fontes: TuningCatalog,TuningCastSnapshot,
+TuningService. Os outros14fontes/data/schema/DTO/registro/rede são idênticos.
+Sem novo @Mod, spell, entidade, item, grimório, storage RGB/PST ou payload.
+Compilação isolada; JAR é biblioteca de prova, não mod instalável.
+Não modificar delivery1.2/1.2.1/core/perfil. Integração aplica delta seletivo.
+
+CATÁLOGO/PERSISTÊNCIA
+TuningCatalog.NATIVE_FIREBALL_ID e TuningService.NATIVE_FIREBALL_ID expõem
+irons_spellbooks:fireball. Parâmetros size/speed/range usam os limites/defaults
+atuais da famíliaFireball. Snapshot.fireball() e construtor antigo da família
+aceitam nativeID e ownarcanum:fireball, conservando spellId real.
+BookSpellTuning schema1 não mudou: chaves Native/Arcanum são independentes;
+nada de alias salvo, herança automática, merge, migração ou substituição de slot.
+Native params ausentes usam1× em memória. SAVE mantém outros dados e componentes.
+OwnFireball/Crush/Hurricane/FireHurricane preservam as fórmulas aprovadas.
+
+PREÇO NATIVO ORIGINAL
+TuningCatalog.quote(irons_spellbooks:fireball,baseIron,params) valida parâmetros,
+mas retorna a base configuradaIron SEM multiplicador; sliders não mudam esse preço.
+Base vem do getter real/configurado no nível efetivo, sem hardcode60.
+Fluxo nativo pode aplicar seus modificadores/eventos habituais ao conjurar;
+esta extensão não simula eventos para quote nem promete preço final de addons.
+Scroll preserva consumo/preço originais e não herda tuning do livro.
+
+EDITOR
+TuningService.editorBook resolve QUALQUER valid ISpellbook mainhand, depois
+offhand, depoisCurios0, conservando validação de container e limite64slots.
+Páginas são slots reais completos. Sessão token/UUID/revisão/referência física,
+PREVIEW/SAVE/ACK e editorcallback são os mesmos. Nenhuma duplicação de livro.
+Root integra entrada Shift+direito/hotkey ao item original; backend sozinho não
+cria a ação de UI no livro nativo.
+
+PONTE NATIVA — POSSE MECÂNICA/INTEGRAÇÃO
+Usar prepareCast(player,nativeID,effectiveLevel,baseManaIron),currentCast,
+validateFinish e clearCast APENAS lifecycle/settings de BOOK; native snapshot
+é criado antes da operação original e limpo emcancel/failure/completion.
+validateFinish verifica saldo anterior à operação original e preparo/identidade.
+Não usá-lo após débito nativo, quando o saldo normal pode ser menor que o custo.
+OriginalOperation.call rodaUMA vez; NativeFireballSpell.onCast criaUMA entidade,
+recebe parâmetros nessa entidade antes shoot/addFreshEntity e mantém dano/som.
+Não abrir snapshot.openCostContext para Native, alterar baseManaCost singleton,
+emitir eventos artificiais ou adicionar outra chamada debit/refund.
+executeNativeCast retornafalse para NativeID de snapshot OU spell antes lock,
+evento, pagamento, contexto ou cleanup: backend não pode substituir seu fluxo.
+Guard1.2.1/permits continuam SOMENTE para callbacks pagos dos IDsownArcanum.
+SCROLL/MOB/COMMAND/SWORD seguem native original sem tuning do livro;
+RGB por caster é independente e pode cobrir BOOK/SCROLL pelo módulo de cor.
+
+COMPATIBILIDADE/ESCOPO
+Esta entrega habilita catálogo/editor/snapshot e impede rota errada de cobrança.
+Aplicação física a MagicFireball/getSpeed/lifetime/render/sync pertence à ponte
+nativa e NÃO foi implementada aqui. Sem ela, sliders salvos não mudam projétil.
+Não registrar clone nem promover legadoarcanum:F como cumprimento do critério.
+Integração preserva IDs/dados antigos e define exposição dos itens legados;
+não remover registros de itens/spells salvos sem política de compatibilidade.
+Sem testes, Minecraft, servidor dedicado, multiplayer ou capturas nesta rodada.
+Avaliações de hooks/limites e writerRGB em docs/NATIVE_FIREBALL_ASSESSMENT.txt
+e docs/MANA_COLOR_WRITER_ASSESSMENT.txt na pasta independente de avaliação.

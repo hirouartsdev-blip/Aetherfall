@@ -1,0 +1,44 @@
+[17:45:56] [Server thread/INFO] [de.ae.ex.sm.ExpeditionSmoke/]: [EXPEDITION_TEST] Debris regression has a real expedition dimension
+[17:45:56] [Server thread/INFO] [de.ae.ex.sm.ExpeditionSmoke/]: [EXPEDITION_TEST] Legacy preparation food can exist before its instance record is restored
+[17:45:56] [Server thread/INFO] [de.ae.ex.sm.ExpeditionSmoke/]: [EXPEDITION_TEST] Preparation rejects ownerless generated minecraft:potato
+[17:45:56] [Server thread/INFO] [de.ae.ex.sm.ExpeditionSmoke/]: [EXPEDITION_TEST] Rejected preparation drop is never admitted to the level
+[17:45:56] [Server thread/INFO] [de.ae.ex.sm.ExpeditionSmoke/]: [EXPEDITION_TEST] Preparation rejects ownerless generated minecraft:carrot
+[17:45:56] [Server thread/INFO] [de.ae.ex.sm.ExpeditionSmoke/]: [EXPEDITION_TEST] Rejected preparation drop is never admitted to the level
+[17:45:56] [Server thread/INFO] [de.ae.ex.sm.ExpeditionSmoke/]: [EXPEDITION_TEST] Preparation rejects ownerless generated minecraft:wheat_seeds
+[17:45:56] [Server thread/INFO] [de.ae.ex.sm.ExpeditionSmoke/]: [EXPEDITION_TEST] Rejected preparation drop is never admitted to the level
+[17:45:56] [Server thread/INFO] [de.ae.ex.sm.ExpeditionSmoke/]: [EXPEDITION_TEST] Preparation rejects ownerless generated minecraft:beetroot_seeds
+[17:45:56] [Server thread/INFO] [de.ae.ex.sm.ExpeditionSmoke/]: [EXPEDITION_TEST] Rejected preparation drop is never admitted to the level
+[17:45:56] [Server thread/INFO] [de.ae.ex.sm.ExpeditionSmoke/]: [EXPEDITION_TEST] Preparation preserves food reserved for an offline player
+[17:45:56] [Server thread/INFO] [de.ae.ex.sm.ExpeditionSmoke/]: [EXPEDITION_TEST] Preparation preserves food with a saved offline thrower UUID
+[17:46:01] [Server thread/INFO] [de.ae.ex.sm.ExpeditionSmoke/]: [EXPEDITION_TEST] Legacy ownerless preparation food is discarded instead of exported to the outside portal
+[17:46:01] [Server thread/INFO] [de.ae.ex.sm.ExpeditionSmoke/]: [EXPEDITION_TEST] Owned preparation item returns intact without an online owner
+[17:46:01] [Server thread/INFO] [de.ae.ex.sm.ExpeditionSmoke/]: [EXPEDITION_TEST] Owned preparation item has no remaining copy in the cleaned dungeon
+[17:46:01] [Server thread/INFO] [de.ae.ex.sm.ExpeditionSmoke/]: [EXPEDITION_TEST] Owned preparation item returns intact without an online owner
+[17:46:01] [Server thread/INFO] [de.ae.ex.sm.ExpeditionSmoke/]: [EXPEDITION_TEST] Owned preparation item has no remaining copy in the cleaned dungeon
+[17:46:01] [Server thread/INFO] [de.ae.ex.sm.ExpeditionSmoke/]: [EXPEDITION_TEST] Opened dungeon accepts ordinary minecraft:potato
+[17:46:01] [Server thread/INFO] [de.ae.ex.sm.ExpeditionSmoke/]: [EXPEDITION_TEST] Opened dungeon accepts ordinary minecraft:carrot
+[17:46:01] [Server thread/INFO] [de.ae.ex.sm.ExpeditionSmoke/]: [EXPEDITION_TEST] Opened dungeon accepts ordinary minecraft:wheat_seeds
+[17:46:01] [Server thread/INFO] [de.ae.ex.sm.ExpeditionSmoke/]: [EXPEDITION_TEST] Opened dungeon accepts ordinary minecraft:beetroot_seeds
+[17:46:05] [Server thread/INFO] [de.ae.ex.sm.ExpeditionSmoke/]: [EXPEDITION_TEST] Opened-expedition food returns intact without an online owner
+[17:46:05] [Server thread/INFO] [de.ae.ex.sm.ExpeditionSmoke/]: [EXPEDITION_TEST] Opened-expedition food has no remaining copy in the cleaned dungeon
+[17:46:05] [Server thread/INFO] [de.ae.ex.sm.ExpeditionSmoke/]: [EXPEDITION_TEST] Opened-expedition food returns intact without an online owner
+[17:46:05] [Server thread/INFO] [de.ae.ex.sm.ExpeditionSmoke/]: [EXPEDITION_TEST] Opened-expedition food has no remaining copy in the cleaned dungeon
+[17:46:05] [Server thread/INFO] [de.ae.ex.sm.ExpeditionSmoke/]: [EXPEDITION_TEST] Opened-expedition food returns intact without an online owner
+[17:46:05] [Server thread/INFO] [de.ae.ex.sm.ExpeditionSmoke/]: [EXPEDITION_TEST] Opened-expedition food has no remaining copy in the cleaned dungeon
+[17:46:05] [Server thread/INFO] [de.ae.ex.sm.ExpeditionSmoke/]: [EXPEDITION_TEST] Opened-expedition food returns intact without an online owner
+[17:46:05] [Server thread/INFO] [de.ae.ex.sm.ExpeditionSmoke/]: [EXPEDITION_TEST] Opened-expedition food has no remaining copy in the cleaned dungeon
+[17:46:05] [Server thread/INFO] [de.ae.ex.sm.ExpeditionSmoke/]: [EXPEDITION_TEST] Preparation debris cleanup preserves offline ownership and normal post-opening recovery
+[17:46:05] [Server thread/INFO] [de.ae.ex.sm.ExpeditionSmoke/]: [EXPEDITION_TEST] Portal selector regression starts with no active expeditions
+[17:46:05] [Server thread/INFO] [de.ae.ex.sm.ExpeditionSmoke/]: [EXPEDITION_TEST] Test command replaces an unopened Dungeon Crawl preparation with the validated tower layout
+[17:46:05] [Server thread/INFO] [de.ae.ex.sm.ExpeditionSmoke/]: [EXPEDITION_TEST] Queued tower replacement survives an instance NBT round trip
+[17:46:05] [Server thread/INFO] [de.ae.ex.sm.ExpeditionSmoke/]: [EXPEDITION_TEST] Closing the untouched old plan creates exactly one replacement expedition
+[17:46:05] [Server thread/INFO] [de.ae.ex.sm.ExpeditionSmoke/]: [EXPEDITION_TEST] Tower replacement keeps the requested origin and remains pending until a real dungeon is ready
+[17:46:05] [Server thread/INFO] [de.ae.ex.sm.ExpeditionSmoke/]: [EXPEDITION_TEST] Repeating the test command reuses its pending tower expedition without duplication
+[17:46:05] [Server thread/INFO] [de.ae.ex.sm.ExpeditionSmoke/]: [EXPEDITION_TEST] Portal selector fixture closes before any native dungeon generation starts
+[17:46:05] [Server thread/INFO] [de.ae.ex.sm.ExpeditionSmoke/]: [EXPEDITION_TEST] Collision fixture starts with no other active expedition
+[17:46:05] [Server thread/INFO] [de.ae.ex.sm.ExpeditionSmoke/]: [EXPEDITION_TEST] Outside collision fixture portal is ready
+[17:46:05] [Server thread/INFO] [de.ae.ex.sm.ExpeditionSmoke/]: [EXPEDITION_TEST] Real player intersects the outside portal trigger volume
+[17:46:05] [Server thread/INFO] [de.ae.ex.sm.ExpeditionSmoke/]: [EXPEDITION_TEST] Portal entity tick detects player contact and teleports into the void destination
+[17:46:05] [Server thread/INFO] [de.ae.ex.sm.ExpeditionSmoke/]: [EXPEDITION_TEST] Collision entry records the player's linked expedition
+[17:46:05] [Server thread/INFO] [de.ae.ex.sm.ExpeditionSmoke/]: [EXPEDITION_TEST] Collision teleport arrives on the fixture's real safe floor
+BUILD SUCCESSFUL in 1m 18s

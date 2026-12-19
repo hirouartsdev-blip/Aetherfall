@@ -98,10 +98,10 @@ public final class BuildPlacer {
         if (!loaded(level, b.x(), b.z(), b.sizeX(), b.sizeZ())) return 0;
         boolean dug = dugout(b);
         if (!b.sited()) {
-            Site site = dug ? evaluateDugout(level, bp.get(), b.x(), b.z(), b.rotation()) : evaluate(level, bp.get(), b.x(), b.z(), b.rotation());
+            Site site = dug ? evaluateDugout(level, bp.get(), b.x(), b.z(), b.rotation()) : evaluate(level, bp.get(), b.x(), b.z(), b.rotation(), true);
             if (!site.ok()) {
                 boolean moved = sim.relocate(s, b, (ox, oz, w, d, r) -> loaded(level, ox, oz, w, d)
-                        && (dug ? evaluateDugout(level, bp.get(), ox, oz, r) : evaluate(level, bp.get(), ox, oz, r)).ok(), site.why(),
+                        && (dug ? evaluateDugout(level, bp.get(), ox, oz, r) : evaluate(level, bp.get(), ox, oz, r, true)).ok(), site.why(),
                         level.getGameTime());
                 boolean gone = !s.buildings().contains(b);
                 LivingWorld.LOG.info("Living World: obra {} em {} — lote ruim ({}), {}", b.plan(), s.name(), site.why(),
@@ -128,6 +128,14 @@ public final class BuildPlacer {
                 return done;
             }
             terrainReady.add(b.id());
+        }
+        // Árvore no lote: os aldeões derrubam antes de mexer no terreno; o tronco vai para o estoque.
+        if (!dug && !terrainReady.contains(b.id())) {
+            int felled = fell(level, s, b, watched ? quota : Math.max(4, quota / 2));
+            if (felled > 0) {
+                for (var body : crew) body.swing(net.minecraft.world.InteractionHand.MAIN_HAND);
+                return felled;
+            }
         }
         if (!dug && !terrainReady.contains(b.id())) {
             int done = Terrain.apply(level, Terrain.plan(level, bp.get(), b, watched ? quota : Math.max(4, quota / 2)));
@@ -349,6 +357,19 @@ public final class BuildPlacer {
      * vilas do jogo), inclinação, e se tudo o que a estrutura ocupa é natural, sem árvores nem água.
      */
     static Site evaluate(ServerLevel level, Blueprint bp, int ox, int oz, int rot) {
+        return evaluate(level, bp, ox, oz, rot, false);
+    }
+
+    /** Blocos de árvore demais no lote (mata fechada, árvore gigante): procura outro lugar em vez de derrubar. */
+    static final int MAX_FELL = 400;
+
+    /**
+     * Como {@link #evaluate(ServerLevel, Blueprint, int, int, int)}; com {@code fell}, árvore no lote não recusa o
+     * lote (até {@link #MAX_FELL} blocos): a obra derruba antes ({@link #fell}). Pedido do dono, 2026-12-17: vila em
+     * morro com mata ficava dias sem casa porque todo lote tinha árvore.
+     */
+    static Site evaluate(ServerLevel level, Blueprint bp, int ox, int oz, int rot, boolean fell) {
+        int trees = 0;
         Vec3i size = bp.size();
         boolean turned = (rot & 1) == 1;
         int w = turned ? size.getZ() : size.getX(), d = turned ? size.getX() : size.getZ();
@@ -375,7 +396,11 @@ public final class BuildPlacer {
             if (c == null) return Site.bad("chunk não carregado");
             for (int y = y0 - 1; y < y0 + size.getY() + (margin ? 0 : 3); y++) {
                 BlockState st = c.getBlockState(p.set(ox + dx, y, oz + dz));
-                if (tree(st)) return Site.bad("árvore no lote (" + name(st) + ")");
+                if (tree(st)) {
+                    if (!fell) return Site.bad("árvore no lote (" + name(st) + ")");
+                    if (++trees > MAX_FELL) return Site.bad("mata fechada demais no lote");
+                    continue;
+                }
                 if (margin) continue;
                 if (!st.getFluidState().isEmpty()) return Site.bad("água ou lava no lote");
                 // embaixo do piso a obra não troca nada (só completa vão com terra) e acima do telhado só
@@ -384,6 +409,40 @@ public final class BuildPlacer {
             }
         }
         return new Site(true, y0, "");
+    }
+
+    /** Até onde, acima do piso, a derrubada procura copa e galho. */
+    static final int FELL_HEIGHT = 32;
+
+    /**
+     * Derruba até {@code limit} blocos de árvore no lote (e na volta de 1 bloco), de cima para baixo: tronco e galho
+     * viram madeira no estoque da vila (galho do Dynamic Trees vale o tronco dele), folha some, terra de raiz vira
+     * terra. As folhas de fora do lote, sem galho, caem sozinhas como no jogo.
+     */
+    int fell(ServerLevel level, Settlement s, Building b, int limit) {
+        int n = 0;
+        java.util.Map<dev.aetherfall.lwe.sim.id.Key, Integer> wood = new java.util.LinkedHashMap<>();
+        BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
+        for (int y = b.y() + FELL_HEIGHT; y >= b.y() - 1 && n < limit; y--) {
+            for (int x = b.x() - 1; x <= b.x() + b.sizeX() && n < limit; x++) {
+                for (int z = b.z() - 1; z <= b.z() + b.sizeZ() && n < limit; z++) {
+                    BlockState st = level.getBlockState(p.set(x, y, z));
+                    if (!tree(st)) continue;
+                    ResourceLocation id = net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(st.getBlock());
+                    Optional<ResourceLocation> log = st.is(BlockTags.LOGS) ? Optional.of(id)
+                            : dev.aetherfall.lwe.compat.DynamicTreesCompat.logOf(id);
+                    log.filter(net.minecraft.core.registries.BuiltInRegistries.ITEM::containsKey)
+                            .ifPresent(l -> wood.merge(dev.aetherfall.lwe.sim.id.Key.of(l.getNamespace(), l.getPath()), 1, Integer::sum));
+                    boolean root = st.is(DT_ROOTY_SOIL) || id.getPath().contains("rooty");
+                    level.setBlock(p, root ? Blocks.DIRT.defaultBlockState() : Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);
+                    n++;
+                }
+            }
+        }
+        long now = level.getGameTime();
+        wood.forEach((k, c) -> sim.stockIn(s, k, c, dev.aetherfall.lwe.sim.economy.StockReason.GATHERED, now));
+        if (n > 0 && !wood.isEmpty()) LweServer.get().ifPresent(LweServer::markDirty);
+        return n;
     }
 
     /** A construção é uma toca cavada na encosta (definição com {@code "site": "hillside"}). */

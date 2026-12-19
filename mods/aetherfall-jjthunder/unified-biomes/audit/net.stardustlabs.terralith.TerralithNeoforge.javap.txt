@@ -1,0 +1,32 @@
+Compiled from "TerralithNeoforge.java"
+public class net.stardustlabs.terralith.TerralithNeoforge {
+  public net.stardustlabs.terralith.TerralithNeoforge(net.neoforged.bus.api.IEventBus);
+    Code:
+       0: aload_0
+       1: invokespecial #29                 // Method java/lang/Object."<init>":()V
+       4: getstatic     #35                 // Field net/neoforged/fml/loading/FMLPaths.CONFIGDIR:Lnet/neoforged/fml/loading/FMLPaths;
+       7: invokevirtual #39                 // Method net/neoforged/fml/loading/FMLPaths.get:()Ljava/nio/file/Path;
+      10: invokestatic  #45                 // Method net/stardustlabs/terralith/config/ConfigHandler.load:(Ljava/nio/file/Path;)V
+      13: aload_1
+      14: aload_0
+      15: invokedynamic #64,  0             // InvokeDynamic #0:accept:(Lnet/stardustlabs/terralith/TerralithNeoforge;)Ljava/util/function/Consumer;
+      20: invokeinterface #70,  2           // InterfaceMethod net/neoforged/bus/api/IEventBus.addListener:(Ljava/util/function/Consumer;)V
+      25: return
+
+  private void registerThings(net.neoforged.neoforge.registries.RegisterEvent);
+    Code:
+       0: aload_1
+       1: getstatic     #78                 // Field net/neoforged/neoforge/registries/NeoForgeRegistries$Keys.CONDITION_CODECS:Lnet/minecraft/resources/ResourceKey;
+       4: invokedynamic #87,  0             // InvokeDynamic #1:accept:()Ljava/util/function/Consumer;
+       9: invokevirtual #91                 // Method net/neoforged/neoforge/registries/RegisterEvent.register:(Lnet/minecraft/resources/ResourceKey;Ljava/util/function/Consumer;)V
+      12: return
+
+  private static void lambda$registerThings$0(net.neoforged.neoforge.registries.RegisterEvent$RegisterHelper);
+    Code:
+       0: aload_0
+       1: ldc           #95                 // String config
+       3: invokestatic  #101                // Method net/stardustlabs/terralith/Terralith.id:(Ljava/lang/String;)Lnet/minecraft/resources/ResourceLocation;
+       6: getstatic     #107                // Field net/stardustlabs/terralith/ConfigResourceCondition.CODEC:Lcom/mojang/serialization/MapCodec;
+       9: invokeinterface #110,  3          // InterfaceMethod net/neoforged/neoforge/registries/RegisterEvent$RegisterHelper.register:(Lnet/minecraft/resources/ResourceLocation;Ljava/lang/Object;)V
+      14: return
+}

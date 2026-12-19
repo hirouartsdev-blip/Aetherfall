@@ -244,6 +244,23 @@ class ConstructionTest {
         assertFalse(w.mining().buildingWaitsForMined(s), "sem obra, ninguém espera pedra");
     }
 
+    /** A casa parada no fim esperando uma porta continua pedindo a porta: os artesãos fazem e ela fica pronta. */
+    @Test
+    void aParkedBuildingStillAsksForWhatItLacks() {
+        BuildingPlan h = hut(2);
+        WorldSim w = world(42, new BuildingPlan(h.def(), 7, 5, 7, 120, h.materials(), h.stations(), 2, 27, Set.of(), 90));
+        Settlement s = settlement(w, "Porta", MOSSFANG_CLAN, 0, 0);
+        Building stuck = new Building(java.util.UUID.randomUUID(), Key.lwe("hut"), 0, 64, 0, 0, 7, 7, 120, 118,
+                Map.of(DOOR, 1), Map.of(), Building.Stage.BUILDING, 0);
+        stuck.parked(true);
+        s.buildings().add(stuck);
+        s.buildings().add(new Building(java.util.UUID.randomUUID(), Key.lwe("hut"), 20, 64, 0, 0, 7, 7, 120, 0,
+                Map.of(COBBLE, 40), Map.of(), Building.Stage.PLANNED, 0));
+        var demand = w.demandOf(s);
+        assertTrue(demand.getOrDefault(DOOR, 0) >= 1, "a porta da casa parada continua no pedido: " + demand);
+        assertTrue(demand.getOrDefault(COBBLE, 0) >= 40, "e a obra da vez também: " + demand);
+    }
+
     @Test
     void aUsableBuildingStuckOnMaterialGoesToTheBackOfTheQueue() {
         // Vilarejo de teste 6: o armeiro, já de pé, esperou 2 barras de ferro e a Vila parou de crescer.
@@ -274,6 +291,39 @@ class ConstructionTest {
         w.parkStalled(s, 0);
         w.parkStalled(s, 10 * SimTime.TICKS_PER_DAY);
         assertFalse(fresh.parked(), "obra que ainda não dá para usar nunca vai para o fim da fila");
+    }
+
+    /** Item 1.4: o tempo que a obra está parada vai no save; reiniciar o servidor todo dia não zera a contagem. */
+    @Test
+    void stalledDaysSurviveSaveAndLoad() {
+        BuildingPlan h = hut(2);
+        WorldSim w = world(41, new BuildingPlan(h.def(), 7, 5, 7, 120, h.materials(), h.stations(), 2, 27, Set.of(), 90));
+        Settlement s = settlement(w, "Reinicio", MOSSFANG_CLAN, 0, 0);
+        Building stuck = new Building(java.util.UUID.randomUUID(), Key.lwe("hut"), 0, 64, 0, 0, 7, 7, 120, 100,
+                Map.of(COBBLE, 40), Map.of(), Building.Stage.BUILDING, 0);
+        s.buildings().add(stuck);
+        long day = SimTime.TICKS_PER_DAY;
+        w.parkStalled(s, 0);
+        w.parkStalled(s, day);
+        assertFalse(stuck.parked(), "1 dia parada ainda não basta");
+
+        // "Reinicia": salva e carrega a vila, e um mundo novo (sem memória nenhuma) continua do save.
+        var json = Settlement.CODEC.encodeStart(com.mojang.serialization.JsonOps.INSTANCE, s).getOrThrow();
+        Settlement back = Settlement.CODEC.parse(com.mojang.serialization.JsonOps.INSTANCE, json).getOrThrow();
+        Building loaded = back.buildings().get(0);
+        assertEquals(stuck.progressSince(), loaded.progressSince(), "desde quando está parada veio do save");
+        assertEquals(stuck.progressSig(), loaded.progressSig());
+
+        WorldSim w2 = world(41, new BuildingPlan(h.def(), 7, 5, 7, 120, h.materials(), h.stations(), 2, 27, Set.of(), 90));
+        w2.parkStalled(back, WorldSim.PARK_AFTER_DAYS * day);
+        assertTrue(loaded.parked(), "o segundo dia somou com o primeiro, mesmo depois de reiniciar");
+
+        // Save antigo (sem os campos novos) carrega e a contagem começa na primeira olhada.
+        var old = json.getAsJsonObject().deepCopy();
+        old.getAsJsonArray("buildings").get(0).getAsJsonObject().remove("progress_sig");
+        old.getAsJsonArray("buildings").get(0).getAsJsonObject().remove("progress_since");
+        Settlement legacy = Settlement.CODEC.parse(com.mojang.serialization.JsonOps.INSTANCE, old).getOrThrow();
+        assertEquals(Building.NO_PROGRESS, legacy.buildings().get(0).progressSig(), "save antigo: sem contagem");
     }
 
     /**
@@ -311,6 +361,32 @@ class ConstructionTest {
         assertTrue(s.stockpile().count(COBBLE) >= WorldSim.KEEP_EXTRA, "guardou um pouco de pedregulho");
         assertEquals(s.stockpile().count(BREAD) > 0, true, "comida não sai");
         assertEquals(0, w.makeRoom(s, 0), "com espaço, não joga mais nada fora");
+    }
+
+    /**
+     * Depósito cheio de pilhas pequenas (galhos, terra, troncos de outra madeira) e a casa sem tronco: o galho vira
+     * tronco ao entrar, e a vila joga fora pilhas inteiras do que ninguém pede até o tronco caber (teste no pack,
+     * 2026-12-17: Vau das Pedras parada com 27/27 pilhas).
+     */
+    @Test
+    void aStockpileFullOfSmallStacksMakesRoomForTheHouseLogs() {
+        WorldSim w = world(24, hut(2));
+        var gs = new java.util.ArrayList<>(w.gatherables());
+        gs.replaceAll(g -> g.item().equals(LOG) ? g.withBlocks(List.of("dtx:oak_branch")) : g);
+        w.setGatherables(gs);
+        Settlement s = village(w, FOREST_BEACH);
+        w.stockIn(s, Key.of("dtx", "oak_branch"), 5, dev.aetherfall.lwe.sim.economy.StockReason.GATHERED, 0);
+        assertEquals(0, s.stockpile().count(Key.of("dtx", "oak_branch")), "galho entra como tronco");
+        assertEquals(5, s.stockpile().count(LOG));
+        s.stockpile().remove(LOG, 5);
+        assertTrue(w.planBuilding(s, 0, new java.util.SplittableRandom(1)).isPresent(), w.nextBuildingStatus(s));
+        for (int i = 0; s.stockpile().usedSlots() < s.stockpile().slots(); i++)
+            s.stockpile().add(Key.of("dtx", "junk" + i + "_branch"), 3);
+        assertEquals(0, s.stockpile().room(LOG), "cheio: não cabe tronco");
+        assertTrue(w.makeRoom(s, 0) > 0, "jogou pilhas fora");
+        assertTrue(s.stockpile().room(LOG) > 0, "agora cabe tronco");
+        assertTrue(s.stockpile().slots() - s.stockpile().usedSlots() > WorldSim.MIN_FREE_SLOTS, "a coleta volta a andar");
+        assertTrue(s.stockpile().count(BREAD) > 0, "comida não sai");
     }
 
     @Test

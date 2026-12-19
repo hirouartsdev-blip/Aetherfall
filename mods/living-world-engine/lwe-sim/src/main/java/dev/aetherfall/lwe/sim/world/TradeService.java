@@ -125,6 +125,10 @@ final class TradeService {
             goods.add(new Object[]{o, spare});
             budget += spare * o.price();
         }
+        // A moeda: esmeraldas do caixa da vila também pagam (e vão primeiro).
+        Key emerald = dev.aetherfall.lwe.sim.economy.Treasury.EMERALD;
+        float coinValue = dev.aetherfall.lwe.sim.economy.Treasury.VALUE;
+        budget += dev.aetherfall.lwe.sim.economy.Treasury.spendable(s) * coinValue;
         Map<Key, Integer> bought = new LinkedHashMap<>();
         float cost = 0;
         for (var e : want.entrySet()) {
@@ -135,9 +139,15 @@ final class TradeService {
             bought.put(e.getKey(), qty);
             cost += qty * o.price();
         }
-        // Paga, item por item, na ordem em que o comerciante prefere.
+        // Paga primeiro em esmeraldas; o resto, item por item, na ordem em que o comerciante prefere.
         Map<Key, Integer> paid = new LinkedHashMap<>();
         float owed = cost;
+        int coins = dev.aetherfall.lwe.sim.economy.Treasury.pay(sim, s, from, owed, now);
+        if (coins > 0) {
+            paid.put(emerald, coins);
+            owed -= coins * coinValue;
+        }
+        Map<Key, Integer> given = new java.util.HashMap<>();
         for (Object[] g : goods) {
             if (owed <= 0.0001f) break;
             TradeDef.Offer o = (TradeDef.Offer) g[0];
@@ -145,10 +155,36 @@ final class TradeService {
             give = sim.stockOut(s, o.item(), give, StockReason.TRADED, now);
             if (give <= 0) continue;
             paid.put(o.item(), give);
+            given.put(o.item(), give);
             sim.stockIn(from, o.item(), give, StockReason.TRADED, now);
             owed -= give * o.price();
         }
         bought.forEach((k, n) -> sim.stockIn(s, k, n, StockReason.TRADED, now));
+        // E compra sobras da vila pagando em esmeraldas do caixa da vila dele (no máximo 4 por visita): é assim que a
+        // vila rica em minério ou em comida junta dinheiro para comprar o que não tem.
+        int purse = Math.min(4, dev.aetherfall.lwe.sim.economy.Treasury.spendable(from));
+        for (Object[] g : goods) {
+            if (purse <= 0) break;
+            TradeDef.Offer o = (TradeDef.Offer) g[0];
+            int left = (Integer) g[1] - given.getOrDefault(o.item(), 0);
+            int coinsFor = (int) Math.floor(left * o.price() / coinValue);
+            coinsFor = Math.min(coinsFor, purse);
+            if (coinsFor <= 0) continue;
+            int qty = (int) Math.ceil(coinsFor * coinValue / o.price());
+            qty = sim.stockOut(s, o.item(), Math.min(qty, left), StockReason.TRADED, now);
+            if (qty <= 0) continue;
+            coinsFor = Math.min(coinsFor, (int) Math.floor(qty * o.price() / coinValue));
+            if (coinsFor <= 0) {
+                sim.stockIn(s, o.item(), qty, StockReason.TRADED, now); // não fechou uma esmeralda: devolve
+                continue;
+            }
+            sim.stockIn(from, o.item(), qty, StockReason.TRADED, now);
+            int got = sim.stockOut(from, emerald, coinsFor, StockReason.TRADED, now);
+            sim.stockIn(s, emerald, got, StockReason.TRADED, now);
+            paid.merge(o.item(), qty, Integer::sum);
+            bought.merge(emerald, got, Integer::sum);
+            purse -= got;
+        }
         return new TradeBook.Visit(s.id(), now, from.id(), bought, paid);
     }
 }

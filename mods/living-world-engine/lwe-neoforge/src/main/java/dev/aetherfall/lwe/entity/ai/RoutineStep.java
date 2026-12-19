@@ -55,6 +55,8 @@ public class RoutineStep extends ExtendedBehaviour<CivilianBody> {
         WorldSim sim = body.sim().orElse(null);
         Persona p = body.persona().orElse(null);
         if (sim == null || p == null) return;
+        // Festa ou travessura dos Goblins na casa de um jogador (item 13.3): a festa cuida do corpo.
+        if (dev.aetherfall.lwe.goblin.PartyBody.step(level, body, sim, p, gameTime)) return;
         // Numa tropa de guerra, a rotina é marchar até o alvo (ou voltar para casa); quem luta é o alvo da IA.
         var band = sim.war().bandOf(p.id());
         if (band.isPresent()) {
@@ -82,20 +84,68 @@ public class RoutineStep extends ExtendedBehaviour<CivilianBody> {
             expedition(body, level, sim, expedition.get(), gameTime);
             return;
         }
+        // De mudança (fome ou refúgio): vai andando até a vila nova, em etapas, pelo chão (item 2.4).
+        var moving = sim.life().destination(p.id());
+        if (moving.isPresent()) {
+            body.setActivity(Activity.WORK);
+            dev.aetherfall.lwe.life.VillageLeisure.leave(body);
+            if (body.getTarget() != null) return;
+            Vec3 to = new Vec3(moving.get().x(), moving.get().y(), moving.get().z());
+            Vec3 d = to.subtract(body.position());
+            double len = Math.sqrt(d.x * d.x + d.z * d.z);
+            long stalled = body.tripStalled(len, gameTime);
+            if (stalled >= TRIP_STALL_TICKS && len > 24 && dev.aetherfall.lwe.life.Sight.of(body).mayHop()) {
+                body.resetTrip(); // ninguém vendo e o caminho não anda: segue 24 blocos adiante
+                hop(body, level, body.position().add(d.x / len * 24, 0, d.z / len * 24));
+                return;
+            }
+            if (!dev.aetherfall.lwe.life.VillageLeisure.walkToward(body, level, to, 0.75f))
+                walk(body, level, len <= 24 ? to : body.position().add(d.x / len * 24, 0, d.z / len * 24), 0.75f);
+            return;
+        }
+        // Numa caravana ou patrulha: anda pela estrada até o destino e volta (área de economia, item 3.2).
+        var caravan = sim.caravans().of(p.id());
+        if (caravan.isPresent()) {
+            body.setActivity(Activity.WORK);
+            if (body.getTarget() != null) return;
+            caravan(body, level, sim, caravan.get(), gameTime);
+            return;
+        }
         Activity activity = sim.activityOf(p, gameTime);
+        // Lutando: não é hora de dormir (a luta manda; a rotina volta depois).
+        if (activity == Activity.SLEEP && dev.aetherfall.lwe.combat.CombatBrain.fighting(body)) activity = Activity.WORK;
         Optional<Settlement> home = sim.homeOf(p);
-        // Alerta do vigia com a ameaça perto da vila: quem não luta corre para casa (para a cama, como de noite).
+        // Alerta do vigia com a ameaça perto da vila: quem não luta corre para casa (para a cama, como de noite), mas
+        // não deita: fica de pé, abrigado.
+        boolean sheltering = false;
         if (activity != Activity.SLEEP && !body.isFighter() && home.isPresent()) {
             Settlement h = home.get();
             double near = h.radius() + 48;
             if (dev.aetherfall.lwe.build.Lookout.alerted(h, gameTime)
-                    .filter(t -> t.distanceToSqr(h.center().x(), h.center().y(), h.center().z()) < near * near).isPresent())
+                    .filter(t -> t.distanceToSqr(h.center().x(), h.center().y(), h.center().z()) < near * near).isPresent()) {
                 activity = Activity.SLEEP;
+                sheltering = true;
+            }
         }
         body.setActivity(activity);
+        // Saiu da folga e da refeição: levanta do banco e sai da roda de conversa.
+        if (activity != Activity.LEISURE && activity != Activity.EAT) dev.aetherfall.lwe.life.VillageLeisure.leave(body);
+        // Música em grupo (festa, feira, funeral, banquete dos ogros): quem participa vai para o seu lugar na roda.
+        if (activity == Activity.SLEEP) dev.aetherfall.lwe.music.GroupMusic.leave(body);
+        else if (dev.aetherfall.lwe.music.GroupMusic.step(body, level, gameTime)) {
+            dev.aetherfall.lwe.culture.OgreLife.leave(body);
+            return;
+        }
+        if (activity != Activity.WORK) dev.aetherfall.lwe.culture.OgreLife.leave(body);
+        // Ogro numa caçada: segue a presa mesmo fora da vila (a caçada tem tempo e distância limitados).
+        else if (home.isPresent() && dev.aetherfall.lwe.culture.OgreLife.hunting(body)
+                && dev.aetherfall.lwe.culture.OgreLife.work(body, level, sim, home.get(), p, gameTime)) return;
 
         Vec3 anchor = home.map(s -> new Vec3(s.center().x(), s.center().y(), s.center().z())).orElse(body.position());
         double radius = home.map(Settlement::radius).orElse(12);
+        // Item que um jogador largou na vila: vai lá, pega e guarda no estoque (pedido do dono, 2026-12-17).
+        if (activity != Activity.SLEEP && body.pickupTarget() != null && home.isPresent()
+                && dev.aetherfall.lwe.economy.Gleaner.fetch(body, level, sim, home.get(), gameTime)) return;
         if (activity == Activity.WORK && body.treeTarget() != null) {
             chop(body, level, gameTime);
             return;
@@ -104,21 +154,45 @@ public class RoutineStep extends ExtendedBehaviour<CivilianBody> {
             walk(body, level, anchor, 0.9f); // longe de casa: volta
             return;
         }
+        // Rede de segurança (item 1.6): parado 30 s sem motivo no trabalho ou na folga (caminho que não existe, destino
+        // em cima de árvore, obra sem material): escolhe outro lugar da vila e vai, pelo chão.
+        if ((activity == Activity.WORK || activity == Activity.LEISURE)
+                && dev.aetherfall.lwe.life.IdleWatch.idleTicks(body, gameTime) > UNSTICK_TICKS) {
+            dev.aetherfall.lwe.life.VillageLeisure.leave(body);
+            double a = body.getRandom().nextDouble() * Math.PI * 2, r = 5 + body.getRandom().nextDouble() * Math.max(6, radius * 0.4);
+            Vec3 base = body.getRandom().nextBoolean() ? body.position() : anchor;
+            dev.aetherfall.lwe.life.VillageLeisure.walk(body, level, base.add(Math.cos(a) * r, 0, Math.sin(a) * r), 0.6f);
+            return;
+        }
         switch (activity) {
             case SLEEP -> {
                 // De noite, para dentro de casa: cada um vai para uma cama das construções da vila. Sem cama
                 // pronta, dormem juntos perto do centro (onde o guarda ronda).
                 var bed = home.flatMap(h -> dev.aetherfall.lwe.build.BuildPlacer.bedFor(level, h, p.id()));
-                if (bed.isPresent()) {
+                if (body.isSleeping()) {
+                    // Já deitado: fica (acordar é com o corpo, ver CivilianBody.wakeIfNeeded).
+                } else if (bed.isPresent()) {
+                    BlockPos bp = BlockPos.containing(bed.get());
                     // Altura exata da cama: a altura do terreno ali é a do telhado.
-                    if (bed.get().distanceToSqr(body.position()) > 2.25)
+                    boolean far = bed.get().distanceToSqr(body.position()) > 2.25;
+                    if (far && bedTaken(body, level, bp)) {
+                        // Já tem alguém deitado nela: fica de pé no chão ao lado (sem ir e voltar até a cama).
+                        standBeside(body, level, bp, spot(p.id(), anchor, radius * 0.2, 1));
+                    } else if (far)
                         BrainUtils.setMemory(body, MemoryModuleType.WALK_TARGET, new WalkTarget(bed.get(), 0.8f, 1));
-                    else body.getNavigation().stop();
+                    else {
+                        body.getNavigation().stop();
+                        // Chegou na cama: deita como o jogador (de noite; no alarme do vigia só se abriga, de pé).
+                        if (sheltering || !body.lieInBed(bp)) standBeside(body, level, bp, spot(p.id(), anchor, radius * 0.2, 1));
+                    }
                 }
+                // Sem cama pronta: de pé perto do centro (antes aparecia sentado no chão, "dormindo sentado").
                 else goTo(body, level, spot(p.id(), anchor, radius * 0.2, 1), 0.6f);
             }
             case EAT -> {
-                if (!body.isEating() && p.needs().hunger() > 0.1f && sim.eat(p, gameTime) > 0) {
+                // Na vila: todos comem juntos, sentados em volta da fogueira/centro (VillageLeisure).
+                if (home.isPresent()) dev.aetherfall.lwe.life.VillageLeisure.meal(body, level, sim, home.get(), p, gameTime);
+                else if (!body.isEating() && p.needs().hunger() > 0.1f && sim.eat(p, gameTime) > 0) {
                     body.getNavigation().stop();
                     body.startEating(80);
                 }
@@ -142,13 +216,51 @@ public class RoutineStep extends ExtendedBehaviour<CivilianBody> {
                     if (home.isPresent()) patrol(body, level, sim, home.get(), p, gameTime);
                     else walk(body, level, random(body, anchor, radius), 0.6f);
                 }
+                // Ogro sem tarefa: caça em grupo ou pesca com lança (cultura ogra, item 13.4).
+                else if (home.isPresent() && dev.aetherfall.lwe.culture.OgreLife.work(body, level, sim, home.get(), p, gameTime)) return;
                 // Sem tarefa agora: não fica em pé parado num ponto (bug 18-1); anda em volta do seu canto da vila.
                 else potter(body, level, spot(p.id(), anchor, radius * 0.6, 2));
             }
             case LEISURE -> {
-                if (body.getRandom().nextBoolean()) walk(body, level, random(body, anchor, radius * 0.5), 0.5f);
+                // Folga de verdade (bug 18-1 e item 2.2): passear, sentar no banco, conversar em roda, ficar no fogo.
+                if (home.isPresent() && body.isChild()) dev.aetherfall.lwe.life.VillageLeisure.play(body, level, sim, home.get(), p, gameTime);
+                else if (home.isPresent()) dev.aetherfall.lwe.life.VillageLeisure.leisure(body, level, sim, home.get(), p, gameTime);
+                else if (body.getRandom().nextBoolean()) walk(body, level, random(body, anchor, radius * 0.5), 0.5f);
             }
         }
+    }
+
+    /** Outro corpo já está deitado nesta cama. */
+    private static boolean bedTaken(CivilianBody body, ServerLevel level, BlockPos bed) {
+        return !level.getEntitiesOfClass(CivilianBody.class, new net.minecraft.world.phys.AABB(bed).inflate(1.5),
+                b -> b != body && b.getSleepingPos().filter(bed::equals).isPresent()).isEmpty();
+    }
+
+    /**
+     * Cama ocupada (outro morador deitado nela) ou só se abrigando: fica de pé no chão ao lado da cama, em vez de ficar
+     * em pé em cima dela. Sem lugar livre do lado, volta para perto do centro como quem não tem cama.
+     */
+    private static void standBeside(CivilianBody body, ServerLevel level, BlockPos bed, Vec3 fallback) {
+        var st = level.getBlockState(bed);
+        if (!(st.getBlock() instanceof net.minecraft.world.level.block.BedBlock)) return;
+        BlockPos foot = bed.relative(st.getValue(net.minecraft.world.level.block.BedBlock.FACING).getOpposite());
+        Vec3 best = null;
+        double bd = Double.MAX_VALUE;
+        for (BlockPos part : new BlockPos[] {bed, foot}) {
+            for (net.minecraft.core.Direction d : net.minecraft.core.Direction.Plane.HORIZONTAL) {
+                BlockPos q = part.relative(d);
+                if (q.equals(bed) || q.equals(foot) || !level.hasChunkAt(q)) continue;
+                if (!level.getBlockState(q).getCollisionShape(level, q).isEmpty()
+                        || !level.getBlockState(q.above()).getCollisionShape(level, q.above()).isEmpty()
+                        || !level.getBlockState(q.below()).isFaceSturdy(level, q.below(), net.minecraft.core.Direction.UP)) continue;
+                Vec3 c = Vec3.atBottomCenterOf(q);
+                double dd = c.distanceToSqr(body.position());
+                if (dd < bd) { bd = dd; best = c; }
+            }
+        }
+        if (best == null) { goTo(body, level, fallback, 0.6f); return; }
+        double dx = best.x - body.getX(), dz = best.z - body.getZ();
+        if (dx * dx + dz * dz > 0.09) BrainUtils.setMemory(body, MemoryModuleType.WALK_TARGET, new WalkTarget(best, 0.6f, 0));
     }
 
     private static void expedition(CivilianBody body, ServerLevel level, WorldSim sim,
@@ -165,7 +277,7 @@ public class RoutineStep extends ExtendedBehaviour<CivilianBody> {
             long stalled = body.tripStalled(len, now);
             if (stalled >= TRIP_STALL_TICKS && len > 24) {
                 body.resetTrip();
-                if (level.getNearestPlayer(body, 32) == null) {
+                if (dev.aetherfall.lwe.life.Sight.of(body).mayHop()) {
                     // Ninguém vendo: o grupo achou outro caminho. Pula 24 blocos na direção da mina, no chão.
                     hop(body, level, body.position().add(d.x / len * 24, 0, d.z / len * 24));
                 } else {
@@ -176,8 +288,11 @@ public class RoutineStep extends ExtendedBehaviour<CivilianBody> {
                 }
                 return;
             }
-            Vec3 step = len <= 24 ? to : body.position().add(d.x / len * 24, 0, d.z / len * 24);
-            walk(body, level, step, 0.8f);
+            // Passo que o caminho alcança de verdade (desvia de penhasco e lago); sem nenhum, o reto de antes.
+            if (!dev.aetherfall.lwe.life.VillageLeisure.walkToward(body, level, to, 0.8f)) {
+                Vec3 step = len <= 24 ? to : body.position().add(d.x / len * 24, 0, d.z / len * 24);
+                walk(body, level, step, 0.8f);
+            }
             return;
         }
         body.resetTrip();
@@ -215,17 +330,127 @@ public class RoutineStep extends ExtendedBehaviour<CivilianBody> {
     }
 
     /** Ticks sem chegar 2 blocos mais perto da mina antes de desviar (30 s). */
+    /**
+     * Caravana: o carroceiro vai na frente em passo de carroça; a escolta anda atrás dele (ou sozinha até o destino se
+     * ele não tem corpo). Preso no caminho e ninguém vendo: acha outro caminho (como o grupo de mineração).
+     */
+    private static void caravan(CivilianBody body, ServerLevel level, WorldSim sim, dev.aetherfall.lwe.sim.caravan.Caravan c, long now) {
+        var dest = sim.caravans().objective(c).orElse(null);
+        if (dest == null) return;
+        Vec3 to = new Vec3(dest.x(), dest.y(), dest.z());
+        boolean driver = c.driver().isPresent() && c.driver().equals(body.personaId());
+        if (!driver && c.driver().isPresent()) {
+            var lead = dev.aetherfall.lwe.core.LweServer.get().flatMap(dev.aetherfall.lwe.core.LweServer::embodiment).flatMap(m -> m.body(c.driver().get())).orElse(null);
+            if (lead != null && lead.isAlive() && lead.distanceToSqr(body) < 48 * 48) {
+                // Escolta: atrás e do lado da carroça, olhando em volta.
+                Vec3 behind = lead.position().subtract(to.subtract(lead.position()).normalize().scale(3))
+                        .add(spot(body.personaId().orElse(new UUID(0, 0)), Vec3.ZERO, 4, 5));
+                if (behind.distanceToSqr(body.position()) > 9) walk(body, level, behind, 0.8f);
+                return;
+            }
+        }
+        Vec3 d = to.subtract(body.position());
+        double len = Math.sqrt(d.x * d.x + d.z * d.z);
+        if (len < 4) {
+            // Mercador na banca da feira (vida da vila): oferece a mercadoria a quem passa.
+            if (sim.life().atFair(c)) dev.aetherfall.lwe.life.VillageLeisure.hawk(body, level, now);
+            return;
+        }
+        long stalled = body.tripStalled(len, now);
+        if (stalled >= TRIP_STALL_TICKS && len > 24) {
+            body.resetTrip();
+            if (dev.aetherfall.lwe.life.Sight.of(body).mayHop()) hop(body, level, body.position().add(d.x / len * 24, 0, d.z / len * 24));
+            else {
+                double side = body.getRandom().nextBoolean() ? 1 : -1;
+                walk(body, level, body.position().add((d.x / len * 8) - d.z / len * 16 * side, 0,
+                        (d.z / len * 8) + d.x / len * 16 * side), 0.7f);
+            }
+            return;
+        }
+        Vec3 step = len <= 24 ? to : body.position().add(d.x / len * 24, 0, d.z / len * 24);
+        walk(body, level, step, driver ? 0.65f : 0.75f);
+    }
+
     static final long TRIP_STALL_TICKS = 600;
 
     /** Põe o corpo no chão de outro ponto, só se aquele chunk já estiver carregado e for seco. */
-    private static void hop(CivilianBody body, ServerLevel level, Vec3 target) {
+    /** Desde quando cada morador está preso no subsolo (só em memória). */
+    private static final java.util.Map<UUID, Long> UNDERGROUND = new java.util.HashMap<>();
+    /** Tempo preso no subsolo antes de voltar para a superfície (30 s). */
+    static final long CAVE_RESCUE_TICKS = 600;
+
+    /**
+     * Morador que caiu numa caverna embaixo da vila (teste no pack, 2026-12-16: Trigal nasceu numa floresta em cima de
+     * uma caverna e 5 dos 8 moradores passaram dias presos 20 blocos abaixo, sem trabalhar nem minerar). Sem céu em
+     * cima, mais de 6 blocos abaixo do chão, fora das construções (toca), por 30 s, e ninguém vendo: volta para o chão da vila. Quem está
+     * num grupo de mineração (dentro da mina de propósito) ou numa tropa não conta.
+     */
+    public static boolean rescue(CivilianBody body, ServerLevel level, WorldSim sim, Persona p, long now) {
+        UUID id = p.id();
+        Settlement home = sim.homeOf(p).orElse(null);
+        // Em cima da copa de uma árvore (folha do Dynamic Trees), mais de 3 blocos acima do chão: também está preso.
+        boolean canopy = home != null && body.onGround()
+                && dev.aetherfall.lwe.build.BuildPlacer.tree(level.getBlockState(body.blockPosition().below()))
+                && !level.getBlockState(body.blockPosition().below()).is(net.minecraft.tags.BlockTags.LOGS)
+                && body.getY() > level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, body.getBlockX(), body.getBlockZ()) + 3;
+        if (canopy) {
+            long since = UNDERGROUND.computeIfAbsent(id, k -> now);
+            if (now - since < CAVE_RESCUE_TICKS || !dev.aetherfall.lwe.life.Sight.of(body).mayHop()) return false;
+            Vec3 dry = dev.aetherfall.lwe.life.VillageLeisure.dryGround(level, new Vec3(body.getX(),
+                    level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, body.getBlockX(), body.getBlockZ()), body.getZ()));
+            if (dry == null) return false;
+            double oy = body.getY();
+            body.getNavigation().stop();
+            body.teleportTo(dry.x, dry.y, dry.z);
+            UNDERGROUND.remove(id);
+            dev.aetherfall.lwe.LivingWorld.LOG.info("Living World: {} desceu da copa de uma árvore ({} → {})", p.name(), (int) oy, (int) dry.y);
+            return true;
+        }
+        boolean trapped = home != null && sim.mining().of(id).isEmpty() && sim.war().bandOf(id).isEmpty()
+                && !level.canSeeSky(body.blockPosition().above())
+                && home.buildings().stream().noneMatch(b -> b.sited() && body.getBlockX() >= b.x() - 1 && body.getBlockX() <= b.x() + b.sizeX()
+                        && body.getBlockZ() >= b.z() - 1 && body.getBlockZ() <= b.z() + b.sizeZ()) // toca escavada dos Goblins
+                && body.getY() < level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, body.getBlockX(), body.getBlockZ()) - 6
+                && body.position().subtract(home.center().x(), body.getY(), home.center().z()).horizontalDistance() <= home.radius() * 1.5;
+        if (home != null && body.getY() < home.center().y() - 6 && Boolean.getBoolean("lwe.debugRescue"))
+            dev.aetherfall.lwe.LivingWorld.LOG.info("DEBUG resgate {}: trapped={} mining={} band={} sky={} y={} h={} cy={} dist={} r={} sight={}",
+                    p.name(), trapped, sim.mining().of(id).isPresent(), sim.war().bandOf(id).isPresent(), level.canSeeSky(body.blockPosition().above()),
+                    (int) body.getY(), level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, body.getBlockX(), body.getBlockZ()), (int) home.center().y(),
+                    (int) body.position().subtract(home.center().x(), body.getY(), home.center().z()).horizontalDistance(), home.radius(),
+                    dev.aetherfall.lwe.life.Sight.of(body));
+        if (!trapped) { UNDERGROUND.remove(id); return false; }
+        long since = UNDERGROUND.computeIfAbsent(id, k -> now);
+        if (now - since < CAVE_RESCUE_TICKS || !dev.aetherfall.lwe.life.Sight.of(body).mayHop()) return false;
+        Vec3 spot = spot(id, new Vec3(home.center().x(), home.center().y(), home.center().z()), 3, 8);
+        Vec3 dry = dev.aetherfall.lwe.life.VillageLeisure.dryGround(level, spot);
+        // Na superfície (debaixo de copa de árvore a luz do céu não chega inteira, então não serve olhar o céu).
+        if (dry == null || dry.y < level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, (int) Math.floor(dry.x), (int) Math.floor(dry.z)) - 1) return false;
+        double ox = body.getX(), oy = body.getY(), oz = body.getZ();
+        body.getNavigation().stop();
+        body.teleportTo(dry.x, dry.y, dry.z);
+        if (dev.aetherfall.lwe.embodiment.EmbodimentManager.insideBlock(level, body)) { body.teleportTo(ox, oy, oz); return false; }
+        UNDERGROUND.remove(id);
+        dev.aetherfall.lwe.LivingWorld.LOG.info("Living World: {} saiu da caverna embaixo de {} ({} {} {} → {} {} {})", p.name(), home.name(),
+                (int) ox, (int) oy, (int) oz, (int) dry.x, (int) dry.y, (int) dry.z);
+        return true;
+    }
+
+    public static void hop(CivilianBody body, ServerLevel level, Vec3 target) {
         BlockPos column = BlockPos.containing(target);
         if (!level.hasChunk(column.getX() >> 4, column.getZ() >> 4)) return;
         // Altura com folhas: sem elas o corpo podia aparecer dentro de uma copa e sufocar (vilarejo de teste 7).
         int y = level.getHeight(Heightmap.Types.MOTION_BLOCKING, column.getX(), column.getZ());
         BlockPos ground = new BlockPos(column.getX(), y - 1, column.getZ());
-        if (!level.getFluidState(ground).isEmpty()) return;
-        if (level.getBlockState(ground).is(net.minecraft.tags.BlockTags.LEAVES)) return; // em cima de árvore, não
+        if (!level.getFluidState(ground).isEmpty()) {
+            // Ponto na água (lago no caminho da mina): pula para a margem seca mais perto dele, se houver.
+            Vec3 shore = dev.aetherfall.lwe.life.VillageLeisure.nearestShore(level, new Vec3(target.x, y, target.z), 24);
+            if (shore == null || shore.distanceToSqr(target) > 32 * 32) return;
+            hop(body, level, shore);
+            return;
+        }
+        // Em cima de árvore, não. As folhas do Dynamic Trees não têm a etiqueta de folha do jogo: teste no pack (2026-12-16),
+        // os mineiros de Trigal "pularam" para cima das copas dos abetos e ficaram lá dias, sem chegar à mina.
+        if (dev.aetherfall.lwe.build.BuildPlacer.tree(level.getBlockState(ground))) return;
         double ox = body.getX(), oy = body.getY(), oz = body.getZ();
         body.getNavigation().stop();
         body.teleportTo(target.x, y, target.z);
@@ -293,21 +518,32 @@ public class RoutineStep extends ExtendedBehaviour<CivilianBody> {
         else body.getNavigation().stop();
     }
 
-    /** Anda devagar em volta de {@code spot} (até 4 blocos), como um villager comum, em vez de ficar parado. */
+    /** Parado sem motivo por mais que isso (30 s): a rotina manda andar para outro lugar. */
+    static final long UNSTICK_TICKS = 600;
+
+    /**
+     * Anda devagar em volta de {@code spot} (até 4 blocos), como um villager comum, em vez de ficar parado. O destino é
+     * chão andável perto da altura de quem anda (não o topo do mapa, que podia ser uma copa ou um morro sem caminho).
+     */
     private static void potter(CivilianBody body, ServerLevel level, Vec3 spot) {
-        if (spot.distanceToSqr(body.position()) > 25) walk(body, level, spot, 0.7f);
+        Vec3 near = new Vec3(spot.x, body.getY(), spot.z);
+        if (near.distanceToSqr(body.position()) > 25) dev.aetherfall.lwe.life.VillageLeisure.walk(body, level, near, 0.7f);
         else if (!body.getNavigation().isInProgress() && body.getRandom().nextInt(3) == 0)
-            walk(body, level, random(body, spot, 4), 0.5f);
+            dev.aetherfall.lwe.life.VillageLeisure.walk(body, level, random(body, near, 4), 0.5f);
     }
 
-    private static void walk(CivilianBody body, ServerLevel level, Vec3 target, float speed) {
+    public static void walk(CivilianBody body, ServerLevel level, Vec3 target, float speed) {
         BlockPos column = BlockPos.containing(target);
         // Nunca consultar a altura de um chunk descarregado: isso o carregaria (regra 16).
         if (!level.hasChunk(column.getX() >> 4, column.getZ() >> 4)) return;
         int y = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, column.getX(), column.getZ());
         // Destino em cima d'água (lago, rio): não vai. Era assim que moradores entravam na água e ficavam boiando
         // (bug 18-2). O pescador não passa por aqui: ele escolhe a beira da água sozinho (Fisher).
-        if (!level.getFluidState(new BlockPos(column.getX(), y - 1, column.getZ())).isEmpty()) return;
+        if (!level.getFluidState(new BlockPos(column.getX(), y - 1, column.getZ())).isEmpty()) {
+            // Em vez de ficar parado, vai até o chão seco mais perto no caminho até lá.
+            dev.aetherfall.lwe.life.VillageLeisure.walk(body, level, target, speed);
+            return;
+        }
         BrainUtils.setMemory(body, MemoryModuleType.WALK_TARGET, new WalkTarget(new Vec3(target.x, y, target.z), speed, 1));
     }
 

@@ -1,0 +1,29 @@
+{
+  "passed": true,
+  "scope": "Validation of source catalogue, schema and explicit proposals, not runtime casting validation",
+  "installedSpellsCovered": 220,
+  "enabledInOriginalProfile": 219,
+  "disabledNativeSpells": [
+    "irons_spellbooks:cloud_of_regeneration"
+  ],
+  "levelsCovered": 1353,
+  "lessExpensiveLevelOne": 219,
+  "continuousRegisteredIncludingWard": 22,
+  "registeredManaPaidChannels": 21,
+  "enabledManaPaidChannels": 20,
+  "wardCastingFee": 0,
+  "gluttonyDisabledByPolicy": true,
+  "resourceSHA256": "5d3898830cc17325fccfa01c01873d88ce12e63d7016b856c42ee5a26d0d8730",
+  "assertions": [
+    "Exact ID coverage against installed runtime export after native datapack sync",
+    "Every current cost from actual registered installed spell",
+    "Native deprecated Cloud of Regeneration remains disabled",
+    "All proposed costs integer in [0,50]",
+    "Every non-Ward proposed native level cheaper than original",
+    "Each ID has its own explicit reason and cost array",
+    "Resource equals audited per-level proposal",
+    "Channel entry has no additional initial charge",
+    "Channel nominal rate equals two pulses per second at20TPS",
+    "Ward transfer zero fee preserved"
+  ]
+}

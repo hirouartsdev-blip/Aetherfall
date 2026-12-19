@@ -1,0 +1,39 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev' version '2.0.141'
+}
+group = 'dev.aetherfall'
+version = '1.21.1-0.1.2'
+base.archivesName = 'aetherfall-reward-balance'
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+java.withSourcesJar()
+repositories { mavenCentral() }
+neoForge {
+    version = '21.1.259'
+    mods { aetherfall_rewards { sourceSet sourceSets.main } }
+    runs {
+        server {
+            server()
+            gameDirectory = file('test-instance')
+            programArgument '--nogui'
+            jvmArgument '-Xmx6G'
+            jvmArgument '-Daetherfall.rewards.testMode=true'
+            if (providers.gradleProperty('validate').isPresent()) jvmArgument '-Daetherfall.rewards.validate=true'
+            if (providers.gradleProperty('full').isPresent()) jvmArgument '-Daetherfall.rewards.full=true'
+            if (providers.gradleProperty('freshRegression').isPresent()) jvmArgument '-Daetherfall.rewards.freshRegression=true'
+        }
+    }
+}
+dependencies { compileOnly fileTree(dir:'local-mods', include:['*.jar']) }
+sourceSets.test.compileClasspath += sourceSets.main.compileClasspath
+sourceSets.test.runtimeClasspath += sourceSets.main.compileClasspath
+tasks.register('acceptance', JavaExec) {
+    dependsOn tasks.named('testClasses')
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'dev.aetherfall.rewards.BudgetAcceptance'
+}
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
+tasks.named('processResources', ProcessResources) {
+    inputs.property('version', project.version)
+    filesMatching('META-INF/neoforge.mods.toml') { expand(version: project.version) }
+}

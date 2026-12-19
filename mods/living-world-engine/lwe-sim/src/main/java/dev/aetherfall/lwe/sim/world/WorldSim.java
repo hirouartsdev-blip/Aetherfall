@@ -94,8 +94,19 @@ public final class WorldSim {
     private final WarService war;
     private final MiningService mining;
     private final VillageService villages = new VillageService(this);
+    private final LifeService life = new LifeService(this);
     private final dev.aetherfall.lwe.sim.magic.MagicService magic = new dev.aetherfall.lwe.sim.magic.MagicService(this);
     private final TradeService trade = new TradeService(this);
+    private dev.aetherfall.lwe.sim.chronicle.ChronicleService chronicle;
+    private dev.aetherfall.lwe.sim.request.RequestService requests;
+    private dev.aetherfall.lwe.sim.explore.ExplorationService exploration;
+    private dev.aetherfall.lwe.sim.justice.JusticeService justice;
+    private final dev.aetherfall.lwe.sim.leader.LeaderService leaders = new dev.aetherfall.lwe.sim.leader.LeaderService(this);
+    /** Caravanas, patrulhas e diplomacia (área C: economia e diplomacia). */
+    private final dev.aetherfall.lwe.sim.caravan.CaravanService caravans;
+    private final HighwayService highways = new HighwayService(this);
+    private final WallService walls = new WallService(this);
+    private final dev.aetherfall.lwe.sim.diplomacy.DiplomacyService diplomacyService;
 
     public WorldSim(Definitions defs, SimConfig config, WorldData data, BudgetScheduler scheduler) {
         this.defs = defs;
@@ -119,6 +130,21 @@ public final class WorldSim {
         this.mining = new MiningService(this, data.expeditions);
         scheduler.register("livingworld:mining-groups", 200, 19, mining::slice);
         scheduler.register("livingworld:mining-council", 1000, 23, mining::councilSlice);
+        this.chronicle = new dev.aetherfall.lwe.sim.chronicle.ChronicleService(this, data.chronicle);
+        scheduler.register("livingworld:chronicle", 600, 29, chronicle::slice);
+        this.requests = new dev.aetherfall.lwe.sim.request.RequestService(this, data.requests);
+        scheduler.register("livingworld:requests", 1200, 31, requests::slice);
+        scheduler.register("livingworld:leaders", 1200, 37, leaders::slice);
+        this.exploration = new dev.aetherfall.lwe.sim.explore.ExplorationService(this, data.exploration);
+        scheduler.register("livingworld:exploration", 1200, 41, exploration::slice);
+        this.justice = new dev.aetherfall.lwe.sim.justice.JusticeService(this, data.justice);
+        scheduler.register("livingworld:justice", 200, 59, justice::slice);
+        this.caravans = new dev.aetherfall.lwe.sim.caravan.CaravanService(this, data.caravans);
+        scheduler.register("livingworld:caravan-road", 200, 43, caravans::roadSlice);
+        scheduler.register("livingworld:caravan-council", 1000, 47, caravans::councilSlice);
+        this.diplomacyService = new dev.aetherfall.lwe.sim.diplomacy.DiplomacyService(this, data.relations);
+        scheduler.register("livingworld:diplomacy", 1000, 53, diplomacyService::slice);
+        new dev.aetherfall.lwe.sim.diplomacy.ChronicleBridge(this); // caravanas e diplomacia na crônica
         scheduler.register("livingworld:rumor-gc", SimTime.TICKS_PER_DAY, 101, (tick, budget) -> {
             data.rumors.collectGarbage();
             return true;
@@ -141,10 +167,45 @@ public final class WorldSim {
     public WarService war() { return war; }
     public MiningService mining() { return mining; }
     public VillageService villages() { return villages; }
+    /** Família, túmulos, mudanças, feira e festas. */
+    public LifeService life() { return life; }
     public dev.aetherfall.lwe.sim.magic.MagicService magic() { return magic; }
-    /** Se a Persona está fora de casa (numa tropa ou num grupo de mineração). */
+    /** Crônica do mundo: registrar acontecimentos e saber quem já ouviu falar deles. */
+    public dev.aetherfall.lwe.sim.chronicle.ChronicleService chronicle() { return chronicle; }
+    /** Pedidos dos NPCs aos jogadores. */
+    public dev.aetherfall.lwe.sim.request.RequestService requests() { return requests; }
+    /** Líderes dos povoados e o rumo que dão a eles. */
+    public dev.aetherfall.lwe.sim.leader.LeaderService leaders() { return leaders; }
+    /** Expedições de exploração. */
+    public dev.aetherfall.lwe.sim.explore.ExplorationService exploration() { return exploration; }
+    /** Multas e cobranças. */
+    public dev.aetherfall.lwe.sim.justice.JusticeService justice() { return justice; }
+    public dev.aetherfall.lwe.sim.caravan.CaravanService caravans() { return caravans; }
+    /** Estradas entre vilas amigas (item 2.4). */
+    public HighwayService highways() { return highways; }
+    /** Muralhas das vilas. */
+    public WallService walls() { return walls; }
+    public dev.aetherfall.lwe.sim.diplomacy.DiplomacyService diplomacyService() { return diplomacyService; }
+    /** Hora do relógio do mundo (dayTime do Minecraft) num tick. */
+    public long dayTimeOf(long tick) { return dayTime.applyAsLong(tick); }
+    /** Se a Persona está fora de casa (tropa, mineração, exploração, caravana). */
     public boolean isAway(UUID persona) {
-        return war.bandOf(persona).isPresent() || mining.of(persona).isPresent();
+        if (isAwayElsewhere(persona)) return true;
+        for (Predicate<UUID> h : awayChecks) if (h.test(persona)) return true;
+        return false;
+    }
+
+    /** Outros módulos que também tiram a Persona de casa (festa dos Goblins...). */
+    private final java.util.List<Predicate<UUID>> awayChecks = new java.util.concurrent.CopyOnWriteArrayList<>();
+
+    /** Junta uma regra de "fora de casa" (o módulo é dono dela; a simulação só pergunta). */
+    public void addAwayCheck(Predicate<UUID> check) { awayChecks.add(check); }
+
+    /** Fora de casa pelos serviços da própria simulação (sem os módulos de {@link #addAwayCheck}). */
+    public boolean isAwayElsewhere(UUID persona) {
+        return war.bandOf(persona).isPresent() || mining.of(persona).isPresent()
+                || exploration != null && exploration.away(persona) || caravans.of(persona).isPresent()
+                || justice != null && justice.away(persona) || life.migrating(persona);
     }
     /** Se a Persona tem corpo no mundo agora. */
     public boolean isEmbodied(UUID persona) { return embodied.test(persona); }
@@ -189,6 +250,7 @@ public final class WorldSim {
 
     public void killPersona(Persona p, long now) {
         if (!p.alive()) return;
+        life.died(p, now);
         data.personas.kill(p);
         data.communities.forget(p.id());
         data.rumors.forgetPersona(p.id());
@@ -586,8 +648,9 @@ public final class WorldSim {
     }
 
     public Activity activityOf(Persona p, long now) {
-        return Routine.decide(scheduleOf(p), p.needs(), Routine.hourOf(dayTime.applyAsLong(now)),
-                Routine.personalShift(p.id()), hasFood(p));
+        int hour = Routine.hourOf(dayTime.applyAsLong(now));
+        Activity base = Routine.decide(scheduleOf(p), p.needs(), hour, Routine.personalShift(p.id()), hasFood(p));
+        return life.adjust(p, base, hour, now); // festa, feira, criança brincando
     }
 
     /**
@@ -617,6 +680,7 @@ public final class WorldSim {
 
     /** Guarda no estoque do assentamento e lança no livro. Devolve quanto coube. */
     public int stockIn(Settlement s, Key item, int amount, StockReason reason, long now) {
+        item = aliases.getOrDefault(item, item);
         int in = s.stockpile().add(item, amount);
         s.ledger().record(now, item, in, reason);
         return in;
@@ -674,7 +738,26 @@ public final class WorldSim {
     public List<GatherDef> gatherables() { return gatherables; }
     public dev.aetherfall.lwe.sim.build.Blueprints blueprints() { return blueprints; }
     public void setBlueprints(dev.aetherfall.lwe.sim.build.Blueprints b) { this.blueprints = b; economies.clear(); }
-    public void setGatherables(List<GatherDef> g) { this.gatherables = List.copyOf(g); economies.clear(); }
+    public void setGatherables(List<GatherDef> g) {
+        this.gatherables = List.copyOf(g);
+        economies.clear();
+        Map<Key, Key> a = new HashMap<>();
+        for (GatherDef d : gatherables) {
+            if (d.food()) continue;
+            for (String b : d.blocks()) {
+                if (!b.endsWith("_branch") || b.startsWith("#") || !b.contains(":")) continue;
+                Key k = Key.parse(b);
+                if (!k.equals(d.item())) a.putIfAbsent(k, d.item());
+            }
+        }
+        aliases = Map.copyOf(a);
+    }
+
+    /**
+     * Galho do Dynamic Trees que chega ao estoque vira o tronco dele (cada galho ocupava uma pilha à toa: teste no
+     * pack, 2026-12-17, Vau das Pedras com 27/27 pilhas e a casa parada sem lugar para o tronco de lariço).
+     */
+    private Map<Key, Key> aliases = Map.of();
     public EconomyConfig economyConfig() { return economyConfig; }
     public void setEconomyConfig(EconomyConfig c) { this.economyConfig = c; economies.clear(); }
 
@@ -689,6 +772,8 @@ public final class WorldSim {
         int people = (int) s.residentList().stream().filter(id -> data.personas.get(id).filter(Persona::alive).isPresent()).count();
         int need = (int) Math.ceil(people * days * dailyFoodPoints() / points);
         stockIn(s, provision, Math.max(64, need), StockReason.GATHERED, now);
+        // Um pequeno caixa para começar a comerciar (a moeda das vilas é a esmeralda).
+        stockIn(s, dev.aetherfall.lwe.sim.economy.Treasury.EMERALD, dev.aetherfall.lwe.sim.economy.Treasury.FOUNDING, StockReason.GATHERED, now);
     }
 
     /** Pontos de comida que um NPC come por dia (pão = 5). */
@@ -744,12 +829,16 @@ public final class WorldSim {
         SettlementEconomy.Report r = econ.hour(s.farm(), s.buildings(), stockOf(s, now), s.survey(), demandOf(s), labor, alive,
                 dailyFoodPoints(), now, random);
         applyBuildings(s);
+        life.hour(now); // quem estava de mudança e chegou
         if (!s.abandoned() && now / SimTime.TICKS_PER_DAY != (now - 1000) / SimTime.TICKS_PER_DAY) {
+            life.day(s, now, random);
             villages.day(s, now, random);
             trade.day(s, now);
             makeRoom(s, now);
             parkStalled(s, now);
             planBuilding(s, now, random);
+            highways.day(s, now);
+            walls.day(s, now, random);
             rebalanceJobs(s);
         }
         return r;
@@ -804,6 +893,14 @@ public final class WorldSim {
      */
     public int makeRoom(Settlement s, long now) {
         var inv = s.stockpile();
+        // Galho guardado de antes vira tronco (junta com a pilha do tronco).
+        for (Key k : new ArrayList<>(inv.items())) {
+            Key to = aliases.get(k);
+            if (to == null) continue;
+            int n = stockOut(s, k, inv.count(k), StockReason.CRAFTED, now);
+            int in = stockIn(s, to, n, StockReason.CRAFTED, now);
+            if (in < n) stockIn(s, k, n - in, StockReason.RETURNED, now);
+        }
         if (inv.usedSlots() < inv.slots() - 2) return 0;
         Map<Key, Integer> keep = new HashMap<>(demandOf(s));
         int freed = 0;
@@ -816,12 +913,29 @@ public final class WorldSim {
             if (over <= 0) continue;
             freed += stockOut(s, k, over, StockReason.DISCARDED, now);
         }
+        // Ainda cheio de pilhas pequenas e a obra pede um material que nem tem lugar: joga fora pilhas inteiras do que
+        // ninguém pede (terra, areia, troncos de outra madeira...), das menores para as maiores, até a coleta voltar.
+        boolean needsSlot = keep.entrySet().stream().anyMatch(e -> e.getValue() > 0 && inv.count(e.getKey()) == 0);
+        if (needsSlot && inv.slots() - inv.usedSlots() <= MIN_FREE_SLOTS) {
+            List<Key> small = new ArrayList<>(inv.items());
+            small.sort(Comparator.comparingInt((Key k) -> inv.count(k)).thenComparing(Key::toString));
+            for (Key k : small) {
+                if (inv.slots() - inv.usedSlots() > MIN_FREE_SLOTS) break;
+                if (keep.getOrDefault(k, 0) > 0) continue;
+                GatherDef g = gatherables.stream().filter(x -> x.item().equals(k)).findFirst().orElse(null);
+                boolean branch = k.path().endsWith("_branch");
+                if ((g == null || g.food()) && !branch) continue;
+                freed += stockOut(s, k, inv.count(k), StockReason.DISCARDED, now);
+            }
+        }
         return freed;
     }
 
+    /** Pilhas livres que a coleta precisa (as últimas ficam para colheita e abate) mais uma para o material novo. */
+    public static final int MIN_FREE_SLOTS = 5;
+
     /** Dias sem avançar (nem receber material) antes de uma obra usável ir para o fim da fila. */
     public static final int PARK_AFTER_DAYS = 2;
-    private final Map<UUID, long[]> buildingProgress = new HashMap<>();
 
     /**
      * Uma vez por dia. Uma obra que já serve (paredes, piso, telhado, portas, camas) e está parada há
@@ -831,10 +945,10 @@ public final class WorldSim {
      */
     public void parkStalled(Settlement s, long now) {
         for (var b : s.buildings()) {
-            if (b.stage() == dev.aetherfall.lwe.sim.build.Building.Stage.DONE) { buildingProgress.remove(b.id()); continue; }
+            if (b.stage() == dev.aetherfall.lwe.sim.build.Building.Stage.DONE) continue;
             long sig = b.done() * 100_003L + b.delivered().values().stream().mapToLong(Integer::longValue).sum();
-            long[] last = buildingProgress.get(b.id());
-            if (last == null || last[0] != sig) { buildingProgress.put(b.id(), new long[] {sig, now}); last = buildingProgress.get(b.id()); }
+            // Relógio voltou para trás (mundo trocado, teste): recomeça a contagem em vez de esperar para sempre.
+            if (b.progressSig() != sig || b.progressSince() > now) b.progress(sig, now);
             if (b.parked()) {
                 SettlementEconomy econ = economyOf(s);
                 boolean ready = blueprints.expand(new LinkedHashMap<>(b.remaining()), k -> s.stockpile().count(k), econ::isRaw, here(s))
@@ -844,8 +958,8 @@ public final class WorldSim {
             }
             var plan = blueprints.plan(b.plan()).orElse(null);
             if (plan == null) continue;
-            boolean stalled = now - last[1] >= PARK_AFTER_DAYS * SimTime.TICKS_PER_DAY;
-            if (stalled && rewoodIfStuck(s, b, plan)) { buildingProgress.remove(b.id()); continue; }
+            boolean stalled = now - b.progressSince() >= PARK_AFTER_DAYS * SimTime.TICKS_PER_DAY;
+            if (stalled && rewoodIfStuck(s, b, plan)) { b.resetProgress(); continue; }
             if (!plan.usable(b)) continue;
             if (stalled) b.parked(true);
         }
@@ -861,30 +975,52 @@ public final class WorldSim {
         if (plan.def().asIs() || plan.def().wood().isPresent()) return false;
         Key cur = b.wood().orElse(OAK_LOG);
         SettlementEconomy econ = economyOf(s);
-        var need = blueprints.expand(new LinkedHashMap<>(b.remaining()), k -> s.stockpile().count(k), econ::isRaw, here(s));
-        boolean stuck = need.getOrDefault(cur, 0) > 0 && s.stockpile().count(cur) < need.get(cur) && !here(s).test(cur);
-        if (!stuck) return false;
+        var region = here(s);
+        var need = blueprints.expand(new LinkedHashMap<>(b.remaining()), k -> s.stockpile().count(k), econ::isRaw, region);
+        // Madeira que trava a obra: não existe na região, ou a região dá tão pouco que levaria mais de SCARCE_DAYS dias
+        // (teste no pack, 2026-12-17: casa taiga pedindo 54 troncos de abeto numa mata que dá 1 abeto por dia).
+        List<Key> scarce = new ArrayList<>();
+        for (Key w : woodChoices()) {
+            int missing = need.getOrDefault(w, 0) - s.stockpile().count(w);
+            if (missing <= 0) continue;
+            if (!region.test(w) || ((dev.aetherfall.lwe.sim.build.Blueprints.Abundance) region).amount(w) * SCARCE_DAYS < missing) scarce.add(w);
+        }
+        if (scarce.isEmpty()) return false;
         Key target = null;
         int best = 0;
         for (Key w : woodChoices()) {
-            if (w.equals(cur)) continue;
+            if (scarce.contains(w)) continue;
             int n = woodAmount(s, w);
             if (n > best) { best = n; target = w; }
         }
         if (target == null) return false;
-        // Do que a obra usa agora para carvalho, e do carvalho para a madeira nova.
-        Map<Key, Key> map = new HashMap<>();
-        Map<Key, Key> back = new HashMap<>();
-        if (!cur.equals(OAK_LOG)) blueprints.palette(cur).forEach((oak, w) -> back.put(w, oak));
+        // Cada madeira escassa: da peça dela para a de carvalho, e do carvalho para a madeira nova.
         Map<Key, Key> fwd = target.equals(OAK_LOG) ? Map.of() : blueprints.palette(target);
-        for (Key k : b.remaining().keySet()) {
-            Key oak = back.getOrDefault(k, k);
-            Key to = fwd.getOrDefault(oak, oak);
-            if (!to.equals(k)) map.put(k, to);
+        Map<Key, Key> map = new HashMap<>();
+        for (Key w : scarce) {
+            Map<Key, Key> back = new HashMap<>();
+            if (!w.equals(OAK_LOG)) blueprints.palette(w).forEach((oak, x) -> back.put(x, oak));
+            for (Key k : b.remaining().keySet()) {
+                Key oak;
+                if (w.equals(OAK_LOG)) {
+                    if (!fwd.containsKey(k) && !k.equals(OAK_LOG)) continue; // só as peças de carvalho
+                    oak = k;
+                } else {
+                    if (!back.containsKey(k)) continue;              // só as peças desta madeira
+                    oak = back.get(k);
+                }
+                Key to = fwd.getOrDefault(oak, oak);
+                if (!to.equals(k)) map.put(k, to);
+            }
         }
-        b.rewood(target.equals(OAK_LOG) ? Optional.empty() : Optional.of(target), map);
+        if (map.isEmpty()) return false;
+        Optional<Key> wood = scarce.contains(cur) ? (target.equals(OAK_LOG) ? Optional.empty() : Optional.of(target)) : b.wood();
+        b.rewood(wood, map);
         return true;
     }
+
+    /** Madeira que levaria mais que isso em dias de reposição da região para a obra conta como escassa. */
+    static final int SCARCE_DAYS = 6;
 
     static final Key OAK_LOG = Key.of("minecraft", "oak_log");
 
@@ -911,7 +1047,7 @@ public final class WorldSim {
         int alive = (int) s.residentList().stream().filter(id -> data.personas.get(id).filter(Persona::alive).isPresent()).count();
         SettlementEconomy econ = economyOf(s);
         var b = dev.aetherfall.lwe.sim.build.SettlementPlanner.next(s, blueprints, alive, species.get(), regionalWood(s),
-                plan -> feasible(s, plan, econ), random, now, (ox, oz, w, d, r) -> !badLot(s, ox, oz, w, d));
+                plan -> feasible(s, plan, econ), random, now, (ox, oz, w, d, r) -> !badLot(s, ox, oz, w, d), plannerContext(s));
         b.ifPresent(x -> bus.publish(new SimEvents.BuildingPlanned(now, s.id(), x.id(), x.plan())));
         return b;
     }
@@ -969,7 +1105,6 @@ public final class WorldSim {
         if (b.placed() == 0 && now >= 0) {
             b.delivered().forEach((k, n) -> { if (n > 0) stockIn(s, k, n, StockReason.RETURNED, now); });
             s.buildings().remove(b);
-            buildingProgress.remove(b.id());
             return false;
         }
         b.block(why + " e nenhum outro lote livre serve");
@@ -993,7 +1128,28 @@ public final class WorldSim {
 
     /** Matéria-prima que dá para coletar na região deste assentamento (pelo levantamento). */
     java.util.function.Predicate<Key> here(Settlement s) {
-        return k -> gatherables.stream().anyMatch(g -> g.item().equals(k) && g.availability(s.survey()) > 0f);
+        return new dev.aetherfall.lwe.sim.build.Blueprints.Abundance() {
+            private final Map<Key, Boolean> has = new HashMap<>();
+            private final Map<Key, Double> much = new HashMap<>();
+            @Override public boolean test(Key k) {
+                return has.computeIfAbsent(k, x -> gatherables.stream().anyMatch(g -> g.item().equals(x) && g.availability(s.survey()) > 0f));
+            }
+            /** Quanto por dia: a cota diária (madeira) ou, sem cota, a disponibilidade vezes a coleta por hora. */
+            @Override public double amount(Key k) {
+                return much.computeIfAbsent(k, this::compute);
+            }
+            private double compute(Key k) {
+                double most = 0;
+                for (GatherDef g : gatherables) {
+                    if (!g.item().equals(k)) continue;
+                    float av = g.availability(s.survey());
+                    if (av <= 0f) continue;
+                    int q = g.dailyQuota(s.survey());
+                    most = Math.max(most, q == Integer.MAX_VALUE ? av * g.perWorkerHour() * 24 : q);
+                }
+                return most;
+            }
+        };
     }
 
     /** O primeiro material que impede a obra (e por quê), ou vazio se ela cabe na região. */
@@ -1017,6 +1173,18 @@ public final class WorldSim {
     }
 
     /**
+     * Camas e casas de vila antiga adotada e o rumo do líder, para o planejador de obras. Sem líder vivo, a ordem de
+     * sempre (o rumo só muda a fila quando alguém decide).
+     */
+    private dev.aetherfall.lwe.sim.build.SettlementPlanner.Context plannerContext(Settlement s) {
+        var adopted = life.book().adoptedOf(s.id());
+        Optional<dev.aetherfall.lwe.sim.leader.Agenda> agenda = leaders().leaderOf(s).isPresent()
+                ? Optional.of(leaders().agendaOf(s)) : Optional.empty();
+        return new dev.aetherfall.lwe.sim.build.SettlementPlanner.Context(adopted.map(a -> a.beds()).orElse(0),
+                adopted.map(a -> a.houses()).orElse(0), agenda);
+    }
+
+    /**
      * Para o comando de informação: o que a vila quer construir agora e, se não começa, por quê.
      */
     public String nextBuildingStatus(Settlement s) {
@@ -1025,7 +1193,7 @@ public final class WorldSim {
         Optional<Key> species = dominantSpecies(s);
         if (species.isEmpty()) return "ninguém vivo";
         int alive = (int) s.residentList().stream().filter(id -> data.personas.get(id).filter(Persona::alive).isPresent()).count();
-        var need = dev.aetherfall.lwe.sim.build.SettlementPlanner.need(s, blueprints, alive, species.get());
+        var need = dev.aetherfall.lwe.sim.build.SettlementPlanner.need(s, blueprints, alive, species.get(), plannerContext(s));
         if (need.isEmpty()) return "nada a construir";
         var f = need.get().function();
         SettlementEconomy econ = economyOf(s);
@@ -1077,10 +1245,25 @@ public final class WorldSim {
 
     /** Materiais que a aldeia precisa além do estoque normal (obras em andamento). */
     public Map<Key, Integer> demandOf(Settlement s) {
-        Map<Key, Integer> supplies = villages.suppliesMissing(s);
+        SettlementEconomy econ = economyOf(s);
+        // A reserva do nível também é aberta em receitas: flechas viram pedra-de-fogo, graveto e pena (item 3.7);
+        // assim os coletores buscam o que falta e os artesãos fabricam as flechas.
+        Map<Key, Integer> reserve = new LinkedHashMap<>(villages.suppliesFor(s));
+        dev.aetherfall.lwe.sim.economy.PortReserve.of(s).forEach((k, v) -> reserve.merge(k, v, Integer::sum)); // naves
+        Map<Key, Integer> supplies = reserve.isEmpty() ? new LinkedHashMap<>()
+                : blueprints.expand(reserve, k -> dev.aetherfall.lwe.sim.economy.PortReserve.have(s, k), econ::isRaw, here(s));
+        // O muro em obra pede troncos ou pedra.
+        walls.demand(s).forEach((k, v) -> supplies.merge(k, v, Integer::sum));
+        // Obra começada e parada esperando material (ex.: a casa a 2 blocos do fim esperando o baú) continua pedindo o
+        // que falta: senão ninguém fabrica o baú e a casa nunca fica pronta (teste no pack, 2026-12-17, Vau das Pedras).
+        Map<Key, Integer> parkedNeed = new LinkedHashMap<>();
+        for (var b : s.buildings())
+            if (b.parked() && b.done() > 0 && b.stage() != dev.aetherfall.lwe.sim.build.Building.Stage.DONE)
+                b.remaining().forEach((k, v) -> parkedNeed.merge(k, v, Integer::sum));
+        if (!parkedNeed.isEmpty())
+            blueprints.expand(parkedNeed, k -> s.stockpile().count(k), econ::isRaw, here(s)).forEach((k, v) -> supplies.merge(k, v, Integer::sum));
         var active = s.activeBuilding().orElse(null);
         if (active == null) return supplies;
-        SettlementEconomy econ = economyOf(s);
         Map<Key, Integer> need = new LinkedHashMap<>(active.remaining());
         Map<Key, Integer> out = new LinkedHashMap<>(blueprints.expand(need, k -> s.stockpile().count(k), econ::isRaw, here(s)));
         // Estações que faltam para alguma receita da cadeia (ex.: fornalha para o vidro) também viram pedido.
@@ -1103,7 +1286,7 @@ public final class WorldSim {
      * gente da coleta, do transporte e do comércio para plantar, criar e cozinhar.
      */
     public int rebalanceJobs(Settlement s) {
-        return rebalanceBuilders(s) + rebalanceFood(s);
+        return rebalanceBuilders(s) + rebalanceFood(s) + dev.aetherfall.lwe.sim.economy.FisherJobs.rebalance(this, s);
     }
 
     /** Com obra em andamento e ninguém construindo, 15% dos coletores e carregadores viram construtores. */

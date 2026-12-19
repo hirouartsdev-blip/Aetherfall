@@ -1,0 +1,25 @@
+{
+  "id": "arcanum_visual_bridge:agility_jump_5",
+  "bonuses": [
+    {
+      "multiplier": 0.01,
+      "type": "skilltree:jump_height"
+    }
+  ],
+  "requirements": [],
+  "directConnections": [
+    "arcanum_visual_bridge:agility_jump_4"
+  ],
+  "longConnections": [],
+  "oneWayConnections": [],
+  "tags": [],
+  "backgroundTexture": "skilltree:textures/icons/background/notable.png",
+  "iconTexture": "minecraft:textures/item/rabbit_foot.png",
+  "borderTexture": "skilltree:textures/tooltip/lesser.png",
+  "positionX": 0.0,
+  "positionY": -224.0,
+  "buttonSize": 20,
+  "titleColor": "C9C77E",
+  "isStartingPoint": false,
+  "isAlwaysStartingPoint": false
+}

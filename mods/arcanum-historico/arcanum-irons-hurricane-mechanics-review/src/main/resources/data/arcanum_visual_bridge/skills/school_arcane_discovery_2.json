@@ -1,0 +1,46 @@
+{
+  "id": "arcanum_visual_bridge:school_arcane_discovery_2",
+  "bonuses": [
+    {
+      "amount": 0.01,
+      "id": "arcanum_visual_bridge:school_arcane_discovery_2",
+      "operation": 0,
+      "attribute": "arcanum_visual_bridge:arcane_efficiency",
+      "type": "skilltree:attribute"
+    }
+  ],
+  "requirements": [
+    {
+      "logic": "AT_LEAST",
+      "required_value": 1,
+      "value_provider": {
+        "type": "skilltree:attribute_value",
+        "attribute": "arcanum_visual_bridge:mana_access"
+      },
+      "type": "skilltree:numeric_value"
+    }
+  ],
+  "directConnections": [
+    "arcanum_visual_bridge:school_arcane_6"
+  ],
+  "longConnections": [],
+  "oneWayConnections": [],
+  "tags": [
+    "arcanum_glyph_discovery_2",
+    "arcanum_mana_required"
+  ],
+  "backgroundTexture": "skilltree:textures/icons/background/notable.png",
+  "iconTexture": "minecraft:textures/item/enchanted_book.png",
+  "borderTexture": "skilltree:textures/tooltip/lesser.png",
+  "positionX": 94,
+  "positionY": -266,
+  "buttonSize": 20,
+  "titleColor": "B7A1EA",
+  "isStartingPoint": false,
+  "isAlwaysStartingPoint": false,
+  "description": [
+    {
+      "translate": "arcanum_visual_bridge:school_arcane_discovery_2.description"
+    }
+  ]
+}

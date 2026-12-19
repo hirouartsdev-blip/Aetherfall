@@ -1,0 +1,74 @@
+{
+  "path": "D:\\ALTERA\u00c7\u00d5ES DE MODS\\mine magic\\aetherfall-whimscape-companion\\generated\\pyromancer-v2.png",
+  "size": [
+    1254,
+    1254
+  ],
+  "sampledSize": [
+    96,
+    96
+  ],
+  "sampling": "Pillow nearest (in-memory analysis only, no exported texture)",
+  "alphaCutoff": 25,
+  "addedPixels": [
+    {
+      "x": 20,
+      "y": 64,
+      "rgba": [
+        153,
+        20,
+        26,
+        253
+      ],
+      "usedBy": []
+    },
+    {
+      "x": 63,
+      "y": 80,
+      "rgba": [
+        82,
+        71,
+        93,
+        252
+      ],
+      "usedBy": []
+    },
+    {
+      "x": 47,
+      "y": 81,
+      "rgba": [
+        48,
+        42,
+        57,
+        252
+      ],
+      "usedBy": []
+    }
+  ],
+  "missingPixels": 0,
+  "alphaMaskIoU": 0.9984591679506933,
+  "originalOpaqueCandidateAlphaRange": [
+    246,
+    255
+  ],
+  "alphaHistogram": {
+    "0": 7165,
+    "1": 94,
+    "2": 6,
+    "3": 1,
+    "4": 2,
+    "8": 1,
+    "246": 1,
+    "247": 1,
+    "249": 9,
+    "250": 12,
+    "251": 52,
+    "252": 226,
+    "253": 1460,
+    "254": 185,
+    "255": 1
+  },
+  "defaultRenderPath": "PyromancerArmorItem -> GenericCustomArmorRenderer -> GeoArmorRenderer.armorCutoutNoCull",
+  "defaultShaderEvidence": "C:\\Users\\Alan\\curseforge\\minecraft\\Install\\versions\\1.21.1\\1.21.1.jar!assets/minecraft/shaders/core/rendertype_armor_cutout_no_cull.fsh: color.a < 0.1 -> discard",
+  "runtimeTest": false
+}

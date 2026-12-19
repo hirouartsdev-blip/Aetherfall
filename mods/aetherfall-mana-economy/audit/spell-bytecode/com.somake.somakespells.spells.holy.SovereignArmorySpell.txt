@@ -1,0 +1,831 @@
+Compiled from "SovereignArmorySpell.java"
+public class com.somake.somakespells.spells.holy.SovereignArmorySpell extends io.redspace.ironsspellbooks.api.spells.AbstractSpell {
+  private static final float TARGET_RANGE;
+
+  private static final int FIRST_LAUNCH_DELAY;
+
+  private static final int BASE_LAUNCH_INTERVAL;
+
+  private static final int SECOND_SHOT_DELAY_TICKS;
+
+  private static final int SECOND_PROJECTILE_LAUNCH_DELAY;
+
+  private static final int PORTAL_LINGER_TICKS;
+
+  private static final float BASE_PORTAL_RADIUS;
+
+  private static final float MIN_PORTAL_SPACING;
+
+  private static final int POSITION_ATTEMPTS;
+
+  private final net.minecraft.resources.ResourceLocation spellId;
+
+  private final io.redspace.ironsspellbooks.api.config.DefaultConfig defaultConfig;
+
+  public com.somake.somakespells.spells.holy.SovereignArmorySpell();
+    Code:
+       0: aload_0
+       1: invokespecial #1                  // Method io/redspace/ironsspellbooks/api/spells/AbstractSpell."<init>":()V
+       4: aload_0
+       5: ldc           #9                  // String somakespells
+       7: ldc           #11                 // String sovereign_armory
+       9: invokestatic  #13                 // Method net/minecraft/resources/ResourceLocation.fromNamespaceAndPath:(Ljava/lang/String;Ljava/lang/String;)Lnet/minecraft/resources/ResourceLocation;
+      12: putfield      #19                 // Field spellId:Lnet/minecraft/resources/ResourceLocation;
+      15: aload_0
+      16: new           #25                 // class io/redspace/ironsspellbooks/api/config/DefaultConfig
+      19: dup
+      20: invokespecial #27                 // Method io/redspace/ironsspellbooks/api/config/DefaultConfig."<init>":()V
+      23: getstatic     #28                 // Field io/redspace/ironsspellbooks/api/spells/SpellRarity.EPIC:Lio/redspace/ironsspellbooks/api/spells/SpellRarity;
+      26: invokevirtual #34                 // Method io/redspace/ironsspellbooks/api/config/DefaultConfig.setMinRarity:(Lio/redspace/ironsspellbooks/api/spells/SpellRarity;)Lio/redspace/ironsspellbooks/api/config/DefaultConfig;
+      29: getstatic     #38                 // Field io/redspace/ironsspellbooks/api/registry/SchoolRegistry.HOLY_RESOURCE:Lnet/minecraft/resources/ResourceLocation;
+      32: invokevirtual #43                 // Method io/redspace/ironsspellbooks/api/config/DefaultConfig.setSchoolResource:(Lnet/minecraft/resources/ResourceLocation;)Lio/redspace/ironsspellbooks/api/config/DefaultConfig;
+      35: bipush        8
+      37: invokevirtual #47                 // Method io/redspace/ironsspellbooks/api/config/DefaultConfig.setMaxLevel:(I)Lio/redspace/ironsspellbooks/api/config/DefaultConfig;
+      40: ldc2_w        #51                 // double 24.0d
+      43: invokevirtual #53                 // Method io/redspace/ironsspellbooks/api/config/DefaultConfig.setCooldownSeconds:(D)Lio/redspace/ironsspellbooks/api/config/DefaultConfig;
+      46: invokevirtual #57                 // Method io/redspace/ironsspellbooks/api/config/DefaultConfig.build:()Lio/redspace/ironsspellbooks/api/config/DefaultConfig;
+      49: putfield      #61                 // Field defaultConfig:Lio/redspace/ironsspellbooks/api/config/DefaultConfig;
+      52: aload_0
+      53: bipush        50
+      55: putfield      #65                 // Field baseManaCost:I
+      58: aload_0
+      59: bipush        8
+      61: putfield      #69                 // Field manaCostPerLevel:I
+      64: aload_0
+      65: bipush        7
+      67: putfield      #72                 // Field baseSpellPower:I
+      70: aload_0
+      71: iconst_1
+      72: putfield      #75                 // Field spellPowerPerLevel:I
+      75: aload_0
+      76: bipush        20
+      78: putfield      #78                 // Field castTime:I
+      81: return
+
+  public io.redspace.ironsspellbooks.api.spells.CastType getCastType();
+    Code:
+       0: getstatic     #81                 // Field io/redspace/ironsspellbooks/api/spells/CastType.LONG:Lio/redspace/ironsspellbooks/api/spells/CastType;
+       3: areturn
+
+  public io.redspace.ironsspellbooks.api.config.DefaultConfig getDefaultConfig();
+    Code:
+       0: aload_0
+       1: getfield      #61                 // Field defaultConfig:Lio/redspace/ironsspellbooks/api/config/DefaultConfig;
+       4: areturn
+
+  public net.minecraft.resources.ResourceLocation getSpellResource();
+    Code:
+       0: aload_0
+       1: getfield      #19                 // Field spellId:Lnet/minecraft/resources/ResourceLocation;
+       4: areturn
+
+  public java.util.Optional<net.minecraft.sounds.SoundEvent> getCastStartSound();
+    Code:
+       0: getstatic     #87                 // Field net/minecraft/sounds/SoundEvents.BEACON_POWER_SELECT:Lnet/minecraft/sounds/SoundEvent;
+       3: invokestatic  #93                 // Method java/util/Optional.of:(Ljava/lang/Object;)Ljava/util/Optional;
+       6: areturn
+
+  public java.util.Optional<net.minecraft.sounds.SoundEvent> getCastFinishSound();
+    Code:
+       0: getstatic     #99                 // Field net/minecraft/sounds/SoundEvents.AMETHYST_BLOCK_RESONATE:Lnet/minecraft/sounds/SoundEvent;
+       3: invokestatic  #93                 // Method java/util/Optional.of:(Ljava/lang/Object;)Ljava/util/Optional;
+       6: areturn
+
+  public io.redspace.ironsspellbooks.api.util.AnimationHolder getCastStartAnimation();
+    Code:
+       0: getstatic     #102                // Field io/redspace/ironsspellbooks/api/spells/SpellAnimations.CHARGE_RAISED_HAND:Lio/redspace/ironsspellbooks/api/util/AnimationHolder;
+       3: areturn
+
+  public java.util.List<net.minecraft.network.chat.MutableComponent> getUniqueInfo(int, net.minecraft.world.entity.LivingEntity);
+    Code:
+       0: ldc           #108                // String ui.irons_spellbooks.damage
+       2: iconst_1
+       3: anewarray     #110                // class java/lang/Object
+       6: dup
+       7: iconst_0
+       8: aload_0
+       9: iload_1
+      10: aload_2
+      11: invokevirtual #112                // Method getDamage:(ILnet/minecraft/world/entity/LivingEntity;)F
+      14: f2d
+      15: iconst_1
+      16: invokestatic  #116                // Method io/redspace/ironsspellbooks/api/util/Utils.stringTruncation:(DI)Ljava/lang/String;
+      19: aastore
+      20: invokestatic  #122                // InterfaceMethod net/minecraft/network/chat/Component.translatable:(Ljava/lang/String;[Ljava/lang/Object;)Lnet/minecraft/network/chat/MutableComponent;
+      23: ldc           #128                // String ui.irons_spellbooks.projectile_count
+      25: iconst_1
+      26: anewarray     #110                // class java/lang/Object
+      29: dup
+      30: iconst_0
+      31: aload_0
+      32: iload_1
+      33: aload_2
+      34: invokevirtual #130                // Method getTotalProjectileCount:(ILnet/minecraft/world/entity/LivingEntity;)I
+      37: i2d
+      38: iconst_0
+      39: invokestatic  #116                // Method io/redspace/ironsspellbooks/api/util/Utils.stringTruncation:(DI)Ljava/lang/String;
+      42: aastore
+      43: invokestatic  #122                // InterfaceMethod net/minecraft/network/chat/Component.translatable:(Ljava/lang/String;[Ljava/lang/Object;)Lnet/minecraft/network/chat/MutableComponent;
+      46: ldc           #134                // String ui.irons_spellbooks.effect_length
+      48: iconst_1
+      49: anewarray     #110                // class java/lang/Object
+      52: dup
+      53: iconst_0
+      54: aload_0
+      55: iload_1
+      56: aload_2
+      57: invokevirtual #136                // Method getAttackDurationTicks:(ILnet/minecraft/world/entity/LivingEntity;)I
+      60: i2f
+      61: iconst_1
+      62: invokestatic  #139                // Method io/redspace/ironsspellbooks/api/util/Utils.timeFromTicks:(FI)Ljava/lang/String;
+      65: aastore
+      66: invokestatic  #122                // InterfaceMethod net/minecraft/network/chat/Component.translatable:(Ljava/lang/String;[Ljava/lang/Object;)Lnet/minecraft/network/chat/MutableComponent;
+      69: invokestatic  #143                // InterfaceMethod java/util/List.of:(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)Ljava/util/List;
+      72: areturn
+
+  public io.redspace.ironsspellbooks.damage.SpellDamageSource getDamageSource(net.minecraft.world.entity.Entity, net.minecraft.world.entity.Entity);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: aload_2
+       3: invokespecial #148                // Method io/redspace/ironsspellbooks/api/spells/AbstractSpell.getDamageSource:(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/entity/Entity;)Lio/redspace/ironsspellbooks/damage/SpellDamageSource;
+       6: iconst_0
+       7: invokevirtual #152                // Method io/redspace/ironsspellbooks/damage/SpellDamageSource.setIFrames:(I)Lio/redspace/ironsspellbooks/damage/SpellDamageSource;
+      10: areturn
+
+  public void onCast(net.minecraft.world.level.Level, int, net.minecraft.world.entity.LivingEntity, io.redspace.ironsspellbooks.api.spells.CastSource, io.redspace.ironsspellbooks.api.magic.MagicData);
+    Code:
+       0: aload_1
+       1: instanceof    #158                // class net/minecraft/server/level/ServerLevel
+       4: ifeq          21
+       7: aload_1
+       8: checkcast     #158                // class net/minecraft/server/level/ServerLevel
+      11: astore        6
+      13: aload_0
+      14: aload         6
+      16: iload_2
+      17: aload_3
+      18: invokevirtual #160                // Method spawnArmory:(Lnet/minecraft/server/level/ServerLevel;ILnet/minecraft/world/entity/LivingEntity;)V
+      21: aload_0
+      22: aload_1
+      23: iload_2
+      24: aload_3
+      25: aload         4
+      27: aload         5
+      29: invokespecial #164                // Method io/redspace/ironsspellbooks/api/spells/AbstractSpell.onCast:(Lnet/minecraft/world/level/Level;ILnet/minecraft/world/entity/LivingEntity;Lio/redspace/ironsspellbooks/api/spells/CastSource;Lio/redspace/ironsspellbooks/api/magic/MagicData;)V
+      32: return
+
+  private void spawnArmory(net.minecraft.server.level.ServerLevel, int, net.minecraft.world.entity.LivingEntity);
+    Code:
+       0: aload_1
+       1: aload_3
+       2: invokestatic  #168                // Method io/redspace/ironsspellbooks/api/util/RaycastBuilder.begin:(Lnet/minecraft/world/level/Level;Lnet/minecraft/world/entity/Entity;)Lio/redspace/ironsspellbooks/api/util/RaycastBuilder;
+       5: ldc           #174                // float 48.0f
+       7: invokevirtual #175                // Method io/redspace/ironsspellbooks/api/util/RaycastBuilder.range:(F)Lio/redspace/ironsspellbooks/api/util/RaycastBuilder;
+      10: iconst_1
+      11: invokevirtual #179                // Method io/redspace/ironsspellbooks/api/util/RaycastBuilder.checkForBlocks:(Z)Lio/redspace/ironsspellbooks/api/util/RaycastBuilder;
+      14: ldc           #183                // float 0.4f
+      16: invokevirtual #184                // Method io/redspace/ironsspellbooks/api/util/RaycastBuilder.bbInflation:(F)Lio/redspace/ironsspellbooks/api/util/RaycastBuilder;
+      19: aload_3
+      20: invokedynamic #187,  0            // InvokeDynamic #0:test:(Lnet/minecraft/world/entity/LivingEntity;)Ljava/util/function/Predicate;
+      25: invokevirtual #191                // Method io/redspace/ironsspellbooks/api/util/RaycastBuilder.filter:(Ljava/util/function/Predicate;)Lio/redspace/ironsspellbooks/api/util/RaycastBuilder;
+      28: invokevirtual #195                // Method io/redspace/ironsspellbooks/api/util/RaycastBuilder.build:()Lnet/minecraft/world/phys/HitResult;
+      31: astore        4
+      33: aconst_null
+      34: astore        5
+      36: aload         4
+      38: instanceof    #198                // class net/minecraft/world/phys/EntityHitResult
+      41: ifeq          97
+      44: aload         4
+      46: checkcast     #198                // class net/minecraft/world/phys/EntityHitResult
+      49: astore        6
+      51: aload         6
+      53: invokevirtual #200                // Method net/minecraft/world/phys/EntityHitResult.getEntity:()Lnet/minecraft/world/entity/Entity;
+      56: invokestatic  #204                // Method normalizeTarget:(Lnet/minecraft/world/entity/Entity;)Lnet/minecraft/world/entity/Entity;
+      59: astore        7
+      61: aload         7
+      63: instanceof    #208                // class net/minecraft/world/entity/LivingEntity
+      66: ifeq          97
+      69: aload         7
+      71: checkcast     #208                // class net/minecraft/world/entity/LivingEntity
+      74: astore        8
+      76: aload         8
+      78: invokevirtual #210                // Method net/minecraft/world/entity/LivingEntity.isAlive:()Z
+      81: ifeq          97
+      84: aload_3
+      85: aload         8
+      87: invokestatic  #214                // Method io/redspace/ironsspellbooks/damage/DamageSources.isFriendlyFireBetween:(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/entity/Entity;)Z
+      90: ifne          97
+      93: aload         8
+      95: astore        5
+      97: aload         5
+      99: ifnull        113
+     102: aload         5
+     104: invokevirtual #220                // Method net/minecraft/world/entity/LivingEntity.getBoundingBox:()Lnet/minecraft/world/phys/AABB;
+     107: invokevirtual #224                // Method net/minecraft/world/phys/AABB.getCenter:()Lnet/minecraft/world/phys/Vec3;
+     110: goto          118
+     113: aload         4
+     115: invokevirtual #230                // Method net/minecraft/world/phys/HitResult.getLocation:()Lnet/minecraft/world/phys/Vec3;
+     118: astore        6
+     120: aload_0
+     121: iload_2
+     122: aload_3
+     123: invokevirtual #235                // Method getPortalCount:(ILnet/minecraft/world/entity/LivingEntity;)I
+     126: istore        7
+     128: aload_0
+     129: iload_2
+     130: aload_3
+     131: invokevirtual #238                // Method getLaunchInterval:(ILnet/minecraft/world/entity/LivingEntity;)I
+     134: istore        8
+     136: aload_0
+     137: iload_2
+     138: aload_3
+     139: invokevirtual #241                // Method getPortalRadius:(ILnet/minecraft/world/entity/LivingEntity;)F
+     142: fstore        9
+     144: bipush        18
+     146: iload         7
+     148: iconst_1
+     149: isub
+     150: iload         8
+     152: imul
+     153: iadd
+     154: bipush        40
+     156: iadd
+     157: iconst_1
+     158: iadd
+     159: istore        10
+     161: iload         10
+     163: bipush        30
+     165: iadd
+     166: istore        11
+     168: aload_0
+     169: aload_1
+     170: aload_3
+     171: aload         5
+     173: aload         6
+     175: aload_0
+     176: iload_2
+     177: aload_3
+     178: invokevirtual #112                // Method getDamage:(ILnet/minecraft/world/entity/LivingEntity;)F
+     181: iload         7
+     183: iload         8
+     185: fload         9
+     187: iload         11
+     189: invokevirtual #244                // Method spawnPortalField:(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/phys/Vec3;FIIFI)V
+     192: return
+
+  private void spawnPortalField(net.minecraft.server.level.ServerLevel, net.minecraft.world.entity.LivingEntity, net.minecraft.world.entity.LivingEntity, net.minecraft.world.phys.Vec3, float, int, int, float, int);
+    Code:
+       0: aload_2
+       1: invokevirtual #248                // Method net/minecraft/world/entity/LivingEntity.getLookAngle:()Lnet/minecraft/world/phys/Vec3;
+       4: astore        10
+       6: new           #251                // class net/minecraft/world/phys/Vec3
+       9: dup
+      10: aload         10
+      12: getfield      #253                // Field net/minecraft/world/phys/Vec3.x:D
+      15: dconst_0
+      16: aload         10
+      18: getfield      #257                // Field net/minecraft/world/phys/Vec3.z:D
+      21: invokespecial #260                // Method net/minecraft/world/phys/Vec3."<init>":(DDD)V
+      24: astore        11
+      26: aload         11
+      28: invokevirtual #263                // Method net/minecraft/world/phys/Vec3.lengthSqr:()D
+      31: ldc2_w        #267                // double 1.0E-4d
+      34: dcmpg
+      35: ifge          68
+      38: fconst_0
+      39: aload_2
+      40: invokevirtual #269                // Method net/minecraft/world/entity/LivingEntity.getYHeadRot:()F
+      43: invokestatic  #273                // Method net/minecraft/world/phys/Vec3.directionFromRotation:(FF)Lnet/minecraft/world/phys/Vec3;
+      46: astore        12
+      48: new           #251                // class net/minecraft/world/phys/Vec3
+      51: dup
+      52: aload         12
+      54: getfield      #253                // Field net/minecraft/world/phys/Vec3.x:D
+      57: dconst_0
+      58: aload         12
+      60: getfield      #257                // Field net/minecraft/world/phys/Vec3.z:D
+      63: invokespecial #260                // Method net/minecraft/world/phys/Vec3."<init>":(DDD)V
+      66: astore        11
+      68: aload         11
+      70: invokevirtual #277                // Method net/minecraft/world/phys/Vec3.normalize:()Lnet/minecraft/world/phys/Vec3;
+      73: astore        11
+      75: aload         11
+      77: ldc2_w        #280                // double -1.0d
+      80: invokevirtual #282                // Method net/minecraft/world/phys/Vec3.scale:(D)Lnet/minecraft/world/phys/Vec3;
+      83: astore        12
+      85: new           #251                // class net/minecraft/world/phys/Vec3
+      88: dup
+      89: aload         11
+      91: getfield      #257                // Field net/minecraft/world/phys/Vec3.z:D
+      94: dconst_0
+      95: aload         11
+      97: getfield      #253                // Field net/minecraft/world/phys/Vec3.x:D
+     100: dneg
+     101: invokespecial #260                // Method net/minecraft/world/phys/Vec3."<init>":(DDD)V
+     104: astore        13
+     106: aload_2
+     107: invokevirtual #286                // Method net/minecraft/world/entity/LivingEntity.position:()Lnet/minecraft/world/phys/Vec3;
+     110: dconst_0
+     111: aload_2
+     112: invokevirtual #289                // Method net/minecraft/world/entity/LivingEntity.getBbHeight:()F
+     115: f2d
+     116: ldc2_w        #292                // double 0.75d
+     119: dadd
+     120: dconst_0
+     121: invokevirtual #294                // Method net/minecraft/world/phys/Vec3.add:(DDD)Lnet/minecraft/world/phys/Vec3;
+     124: astore        14
+     126: aload_1
+     127: aload_2
+     128: aload         14
+     130: aload         12
+     132: aload         13
+     134: fload         8
+     136: iload         6
+     138: invokestatic  #298                // Method createRandomPortalPositions:(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/phys/Vec3;Lnet/minecraft/world/phys/Vec3;Lnet/minecraft/world/phys/Vec3;FI)Ljava/util/List;
+     141: astore        15
+     143: iconst_0
+     144: istore        16
+     146: iload         16
+     148: iload         6
+     150: if_icmpge     336
+     153: aload         15
+     155: iload         16
+     157: invokeinterface #302,  2          // InterfaceMethod java/util/List.get:(I)Ljava/lang/Object;
+     162: checkcast     #251                // class net/minecraft/world/phys/Vec3
+     165: astore        17
+     167: aload         4
+     169: aload         17
+     171: invokevirtual #306                // Method net/minecraft/world/phys/Vec3.subtract:(Lnet/minecraft/world/phys/Vec3;)Lnet/minecraft/world/phys/Vec3;
+     174: astore        18
+     176: aload         18
+     178: invokevirtual #263                // Method net/minecraft/world/phys/Vec3.lengthSqr:()D
+     181: ldc2_w        #310                // double 1.0E-6d
+     184: dcmpg
+     185: ifge          194
+     188: aload_2
+     189: invokevirtual #248                // Method net/minecraft/world/entity/LivingEntity.getLookAngle:()Lnet/minecraft/world/phys/Vec3;
+     192: astore        18
+     194: aload         18
+     196: invokevirtual #277                // Method net/minecraft/world/phys/Vec3.normalize:()Lnet/minecraft/world/phys/Vec3;
+     199: astore        18
+     201: aload         18
+     203: getfield      #253                // Field net/minecraft/world/phys/Vec3.x:D
+     206: aload         18
+     208: getfield      #257                // Field net/minecraft/world/phys/Vec3.z:D
+     211: invokestatic  #312                // Method net/minecraft/util/Mth.atan2:(DD)D
+     214: ldc2_w        #318                // double 57.2957763671875d
+     217: dmul
+     218: d2f
+     219: fstore        19
+     221: aload         18
+     223: getfield      #320                // Field net/minecraft/world/phys/Vec3.y:D
+     226: aload         18
+     228: invokevirtual #323                // Method net/minecraft/world/phys/Vec3.horizontalDistance:()D
+     231: invokestatic  #312                // Method net/minecraft/util/Mth.atan2:(DD)D
+     234: ldc2_w        #318                // double 57.2957763671875d
+     237: dmul
+     238: d2f
+     239: fstore        20
+     241: bipush        18
+     243: iload         16
+     245: iload         7
+     247: imul
+     248: iadd
+     249: istore        21
+     251: new           #326                // class com/somake/somakespells/entity/SovereignArmoryPortalEntity
+     254: dup
+     255: aload_1
+     256: aload         17
+     258: fload         19
+     260: fload         20
+     262: iload         9
+     264: invokespecial #328                // Method com/somake/somakespells/entity/SovereignArmoryPortalEntity."<init>":(Lnet/minecraft/world/level/Level;Lnet/minecraft/world/phys/Vec3;FFI)V
+     267: astore        22
+     269: aload         22
+     271: aload_2
+     272: aload_3
+     273: aload         4
+     275: fload         5
+     277: iload         21
+     279: bipush        40
+     281: iadd
+     282: iconst_1
+     283: iload         16
+     285: iconst_1
+     286: iadd
+     287: iconst_3
+     288: irem
+     289: invokevirtual #331                // Method com/somake/somakespells/entity/SovereignArmoryPortalEntity.configureSecondShot:(Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/phys/Vec3;FIII)V
+     292: new           #335                // class com/somake/somakespells/entity/SovereignArmoryProjectileEntity
+     295: dup
+     296: aload_1
+     297: aload_2
+     298: aload         17
+     300: aload         4
+     302: aload_3
+     303: fload         5
+     305: iload         21
+     307: iload         16
+     309: iconst_3
+     310: irem
+     311: invokespecial #337                // Method com/somake/somakespells/entity/SovereignArmoryProjectileEntity."<init>":(Lnet/minecraft/world/level/Level;Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/phys/Vec3;Lnet/minecraft/world/phys/Vec3;Lnet/minecraft/world/entity/LivingEntity;FII)V
+     314: astore        23
+     316: aload_1
+     317: aload         22
+     319: invokevirtual #340                // Method net/minecraft/server/level/ServerLevel.addFreshEntity:(Lnet/minecraft/world/entity/Entity;)Z
+     322: pop
+     323: aload_1
+     324: aload         23
+     326: invokevirtual #340                // Method net/minecraft/server/level/ServerLevel.addFreshEntity:(Lnet/minecraft/world/entity/Entity;)Z
+     329: pop
+     330: iinc          16, 1
+     333: goto          146
+     336: return
+
+  private static java.util.List<net.minecraft.world.phys.Vec3> createRandomPortalPositions(net.minecraft.server.level.ServerLevel, net.minecraft.world.entity.LivingEntity, net.minecraft.world.phys.Vec3, net.minecraft.world.phys.Vec3, net.minecraft.world.phys.Vec3, float, int);
+    Code:
+       0: aload_1
+       1: invokevirtual #344                // Method net/minecraft/world/entity/LivingEntity.getRandom:()Lnet/minecraft/util/RandomSource;
+       4: astore        7
+       6: aload_1
+       7: invokevirtual #220                // Method net/minecraft/world/entity/LivingEntity.getBoundingBox:()Lnet/minecraft/world/phys/AABB;
+      10: invokevirtual #224                // Method net/minecraft/world/phys/AABB.getCenter:()Lnet/minecraft/world/phys/Vec3;
+      13: astore        8
+      15: new           #348                // class java/util/ArrayList
+      18: dup
+      19: iload         6
+      21: invokespecial #350                // Method java/util/ArrayList."<init>":(I)V
+      24: astore        9
+      26: ldc2_w        #353                // double 5.2d
+      29: fload         5
+      31: f2d
+      32: ldc2_w        #355                // double 0.32d
+      35: dmul
+      36: dadd
+      37: dstore        10
+      39: iconst_0
+      40: istore        12
+      42: iload         12
+      44: iload         6
+      46: if_icmpge     262
+      49: aconst_null
+      50: astore        13
+      52: ldc2_w        #280                // double -1.0d
+      55: dstore        14
+      57: iconst_0
+      58: istore        16
+      60: iload         16
+      62: bipush        96
+      64: if_icmpge     227
+      67: dconst_1
+      68: ldc2_w        #357                // double 0.35d
+      71: iload         16
+      73: i2d
+      74: dmul
+      75: ldc2_w        #359                // double 95.0d
+      78: ddiv
+      79: dadd
+      80: dstore        17
+      82: aload         7
+      84: fload         5
+      86: fneg
+      87: f2d
+      88: dload         17
+      90: dmul
+      91: fload         5
+      93: f2d
+      94: dload         17
+      96: dmul
+      97: invokestatic  #361                // Method randomBetween:(Lnet/minecraft/util/RandomSource;DD)D
+     100: dstore        19
+     102: aload         7
+     104: ldc2_w        #357                // double 0.35d
+     107: dload         10
+     109: dload         17
+     111: dmul
+     112: invokestatic  #361                // Method randomBetween:(Lnet/minecraft/util/RandomSource;DD)D
+     115: dstore        21
+     117: aload         7
+     119: ldc2_w        #365                // double 2.4d
+     122: ldc2_w        #353                // double 5.2d
+     125: fload         5
+     127: f2d
+     128: ldc2_w        #367                // double 0.12d
+     131: dmul
+     132: dadd
+     133: invokestatic  #361                // Method randomBetween:(Lnet/minecraft/util/RandomSource;DD)D
+     136: dstore        23
+     138: aload_2
+     139: aload         4
+     141: dload         19
+     143: invokevirtual #282                // Method net/minecraft/world/phys/Vec3.scale:(D)Lnet/minecraft/world/phys/Vec3;
+     146: invokevirtual #369                // Method net/minecraft/world/phys/Vec3.add:(Lnet/minecraft/world/phys/Vec3;)Lnet/minecraft/world/phys/Vec3;
+     149: aload_3
+     150: dload         23
+     152: invokevirtual #282                // Method net/minecraft/world/phys/Vec3.scale:(D)Lnet/minecraft/world/phys/Vec3;
+     155: invokevirtual #369                // Method net/minecraft/world/phys/Vec3.add:(Lnet/minecraft/world/phys/Vec3;)Lnet/minecraft/world/phys/Vec3;
+     158: dconst_0
+     159: dload         21
+     161: dconst_0
+     162: invokevirtual #294                // Method net/minecraft/world/phys/Vec3.add:(DDD)Lnet/minecraft/world/phys/Vec3;
+     165: astore        25
+     167: aload_0
+     168: aload         8
+     170: aload         25
+     172: aload_1
+     173: invokestatic  #371                // Method resolvePortalObstruction:(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/phys/Vec3;Lnet/minecraft/world/phys/Vec3;Lnet/minecraft/world/entity/Entity;)Lnet/minecraft/world/phys/Vec3;
+     176: astore        26
+     178: aload         26
+     180: aload         9
+     182: aload         4
+     184: invokestatic  #375                // Method nearestPortalSpacingSqr:(Lnet/minecraft/world/phys/Vec3;Ljava/util/List;Lnet/minecraft/world/phys/Vec3;)D
+     187: dstore        27
+     189: dload         27
+     191: dload         14
+     193: dcmpl
+     194: ifle          205
+     197: dload         27
+     199: dstore        14
+     201: aload         26
+     203: astore        13
+     205: dload         27
+     207: ldc2_w        #379                // double 9.0d
+     210: dcmpl
+     211: iflt          221
+     214: aload         26
+     216: astore        13
+     218: goto          227
+     221: iinc          16, 1
+     224: goto          60
+     227: aload         9
+     229: aload         13
+     231: ifnull        239
+     234: aload         13
+     236: goto          250
+     239: aload_2
+     240: aload_3
+     241: ldc2_w        #381                // double 3.0d
+     244: invokevirtual #282                // Method net/minecraft/world/phys/Vec3.scale:(D)Lnet/minecraft/world/phys/Vec3;
+     247: invokevirtual #369                // Method net/minecraft/world/phys/Vec3.add:(Lnet/minecraft/world/phys/Vec3;)Lnet/minecraft/world/phys/Vec3;
+     250: invokeinterface #383,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+     255: pop
+     256: iinc          12, 1
+     259: goto          42
+     262: aload         9
+     264: areturn
+
+  private static double nearestPortalSpacingSqr(net.minecraft.world.phys.Vec3, java.util.List<net.minecraft.world.phys.Vec3>, net.minecraft.world.phys.Vec3);
+    Code:
+       0: aload_1
+       1: invokeinterface #386,  1          // InterfaceMethod java/util/List.isEmpty:()Z
+       6: ifeq          13
+       9: ldc2_w        #391                // double Infinityd
+      12: dreturn
+      13: ldc2_w        #391                // double Infinityd
+      16: dstore_3
+      17: aload_1
+      18: invokeinterface #393,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+      23: astore        5
+      25: aload         5
+      27: invokeinterface #397,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+      32: ifeq          89
+      35: aload         5
+      37: invokeinterface #402,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      42: checkcast     #251                // class net/minecraft/world/phys/Vec3
+      45: astore        6
+      47: aload_0
+      48: aload         6
+      50: invokevirtual #306                // Method net/minecraft/world/phys/Vec3.subtract:(Lnet/minecraft/world/phys/Vec3;)Lnet/minecraft/world/phys/Vec3;
+      53: astore        7
+      55: aload         7
+      57: aload_2
+      58: invokevirtual #406                // Method net/minecraft/world/phys/Vec3.dot:(Lnet/minecraft/world/phys/Vec3;)D
+      61: dstore        8
+      63: aload         7
+      65: getfield      #320                // Field net/minecraft/world/phys/Vec3.y:D
+      68: dstore        10
+      70: dload_3
+      71: dload         8
+      73: dload         8
+      75: dmul
+      76: dload         10
+      78: dload         10
+      80: dmul
+      81: dadd
+      82: invokestatic  #410                // Method java/lang/Math.min:(DD)D
+      85: dstore_3
+      86: goto          25
+      89: dload_3
+      90: dreturn
+
+  private static double randomBetween(net.minecraft.util.RandomSource, double, double);
+    Code:
+       0: dload_1
+       1: aload_0
+       2: invokeinterface #415,  1          // InterfaceMethod net/minecraft/util/RandomSource.nextDouble:()D
+       7: dload_3
+       8: dload_1
+       9: dsub
+      10: dmul
+      11: dadd
+      12: dreturn
+
+  private static net.minecraft.world.phys.Vec3 resolvePortalObstruction(net.minecraft.server.level.ServerLevel, net.minecraft.world.phys.Vec3, net.minecraft.world.phys.Vec3, net.minecraft.world.entity.Entity);
+    Code:
+       0: aload_0
+       1: new           #420                // class net/minecraft/world/level/ClipContext
+       4: dup
+       5: aload_1
+       6: aload_2
+       7: getstatic     #422                // Field net/minecraft/world/level/ClipContext$Block.COLLIDER:Lnet/minecraft/world/level/ClipContext$Block;
+      10: getstatic     #428                // Field net/minecraft/world/level/ClipContext$Fluid.NONE:Lnet/minecraft/world/level/ClipContext$Fluid;
+      13: aload_3
+      14: invokespecial #434                // Method net/minecraft/world/level/ClipContext."<init>":(Lnet/minecraft/world/phys/Vec3;Lnet/minecraft/world/phys/Vec3;Lnet/minecraft/world/level/ClipContext$Block;Lnet/minecraft/world/level/ClipContext$Fluid;Lnet/minecraft/world/entity/Entity;)V
+      17: invokevirtual #437                // Method net/minecraft/server/level/ServerLevel.clip:(Lnet/minecraft/world/level/ClipContext;)Lnet/minecraft/world/phys/BlockHitResult;
+      20: astore        4
+      22: aload         4
+      24: invokevirtual #441                // Method net/minecraft/world/phys/BlockHitResult.getType:()Lnet/minecraft/world/phys/HitResult$Type;
+      27: getstatic     #447                // Field net/minecraft/world/phys/HitResult$Type.BLOCK:Lnet/minecraft/world/phys/HitResult$Type;
+      30: if_acmpeq     35
+      33: aload_2
+      34: areturn
+      35: aload_2
+      36: aload_1
+      37: invokevirtual #306                // Method net/minecraft/world/phys/Vec3.subtract:(Lnet/minecraft/world/phys/Vec3;)Lnet/minecraft/world/phys/Vec3;
+      40: astore        5
+      42: aload         5
+      44: invokevirtual #263                // Method net/minecraft/world/phys/Vec3.lengthSqr:()D
+      47: ldc2_w        #310                // double 1.0E-6d
+      50: dcmpg
+      51: ifge          58
+      54: aload_1
+      55: goto          77
+      58: aload         4
+      60: invokevirtual #453                // Method net/minecraft/world/phys/BlockHitResult.getLocation:()Lnet/minecraft/world/phys/Vec3;
+      63: aload         5
+      65: invokevirtual #277                // Method net/minecraft/world/phys/Vec3.normalize:()Lnet/minecraft/world/phys/Vec3;
+      68: ldc2_w        #357                // double 0.35d
+      71: invokevirtual #282                // Method net/minecraft/world/phys/Vec3.scale:(D)Lnet/minecraft/world/phys/Vec3;
+      74: invokevirtual #306                // Method net/minecraft/world/phys/Vec3.subtract:(Lnet/minecraft/world/phys/Vec3;)Lnet/minecraft/world/phys/Vec3;
+      77: areturn
+
+  private static net.minecraft.world.entity.Entity normalizeTarget(net.minecraft.world.entity.Entity);
+    Code:
+       0: aload_0
+       1: instanceof    #454                // class net/neoforged/neoforge/entity/PartEntity
+       4: ifeq          19
+       7: aload_0
+       8: checkcast     #454                // class net/neoforged/neoforge/entity/PartEntity
+      11: astore_1
+      12: aload_1
+      13: invokevirtual #456                // Method net/neoforged/neoforge/entity/PartEntity.getParent:()Lnet/minecraft/world/entity/Entity;
+      16: goto          20
+      19: aload_0
+      20: areturn
+
+  private float getDamage(int, net.minecraft.world.entity.LivingEntity);
+    Code:
+       0: aload_0
+       1: iload_1
+       2: aload_2
+       3: invokevirtual #459                // Method getSpellPower:(ILnet/minecraft/world/entity/Entity;)F
+       6: ldc_w         #463                // float 0.75f
+       9: fmul
+      10: fconst_1
+      11: fadd
+      12: freturn
+
+  private int getPortalCount(int, net.minecraft.world.entity.LivingEntity);
+    Code:
+       0: fconst_0
+       1: aload_0
+       2: iload_1
+       3: aload_2
+       4: invokevirtual #459                // Method getSpellPower:(ILnet/minecraft/world/entity/Entity;)F
+       7: aload_0
+       8: iload_1
+       9: aconst_null
+      10: invokevirtual #459                // Method getSpellPower:(ILnet/minecraft/world/entity/Entity;)F
+      13: fsub
+      14: invokestatic  #464                // Method java/lang/Math.max:(FF)F
+      17: ldc_w         #468                // float 4.0f
+      20: fdiv
+      21: invokestatic  #469                // Method net/minecraft/util/Mth.floor:(F)I
+      24: istore_3
+      25: iconst_5
+      26: iload_1
+      27: iadd
+      28: iload_3
+      29: iadd
+      30: bipush        6
+      32: bipush        16
+      34: invokestatic  #473                // Method net/minecraft/util/Mth.clamp:(III)I
+      37: ireturn
+
+  private int getTotalProjectileCount(int, net.minecraft.world.entity.LivingEntity);
+    Code:
+       0: aload_0
+       1: iload_1
+       2: aload_2
+       3: invokevirtual #235                // Method getPortalCount:(ILnet/minecraft/world/entity/LivingEntity;)I
+       6: iconst_2
+       7: imul
+       8: ireturn
+
+  private int getLaunchInterval(int, net.minecraft.world.entity.LivingEntity);
+    Code:
+       0: aload_0
+       1: iload_1
+       2: aload_2
+       3: invokevirtual #459                // Method getSpellPower:(ILnet/minecraft/world/entity/Entity;)F
+       6: fstore_3
+       7: bipush        7
+       9: fload_3
+      10: ldc_w         #477                // float 12.0f
+      13: fdiv
+      14: invokestatic  #469                // Method net/minecraft/util/Mth.floor:(F)I
+      17: iconst_0
+      18: iconst_3
+      19: invokestatic  #473                // Method net/minecraft/util/Mth.clamp:(III)I
+      22: iadd
+      23: ireturn
+
+  private float getPortalRadius(int, net.minecraft.world.entity.LivingEntity);
+    Code:
+       0: aload_0
+       1: iload_1
+       2: aload_2
+       3: invokevirtual #459                // Method getSpellPower:(ILnet/minecraft/world/entity/Entity;)F
+       6: fstore_3
+       7: ldc_w         #478                // float 6.2f
+      10: iload_1
+      11: iconst_1
+      12: isub
+      13: i2f
+      14: ldc           #183                // float 0.4f
+      16: fmul
+      17: fadd
+      18: fload_3
+      19: ldc_w         #479                // float 0.04f
+      22: fmul
+      23: fadd
+      24: ldc_w         #478                // float 6.2f
+      27: ldc_w         #480                // float 10.5f
+      30: invokestatic  #481                // Method net/minecraft/util/Mth.clamp:(FFF)F
+      33: freturn
+
+  private int getAttackDurationTicks(int, net.minecraft.world.entity.LivingEntity);
+    Code:
+       0: aload_0
+       1: iload_1
+       2: aload_2
+       3: invokevirtual #235                // Method getPortalCount:(ILnet/minecraft/world/entity/LivingEntity;)I
+       6: istore_3
+       7: bipush        18
+       9: iload_3
+      10: iconst_1
+      11: isub
+      12: aload_0
+      13: iload_1
+      14: aload_2
+      15: invokevirtual #238                // Method getLaunchInterval:(ILnet/minecraft/world/entity/LivingEntity;)I
+      18: imul
+      19: iadd
+      20: bipush        40
+      22: iadd
+      23: iconst_1
+      24: iadd
+      25: bipush        30
+      27: iadd
+      28: ireturn
+
+  private static boolean lambda$spawnArmory$0(net.minecraft.world.entity.LivingEntity, net.minecraft.world.entity.Entity);
+    Code:
+       0: aload_1
+       1: invokestatic  #204                // Method normalizeTarget:(Lnet/minecraft/world/entity/Entity;)Lnet/minecraft/world/entity/Entity;
+       4: astore_2
+       5: aload_2
+       6: instanceof    #208                // class net/minecraft/world/entity/LivingEntity
+       9: ifeq          48
+      12: aload_2
+      13: checkcast     #208                // class net/minecraft/world/entity/LivingEntity
+      16: astore_3
+      17: aload_3
+      18: invokevirtual #210                // Method net/minecraft/world/entity/LivingEntity.isAlive:()Z
+      21: ifeq          48
+      24: aload_2
+      25: aload_0
+      26: if_acmpeq     48
+      29: aload_1
+      30: invokestatic  #484                // Method io/redspace/ironsspellbooks/api/util/Utils.canHitWithRaycast:(Lnet/minecraft/world/entity/Entity;)Z
+      33: ifeq          48
+      36: aload_0
+      37: aload_2
+      38: invokestatic  #214                // Method io/redspace/ironsspellbooks/damage/DamageSources.isFriendlyFireBetween:(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/entity/Entity;)Z
+      41: ifne          48
+      44: iconst_1
+      45: goto          49
+      48: iconst_0
+      49: ireturn
+}

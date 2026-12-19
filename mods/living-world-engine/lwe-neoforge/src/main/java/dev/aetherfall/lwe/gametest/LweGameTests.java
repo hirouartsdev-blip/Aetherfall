@@ -141,9 +141,35 @@ public final class LweGameTests {
         WorldData back = WorldData.CODEC.parse(NbtOps.INSTANCE, nbt).getOrThrow();
         var a = WorldData.CODEC.encodeStart(JsonOps.INSTANCE, sim.data()).getOrThrow();
         var b = WorldData.CODEC.encodeStart(JsonOps.INSTANCE, back).getOrThrow();
-        h.assertTrue(a.equals(b), "o NBT alterou os dados");
+        h.assertTrue(a.equals(b), "o NBT alterou os dados: " + firstDiff("", a, b));
         cleanup(h, made.toArray(Persona[]::new));
         h.succeed();
+    }
+
+    /** Primeiro lugar onde dois JSON diferem (para o teste dizer o que o save não guardou igual). */
+    static String firstDiff(String path, com.google.gson.JsonElement a, com.google.gson.JsonElement b) {
+        if (a.equals(b)) return "";
+        if (a.isJsonObject() && b.isJsonObject()) {
+            var oa = a.getAsJsonObject();
+            var ob = b.getAsJsonObject();
+            for (String k : oa.keySet()) {
+                if (!ob.has(k)) return path + "/" + k + " sumiu";
+                String d = firstDiff(path + "/" + k, oa.get(k), ob.get(k));
+                if (!d.isEmpty()) return d;
+            }
+            for (String k : ob.keySet()) if (!oa.has(k)) return path + "/" + k + " apareceu";
+        }
+        if (a.isJsonArray() && b.isJsonArray()) {
+            var la = a.getAsJsonArray();
+            var lb = b.getAsJsonArray();
+            if (la.size() != lb.size()) return path + " tamanho " + la.size() + " → " + lb.size();
+            for (int i = 0; i < la.size(); i++) {
+                String d = firstDiff(path + "[" + i + "]", la.get(i), lb.get(i));
+                if (!d.isEmpty()) return d;
+            }
+        }
+        String sa = a.toString(), sb = b.toString();
+        return path + ": " + sa.substring(0, Math.min(160, sa.length())) + " → " + sb.substring(0, Math.min(160, sb.length()));
     }
 
     /** Regra 22: um save ilegível desliga a simulação e é regravado exatamente como estava. */

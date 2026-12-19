@@ -1,0 +1,349 @@
+Compiled from "WorldTier.java"
+public final class dev.shadowsoffire.apotheosis.tiers.WorldTier extends java.lang.Enum<dev.shadowsoffire.apotheosis.tiers.WorldTier> implements net.minecraft.util.StringRepresentable {
+  public static final dev.shadowsoffire.apotheosis.tiers.WorldTier HAVEN;
+
+  public static final dev.shadowsoffire.apotheosis.tiers.WorldTier FRONTIER;
+
+  public static final dev.shadowsoffire.apotheosis.tiers.WorldTier ASCENT;
+
+  public static final dev.shadowsoffire.apotheosis.tiers.WorldTier SUMMIT;
+
+  public static final dev.shadowsoffire.apotheosis.tiers.WorldTier PINNACLE;
+
+  public static final java.util.function.IntFunction<dev.shadowsoffire.apotheosis.tiers.WorldTier> BY_ID;
+
+  public static final com.mojang.serialization.Codec<dev.shadowsoffire.apotheosis.tiers.WorldTier> CODEC;
+
+  public static final net.minecraft.network.codec.StreamCodec<io.netty.buffer.ByteBuf, dev.shadowsoffire.apotheosis.tiers.WorldTier> STREAM_CODEC;
+
+  private java.lang.String name;
+
+  private static final dev.shadowsoffire.apotheosis.tiers.WorldTier[] $VALUES;
+
+  public static dev.shadowsoffire.apotheosis.tiers.WorldTier[] values();
+    Code:
+       0: getstatic     #19                 // Field $VALUES:[Ldev/shadowsoffire/apotheosis/tiers/WorldTier;
+       3: invokevirtual #23                 // Method "[Ldev/shadowsoffire/apotheosis/tiers/WorldTier;".clone:()Ljava/lang/Object;
+       6: checkcast     #24                 // class "[Ldev/shadowsoffire/apotheosis/tiers/WorldTier;"
+       9: areturn
+
+  public static dev.shadowsoffire.apotheosis.tiers.WorldTier valueOf(java.lang.String);
+    Code:
+       0: ldc           #1                  // class dev/shadowsoffire/apotheosis/tiers/WorldTier
+       2: aload_0
+       3: invokestatic  #28                 // Method java/lang/Enum.valueOf:(Ljava/lang/Class;Ljava/lang/String;)Ljava/lang/Enum;
+       6: checkcast     #1                  // class dev/shadowsoffire/apotheosis/tiers/WorldTier
+       9: areturn
+
+  private dev.shadowsoffire.apotheosis.tiers.WorldTier(java.lang.String);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: iload_2
+       3: invokespecial #34                 // Method java/lang/Enum."<init>":(Ljava/lang/String;I)V
+       6: aload_0
+       7: aload_3
+       8: putfield      #38                 // Field name:Ljava/lang/String;
+      11: return
+
+  public java.lang.String getSerializedName();
+    Code:
+       0: aload_0
+       1: getfield      #38                 // Field name:Ljava/lang/String;
+       4: areturn
+
+  public net.minecraft.network.chat.MutableComponent toComponent();
+    Code:
+       0: ldc           #42                 // String text
+       2: aload_0
+       3: invokevirtual #44                 // Method getSerializedName:()Ljava/lang/String;
+       6: invokedynamic #48,  0             // InvokeDynamic #0:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+      11: iconst_0
+      12: anewarray     #52                 // class java/lang/Object
+      15: invokestatic  #54                 // Method dev/shadowsoffire/apotheosis/Apotheosis.lang:(Ljava/lang/String;Ljava/lang/String;[Ljava/lang/Object;)Lnet/minecraft/network/chat/MutableComponent;
+      18: areturn
+
+  public net.minecraft.resources.ResourceLocation getUnlockAdvancement();
+    Code:
+       0: aload_0
+       1: invokevirtual #60                 // Method ordinal:()I
+       4: tableswitch   { // 0 to 4
+
+                     0: 50
+
+                     1: 56
+
+                     2: 62
+
+                     3: 68
+
+                     4: 74
+               default: 40
+          }
+      40: new           #64                 // class java/lang/MatchException
+      43: dup
+      44: aconst_null
+      45: aconst_null
+      46: invokespecial #66                 // Method java/lang/MatchException."<init>":(Ljava/lang/String;Ljava/lang/Throwable;)V
+      49: athrow
+      50: getstatic     #69                 // Field dev/shadowsoffire/apotheosis/Apoth$Advancements.WORLD_TIER_HAVEN:Lnet/minecraft/resources/ResourceLocation;
+      53: goto          77
+      56: getstatic     #75                 // Field dev/shadowsoffire/apotheosis/Apoth$Advancements.WORLD_TIER_FRONTIER:Lnet/minecraft/resources/ResourceLocation;
+      59: goto          77
+      62: getstatic     #78                 // Field dev/shadowsoffire/apotheosis/Apoth$Advancements.WORLD_TIER_ASCENT:Lnet/minecraft/resources/ResourceLocation;
+      65: goto          77
+      68: getstatic     #81                 // Field dev/shadowsoffire/apotheosis/Apoth$Advancements.WORLD_TIER_SUMMIT:Lnet/minecraft/resources/ResourceLocation;
+      71: goto          77
+      74: getstatic     #84                 // Field dev/shadowsoffire/apotheosis/Apoth$Advancements.WORLD_TIER_PINNACLE:Lnet/minecraft/resources/ResourceLocation;
+      77: areturn
+
+  public static dev.shadowsoffire.apotheosis.tiers.WorldTier getTier(net.minecraft.world.entity.player.Player);
+    Code:
+       0: aload_0
+       1: instanceof    #87                 // class net/neoforged/neoforge/common/util/FakePlayer
+       4: ifeq          52
+       7: aload_0
+       8: checkcast     #87                 // class net/neoforged/neoforge/common/util/FakePlayer
+      11: astore_1
+      12: aload_1
+      13: invokevirtual #89                 // Method net/neoforged/neoforge/common/util/FakePlayer.getServer:()Lnet/minecraft/server/MinecraftServer;
+      16: astore_2
+      17: aload_2
+      18: invokevirtual #93                 // Method net/minecraft/server/MinecraftServer.getPlayerList:()Lnet/minecraft/server/players/PlayerList;
+      21: aload_1
+      22: invokevirtual #99                 // Method net/neoforged/neoforge/common/util/FakePlayer.getUUID:()Ljava/util/UUID;
+      25: invokevirtual #103                // Method net/minecraft/server/players/PlayerList.getPlayer:(Ljava/util/UUID;)Lnet/minecraft/server/level/ServerPlayer;
+      28: astore_3
+      29: aload_3
+      30: ifnull        52
+      33: aload_3
+      34: invokestatic  #109                // Method getTier:(Lnet/minecraft/world/entity/player/Player;)Ldev/shadowsoffire/apotheosis/tiers/WorldTier;
+      37: astore        4
+      39: aload_1
+      40: getstatic     #113                // Field dev/shadowsoffire/apotheosis/Apoth$Attachments.WORLD_TIER:Lnet/neoforged/neoforge/attachment/AttachmentType;
+      43: aload         4
+      45: invokevirtual #119                // Method net/neoforged/neoforge/common/util/FakePlayer.setData:(Lnet/neoforged/neoforge/attachment/AttachmentType;Ljava/lang/Object;)Ljava/lang/Object;
+      48: pop
+      49: aload         4
+      51: areturn
+      52: aload_0
+      53: getstatic     #113                // Field dev/shadowsoffire/apotheosis/Apoth$Attachments.WORLD_TIER:Lnet/neoforged/neoforge/attachment/AttachmentType;
+      56: invokevirtual #123                // Method net/minecraft/world/entity/player/Player.getData:(Lnet/neoforged/neoforge/attachment/AttachmentType;)Ljava/lang/Object;
+      59: checkcast     #1                  // class dev/shadowsoffire/apotheosis/tiers/WorldTier
+      62: areturn
+
+  public static void setTier(net.minecraft.world.entity.player.Player, dev.shadowsoffire.apotheosis.tiers.WorldTier);
+    Code:
+       0: aload_0
+       1: getstatic     #113                // Field dev/shadowsoffire/apotheosis/Apoth$Attachments.WORLD_TIER:Lnet/neoforged/neoforge/attachment/AttachmentType;
+       4: invokevirtual #123                // Method net/minecraft/world/entity/player/Player.getData:(Lnet/neoforged/neoforge/attachment/AttachmentType;)Ljava/lang/Object;
+       7: checkcast     #1                  // class dev/shadowsoffire/apotheosis/tiers/WorldTier
+      10: astore_2
+      11: aload_2
+      12: aload_1
+      13: if_acmpne     24
+      16: aload_0
+      17: invokestatic  #129                // Method isTutorialActive:(Lnet/minecraft/world/entity/player/Player;)Z
+      20: ifne          24
+      23: return
+      24: aload_0
+      25: getstatic     #113                // Field dev/shadowsoffire/apotheosis/Apoth$Attachments.WORLD_TIER:Lnet/neoforged/neoforge/attachment/AttachmentType;
+      28: aload_1
+      29: invokevirtual #133                // Method net/minecraft/world/entity/player/Player.setData:(Lnet/neoforged/neoforge/attachment/AttachmentType;Ljava/lang/Object;)Ljava/lang/Object;
+      32: pop
+      33: aload_0
+      34: instanceof    #134                // class net/minecraft/server/level/ServerPlayer
+      37: ifeq          188
+      40: aload_0
+      41: checkcast     #134                // class net/minecraft/server/level/ServerPlayer
+      44: astore_3
+      45: aload_3
+      46: new           #136                // class dev/shadowsoffire/apotheosis/net/WorldTierPayload
+      49: dup
+      50: aload_1
+      51: invokespecial #138                // Method dev/shadowsoffire/apotheosis/net/WorldTierPayload."<init>":(Ldev/shadowsoffire/apotheosis/tiers/WorldTier;)V
+      54: iconst_0
+      55: anewarray     #141                // class net/minecraft/network/protocol/common/custom/CustomPacketPayload
+      58: invokestatic  #143                // Method net/neoforged/neoforge/network/PacketDistributor.sendToPlayer:(Lnet/minecraft/server/level/ServerPlayer;Lnet/minecraft/network/protocol/common/custom/CustomPacketPayload;[Lnet/minecraft/network/protocol/common/custom/CustomPacketPayload;)V
+      61: aload_2
+      62: getstatic     #149                // Field dev/shadowsoffire/apotheosis/tiers/augments/TierAugment$Target.PLAYERS:Ldev/shadowsoffire/apotheosis/tiers/augments/TierAugment$Target;
+      65: invokestatic  #155                // Method dev/shadowsoffire/apotheosis/tiers/augments/TierAugmentRegistry.getAugments:(Ldev/shadowsoffire/apotheosis/tiers/WorldTier;Ldev/shadowsoffire/apotheosis/tiers/augments/TierAugment$Target;)Ljava/util/List;
+      68: invokeinterface #161,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+      73: astore        4
+      75: aload         4
+      77: invokeinterface #167,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+      82: ifeq          115
+      85: aload         4
+      87: invokeinterface #173,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      92: checkcast     #176                // class dev/shadowsoffire/apotheosis/tiers/augments/TierAugment
+      95: astore        5
+      97: aload         5
+      99: aload_3
+     100: invokevirtual #178                // Method net/minecraft/server/level/ServerPlayer.level:()Lnet/minecraft/world/level/Level;
+     103: checkcast     #182                // class net/minecraft/server/level/ServerLevel
+     106: aload_0
+     107: invokeinterface #184,  3          // InterfaceMethod dev/shadowsoffire/apotheosis/tiers/augments/TierAugment.remove:(Lnet/minecraft/world/level/ServerLevelAccessor;Lnet/minecraft/world/entity/LivingEntity;)V
+     112: goto          75
+     115: aload_1
+     116: getstatic     #149                // Field dev/shadowsoffire/apotheosis/tiers/augments/TierAugment$Target.PLAYERS:Ldev/shadowsoffire/apotheosis/tiers/augments/TierAugment$Target;
+     119: invokestatic  #155                // Method dev/shadowsoffire/apotheosis/tiers/augments/TierAugmentRegistry.getAugments:(Ldev/shadowsoffire/apotheosis/tiers/WorldTier;Ldev/shadowsoffire/apotheosis/tiers/augments/TierAugment$Target;)Ljava/util/List;
+     122: invokeinterface #161,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+     127: astore        4
+     129: aload         4
+     131: invokeinterface #167,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+     136: ifeq          169
+     139: aload         4
+     141: invokeinterface #173,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+     146: checkcast     #176                // class dev/shadowsoffire/apotheosis/tiers/augments/TierAugment
+     149: astore        5
+     151: aload         5
+     153: aload_3
+     154: invokevirtual #178                // Method net/minecraft/server/level/ServerPlayer.level:()Lnet/minecraft/world/level/Level;
+     157: checkcast     #182                // class net/minecraft/server/level/ServerLevel
+     160: aload_0
+     161: invokeinterface #188,  3          // InterfaceMethod dev/shadowsoffire/apotheosis/tiers/augments/TierAugment.apply:(Lnet/minecraft/world/level/ServerLevelAccessor;Lnet/minecraft/world/entity/LivingEntity;)V
+     166: goto          129
+     169: aload_0
+     170: getstatic     #191                // Field dev/shadowsoffire/apotheosis/Apoth$Attachments.TIER_AUGMENTS_APPLIED:Lnet/neoforged/neoforge/attachment/AttachmentType;
+     173: iconst_1
+     174: invokestatic  #194                // Method java/lang/Boolean.valueOf:(Z)Ljava/lang/Boolean;
+     177: invokevirtual #133                // Method net/minecraft/world/entity/player/Player.setData:(Lnet/neoforged/neoforge/attachment/AttachmentType;Ljava/lang/Object;)Ljava/lang/Object;
+     180: pop
+     181: aload_0
+     182: getstatic     #199                // Field dev/shadowsoffire/apotheosis/Apoth$Stats.WORLD_TIERS_ACTIVATED:Lnet/minecraft/resources/ResourceLocation;
+     185: invokevirtual #204                // Method net/minecraft/world/entity/player/Player.awardStat:(Lnet/minecraft/resources/ResourceLocation;)V
+     188: return
+
+  public static boolean isUnlocked(net.minecraft.world.entity.player.Player, dev.shadowsoffire.apotheosis.tiers.WorldTier);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: invokevirtual #208                // Method getUnlockAdvancement:()Lnet/minecraft/resources/ResourceLocation;
+       5: invokestatic  #212                // Method dev/shadowsoffire/apotheosis/util/ApothMiscUtil.hasAdvancement:(Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/resources/ResourceLocation;)Z
+       8: ireturn
+
+  public static boolean isTutorialActive(net.minecraft.world.entity.player.Player);
+    Code:
+       0: getstatic     #218                // Field net/neoforged/fml/loading/FMLEnvironment.dist:Lnet/neoforged/api/distmarker/Dist;
+       3: invokevirtual #224                // Method net/neoforged/api/distmarker/Dist.isClient:()Z
+       6: ifeq          24
+       9: aload_0
+      10: invokevirtual #229                // Method net/minecraft/world/entity/player/Player.level:()Lnet/minecraft/world/level/Level;
+      13: getfield      #230                // Field net/minecraft/world/level/Level.isClientSide:Z
+      16: ifeq          24
+      19: aload_0
+      20: invokestatic  #236                // Method dev/shadowsoffire/apotheosis/tiers/WorldTier$ClientAccess.isTutorialActive:(Lnet/minecraft/world/entity/player/Player;)Z
+      23: ireturn
+      24: aload_0
+      25: invokestatic  #109                // Method getTier:(Lnet/minecraft/world/entity/player/Player;)Ldev/shadowsoffire/apotheosis/tiers/WorldTier;
+      28: getstatic     #3                  // Field HAVEN:Ldev/shadowsoffire/apotheosis/tiers/WorldTier;
+      31: if_acmpne     60
+      34: aload_0
+      35: checkcast     #134                // class net/minecraft/server/level/ServerPlayer
+      38: invokevirtual #239                // Method net/minecraft/server/level/ServerPlayer.getStats:()Lnet/minecraft/stats/ServerStatsCounter;
+      41: getstatic     #243                // Field net/minecraft/stats/Stats.CUSTOM:Lnet/minecraft/stats/StatType;
+      44: getstatic     #199                // Field dev/shadowsoffire/apotheosis/Apoth$Stats.WORLD_TIERS_ACTIVATED:Lnet/minecraft/resources/ResourceLocation;
+      47: invokevirtual #249                // Method net/minecraft/stats/StatType.get:(Ljava/lang/Object;)Lnet/minecraft/stats/Stat;
+      50: invokevirtual #255                // Method net/minecraft/stats/ServerStatsCounter.getValue:(Lnet/minecraft/stats/Stat;)I
+      53: ifne          60
+      56: iconst_1
+      57: goto          61
+      60: iconst_0
+      61: ireturn
+
+  public static <T> com.mojang.serialization.MapCodec<java.util.Map<dev.shadowsoffire.apotheosis.tiers.WorldTier, T>> mapCodec(com.mojang.serialization.Codec<T>);
+    Code:
+       0: getstatic     #261                // Field CODEC:Lcom/mojang/serialization/Codec;
+       3: aload_0
+       4: invokedynamic #265,  0            // InvokeDynamic #1:get:()Ljava/util/function/Supplier;
+       9: invokestatic  #268                // InterfaceMethod com/mojang/serialization/Keyable.forStrings:(Ljava/util/function/Supplier;)Lcom/mojang/serialization/Keyable;
+      12: invokestatic  #274                // InterfaceMethod com/mojang/serialization/Codec.simpleMap:(Lcom/mojang/serialization/Codec;Lcom/mojang/serialization/Codec;Lcom/mojang/serialization/Keyable;)Lcom/mojang/serialization/codecs/SimpleMapCodec;
+      15: areturn
+
+  private static java.util.stream.Stream lambda$mapCodec$0();
+    Code:
+       0: invokestatic  #280                // Method values:()[Ldev/shadowsoffire/apotheosis/tiers/WorldTier;
+       3: invokestatic  #284                // Method java/util/Arrays.stream:([Ljava/lang/Object;)Ljava/util/stream/Stream;
+       6: invokedynamic #290,  0            // InvokeDynamic #2:apply:()Ljava/util/function/Function;
+      11: invokeinterface #293,  2          // InterfaceMethod java/util/stream/Stream.map:(Ljava/util/function/Function;)Ljava/util/stream/Stream;
+      16: areturn
+
+  private static dev.shadowsoffire.apotheosis.tiers.WorldTier[] $values();
+    Code:
+       0: iconst_5
+       1: anewarray     #1                  // class dev/shadowsoffire/apotheosis/tiers/WorldTier
+       4: dup
+       5: iconst_0
+       6: getstatic     #3                  // Field HAVEN:Ldev/shadowsoffire/apotheosis/tiers/WorldTier;
+       9: aastore
+      10: dup
+      11: iconst_1
+      12: getstatic     #7                  // Field FRONTIER:Ldev/shadowsoffire/apotheosis/tiers/WorldTier;
+      15: aastore
+      16: dup
+      17: iconst_2
+      18: getstatic     #10                 // Field ASCENT:Ldev/shadowsoffire/apotheosis/tiers/WorldTier;
+      21: aastore
+      22: dup
+      23: iconst_3
+      24: getstatic     #13                 // Field SUMMIT:Ldev/shadowsoffire/apotheosis/tiers/WorldTier;
+      27: aastore
+      28: dup
+      29: iconst_4
+      30: getstatic     #16                 // Field PINNACLE:Ldev/shadowsoffire/apotheosis/tiers/WorldTier;
+      33: aastore
+      34: areturn
+
+  static {};
+    Code:
+       0: new           #1                  // class dev/shadowsoffire/apotheosis/tiers/WorldTier
+       3: dup
+       4: ldc_w         #299                // String HAVEN
+       7: iconst_0
+       8: ldc_w         #300                // String haven
+      11: invokespecial #302                // Method "<init>":(Ljava/lang/String;ILjava/lang/String;)V
+      14: putstatic     #3                  // Field HAVEN:Ldev/shadowsoffire/apotheosis/tiers/WorldTier;
+      17: new           #1                  // class dev/shadowsoffire/apotheosis/tiers/WorldTier
+      20: dup
+      21: ldc_w         #305                // String FRONTIER
+      24: iconst_1
+      25: ldc_w         #306                // String frontier
+      28: invokespecial #302                // Method "<init>":(Ljava/lang/String;ILjava/lang/String;)V
+      31: putstatic     #7                  // Field FRONTIER:Ldev/shadowsoffire/apotheosis/tiers/WorldTier;
+      34: new           #1                  // class dev/shadowsoffire/apotheosis/tiers/WorldTier
+      37: dup
+      38: ldc_w         #308                // String ASCENT
+      41: iconst_2
+      42: ldc_w         #309                // String ascent
+      45: invokespecial #302                // Method "<init>":(Ljava/lang/String;ILjava/lang/String;)V
+      48: putstatic     #10                 // Field ASCENT:Ldev/shadowsoffire/apotheosis/tiers/WorldTier;
+      51: new           #1                  // class dev/shadowsoffire/apotheosis/tiers/WorldTier
+      54: dup
+      55: ldc_w         #311                // String SUMMIT
+      58: iconst_3
+      59: ldc_w         #312                // String summit
+      62: invokespecial #302                // Method "<init>":(Ljava/lang/String;ILjava/lang/String;)V
+      65: putstatic     #13                 // Field SUMMIT:Ldev/shadowsoffire/apotheosis/tiers/WorldTier;
+      68: new           #1                  // class dev/shadowsoffire/apotheosis/tiers/WorldTier
+      71: dup
+      72: ldc_w         #314                // String PINNACLE
+      75: iconst_4
+      76: ldc_w         #315                // String pinnacle
+      79: invokespecial #302                // Method "<init>":(Ljava/lang/String;ILjava/lang/String;)V
+      82: putstatic     #16                 // Field PINNACLE:Ldev/shadowsoffire/apotheosis/tiers/WorldTier;
+      85: invokestatic  #317                // Method $values:()[Ldev/shadowsoffire/apotheosis/tiers/WorldTier;
+      88: putstatic     #19                 // Field $VALUES:[Ldev/shadowsoffire/apotheosis/tiers/WorldTier;
+      91: invokedynamic #320,  0            // InvokeDynamic #3:applyAsInt:()Ljava/util/function/ToIntFunction;
+      96: invokestatic  #280                // Method values:()[Ldev/shadowsoffire/apotheosis/tiers/WorldTier;
+      99: getstatic     #324                // Field net/minecraft/util/ByIdMap$OutOfBoundsStrategy.ZERO:Lnet/minecraft/util/ByIdMap$OutOfBoundsStrategy;
+     102: invokestatic  #330                // Method net/minecraft/util/ByIdMap.continuous:(Ljava/util/function/ToIntFunction;[Ljava/lang/Object;Lnet/minecraft/util/ByIdMap$OutOfBoundsStrategy;)Ljava/util/function/IntFunction;
+     105: putstatic     #336                // Field BY_ID:Ljava/util/function/IntFunction;
+     108: invokedynamic #340,  0            // InvokeDynamic #4:get:()Ljava/util/function/Supplier;
+     113: invokestatic  #341                // InterfaceMethod net/minecraft/util/StringRepresentable.fromValues:(Ljava/util/function/Supplier;)Lcom/mojang/serialization/Codec;
+     116: putstatic     #261                // Field CODEC:Lcom/mojang/serialization/Codec;
+     119: getstatic     #336                // Field BY_ID:Ljava/util/function/IntFunction;
+     122: invokedynamic #320,  0            // InvokeDynamic #3:applyAsInt:()Ljava/util/function/ToIntFunction;
+     127: invokestatic  #347                // InterfaceMethod net/minecraft/network/codec/ByteBufCodecs.idMapper:(Ljava/util/function/IntFunction;Ljava/util/function/ToIntFunction;)Lnet/minecraft/network/codec/StreamCodec;
+     130: putstatic     #353                // Field STREAM_CODEC:Lnet/minecraft/network/codec/StreamCodec;
+     133: return
+}

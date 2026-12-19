@@ -17,6 +17,8 @@ neoForge {
             client()
             gameDirectory = project.file(project.findProperty('lweClientDir') ?: 'run-client')
             programArguments.addAll '--username', (project.findProperty('lweUser') ?: 'Tester'), '--width', '1280', '--height', '720'
+            // Memória do cliente de teste (o pack inteiro precisa de mais): -PlweXmx=6G
+            if (project.hasProperty('lweXmx')) jvmArguments.add('-Xmx' + project.property('lweXmx'))
             // Teste multiplayer (ferramenta de desenvolvimento): -PlweJoin=host:porta
             if (project.hasProperty('lweJoin')) {
                 programArguments.addAll '--quickPlayMultiplayer', project.property('lweJoin')
@@ -36,6 +38,46 @@ neoForge {
         gameTestServerMagic {
             type = 'gameTestServer'
             gameDirectory = project.file('run-magic')
+            systemProperty 'neoforge.enabledGameTestNamespaces', mod_id
+        }
+        // Os mesmos GameTests com o Ice and Fire instalado (dragões): ./gradlew :lwe-neoforge:runGameTestServerIaf -PlweModsDir=<pasta>
+        // A pasta precisa ter os jars do pack (IceAndFireCE, uranus, jupiter, architectury), baixados com
+        // docs/living-world-engine/ferramentas/baixar_mods_do_pack.py. Nada disso vai no jar do mod.
+        gameTestServerIaf {
+            type = 'gameTestServer'
+            gameDirectory = project.file('run-iaf')
+            systemProperty 'neoforge.enabledGameTestNamespaces', 'livingworld_iaf'
+        }
+        // GameTests com o Simply Swords (combate tático). Os jars vão em run-swords/mods (não estão no Maven):
+        // python3 -I docs/living-world-engine/ferramentas/baixar_mods_do_pack.py <repo>/mods/living-world-engine/lwe-neoforge/run-swords/mods <nome>
+        // para simplyswords, architectury, fzzy_config e kotlinforforge. ./gradlew :lwe-neoforge:runGameTestServerSwords
+        gameTestServerSwords {
+            type = 'gameTestServer'
+            gameDirectory = project.file('run-swords')
+            systemProperty 'neoforge.enabledGameTestNamespaces', mod_id
+        }
+        // Barreira Arcana do dono (arcane-ward 0.4.0 do pack) com o Iron's: ./gradlew :lwe-neoforge:runGameTestServerWard -PlweModsDir=<pasta>
+        gameTestServerWard {
+            type = 'gameTestServer'
+            gameDirectory = project.file('run-ward')
+            systemProperty 'neoforge.enabledGameTestNamespaces', 'livingworld_ward'
+        }
+        // Golem da Natureza (Aether Golems do dono) com Iron's e Sable: ./gradlew :lwe-neoforge:runGameTestServerGolem -PlweModsDir=<pasta>
+        gameTestServerGolem {
+            type = 'gameTestServer'
+            gameDirectory = project.file('run-golem')
+            systemProperty 'neoforge.enabledGameTestNamespaces', 'livingworld_golem'
+        }
+        // Dragão contra nave: Ice and Fire + Create Aeronautics/Sable. ./gradlew :lwe-neoforge:runGameTestServerDragonShip -PlweModsDir=<pasta>
+        gameTestServerDragonShip {
+            type = 'gameTestServer'
+            gameDirectory = project.file('run-dragonship')
+            systemProperty 'neoforge.enabledGameTestNamespaces', 'livingworld_dragonship'
+        }
+        // Música com o Immersive Melodies 0.8.0 do pack (instrumentos de verdade): ./gradlew :lwe-neoforge:runGameTestServerMelodies
+        gameTestServerMelodies {
+            type = 'gameTestServer'
+            gameDirectory = project.file('run-melodies')
             systemProperty 'neoforge.enabledGameTestNamespaces', mod_id
         }
         configureEach {
@@ -74,7 +116,19 @@ dependencies {
     compatJars 'maven.modrinth:irons-spells-n-spellbooks:slKLosTb'
     compatJars 'maven.modrinth:irons-lib:26w23ufT'
     compatJars 'maven.modrinth:curios:8lywiRts'
+    // Naves no papel desenhadas de longe: API de render do Distant Horizons 3.3.x (LGPL; o pack usa 3.3.4-cubic).
+    compatJars 'maven.modrinth:distanthorizons:9w34y8ai'
+    // Combate tático: Simply Swords 1.70.2 (a versão do Aetherfall). Só a API pública (armas e habilidades em NPCs).
+    compatJars 'maven.modrinth:bK3Ubu9p:nS0Yahr5'
 }
+// Mods do teste da música: Immersive Melodies 0.8.0+1.21.1 (a versão do Aetherfall; só na pasta run-melodies, nunca no jar).
+configurations { melodyMods { transitive = false } }
+dependencies { melodyMods 'maven.modrinth:TaSmHw8V:RLpigSXC' }
+var syncMelodyMods = tasks.register('syncMelodyMods', Sync) {
+    from(configurations.melodyMods)
+    into project.file('run-melodies/mods')
+}
+tasks.matching { it.name == 'runGameTestServerMelodies' }.configureEach { dependsOn syncMelodyMods }
 // Mods do teste dos magos (só na pasta run-magic, nunca no jar do mod).
 configurations { magicMods { transitive = false } }
 dependencies {
@@ -88,6 +142,34 @@ var syncMagicMods = tasks.register('syncMagicMods', Sync) {
     into project.file('run-magic/mods')
 }
 tasks.matching { it.name == 'runGameTestServerMagic' }.configureEach { dependsOn syncMagicMods }
+var syncIafMods = tasks.register('syncIafMods', Sync) {
+    from(fileTree(project.findProperty('lweModsDir') ?: 'run-iaf/none') {
+        include 'IceAndFireCE-*.jar', 'uranus-*.jar', 'jupiter-*.jar', 'architectury-*.jar'
+    })
+    into project.file('run-iaf/mods')
+}
+tasks.matching { it.name == 'runGameTestServerIaf' }.configureEach { dependsOn syncIafMods }
+var syncWardMods = tasks.register('syncWardMods', Sync) {
+    from(configurations.magicMods)
+    from(fileTree(project.findProperty('lweModsDir') ?: 'run-ward/none') { include 'arcane-ward-*.jar' })
+    into project.file('run-ward/mods')
+}
+tasks.matching { it.name == 'runGameTestServerWard' }.configureEach { dependsOn syncWardMods }
+var syncGolemMods = tasks.register('syncGolemMods', Sync) {
+    from(configurations.magicMods)
+    from(configurations.compatJars) { include 'sable-*.jar' }
+    from(fileTree(project.findProperty('lweModsDir') ?: 'run-golem/none') { include 'aethergolems-*.jar' })
+    into project.file('run-golem/mods')
+}
+tasks.matching { it.name == 'runGameTestServerGolem' }.configureEach { dependsOn syncGolemMods }
+var syncDragonShipMods = tasks.register('syncDragonShipMods', Sync) {
+    from(configurations.compatJars) { include 'create-*.jar', 'create-aeronautics-*.jar', 'sable-*.jar' }
+    from(fileTree(project.findProperty('lweModsDir') ?: 'run-dragonship/none') {
+        include 'IceAndFireCE-*.jar', 'uranus-*.jar', 'jupiter-*.jar', 'architectury-*.jar'
+    })
+    into project.file('run-dragonship/mods')
+}
+tasks.matching { it.name == 'runGameTestServerDragonShip' }.configureEach { dependsOn syncDragonShipMods }
 // Aeronautics, Simulated e o "companion" do Sable vêm dentro de outros jars (jar-in-jar): tira para fora.
 var extractCompatJars = tasks.register('extractCompatJars', Sync) {
     from(configurations.compatJars)

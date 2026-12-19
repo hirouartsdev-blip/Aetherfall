@@ -1,0 +1,55 @@
+#Enable accumulated physical impact reactions for players.
+#Manual ragdolls and mob ragdolls are preserved.
+enabled = true
+#Allow automatic impact reactions for creative players.
+affectCreative = false
+
+[impact]
+	#Impact points needed to ragdoll. Only confirmed physical damage adds points.
+	# Default: 16.0
+	# Range: 0.1 ~ 10000.0
+	capacity = 16.0
+	#Impact points per point of actual physical damage.
+	# Default: 1.0
+	# Range: 0.01 ~ 100.0
+	damageMultiplier = 1.0
+	#A single physical hit dealing at least this damage causes an immediate ragdoll.
+	# Default: 12.0
+	# Range: 0.1 ~ 10000.0
+	immediateDamage = 12.0
+	#A fall this high causes an immediate ragdoll when it actually deals fall damage.
+	# Default: 10.0
+	# Range: 3.0 ~ 1000.0
+	instantFallDistance = 10.0
+	#Maximum launch speed in metres per second.
+	# Default: 24.0
+	# Range: 1.0 ~ 128.0
+	maxLaunchSpeed = 24.0
+
+[decay]
+	#Ticks without another physical hit before accumulated impact starts draining.
+	# Default: 20
+	# Range: 0 ~ 1200
+	delayTicks = 20
+	#Impact points removed each second after the delay.
+	# Default: 8.0
+	# Range: 0.1 ~ 10000.0
+	pointsPerSecond = 8.0
+
+[recovery]
+	#Minimum ragdoll time before recovery when movement has slowed.
+	# Default: 20
+	# Range: 1 ~ 1200
+	minimumTicks = 20
+	#Maximum duration for a ragdoll caused by this addon.
+	# Default: 60
+	# Range: 1 ~ 2400
+	maximumTicks = 60
+	#Recover after the minimum time once speed falls below this value in metres per second.
+	# Default: 1.5
+	# Range: 0.0 ~ 32.0
+	releaseSpeed = 1.5
+	#Ticks after getting up during which automatic impact reactions are suppressed.
+	# Default: 30
+	# Range: 0 ~ 1200
+	graceTicks = 30

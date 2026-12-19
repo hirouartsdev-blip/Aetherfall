@@ -1,0 +1,132 @@
+Compiled from "StructureMapManager.java"
+public class com.craisinlord.integrated_api.misc.maptrades.StructureMapManager extends net.minecraft.server.packs.resources.SimpleJsonResourceReloadListener {
+  private static final com.google.gson.Gson GSON;
+
+  public static final com.craisinlord.integrated_api.misc.maptrades.StructureMapManager STRUCTURE_MAP_MANAGER;
+
+  public java.util.Map<java.lang.String, java.util.List<com.craisinlord.integrated_api.misc.maptrades.VillagerMapObj>> VILLAGER_MAP_TRADES;
+
+  public java.util.Map<com.craisinlord.integrated_api.misc.maptrades.WanderingTraderMapObj$TRADE_TYPE, java.util.List<com.craisinlord.integrated_api.misc.maptrades.WanderingTraderMapObj>> WANDERING_TRADER_MAP_TRADES;
+
+  public com.craisinlord.integrated_api.misc.maptrades.StructureMapManager();
+    Code:
+       0: aload_0
+       1: getstatic     #33                 // Field GSON:Lcom/google/gson/Gson;
+       4: ldc           #35                 // String integrated_structure_map_trades
+       6: invokespecial #38                 // Method net/minecraft/server/packs/resources/SimpleJsonResourceReloadListener."<init>":(Lcom/google/gson/Gson;Ljava/lang/String;)V
+       9: aload_0
+      10: new           #40                 // class java/util/HashMap
+      13: dup
+      14: invokespecial #42                 // Method java/util/HashMap."<init>":()V
+      17: putfield      #44                 // Field VILLAGER_MAP_TRADES:Ljava/util/Map;
+      20: aload_0
+      21: new           #40                 // class java/util/HashMap
+      24: dup
+      25: invokespecial #42                 // Method java/util/HashMap."<init>":()V
+      28: putfield      #46                 // Field WANDERING_TRADER_MAP_TRADES:Ljava/util/Map;
+      31: return
+
+  protected void apply(java.util.Map<net.minecraft.resources.ResourceLocation, com.google.gson.JsonElement>, net.minecraft.server.packs.resources.ResourceManager, net.minecraft.util.profiling.ProfilerFiller);
+    Code:
+       0: invokestatic  #57                 // Method com/google/common/collect/ImmutableMap.builder:()Lcom/google/common/collect/ImmutableMap$Builder;
+       3: astore        4
+       5: invokestatic  #57                 // Method com/google/common/collect/ImmutableMap.builder:()Lcom/google/common/collect/ImmutableMap$Builder;
+       8: astore        5
+      10: aload_1
+      11: aload         4
+      13: aload         5
+      15: invokedynamic #77,  0             // InvokeDynamic #0:accept:(Lcom/google/common/collect/ImmutableMap$Builder;Lcom/google/common/collect/ImmutableMap$Builder;)Ljava/util/function/BiConsumer;
+      20: invokeinterface #83,  2           // InterfaceMethod java/util/Map.forEach:(Ljava/util/function/BiConsumer;)V
+      25: aload_0
+      26: aload         4
+      28: invokevirtual #87                 // Method com/google/common/collect/ImmutableMap$Builder.build:()Lcom/google/common/collect/ImmutableMap;
+      31: putfield      #44                 // Field VILLAGER_MAP_TRADES:Ljava/util/Map;
+      34: aload_0
+      35: aload         5
+      37: invokevirtual #87                 // Method com/google/common/collect/ImmutableMap$Builder.build:()Lcom/google/common/collect/ImmutableMap;
+      40: putfield      #46                 // Field WANDERING_TRADER_MAP_TRADES:Ljava/util/Map;
+      43: return
+
+  protected void apply(java.lang.Object, net.minecraft.server.packs.resources.ResourceManager, net.minecraft.util.profiling.ProfilerFiller);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: checkcast     #79                 // class java/util/Map
+       5: aload_2
+       6: aload_3
+       7: invokevirtual #98                 // Method apply:(Ljava/util/Map;Lnet/minecraft/server/packs/resources/ResourceManager;Lnet/minecraft/util/profiling/ProfilerFiller;)V
+      10: return
+
+  protected java.lang.Object prepare(net.minecraft.server.packs.resources.ResourceManager, net.minecraft.util.profiling.ProfilerFiller);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: aload_2
+       3: invokespecial #103                // Method net/minecraft/server/packs/resources/SimpleJsonResourceReloadListener.prepare:(Lnet/minecraft/server/packs/resources/ResourceManager;Lnet/minecraft/util/profiling/ProfilerFiller;)Ljava/util/Map;
+       6: areturn
+
+  private static void lambda$apply$0(com.google.common.collect.ImmutableMap$Builder, com.google.common.collect.ImmutableMap$Builder, net.minecraft.resources.ResourceLocation, com.google.gson.JsonElement);
+    Code:
+       0: getstatic     #33                 // Field GSON:Lcom/google/gson/Gson;
+       3: aload_3
+       4: ldc           #109                // class com/craisinlord/integrated_api/misc/maptrades/StructureMapCollectionObj
+       6: invokevirtual #115                // Method com/google/gson/Gson.fromJson:(Lcom/google/gson/JsonElement;Ljava/lang/Class;)Ljava/lang/Object;
+       9: checkcast     #109                // class com/craisinlord/integrated_api/misc/maptrades/StructureMapCollectionObj
+      12: astore        4
+      14: aload_0
+      15: aload         4
+      17: getfield      #118                // Field com/craisinlord/integrated_api/misc/maptrades/StructureMapCollectionObj.villagerMaps:Ljava/util/Map;
+      20: invokevirtual #122                // Method com/google/common/collect/ImmutableMap$Builder.putAll:(Ljava/util/Map;)Lcom/google/common/collect/ImmutableMap$Builder;
+      23: pop
+      24: aload_1
+      25: aload         4
+      27: getfield      #125                // Field com/craisinlord/integrated_api/misc/maptrades/StructureMapCollectionObj.wanderingTraderMap:Ljava/util/Map;
+      30: invokevirtual #122                // Method com/google/common/collect/ImmutableMap$Builder.putAll:(Ljava/util/Map;)Lcom/google/common/collect/ImmutableMap$Builder;
+      33: pop
+      34: goto          52
+      37: astore        4
+      39: getstatic     #131                // Field com/craisinlord/integrated_api/IntegratedAPI.LOGGER:Lorg/apache/logging/log4j/Logger;
+      42: ldc           #133                // String Integrated API Error: Couldn\'t parse structure map file {}
+      44: aload_2
+      45: aload         4
+      47: invokeinterface #139,  4          // InterfaceMethod org/apache/logging/log4j/Logger.error:(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)V
+      52: return
+    Exception table:
+       from    to  target type
+           0    34    37   Class java/lang/Exception
+
+  static {};
+    Code:
+       0: new           #150                // class com/google/gson/GsonBuilder
+       3: dup
+       4: invokespecial #151                // Method com/google/gson/GsonBuilder."<init>":()V
+       7: invokevirtual #155                // Method com/google/gson/GsonBuilder.setPrettyPrinting:()Lcom/google/gson/GsonBuilder;
+      10: invokevirtual #158                // Method com/google/gson/GsonBuilder.setLenient:()Lcom/google/gson/GsonBuilder;
+      13: invokevirtual #161                // Method com/google/gson/GsonBuilder.disableHtmlEscaping:()Lcom/google/gson/GsonBuilder;
+      16: invokevirtual #164                // Method com/google/gson/GsonBuilder.excludeFieldsWithoutExposeAnnotation:()Lcom/google/gson/GsonBuilder;
+      19: invokevirtual #168                // Method com/google/gson/GsonBuilder.create:()Lcom/google/gson/Gson;
+      22: putstatic     #33                 // Field GSON:Lcom/google/gson/Gson;
+      25: new           #2                  // class com/craisinlord/integrated_api/misc/maptrades/StructureMapManager
+      28: dup
+      29: invokespecial #169                // Method "<init>":()V
+      32: putstatic     #171                // Field STRUCTURE_MAP_MANAGER:Lcom/craisinlord/integrated_api/misc/maptrades/StructureMapManager;
+      35: return
+}
+Compiled from "StructureMapCollectionObj.java"
+public class com.craisinlord.integrated_api.misc.maptrades.StructureMapCollectionObj {
+  public java.util.Map<java.lang.String, java.util.List<com.craisinlord.integrated_api.misc.maptrades.VillagerMapObj>> villagerMaps;
+
+  public java.util.Map<com.craisinlord.integrated_api.misc.maptrades.WanderingTraderMapObj$TRADE_TYPE, java.util.List<com.craisinlord.integrated_api.misc.maptrades.WanderingTraderMapObj>> wanderingTraderMap;
+
+  public com.craisinlord.integrated_api.misc.maptrades.StructureMapCollectionObj(java.util.Map<java.lang.String, java.util.List<com.craisinlord.integrated_api.misc.maptrades.VillagerMapObj>>, java.util.Map<com.craisinlord.integrated_api.misc.maptrades.WanderingTraderMapObj$TRADE_TYPE, java.util.List<com.craisinlord.integrated_api.misc.maptrades.WanderingTraderMapObj>>);
+    Code:
+       0: aload_0
+       1: invokespecial #24                 // Method java/lang/Object."<init>":()V
+       4: aload_0
+       5: aload_1
+       6: putfield      #26                 // Field villagerMaps:Ljava/util/Map;
+       9: aload_0
+      10: aload_2
+      11: putfield      #28                 // Field wanderingTraderMap:Ljava/util/Map;
+      14: return
+}

@@ -1,0 +1,219 @@
+Classfile jar:file:///D:/ALTERAÇÕES%20DE%20MODS/mine%20magic/aetherfall-animation-compat/staging/emf_compat_core_neoforge_1.21.1_2.3.2.jar!/strm/emfcompat/core/EMFCompatCore.class
+  Last modified 1 de fev. de 1980; size 1627 bytes
+  SHA-256 checksum e214242332d332137bb3f9fc61605c0708dc9dfca848daeb7cc56f8dd8d9b8a7
+  Compiled from "EMFCompatCore.java"
+public final class strm.emfcompat.core.EMFCompatCore
+  minor version: 0
+  major version: 65
+  flags: (0x0031) ACC_PUBLIC, ACC_FINAL, ACC_SUPER
+  this_class: #8                          // strm/emfcompat/core/EMFCompatCore
+  super_class: #2                         // java/lang/Object
+  interfaces: 0, fields: 2, methods: 5, attributes: 1
+Constant pool:
+   #1 = Methodref          #2.#3          // java/lang/Object."<init>":()V
+   #2 = Class              #4             // java/lang/Object
+   #3 = NameAndType        #5:#6          // "<init>":()V
+   #4 = Utf8               java/lang/Object
+   #5 = Utf8               <init>
+   #6 = Utf8               ()V
+   #7 = Fieldref           #8.#9          // strm/emfcompat/core/EMFCompatCore.compatEnabled:Z
+   #8 = Class              #10            // strm/emfcompat/core/EMFCompatCore
+   #9 = NameAndType        #11:#12        // compatEnabled:Z
+  #10 = Utf8               strm/emfcompat/core/EMFCompatCore
+  #11 = Utf8               compatEnabled
+  #12 = Utf8               Z
+  #13 = Methodref          #14.#15        // net/minecraft/client/Minecraft.getInstance:()Lnet/minecraft/client/Minecraft;
+  #14 = Class              #16            // net/minecraft/client/Minecraft
+  #15 = NameAndType        #17:#18        // getInstance:()Lnet/minecraft/client/Minecraft;
+  #16 = Utf8               net/minecraft/client/Minecraft
+  #17 = Utf8               getInstance
+  #18 = Utf8               ()Lnet/minecraft/client/Minecraft;
+  #19 = Fieldref           #14.#20        // net/minecraft/client/Minecraft.player:Lnet/minecraft/client/player/LocalPlayer;
+  #20 = NameAndType        #21:#22        // player:Lnet/minecraft/client/player/LocalPlayer;
+  #21 = Utf8               player
+  #22 = Utf8               Lnet/minecraft/client/player/LocalPlayer;
+  #23 = Methodref          #24.#25        // net/minecraft/client/player/LocalPlayer.getUUID:()Ljava/util/UUID;
+  #24 = Class              #26            // net/minecraft/client/player/LocalPlayer
+  #25 = NameAndType        #27:#28        // getUUID:()Ljava/util/UUID;
+  #26 = Utf8               net/minecraft/client/player/LocalPlayer
+  #27 = Utf8               getUUID
+  #28 = Utf8               ()Ljava/util/UUID;
+  #29 = Methodref          #30.#31        // java/util/UUID.equals:(Ljava/lang/Object;)Z
+  #30 = Class              #32            // java/util/UUID
+  #31 = NameAndType        #33:#34        // equals:(Ljava/lang/Object;)Z
+  #32 = Utf8               java/util/UUID
+  #33 = Utf8               equals
+  #34 = Utf8               (Ljava/lang/Object;)Z
+  #35 = Fieldref           #14.#36        // net/minecraft/client/Minecraft.options:Lnet/minecraft/client/Options;
+  #36 = NameAndType        #37:#38        // options:Lnet/minecraft/client/Options;
+  #37 = Utf8               options
+  #38 = Utf8               Lnet/minecraft/client/Options;
+  #39 = Methodref          #40.#41        // net/minecraft/client/Options.getCameraType:()Lnet/minecraft/client/CameraType;
+  #40 = Class              #42            // net/minecraft/client/Options
+  #41 = NameAndType        #43:#44        // getCameraType:()Lnet/minecraft/client/CameraType;
+  #42 = Utf8               net/minecraft/client/Options
+  #43 = Utf8               getCameraType
+  #44 = Utf8               ()Lnet/minecraft/client/CameraType;
+  #45 = Methodref          #46.#47        // net/minecraft/client/CameraType.isFirstPerson:()Z
+  #46 = Class              #48            // net/minecraft/client/CameraType
+  #47 = NameAndType        #49:#50        // isFirstPerson:()Z
+  #48 = Utf8               net/minecraft/client/CameraType
+  #49 = Utf8               isFirstPerson
+  #50 = Utf8               ()Z
+  #51 = Methodref          #14.#52        // net/minecraft/client/Minecraft.getCameraEntity:()Lnet/minecraft/world/entity/Entity;
+  #52 = NameAndType        #53:#54        // getCameraEntity:()Lnet/minecraft/world/entity/Entity;
+  #53 = Utf8               getCameraEntity
+  #54 = Utf8               ()Lnet/minecraft/world/entity/Entity;
+  #55 = Methodref          #56.#57        // strm/emfcompat/core/FirstPersonModelCompat.isActive:()Z
+  #56 = Class              #58            // strm/emfcompat/core/FirstPersonModelCompat
+  #57 = NameAndType        #59:#50        // isActive:()Z
+  #58 = Utf8               strm/emfcompat/core/FirstPersonModelCompat
+  #59 = Utf8               isActive
+  #60 = Utf8               KEY_COMPAT_ENABLED
+  #61 = Utf8               Ljava/lang/String;
+  #62 = Utf8               ConstantValue
+  #63 = String             #64            // core.enabled
+  #64 = Utf8               core.enabled
+  #65 = Utf8               Code
+  #66 = Utf8               LineNumberTable
+  #67 = Utf8               LocalVariableTable
+  #68 = Utf8               this
+  #69 = Utf8               Lstrm/emfcompat/core/EMFCompatCore;
+  #70 = Utf8               isCompatEnabled
+  #71 = Utf8               setCompatEnabled
+  #72 = Utf8               (Z)V
+  #73 = Utf8               enabled
+  #74 = Utf8               isLocalPlayerInFirstPerson
+  #75 = Utf8               (Ljava/util/UUID;)Z
+  #76 = Utf8               uuid
+  #77 = Utf8               Ljava/util/UUID;
+  #78 = Utf8               mc
+  #79 = Utf8               Lnet/minecraft/client/Minecraft;
+  #80 = Utf8               StackMapTable
+  #81 = Utf8               <clinit>
+  #82 = Utf8               SourceFile
+  #83 = Utf8               EMFCompatCore.java
+{
+  public static final java.lang.String KEY_COMPAT_ENABLED;
+    descriptor: Ljava/lang/String;
+    flags: (0x0019) ACC_PUBLIC, ACC_STATIC, ACC_FINAL
+    ConstantValue: String core.enabled
+
+  private static volatile boolean compatEnabled;
+    descriptor: Z
+    flags: (0x004a) ACC_PRIVATE, ACC_STATIC, ACC_VOLATILE
+
+  private strm.emfcompat.core.EMFCompatCore();
+    descriptor: ()V
+    flags: (0x0002) ACC_PRIVATE
+    Code:
+      stack=1, locals=1, args_size=1
+         0: aload_0
+         1: invokespecial #1                  // Method java/lang/Object."<init>":()V
+         4: return
+      LineNumberTable:
+        line 21: 0
+        line 22: 4
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0       5     0  this   Lstrm/emfcompat/core/EMFCompatCore;
+
+  public static boolean isCompatEnabled();
+    descriptor: ()Z
+    flags: (0x0009) ACC_PUBLIC, ACC_STATIC
+    Code:
+      stack=1, locals=0, args_size=0
+         0: getstatic     #7                  // Field compatEnabled:Z
+         3: ireturn
+      LineNumberTable:
+        line 29: 0
+
+  public static void setCompatEnabled(boolean);
+    descriptor: (Z)V
+    flags: (0x0009) ACC_PUBLIC, ACC_STATIC
+    Code:
+      stack=1, locals=1, args_size=1
+         0: iload_0
+         1: putstatic     #7                  // Field compatEnabled:Z
+         4: return
+      LineNumberTable:
+        line 37: 0
+        line 38: 4
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0       5     0 enabled   Z
+
+  public static boolean isLocalPlayerInFirstPerson(java.util.UUID);
+    descriptor: (Ljava/util/UUID;)Z
+    flags: (0x0009) ACC_PUBLIC, ACC_STATIC
+    Code:
+      stack=2, locals=2, args_size=1
+         0: invokestatic  #13                 // Method net/minecraft/client/Minecraft.getInstance:()Lnet/minecraft/client/Minecraft;
+         3: astore_1
+         4: aload_1
+         5: getfield      #19                 // Field net/minecraft/client/Minecraft.player:Lnet/minecraft/client/player/LocalPlayer;
+         8: ifnonnull     13
+        11: iconst_0
+        12: ireturn
+        13: aload_1
+        14: getfield      #19                 // Field net/minecraft/client/Minecraft.player:Lnet/minecraft/client/player/LocalPlayer;
+        17: invokevirtual #23                 // Method net/minecraft/client/player/LocalPlayer.getUUID:()Ljava/util/UUID;
+        20: aload_0
+        21: invokevirtual #29                 // Method java/util/UUID.equals:(Ljava/lang/Object;)Z
+        24: ifne          29
+        27: iconst_0
+        28: ireturn
+        29: aload_1
+        30: getfield      #35                 // Field net/minecraft/client/Minecraft.options:Lnet/minecraft/client/Options;
+        33: invokevirtual #39                 // Method net/minecraft/client/Options.getCameraType:()Lnet/minecraft/client/CameraType;
+        36: invokevirtual #45                 // Method net/minecraft/client/CameraType.isFirstPerson:()Z
+        39: ifne          44
+        42: iconst_0
+        43: ireturn
+        44: aload_1
+        45: invokevirtual #51                 // Method net/minecraft/client/Minecraft.getCameraEntity:()Lnet/minecraft/world/entity/Entity;
+        48: aload_1
+        49: getfield      #19                 // Field net/minecraft/client/Minecraft.player:Lnet/minecraft/client/player/LocalPlayer;
+        52: if_acmpeq     57
+        55: iconst_0
+        56: ireturn
+        57: invokestatic  #55                 // Method strm/emfcompat/core/FirstPersonModelCompat.isActive:()Z
+        60: ifne          67
+        63: iconst_1
+        64: goto          68
+        67: iconst_0
+        68: ireturn
+      LineNumberTable:
+        line 46: 0
+        line 47: 4
+        line 48: 13
+        line 49: 29
+        line 50: 44
+        line 53: 57
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      69     0  uuid   Ljava/util/UUID;
+            4      65     1    mc   Lnet/minecraft/client/Minecraft;
+      StackMapTable: number_of_entries = 6
+        frame_type = 252 /* append */
+          offset_delta = 13
+          locals = [ class net/minecraft/client/Minecraft ]
+        frame_type = 15 /* same */
+        frame_type = 14 /* same */
+        frame_type = 12 /* same */
+        frame_type = 9 /* same */
+        frame_type = 64 /* same_locals_1_stack_item */
+          stack = [ int ]
+
+  static {};
+    descriptor: ()V
+    flags: (0x0008) ACC_STATIC
+    Code:
+      stack=1, locals=0, args_size=0
+         0: iconst_1
+         1: putstatic     #7                  // Field compatEnabled:Z
+         4: return
+      LineNumberTable:
+        line 19: 0
+}
+SourceFile: "EMFCompatCore.java"

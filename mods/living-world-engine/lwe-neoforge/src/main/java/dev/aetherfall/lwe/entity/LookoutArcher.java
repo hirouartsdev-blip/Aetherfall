@@ -41,6 +41,13 @@ public final class LookoutArcher {
         int calm;             // ticks sem alvo
         boolean armed;        // trocou para a arma
         boolean gaveWeapon;   // a arma na mão esquerda fui eu que dei
+
+        /** Ticks puxando/carregando (0 = não está mirando): o escudo de quem é alvo levanta (combate tático). */
+        public int charge() { return charge; }
+
+        /** Em quem o vigia está mirando (nulo: ninguém). */
+        @Nullable
+        public LivingEntity target() { return target; }
     }
 
     /** Este NPC é vigia: luneta na mão principal, ou trocou para a arma no meio da luta. */
@@ -75,7 +82,7 @@ public final class LookoutArcher {
         }
         if (b.tickCount % 20 == 0) st.target = findTarget(b, level, st.target);
         LivingEntity t = st.target;
-        if (t != null && (!t.isAlive() || t.distanceToSqr(b) > RANGE * RANGE)) t = st.target = null;
+        if (t != null && (!t.isAlive() || t.distanceToSqr(b) > sq(range(b, t)))) t = st.target = null;
         if (t == null) {
             st.charge = 0;
             if (st.armed && ++st.calm > CALM_TICKS) swap(b, false);
@@ -111,13 +118,15 @@ public final class LookoutArcher {
 
     @Nullable
     private static LivingEntity findTarget(CivilianBody b, ServerLevel level, @Nullable LivingEntity current) {
-        if (current != null && current.isAlive() && current.distanceToSqr(b) < RANGE * RANGE && b.hasLineOfSight(current)) return current;
+        if (current != null && current.isAlive() && current.distanceToSqr(b) < sq(range(b, current)) && b.hasLineOfSight(current)) return current;
         LivingEntity best = null;
-        double bestD = RANGE * RANGE;
-        for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, b.getBoundingBox().inflate(RANGE, 12, RANGE),
+        double bestD = Double.MAX_VALUE;
+        // Procura até o alcance máximo com a altura (do alto da torre o vigia vê e alcança mais longe).
+        double far = RANGE * dev.aetherfall.lwe.core.LweConfig.highGround().maxFactor();
+        for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, b.getBoundingBox().inflate(far, 24, far),
                 e -> e != b && b.isThreat(e) && !(e instanceof net.minecraft.world.entity.monster.Creeper && e.distanceToSqr(b) < 9))) {
             double d = e.distanceToSqr(b);
-            if (d < bestD && b.hasLineOfSight(e)) {
+            if (d < bestD && d < sq(range(b, e)) && b.hasLineOfSight(e)) {
                 best = e;
                 bestD = d;
             }
@@ -125,14 +134,26 @@ public final class LookoutArcher {
         return best;
     }
 
+    /** Alcance contra este alvo, com a vantagem de altura. */
+    static double range(CivilianBody b, LivingEntity t) {
+        return dev.aetherfall.lwe.sim.combat.HighGround.range(RANGE, b.getY() - t.getY(), dev.aetherfall.lwe.core.LweConfig.highGround());
+    }
+
+    private static double sq(double v) {
+        return v * v;
+    }
+
     private static void shoot(CivilianBody b, ServerLevel level, LivingEntity t, boolean crossbow) {
         ItemStack weapon = b.getMainHandItem();
         AbstractArrow arrow = ProjectileUtil.getMobArrow(b, new ItemStack(Items.ARROW), 1f, weapon);
         arrow.pickup = AbstractArrow.Pickup.DISALLOWED;
         double dx = t.getX() - b.getX(), dy = t.getY(0.3333) - arrow.getY(), dz = t.getZ() - b.getZ();
-        double flat = Math.sqrt(dx * dx + dz * dz);
-        float speed = crossbow ? 3.0f : 1.6f;
-        arrow.shoot(dx, dy + flat * (crossbow ? 0.06 : 0.2), dz, speed, crossbow ? 3f : 6f);
+        double flat = Math.max(0.1, Math.sqrt(dx * dx + dz * dz));
+        // Mira contando a queda da flecha (a mesma conta do besteiro do grupo): do alto da torre, de longe, acerta.
+        float speed = crossbow ? 3.0f : 2.6f;
+        double pitch = dev.aetherfall.lwe.combat.SquadArcher.aim(flat, dy, speed, false);
+        double hz = Math.cos(pitch);
+        arrow.shoot(dx / flat * hz, Math.sin(pitch), dz / flat * hz, speed, crossbow ? 3f : 5f);
         b.swing(net.minecraft.world.InteractionHand.MAIN_HAND);
         level.playSound(null, b.getX(), b.getY(), b.getZ(), crossbow ? SoundEvents.CROSSBOW_SHOOT : SoundEvents.ARROW_SHOOT,
                 b.getSoundSource(), 1f, 1f / (b.getRandom().nextFloat() * 0.4f + 0.8f));

@@ -1,0 +1,96 @@
+{
+  "dateLocal": "2026-10-11",
+  "scope": "Patch visual de Esmagar: martelo reconhecível; um único arquivo de produção",
+  "worktree": "D:\\ALTERAÇÕES DE MODS\\mine magic\\arcanum-visual-bridge-crush-hammer-visual",
+  "branch": "codex/crush-hammer-visual",
+  "baseline": "Snapshot congelado arcanum-visual-bridge-next-integration 0.3.3; integração deve aplicar só arquivo indicado, preservando artes e outras correções posteriores",
+  "productionFile": "src/main/java/dev/arcanum/visualbridge/client/CrushVisualRenderer.java",
+  "productionFileSha256": "258CF2A6ADE7E70396D705A91AAA5E8D25A4B084E3D6A5428EC2119A928CE743",
+  "mapping": {
+    "recipe": "ars_nouveau:glyph_projectile -> ars_nouveau:glyph_crush",
+    "visualAction": "SpellActionRegistry CRUSH já existente; ArcanumProjectileRenderer suprime o núcleo genérico desta ação",
+    "confirmedIronSpell": "irons_spellbooks:spectral_hammer",
+    "confirmedIronClasses": [
+      "io.redspace.ironsspellbooks.spells.evocation.SpectralHammerSpell",
+      "io.redspace.ironsspellbooks.entity.spells.spectral_hammer.SpectralHammerRenderer",
+      "io.redspace.ironsspellbooks.entity.spells.spectral_hammer.SpectralHammerModel"
+    ],
+    "nativeAction": "SpectralHammerSpell exige bloco mineável; SpectralHammer realiza mineração. Não há equivalência direta para esmagar uma criatura",
+    "nativeSpellExecuted": false,
+    "adaptation": "Geometria própria de martelo sólido com cabeça larga, cabo e colares. Usa o material real SpectralHammerModel.textureResource do Iron's como incrustação em runtime. Mantém as fases autoritativas MARK/FALL/IMPACT e os acabamentos Iron's existentes",
+    "modifiers": "Permanecem no glifo proprietário e nos SpellStats Ars existentes; sem tradução para nível, alcance ou mineração do SpectralHammer. O raio recebido continua controlando marca/onda; esta malha não calcula dano ou área própria",
+    "cost": "Custo Ars calculado e debitado uma vez pelo fluxo existente. Não utiliza nem cobra a mana do Iron's",
+    "sound": "ANVIL_LAND existente no servidor em dano confirmado; o renderer não emite áudio"
+  },
+  "runtimeResources": [
+    "minecraft:textures/block/iron_block.png",
+    "minecraft:textures/block/dark_oak_log.png",
+    "minecraft:textures/block/gold_block.png",
+    "SpectralHammerModel.textureResource: material do martelo nativo fornecido pelo Iron's"
+  ],
+  "nativeVisualReuseAssessment": {
+    "conclusion": "Tecnicamente viável sem executar SpectralHammerSpell nem criar SpectralHammer de gameplay; ainda não implementado neste patch",
+    "apiInspected": "GeckoLib 4.9.3: GeoObjectRenderer<T extends GeoAnimatable>, cache, controllers e getTick",
+    "safeRoute": "Carrier cosmético com GeoModel próprio que referencia diretamente geo/spectral_hammer.geo.json e animations/spectral_hammer.animation.json no namespace irons_spellbooks em runtime",
+    "genericTypeConstraint": "SpectralHammerModel é GeoModel<SpectralHammer>; exige wrapper de modelo com o tipo do carrier cosmético",
+    "animationConstraint": "O único clip é hammer_swing de 1 segundo. FALL existente dura 8 ticks por padrão; é necessário adaptar tempo, pose de contato e frame final. Não existe clip nativo separado de impacto",
+    "renderConstraint": "Escala 2x e energySwirl pertencem a overrides do renderer nativo. Não são aplicados automaticamente pelo GeoObjectRenderer; o material sólido deve continuar legível",
+    "currentDecision": "Manter o candidato mínimo compilado de um arquivo: malha própria de martelo sólido e material Iron's em pequenas incrustações. Não alegar reaproveitamento da geometria ou do clip nativo nesta versão",
+    "newProductionChanges": false,
+    "visualApproval": "Pendente de revisão manual do Alan dentro do Minecraft"
+  },
+  "implementation": [
+    "Cabeça 1.68 x 0.68 x 0.86 blocos; cabo e colares tornam a silhueta distinta de bigorna ou projétil",
+    "Pivô na cabeça com inclinação de -20 a 0 graus; ao progresso1 a base da cabeça coincide com bottom recebido",
+    "A trajetória vertical existente continua pertencendo a FlightVisuals; nenhuma duração, callback, posição de alvo ou contato de servidor mudou",
+    "Materiais sólidos gravam depth; somente pequenas incrustações usam material espectral; sem energySwirl na massa inteira",
+    "Ausência do material Iron's desativa apenas a incrustação; cabeça e cabo permanecem visíveis",
+    "Flush exclusivo MARK/HEAD/HANDLE/COLLAR/RUNE; não descarrega todos buffers globais"
+  ],
+  "validation": {
+    "compileJava": "PASS",
+    "jar": "PASS",
+    "command": "scripts/Build.ps1 -Tasks compileJava,jar,--offline",
+    "finalBuildElapsedSeconds": 39,
+    "ironOriginalJar": "irons_spellbooks-1.21.1-3.16.3.jar: classes SpectralHammer e material original presentes; bytecode SpectralHammerSpell inspecionado",
+    "unitTestsRunThisPatch": false,
+    "minecraftLaunchedThisPatch": false,
+    "visualValidatedInGame": false,
+    "mechanicsValidatedByThisPatch": false
+  },
+  "artifact": {
+    "path": "build/libs/arcanum_visual_bridge-1.21.1-0.3.3.jar",
+    "sha256": "D4F14728E7A5685DF821F754B6635BF7D1FB877220250F01AB47637C36000F53",
+    "purpose": "Somente prova de compilação da cópia visual; não instalar este JAR sobre o pacote do integrador",
+    "integrated": false,
+    "installed": false,
+    "handoff": "Este JAR isolado permanece somente como prova de compilação; o integrador já aplicou o arquivo de produção na versão 0.3.4 abaixo"
+  },
+  "integratedRelease": {
+    "version": "0.3.4",
+    "builtPath": "D:\\ALTERAÇÕES DE MODS\\mine magic\\arcanum-visual-bridge\\build\\libs\\arcanum_visual_bridge-1.21.1-0.3.4.jar",
+    "installedPath": "C:\\Users\\Alan\\curseforge\\minecraft\\Instances\\Minezinho\\mods\\arcanum_visual_bridge-1.21.1-0.3.4.jar",
+    "sha256BothArtifacts": "27E892C2A61B74FC2E49C72D1161AA0D7DC4D73FDC1F665D1DBE52FCEF54E4BF",
+    "installedBy": "Integrador 01a12713-1c6d-7f90-8f9e-cfa61a6e4b50; esta frente realizou somente leitura do perfil",
+    "productionSourceMatchesPatch": true,
+    "compiledRendererMatchesPatch": true,
+    "compiledRendererSha256": "CD3094709C130E2BE3E9AB89ADC5EDDBA863D9BA5A731B685F013D8E8BC432D9",
+    "verification": "Comparação de SHA256 dos JARs construído/instalado, do fonte integrado e da classe CrushVisualRenderer compilada; não confirma qual JAR uma sessão já aberta carregou nem a aparência em jogo",
+    "containsBastion": false
+  },
+  "limitations": [
+    "Escala, acabamento e leitura da animação final ainda precisam da revisão do Alan dentro do Minecraft",
+    "A adaptação não executa a magia de mineração nativa do Iron's nem cria uma SpectralHammer entity",
+    "Receitas/alvos que o controlador existente encaminha à execução nativa Ars não recebem nova mecânica deste patch",
+    "Nenhuma afirmação de compatibilidade validada com shaders ou multiplayer",
+    "Bastião visual compilado e entregue separadamente em arcanum-visual-bridge-bastion-visual; estacionado nesta rodada e ausente da versão 0.3.4"
+  ],
+  "manualTestAfterIntegration": [
+    "Reiniciar Minecraft após o integrador instalar o pacote novo; conferir versão pelo manifesto final",
+    "Em mundo criativo de teste, usar Projétil + Esmagar contra criatura compatível",
+    "Conferir marca, cabeça/cabo inteiros acima do alvo, martelo descendo e cabeça tocando o alvo no impacto",
+    "Conferir um único som de bigorna no dano confirmado e nenhum som novo em cancelamento",
+    "Comparar partículas ALL e Minimal: a massa e a marca devem continuar visíveis",
+    "Registrar se há cabeça/cabo cortados, textura ausente ou outra esfera desenhada por cima; não usar compilação como aprovação visual"
+  ]
+}

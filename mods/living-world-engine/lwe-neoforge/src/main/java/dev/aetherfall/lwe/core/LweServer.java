@@ -55,6 +55,7 @@ public final class LweServer {
     private final dev.aetherfall.lwe.world.Founder founder;
     private final dev.aetherfall.lwe.build.BuildPlacer placer;
     private final dev.aetherfall.lwe.build.RoadBuilder roads;
+    private final dev.aetherfall.lwe.build.wall.WallBuilder walls;
     private final dev.aetherfall.lwe.build.Lookout lookout;
     private final dev.aetherfall.lwe.gather.WoodCutter woodCutter;
     private final dev.aetherfall.lwe.gather.Herder herder;
@@ -71,8 +72,13 @@ public final class LweServer {
         this.surveyor = sim == null ? null : new RegionSurveyor(server, sim, scheduler);
         this.placer = sim == null ? null : new dev.aetherfall.lwe.build.BuildPlacer(server, sim, scheduler);
         this.roads = sim == null ? null : new dev.aetherfall.lwe.build.RoadBuilder(server, sim, scheduler);
+        this.walls = sim == null ? null : new dev.aetherfall.lwe.build.wall.WallBuilder(server, sim, scheduler);
         this.lookout = sim == null ? null : new dev.aetherfall.lwe.build.Lookout(server, sim, scheduler);
         this.woodCutter = sim == null ? null : new dev.aetherfall.lwe.gather.WoodCutter(server, sim, scheduler);
+        if (sim != null) new dev.aetherfall.lwe.life.GravePlacer(server, sim, scheduler); // cemitério da vila
+        if (sim != null) new dev.aetherfall.lwe.world.VillageAdopter(server, sim, scheduler); // vilas antigas do mundo
+        if (sim != null) new dev.aetherfall.lwe.world.LooseVillagers(server, sim, scheduler); // villager do ovo vira aldeão do mod
+        if (sim != null) new dev.aetherfall.lwe.economy.Gleaner(server, sim, scheduler); // item largado por jogador na vila: aldeão pega
         this.herder = sim == null ? null : new dev.aetherfall.lwe.gather.Herder(server, sim, scheduler);
         this.founder = sim == null ? null : new dev.aetherfall.lwe.world.Founder(server, sim, scheduler);
         if (sim != null) {
@@ -229,6 +235,9 @@ public final class LweServer {
         var woodCandidates = dev.aetherfall.lwe.build.WoodPalettes.itemCandidates(needed, logs);
         java.util.Set<Key> allNeeded = new java.util.HashSet<>(needed);
         woodCandidates.values().forEach(m -> allNeeded.addAll(m.values()));
+        // Reserva dos níveis (flechas, ferro...): também precisa de receita para a vila fabricar (item 3.7).
+        for (var tier : dev.aetherfall.lwe.sim.settlement.SettlementTier.values()) allNeeded.addAll(tier.supplies().keySet());
+        allNeeded.add(dev.aetherfall.lwe.sim.economy.PortReserve.CHARCOAL); // carvão das naves (madeira na fornalha)
         MaterialBooks.Result mats = MaterialBooks.resolve(allNeeded, base, server.getRecipeManager(), server.registryAccess());
         java.util.Map<Key, java.util.Map<Key, Key>> woods = new java.util.LinkedHashMap<>();
         woodCandidates.forEach((log, pal) -> {
@@ -333,6 +342,7 @@ public final class LweServer {
     public java.util.Optional<dev.aetherfall.lwe.build.Lookout> lookout() { return java.util.Optional.ofNullable(lookout); }
 
     public java.util.Optional<dev.aetherfall.lwe.build.RoadBuilder> roads() { return java.util.Optional.ofNullable(roads); }
+    public java.util.Optional<dev.aetherfall.lwe.build.wall.WallBuilder> walls() { return java.util.Optional.ofNullable(walls); }
 
     public void markDirty() {
         if (sim != null) saved.setDirty();

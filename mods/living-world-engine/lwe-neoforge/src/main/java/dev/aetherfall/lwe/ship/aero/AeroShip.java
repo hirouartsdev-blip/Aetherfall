@@ -66,6 +66,12 @@ public final class AeroShip {
     public BlockPos moorPost;
     /** Logo depois de montar, alguns blocos somem do plot (barris, alçapões): até este tick, são recolocados. */
     public transient long restoreUntil;
+    /** Há um mago vivo a bordo: a nave rodeia o inimigo mais perto, ao alcance das magias. */
+    transient boolean mageAboard;
+    /** Tripulantes que atiram de longe (besta, arco ou mago), contados a cada passo da tripulação. */
+    transient int shootersAboard;
+    /** Sem bala de canhão, seguindo a luta de perto com os atiradores (capitão corajoso e em vantagem). */
+    transient boolean closeFight;
     /** Destino em que a nave vai pousar (ver {@link ShipApproach}): o capitão desce em rampa e olha o caminho. */
     public transient Vec3 landTarget;
     /** Ajuste fino para ancorar: andar uns blocos só para a frente ou para trás, sem virar (null = nenhum). */
@@ -94,6 +100,14 @@ public final class AeroShip {
     @Nullable public BlockPos lookout;
     /** Até quando dura o alarme do vigia (tick do jogo) e quem ele avistou. */
     long alarmUntil;
+    /** Desde quando (tick) a nave está sem tripulação e fora do mundo carregado; 0 = não está. */
+    public long orphanSince;
+    /** Até quando o porto amigo não tinha o que faltava (bala): não insiste. */
+    transient long supplyDryUntil;
+    /** Quando tentar de novo montar a nave do papel perto do jogador, e quando avisar de novo no log. */
+    transient long unstowRetry, unstowLogAt;
+    /** Lado em que o capitão está virando (+1/-1), para não hesitar com o alvo bem atrás. */
+    transient int turnDir;
     long lastWatch;
     /** Para onde voltar quando o combate acabar (destino anterior ou ponto onde estava parada). */
     @Nullable Vec3 resume;
@@ -141,12 +155,43 @@ public final class AeroShip {
     public int maxCrew;
     /** Último ângulo pedido ao timão (NaN: ninguém segurando). */
     transient float helmCmd = Float.NaN;
+    /** Velocidade à frente que o capitão quer (blocos/s; negativa = ré). Só vale com a hélice ligada e o motor inteiro. */
+    transient double thrustWant;
+    /** Guinada de combate: até quando, e quanto de rumo (graus) e altura (blocos). */
+    transient long jinkUntil;
+    transient double jinkYaw, jinkY;
+    /** Último alvo de canhão na nave inimiga (para o status) e a distância dele. */
+    transient String aimWhat = "";
+    transient double aimDist;
+    /** Ordem em que os artilheiros ocupam os canhões (índices de {@link #cannons}) e quando foi decidida. */
+    transient final List<Integer> gunOrder = new ArrayList<>();
+    transient long gunOrderAt = -100000;
 
     /** Direção da proa no plot. */
     public net.minecraft.world.phys.Vec3 bowLocal() {
         net.minecraft.core.Direction d = net.minecraft.world.level.block.Rotation.values()[bowRot & 3].rotate(bowBase);
         return new net.minecraft.world.phys.Vec3(d.getStepX(), 0, d.getStepZ());
     }
+
+    /**
+     * Nave "no papel" (ver {@link PaperShips}): longe de qualquer jogador ela não existe no Sable, só como este
+     * registro, que voa em linha reta, gasta carvão, cumpre a missão e luta por conta. Volta a ser nave de verdade
+     * quando um jogador chega perto.
+     */
+    public boolean paper;
+    public Vec3 paperPos = Vec3.ZERO;
+    public float paperYaw;
+    /** Blocos do projeto que estavam quebrados (índices de {@link #designPos}; vale para o mesmo modelo e giro). */
+    public final List<Integer> paperBroken = new ArrayList<>();
+    /** Canhões e corda que a nave tem (para o diretor decidir a missão sem a nave montada). */
+    public int paperGuns;
+    public boolean paperRope;
+    /** Vila que construiu a nave (estaleiro); nula para naves postas por comando. */
+    @Nullable public UUID home;
+    /** No papel: descansa na vila até este tick depois de uma missão (não é salvo). */
+    transient long paperRest;
+    /** Velocidade de cruzeiro medida (blocos/s; NaN: ainda não voou). */
+    public double cruise = Double.NaN;
 
     /** Material de reparo a bordo (1 por bloco consertado). */
     public int repairStock;
@@ -198,6 +243,8 @@ public final class AeroShip {
     transient boolean backing;
     double fallPeak;
     @Nullable UUID lastCaptain;
+    /** Altura em que a nave ficou sem ninguém no timão (o balão segura ali até alguém assumir). */
+    transient double orphanY = Double.NaN;
     String status = "";
     /** Combate (transitório): manobra atual do capitão, desde quando, próxima reavaliação e forças estimadas. */
     ShipTactics.Tactic tactic = ShipTactics.Tactic.CRUISE;
@@ -282,6 +329,8 @@ public final class AeroShip {
             t.putDouble("ry", resume.y);
             t.putDouble("rz", resume.z);
         }
+        var ropeOp = ShipRope.save(this);
+        if (ropeOp != null) t.put("rope_op", ropeOp);
         t.putInt("coal", coal);
         t.putInt("ammo", ammo);
         ListTag cs = new ListTag();
@@ -293,6 +342,18 @@ public final class AeroShip {
         }
         t.put("cannons", cs);
         t.putInt("repair_stock", repairStock);
+        if (orphanSince > 0) t.putLong("orphan_since", orphanSince);
+        // Fora do papel guarda a última posição vista: depois de reiniciar, a nave em serviço recarrega o chunk dali.
+        t.putDouble("px", paperPos.x); t.putDouble("py", paperPos.y); t.putDouble("pz", paperPos.z);
+        if (paper) {
+            t.putBoolean("paper", true);
+            t.putFloat("pyaw", paperYaw);
+            t.putIntArray("pbroken", paperBroken.stream().mapToInt(Integer::intValue).toArray());
+        }
+        t.putInt("pguns", paperGuns);
+        if (!Double.isNaN(cruise)) t.putDouble("cruise", cruise);
+        if (paperRope) t.putBoolean("prope", true);
+        if (home != null) t.putUUID("home", home);
         supply.save(t);
         if (bowRot != 0) t.putInt("bow_rot", bowRot);
         if (bowBase != net.minecraft.core.Direction.EAST) t.putString("bow_base", bowBase.getName());
@@ -376,6 +437,17 @@ public final class AeroShip {
         s.coal = t.getInt("coal");
         s.ammo = t.getInt("ammo");
         s.repairStock = t.getInt("repair_stock");
+        s.orphanSince = t.getLong("orphan_since");
+        s.paper = t.getBoolean("paper");
+        s.paperPos = new Vec3(t.getDouble("px"), t.getDouble("py"), t.getDouble("pz"));
+        if (s.paper) {
+            s.paperYaw = t.getFloat("pyaw");
+            for (int i : t.getIntArray("pbroken")) s.paperBroken.add(i);
+        }
+        s.paperGuns = t.getInt("pguns");
+        if (t.contains("cruise")) s.cruise = t.getDouble("cruise");
+        s.paperRope = t.getBoolean("prope");
+        if (t.hasUUID("home")) s.home = t.getUUID("home");
         s.supply.load(t);
         s.bowRot = t.getInt("bow_rot");
         if (t.contains("bow_base")) {
@@ -425,6 +497,7 @@ public final class AeroShip {
         s.escortOf = t.contains("escort_of") ? t.getInt("escort_of") : -1;
         for (net.minecraft.nbt.Tag e : t.getList("contracts", net.minecraft.nbt.Tag.TAG_COMPOUND))
             s.contracts.add(ShipContract.Contract.load((CompoundTag) e));
+        if (t.contains("rope_op")) ShipRope.restore(s, t.getCompound("rope_op"));
         return s;
     }
 

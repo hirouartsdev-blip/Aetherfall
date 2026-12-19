@@ -1,0 +1,45 @@
+AETHERFALL EXPEDITIONS 1.21.1-0.1.4 — SINALIZADOR DOS PORTAIS
+
+Destino autorizado: Aetherfall 2.0 - Epic Fight (beta).
+
+O portal de entrada passa a emitir uma coluna luminosa contínua como o
+sinalizador vanilla: altura visual de 1.024 blocos e as mesmas espessuras
+do núcleo/halo do beacon nativo (0,2 / 0,25). Verde, azul, roxo e vermelho
+continuam identificando as quatro dificuldades. O shader controla o bloom.
+
+A distância visual agora considera X/Z, como o sinalizador, e a caixa usada
+para renderizar inclui exatamente a altura do feixe. Assim, olhar sua parte
+alta não depende de a base do portal aparecer na câmera. Alcance horizontal
+de até 256 blocos, também limitado pelos chunks e entidades recebidos pelo
+cliente. O efeito não mantém chunks carregados nem coloca blocos no mundo.
+Os portais de retorno conservam seu marcador menor de 12 blocos.
+
+Foram alterados somente PortalEntity, ExpeditionPortalRenderer e a versão.
+Geração de dungeons, teleporte, loot e dados salvos conservam o comportamento
+da versão instalada 0.1.3. Portais já existentes adotam o visual ao reabrir o
+jogo. Não é necessário criar um mundo novo.
+
+VALIDAÇÃO
+Build e carregamento em servidor dedicado de desenvolvimento concluídos.
+O modo scene-seed apenas cria um mundo plano novo; não representa uma nova
+execução de todos os testes de ciclo de vida das dungeons da versão 0.1.3.
+
+A cena gráfica de teste contém quatro portais e um beacon vanilla laranja
+de referência. Capturas a 42, 96 e 192 blocos, além de uma câmera 310 blocos
+acima da base, verificam sincronização, caixa de renderização, frustum real
+e ausência de descarte pela distância vertical. O resultado final executado
+fica em BEACON-VISUAL-MANIFEST.json e no registro de instalação.
+
+A inspeção de Iris/BSL/EntityCulling está em COMPATIBILIDADE_BEACON_IRIS.txt.
+O teste gráfico isolado não usa o shader completo do perfil. Não confundir
+essa inspeção com uma sessão de gameplay no perfil final.
+
+INSTALAÇÃO E REVERSÃO
+Com o Minecraft completamente fechado, substituir somente o JAR de
+Aetherfall Expeditions 0.1.3 por 0.1.4 no perfil beta. Não instalar sources.jar.
+Guardar o JAR anterior em backup fora de mods e conferir o SHA-256 instalado.
+Não substituir configurações, shaders ou arquivos do mundo.
+
+Para reverter este ajuste visual, fechar o Minecraft, retirar o JAR 0.1.4 e
+recolocar o JAR 0.1.3 do backup. Não manter as duas versões em mods ao mesmo
+tempo. Este ajuste não cria registros, dimensão adicional ou novo mod ID.

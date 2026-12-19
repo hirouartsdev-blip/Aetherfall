@@ -1,0 +1,134 @@
+{
+  "set": "Set04 — Geomancia de Fratura",
+  "date": "2026-10-11",
+  "origin": "original built-in image generation; pixel finalization locally authorized by the art brief",
+  "palette": [
+    "#202B37",
+    "#39454D",
+    "#4A555C",
+    "#71817A",
+    "#9CAA7D",
+    "#A77A43",
+    "#C4995B",
+    "#D6BA7F",
+    "#E8DFBE"
+  ],
+  "integrated_in_game": false,
+  "game_visual_validation": "pending",
+  "assets": [
+    {
+      "id": "arcanum_visual_bridge:glyph_grounding",
+      "name_pt": "Fundação",
+      "role": "controle",
+      "texture": "arcanum_visual_bridge:item/glyph_grounding",
+      "file": "assets/arcanum_visual_bridge/textures/item/glyph_grounding.png",
+      "size": [
+        16,
+        16
+      ],
+      "mode": "RGBA",
+      "alpha_values": [
+        0,
+        255
+      ],
+      "opaque_pixels": 118,
+      "colors": 8,
+      "sha256": "6a0d843db73a3f6c5d1b64f607ceaa75b9f604c2f51b3070e4f6edcf981b1a16"
+    },
+    {
+      "id": "arcanum_visual_bridge:glyph_fault",
+      "name_pt": "Fratura",
+      "role": "controle",
+      "texture": "arcanum_visual_bridge:item/glyph_fault",
+      "file": "assets/arcanum_visual_bridge/textures/item/glyph_fault.png",
+      "size": [
+        16,
+        16
+      ],
+      "mode": "RGBA",
+      "alpha_values": [
+        0,
+        255
+      ],
+      "opaque_pixels": 62,
+      "colors": 9,
+      "sha256": "39586592505e3324349255f3cd456099a1b113738847f81457dfb1b66e9cfeca"
+    },
+    {
+      "id": "arcanum_visual_bridge:glyph_uplift",
+      "name_pt": "Erguimento",
+      "role": "controle",
+      "texture": "arcanum_visual_bridge:item/glyph_uplift",
+      "file": "assets/arcanum_visual_bridge/textures/item/glyph_uplift.png",
+      "size": [
+        16,
+        16
+      ],
+      "mode": "RGBA",
+      "alpha_values": [
+        0,
+        255
+      ],
+      "opaque_pixels": 96,
+      "colors": 7,
+      "sha256": "c8b48cfcae8ed865ee2f4c8c1e51b500bfbc2f08df847468ab71aab021fa2e87"
+    },
+    {
+      "id": "arcanum_visual_bridge:glyph_fracture",
+      "name_pt": "Ruptura",
+      "role": "ação",
+      "texture": "arcanum_visual_bridge:item/glyph_fracture",
+      "file": "assets/arcanum_visual_bridge/textures/item/glyph_fracture.png",
+      "size": [
+        16,
+        16
+      ],
+      "mode": "RGBA",
+      "alpha_values": [
+        0,
+        255
+      ],
+      "opaque_pixels": 127,
+      "colors": 9,
+      "sha256": "40899d8fe92de2231c529eb91abab3a59367385672e90d70e9a276efda968c85"
+    },
+    {
+      "id": "arcanum_visual_bridge:glyph_stone_spires",
+      "name_pt": "Espinhos de Pedra",
+      "role": "ação",
+      "texture": "arcanum_visual_bridge:item/glyph_stone_spires",
+      "file": "assets/arcanum_visual_bridge/textures/item/glyph_stone_spires.png",
+      "size": [
+        16,
+        16
+      ],
+      "mode": "RGBA",
+      "alpha_values": [
+        0,
+        255
+      ],
+      "opaque_pixels": 88,
+      "colors": 5,
+      "sha256": "4a8b3c82066cd5a77751766b9481c49aa0e527ee127ab13c695ec89b9d10999e"
+    },
+    {
+      "id": "arcanum_visual_bridge:glyph_bastion",
+      "name_pt": "Bastião",
+      "role": "arte para etapa futura",
+      "texture": "arcanum_visual_bridge:item/glyph_bastion",
+      "file": "assets/arcanum_visual_bridge/textures/item/glyph_bastion.png",
+      "size": [
+        16,
+        16
+      ],
+      "mode": "RGBA",
+      "alpha_values": [
+        0,
+        255
+      ],
+      "opaque_pixels": 99,
+      "colors": 9,
+      "sha256": "789f710b927a658dae0cbad552b8f5f7e007905ba5a7c39aa4bde6e55f540611"
+    }
+  ]
+}

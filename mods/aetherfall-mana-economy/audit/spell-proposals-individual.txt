@@ -1,0 +1,221 @@
+# id|proposed cost by native level (per pulse for CONTINUOUS)|individual rationale
+wind_spellbooks:wind_jump|3,3,5|Impulso de mobilidade com queda lenta; não causa uma explosão persistente.
+wind_spellbooks:tornado|20,20,25,30,35|Controle de área, atração e dano recorrente durante a existência do tornado.
+wind_spellbooks:iron_slash|5,5,8,10,12|Combina deslocamento e corte ofensivo; cobra mais que salto puramente utilitário.
+wind_spellbooks:aeropic|5,5,8,10,12|Acrobacia com impulso direcional e dano, expõe o usuário ao combate próximo.
+wind_spellbooks:almighty_push|10,10,15,20,25|Campo de repulsão afeta vários alvos e mantém utilidade defensiva após conjurar.
+wind_spellbooks:wind_blade|3,3,5,5,8|Projétil de vento direto, sem o controle persistente do tornado.
+wind_spellbooks:tailwind|5,5,8,10,12|Melhoria temporária de movimento; custo único remunera a duração do benefício.
+crystal_chronicles:prismatic_portal|20,25,30,35,40|Portal de deslocamento com utilidade logística; custo superior a um salto curto.
+irons_spellbooks:acupuncture|10,12,15,18,20|Rajada de perfurações de sangue sobre o alvo; valoriza o conjunto de acertos.
+irons_spellbooks:blood_needles|5,5,8,10,12,15,18,20,25,30|Múltiplas agulhas de dano direto; quantidade cresce com o nível.
+irons_spellbooks:blood_slash|3,3,5,5,8,8,10,12,15,18|Corte frontal simples com alcance limitado, permite alternar com arma.
+irons_spellbooks:blood_step|5,5,8,10,12|Reposicionamento curto de sangue; cobra utilidade de escapar sem preço de portal.
+irons_spellbooks:devour|10,12,15,20,25|Ataque próximo com benefício de sobrevivência; custo contempla o retorno ofensivo e defensivo.
+irons_spellbooks:heartstop|20,25,30,35,40|Efeito de sangue de alto impacto e duração, reservado a momentos decisivos.
+irons_spellbooks:raise_dead|20,25,30,35,40|Invocação mantém aliados atacando após a conjuração; preço inclui ação persistente.
+irons_spellbooks:ray_of_siphoning|2,2,3,3,4,4,5,5,6,6|Raio sustentado causa dano e drena vida; cobrança por pulso acompanha o tempo mantido.
+irons_spellbooks:wither_skull|10,12,15,18,20|Projétil explosivo com efeito de wither, mais impacto que disparo básico.
+irons_spellbooks:sacrifice|10,12,15,18,20|Conversão de sacrifício com utilidade de combate; mantém custos e riscos nativos separados da mana.
+irons_spellbooks:counterspell|5,5,8,10,12|Interrompe uma ação inimiga; custo moderado para premiar reação precisa.
+irons_spellbooks:dragon_breath|3,3,4,4,5,5,6,6,8,8|Sopro sustentado distribui dano em área; cobra por cada pulso durante a canalização.
+irons_spellbooks:evasion|10,12,15,18,20|Defesa temporária permite evitar dano; preço considera a janela de proteção.
+irons_spellbooks:magic_arrow|2,2,3,3,5,5,8,8,10,10|Projétil básico de alvo único; opção econômica para ataques ocasionais.
+irons_spellbooks:magic_missile|3,3,5,5,8,8,10,10,12,15|Projétil mágico com direcionamento e acerto consistente, acima da flecha básica.
+irons_spellbooks:starfall|3,3,4,4,5,5,6,6,8,8|Chuva sustentada de projéteis sobre área; preço por pulso evita pagar só a abertura.
+irons_spellbooks:teleport|5,5,8,10,12|Teleporte de curto alcance para reposicionar; não equivale a portal duradouro.
+irons_spellbooks:summon_ender_chest|5,5,8,10,12|Acesso remoto ao inventário; utilidade logística sem dano ou controle de grupo.
+irons_spellbooks:recall|10,12,15,18,20|Retorno a um ponto vinculado pode evitar trajetos e riscos; preço acima do teleporte curto.
+irons_spellbooks:portal|20,20,25,30,35|Conexão persistente entre pontos com utilidade para o grupo; custo único significativo.
+irons_spellbooks:echoing_strikes|10,12,15,18,20|Benefício ofensivo nas ações seguintes; cobra pela duração e pelos ataques ampliados.
+irons_spellbooks:black_hole|50,50,50,50,50|Grande concentração de dano e atração em área, efeito excepcional de controle do campo.
+irons_spellbooks:summon_swords|20,22,25,28,30|Armas invocadas produzem dano adicional persistente; custo inclui autonomia após conjurar.
+irons_spellbooks:shadow_slash|5,5,8,10,12|Corte ofensivo de sombra com alcance restrito; mantém alternativa acessível ao combate armado.
+irons_spellbooks:arcane_shackle|10,12,15,18,20|Prende um alvo a uma área, restringindo suas ações durante a duração.
+irons_spellbooks:gravity_fissure|20,25,30,35,40|Fissura combina dano e deslocamento de múltiplos alvos em uma linha ou área.
+irons_spellbooks:chain_creeper|20,22,25,28,30|Sequência de explosões amplia cobertura e dano total; custo avalia todos os projéteis.
+irons_spellbooks:fang_strike|3,3,5,5,8,8,10,10,12,15|Presas atingem uma faixa delimitada; ataque direto de pequena escala.
+irons_spellbooks:fang_ward|10,12,15,18,20|Defesa de presas cobre a proximidade do conjurador e pode atingir vários inimigos.
+irons_spellbooks:firecracker|2,2,3,3,5,5,8,8,10,10|Pequena explosão ou distração; ferramenta ofensiva leve, sem campo persistente.
+irons_spellbooks:gust|3,3,5,5,8,8,10,10,12,15|Empurrão de curta duração; cobra controle momentâneo, não dano persistente.
+irons_spellbooks:invisibility|10,12,15,18,20|Ocultação prolongada facilita infiltração e evasão; não deve ter preço de disparo básico.
+irons_spellbooks:lob_creeper|10,12,15,18,20|Explosivo lançado com dano de área; custo superior à magia de alvo único.
+irons_spellbooks:shield|5,5,8,10,12|Proteção frontal exige posicionamento, oferecendo defesa econômica e localizada.
+irons_spellbooks:spectral_hammer|10,12,15,18,20|Martelo espectral concentra impacto ofensivo, acima de projéteis simples.
+irons_spellbooks:summon_horse|10,12,15,18,20|Montaria invocada mantém mobilidade após o lançamento; custo único pela persistência.
+irons_spellbooks:summon_vex|20,22,25,28,30|Invoca combatentes autônomos que continuam atacando; inclui duração e quantidade.
+irons_spellbooks:slow|5,5,8,10,12|Redução temporária de movimento facilita controle do alvo sem grande dano direto.
+irons_spellbooks:arrow_volley|20,22,25,28,30|Múltiplas fileiras de flechas cobrem uma área e somam grande quantidade de acertos.
+irons_spellbooks:wololo|5,5,8,10,12|Transformação utilitária especializada; preço baixo sem torná-la ação gratuita.
+irons_spellbooks:throw|5,5,8,10,12|Arremesso reposiciona um alvo, combinando controle e oportunidade de dano ambiental.
+irons_spellbooks:fang_swirl|10,12,15,18,20|Presas cobrem o entorno do conjurador, remunerando o alcance em vários alvos.
+irons_spellbooks:scapegoat|10,12,15,18,20|Proteção por substituição ou distração oferece saída tática além do dano básico.
+irons_spellbooks:blaze_storm|3,3,4,4,5,5,6,6,8,8|Projéteis repetidos durante a manutenção; taxa por pulso corresponde à chuva de fogo.
+irons_spellbooks:burning_dash|5,5,8,10,12|Investida causa dano durante deslocamento, mais útil que movimento isolado.
+irons_spellbooks:fireball|10,12,15,18,20|Explosão com raio e dano escaláveis; preço considera área e destruição nativa.
+irons_spellbooks:firebolt|2,2,3,3,5,5,8,8,10,10|Disparo de fogo simples de pequena escala; opção inicial econômica.
+irons_spellbooks:fire_breath|2,2,3,3,4,4,5,5,6,6|Sopro curto de dano repetido; cobra cada pulso mantido em vez de uma taxa única.
+irons_spellbooks:magma_bomb|20,22,25,28,30|Bomba de magma agrega explosão e ameaça de área após o lançamento.
+irons_spellbooks:wall_of_fire|20,22,25,28,30|Parede persistente bloqueia rotas e aplica dano; custo inclui duração e extensão.
+irons_spellbooks:heat_surge|10,12,15,18,20|Surto de calor cobre inimigos próximos; custo de ataque em área intermediário.
+irons_spellbooks:flaming_strike|5,5,8,10,12|Golpe de fogo voltado ao combate próximo; custo menor pela exposição do usuário.
+irons_spellbooks:scorch|5,5,8,10,12|Ataque de queimadura localizado, entre projétil básico e grande explosão.
+irons_spellbooks:flaming_barrage|20,22,25,28,30|Barragem soma múltiplos projéteis; cobra a sequência completa de dano.
+irons_spellbooks:fire_arrow|3,3,5,5,8,8,10,10,12,15|Flecha incendiária combina disparo direcionado e fogo; pequena escala.
+irons_spellbooks:raise_hell|50,50,50,50,50|Ataque de grande escala com forte impacto persistente; uso excepcional e caro.
+irons_spellbooks:angel_wing|20,22,25,28,30|Voo e mobilidade aérea alteram exploração e segurança durante a duração.
+irons_spellbooks:blessing_of_life|10,12,15,18,20|Benefício de vida direcionado com duração, sem equivaler a cura pequena imediata.
+irons_spellbooks:cloud_of_regeneration|2,2,3,3,4,4,5,5,6,6|Cura recorrente sustentada; preço por pulso limita manutenção indefinida do grupo.
+irons_spellbooks:fortify|5,5,8,10,12|Reforço defensivo temporário reduz risco, com impacto menor que imunidade ou grande cura.
+irons_spellbooks:greater_heal|20,22,25,28,30|Restauração imediata expressiva pode reverter combate; custo acima da cura básica.
+irons_spellbooks:guiding_bolt|5,5,8,10,12|Projétil sagrado com benefício de marcação ou direcionamento; impacto localizado.
+irons_spellbooks:healing_circle|20,22,25,28,30|Círculo de cura persistente pode beneficiar vários aliados ao longo do tempo.
+irons_spellbooks:heal|5,5,8,10,12|Cura direta simples; permite recuperar vida sem a abrangência da grande cura.
+irons_spellbooks:sunbeam|20,22,25,28,30|Feixe sagrado concentrado com alto impacto sobre alvos na linha.
+irons_spellbooks:wisp|10,12,15,18,20|Entidade ou projétil sagrado com ação após conjurar; paga a utilidade prolongada.
+irons_spellbooks:divine_smite|10,12,15,18,20|Golpe sagrado forte para um confronto próximo; impacto pontual elevado.
+irons_spellbooks:haste|10,12,15,18,20|Aceleração temporária aumenta produtividade e combate; preço considera toda a duração.
+irons_spellbooks:cleanse|5,5,8,10,12|Remove efeitos negativos em área delimitada; utilidade reativa sem dano direto.
+irons_spellbooks:cone_of_cold|2,2,3,3,4,4,5,5,6,6|Cone sustentado combina dano e controle de gelo; cobra enquanto for mantido.
+irons_spellbooks:frost_step|5,5,8,10,12|Reposicionamento com efeito de gelo; vantagem defensiva de curta distância.
+irons_spellbooks:ice_block|10,12,15,18,20|Proteção de gelo oferece janela defensiva forte, acima de ataque básico.
+irons_spellbooks:icicle|2,2,3,3,5,5,8,8,10,10|Projétil de gelo direto, econômico para uso pontual.
+irons_spellbooks:summon_polar_bear|20,22,25,28,30|Invocação de combatente persistente; custo contempla duração e dano autônomo.
+irons_spellbooks:ray_of_frost|3,3,5,5,8,8,10,10,12,15|Feixe de gelo direcionado; custo distingue controle e alcance do projétil simples.
+irons_spellbooks:frostwave|10,12,15,18,20|Onda de gelo afeta uma faixa ampla e controla vários inimigos.
+irons_spellbooks:ice_spikes|10,12,15,18,20|Espinhos de gelo cobrem uma área; potencial de múltiplos acertos eleva o preço.
+irons_spellbooks:ice_tomb|20,22,25,28,30|Aprisionamento forte impede ações durante uma janela significativa.
+irons_spellbooks:snowball|2,2,3,3,5,5,8,8,10,10|Ataque de bola de neve pequeno e localizado; opção econômica.
+irons_spellbooks:frostbite|5,5,8,10,12|Debilitação de gelo com dano ou duração, acima do projétil de menor escala.
+irons_spellbooks:blizzard|20,22,25,28,30|Nevasca mantém dano e controle em área ao longo da duração.
+irons_spellbooks:ascension|10,12,15,18,20|Ascensão combina impulso e dano; vantagem ofensiva e de mobilidade.
+irons_spellbooks:chain_lightning|20,22,25,28,30|Raio salta entre inimigos; custo acompanha dano acumulado e cobertura.
+irons_spellbooks:charge|5,5,8,10,12|Carga elétrica temporária prepara ações posteriores; custo moderado pela duração.
+irons_spellbooks:electrocute|2,2,3,3,4,4,5,5,6,6|Dano elétrico sustentado a cada pulso; duração de uso determina a despesa.
+irons_spellbooks:lightning_bolt|10,12,15,18,20|Descarga dirigida de alto impacto, acima de um disparo básico.
+irons_spellbooks:lightning_lance|10,12,15,18,20|Lança elétrica concentra dano e penetração em uma direção.
+irons_spellbooks:shockwave|10,12,15,18,20|Onda elétrica afeta múltiplos alvos próximos e abre espaço defensivo.
+irons_spellbooks:thunderstorm|20,22,25,28,30|Tempestade persistente produz descargas repetidas sobre área.
+irons_spellbooks:ball_lightning|10,12,15,18,20|Esfera elétrica continua ameaçando a região após o lançamento.
+irons_spellbooks:volt_strike|5,5,8,10,12|Golpe elétrico pontual, acessível sem equiparar-se à tempestade.
+irons_spellbooks:acid_orb|10,12,15,18,20|Orbe ácido aplica dano e área debilitante; preço inclui o efeito posterior.
+irons_spellbooks:blight|10,12,15,18,20|Praga prolongada enfraquece o alvo; custo inclui intensidade e duração.
+irons_spellbooks:poison_arrow|3,3,5,5,8,8,10,10,12,15|Projétil venenoso localizado com dano posterior; intermediário entre ataque básico e área.
+irons_spellbooks:poison_breath|2,2,3,3,4,4,5,5,6,6|Sopro sustentado cobre alvos próximos com veneno; cobra cada pulso.
+irons_spellbooks:poison_splash|5,5,8,10,12|Salpico atinge uma pequena área; menor custo que grandes campos persistentes.
+irons_spellbooks:root|5,5,8,10,12|Enraizamento restringe movimento de um alvo; recompensa o uso tático preciso.
+irons_spellbooks:spider_aspect|10,12,15,18,20|Benefício de mobilidade e capacidades de aranha durante uma duração.
+irons_spellbooks:firefly_swarm|10,12,15,18,20|Enxame causa vários acertos ou pressão persistente; remunera a sequência.
+irons_spellbooks:oakskin|10,12,15,18,20|Defesa corporal temporária permanece útil durante vários ataques recebidos.
+irons_spellbooks:earthquake|20,22,25,28,30|Terremoto atinge área extensa em múltiplos momentos, com impacto no controle de grupo.
+irons_spellbooks:stomp|5,5,8,10,12|Impacto próximo exige exposição; dano e controle concentrados ao redor do usuário.
+irons_spellbooks:gluttony|5,5,8,10,12|Utilidade relacionada a alimentação; não concede recuperação extra de mana além da fome cheia.
+irons_spellbooks:touch_dig|3,3,5,5,8,8,10,10,12,15|Mineração ao toque economiza ferramentas e tempo; utilidade localizada, sem grande área ofensiva.
+irons_spellbooks:abyssal_shroud|20,22,25,28,30|Manto defensivo excepcional altera a sobrevivência durante a duração.
+irons_spellbooks:sculk_tentacles|20,22,25,28,30|Tentáculos persistentes cobrem uma região e pressionam múltiplos alvos.
+irons_spellbooks:sonic_boom|20,22,25,28,30|Ataque sônico de forte alcance e penetração; custo de magia forte.
+irons_spellbooks:planar_sight|5,5,8,10,12|Visão especial oferece informação e exploração sem dano direto.
+irons_spellbooks:telekinesis|2,2,3,3,4,4,5,5,6,6|Manipulação sustentada mantém um alvo sob controle; cobra pelo tempo ativo.
+irons_spellbooks:eldritch_blast|10,12,15,18,20|Disparo eldritch de alto dano concentrado; acima de projéteis iniciais.
+irons_spellbooks:pocket_dimension|50,50,50,50,50|Acesso a dimensão própria fornece logística e segurança excepcionais.
+somakespells:combustion|10,12,15,18,20|Explosão de combustão causa dano concentrado e potencial de área.
+somakespells:ritual_flame|20,22,25,28,30|Chama ritual permanece como ameaça após a conjuração; inclui duração e área.
+somakespells:damned_demomans|20,22,25,28,30|Invocação explosiva multiplica fontes de dano e pressão persistente.
+somakespells:eruption|20,22,25,28,30|Erupção atinge área com múltiplos impactos; preço de ataque forte.
+somakespells:fire_blast|10,12,15,18,20|Rajada de fogo concentra dano em um lançamento sem longa presença autônoma.
+somakespells:firestorm_vortex|50,50,50,50,50|Vórtice de tempestade combina extensa cobertura e dano persistente; gasto excepcional.
+somakespells:pumpkin_bomb|5,5,8,10,12|Explosivo pontual de pequena escala; abaixo de tempestades e rituais.
+somakespells:ignis_shield|20,22,25,28,30|Escudo de fogo oferece proteção e resposta ofensiva durante a duração.
+somakespells:incinerator_slash|10,12,15,18,20|Corte incendiário forte em combate próximo; combina impacto e queimadura.
+somakespells:abyssal_burn|20,22,25,28,30|Queimadura abissal mantém dano ou debilitação de grande impacto.
+somakespells:fire_orbs|10,12,15,18,20|Múltiplos orbes de fogo somam pressão e dano além de um projétil simples.
+somakespells:abyssal_orbs|20,22,25,28,30|Orbes abissais mantêm ameaça múltipla de alto impacto após conjurar.
+somakespells:apocalyptic_burst|50,50,50,50,50|Explosão apocalíptica cobre grande área e dano; teto reservado a efeito excepcional.
+somakespells:earthbound|10,12,15,18,20|Efeito terrestre impõe controle de posicionamento; custo considera a restrição do alvo.
+somakespells:submerge|10,12,15,18,20|Submersão altera mobilidade e segurança durante uma janela de uso.
+somakespells:tidal_grasp|10,12,15,18,20|Captura aquática restringe o alvo e cria oportunidade de dano.
+somakespells:tsunami|50,50,50,50,50|Onda extensa afeta vários alvos e deslocamento; grande alteração do campo de combate.
+somakespells:tidal_dash|5,5,8,10,12|Investida aquática combina mobilidade curta e dano, abaixo do tsunami.
+somakespells:thunder_cloud|20,22,25,28,30|Nuvem de tempestade gera pressão e descargas persistentes em área.
+somakespells:water_control|10,12,15,18,20|Manipulação de água tem utilidade de controle e área, superior a um disparo isolado.
+somakespells:water_spear|3,3,5,5,8,8,10,10,12,15|Lança de água direcionada, de pequena escala e sem grande persistência.
+somakespells:hydro_slash|5,5,8,10,12|Corte aquático localizado favorece combate próximo, com custo intermediário.
+somakespells:sea_serpent|20,22,25,28,30|Serpente aquática causa pressão prolongada ou múltiplos impactos após o lançamento.
+somakespells:sea_serpent_jet|2,2,3,3,4,4,5,5,6,6|Jato aquático sustentado cobra por pulso, acompanhando o tempo de ataque.
+somakespells:storm_aura|20,22,25,28,30|Aura de tempestade mantém dano ou proteção ao redor durante a duração.
+somakespells:water_ball|5,5,8,10,12|Esfera aquática tem dano e raio próprios, mas escala menor que a onda extensa.
+somakespells:summon_drowned|20,22,25,28,30|Afogados invocados continuam atacando de modo autônomo; custo inclui quantidade e duração.
+somakespells:lightning_spear|5,5,8,10,12|Lança elétrica direcionada, menor cobertura que um campo de raios.
+somakespells:ender_corruption|20,22,25,28,30|Corrupção prolongada de ender impõe ameaça ou debilitação persistente.
+somakespells:phantom_barrage|20,22,25,28,30|Barragem de múltiplos disparos soma dano, cobertura e pressão.
+somakespells:overgrowth|20,22,25,28,30|Crescimento cria área persistente de controle; custo considera tempo e cobertura.
+somakespells:permafrost|20,22,25,28,30|Gelo duradouro controla região e reduz liberdade de vários alvos.
+somakespells:blessing|10,12,15,18,20|Bênção oferece vantagem continuada, remunerando a duração em vez de um ataque único.
+somakespells:custodia_caeli|20,22,25,28,30|Proteção celestial de grande utilidade defensiva; custo de efeito forte persistente.
+somakespells:sovereign_armory|20,22,25,28,30|Armaria invocada soma fontes de ataque e utilidade persistente.
+somakespells:blessed_connection|20,22,25,28,30|Vínculo benéfico pode sustentar mais de um aliado; cobra sinergia e duração.
+somakespells:guardian_connection|20,22,25,28,30|Vínculo de guarda protege aliados ao longo do tempo, acima de proteção pontual.
+somakespells:cursed_connection|20,22,25,28,30|Conexão amaldiçoada amplia controle ou dano entre alvos durante a duração.
+somakespells:blood_rush|5,5,8,10,12|Arrancada de sangue fornece mobilidade de combate com exposição próxima.
+somakespells:blood_cut|3,3,5,5,8,8,10,10,12,15|Corte de sangue direto e localizado; opção econômica ofensiva.
+somakespells:bloody_legacy|20,22,25,28,30|Legado de sangue mantém benefício ou ameaça após o lançamento.
+somakespells:bloodmark|10,12,15,18,20|Marca de sangue potencializa ações posteriores; custo inclui a janela de exploração.
+somakespells:fragmented_requiem|20,22,25,28,30|Sequência fragmentada produz múltiplos efeitos ou acertos; preço pelo conjunto.
+somakespells:rose_secret|10,12,15,18,20|Rosa com utilidade ofensiva ou efeito persistente localizado, abaixo de grande vórtice.
+somakespells:bloodbound_blade|10,12,15,18,20|Lâmina vinculada oferece poder continuado ao combate armado; custo de benefício persistente.
+somakespells:withered_rose_vortex|20,22,25,28,30|Vórtice de rosas aplica pressão e dano repetido em área.
+somakespells:funeral_bloom|20,22,25,28,30|Florescimento ofensivo cobre área e efeitos posteriores, com custo de magia forte.
+somakespells:eldritch_gambit|20,22,25,28,30|Gambito eldritch traz benefício de alto impacto com riscos nativos preservados.
+somakespells:chain_connection|20,22,25,28,30|Correntes interligam alvos e sustentam controle, escalando a utilidade de grupo.
+somakespells:evocation_fortitude|10,12,15,18,20|Fortitude temporária reforça defesa e sobrevivência sem criar uma grande área ofensiva.
+somakespells:reverberation|10,12,15,18,20|Reverberação sônica soma impactos ou efeito posterior, acima de um pulso simples.
+somakespells:slumber_melody|20,22,25,28,30|Melodia de sono neutraliza alvos; controle forte justifica preço acima de dano básico.
+somakespells:resonant_pulse|5,5,8,10,12|Pulso sônico localizado, com custo menor que controle prolongado por melodia.
+somakespells:ram_tchum|10,12,15,18,20|Sequência sonora ofensiva soma acertos; custo intermediário pelo conjunto.
+somakespells:jingle_bell|10,12,15,18,20|Efeito sonoro oferece utilidade repetida ou de área, sem preço excepcional de tempestade.
+somakespells:comforting_lullaby|20,22,25,28,30|Canção de suporte beneficia sobrevivência durante a duração e pode cobrir aliados.
+somakespells:lightning_ball|10,12,15,18,20|Esfera elétrica gera ameaça contínua ou múltiplos contatos após conjurar.
+somakespells:lightning_dance|10,12,15,18,20|Dança elétrica combina movimento e ofensiva, com benefício além de um projétil simples.
+somakespells:lightning_field|20,22,25,28,30|Campo elétrico persistente cobre múltiplos inimigos e mantém pressão.
+somakespells:lightning_strike|10,12,15,18,20|Descarga elétrica concentrada de alto impacto, sem a abrangência de todo um campo.
+somakespells:lightning_cut|5,5,8,10,12|Corte elétrico próximo exige exposição e afeta região limitada.
+somakespells:lightning_spark|2,2,3,3,5,5,8,8,10,10|Faísca é a opção elétrica leve para ataque pontual econômico.
+somakespells:lightning_swarm|20,22,25,28,30|Enxame elétrico soma múltiplos agentes ou acertos, com custo pelo dano agregado.
+somakespells:lightning_lash|5,5,8,10,12|Chicote elétrico tem alcance delimitado; preço entre disparo leve e grande área.
+somakespells:halberd_strike|10,12,15,18,20|Golpe de alabarda espectral concentra impacto em linha ou combate próximo.
+somakespells:render_rush|10,12,15,18,20|Investida ofensiva combina deslocamento e sequência de dano.
+somakespells:axe_cleave|5,5,8,10,12|Cutilada de machado cobre arco próximo, pagando menos pela exposição do conjurador.
+somakespells:desert_wrath|20,22,25,28,30|Fúria do deserto oferece ataque forte de área com efeitos após conjurar.
+somakespells:soul_grab|10,12,15,18,20|Captura de alma restringe ou aproxima um alvo; valoriza controle direcionado.
+chronomancy:accelerated_zone|20,22,25,28,30|Zona acelera inimigos mas aumenta dano recebido e causa dano nas bordas; combina risco e área.
+chronomancy:sands_of_time|2,2,3,3,4|Canal causa dano crescente e estase ao completar; paga por pulso e recompensa manutenção.
+chronomancy:time_walk|10,12,15,18,20|Caminhada temporal reposiciona com utilidade de sobrevivência, acima de salto comum.
+chronomancy:rift|20,22,25,28,30|Fenda temporal produz efeito de área ou deslocamento prolongado.
+chronomancy:time_piercing_needle|5,5,8,10,12|Agulha temporal dirigida; custo considera penetração sem igualar parada global.
+chronomancy:temporal_stasis_beam|3,3,4,4,5|Feixe sustentado mantém estase do alvo; cobrança por pulso pelo controle contínuo.
+chronomancy:time_dilation_field|20,22,25,28,30|Campo desacelera inimigos e controla uma região durante a duração.
+chronomancy:rewind|20,22,25,28,30|Rebobina condições anteriores com forte utilidade de sobrevivência e recuperação.
+chronomancy:backtrack|10,12,15,18,20|Retorno a posição anterior oferece evasão; menor alcance de utilidade que parada global.
+chronomancy:the_world_stop|50|Parada global começa com seis segundos e escala com poder; domina o campo inteiro e custa o teto.
+chronomancy:borrowed_future|20,22,25,28,30|Benefício emprestado antecipa poder com consequência nativa posterior preservada.
+chronomancy:chrono_double|20,22,25,28,30|Duplo temporal multiplica presença ou ações persistentes, com custo de invocação forte.
+arcane_ward:mana_transfer|0|Sem taxa adicional de conjuração: transfere saldo pessoal real, até 20 por pulso, limitado pelo espaço no altar.
+ironsable:tempests_grasp|2,2,3,3,4|Captura sustentada de criatura ou estrutura aplica atração; paga cada pulso mantido.
+ironsable:maelstrom|2,2,3,3,4|Cone sustentado puxa entidades e estruturas com massa compensada; cobra por pulso.
+ironsable:gyroscopic_spin|2,2,3,3,4|Torque sustentado acelera estrutura até um limite; despesa acompanha o tempo de giro.
+ironsable:downburst|20,22,25,28,30|Coluna de impacto desloca estruturas em área e altura; grande vantagem de controle físico.
+ironsable:stasis_lock|2,2,3,3,4|Freio contínuo remove velocidade linear e angular de estruturas; paga manutenção por pulso.
+ironsable:kinetic_barrier|20,22,25,28,30|Campo envolve uma estrutura e repele outras; benefício defensivo de área persistente.
+ironsable:elastic_tether|10,12,15,18,20|Liga dois pontos por oito segundos, permitindo manobras físicas e controle temporário.
+ironsable:puppet_chains|2,2,3,3,4|Correntes sustentam captura com duração máxima por nível; cobra manutenção efetiva.
+iss_sable_additions:wind_draft|2,2,3,3,4|Corrente de vento sustentada impulsiona uma estrutura durante a canalização.
+iss_sable_additions:sailing_wind|10,12,15,18,20|Vento de navegação fornece impulso persistente sem manutenção contínua.
+iss_sable_additions:ascension_current|2,2,3,3,4|Elevação sustentada da embarcação controla movimento vertical; paga por pulso ativo.
+iss_sable_additions:descent_current|5|Descida ou interrupção de elevação é ferramenta breve de controle e segurança.
+iss_sable_additions:gyroscopic_balance|10,12,15,18,20|Estabiliza orientação da embarcação durante uma janela, com utilidade de navegação.
+iss_sable_additions:arcane_burner|2,2,3,3,4|Força sustentada do queimador arcano move a estrutura; custo acompanha tempo ativo.
+iss_sable_additions:flame_jet|2,2,3,3,4|Jato sustentado aplica força à estrutura e efeitos de fogo; cobra manutenção.
+iss_sable_additions:boarding_wind|10,12,15|Abordagem desloca usuário entre estruturas, com utilidade tática e logística.
+iss_sable_additions:featherweight|10,12,15|Altera peso efetivo da embarcação durante a duração, facilitando manobras físicas.
+iss_sable_additions:phantom_vessel|20,25,30|Estado fantasma da embarcação oferece segurança e acesso incomuns durante a duração.
+iss_sable_additions:veil_of_air|20,25,30|Véu defensivo envolve a embarcação e protege uma região durante a duração.

@@ -62,7 +62,7 @@ public final class ShipSupply {
      */
     static final double COAL_PER_HOUR = 1.5, COBBLE_PER_HOUR = 10, LOGS_PER_HOUR = 6;
 
-    private static final Key COAL = new Key("minecraft", "coal"), CHARCOAL = new Key("minecraft", "charcoal"),
+    static final Key COAL = new Key("minecraft", "coal"), CHARCOAL = new Key("minecraft", "charcoal"),
             COBBLE = new Key("minecraft", "cobblestone");
 
     /** Estado do reabastecimento de uma nave (salvo junto com ela). */
@@ -375,7 +375,7 @@ public final class ShipSupply {
     }
 
     /** Um lote de carga: um pouco de cada coisa que falta. Devolve quantas unidades entraram na nave. */
-    private static int batch(WorldSim sim, Settlement port, AeroShip ship, State st, long now) {
+    static int batch(WorldSim sim, Settlement port, AeroShip ship, State st, long now) {
         int moved = 0;
         if (ship.coal < COAL_CAP) {
             int want = Math.min(2, COAL_CAP - ship.coal);
@@ -384,7 +384,7 @@ public final class ShipSupply {
             ship.coal += got;
             moved += got;
         }
-        if (!ship.cannons.isEmpty() && ship.ammo < AMMO_CAP) {
+        if ((!ship.cannons.isEmpty() || ship.paperGuns > 0) && ship.ammo < AMMO_CAP) {
             int want = Math.min(2, AMMO_CAP - ship.ammo);
             int need = Math.max(0, want * 2 - st.cobbleChange);
             int got = sim.stockOut(port, COBBLE, need, StockReason.WITHDRAWN, now) + st.cobbleChange;

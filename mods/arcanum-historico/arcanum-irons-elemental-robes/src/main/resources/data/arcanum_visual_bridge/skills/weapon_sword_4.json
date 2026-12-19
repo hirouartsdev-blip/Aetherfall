@@ -1,0 +1,43 @@
+{
+  "id": "arcanum_visual_bridge:weapon_sword_4",
+  "bonuses": [
+    {
+      "operation": 1,
+      "damage_condition": {
+        "type": "skilltree:melee"
+      },
+      "player_condition": {
+        "item_condition": {
+          "equipment_type": "sword",
+          "type": "skilltree:equipment_type"
+        },
+        "type": "skilltree:has_item_in_hand"
+      },
+      "amount": 0.02,
+      "type": "skilltree:damage"
+    }
+  ],
+  "requirements": [],
+  "directConnections": [
+    "arcanum_visual_bridge:weapon_axe_5",
+    "arcanum_visual_bridge:exp_arcanum_weapons_3_6",
+    "arcanum_visual_bridge:exp_arcanum_weapons_3_8"
+  ],
+  "longConnections": [],
+  "oneWayConnections": [],
+  "tags": [],
+  "backgroundTexture": "skilltree:textures/icons/background/lesser.png",
+  "iconTexture": "arcanum:textures/skill_tree/icons/attack.png",
+  "borderTexture": "skilltree:textures/tooltip/lesser.png",
+  "positionX": 81.41,
+  "positionY": 47.0,
+  "buttonSize": 16,
+  "titleColor": "DCA979",
+  "isStartingPoint": false,
+  "isAlwaysStartingPoint": false,
+  "description": [
+    {
+      "translate": "arcanum_visual_bridge:weapon_sword_4.description"
+    }
+  ]
+}

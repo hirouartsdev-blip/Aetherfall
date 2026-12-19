@@ -34,6 +34,8 @@ public final class LweClient {
     @SubscribeEvent
     public static void setup(net.neoforged.fml.event.lifecycle.FMLClientSetupEvent event) {
         event.enqueueWork(EmfCompat::register);
+        FarShipsClient.init();
+        ConvoClient.init();
     }
 
     /** Troca de pacote de texturas: as texturas montadas do guarda e do Campeão são refeitas. */
@@ -77,6 +79,15 @@ public final class LweClient {
     static final class CivilianRenderer extends GeoEntityRenderer<CivilianBody> {
         private final float grip;
         private final boolean big;
+
+        /** Criança da vila: o mesmo corpo, menor (item 2.2). */
+        @Override
+        public void preRender(com.mojang.blaze3d.vertex.PoseStack pose, CivilianBody e, software.bernie.geckolib.cache.object.BakedGeoModel model,
+                              net.minecraft.client.renderer.MultiBufferSource buf, com.mojang.blaze3d.vertex.VertexConsumer buffer,
+                              boolean isReRender, float partial, int light, int overlay, int colour) {
+            super.preRender(pose, e, model, buf, buffer, isReRender, partial, light, overlay, colour);
+            if (!isReRender && e.isChild()) pose.scale(0.6f, 0.6f, 0.6f);
+        }
 
         CivilianRenderer(EntityRendererProvider.Context ctx, String name, float shadow) {
             this(ctx, name, shadow, null, null);

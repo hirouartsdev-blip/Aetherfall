@@ -1,0 +1,27 @@
+{
+  "startUtc": "2026-10-19T22:37:01.2774429Z",
+  "isolatedCandidateSha256": "a36d44ce39c6d9c4e84adf148fef142687b62748feb38646ec323b2c742fb976",
+  "arguments": [
+    "-p",
+    "V:\\",
+    "--init-script",
+    "V:\\scripts\\fresh-regression.init.gradle",
+    "-PfreshRuntimeDirectory=V:\\test-instance\\hotfix-0.1.2-20261019-223645-083\\server",
+    "-Pvalidate",
+    "-PfreshRegression",
+    "runServer"
+  ],
+  "mode": "NeoForge 21.1.259 dedicated development server forgeserverdev, copied exact release JAR, loadedMods empty",
+  "candidateSha256": "a36d44ce39c6d9c4e84adf148fef142687b62748feb38646ec323b2c742fb976",
+  "isolatedCandidate": "D:\\ALTERAÇÕES DE MODS\\mine magic\\aetherfall-reward-balance\\test-instance\\hotfix-0.1.2-20261019-223645-083\\server\\mods\\aetherfall-reward-balance-1.21.1-0.1.2.jar",
+  "jvmFlags": [
+    "-Daetherfall.rewards.testMode=true",
+    "-Daetherfall.rewards.validate=true",
+    "-Daetherfall.rewards.freshRegression=true"
+  ],
+  "exactInstalledLootr": {
+    "sha256": "5c74de4709d1c13b25880fdd241a89d5d9f331346d20edc76f80ccd4d99dc66c",
+    "file": "lootr-neoforge-1.21.1-1.11.38.127.jar"
+  },
+  "candidate": "D:\\ALTERAÇÕES DE MODS\\mine magic\\aetherfall-reward-balance\\build\\libs\\aetherfall-reward-balance-1.21.1-0.1.2.jar"
+}

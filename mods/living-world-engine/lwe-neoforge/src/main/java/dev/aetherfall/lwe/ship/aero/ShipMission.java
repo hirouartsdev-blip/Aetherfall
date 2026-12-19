@@ -35,7 +35,8 @@ public final class ShipMission {
     /** Altura em que o mercador paira sobre o chão da vila. */
     static final int TRADE_HOVER = 10;
     /** Distância a que a escolta voa da nave que acompanha. */
-    static final double ESCORT_GAP = 14;
+    // 14 era menos que a largura de dois balões: a escolta encostava na líder e as duas ficavam engatadas no ar.
+    static final double ESCORT_GAP = 34;
     /** Quanto tempo a nave atacante fica rondando a vila inimiga (ticks). */
     static final int RAID_TICKS = 20 * 120;
 
@@ -57,6 +58,10 @@ public final class ShipMission {
     static final double TRADE_SINK = 1.0;
     /** Já mandou descer pela corda nesta parada. */
     boolean unloading;
+    /** Descidas que falharam nesta parada (transporte); transitório. */
+    transient int lowerTries;
+    /** Mercador indo para a feira de uma vila amiga: fica lá até este tick (fim da feira) e depois volta para casa. 0 = não. */
+    public long fairUntil;
 
     ShipMission(Kind kind) {
         this.kind = kind;
@@ -180,6 +185,12 @@ public final class ShipMission {
         }
     }
 
+    /** Parada do mercador: na feira, a tarde inteira (até o fim dela); nas outras paradas, o tempo de sempre. */
+    private static long fairDock(ShipMission m, int here, long now) {
+        if (m.fairUntil > 0 && here == 1) return Math.max(now + TRADE_TICKS, m.fairUntil);
+        return now + TRADE_TICKS;
+    }
+
     private static void arrive(ServerLevel level, AeroShip ship, ShipMission m, long now) {
         int here = m.leg;
         LivingWorld.LOG.info("Living World: nave {} chegou ao ponto {} ({})", ship.id, here + 1, m.kind);
@@ -210,16 +221,24 @@ public final class ShipMission {
             AeroShips.dirty();
             return;
         }
+        // Mercador da feira de volta em casa: acabou a viagem; o diretor escolhe a próxima ordem.
+        if (m.kind == Kind.TRADE && m.fairUntil > 0 && here == 0 && m.trips > 1) {
+            LivingWorld.LOG.info("Living World: nave {} voltou da feira", ship.id);
+            ship.mission = null;
+            ship.target = null;
+            AeroShips.dirty();
+            return;
+        }
         if (m.kind == Kind.TRADE && rope) {
             // Mercador com corda: a nave desce devagar e amarra, o mercador desce para vender em terra.
-            m.dockUntil = now + TRADE_TICKS;
+            m.dockUntil = fairDock(m, here, now);
             m.unloading = false;
             if (here == 0) m.cargo = ShipTrade.STOCK;
             ship.target = null;
             ShipTrade.arrived(level, ship);
         } else if (m.kind == Kind.TRADE) {
             // Mercador sem corda: desce até pairar baixo sobre a vila, abre a venda e espera os fregueses.
-            m.dockUntil = now + TRADE_TICKS;
+            m.dockUntil = fairDock(m, here, now);
             m.unloading = true;
             if (here == 0) m.cargo = ShipTrade.STOCK; // reabastece na base
             ship.target = null;
@@ -294,10 +313,27 @@ public final class ShipMission {
             LivingWorld.LOG.info("Living World: nave {} chama a tripulação de volta ({} ficam): {}", ship.id, stay.size(),
                     ShipRope.embark(level, ship, stay));
             m.passengers.removeAll(stay);
+            var simNow = dev.aetherfall.lwe.core.LweServer.get().flatMap(dev.aetherfall.lwe.core.LweServer::sim).orElse(null);
+            if (simNow != null) for (UUID id : stay) ShipDirector.settle(simNow, dev.aetherfall.lwe.world.DimensionKeys.dimension(level), id, m.stops.get(m.leg));
             AeroShips.dirty();
             return;
         }
         if (ph != ShipRope.Phase.STOWED) return; // subindo ainda
+        boolean leftBehind = !ship.fallen.isEmpty();
+        if (hasRope && m.lowerTries < 3 && (leftBehind || m.kind == Kind.TRANSPORT && destination && !m.passengers.isEmpty())) {
+            // A descida falhou (ninguém chegou ao gancho, corda curta...) e os passageiros continuam a bordo: tenta de
+            // novo antes de ir embora com eles (teste no pack, 2026-12-16).
+            m.lowerTries++;
+            m.unloading = false;
+            m.dockUntil = now + DOCK_TICKS;
+            // Ou alguém caiu do convés aqui (tranco ao recolher a corda): a nave ancora de novo para ele subir, em vez
+            // de ir embora deixando gente (até passageiro) para trás.
+            LivingWorld.LOG.info("Living World: nave {}: {}; ancorando de novo ({}ª vez)", ship.id,
+                    leftBehind ? ship.fallen.size() + " caíram do convés e ficaram em terra" : "os passageiros não desceram", m.lowerTries + 1);
+            AeroShips.dirty();
+            return;
+        }
+        m.lowerTries = 0;
         m.dockUntil = -1;
         if (m.kind == Kind.TRADE) ShipTrade.leaving(level, ship);
         advance(ship, m);
@@ -321,6 +357,13 @@ public final class ShipMission {
         }
         SubLevelAccess lb = AeroShips.body(level, lead).orElse(null);
         if (lb == null) return;
+        // A líder avistou um inimigo: a escolta entra na luta também (mesmo que o vigia dela ainda não tenha visto).
+        long now = level.getGameTime();
+        if (lead.alarmTarget != null && now < lead.alarmUntil && (now >= ship.alarmUntil || ship.alarmTarget == null)) {
+            ship.alarmTarget = lead.alarmTarget;
+            ship.alarmUntil = lead.alarmUntil;
+            ship.combat = "a nave " + lead.id + " está sendo atacada: a escolta vai defender";
+        }
         var p = lb.logicalPose().position();
         double yaw = Math.toRadians(AeroShips.yaw(lb, lead));
         // Para a frente da líder: (-sen yaw, cos yaw). Ao lado: perpendicular; um lado para cada escolta.
@@ -350,6 +393,7 @@ public final class ShipMission {
         t.putInt("leg", leg);
         t.putInt("cargo", cargo);
         t.putInt("trips", trips);
+        if (fairUntil > 0) t.putLong("fair_until", fairUntil);
         ListTag ps = new ListTag();
         for (UUID id : passengers) ps.add(NbtUtils.createUUID(id));
         t.put("passengers", ps);
@@ -372,6 +416,7 @@ public final class ShipMission {
         m.leg = m.stops.isEmpty() ? 0 : Math.floorMod(t.getInt("leg"), m.stops.size());
         m.cargo = t.getInt("cargo");
         m.trips = t.getInt("trips");
+        m.fairUntil = t.getLong("fair_until");
         for (Tag e : t.getList("passengers", Tag.TAG_INT_ARRAY)) m.passengers.add(NbtUtils.loadUUID(e));
         // Parada interrompida pelo salvamento: recomeça o trecho (a corda não é salva).
         return m;

@@ -80,6 +80,17 @@ public final class Blueprints {
     public Key pick(CookRecipe.Ingredient in, java.util.function.ToIntFunction<Key> have, java.util.function.Predicate<Key> raw,
                     java.util.function.Predicate<Key> available) {
         for (Key o : in.options()) if (have.applyAsInt(o) >= in.count()) return o;
+        if (available instanceof Abundance ab) {
+            // Entre as que a região dá, a mais farta (lariço com 74 por dia antes de carvalho com 2: o baú da casa
+            // esperava tábua de carvalho que a plantação gastava; teste no pack, 2026-12-17).
+            Key best = null;
+            double most = 0;
+            for (Key o : in.options()) {
+                double a = raw.test(o) ? (available.test(o) ? ab.amount(o) : 0) : reachable(o, raw, available, 3) ? richness(o, raw, ab, 3) : 0;
+                if (a > most) { most = a; best = o; }
+            }
+            if (best != null) return best;
+        }
         for (Key o : in.options()) if (raw.test(o) && available.test(o)) return o;
         // Feito de outra coisa (tábua de qualquer madeira para a bancada): a opção que dá para fazer com o que
         // existe na região. Sem isso a bancada pedia tábua de carvalho numa selva sem carvalho (teste no pack).
@@ -87,6 +98,25 @@ public final class Blueprints {
         for (Key o : in.options()) if (raw.test(o)) return o;
         for (Key o : in.options()) if (byOutput.containsKey(o)) return o;
         return in.options().get(0);
+    }
+
+    /** O que a região dá: além de sim/não, quanto (por dia) de cada matéria-prima. */
+    public interface Abundance extends java.util.function.Predicate<Key> {
+        double amount(Key k);
+    }
+
+    /** Quanto a região dá do mais escasso dos ingredientes de {@code item} (cada um na sua melhor opção). */
+    private double richness(Key item, java.util.function.Predicate<Key> raw, Abundance ab, int depth) {
+        if (raw.test(item)) return ab.test(item) ? ab.amount(item) : 0;
+        CookRecipe r = byOutput.get(item);
+        if (r == null || depth <= 0) return 0;
+        double min = Double.MAX_VALUE;
+        for (CookRecipe.Ingredient in : r.inputs()) {
+            double best = 0;
+            for (Key o : in.options()) best = Math.max(best, richness(o, raw, ab, depth - 1));
+            min = Math.min(min, best);
+        }
+        return min == Double.MAX_VALUE ? 0 : min;
     }
 
     /** Dá para chegar a {@code item} só com o que se coleta na região (até {@code depth} receitas)? */

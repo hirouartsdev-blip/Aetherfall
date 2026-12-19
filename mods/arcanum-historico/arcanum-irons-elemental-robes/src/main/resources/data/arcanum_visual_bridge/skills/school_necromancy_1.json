@@ -1,0 +1,45 @@
+{
+  "id": "arcanum_visual_bridge:school_necromancy_1",
+  "bonuses": [
+    {
+      "amount": 0.02,
+      "id": "arcanum_visual_bridge:school_necromancy_1",
+      "operation": 0,
+      "attribute": "arcanum_visual_bridge:necromancy_efficiency",
+      "type": "skilltree:attribute"
+    }
+  ],
+  "requirements": [
+    {
+      "logic": "AT_LEAST",
+      "required_value": 1,
+      "value_provider": {
+        "type": "skilltree:attribute_value",
+        "attribute": "arcanum_visual_bridge:mana_access"
+      },
+      "type": "skilltree:numeric_value"
+    }
+  ],
+  "directConnections": [
+    "arcanum_visual_bridge:school_necromancy_6"
+  ],
+  "longConnections": [],
+  "oneWayConnections": [],
+  "tags": [
+    "arcanum_mana_required"
+  ],
+  "backgroundTexture": "skilltree:textures/icons/background/lesser.png",
+  "iconTexture": "arcanum:textures/skill_tree/icons/necromancy.png",
+  "borderTexture": "skilltree:textures/tooltip/lesser.png",
+  "positionX": 0.0,
+  "positionY": -48.0,
+  "buttonSize": 16,
+  "titleColor": "C4C2B1",
+  "isStartingPoint": false,
+  "isAlwaysStartingPoint": false,
+  "description": [
+    {
+      "translate": "arcanum_visual_bridge:school_necromancy_1.description"
+    }
+  ]
+}

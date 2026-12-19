@@ -1,0 +1,23 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev' version '2.0.141'
+}
+group = 'dev.arcanum'
+version = '0.1.0-backend-review2'
+base.archivesName = 'arcanum_irons_tuning'
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+java.withSourcesJar()
+repositories { mavenCentral() }
+dependencies {
+    implementation fileTree(dir: 'local-mods', include: ['*.jar'])
+    compileOnly fileTree(dir: 'local-optional-mods', include: ['*.jar'])
+    testImplementation platform('org.junit:junit-bom:5.11.4')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+neoForge { version = '21.1.257' }
+// This harness owns only backend files; concurrent UI/spell work compiles in its own harness.
+sourceSets.main.java.include('dev/arcanum/irons/tuning/**')
+sourceSets.test.java.include('dev/arcanum/irons/tuning/**')
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
+tasks.named('test', Test) { useJUnitPlatform() }

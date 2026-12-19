@@ -113,4 +113,26 @@ class RegionalWoodTest {
         assertEquals(Optional.empty(), b.wood());
         assertEquals(60, b.remaining().get(PLANKS), "falta tábua de carvalho: " + b.remaining());
     }
+
+    /**
+     * Obra de abeto numa mata que quase não tem abeto (a região dá 1 por dia e faltam dezenas): o resto sai da madeira
+     * farta, sem esperar semanas (teste no pack, 2026-12-17: casa taiga parada em Vau das Pedras).
+     */
+    @Test
+    void aBuildingWaitingForAScarceWoodSwitchesToThePlentifulOne() {
+        WorldSim w = spruceWorld(45, true);
+        Settlement s = village(w, new Survey(0, Map.of(Key.lwe("spruce"), 400), Map.of(COW, 6, HEN, 6), 25));
+        var plan = w.blueprints().plan(Key.lwe("cabin")).orElseThrow();
+        Building b = Building.planned(java.util.UUID.randomUUID(), plan, 10, 10, 0, 0);
+        s.buildings().add(b);
+        assertTrue(w.rewoodIfStuck(s, b, plan));
+        assertEquals(Optional.of(SPRUCE_LOG), b.wood(), "começou de abeto");
+        assertFalse(w.rewoodIfStuck(s, b, plan), "com abeto farto, fica");
+        // A mata de abeto quase acabou; carvalho sobra.
+        s.setSurvey(new Survey(0, Map.of(Key.lwe("spruce"), 2, Key.lwe("oak"), 400), Map.of(COW, 6, HEN, 6), 25));
+        assertTrue(w.rewoodIfStuck(s, b, plan), "abeto escasso demais: troca");
+        assertEquals(Optional.empty(), b.wood(), "agora de carvalho");
+        assertEquals(60, b.remaining().get(PLANKS), "falta tábua de carvalho: " + b.remaining());
+        assertNull(b.remaining().get(SPRUCE_PLANKS));
+    }
 }

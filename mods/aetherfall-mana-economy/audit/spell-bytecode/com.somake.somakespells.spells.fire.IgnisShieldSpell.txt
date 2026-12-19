@@ -1,0 +1,206 @@
+Compiled from "IgnisShieldSpell.java"
+public class com.somake.somakespells.spells.fire.IgnisShieldSpell extends io.redspace.ironsspellbooks.api.spells.AbstractSpell {
+  private static final float BASE_RETALIATION_DAMAGE;
+
+  private static final float RETALIATION_DAMAGE_PER_POWER;
+
+  private static final float BASE_RETALIATION_KNOCKBACK;
+
+  private static final float RETALIATION_KNOCKBACK_PER_POWER;
+
+  private final net.minecraft.resources.ResourceLocation spellId;
+
+  private final io.redspace.ironsspellbooks.api.config.DefaultConfig defaultConfig;
+
+  public com.somake.somakespells.spells.fire.IgnisShieldSpell();
+    Code:
+       0: aload_0
+       1: invokespecial #1                  // Method io/redspace/ironsspellbooks/api/spells/AbstractSpell."<init>":()V
+       4: aload_0
+       5: ldc           #9                  // String somakespells
+       7: ldc           #11                 // String ignis_shield
+       9: invokestatic  #13                 // Method net/minecraft/resources/ResourceLocation.fromNamespaceAndPath:(Ljava/lang/String;Ljava/lang/String;)Lnet/minecraft/resources/ResourceLocation;
+      12: putfield      #19                 // Field spellId:Lnet/minecraft/resources/ResourceLocation;
+      15: aload_0
+      16: new           #25                 // class io/redspace/ironsspellbooks/api/config/DefaultConfig
+      19: dup
+      20: invokespecial #27                 // Method io/redspace/ironsspellbooks/api/config/DefaultConfig."<init>":()V
+      23: getstatic     #28                 // Field io/redspace/ironsspellbooks/api/spells/SpellRarity.EPIC:Lio/redspace/ironsspellbooks/api/spells/SpellRarity;
+      26: invokevirtual #34                 // Method io/redspace/ironsspellbooks/api/config/DefaultConfig.setMinRarity:(Lio/redspace/ironsspellbooks/api/spells/SpellRarity;)Lio/redspace/ironsspellbooks/api/config/DefaultConfig;
+      29: getstatic     #38                 // Field io/redspace/ironsspellbooks/api/registry/SchoolRegistry.FIRE_RESOURCE:Lnet/minecraft/resources/ResourceLocation;
+      32: invokevirtual #43                 // Method io/redspace/ironsspellbooks/api/config/DefaultConfig.setSchoolResource:(Lnet/minecraft/resources/ResourceLocation;)Lio/redspace/ironsspellbooks/api/config/DefaultConfig;
+      35: iconst_5
+      36: invokevirtual #47                 // Method io/redspace/ironsspellbooks/api/config/DefaultConfig.setMaxLevel:(I)Lio/redspace/ironsspellbooks/api/config/DefaultConfig;
+      39: ldc2_w        #51                 // double 60.0d
+      42: invokevirtual #53                 // Method io/redspace/ironsspellbooks/api/config/DefaultConfig.setCooldownSeconds:(D)Lio/redspace/ironsspellbooks/api/config/DefaultConfig;
+      45: invokevirtual #57                 // Method io/redspace/ironsspellbooks/api/config/DefaultConfig.build:()Lio/redspace/ironsspellbooks/api/config/DefaultConfig;
+      48: putfield      #61                 // Field defaultConfig:Lio/redspace/ironsspellbooks/api/config/DefaultConfig;
+      51: aload_0
+      52: bipush        20
+      54: putfield      #65                 // Field manaCostPerLevel:I
+      57: aload_0
+      58: bipush        50
+      60: putfield      #69                 // Field baseManaCost:I
+      63: aload_0
+      64: bipush        10
+      66: putfield      #72                 // Field baseSpellPower:I
+      69: aload_0
+      70: iconst_5
+      71: putfield      #75                 // Field spellPowerPerLevel:I
+      74: aload_0
+      75: iconst_0
+      76: putfield      #78                 // Field castTime:I
+      79: return
+
+  public io.redspace.ironsspellbooks.api.spells.CastType getCastType();
+    Code:
+       0: getstatic     #81                 // Field io/redspace/ironsspellbooks/api/spells/CastType.INSTANT:Lio/redspace/ironsspellbooks/api/spells/CastType;
+       3: areturn
+
+  public io.redspace.ironsspellbooks.api.config.DefaultConfig getDefaultConfig();
+    Code:
+       0: aload_0
+       1: getfield      #61                 // Field defaultConfig:Lio/redspace/ironsspellbooks/api/config/DefaultConfig;
+       4: areturn
+
+  public net.minecraft.resources.ResourceLocation getSpellResource();
+    Code:
+       0: aload_0
+       1: getfield      #19                 // Field spellId:Lnet/minecraft/resources/ResourceLocation;
+       4: areturn
+
+  public java.util.Optional<net.minecraft.sounds.SoundEvent> getCastStartSound();
+    Code:
+       0: getstatic     #87                 // Field net/minecraft/sounds/SoundEvents.ARMOR_EQUIP_NETHERITE:Lnet/minecraft/core/Holder;
+       3: invokeinterface #93,  1           // InterfaceMethod net/minecraft/core/Holder.value:()Ljava/lang/Object;
+       8: checkcast     #99                 // class net/minecraft/sounds/SoundEvent
+      11: invokestatic  #101                // Method java/util/Optional.of:(Ljava/lang/Object;)Ljava/util/Optional;
+      14: areturn
+
+  public io.redspace.ironsspellbooks.api.util.AnimationHolder getCastStartAnimation();
+    Code:
+       0: getstatic     #107                // Field io/redspace/ironsspellbooks/api/spells/SpellAnimations.SELF_CAST_ANIMATION:Lio/redspace/ironsspellbooks/api/util/AnimationHolder;
+       3: areturn
+
+  public java.util.List<net.minecraft.network.chat.MutableComponent> getUniqueInfo(int, net.minecraft.world.entity.LivingEntity);
+    Code:
+       0: ldc           #113                // String ui.irons_spellbooks.hp
+       2: iconst_1
+       3: anewarray     #115                // class java/lang/Object
+       6: dup
+       7: iconst_0
+       8: aload_0
+       9: iload_1
+      10: aload_2
+      11: invokevirtual #117                // Method getShieldHP:(ILnet/minecraft/world/entity/LivingEntity;)F
+      14: f2d
+      15: iconst_1
+      16: invokestatic  #121                // Method io/redspace/ironsspellbooks/api/util/Utils.stringTruncation:(DI)Ljava/lang/String;
+      19: aastore
+      20: invokestatic  #127                // InterfaceMethod net/minecraft/network/chat/Component.translatable:(Ljava/lang/String;[Ljava/lang/Object;)Lnet/minecraft/network/chat/MutableComponent;
+      23: ldc           #133                // String ui.irons_spellbooks.damage
+      25: iconst_1
+      26: anewarray     #115                // class java/lang/Object
+      29: dup
+      30: iconst_0
+      31: aload_0
+      32: iload_1
+      33: aload_2
+      34: invokevirtual #135                // Method getRetaliationDamage:(ILnet/minecraft/world/entity/LivingEntity;)F
+      37: f2d
+      38: iconst_1
+      39: invokestatic  #121                // Method io/redspace/ironsspellbooks/api/util/Utils.stringTruncation:(DI)Ljava/lang/String;
+      42: aastore
+      43: invokestatic  #127                // InterfaceMethod net/minecraft/network/chat/Component.translatable:(Ljava/lang/String;[Ljava/lang/Object;)Lnet/minecraft/network/chat/MutableComponent;
+      46: invokestatic  #138                // InterfaceMethod java/util/List.of:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/util/List;
+      49: areturn
+
+  public void onCast(net.minecraft.world.level.Level, int, net.minecraft.world.entity.LivingEntity, io.redspace.ironsspellbooks.api.spells.CastSource, io.redspace.ironsspellbooks.api.magic.MagicData);
+    Code:
+       0: new           #143                // class com/somake/somakespells/entity/IgnisShieldEntity
+       3: dup
+       4: aload_1
+       5: aload_0
+       6: iload_2
+       7: aload_3
+       8: invokevirtual #117                // Method getShieldHP:(ILnet/minecraft/world/entity/LivingEntity;)F
+      11: invokespecial #145                // Method com/somake/somakespells/entity/IgnisShieldEntity."<init>":(Lnet/minecraft/world/level/Level;F)V
+      14: astore        6
+      16: aload         6
+      18: aload_3
+      19: invokevirtual #148                // Method com/somake/somakespells/entity/IgnisShieldEntity.setOwner:(Lnet/minecraft/world/entity/LivingEntity;)V
+      22: aload         6
+      24: aload_0
+      25: iload_2
+      26: aload_3
+      27: invokevirtual #135                // Method getRetaliationDamage:(ILnet/minecraft/world/entity/LivingEntity;)F
+      30: aload_0
+      31: iload_2
+      32: aload_3
+      33: invokevirtual #152                // Method getRetaliationKnockback:(ILnet/minecraft/world/entity/LivingEntity;)F
+      36: invokevirtual #155                // Method com/somake/somakespells/entity/IgnisShieldEntity.configureRetaliation:(FF)V
+      39: aload_1
+      40: aload_3
+      41: ldc           #159                // float 3.0f
+      43: iconst_1
+      44: invokestatic  #160                // Method io/redspace/ironsspellbooks/api/util/Utils.raycastForEntity:(Lnet/minecraft/world/level/Level;Lnet/minecraft/world/entity/Entity;FZ)Lnet/minecraft/world/phys/HitResult;
+      47: invokevirtual #164                // Method net/minecraft/world/phys/HitResult.getLocation:()Lnet/minecraft/world/phys/Vec3;
+      50: astore        7
+      52: aload         6
+      54: aload         7
+      56: invokevirtual #170                // Method com/somake/somakespells/entity/IgnisShieldEntity.setPos:(Lnet/minecraft/world/phys/Vec3;)V
+      59: aload         6
+      61: aload_3
+      62: invokevirtual #174                // Method net/minecraft/world/entity/LivingEntity.getXRot:()F
+      65: aload_3
+      66: invokevirtual #180                // Method net/minecraft/world/entity/LivingEntity.getYRot:()F
+      69: invokevirtual #183                // Method com/somake/somakespells/entity/IgnisShieldEntity.setRotation:(FF)V
+      72: aload_1
+      73: aload         6
+      75: invokevirtual #186                // Method net/minecraft/world/level/Level.addFreshEntity:(Lnet/minecraft/world/entity/Entity;)Z
+      78: pop
+      79: aload_0
+      80: aload_1
+      81: iload_2
+      82: aload_3
+      83: aload         4
+      85: aload         5
+      87: invokespecial #192                // Method io/redspace/ironsspellbooks/api/spells/AbstractSpell.onCast:(Lnet/minecraft/world/level/Level;ILnet/minecraft/world/entity/LivingEntity;Lio/redspace/ironsspellbooks/api/spells/CastSource;Lio/redspace/ironsspellbooks/api/magic/MagicData;)V
+      90: return
+
+  private float getShieldHP(int, net.minecraft.world.entity.LivingEntity);
+    Code:
+       0: ldc           #196                // float 50.0f
+       2: aload_0
+       3: iload_1
+       4: aload_2
+       5: invokevirtual #197                // Method getSpellPower:(ILnet/minecraft/world/entity/Entity;)F
+       8: ldc           #201                // float 5.0f
+      10: fmul
+      11: fadd
+      12: freturn
+
+  private float getRetaliationDamage(int, net.minecraft.world.entity.LivingEntity);
+    Code:
+       0: ldc           #202                // float 1.5f
+       2: aload_0
+       3: iload_1
+       4: aload_2
+       5: invokevirtual #197                // Method getSpellPower:(ILnet/minecraft/world/entity/Entity;)F
+       8: ldc           #203                // float 0.2f
+      10: fmul
+      11: fadd
+      12: freturn
+
+  private float getRetaliationKnockback(int, net.minecraft.world.entity.LivingEntity);
+    Code:
+       0: ldc           #204                // float 1.2f
+       2: aload_0
+       3: iload_1
+       4: aload_2
+       5: invokevirtual #197                // Method getSpellPower:(ILnet/minecraft/world/entity/Entity;)F
+       8: ldc           #205                // float 0.05f
+      10: fmul
+      11: fadd
+      12: freturn
+}

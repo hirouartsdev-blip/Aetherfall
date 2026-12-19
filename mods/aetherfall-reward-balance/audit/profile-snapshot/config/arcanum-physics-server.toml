@@ -1,0 +1,27 @@
+[windChannel]
+	#Native wind capacity, independent of Sable baseForce. Body volume and knockback resistance reduce response; horizontal wind has a bounded ground lift.
+	# Default: 4.0
+	# Range: 0.25 ~ 16.0
+	mobForceMultiplier = 4.0
+	#Allow holding normal spellbook use with a selected Ars Touch -> Gust spell.
+	enabled = true
+	#Force in Sable simulation units (pixel-newtons); visual quality never changes this value.
+	# Default: 500.0
+	# Range: 100.0 ~ 1000000.0
+	baseForce = 500.0
+	#Length of the wind cone in blocks.
+	# Default: 12.0
+	# Range: 2.0 ~ 32.0
+	baseReach = 12.0
+	#Radius at the end of the wind cone in blocks.
+	# Default: 2.0
+	# Range: 0.25 ~ 6.0
+	baseAperture = 2.0
+	#Minimum Ars mana consumed per second, including creative players.
+	# Default: 5.0
+	# Range: 1.0 ~ 1000.0
+	minimumManaPerSecond = 5.0
+	#Multiply the selected Ars spell's resolve cost to obtain mana per second.
+	# Default: 0.25
+	# Range: 0.1 ~ 20.0
+	manaCostMultiplier = 0.25

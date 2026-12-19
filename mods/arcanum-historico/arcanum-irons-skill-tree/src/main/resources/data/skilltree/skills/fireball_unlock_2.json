@@ -1,0 +1,52 @@
+{
+  "id": "skilltree:fireball_unlock_2",
+  "bonuses": [
+    {
+      "spell_id": "arcanum:fireball",
+      "spell_level": 2,
+      "player_condition": {
+        "type": "skilltree:numeric_value",
+        "required_value": 1,
+        "logic": "AT_LEAST",
+        "value_provider": {
+          "type": "skilltree:attribute_value",
+          "attribute": "arcanum_visual_bridge:mana_access"
+        }
+      },
+      "type": "skilltree:grant_spell"
+    }
+  ],
+  "requirements": [
+    {
+      "type": "skilltree:numeric_value",
+      "required_value": 1,
+      "logic": "AT_LEAST",
+      "value_provider": {
+        "type": "skilltree:attribute_value",
+        "attribute": "arcanum_visual_bridge:mana_access"
+      }
+    }
+  ],
+  "directConnections": [
+    "skilltree:fireball_unlock_1"
+  ],
+  "longConnections": [],
+  "oneWayConnections": [],
+  "tags": [
+    "arcanum_mana_required"
+  ],
+  "backgroundTexture": "skilltree:textures/icons/background/class.png",
+  "iconTexture": "irons_spellbooks:textures/gui/spell_icons/fireball.png",
+  "borderTexture": "skilltree:textures/tooltip/lesser.png",
+  "positionX": 48,
+  "positionY": 0,
+  "buttonSize": 24,
+  "titleColor": "E57357",
+  "isStartingPoint": false,
+  "isAlwaysStartingPoint": false,
+  "description": [
+    {
+      "translate": "skilltree:fireball_unlock_2.description"
+    }
+  ]
+}

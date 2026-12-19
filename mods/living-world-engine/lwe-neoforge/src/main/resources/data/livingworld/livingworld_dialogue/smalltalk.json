@@ -1,0 +1,365 @@
+{
+ "topic": "smalltalk",
+ "lines": [
+  {
+   "text": "Dia tranquilo por aqui. Do jeito que eu gosto."
+  },
+  {
+   "text": "O vento mudou. Meu avô dizia que é sinal de visita."
+  },
+  {
+   "text": "Já reparou como as estrelas brilham mais aqui longe da cidade?",
+   "time": [
+    "night",
+    "evening"
+   ]
+  },
+  {
+   "text": "O galo cantou cedo hoje. Coisa boa vem aí.",
+   "time": [
+    "morning"
+   ]
+  },
+  {
+   "text": "Essa chuva vai fazer bem pras plantas, mas o meu telhado tá pingando.",
+   "weather": [
+    "rain"
+   ]
+  },
+  {
+   "text": "Trovão! Dizem que é o céu brigando com a montanha.",
+   "weather": [
+    "thunder"
+   ]
+  },
+  {
+   "text": "A comida anda curta por aqui. Tomara que a colheita venha logo.",
+   "flags": [
+    "famine"
+   ]
+  },
+  {
+   "text": "Ninguém comeu direito esta semana. As crianças é que sofrem mais.",
+   "flags": [
+    "famine"
+   ],
+   "traits": [
+    "kind"
+   ]
+  },
+  {
+   "text": "Se não chegar comida logo, vou ter que caçar até rato.",
+   "flags": [
+    "famine"
+   ],
+   "traits": [
+    "angry"
+   ]
+  },
+  {
+   "text": "Estamos trabalhando numa obra nova. Muito trabalho!",
+   "flags": [
+    "building"
+   ]
+  },
+  {
+   "text": "Mais uma casa subindo! Logo, logo {vila} vai ser maior que a vila vizinha.",
+   "flags": [
+    "building"
+   ],
+   "traits": [
+    "sociable"
+   ]
+  },
+  {
+   "text": "Carregar tábua o dia inteiro... minhas costas que o digam.",
+   "flags": [
+    "building"
+   ],
+   "profession": [
+    "builder",
+    "hauler"
+   ]
+  },
+  {
+   "text": "Dizem que há guerra pelas fronteiras. Que os deuses nos poupem.",
+   "flags": [
+    "war"
+   ]
+  },
+  {
+   "text": "Afiei a lâmina duas vezes hoje. Com guerra por perto, ninguém dorme tranquilo.",
+   "flags": [
+    "war"
+   ],
+   "profession": [
+    "guard",
+    "soldier",
+    "champion"
+   ]
+  },
+  {
+   "text": "O solo aqui é bom. Trigo, cenoura... só falta chuva na hora certa.",
+   "profession": [
+    "farmer"
+   ]
+  },
+  {
+   "text": "Ontem uma raposa tentou pegar as galinhas. Correu de mim com o rabo entre as pernas.",
+   "profession": [
+    "farmer",
+    "herder"
+   ]
+  },
+  {
+   "text": "As ovelhas andam inquietas. Bicho sente quando vem tempestade.",
+   "profession": [
+    "herder"
+   ]
+  },
+  {
+   "text": "Ronda de dia, ronda de noite. Mas é por isso que vocês dormem em paz.",
+   "profession": [
+    "guard",
+    "soldier"
+   ]
+  },
+  {
+   "text": "Vi pegadas grandes perto do rio ontem. Fique atento.",
+   "profession": [
+    "guard",
+    "scout"
+   ]
+  },
+  {
+   "text": "O ferro anda caro. Sem ferro, sem ferramenta. Sem ferramenta, sem vila.",
+   "profession": [
+    "smith",
+    "engineer"
+   ]
+  },
+  {
+   "text": "Uma boa bigorna vale mais que dez espadas. Pense nisso.",
+   "profession": [
+    "smith"
+   ]
+  },
+  {
+   "text": "A sopa de hoje leva cogumelo, cenoura e um segredo que não conto.",
+   "profession": [
+    "cook"
+   ]
+  },
+  {
+   "text": "Peixe bom é peixe pescado de madrugada, quando o rio ainda dorme.",
+   "profession": [
+    "fisher"
+   ]
+  },
+  {
+   "text": "Andei três dias pela estrada. Tem coisa estranha lá fora, {tratamento}.",
+   "profession": [
+    "scout",
+    "trader"
+   ]
+  },
+  {
+   "text": "Comprar barato, vender caro, e nunca confiar num goblin com bolso fundo.",
+   "profession": [
+    "trader"
+   ]
+  },
+  {
+   "text": "Os livros dizem que esta terra já foi de um povo que sumiu. Ninguém sabe pra onde.",
+   "profession": [
+    "mage",
+    "noble"
+   ]
+  },
+  {
+   "text": "A magia é como um rio: pode matar a sede ou afogar o tolo.",
+   "profession": [
+    "mage",
+    "evoker"
+   ]
+  },
+  {
+   "text": "Nosso líder quer {rumo}. Eu espero que dê certo.",
+   "traits": [
+    "loyal"
+   ]
+  },
+  {
+   "text": "Se fosse eu no comando, faria tudo diferente. Mas ninguém me pergunta.",
+   "traits": [
+    "angry"
+   ]
+  },
+  {
+   "text": "Já fui como {o_tratamento}, andando pelo mundo. Até que uma flecha me acertou o joelho... brincadeira, foi um tropeção mesmo.",
+   "traits": [
+    "sociable"
+   ]
+  },
+  {
+   "text": "Hmm.",
+   "traits": [
+    "shy"
+   ]
+  },
+  {
+   "text": "Grak achou uma pedra brilhante hoje. Não é sua. Grak jura.",
+   "species": [
+    "goblin"
+   ]
+  },
+  {
+   "text": "Goblin não dorme de noite. Goblin conta moedas. Moeda gosta de ser contada.",
+   "species": [
+    "goblin"
+   ],
+   "time": [
+    "night"
+   ]
+  },
+  {
+   "text": "Chefe goblin diz que um dia vamos ter castelo. Castelo de cogumelo!",
+   "species": [
+    "goblin"
+   ]
+  },
+  {
+   "text": "Ogro carrega pedra. Pedra pesada. Ogro forte. Ogro feliz.",
+   "species": [
+    "ogre"
+   ]
+  },
+  {
+   "text": "Ogro gosta de chuva. Chuva lava lama. Ogro fica cheiroso. Mais ou menos.",
+   "species": [
+    "ogre"
+   ],
+   "weather": [
+    "rain"
+   ]
+  },
+  {
+   "text": "Ogro com fome. Ogro sempre com fome.",
+   "species": [
+    "ogre"
+   ]
+  },
+  {
+   "text": "A Legião não descansa. Treino ao nascer do sol, treino ao pôr do sol.",
+   "species": [
+    "illager"
+   ]
+  },
+  {
+   "text": "Dizem que os aldeões nos temem. Fazem bem.",
+   "species": [
+    "illager"
+   ]
+  },
+  {
+   "text": "Nosso estandarte já tremulou sobre dez vilas. Logo serão onze.",
+   "species": [
+    "illager"
+   ],
+   "agenda": [
+    "WARLIKE"
+   ]
+  },
+  {
+   "text": "Uma cidade inteira! Quem diria que começamos com três barracas.",
+   "min_tier": 3
+  },
+  {
+   "text": "Com a muralha e a torre, até que dá para dormir tranquilo.",
+   "min_tier": 2
+  },
+  {
+   "text": "Ainda somos poucos, mas cada um vale por três.",
+   "mood": [
+    "friend",
+    "known"
+   ]
+  },
+  {
+   "text": "Andam dizendo que vão mandar gente explorar as terras de lá. Eu queria ir!",
+   "agenda": [
+    "EXPLORER"
+   ]
+  },
+  {
+   "text": "O chefe quer fazer negócio com todo mundo. Até com quem não presta.",
+   "agenda": [
+    "MERCHANT"
+   ],
+   "traits": [
+    "cold"
+   ]
+  },
+  {
+   "text": "Paz e trabalho: é o que o nosso líder sempre diz.",
+   "agenda": [
+    "BUILDER"
+   ]
+  },
+  {
+   "text": "O líder anda falando em armas e muralhas. Não sei se gosto disso.",
+   "agenda": [
+    "WARLIKE"
+   ],
+   "traits": [
+    "kind"
+   ]
+  },
+  {
+   "text": "Minha mãe dizer que sou o mais bonito da aldeia",
+   "species": [
+    "ogre"
+   ],
+   "weight": 3
+  },
+  {
+   "text": "Porque aquele villager correu? Ele não querer virar comida?",
+   "species": [
+    "ogre"
+   ],
+   "weight": 3
+  },
+  {
+   "text": "Eu saber contar, mas ficar muito difícil depois do 2",
+   "species": [
+    "ogre"
+   ],
+   "weight": 3
+  },
+  {
+   "text": "Ogro pescar com lança. Peixe não gostar de lança.",
+   "species": [
+    "ogre"
+   ]
+  },
+  {
+   "text": "Hoje ogros caçar junto. Um correr, outro esperar do outro lado. Bicho ficar confuso.",
+   "species": [
+    "ogre"
+   ]
+  },
+  {
+   "text": "Quando ter carne guardada, ogros fazer banquete. Tambor, fogo, dança. Você poder olhar. De longe.",
+   "species": [
+    "ogre"
+   ]
+  },
+  {
+   "text": "Eu não vou vender pra você eu não saber quanto é 10 esmeraldas",
+   "species": [
+    "ogre"
+   ],
+   "weight": 3
+  }
+ ]
+}

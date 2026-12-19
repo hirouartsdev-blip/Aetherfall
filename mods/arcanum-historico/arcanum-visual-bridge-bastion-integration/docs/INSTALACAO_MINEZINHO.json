@@ -1,0 +1,67 @@
+{
+  "project": "Arcanum Visual Bridge",
+  "version": "0.3.4",
+  "status": "INSTALLED_TEST_BUILD",
+  "installedAtUtc": "2026-10-11T21:03:46.2021214Z",
+  "build": "assemble -x test --offline: SUCCESS",
+  "testsRunForThisDelivery": false,
+  "clientRunForThisDelivery": false,
+  "focusedTestEvidence": {
+    "source": "mechanics handoff, identical HurricaneFlow sources",
+    "tests": 6,
+    "skipped": 0,
+    "failures": 0,
+    "errors": 0,
+    "rerunByIntegrator": false,
+    "report": "docs/validation/hurricane-hotfix/HurricaneFlowTest.xml"
+  },
+  "sourceArtifact": "D:\\ALTERAÇÕES DE MODS\\mine magic\\arcanum-visual-bridge\\build\\libs\\arcanum_visual_bridge-1.21.1-0.3.4.jar",
+  "compiledSnapshotArtifact": "D:\\ALTERAÇÕES DE MODS\\mine magic\\arcanum-visual-bridge-next-integration\\build\\libs\\arcanum_visual_bridge-1.21.1-0.3.4.jar",
+  "installedArtifact": "C:\\Users\\Alan\\curseforge\\minecraft\\Instances\\Minezinho\\mods\\arcanum_visual_bridge-1.21.1-0.3.4.jar",
+  "sha256": "27E892C2A61B74FC2E49C72D1161AA0D7DC4D73FDC1F665D1DBE52FCEF54E4BF",
+  "artifactBytes": 632482,
+  "activeAddonCount": 1,
+  "backup": "C:\\Users\\Alan\\curseforge\\minecraft\\Instances\\Minezinho\\arcanum-backups\\install-0.3.4-20261011-180346-091",
+  "previousArtifacts": [
+    {
+      "name": "arcanum_visual_bridge-1.21.1-0.3.3.jar",
+      "sha256": "9C27F8A1AD83305CA2857E150FD64A4B14A00D616D6827AA19B4C778502B7EF8"
+    }
+  ],
+  "sourceSnapshot": "D:\\ALTERAÇÕES DE MODS\\mine magic\\arcanum-visual-bridge-next-integration",
+  "sourceBackup": "D:\\ALTERAÇÕES DE MODS\\mine magic\\arcanum-backups\\integration-0.3.4-20261011-175909-179",
+  "integrationManifest": "D:\\ALTERAÇÕES DE MODS\\mine magic\\arcanum-visual-bridge\\docs\\INTEGRACAO_0_3_4.json",
+  "presets": [
+    "/arcanum testar set01",
+    "/arcanum testar visuais",
+    "/arcanum testar geomancia"
+  ],
+  "recipes": [
+    "Projectile -> Crush",
+    "Projectile -> Hurricane",
+    "Projectile -> Hurricane -> Ignite",
+    "Projectile -> Grounding -> Fault -> Fracture",
+    "Projectile -> Grounding -> Uplift -> Stone Spires"
+  ],
+  "originalGlyphIcons": [
+    "grounding",
+    "fault",
+    "uplift",
+    "fracture",
+    "stone_spires"
+  ],
+  "changes": [
+    "Hurricane moving airflow and capture halo",
+    "Animated vortex clouds with restored visibility",
+    "Crush hammer with preserved confirmed-hit anvil sound",
+    "Crush preset renamed to hammer"
+  ],
+  "limitations": [
+    "New hurricane behavior and hammer appearance need review in Minecraft; no client launched for this delivery.",
+    "Six focused force tests passed on identical mechanics handoff sources; they approximate motion and do not replace Minecraft or Aeronautics validation.",
+    "Bastion gameplay remains in separate development; no Bastion action included.",
+    "Operator permission level 2 required for preset books; existing Ars mana and progression preserved.",
+    "No original mod JARs or configuration files changed.",
+    "Geomancy uses loaded ordinary terrain; moving Sable surfaces not supported yet."
+  ]
+}

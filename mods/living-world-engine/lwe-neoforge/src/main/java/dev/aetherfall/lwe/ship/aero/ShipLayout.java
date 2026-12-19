@@ -20,8 +20,11 @@ import java.util.List;
  */
 public record ShipLayout(@javax.annotation.Nullable String base, java.util.Map<ResourceLocation, ResourceLocation> recolor,
                          List<BlockPos> remove, List<Mount> cannons, @javax.annotation.Nullable BlockPos lookout,
-                         @javax.annotation.Nullable Controls controls, @javax.annotation.Nullable HelmControls helmControls, boolean turnAssist) {
+                         @javax.annotation.Nullable Controls controls, @javax.annotation.Nullable HelmControls helmControls, boolean turnAssist,
+                         List<Add> add) {
     public record Mount(BlockPos pos, Direction facing) {}
+    /** Bloco a mais no modelo (só onde o modelo tem ar): reforço de hélice, leme maior. */
+    public record Add(BlockPos pos, net.minecraft.world.level.block.state.BlockState state) {}
 
     /**
      * Nave com timão cujos comandos não são os de sempre ("helm_controls"): qual alavanca de aceleração alimenta o
@@ -47,9 +50,9 @@ public record ShipLayout(@javax.annotation.Nullable String base, java.util.Map<R
                            @javax.annotation.Nullable BlockPos thrust, List<BlockPos> engines, @javax.annotation.Nullable BlockPos burner,
                            int turnSign) {}
 
-    static final ShipLayout NONE = new ShipLayout(null, java.util.Map.of(), List.of(), List.of(), null, null, null, false);
+    static final ShipLayout NONE = new ShipLayout(null, java.util.Map.of(), List.of(), List.of(), null, null, null, false, List.of());
 
-    static ShipLayout load(MinecraftServer server, String template) {
+    public static ShipLayout load(MinecraftServer server, String template) {
         ResourceLocation id = ResourceLocation.fromNamespaceAndPath(LivingWorld.MOD_ID, "ship_layouts/" + template + ".json");
         var res = server.getResourceManager().getResource(id);
         if (res.isEmpty()) return NONE;
@@ -93,8 +96,16 @@ public record ShipLayout(@javax.annotation.Nullable String base, java.util.Map<R
             java.util.Map<ResourceLocation, ResourceLocation> recolor = new java.util.HashMap<>();
             if (o.has("recolor")) for (var e : o.getAsJsonObject("recolor").entrySet())
                 recolor.put(ResourceLocation.parse(e.getKey()), ResourceLocation.parse(e.getValue().getAsString()));
+            // Blocos a mais ("add": [{"block": "estado", "pos": [[x,y,z], ...]}]); a variante herda os do modelo base.
+            List<Add> add = new ArrayList<>();
+            if (o.has("add")) for (JsonElement e : o.getAsJsonArray("add")) {
+                JsonObject a = e.getAsJsonObject();
+                var st = net.minecraft.commands.arguments.blocks.BlockStateParser.parseForBlock(
+                        net.minecraft.core.registries.BuiltInRegistries.BLOCK.asLookup(), a.get("block").getAsString(), false).blockState();
+                for (JsonElement q : a.getAsJsonArray("pos")) add.add(new Add(pos(q.getAsJsonArray()), st));
+            } else if (base != null) add.addAll(load(server, base).add());
             return new ShipLayout(base, java.util.Map.copyOf(recolor), List.copyOf(remove), List.copyOf(cannons), lookout, controls, helmControls,
-                    o.has("turn_assist") && o.get("turn_assist").getAsBoolean());
+                    o.has("turn_assist") && o.get("turn_assist").getAsBoolean(), List.copyOf(add));
         } catch (Exception e) {
             LivingWorld.LOG.error("Living World: ajuste de nave {} com erro, montando sem ajustes", id, e);
             return NONE;

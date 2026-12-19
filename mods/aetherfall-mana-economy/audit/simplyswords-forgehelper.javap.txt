@@ -1,0 +1,415 @@
+Compiled from "ForgeHelperMethods.java"
+public class net.sweenus.simplyswords.neoforge.ForgeHelperMethods {
+  private static final java.util.Set<net.minecraft.resources.ResourceLocation> WARNED_MISSING_IRONS_SCHOOLS;
+
+  public net.sweenus.simplyswords.neoforge.ForgeHelperMethods();
+    Code:
+       0: aload_0
+       1: invokespecial #27                 // Method java/lang/Object."<init>":()V
+       4: return
+
+  public static java.lang.String spellSchoolDisplayKey(net.minecraft.resources.ResourceLocation);
+    Code:
+       0: aload_0
+       1: invokestatic  #36                 // Method activeTarget:(Lnet/minecraft/resources/ResourceLocation;)Ljava/util/Optional;
+       4: invokedynamic #58,  0             // InvokeDynamic #0:apply:()Ljava/util/function/Function;
+       9: invokevirtual #64                 // Method java/util/Optional.map:(Ljava/util/function/Function;)Ljava/util/Optional;
+      12: invokedynamic #76,  0             // InvokeDynamic #1:test:()Ljava/util/function/Predicate;
+      17: invokevirtual #80                 // Method java/util/Optional.filter:(Ljava/util/function/Predicate;)Ljava/util/Optional;
+      20: ldc           #82                 // String item.simplyswords.compat.scaleEnder
+      22: invokevirtual #85                 // Method java/util/Optional.orElse:(Ljava/lang/Object;)Ljava/lang/Object;
+      25: checkcast     #87                 // class java/lang/String
+      28: areturn
+
+  public static java.lang.String spellSchoolDisplayKey(java.lang.String);
+    Code:
+       0: aload_0
+       1: invokestatic  #96                 // Method net/sweenus/simplyswords/api/SpellScalingProfile.fromLegacyName:(Ljava/lang/String;)Lnet/sweenus/simplyswords/api/SpellScalingProfile;
+       4: invokevirtual #100                // Method net/sweenus/simplyswords/api/SpellScalingProfile.registryId:()Lnet/minecraft/resources/ResourceLocation;
+       7: invokestatic  #102                // Method spellSchoolDisplayKey:(Lnet/minecraft/resources/ResourceLocation;)Ljava/lang/String;
+      10: areturn
+
+  public static float useSpellAttributeScaling(float, net.minecraft.world.entity.LivingEntity, net.minecraft.resources.ResourceLocation);
+    Code:
+       0: aload_1
+       1: ifnull        111
+       4: aload_1
+       5: invokevirtual #113                // Method net/minecraft/world/entity/LivingEntity.level:()Lnet/minecraft/world/level/Level;
+       8: getfield      #119                // Field net/minecraft/world/level/Level.isClientSide:Z
+      11: ifne          111
+      14: invokestatic  #123                // Method hasManaSystem:()Z
+      17: ifeq          98
+      20: aload_1
+      21: invokevirtual #127                // Method net/minecraft/world/entity/LivingEntity.getAttributes:()Lnet/minecraft/world/entity/ai/attributes/AttributeMap;
+      24: getstatic     #133                // Field io/redspace/ironsspellbooks/api/registry/AttributeRegistry.SPELL_POWER:Lnet/neoforged/neoforge/registries/DeferredHolder;
+      27: invokevirtual #139                // Method net/minecraft/world/entity/ai/attributes/AttributeMap.hasAttribute:(Lnet/minecraft/core/Holder;)Z
+      30: ifeq          43
+      33: aload_1
+      34: getstatic     #133                // Field io/redspace/ironsspellbooks/api/registry/AttributeRegistry.SPELL_POWER:Lnet/neoforged/neoforge/registries/DeferredHolder;
+      37: invokevirtual #143                // Method net/minecraft/world/entity/LivingEntity.getAttributeValue:(Lnet/minecraft/core/Holder;)D
+      40: goto          44
+      43: dconst_1
+      44: dstore_3
+      45: aload_2
+      46: invokestatic  #147                // Method resolveSchool:(Lnet/minecraft/resources/ResourceLocation;)Lio/redspace/ironsspellbooks/api/spells/SchoolType;
+      49: astore        5
+      51: aload         5
+      53: ifnull        98
+      56: fload_0
+      57: fconst_0
+      58: getstatic     #153                // Field net/sweenus/simplyswords/config/Config.compatibility:Lnet/sweenus/simplyswords/config/CompatibilityConfig;
+      61: getfield      #157                // Field net/sweenus/simplyswords/config/CompatibilityConfig.ironsSpells:Lme/fzzyhmstrs/fzzy_config/validation/misc/ValidatedCondition;
+      64: invokevirtual #163                // Method me/fzzyhmstrs/fzzy_config/validation/misc/ValidatedCondition.get:()Ljava/lang/Object;
+      67: checkcast     #7                  // class net/sweenus/simplyswords/config/CompatibilityConfig$IronsSpellsSettings
+      70: getfield      #167                // Field net/sweenus/simplyswords/config/CompatibilityConfig$IronsSpellsSettings.basePower:Lme/fzzyhmstrs/fzzy_config/validation/number/ValidatedFloat;
+      73: invokevirtual #170                // Method me/fzzyhmstrs/fzzy_config/validation/number/ValidatedFloat.get:()Ljava/lang/Object;
+      76: checkcast     #172                // class java/lang/Float
+      79: invokevirtual #176                // Method java/lang/Float.floatValue:()F
+      82: invokestatic  #182                // Method java/lang/Math.max:(FF)F
+      85: fmul
+      86: f2d
+      87: dload_3
+      88: dmul
+      89: aload         5
+      91: aload_1
+      92: invokevirtual #188                // Method io/redspace/ironsspellbooks/api/spells/SchoolType.getPowerFor:(Lnet/minecraft/world/entity/LivingEntity;)D
+      95: dmul
+      96: d2f
+      97: freturn
+      98: invokestatic  #191                // Method hasSpellPowerSystem:()Z
+     101: ifeq          111
+     104: fload_0
+     105: aload_1
+     106: aload_2
+     107: invokestatic  #196                // Method net/sweenus/simplyswords/neoforge/NeoForgeSpellPowerCompat.scale:(FLnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/resources/ResourceLocation;)F
+     110: freturn
+     111: fconst_0
+     112: freturn
+
+  public static float useSpellAttributeScaling(float, net.minecraft.world.entity.LivingEntity, java.lang.String);
+    Code:
+       0: fload_0
+       1: aload_1
+       2: aload_2
+       3: invokestatic  #96                 // Method net/sweenus/simplyswords/api/SpellScalingProfile.fromLegacyName:(Ljava/lang/String;)Lnet/sweenus/simplyswords/api/SpellScalingProfile;
+       6: invokevirtual #100                // Method net/sweenus/simplyswords/api/SpellScalingProfile.registryId:()Lnet/minecraft/resources/ResourceLocation;
+       9: invokestatic  #205                // Method useSpellAttributeScaling:(FLnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/resources/ResourceLocation;)F
+      12: freturn
+
+  public static net.minecraft.world.damagesource.DamageSource getAbilityMagicDamageSource(net.minecraft.server.level.ServerLevel, net.minecraft.world.entity.LivingEntity, net.minecraft.resources.ResourceLocation);
+    Code:
+       0: aload_2
+       1: invokestatic  #147                // Method resolveSchool:(Lnet/minecraft/resources/ResourceLocation;)Lio/redspace/ironsspellbooks/api/spells/SchoolType;
+       4: astore_3
+       5: aload_3
+       6: ifnonnull     21
+       9: aload_0
+      10: invokevirtual #215                // Method net/minecraft/server/level/ServerLevel.damageSources:()Lnet/minecraft/world/damagesource/DamageSources;
+      13: aload_1
+      14: aload_1
+      15: invokevirtual #221                // Method net/minecraft/world/damagesource/DamageSources.indirectMagic:(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/entity/Entity;)Lnet/minecraft/world/damagesource/DamageSource;
+      18: goto          33
+      21: aload_0
+      22: invokevirtual #215                // Method net/minecraft/server/level/ServerLevel.damageSources:()Lnet/minecraft/world/damagesource/DamageSources;
+      25: aload_3
+      26: invokevirtual #225                // Method io/redspace/ironsspellbooks/api/spells/SchoolType.getDamageType:()Lnet/minecraft/resources/ResourceKey;
+      29: aload_1
+      30: invokevirtual #229                // Method net/minecraft/world/damagesource/DamageSources.source:(Lnet/minecraft/resources/ResourceKey;Lnet/minecraft/world/entity/Entity;)Lnet/minecraft/world/damagesource/DamageSource;
+      33: areturn
+
+  public static float getAbilityMagicResistanceMultiplier(net.minecraft.world.entity.LivingEntity, net.minecraft.resources.ResourceLocation);
+    Code:
+       0: aload_1
+       1: invokestatic  #147                // Method resolveSchool:(Lnet/minecraft/resources/ResourceLocation;)Lio/redspace/ironsspellbooks/api/spells/SchoolType;
+       4: astore_2
+       5: aload_2
+       6: ifnonnull     13
+       9: fconst_1
+      10: goto          18
+      13: aload_0
+      14: aload_2
+      15: invokestatic  #241                // Method io/redspace/ironsspellbooks/damage/DamageSources.getResist:(Lnet/minecraft/world/entity/LivingEntity;Lio/redspace/ironsspellbooks/api/spells/SchoolType;)F
+      18: freturn
+
+  public static int applySpellCooldownReduction(int, net.minecraft.world.entity.LivingEntity);
+    Code:
+       0: invokestatic  #123                // Method hasManaSystem:()Z
+       3: ifeq          14
+       6: iload_0
+       7: aload_1
+       8: invokestatic  #249                // Method io/redspace/ironsspellbooks/api/util/Utils.applyCooldownReduction:(ILnet/minecraft/world/entity/LivingEntity;)I
+      11: goto          15
+      14: iload_0
+      15: ireturn
+
+  public static java.util.List<net.minecraft.resources.ResourceLocation> spellPowerSchoolIds();
+    Code:
+       0: invokestatic  #191                // Method hasSpellPowerSystem:()Z
+       3: ifeq          12
+       6: invokestatic  #256                // Method net/sweenus/simplyswords/neoforge/NeoForgeSpellPowerCompat.schoolIds:()Ljava/util/List;
+       9: goto          15
+      12: invokestatic  #261                // InterfaceMethod java/util/List.of:()Ljava/util/List;
+      15: areturn
+
+  public static java.util.List<net.minecraft.resources.ResourceLocation> ironsSpellSchoolIds();
+    Code:
+       0: invokestatic  #123                // Method hasManaSystem:()Z
+       3: ifne          10
+       6: invokestatic  #261                // InterfaceMethod java/util/List.of:()Ljava/util/List;
+       9: areturn
+      10: getstatic     #268                // Field io/redspace/ironsspellbooks/api/registry/SchoolRegistry.REGISTRY:Lnet/minecraft/core/Registry;
+      13: invokeinterface #274,  1          // InterfaceMethod net/minecraft/core/Registry.keySet:()Ljava/util/Set;
+      18: invokeinterface #280,  1          // InterfaceMethod java/util/Set.stream:()Ljava/util/stream/Stream;
+      23: invokedynamic #288,  0            // InvokeDynamic #2:apply:()Ljava/util/function/Function;
+      28: invokestatic  #294                // InterfaceMethod java/util/Comparator.comparing:(Ljava/util/function/Function;)Ljava/util/Comparator;
+      31: invokeinterface #300,  2          // InterfaceMethod java/util/stream/Stream.sorted:(Ljava/util/Comparator;)Ljava/util/stream/Stream;
+      36: invokeinterface #303,  1          // InterfaceMethod java/util/stream/Stream.toList:()Ljava/util/List;
+      41: areturn
+
+  public static net.sweenus.simplyswords.compat.SpellSchoolDisplay activeSpellSchoolDisplay(net.minecraft.resources.ResourceLocation);
+    Code:
+       0: invokestatic  #123                // Method hasManaSystem:()Z
+       3: ifeq          67
+       6: aload_0
+       7: invokestatic  #147                // Method resolveSchool:(Lnet/minecraft/resources/ResourceLocation;)Lio/redspace/ironsspellbooks/api/spells/SchoolType;
+      10: astore_1
+      11: aload_1
+      12: ifnull        31
+      15: new           #308                // class net/sweenus/simplyswords/compat/SpellSchoolDisplay
+      18: dup
+      19: aload_1
+      20: invokevirtual #311                // Method io/redspace/ironsspellbooks/api/spells/SchoolType.getId:()Lnet/minecraft/resources/ResourceLocation;
+      23: aload_1
+      24: invokevirtual #315                // Method io/redspace/ironsspellbooks/api/spells/SchoolType.getDisplayName:()Lnet/minecraft/network/chat/Component;
+      27: invokespecial #318                // Method net/sweenus/simplyswords/compat/SpellSchoolDisplay."<init>":(Lnet/minecraft/resources/ResourceLocation;Lnet/minecraft/network/chat/Component;)V
+      30: areturn
+      31: aload_0
+      32: invokestatic  #323                // Method net/sweenus/simplyswords/compat/SpellScalingAssignments.defaultIronsSchool:(Lnet/minecraft/resources/ResourceLocation;)Ljava/util/Optional;
+      35: ldc_w         #325                // String irons_spellbooks
+      38: ldc_w         #327                // String ender
+      41: invokestatic  #331                // Method net/minecraft/resources/ResourceLocation.fromNamespaceAndPath:(Ljava/lang/String;Ljava/lang/String;)Lnet/minecraft/resources/ResourceLocation;
+      44: invokevirtual #85                 // Method java/util/Optional.orElse:(Ljava/lang/Object;)Ljava/lang/Object;
+      47: checkcast     #282                // class net/minecraft/resources/ResourceLocation
+      50: astore_2
+      51: new           #308                // class net/sweenus/simplyswords/compat/SpellSchoolDisplay
+      54: dup
+      55: aload_2
+      56: aload_2
+      57: invokevirtual #285                // Method net/minecraft/resources/ResourceLocation.toString:()Ljava/lang/String;
+      60: invokestatic  #337                // InterfaceMethod net/minecraft/network/chat/Component.literal:(Ljava/lang/String;)Lnet/minecraft/network/chat/MutableComponent;
+      63: invokespecial #318                // Method net/sweenus/simplyswords/compat/SpellSchoolDisplay."<init>":(Lnet/minecraft/resources/ResourceLocation;Lnet/minecraft/network/chat/Component;)V
+      66: areturn
+      67: invokestatic  #191                // Method hasSpellPowerSystem:()Z
+      70: ifeq          78
+      73: aload_0
+      74: invokestatic  #340                // Method net/sweenus/simplyswords/neoforge/NeoForgeSpellPowerCompat.display:(Lnet/minecraft/resources/ResourceLocation;)Lnet/sweenus/simplyswords/compat/SpellSchoolDisplay;
+      77: areturn
+      78: ldc_w         #342                // String simplyswords
+      81: ldc_w         #344                // String arcane
+      84: invokestatic  #331                // Method net/minecraft/resources/ResourceLocation.fromNamespaceAndPath:(Ljava/lang/String;Ljava/lang/String;)Lnet/minecraft/resources/ResourceLocation;
+      87: astore_1
+      88: new           #308                // class net/sweenus/simplyswords/compat/SpellSchoolDisplay
+      91: dup
+      92: aload_1
+      93: aload_1
+      94: invokevirtual #285                // Method net/minecraft/resources/ResourceLocation.toString:()Ljava/lang/String;
+      97: invokestatic  #337                // InterfaceMethod net/minecraft/network/chat/Component.literal:(Ljava/lang/String;)Lnet/minecraft/network/chat/MutableComponent;
+     100: invokespecial #318                // Method net/sweenus/simplyswords/compat/SpellSchoolDisplay."<init>":(Lnet/minecraft/resources/ResourceLocation;Lnet/minecraft/network/chat/Component;)V
+     103: areturn
+
+  public static net.minecraft.core.Holder<net.minecraft.world.entity.ai.attributes.Attribute> spellPowerAttribute(net.minecraft.resources.ResourceLocation);
+    Code:
+       0: invokestatic  #191                // Method hasSpellPowerSystem:()Z
+       3: ifeq          13
+       6: aload_0
+       7: invokestatic  #351                // Method net/sweenus/simplyswords/neoforge/NeoForgeSpellPowerCompat.attribute:(Lnet/minecraft/resources/ResourceLocation;)Lnet/minecraft/core/Holder;
+      10: goto          14
+      13: aconst_null
+      14: areturn
+
+  private static io.redspace.ironsspellbooks.api.spells.SchoolType resolveSchool(net.minecraft.resources.ResourceLocation);
+    Code:
+       0: invokestatic  #123                // Method hasManaSystem:()Z
+       3: ifne          8
+       6: aconst_null
+       7: areturn
+       8: aload_0
+       9: invokestatic  #356                // Method net/sweenus/simplyswords/compat/SpellScalingAssignments.ironsSchool:(Lnet/minecraft/resources/ResourceLocation;)Ljava/util/Optional;
+      12: aconst_null
+      13: invokevirtual #85                 // Method java/util/Optional.orElse:(Ljava/lang/Object;)Ljava/lang/Object;
+      16: checkcast     #282                // class net/minecraft/resources/ResourceLocation
+      19: astore_1
+      20: aload_1
+      21: ifnonnull     28
+      24: aconst_null
+      25: goto          32
+      28: aload_1
+      29: invokestatic  #359                // Method io/redspace/ironsspellbooks/api/registry/SchoolRegistry.getSchool:(Lnet/minecraft/resources/ResourceLocation;)Lio/redspace/ironsspellbooks/api/spells/SchoolType;
+      32: astore_2
+      33: aload_2
+      34: ifnull        39
+      37: aload_2
+      38: areturn
+      39: aload_1
+      40: ifnull        68
+      43: getstatic     #361                // Field WARNED_MISSING_IRONS_SCHOOLS:Ljava/util/Set;
+      46: aload_1
+      47: invokeinterface #364,  2          // InterfaceMethod java/util/Set.add:(Ljava/lang/Object;)Z
+      52: ifeq          68
+      55: getstatic     #370                // Field net/sweenus/simplyswords/SimplySwords.LOGGER:Lorg/apache/logging/log4j/Logger;
+      58: ldc_w         #372                // String Unknown Iron\'s Spells school {}; using the default for {}
+      61: aload_1
+      62: aload_0
+      63: invokeinterface #378,  4          // InterfaceMethod org/apache/logging/log4j/Logger.warn:(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)V
+      68: aload_0
+      69: invokestatic  #323                // Method net/sweenus/simplyswords/compat/SpellScalingAssignments.defaultIronsSchool:(Lnet/minecraft/resources/ResourceLocation;)Ljava/util/Optional;
+      72: aconst_null
+      73: invokevirtual #85                 // Method java/util/Optional.orElse:(Ljava/lang/Object;)Ljava/lang/Object;
+      76: checkcast     #282                // class net/minecraft/resources/ResourceLocation
+      79: astore_3
+      80: aload_3
+      81: ifnonnull     88
+      84: aconst_null
+      85: goto          92
+      88: aload_3
+      89: invokestatic  #359                // Method io/redspace/ironsspellbooks/api/registry/SchoolRegistry.getSchool:(Lnet/minecraft/resources/ResourceLocation;)Lio/redspace/ironsspellbooks/api/spells/SchoolType;
+      92: areturn
+
+  private static java.util.Optional<net.sweenus.simplyswords.api.SpellScalingTarget> activeTarget(net.minecraft.resources.ResourceLocation);
+    Code:
+       0: invokestatic  #123                // Method hasManaSystem:()Z
+       3: ifeq          13
+       6: aload_0
+       7: invokestatic  #383                // Method ironsTarget:(Lnet/minecraft/resources/ResourceLocation;)Ljava/util/Optional;
+      10: goto          17
+      13: aload_0
+      14: invokestatic  #386                // Method spellPowerTarget:(Lnet/minecraft/resources/ResourceLocation;)Ljava/util/Optional;
+      17: areturn
+
+  private static java.util.Optional<net.sweenus.simplyswords.api.SpellScalingTarget> ironsTarget(net.minecraft.resources.ResourceLocation);
+    Code:
+       0: aload_0
+       1: invokestatic  #391                // Method net/sweenus/simplyswords/api/SimplySwordsAPI.getSpellScalingDefinition:(Lnet/minecraft/resources/ResourceLocation;)Ljava/util/Optional;
+       4: invokedynamic #400,  0            // InvokeDynamic #3:apply:()Ljava/util/function/Function;
+       9: invokevirtual #64                 // Method java/util/Optional.map:(Ljava/util/function/Function;)Ljava/util/Optional;
+      12: areturn
+
+  private static java.util.Optional<net.sweenus.simplyswords.api.SpellScalingTarget> spellPowerTarget(net.minecraft.resources.ResourceLocation);
+    Code:
+       0: aload_0
+       1: invokestatic  #391                // Method net/sweenus/simplyswords/api/SimplySwordsAPI.getSpellScalingDefinition:(Lnet/minecraft/resources/ResourceLocation;)Ljava/util/Optional;
+       4: invokedynamic #404,  0            // InvokeDynamic #4:apply:()Ljava/util/function/Function;
+       9: invokevirtual #64                 // Method java/util/Optional.map:(Ljava/util/function/Function;)Ljava/util/Optional;
+      12: areturn
+
+  public static boolean hasManaSystem();
+    Code:
+       0: invokestatic  #409                // Method dev/architectury/platform/Platform.isForgeLike:()Z
+       3: ifeq          22
+       6: ldc_w         #325                // String irons_spellbooks
+       9: getstatic     #412                // Field net/sweenus/simplyswords/SimplySwords.minimumSpellbookVersion:Ljava/lang/String;
+      12: invokestatic  #416                // Method net/sweenus/simplyswords/SimplySwords.passVersionCheck:(Ljava/lang/String;Ljava/lang/String;)Z
+      15: ifeq          22
+      18: iconst_1
+      19: goto          23
+      22: iconst_0
+      23: ireturn
+
+  public static boolean hasSpellPowerSystem();
+    Code:
+       0: invokestatic  #409                // Method dev/architectury/platform/Platform.isForgeLike:()Z
+       3: ifeq          22
+       6: ldc_w         #418                // String spell_power
+       9: getstatic     #421                // Field net/sweenus/simplyswords/SimplySwords.minimumSpellPowerVersion:Ljava/lang/String;
+      12: invokestatic  #416                // Method net/sweenus/simplyswords/SimplySwords.passVersionCheck:(Ljava/lang/String;Ljava/lang/String;)Z
+      15: ifeq          22
+      18: iconst_1
+      19: goto          23
+      22: iconst_0
+      23: ireturn
+
+  public static boolean hasMana(net.minecraft.world.entity.LivingEntity, float);
+    Code:
+       0: fload_1
+       1: fconst_0
+       2: fcmpg
+       3: ifle          26
+       6: invokestatic  #123                // Method hasManaSystem:()Z
+       9: ifeq          26
+      12: aload_0
+      13: ifnull        26
+      16: aload_0
+      17: invokevirtual #113                // Method net/minecraft/world/entity/LivingEntity.level:()Lnet/minecraft/world/level/Level;
+      20: getfield      #119                // Field net/minecraft/world/level/Level.isClientSide:Z
+      23: ifeq          28
+      26: iconst_1
+      27: ireturn
+      28: aload_0
+      29: invokestatic  #431                // Method io/redspace/ironsspellbooks/api/magic/MagicData.getPlayerMagicData:(Lnet/minecraft/world/entity/LivingEntity;)Lio/redspace/ironsspellbooks/api/magic/MagicData;
+      32: invokevirtual #434                // Method io/redspace/ironsspellbooks/api/magic/MagicData.getMana:()F
+      35: fload_1
+      36: fcmpl
+      37: iflt          44
+      40: iconst_1
+      41: goto          45
+      44: iconst_0
+      45: ireturn
+
+  public static void spendMana(net.minecraft.world.entity.LivingEntity, float);
+    Code:
+       0: fload_1
+       1: fconst_0
+       2: fcmpg
+       3: ifle          26
+       6: invokestatic  #123                // Method hasManaSystem:()Z
+       9: ifeq          26
+      12: aload_0
+      13: ifnull        26
+      16: aload_0
+      17: invokevirtual #113                // Method net/minecraft/world/entity/LivingEntity.level:()Lnet/minecraft/world/level/Level;
+      20: getfield      #119                // Field net/minecraft/world/level/Level.isClientSide:Z
+      23: ifeq          27
+      26: return
+      27: aload_0
+      28: invokestatic  #431                // Method io/redspace/ironsspellbooks/api/magic/MagicData.getPlayerMagicData:(Lnet/minecraft/world/entity/LivingEntity;)Lio/redspace/ironsspellbooks/api/magic/MagicData;
+      31: astore_2
+      32: aload_2
+      33: fconst_0
+      34: aload_2
+      35: invokevirtual #434                // Method io/redspace/ironsspellbooks/api/magic/MagicData.getMana:()F
+      38: fload_1
+      39: fsub
+      40: invokestatic  #182                // Method java/lang/Math.max:(FF)F
+      43: invokevirtual #440                // Method io/redspace/ironsspellbooks/api/magic/MagicData.setMana:(F)V
+      46: aload_0
+      47: instanceof    #442                // class net/minecraft/server/level/ServerPlayer
+      50: ifeq          74
+      53: aload_0
+      54: checkcast     #442                // class net/minecraft/server/level/ServerPlayer
+      57: astore_3
+      58: aload_3
+      59: new           #444                // class io/redspace/ironsspellbooks/network/SyncManaPacket
+      62: dup
+      63: aload_2
+      64: invokespecial #447                // Method io/redspace/ironsspellbooks/network/SyncManaPacket."<init>":(Lio/redspace/ironsspellbooks/api/magic/MagicData;)V
+      67: iconst_0
+      68: anewarray     #449                // class net/minecraft/network/protocol/common/custom/CustomPacketPayload
+      71: invokestatic  #455                // Method net/neoforged/neoforge/network/PacketDistributor.sendToPlayer:(Lnet/minecraft/server/level/ServerPlayer;Lnet/minecraft/network/protocol/common/custom/CustomPacketPayload;[Lnet/minecraft/network/protocol/common/custom/CustomPacketPayload;)V
+      74: return
+
+  private static boolean lambda$spellSchoolDisplayKey$0(java.lang.String);
+    Code:
+       0: aload_0
+       1: invokevirtual #463                // Method java/lang/String.isBlank:()Z
+       4: ifne          11
+       7: iconst_1
+       8: goto          12
+      11: iconst_0
+      12: ireturn
+
+  static {};
+    Code:
+       0: invokestatic  #468                // Method java/util/concurrent/ConcurrentHashMap.newKeySet:()Ljava/util/concurrent/ConcurrentHashMap$KeySetView;
+       3: putstatic     #361                // Field WARNED_MISSING_IRONS_SCHOOLS:Ljava/util/Set;
+       6: return
+}

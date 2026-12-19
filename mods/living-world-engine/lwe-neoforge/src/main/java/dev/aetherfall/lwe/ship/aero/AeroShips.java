@@ -23,6 +23,7 @@ import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
 import net.minecraft.world.phys.Vec3;
+import net.minecraft.util.Mth;
 import org.joml.Quaterniondc;
 import org.joml.Vector3d;
 
@@ -54,6 +55,11 @@ public final class AeroShips {
         data = null;
     }
 
+    @Nullable
+    static ShipsData data() {
+        return data;
+    }
+
     static void dirty() {
         if (data != null) data.setDirty();
     }
@@ -69,7 +75,18 @@ public final class AeroShips {
     }
 
     /** Coloca o modelo, monta como nave do Sable e guarda onde ficaram os controles. */
+    /** Montagem falhou com o modelo já no mundo: tira os blocos, senão ficam flutuando como entulho. */
+    private static void clearBox(ServerLevel level, BoundingBox box) {
+        for (BlockPos p : BlockPos.betweenClosed(box.minX(), box.minY(), box.minZ(), box.maxX(), box.maxY(), box.maxZ()))
+            if (!level.getBlockState(p).isAir()) level.setBlock(p, net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(), Block.UPDATE_CLIENTS);
+    }
+
     public static AeroShip spawn(ServerLevel level, String template, BlockPos at, Rotation rotation) throws ShipException {
+        return spawn(level, template, at, rotation, -1);
+    }
+
+    /** {@code id} ≥ 0: a nave volta do papel com o mesmo número (o registro antigo sai da lista). */
+    static AeroShip spawn(ServerLevel level, String template, BlockPos at, Rotation rotation, int reuse) throws ShipException {
         // Ajustes do modelo (data/livingworld/ship_layouts/<modelo>.json): variante de outro modelo, cores trocadas,
         // blocos retirados e canhões postos. O arquivo do modelo nunca é alterado.
         ShipLayout layout = ShipLayout.load(level.getServer(), template);
@@ -83,6 +100,11 @@ public final class AeroShips {
         for (BlockPos p : BlockPos.betweenClosed(box.minX(), box.minY(), box.minZ(), box.maxX(), box.maxY(), box.maxZ()))
             if (!level.getBlockState(p).isAir()) throw new ShipException("o espaço da nave não está vazio em " + p.toShortString());
         t.placeInWorld(level, at, at, settings, level.random, Block.UPDATE_CLIENTS);
+        // Blocos a mais antes da troca de cor: pegam a cor da facção como o resto.
+        for (ShipLayout.Add a : layout.add()) {
+            BlockPos w = StructureTemplate.calculateRelativePosition(settings, a.pos()).offset(at);
+            if (level.getBlockState(w).isAir()) level.setBlock(w, a.state().rotate(rotation), Block.UPDATE_CLIENTS);
+        }
         if (!layout.recolor().isEmpty()) {
             for (BlockPos p : BlockPos.betweenClosed(box.minX(), box.minY(), box.minZ(), box.maxX(), box.maxY(), box.maxZ())) {
                 BlockState st = level.getBlockState(p);
@@ -104,7 +126,7 @@ public final class AeroShips {
         }
 
         BlockPos helm = find(level, box, s -> is(s, "simulated:steering_wheel"));
-        if (helm == null) throw new ShipException("modelo sem timão");
+        if (helm == null) { clearBox(level, box); throw new ShipException("modelo sem timão"); }
         ShipLayout.HelmControls hc = layout.helmControls();
         java.util.function.Function<BlockPos, BlockPos> rel = p -> p == null ? null : StructureTemplate.calculateRelativePosition(settings, p).offset(at);
         BlockPos throttle = hc != null && hc.burner() != null ? rel.apply(hc.burner()) : find(level, box, s -> is(s, "simulated:throttle_lever"));
@@ -130,9 +152,10 @@ public final class AeroShips {
         try {
             sub = SubLevelAssemblyHelper.assembleBlocks(level, helm, blocks, BoundingBox3i.from(blocks));
         } catch (RuntimeException e) {
+            clearBox(level, box);
             throw new ShipException("o Sable recusou montar: " + e.getMessage());
         }
-        if (sub == null) throw new ShipException("o Sable não montou a nave");
+        if (sub == null) { clearBox(level, box); throw new ShipException("o Sable não montou a nave"); }
         if (data == null) throw new ShipException("servidor ainda iniciando");
         var pose = sub.logicalPose();
         // Posto do capitão: o lado para onde o timão está virado (onde um jogador fica para girá-lo).
@@ -143,7 +166,7 @@ public final class AeroShips {
             postWorld = helm.relative(helmState.getValue(net.minecraft.world.level.block.HorizontalDirectionalBlock.FACING));
         List<BlockPos> deck = new ArrayList<>();
         for (BlockPos d : deckSpots) deck.add(toPlot(pose, d));
-        AeroShip ship = new AeroShip(data.nextId++, template, toPlot(pose, helm), toPlot(pose, postWorld), toPlot(pose, throttle),
+        AeroShip ship = new AeroShip(reuse >= 0 ? reuse : data.nextId++, template, toPlot(pose, helm), toPlot(pose, postWorld), toPlot(pose, throttle),
                 toPlot(pose, lever), toPlot(pose, engine), toPlot(pose, burner), deck);
         int x0 = Integer.MAX_VALUE, y0 = Integer.MAX_VALUE, z0 = Integer.MAX_VALUE, x1 = Integer.MIN_VALUE, y1 = Integer.MIN_VALUE, z1 = Integer.MIN_VALUE;
         for (BlockPos b : blocks) {
@@ -172,6 +195,9 @@ public final class AeroShips {
             else LivingWorld.LOG.warn("Living World: canhão da nave {} não apareceu no plot em {}", ship.id, toPlot(pose, w));
         }
         ship.restoreUntil = level.getGameTime() + 200;
+        // Queimador no máximo desde a montagem: o balão começa a esquentar já, pelo próprio queimador da nave, e o
+        // capitão regula quando assume. (Antes a nave nascia com o queimador apagado e despencava até o mar.)
+        throttle(level, ship, 15);
         // Todos os motores portáteis do modelo recebem carvão juntos (o Akis tem três, o Starter dois).
         for (BlockPos p : engines) ship.extraEngines.add(toPlot(pose, p));
         if (hc != null) {
@@ -193,6 +219,7 @@ public final class AeroShips {
         sub.setName("LWE nave " + ship.id + " (" + template + ")");
         if (!(level.getBlockEntity(ship.helm) instanceof SteeringWheelBlockEntity))
             throw new ShipException("montou, mas o timão não apareceu onde o Sable diz (" + ship.helm.toShortString() + ")");
+        if (reuse >= 0) data.ships.removeIf(o -> o.id == reuse);
         data.ships.add(ship);
         data.setDirty();
         LivingWorld.LOG.info("Living World: nave {} ({}) montada; timão no plot em {}", ship.id, template, ship.helm);
@@ -259,7 +286,8 @@ public final class AeroShips {
 
     /** A nave no Sable (vazio se foi desmontada, destruída ou está descarregada). */
     public static Optional<SubLevelAccess> body(ServerLevel level, AeroShip ship) {
-        if (!level.isLoaded(ship.helm)) return Optional.empty();
+        // No papel a nave não existe no Sable, e o plot antigo dela pode já ser de outra nave montada depois.
+        if (ship.paper || !level.isLoaded(ship.helm)) return Optional.empty();
         return Optional.ofNullable(SableCompanion.INSTANCE.getContaining(level, ship.helm));
     }
 
@@ -285,7 +313,10 @@ public final class AeroShips {
 
     /** Gira o timão até {@code degrees} (limitado ao curso do próprio timão) e o segura. */
     public static boolean helm(ServerLevel level, AeroShip ship, float degrees) {
-        if (!(level.getBlockEntity(ship.helm) instanceof SteeringWheelBlockEntity w)) return false;
+        if (!(level.getBlockEntity(ship.helm) instanceof SteeringWheelBlockEntity w)) {
+            ship.helmCmd = Float.NaN; // timão arrancado: sem comando de leme (o leme assistido também para)
+            return false;
+        }
         float limit = w.angleInput.getValue();
         w.targetAngleToUpdate = Math.max(-limit, Math.min(limit, degrees));
         ship.helmCmd = degrees;
@@ -408,7 +439,9 @@ public final class AeroShips {
         if (data == null || data.ships.isEmpty()) return;
         ServerLevel level = server.overworld();
         long now = level.getGameTime();
-        for (AeroShip s : data.ships) {
+        PaperShips.tick(level, data, now);
+        for (AeroShip s : new ArrayList<>(data.ships)) {
+            if (s.paper) continue;
             if (!level.isLoaded(s.helm)) {
                 s.restoreUntil = 0; // ao carregar de novo, confere os blocos que o Sable perde
                 ShipCrew.unloaded(s);
@@ -434,7 +467,7 @@ public final class AeroShips {
                     }
                 }
             }
-            if (s.turnAssist && !Float.isNaN(s.helmCmd)) turnAssist(level, s);
+            if (s.thrustWant > 0 && (now + s.id) % 20 == 0) measureSpeed(level, s);
             if (s.state == AeroShip.State.CREWED) ShipRope.tick(level, s, now);
             if (s.state == AeroShip.State.CREWED && (now + s.id) % 20 == 0) {
                 ShipMission.tick(level, s, now);
@@ -446,21 +479,18 @@ public final class AeroShips {
         }
     }
 
-    /** Giro máximo do leme assistido, em graus por segundo (timão todo para um lado). */
-    static final double ASSIST_RATE = 10;
-
     /**
-     * Leme assistido: puxa a velocidade de giro da nave (em torno do eixo vertical) para a que o timão pede. Timão
-     * positivo diminui o yaw, como nas naves cujo leme funciona sozinho. Só o giro em pé: inclinação fica com a física.
+     * Velocidade de cruzeiro que o modelo dá de verdade (média da velocidade à frente com a hélice ligada). É a que a
+     * nave usa quando está no papel. Nada empurra a nave: só o timão, as alavancas e a física do Sable.
      */
-    private static void turnAssist(ServerLevel level, AeroShip ship) {
+    private static void measureSpeed(ServerLevel level, AeroShip ship) {
         var sub = body(level, ship).orElse(null);
-        if (!(sub instanceof ServerSubLevel ss)) return;
-        RigidBodyHandle rb = RigidBodyHandle.of(ss);
-        if (rb == null || !rb.isValid()) return;
-        double want = Math.toRadians(ship.helmCmd / 45.0 * ASSIST_RATE);
-        org.joml.Vector3d w = rb.getAngularVelocity(new org.joml.Vector3d());
-        rb.addLinearAndAngularVelocity(new org.joml.Vector3d(), new org.joml.Vector3d(0, (want - w.y) * 0.2, 0));
+        if (sub == null) return;
+        double rad = Math.toRadians(yaw(sub, ship));
+        Vec3 v = velocity(sub);
+        double fwd = -v.x * Math.sin(rad) + v.z * Math.cos(rad);
+        if (fwd <= 0.2) return;
+        ship.cruise = Double.isNaN(ship.cruise) ? fwd : ship.cruise * 0.95 + fwd * 0.05;
     }
 
     /**

@@ -1,0 +1,252 @@
+Compiled from "ExtendedArmorItem.java"
+public abstract class io.redspace.ironsspellbooks.item.armor.ExtendedArmorItem extends net.minecraft.world.item.ArmorItem implements software.bernie.geckolib.animatable.GeoItem {
+  private final java.util.function.Supplier<net.minecraft.world.item.component.ItemAttributeModifiers> defaultModifiers;
+
+  private final software.bernie.geckolib.animatable.instance.AnimatableInstanceCache cache;
+
+  public io.redspace.ironsspellbooks.item.armor.ExtendedArmorItem(net.minecraft.core.Holder<net.minecraft.world.item.ArmorMaterial>, net.minecraft.world.item.ArmorItem$Type, net.minecraft.world.item.Item$Properties, io.redspace.ironsspellbooks.item.weapons.AttributeContainer...);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: aload_2
+       3: aload_3
+       4: invokespecial #1                  // Method net/minecraft/world/item/ArmorItem."<init>":(Lnet/minecraft/core/Holder;Lnet/minecraft/world/item/ArmorItem$Type;Lnet/minecraft/world/item/Item$Properties;)V
+       7: aload_0
+       8: aload_0
+       9: invokestatic  #7                  // Method software/bernie/geckolib/util/GeckoLibUtil.createInstanceCache:(Lsoftware/bernie/geckolib/animatable/GeoAnimatable;)Lsoftware/bernie/geckolib/animatable/instance/AnimatableInstanceCache;
+      12: putfield      #13                 // Field cache:Lsoftware/bernie/geckolib/animatable/instance/AnimatableInstanceCache;
+      15: aload_0
+      16: aload_1
+      17: aload_2
+      18: aload         4
+      20: invokedynamic #19,  0             // InvokeDynamic #0:get:(Lnet/minecraft/core/Holder;Lnet/minecraft/world/item/ArmorItem$Type;[Lio/redspace/ironsspellbooks/item/weapons/AttributeContainer;)Lcom/google/common/base/Supplier;
+      25: invokestatic  #23                 // Method com/google/common/base/Suppliers.memoize:(Lcom/google/common/base/Supplier;)Lcom/google/common/base/Supplier;
+      28: putfield      #29                 // Field defaultModifiers:Ljava/util/function/Supplier;
+      31: return
+
+  public static io.redspace.ironsspellbooks.item.weapons.AttributeContainer[] schoolAttributes(net.minecraft.core.Holder<net.minecraft.world.entity.ai.attributes.Attribute>);
+    Code:
+       0: iconst_3
+       1: anewarray     #33                 // class io/redspace/ironsspellbooks/item/weapons/AttributeContainer
+       4: dup
+       5: iconst_0
+       6: new           #33                 // class io/redspace/ironsspellbooks/item/weapons/AttributeContainer
+       9: dup
+      10: getstatic     #35                 // Field io/redspace/ironsspellbooks/api/registry/AttributeRegistry.MAX_MANA:Lnet/neoforged/neoforge/registries/DeferredHolder;
+      13: ldc2_w        #41                 // double 125.0d
+      16: getstatic     #43                 // Field net/minecraft/world/entity/ai/attributes/AttributeModifier$Operation.ADD_VALUE:Lnet/minecraft/world/entity/ai/attributes/AttributeModifier$Operation;
+      19: invokespecial #49                 // Method io/redspace/ironsspellbooks/item/weapons/AttributeContainer."<init>":(Lnet/minecraft/core/Holder;DLnet/minecraft/world/entity/ai/attributes/AttributeModifier$Operation;)V
+      22: aastore
+      23: dup
+      24: iconst_1
+      25: new           #33                 // class io/redspace/ironsspellbooks/item/weapons/AttributeContainer
+      28: dup
+      29: aload_0
+      30: ldc2_w        #52                 // double 0.1d
+      33: getstatic     #54                 // Field net/minecraft/world/entity/ai/attributes/AttributeModifier$Operation.ADD_MULTIPLIED_BASE:Lnet/minecraft/world/entity/ai/attributes/AttributeModifier$Operation;
+      36: invokespecial #49                 // Method io/redspace/ironsspellbooks/item/weapons/AttributeContainer."<init>":(Lnet/minecraft/core/Holder;DLnet/minecraft/world/entity/ai/attributes/AttributeModifier$Operation;)V
+      39: aastore
+      40: dup
+      41: iconst_2
+      42: new           #33                 // class io/redspace/ironsspellbooks/item/weapons/AttributeContainer
+      45: dup
+      46: getstatic     #57                 // Field io/redspace/ironsspellbooks/api/registry/AttributeRegistry.SPELL_POWER:Lnet/neoforged/neoforge/registries/DeferredHolder;
+      49: ldc2_w        #60                 // double 0.05d
+      52: getstatic     #54                 // Field net/minecraft/world/entity/ai/attributes/AttributeModifier$Operation.ADD_MULTIPLIED_BASE:Lnet/minecraft/world/entity/ai/attributes/AttributeModifier$Operation;
+      55: invokespecial #49                 // Method io/redspace/ironsspellbooks/item/weapons/AttributeContainer."<init>":(Lnet/minecraft/core/Holder;DLnet/minecraft/world/entity/ai/attributes/AttributeModifier$Operation;)V
+      58: aastore
+      59: areturn
+
+  public static io.redspace.ironsspellbooks.item.weapons.AttributeContainer[] withManaAttribute(int);
+    Code:
+       0: iconst_1
+       1: anewarray     #33                 // class io/redspace/ironsspellbooks/item/weapons/AttributeContainer
+       4: dup
+       5: iconst_0
+       6: new           #33                 // class io/redspace/ironsspellbooks/item/weapons/AttributeContainer
+       9: dup
+      10: getstatic     #35                 // Field io/redspace/ironsspellbooks/api/registry/AttributeRegistry.MAX_MANA:Lnet/neoforged/neoforge/registries/DeferredHolder;
+      13: iload_0
+      14: i2d
+      15: getstatic     #43                 // Field net/minecraft/world/entity/ai/attributes/AttributeModifier$Operation.ADD_VALUE:Lnet/minecraft/world/entity/ai/attributes/AttributeModifier$Operation;
+      18: invokespecial #49                 // Method io/redspace/ironsspellbooks/item/weapons/AttributeContainer."<init>":(Lnet/minecraft/core/Holder;DLnet/minecraft/world/entity/ai/attributes/AttributeModifier$Operation;)V
+      21: aastore
+      22: areturn
+
+  public static io.redspace.ironsspellbooks.item.weapons.AttributeContainer[] withManaAndSpellPowerAttribute(int, double);
+    Code:
+       0: iconst_2
+       1: anewarray     #33                 // class io/redspace/ironsspellbooks/item/weapons/AttributeContainer
+       4: dup
+       5: iconst_0
+       6: new           #33                 // class io/redspace/ironsspellbooks/item/weapons/AttributeContainer
+       9: dup
+      10: getstatic     #35                 // Field io/redspace/ironsspellbooks/api/registry/AttributeRegistry.MAX_MANA:Lnet/neoforged/neoforge/registries/DeferredHolder;
+      13: iload_0
+      14: i2d
+      15: getstatic     #43                 // Field net/minecraft/world/entity/ai/attributes/AttributeModifier$Operation.ADD_VALUE:Lnet/minecraft/world/entity/ai/attributes/AttributeModifier$Operation;
+      18: invokespecial #49                 // Method io/redspace/ironsspellbooks/item/weapons/AttributeContainer."<init>":(Lnet/minecraft/core/Holder;DLnet/minecraft/world/entity/ai/attributes/AttributeModifier$Operation;)V
+      21: aastore
+      22: dup
+      23: iconst_1
+      24: new           #33                 // class io/redspace/ironsspellbooks/item/weapons/AttributeContainer
+      27: dup
+      28: getstatic     #57                 // Field io/redspace/ironsspellbooks/api/registry/AttributeRegistry.SPELL_POWER:Lnet/neoforged/neoforge/registries/DeferredHolder;
+      31: dload_1
+      32: getstatic     #54                 // Field net/minecraft/world/entity/ai/attributes/AttributeModifier$Operation.ADD_MULTIPLIED_BASE:Lnet/minecraft/world/entity/ai/attributes/AttributeModifier$Operation;
+      35: invokespecial #49                 // Method io/redspace/ironsspellbooks/item/weapons/AttributeContainer."<init>":(Lnet/minecraft/core/Holder;DLnet/minecraft/world/entity/ai/attributes/AttributeModifier$Operation;)V
+      38: aastore
+      39: areturn
+
+  public net.minecraft.world.item.component.ItemAttributeModifiers getDefaultAttributeModifiers();
+    Code:
+       0: aload_0
+       1: getfield      #29                 // Field defaultModifiers:Ljava/util/function/Supplier;
+       4: invokeinterface #62,  1           // InterfaceMethod java/util/function/Supplier.get:()Ljava/lang/Object;
+       9: checkcast     #67                 // class net/minecraft/world/item/component/ItemAttributeModifiers
+      12: areturn
+
+  public void registerControllers(software.bernie.geckolib.animation.AnimatableManager$ControllerRegistrar);
+    Code:
+       0: aload_1
+       1: new           #69                 // class software/bernie/geckolib/animation/AnimationController
+       4: dup
+       5: aload_0
+       6: ldc           #71                 // String controller
+       8: bipush        20
+      10: aload_0
+      11: invokedynamic #73,  0             // InvokeDynamic #1:handle:(Lio/redspace/ironsspellbooks/item/armor/ExtendedArmorItem;)Lsoftware/bernie/geckolib/animation/AnimationController$AnimationStateHandler;
+      16: invokespecial #77                 // Method software/bernie/geckolib/animation/AnimationController."<init>":(Lsoftware/bernie/geckolib/animatable/GeoAnimatable;Ljava/lang/String;ILsoftware/bernie/geckolib/animation/AnimationController$AnimationStateHandler;)V
+      19: invokevirtual #80                 // Method software/bernie/geckolib/animation/AnimatableManager$ControllerRegistrar.add:(Lsoftware/bernie/geckolib/animation/AnimationController;)Lsoftware/bernie/geckolib/animation/AnimatableManager$ControllerRegistrar;
+      22: pop
+      23: return
+
+  private software.bernie.geckolib.animation.PlayState predicate(software.bernie.geckolib.animation.AnimationState<io.redspace.ironsspellbooks.item.armor.ExtendedArmorItem>);
+    Code:
+       0: aload_1
+       1: invokevirtual #86                 // Method software/bernie/geckolib/animation/AnimationState.getController:()Lsoftware/bernie/geckolib/animation/AnimationController;
+       4: invokestatic  #92                 // Method software/bernie/geckolib/animation/RawAnimation.begin:()Lsoftware/bernie/geckolib/animation/RawAnimation;
+       7: ldc           #98                 // String idle
+       9: invokevirtual #100                // Method software/bernie/geckolib/animation/RawAnimation.thenLoop:(Ljava/lang/String;)Lsoftware/bernie/geckolib/animation/RawAnimation;
+      12: invokevirtual #104                // Method software/bernie/geckolib/animation/AnimationController.setAnimation:(Lsoftware/bernie/geckolib/animation/RawAnimation;)V
+      15: getstatic     #108                // Field software/bernie/geckolib/animation/PlayState.CONTINUE:Lsoftware/bernie/geckolib/animation/PlayState;
+      18: areturn
+
+  public software.bernie.geckolib.animatable.instance.AnimatableInstanceCache getAnimatableInstanceCache();
+    Code:
+       0: aload_0
+       1: getfield      #13                 // Field cache:Lsoftware/bernie/geckolib/animatable/instance/AnimatableInstanceCache;
+       4: areturn
+
+  public void createGeoRenderer(java.util.function.Consumer<software.bernie.geckolib.animatable.client.GeoRenderProvider>);
+    Code:
+       0: aload_1
+       1: new           #114                // class io/redspace/ironsspellbooks/item/armor/ExtendedArmorItem$1
+       4: dup
+       5: aload_0
+       6: invokespecial #116                // Method io/redspace/ironsspellbooks/item/armor/ExtendedArmorItem$1."<init>":(Lio/redspace/ironsspellbooks/item/armor/ExtendedArmorItem;)V
+       9: invokeinterface #119,  2          // InterfaceMethod java/util/function/Consumer.accept:(Ljava/lang/Object;)V
+      14: return
+
+  public abstract software.bernie.geckolib.renderer.GeoArmorRenderer<?> supplyRenderer();
+
+  private static net.minecraft.world.item.component.ItemAttributeModifiers lambda$new$0(net.minecraft.core.Holder, net.minecraft.world.item.ArmorItem$Type, io.redspace.ironsspellbooks.item.weapons.AttributeContainer[]);
+    Code:
+       0: aload_0
+       1: invokeinterface #125,  1          // InterfaceMethod net/minecraft/core/Holder.value:()Ljava/lang/Object;
+       6: checkcast     #130                // class net/minecraft/world/item/ArmorMaterial
+       9: aload_1
+      10: invokevirtual #132                // Method net/minecraft/world/item/ArmorMaterial.getDefense:(Lnet/minecraft/world/item/ArmorItem$Type;)I
+      13: istore_3
+      14: aload_0
+      15: invokeinterface #125,  1          // InterfaceMethod net/minecraft/core/Holder.value:()Ljava/lang/Object;
+      20: checkcast     #130                // class net/minecraft/world/item/ArmorMaterial
+      23: invokevirtual #136                // Method net/minecraft/world/item/ArmorMaterial.toughness:()F
+      26: fstore        4
+      28: invokestatic  #140                // Method net/minecraft/world/item/component/ItemAttributeModifiers.builder:()Lnet/minecraft/world/item/component/ItemAttributeModifiers$Builder;
+      31: astore        5
+      33: aload_1
+      34: invokevirtual #144                // Method net/minecraft/world/item/ArmorItem$Type.getSlot:()Lnet/minecraft/world/entity/EquipmentSlot;
+      37: invokestatic  #150                // Method net/minecraft/world/entity/EquipmentSlotGroup.bySlot:(Lnet/minecraft/world/entity/EquipmentSlot;)Lnet/minecraft/world/entity/EquipmentSlotGroup;
+      40: astore        6
+      42: aload_1
+      43: invokevirtual #156                // Method net/minecraft/world/item/ArmorItem$Type.getName:()Ljava/lang/String;
+      46: invokedynamic #160,  0            // InvokeDynamic #2:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+      51: invokestatic  #164                // Method net/minecraft/resources/ResourceLocation.withDefaultNamespace:(Ljava/lang/String;)Lnet/minecraft/resources/ResourceLocation;
+      54: astore        7
+      56: aload         5
+      58: getstatic     #170                // Field net/minecraft/world/entity/ai/attributes/Attributes.ARMOR:Lnet/minecraft/core/Holder;
+      61: new           #176                // class net/minecraft/world/entity/ai/attributes/AttributeModifier
+      64: dup
+      65: aload         7
+      67: iload_3
+      68: i2d
+      69: getstatic     #43                 // Field net/minecraft/world/entity/ai/attributes/AttributeModifier$Operation.ADD_VALUE:Lnet/minecraft/world/entity/ai/attributes/AttributeModifier$Operation;
+      72: invokespecial #178                // Method net/minecraft/world/entity/ai/attributes/AttributeModifier."<init>":(Lnet/minecraft/resources/ResourceLocation;DLnet/minecraft/world/entity/ai/attributes/AttributeModifier$Operation;)V
+      75: aload         6
+      77: invokevirtual #181                // Method net/minecraft/world/item/component/ItemAttributeModifiers$Builder.add:(Lnet/minecraft/core/Holder;Lnet/minecraft/world/entity/ai/attributes/AttributeModifier;Lnet/minecraft/world/entity/EquipmentSlotGroup;)Lnet/minecraft/world/item/component/ItemAttributeModifiers$Builder;
+      80: pop
+      81: aload         5
+      83: getstatic     #186                // Field net/minecraft/world/entity/ai/attributes/Attributes.ARMOR_TOUGHNESS:Lnet/minecraft/core/Holder;
+      86: new           #176                // class net/minecraft/world/entity/ai/attributes/AttributeModifier
+      89: dup
+      90: aload         7
+      92: fload         4
+      94: f2d
+      95: getstatic     #43                 // Field net/minecraft/world/entity/ai/attributes/AttributeModifier$Operation.ADD_VALUE:Lnet/minecraft/world/entity/ai/attributes/AttributeModifier$Operation;
+      98: invokespecial #178                // Method net/minecraft/world/entity/ai/attributes/AttributeModifier."<init>":(Lnet/minecraft/resources/ResourceLocation;DLnet/minecraft/world/entity/ai/attributes/AttributeModifier$Operation;)V
+     101: aload         6
+     103: invokevirtual #181                // Method net/minecraft/world/item/component/ItemAttributeModifiers$Builder.add:(Lnet/minecraft/core/Holder;Lnet/minecraft/world/entity/ai/attributes/AttributeModifier;Lnet/minecraft/world/entity/EquipmentSlotGroup;)Lnet/minecraft/world/item/component/ItemAttributeModifiers$Builder;
+     106: pop
+     107: aload_0
+     108: invokeinterface #125,  1          // InterfaceMethod net/minecraft/core/Holder.value:()Ljava/lang/Object;
+     113: checkcast     #130                // class net/minecraft/world/item/ArmorMaterial
+     116: invokevirtual #189                // Method net/minecraft/world/item/ArmorMaterial.knockbackResistance:()F
+     119: fstore        8
+     121: fload         8
+     123: fconst_0
+     124: fcmpl
+     125: ifle          154
+     128: aload         5
+     130: getstatic     #192                // Field net/minecraft/world/entity/ai/attributes/Attributes.KNOCKBACK_RESISTANCE:Lnet/minecraft/core/Holder;
+     133: new           #176                // class net/minecraft/world/entity/ai/attributes/AttributeModifier
+     136: dup
+     137: aload         7
+     139: fload         8
+     141: f2d
+     142: getstatic     #43                 // Field net/minecraft/world/entity/ai/attributes/AttributeModifier$Operation.ADD_VALUE:Lnet/minecraft/world/entity/ai/attributes/AttributeModifier$Operation;
+     145: invokespecial #178                // Method net/minecraft/world/entity/ai/attributes/AttributeModifier."<init>":(Lnet/minecraft/resources/ResourceLocation;DLnet/minecraft/world/entity/ai/attributes/AttributeModifier$Operation;)V
+     148: aload         6
+     150: invokevirtual #181                // Method net/minecraft/world/item/component/ItemAttributeModifiers$Builder.add:(Lnet/minecraft/core/Holder;Lnet/minecraft/world/entity/ai/attributes/AttributeModifier;Lnet/minecraft/world/entity/EquipmentSlotGroup;)Lnet/minecraft/world/item/component/ItemAttributeModifiers$Builder;
+     153: pop
+     154: aload_2
+     155: astore        9
+     157: aload         9
+     159: arraylength
+     160: istore        10
+     162: iconst_0
+     163: istore        11
+     165: iload         11
+     167: iload         10
+     169: if_icmpge     210
+     172: aload         9
+     174: iload         11
+     176: aaload
+     177: astore        12
+     179: aload         5
+     181: aload         12
+     183: invokevirtual #195                // Method io/redspace/ironsspellbooks/item/weapons/AttributeContainer.attribute:()Lnet/minecraft/core/Holder;
+     186: aload         12
+     188: aload_1
+     189: invokevirtual #144                // Method net/minecraft/world/item/ArmorItem$Type.getSlot:()Lnet/minecraft/world/entity/EquipmentSlot;
+     192: invokevirtual #199                // Method net/minecraft/world/entity/EquipmentSlot.getName:()Ljava/lang/String;
+     195: invokevirtual #202                // Method io/redspace/ironsspellbooks/item/weapons/AttributeContainer.createModifier:(Ljava/lang/String;)Lnet/minecraft/world/entity/ai/attributes/AttributeModifier;
+     198: aload         6
+     200: invokevirtual #181                // Method net/minecraft/world/item/component/ItemAttributeModifiers$Builder.add:(Lnet/minecraft/core/Holder;Lnet/minecraft/world/entity/ai/attributes/AttributeModifier;Lnet/minecraft/world/entity/EquipmentSlotGroup;)Lnet/minecraft/world/item/component/ItemAttributeModifiers$Builder;
+     203: pop
+     204: iinc          11, 1
+     207: goto          165
+     210: aload         5
+     212: invokevirtual #206                // Method net/minecraft/world/item/component/ItemAttributeModifiers$Builder.build:()Lnet/minecraft/world/item/component/ItemAttributeModifiers;
+     215: areturn
+}

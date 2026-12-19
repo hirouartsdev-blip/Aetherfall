@@ -1,0 +1,89 @@
+wait 700
+cmd gamemode creative
+cmd gamerule doMobSpawning false
+cmd kill @e[type=minecraft:slime]
+cmd lwe combat stage clear
+cmd time set 1000
+cmd weather clear
+cmd tp @s 0 -56.5 49 0 15
+wait 200
+hud off
+cmd execute positioned 0 -60 40 rotated 0 0 run lwe combat stage champion
+shot rec-start
+wait 20
+shot c-00
+wait 50
+shot c-01
+wait 10
+shot c-02
+wait 10
+shot c-03
+wait 10
+shot c-04
+wait 10
+shot c-05
+wait 10
+shot c-06
+wait 20
+shot c-07
+wait 20
+shot c-08
+wait 30
+shot c-09
+wait 30
+shot c-10
+wait 40
+shot c-11
+wait 60
+shot c-12
+cmd lwe combat stage clear
+cmd tp @s 0 -56 89 0 15
+wait 60
+cmd execute positioned 0 -60 80 rotated 0 0 run lwe combat stage goblinrout
+wait 40
+shot g-00
+wait 40
+shot g-01
+wait 40
+shot g-02
+wait 40
+shot g-03
+wait 40
+shot g-04
+cmd tp @s 0 -47 84 0 35
+wait 40
+shot g-05
+wait 40
+shot g-06
+wait 60
+shot g-07
+wait 60
+shot g-08
+cmd lwe combat stage clear
+cmd tp @s 0 -56.5 129 0 15
+wait 60
+cmd execute positioned 0 -60 120 rotated 0 0 run lwe combat stage villagers
+wait 100
+shot v-00
+wait 30
+shot v-01
+wait 10
+shot v-02
+wait 10
+shot v-03
+wait 10
+shot v-04
+wait 10
+shot v-05
+wait 10
+shot v-06
+wait 30
+shot v-07
+wait 30
+shot v-08
+wait 60
+shot v-09
+wait 60
+shot v-10
+shot rec-end
+quit

@@ -1,0 +1,130 @@
+{
+  "version": "0.4.18.1-clash-alpha.1",
+  "baseVersion": "0.4.18",
+  "originalSourceUnchanged": true,
+  "sourceMismatch": [],
+  "profileBaselineHashes": {
+    "mods/arcanum-1.21.1-0.4.18.jar": "4abc2175bf206f3d17e406da583a6bd44c276f79ccb1b1208a8d190057d862a8",
+    "mods/bettercombat-neoforge-2.4.0+1.21.1.jar": "0446e9faa98b764ba010ac31e337d14ac96bbb2fbfeff9b599e1efd510dfde5a",
+    "mods/better_mob_combat_reimagined-1.1.17.jar": "f5cc9cdbcddad204e397930091fbdf06932c20f8914af597156a6a58b486cc87",
+    "mods/punchy-2.8c-neoforge-1.21.1.jar": "406814a06cdab0e3917ea2f420ddd8b0e2ac707b2925a03c4ec740dae35834b0",
+    "resourcepacks/FA+Player-v1.1.zip": "9ee3ae5b2fe5cd980e4041429dc66d88243f5f2420e2814e5361c746ad937f33"
+  },
+  "productionJarSha256": "4abc2175bf206f3d17e406da583a6bd44c276f79ccb1b1208a8d190057d862a8",
+  "testAddonBundled": false,
+  "mainCompile": "PASS",
+  "testCompile": "PASS",
+  "acceptance": {
+    "clashModel": "PASS",
+    "groundSlamModel": "PASS",
+    "clashPoseMatrices": 168,
+    "armedGuardModel": 586,
+    "armedGuardMotion": 1108,
+    "firstPerson": 25256,
+    "wrist": 3938,
+    "emfPolicy": 8,
+    "attackModel": 18458,
+    "weaponRules": 83,
+    "guardMovement": 883,
+    "poseLibrary": "PASS including optional head channels"
+  },
+  "runtime": "Run5 previous candidate MECHANICS_PASS; authored-head bridge493 PARTIAL_QA; pressure/fist source changes not yet built/tested in game",
+  "pvpTwoClients": "NOT_RUN",
+  "shaderVisuals": "NOT_RUN",
+  "profileInstalled": false,
+  "referenceAssetsCopied": false,
+  "previousCandidateJarSha256": "41307f78385fe245ac0ad0aeb38367597a4c75bc682b71def97dbe915fd858d9",
+  "productionJarSha256Meaning": "Currently installed original Arcanum JAR in Aetherfall 2.0; not the new candidate.",
+  "latestBridge": {
+    "sha256": "493a69eb8f53802e108e8201134ce624b8d37eb575ff8e0bd39b744489cef3f4",
+    "status": "RUNTIME_PARTIAL",
+    "jar": "D:\\ALTERAÃ‡Ã•ES DE MODS\\mine magic\\arcanum-combat-clash\\build\\libs\\arcanum-1.21.1-0.4.18.1-clash-alpha.1.jar",
+    "acceptance": {
+      "clashModel": "PASS",
+      "groundSlamModel": "PASS",
+      "firstPerson": 25256,
+      "armedGuardModel": 586,
+      "poseLibrary": "PASS including optional head channels",
+      "clashPoseMatrices": 168,
+      "wrist": 3938,
+      "emfPolicy": 8
+    },
+    "runtime": "PARTIAL_QA: see runtimeAuthoredPose493",
+    "buildLog": "audit/build-authored-head-bridge.log",
+    "resourceReloadInGame": "Initial resource load observed; manual F3+T NOT_RUN",
+    "previousSha256": "f209453d4f58a5d687315e86b97d6c039f7000a65143633adc59201c641d875c",
+    "sourcesSha256": "e3b06df72e0befc88f650eddcdd9b557c7958fc8d69d87eb1dc7ba753c404e18",
+    "jarBytes": 1965413,
+    "sourcesBytes": 1420413,
+    "buildSeconds": 21
+  },
+  "runtimeRun5": {
+    "jarSha256": "b96bf6817fe6fb9a98ab87303007b759976bc2eb78ee711daf11014b976a42a6",
+    "status": "MECHANICS_PASS",
+    "scenario": "Isolated integrated client plus tracked armed humanoid mob; native attacks with test-only timing alignment",
+    "crossingVisualAcceptance": "NOT_ACCEPTED",
+    "visualReason": "Weapon crossing still needs artist adjustment; mechanics pass is not visual approval.",
+    "clientReport": "runs/clash-qa/validation/combat-clash/client-report.json",
+    "serverReport": "runs/clash-qa/validation/combat-clash/server-report.json"
+  },
+  "productionProfileArcanumUnchanged": true,
+  "authoring": {
+    "packInstalled": false,
+    "guide": "authoring/COMO-AJUSTAR-NO-BLOCKBENCH.txt",
+    "editableScenes": 8,
+    "referencePoses": 16,
+    "runtimePosesExported": 52,
+    "packActivated": false,
+    "converterAcceptance": "PASS: 14 offline transform/schema tests including preserved artist pose and unarmed scene",
+    "spacingReviewOnly": true,
+    "guardAndArcanethystReferenceOnly": true,
+    "exportPack": "authoring/exported/Arcanum-Combat-Poses",
+    "twoHandedScene": "02_Espada_duas_maos.bbmodel: simplyswords:diamond_katana; native Better Combat two_handed=true",
+    "hammer3dLimitation": "Native 0.85 preview scale; arms/body/legs editable; weapon orientation and grip remain native. No sword-lock contest.",
+    "firstPersonLimitation": "Exporter does not emit main_grip/support_grip; first-person hand positions remain procedural. Exported sprite blade orientation does not prove full first-person visual parity.",
+    "swordScene01Sha256": "dac4c43cdc9786c08ed9e29d2ebba81ba7dae86ac3a389f010e225b9e78b2843",
+    "swordScene01OriginalSha256": "2022bde8f007e868d791dd40487ceba47d6192182488478a63f1545effb57b6b",
+    "artistPoseSnapshot": "authoring/backups/artist-pose01-20261022-211430",
+    "exportPosesSha256": "38f4dca79dcbc111574a3b9bd60c501afc3a8f520850f6c4556f288976a9998c",
+    "artistSceneUnmodifiedDuringExport": true,
+    "headChannels": "Optional head_rotation and head_position; position-only keeps native looking",
+    "spriteChildAnimation": "Actual child transforms baked into weapon orientation/grip; original reference rotation removed once",
+    "artistLockFrameCount": {
+      "A": 1,
+      "B": 1
+    },
+    "latestPreExportSnapshot": "authoring/backups/artist-before-fist-export-20261022-212736",
+    "allSourceHashesPreservedDuringExport": true,
+    "fistScene": "08_Soco_no_chao.bbmodel: six runtime poses, no lock, no weapon geometry; glove/cestus meshes remain native"
+  },
+  "updatedAt": "2026-10-22T21:27:52.824892-03:00",
+  "bridgeHistory": [
+    {
+      "sha256": "f209453d4f58a5d687315e86b97d6c039f7000a65143633adc59201c641d875c",
+      "status": "BUILD_ONLY",
+      "buildLog": "audit/build-blockbench-bridge.log",
+      "runtime": "NOT_RUN"
+    }
+  ],
+  "runtimeAuthoredPose493": {
+    "jarSha256": "493a69eb8f53802e108e8201134ce624b8d37eb575ff8e0bd39b744489cef3f4",
+    "exportPosesSha256": "5c89c8f73b638d73167d6048c604ced4eec1aa920d49583e1d28ab175134509d",
+    "status": "PARTIAL_QA",
+    "serverLockConfirmed": true,
+    "bothInitialHitsCanceled": true,
+    "healthPreservedDuringLock": true,
+    "horizontalSpacing": 2.0,
+    "end": "Normal timeout draw: endPhase=0, age=80, invalid=null. Winner/stagger not re-proven in this run.",
+    "nativeWeaponOverride": "Both observed oriented; authored blade vectors match JSON. Visual approval remains pending.",
+    "jumpNoAttackAndPlunge": "PASS in isolated fixture",
+    "physicalPush": "NOT_INCLUDED_IN_THIS_JAR",
+    "fist": "NOT_INCLUDED_IN_THIS_JAR",
+    "processLog": "validation/clash-runtime/20261022-211934-227681/process.log",
+    "proofBoundary": "One integrated client plus tracked native humanoid mob. Not two-client PvP, physical keyboard or F3+T reload proof."
+  },
+  "pendingSourceFeatures": {
+    "sharedPressureMovement": "IMPLEMENTED; build/runtime pending",
+    "fistGroundImpact": "IN_PROGRESS by collaborating agents; runtime pending",
+    "newExport52Poses": "14 offline tests PASS; no new profile activation by exporter"
+  }
+}

@@ -1,0 +1,88 @@
+Compiled from "GeminatedRingItem.java"
+public class com.chronomancy.item.GeminatedRingItem extends com.chronomancy.item.CurioBaseItem<com.chronomancy.item.GeminatedRingItem> {
+  public com.chronomancy.item.GeminatedRingItem(net.minecraft.world.item.Item$Properties);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: ldc           #1                  // String ring
+       4: invokespecial #3                  // Method com/chronomancy/item/CurioBaseItem."<init>":(Lnet/minecraft/world/item/Item$Properties;Ljava/lang/String;)V
+       7: return
+
+  public static io.redspace.ironsspellbooks.api.spells.SpellData storedSpell(net.minecraft.world.item.ItemStack);
+    Code:
+       0: aload_0
+       1: invokestatic  #9                  // InterfaceMethod io/redspace/ironsspellbooks/api/spells/ISpellContainer.isSpellContainer:(Lnet/minecraft/world/item/ItemStack;)Z
+       4: ifne          9
+       7: aconst_null
+       8: areturn
+       9: aload_0
+      10: invokestatic  #15                 // InterfaceMethod io/redspace/ironsspellbooks/api/spells/ISpellContainer.get:(Lnet/minecraft/world/item/ItemStack;)Lio/redspace/ironsspellbooks/api/spells/ISpellContainer;
+      13: iconst_0
+      14: invokeinterface #19,  2           // InterfaceMethod io/redspace/ironsspellbooks/api/spells/ISpellContainer.getSpellAtIndex:(I)Lio/redspace/ironsspellbooks/api/spells/SpellData;
+      19: astore_1
+      20: aload_1
+      21: ifnull        31
+      24: aload_1
+      25: invokevirtual #23                 // Method io/redspace/ironsspellbooks/api/spells/SpellData.getSpell:()Lio/redspace/ironsspellbooks/api/spells/AbstractSpell;
+      28: ifnonnull     35
+      31: aconst_null
+      32: goto          36
+      35: aload_1
+      36: areturn
+
+  public void appendHoverText(net.minecraft.world.item.ItemStack, net.minecraft.world.item.Item$TooltipContext, java.util.List<net.minecraft.network.chat.Component>, net.minecraft.world.item.TooltipFlag);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: aload_2
+       3: aload_3
+       4: aload         4
+       6: invokespecial #29                 // Method com/chronomancy/item/CurioBaseItem.appendHoverText:(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/item/Item$TooltipContext;Ljava/util/List;Lnet/minecraft/world/item/TooltipFlag;)V
+       9: aload_1
+      10: invokestatic  #33                 // Method storedSpell:(Lnet/minecraft/world/item/ItemStack;)Lio/redspace/ironsspellbooks/api/spells/SpellData;
+      13: astore        5
+      15: aload         5
+      17: ifnull        53
+      20: aload_3
+      21: ldc           #39                 // String item.chronomancy.geminated_ring.stored
+      23: iconst_1
+      24: anewarray     #41                 // class java/lang/Object
+      27: dup
+      28: iconst_0
+      29: aload         5
+      31: invokevirtual #43                 // Method io/redspace/ironsspellbooks/api/spells/SpellData.getDisplayName:()Lnet/minecraft/network/chat/Component;
+      34: aastore
+      35: invokestatic  #47                 // InterfaceMethod net/minecraft/network/chat/Component.translatable:(Ljava/lang/String;[Ljava/lang/Object;)Lnet/minecraft/network/chat/MutableComponent;
+      38: getstatic     #53                 // Field net/minecraft/ChatFormatting.AQUA:Lnet/minecraft/ChatFormatting;
+      41: invokevirtual #59                 // Method net/minecraft/network/chat/MutableComponent.withStyle:(Lnet/minecraft/ChatFormatting;)Lnet/minecraft/network/chat/MutableComponent;
+      44: invokeinterface #65,  2           // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+      49: pop
+      50: goto          71
+      53: aload_3
+      54: ldc           #71                 // String item.chronomancy.geminated_ring.empty
+      56: invokestatic  #73                 // InterfaceMethod net/minecraft/network/chat/Component.translatable:(Ljava/lang/String;)Lnet/minecraft/network/chat/MutableComponent;
+      59: getstatic     #76                 // Field net/minecraft/ChatFormatting.GRAY:Lnet/minecraft/ChatFormatting;
+      62: invokevirtual #59                 // Method net/minecraft/network/chat/MutableComponent.withStyle:(Lnet/minecraft/ChatFormatting;)Lnet/minecraft/network/chat/MutableComponent;
+      65: invokeinterface #65,  2           // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+      70: pop
+      71: return
+
+  public java.util.List<net.minecraft.network.chat.Component> getAttributesTooltip(java.util.List<net.minecraft.network.chat.Component>, net.minecraft.world.item.Item$TooltipContext, net.minecraft.world.item.ItemStack);
+    Code:
+       0: aload_1
+       1: invokeinterface #79,  1           // InterfaceMethod java/util/List.isEmpty:()Z
+       6: ifeq          37
+       9: aload_1
+      10: invokestatic  #83                 // InterfaceMethod net/minecraft/network/chat/Component.empty:()Lnet/minecraft/network/chat/MutableComponent;
+      13: invokeinterface #65,  2           // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+      18: pop
+      19: aload_1
+      20: ldc           #87                 // String curios.modifiers.ring
+      22: invokestatic  #73                 // InterfaceMethod net/minecraft/network/chat/Component.translatable:(Ljava/lang/String;)Lnet/minecraft/network/chat/MutableComponent;
+      25: getstatic     #89                 // Field net/minecraft/ChatFormatting.GOLD:Lnet/minecraft/ChatFormatting;
+      28: invokevirtual #59                 // Method net/minecraft/network/chat/MutableComponent.withStyle:(Lnet/minecraft/ChatFormatting;)Lnet/minecraft/network/chat/MutableComponent;
+      31: invokeinterface #65,  2           // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+      36: pop
+      37: aload_1
+      38: areturn
+}

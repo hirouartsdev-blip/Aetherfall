@@ -1,0 +1,126 @@
+Compiled from "InstantManaEffect.java"
+public class io.redspace.ironsspellbooks.effect.InstantManaEffect extends io.redspace.ironsspellbooks.effect.CustomDescriptionMobEffect {
+  public static final int manaPerAmplifier;
+
+  public static final float manaPerAmplifierPercent;
+
+  public io.redspace.ironsspellbooks.effect.InstantManaEffect(net.minecraft.world.effect.MobEffectCategory, int);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: iload_2
+       3: invokespecial #1                  // Method io/redspace/ironsspellbooks/effect/CustomDescriptionMobEffect."<init>":(Lnet/minecraft/world/effect/MobEffectCategory;I)V
+       6: return
+
+  public net.minecraft.network.chat.Component getDescriptionLine(net.minecraft.world.effect.MobEffectInstance);
+    Code:
+       0: aload_1
+       1: invokevirtual #7                  // Method net/minecraft/world/effect/MobEffectInstance.getAmplifier:()I
+       4: iconst_1
+       5: iadd
+       6: istore_2
+       7: iload_2
+       8: bipush        25
+      10: imul
+      11: istore_3
+      12: iload_2
+      13: i2f
+      14: ldc           #15                 // float 0.05f
+      16: fmul
+      17: ldc           #16                 // float 100.0f
+      19: fmul
+      20: f2i
+      21: istore        4
+      23: ldc           #17                 // String tooltip.irons_spellbooks.instant_mana_description
+      25: iconst_2
+      26: anewarray     #19                 // class java/lang/Object
+      29: dup
+      30: iconst_0
+      31: iload_3
+      32: invokestatic  #21                 // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+      35: aastore
+      36: dup
+      37: iconst_1
+      38: iload         4
+      40: invokestatic  #21                 // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+      43: aastore
+      44: invokestatic  #27                 // InterfaceMethod net/minecraft/network/chat/Component.translatable:(Ljava/lang/String;[Ljava/lang/Object;)Lnet/minecraft/network/chat/MutableComponent;
+      47: getstatic     #33                 // Field net/minecraft/ChatFormatting.BLUE:Lnet/minecraft/ChatFormatting;
+      50: invokevirtual #39                 // Method net/minecraft/network/chat/MutableComponent.withStyle:(Lnet/minecraft/ChatFormatting;)Lnet/minecraft/network/chat/MutableComponent;
+      53: areturn
+
+  public boolean isInstantenous();
+    Code:
+       0: iconst_1
+       1: ireturn
+
+  public void applyInstantenousEffect(net.minecraft.world.entity.Entity, net.minecraft.world.entity.Entity, net.minecraft.world.entity.LivingEntity, int, double);
+    Code:
+       0: iload         4
+       2: iconst_1
+       3: iadd
+       4: istore        7
+       6: aload_3
+       7: getstatic     #45                 // Field io/redspace/ironsspellbooks/api/registry/AttributeRegistry.MAX_MANA:Lnet/neoforged/neoforge/registries/DeferredHolder;
+      10: invokevirtual #51                 // Method net/minecraft/world/entity/LivingEntity.getAttributeValue:(Lnet/minecraft/core/Holder;)D
+      13: d2i
+      14: istore        8
+      16: iload         7
+      18: bipush        25
+      20: imul
+      21: i2f
+      22: iload         8
+      24: i2f
+      25: iload         7
+      27: i2f
+      28: ldc           #15                 // float 0.05f
+      30: fmul
+      31: fmul
+      32: fadd
+      33: f2i
+      34: istore        9
+      36: aload_3
+      37: invokestatic  #57                 // Method io/redspace/ironsspellbooks/api/magic/MagicData.getPlayerMagicData:(Lnet/minecraft/world/entity/LivingEntity;)Lio/redspace/ironsspellbooks/api/magic/MagicData;
+      40: astore        10
+      42: aload         10
+      44: aload         10
+      46: invokevirtual #63                 // Method io/redspace/ironsspellbooks/api/magic/MagicData.getMana:()F
+      49: iload         9
+      51: i2f
+      52: fadd
+      53: invokevirtual #67                 // Method io/redspace/ironsspellbooks/api/magic/MagicData.setMana:(F)V
+      56: aload_3
+      57: instanceof    #71                 // class net/minecraft/server/level/ServerPlayer
+      60: ifeq          87
+      63: aload_3
+      64: checkcast     #71                 // class net/minecraft/server/level/ServerPlayer
+      67: astore        11
+      69: aload         11
+      71: new           #73                 // class io/redspace/ironsspellbooks/network/SyncManaPacket
+      74: dup
+      75: aload         10
+      77: invokespecial #75                 // Method io/redspace/ironsspellbooks/network/SyncManaPacket."<init>":(Lio/redspace/ironsspellbooks/api/magic/MagicData;)V
+      80: iconst_0
+      81: anewarray     #78                 // class net/minecraft/network/protocol/common/custom/CustomPacketPayload
+      84: invokestatic  #80                 // Method net/neoforged/neoforge/network/PacketDistributor.sendToPlayer:(Lnet/minecraft/server/level/ServerPlayer;Lnet/minecraft/network/protocol/common/custom/CustomPacketPayload;[Lnet/minecraft/network/protocol/common/custom/CustomPacketPayload;)V
+      87: return
+
+  public boolean shouldApplyEffectTickThisTick(int, int);
+    Code:
+       0: iconst_1
+       1: ireturn
+
+  public boolean applyEffectTick(net.minecraft.world.entity.LivingEntity, int);
+    Code:
+       0: aload_0
+       1: aconst_null
+       2: aconst_null
+       3: aload_1
+       4: iload_2
+       5: aload_1
+       6: invokevirtual #86                 // Method net/minecraft/world/entity/LivingEntity.getHealth:()F
+       9: f2d
+      10: invokevirtual #89                 // Method applyInstantenousEffect:(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/entity/LivingEntity;ID)V
+      13: iconst_1
+      14: ireturn
+}

@@ -1,0 +1,91 @@
+Compiled from "BiomesOPlenty.java"
+public class biomesoplenty.core.BiomesOPlenty {
+  public static final java.lang.String MOD_ID;
+
+  public static final org.apache.logging.log4j.Logger LOGGER;
+
+  public biomesoplenty.core.BiomesOPlenty();
+    Code:
+       0: aload_0
+       1: invokespecial #3                  // Method java/lang/Object."<init>":()V
+       4: return
+
+  public static void init();
+    Code:
+       0: invokestatic  #9                  // Method biomesoplenty/init/ModConfig.setup:()V
+       3: invokestatic  #14                 // Method biomesoplenty/init/ModBiomes.setup:()V
+       6: invokestatic  #17                 // Method biomesoplenty/init/ModTags.setup:()V
+       9: invokestatic  #20                 // Method addRegistrars:()V
+      12: invokestatic  #25                 // Method addHandlers:()V
+      15: return
+
+  private static void addRegistrars();
+    Code:
+       0: invokestatic  #28                 // Method glitchcore/util/RegistryHelper.create:()Lglitchcore/util/RegistryHelper;
+       3: astore_0
+       4: aload_0
+       5: getstatic     #34                 // Field net/minecraft/core/registries/Registries.BLOCK:Lnet/minecraft/resources/ResourceKey;
+       8: invokedynamic #40,  0             // InvokeDynamic #0:registerAll:()Lglitchcore/util/RegistryHelper$Registrar;
+      13: invokevirtual #44                 // Method glitchcore/util/RegistryHelper.addRegistrar:(Lnet/minecraft/resources/ResourceKey;Lglitchcore/util/RegistryHelper$Registrar;)V
+      16: aload_0
+      17: getstatic     #48                 // Field net/minecraft/core/registries/Registries.BLOCK_ENTITY_TYPE:Lnet/minecraft/resources/ResourceKey;
+      20: invokedynamic #51,  0             // InvokeDynamic #1:registerAll:()Lglitchcore/util/RegistryHelper$Registrar;
+      25: invokevirtual #44                 // Method glitchcore/util/RegistryHelper.addRegistrar:(Lnet/minecraft/resources/ResourceKey;Lglitchcore/util/RegistryHelper$Registrar;)V
+      28: aload_0
+      29: getstatic     #52                 // Field net/minecraft/core/registries/Registries.FLUID:Lnet/minecraft/resources/ResourceKey;
+      32: invokedynamic #55,  0             // InvokeDynamic #2:registerAll:()Lglitchcore/util/RegistryHelper$Registrar;
+      37: invokevirtual #44                 // Method glitchcore/util/RegistryHelper.addRegistrar:(Lnet/minecraft/resources/ResourceKey;Lglitchcore/util/RegistryHelper$Registrar;)V
+      40: aload_0
+      41: getstatic     #56                 // Field net/minecraft/core/registries/Registries.ITEM:Lnet/minecraft/resources/ResourceKey;
+      44: invokedynamic #59,  0             // InvokeDynamic #3:registerAll:()Lglitchcore/util/RegistryHelper$Registrar;
+      49: invokevirtual #44                 // Method glitchcore/util/RegistryHelper.addRegistrar:(Lnet/minecraft/resources/ResourceKey;Lglitchcore/util/RegistryHelper$Registrar;)V
+      52: aload_0
+      53: getstatic     #60                 // Field net/minecraft/core/registries/Registries.FEATURE:Lnet/minecraft/resources/ResourceKey;
+      56: invokedynamic #63,  0             // InvokeDynamic #4:registerAll:()Lglitchcore/util/RegistryHelper$Registrar;
+      61: invokevirtual #44                 // Method glitchcore/util/RegistryHelper.addRegistrar:(Lnet/minecraft/resources/ResourceKey;Lglitchcore/util/RegistryHelper$Registrar;)V
+      64: aload_0
+      65: getstatic     #64                 // Field net/minecraft/core/registries/Registries.CARVER:Lnet/minecraft/resources/ResourceKey;
+      68: invokedynamic #67,  0             // InvokeDynamic #5:registerAll:()Lglitchcore/util/RegistryHelper$Registrar;
+      73: invokevirtual #44                 // Method glitchcore/util/RegistryHelper.addRegistrar:(Lnet/minecraft/resources/ResourceKey;Lglitchcore/util/RegistryHelper$Registrar;)V
+      76: aload_0
+      77: getstatic     #68                 // Field net/minecraft/core/registries/Registries.ENTITY_TYPE:Lnet/minecraft/resources/ResourceKey;
+      80: invokedynamic #71,  0             // InvokeDynamic #6:registerAll:()Lglitchcore/util/RegistryHelper$Registrar;
+      85: invokevirtual #44                 // Method glitchcore/util/RegistryHelper.addRegistrar:(Lnet/minecraft/resources/ResourceKey;Lglitchcore/util/RegistryHelper$Registrar;)V
+      88: aload_0
+      89: getstatic     #72                 // Field net/minecraft/core/registries/Registries.CREATIVE_MODE_TAB:Lnet/minecraft/resources/ResourceKey;
+      92: invokedynamic #75,  0             // InvokeDynamic #7:registerAll:()Lglitchcore/util/RegistryHelper$Registrar;
+      97: invokevirtual #44                 // Method glitchcore/util/RegistryHelper.addRegistrar:(Lnet/minecraft/resources/ResourceKey;Lglitchcore/util/RegistryHelper$Registrar;)V
+     100: aload_0
+     101: getstatic     #76                 // Field net/minecraft/core/registries/Registries.PARTICLE_TYPE:Lnet/minecraft/resources/ResourceKey;
+     104: invokedynamic #79,  0             // InvokeDynamic #8:registerAll:()Lglitchcore/util/RegistryHelper$Registrar;
+     109: invokevirtual #44                 // Method glitchcore/util/RegistryHelper.addRegistrar:(Lnet/minecraft/resources/ResourceKey;Lglitchcore/util/RegistryHelper$Registrar;)V
+     112: aload_0
+     113: getstatic     #80                 // Field net/minecraft/core/registries/Registries.SOUND_EVENT:Lnet/minecraft/resources/ResourceKey;
+     116: invokedynamic #83,  0             // InvokeDynamic #9:registerAll:()Lglitchcore/util/RegistryHelper$Registrar;
+     121: invokevirtual #44                 // Method glitchcore/util/RegistryHelper.addRegistrar:(Lnet/minecraft/resources/ResourceKey;Lglitchcore/util/RegistryHelper$Registrar;)V
+     124: return
+
+  private static void addHandlers();
+    Code:
+       0: getstatic     #84                 // Field biomesoplenty/init/ModConfig.gameplay:Lbiomesoplenty/config/GameplayConfig;
+       3: getfield      #88                 // Field biomesoplenty/config/GameplayConfig.wanderingTraderTrades:Z
+       6: ifeq          17
+       9: invokedynamic #94,  0             // InvokeDynamic #10:accept:()Ljava/util/function/Consumer;
+      14: invokestatic  #98                 // Method glitchcore/event/EventManager.addListener:(Ljava/util/function/Consumer;)V
+      17: invokestatic  #104                // Method glitchcore/util/Environment.isClient:()Z
+      20: ifeq          26
+      23: invokestatic  #110                // Method biomesoplenty/init/ModClient.addClientHandlers:()V
+      26: return
+
+  public static void setupTerraBlender();
+    Code:
+       0: invokestatic  #115                // Method biomesoplenty/init/ModBiomes.setupTerraBlender:()V
+       3: return
+
+  static {};
+    Code:
+       0: ldc           #118                // String biomesoplenty
+       2: invokestatic  #120                // Method org/apache/logging/log4j/LogManager.getLogger:(Ljava/lang/String;)Lorg/apache/logging/log4j/Logger;
+       5: putstatic     #126                // Field LOGGER:Lorg/apache/logging/log4j/Logger;
+       8: return
+}

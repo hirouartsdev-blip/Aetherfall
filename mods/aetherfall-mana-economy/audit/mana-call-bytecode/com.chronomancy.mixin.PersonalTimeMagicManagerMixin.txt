@@ -1,0 +1,32 @@
+Compiled from "PersonalTimeMagicManagerMixin.java"
+public abstract class com.chronomancy.mixin.PersonalTimeMagicManagerMixin {
+  public com.chronomancy.mixin.PersonalTimeMagicManagerMixin();
+    Code:
+       0: aload_0
+       1: invokespecial #1                  // Method java/lang/Object."<init>":()V
+       4: return
+
+  private void chronomancy$personalMana(net.minecraft.world.level.Level, org.spongepowered.asm.mixin.injection.callback.CallbackInfo);
+    Code:
+       0: aload_1
+       1: invokevirtual #7                  // Method net/minecraft/world/level/Level.isClientSide:()Z
+       4: ifne          15
+       7: aload_0
+       8: checkcast     #13                 // class io/redspace/ironsspellbooks/capabilities/magic/MagicManager
+      11: aload_1
+      12: invokestatic  #15                 // Method com/chronomancy/temporal/PersonalTimeMana.onMagicTick:(Lio/redspace/ironsspellbooks/capabilities/magic/MagicManager;Lnet/minecraft/world/level/Level;)V
+      15: return
+
+  private void chronomancy$skipWorldMana(net.minecraft.server.level.ServerPlayer, io.redspace.ironsspellbooks.api.magic.MagicData, org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable<java.lang.Boolean>);
+    Code:
+       0: aload_1
+       1: invokestatic  #21                 // Method com/chronomancy/temporal/PersonalTimeMana.controls:(Lnet/minecraft/server/level/ServerPlayer;)Z
+       4: ifeq          21
+       7: invokestatic  #25                 // Method com/chronomancy/temporal/PersonalTimeMana.isReplaying:()Z
+      10: ifne          21
+      13: aload_3
+      14: iconst_0
+      15: invokestatic  #28                 // Method java/lang/Boolean.valueOf:(Z)Ljava/lang/Boolean;
+      18: invokevirtual #34                 // Method org/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable.setReturnValue:(Ljava/lang/Object;)V
+      21: return
+}

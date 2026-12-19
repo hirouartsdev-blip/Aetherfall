@@ -1,0 +1,415 @@
+Compiled from "GlueBonds.java"
+public final class com.ironsable.spells.GlueBonds {
+  private static final double STIFFNESS;
+
+  private static final double MAX_PULL;
+
+  private static final double TOUCHING;
+
+  private static final double PRESS;
+
+  private static final double APPROACH_DRAG;
+
+  private static final double HOLD_DRAG;
+
+  private static final int TENSION_RAMP_TICKS;
+
+  private static final double VIEW_DISTANCE;
+
+  private static final java.util.Map<java.util.UUID, com.ironsable.spells.GlueBonds$Bond> BONDS;
+
+  public com.ironsable.spells.GlueBonds();
+    Code:
+       0: aload_0
+       1: invokespecial #1                  // Method java/lang/Object."<init>":()V
+       4: return
+
+  public static boolean hasSelection(net.minecraft.world.entity.LivingEntity);
+    Code:
+       0: getstatic     #7                  // Field BONDS:Ljava/util/Map;
+       3: aload_0
+       4: invokevirtual #13                 // Method net/minecraft/world/entity/LivingEntity.getUUID:()Ljava/util/UUID;
+       7: invokeinterface #19,  2           // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+      12: checkcast     #25                 // class com/ironsable/spells/GlueBonds$Bond
+      15: astore_1
+      16: aload_1
+      17: ifnull        31
+      20: aload_1
+      21: invokevirtual #27                 // Method com/ironsable/spells/GlueBonds$Bond.linked:()Z
+      24: ifne          31
+      27: iconst_1
+      28: goto          32
+      31: iconst_0
+      32: ireturn
+
+  public static boolean isLinked(net.minecraft.world.entity.LivingEntity);
+    Code:
+       0: getstatic     #7                  // Field BONDS:Ljava/util/Map;
+       3: aload_0
+       4: invokevirtual #13                 // Method net/minecraft/world/entity/LivingEntity.getUUID:()Ljava/util/UUID;
+       7: invokeinterface #19,  2           // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+      12: checkcast     #25                 // class com/ironsable/spells/GlueBonds$Bond
+      15: astore_1
+      16: aload_1
+      17: ifnull        31
+      20: aload_1
+      21: invokevirtual #27                 // Method com/ironsable/spells/GlueBonds$Bond.linked:()Z
+      24: ifeq          31
+      27: iconst_1
+      28: goto          32
+      31: iconst_0
+      32: ireturn
+
+  public static void select(net.minecraft.server.level.ServerLevel, net.minecraft.world.entity.LivingEntity, com.ironsable.spells.GlueBonds$Anchor, int);
+    Code:
+       0: getstatic     #7                  // Field BONDS:Ljava/util/Map;
+       3: aload_1
+       4: invokevirtual #13                 // Method net/minecraft/world/entity/LivingEntity.getUUID:()Ljava/util/UUID;
+       7: new           #25                 // class com/ironsable/spells/GlueBonds$Bond
+      10: dup
+      11: aload_0
+      12: aload_2
+      13: iload_3
+      14: invokespecial #31                 // Method com/ironsable/spells/GlueBonds$Bond."<init>":(Lnet/minecraft/server/level/ServerLevel;Lcom/ironsable/spells/GlueBonds$Anchor;I)V
+      17: invokeinterface #34,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+      22: pop
+      23: return
+
+  public static boolean link(net.minecraft.world.entity.LivingEntity, com.ironsable.spells.GlueBonds$Anchor, int);
+    Code:
+       0: getstatic     #7                  // Field BONDS:Ljava/util/Map;
+       3: aload_0
+       4: invokevirtual #13                 // Method net/minecraft/world/entity/LivingEntity.getUUID:()Ljava/util/UUID;
+       7: invokeinterface #19,  2           // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+      12: checkcast     #25                 // class com/ironsable/spells/GlueBonds$Bond
+      15: astore_3
+      16: aload_3
+      17: ifnull        27
+      20: aload_3
+      21: invokevirtual #27                 // Method com/ironsable/spells/GlueBonds$Bond.linked:()Z
+      24: ifeq          29
+      27: iconst_0
+      28: ireturn
+      29: aload_3
+      30: getfield      #38                 // Field com/ironsable/spells/GlueBonds$Bond.first:Lcom/ironsable/spells/GlueBonds$Anchor;
+      33: invokevirtual #42                 // Method com/ironsable/spells/GlueBonds$Anchor.body:()Ldev/ryanhcode/sable/sublevel/ServerSubLevel;
+      36: ifnonnull     48
+      39: aload_1
+      40: invokevirtual #42                 // Method com/ironsable/spells/GlueBonds$Anchor.body:()Ldev/ryanhcode/sable/sublevel/ServerSubLevel;
+      43: ifnonnull     48
+      46: iconst_0
+      47: ireturn
+      48: aload_3
+      49: getfield      #38                 // Field com/ironsable/spells/GlueBonds$Bond.first:Lcom/ironsable/spells/GlueBonds$Anchor;
+      52: invokevirtual #42                 // Method com/ironsable/spells/GlueBonds$Anchor.body:()Ldev/ryanhcode/sable/sublevel/ServerSubLevel;
+      55: ifnull        74
+      58: aload_3
+      59: getfield      #38                 // Field com/ironsable/spells/GlueBonds$Bond.first:Lcom/ironsable/spells/GlueBonds$Anchor;
+      62: invokevirtual #42                 // Method com/ironsable/spells/GlueBonds$Anchor.body:()Ldev/ryanhcode/sable/sublevel/ServerSubLevel;
+      65: aload_1
+      66: invokevirtual #42                 // Method com/ironsable/spells/GlueBonds$Anchor.body:()Ldev/ryanhcode/sable/sublevel/ServerSubLevel;
+      69: if_acmpne     74
+      72: iconst_0
+      73: ireturn
+      74: aload_3
+      75: aload_1
+      76: putfield      #48                 // Field com/ironsable/spells/GlueBonds$Bond.second:Lcom/ironsable/spells/GlueBonds$Anchor;
+      79: aload_3
+      80: iload_2
+      81: putfield      #51                 // Field com/ironsable/spells/GlueBonds$Bond.ticksLeft:I
+      84: iconst_1
+      85: ireturn
+
+  public static void cut(net.minecraft.world.entity.LivingEntity);
+    Code:
+       0: getstatic     #7                  // Field BONDS:Ljava/util/Map;
+       3: aload_0
+       4: invokevirtual #13                 // Method net/minecraft/world/entity/LivingEntity.getUUID:()Ljava/util/UUID;
+       7: invokeinterface #55,  2           // InterfaceMethod java/util/Map.remove:(Ljava/lang/Object;)Ljava/lang/Object;
+      12: pop
+      13: return
+
+  public static void cancelSelection(net.minecraft.world.entity.LivingEntity);
+    Code:
+       0: getstatic     #7                  // Field BONDS:Ljava/util/Map;
+       3: aload_0
+       4: invokevirtual #13                 // Method net/minecraft/world/entity/LivingEntity.getUUID:()Ljava/util/UUID;
+       7: invokedynamic #58,  0             // InvokeDynamic #0:apply:()Ljava/util/function/BiFunction;
+      12: invokeinterface #62,  3           // InterfaceMethod java/util/Map.computeIfPresent:(Ljava/lang/Object;Ljava/util/function/BiFunction;)Ljava/lang/Object;
+      17: pop
+      18: return
+
+  public void onLeftClickBlock(net.neoforged.neoforge.event.entity.player.PlayerInteractEvent$LeftClickBlock);
+    Code:
+       0: aload_1
+       1: invokevirtual #66                 // Method net/neoforged/neoforge/event/entity/player/PlayerInteractEvent$LeftClickBlock.getLevel:()Lnet/minecraft/world/level/Level;
+       4: invokevirtual #72                 // Method net/minecraft/world/level/Level.isClientSide:()Z
+       7: ifne          17
+      10: aload_1
+      11: invokevirtual #77                 // Method net/neoforged/neoforge/event/entity/player/PlayerInteractEvent$LeftClickBlock.getEntity:()Lnet/minecraft/world/entity/player/Player;
+      14: invokestatic  #81                 // Method cancelSelection:(Lnet/minecraft/world/entity/LivingEntity;)V
+      17: return
+
+  public void onAttackEntity(net.neoforged.neoforge.event.entity.player.AttackEntityEvent);
+    Code:
+       0: aload_1
+       1: invokevirtual #85                 // Method net/neoforged/neoforge/event/entity/player/AttackEntityEvent.getEntity:()Lnet/minecraft/world/entity/player/Player;
+       4: invokevirtual #88                 // Method net/minecraft/world/entity/player/Player.level:()Lnet/minecraft/world/level/Level;
+       7: invokevirtual #72                 // Method net/minecraft/world/level/Level.isClientSide:()Z
+      10: ifne          20
+      13: aload_1
+      14: invokevirtual #85                 // Method net/neoforged/neoforge/event/entity/player/AttackEntityEvent.getEntity:()Lnet/minecraft/world/entity/player/Player;
+      17: invokestatic  #81                 // Method cancelSelection:(Lnet/minecraft/world/entity/LivingEntity;)V
+      20: return
+
+  public void onServerTick(net.neoforged.neoforge.event.tick.ServerTickEvent$Post);
+    Code:
+       0: getstatic     #7                  // Field BONDS:Ljava/util/Map;
+       3: invokeinterface #93,  1           // InterfaceMethod java/util/Map.isEmpty:()Z
+       8: ifeq          12
+      11: return
+      12: getstatic     #7                  // Field BONDS:Ljava/util/Map;
+      15: invokeinterface #96,  1           // InterfaceMethod java/util/Map.entrySet:()Ljava/util/Set;
+      20: invokeinterface #100,  1          // InterfaceMethod java/util/Set.iterator:()Ljava/util/Iterator;
+      25: astore_2
+      26: aload_2
+      27: invokeinterface #106,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+      32: ifeq          129
+      35: aload_2
+      36: invokeinterface #111,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      41: checkcast     #115                // class java/util/Map$Entry
+      44: astore_3
+      45: aload_3
+      46: invokeinterface #117,  1          // InterfaceMethod java/util/Map$Entry.getValue:()Ljava/lang/Object;
+      51: checkcast     #25                 // class com/ironsable/spells/GlueBonds$Bond
+      54: astore        4
+      56: aload         4
+      58: dup
+      59: getfield      #51                 // Field com/ironsable/spells/GlueBonds$Bond.ticksLeft:I
+      62: iconst_1
+      63: isub
+      64: dup_x1
+      65: putfield      #51                 // Field com/ironsable/spells/GlueBonds$Bond.ticksLeft:I
+      68: ifle          79
+      71: aload         4
+      73: invokestatic  #120                // Method alive:(Lcom/ironsable/spells/GlueBonds$Bond;)Z
+      76: ifne          88
+      79: aload_2
+      80: invokeinterface #124,  1          // InterfaceMethod java/util/Iterator.remove:()V
+      85: goto          26
+      88: aload_3
+      89: invokeinterface #126,  1          // InterfaceMethod java/util/Map$Entry.getKey:()Ljava/lang/Object;
+      94: checkcast     #129                // class java/util/UUID
+      97: aload         4
+      99: invokestatic  #131                // Method show:(Ljava/util/UUID;Lcom/ironsable/spells/GlueBonds$Bond;)V
+     102: aload         4
+     104: invokevirtual #27                 // Method com/ironsable/spells/GlueBonds$Bond.linked:()Z
+     107: ifeq          126
+     110: aload         4
+     112: dup
+     113: getfield      #135                // Field com/ironsable/spells/GlueBonds$Bond.ticksLinked:I
+     116: iconst_1
+     117: iadd
+     118: putfield      #135                // Field com/ironsable/spells/GlueBonds$Bond.ticksLinked:I
+     121: aload         4
+     123: invokestatic  #138                // Method weld:(Lcom/ironsable/spells/GlueBonds$Bond;)V
+     126: goto          26
+     129: return
+
+  private static boolean alive(com.ironsable.spells.GlueBonds$Bond);
+    Code:
+       0: aload_0
+       1: getfield      #38                 // Field com/ironsable/spells/GlueBonds$Bond.first:Lcom/ironsable/spells/GlueBonds$Anchor;
+       4: invokevirtual #142                // Method com/ironsable/spells/GlueBonds$Anchor.alive:()Z
+       7: ifeq          31
+      10: aload_0
+      11: getfield      #48                 // Field com/ironsable/spells/GlueBonds$Bond.second:Lcom/ironsable/spells/GlueBonds$Anchor;
+      14: ifnull        27
+      17: aload_0
+      18: getfield      #48                 // Field com/ironsable/spells/GlueBonds$Bond.second:Lcom/ironsable/spells/GlueBonds$Anchor;
+      21: invokevirtual #142                // Method com/ironsable/spells/GlueBonds$Anchor.alive:()Z
+      24: ifeq          31
+      27: iconst_1
+      28: goto          32
+      31: iconst_0
+      32: ireturn
+
+  private static void weld(com.ironsable.spells.GlueBonds$Bond);
+    Code:
+       0: aload_0
+       1: getfield      #144                // Field com/ironsable/spells/GlueBonds$Bond.level:Lnet/minecraft/server/level/ServerLevel;
+       4: astore_1
+       5: aload_0
+       6: getfield      #38                 // Field com/ironsable/spells/GlueBonds$Bond.first:Lcom/ironsable/spells/GlueBonds$Anchor;
+       9: invokevirtual #147                // Method com/ironsable/spells/GlueBonds$Anchor.world:()Lnet/minecraft/world/phys/Vec3;
+      12: astore_2
+      13: aload_0
+      14: getfield      #48                 // Field com/ironsable/spells/GlueBonds$Bond.second:Lcom/ironsable/spells/GlueBonds$Anchor;
+      17: invokevirtual #147                // Method com/ironsable/spells/GlueBonds$Anchor.world:()Lnet/minecraft/world/phys/Vec3;
+      20: astore_3
+      21: aload_3
+      22: aload_2
+      23: invokevirtual #151                // Method net/minecraft/world/phys/Vec3.subtract:(Lnet/minecraft/world/phys/Vec3;)Lnet/minecraft/world/phys/Vec3;
+      26: astore        4
+      28: aload         4
+      30: invokevirtual #157                // Method net/minecraft/world/phys/Vec3.length:()D
+      33: dstore        5
+      35: dload         5
+      37: ldc2_w        #161                // double 1.0E-4d
+      40: dcmpg
+      41: ifge          45
+      44: return
+      45: dload         5
+      47: ldc2_w        #163                // double 0.35d
+      50: dcmpg
+      51: ifgt          58
+      54: iconst_1
+      55: goto          59
+      58: iconst_0
+      59: istore        7
+      61: iload         7
+      63: ifeq          72
+      66: ldc2_w        #165                // double 0.06d
+      69: goto          84
+      72: ldc2_w        #167                // double 0.07d
+      75: dload         5
+      77: dmul
+      78: ldc2_w        #169                // double 1.2d
+      81: invokestatic  #171                // Method java/lang/Math.min:(DD)D
+      84: aload_0
+      85: invokevirtual #177                // Method com/ironsable/spells/GlueBonds$Bond.tension:()D
+      88: dmul
+      89: dstore        8
+      91: aload         4
+      93: dconst_1
+      94: dload         5
+      96: ddiv
+      97: invokevirtual #180                // Method net/minecraft/world/phys/Vec3.scale:(D)Lnet/minecraft/world/phys/Vec3;
+     100: astore        10
+     102: aload_1
+     103: aload_0
+     104: getfield      #38                 // Field com/ironsable/spells/GlueBonds$Bond.first:Lcom/ironsable/spells/GlueBonds$Anchor;
+     107: aload_2
+     108: aload         10
+     110: dload         8
+     112: invokestatic  #184                // Method tug:(Lnet/minecraft/server/level/ServerLevel;Lcom/ironsable/spells/GlueBonds$Anchor;Lnet/minecraft/world/phys/Vec3;Lnet/minecraft/world/phys/Vec3;D)V
+     115: aload_1
+     116: aload_0
+     117: getfield      #48                 // Field com/ironsable/spells/GlueBonds$Bond.second:Lcom/ironsable/spells/GlueBonds$Anchor;
+     120: aload_3
+     121: aload         10
+     123: ldc2_w        #188                // double -1.0d
+     126: invokevirtual #180                // Method net/minecraft/world/phys/Vec3.scale:(D)Lnet/minecraft/world/phys/Vec3;
+     129: dload         8
+     131: invokestatic  #184                // Method tug:(Lnet/minecraft/server/level/ServerLevel;Lcom/ironsable/spells/GlueBonds$Anchor;Lnet/minecraft/world/phys/Vec3;Lnet/minecraft/world/phys/Vec3;D)V
+     134: iload         7
+     136: ifeq          145
+     139: ldc2_w        #190                // double 0.55d
+     142: goto          148
+     145: ldc2_w        #192                // double 0.16d
+     148: dstore        11
+     150: aload_1
+     151: aload_0
+     152: getfield      #38                 // Field com/ironsable/spells/GlueBonds$Bond.first:Lcom/ironsable/spells/GlueBonds$Anchor;
+     155: dload         11
+     157: invokestatic  #194                // Method settle:(Lnet/minecraft/server/level/ServerLevel;Lcom/ironsable/spells/GlueBonds$Anchor;D)V
+     160: aload_1
+     161: aload_0
+     162: getfield      #48                 // Field com/ironsable/spells/GlueBonds$Bond.second:Lcom/ironsable/spells/GlueBonds$Anchor;
+     165: dload         11
+     167: invokestatic  #194                // Method settle:(Lnet/minecraft/server/level/ServerLevel;Lcom/ironsable/spells/GlueBonds$Anchor;D)V
+     170: return
+
+  private static void tug(net.minecraft.server.level.ServerLevel, com.ironsable.spells.GlueBonds$Anchor, net.minecraft.world.phys.Vec3, net.minecraft.world.phys.Vec3, double);
+    Code:
+       0: aload_1
+       1: invokevirtual #42                 // Method com/ironsable/spells/GlueBonds$Anchor.body:()Ldev/ryanhcode/sable/sublevel/ServerSubLevel;
+       4: ifnonnull     8
+       7: return
+       8: aload_1
+       9: invokevirtual #42                 // Method com/ironsable/spells/GlueBonds$Anchor.body:()Ldev/ryanhcode/sable/sublevel/ServerSubLevel;
+      12: invokestatic  #198                // Method com/ironsable/core/PhysicsMagic.massOf:(Ldev/ryanhcode/sable/sublevel/ServerSubLevel;)D
+      15: invokestatic  #204                // Method com/ironsable/core/ArcaneMath.massCompensation:(D)D
+      18: dstore        6
+      20: aload_0
+      21: aload_1
+      22: invokevirtual #42                 // Method com/ironsable/spells/GlueBonds$Anchor.body:()Ldev/ryanhcode/sable/sublevel/ServerSubLevel;
+      25: aload_2
+      26: aload_3
+      27: dload         4
+      29: dload         6
+      31: dmul
+      32: invokevirtual #180                // Method net/minecraft/world/phys/Vec3.scale:(D)Lnet/minecraft/world/phys/Vec3;
+      35: invokestatic  #210                // Method com/ironsable/core/PhysicsMagic.impulseOnBody:(Lnet/minecraft/server/level/ServerLevel;Ldev/ryanhcode/sable/sublevel/ServerSubLevel;Lnet/minecraft/world/phys/Vec3;Lnet/minecraft/world/phys/Vec3;)V
+      38: return
+
+  private static void settle(net.minecraft.server.level.ServerLevel, com.ironsable.spells.GlueBonds$Anchor, double);
+    Code:
+       0: aload_1
+       1: invokevirtual #42                 // Method com/ironsable/spells/GlueBonds$Anchor.body:()Ldev/ryanhcode/sable/sublevel/ServerSubLevel;
+       4: ifnull        17
+       7: aload_0
+       8: aload_1
+       9: invokevirtual #42                 // Method com/ironsable/spells/GlueBonds$Anchor.body:()Ldev/ryanhcode/sable/sublevel/ServerSubLevel;
+      12: dload_2
+      13: dload_2
+      14: invokestatic  #214                // Method com/ironsable/core/PhysicsMagic.dampBody:(Lnet/minecraft/server/level/ServerLevel;Ldev/ryanhcode/sable/sublevel/ServerSubLevel;DD)V
+      17: return
+
+  private static void show(java.util.UUID, com.ironsable.spells.GlueBonds$Bond);
+    Code:
+       0: aload_1
+       1: getfield      #38                 // Field com/ironsable/spells/GlueBonds$Bond.first:Lcom/ironsable/spells/GlueBonds$Anchor;
+       4: invokevirtual #147                // Method com/ironsable/spells/GlueBonds$Anchor.world:()Lnet/minecraft/world/phys/Vec3;
+       7: astore_2
+       8: aload_1
+       9: invokevirtual #27                 // Method com/ironsable/spells/GlueBonds$Bond.linked:()Z
+      12: ifeq          25
+      15: aload_1
+      16: getfield      #48                 // Field com/ironsable/spells/GlueBonds$Bond.second:Lcom/ironsable/spells/GlueBonds$Anchor;
+      19: invokevirtual #147                // Method com/ironsable/spells/GlueBonds$Anchor.world:()Lnet/minecraft/world/phys/Vec3;
+      22: goto          26
+      25: aload_2
+      26: astore_3
+      27: aload_1
+      28: getfield      #144                // Field com/ironsable/spells/GlueBonds$Bond.level:Lnet/minecraft/server/level/ServerLevel;
+      31: aconst_null
+      32: aload_2
+      33: getfield      #218                // Field net/minecraft/world/phys/Vec3.x:D
+      36: aload_2
+      37: getfield      #222                // Field net/minecraft/world/phys/Vec3.y:D
+      40: aload_2
+      41: getfield      #225                // Field net/minecraft/world/phys/Vec3.z:D
+      44: ldc2_w        #228                // double 160.0d
+      47: new           #230                // class com/ironsable/net/GluePayload
+      50: dup
+      51: aload_0
+      52: invokevirtual #232                // Method java/util/UUID.hashCode:()I
+      55: aload_2
+      56: aload_3
+      57: aload_1
+      58: invokevirtual #27                 // Method com/ironsable/spells/GlueBonds$Bond.linked:()Z
+      61: invokespecial #236                // Method com/ironsable/net/GluePayload."<init>":(ILnet/minecraft/world/phys/Vec3;Lnet/minecraft/world/phys/Vec3;Z)V
+      64: iconst_0
+      65: anewarray     #239                // class net/minecraft/network/protocol/common/custom/CustomPacketPayload
+      68: invokestatic  #241                // Method net/neoforged/neoforge/network/PacketDistributor.sendToPlayersNear:(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/server/level/ServerPlayer;DDDDLnet/minecraft/network/protocol/common/custom/CustomPacketPayload;[Lnet/minecraft/network/protocol/common/custom/CustomPacketPayload;)V
+      71: return
+
+  private static com.ironsable.spells.GlueBonds$Bond lambda$cancelSelection$0(java.util.UUID, com.ironsable.spells.GlueBonds$Bond);
+    Code:
+       0: aload_1
+       1: invokevirtual #27                 // Method com/ironsable/spells/GlueBonds$Bond.linked:()Z
+       4: ifeq          11
+       7: aload_1
+       8: goto          12
+      11: aconst_null
+      12: areturn
+
+  static {};
+    Code:
+       0: new           #247                // class java/util/concurrent/ConcurrentHashMap
+       3: dup
+       4: invokespecial #249                // Method java/util/concurrent/ConcurrentHashMap."<init>":()V
+       7: putstatic     #7                  // Field BONDS:Ljava/util/Map;
+      10: return
+}

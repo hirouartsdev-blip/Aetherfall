@@ -82,6 +82,7 @@ Um mundo vivo no Aetherfall. Civilizações existem sem o jogador: crescem, cons
 | Construções próprias de Goblins e Ogros (cabana, oficina, depósito, torre de vigia, casa comprida), geradas por `art/goblin_structs.py` | Feito; falta foto no jogo para o dono aprovar | [15](15-mineracao-e-vila.md#construções-dos-goblins-e-ogros-2026-12-13) |
 | Fila de obras não trava mais quando a aldeia pede algo que só outra espécie sabe construir (poço, mercado); depósito e torre de vigia para qualquer espécie com 6 moradores; Pillagers fazem lavoura | Pronto; teste na simulação | [15](15-mineracao-e-vila.md#construções-dos-goblins-e-ogros-2026-12-13) |
 | Povoados surgem sozinhos (Villager, Goblin/Ogro, Pillager) pelo bioma, perto de jogadores mas fora da vista, só em área carregada, natural e plana | Pronto; testado na simulação e o terreno dentro do jogo; falta teste no pack | [15](15-mineracao-e-vila.md#povoados-que-surgem-sozinhos) |
+| Mundo vivo: crônica com notícias que viajam, conversa com NPC (cumprimento pela memória, notícias, pedidos com recompensa), livro da Crônica, líderes com rumo, exploradores, "o que o NPC pensa de mim" | Pronto; testado na simulação e dentro do jogo (jogador falso); falta teste no pack | [20](20-mundo-vivo.md) |
 
 ## Metas
 

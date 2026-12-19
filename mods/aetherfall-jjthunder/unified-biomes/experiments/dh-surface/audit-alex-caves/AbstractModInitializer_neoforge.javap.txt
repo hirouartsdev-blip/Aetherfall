@@ -1,0 +1,691 @@
+Compiled from "AbstractModInitializer_neoforge.java"
+public abstract class com.seibel.distanthorizons.common.AbstractModInitializer_neoforge {
+  protected static final com.seibel.distanthorizons.core.logging.DhLogger LOGGER;
+
+  private com.seibel.distanthorizons.common.commands.CommandInitializer_neoforge commandInitializer;
+
+  public com.seibel.distanthorizons.common.AbstractModInitializer_neoforge();
+    Code:
+       0: aload_0
+       1: invokespecial #56                 // Method java/lang/Object."<init>":()V
+       4: return
+
+  protected abstract void createInitialSharedBindings();
+
+  protected abstract void createInitialClientBindings();
+
+  protected abstract com.seibel.distanthorizons.common.AbstractModInitializer$IEventProxy_neoforge createClientProxy();
+
+  protected abstract com.seibel.distanthorizons.common.AbstractModInitializer$IEventProxy_neoforge createServerProxy(boolean);
+
+  protected abstract void initializeModCompat();
+
+  protected abstract void subscribeRegisterCommandsEvent(java.util.function.Consumer<com.mojang.brigadier.CommandDispatcher<net.minecraft.commands.CommandSourceStack>>);
+
+  protected abstract void subscribeClientStartedEvent(java.lang.Runnable);
+
+  protected abstract void subscribeServerStartingEvent(java.util.function.Consumer<net.minecraft.server.MinecraftServer>);
+
+  protected abstract void runDelayedSetup();
+
+  public void onInitializeClient();
+    Code:
+       0: invokestatic  #82                 // Method com/seibel/distanthorizons/common/wrappers/DependencySetup_neoforge.createClientBindings:()V
+       3: aload_0
+       4: invokevirtual #84                 // Method createInitialClientBindings:()V
+       7: getstatic     #86                 // Field LOGGER:Lcom/seibel/distanthorizons/core/logging/DhLogger;
+      10: ldc           #88                 // String Initializing Distant Horizons client, firing DhApiBeforeDhInitEvent...
+      12: iconst_0
+      13: anewarray     #4                  // class java/lang/Object
+      16: invokevirtual #94                 // Method com/seibel/distanthorizons/core/logging/DhLogger.info:(Ljava/lang/String;[Ljava/lang/Object;)V
+      19: getstatic     #100                // Field com/seibel/distanthorizons/coreapi/DependencyInjection/ApiEventInjector.INSTANCE:Lcom/seibel/distanthorizons/coreapi/DependencyInjection/ApiEventInjector;
+      22: ldc           #102                // class com/seibel/distanthorizons/api/methods/events/abstractEvents/DhApiBeforeDhInitEvent
+      24: aconst_null
+      25: invokevirtual #106                // Method com/seibel/distanthorizons/coreapi/DependencyInjection/ApiEventInjector.fireAllEvents:(Ljava/lang/Class;Ljava/lang/Object;)Z
+      28: pop
+      29: aload_0
+      30: invokevirtual #109                // Method startup:()V
+      33: aload_0
+      34: invokevirtual #112                // Method logBuildInfo:()V
+      37: aload_0
+      38: invokevirtual #114                // Method createClientProxy:()Lcom/seibel/distanthorizons/common/AbstractModInitializer$IEventProxy_neoforge;
+      41: invokeinterface #117,  1          // InterfaceMethod com/seibel/distanthorizons/common/AbstractModInitializer$IEventProxy_neoforge.registerEvents:()V
+      46: aload_0
+      47: iconst_0
+      48: invokevirtual #119                // Method createServerProxy:(Z)Lcom/seibel/distanthorizons/common/AbstractModInitializer$IEventProxy_neoforge;
+      51: invokeinterface #117,  1          // InterfaceMethod com/seibel/distanthorizons/common/AbstractModInitializer$IEventProxy_neoforge.registerEvents:()V
+      56: aload_0
+      57: invokevirtual #121                // Method initializeModCompat:()V
+      60: aload_0
+      61: invokevirtual #124                // Method initConfig:()V
+      64: invokestatic  #127                // Method logIncompatibilityWarnings:()V
+      67: invokestatic  #130                // Method setDisabledDhConfigBasedOnMods:()V
+      70: invokestatic  #133                // Method setUnsupportedConfigsBasedOnMcVersion:()V
+      73: invokestatic  #138                // Method com/seibel/distanthorizons/core/Initializer.postConfigInit:()V
+      76: getstatic     #86                 // Field LOGGER:Lcom/seibel/distanthorizons/core/logging/DhLogger;
+      79: ldc           #140                // String Distant Horizons client Initialized.
+      81: iconst_0
+      82: anewarray     #4                  // class java/lang/Object
+      85: invokevirtual #94                 // Method com/seibel/distanthorizons/core/logging/DhLogger.info:(Ljava/lang/String;[Ljava/lang/Object;)V
+      88: aload_0
+      89: aload_0
+      90: invokedynamic #156,  0            // InvokeDynamic #0:run:(Lcom/seibel/distanthorizons/common/AbstractModInitializer_neoforge;)Ljava/lang/Runnable;
+      95: invokevirtual #158                // Method subscribeClientStartedEvent:(Ljava/lang/Runnable;)V
+      98: aload_0
+      99: aload_0
+     100: invokedynamic #163,  0            // InvokeDynamic #1:run:(Lcom/seibel/distanthorizons/common/AbstractModInitializer_neoforge;)Ljava/lang/Runnable;
+     105: invokevirtual #158                // Method subscribeClientStartedEvent:(Ljava/lang/Runnable;)V
+     108: return
+
+  public void onInitializeServer();
+    Code:
+       0: invokestatic  #167                // Method com/seibel/distanthorizons/common/wrappers/DependencySetup_neoforge.createServerBindings:()V
+       3: getstatic     #86                 // Field LOGGER:Lcom/seibel/distanthorizons/core/logging/DhLogger;
+       6: ldc           #169                // String Initializing Distant Horizons server, firing DhApiBeforeDhInitEvent event...
+       8: iconst_0
+       9: anewarray     #4                  // class java/lang/Object
+      12: invokevirtual #94                 // Method com/seibel/distanthorizons/core/logging/DhLogger.info:(Ljava/lang/String;[Ljava/lang/Object;)V
+      15: getstatic     #100                // Field com/seibel/distanthorizons/coreapi/DependencyInjection/ApiEventInjector.INSTANCE:Lcom/seibel/distanthorizons/coreapi/DependencyInjection/ApiEventInjector;
+      18: ldc           #102                // class com/seibel/distanthorizons/api/methods/events/abstractEvents/DhApiBeforeDhInitEvent
+      20: aconst_null
+      21: invokevirtual #106                // Method com/seibel/distanthorizons/coreapi/DependencyInjection/ApiEventInjector.fireAllEvents:(Ljava/lang/Class;Ljava/lang/Object;)Z
+      24: pop
+      25: aload_0
+      26: invokevirtual #109                // Method startup:()V
+      29: aload_0
+      30: invokevirtual #112                // Method logBuildInfo:()V
+      33: getstatic     #174                // Field com/seibel/distanthorizons/core/config/eventHandlers/presets/ThreadPresetConfigEventHandler.INSTANCE:Lcom/seibel/distanthorizons/core/config/eventHandlers/presets/ThreadPresetConfigEventHandler;
+      36: invokevirtual #178                // Method java/lang/Object.toString:()Ljava/lang/String;
+      39: pop
+      40: aload_0
+      41: iconst_1
+      42: invokevirtual #119                // Method createServerProxy:(Z)Lcom/seibel/distanthorizons/common/AbstractModInitializer$IEventProxy_neoforge;
+      45: invokeinterface #117,  1          // InterfaceMethod com/seibel/distanthorizons/common/AbstractModInitializer$IEventProxy_neoforge.registerEvents:()V
+      50: aload_0
+      51: invokevirtual #121                // Method initializeModCompat:()V
+      54: getstatic     #86                 // Field LOGGER:Lcom/seibel/distanthorizons/core/logging/DhLogger;
+      57: ldc           #180                // String Distant Horizons server Initialized, adding event subscribers...
+      59: iconst_0
+      60: anewarray     #4                  // class java/lang/Object
+      63: invokevirtual #94                 // Method com/seibel/distanthorizons/core/logging/DhLogger.info:(Ljava/lang/String;[Ljava/lang/Object;)V
+      66: aload_0
+      67: new           #182                // class com/seibel/distanthorizons/common/commands/CommandInitializer_neoforge
+      70: dup
+      71: invokespecial #183                // Method com/seibel/distanthorizons/common/commands/CommandInitializer_neoforge."<init>":()V
+      74: putfield      #185                // Field commandInitializer:Lcom/seibel/distanthorizons/common/commands/CommandInitializer_neoforge;
+      77: aload_0
+      78: aload_0
+      79: invokedynamic #197,  0            // InvokeDynamic #2:accept:(Lcom/seibel/distanthorizons/common/AbstractModInitializer_neoforge;)Ljava/util/function/Consumer;
+      84: invokevirtual #199                // Method subscribeRegisterCommandsEvent:(Ljava/util/function/Consumer;)V
+      87: aload_0
+      88: aload_0
+      89: invokedynamic #206,  0            // InvokeDynamic #3:accept:(Lcom/seibel/distanthorizons/common/AbstractModInitializer_neoforge;)Ljava/util/function/Consumer;
+      94: invokevirtual #208                // Method subscribeServerStartingEvent:(Ljava/util/function/Consumer;)V
+      97: return
+
+  private void startup();
+    Code:
+       0: invokestatic  #211                // Method com/seibel/distanthorizons/common/wrappers/DependencySetup_neoforge.createSharedBindings:()V
+       3: invokestatic  #214                // Method com/seibel/distanthorizons/core/Initializer.preConfigInit:()V
+       6: aload_0
+       7: invokevirtual #216                // Method createInitialSharedBindings:()V
+      10: return
+
+  private void logBuildInfo();
+    Code:
+       0: getstatic     #86                 // Field LOGGER:Lcom/seibel/distanthorizons/core/logging/DhLogger;
+       3: ldc           #218                // String Distant Horizons, Version: 3.3.3
+       5: iconst_0
+       6: anewarray     #4                  // class java/lang/Object
+       9: invokevirtual #94                 // Method com/seibel/distanthorizons/core/logging/DhLogger.info:(Ljava/lang/String;[Ljava/lang/Object;)V
+      12: getstatic     #224                // Field com/seibel/distanthorizons/coreapi/ModInfo.IS_DEV_BUILD:Z
+      15: ifeq          72
+      18: getstatic     #86                 // Field LOGGER:Lcom/seibel/distanthorizons/core/logging/DhLogger;
+      21: getstatic     #230                // Field com/seibel/distanthorizons/core/jar/ModJarInfo.Git_Branch:Ljava/lang/String;
+      24: invokedynamic #242,  0            // InvokeDynamic #4:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+      29: iconst_0
+      30: anewarray     #4                  // class java/lang/Object
+      33: invokevirtual #94                 // Method com/seibel/distanthorizons/core/logging/DhLogger.info:(Ljava/lang/String;[Ljava/lang/Object;)V
+      36: getstatic     #86                 // Field LOGGER:Lcom/seibel/distanthorizons/core/logging/DhLogger;
+      39: getstatic     #245                // Field com/seibel/distanthorizons/core/jar/ModJarInfo.Git_Commit:Ljava/lang/String;
+      42: invokedynamic #248,  0            // InvokeDynamic #5:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+      47: iconst_0
+      48: anewarray     #4                  // class java/lang/Object
+      51: invokevirtual #94                 // Method com/seibel/distanthorizons/core/logging/DhLogger.info:(Ljava/lang/String;[Ljava/lang/Object;)V
+      54: getstatic     #86                 // Field LOGGER:Lcom/seibel/distanthorizons/core/logging/DhLogger;
+      57: getstatic     #251                // Field com/seibel/distanthorizons/core/jar/ModJarInfo.Build_Source:Ljava/lang/String;
+      60: invokedynamic #254,  0            // InvokeDynamic #6:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+      65: iconst_0
+      66: anewarray     #4                  // class java/lang/Object
+      69: invokevirtual #94                 // Method com/seibel/distanthorizons/core/logging/DhLogger.info:(Ljava/lang/String;[Ljava/lang/Object;)V
+      72: return
+
+  protected <T extends com.seibel.distanthorizons.core.wrapperInterfaces.modAccessor.IModAccessor> void tryCreateModCompatAccessor(java.lang.String[], java.lang.Class<? super T>, java.util.function.Supplier<T>);
+    Code:
+       0: getstatic     #265                // Field com/seibel/distanthorizons/core/dependencyInjection/SingletonInjector.INSTANCE:Lcom/seibel/distanthorizons/core/dependencyInjection/SingletonInjector;
+       3: ldc_w         #267                // class com/seibel/distanthorizons/core/wrapperInterfaces/modAccessor/IModChecker
+       6: invokevirtual #271                // Method com/seibel/distanthorizons/core/dependencyInjection/SingletonInjector.get:(Ljava/lang/Class;)Lcom/seibel/distanthorizons/coreapi/interfaces/dependencyInjection/IBindable;
+       9: checkcast     #267                // class com/seibel/distanthorizons/core/wrapperInterfaces/modAccessor/IModChecker
+      12: astore        4
+      14: aload         4
+      16: aload_1
+      17: invokeinterface #275,  2          // InterfaceMethod com/seibel/distanthorizons/core/wrapperInterfaces/modAccessor/IModChecker.isModLoaded:([Ljava/lang/String;)Z
+      22: ifeq          44
+      25: getstatic     #280                // Field com/seibel/distanthorizons/core/dependencyInjection/ModAccessorInjector.INSTANCE:Lcom/seibel/distanthorizons/core/dependencyInjection/ModAccessorInjector;
+      28: aload_2
+      29: aload_3
+      30: invokeinterface #285,  1          // InterfaceMethod java/util/function/Supplier.get:()Ljava/lang/Object;
+      35: checkcast     #287                // class com/seibel/distanthorizons/core/wrapperInterfaces/modAccessor/IModAccessor
+      38: invokevirtual #291                // Method com/seibel/distanthorizons/core/dependencyInjection/ModAccessorInjector.bind:(Ljava/lang/Class;Lcom/seibel/distanthorizons/core/wrapperInterfaces/modAccessor/IModAccessor;)V
+      41: goto          66
+      44: getstatic     #86                 // Field LOGGER:Lcom/seibel/distanthorizons/core/logging/DhLogger;
+      47: ldc_w         #293                // String ,
+      50: aload_1
+      51: invokestatic  #299                // Method java/lang/String.join:(Ljava/lang/CharSequence;[Ljava/lang/CharSequence;)Ljava/lang/String;
+      54: invokedynamic #302,  0            // InvokeDynamic #7:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+      59: iconst_0
+      60: anewarray     #4                  // class java/lang/Object
+      63: invokevirtual #305                // Method com/seibel/distanthorizons/core/logging/DhLogger.debug:(Ljava/lang/String;[Ljava/lang/Object;)V
+      66: return
+
+  protected <T extends com.seibel.distanthorizons.core.wrapperInterfaces.modAccessor.IModAccessor> void tryCreateModCompatAccessor(java.lang.String, java.lang.Class<? super T>, java.util.function.Supplier<T>);
+    Code:
+       0: getstatic     #265                // Field com/seibel/distanthorizons/core/dependencyInjection/SingletonInjector.INSTANCE:Lcom/seibel/distanthorizons/core/dependencyInjection/SingletonInjector;
+       3: ldc_w         #267                // class com/seibel/distanthorizons/core/wrapperInterfaces/modAccessor/IModChecker
+       6: invokevirtual #271                // Method com/seibel/distanthorizons/core/dependencyInjection/SingletonInjector.get:(Ljava/lang/Class;)Lcom/seibel/distanthorizons/coreapi/interfaces/dependencyInjection/IBindable;
+       9: checkcast     #267                // class com/seibel/distanthorizons/core/wrapperInterfaces/modAccessor/IModChecker
+      12: astore        4
+      14: aload         4
+      16: aload_1
+      17: invokeinterface #318,  2          // InterfaceMethod com/seibel/distanthorizons/core/wrapperInterfaces/modAccessor/IModChecker.isModLoaded:(Ljava/lang/String;)Z
+      22: ifeq          44
+      25: getstatic     #280                // Field com/seibel/distanthorizons/core/dependencyInjection/ModAccessorInjector.INSTANCE:Lcom/seibel/distanthorizons/core/dependencyInjection/ModAccessorInjector;
+      28: aload_2
+      29: aload_3
+      30: invokeinterface #285,  1          // InterfaceMethod java/util/function/Supplier.get:()Ljava/lang/Object;
+      35: checkcast     #287                // class com/seibel/distanthorizons/core/wrapperInterfaces/modAccessor/IModAccessor
+      38: invokevirtual #291                // Method com/seibel/distanthorizons/core/dependencyInjection/ModAccessorInjector.bind:(Ljava/lang/Class;Lcom/seibel/distanthorizons/core/wrapperInterfaces/modAccessor/IModAccessor;)V
+      41: goto          60
+      44: getstatic     #86                 // Field LOGGER:Lcom/seibel/distanthorizons/core/logging/DhLogger;
+      47: aload_1
+      48: invokedynamic #302,  0            // InvokeDynamic #7:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+      53: iconst_0
+      54: anewarray     #4                  // class java/lang/Object
+      57: invokevirtual #305                // Method com/seibel/distanthorizons/core/logging/DhLogger.debug:(Ljava/lang/String;[Ljava/lang/Object;)V
+      60: return
+
+  protected <T extends com.seibel.distanthorizons.core.wrapperInterfaces.modAccessor.IModAccessor> void addModCompatAccessor(java.lang.Class<? super T>, java.util.function.Supplier<T>);
+    Code:
+       0: getstatic     #280                // Field com/seibel/distanthorizons/core/dependencyInjection/ModAccessorInjector.INSTANCE:Lcom/seibel/distanthorizons/core/dependencyInjection/ModAccessorInjector;
+       3: aload_1
+       4: aload_2
+       5: invokeinterface #285,  1          // InterfaceMethod java/util/function/Supplier.get:()Ljava/lang/Object;
+      10: checkcast     #287                // class com/seibel/distanthorizons/core/wrapperInterfaces/modAccessor/IModAccessor
+      13: invokevirtual #291                // Method com/seibel/distanthorizons/core/dependencyInjection/ModAccessorInjector.bind:(Ljava/lang/Class;Lcom/seibel/distanthorizons/core/wrapperInterfaces/modAccessor/IModAccessor;)V
+      16: return
+
+  private void initConfig();
+    Code:
+       0: invokestatic  #326                // Method com/seibel/distanthorizons/core/config/ConfigHandler.tryRunFirstTimeSetup:()V
+       3: invokestatic  #329                // Method com/seibel/distanthorizons/core/config/Config.completeDelayedSetup:()V
+       6: invokestatic  #332                // Method com/seibel/distanthorizons/core/logging/DhLogger.runDelayedConfigSetup:()V
+       9: return
+
+  private void checkForUpdates();
+    Code:
+       0: getstatic     #337                // Field com/seibel/distanthorizons/core/config/Config$Client$Advanced$AutoUpdater.enableAutoUpdater:Lcom/seibel/distanthorizons/core/config/types/ConfigEntry;
+       3: invokevirtual #340                // Method com/seibel/distanthorizons/core/config/types/ConfigEntry.get:()Ljava/lang/Object;
+       6: checkcast     #342                // class java/lang/Boolean
+       9: invokevirtual #346                // Method java/lang/Boolean.booleanValue:()Z
+      12: ifeq          57
+      15: getstatic     #349                // Field com/seibel/distanthorizons/core/config/Config$Client$Advanced$AutoUpdater.enableSilentUpdates:Lcom/seibel/distanthorizons/core/config/types/ConfigEntry;
+      18: invokevirtual #340                // Method com/seibel/distanthorizons/core/config/types/ConfigEntry.get:()Ljava/lang/Object;
+      21: checkcast     #342                // class java/lang/Boolean
+      24: invokevirtual #346                // Method java/lang/Boolean.booleanValue:()Z
+      27: ifeq          53
+      30: getstatic     #86                 // Field LOGGER:Lcom/seibel/distanthorizons/core/logging/DhLogger;
+      33: ldc_w         #351                // String Silent updates are not allowed for dedicated servers; force disabling.
+      36: iconst_0
+      37: anewarray     #4                  // class java/lang/Object
+      40: invokevirtual #94                 // Method com/seibel/distanthorizons/core/logging/DhLogger.info:(Ljava/lang/String;[Ljava/lang/Object;)V
+      43: getstatic     #349                // Field com/seibel/distanthorizons/core/config/Config$Client$Advanced$AutoUpdater.enableSilentUpdates:Lcom/seibel/distanthorizons/core/config/types/ConfigEntry;
+      46: iconst_0
+      47: invokestatic  #355                // Method java/lang/Boolean.valueOf:(Z)Ljava/lang/Boolean;
+      50: invokevirtual #358                // Method com/seibel/distanthorizons/core/config/types/ConfigEntry.set:(Ljava/lang/Object;)V
+      53: invokestatic  #363                // Method com/seibel/distanthorizons/core/jar/updater/SelfUpdater.onStart:()Z
+      56: pop
+      57: return
+
+  private void postInit();
+    Code:
+       0: getstatic     #86                 // Field LOGGER:Lcom/seibel/distanthorizons/core/logging/DhLogger;
+       3: ldc_w         #365                // String Running Delayed setup...
+       6: iconst_0
+       7: anewarray     #4                  // class java/lang/Object
+      10: invokevirtual #94                 // Method com/seibel/distanthorizons/core/logging/DhLogger.info:(Ljava/lang/String;[Ljava/lang/Object;)V
+      13: aload_0
+      14: invokevirtual #367                // Method runDelayedSetup:()V
+      17: getstatic     #370                // Field com/seibel/distanthorizons/core/config/ConfigHandler.INSTANCE:Lcom/seibel/distanthorizons/core/config/ConfigHandler;
+      20: ifnonnull     34
+      23: new           #372                // class java/lang/IllegalStateException
+      26: dup
+      27: ldc_w         #374                // String Config was not initialized. Make sure to call LodCommonMain.initConfig() before calling this method.
+      30: invokespecial #377                // Method java/lang/IllegalStateException."<init>":(Ljava/lang/String;)V
+      33: athrow
+      34: getstatic     #86                 // Field LOGGER:Lcom/seibel/distanthorizons/core/logging/DhLogger;
+      37: ldc_w         #379                // String Delayed setup complete, firing DhApiAfterDhInitEvent event...
+      40: iconst_0
+      41: anewarray     #4                  // class java/lang/Object
+      44: invokevirtual #94                 // Method com/seibel/distanthorizons/core/logging/DhLogger.info:(Ljava/lang/String;[Ljava/lang/Object;)V
+      47: getstatic     #100                // Field com/seibel/distanthorizons/coreapi/DependencyInjection/ApiEventInjector.INSTANCE:Lcom/seibel/distanthorizons/coreapi/DependencyInjection/ApiEventInjector;
+      50: ldc_w         #381                // class com/seibel/distanthorizons/api/methods/events/abstractEvents/DhApiAfterDhInitEvent
+      53: aconst_null
+      54: invokevirtual #106                // Method com/seibel/distanthorizons/coreapi/DependencyInjection/ApiEventInjector.fireAllEvents:(Ljava/lang/Class;Ljava/lang/Object;)Z
+      57: pop
+      58: return
+
+  private void postClientInit();
+    Code:
+       0: new           #383                // class java/util/concurrent/CompletableFuture
+       3: dup
+       4: invokespecial #384                // Method java/util/concurrent/CompletableFuture."<init>":()V
+       7: astore_1
+       8: new           #386                // class java/lang/Thread
+      11: dup
+      12: aload_1
+      13: invokedynamic #394,  0            // InvokeDynamic #8:run:(Ljava/util/concurrent/CompletableFuture;)Ljava/lang/Runnable;
+      18: invokespecial #396                // Method java/lang/Thread."<init>":(Ljava/lang/Runnable;)V
+      21: astore_2
+      22: aload_2
+      23: ldc_w         #398                // String DH-PostClientInit Thread
+      26: invokevirtual #401                // Method java/lang/Thread.setName:(Ljava/lang/String;)V
+      29: aload_2
+      30: invokevirtual #404                // Method java/lang/Thread.start:()V
+      33: aload_1
+      34: invokevirtual #406                // Method java/util/concurrent/CompletableFuture.join:()Ljava/lang/Object;
+      37: pop
+      38: return
+
+  private void postServerInit();
+    Code:
+       0: getstatic     #265                // Field com/seibel/distanthorizons/core/dependencyInjection/SingletonInjector.INSTANCE:Lcom/seibel/distanthorizons/core/dependencyInjection/SingletonInjector;
+       3: ldc_w         #414                // class com/seibel/distanthorizons/core/render/renderer/AbstractDebugWireframeRenderer
+       6: new           #416                // class com/seibel/distanthorizons/core/render/renderer/StubDebugWireframeRenderer
+       9: dup
+      10: invokespecial #417                // Method com/seibel/distanthorizons/core/render/renderer/StubDebugWireframeRenderer."<init>":()V
+      13: invokevirtual #420                // Method com/seibel/distanthorizons/core/dependencyInjection/SingletonInjector.bind:(Ljava/lang/Class;Lcom/seibel/distanthorizons/coreapi/interfaces/dependencyInjection/IBindable;)V
+      16: return
+
+  private static void logIncompatibilityWarnings();
+    Code:
+       0: getstatic     #425                // Field com/seibel/distanthorizons/core/config/Config$Common$Logging$Warning.showModCompatibilityWarningsOnStartup:Lcom/seibel/distanthorizons/core/config/types/ConfigEntry;
+       3: invokevirtual #340                // Method com/seibel/distanthorizons/core/config/types/ConfigEntry.get:()Ljava/lang/Object;
+       6: checkcast     #342                // class java/lang/Boolean
+       9: invokevirtual #346                // Method java/lang/Boolean.booleanValue:()Z
+      12: istore_0
+      13: getstatic     #265                // Field com/seibel/distanthorizons/core/dependencyInjection/SingletonInjector.INSTANCE:Lcom/seibel/distanthorizons/core/dependencyInjection/SingletonInjector;
+      16: ldc_w         #267                // class com/seibel/distanthorizons/core/wrapperInterfaces/modAccessor/IModChecker
+      19: invokevirtual #271                // Method com/seibel/distanthorizons/core/dependencyInjection/SingletonInjector.get:(Ljava/lang/Class;)Lcom/seibel/distanthorizons/coreapi/interfaces/dependencyInjection/IBindable;
+      22: checkcast     #267                // class com/seibel/distanthorizons/core/wrapperInterfaces/modAccessor/IModChecker
+      25: astore_1
+      26: getstatic     #265                // Field com/seibel/distanthorizons/core/dependencyInjection/SingletonInjector.INSTANCE:Lcom/seibel/distanthorizons/core/dependencyInjection/SingletonInjector;
+      29: ldc_w         #427                // class com/seibel/distanthorizons/core/wrapperInterfaces/IVersionConstants
+      32: invokevirtual #271                // Method com/seibel/distanthorizons/core/dependencyInjection/SingletonInjector.get:(Ljava/lang/Class;)Lcom/seibel/distanthorizons/coreapi/interfaces/dependencyInjection/IBindable;
+      35: checkcast     #427                // class com/seibel/distanthorizons/core/wrapperInterfaces/IVersionConstants
+      38: astore_2
+      39: ldc_w         #429                // String Partially Incompatible Distant Horizons mod detected:
+      42: astore_3
+      43: aload_1
+      44: ldc_w         #431                // String alexscaves
+      47: invokeinterface #318,  2          // InterfaceMethod com/seibel/distanthorizons/core/wrapperInterfaces/modAccessor/IModChecker.isModLoaded:(Ljava/lang/String;)Z
+      52: ifeq          88
+      55: iload_0
+      56: ifeq          72
+      59: ldc_w         #433                // String �6Distant Horizons: Alex\'s Cave detected.�rYou may have to change Alex\'s config for DH to render.
+      62: astore        4
+      64: getstatic     #438                // Field com/seibel/distanthorizons/core/api/internal/ClientApi.INSTANCE:Lcom/seibel/distanthorizons/core/api/internal/ClientApi;
+      67: aload         4
+      69: invokevirtual #441                // Method com/seibel/distanthorizons/core/api/internal/ClientApi.queueSlowChatMessage:(Ljava/lang/String;)V
+      72: getstatic     #86                 // Field LOGGER:Lcom/seibel/distanthorizons/core/logging/DhLogger;
+      75: aload_3
+      76: invokedynamic #444,  0            // InvokeDynamic #9:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+      81: iconst_0
+      82: anewarray     #4                  // class java/lang/Object
+      85: invokevirtual #447                // Method com/seibel/distanthorizons/core/logging/DhLogger.warn:(Ljava/lang/String;[Ljava/lang/Object;)V
+      88: aload_1
+      89: ldc_w         #449                // String wwoo
+      92: invokeinterface #318,  2          // InterfaceMethod com/seibel/distanthorizons/core/wrapperInterfaces/modAccessor/IModChecker.isModLoaded:(Ljava/lang/String;)Z
+      97: ifeq          144
+     100: ldc_w         #451                // String LODs generated by DH may have grid lines between sections. Disabling either WWOO or DH\'s distant generator will fix the problem.
+     103: astore        4
+     105: iload_0
+     106: ifeq          126
+     109: aload         4
+     111: invokedynamic #454,  0            // InvokeDynamic #10:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+     116: astore        5
+     118: getstatic     #438                // Field com/seibel/distanthorizons/core/api/internal/ClientApi.INSTANCE:Lcom/seibel/distanthorizons/core/api/internal/ClientApi;
+     121: aload         5
+     123: invokevirtual #441                // Method com/seibel/distanthorizons/core/api/internal/ClientApi.queueSlowChatMessage:(Ljava/lang/String;)V
+     126: getstatic     #86                 // Field LOGGER:Lcom/seibel/distanthorizons/core/logging/DhLogger;
+     129: aload_3
+     130: aload         4
+     132: invokedynamic #459,  0            // InvokeDynamic #11:makeConcatWithConstants:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+     137: iconst_0
+     138: anewarray     #4                  // class java/lang/Object
+     141: invokevirtual #447                // Method com/seibel/distanthorizons/core/logging/DhLogger.warn:(Ljava/lang/String;[Ljava/lang/Object;)V
+     144: iconst_0
+     145: istore        4
+     147: ldc_w         #461                // String org.popcraft.chunky.api.ChunkyAPI
+     150: invokestatic  #467                // Method java/lang/Class.forName:(Ljava/lang/String;)Ljava/lang/Class;
+     153: pop
+     154: iconst_1
+     155: istore        4
+     157: goto          162
+     160: astore        5
+     162: iload         4
+     164: ifeq          224
+     167: ldc_w         #469                // String Chunky can cause DH LODs to have holes since Chunky can generate chunks faster than DH can process them. \nUsing DH\'s distant generator instead of chunky or increasing DH\'s CPU thread count can resolve the issue.
+     170: astore        5
+     172: iload_0
+     173: ifeq          193
+     176: aload         5
+     178: invokedynamic #472,  0            // InvokeDynamic #12:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+     183: astore        6
+     185: getstatic     #438                // Field com/seibel/distanthorizons/core/api/internal/ClientApi.INSTANCE:Lcom/seibel/distanthorizons/core/api/internal/ClientApi;
+     188: aload         6
+     190: invokevirtual #441                // Method com/seibel/distanthorizons/core/api/internal/ClientApi.queueSlowChatMessage:(Ljava/lang/String;)V
+     193: getstatic     #86                 // Field LOGGER:Lcom/seibel/distanthorizons/core/logging/DhLogger;
+     196: aload_3
+     197: aload         5
+     199: invokedynamic #475,  0            // InvokeDynamic #13:makeConcatWithConstants:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+     204: iconst_0
+     205: anewarray     #4                  // class java/lang/Object
+     208: invokevirtual #447                // Method com/seibel/distanthorizons/core/logging/DhLogger.warn:(Ljava/lang/String;[Ljava/lang/Object;)V
+     211: getstatic     #478                // Field com/seibel/distanthorizons/core/config/Config$Common$LodBuilding.disableUnchangedChunkCheck:Lcom/seibel/distanthorizons/core/config/types/ConfigEntry;
+     214: iconst_1
+     215: invokestatic  #355                // Method java/lang/Boolean.valueOf:(Z)Ljava/lang/Boolean;
+     218: ldc_w         #480                // String Distant Horizons / Chunky
+     221: invokevirtual #484                // Method com/seibel/distanthorizons/core/config/types/ConfigEntry.setApiValue:(Ljava/lang/Object;Ljava/lang/String;)V
+     224: getstatic     #280                // Field com/seibel/distanthorizons/core/dependencyInjection/ModAccessorInjector.INSTANCE:Lcom/seibel/distanthorizons/core/dependencyInjection/ModAccessorInjector;
+     227: ldc_w         #486                // class com/seibel/distanthorizons/core/wrapperInterfaces/modAccessor/IIrisAccessor
+     230: invokevirtual #487                // Method com/seibel/distanthorizons/core/dependencyInjection/ModAccessorInjector.get:(Ljava/lang/Class;)Lcom/seibel/distanthorizons/coreapi/interfaces/dependencyInjection/IBindable;
+     233: checkcast     #486                // class com/seibel/distanthorizons/core/wrapperInterfaces/modAccessor/IIrisAccessor
+     236: astore        5
+     238: aload         5
+     240: ifnull        419
+     243: getstatic     #490                // Field com/seibel/distanthorizons/core/config/Config$Client$Advanced$Graphics$Experimental.renderingEngine:Lcom/seibel/distanthorizons/core/config/types/ConfigEntry;
+     246: invokevirtual #340                // Method com/seibel/distanthorizons/core/config/types/ConfigEntry.get:()Ljava/lang/Object;
+     249: checkcast     #492                // class com/seibel/distanthorizons/api/enums/config/EDhApiRenderingEngine
+     252: astore        6
+     254: aload         6
+     256: getstatic     #496                // Field com/seibel/distanthorizons/api/enums/config/EDhApiRenderingEngine.BLAZE_3D:Lcom/seibel/distanthorizons/api/enums/config/EDhApiRenderingEngine;
+     259: if_acmpne     362
+     262: getstatic     #496                // Field com/seibel/distanthorizons/api/enums/config/EDhApiRenderingEngine.BLAZE_3D:Lcom/seibel/distanthorizons/api/enums/config/EDhApiRenderingEngine;
+     265: invokestatic  #499                // Method java/lang/String.valueOf:(Ljava/lang/Object;)Ljava/lang/String;
+     268: getstatic     #502                // Field com/seibel/distanthorizons/api/enums/config/EDhApiRenderingEngine.OPEN_GL:Lcom/seibel/distanthorizons/api/enums/config/EDhApiRenderingEngine;
+     271: invokestatic  #499                // Method java/lang/String.valueOf:(Ljava/lang/Object;)Ljava/lang/String;
+     274: getstatic     #505                // Field com/seibel/distanthorizons/api/enums/config/EDhApiRenderingEngine.AUTO:Lcom/seibel/distanthorizons/api/enums/config/EDhApiRenderingEngine;
+     277: invokestatic  #499                // Method java/lang/String.valueOf:(Ljava/lang/Object;)Ljava/lang/String;
+     280: invokedynamic #510,  0            // InvokeDynamic #14:makeConcatWithConstants:(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+     285: astore        7
+     287: getstatic     #86                 // Field LOGGER:Lcom/seibel/distanthorizons/core/logging/DhLogger;
+     290: aload         7
+     292: iconst_0
+     293: anewarray     #4                  // class java/lang/Object
+     296: invokevirtual #513                // Method com/seibel/distanthorizons/core/logging/DhLogger.fatal:(Ljava/lang/String;[Ljava/lang/Object;)V
+     299: ldc_w         #515                // String Distant Horizons
+     302: aload         7
+     304: ldc_w         #517                // String ok
+     307: ldc_w         #519                // String error
+     310: invokestatic  #525                // Method com/seibel/distanthorizons/common/wrappers/gui/NativeDialogUtil.showDialog:(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+     313: getstatic     #265                // Field com/seibel/distanthorizons/core/dependencyInjection/SingletonInjector.INSTANCE:Lcom/seibel/distanthorizons/core/dependencyInjection/SingletonInjector;
+     316: ldc_w         #527                // class com/seibel/distanthorizons/core/wrapperInterfaces/minecraft/IMinecraftClientWrapper
+     319: invokevirtual #271                // Method com/seibel/distanthorizons/core/dependencyInjection/SingletonInjector.get:(Ljava/lang/Class;)Lcom/seibel/distanthorizons/coreapi/interfaces/dependencyInjection/IBindable;
+     322: checkcast     #527                // class com/seibel/distanthorizons/core/wrapperInterfaces/minecraft/IMinecraftClientWrapper
+     325: astore        8
+     327: aload         7
+     329: invokedynamic #530,  0            // InvokeDynamic #15:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+     334: astore        9
+     336: ldc_w         #532                // String Distant Horizons conditional mod config Exception
+     339: astore        10
+     341: aload         8
+     343: aload         9
+     345: new           #534                // class java/lang/Exception
+     348: dup
+     349: aload         10
+     351: invokespecial #535                // Method java/lang/Exception."<init>":(Ljava/lang/String;)V
+     354: invokeinterface #539,  3          // InterfaceMethod com/seibel/distanthorizons/core/wrapperInterfaces/minecraft/IMinecraftClientWrapper.crashMinecraft:(Ljava/lang/String;Ljava/lang/Throwable;)V
+     359: goto          419
+     362: aload         6
+     364: getstatic     #505                // Field com/seibel/distanthorizons/api/enums/config/EDhApiRenderingEngine.AUTO:Lcom/seibel/distanthorizons/api/enums/config/EDhApiRenderingEngine;
+     367: if_acmpne     419
+     370: getstatic     #490                // Field com/seibel/distanthorizons/core/config/Config$Client$Advanced$Graphics$Experimental.renderingEngine:Lcom/seibel/distanthorizons/core/config/types/ConfigEntry;
+     373: getstatic     #502                // Field com/seibel/distanthorizons/api/enums/config/EDhApiRenderingEngine.OPEN_GL:Lcom/seibel/distanthorizons/api/enums/config/EDhApiRenderingEngine;
+     376: ldc_w         #541                // String Distant Horizons / Iris
+     379: invokevirtual #484                // Method com/seibel/distanthorizons/core/config/types/ConfigEntry.setApiValue:(Ljava/lang/Object;Ljava/lang/String;)V
+     382: aload_2
+     383: invokeinterface #545,  1          // InterfaceMethod com/seibel/distanthorizons/core/wrapperInterfaces/IVersionConstants.getDefaultRenderingEngine:()Lcom/seibel/distanthorizons/api/enums/config/EDhApiRenderingEngine;
+     388: astore        7
+     390: aload         7
+     392: getstatic     #502                // Field com/seibel/distanthorizons/api/enums/config/EDhApiRenderingEngine.OPEN_GL:Lcom/seibel/distanthorizons/api/enums/config/EDhApiRenderingEngine;
+     395: if_acmpeq     419
+     398: getstatic     #86                 // Field LOGGER:Lcom/seibel/distanthorizons/core/logging/DhLogger;
+     401: getstatic     #502                // Field com/seibel/distanthorizons/api/enums/config/EDhApiRenderingEngine.OPEN_GL:Lcom/seibel/distanthorizons/api/enums/config/EDhApiRenderingEngine;
+     404: invokestatic  #499                // Method java/lang/String.valueOf:(Ljava/lang/Object;)Ljava/lang/String;
+     407: invokedynamic #548,  0            // InvokeDynamic #16:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+     412: iconst_0
+     413: anewarray     #4                  // class java/lang/Object
+     416: invokevirtual #447                // Method com/seibel/distanthorizons/core/logging/DhLogger.warn:(Ljava/lang/String;[Ljava/lang/Object;)V
+     419: getstatic     #280                // Field com/seibel/distanthorizons/core/dependencyInjection/ModAccessorInjector.INSTANCE:Lcom/seibel/distanthorizons/core/dependencyInjection/ModAccessorInjector;
+     422: ldc_w         #550                // class com/seibel/distanthorizons/core/wrapperInterfaces/modAccessor/IC2meAccessor
+     425: invokevirtual #487                // Method com/seibel/distanthorizons/core/dependencyInjection/ModAccessorInjector.get:(Ljava/lang/Class;)Lcom/seibel/distanthorizons/coreapi/interfaces/dependencyInjection/IBindable;
+     428: checkcast     #550                // class com/seibel/distanthorizons/core/wrapperInterfaces/modAccessor/IC2meAccessor
+     431: astore        6
+     433: aload         6
+     435: ifnull        671
+     438: iconst_0
+     439: istore        7
+     441: invokestatic  #554                // Method java/lang/Thread.getAllStackTraces:()Ljava/util/Map;
+     444: invokeinterface #560,  1          // InterfaceMethod java/util/Map.keySet:()Ljava/util/Set;
+     449: astore        8
+     451: aload         8
+     453: invokeinterface #566,  1          // InterfaceMethod java/util/Set.iterator:()Ljava/util/Iterator;
+     458: astore        9
+     460: aload         9
+     462: invokeinterface #571,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+     467: ifeq          505
+     470: aload         9
+     472: invokeinterface #574,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+     477: checkcast     #386                // class java/lang/Thread
+     480: astore        10
+     482: aload         10
+     484: invokevirtual #577                // Method java/lang/Thread.getName:()Ljava/lang/String;
+     487: invokevirtual #580                // Method java/lang/String.toLowerCase:()Ljava/lang/String;
+     490: ldc_w         #582                // String c2me-worker
+     493: invokevirtual #586                // Method java/lang/String.contains:(Ljava/lang/CharSequence;)Z
+     496: ifeq          502
+     499: iinc          7, 1
+     502: goto          460
+     505: iload         7
+     507: ifne          564
+     510: aload         8
+     512: invokeinterface #566,  1          // InterfaceMethod java/util/Set.iterator:()Ljava/util/Iterator;
+     517: astore        9
+     519: aload         9
+     521: invokeinterface #571,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+     526: ifeq          564
+     529: aload         9
+     531: invokeinterface #574,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+     536: checkcast     #386                // class java/lang/Thread
+     539: astore        10
+     541: aload         10
+     543: invokevirtual #577                // Method java/lang/Thread.getName:()Ljava/lang/String;
+     546: invokevirtual #580                // Method java/lang/String.toLowerCase:()Ljava/lang/String;
+     549: ldc_w         #588                // String c2me
+     552: invokevirtual #586                // Method java/lang/String.contains:(Ljava/lang/CharSequence;)Z
+     555: ifeq          561
+     558: iinc          7, 1
+     561: goto          519
+     564: invokestatic  #594                // Method java/lang/Runtime.getRuntime:()Ljava/lang/Runtime;
+     567: invokevirtual #598                // Method java/lang/Runtime.availableProcessors:()I
+     570: istore        9
+     572: iload         9
+     574: iconst_2
+     575: idiv
+     576: iconst_1
+     577: invokestatic  #604                // Method java/lang/Math.max:(II)I
+     580: istore        10
+     582: iload         10
+     584: iload         7
+     586: iload         9
+     588: invokestatic  #610                // Method com/seibel/distanthorizons/coreapi/util/MathUtil.clamp:(III)I
+     591: istore        11
+     593: getstatic     #86                 // Field LOGGER:Lcom/seibel/distanthorizons/core/logging/DhLogger;
+     596: iload         7
+     598: invokedynamic #615,  0            // InvokeDynamic #17:makeConcatWithConstants:(I)Ljava/lang/String;
+     603: iconst_0
+     604: anewarray     #4                  // class java/lang/Object
+     607: invokevirtual #94                 // Method com/seibel/distanthorizons/core/logging/DhLogger.info:(Ljava/lang/String;[Ljava/lang/Object;)V
+     610: iload         4
+     612: ifeq          671
+     615: getstatic     #618                // Field com/seibel/distanthorizons/core/config/Config$Common$MultiThreading.numberOfThreads:Lcom/seibel/distanthorizons/core/config/types/ConfigEntry;
+     618: iload         7
+     620: invokestatic  #623                // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+     623: ldc_w         #625                // String Chunky
+     626: invokevirtual #484                // Method com/seibel/distanthorizons/core/config/types/ConfigEntry.setApiValue:(Ljava/lang/Object;Ljava/lang/String;)V
+     629: getstatic     #628                // Field com/seibel/distanthorizons/core/config/Config$Common$MultiThreading.threadRunTimeRatio:Lcom/seibel/distanthorizons/core/config/types/ConfigEntry;
+     632: dconst_1
+     633: invokestatic  #633                // Method java/lang/Double.valueOf:(D)Ljava/lang/Double;
+     636: ldc_w         #625                // String Chunky
+     639: invokevirtual #484                // Method com/seibel/distanthorizons/core/config/types/ConfigEntry.setApiValue:(Ljava/lang/Object;Ljava/lang/String;)V
+     642: getstatic     #636                // Field com/seibel/distanthorizons/core/config/Config$Client.threadPresetSetting:Lcom/seibel/distanthorizons/core/config/types/ConfigEntry;
+     645: getstatic     #642                // Field com/seibel/distanthorizons/api/enums/config/quickOptions/EDhApiThreadPreset.CUSTOM:Lcom/seibel/distanthorizons/api/enums/config/quickOptions/EDhApiThreadPreset;
+     648: ldc_w         #625                // String Chunky
+     651: invokevirtual #484                // Method com/seibel/distanthorizons/core/config/types/ConfigEntry.setApiValue:(Ljava/lang/Object;Ljava/lang/String;)V
+     654: getstatic     #86                 // Field LOGGER:Lcom/seibel/distanthorizons/core/logging/DhLogger;
+     657: iload         11
+     659: invokedynamic #645,  0            // InvokeDynamic #18:makeConcatWithConstants:(I)Ljava/lang/String;
+     664: iconst_0
+     665: anewarray     #4                  // class java/lang/Object
+     668: invokevirtual #94                 // Method com/seibel/distanthorizons/core/logging/DhLogger.info:(Ljava/lang/String;[Ljava/lang/Object;)V
+     671: return
+    Exception table:
+       from    to  target type
+         147   157   160   Class java/lang/ClassNotFoundException
+
+  private static void setUnsupportedConfigsBasedOnMcVersion();
+    Code:
+       0: getstatic     #490                // Field com/seibel/distanthorizons/core/config/Config$Client$Advanced$Graphics$Experimental.renderingEngine:Lcom/seibel/distanthorizons/core/config/types/ConfigEntry;
+       3: getstatic     #502                // Field com/seibel/distanthorizons/api/enums/config/EDhApiRenderingEngine.OPEN_GL:Lcom/seibel/distanthorizons/api/enums/config/EDhApiRenderingEngine;
+       6: invokevirtual #675                // Method com/seibel/distanthorizons/core/config/types/ConfigEntry.setMcVersionOverrideValue:(Ljava/lang/Object;)V
+       9: iconst_1
+      10: putstatic     #680                // Field com/seibel/distanthorizons/common/wrappers/minecraft/AbstractMinecraftSharedWrapper_neoforge.supportsSurfaceGeneration:Z
+      13: return
+
+  private static void setDisabledDhConfigBasedOnMods();
+    Code:
+       0: getstatic     #280                // Field com/seibel/distanthorizons/core/dependencyInjection/ModAccessorInjector.INSTANCE:Lcom/seibel/distanthorizons/core/dependencyInjection/ModAccessorInjector;
+       3: ldc_w         #486                // class com/seibel/distanthorizons/core/wrapperInterfaces/modAccessor/IIrisAccessor
+       6: invokevirtual #487                // Method com/seibel/distanthorizons/core/dependencyInjection/ModAccessorInjector.get:(Ljava/lang/Class;)Lcom/seibel/distanthorizons/coreapi/interfaces/dependencyInjection/IBindable;
+       9: checkcast     #486                // class com/seibel/distanthorizons/core/wrapperInterfaces/modAccessor/IIrisAccessor
+      12: astore_0
+      13: aload_0
+      14: ifnull        29
+      17: getstatic     #683                // Field com/seibel/distanthorizons/core/config/Config$Client$Advanced$Graphics$Quality.transparency:Lcom/seibel/distanthorizons/core/config/types/ConfigEntry;
+      20: getstatic     #689                // Field com/seibel/distanthorizons/api/enums/rendering/EDhApiTransparency.COMPLETE:Lcom/seibel/distanthorizons/api/enums/rendering/EDhApiTransparency;
+      23: ldc_w         #541                // String Distant Horizons / Iris
+      26: invokevirtual #484                // Method com/seibel/distanthorizons/core/config/types/ConfigEntry.setApiValue:(Ljava/lang/Object;Ljava/lang/String;)V
+      29: return
+
+  private static void lambda$postClientInit$2(java.util.concurrent.CompletableFuture);
+    Code:
+       0: invokestatic  #693                // Method com/seibel/distanthorizons/common/wrappers/DependencySetup_neoforge.setRenderingApiBindings:()V
+       3: aload_0
+       4: aconst_null
+       5: invokevirtual #697                // Method java/util/concurrent/CompletableFuture.complete:(Ljava/lang/Object;)Z
+       8: pop
+       9: goto          64
+      12: astore_1
+      13: ldc_w         #515                // String Distant Horizons
+      16: aload_1
+      17: invokevirtual #700                // Method java/lang/Exception.getMessage:()Ljava/lang/String;
+      20: ldc_w         #517                // String ok
+      23: ldc_w         #519                // String error
+      26: invokestatic  #525                // Method com/seibel/distanthorizons/common/wrappers/gui/NativeDialogUtil.showDialog:(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+      29: getstatic     #705                // Field com/seibel/distanthorizons/common/wrappers/minecraft/MinecraftClientWrapper_neoforge.INSTANCE:Lcom/seibel/distanthorizons/common/wrappers/minecraft/MinecraftClientWrapper_neoforge;
+      32: aload_1
+      33: invokevirtual #700                // Method java/lang/Exception.getMessage:()Ljava/lang/String;
+      36: aload_1
+      37: invokevirtual #706                // Method com/seibel/distanthorizons/common/wrappers/minecraft/MinecraftClientWrapper_neoforge.crashMinecraft:(Ljava/lang/String;Ljava/lang/Throwable;)V
+      40: aload_0
+      41: aload_1
+      42: invokevirtual #710                // Method java/util/concurrent/CompletableFuture.completeExceptionally:(Ljava/lang/Throwable;)Z
+      45: pop
+      46: aload_0
+      47: aconst_null
+      48: invokevirtual #697                // Method java/util/concurrent/CompletableFuture.complete:(Ljava/lang/Object;)Z
+      51: pop
+      52: goto          64
+      55: astore_2
+      56: aload_0
+      57: aconst_null
+      58: invokevirtual #697                // Method java/util/concurrent/CompletableFuture.complete:(Ljava/lang/Object;)Z
+      61: pop
+      62: aload_2
+      63: athrow
+      64: return
+    Exception table:
+       from    to  target type
+           0     3    12   Class java/lang/Exception
+           0     3    55   any
+          12    46    55   any
+
+  private void lambda$onInitializeServer$1(net.minecraft.server.MinecraftServer);
+    Code:
+       0: getstatic     #720                // Field com/seibel/distanthorizons/common/wrappers/minecraft/MinecraftServerWrapper_neoforge.INSTANCE:Lcom/seibel/distanthorizons/common/wrappers/minecraft/MinecraftServerWrapper_neoforge;
+       3: aload_1
+       4: checkcast     #722                // class net/minecraft/server/dedicated/DedicatedServer
+       7: putfield      #726                // Field com/seibel/distanthorizons/common/wrappers/minecraft/MinecraftServerWrapper_neoforge.dedicatedServer:Lnet/minecraft/server/dedicated/DedicatedServer;
+      10: aload_0
+      11: invokevirtual #124                // Method initConfig:()V
+      14: invokestatic  #133                // Method setUnsupportedConfigsBasedOnMcVersion:()V
+      17: invokestatic  #138                // Method com/seibel/distanthorizons/core/Initializer.postConfigInit:()V
+      20: aload_0
+      21: invokevirtual #144                // Method postInit:()V
+      24: aload_0
+      25: invokevirtual #728                // Method postServerInit:()V
+      28: aload_0
+      29: getfield      #185                // Field commandInitializer:Lcom/seibel/distanthorizons/common/commands/CommandInitializer_neoforge;
+      32: invokevirtual #731                // Method com/seibel/distanthorizons/common/commands/CommandInitializer_neoforge.onServerReady:()V
+      35: aload_0
+      36: invokevirtual #733                // Method checkForUpdates:()V
+      39: aload_1
+      40: invokevirtual #739                // Method net/minecraft/server/MinecraftServer.getServerDirectory:()Ljava/nio/file/Path;
+      43: invokestatic  #499                // Method java/lang/String.valueOf:(Ljava/lang/Object;)Ljava/lang/String;
+      46: invokedynamic #742,  0            // InvokeDynamic #19:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+      51: astore_2
+      52: getstatic     #86                 // Field LOGGER:Lcom/seibel/distanthorizons/core/logging/DhLogger;
+      55: aload_2
+      56: invokedynamic #745,  0            // InvokeDynamic #20:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+      61: iconst_0
+      62: anewarray     #4                  // class java/lang/Object
+      65: invokevirtual #94                 // Method com/seibel/distanthorizons/core/logging/DhLogger.info:(Ljava/lang/String;[Ljava/lang/Object;)V
+      68: return
+
+  private void lambda$onInitializeServer$0(com.mojang.brigadier.CommandDispatcher);
+    Code:
+       0: aload_0
+       1: getfield      #185                // Field commandInitializer:Lcom/seibel/distanthorizons/common/commands/CommandInitializer_neoforge;
+       4: aload_1
+       5: invokevirtual #751                // Method com/seibel/distanthorizons/common/commands/CommandInitializer_neoforge.initCommands:(Lcom/mojang/brigadier/CommandDispatcher;)V
+       8: return
+
+  static {};
+    Code:
+       0: new           #755                // class com/seibel/distanthorizons/core/logging/DhLoggerBuilder
+       3: dup
+       4: invokespecial #756                // Method com/seibel/distanthorizons/core/logging/DhLoggerBuilder."<init>":()V
+       7: invokevirtual #760                // Method com/seibel/distanthorizons/core/logging/DhLoggerBuilder.build:()Lcom/seibel/distanthorizons/core/logging/DhLogger;
+      10: putstatic     #86                 // Field LOGGER:Lcom/seibel/distanthorizons/core/logging/DhLogger;
+      13: return
+}

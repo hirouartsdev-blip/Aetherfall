@@ -15,7 +15,7 @@ import org.jetbrains.annotations.Nullable;
 import java.util.UUID;
 
 /**
- * Estrago de bala de canhão em nave: cada bala que acerta uma nave quebra no máximo um bloco dela.
+ * Estrago de bala de canhão em nave: cada bala que acerta uma nave quebra o bloco atingido e até 3 em volta.
  * Só blocos de naves (sub-levels do Sable); construções e terreno nunca são quebrados por aqui.
  * A nave que atirou nunca é atingida pela própria bala.
  * Só é chamada com o Create Aeronautics instalado ({@code AeronauticsCompat.present()}).
@@ -57,7 +57,17 @@ public final class ShipDamage {
         BlockState st = level.getBlockState(hit.plot());
         if (st.isAir() || st.getDestroySpeed(level, hit.plot()) < 0) return; // indestrutível (bedrock etc.)
         level.destroyBlock(hit.plot(), false);
-        LivingWorld.LOG.debug("Living World: bala quebrou {} da nave {}", st.getBlock(), hit.sub().getName());
+        // O estouro leva um pedaço em volta (até 3 blocos a mais): um bloco por bala não decidia a luta nunca.
+        int extra = 0;
+        for (BlockPos q : BlockPos.betweenClosed(hit.plot().offset(-1, -1, -1), hit.plot().offset(1, 1, 1))) {
+            if (extra >= 3) break;
+            if (q.equals(hit.plot()) || level.random.nextFloat() > 0.3f) continue;
+            BlockState qs = level.getBlockState(q);
+            if (qs.isAir() || qs.getDestroySpeed(level, q) < 0) continue;
+            level.destroyBlock(q.immutable(), false);
+            extra++;
+        }
+        LivingWorld.LOG.debug("Living World: bala quebrou {} (+{}) da nave {}", st.getBlock(), extra, hit.sub().getName());
     }
 
     public record Hit(SubLevelAccess sub, BlockPos plot, Vec3 world) {}

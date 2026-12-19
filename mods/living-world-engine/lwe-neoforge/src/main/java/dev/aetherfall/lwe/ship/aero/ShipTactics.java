@@ -51,12 +51,16 @@ final class ShipTactics {
     }
 
     /** O que o capitão faz nos controles. */
-    record Steer(double heading, double targetY, boolean engine, String doing) {}
+    record Steer(double heading, double targetY, boolean engine, String doing, double speed) {}
 
     /** Perto disso (blocos, no plano) para de ir reto e passa a rodear de costado; longe disso volta a aproximar. */
-    static final double STANDOFF = 45, STANDOFF_OUT = 70;
+    static final double STANDOFF = 75, STANDOFF_OUT = 105;
     /** Distância da volta em torno do inimigo que o capitão procura. */
-    static final double ORBIT = 32;
+    static final double ORBIT = 50;
+    /** Com mago a bordo: perto o bastante para a magia (alcance de 56) chegar à outra amurada. */
+    static final double ORBIT_MAGE = 34;
+    /** Coragem do capitão a partir da qual ele segue lutando só com os atiradores quando acaba a bala de canhão. */
+    static final float BOLD = 0.6f;
     /** Tempo mínimo numa manobra antes de trocar (ticks), para não ficar indeciso. */
     static final int DWELL = 200;
     /** De quanto em quanto tempo o capitão reavalia a luta (ticks). */
@@ -132,7 +136,7 @@ final class ShipTactics {
 
         if (ship.tactic == Tactic.CRUISE || now >= ship.nextAssess) {
             ship.nextAssess = now + ASSESS;
-            decide(ship, foe, enemy, dist, now, courage, captain);
+            decide(level, ship, foe, enemy, dist, now, courage, captain);
         }
         // Distância decide entre aproximar e rodear (sem precisar reavaliar forças).
         if (ship.tactic == Tactic.APPROACH && dist < STANDOFF) switchTo(ship, Tactic.BROADSIDE, now, null);
@@ -149,11 +153,19 @@ final class ShipTactics {
         }
 
         double t = (now - ship.tacticSince) / 20.0;
-        double heading, wantY;
+        double heading, wantY, speed = 6;
+        // Desvio: de tempos em tempos o capitão dá uma guinada (rumo e altura) para não ser alvo fácil.
+        if (now >= ship.jinkUntil) {
+            ship.jinkUntil = now + 80 + level.random.nextInt(100);
+            ship.jinkYaw = (level.random.nextDouble() * 2 - 1) * 28;
+            ship.jinkY = (level.random.nextDouble() * 2 - 1) * 7;
+        }
+        boolean bow = hasGun(ship, body, true), stern = hasGun(ship, body, false);
         switch (ship.tactic) {
             case APPROACH -> {
-                heading = intercept(pos.x(), pos.z(), foePos, foeVel, dist);
-                wantY = Mth.clamp(foePos.y + 6, baseY - 15, baseY + 20);
+                heading = intercept(pos.x(), pos.z(), foePos, foeVel, dist) + ship.jinkYaw * 0.5;
+                wantY = Mth.clamp(foePos.y + 6, baseY - 15, baseY + 20) + ship.jinkY * 0.5;
+                speed = 6;
             }
             case BROADSIDE -> {
                 if (ship.orbitSign == 0) {
@@ -162,15 +174,19 @@ final class ShipTactics {
                 }
                 // Tangente à volta, puxando para dentro quando está longe e para fora quando está perto demais.
                 // A distância-alvo da volta "respira" (fecha e abre) para a luta não virar um círculo parado.
-                double orbit = ORBIT + 10 * Math.sin(t / 25.0);
+                // Mago, ou luta só com bestas e arcos (sem bala de canhão): volta mais fechada, para eles alcançarem.
+                double orbit = (ship.mageAboard || ship.closeFight ? ORBIT_MAGE : ORBIT) + 10 * Math.sin(t / 25.0);
                 double pull = Mth.clamp((dist - orbit) * 2.0, -40, 40);
-                heading = bearing + ship.orbitSign * (90 - pull);
-                wantY = Mth.clamp(foePos.y + 4, baseY - 15, baseY + 20) + 7 * Math.sin(t / 9.5);
+                heading = bearing + ship.orbitSign * (90 - pull) + ship.jinkYaw;
+                wantY = Mth.clamp(foePos.y + 4, baseY - 15, baseY + 20) + 7 * Math.sin(t / 9.5) + ship.jinkY;
+                speed = 5 + 1.5 * Math.sin(t / 7.0); // acelera e alivia: o inimigo erra a mira adiantada
             }
             case PURSUE -> {
                 heading = intercept(pos.x(), pos.z(), foePos, foeVel, dist);
-                // Já perto: em diagonal, para a lateral (onde estão os canhões) alcançar o fujão.
-                if (dist < 30) {
+                speed = 7;
+                // Já perto: em diagonal, para a lateral (onde estão os canhões) alcançar o fujão. Com canhão de
+                // proa, vai reto atrás dele atirando pela frente.
+                if (dist < 45 && !bow) {
                     if (ship.orbitSign == 0) ship.orbitSign = 1;
                     heading = bearing + ship.orbitSign * 55;
                 }
@@ -180,7 +196,10 @@ final class ShipTactics {
                 double away = bearing + 180;
                 // Qualquer rumo a até 45° do "para longe" serve: fica com o que exige menos curva.
                 double off = Mth.wrapDegrees(yaw - away);
-                heading = away + Mth.clamp(off, -45, 45);
+                // Com canhão de popa foge reto (a popa fica virada para o perseguidor e o canhão de trás atira);
+                // sem ele, qualquer rumo a até 45° do "para longe" serve, ziguezagueando.
+                heading = stern ? away + ship.jinkYaw * 0.6 : away + Mth.clamp(off, -45, 45) + ship.jinkYaw;
+                speed = 7;
                 if (ship.tactic == Tactic.RETREAT) wantY = baseY + 25;
                 else wantY = foePos.y > pos.y() ? baseY - 12 : baseY + 18;
             }
@@ -191,13 +210,15 @@ final class ShipTactics {
         }
         String doing = String.format(Locale.ROOT, "%s %s (%.0f blocos, força %.1f × %.1f)", ship.tactic.label,
                 enemy.getName().getString(), dist, ship.myPower, ship.foePower);
-        return new Steer(heading, wantY, true, doing);
+        return new Steer(heading, wantY, true, doing, speed);
     }
 
     /** Compara as forças e escolhe a manobra. */
-    private static void decide(AeroShip ship, @Nullable AeroShip foe, Entity enemy, double dist, long now, float courage, String captain) {
-        double mine = power(ship);
-        double theirs = foe != null ? power(foe) : power(enemy);
+    private static void decide(ServerLevel level, AeroShip ship, @Nullable AeroShip foe, Entity enemy, double dist, long now, float courage, String captain) {
+        // Luta em grupo: soma as naves do mesmo lado por perto (a até 150 blocos), dos dois lados.
+        double mine = power(ship) + groupPower(level, ship, ship, true);
+        double theirs = (foe != null ? power(foe) + groupPower(level, foe, ship, false) : power(enemy));
+        boolean escorted = escorted(ship);
         ship.myPower = mine;
         ship.foePower = theirs;
         double ratio = mine / Math.max(0.1, theirs);
@@ -209,7 +230,11 @@ final class ShipTactics {
         String forces = String.format(Locale.ROOT, "força %.1f contra %.1f", mine, theirs);
         switch (ship.tactic) {
             case CRUISE -> {
-                if (ratio >= engageAt) {
+                if (escorted && foe != null) {
+                    // Comboio: a nave escoltada (comércio) desvia e se afasta atirando de popa; a escolta briga.
+                    say(ship, captain + ": a escolta segura o inimigo, o comboio desvia!");
+                    switchTo(ship, Tactic.EVADE, now, null);
+                } else if (ratio >= engageAt) {
                     say(ship, captain + " avalia " + forces + ": vai atacar");
                     switchTo(ship, dist < STANDOFF ? Tactic.BROADSIDE : Tactic.APPROACH, now, null);
                 } else {
@@ -217,6 +242,33 @@ final class ShipTactics {
                     switchTo(ship, Tactic.EVADE, now, null);
                 }
             }
+            case APPROACH, BROADSIDE, PURSUE -> {
+                if (ship.ammo <= 0) {
+                    // Sem bala de canhão. Com atiradores a bordo (bestas, arcos, mago) e em vantagem, o capitão
+                    // corajoso ("lutar até não dar mais") chega perto e segue a luta com eles; o cauteloso ("vamos
+                    // voltar e abastecer") larga a luta. A coragem é o traço de personalidade do capitão.
+                    boolean bold = courage >= BOLD;
+                    if (ship.shootersAboard > 0 && bold && ratio >= 1.0) {
+                        if (!ship.closeFight) {
+                            ship.closeFight = true;
+                            say(ship, captain + ": acabou a bala dos canhões, mas temos " + ship.shootersAboard
+                                    + " atirador(es) e a vantagem (" + forces + "): chega perto, ninguém foge!");
+                        }
+                        if (ship.tactic == Tactic.APPROACH && dist < STANDOFF) switchTo(ship, Tactic.BROADSIDE, now, null);
+                        return;
+                    }
+                    ship.closeFight = false;
+                    say(ship, captain + (ship.shootersAboard > 0 && ratio >= 1.0
+                            ? ": acabou a munição dos canhões; vamos voltar e abastecer"
+                            : ": acabou a munição dos canhões" + (ship.shootersAboard == 0 ? " e não há atiradores" : ", e o inimigo é forte") + ", sai da luta!"));
+                    switchTo(ship, Tactic.RETREAT, now, null);
+                    return;
+                }
+                ship.closeFight = false;
+            }
+            default -> {}
+        }
+        switch (ship.tactic) {
             case APPROACH, BROADSIDE -> {
                 // Sem munição ou em desvantagem clara, recua já; senão, só depois do tempo mínimo da manobra.
                 if (ratio < retreatAt && (dwelt || ship.ammo <= 0 || ratio < retreatAt * 0.6)) {
@@ -238,12 +290,58 @@ final class ShipTactics {
             }
             case RETREAT, EVADE -> {
                 // O inimigo ficou fraco (sem munição, tripulação morta): volta para a luta.
+                if (escorted) break;
                 if (dwelt && ratio >= engageAt + 0.35 && ship.ammo > 0) {
                     say(ship, captain + " vê o inimigo enfraquecido (" + forces + "): dá meia-volta e ataca");
                     switchTo(ship, dist < STANDOFF ? Tactic.BROADSIDE : Tactic.APPROACH, now, null);
                 }
             }
         }
+    }
+
+    /** A nave tem canhão apontado para a proa ({@code bow}) ou para a popa (no plot, pela proa do modelo). */
+    static boolean hasGun(AeroShip ship, SubLevelAccess body, boolean bow) {
+        Vec3 b = ship.bowLocal();
+        for (AeroShip.Cannon c : ship.cannons) {
+            double dot = c.facing.getStepX() * b.x + c.facing.getStepZ() * b.z;
+            if (bow ? dot > 0.7 : dot < -0.7) return true;
+        }
+        return false;
+    }
+
+    /** Alguém escolta esta nave (e ainda está tripulado)? */
+    static boolean escorted(AeroShip ship) {
+        for (AeroShip s : AeroShips.all())
+            if (s != ship && s.escortOf == ship.id && s.state == AeroShip.State.CREWED && s.aliveCrew > 0) return true;
+        return false;
+    }
+
+    /**
+     * Força das outras naves do lado de {@code center}, a até 150 blocos dela: com {@code allies}, as da mesma facção
+     * de {@code me}; senão, as inimigas de {@code me}. Pesa 80% (não estão todas na mesma posição).
+     */
+    private static double groupPower(ServerLevel level, AeroShip center, AeroShip me, boolean allies) {
+        var sim = dev.aetherfall.lwe.core.LweServer.get().flatMap(dev.aetherfall.lwe.core.LweServer::sim).orElse(null);
+        if (sim == null) return 0;
+        var mine = ShipDirector.faction(sim, me).orElse(null);
+        var cb = AeroShips.body(level, center).orElse(null);
+        if (mine == null || cb == null) return 0;
+        var cp = cb.logicalPose().position();
+        double sum = 0;
+        for (AeroShip s : AeroShips.all()) {
+            if (s == center || s == me || s.state != AeroShip.State.CREWED) continue;
+            var f = ShipDirector.faction(sim, s).orElse(null);
+            if (f == null) continue;
+            boolean same = f.equals(mine);
+            if (allies ? !same : !ShipDirector.hostile(sim, f, mine)) continue;
+            var b = AeroShips.body(level, s).orElse(null);
+            if (b == null) continue;
+            var p = b.logicalPose().position();
+            double dx = p.x() - cp.x(), dz = p.z() - cp.z();
+            if (dx * dx + dz * dz > 150 * 150) continue;
+            sum += 0.8 * power(s);
+        }
+        return sum;
     }
 
     /** Rumo para onde o inimigo vai estar quando a nave chegar (no máximo 30 s à frente). */

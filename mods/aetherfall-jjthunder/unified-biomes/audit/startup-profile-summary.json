@@ -1,0 +1,205 @@
+{
+  "top_application_samples": [
+    [
+      "net/minecraft/server/packs/FilePackResources.listResources",
+      374
+    ],
+    [
+      "net/caffeinemc/mods/sodium/client/util/color/ColorSRGB.linearToSrgb",
+      43
+    ],
+    [
+      "net/minecraft/client/resources/model/BlockStateModelLoader.lambda$predicate$12",
+      41
+    ],
+    [
+      "net/minecraft/client/resources/model/ModelBakery.getModel",
+      20
+    ],
+    [
+      "net/minecraft/client/resources/model/ModelBakery.registerModel",
+      16
+    ],
+    [
+      "malte0811/ferritecore/impl/Deduplicator.deduplicateVariant",
+      15
+    ],
+    [
+      "com/google/gson/internal/LinkedTreeMap.find",
+      14
+    ],
+    [
+      "net/minecraft/client/renderer/texture/Stitcher.lambda$static$2",
+      10
+    ],
+    [
+      "net/minecraft/client/resources/model/BlockStateModelLoader.loadBlockStateDefinitions",
+      10
+    ],
+    [
+      "java.util.stream.Collectors$$Lambda+0x000000080001d500/987405879.accept",
+      10
+    ],
+    [
+      "it/unimi/dsi/fastutil/objects/ObjectArraySet.findKey",
+      9
+    ],
+    [
+      "net/minecraft/client/resources/model/BlockStateModelLoader.registerModelGroup",
+      9
+    ],
+    [
+      "com/google/gson/stream/JsonReader.nextString",
+      8
+    ],
+    [
+      "com/google/gson/stream/JsonReader.hasNext",
+      8
+    ],
+    [
+      "it/hurts/octostudios/octolib/client/animation/TweenSystem.lambda$init$0",
+      8
+    ]
+  ],
+  "gc": [
+    {
+      "name": "G1New",
+      "duration": "PT0.04387692S",
+      "sumOfPauses": "PT0.04387692S",
+      "longestPause": "PT0.04387692S"
+    },
+    {
+      "name": "G1New",
+      "duration": "PT0.073597274S",
+      "sumOfPauses": "PT0.073597274S",
+      "longestPause": "PT0.073597274S"
+    },
+    {
+      "name": "G1New",
+      "duration": "PT0.10336062S",
+      "sumOfPauses": "PT0.10336062S",
+      "longestPause": "PT0.10336062S"
+    },
+    {
+      "name": "G1New",
+      "duration": "PT0.139315595S",
+      "sumOfPauses": "PT0.139315595S",
+      "longestPause": "PT0.139315595S"
+    },
+    {
+      "name": "G1Old",
+      "duration": "PT2.115364655S",
+      "sumOfPauses": "PT0.016563364S",
+      "longestPause": "PT0.016456317S"
+    },
+    {
+      "name": "G1New",
+      "duration": "PT0.124536425S",
+      "sumOfPauses": "PT0.124536425S",
+      "longestPause": "PT0.124536425S"
+    },
+    {
+      "name": "G1New",
+      "duration": "PT0.112010015S",
+      "sumOfPauses": "PT0.112010015S",
+      "longestPause": "PT0.112010015S"
+    },
+    {
+      "name": "G1New",
+      "duration": "PT0.084055355S",
+      "sumOfPauses": "PT0.084055355S",
+      "longestPause": "PT0.084055355S"
+    },
+    {
+      "name": "G1New",
+      "duration": "PT0.089425423S",
+      "sumOfPauses": "PT0.089425423S",
+      "longestPause": "PT0.089425423S"
+    },
+    {
+      "name": "G1New",
+      "duration": "PT0.10545901S",
+      "sumOfPauses": "PT0.10545901S",
+      "longestPause": "PT0.10545901S"
+    },
+    {
+      "name": "G1New",
+      "duration": "PT0.084580653S",
+      "sumOfPauses": "PT0.084580653S",
+      "longestPause": "PT0.084580653S"
+    },
+    {
+      "name": "G1New",
+      "duration": "PT0.082674534S",
+      "sumOfPauses": "PT0.082674534S",
+      "longestPause": "PT0.082674534S"
+    },
+    {
+      "name": "G1New",
+      "duration": "PT0.11616432S",
+      "sumOfPauses": "PT0.11616432S",
+      "longestPause": "PT0.11616432S"
+    },
+    {
+      "name": "G1New",
+      "duration": "PT0.112951056S",
+      "sumOfPauses": "PT0.112951056S",
+      "longestPause": "PT0.112951056S"
+    },
+    {
+      "name": "G1New",
+      "duration": "PT0.125187259S",
+      "sumOfPauses": "PT0.125187259S",
+      "longestPause": "PT0.125187259S"
+    },
+    {
+      "name": "G1New",
+      "duration": "PT0.162190119S",
+      "sumOfPauses": "PT0.162190119S",
+      "longestPause": "PT0.162190119S"
+    },
+    {
+      "name": "G1New",
+      "duration": "PT0.123346342S",
+      "sumOfPauses": "PT0.123346342S",
+      "longestPause": "PT0.123346342S"
+    },
+    {
+      "name": "G1New",
+      "duration": "PT0.100128125S",
+      "sumOfPauses": "PT0.100128125S",
+      "longestPause": "PT0.100128125S"
+    },
+    {
+      "name": "G1New",
+      "duration": "PT0.093310746S",
+      "sumOfPauses": "PT0.093310746S",
+      "longestPause": "PT0.093310746S"
+    },
+    {
+      "name": "G1New",
+      "duration": "PT0.108932159S",
+      "sumOfPauses": "PT0.108932159S",
+      "longestPause": "PT0.108932159S"
+    },
+    {
+      "name": "G1New",
+      "duration": "PT0.102001311S",
+      "sumOfPauses": "PT0.102001311S",
+      "longestPause": "PT0.102001311S"
+    },
+    {
+      "name": "G1New",
+      "duration": "PT0.110758208S",
+      "sumOfPauses": "PT0.110758208S",
+      "longestPause": "PT0.110758208S"
+    },
+    {
+      "name": "G1New",
+      "duration": "PT0.12079211S",
+      "sumOfPauses": "PT0.12079211S",
+      "longestPause": "PT0.12079211S"
+    }
+  ],
+  "scope": "45 seconds of live startup, not world generation"
+}

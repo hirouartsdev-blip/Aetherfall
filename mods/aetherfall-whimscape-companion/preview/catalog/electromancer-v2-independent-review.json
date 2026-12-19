@@ -1,0 +1,55 @@
+{
+  "candidate": "D:\\ALTERA\u00c7\u00d5ES DE MODS\\mine magic\\aetherfall-whimscape-companion\\generated\\armor-pixel\\electromancer-final.png",
+  "sha256": "ff17d0c0e6819182b619fcfdc3aa1cc4ac0f7054c26d201f2f82f83e07a3ea9b",
+  "previousRejectedSha256": "601d325365c56407870dd60553e1d5204c38f2d0173e3e376f9ca0e9721d398a",
+  "approvedPyromancerReference": "D:\\ALTERA\u00c7\u00d5ES DE MODS\\mine magic\\aetherfall-whimscape-companion\\generated\\pyromancer-final.png",
+  "comparison": "D:\\ALTERA\u00c7\u00d5ES DE MODS\\mine magic\\aetherfall-whimscape-companion\\preview\\catalog\\electromancer-v2-pixel-comparison.png",
+  "structure": {
+    "path": "D:\\ALTERA\u00c7\u00d5ES DE MODS\\mine magic\\aetherfall-whimscape-companion\\generated\\armor-pixel\\electromancer-final.png",
+    "sha256": "ff17d0c0e6819182b619fcfdc3aa1cc4ac0f7054c26d201f2f82f83e07a3ea9b",
+    "missingVisiblePixels": 0,
+    "addedVisiblePixels": 0,
+    "filledProtectedHeadPixels": [],
+    "filledProtectedHeadPixelCount": 0
+  },
+  "styleAssessment": "Much closer to approved Pyromancer and Whimscape diamond reference: flat areas, discrete stepped highlights, violet shadows, restrained copper accents. User artistic approval remains separate.",
+  "bootOverlap": {
+    "sourceBounds": {
+      "armorLeftBoot": [
+        [
+          -4.8,
+          -0.8,
+          -2.8
+        ],
+        [
+          0.8,
+          12.8,
+          2.8
+        ]
+      ],
+      "armorRightBoot": [
+        [
+          -0.8,
+          -0.8,
+          -2.8
+        ],
+        [
+          4.8,
+          12.8,
+          2.8
+        ]
+      ]
+    },
+    "overlapX": [
+      -0.8,
+      0.8
+    ],
+    "width": 1.6,
+    "frontPlaneZ": -2.8,
+    "backPlaneZ": 2.8,
+    "explanation": "Native static boot cubes overlap with coplanar front/back surfaces. Numerical depth ties in software renderer create the stipple. Present with original atlas; not generated PNG noise.",
+    "geometryChangedOnDisk": false,
+    "gameParityProven": false
+  },
+  "runtimeTest": false
+}

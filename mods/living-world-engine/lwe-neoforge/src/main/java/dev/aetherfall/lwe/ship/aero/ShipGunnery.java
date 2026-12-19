@@ -48,12 +48,22 @@ final class ShipGunnery {
         Vec3 shipVel = AeroShips.velocity(body).scale(1 / 20.0);
 
         Vec3 aim = null;
-        String what;
+        String what = null;
         if (ship.fireAt != null && now < ship.fireUntil) {
             aim = solve(muzzle, ship.fireAt, forward);
             what = "o ponto pedido";
         } else {
             ship.fireAt = null;
+            // Inimigo numa nave: mira a nave (balão, correntes, motor, casco), não as pessoas. De longe, já atira.
+            Vec3 hull = shipAim(level, ship, muzzle, forward, shipVel);
+            if (hull != null) {
+                aim = hull;
+                what = ship.aimWhat;
+            } else {
+                what = null;
+            }
+        }
+        if (aim == null && (ship.fireAt == null || now >= ship.fireUntil)) {
             // Primeiro o inimigo que o vigia apontou, se estiver no arco deste canhão; se não, outro à vista.
             LivingEntity t = null;
             int range = LweConfig.CANNON_RANGE.get();
@@ -62,13 +72,19 @@ final class ShipGunnery {
                     && solve(muzzle, a.position().add(0, a.getBbHeight() * 0.5, 0), forward) != null) t = a;
             if (t == null) t = pickTarget(level, ship, gunner, muzzle, forward);
             if (t == null) return;
+            // Bala de canhão em gente: só perto, ou em quem está numa nave. Ninguém gasta canhão num vulto no chão.
+            if (t.distanceToSqr(muzzle) > 35 * 35 && ShipTactics.shipOf(level, t) == null) return;
             // Mira adiantada: onde o alvo vai estar quando a bala chegar.
             double flight = muzzle.distanceTo(t.position()) / SPEED;
-            Vec3 lead = t.position().add(0, t.getBbHeight() * 0.5, 0).add(t.getDeltaMovement().multiply(1, 0, 1).scale(flight));
+            Vec3 lead = t.position().add(0, t.getBbHeight() * 0.5, 0).add(t.getDeltaMovement().subtract(shipVel).multiply(1, 0, 1).scale(flight));
             aim = solve(muzzle, lead, forward);
             what = t.getName().getString();
+            ship.aimDist = flight * SPEED;
         }
         if (aim == null) return;
+        // Ninguém acerta sempre: a dispersão cresce com a distância (e o vento, o balanço da nave).
+        double spread = 0.012 + (ship.aimDist / 4000.0);
+        aim = aim.add(level.random.triangle(0, spread), level.random.triangle(0, spread), level.random.triangle(0, spread)).normalize();
 
         Cannonball ball = new Cannonball(level, gunner);
         AeroShips.body(level, ship).ifPresent(b -> ball.setOwnShip(b.getUniqueId()));
@@ -85,6 +101,56 @@ final class ShipGunnery {
         level.sendParticles(ParticleTypes.FLAME, muzzle.x, muzzle.y, muzzle.z, 4, 0.05, 0.05, 0.05, 0.02);
         ship.combat = gunner.getName().getString() + " disparou em " + what + " (" + ship.ammo + " balas)";
         LivingWorld.LOG.debug("Living World: nave {} disparou em {}", ship.id, what);
+    }
+
+    /**
+     * Mira na nave inimiga: sorteia uma parte dela (balão, correntes e cordas que seguram o balão, motor, hélice e
+     * queimador, casco) que esteja no arco deste canhão e no alcance, com a mira adiantada pela velocidade da nave.
+     * Cada artilheiro tem a preferência dele a cada tiro; quebrar corrente ou motor muda a luta.
+     */
+    @Nullable
+    private static Vec3 shipAim(ServerLevel level, AeroShip ship, Vec3 muzzle, Vec3 forward, Vec3 myVel) {
+        if (ship.alarmTarget == null) return null;
+        var e = level.getEntity(ship.alarmTarget);
+        if (e == null) return null;
+        AeroShip foe = ShipTactics.shipOf(level, e);
+        if (foe == null || foe.designPos.isEmpty()) return null;
+        var fb = AeroShips.body(level, foe).orElse(null);
+        if (fb == null) return null;
+        var pose = fb.logicalPose();
+        Vec3 foeVel = AeroShips.velocity(fb).scale(1 / 20.0);
+        double range = LweConfig.CANNON_RANGE.get();
+        String[] parts = {"o balão", "as correntes do balão", "o motor", "o casco"};
+        int want = level.random.nextInt(100);
+        int part = want < 30 ? 0 : want < 55 ? 1 : want < 72 ? 2 : 3;
+        for (int pass = 0; pass < 2; pass++) {
+            for (int tries = 0; tries < 12; tries++) {
+                int i = level.random.nextInt(foe.designPos.size());
+                if (foe.damaged.contains(i)) continue;
+                if (pass == 0 && kind(foe, i) != part) continue;
+                net.minecraft.core.BlockPos p = foe.designPos.get(i);
+                Vec3 w = pose.transformPosition(new Vec3(p.getX() + 0.5, p.getY() + 0.5, p.getZ() + 0.5));
+                double d = w.distanceTo(muzzle);
+                if (d > range || d < 12) continue;
+                // A bala sai com a velocidade da própria nave somada: a mira desconta isso (movimento relativo).
+                Vec3 lead = w.add(foeVel.subtract(myVel).multiply(1, 0, 1).scale(d / SPEED));
+                Vec3 dir = solve(muzzle, lead, forward);
+                if (dir == null) continue;
+                ship.aimWhat = "a nave " + foe.id + " (" + parts[pass == 0 ? part : kind(foe, i)] + ")";
+                ship.aimDist = d;
+                return dir;
+            }
+        }
+        return null;
+    }
+
+    /** 0 balão, 1 correntes/cordas do balão, 2 motor/hélice/queimador, 3 casco e o resto. */
+    private static int kind(AeroShip s, int i) {
+        String n = net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(s.designState.get(i).getBlock()).getPath();
+        if (n.contains("envelope")) return 0;
+        if (n.equals("chain") || n.contains("rope")) return 1;
+        if (n.contains("engine") || n.contains("burner") || n.contains("propeller") || n.contains("gearbox") || n.contains("shaft")) return 2;
+        return 3;
     }
 
     /** Alvo: o mais perto entre as ameaças que o artilheiro reconhece, dentro do arco e com linha livre. */

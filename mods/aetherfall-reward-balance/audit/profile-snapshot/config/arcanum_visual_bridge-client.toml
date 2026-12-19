@@ -1,0 +1,32 @@
+#Enable visual replacement for supported elemental Ars projectiles, including hybrids.
+enabled = true
+#Visual size only. Never changes the hitbox or damage.
+# Default: 1.0
+# Range: 0.5 ~ 2.0
+sizeMultiplier = 1.0
+#Maximum bridge flight particles per client tick across all projectiles.
+# Default: 96
+# Range: 0 ~ 512
+trailParticlesPerTick = 96
+#Maximum bridge impact particles per client tick across all impacts.
+# Default: 160
+# Range: 0 ~ 512
+impactParticlesPerTick = 160
+#Distance at which bridge particles are emitted. Models retain normal culling.
+# Default: 64
+# Range: 8 ~ 128
+particleDistance = 64
+#Draw supported projectiles below the eyes, from the casting shoulder, converging to the original aim.
+shoulderOrigin = true
+#Brief arm extension for supported elemental projectiles. Does not delay the actual cast or add cooldown.
+castGesture = true
+
+[hurricane]
+	#Maximum new vortex particles per tick across all visible hurricanes.
+	# Default: 36
+	# Range: 0 ~ 128
+	particlesPerTick = 36
+	#Cloud density only. Changes no radius, forces, mana or hitboxes.
+	# Default: 1.0
+	# Range: 0.25 ~ 2.0
+	density = 1.0

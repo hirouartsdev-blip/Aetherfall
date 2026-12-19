@@ -37,7 +37,7 @@ import java.util.UUID;
 final class ShipLife {
     private ShipLife() {}
 
-    enum Act { RAIL, CHEST, STROLL, CHAT, SCAN, POST, FIGHT }
+    enum Act { RAIL, CHEST, STROLL, CHAT, SCAN, POST, FIGHT, COVER }
 
     static final class Life {
         Act act;
@@ -75,7 +75,7 @@ final class ShipLife {
         if (g == null || g.cells.isEmpty()) return false;
         disarm(b, ship.life.get(id));
         Life l = ship.life.get(id);
-        if (l == null || l.act == Act.FIGHT || l.act == Act.POST || l.arrived && now >= l.until) {
+        if (l == null || l.act == Act.FIGHT || l.act == Act.COVER || l.act == Act.POST || l.arrived && now >= l.until) {
             if (l != null) finish(level, l);
             l = choose(level, ship, g, b, id, now);
             if (l == null) return false;
@@ -164,7 +164,7 @@ final class ShipLife {
                 CivilianBody block = blocker(level, ship, b, at);
                 if (block != null) {
                     Life bl = ship.life.get(block.personaId().orElse(block.getUUID()));
-                    if (bl != null && bl != l && bl.act != Act.POST && bl.act != Act.FIGHT && (l.act == Act.POST || l.act == Act.FIGHT || bl.arrived)) {
+                    if (bl != null && bl != l && bl.act != Act.POST && bl.act != Act.FIGHT && bl.act != Act.COVER && (l.act == Act.POST || l.act == Act.FIGHT || l.act == Act.COVER || bl.arrived)) {
                         bl.arrived = true;
                         bl.until = now; // escolhe outra coisa já (e sai andando dali)
                     }
@@ -347,6 +347,20 @@ final class ShipLife {
             return;
         }
         if (g == null || g.rails.isEmpty()) return;
+        // Inimigo longe (fora do alcance da besta) ou acabou de levar um tiro: se protege. Agachado atrás do casco, do
+        // lado oposto ao inimigo, e troca de lugar correndo quando a bala cai perto. Antes ficava parado na amurada
+        // esperando o inimigo chegar a 40 blocos, de pé, levando tiro de canhão.
+        if (dev.aetherfall.lwe.magic.MageCombat.isMage(b)) {
+            mage(level, ship, g, b, id, l, enemy, now);
+            return;
+        }
+        boolean far = enemy.distanceToSqr(b) > 40 * 40;
+        boolean hit = b.hurtTime > 0;
+        if (far || hit || l != null && l.act == Act.COVER && now < l.until) {
+            cover(level, ship, g, b, id, l, enemy, hit, now);
+            return;
+        }
+        b.setShiftKeyDown(false);
         if (l == null || l.act != Act.FIGHT) {
             if (l != null) finish(level, l);
             l = new Life();
@@ -382,10 +396,99 @@ final class ShipLife {
         l.cooldown = 30 + level.random.nextInt(50); // às vezes, não sem parar
     }
 
+    /**
+     * Mago na luta: vai para a amurada do lado do inimigo e mira um tripulante da outra nave (o MageCombat lança a
+     * magia; a bordo, de até 40 blocos, e nunca através da própria nave). Longe demais, espera agachado no lugar.
+     */
+    private static void mage(ServerLevel level, AeroShip ship, ShipWalk.Grid g, CivilianBody b, UUID id, @Nullable Life l, LivingEntity enemy, long now) {
+        if (l == null || l.act != Act.FIGHT || now >= l.until) {
+            if (l != null) finish(level, l);
+            l = new Life();
+            l.act = Act.FIGHT;
+            l.until = now + 300; // troca de lado de tempos em tempos, conforme a nave vira
+            ShipWalk.Rail rail = pickRail(level, ship, g, taken(ship, id), enemy.position());
+            if (rail == null) return;
+            l.goal = rail.cell();
+            l.out = rail.out();
+            if (!plan(level, ship, g, b, l, now)) return;
+            ship.life.put(id, l);
+        }
+        if (!l.arrived) {
+            b.setTarget(null);
+            follow(level, ship, g, b, l, now);
+            return;
+        }
+        Vec3 at = ShipCrew.at(level, ship, l.goal);
+        if (at == null) return;
+        b.setDuty(at, enemy.getEyePosition());
+        b.setShiftKeyDown(false);
+        double r = dev.aetherfall.lwe.magic.MageCombat.ABOARD_RANGE;
+        b.setTarget(enemy.distanceToSqr(b) < r * r ? enemy : null);
+    }
+
+    /**
+     * Passageiro no ataque: não luta; se esconde agachado do lado do convés oposto ao inimigo e troca de abrigo quando
+     * é atingido (o mesmo abrigo da tripulação, {@link #cover}).
+     */
+    static void hide(ServerLevel level, AeroShip ship, CivilianBody b, UUID id, LivingEntity enemy, long now) {
+        ShipWalk.Grid g = ShipWalk.grid(level, ship, now);
+        Life l = ship.life.get(id);
+        if (g == null || g.cells.isEmpty()) {
+            b.setShiftKeyDown(true);
+            return;
+        }
+        cover(level, ship, g, b, id, l, enemy, b.hurtTime > 0, now);
+    }
+
+    /** Abrigo durante o combate: um lugar do convés do lado oposto ao inimigo, longe dos colegas; agachado. */
+    private static void cover(ServerLevel level, AeroShip ship, ShipWalk.Grid g, CivilianBody b, UUID id, @Nullable Life l, LivingEntity enemy, boolean hit, long now) {
+        boolean repick = l == null || l.act != Act.COVER || hit && l.arrived || l.arrived && now >= l.until;
+        if (repick) {
+            if (l != null) { disarm(b, l); finish(level, l); }
+            Vec3 c = ShipCrew.at(level, ship, ship.post);
+            if (c == null) return;
+            Vec3 to = enemy.position().subtract(c).multiply(1, 0, 1).normalize();
+            List<BlockPos> taken = taken(ship, id);
+            List<BlockPos> cand = new ArrayList<>(g.cells);
+            BlockPos old = l != null ? l.goal : null;
+            cand.removeIf(p -> {
+                for (BlockPos t : taken) if (t.distSqr(p) < 2.1) return true;
+                return p.equals(old);
+            });
+            if (cand.isEmpty()) return;
+            java.util.Map<BlockPos, Double> score = new java.util.HashMap<>();
+            for (BlockPos p : cand) {
+                Vec3 w = ShipCrew.at(level, ship, p);
+                score.put(p, w == null ? 0 : w.subtract(c).multiply(1, 0, 1).dot(to));
+            }
+            cand.sort(java.util.Comparator.comparingDouble(score::get));
+            BlockPos pick = cand.get(level.random.nextInt(Math.min(4, cand.size())));
+            Life n = new Life();
+            n.act = Act.COVER;
+            n.goal = pick;
+            n.until = now + 120 + level.random.nextInt(160); // de tempos em tempos troca de abrigo
+            if (!plan(level, ship, g, b, n, now)) return;
+            if (hit) dev.aetherfall.lwe.LivingWorld.LOG.info("Living World: nave {}: {} foi atingido e corre para outro abrigo", ship.id, b.getName().getString());
+            ship.life.put(id, n);
+            l = n;
+            b.setShiftKeyDown(false);
+        }
+        if (!l.arrived) {
+            follow(level, ship, g, b, l, now);
+            return;
+        }
+        Vec3 at = ShipCrew.at(level, ship, l.goal);
+        if (at == null) return;
+        b.setDuty(at, enemy.getEyePosition());
+        b.setShiftKeyDown(true);
+    }
+
     /** Fim do alerta: guarda a besta. */
     static void calm(AeroShip ship, CivilianBody b, UUID id) {
         Life l = ship.life.get(id);
-        if (l != null && (l.act == Act.FIGHT || l.act == Act.POST && l.goal != null && l.goal.equals(ship.crankPost))) {
+        if (dev.aetherfall.lwe.magic.MageCombat.isMage(b) && b.getTarget() != null) b.setTarget(null);
+        b.setShiftKeyDown(false);
+        if (l != null && (l.act == Act.FIGHT || l.act == Act.COVER || l.act == Act.POST && l.goal != null && l.goal.equals(ship.crankPost))) {
             disarm(b, l);
             ship.life.remove(id);
         }

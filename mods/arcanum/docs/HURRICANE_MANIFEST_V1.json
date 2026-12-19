@@ -1,0 +1,110 @@
+{
+  "status": "FROZEN_FOR_INTEGRATION",
+  "sourceCommit": "ce1cd077e07b1ee54fdfed6baa0b8cfdcff12cd2",
+  "baselineCommit": "6458b139bc6f42f38429e0ea97eb884bc06ac0e4",
+  "productionFileCount": 17,
+  "copyPayloadFileCount": 13,
+  "ownedJavaFiles": 11,
+  "backendDependency": "NEXT1.2 + paid-effect1.2.1; import separately",
+  "files": [
+    {
+      "path": "HURRICANE_BACKEND_COMPILE_SNAPSHOT.json",
+      "sha256": "AAD88556BC414BCD3E26BFA57BE6B5585CB5E7529519675F7DD64F19B3D17A0B",
+      "bytes": 3045
+    },
+    {
+      "path": "HURRICANE_IRON_HANDOFF.json",
+      "sha256": "0C5C2829D5856503E6896139B5B7DA9D934E8A62FC2C55AF97E91BD2D73A81FE",
+      "bytes": 11513
+    },
+    {
+      "path": "HURRICANE_PAID_PHASE_COMPILE_SNAPSHOT.json",
+      "sha256": "CF17F70E0328E7B4C85C1E5F955C0C7D3A867491C3B27C47B7652E8E5F083207",
+      "bytes": 596
+    },
+    {
+      "path": "hurricane.patch",
+      "sha256": "EBC89F3111FEF93C7E20492126A639B2BB17832D9A81B7CCB27812B4B0EBCA64",
+      "bytes": 76433
+    },
+    {
+      "path": "INTEGRATION.txt",
+      "sha256": "1DCCFFAEC524B7B0DCF7A1256F8B863FCD08316D9811C15F274D26272365FFB3",
+      "bytes": 2079
+    },
+    {
+      "path": "registrations-and-lang.patch",
+      "sha256": "2F81A7F54266FD0F2D274F92E88550CBD71700C82039D5714643E569CEB09CE1",
+      "bytes": 4567
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/hurricane/client/HurricaneFieldRenderer.java",
+      "sha256": "887383130F550422520CA50821B9CE3BEFF29C02DC2DCE128800B8D034057BDA",
+      "bytes": 10181
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/hurricane/client/HurricaneVisualClient.java",
+      "sha256": "A2BF47E9DAC9556BEDE71DBB12288216A1523A11CE6FDF0C1513BA7C777FDB4C",
+      "bytes": 3968
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/hurricane/field/HurricaneFieldConfig.java",
+      "sha256": "10D022E32355B87665190082186EBF9C0B85B5B13FB39D260CC42B1884C55333",
+      "bytes": 2980
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/hurricane/field/HurricaneFieldEntity.java",
+      "sha256": "8F9FA36F8351C6FADBAA49B1FF1BEB88FE82BB2C0079EEC880C508ACA9B3297E",
+      "bytes": 21199
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/hurricane/field/HurricaneFieldRuntime.java",
+      "sha256": "C883F7FB50BBA0F4EC6A98D071CF80E42D8195817CDA4C937867480F51D212B1",
+      "bytes": 2697
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/hurricane/field/HurricaneFireAbsorption.java",
+      "sha256": "7C4B40742253749E378BD94951E341B4CCFCED1A97E063EEC59B3903BD5C189E",
+      "bytes": 3951
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/hurricane/field/HurricaneFlow.java",
+      "sha256": "413A0F89DC4A1D12B88CB299AE81100217DF53F4747E94D4076640E32228DEC7",
+      "bytes": 3052
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/hurricane/HurricaneCastController.java",
+      "sha256": "A3AA8B97C662A31B82DCFC82CC33C18E72FED3BB43958280FFF92F6406F4830F",
+      "bytes": 3219
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/hurricane/HurricaneCommands.java",
+      "sha256": "99782244B341E5C6F24F348CD09E3548F9B40199F78F87A741FDD2C2A1058B8E",
+      "bytes": 2421
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/hurricane/HurricaneRegistry.java",
+      "sha256": "17659978A07EF654A284F2B8CB8EBA136C1C6E25E42A656575E76D5CC3477A57",
+      "bytes": 2421
+    },
+    {
+      "path": "src/main/java/dev/arcanum/irons/hurricane/HurricaneSpell.java",
+      "sha256": "3A5B128C447FB3FA984BF5A0D583B4AC7ADA4710D0BDDCACA734585449EBD44A",
+      "bytes": 9147
+    },
+    {
+      "path": "src/main/resources/assets/arcanum/textures/gui/spell_icons/fire_hurricane.png",
+      "sha256": "96722B1AD28A99123755534400C7B61B0E4E02B6D498A8F9AE31AD3294DE77E8",
+      "bytes": 518
+    },
+    {
+      "path": "src/main/resources/assets/arcanum/textures/gui/spell_icons/hurricane.png",
+      "sha256": "0C45AEE58B5EEF9245A6207F75D4659876E6D880257BBF147083D4173EB3BC6B",
+      "bytes": 539
+    }
+  ],
+  "finalCompileSeconds": 13,
+  "minecraftRun": false,
+  "automatedTestsRun": false,
+  "profileModifiedByThisFront": false
+}

@@ -1,0 +1,190 @@
+Classfile jar:file:///D:/ALTERAÇÕES%20DE%20MODS/mine%20magic/aetherfall-animation-compat/staging/emf_compat_core_neoforge_1.21.1_2.3.2.jar!/strm/emfcompat/core/mixin/EMFAnimationPauseHandlerMixin.class
+  Last modified 1 de fev. de 1980; size 2319 bytes
+  SHA-256 checksum c66e150468618582194c568160dcfbb46e87981e6eaca039b0106c9c1a8e6f48
+  Compiled from "EMFAnimationPauseHandlerMixin.java"
+public class strm.emfcompat.core.mixin.EMFAnimationPauseHandlerMixin
+  minor version: 0
+  major version: 65
+  flags: (0x0021) ACC_PUBLIC, ACC_SUPER
+  this_class: #47                         // strm/emfcompat/core/mixin/EMFAnimationPauseHandlerMixin
+  super_class: #2                         // java/lang/Object
+  interfaces: 0, fields: 0, methods: 2, attributes: 2
+Constant pool:
+   #1 = Methodref          #2.#3          // java/lang/Object."<init>":()V
+   #2 = Class              #4             // java/lang/Object
+   #3 = NameAndType        #5:#6          // "<init>":()V
+   #4 = Utf8               java/lang/Object
+   #5 = Utf8               <init>
+   #6 = Utf8               ()V
+   #7 = Methodref          #8.#9          // org/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable.getReturnValueZ:()Z
+   #8 = Class              #10            // org/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable
+   #9 = NameAndType        #11:#12        // getReturnValueZ:()Z
+  #10 = Utf8               org/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable
+  #11 = Utf8               getReturnValueZ
+  #12 = Utf8               ()Z
+  #13 = InterfaceMethodref #14.#15        // traben/entity_model_features/models/animation/state/EMFEntityRenderState.uuid:()Ljava/util/UUID;
+  #14 = Class              #16            // traben/entity_model_features/models/animation/state/EMFEntityRenderState
+  #15 = NameAndType        #17:#18        // uuid:()Ljava/util/UUID;
+  #16 = Utf8               traben/entity_model_features/models/animation/state/EMFEntityRenderState
+  #17 = Utf8               uuid
+  #18 = Utf8               ()Ljava/util/UUID;
+  #19 = Fieldref           #20.#21        // traben/entity_model_features/utils/EMFAnimationPauseHandler.entitiesPaused:Ljava/util/Set;
+  #20 = Class              #22            // traben/entity_model_features/utils/EMFAnimationPauseHandler
+  #21 = NameAndType        #23:#24        // entitiesPaused:Ljava/util/Set;
+  #22 = Utf8               traben/entity_model_features/utils/EMFAnimationPauseHandler
+  #23 = Utf8               entitiesPaused
+  #24 = Utf8               Ljava/util/Set;
+  #25 = InterfaceMethodref #26.#27        // java/util/Set.contains:(Ljava/lang/Object;)Z
+  #26 = Class              #28            // java/util/Set
+  #27 = NameAndType        #29:#30        // contains:(Ljava/lang/Object;)Z
+  #28 = Utf8               java/util/Set
+  #29 = Utf8               contains
+  #30 = Utf8               (Ljava/lang/Object;)Z
+  #31 = Methodref          #32.#33        // strm/emfcompat/core/PauseOverride.shouldLiftPause:(Ljava/util/UUID;)Z
+  #32 = Class              #34            // strm/emfcompat/core/PauseOverride
+  #33 = NameAndType        #35:#36        // shouldLiftPause:(Ljava/util/UUID;)Z
+  #34 = Utf8               strm/emfcompat/core/PauseOverride
+  #35 = Utf8               shouldLiftPause
+  #36 = Utf8               (Ljava/util/UUID;)Z
+  #37 = Methodref          #38.#39        // java/lang/Boolean.valueOf:(Z)Ljava/lang/Boolean;
+  #38 = Class              #40            // java/lang/Boolean
+  #39 = NameAndType        #41:#42        // valueOf:(Z)Ljava/lang/Boolean;
+  #40 = Utf8               java/lang/Boolean
+  #41 = Utf8               valueOf
+  #42 = Utf8               (Z)Ljava/lang/Boolean;
+  #43 = Methodref          #8.#44         // org/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable.setReturnValue:(Ljava/lang/Object;)V
+  #44 = NameAndType        #45:#46        // setReturnValue:(Ljava/lang/Object;)V
+  #45 = Utf8               setReturnValue
+  #46 = Utf8               (Ljava/lang/Object;)V
+  #47 = Class              #48            // strm/emfcompat/core/mixin/EMFAnimationPauseHandlerMixin
+  #48 = Utf8               strm/emfcompat/core/mixin/EMFAnimationPauseHandlerMixin
+  #49 = Utf8               Code
+  #50 = Utf8               LineNumberTable
+  #51 = Utf8               LocalVariableTable
+  #52 = Utf8               this
+  #53 = Utf8               Lstrm/emfcompat/core/mixin/EMFAnimationPauseHandlerMixin;
+  #54 = Utf8               emfcompat$liftPauseWhileAnAddonHoldsAPose
+  #55 = Utf8               (Ltraben/entity_model_features/models/animation/state/EMFEntityRenderState;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable;)V
+  #56 = Utf8               state
+  #57 = Utf8               Ltraben/entity_model_features/models/animation/state/EMFEntityRenderState;
+  #58 = Utf8               cir
+  #59 = Utf8               Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable;
+  #60 = Utf8               Ljava/util/UUID;
+  #61 = Utf8               LocalVariableTypeTable
+  #62 = Utf8               Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable<Ljava/lang/Boolean;>;
+  #63 = Utf8               StackMapTable
+  #64 = Class              #65            // java/util/UUID
+  #65 = Utf8               java/util/UUID
+  #66 = Utf8               Signature
+  #67 = Utf8               (Ltraben/entity_model_features/models/animation/state/EMFEntityRenderState;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable<Ljava/lang/Boolean;>;)V
+  #68 = Utf8               RuntimeVisibleAnnotations
+  #69 = Utf8               Lorg/spongepowered/asm/mixin/injection/Inject;
+  #70 = Utf8               method
+  #71 = Utf8               shouldAnimationsPause
+  #72 = Utf8               at
+  #73 = Utf8               Lorg/spongepowered/asm/mixin/injection/At;
+  #74 = Utf8               value
+  #75 = Utf8               RETURN
+  #76 = Utf8               cancellable
+  #77 = Integer            1
+  #78 = Utf8               remap
+  #79 = Integer            0
+  #80 = Utf8               SourceFile
+  #81 = Utf8               EMFAnimationPauseHandlerMixin.java
+  #82 = Utf8               RuntimeInvisibleAnnotations
+  #83 = Utf8               Lorg/spongepowered/asm/mixin/Mixin;
+  #84 = Utf8               Ltraben/entity_model_features/utils/EMFAnimationPauseHandler;
+{
+  public strm.emfcompat.core.mixin.EMFAnimationPauseHandlerMixin();
+    descriptor: ()V
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=1, locals=1, args_size=1
+         0: aload_0
+         1: invokespecial #1                  // Method java/lang/Object."<init>":()V
+         4: return
+      LineNumberTable:
+        line 31: 0
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0       5     0  this   Lstrm/emfcompat/core/mixin/EMFAnimationPauseHandlerMixin;
+
+  private static void emfcompat$liftPauseWhileAnAddonHoldsAPose(traben.entity_model_features.models.animation.state.EMFEntityRenderState, org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable<java.lang.Boolean>);
+    descriptor: (Ltraben/entity_model_features/models/animation/state/EMFEntityRenderState;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable;)V
+    flags: (0x000a) ACC_PRIVATE, ACC_STATIC
+    Code:
+      stack=2, locals=3, args_size=2
+         0: aload_1
+         1: invokevirtual #7                  // Method org/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable.getReturnValueZ:()Z
+         4: ifne          8
+         7: return
+         8: aload_0
+         9: ifnonnull     13
+        12: return
+        13: aload_0
+        14: invokeinterface #13,  1           // InterfaceMethod traben/entity_model_features/models/animation/state/EMFEntityRenderState.uuid:()Ljava/util/UUID;
+        19: astore_2
+        20: aload_2
+        21: ifnonnull     25
+        24: return
+        25: getstatic     #19                 // Field traben/entity_model_features/utils/EMFAnimationPauseHandler.entitiesPaused:Ljava/util/Set;
+        28: aload_2
+        29: invokeinterface #25,  2           // InterfaceMethod java/util/Set.contains:(Ljava/lang/Object;)Z
+        34: ifeq          38
+        37: return
+        38: aload_2
+        39: invokestatic  #31                 // Method strm/emfcompat/core/PauseOverride.shouldLiftPause:(Ljava/util/UUID;)Z
+        42: ifeq          53
+        45: aload_1
+        46: iconst_0
+        47: invokestatic  #37                 // Method java/lang/Boolean.valueOf:(Z)Ljava/lang/Boolean;
+        50: invokevirtual #43                 // Method org/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable.setReturnValue:(Ljava/lang/Object;)V
+        53: return
+      LineNumberTable:
+        line 36: 0
+        line 37: 7
+        line 39: 8
+        line 40: 12
+        line 42: 13
+        line 43: 20
+        line 44: 24
+        line 48: 25
+        line 49: 37
+        line 51: 38
+        line 52: 45
+        line 54: 53
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      54     0 state   Ltraben/entity_model_features/models/animation/state/EMFEntityRenderState;
+            0      54     1   cir   Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable;
+           20      34     2  uuid   Ljava/util/UUID;
+      LocalVariableTypeTable:
+        Start  Length  Slot  Name   Signature
+            0      54     1   cir   Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable<Ljava/lang/Boolean;>;
+      StackMapTable: number_of_entries = 5
+        frame_type = 8 /* same */
+        frame_type = 4 /* same */
+        frame_type = 252 /* append */
+          offset_delta = 11
+          locals = [ class java/util/UUID ]
+        frame_type = 12 /* same */
+        frame_type = 14 /* same */
+    Signature: #67                          // (Ltraben/entity_model_features/models/animation/state/EMFEntityRenderState;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable<Ljava/lang/Boolean;>;)V
+    RuntimeVisibleAnnotations:
+      0: #69(#70=[s#71],#72=[@#73(#74=s#75)],#76=Z#77,#78=Z#79)
+        org.spongepowered.asm.mixin.injection.Inject(
+          method=["shouldAnimationsPause"]
+          at=[@org.spongepowered.asm.mixin.injection.At(
+            value="RETURN"
+          )]
+          cancellable=true
+          remap=false
+        )
+}
+SourceFile: "EMFAnimationPauseHandlerMixin.java"
+RuntimeInvisibleAnnotations:
+  0: #83(#74=[c#84],#78=Z#79)
+    org.spongepowered.asm.mixin.Mixin(
+      value=[class Ltraben/entity_model_features/utils/EMFAnimationPauseHandler;]
+      remap=false
+    )

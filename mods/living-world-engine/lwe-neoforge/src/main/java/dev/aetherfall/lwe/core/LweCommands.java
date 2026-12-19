@@ -53,8 +53,29 @@ public final class LweCommands {
 
     public static void register(CommandDispatcher<CommandSourceStack> d) {
         d.register(Commands.literal("lwe").requires(s -> s.hasPermission(2))
+                .then(Commands.literal("testplayer").requires(s -> s.hasPermission(4) && LweConfig.DEBUG_TEST_PLAYERS.get())
+                        .then(Commands.literal("add").then(Commands.argument("name", com.mojang.brigadier.arguments.StringArgumentType.word())
+                                .executes(c -> {
+                                    String n = com.mojang.brigadier.arguments.StringArgumentType.getString(c, "name");
+                                    TestPlayers.add(c.getSource().getServer(), c.getSource().getLevel(), n, c.getSource().getPosition());
+                                    c.getSource().sendSuccess(() -> Component.literal("Jogador de teste " + n + " entrou"), true);
+                                    return 1;
+                                })))
+                        .then(Commands.literal("remove").then(Commands.argument("name", com.mojang.brigadier.arguments.StringArgumentType.word())
+                                .executes(c -> {
+                                    String n = com.mojang.brigadier.arguments.StringArgumentType.getString(c, "name");
+                                    boolean ok = TestPlayers.remove(c.getSource().getServer(), n).isPresent();
+                                    c.getSource().sendSuccess(() -> Component.literal(ok ? n + " saiu" : "Não há " + n), true);
+                                    return ok ? 1 : 0;
+                                }))))
                 .then(Commands.literal("diag").executes(LweCommands::diag)
-                        .then(Commands.literal("reset").executes(LweCommands::diagReset)))
+                        .then(Commands.literal("reset").executes(LweCommands::diagReset))
+                        .then(Commands.literal("idle").executes(LweCommands::diagIdle)
+                                .then(Commands.literal("reset").executes(c -> {
+                                    dev.aetherfall.lwe.life.IdleWatch.reset();
+                                    c.getSource().sendSuccess(() -> Component.literal("Contagem de ociosos zerada"), true);
+                                    return 1;
+                                }))))
                 .then(Commands.literal("defs").executes(LweCommands::defs))
                 .then(Commands.literal("spawn")
                         .then(Commands.argument("species", ResourceLocationArgument.id())
@@ -91,6 +112,10 @@ public final class LweCommands {
                                         .suggests((c, b) -> SharedSuggestionProvider.suggestResource(
                                                 LweServer.foundingDefinitions().stream().map(fd -> DimensionKeys.rl(fd.faction())), b))
                                         .executes(c -> foundHere(c, ResourceLocationArgument.getId(c, "faction")))))
+                        .then(Commands.literal("near").then(Commands.argument("faction", ResourceLocationArgument.id())
+                                .suggests((c, b) -> SharedSuggestionProvider.suggestResource(
+                                        LweServer.foundingDefinitions().stream().map(fd -> DimensionKeys.rl(fd.faction())), b))
+                                .executes(c -> foundNear(c, ResourceLocationArgument.getId(c, "faction")))))
                         .then(Commands.literal("now").executes(LweCommands::foundNow)))
                 .then(Commands.literal("settlement")
                         .then(Commands.literal("create")
@@ -125,6 +150,16 @@ public final class LweCommands {
                                         .suggests((c, b) -> SharedSuggestionProvider.suggestResource(BuiltInRegistries.ITEM.keySet(), b))
                                         .then(Commands.argument("amount", IntegerArgumentType.integer(-100_000, 100_000))
                                                 .executes(LweCommands::settlementStock)))))
+                .then(Commands.literal("wall")
+                        .then(Commands.literal("start").executes(LweCommands::wallStart))
+                        .then(Commands.literal("finish").executes(LweCommands::wallFinish))
+                        .then(Commands.literal("clear").executes(LweCommands::wallClear))
+                        .then(Commands.literal("preview")
+                                .then(Commands.argument("style", StringArgumentType.word())
+                                        .suggests((c, b) -> SharedSuggestionProvider.suggest(java.util.Arrays.stream(
+                                                dev.aetherfall.lwe.build.wall.WallDesign.Style.values()).map(v -> v.name().toLowerCase(java.util.Locale.ROOT)), b))
+                                        .executes(LweCommands::wallPreview)
+                                        .then(Commands.literal("village").executes(LweCommands::wallPreviewVillage)))))
                 .then(Commands.literal("building")
                         .then(Commands.literal("list").executes(LweCommands::buildingList))
                         .then(Commands.literal("plan")
@@ -192,6 +227,12 @@ public final class LweCommands {
                     j.name(), j.calls(), j.avgMicros(), j.maxNanos() / 1e3, j.totalNanos() / 1e6, j.deferrals(), j.failures(),
                     j.lastError() == null ? "" : " (" + j.lastError() + ")")));
         }
+        return 1;
+    }
+
+    /** Moradores parados sem motivo ou na água (item 1.6). */
+    private static int diagIdle(CommandContext<CommandSourceStack> c) {
+        for (String line : dev.aetherfall.lwe.life.IdleWatch.report()) c.getSource().sendSystemMessage(Component.literal(line));
         return 1;
     }
 
@@ -481,6 +522,11 @@ public final class LweCommands {
                     + (s.tier().ordinal() < dev.aetherfall.lwe.sim.settlement.SettlementTier.HAMLET.ordinal() ? " (só visita a partir de Aldeia)" : "")));
         }
         src.sendSystemMessage(Component.literal("Próxima obra: " + sim.nextBuildingStatus(s)));
+        sim.communities().wall(s.id()).ifPresentOrElse(
+                w -> LweServer.get().flatMap(LweServer::walls).ifPresent(b -> src.sendSystemMessage(Component.literal(b.status(src.getLevel(), s, w)))),
+                () -> src.sendSystemMessage(Component.literal(String.format(java.util.Locale.ROOT, "Muralha: ainda não (perigo %.2f; falta %s)",
+                        sim.walls().threat(s, src.getLevel().getGameTime()), sim.walls().missing(s)))));
+        src.sendSystemMessage(Component.literal("Vida: " + String.join(" · ", sim.life().describe(s, src.getLevel().getGameTime()))));
         for (var b : s.buildings()) {
             src.sendSystemMessage(Component.literal(String.format(Locale.ROOT, "Obra %s · %s · %d/%d no papel · %d no mundo · lote %d, %s, %d%s",
                     b.plan().path(), b.stage().name().toLowerCase(Locale.ROOT), b.done(), b.steps(), b.placed(), b.x(),
@@ -649,6 +695,113 @@ public final class LweCommands {
     }
 
     /** Tenta fundar um povoado exatamente aqui, com as mesmas regras do surgimento natural (menos a distância do jogador). */
+    /** Monta na hora uma muralha de amostra (25×25) em volta de onde o comando roda, para ver o desenho. */
+    private static int wallPreview(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
+        String name = StringArgumentType.getString(c, "style").toUpperCase(java.util.Locale.ROOT);
+        dev.aetherfall.lwe.build.wall.WallDesign.Style style;
+        try { style = dev.aetherfall.lwe.build.wall.WallDesign.Style.valueOf(name); }
+        catch (IllegalArgumentException e) { throw new SimpleCommandExceptionType(Component.literal("Estilo desconhecido: " + name)).create(); }
+        BlockPos at = BlockPos.containing(c.getSource().getPosition());
+        var plan = dev.aetherfall.lwe.build.wall.WallPreview.build(c.getSource().getLevel(), at, style, 12, net.minecraft.core.Direction.SOUTH);
+        var mats = dev.aetherfall.lwe.build.wall.WallDesign.materials(plan);
+        c.getSource().sendSuccess(() -> Component.literal("Muralha " + name + " em " + at.toShortString() + ": " + plan.pieces().size() + " blocos, "
+                + plan.firingSpots().size() + " lugares de tiro, " + plan.stairs().size() + " escadas, " + plan.towerTops().size() + " torres, "
+                + plan.gates().size() + " portão · " + mats), true);
+        return 1;
+    }
+
+    /** A vila onde você está começa a muralha agora (sem esperar o sorteio nem as 5 construções). */
+    private static int wallStart(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
+        WorldSim sim = sim();
+        Settlement s = settlementHere(c, sim);
+        var species = sim.dominantSpecies(s).orElseThrow(() -> new SimpleCommandExceptionType(Component.literal("Ninguém mora aqui")).create());
+        var old = sim.communities().wall(s.id());
+        var w = sim.walls().start(s, species, old.map(o -> o.generation() + 1).orElse(1),
+                old.map(dev.aetherfall.lwe.sim.settlement.WallWork::stage).orElse(s.residentList().size() >= dev.aetherfall.lwe.sim.world.WallService.PALISADE_RESIDENTS
+                        ? dev.aetherfall.lwe.sim.settlement.WallWork.Stage.PALISADE : dev.aetherfall.lwe.sim.settlement.WallWork.Stage.FENCE),
+                old.filter(o -> o.placed() > 0).map(o -> new java.util.ArrayList<>(o.loop())).orElse(new java.util.ArrayList<>()), now(c));
+        c.getSource().sendSuccess(() -> Component.literal(s.name() + " começou a muralha: " + w.loop().size() + " colunas, " + w.total() + " blocos"), true);
+        return 1;
+    }
+
+    /**
+     * Teste: tira do mundo tudo que é bloco de construção até 3 colunas da linha do muro desta vila (o muro posto, de
+     * qualquer versão do desenho) e apaga a muralha do papel. As casas ficam a 8 da linha e não são tocadas.
+     */
+    private static int wallClear(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
+        WorldSim sim = sim();
+        Settlement s = settlementHere(c, sim);
+        var w = sim.communities().wall(s.id()).orElseThrow(() -> new SimpleCommandExceptionType(Component.literal(s.name() + " não tem muralha")).create());
+        var level = c.getSource().getLevel();
+        java.util.Set<Long> cols = new java.util.HashSet<>();
+        java.util.List<Long> all = new java.util.ArrayList<>(w.loop());
+        all.addAll(w.oldLoop());
+        // Toda a área do anel (e 8 em volta), menos as construções da vila (com 2 de folga): pega restos de desenhos antigos.
+        int minX = Integer.MAX_VALUE, minZ = Integer.MAX_VALUE, maxX = Integer.MIN_VALUE, maxZ = Integer.MIN_VALUE;
+        for (long k : all) {
+            int x = dev.aetherfall.lwe.sim.settlement.WallWork.x(k), z = dev.aetherfall.lwe.sim.settlement.WallWork.z(k);
+            minX = Math.min(minX, x); maxX = Math.max(maxX, x); minZ = Math.min(minZ, z); maxZ = Math.max(maxZ, z);
+        }
+        for (int x = minX - 8; x <= maxX + 8; x++) for (int z = minZ - 8; z <= maxZ + 8; z++) {
+            boolean house = false;
+            for (var b : s.buildings()) if (b.sited() && x >= b.x() - 2 && x < b.x() + b.sizeX() + 2 && z >= b.z() - 2 && z < b.z() + b.sizeZ() + 2) { house = true; break; }
+            if (!house) cols.add(net.minecraft.core.BlockPos.asLong(x, 0, z));
+        }
+        int removed = 0;
+        var p = new net.minecraft.core.BlockPos.MutableBlockPos();
+        for (long col : cols) {
+            int x = net.minecraft.core.BlockPos.getX(col), z = net.minecraft.core.BlockPos.getZ(col);
+            if (!level.hasChunk(x >> 4, z >> 4)) continue;
+            int top = level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING, x, z) + 4;
+            for (int y = top; y > top - 30; y--) {
+                var st = level.getBlockState(p.set(x, y, z));
+                if (st.isAir() || !st.getFluidState().isEmpty() || dev.aetherfall.lwe.build.BuildPlacer.tree(st) || dev.aetherfall.lwe.build.BuildPlacer.natural(st)) continue;
+                if (!dev.aetherfall.lwe.build.wall.WallPreview.built(st) && !st.is(net.minecraft.tags.BlockTags.LOGS)) continue; // só restos de obra
+                level.setBlock(p, net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(), 2);
+                removed++;
+            }
+        }
+        sim.communities().removeWall(s.id());
+        dev.aetherfall.lwe.combat.site.DefenseSites.unregister(s.id());
+        final int r = removed;
+        c.getSource().sendSuccess(() -> Component.literal("Muralha de " + s.name() + " desmanchada: " + r + " blocos"), true);
+        return 1;
+    }
+
+    /** Termina no papel a muralha em obra da vila onde você está (os blocos aparecem aos poucos com alguém perto). */
+    private static int wallFinish(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
+        WorldSim sim = sim();
+        Settlement s = settlementHere(c, sim);
+        var w = sim.communities().wall(s.id()).orElseThrow(() -> new SimpleCommandExceptionType(Component.literal(s.name() + " não tem muralha")).create());
+        w.advance(w.total(), now(c));
+        LweServer.get().ifPresent(LweServer::markDirty);
+        dev.aetherfall.lwe.LivingWorld.LOG.info("Living World: administrador terminou a muralha de {} no papel", s.name());
+        c.getSource().sendSuccess(() -> Component.literal("Muralha de " + s.name() + " pronta no papel; os blocos aparecem aos poucos"), true);
+        return 1;
+    }
+
+    /** Muralha torta em volta das casas da vila onde o comando roda (amostra montada na hora). */
+    private static int wallPreviewVillage(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
+        String name = StringArgumentType.getString(c, "style").toUpperCase(java.util.Locale.ROOT);
+        var style = dev.aetherfall.lwe.build.wall.WallDesign.Style.valueOf(name);
+        WorldSim sim = sim();
+        Settlement s = settlementHere(c, sim);
+        // Portão virado para a vila amiga mais perto (por onde vai a estrada); sem nenhuma, para o sul.
+        double tx = 0, tz = 1, best = Double.MAX_VALUE;
+        for (Settlement o : sim.communities().settlements()) {
+            if (o == s || !o.center().dimension().equals(s.center().dimension())) continue;
+            double d = o.center().horizontalDistance(s.center());
+            if (d < best) { best = d; tx = o.center().x() - s.center().x(); tz = o.center().z() - s.center().z(); }
+        }
+        var plan = dev.aetherfall.lwe.build.wall.WallPreview.buildAround(c.getSource().getLevel(), s, style, tx, tz);
+        c.getSource().sendSuccess(() -> Component.literal("Muralha " + name + " em volta de " + s.name() + ": " + plan.pieces().size() + " blocos, "
+                + plan.firingSpots().size() + " lugares de tiro, " + plan.stairs().size() + " escadas, " + plan.towerTops().size() + " torres, "
+                + plan.gates().size() + " portão em " + plan.gates().stream().map(g -> g.center().toShortString()).toList()
+                + " · espaço reservado para " + dev.aetherfall.lwe.build.wall.WallPreview.LAST_FUTURE.getOrDefault(s.id(), java.util.List.of()).size()
+                + " construções futuras"), true);
+        return 1;
+    }
+
     private static int foundHere(CommandContext<CommandSourceStack> c, net.minecraft.resources.ResourceLocation faction) throws CommandSyntaxException {
         var founder = LweServer.get().flatMap(LweServer::founder).orElseThrow(() -> new SimpleCommandExceptionType(Component.literal("Simulação desligada")).create());
         BlockPos at = BlockPos.containing(c.getSource().getPosition());
@@ -661,6 +814,38 @@ public final class LweCommands {
                 .orElseThrow(() -> new SimpleCommandExceptionType(Component.literal("Não fundou: " + founder.lastReason())).create());
         c.getSource().sendSuccess(() -> Component.literal("Surgiu " + r.settlement().name() + " · " + dev.aetherfall.lwe.sim.settlement.Founding.describe(r.def())), true);
         return 1;
+    }
+
+    /**
+     * Procura sozinho um lugar bom (terreno plano e natural, carregado) até 96 blocos em volta e funda ali um povoado da
+     * facção. Diz o motivo mais comum quando nenhum serve. Não olha jogadores perto (é comando de administrador).
+     */
+    private static int foundNear(CommandContext<CommandSourceStack> c, net.minecraft.resources.ResourceLocation faction) throws CommandSyntaxException {
+        var founder = LweServer.get().flatMap(LweServer::founder).orElseThrow(() -> new SimpleCommandExceptionType(Component.literal("Simulação desligada")).create());
+        var defs = LweServer.foundingDefinitions().stream().filter(d -> DimensionKeys.rl(d.faction()).equals(faction)).toList();
+        if (defs.isEmpty()) throw new SimpleCommandExceptionType(Component.literal("Nenhum povoado dessa facção para fundar")).create();
+        var level = c.getSource().getLevel();
+        BlockPos origin = BlockPos.containing(c.getSource().getPosition());
+        java.util.Map<String, Integer> reasons = new java.util.HashMap<>();
+        java.util.SplittableRandom random = new java.util.SplittableRandom(origin.asLong() ^ now(c));
+        for (int i = 0; i < 48; i++) {
+            double a = random.nextDouble() * Math.PI * 2, d = random.nextDouble() * 96;
+            BlockPos col = BlockPos.containing(origin.getX() + Math.cos(a) * d, 0, origin.getZ() + Math.sin(a) * d);
+            if (!level.hasChunk(col.getX() >> 4, col.getZ() >> 4)) { reasons.merge("área não carregada", 1, Integer::sum); continue; }
+            var why = dev.aetherfall.lwe.world.Founder.terrainWhyNot(level, col);
+            if (why.isPresent()) { reasons.merge(why.get().replaceAll("Block\\{|\\}", ""), 1, Integer::sum); continue; }
+            var r = founder.tryAt(level, col, defs, now(c), true);
+            if (r.isPresent()) {
+                c.getSource().sendSuccess(() -> Component.literal("Surgiu " + r.get().settlement().name() + " em " + col.toShortString()
+                        + " · " + dev.aetherfall.lwe.sim.settlement.Founding.describe(r.get().def())), true);
+                return 1;
+            }
+            reasons.merge(founder.lastReason().replaceAll(":.*", ""), 1, Integer::sum);
+        }
+        String top = reasons.entrySet().stream().sorted(java.util.Map.Entry.<String, Integer>comparingByValue().reversed())
+                .limit(3).map(e -> e.getKey() + " (" + e.getValue() + "×)").collect(java.util.stream.Collectors.joining(", "));
+        c.getSource().sendFailure(Component.literal("Nenhum lugar serviu em 48 tentativas: " + top));
+        return 0;
     }
 
     /** Uma rodada do surgimento natural agora, perto de um jogador qualquer. */

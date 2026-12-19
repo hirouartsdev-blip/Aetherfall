@@ -1,0 +1,312 @@
+{
+  "resources": [
+    {
+      "title": "Validator Status",
+      "description": "No validation problems",
+      "uri": "validator://status",
+      "name": "Validation Status",
+      "mimeType": "application/json"
+    },
+    {
+      "title": "Validator Checks",
+      "description": "Triggers: update_selection",
+      "uri": "validator://checks/cube_size_limit",
+      "name": "cube_size_limit",
+      "mimeType": "application/json"
+    },
+    {
+      "title": "Validator Checks",
+      "description": "Triggers: update_selection",
+      "uri": "validator://checks/box_uv",
+      "name": "box_uv",
+      "mimeType": "application/json"
+    },
+    {
+      "title": "Validator Checks",
+      "description": "Triggers: add_texture, change_texture_path",
+      "uri": "validator://checks/texture_names",
+      "name": "texture_names",
+      "mimeType": "application/json"
+    },
+    {
+      "title": "Validator Checks",
+      "description": "Triggers: update_keyframe_selection",
+      "uri": "validator://checks/catmullrom_keyframes",
+      "name": "catmullrom_keyframes",
+      "mimeType": "application/json"
+    },
+    {
+      "title": "Validator Checks",
+      "description": "Triggers: update_selection",
+      "uri": "validator://checks/zero_wide_uv_faces",
+      "name": "zero_wide_uv_faces",
+      "mimeType": "application/json"
+    },
+    {
+      "title": "Validator Checks",
+      "description": "Triggers: select_animation",
+      "uri": "validator://checks/unused_animators",
+      "name": "unused_animators",
+      "mimeType": "application/json"
+    },
+    {
+      "title": "Validator Checks",
+      "description": "Triggers: update_keyframe_selection, edit_animation_properties",
+      "uri": "validator://checks/molang_syntax",
+      "name": "molang_syntax",
+      "mimeType": "application/json"
+    },
+    {
+      "title": "Validator Checks",
+      "description": "Triggers: finished_edit, undo, redo",
+      "uri": "validator://checks/generated_item_model_elements",
+      "name": "generated_item_model_elements",
+      "mimeType": "application/json"
+    },
+    {
+      "title": "Validator Checks",
+      "description": "Triggers: update_selection",
+      "uri": "validator://checks/bedrock_binding",
+      "name": "bedrock_binding",
+      "mimeType": "application/json"
+    },
+    {
+      "title": "Validator Checks",
+      "description": "Triggers: update_selection",
+      "uri": "validator://checks/hytale_node_count",
+      "name": "hytale_node_count",
+      "mimeType": "application/json"
+    },
+    {
+      "title": "Validator Checks",
+      "description": "Triggers: update_selection",
+      "uri": "validator://checks/hytale_uv_size",
+      "name": "hytale_uv_size",
+      "mimeType": "application/json"
+    },
+    {
+      "title": "Validator Warnings",
+      "description": "No warnings",
+      "uri": "validator://warnings",
+      "name": "Validation Warnings",
+      "mimeType": "application/json"
+    },
+    {
+      "title": "Validator Errors",
+      "description": "No errors",
+      "uri": "validator://errors",
+      "name": "Validation Errors",
+      "mimeType": "application/json"
+    },
+    {
+      "title": "06_Martelo project file",
+      "description": "Live Blockbench project file, including unsaved edits and embedded textures. Readable while this project is active; select it again if unavailable.",
+      "uri": "blockbench://project/47517e46-cb14-dbc2-5b83-66a541bfa61a.bbmodel",
+      "name": "06_Martelo.bbmodel",
+      "mimeType": "application/json"
+    },
+    {
+      "title": "Blockbench Projects",
+      "description": "Generic Model project (unsaved)",
+      "uri": "projects://01-espada-uma-mao",
+      "name": "01_Espada_uma_mao",
+      "mimeType": "application/json"
+    },
+    {
+      "title": "Blockbench Projects",
+      "description": "Generic Model project",
+      "uri": "projects://03-espada-grande",
+      "name": "03_Espada_grande",
+      "mimeType": "application/json"
+    },
+    {
+      "title": "Blockbench Projects",
+      "description": "Generic Model project",
+      "uri": "projects://06-martelo",
+      "name": "06_Martelo",
+      "mimeType": "application/json"
+    },
+    {
+      "title": "Blockbench Nodes",
+      "description": "3D node in current project",
+      "uri": "nodes://52ecb8a2-80e1-584c-b8c7-a8ce96367c3c",
+      "name": "52ecb8a2-80e1-584c-b8c7-a8ce96367c3c",
+      "mimeType": "application/json"
+    },
+    {
+      "title": "Blockbench Nodes",
+      "description": "3D node in current project",
+      "uri": "nodes://050bdba1-9027-5fd5-a81b-5b92a3f6cb20",
+      "name": "050bdba1-9027-5fd5-a81b-5b92a3f6cb20",
+      "mimeType": "application/json"
+    },
+    {
+      "title": "Blockbench Nodes",
+      "description": "3D node in current project",
+      "uri": "nodes://819ab9d5-e196-5ef6-a34b-dc7fee4ad78f",
+      "name": "819ab9d5-e196-5ef6-a34b-dc7fee4ad78f",
+      "mimeType": "application/json"
+    },
+    {
+      "title": "Blockbench Nodes",
+      "description": "3D node in current project",
+      "uri": "nodes://24baa425-2345-5b2e-a52a-dee9c8765ac0",
+      "name": "24baa425-2345-5b2e-a52a-dee9c8765ac0",
+      "mimeType": "application/json"
+    },
+    {
+      "title": "Blockbench Nodes",
+      "description": "3D node in current project",
+      "uri": "nodes://055beb35-d1dc-5fea-8fce-d0d0cea48bda",
+      "name": "055beb35-d1dc-5fea-8fce-d0d0cea48bda",
+      "mimeType": "application/json"
+    },
+    {
+      "title": "Blockbench Nodes",
+      "description": "3D node in current project",
+      "uri": "nodes://475ecf48-538d-537a-aafa-2f3d646a594e",
+      "name": "475ecf48-538d-537a-aafa-2f3d646a594e",
+      "mimeType": "application/json"
+    },
+    {
+      "title": "Blockbench Nodes",
+      "description": "3D node in current project",
+      "uri": "nodes://f63a6269-2e1e-5298-95f3-c187f2b4d9b4",
+      "name": "f63a6269-2e1e-5298-95f3-c187f2b4d9b4",
+      "mimeType": "application/json"
+    },
+    {
+      "title": "Blockbench Nodes",
+      "description": "3D node in current project",
+      "uri": "nodes://ec126848-c39e-5029-9777-386e8e27445b",
+      "name": "ec126848-c39e-5029-9777-386e8e27445b",
+      "mimeType": "application/json"
+    },
+    {
+      "title": "Blockbench Nodes",
+      "description": "3D node in current project",
+      "uri": "nodes://ed7e40c9-f8dc-5073-9ee1-351b2f2863cf",
+      "name": "ed7e40c9-f8dc-5073-9ee1-351b2f2863cf",
+      "mimeType": "application/json"
+    },
+    {
+      "title": "Blockbench Nodes",
+      "description": "3D node in current project",
+      "uri": "nodes://ea82a783-32a4-534b-9260-0fc82d57bbb5",
+      "name": "ea82a783-32a4-534b-9260-0fc82d57bbb5",
+      "mimeType": "application/json"
+    },
+    {
+      "title": "Blockbench Nodes",
+      "description": "3D node in current project",
+      "uri": "nodes://59c4ce07-eefc-5162-be97-15ef92293ed5",
+      "name": "59c4ce07-eefc-5162-be97-15ef92293ed5",
+      "mimeType": "application/json"
+    },
+    {
+      "title": "Blockbench Nodes",
+      "description": "3D node in current project",
+      "uri": "nodes://2154c041-111a-5e8c-a90d-1c84b8917e9c",
+      "name": "2154c041-111a-5e8c-a90d-1c84b8917e9c",
+      "mimeType": "application/json"
+    },
+    {
+      "title": "Blockbench Nodes",
+      "description": "3D node in current project",
+      "uri": "nodes://039208e7-950a-5d67-960c-93470c2dfcfd",
+      "name": "039208e7-950a-5d67-960c-93470c2dfcfd",
+      "mimeType": "application/json"
+    },
+    {
+      "title": "Blockbench Nodes",
+      "description": "3D node in current project",
+      "uri": "nodes://dd541ab5-c23b-5db4-9f0d-fb70adf9f823",
+      "name": "dd541ab5-c23b-5db4-9f0d-fb70adf9f823",
+      "mimeType": "application/json"
+    },
+    {
+      "title": "Blockbench Nodes",
+      "description": "3D node in current project",
+      "uri": "nodes://13a3fa7e-0e30-59e5-a756-773e78b1d8fc",
+      "name": "13a3fa7e-0e30-59e5-a756-773e78b1d8fc",
+      "mimeType": "application/json"
+    },
+    {
+      "title": "Blockbench Nodes",
+      "description": "3D node in current project",
+      "uri": "nodes://c88d6628-54ca-5ee8-a1e9-68fd0f75fdd5",
+      "name": "c88d6628-54ca-5ee8-a1e9-68fd0f75fdd5",
+      "mimeType": "application/json"
+    },
+    {
+      "title": "Blockbench Nodes",
+      "description": "3D node in current project",
+      "uri": "nodes://013f77d0-4ade-5bcd-a465-544bb53d3a16",
+      "name": "013f77d0-4ade-5bcd-a465-544bb53d3a16",
+      "mimeType": "application/json"
+    },
+    {
+      "title": "Blockbench Nodes",
+      "description": "3D node in current project",
+      "uri": "nodes://11865029-e6c2-5f9b-892d-a4c0de194ab2",
+      "name": "11865029-e6c2-5f9b-892d-a4c0de194ab2",
+      "mimeType": "application/json"
+    },
+    {
+      "title": "Blockbench Nodes",
+      "description": "3D node in current project",
+      "uri": "nodes://0d818e1c-ab09-55cb-a79e-f03a6cdc8c9a",
+      "name": "0d818e1c-ab09-55cb-a79e-f03a6cdc8c9a",
+      "mimeType": "application/json"
+    },
+    {
+      "title": "Blockbench Nodes",
+      "description": "3D node in current project",
+      "uri": "nodes://f5ff595d-50d2-53aa-a244-08c931d8faa1",
+      "name": "f5ff595d-50d2-53aa-a244-08c931d8faa1",
+      "mimeType": "application/json"
+    },
+    {
+      "title": "Blockbench Nodes",
+      "description": "3D node in current project",
+      "uri": "nodes://49189e27-ee5c-5f86-b3d9-f66d76de5839",
+      "name": "49189e27-ee5c-5f86-b3d9-f66d76de5839",
+      "mimeType": "application/json"
+    },
+    {
+      "title": "Blockbench Textures",
+      "description": "Embedded texture",
+      "uri": "textures://a-skin-png",
+      "name": "A_skin.png",
+      "mimeType": "application/json"
+    },
+    {
+      "title": "Blockbench Textures",
+      "description": "Embedded texture",
+      "uri": "textures://a-diamond-greathammer-png",
+      "name": "A_diamond_greathammer.png",
+      "mimeType": "application/json"
+    },
+    {
+      "title": "Blockbench Textures",
+      "description": "Embedded texture",
+      "uri": "textures://a-greathammer-layer-png",
+      "name": "A_greathammer_layer.png",
+      "mimeType": "application/json"
+    },
+    {
+      "title": "Blockbench Textures",
+      "description": "Embedded texture",
+      "uri": "textures://b-skin-png",
+      "name": "B_skin.png",
+      "mimeType": "application/json"
+    },
+    {
+      "title": "Blockbench Textures",
+      "description": "Embedded texture",
+      "uri": "textures://b-minecraft-diamond-sword-png",
+      "name": "B_minecraft_diamond_sword.png",
+      "mimeType": "application/json"
+    }
+  ]
+}

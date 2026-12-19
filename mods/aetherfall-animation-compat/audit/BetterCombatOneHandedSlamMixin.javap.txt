@@ -1,0 +1,197 @@
+Classfile jar:file:///D:/ALTERAÇÕES%20DE%20MODS/mine%20magic/aetherfall-animation-compat/staging/emf_compat_better_combat_neoforge_1.21.1_2.1.1.jar!/strm/emfcompat/bettercombat/mixin/BetterCombatOneHandedSlamMixin.class
+  Last modified 1 de fev. de 1980; size 1818 bytes
+  SHA-256 checksum 5cac3ace4a1fb9149f7484c1ca14a0e60a92234489a3aac0562478e79df46bf7
+  Compiled from "BetterCombatOneHandedSlamMixin.java"
+public class strm.emfcompat.bettercombat.mixin.BetterCombatOneHandedSlamMixin
+  minor version: 0
+  major version: 65
+  flags: (0x0021) ACC_PUBLIC, ACC_SUPER
+  this_class: #14                         // strm/emfcompat/bettercombat/mixin/BetterCombatOneHandedSlamMixin
+  super_class: #2                         // java/lang/Object
+  interfaces: 0, fields: 4, methods: 3, attributes: 2
+Constant pool:
+   #1 = Methodref          #2.#3          // java/lang/Object."<init>":()V
+   #2 = Class              #4             // java/lang/Object
+   #3 = NameAndType        #5:#6          // "<init>":()V
+   #4 = Utf8               java/lang/Object
+   #5 = Utf8               <init>
+   #6 = Utf8               ()V
+   #7 = Methodref          #8.#9          // strm/emfcompat/bettercombat/EMFCompatBetterCombatMod.isEnabled:()Z
+   #8 = Class              #10            // strm/emfcompat/bettercombat/EMFCompatBetterCombatMod
+   #9 = NameAndType        #11:#12        // isEnabled:()Z
+  #10 = Utf8               strm/emfcompat/bettercombat/EMFCompatBetterCombatMod
+  #11 = Utf8               isEnabled
+  #12 = Utf8               ()Z
+  #13 = Fieldref           #14.#15        // strm/emfcompat/bettercombat/mixin/BetterCombatOneHandedSlamMixin.ORIGINAL_SLAM:Lnet/minecraft/resources/ResourceLocation;
+  #14 = Class              #16            // strm/emfcompat/bettercombat/mixin/BetterCombatOneHandedSlamMixin
+  #15 = NameAndType        #17:#18        // ORIGINAL_SLAM:Lnet/minecraft/resources/ResourceLocation;
+  #16 = Utf8               strm/emfcompat/bettercombat/mixin/BetterCombatOneHandedSlamMixin
+  #17 = Utf8               ORIGINAL_SLAM
+  #18 = Utf8               Lnet/minecraft/resources/ResourceLocation;
+  #19 = Methodref          #20.#21        // net/minecraft/resources/ResourceLocation.equals:(Ljava/lang/Object;)Z
+  #20 = Class              #22            // net/minecraft/resources/ResourceLocation
+  #21 = NameAndType        #23:#24        // equals:(Ljava/lang/Object;)Z
+  #22 = Utf8               net/minecraft/resources/ResourceLocation
+  #23 = Utf8               equals
+  #24 = Utf8               (Ljava/lang/Object;)Z
+  #25 = Fieldref           #14.#26        // strm/emfcompat/bettercombat/mixin/BetterCombatOneHandedSlamMixin.FIXED_SLAM:Lnet/minecraft/resources/ResourceLocation;
+  #26 = NameAndType        #27:#18        // FIXED_SLAM:Lnet/minecraft/resources/ResourceLocation;
+  #27 = Utf8               FIXED_SLAM
+  #28 = Fieldref           #14.#29        // strm/emfcompat/bettercombat/mixin/BetterCombatOneHandedSlamMixin.INSTANT_SLAM:Lnet/minecraft/resources/ResourceLocation;
+  #29 = NameAndType        #30:#18        // INSTANT_SLAM:Lnet/minecraft/resources/ResourceLocation;
+  #30 = Utf8               INSTANT_SLAM
+  #31 = Fieldref           #14.#32        // strm/emfcompat/bettercombat/mixin/BetterCombatOneHandedSlamMixin.FIXED_INSTANT_SLAM:Lnet/minecraft/resources/ResourceLocation;
+  #32 = NameAndType        #33:#18        // FIXED_INSTANT_SLAM:Lnet/minecraft/resources/ResourceLocation;
+  #33 = Utf8               FIXED_INSTANT_SLAM
+  #34 = String             #35            // bettercombat
+  #35 = Utf8               bettercombat
+  #36 = String             #37            // one_handed_slam
+  #37 = Utf8               one_handed_slam
+  #38 = Methodref          #20.#39        // net/minecraft/resources/ResourceLocation.fromNamespaceAndPath:(Ljava/lang/String;Ljava/lang/String;)Lnet/minecraft/resources/ResourceLocation;
+  #39 = NameAndType        #40:#41        // fromNamespaceAndPath:(Ljava/lang/String;Ljava/lang/String;)Lnet/minecraft/resources/ResourceLocation;
+  #40 = Utf8               fromNamespaceAndPath
+  #41 = Utf8               (Ljava/lang/String;Ljava/lang/String;)Lnet/minecraft/resources/ResourceLocation;
+  #42 = String             #43            // one_handed_slam_instant
+  #43 = Utf8               one_handed_slam_instant
+  #44 = String             #45            // one_handed_slam_fixed
+  #45 = Utf8               one_handed_slam_fixed
+  #46 = String             #47            // one_handed_slam_instant_fixed
+  #47 = Utf8               one_handed_slam_instant_fixed
+  #48 = Utf8               Code
+  #49 = Utf8               LineNumberTable
+  #50 = Utf8               LocalVariableTable
+  #51 = Utf8               this
+  #52 = Utf8               Lstrm/emfcompat/bettercombat/mixin/BetterCombatOneHandedSlamMixin;
+  #53 = Utf8               emfcompat$redirectOneHandedSlam
+  #54 = Utf8               (Lnet/minecraft/resources/ResourceLocation;)Lnet/minecraft/resources/ResourceLocation;
+  #55 = Utf8               id
+  #56 = Utf8               StackMapTable
+  #57 = Utf8               RuntimeVisibleAnnotations
+  #58 = Utf8               Lorg/spongepowered/asm/mixin/injection/ModifyVariable;
+  #59 = Utf8               method
+  #60 = Utf8               getAnimation(Lnet/minecraft/resources/ResourceLocation;)Ldev/kosmx/playerAnim/api/IPlayable;
+  #61 = Utf8               at
+  #62 = Utf8               Lorg/spongepowered/asm/mixin/injection/At;
+  #63 = Utf8               value
+  #64 = Utf8               HEAD
+  #65 = Utf8               argsOnly
+  #66 = Integer            1
+  #67 = Utf8               <clinit>
+  #68 = Utf8               SourceFile
+  #69 = Utf8               BetterCombatOneHandedSlamMixin.java
+  #70 = Utf8               RuntimeInvisibleAnnotations
+  #71 = Utf8               Lorg/spongepowered/asm/mixin/Mixin;
+  #72 = Utf8               Ldev/kosmx/playerAnim/minecraftApi/PlayerAnimationRegistry;
+{
+  private static final net.minecraft.resources.ResourceLocation ORIGINAL_SLAM;
+    descriptor: Lnet/minecraft/resources/ResourceLocation;
+    flags: (0x001a) ACC_PRIVATE, ACC_STATIC, ACC_FINAL
+
+  private static final net.minecraft.resources.ResourceLocation INSTANT_SLAM;
+    descriptor: Lnet/minecraft/resources/ResourceLocation;
+    flags: (0x001a) ACC_PRIVATE, ACC_STATIC, ACC_FINAL
+
+  private static final net.minecraft.resources.ResourceLocation FIXED_SLAM;
+    descriptor: Lnet/minecraft/resources/ResourceLocation;
+    flags: (0x001a) ACC_PRIVATE, ACC_STATIC, ACC_FINAL
+
+  private static final net.minecraft.resources.ResourceLocation FIXED_INSTANT_SLAM;
+    descriptor: Lnet/minecraft/resources/ResourceLocation;
+    flags: (0x001a) ACC_PRIVATE, ACC_STATIC, ACC_FINAL
+
+  public strm.emfcompat.bettercombat.mixin.BetterCombatOneHandedSlamMixin();
+    descriptor: ()V
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=1, locals=1, args_size=1
+         0: aload_0
+         1: invokespecial #1                  // Method java/lang/Object."<init>":()V
+         4: return
+      LineNumberTable:
+        line 20: 0
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0       5     0  this   Lstrm/emfcompat/bettercombat/mixin/BetterCombatOneHandedSlamMixin;
+
+  private static net.minecraft.resources.ResourceLocation emfcompat$redirectOneHandedSlam(net.minecraft.resources.ResourceLocation);
+    descriptor: (Lnet/minecraft/resources/ResourceLocation;)Lnet/minecraft/resources/ResourceLocation;
+    flags: (0x000a) ACC_PRIVATE, ACC_STATIC
+    Code:
+      stack=2, locals=1, args_size=1
+         0: invokestatic  #7                  // Method strm/emfcompat/bettercombat/EMFCompatBetterCombatMod.isEnabled:()Z
+         3: ifne          8
+         6: aload_0
+         7: areturn
+         8: getstatic     #13                 // Field ORIGINAL_SLAM:Lnet/minecraft/resources/ResourceLocation;
+        11: aload_0
+        12: invokevirtual #19                 // Method net/minecraft/resources/ResourceLocation.equals:(Ljava/lang/Object;)Z
+        15: ifeq          22
+        18: getstatic     #25                 // Field FIXED_SLAM:Lnet/minecraft/resources/ResourceLocation;
+        21: areturn
+        22: getstatic     #28                 // Field INSTANT_SLAM:Lnet/minecraft/resources/ResourceLocation;
+        25: aload_0
+        26: invokevirtual #19                 // Method net/minecraft/resources/ResourceLocation.equals:(Ljava/lang/Object;)Z
+        29: ifeq          36
+        32: getstatic     #31                 // Field FIXED_INSTANT_SLAM:Lnet/minecraft/resources/ResourceLocation;
+        35: areturn
+        36: aload_0
+        37: areturn
+      LineNumberTable:
+        line 32: 0
+        line 33: 6
+        line 35: 8
+        line 36: 18
+        line 38: 22
+        line 39: 32
+        line 41: 36
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      38     0    id   Lnet/minecraft/resources/ResourceLocation;
+      StackMapTable: number_of_entries = 3
+        frame_type = 8 /* same */
+        frame_type = 13 /* same */
+        frame_type = 13 /* same */
+    RuntimeVisibleAnnotations:
+      0: #58(#59=[s#60],#61=@#62(#63=s#64),#65=Z#66)
+        org.spongepowered.asm.mixin.injection.ModifyVariable(
+          method=["getAnimation(Lnet/minecraft/resources/ResourceLocation;)Ldev/kosmx/playerAnim/api/IPlayable;"]
+          at=@org.spongepowered.asm.mixin.injection.At(
+            value="HEAD"
+          )
+          argsOnly=true
+        )
+
+  static {};
+    descriptor: ()V
+    flags: (0x0008) ACC_STATIC
+    Code:
+      stack=2, locals=0, args_size=0
+         0: ldc           #34                 // String bettercombat
+         2: ldc           #36                 // String one_handed_slam
+         4: invokestatic  #38                 // Method net/minecraft/resources/ResourceLocation.fromNamespaceAndPath:(Ljava/lang/String;Ljava/lang/String;)Lnet/minecraft/resources/ResourceLocation;
+         7: putstatic     #13                 // Field ORIGINAL_SLAM:Lnet/minecraft/resources/ResourceLocation;
+        10: ldc           #34                 // String bettercombat
+        12: ldc           #42                 // String one_handed_slam_instant
+        14: invokestatic  #38                 // Method net/minecraft/resources/ResourceLocation.fromNamespaceAndPath:(Ljava/lang/String;Ljava/lang/String;)Lnet/minecraft/resources/ResourceLocation;
+        17: putstatic     #28                 // Field INSTANT_SLAM:Lnet/minecraft/resources/ResourceLocation;
+        20: ldc           #34                 // String bettercombat
+        22: ldc           #44                 // String one_handed_slam_fixed
+        24: invokestatic  #38                 // Method net/minecraft/resources/ResourceLocation.fromNamespaceAndPath:(Ljava/lang/String;Ljava/lang/String;)Lnet/minecraft/resources/ResourceLocation;
+        27: putstatic     #25                 // Field FIXED_SLAM:Lnet/minecraft/resources/ResourceLocation;
+        30: ldc           #34                 // String bettercombat
+        32: ldc           #46                 // String one_handed_slam_instant_fixed
+        34: invokestatic  #38                 // Method net/minecraft/resources/ResourceLocation.fromNamespaceAndPath:(Ljava/lang/String;Ljava/lang/String;)Lnet/minecraft/resources/ResourceLocation;
+        37: putstatic     #31                 // Field FIXED_INSTANT_SLAM:Lnet/minecraft/resources/ResourceLocation;
+        40: return
+      LineNumberTable:
+        line 21: 0
+        line 22: 10
+        line 23: 20
+        line 24: 30
+}
+SourceFile: "BetterCombatOneHandedSlamMixin.java"
+RuntimeInvisibleAnnotations:
+  0: #71(#63=[c#72])
+    org.spongepowered.asm.mixin.Mixin(
+      value=[class Ldev/kosmx/playerAnim/minecraftApi/PlayerAnimationRegistry;]
+    )

@@ -64,7 +64,24 @@ public final class EmbodimentManager {
      */
     private static java.util.function.Predicate<UUID> placedElsewhere = id -> false;
 
-    public static void placedElsewhere(java.util.function.Predicate<UUID> test) { placedElsewhere = test; }
+    /**
+     * Junta mais uma regra de "o corpo desta Persona é posto por outro" (naves, villagers nativos de vila antiga...).
+     * Cada chamada soma à anterior: uma não apaga a outra.
+     */
+    public static synchronized void placedElsewhere(java.util.function.Predicate<UUID> test) {
+        java.util.function.Predicate<UUID> before = placedElsewhere;
+        placedElsewhere = id -> before.test(id) || test.test(id);
+    }
+    /**
+     * Personas "fora de casa" cuja altura guardada é a certa (Goblin da festa já na porta da casa ou ainda na vila): o corpo
+     * aparece nessa altura, e não no topo da coluna (que seria o telhado da casa). Cada chamada soma à anterior.
+     */
+    private static java.util.function.Predicate<UUID> keepsHeight = id -> false;
+
+    public static synchronized void keepsHeight(java.util.function.Predicate<UUID> test) {
+        java.util.function.Predicate<UUID> before = keepsHeight;
+        keepsHeight = id -> before.test(id) || test.test(id);
+    }
     private long spawned, despawned, unloaded, skippedUnloadedChunk;
 
     public EmbodimentManager(MinecraftServer server, WorldSim sim, BudgetScheduler scheduler) {
@@ -101,8 +118,9 @@ public final class EmbodimentManager {
                 continue;
             }
             writeBack(body);
-            Player near = body.level().getNearestPlayer(body, keep);
-            if ((near == null || near.isSpectator()) && !pinned.contains(e.getKey())) {
+            // Mesma régua do surgimento (distância no chão, sem a altura): com 3D aqui, um jogador voando alto ou
+            // minerando fundo fazia o corpo nascer e sumir sem parar (rodada no pack: 8.910 corpos criados em 3 dias).
+            if (!playerWithin(body, keep) && !pinned.contains(e.getKey())) {
                 it.remove();
                 body.discard(); // onBodyRemoved já não acha o corpo no mapa: escrevemos antes
                 despawned++;
@@ -125,6 +143,17 @@ public final class EmbodimentManager {
             }
         }
         return true;
+    }
+
+    /** Algum jogador (que não é espectador) a até {@code dist} blocos no plano, no mesmo mundo. */
+    private static boolean playerWithin(PersonaBody body, double dist) {
+        double d2 = dist * dist;
+        for (Player p : body.level().players()) {
+            if (p.isSpectator()) continue;
+            double dx = p.getX() - body.getX(), dz = p.getZ() - body.getZ();
+            if (dx * dx + dz * dz <= d2) return true;
+        }
+        return false;
     }
 
     /** Mantém o corpo vivo sem jogador por perto (quem fixa é responsável por soltar). */
@@ -162,8 +191,10 @@ public final class EmbodimentManager {
         if (body == null) return Optional.empty();
         double y = p.location().y();
         // A posição de quem marchava em números é aproximada: o corpo aparece no chão daquele ponto.
-        if (sim.war().bandOf(p.id()).isPresent() || sim.mining().of(p.id()).isPresent()) {
-            y = level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING, pos.getX(), pos.getZ());
+        if (sim.isAway(p.id()) && !keepsHeight.test(p.id())) { // tropa, mineração ou caravana
+            // Chão sem as folhas: com elas, na floresta do Dynamic Trees o corpo nascia em cima da copa e ficava preso
+            // (teste no pack, 2026-12-16: os mineiros de Trigal passaram dias em cima dos abetos).
+            y = level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, pos.getX(), pos.getZ());
         }
         body.moveTo(p.location().x(), y, p.location().z(), level.random.nextFloat() * 360f, 0f);
         // Nunca nascer dentro de um bloco (copa de árvore, parede que a obra pôs depois): sobe até achar espaço.

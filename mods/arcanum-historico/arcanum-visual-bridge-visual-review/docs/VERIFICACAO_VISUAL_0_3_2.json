@@ -1,0 +1,95 @@
+{
+  "dateLocal": "2026-10-11",
+  "scope": "Verificação da integração visual Set 01; nenhuma nova alteração no checkout integrado ou no perfil",
+  "worktree": "D:\\ALTERAÇÕES DE MODS\\mine magic\\arcanum-visual-bridge-visual-review",
+  "branch": "codex/spell-visuals",
+  "base": "fc66588",
+  "integratedVersion": "0.3.2",
+  "installedArtifact": "C:\\Users\\Alan\\curseforge\\minecraft\\Instances\\Minezinho\\mods\\arcanum_visual_bridge-1.21.1-0.3.2.jar",
+  "installedAndBuiltSha256": "01D9F9641D702A36A4A84970E6388BFD4EC94B4BE785F319D9F89D34A50D9859",
+  "checks": {
+    "installedHashMatchesBuiltArtifact": true,
+    "crushRendererSourceMatchesIntegratedAndPackagedSource": true,
+    "flightVisualsSourceMatchesIntegratedAndPackagedSource": true,
+    "tornadoVisualsSourceMatchesIntegratedAndPackagedSource": true,
+    "vortexCloudSourceMatchesIntegratedAndPackagedSource": true,
+    "projectileRendererSourceMatchesIntegrated": true,
+    "actionRegistrySourceMatchesIntegrated": true,
+    "radialGlyphMixinSourceMatchesIntegrated": true,
+    "bundledIronOrChronomancyAssets": 0,
+    "bundledSmokeClasses": 0
+  },
+  "runtimeReuse": [
+    "Iron's FireballRenderer para Projétil + Incendiar",
+    "Iron's big_smoke_0 até big_smoke_11 referenciados pelo namespace original",
+    "Iron's spark, shockwave e blastwave para acabamento",
+    "Material e modelo baked vanilla ANVIL para massa de Esmagar",
+    "Ícones de itens/glifos Ars resolvidos em runtime na tela de árvores"
+  ],
+  "ownPresentation": [
+    "CrushVisualRenderer: massa sólida, círculo/arco de carga e onda de impacto; sem bloco colocado ou entidade criada",
+    "FlightVisuals: apresentação das fases do servidor, deduplicação de impacto; sem áudio local",
+    "TornadoVisuals e VortexCloudParticle: um único volume helicoidal, vento e fogo misturados, sem Fireball no corpo",
+    "SpellActionRegistry: ação determina forma antes da composição elemental; sem fallback genérico de bola de fogo",
+    "SkillTreeSelectionButtonMixin: círculos e ícones legíveis",
+    "Três artes próprias 16x16 transparentes para Hurricane, WindWard e TemporalStasis"
+  ],
+  "visualFiles": [
+    "src/main/java/dev/arcanum/visualbridge/client/ArcanumProjectileRenderer.java",
+    "src/main/java/dev/arcanum/visualbridge/client/ClientBootstrap.java",
+    "src/main/java/dev/arcanum/visualbridge/client/CrushVisualRenderer.java",
+    "src/main/java/dev/arcanum/visualbridge/client/FlightVisuals.java",
+    "src/main/java/dev/arcanum/visualbridge/client/TornadoVisuals.java",
+    "src/main/java/dev/arcanum/visualbridge/client/VortexCloudParticle.java",
+    "src/main/java/dev/arcanum/visualbridge/mixin/client/SkillTreeSelectionButtonMixin.java",
+    "src/main/java/dev/arcanum/visualbridge/visual/SpellActionRegistry.java",
+    "src/main/java/dev/arcanum/visualbridge/visual/ElementalProjectileRule.java",
+    "src/main/java/dev/arcanum/visualbridge/visual/VisualProfiles.java",
+    "src/main/resources/assets/arcanum_visual_bridge/particles/vortex_cloud.json",
+    "src/main/resources/assets/arcanum_visual_bridge/models/item/glyph_hurricane.json",
+    "src/main/resources/assets/arcanum_visual_bridge/models/item/glyph_wind_ward.json",
+    "src/main/resources/assets/arcanum_visual_bridge/models/item/glyph_temporal_stasis.json",
+    "src/main/resources/assets/arcanum_visual_bridge/textures/item/glyph_hurricane.png",
+    "src/main/resources/assets/arcanum_visual_bridge/textures/item/glyph_wind_ward.png",
+    "src/main/resources/assets/arcanum_visual_bridge/textures/item/glyph_temporal_stasis.png"
+  ],
+  "supportFiles": [
+    "src/main/java/dev/arcanum/visualbridge/common/spell/EffectWindWard.java: descrições ausentes; sem alteração de mana/dano",
+    "src/main/java/dev/arcanum/visualbridge/network/CrushMarkPayload.java: contrato integrado com emissor da frente gameplay",
+    "src/main/java/dev/arcanum/visualbridge/network/BridgeNetwork.java: registro do receptor",
+    "build.gradle: tarefa isolada de smoke",
+    "src/smoke/java/dev/arcanum/visualbridge/smoke/CrushVisualSmoke.java",
+    "src/smoke/java/dev/arcanum/visualbridge/smoke/VisualBridgeSmoke.java",
+    "src/test/java/dev/arcanum/visualbridge/visual/ElementalCompositionTest.java",
+    "src/test/java/dev/arcanum/visualbridge/visual/SpellVisualRulesTest.java",
+    "README.md",
+    "docs/ESTUDO_DE_INTEGRACAO.md",
+    "docs/CATALOGO_VISUAL_ACAO_0_3_1.md",
+    "docs/catalogs/",
+    "docs/validation/0.3.1-visual-20261011/"
+  ],
+  "validation": {
+    "earlierIsolatedJUnit": "45 testes PASS, antes do último ajuste de flush restrito",
+    "earlierIsolatedCompilation": "JAR e compileSmokeJava PASS para massa/bigorna e partículas",
+    "integratedCompilation": "Manifesto do integrador: assemble -x test --offline SUCCESS; testes não repetidos nesta entrega",
+    "finalVisualCapture": "Não executada; interrupção antes de abrir cliente",
+    "earlierSyntheticCapture": "Modelo SpectralHammer rejeitado por legibilidade; tentativa 17:28Z FAIL por capturas ausentes; não valida bigorna final",
+    "minezinhoVisualValidation": false,
+    "approvalFailure": "Tentativa final de recompilar e mensagens externas não executadas: revisão automática indisponível por limite de uso; não houve determinação de ação insegura"
+  },
+  "limits": [
+    "Aparência final de bigorna, vórtice combinado e ícones ainda precisa de revisão no Minezinho",
+    "Chronomancy catalogado; não houve implementação e validação completa de todas suas famílias",
+    "Nenhuma certificação de todos shaders, multiplayer ou combinações Ars",
+    "Emissor autoritativo e mudanças de gameplay pertencem à integração; esta frente visual não alterou dano ou custo",
+    "ElementalProjectileRule integrado contém refinamentos gameplay: Hurricane colore com Ignite explícito e efeito neutro conserva Ars; não foi sobrescrito"
+  ],
+  "manualTest": [
+    "Reinicie Minecraft para carregar 0.3.2 e abra um mundo criativo de teste no Minezinho",
+    "Com permissão de operador, /arcanum testar set01 disponibiliza as receitas integradas",
+    "Esmagar: conferir marca, massa inteira acima do alvo, descida e impacto no mesmo centro; nenhum sprite Fireball",
+    "Furacão: um único vórtice nasce à frente, cresce e avança; nenhuma esfera Ars por cima nem outro vórtice no impacto",
+    "Furacão + Incendiar: vento e fogo no mesmo campo; compare com Projétil + Incendiar, que usa Fireball",
+    "Árvore/glifos: conferir círculos e ausência de textura magenta/preta; repetir com configuração gráfica comum e shader usado pelo jogador"
+  ]
+}

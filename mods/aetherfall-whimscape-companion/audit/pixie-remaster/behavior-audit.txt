@@ -1,0 +1,118 @@
+FAIRY REMASTER - INSTALLED BEHAVIOR AND RENDER CONTRACT AUDIT
+Audit date: 2026-10-27. Read-only profile/source inspection; no gameplay test.
+
+TARGET AND EVIDENCE
+Profile: C:\Users\Alan\curseforge\minecraft\Instances\Aetherfall 2.0
+Installed: mods\IceAndFireCE-neoforge-2.0-beta.16-hiro-opt.1.jar
+SHA256: BEC2A833246A051425CE9C00CEEC913A9AC5F342557ED7266CF698A1E73981A0
+Identical bytes to ice-and-fire-optimized/neoforge/build/libs/
+IceAndFireCE-neoforge-2.0-beta.16-hiro-opt.1.jar.
+Local source root: ice-and-fire-optimized/common/src/main/java/com/iafenvoy/iceandfire/
+Installed javap API and selected method bytecode match described local source contracts.
+This is not a claim that the whole present source tree was rebuilt/reproduced.
+Evidence beside this file: baseline-hashes.json, installed-pixie-api.txt,
+installed-pixie-bytecode.txt, installed-advanced-model-box.txt,
+installed-pixie-textures.json.
+
+BEHAVIOR OWNER AND PRESERVATION
+The customized IceAndFireCE itself owns the behavior, in entity/PixieEntity.java
+and entity/ai/PixieAI*Goal.java. No separate fairy-improvement mod is required.
+Keep these classes, registered entity type, AI goals, entity dimensions, packets,
+NBT keys, tracked data, item and block registry IDs unchanged.
+Entity dimensions are width0.4 height0.8 blocks. Visual geometry is separate.
+
+The existing entity implements affinity/familiarity/fear/respect, offerings,
+domestication, follow/sit/home/shoulder commands, owner defense and home activity.
+Offering completion requires emerald, diamond, matching-color flower and sweet
+fruit from the same bonded player. The cooldown and mineral-fear system remain.
+Native social states include tag chaser/runner, circle, hide/seek, log rest,
+pond reflection, flower admiration, dance and player orbit.
+Social state is intentionally cleared for tamed pixies, shoulder/vehicle use or
+combat target. Therefore validate wild social behavior separately from tamed
+commands; do not call that difference a remaster regression.
+Dragon quest methods remain compatibility stubs: current source explicitly
+retires those missions. Do not reactivate them as a visual change.
+
+SUPPORTED VARIANTS - FIVE, NOT SIX
+Gameplay getColor() clamps to0..4, directly confirmed in installed bytecode.
+Natural initialize() chooses random.nextInt(5).
+Assets actually present (all actualPNG64x64; current logicalmodelatlas32x32):
+assets/iceandfire/textures/entity/pixie/pixie_0.png - pink
+assets/iceandfire/textures/entity/pixie/pixie_1.png - purple
+assets/iceandfire/textures/entity/pixie/pixie_2.png - blue
+assets/iceandfire/textures/entity/pixie/pixie_3.png - white
+assets/iceandfire/textures/entity/pixie/pixie_4.png - yellow
+Renderer constants mention pixie_5.png but the file is absent and normal color
+access cannot return5. Some jar/house definitions also mention5. This is legacy
+dead/unsupported material, not a sixth fairy variant to promise or enable.
+Preserve color indexes because particles, status effects and flower matching
+also use them. Texture paths can be retained for resource-pack overrides.
+
+MODEL AND ANIMATION CONTRACT
+render/model/PixieModel.java extends DragonBaseModel<PixieEntity>, using Uranus
+AdvancedModelBox. Geometry is Java code, not replaceable by texture PNG alone.
+Twelve public final fields: Body, Left_Arm, Head, Right_Arm, Neck, Left_Leg,
+Right_Leg, Left_Wing, Left_Wing2, Right_Wing, Right_Wing2, Dress.
+parts() returns Body; getAllParts() returns these twelve fields.
+setAngles() resets default pose, then handles flight, held-item posture, walking,
+ground social gestures, sitting, wing flap. animateInHouse() uses sitting pose;
+animateInJar(sitting, jar, headRot) uses sit/wing flap. Preserve these methods.
+If replacing constructor fields, set all twelve, preserve hierarchy/part names,
+and call updateDefaultPose() after replacements. New animated children must be
+included in reset/default-pose coverage; static hair attached to Head can remain
+unanimated. Do not use body offsets from a full-size player unchanged.
+Installed Uranus2.4 supports setScale(float,float,float) and
+setShouldScaleChildren(boolean). render() cancels parent scale for children
+when scaleChildren=false. Body.setScale(.5,.5,.5) needs scaleChildren=true to
+keep a player-proportioned32-unit model at approximately16 nativeunits tall.
+
+RENDER PATHS
+1. render/entity/PixieEntityRenderer.java constructs new PixieModel(), scales
+   it0.55 and adds item plus glow features. Sitting adds translationY0.5.
+2. render/block/JarBlockEntityRenderer.java creates the SAME PixieModel via a
+   supplier on render, animatesInJar and scales0.50. Standing/produced jar
+   translations differ; inspect both. Its color switch covers0..4.
+3. render/block/PixieHouseBlockEntityRenderer.java holds the SAME PixieModel,
+   calls animateInHouse and scales0.55 with its own seated placement.
+4. render/entity/StoneStatueEntityRenderer.java retrieves the entity renderer's
+   existing model, resets it and invokes renderStatue. A PixieModel constructor
+   replacement also changes its stone silhouette without touching statue AI.
+   Stone and crack textures are independent and need runtime visual checking.
+
+GLOW - NO SEPARATE GLOW ATLAS
+PixieGlowFeatureRenderer chooses the SAME pixie_0..4.png and calls getEyes on
+the full model. Jar and house renderers also render full model twice, with
+cutout and eyes layers using the same texture. Therefore clothing and skin are
+also emissive under the native behavior. A new atlas alone does not isolate
+wing glow. A new wing-only emissive pass would require a deliberate client
+render change in all three paths; never claim it is native or already tested.
+
+HELD ITEMS
+PixieItemFeatureRenderer uses fixed transforms, not Head/arm bone matrices:
+translate(-.0625,.53125,.21875), translate(-.075,0,-.05),
+translate(.05,.55,-.4), rotateX200deg, rotateY180deg, FIXED item display mode.
+New hand positions need visual checking in the carrying pose. A small scoped
+client-only adjustment may be necessary; do not change item ownership or AI.
+
+RECOMMENDED VALIDATION
+Client-only mixin on PixieModel construction is the narrowest integration that
+can retain the customized behavior and cover entity/jar/house/statue paths.
+Compile against exact installed IAF+Uranus and verify no common/server class
+patches. Verify the unchanged installed IAF JAR and preserve resource selection.
+Test in an isolated world/profile with these exact dependencies, not user saves:
+- five colors, front/back/side, normal flight and wing positions;
+- wild pairs/groups for tag, dance, circle, flower admiration;
+- tamed follow/sit/home/shoulder separately, head/feet and dress clearance;
+- held item carried at hands rather than floating through body;
+- jars before/after dust production, occupied houses and stone statue;
+- night/emissive view and normal shaders to evaluate native fullbody glow;
+- resource reload and no texture/model mixin errors.
+Existing operator command /iaf_pixie_debug supports status, bond, tag, circle,
+player_orbit, hide, log_rest, pond_reflect, flower_admire, dance, stop.
+Debug social scenes require nearby suitable partners/flower/water/logs and a
+player command source. These commands were inspected, not executed in a world.
+
+BOUNDARY
+This audit establishes installed code/assets and integration contracts only.
+No new design, addon, install, gameplay result or visual compatibility is
+validated by this file. No profile/source files were modified by the audit.

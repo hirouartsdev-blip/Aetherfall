@@ -123,7 +123,9 @@ public final class MiningService {
         if (book.from(home.id()).isPresent()) return Optional.empty();
         List<Persona> free = new ArrayList<>();
         for (UUID id : home.residentList()) {
-            sim.personas().get(id).filter(Persona::alive).filter(p -> !sim.isAway(p.id())).ifPresent(free::add);
+            // Criança não minera; villager nativo (vila antiga adotada) tem o próprio corpo do jogo, que fica na vila.
+            sim.personas().get(id).filter(Persona::alive).filter(p -> !sim.isAway(p.id()))
+                    .filter(p -> !sim.life().isChild(p, now) && !sim.life().book().isNative(p.id())).ifPresent(free::add);
         }
         List<Persona> workers = new ArrayList<>();
         for (WorkKind kind : List.of(WorkKind.GATHER, WorkKind.HAUL)) {
@@ -178,10 +180,29 @@ public final class MiningService {
      * O melhor lugar: mais pedra exposta e minério, menos caminhada. Se o levantamento não achou nenhum
      * (região ainda não vista, planície), cavam uma pedreira rasa ao lado da vila: só rocha, sem minério visto.
      */
+    /** Minas sem caminho, por vila (só em memória: o terreno muda e o servidor reinicia). */
+    private final Map<UUID, java.util.Set<Long>> badSites = new java.util.HashMap<>();
+
+    private static long siteKey(Location l) {
+        return Location.chunkKey((int) Math.floor(l.x()) >> 2, (int) Math.floor(l.z()) >> 2);
+    }
+
+    /** Fase durando mais que o triplo do tempo de caminhada (mais 2 horas): o grupo não está chegando. */
+    boolean lost(Expedition e, Settlement home, long now) {
+        double dist = e.site().horizontalDistance(home.center());
+        long allowed = (long) (dist / Math.max(1, config.walkPerHour()) * 1000 * 3) + 2000;
+        return now - e.since() > allowed;
+    }
+
     public Optional<MineSite> bestSite(Settlement home) {
+        var bad = badSites.getOrDefault(home.id(), java.util.Set.of());
         Optional<MineSite> best = home.survey().mines().stream()
+                .filter(m -> !bad.contains(siteKey(m.at())))
                 .filter(m -> m.at().horizontalDistance(home.center()) <= config.maxDistance())
-                .max(Comparator.comparingDouble(m -> m.score() / (1 + m.at().horizontalDistance(home.center()) / 64)));
+                // Subir ou descer muito custa como andar: um paredão 20 blocos acima da praça vale menos que uma
+                // encosta na mesma altura.
+                .max(Comparator.comparingDouble(m -> m.score() / (1 + m.at().horizontalDistance(home.center()) / 64
+                        + Math.abs(m.at().y() - home.center().y()) / 8)));
         if (best.isPresent()) return best;
         Location c = home.center();
         double r = Math.max(16, home.radius() + 8);
@@ -214,6 +235,14 @@ public final class MiningService {
         boolean bodies = alive.stream().anyMatch(p -> sim.isEmbodied(p.id()));
         switch (e.phase()) {
             case GO -> {
+                if (lost(e, home.get(), now)) {
+                    // O caminho até a mina não existe (penhasco, lago): desiste dela e volta; a vila escolhe outra depois.
+                    // Na rodada de 7 dias no pack, um grupo preso na saída segurou o construtor e o coletor a semana toda.
+                    badSites.computeIfAbsent(e.home(), k -> new java.util.HashSet<>()).add(siteKey(e.site()));
+                    e.setPhase(Expedition.Phase.RETURN, now);
+                    sim.bus().publish(new SimEvents.ExpeditionEnded(now, e.id(), e.home(), "sem caminho até a mina"));
+                    break;
+                }
                 move(e, alive, e.site(), bodies, now);
                 if (e.position().horizontalDistance(e.site()) <= 6) e.setPhase(Expedition.Phase.WORK, now);
             }
@@ -228,7 +257,8 @@ public final class MiningService {
             case RETURN -> {
                 Settlement h = home.get();
                 move(e, alive, h.center(), bodies, now);
-                if (e.position().horizontalDistance(h.center()) <= Math.max(8, h.radius() * 0.3)) {
+                // Volta demorando demais (caminho ruim): o grupo se desfaz e cada um volta para casa pela rotina normal.
+                if (e.position().horizontalDistance(h.center()) <= Math.max(8, h.radius() * 0.3) || lost(e, h, now)) {
                     for (Map.Entry<Key, Integer> it : e.haul().entrySet()) {
                         sim.stockIn(h, itemOf(it.getKey()), it.getValue(), StockReason.GATHERED, now);
                     }

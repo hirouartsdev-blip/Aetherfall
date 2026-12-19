@@ -1,0 +1,37 @@
+Auditoria de shaders e Distant Horizons — 16/10/2026
+
+Nenhum arquivo do perfil foi alterado por esta auditoria.
+
+O shader atual registrado em config/iris.properties é BSL_v10.1.1 + Clrwl_1.0.5.zip.
+Ele já fornece dh_terrain e dh_water para Overworld, Nether e End, além dos
+programas GLSL e da integração com matrizes e depth buffers do Distant Horizons.
+Todos os destinos de #include existem. Comparando com BSL_v10.1.1.zip, Colorwheel
+apenas acrescenta seus próprios arquivos; os arquivos BSL originais são idênticos.
+Não há evidência que justifique um novo patch de DH no BSL.
+
+O aviso 'No DH shader found in this pack' no carregamento de 20:22:56 pertence ao
+GhibliMeadow 0.1.1, selecionado às 20:15:50. Esse pack não contém entrypoints DH.
+O usuário mudou para BSL + Clrwl às 20:26:17. Não atribuir o aviso anterior a BSL.
+
+Há outro problema no renderer: IrisVeil 0.4.0 falhou três vezes ao construir o
+shader aeronautics:levitite/levitite, com 'Missing fully processed shaderpack
+fragment source', depois da troca para BSL. Oito avisos de uniform bool em Veil
+aparecem antes. Isso requer teste separado da camada Iris/Veil/Aeronautics;
+não demonstra uma falha do DH ou causa da geração lenta de chunks.
+
+Experimentos seguros propostos, um de cada vez em cópia isolada:
+1. Confirmar se o novo carregamento usa BSL + Clrwl e se os LODs aparecem depois
+   de haver dados gerados. Não esperar paisagem inexistente aparecer sem geração.
+2. Comparar entrada no mesmo mundo já gerado: shader atual versus shaders
+   temporariamente desligados, restaurando a escolha atual. Isso separa geração
+   de chunks de compilação do shader e envio de malhas para GPU.
+3. Testar a integração IrisVeil com Levitite em uma cena mínima; só então criar
+   um patch de compatibilidade. Não remover o conteúdo de Aeronautics por hipótese.
+4. Preservar BSL + Clrwl. Como fallback diagnóstico, o BSL puro já instalado
+   também fornece DH, mas pode piorar a aparência de contraptions do Create.
+   Não é uma troca recomendada para o perfil completo.
+
+Sem validação visual em OpenGL, a auditoria comprova estrutura de arquivos e
+proveniência dos avisos, não desempenho visual ou ausência de defeitos em jogo.
+
+Os detalhes, hashes e links oficiais consultados estão em shader-audit.json.

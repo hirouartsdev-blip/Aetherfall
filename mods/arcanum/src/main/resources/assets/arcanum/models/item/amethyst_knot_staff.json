@@ -1,0 +1,77 @@
+{
+  "parent": "builtin/entity",
+  "textures": {
+    "particle": "arcanum:item/staffs"
+  },
+  "display": {
+    "thirdperson_righthand": {
+      "translation": [
+        0,
+        3,
+        1.25
+      ]
+    },
+    "thirdperson_lefthand": {
+      "translation": [
+        0,
+        3,
+        1.25
+      ]
+    },
+    "firstperson_righthand": {
+      "translation": [
+        1.5,
+        0,
+        -2.75
+      ]
+    },
+    "firstperson_lefthand": {
+      "translation": [
+        1.5,
+        0,
+        -2.75
+      ]
+    },
+    "ground": {
+      "translation": [
+        0,
+        4,
+        0
+      ],
+      "scale": [
+        0.5,
+        0.5,
+        0.5
+      ]
+    },
+    "gui": {
+      "rotation": [
+        -13,
+        128,
+        65
+      ],
+      "translation": [
+        0.75,
+        0.5,
+        0
+      ],
+      "scale": [
+        0.6,
+        0.6,
+        0.6
+      ]
+    },
+    "fixed": {
+      "translation": [
+        0,
+        1.75,
+        -0.75
+      ],
+      "scale": [
+        0.5,
+        0.5,
+        0.5
+      ]
+    }
+  }
+}

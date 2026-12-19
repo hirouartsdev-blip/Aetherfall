@@ -1,0 +1,36 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev' version '2.0.141'
+}
+
+group = 'dev.arcanum'
+version = '0.1.0'
+base.archivesName = 'arcanum_irons_skill_tree'
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+repositories { mavenCentral() }
+
+neoForge {
+    version = '21.1.257'
+}
+
+dependencies {
+    compileOnly fileTree(dir: '../arcanum-visual-bridge/local-mods', include: ['*.jar'])
+    compileOnly fileTree(dir: '../arcanum-visual-bridge/local-optional-mods', include: ['*.jar'])
+    compileOnly fileTree(dir: '../arcanum-visual-bridge/local-libraries', include: ['*.jar'])
+    compileOnly files('../arcanum-irons-tuning-knowledge-review/build/libs/arcanum_irons_tuning-0.2.0-backend-knowledge1.jar')
+    testImplementation platform('org.junit:junit-bom:5.11.4')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+tasks.named('test', Test) { useJUnitPlatform() }
+
+tasks.named('processResources', ProcessResources) {
+    inputs.property('mod_version', project.version)
+    filesMatching('META-INF/neoforge.mods.toml') { expand(mod_version: project.version) }
+}

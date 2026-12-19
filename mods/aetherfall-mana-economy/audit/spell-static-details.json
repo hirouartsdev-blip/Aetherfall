@@ -1,0 +1,5419 @@
+[
+  {
+    "id": "wind_spellbooks:wind_jump",
+    "class": "net.raptorzizi.wind_spellbooks.spells.wind.WindJumpSpell",
+    "originalDefaultMaxLevel": 3,
+    "originalDefaultMinRarity": "COMMON",
+    "baseManaCost": 30,
+    "manaCostPerLevel": 0,
+    "castTime": 0,
+    "castType": "INSTANT",
+    "getManaCostOverride": false,
+    "effectKeys": [
+      "ui.irons_spellbooks.distance",
+      "ui.irons_spellbooks.duration"
+    ],
+    "effectGetters": [
+      "getUniqueInfo",
+      "getCastType",
+      "getDefaultConfig",
+      "getSpellResource",
+      "getEmptyCastData",
+      "getJumpStrength",
+      "getJumpHeight",
+      "getFloatDuration"
+    ]
+  },
+  {
+    "id": "wind_spellbooks:tornado",
+    "class": "net.raptorzizi.wind_spellbooks.spells.wind.TornadoSpell",
+    "originalDefaultMaxLevel": 5,
+    "originalDefaultMinRarity": "EPIC",
+    "baseManaCost": 200,
+    "manaCostPerLevel": 50,
+    "castTime": 60,
+    "castType": "LONG",
+    "getManaCostOverride": false,
+    "effectKeys": [
+      "ui.irons_spellbooks.radius",
+      "ui.irons_spellbooks.duration"
+    ],
+    "effectGetters": [
+      "getUniqueInfo",
+      "getDefaultConfig",
+      "getSpellResource",
+      "getCastType",
+      "getCastStartSound",
+      "getCastFinishSound",
+      "getCastStartAnimation",
+      "getCastFinishAnimation",
+      "getDamage",
+      "getRadius",
+      "getDuration"
+    ]
+  },
+  {
+    "id": "wind_spellbooks:iron_slash",
+    "class": "net.raptorzizi.wind_spellbooks.spells.wind.IronSlashSpell",
+    "originalDefaultMaxLevel": 5,
+    "originalDefaultMinRarity": "UNCOMMON",
+    "baseManaCost": 30,
+    "manaCostPerLevel": 15,
+    "castTime": 20,
+    "castType": "LONG",
+    "getManaCostOverride": false,
+    "effectKeys": [
+      "ui.irons_spellbooks.distance",
+      "ui.irons_spellbooks.damage"
+    ],
+    "effectGetters": [
+      "getCastType",
+      "getDefaultConfig",
+      "getSpellResource",
+      "getCastStartSound",
+      "getCastFinishSound",
+      "getUniqueInfo",
+      "getCastStartAnimation",
+      "getCastFinishAnimation",
+      "getDistance",
+      "getDamage",
+      "getDamageText"
+    ]
+  },
+  {
+    "id": "wind_spellbooks:aeropic",
+    "class": "net.raptorzizi.wind_spellbooks.spells.wind.AeropicSpell",
+    "originalDefaultMaxLevel": 4,
+    "originalDefaultMinRarity": "UNCOMMON",
+    "baseManaCost": 30,
+    "manaCostPerLevel": 5,
+    "castTime": 0,
+    "castType": "INSTANT",
+    "getManaCostOverride": false,
+    "effectKeys": [
+      "ui.irons_spellbooks.damage",
+      "ui.irons_spellbooks.blast_count"
+    ],
+    "effectGetters": [
+      "getCastType",
+      "getDefaultConfig",
+      "getSpellResource",
+      "getCastStartSound",
+      "getCastFinishSound",
+      "getRecastCount",
+      "getUniqueInfo",
+      "getCastStartAnimation",
+      "getCastFinishAnimation",
+      "getDamage",
+      "getDamageInt"
+    ]
+  },
+  {
+    "id": "wind_spellbooks:almighty_push",
+    "class": "net.raptorzizi.wind_spellbooks.spells.wind.AlmightyPushSpell",
+    "originalDefaultMaxLevel": 10,
+    "originalDefaultMinRarity": "UNCOMMON",
+    "baseManaCost": 40,
+    "manaCostPerLevel": 5,
+    "castTime": 0,
+    "castType": "INSTANT",
+    "getManaCostOverride": false,
+    "effectKeys": [
+      "ui.irons_spellbooks.radius",
+      "ui.irons_spellbooks.strength",
+      "ui.irons_spellbooks.duration"
+    ],
+    "effectGetters": [
+      "getCastType",
+      "getDefaultConfig",
+      "getSpellResource",
+      "getCastStartSound",
+      "getCastFinishSound",
+      "getUniqueInfo",
+      "getRange",
+      "getStrength",
+      "getCastStartAnimation",
+      "getCastFinishAnimation",
+      "getDuration"
+    ]
+  },
+  {
+    "id": "wind_spellbooks:wind_blade",
+    "class": "net.raptorzizi.wind_spellbooks.spells.wind.WindBladeSpell",
+    "originalDefaultMaxLevel": 10,
+    "originalDefaultMinRarity": "COMMON",
+    "baseManaCost": 15,
+    "manaCostPerLevel": 2,
+    "castTime": 0,
+    "castType": "INSTANT",
+    "getManaCostOverride": false,
+    "effectKeys": [
+      "ui.irons_spellbooks.damage"
+    ],
+    "effectGetters": [
+      "getCastType",
+      "getDefaultConfig",
+      "getSpellResource",
+      "getCastStartSound",
+      "getCastFinishSound",
+      "getUniqueInfo",
+      "getCastStartAnimation",
+      "getCastFinishAnimation",
+      "getDamage"
+    ]
+  },
+  {
+    "id": "wind_spellbooks:tailwind",
+    "class": "net.raptorzizi.wind_spellbooks.spells.wind.TailwindSpell",
+    "originalDefaultMaxLevel": 3,
+    "originalDefaultMinRarity": "RARE",
+    "baseManaCost": 50,
+    "manaCostPerLevel": 25,
+    "castTime": 0,
+    "castType": "INSTANT",
+    "getManaCostOverride": false,
+    "effectKeys": [
+      "ui.irons_spellbooks.effect_length"
+    ],
+    "effectGetters": [
+      "getUniqueInfo",
+      "getCastType",
+      "getDefaultConfig",
+      "getSpellResource",
+      "getCastStartSound",
+      "getCastFinishSound",
+      "getPercentAirSpeed",
+      "getPercentJump",
+      "getCastStartAnimation",
+      "getCastFinishAnimation"
+    ]
+  },
+  {
+    "id": "crystal_chronicles:prismatic_portal",
+    "class": "net.veroxuniverse.crystal_chronicles.spells.PrismaticPortalSpell",
+    "originalDefaultMaxLevel": 1,
+    "originalDefaultMinRarity": "LEGENDARY",
+    "baseManaCost": 150,
+    "manaCostPerLevel": null,
+    "castTime": 60,
+    "castType": "LONG",
+    "getManaCostOverride": false,
+    "effectKeys": [],
+    "effectGetters": [
+      "getCastType",
+      "getSchoolType",
+      "getSpellResource",
+      "getDefaultConfig"
+    ]
+  },
+  {
+    "id": "irons_spellbooks:acupuncture",
+    "class": "io.redspace.ironsspellbooks.spells.blood.AcupunctureSpell",
+    "originalDefaultMaxLevel": 10,
+    "originalDefaultMinRarity": "RARE",
+    "baseManaCost": 25,
+    "manaCostPerLevel": 5,
+    "castTime": 0,
+    "castType": "INSTANT",
+    "getManaCostOverride": false,
+    "effectKeys": [
+      "ui.irons_spellbooks.damage",
+      "ui.irons_spellbooks.projectile_count"
+    ],
+    "effectGetters": [
+      "getUniqueInfo",
+      "getDefaultConfig",
+      "getCastType",
+      "getSpellResource",
+      "getCount",
+      "getDamage"
+    ]
+  },
+  {
+    "id": "irons_spellbooks:blood_needles",
+    "class": "io.redspace.ironsspellbooks.spells.blood.BloodNeedlesSpell",
+    "originalDefaultMaxLevel": 10,
+    "originalDefaultMinRarity": "UNCOMMON",
+    "baseManaCost": 25,
+    "manaCostPerLevel": 5,
+    "castTime": 0,
+    "castType": "INSTANT",
+    "getManaCostOverride": false,
+    "effectKeys": [
+      "ui.irons_spellbooks.damage",
+      "ui.irons_spellbooks.projectile_count"
+    ],
+    "effectGetters": [
+      "getUniqueInfo",
+      "getCastType",
+      "getDefaultConfig",
+      "getSpellResource",
+      "getDamageSource",
+      "getCount",
+      "getDamage"
+    ]
+  },
+  {
+    "id": "irons_spellbooks:blood_slash",
+    "class": "io.redspace.ironsspellbooks.spells.blood.BloodSlashSpell",
+    "originalDefaultMaxLevel": 5,
+    "originalDefaultMinRarity": "RARE",
+    "baseManaCost": 25,
+    "manaCostPerLevel": 5,
+    "castTime": 0,
+    "castType": "INSTANT",
+    "getManaCostOverride": false,
+    "effectKeys": [
+      "ui.irons_spellbooks.damage"
+    ],
+    "effectGetters": [
+      "getUniqueInfo",
+      "getCastType",
+      "getDefaultConfig",
+      "getSpellResource",
+      "getDamageSource",
+      "getCastStartAnimation"
+    ]
+  },
+  {
+    "id": "irons_spellbooks:blood_step",
+    "class": "io.redspace.ironsspellbooks.spells.blood.BloodStepSpell",
+    "originalDefaultMaxLevel": 5,
+    "originalDefaultMinRarity": "UNCOMMON",
+    "baseManaCost": 30,
+    "manaCostPerLevel": 10,
+    "castTime": 0,
+    "castType": "INSTANT",
+    "getManaCostOverride": false,
+    "effectKeys": [
+      "ui.irons_spellbooks.distance"
+    ],
+    "effectGetters": [
+      "getUniqueInfo",
+      "getCastType",
+      "getDefaultConfig",
+      "getSpellResource",
+      "getCastStartSound",
+      "getCastFinishSound",
+      "getDistance",
+      "getCastStartAnimation"
+    ]
+  },
+  {
+    "id": "irons_spellbooks:devour",
+    "class": "io.redspace.ironsspellbooks.spells.blood.DevourSpell",
+    "originalDefaultMaxLevel": 10,
+    "originalDefaultMinRarity": "UNCOMMON",
+    "baseManaCost": 25,
+    "manaCostPerLevel": 4,
+    "castTime": 0,
+    "castType": "INSTANT",
+    "getManaCostOverride": false,
+    "effectKeys": [
+      "ui.irons_spellbooks.damage",
+      "ui.irons_spellbooks.max_hp_on_kill"
+    ],
+    "effectGetters": [
+      "getUniqueInfo",
+      "getCastType",
+      "getDefaultConfig",
+      "getSpellResource",
+      "getDamageSource",
+      "getDamage",
+      "getHpBonus"
+    ]
+  },
+  {
+    "id": "irons_spellbooks:heartstop",
+    "class": "io.redspace.ironsspellbooks.spells.blood.HeartstopSpell",
+    "originalDefaultMaxLevel": 5,
+    "originalDefaultMinRarity": "RARE",
+    "baseManaCost": 100,
+    "manaCostPerLevel": 10,
+    "castTime": 0,
+    "castType": "INSTANT",
+    "getManaCostOverride": false,
+    "effectKeys": [
+      "ui.irons_spellbooks.effect_length"
+    ],
+    "effectGetters": [
+      "getUniqueInfo",
+      "getCastType",
+      "getDefaultConfig",
+      "getSpellResource",
+      "getCastStartSound",
+      "getCastFinishSound"
+    ]
+  },
+  {
+    "id": "irons_spellbooks:raise_dead",
+    "class": "io.redspace.ironsspellbooks.spells.blood.RaiseDeadSpell",
+    "originalDefaultMaxLevel": 6,
+    "originalDefaultMinRarity": "UNCOMMON",
+    "baseManaCost": 50,
+    "manaCostPerLevel": 10,
+    "castTime": 30,
+    "castType": "LONG",
+    "getManaCostOverride": false,
+    "effectKeys": [
+      "ui.irons_spellbooks.summon_count"
+    ],
+    "effectGetters": [
+      "getUniqueInfo",
+      "getCastType",
+      "getDefaultConfig",
+      "getSpellResource",
+      "getCastStartSound",
+      "getSummonCount",
+      "getCastFinishSound",
+      "getRecastCount",
+      "getEmptyCastData",
+      "getEquipment"
+    ]
+  },
+  {
+    "id": "irons_spellbooks:ray_of_siphoning",
+    "class": "io.redspace.ironsspellbooks.spells.blood.RayOfSiphoningSpell",
+    "originalDefaultMaxLevel": 10,
+    "originalDefaultMinRarity": "COMMON",
+    "baseManaCost": 8,
+    "manaCostPerLevel": 1,
+    "castTime": 100,
+    "castType": "CONTINUOUS",
+    "getManaCostOverride": false,
+    "effectKeys": [
+      "ui.irons_spellbooks.damage",
+      "ui.irons_spellbooks.distance"
+    ],
+    "effectGetters": [
+      "getUniqueInfo",
+      "getCastType",
+      "getDefaultConfig",
+      "getSpellResource",
+      "getCastStartSound",
+      "getCastFinishSound",
+      "getEmptyCastData",
+      "getDamageSource",
+      "getTickDamage"
+    ]
+  },
+  {
+    "id": "irons_spellbooks:wither_skull",
+    "class": "io.redspace.ironsspellbooks.spells.blood.WitherSkullSpell",
+    "originalDefaultMaxLevel": 10,
+    "originalDefaultMinRarity": "UNCOMMON",
+    "baseManaCost": 20,
+    "manaCostPerLevel": 2,
+    "castTime": 0,
+    "castType": "INSTANT",
+    "getManaCostOverride": false,
+    "effectKeys": [
+      "ui.irons_spellbooks.damage"
+    ],
+    "effectGetters": [
+      "getUniqueInfo",
+      "getCastType",
+      "getDefaultConfig",
+      "getSpellResource",
+      "getCastStartSound",
+      "getCastFinishSound",
+      "getDamage"
+    ]
+  },
+  {
+    "id": "irons_spellbooks:sacrifice",
+    "class": "io.redspace.ironsspellbooks.spells.blood.SacrificeSpell",
+    "originalDefaultMaxLevel": 5,
+    "originalDefaultMinRarity": "RARE",
+    "baseManaCost": 25,
+    "manaCostPerLevel": 5,
+    "castTime": 0,
+    "castType": "INSTANT",
+    "getManaCostOverride": false,
+    "effectKeys": [
+      "ui.irons_spellbooks.base_damage",
+      "ui.irons_spellbooks.radius",
+      "ui.irons_spellbooks.spell_target_success",
+      "ui.irons_spellbooks.sacrifice_target_failure"
+    ],
+    "effectGetters": [
+      "getUniqueInfo",
+      "getDefaultConfig",
+      "getCastType",
+      "getSpellResource",
+      "getCastFinishSound",
+      "getDamage",
+      "getRadius"
+    ]
+  },
+  {
+    "id": "irons_spellbooks:counterspell",
+    "class": "io.redspace.ironsspellbooks.spells.ender.CounterspellSpell",
+    "originalDefaultMaxLevel": 1,
+    "originalDefaultMinRarity": "RARE",
+    "baseManaCost": 50,
+    "manaCostPerLevel": 1,
+    "castTime": 0,
+    "castType": "INSTANT",
+    "getManaCostOverride": false,
+    "effectKeys": [],
+    "effectGetters": [
+      "getCastType",
+      "getDefaultConfig",
+      "getSpellResource"
+    ]
+  },
+  {
+    "id": "irons_spellbooks:dragon_breath",
+    "class": "io.redspace.ironsspellbooks.spells.ender.DragonBreathSpell",
+    "originalDefaultMaxLevel": 10,
+    "originalDefaultMinRarity": "COMMON",
+    "baseManaCost": 5,
+    "manaCostPerLevel": 1,
+    "castTime": 100,
+    "castType": "CONTINUOUS",
+    "getManaCostOverride": false,
+    "effectKeys": [
+      "ui.irons_spellbooks.damage"
+    ],
+    "effectGetters": [
+      "getUniqueInfo",
+      "getCastType",
+      "getDefaultConfig",
+      "getSpellResource",
+      "getCastStartSound",
+      "getCastFinishSound",
+      "getDamage"
+    ]
+  },
+  {
+    "id": "irons_spellbooks:evasion",
+    "class": "io.redspace.ironsspellbooks.spells.ender.EvasionSpell",
+    "originalDefaultMaxLevel": 5,
+    "originalDefaultMinRarity": "EPIC",
+    "baseManaCost": 40,
+    "manaCostPerLevel": 20,
+    "castTime": 0,
+    "castType": "INSTANT",
+    "getManaCostOverride": false,
+    "effectKeys": [
+      "ui.irons_spellbooks.hits_dodged"
+    ],
+    "effectGetters": [
+      "getUniqueInfo",
+      "getDefaultConfig",
+      "getCastType",
+      "getSpellResource"
+    ]
+  },
+  {
+    "id": "irons_spellbooks:magic_arrow",
+    "class": "io.redspace.ironsspellbooks.spells.ender.MagicArrowSpell",
+    "originalDefaultMaxLevel": 10,
+    "originalDefaultMinRarity": "RARE",
+    "baseManaCost": 40,
+    "manaCostPerLevel": 5,
+    "castTime": 30,
+    "castType": "LONG",
+    "getManaCostOverride": false,
+    "effectKeys": [
+      "ui.irons_spellbooks.damage"
+    ],
+    "effectGetters": [
+      "getUniqueInfo",
+      "getCastType",
+      "getDefaultConfig",
+      "getSpellResource",
+      "getCastStartSound",
+      "getCastFinishSound",
+      "getCastStartAnimation",
+      "getCastFinishAnimation"
+    ]
+  },
+  {
+    "id": "irons_spellbooks:magic_missile",
+    "class": "io.redspace.ironsspellbooks.spells.ender.MagicMissileSpell",
+    "originalDefaultMaxLevel": 10,
+    "originalDefaultMinRarity": "COMMON",
+    "baseManaCost": 10,
+    "manaCostPerLevel": 2,
+    "castTime": 0,
+    "castType": "INSTANT",
+    "getManaCostOverride": false,
+    "effectKeys": [
+      "ui.irons_spellbooks.damage"
+    ],
+    "effectGetters": [
+      "getUniqueInfo",
+      "getDefaultConfig",
+      "getCastType",
+      "getSpellResource",
+      "getDamage"
+    ]
+  },
+  {
+    "id": "irons_spellbooks:starfall",
+    "class": "io.redspace.ironsspellbooks.spells.ender.StarfallSpell",
+    "originalDefaultMaxLevel": 10,
+    "originalDefaultMinRarity": "UNCOMMON",
+    "baseManaCost": 5,
+    "manaCostPerLevel": 1,
+    "castTime": 160,
+    "castType": "CONTINUOUS",
+    "getManaCostOverride": false,
+    "effectKeys": [
+      "ui.irons_spellbooks.damage",
+      "ui.irons_spellbooks.radius"
+    ],
+    "effectGetters": [
+      "getUniqueInfo",
+      "getCastType",
+      "getDefaultConfig",
+      "getSpellResource",
+      "getCastStartSound",
+      "getCastFinishSound",
+      "getDamage",
+      "getRadius",
+      "getCastStartAnimation"
+    ]
+  },
+  {
+    "id": "irons_spellbooks:teleport",
+    "class": "io.redspace.ironsspellbooks.spells.ender.TeleportSpell",
+    "originalDefaultMaxLevel": 5,
+    "originalDefaultMinRarity": "UNCOMMON",
+    "baseManaCost": 20,
+    "manaCostPerLevel": 5,
+    "castTime": 0,
+    "castType": "INSTANT",
+    "getManaCostOverride": false,
+    "effectKeys": [
+      "ui.irons_spellbooks.distance"
+    ],
+    "effectGetters": [
+      "getDefaultConfig",
+      "getCastType",
+      "getSpellResource",
+      "getCastStartSound",
+      "getCastFinishSound",
+      "getDistance",
+      "getUniqueInfo",
+      "getCastStartAnimation"
+    ]
+  },
+  {
+    "id": "irons_spellbooks:summon_ender_chest",
+    "class": "io.redspace.ironsspellbooks.spells.ender.SummonEnderChestSpell",
+    "originalDefaultMaxLevel": 1,
+    "originalDefaultMinRarity": "RARE",
+    "baseManaCost": 25,
+    "manaCostPerLevel": 1,
+    "castTime": 0,
+    "castType": "INSTANT",
+    "getManaCostOverride": false,
+    "effectKeys": [],
+    "effectGetters": [
+      "getCastType",
+      "getDefaultConfig",
+      "getSpellResource",
+      "getCastStartAnimation"
+    ]
+  },
+  {
+    "id": "irons_spellbooks:recall",
+    "class": "io.redspace.ironsspellbooks.spells.ender.RecallSpell",
+    "originalDefaultMaxLevel": 1,
+    "originalDefaultMinRarity": "UNCOMMON",
+    "baseManaCost": 100,
+    "manaCostPerLevel": 1,
+    "castTime": 80,
+    "castType": "LONG",
+    "getManaCostOverride": false,
+    "effectKeys": [
+      "ui.irons_spellbooks.cast_error_combat"
+    ],
+    "effectGetters": [
+      "getCastType",
+      "getEffectiveCastTime",
+      "getDefaultConfig",
+      "getSpellResource",
+      "getCastStartSound",
+      "getCastFinishSound",
+      "getCastStartAnimation",
+      "getCastFinishAnimation"
+    ]
+  },
+  {
+    "id": "irons_spellbooks:portal",
+    "class": "io.redspace.ironsspellbooks.spells.ender.PortalSpell",
+    "originalDefaultMaxLevel": 3,
+    "originalDefaultMinRarity": "UNCOMMON",
+    "baseManaCost": 200,
+    "manaCostPerLevel": 10,
+    "castTime": 0,
+    "castType": "INSTANT",
+    "getManaCostOverride": false,
+    "effectKeys": [
+      "ui.irons_spellbooks.cast_error_dimension",
+      "ui.irons_spellbooks.portal_target_failure",
+      "ui.irons_spellbooks.cast_range",
+      "ui.irons_spellbooks.portal_duration"
+    ],
+    "effectGetters": [
+      "getDefaultConfig",
+      "getCastType",
+      "getSpellResource",
+      "getEmptyCastData",
+      "getRecastCount",
+      "getRecastDuration",
+      "getPortalDuration",
+      "getCastDistance",
+      "getUniqueInfo"
+    ]
+  },
+  {
+    "id": "irons_spellbooks:echoing_strikes",
+    "class": "io.redspace.ironsspellbooks.spells.ender.EchoingStrikesSpell",
+    "originalDefaultMaxLevel": 5,
+    "originalDefaultMinRarity": "RARE",
+    "baseManaCost": 50,
+    "manaCostPerLevel": 10,
+    "castTime": 0,
+    "castType": "INSTANT",
+    "getManaCostOverride": false,
+    "effectKeys": [
+      "ui.irons_spellbooks.percent_damage",
+      "ui.irons_spellbooks.echoing_hits"
+    ],
+    "effectGetters": [
+      "getUniqueInfo",
+      "getCastType",
+      "getDefaultConfig",
+      "getSpellResource",
+      "getCastFinishSound",
+      "getHitCount",
+      "getAmplifierForLevel",
+      "getCastStartAnimation",
+      "getDamageSource"
+    ]
+  },
+  {
+    "id": "irons_spellbooks:black_hole",
+    "class": "io.redspace.ironsspellbooks.spells.ender.BlackHoleSpell",
+    "originalDefaultMaxLevel": 6,
+    "originalDefaultMinRarity": "LEGENDARY",
+    "baseManaCost": 300,
+    "manaCostPerLevel": 100,
+    "castTime": 100,
+    "castType": "LONG",
+    "getManaCostOverride": false,
+    "effectKeys": [
+      "ui.irons_spellbooks.aoe_damage",
+      "ui.irons_spellbooks.radius"
+    ],
+    "effectGetters": [
+      "getUniqueInfo",
+      "getCastType",
+      "getDefaultConfig",
+      "getSpellResource",
+      "getCastStartSound",
+      "getCastFinishSound",
+      "getDamage",
+      "getRadius",
+      "getCastStartAnimation",
+      "getCastFinishAnimation"
+    ]
+  },
+  {
+    "id": "irons_spellbooks:summon_swords",
+    "class": "io.redspace.ironsspellbooks.spells.ender.SummonSwordsSpell",
+    "originalDefaultMaxLevel": 5,
+    "originalDefaultMinRarity": "RARE",
+    "baseManaCost": 80,
+    "manaCostPerLevel": 15,
+    "castTime": 20,
+    "castType": "LONG",
+    "getManaCostOverride": false,
+    "effectKeys": [
+      "ui.irons_spellbooks.summon_count",
+      "ui.irons_spellbooks.percent_damage",
+      "ui.irons_spellbooks.percent_health"
+    ],
+    "effectGetters": [
+      "getUniqueInfo",
+      "getCastType",
+      "getDefaultConfig",
+      "getSpellResource",
+      "getCastStartSound",
+      "getCastFinishSound",
+      "getHealthBonus",
+      "getDamageBonus",
+      "getRecastCount",
+      "getEmptyCastData"
+    ]
+  },
+  {
+    "id": "irons_spellbooks:shadow_slash",
+    "class": "io.redspace.ironsspellbooks.spells.ender.ShadowSlashSpell",
+    "originalDefaultMaxLevel": 5,
+    "originalDefaultMinRarity": "COMMON",
+    "baseManaCost": 30,
+    "manaCostPerLevel": 15,
+    "castTime": 0,
+    "castType": "INSTANT",
+    "getManaCostOverride": false,
+    "effectKeys": [
+      "ui.irons_spellbooks.damage"
+    ],
+    "effectGetters": [
+      "getUniqueInfo",
+      "getCastType",
+      "getDefaultConfig",
+      "getSpellResource",
+      "getCastStartSound",
+      "getDamage",
+      "getDamageText",
+      "getCastStartAnimation"
+    ]
+  },
+  {
+    "id": "irons_spellbooks:arcane_shackle",
+    "class": "io.redspace.ironsspellbooks.spells.ender.ArcaneShackleSpell",
+    "originalDefaultMaxLevel": 8,
+    "originalDefaultMinRarity": "RARE",
+    "baseManaCost": 40,
+    "manaCostPerLevel": 8,
+    "castTime": 10,
+    "castType": "LONG",
+    "getManaCostOverride": false,
+    "effectKeys": [
+      "ui.irons_spellbooks.hp",
+      "ui.irons_spellbooks.duration",
+      "ui.irons_spellbooks.distance"
+    ],
+    "effectGetters": [
+      "getUniqueInfo",
+      "getDefaultConfig",
+      "getCastType",
+      "getSpellResource",
+      "getCastStartSound",
+      "getCastFinishSound",
+      "getChainHealth",
+      "getChainDuration",
+      "getLashRadius",
+      "getCastStartAnimation",
+      "getCastFinishAnimation"
+    ]
+  },
+  {
+    "id": "irons_spellbooks:gravity_fissure",
+    "class": "io.redspace.ironsspellbooks.spells.ender.GravityFissureSpell",
+    "originalDefaultMaxLevel": 5,
+    "originalDefaultMinRarity": "EPIC",
+    "baseManaCost": 150,
+    "manaCostPerLevel": 25,
+    "castTime": 15,
+    "castType": "LONG",
+    "getManaCostOverride": false,
+    "effectKeys": [
+      "ui.irons_spellbooks.radius",
+      "ui.irons_spellbooks.duration"
+    ],
+    "effectGetters": [
+      "getUniqueInfo",
+      "getCastType",
+      "getDefaultConfig",
+      "getSpellResource",
+      "getCastStartSound",
+      "getCastFinishSound",
+      "getRadius",
+      "getDurationTicks",
+      "getCastStartAnimation",
+      "getCastFinishAnimation"
+    ]
+  },
+  {
+    "id": "irons_spellbooks:chain_creeper",
+    "class": "io.redspace.ironsspellbooks.spells.evocation.ChainCreeperSpell",
+    "originalDefaultMaxLevel": 6,
+    "originalDefaultMinRarity": "UNCOMMON",
+    "baseManaCost": 40,
+    "manaCostPerLevel": 10,
+    "castTime": 30,
+    "castType": "LONG",
+    "getManaCostOverride": false,
+    "effectKeys": [
+      "ui.irons_spellbooks.damage",
+      "ui.irons_spellbooks.projectile_count"
+    ],
+    "effectGetters": [
+      "getUniqueInfo",
+      "getCastType",
+      "getDefaultConfig",
+      "getSpellResource",
+      "getCastStartSound",
+      "getCastFinishSound",
+      "getCount",
+      "getDamage"
+    ]
+  },
+  {
+    "id": "irons_spellbooks:fang_strike",
+    "class": "io.redspace.ironsspellbooks.spells.evocation.FangStrikeSpell",
+    "originalDefaultMaxLevel": 10,
+    "originalDefaultMinRarity": "COMMON",
+    "baseManaCost": 30,
+    "manaCostPerLevel": 3,
+    "castTime": 15,
+    "castType": "LONG",
+    "getManaCostOverride": false,
+    "effectKeys": [
+      "ui.irons_spellbooks.fang_count",
+      "ui.irons_spellbooks.damage"
+    ],
+    "effectGetters": [
+      "getUniqueInfo",
+      "getCastType",
+      "getDefaultConfig",
+      "getSpellResource",
+      "getCastStartSound",
+      "getGroundLevel",
+      "getCount",
+      "getDamage"
+    ]
+  },
+  {
+    "id": "irons_spellbooks:fang_ward",
+    "class": "io.redspace.ironsspellbooks.spells.evocation.FangWardSpell",
+    "originalDefaultMaxLevel": 8,
+    "originalDefaultMinRarity": "COMMON",
+    "baseManaCost": 45,
+    "manaCostPerLevel": 5,
+    "castTime": 15,
+    "castType": "LONG",
+    "getManaCostOverride": false,
+    "effectKeys": [
+      "ui.irons_spellbooks.ring_count",
+      "ui.irons_spellbooks.damage"
+    ],
+    "effectGetters": [
+      "getUniqueInfo",
+      "getCastType",
+      "getDefaultConfig",
+      "getSpellResource",
+      "getCastStartSound",
+      "get2DAngle",
+      "getDamage",
+      "getRings"
+    ]
+  },
+  {
+    "id": "irons_spellbooks:firecracker",
+    "class": "io.redspace.ironsspellbooks.spells.evocation.FirecrackerSpell",
+    "originalDefaultMaxLevel": 10,
+    "originalDefaultMinRarity": "COMMON",
+    "baseManaCost": 20,
+    "manaCostPerLevel": 2,
+    "castTime": 0,
+    "castType": "INSTANT",
+    "getManaCostOverride": false,
+    "effectKeys": [
+      "ui.irons_spellbooks.damage"
+    ],
+    "effectGetters": [
+      "getUniqueInfo",
+      "getCastType",
+      "getDefaultConfig",
+      "getSpellResource",
+      "getRange",
+      "getDamage"
+    ]
+  },
+  {
+    "id": "irons_spellbooks:gust",
+    "class": "io.redspace.ironsspellbooks.spells.evocation.GustSpell",
+    "originalDefaultMaxLevel": 10,
+    "originalDefaultMinRarity": "UNCOMMON",
+    "baseManaCost": 30,
+    "manaCostPerLevel": 5,
+    "castTime": 15,
+    "castType": "LONG",
+    "getManaCostOverride": false,
+    "effectKeys": [
+      "ui.irons_spellbooks.strength",
+      "ui.irons_spellbooks.impact_damage"
+    ],
+    "effectGetters": [
+      "getUniqueInfo",
+      "getCastType",
+      "getDefaultConfig",
+      "getSpellResource",
+      "getCastStartSound",
+      "getCastFinishSound",
+      "getRange",
+      "getStrength",
+      "getDamage",
+      "getCastStartAnimation",
+      "getCastFinishAnimation"
+    ]
+  },
+  {
+    "id": "irons_spellbooks:invisibility",
+    "class": "io.redspace.ironsspellbooks.spells.evocation.InvisibilitySpell",
+    "originalDefaultMaxLevel": 6,
+    "originalDefaultMinRarity": "RARE",
+    "baseManaCost": 35,
+    "manaCostPerLevel": 8,
+    "castTime": 40,
+    "castType": "LONG",
+    "getManaCostOverride": false,
+    "effectKeys": [
+      "ui.irons_spellbooks.effect_length"
+    ],
+    "effectGetters": [
+      "getUniqueInfo",
+      "getCastType",
+      "getDefaultConfig",
+      "getSpellResource",
+      "getCastStartSound",
+      "getDuration"
+    ]
+  },
+  {
+    "id": "irons_spellbooks:lob_creeper",
+    "class": "io.redspace.ironsspellbooks.spells.evocation.LobCreeperSpell",
+    "originalDefaultMaxLevel": 10,
+    "originalDefaultMinRarity": "UNCOMMON",
+    "baseManaCost": 20,
+    "manaCostPerLevel": 2,
+    "castTime": 0,
+    "castType": "INSTANT",
+    "getManaCostOverride": false,
+    "effectKeys": [
+      "ui.irons_spellbooks.damage"
+    ],
+    "effectGetters": [
+      "getUniqueInfo",
+      "getCastType",
+      "getDefaultConfig",
+      "getSpellResource",
+      "getCastStartSound",
+      "getCastFinishSound",
+      "getDamage",
+      "getDamageSource"
+    ]
+  },
+  {
+    "id": "irons_spellbooks:shield",
+    "class": "io.redspace.ironsspellbooks.spells.evocation.ShieldSpell",
+    "originalDefaultMaxLevel": 10,
+    "originalDefaultMinRarity": "COMMON",
+    "baseManaCost": 35,
+    "manaCostPerLevel": 5,
+    "castTime": 0,
+    "castType": "INSTANT",
+    "getManaCostOverride": false,
+    "effectKeys": [
+      "ui.irons_spellbooks.hp"
+    ],
+    "effectGetters": [
+      "getUniqueInfo",
+      "getCastType",
+      "getDefaultConfig",
+      "getSpellResource",
+      "getCastStartSound",
+      "getCastFinishSound",
+      "getShieldHP"
+    ]
+  },
+  {
+    "id": "irons_spellbooks:spectral_hammer",
+    "class": "io.redspace.ironsspellbooks.spells.evocation.SpectralHammerSpell",
+    "originalDefaultMaxLevel": 5,
+    "originalDefaultMinRarity": "UNCOMMON",
+    "baseManaCost": 15,
+    "manaCostPerLevel": 5,
+    "castTime": 0,
+    "castType": "INSTANT",
+    "getManaCostOverride": false,
+    "effectKeys": [
+      "ui.irons_spellbooks.dimensions",
+      "ui.irons_spellbooks.distance",
+      "ui.irons_spellbooks.cast_error_adventure",
+      "ui.irons_spellbooks.cast_error_spectral_hammer"
+    ],
+    "effectGetters": [
+      "getUniqueInfo",
+      "getCastType",
+      "getDefaultConfig",
+      "getSpellResource",
+      "getDepth",
+      "getRadius"
+    ]
+  },
+  {
+    "id": "irons_spellbooks:summon_horse",
+    "class": "io.redspace.ironsspellbooks.spells.evocation.SummonHorseSpell",
+    "originalDefaultMaxLevel": 5,
+    "originalDefaultMinRarity": "COMMON",
+    "baseManaCost": 50,
+    "manaCostPerLevel": 2,
+    "castTime": 20,
+    "castType": "LONG",
+    "getManaCostOverride": false,
+    "effectKeys": [],
+    "effectGetters": [
+      "getCastType",
+      "getDefaultConfig",
+      "getSpellResource",
+      "getCastStartSound",
+      "getCastFinishSound",
+      "getEmptyCastData",
+      "getRecastCount"
+    ]
+  },
+  {
+    "id": "irons_spellbooks:summon_vex",
+    "class": "io.redspace.ironsspellbooks.spells.evocation.SummonVexSpell",
+    "originalDefaultMaxLevel": 5,
+    "originalDefaultMinRarity": "RARE",
+    "baseManaCost": 50,
+    "manaCostPerLevel": 10,
+    "castTime": 20,
+    "castType": "LONG",
+    "getManaCostOverride": false,
+    "effectKeys": [
+      "ui.irons_spellbooks.summon_count"
+    ],
+    "effectGetters": [
+      "getUniqueInfo",
+      "getCastType",
+      "getDefaultConfig",
+      "getSpellResource",
+      "getCastStartSound",
+      "getCastFinishSound",
+      "getRecastCount",
+      "getEmptyCastData",
+      "getSummonCount"
+    ]
+  },
+  {
+    "id": "irons_spellbooks:slow",
+    "class": "io.redspace.ironsspellbooks.spells.evocation.SlowSpell",
+    "originalDefaultMaxLevel": 4,
+    "originalDefaultMinRarity": "EPIC",
+    "baseManaCost": 50,
+    "manaCostPerLevel": 10,
+    "castTime": 30,
+    "castType": "LONG",
+    "getManaCostOverride": false,
+    "effectKeys": [
+      "ui.irons_spellbooks.slowed",
+      "ui.irons_spellbooks.effect_length"
+    ],
+    "effectGetters": [
+      "getUniqueInfo",
+      "getCastType",
+      "getDefaultConfig",
+      "getSpellResource",
+      "getCastStartSound",
+      "getAmplifier",
+      "getDuration",
+      "getTargetingColor"
+    ]
+  },
+  {
+    "id": "irons_spellbooks:arrow_volley",
+    "class": "io.redspace.ironsspellbooks.spells.evocation.ArrowVolleySpell",
+    "originalDefaultMaxLevel": 6,
+    "originalDefaultMinRarity": "UNCOMMON",
+    "baseManaCost": 40,
+    "manaCostPerLevel": 10,
+    "castTime": 30,
+    "castType": "LONG",
+    "getManaCostOverride": false,
+    "effectKeys": [
+      "ui.irons_spellbooks.damage",
+      "ui.irons_spellbooks.projectile_count"
+    ],
+    "effectGetters": [
+      "getUniqueInfo",
+      "getCastType",
+      "getDefaultConfig",
+      "getSpellResource",
+      "getCastStartSound",
+      "getCastFinishSound",
+      "getCount",
+      "getRows",
+      "getArrowsPerRow",
+      "getDamage",
+      "getDamageSource",
+      "getCastStartAnimation"
+    ]
+  },
+  {
+    "id": "irons_spellbooks:wololo",
+    "class": "io.redspace.ironsspellbooks.spells.evocation.WololoSpell",
+    "originalDefaultMaxLevel": 1,
+    "originalDefaultMinRarity": "LEGENDARY",
+    "baseManaCost": 10,
+    "manaCostPerLevel": 5,
+    "castTime": 30,
+    "castType": "LONG",
+    "getManaCostOverride": false,
+    "effectKeys": [],
+    "effectGetters": [
+      "getCastType",
+      "getDefaultConfig",
+      "getSpellResource",
+      "getCastStartSound"
+    ]
+  },
+  {
+    "id": "irons_spellbooks:throw",
+    "class": "io.redspace.ironsspellbooks.spells.evocation.ThrowSpell",
+    "originalDefaultMaxLevel": 5,
+    "originalDefaultMinRarity": "COMMON",
+    "baseManaCost": 10,
+    "manaCostPerLevel": 5,
+    "castTime": 5,
+    "castType": "LONG",
+    "getManaCostOverride": false,
+    "effectKeys": [
+      "ui.irons_spellbooks.damage"
+    ],
+    "effectGetters": [
+      "getUniqueInfo",
+      "getEffectiveCastTime",
+      "getCastStartAnimation",
+      "getCastFinishAnimation",
+      "getCastType",
+      "getDefaultConfig",
+      "getSpellResource",
+      "getCastFinishSound",
+      "getDamage",
+      "getDamageText"
+    ]
+  },
+  {
+    "id": "irons_spellbooks:fang_swirl",
+    "class": "io.redspace.ironsspellbooks.spells.evocation.FangSwirlSpell",
+    "originalDefaultMaxLevel": 8,
+    "originalDefaultMinRarity": "EPIC",
+    "baseManaCost": 55,
+    "manaCostPerLevel": 8,
+    "castTime": 20,
+    "castType": "LONG",
+    "getManaCostOverride": false,
+    "effectKeys": [
+      "ui.irons_spellbooks.damage",
+      "ui.irons_spellbooks.radius"
+    ],
+    "effectGetters": [
+      "getUniqueInfo",
+      "getCastType",
+      "getDefaultConfig",
+      "getSpellResource",
+      "getCastStartSound",
+      "getRange",
+      "getSwirlRadius",
+      "getSwirlDurationTicks",
+      "getDamage"
+    ]
+  },
+  {
+    "id": "irons_spellbooks:scapegoat",
+    "class": "io.redspace.ironsspellbooks.spells.evocation.ScapegoatSpell",
+    "originalDefaultMaxLevel": 3,
+    "originalDefaultMinRarity": "RARE",
+    "baseManaCost": 30,
+    "manaCostPerLevel": 15,
+    "castTime": 0,
+    "castType": "INSTANT",
+    "getManaCostOverride": false,
+    "effectKeys": [
+      "ui.irons_spellbooks.taunt_range",
+      "ui.irons_spellbooks.hp"
+    ],
+    "effectGetters": [
+      "getUniqueInfo",
+      "getCastType",
+      "getDefaultConfig",
+      "getSpellResource",
+      "getRange",
+      "getGoatHealth"
+    ]
+  },
+  {
+    "id": "irons_spellbooks:blaze_storm",
+    "class": "io.redspace.ironsspellbooks.spells.fire.BlazeStormSpell",
+    "originalDefaultMaxLevel": 10,
+    "originalDefaultMinRarity": "COMMON",
+    "baseManaCost": 5,
+    "manaCostPerLevel": 1,
+    "castTime": 55,
+    "castType": "CONTINUOUS",
+    "getManaCostOverride": false,
+    "effectKeys": [
+      "ui.irons_spellbooks.damage"
+    ],
+    "effectGetters": [
+      "getUniqueInfo",
+      "getCastTime",
+      "getCastType",
+      "getDefaultConfig",
+      "getSpellResource",
+      "getCastStartSound",
+      "getCastFinishSound",
+      "getDamage",
+      "getDamageSource"
+    ]
+  },
+  {
+    "id": "irons_spellbooks:burning_dash",
+    "class": "io.redspace.ironsspellbooks.spells.fire.BurningDashSpell",
+    "originalDefaultMaxLevel": 10,
+    "originalDefaultMinRarity": "COMMON",
+    "baseManaCost": 20,
+    "manaCostPerLevel": 2,
+    "castTime": 0,
+    "castType": "INSTANT",
+    "getManaCostOverride": false,
+    "effectKeys": [
+      "ui.irons_spellbooks.damage"
+    ],
+    "effectGetters": [
+      "getUniqueInfo",
+      "getCastType",
+      "getDefaultConfig",
+      "getSpellResource",
+      "getEmptyCastData",
+      "getDamageSource",
+      "getDamage"
+    ]
+  },
+  {
+    "id": "irons_spellbooks:fireball",
+    "class": "io.redspace.ironsspellbooks.spells.fire.FireballSpell",
+    "originalDefaultMaxLevel": 5,
+    "originalDefaultMinRarity": "RARE",
+    "baseManaCost": 60,
+    "manaCostPerLevel": 15,
+    "castTime": 40,
+    "castType": "LONG",
+    "getManaCostOverride": false,
+    "effectKeys": [
+      "ui.irons_spellbooks.damage",
+      "ui.irons_spellbooks.radius"
+    ],
+    "effectGetters": [
+      "getUniqueInfo",
+      "getCastType",
+      "getDefaultConfig",
+      "getSpellResource",
+      "getCastStartSound",
+      "getDamage",
+      "getRadius"
+    ]
+  },
+  {
+    "id": "irons_spellbooks:firebolt",
+    "class": "io.redspace.ironsspellbooks.spells.fire.FireboltSpell",
+    "originalDefaultMaxLevel": 10,
+    "originalDefaultMinRarity": "COMMON",
+    "baseManaCost": 10,
+    "manaCostPerLevel": 2,
+    "castTime": 0,
+    "castType": "INSTANT",
+    "getManaCostOverride": false,
+    "effectKeys": [
+      "ui.irons_spellbooks.damage"
+    ],
+    "effectGetters": [
+      "getUniqueInfo",
+      "getCastType",
+      "getDefaultConfig",
+      "getSpellResource",
+      "getDamageSource",
+      "getDamage"
+    ]
+  },
+  {
+    "id": "irons_spellbooks:fire_breath",
+    "class": "io.redspace.ironsspellbooks.spells.fire.FireBreathSpell",
+    "originalDefaultMaxLevel": 10,
+    "originalDefaultMinRarity": "COMMON",
+    "baseManaCost": 5,
+    "manaCostPerLevel": 1,
+    "castTime": 100,
+    "castType": "CONTINUOUS",
+    "getManaCostOverride": false,
+    "effectKeys": [
+      "ui.irons_spellbooks.damage"
+    ],
+    "effectGetters": [
+      "getUniqueInfo",
+      "getCastType",
+      "getDefaultConfig",
+      "getSpellResource",
+      "getCastFinishSound",
+      "getDamage",
+      "getDamageSource"
+    ]
+  },
+  {
+    "id": "irons_spellbooks:magma_bomb",
+    "class": "io.redspace.ironsspellbooks.spells.fire.MagmaBombSpell",
+    "originalDefaultMaxLevel": 8,
+    "originalDefaultMinRarity": "UNCOMMON",
+    "baseManaCost": 30,
+    "manaCostPerLevel": 5,
+    "castTime": 20,
+    "castType": "LONG",
+    "getManaCostOverride": false,
+    "effectKeys": [
+      "ui.irons_spellbooks.damage",
+      "ui.irons_spellbooks.aoe_damage",
+      "ui.irons_spellbooks.radius"
+    ],
+    "effectGetters": [
+      "getUniqueInfo",
+      "getCastType",
+      "getDefaultConfig",
+      "getSpellResource",
+      "getCastStartSound",
+      "getCastFinishSound",
+      "getRadius",
+      "getDamage",
+      "getAoeDamage",
+      "getCastStartAnimation"
+    ]
+  },
+  {
+    "id": "irons_spellbooks:wall_of_fire",
+    "class": "io.redspace.ironsspellbooks.spells.fire.WallOfFireSpell",
+    "originalDefaultMaxLevel": 5,
+    "originalDefaultMinRarity": "COMMON",
+    "baseManaCost": 30,
+    "manaCostPerLevel": 5,
+    "castTime": 0,
+    "castType": "INSTANT",
+    "getManaCostOverride": false,
+    "effectKeys": [
+      "ui.irons_spellbooks.aoe_damage",
+      "ui.irons_spellbooks.distance"
+    ],
+    "effectGetters": [
+      "getUniqueInfo",
+      "getCastType",
+      "getDefaultConfig",
+      "getSpellResource",
+      "getEmptyCastData",
+      "getRecastCount",
+      "getDamageSource",
+      "getWallLength",
+      "getDamage"
+    ]
+  },
+  {
+    "id": "irons_spellbooks:heat_surge",
+    "class": "io.redspace.ironsspellbooks.spells.fire.HeatSurgeSpell",
+    "originalDefaultMaxLevel": 6,
+    "originalDefaultMinRarity": "COMMON",
+    "baseManaCost": 50,
+    "manaCostPerLevel": 10,
+    "castTime": 20,
+    "castType": "LONG",
+    "getManaCostOverride": false,
+    "effectKeys": [
+      "ui.irons_spellbooks.rend",
+      "ui.irons_spellbooks.effect_length",
+      "ui.irons_spellbooks.radius"
+    ],
+    "effectGetters": [
+      "getUniqueInfo",
+      "getCastType",
+      "getDefaultConfig",
+      "getSpellResource",
+      "getCastStartSound",
+      "getRadius",
+      "getDuration",
+      "getRendAmplifier",
+      "getCastStartAnimation",
+      "getCastFinishAnimation"
+    ]
+  },
+  {
+    "id": "irons_spellbooks:flaming_strike",
+    "class": "io.redspace.ironsspellbooks.spells.fire.FlamingStrikeSpell",
+    "originalDefaultMaxLevel": 5,
+    "originalDefaultMinRarity": "COMMON",
+    "baseManaCost": 30,
+    "manaCostPerLevel": 15,
+    "castTime": 10,
+    "castType": "LONG",
+    "getManaCostOverride": false,
+    "effectKeys": [
+      "ui.irons_spellbooks.damage"
+    ],
+    "effectGetters": [
+      "getUniqueInfo",
+      "getCastStartSound",
+      "getCastFinishSound",
+      "getCastType",
+      "getDefaultConfig",
+      "getSpellResource",
+      "getEffectiveCastTime",
+      "getDamageSource",
+      "getDamage",
+      "getAdditionalDamage",
+      "getDamageText",
+      "getCastStartAnimation",
+      "getCastFinishAnimation"
+    ]
+  },
+  {
+    "id": "irons_spellbooks:scorch",
+    "class": "io.redspace.ironsspellbooks.spells.fire.ScorchSpell",
+    "originalDefaultMaxLevel": 10,
+    "originalDefaultMinRarity": "UNCOMMON",
+    "baseManaCost": 50,
+    "manaCostPerLevel": 5,
+    "castTime": 20,
+    "castType": "LONG",
+    "getManaCostOverride": false,
+    "effectKeys": [
+      "ui.irons_spellbooks.damage",
+      "ui.irons_spellbooks.radius"
+    ],
+    "effectGetters": [
+      "getUniqueInfo",
+      "getCastType",
+      "getDefaultConfig",
+      "getSpellResource",
+      "getCastStartSound",
+      "getDamageSource",
+      "getDamage",
+      "getRadius",
+      "getCastStartAnimation",
+      "getCastFinishAnimation"
+    ]
+  },
+  {
+    "id": "irons_spellbooks:flaming_barrage",
+    "class": "io.redspace.ironsspellbooks.spells.fire.FlamingBarrageSpell",
+    "originalDefaultMaxLevel": 5,
+    "originalDefaultMinRarity": "RARE",
+    "baseManaCost": 80,
+    "manaCostPerLevel": 5,
+    "castTime": 0,
+    "castType": "INSTANT",
+    "getManaCostOverride": false,
+    "effectKeys": [
+      "ui.irons_spellbooks.damage",
+      "ui.irons_spellbooks.projectile_count"
+    ],
+    "effectGetters": [
+      "getUniqueInfo",
+      "getCastType",
+      "getDefaultConfig",
+      "getSpellResource",
+      "getRecastCount",
+      "getDamage",
+      "getEmptyCastData"
+    ]
+  },
+  {
+    "id": "irons_spellbooks:fire_arrow",
+    "class": "io.redspace.ironsspellbooks.spells.fire.FireArrowSpell",
+    "originalDefaultMaxLevel": 10,
+    "originalDefaultMinRarity": "RARE",
+    "baseManaCost": 40,
+    "manaCostPerLevel": 5,
+    "castTime": 20,
+    "castType": "LONG",
+    "getManaCostOverride": false,
+    "effectKeys": [
+      "ui.irons_spellbooks.damage",
+      "ui.irons_spellbooks.radius",
+      "ui.irons_spellbooks.aoe_damage"
+    ],
+    "effectGetters": [
+      "getUniqueInfo",
+      "getCastType",
+      "getDefaultConfig",
+      "getSpellResource",
+      "getCastStartSound",
+      "getCastFinishSound",
+      "getDamage",
+      "getRadius",
+      "getCastStartAnimation",
+      "getCastFinishAnimation"
+    ]
+  },
+  {
+    "id": "irons_spellbooks:raise_hell",
+    "class": "io.redspace.ironsspellbooks.spells.fire.RaiseHellSpell",
+    "originalDefaultMaxLevel": 5,
+    "originalDefaultMinRarity": "LEGENDARY",
+    "baseManaCost": 90,
+    "manaCostPerLevel": 45,
+    "castTime": 16,
+    "castType": "LONG",
+    "getManaCostOverride": false,
+    "effectKeys": [
+      "ui.irons_spellbooks.damage",
+      "ui.irons_spellbooks.radius",
+      "ui.irons_spellbooks.recast_count"
+    ],
+    "effectGetters": [
+      "getUniqueInfo",
+      "getEffectiveCastTime",
+      "getCastType",
+      "getDefaultConfig",
+      "getSpellResource",
+      "getCastStartSound",
+      "getCastFinishSound",
+      "getRecastCount",
+      "getDamage",
+      "getRadius",
+      "getDamageText",
+      "getCastStartAnimation",
+      "getCastFinishAnimation"
+    ]
+  },
+  {
+    "id": "irons_spellbooks:angel_wing",
+    "class": "io.redspace.ironsspellbooks.spells.holy.AngelWingsSpell",
+    "originalDefaultMaxLevel": 5,
+    "originalDefaultMinRarity": "LEGENDARY",
+    "baseManaCost": 80,
+    "manaCostPerLevel": 20,
+    "castTime": 0,
+    "castType": "INSTANT",
+    "getManaCostOverride": false,
+    "effectKeys": [
+      "ui.irons_spellbooks.effect_length"
+    ],
+    "effectGetters": [
+      "getUniqueInfo",
+      "getCastType",
+      "getEffectDuration",
+      "getDefaultConfig",
+      "getSpellResource"
+    ]
+  },
+  {
+    "id": "irons_spellbooks:blessing_of_life",
+    "class": "io.redspace.ironsspellbooks.spells.holy.BlessingOfLifeSpell",
+    "originalDefaultMaxLevel": 10,
+    "originalDefaultMinRarity": "COMMON",
+    "baseManaCost": 10,
+    "manaCostPerLevel": 5,
+    "castTime": 30,
+    "castType": "LONG",
+    "getManaCostOverride": false,
+    "effectKeys": [
+      "ui.irons_spellbooks.healing"
+    ],
+    "effectGetters": [
+      "getUniqueInfo",
+      "getCastType",
+      "getDefaultConfig",
+      "getSpellResource",
+      "getTargetingColor"
+    ]
+  },
+  {
+    "id": "irons_spellbooks:cloud_of_regeneration",
+    "class": "io.redspace.ironsspellbooks.spells.holy.CloudOfRegenerationSpell",
+    "originalDefaultMaxLevel": 5,
+    "originalDefaultMinRarity": "COMMON",
+    "baseManaCost": 10,
+    "manaCostPerLevel": 3,
+    "castTime": 200,
+    "castType": "CONTINUOUS",
+    "getManaCostOverride": false,
+    "effectKeys": [
+      "ui.irons_spellbooks.healing",
+      "ui.irons_spellbooks.radius"
+    ],
+    "effectGetters": [
+      "getUniqueInfo",
+      "getCastType",
+      "getDefaultConfig",
+      "getSpellResource",
+      "getHealing",
+      "getCastStartSound",
+      "getCastFinishSound"
+    ]
+  },
+  {
+    "id": "irons_spellbooks:fortify",
+    "class": "io.redspace.ironsspellbooks.spells.holy.FortifySpell",
+    "originalDefaultMaxLevel": 10,
+    "originalDefaultMinRarity": "COMMON",
+    "baseManaCost": 80,
+    "manaCostPerLevel": 10,
+    "castTime": 60,
+    "castType": "LONG",
+    "getManaCostOverride": false,
+    "effectKeys": [
+      "ui.irons_spellbooks.absorption",
+      "ui.irons_spellbooks.radius"
+    ],
+    "effectGetters": [
+      "getUniqueInfo",
+      "getCastType",
+      "getDefaultConfig",
+      "getSpellResource",
+      "getCastStartSound"
+    ]
+  },
+  {
+    "id": "irons_spellbooks:greater_heal",
+    "class": "io.redspace.ironsspellbooks.spells.holy.GreaterHealSpell",
+    "originalDefaultMaxLevel": 1,
+    "originalDefaultMinRarity": "RARE",
+    "baseManaCost": 100,
+    "manaCostPerLevel": 0,
+    "castTime": 120,
+    "castType": "LONG",
+    "getManaCostOverride": false,
+    "effectKeys": [
+      "ui.irons_spellbooks.greater_healing"
+    ],
+    "effectGetters": [
+      "getUniqueInfo",
+      "getCastType",
+      "getDefaultConfig",
+      "getSpellResource"
+    ]
+  },
+  {
+    "id": "irons_spellbooks:guiding_bolt",
+    "class": "io.redspace.ironsspellbooks.spells.holy.GuidingBoltSpell",
+    "originalDefaultMaxLevel": 10,
+    "originalDefaultMinRarity": "COMMON",
+    "baseManaCost": 20,
+    "manaCostPerLevel": 5,
+    "castTime": 0,
+    "castType": "INSTANT",
+    "getManaCostOverride": false,
+    "effectKeys": [
+      "ui.irons_spellbooks.damage",
+      "ui.irons_spellbooks.effect_length"
+    ],
+    "effectGetters": [
+      "getUniqueInfo",
+      "getCastType",
+      "getDefaultConfig",
+      "getSpellResource",
+      "getCastStartSound",
+      "getCastFinishSound",
+      "getDamage"
+    ]
+  },
+  {
+    "id": "irons_spellbooks:healing_circle",
+    "class": "io.redspace.ironsspellbooks.spells.holy.HealingCircleSpell",
+    "originalDefaultMaxLevel": 10,
+    "originalDefaultMinRarity": "COMMON",
+    "baseManaCost": 40,
+    "manaCostPerLevel": 10,
+    "castTime": 20,
+    "castType": "LONG",
+    "getManaCostOverride": false,
+    "effectKeys": [
+      "ui.irons_spellbooks.aoe_healing",
+      "ui.irons_spellbooks.radius",
+      "ui.irons_spellbooks.duration"
+    ],
+    "effectGetters": [
+      "getUniqueInfo",
+      "getCastType",
+      "getDefaultConfig",
+      "getSpellResource",
+      "getCastStartSound",
+      "getHealing",
+      "getRadius",
+      "getDuration",
+      "getCastStartAnimation",
+      "getTargetingColor"
+    ]
+  },
+  {
+    "id": "irons_spellbooks:heal",
+    "class": "io.redspace.ironsspellbooks.spells.holy.HealSpell",
+    "originalDefaultMaxLevel": 8,
+    "originalDefaultMinRarity": "UNCOMMON",
+    "baseManaCost": 30,
+    "manaCostPerLevel": 15,
+    "castTime": 0,
+    "castType": "INSTANT",
+    "getManaCostOverride": false,
+    "effectKeys": [
+      "ui.irons_spellbooks.healing"
+    ],
+    "effectGetters": [
+      "getUniqueInfo",
+      "getCastType",
+      "getDefaultConfig",
+      "getSpellResource",
+      "getCastStartAnimation"
+    ]
+  },
+  {
+    "id": "irons_spellbooks:sunbeam",
+    "class": "io.redspace.ironsspellbooks.spells.holy.SunbeamSpell",
+    "originalDefaultMaxLevel": 10,
+    "originalDefaultMinRarity": "UNCOMMON",
+    "baseManaCost": 40,
+    "manaCostPerLevel": 10,
+    "castTime": 0,
+    "castType": "INSTANT",
+    "getManaCostOverride": false,
+    "effectKeys": [
+      "ui.irons_spellbooks.damage"
+    ],
+    "effectGetters": [
+      "getUniqueInfo",
+      "getCastType",
+      "getDefaultConfig",
+      "getSpellResource",
+      "getDamage",
+      "getDuration"
+    ]
+  },
+  {
+    "id": "irons_spellbooks:wisp",
+    "class": "io.redspace.ironsspellbooks.spells.holy.WispSpell",
+    "originalDefaultMaxLevel": 10,
+    "originalDefaultMinRarity": "COMMON",
+    "baseManaCost": 15,
+    "manaCostPerLevel": 2,
+    "castTime": 20,
+    "castType": "LONG",
+    "getManaCostOverride": false,
+    "effectKeys": [
+      "ui.irons_spellbooks.damage"
+    ],
+    "effectGetters": [
+      "getUniqueInfo",
+      "getCastType",
+      "getDefaultConfig",
+      "getSpellResource",
+      "getCastStartSound",
+      "getCastFinishSound",
+      "getDistance",
+      "getDuration"
+    ]
+  },
+  {
+    "id": "irons_spellbooks:divine_smite",
+    "class": "io.redspace.ironsspellbooks.spells.holy.DivineSmiteSpell",
+    "originalDefaultMaxLevel": 5,
+    "originalDefaultMinRarity": "COMMON",
+    "baseManaCost": 30,
+    "manaCostPerLevel": 15,
+    "castTime": 16,
+    "castType": "LONG",
+    "getManaCostOverride": false,
+    "effectKeys": [
+      "ui.irons_spellbooks.damage"
+    ],
+    "effectGetters": [
+      "getUniqueInfo",
+      "getEffectiveCastTime",
+      "getCastType",
+      "getDefaultConfig",
+      "getSpellResource",
+      "getCastStartSound",
+      "getCastFinishSound",
+      "getDamage",
+      "getAdditionalDamage",
+      "getDamageText",
+      "getCastStartAnimation",
+      "getCastFinishAnimation"
+    ]
+  },
+  {
+    "id": "irons_spellbooks:haste",
+    "class": "io.redspace.ironsspellbooks.spells.holy.HasteSpell",
+    "originalDefaultMaxLevel": 4,
+    "originalDefaultMinRarity": "EPIC",
+    "baseManaCost": 50,
+    "manaCostPerLevel": 10,
+    "castTime": 30,
+    "castType": "LONG",
+    "getManaCostOverride": false,
+    "effectKeys": [
+      "ui.irons_spellbooks.hastened",
+      "ui.irons_spellbooks.effect_length",
+      "ui.irons_spellbooks.spell_target_success_self"
+    ],
+    "effectGetters": [
+      "getUniqueInfo",
+      "getCastType",
+      "getDefaultConfig",
+      "getSpellResource",
+      "getCastStartSound",
+      "getAmplifier",
+      "getDuration"
+    ]
+  },
+  {
+    "id": "irons_spellbooks:cleanse",
+    "class": "io.redspace.ironsspellbooks.spells.holy.CleanseSpell",
+    "originalDefaultMaxLevel": 1,
+    "originalDefaultMinRarity": "EPIC",
+    "baseManaCost": 100,
+    "manaCostPerLevel": 0,
+    "castTime": 60,
+    "castType": "LONG",
+    "getManaCostOverride": false,
+    "effectKeys": [
+      "ui.irons_spellbooks.radius"
+    ],
+    "effectGetters": [
+      "getUniqueInfo",
+      "getCastType",
+      "getDefaultConfig",
+      "getSpellResource",
+      "getCastFinishSound",
+      "getCastStartAnimation",
+      "getCastFinishAnimation"
+    ]
+  },
+  {
+    "id": "irons_spellbooks:cone_of_cold",
+    "class": "io.redspace.ironsspellbooks.spells.ice.ConeOfColdSpell",
+    "originalDefaultMaxLevel": 10,
+    "originalDefaultMinRarity": "COMMON",
+    "baseManaCost": 5,
+    "manaCostPerLevel": 1,
+    "castTime": 100,
+    "castType": "CONTINUOUS",
+    "getManaCostOverride": false,
+    "effectKeys": [
+      "ui.irons_spellbooks.damage"
+    ],
+    "effectGetters": [
+      "getUniqueInfo",
+      "getCastType",
+      "getDefaultConfig",
+      "getSpellResource",
+      "getCastStartSound",
+      "getCastFinishSound",
+      "getDamageSource",
+      "getDamage"
+    ]
+  },
+  {
+    "id": "irons_spellbooks:frost_step",
+    "class": "io.redspace.ironsspellbooks.spells.ice.FrostStepSpell",
+    "originalDefaultMaxLevel": 8,
+    "originalDefaultMinRarity": "RARE",
+    "baseManaCost": 15,
+    "manaCostPerLevel": 5,
+    "castTime": 0,
+    "castType": "INSTANT",
+    "getManaCostOverride": false,
+    "effectKeys": [
+      "ui.irons_spellbooks.distance",
+      "ui.irons_spellbooks.shatter_damage"
+    ],
+    "effectGetters": [
+      "getUniqueInfo",
+      "getCastType",
+      "getDefaultConfig",
+      "getSpellResource",
+      "getCastStartSound",
+      "getCastFinishSound",
+      "getDistance",
+      "getDamage",
+      "getCastStartAnimation"
+    ]
+  },
+  {
+    "id": "irons_spellbooks:ice_block",
+    "class": "io.redspace.ironsspellbooks.spells.ice.IceBlockSpell",
+    "originalDefaultMaxLevel": 6,
+    "originalDefaultMinRarity": "RARE",
+    "baseManaCost": 40,
+    "manaCostPerLevel": 10,
+    "castTime": 25,
+    "castType": "LONG",
+    "getManaCostOverride": false,
+    "effectKeys": [
+      "ui.irons_spellbooks.damage"
+    ],
+    "effectGetters": [
+      "getUniqueInfo",
+      "getCastType",
+      "getDefaultConfig",
+      "getSpellResource",
+      "getCastStartSound",
+      "getDamageSource",
+      "getDamage"
+    ]
+  },
+  {
+    "id": "irons_spellbooks:icicle",
+    "class": "io.redspace.ironsspellbooks.spells.ice.IcicleSpell",
+    "originalDefaultMaxLevel": 10,
+    "originalDefaultMinRarity": "COMMON",
+    "baseManaCost": 10,
+    "manaCostPerLevel": 2,
+    "castTime": 0,
+    "castType": "INSTANT",
+    "getManaCostOverride": false,
+    "effectKeys": [
+      "ui.irons_spellbooks.damage"
+    ],
+    "effectGetters": [
+      "getUniqueInfo",
+      "getCastType",
+      "getDefaultConfig",
+      "getSpellResource",
+      "getDamage",
+      "getDamageSource"
+    ]
+  },
+  {
+    "id": "irons_spellbooks:summon_polar_bear",
+    "class": "io.redspace.ironsspellbooks.spells.ice.SummonPolarBearSpell",
+    "originalDefaultMaxLevel": 10,
+    "originalDefaultMinRarity": "RARE",
+    "baseManaCost": 50,
+    "manaCostPerLevel": 10,
+    "castTime": 20,
+    "castType": "LONG",
+    "getManaCostOverride": false,
+    "effectKeys": [
+      "ui.irons_spellbooks.hp",
+      "ui.irons_spellbooks.damage"
+    ],
+    "effectGetters": [
+      "getUniqueInfo",
+      "getCastType",
+      "getDefaultConfig",
+      "getSpellResource",
+      "getCastStartSound",
+      "getRecastCount",
+      "getEmptyCastData",
+      "getBearHealth",
+      "getBearDamage"
+    ]
+  },
+  {
+    "id": "irons_spellbooks:ray_of_frost",
+    "class": "io.redspace.ironsspellbooks.spells.ice.RayOfFrostSpell",
+    "originalDefaultMaxLevel": 5,
+    "originalDefaultMinRarity": "COMMON",
+    "baseManaCost": 25,
+    "manaCostPerLevel": 15,
+    "castTime": 0,
+    "castType": "INSTANT",
+    "getManaCostOverride": false,
+    "effectKeys": [
+      "ui.irons_spellbooks.damage",
+      "ui.irons_spellbooks.freeze_time",
+      "ui.irons_spellbooks.distance"
+    ],
+    "effectGetters": [
+      "getUniqueInfo",
+      "getCastType",
+      "getDefaultConfig",
+      "getSpellResource",
+      "getCastStartSound",
+      "getCastFinishSound",
+      "getDamage",
+      "getFreezeTime"
+    ]
+  },
+  {
+    "id": "irons_spellbooks:frostwave",
+    "class": "io.redspace.ironsspellbooks.spells.ice.FrostwaveSpell",
+    "originalDefaultMaxLevel": 8,
+    "originalDefaultMinRarity": "COMMON",
+    "baseManaCost": 50,
+    "manaCostPerLevel": 5,
+    "castTime": 20,
+    "castType": "LONG",
+    "getManaCostOverride": false,
+    "effectKeys": [
+      "ui.irons_spellbooks.effect_length",
+      "ui.irons_spellbooks.radius"
+    ],
+    "effectGetters": [
+      "getUniqueInfo",
+      "getCastType",
+      "getDefaultConfig",
+      "getSpellResource",
+      "getCastStartSound",
+      "getRadius",
+      "getDuration",
+      "getCastStartAnimation",
+      "getCastFinishAnimation"
+    ]
+  },
+  {
+    "id": "irons_spellbooks:ice_spikes",
+    "class": "io.redspace.ironsspellbooks.spells.ice.IceSpikesSpell",
+    "originalDefaultMaxLevel": 10,
+    "originalDefaultMinRarity": "COMMON",
+    "baseManaCost": 30,
+    "manaCostPerLevel": 10,
+    "castTime": 0,
+    "castType": "INSTANT",
+    "getManaCostOverride": false,
+    "effectKeys": [
+      "ui.irons_spellbooks.damage",
+      "ui.irons_spellbooks.spike_count"
+    ],
+    "effectGetters": [
+      "getUniqueInfo",
+      "getCastType",
+      "getDefaultConfig",
+      "getSpellResource",
+      "getCount",
+      "getDamage"
+    ]
+  },
+  {
+    "id": "irons_spellbooks:ice_tomb",
+    "class": "io.redspace.ironsspellbooks.spells.ice.IceTombSpell",
+    "originalDefaultMaxLevel": 8,
+    "originalDefaultMinRarity": "UNCOMMON",
+    "baseManaCost": 30,
+    "manaCostPerLevel": 15,
+    "castTime": 0,
+    "castType": "INSTANT",
+    "getManaCostOverride": false,
+    "effectKeys": [
+      "ui.irons_spellbooks.healing",
+      "ui.irons_spellbooks.duration"
+    ],
+    "effectGetters": [
+      "getUniqueInfo",
+      "getCastType",
+      "getDefaultConfig",
+      "getSpellResource",
+      "getDuration",
+      "getHealing",
+      "getCastStartAnimation"
+    ]
+  },
+  {
+    "id": "irons_spellbooks:snowball",
+    "class": "io.redspace.ironsspellbooks.spells.ice.SnowballSpell",
+    "originalDefaultMaxLevel": 5,
+    "originalDefaultMinRarity": "UNCOMMON",
+    "baseManaCost": 40,
+    "manaCostPerLevel": 2,
+    "castTime": 20,
+    "castType": "LONG",
+    "getManaCostOverride": false,
+    "effectKeys": [
+      "ui.irons_spellbooks.radius",
+      "ui.irons_spellbooks.duration"
+    ],
+    "effectGetters": [
+      "getUniqueInfo",
+      "getCastType",
+      "getDefaultConfig",
+      "getSpellResource",
+      "getCastStartSound",
+      "getRadius",
+      "getDuration",
+      "getCastStartAnimation"
+    ]
+  },
+  {
+    "id": "irons_spellbooks:frostbite",
+    "class": "io.redspace.ironsspellbooks.spells.ice.FrostbiteSpell",
+    "originalDefaultMaxLevel": 5,
+    "originalDefaultMinRarity": "EPIC",
+    "baseManaCost": 80,
+    "manaCostPerLevel": 10,
+    "castTime": 0,
+    "castType": "INSTANT",
+    "getManaCostOverride": false,
+    "effectKeys": [
+      "ui.irons_spellbooks.shatter_damage",
+      "ui.irons_spellbooks.effect_length"
+    ],
+    "effectGetters": [
+      "getUniqueInfo",
+      "getCastType",
+      "getDefaultConfig",
+      "getSpellResource",
+      "getDamage",
+      "getAmplifierForLevel",
+      "getCastStartAnimation"
+    ]
+  },
+  {
+    "id": "irons_spellbooks:blizzard",
+    "class": "io.redspace.ironsspellbooks.spells.ice.BlizzardSpell",
+    "originalDefaultMaxLevel": 8,
+    "originalDefaultMinRarity": "RARE",
+    "baseManaCost": 40,
+    "manaCostPerLevel": 10,
+    "castTime": 25,
+    "castType": "LONG",
+    "getManaCostOverride": false,
+    "effectKeys": [
+      "ui.irons_spellbooks.radius",
+      "ui.irons_spellbooks.duration"
+    ],
+    "effectGetters": [
+      "getUniqueInfo",
+      "getCastType",
+      "getDefaultConfig",
+      "getSpellResource",
+      "getCastStartSound",
+      "getCastFinishSound",
+      "getDurationTicks",
+      "getRadius",
+      "getCastStartAnimation"
+    ]
+  },
+  {
+    "id": "irons_spellbooks:ascension",
+    "class": "io.redspace.ironsspellbooks.spells.lightning.AscensionSpell",
+    "originalDefaultMaxLevel": 10,
+    "originalDefaultMinRarity": "RARE",
+    "baseManaCost": 50,
+    "manaCostPerLevel": 1,
+    "castTime": 0,
+    "castType": "INSTANT",
+    "getManaCostOverride": false,
+    "effectKeys": [
+      "ui.irons_spellbooks.damage"
+    ],
+    "effectGetters": [
+      "getUniqueInfo",
+      "getCastType",
+      "getDefaultConfig",
+      "getSpellResource",
+      "getEmptyCastData",
+      "getDamage"
+    ]
+  },
+  {
+    "id": "irons_spellbooks:chain_lightning",
+    "class": "io.redspace.ironsspellbooks.spells.lightning.ChainLightningSpell",
+    "originalDefaultMaxLevel": 10,
+    "originalDefaultMinRarity": "UNCOMMON",
+    "baseManaCost": 25,
+    "manaCostPerLevel": 7,
+    "castTime": 0,
+    "castType": "INSTANT",
+    "getManaCostOverride": false,
+    "effectKeys": [
+      "ui.irons_spellbooks.damage",
+      "ui.irons_spellbooks.max_victims",
+      "ui.irons_spellbooks.distance"
+    ],
+    "effectGetters": [
+      "getUniqueInfo",
+      "getCastType",
+      "getDefaultConfig",
+      "getSpellResource",
+      "getDamage",
+      "getMaxConnections",
+      "getRange"
+    ]
+  },
+  {
+    "id": "irons_spellbooks:charge",
+    "class": "io.redspace.ironsspellbooks.spells.lightning.ChargeSpell",
+    "originalDefaultMaxLevel": 3,
+    "originalDefaultMinRarity": "RARE",
+    "baseManaCost": 50,
+    "manaCostPerLevel": 25,
+    "castTime": 0,
+    "castType": "INSTANT",
+    "getManaCostOverride": false,
+    "effectKeys": [
+      "ui.irons_spellbooks.effect_length"
+    ],
+    "effectGetters": [
+      "getUniqueInfo",
+      "getCastType",
+      "getDefaultConfig",
+      "getSpellResource",
+      "getPercentAttackDamage",
+      "getPercentSpeed",
+      "getPercentSpellPower",
+      "getDurationTicks",
+      "getCastStartAnimation"
+    ]
+  },
+  {
+    "id": "irons_spellbooks:electrocute",
+    "class": "io.redspace.ironsspellbooks.spells.lightning.ElectrocuteSpell",
+    "originalDefaultMaxLevel": 10,
+    "originalDefaultMinRarity": "COMMON",
+    "baseManaCost": 3,
+    "manaCostPerLevel": 1,
+    "castTime": 100,
+    "castType": "CONTINUOUS",
+    "getManaCostOverride": false,
+    "effectKeys": [
+      "ui.irons_spellbooks.damage"
+    ],
+    "effectGetters": [
+      "getUniqueInfo",
+      "getCastType",
+      "getDefaultConfig",
+      "getSpellResource",
+      "getCastStartSound",
+      "getCastFinishSound",
+      "getDamage"
+    ]
+  },
+  {
+    "id": "irons_spellbooks:lightning_bolt",
+    "class": "io.redspace.ironsspellbooks.spells.lightning.LightningBoltSpell",
+    "originalDefaultMaxLevel": 10,
+    "originalDefaultMinRarity": "EPIC",
+    "baseManaCost": 75,
+    "manaCostPerLevel": 15,
+    "castTime": 0,
+    "castType": "INSTANT",
+    "getManaCostOverride": false,
+    "effectKeys": [
+      "ui.irons_spellbooks.damage"
+    ],
+    "effectGetters": [
+      "getUniqueInfo",
+      "getCastType",
+      "getDefaultConfig",
+      "getSpellResource",
+      "getCastFinishSound"
+    ]
+  },
+  {
+    "id": "irons_spellbooks:lightning_lance",
+    "class": "io.redspace.ironsspellbooks.spells.lightning.LightningLanceSpell",
+    "originalDefaultMaxLevel": 10,
+    "originalDefaultMinRarity": "UNCOMMON",
+    "baseManaCost": 50,
+    "manaCostPerLevel": 10,
+    "castTime": 40,
+    "castType": "LONG",
+    "getManaCostOverride": false,
+    "effectKeys": [
+      "ui.irons_spellbooks.damage"
+    ],
+    "effectGetters": [
+      "getUniqueInfo",
+      "getCastType",
+      "getDefaultConfig",
+      "getSpellResource",
+      "getCastStartSound",
+      "getCastFinishSound",
+      "getCastStartAnimation"
+    ]
+  },
+  {
+    "id": "irons_spellbooks:shockwave",
+    "class": "io.redspace.ironsspellbooks.spells.lightning.ShockwaveSpell",
+    "originalDefaultMaxLevel": 8,
+    "originalDefaultMinRarity": "COMMON",
+    "baseManaCost": 70,
+    "manaCostPerLevel": 5,
+    "castTime": 16,
+    "castType": "LONG",
+    "getManaCostOverride": false,
+    "effectKeys": [
+      "ui.irons_spellbooks.damage",
+      "ui.irons_spellbooks.radius"
+    ],
+    "effectGetters": [
+      "getUniqueInfo",
+      "getCastType",
+      "getDefaultConfig",
+      "getSpellResource",
+      "getCastStartSound",
+      "getCastFinishSound",
+      "getRadius",
+      "getDamage",
+      "getCastStartAnimation",
+      "getCastFinishAnimation"
+    ]
+  },
+  {
+    "id": "irons_spellbooks:thunderstorm",
+    "class": "io.redspace.ironsspellbooks.spells.lightning.ThunderstormSpell",
+    "originalDefaultMaxLevel": 8,
+    "originalDefaultMinRarity": "RARE",
+    "baseManaCost": 70,
+    "manaCostPerLevel": 10,
+    "castTime": 40,
+    "castType": "LONG",
+    "getManaCostOverride": false,
+    "effectKeys": [
+      "ui.irons_spellbooks.damage",
+      "ui.irons_spellbooks.radius",
+      "ui.irons_spellbooks.effect_length"
+    ],
+    "effectGetters": [
+      "getUniqueInfo",
+      "getCastType",
+      "getDefaultConfig",
+      "getSpellResource",
+      "getCastStartSound",
+      "getAmplifierForLevel",
+      "getDurationTicks"
+    ]
+  },
+  {
+    "id": "irons_spellbooks:ball_lightning",
+    "class": "io.redspace.ironsspellbooks.spells.lightning.BallLightningSpell",
+    "originalDefaultMaxLevel": 10,
+    "originalDefaultMinRarity": "COMMON",
+    "baseManaCost": 20,
+    "manaCostPerLevel": 4,
+    "castTime": 0,
+    "castType": "INSTANT",
+    "getManaCostOverride": false,
+    "effectKeys": [
+      "ui.irons_spellbooks.damage"
+    ],
+    "effectGetters": [
+      "getUniqueInfo",
+      "getCastType",
+      "getDefaultConfig",
+      "getSpellResource",
+      "getDamage"
+    ]
+  },
+  {
+    "id": "irons_spellbooks:volt_strike",
+    "class": "io.redspace.ironsspellbooks.spells.lightning.VoltStrikeSpell",
+    "originalDefaultMaxLevel": 10,
+    "originalDefaultMinRarity": "COMMON",
+    "baseManaCost": 30,
+    "manaCostPerLevel": 5,
+    "castTime": 0,
+    "castType": "INSTANT",
+    "getManaCostOverride": false,
+    "effectKeys": [
+      "ui.irons_spellbooks.damage"
+    ],
+    "effectGetters": [
+      "getUniqueInfo",
+      "getCastType",
+      "getDefaultConfig",
+      "getSpellResource",
+      "getDamage"
+    ]
+  },
+  {
+    "id": "irons_spellbooks:acid_orb",
+    "class": "io.redspace.ironsspellbooks.spells.nature.AcidOrbSpell",
+    "originalDefaultMaxLevel": 8,
+    "originalDefaultMinRarity": "COMMON",
+    "baseManaCost": 40,
+    "manaCostPerLevel": 10,
+    "castTime": 15,
+    "castType": "LONG",
+    "getManaCostOverride": false,
+    "effectKeys": [
+      "ui.irons_spellbooks.radius",
+      "ui.irons_spellbooks.rend",
+      "ui.irons_spellbooks.effect_length"
+    ],
+    "effectGetters": [
+      "getUniqueInfo",
+      "getCastType",
+      "getDefaultConfig",
+      "getSpellResource",
+      "getCastStartSound",
+      "getCastFinishSound",
+      "getRadius",
+      "getRendAmplifier",
+      "getRendDuration",
+      "getCastStartAnimation",
+      "getCastFinishAnimation"
+    ]
+  },
+  {
+    "id": "irons_spellbooks:blight",
+    "class": "io.redspace.ironsspellbooks.spells.nature.BlightSpell",
+    "originalDefaultMaxLevel": 8,
+    "originalDefaultMinRarity": "RARE",
+    "baseManaCost": 60,
+    "manaCostPerLevel": 20,
+    "castTime": 50,
+    "castType": "LONG",
+    "getManaCostOverride": false,
+    "effectKeys": [
+      "ui.irons_spellbooks.reduced_healing",
+      "ui.irons_spellbooks.reduced_damage",
+      "ui.irons_spellbooks.effect_length"
+    ],
+    "effectGetters": [
+      "getUniqueInfo",
+      "getCastType",
+      "getDefaultConfig",
+      "getSpellResource",
+      "getCastStartSound",
+      "getCastFinishSound",
+      "getAmplifier",
+      "getDuration"
+    ]
+  },
+  {
+    "id": "irons_spellbooks:poison_arrow",
+    "class": "io.redspace.ironsspellbooks.spells.nature.PoisonArrowSpell",
+    "originalDefaultMaxLevel": 10,
+    "originalDefaultMinRarity": "COMMON",
+    "baseManaCost": 40,
+    "manaCostPerLevel": 5,
+    "castTime": 20,
+    "castType": "LONG",
+    "getManaCostOverride": false,
+    "effectKeys": [
+      "ui.irons_spellbooks.damage",
+      "ui.irons_spellbooks.aoe_damage"
+    ],
+    "effectGetters": [
+      "getUniqueInfo",
+      "getCastType",
+      "getDefaultConfig",
+      "getSpellResource",
+      "getCastStartSound",
+      "getCastFinishSound",
+      "getArrowDamage",
+      "getAOEDamage",
+      "getCastStartAnimation",
+      "getCastFinishAnimation"
+    ]
+  },
+  {
+    "id": "irons_spellbooks:poison_breath",
+    "class": "io.redspace.ironsspellbooks.spells.nature.PoisonBreathSpell",
+    "originalDefaultMaxLevel": 10,
+    "originalDefaultMinRarity": "COMMON",
+    "baseManaCost": 5,
+    "manaCostPerLevel": 1,
+    "castTime": 100,
+    "castType": "CONTINUOUS",
+    "getManaCostOverride": false,
+    "effectKeys": [
+      "ui.irons_spellbooks.damage"
+    ],
+    "effectGetters": [
+      "getUniqueInfo",
+      "getCastType",
+      "getDefaultConfig",
+      "getSpellResource",
+      "getCastStartSound",
+      "getCastFinishSound",
+      "getDamage"
+    ]
+  },
+  {
+    "id": "irons_spellbooks:poison_splash",
+    "class": "io.redspace.ironsspellbooks.spells.nature.PoisonSplashSpell",
+    "originalDefaultMaxLevel": 10,
+    "originalDefaultMinRarity": "UNCOMMON",
+    "baseManaCost": 40,
+    "manaCostPerLevel": 10,
+    "castTime": 15,
+    "castType": "LONG",
+    "getManaCostOverride": false,
+    "effectKeys": [
+      "ui.irons_spellbooks.damage",
+      "ui.irons_spellbooks.effect_length"
+    ],
+    "effectGetters": [
+      "getUniqueInfo",
+      "getCastType",
+      "getDefaultConfig",
+      "getSpellResource",
+      "getCastStartSound",
+      "getCastFinishSound",
+      "getDamage",
+      "getDuration"
+    ]
+  },
+  {
+    "id": "irons_spellbooks:root",
+    "class": "io.redspace.ironsspellbooks.spells.nature.RootSpell",
+    "originalDefaultMaxLevel": 10,
+    "originalDefaultMinRarity": "UNCOMMON",
+    "baseManaCost": 45,
+    "manaCostPerLevel": 3,
+    "castTime": 50,
+    "castType": "LONG",
+    "getManaCostOverride": false,
+    "effectKeys": [
+      "ui.irons_spellbooks.effect_length",
+      "ui.irons_spellbooks.hp"
+    ],
+    "effectGetters": [
+      "getUniqueInfo",
+      "getCastType",
+      "getDefaultConfig",
+      "getSpellResource",
+      "getCastStartSound",
+      "getCastFinishSound",
+      "getDuration",
+      "getRootHealth"
+    ]
+  },
+  {
+    "id": "irons_spellbooks:spider_aspect",
+    "class": "io.redspace.ironsspellbooks.spells.nature.SpiderAspectSpell",
+    "originalDefaultMaxLevel": 8,
+    "originalDefaultMinRarity": "RARE",
+    "baseManaCost": 35,
+    "manaCostPerLevel": 5,
+    "castTime": 0,
+    "castType": "INSTANT",
+    "getManaCostOverride": false,
+    "effectKeys": [
+      "ui.irons_spellbooks.additional_poisoned_damage",
+      "ui.irons_spellbooks.effect_length"
+    ],
+    "effectGetters": [
+      "getUniqueInfo",
+      "getCastType",
+      "getDefaultConfig",
+      "getSpellResource",
+      "getCastStartSound",
+      "getCastFinishSound",
+      "getPercentDamage",
+      "getCastStartAnimation"
+    ]
+  },
+  {
+    "id": "irons_spellbooks:firefly_swarm",
+    "class": "io.redspace.ironsspellbooks.spells.nature.FireflySwarmSpell",
+    "originalDefaultMaxLevel": 10,
+    "originalDefaultMinRarity": "UNCOMMON",
+    "baseManaCost": 40,
+    "manaCostPerLevel": 10,
+    "castTime": 30,
+    "castType": "LONG",
+    "getManaCostOverride": false,
+    "effectKeys": [
+      "ui.irons_spellbooks.aoe_damage",
+      "ui.irons_spellbooks.radius"
+    ],
+    "effectGetters": [
+      "getUniqueInfo",
+      "getCastType",
+      "getDefaultConfig",
+      "getSpellResource",
+      "getCastStartSound",
+      "getDamage"
+    ]
+  },
+  {
+    "id": "irons_spellbooks:oakskin",
+    "class": "io.redspace.ironsspellbooks.spells.nature.OakskinSpell",
+    "originalDefaultMaxLevel": 8,
+    "originalDefaultMinRarity": "COMMON",
+    "baseManaCost": 25,
+    "manaCostPerLevel": 10,
+    "castTime": 0,
+    "castType": "INSTANT",
+    "getManaCostOverride": false,
+    "effectKeys": [
+      "ui.irons_spellbooks.damage_reduction",
+      "ui.irons_spellbooks.effect_length"
+    ],
+    "effectGetters": [
+      "getUniqueInfo",
+      "getCastType",
+      "getDefaultConfig",
+      "getSpellResource",
+      "getCastStartSound",
+      "getCastFinishSound",
+      "getAmplifier",
+      "getPercentDamage",
+      "getCastStartAnimation"
+    ]
+  },
+  {
+    "id": "irons_spellbooks:earthquake",
+    "class": "io.redspace.ironsspellbooks.spells.nature.EarthquakeSpell",
+    "originalDefaultMaxLevel": 10,
+    "originalDefaultMinRarity": "UNCOMMON",
+    "baseManaCost": 50,
+    "manaCostPerLevel": 10,
+    "castTime": 40,
+    "castType": "LONG",
+    "getManaCostOverride": false,
+    "effectKeys": [
+      "ui.irons_spellbooks.aoe_damage",
+      "ui.irons_spellbooks.slowness_effect",
+      "ui.irons_spellbooks.radius"
+    ],
+    "effectGetters": [
+      "getUniqueInfo",
+      "getCastType",
+      "getDefaultConfig",
+      "getSpellResource",
+      "getCastStartSound",
+      "getCastFinishSound",
+      "getDamage",
+      "getRadius",
+      "getSlownessAmplifier"
+    ]
+  },
+  {
+    "id": "irons_spellbooks:stomp",
+    "class": "io.redspace.ironsspellbooks.spells.nature.StompSpell",
+    "originalDefaultMaxLevel": 5,
+    "originalDefaultMinRarity": "UNCOMMON",
+    "baseManaCost": 50,
+    "manaCostPerLevel": 10,
+    "castTime": 10,
+    "castType": "LONG",
+    "getManaCostOverride": false,
+    "effectKeys": [
+      "ui.irons_spellbooks.damage",
+      "ui.irons_spellbooks.distance"
+    ],
+    "effectGetters": [
+      "getUniqueInfo",
+      "getCastFinishSound",
+      "getCastType",
+      "getEffectiveCastTime",
+      "getDefaultConfig",
+      "getSpellResource",
+      "getDamage",
+      "getRange",
+      "getCastStartAnimation",
+      "getCastFinishAnimation"
+    ]
+  },
+  {
+    "id": "irons_spellbooks:gluttony",
+    "class": "io.redspace.ironsspellbooks.spells.nature.GluttonySpell",
+    "originalDefaultMaxLevel": 5,
+    "originalDefaultMinRarity": "COMMON",
+    "baseManaCost": 35,
+    "manaCostPerLevel": 0,
+    "castTime": 0,
+    "castType": "INSTANT",
+    "getManaCostOverride": false,
+    "effectKeys": [
+      "ui.irons_spellbooks.mana_recovery",
+      "ui.irons_spellbooks.effect_length"
+    ],
+    "effectGetters": [
+      "getUniqueInfo",
+      "getCastType",
+      "getDefaultConfig",
+      "getSpellResource",
+      "getManaRatio",
+      "getCastStartAnimation"
+    ]
+  },
+  {
+    "id": "irons_spellbooks:touch_dig",
+    "class": "io.redspace.ironsspellbooks.spells.nature.TouchDigSpell",
+    "originalDefaultMaxLevel": 3,
+    "originalDefaultMinRarity": "RARE",
+    "baseManaCost": 15,
+    "manaCostPerLevel": 0,
+    "castTime": 0,
+    "castType": "INSTANT",
+    "getManaCostOverride": false,
+    "effectKeys": [
+      "ui.irons_spellbooks.harvest_level",
+      "ui.irons_spellbooks.distance",
+      "ui.irons_spellbooks.cast_error_adventure",
+      "ui.irons_spellbooks.cast_error_target_block",
+      "ui.irons_spellbooks.cast_error_harvest_level"
+    ],
+    "effectGetters": [
+      "getUniqueInfo",
+      "getCastFinishSound",
+      "getCastType",
+      "getDefaultConfig",
+      "getSpellResource"
+    ]
+  },
+  {
+    "id": "irons_spellbooks:abyssal_shroud",
+    "class": "io.redspace.ironsspellbooks.spells.eldritch.AbyssalShroudSpell",
+    "originalDefaultMaxLevel": 3,
+    "originalDefaultMinRarity": "LEGENDARY",
+    "baseManaCost": 300,
+    "manaCostPerLevel": 20,
+    "castTime": 0,
+    "castType": "INSTANT",
+    "getManaCostOverride": false,
+    "effectKeys": [
+      "ui.irons_spellbooks.effect_length"
+    ],
+    "effectGetters": [
+      "getUniqueInfo",
+      "getCastType",
+      "getDefaultConfig",
+      "getSpellResource",
+      "getCastStartSound",
+      "getCastFinishSound",
+      "getCastStartAnimation"
+    ]
+  },
+  {
+    "id": "irons_spellbooks:sculk_tentacles",
+    "class": "io.redspace.ironsspellbooks.spells.eldritch.SculkTentaclesSpell",
+    "originalDefaultMaxLevel": 4,
+    "originalDefaultMinRarity": "LEGENDARY",
+    "baseManaCost": 150,
+    "manaCostPerLevel": 50,
+    "castTime": 20,
+    "castType": "LONG",
+    "getManaCostOverride": false,
+    "effectKeys": [
+      "ui.irons_spellbooks.damage",
+      "ui.irons_spellbooks.radius"
+    ],
+    "effectGetters": [
+      "getUniqueInfo",
+      "getCastType",
+      "getDefaultConfig",
+      "getSpellResource",
+      "getCastStartSound",
+      "getCastFinishSound",
+      "getDamage",
+      "getRings"
+    ]
+  },
+  {
+    "id": "irons_spellbooks:sonic_boom",
+    "class": "io.redspace.ironsspellbooks.spells.eldritch.SonicBoomSpell",
+    "originalDefaultMaxLevel": 3,
+    "originalDefaultMinRarity": "LEGENDARY",
+    "baseManaCost": 110,
+    "manaCostPerLevel": 50,
+    "castTime": 30,
+    "castType": "LONG",
+    "getManaCostOverride": false,
+    "effectKeys": [
+      "ui.irons_spellbooks.damage",
+      "ui.irons_spellbooks.distance"
+    ],
+    "effectGetters": [
+      "getUniqueInfo",
+      "getCastType",
+      "getDefaultConfig",
+      "getSpellResource",
+      "getCastStartSound",
+      "getCastFinishSound",
+      "getDamage",
+      "getCastStartAnimation"
+    ]
+  },
+  {
+    "id": "irons_spellbooks:planar_sight",
+    "class": "io.redspace.ironsspellbooks.spells.eldritch.PlanarSightSpell",
+    "originalDefaultMaxLevel": 3,
+    "originalDefaultMinRarity": "LEGENDARY",
+    "baseManaCost": 150,
+    "manaCostPerLevel": 50,
+    "castTime": 0,
+    "castType": "INSTANT",
+    "getManaCostOverride": false,
+    "effectKeys": [
+      "ui.irons_spellbooks.effect_length"
+    ],
+    "effectGetters": [
+      "getUniqueInfo",
+      "getCastType",
+      "getDefaultConfig",
+      "getSpellResource",
+      "getCastStartSound",
+      "getCastFinishSound",
+      "getCastStartAnimation"
+    ]
+  },
+  {
+    "id": "irons_spellbooks:telekinesis",
+    "class": "io.redspace.ironsspellbooks.spells.eldritch.TelekinesisSpell",
+    "originalDefaultMaxLevel": 5,
+    "originalDefaultMinRarity": "LEGENDARY",
+    "baseManaCost": 25,
+    "manaCostPerLevel": 0,
+    "castTime": 140,
+    "castType": "CONTINUOUS",
+    "getManaCostOverride": false,
+    "effectKeys": [
+      "ui.irons_spellbooks.distance"
+    ],
+    "effectGetters": [
+      "getUniqueInfo",
+      "getCastTime",
+      "getCastType",
+      "getDefaultConfig",
+      "getSpellResource",
+      "getCastStartSound",
+      "getCastFinishSound",
+      "getTargetingColor",
+      "getRange",
+      "getCastStartAnimation"
+    ]
+  },
+  {
+    "id": "irons_spellbooks:eldritch_blast",
+    "class": "io.redspace.ironsspellbooks.spells.eldritch.EldritchBlastSpell",
+    "originalDefaultMaxLevel": 5,
+    "originalDefaultMinRarity": "LEGENDARY",
+    "baseManaCost": 90,
+    "manaCostPerLevel": 15,
+    "castTime": 0,
+    "castType": "INSTANT",
+    "getManaCostOverride": false,
+    "effectKeys": [
+      "ui.irons_spellbooks.damage",
+      "ui.irons_spellbooks.blast_count",
+      "ui.irons_spellbooks.distance"
+    ],
+    "effectGetters": [
+      "getUniqueInfo",
+      "getCastType",
+      "getDefaultConfig",
+      "getSpellResource",
+      "getCastStartSound",
+      "getCastFinishSound",
+      "getRecastCount",
+      "getDamage",
+      "getDamageSource"
+    ]
+  },
+  {
+    "id": "irons_spellbooks:pocket_dimension",
+    "class": "io.redspace.ironsspellbooks.spells.eldritch.PocketDimensionSpell",
+    "originalDefaultMaxLevel": 1,
+    "originalDefaultMinRarity": "LEGENDARY",
+    "baseManaCost": 300,
+    "manaCostPerLevel": 0,
+    "castTime": 40,
+    "castType": "LONG",
+    "getManaCostOverride": false,
+    "effectKeys": [
+      "ui.irons_spellbooks.cast_error_dimension",
+      "ui.irons_spellbooks.cast_error_combat"
+    ],
+    "effectGetters": [
+      "getEffectiveCastTime",
+      "getCastFinishSound",
+      "getCastStartSound",
+      "getCastType",
+      "getDefaultConfig",
+      "getSpellResource",
+      "getEmptyCastData",
+      "getCastStartAnimation"
+    ]
+  },
+  {
+    "id": "somakespells:combustion",
+    "class": "com.somake.somakespells.spells.fire.CombustionSpell",
+    "originalDefaultMaxLevel": 3,
+    "originalDefaultMinRarity": "RARE",
+    "baseManaCost": 50,
+    "manaCostPerLevel": 25,
+    "castTime": 0,
+    "castType": "INSTANT",
+    "getManaCostOverride": false,
+    "effectKeys": [
+      "ui.irons_spellbooks.effect_length"
+    ],
+    "effectGetters": [
+      "getUniqueInfo",
+      "getCastType",
+      "getDefaultConfig",
+      "getSpellResource",
+      "getPercentSpellPower",
+      "getFireDamage",
+      "getCastStartAnimation"
+    ]
+  },
+  {
+    "id": "somakespells:ritual_flame",
+    "class": "com.somake.somakespells.spells.fire.RitualFlameSpell",
+    "originalDefaultMaxLevel": 1,
+    "originalDefaultMinRarity": "COMMON",
+    "baseManaCost": 8,
+    "manaCostPerLevel": 0,
+    "castTime": 0,
+    "castType": "INSTANT",
+    "getManaCostOverride": false,
+    "effectKeys": [
+      "ui.somakespells.ritual_flame.invalid_target",
+      "ui.somakespells.ritual_flame.already_active",
+      "ui.somakespells.ritual_flame.no_recipe",
+      "ui.somakespells.ritual_flame.requires_soul_fire",
+      "ui.somakespells.ritual_flame.requires_infernal_fire"
+    ],
+    "effectGetters": [
+      "getCastType",
+      "getDefaultConfig",
+      "getSpellResource",
+      "getCastStartSound",
+      "getActivationMode",
+      "getCastStartAnimation"
+    ]
+  },
+  {
+    "id": "somakespells:damned_demomans",
+    "class": "com.somake.somakespells.spells.fire.DamnedDemomansSpell",
+    "originalDefaultMaxLevel": 5,
+    "originalDefaultMinRarity": "EPIC",
+    "baseManaCost": 50,
+    "manaCostPerLevel": 20,
+    "castTime": 0,
+    "castType": "INSTANT",
+    "getManaCostOverride": false,
+    "effectKeys": [
+      "ui.irons_spellbooks.effect_length",
+      "ui.irons_spellbooks.damage"
+    ],
+    "effectGetters": [
+      "getCastType",
+      "getDefaultConfig",
+      "getSpellResource",
+      "getCastStartSound",
+      "getUniqueInfo",
+      "getDuration",
+      "getDamage",
+      "getCastStartAnimation"
+    ]
+  },
+  {
+    "id": "somakespells:eruption",
+    "class": "com.somake.somakespells.spells.fire.EruptionSpell",
+    "originalDefaultMaxLevel": 5,
+    "originalDefaultMinRarity": "EPIC",
+    "baseManaCost": 60,
+    "manaCostPerLevel": 20,
+    "castTime": 20,
+    "castType": "LONG",
+    "getManaCostOverride": false,
+    "effectKeys": [
+      "ui.irons_spellbooks.damage",
+      "ui.irons_spellbooks.radius"
+    ],
+    "effectGetters": [
+      "getCastType",
+      "getDefaultConfig",
+      "getSpellResource",
+      "getCastStartSound",
+      "getUniqueInfo",
+      "getRadius",
+      "getDamage",
+      "getCastStartAnimation"
+    ]
+  },
+  {
+    "id": "somakespells:fire_blast",
+    "class": "com.somake.somakespells.spells.fire.FireBlastSpell",
+    "originalDefaultMaxLevel": 10,
+    "originalDefaultMinRarity": "COMMON",
+    "baseManaCost": 10,
+    "manaCostPerLevel": 2,
+    "castTime": 0,
+    "castType": "INSTANT",
+    "getManaCostOverride": false,
+    "effectKeys": [
+      "ui.irons_spellbooks.damage"
+    ],
+    "effectGetters": [
+      "getCastType",
+      "getDefaultConfig",
+      "getSpellResource",
+      "getCastStartSound",
+      "getUniqueInfo",
+      "getDamage",
+      "getCastStartAnimation"
+    ]
+  },
+  {
+    "id": "somakespells:firestorm_vortex",
+    "class": "com.somake.somakespells.spells.fire.FirestormVortexSpell",
+    "originalDefaultMaxLevel": 5,
+    "originalDefaultMinRarity": "EPIC",
+    "baseManaCost": 55,
+    "manaCostPerLevel": 18,
+    "castTime": 20,
+    "castType": "LONG",
+    "getManaCostOverride": false,
+    "effectKeys": [
+      "ui.irons_spellbooks.damage",
+      "ui.irons_spellbooks.radius",
+      "ui.irons_spellbooks.duration"
+    ],
+    "effectGetters": [
+      "getCastType",
+      "getDefaultConfig",
+      "getSpellResource",
+      "getCastStartSound",
+      "getUniqueInfo",
+      "getRadius",
+      "getDamagePerPulse",
+      "getLifetimeTicks",
+      "getCastStartAnimation"
+    ]
+  },
+  {
+    "id": "somakespells:pumpkin_bomb",
+    "class": "com.somake.somakespells.spells.fire.PumpkinBombSpell",
+    "originalDefaultMaxLevel": 5,
+    "originalDefaultMinRarity": "RARE",
+    "baseManaCost": 20,
+    "manaCostPerLevel": 10,
+    "castTime": 30,
+    "castType": "LONG",
+    "getManaCostOverride": false,
+    "effectKeys": [
+      "ui.irons_spellbooks.damage",
+      "ui.irons_spellbooks.aoe_damage",
+      "ui.irons_spellbooks.radius"
+    ],
+    "effectGetters": [
+      "getCastType",
+      "getDefaultConfig",
+      "getSpellResource",
+      "getCastStartSound",
+      "getCastFinishSound",
+      "getUniqueInfo",
+      "getInitialDamage",
+      "getAoEDamage",
+      "getRadius",
+      "getCastStartAnimation"
+    ]
+  },
+  {
+    "id": "somakespells:ignis_shield",
+    "class": "com.somake.somakespells.spells.fire.IgnisShieldSpell",
+    "originalDefaultMaxLevel": 5,
+    "originalDefaultMinRarity": "EPIC",
+    "baseManaCost": 50,
+    "manaCostPerLevel": 20,
+    "castTime": 0,
+    "castType": "INSTANT",
+    "getManaCostOverride": false,
+    "effectKeys": [
+      "ui.irons_spellbooks.hp",
+      "ui.irons_spellbooks.damage"
+    ],
+    "effectGetters": [
+      "getCastType",
+      "getDefaultConfig",
+      "getSpellResource",
+      "getCastStartSound",
+      "getCastStartAnimation",
+      "getUniqueInfo",
+      "getShieldHP",
+      "getRetaliationDamage",
+      "getRetaliationKnockback"
+    ]
+  },
+  {
+    "id": "somakespells:incinerator_slash",
+    "class": "com.somake.somakespells.spells.fire.IncineratorSlashSpell",
+    "originalDefaultMaxLevel": 5,
+    "originalDefaultMinRarity": "LEGENDARY",
+    "baseManaCost": 75,
+    "manaCostPerLevel": 25,
+    "castTime": 0,
+    "castType": "INSTANT",
+    "getManaCostOverride": false,
+    "effectKeys": [
+      "ui.irons_spellbooks.damage"
+    ],
+    "effectGetters": [
+      "getCastType",
+      "getDefaultConfig",
+      "getSpellResource",
+      "getCastStartSound",
+      "getCastStartAnimation",
+      "getUniqueInfo",
+      "getDamage"
+    ]
+  },
+  {
+    "id": "somakespells:abyssal_burn",
+    "class": "com.somake.somakespells.spells.fire.AbyssalBurnSpell",
+    "originalDefaultMaxLevel": 10,
+    "originalDefaultMinRarity": "EPIC",
+    "baseManaCost": 50,
+    "manaCostPerLevel": 15,
+    "castTime": 30,
+    "castType": "LONG",
+    "getManaCostOverride": false,
+    "effectKeys": [
+      "ui.irons_spellbooks.damage"
+    ],
+    "effectGetters": [
+      "getCastType",
+      "getDefaultConfig",
+      "getSpellResource",
+      "getCastStartSound",
+      "getCastStartAnimation",
+      "getCastFinishAnimation",
+      "getUniqueInfo",
+      "getDamage"
+    ]
+  },
+  {
+    "id": "somakespells:fire_orbs",
+    "class": "com.somake.somakespells.spells.fire.FireOrbsSpell",
+    "originalDefaultMaxLevel": 8,
+    "originalDefaultMinRarity": "EPIC",
+    "baseManaCost": 30,
+    "manaCostPerLevel": 5,
+    "castTime": 5,
+    "castType": "LONG",
+    "getManaCostOverride": false,
+    "effectKeys": [
+      "ui.irons_spellbooks.damage",
+      "ui.irons_spellbooks.projectile_count"
+    ],
+    "effectGetters": [
+      "getCastType",
+      "getDefaultConfig",
+      "getSpellResource",
+      "getRecastCount",
+      "getCastStartSound",
+      "getCastStartAnimation",
+      "getUniqueInfo",
+      "getDamage"
+    ]
+  },
+  {
+    "id": "somakespells:abyssal_orbs",
+    "class": "com.somake.somakespells.spells.ender.AbyssalOrbsSpell",
+    "originalDefaultMaxLevel": 8,
+    "originalDefaultMinRarity": "EPIC",
+    "baseManaCost": 30,
+    "manaCostPerLevel": 5,
+    "castTime": 40,
+    "castType": "LONG",
+    "getManaCostOverride": false,
+    "effectKeys": [
+      "ui.irons_spellbooks.damage",
+      "ui.irons_spellbooks.projectile_count"
+    ],
+    "effectGetters": [
+      "getCastType",
+      "getDefaultConfig",
+      "getSpellResource",
+      "getCastStartSound",
+      "getCastStartAnimation",
+      "getUniqueInfo",
+      "getDamage"
+    ]
+  },
+  {
+    "id": "somakespells:apocalyptic_burst",
+    "class": "com.somake.somakespells.spells.fire.ApocalypticBurstSpell",
+    "originalDefaultMaxLevel": 10,
+    "originalDefaultMinRarity": "LEGENDARY",
+    "baseManaCost": 100,
+    "manaCostPerLevel": 20,
+    "castTime": 60,
+    "castType": "LONG",
+    "getManaCostOverride": false,
+    "effectKeys": [
+      "ui.irons_spellbooks.damage",
+      "ui.irons_spellbooks.radius"
+    ],
+    "effectGetters": [
+      "getCastType",
+      "getDefaultConfig",
+      "getSpellResource",
+      "getCastStartSound",
+      "getCastFinishSound",
+      "getCastStartAnimation",
+      "getUniqueInfo",
+      "getDamage",
+      "getRadius"
+    ]
+  },
+  {
+    "id": "somakespells:earthbound",
+    "class": "com.somake.somakespells.spells.geo.EarthboundSpell",
+    "originalDefaultMaxLevel": 3,
+    "originalDefaultMinRarity": "RARE",
+    "baseManaCost": 50,
+    "manaCostPerLevel": 25,
+    "castTime": 0,
+    "castType": "INSTANT",
+    "getManaCostOverride": false,
+    "effectKeys": [
+      "ui.irons_spellbooks.effect_length"
+    ],
+    "effectGetters": [
+      "getUniqueInfo",
+      "getCastType",
+      "getDefaultConfig",
+      "getSpellResource",
+      "getPercentSpellPower",
+      "getArmor",
+      "getCastStartAnimation"
+    ]
+  },
+  {
+    "id": "somakespells:submerge",
+    "class": "com.somake.somakespells.spells.aqua.SubmergeSpell",
+    "originalDefaultMaxLevel": 3,
+    "originalDefaultMinRarity": "RARE",
+    "baseManaCost": 50,
+    "manaCostPerLevel": 25,
+    "castTime": 0,
+    "castType": "INSTANT",
+    "getManaCostOverride": false,
+    "effectKeys": [
+      "ui.irons_spellbooks.effect_length"
+    ],
+    "effectGetters": [
+      "getUniqueInfo",
+      "getCastType",
+      "getDefaultConfig",
+      "getSpellResource",
+      "getPercentSpellPower",
+      "getCastStartAnimation"
+    ]
+  },
+  {
+    "id": "somakespells:tidal_grasp",
+    "class": "com.somake.somakespells.spells.aqua.TidalGraspSpell",
+    "originalDefaultMaxLevel": 6,
+    "originalDefaultMinRarity": "UNCOMMON",
+    "baseManaCost": 40,
+    "manaCostPerLevel": 5,
+    "castTime": 15,
+    "castType": "LONG",
+    "getManaCostOverride": false,
+    "effectKeys": [
+      "ui.irons_spellbooks.damage",
+      "ui.irons_spellbooks.distance"
+    ],
+    "effectGetters": [
+      "getCastType",
+      "getDefaultConfig",
+      "getSpellResource",
+      "getCastStartSound",
+      "getCastFinishSound",
+      "getCastStartAnimation",
+      "getCastFinishAnimation",
+      "getUniqueInfo",
+      "getDamage",
+      "getRange"
+    ]
+  },
+  {
+    "id": "somakespells:tsunami",
+    "class": "com.somake.somakespells.spells.aqua.TsunamiSpell",
+    "originalDefaultMaxLevel": 5,
+    "originalDefaultMinRarity": "EPIC",
+    "baseManaCost": 80,
+    "manaCostPerLevel": 10,
+    "castTime": 40,
+    "castType": "LONG",
+    "getManaCostOverride": false,
+    "effectKeys": [
+      "ui.irons_spellbooks.damage"
+    ],
+    "effectGetters": [
+      "getCastType",
+      "getDefaultConfig",
+      "getSpellResource",
+      "getCastStartSound",
+      "getCastStartAnimation",
+      "getUniqueInfo",
+      "getDamage"
+    ]
+  },
+  {
+    "id": "somakespells:tidal_dash",
+    "class": "com.somake.somakespells.spells.aqua.TidalDashSpell",
+    "originalDefaultMaxLevel": 6,
+    "originalDefaultMinRarity": "UNCOMMON",
+    "baseManaCost": 40,
+    "manaCostPerLevel": 5,
+    "castTime": 15,
+    "castType": "LONG",
+    "getManaCostOverride": false,
+    "effectKeys": [
+      "ui.irons_spellbooks.damage",
+      "ui.irons_spellbooks.distance"
+    ],
+    "effectGetters": [
+      "getCastType",
+      "getDefaultConfig",
+      "getSpellResource",
+      "getCastStartSound",
+      "getCastFinishSound",
+      "getCastStartAnimation",
+      "getCastFinishAnimation",
+      "getUniqueInfo",
+      "getDamage",
+      "getRange"
+    ]
+  },
+  {
+    "id": "somakespells:thunder_cloud",
+    "class": "com.somake.somakespells.spells.aqua.ThunderCloudSpell",
+    "originalDefaultMaxLevel": 10,
+    "originalDefaultMinRarity": "EPIC",
+    "baseManaCost": 50,
+    "manaCostPerLevel": 10,
+    "castTime": 100,
+    "castType": "CONTINUOUS",
+    "getManaCostOverride": false,
+    "effectKeys": [
+      "ui.irons_spellbooks.damage"
+    ],
+    "effectGetters": [
+      "getCastType",
+      "getDefaultConfig",
+      "getSpellResource",
+      "getCastStartSound",
+      "getCastFinishSound",
+      "getCastStartAnimation",
+      "getUniqueInfo",
+      "getDamage"
+    ]
+  },
+  {
+    "id": "somakespells:water_control",
+    "class": "com.somake.somakespells.spells.aqua.WaterControlSpell",
+    "originalDefaultMaxLevel": 5,
+    "originalDefaultMinRarity": "COMMON",
+    "baseManaCost": 35,
+    "manaCostPerLevel": 5,
+    "castTime": 20,
+    "castType": "LONG",
+    "getManaCostOverride": false,
+    "effectKeys": [
+      "ui.irons_spellbooks.damage",
+      "ui.irons_spellbooks.distance",
+      "ui.irons_spellbooks.effect_length"
+    ],
+    "effectGetters": [
+      "getCastType",
+      "getDefaultConfig",
+      "getSpellResource",
+      "getCastStartSound",
+      "getCastFinishSound",
+      "getCastStartAnimation",
+      "getUniqueInfo",
+      "getDurationTicks",
+      "getImpactDamage"
+    ]
+  },
+  {
+    "id": "somakespells:water_spear",
+    "class": "com.somake.somakespells.spells.aqua.WaterSpearSpell",
+    "originalDefaultMaxLevel": 10,
+    "originalDefaultMinRarity": "COMMON",
+    "baseManaCost": 20,
+    "manaCostPerLevel": 5,
+    "castTime": 10,
+    "castType": "LONG",
+    "getManaCostOverride": false,
+    "effectKeys": [
+      "ui.irons_spellbooks.damage"
+    ],
+    "effectGetters": [
+      "getCastType",
+      "getDefaultConfig",
+      "getSpellResource",
+      "getCastStartSound",
+      "getCastFinishSound",
+      "getCastStartAnimation",
+      "getUniqueInfo",
+      "getDamage"
+    ]
+  },
+  {
+    "id": "somakespells:hydro_slash",
+    "class": "com.somake.somakespells.spells.aqua.HydroSlashSpell",
+    "originalDefaultMaxLevel": 10,
+    "originalDefaultMinRarity": "COMMON",
+    "baseManaCost": 25,
+    "manaCostPerLevel": 5,
+    "castTime": 0,
+    "castType": "INSTANT",
+    "getManaCostOverride": false,
+    "effectKeys": [
+      "ui.irons_spellbooks.damage"
+    ],
+    "effectGetters": [
+      "getCastType",
+      "getDefaultConfig",
+      "getSpellResource",
+      "getCastStartSound",
+      "getRecastCount",
+      "getDamage",
+      "getDamageText",
+      "getUniqueInfo",
+      "getCastStartAnimation",
+      "getDamageSource"
+    ]
+  },
+  {
+    "id": "somakespells:sea_serpent",
+    "class": "com.somake.somakespells.spells.aqua.SeaSerpentSpell",
+    "originalDefaultMaxLevel": 5,
+    "originalDefaultMinRarity": "RARE",
+    "baseManaCost": 50,
+    "manaCostPerLevel": 5,
+    "castTime": 30,
+    "castType": "LONG",
+    "getManaCostOverride": false,
+    "effectKeys": [
+      "ui.irons_spellbooks.damage"
+    ],
+    "effectGetters": [
+      "getCastType",
+      "getDefaultConfig",
+      "getSpellResource",
+      "getCastStartSound",
+      "getCastStartAnimation",
+      "getGroundY",
+      "getUniqueInfo",
+      "getDamage"
+    ]
+  },
+  {
+    "id": "somakespells:sea_serpent_jet",
+    "class": "com.somake.somakespells.spells.aqua.SeaSerpentJetSpell",
+    "originalDefaultMaxLevel": 5,
+    "originalDefaultMinRarity": "RARE",
+    "baseManaCost": 40,
+    "manaCostPerLevel": 5,
+    "castTime": 20,
+    "castType": "LONG",
+    "getManaCostOverride": false,
+    "effectKeys": [
+      "ui.irons_spellbooks.damage"
+    ],
+    "effectGetters": [
+      "getCastType",
+      "getDefaultConfig",
+      "getSpellResource",
+      "getCastStartSound",
+      "getCastStartAnimation",
+      "getGroundY",
+      "getUniqueInfo",
+      "getDamage"
+    ]
+  },
+  {
+    "id": "somakespells:storm_aura",
+    "class": "com.somake.somakespells.spells.aqua.StormAuraSpell",
+    "originalDefaultMaxLevel": 5,
+    "originalDefaultMinRarity": "COMMON",
+    "baseManaCost": 50,
+    "manaCostPerLevel": 10,
+    "castTime": 100,
+    "castType": "LONG",
+    "getManaCostOverride": false,
+    "effectKeys": [
+      "ui.irons_spellbooks.damage",
+      "ui.irons_spellbooks.radius"
+    ],
+    "effectGetters": [
+      "getCastType",
+      "getDefaultConfig",
+      "getSpellResource",
+      "getCastStartSound",
+      "getCastStartAnimation",
+      "getUniqueInfo",
+      "getDamage"
+    ]
+  },
+  {
+    "id": "somakespells:water_ball",
+    "class": "com.somake.somakespells.spells.aqua.WaterBallSpell",
+    "originalDefaultMaxLevel": 5,
+    "originalDefaultMinRarity": "COMMON",
+    "baseManaCost": 50,
+    "manaCostPerLevel": 10,
+    "castTime": 40,
+    "castType": "LONG",
+    "getManaCostOverride": false,
+    "effectKeys": [
+      "ui.irons_spellbooks.damage",
+      "ui.irons_spellbooks.radius"
+    ],
+    "effectGetters": [
+      "getCastType",
+      "getDefaultConfig",
+      "getSpellResource",
+      "getCastStartSound",
+      "getCastStartAnimation",
+      "getUniqueInfo",
+      "getDamage",
+      "getRadius"
+    ]
+  },
+  {
+    "id": "somakespells:summon_drowned",
+    "class": "com.somake.somakespells.spells.aqua.SummonDrownedSpell",
+    "originalDefaultMaxLevel": 10,
+    "originalDefaultMinRarity": "COMMON",
+    "baseManaCost": 50,
+    "manaCostPerLevel": 10,
+    "castTime": 20,
+    "castType": "LONG",
+    "getManaCostOverride": false,
+    "effectKeys": [
+      "ui.irons_spellbooks.hp",
+      "ui.irons_spellbooks.damage"
+    ],
+    "effectGetters": [
+      "getCastType",
+      "getDefaultConfig",
+      "getSpellResource",
+      "getCastStartSound",
+      "getCastStartAnimation",
+      "getUniqueInfo",
+      "getRecastCount",
+      "getEmptyCastData",
+      "getHealth",
+      "getDamage"
+    ]
+  },
+  {
+    "id": "somakespells:lightning_spear",
+    "class": "com.somake.somakespells.spells.lightning.LightningSpearSpell",
+    "originalDefaultMaxLevel": 10,
+    "originalDefaultMinRarity": "UNCOMMON",
+    "baseManaCost": 40,
+    "manaCostPerLevel": 5,
+    "castTime": 15,
+    "castType": "LONG",
+    "getManaCostOverride": false,
+    "effectKeys": [
+      "ui.irons_spellbooks.damage"
+    ],
+    "effectGetters": [
+      "getCastType",
+      "getDefaultConfig",
+      "getSpellResource",
+      "getCastStartSound",
+      "getCastFinishSound",
+      "getCastStartAnimation",
+      "getUniqueInfo",
+      "getDamage"
+    ]
+  },
+  {
+    "id": "somakespells:ender_corruption",
+    "class": "com.somake.somakespells.spells.ender.EnderCorruptionSpell",
+    "originalDefaultMaxLevel": 3,
+    "originalDefaultMinRarity": "RARE",
+    "baseManaCost": 50,
+    "manaCostPerLevel": 25,
+    "castTime": 0,
+    "castType": "INSTANT",
+    "getManaCostOverride": false,
+    "effectKeys": [
+      "ui.irons_spellbooks.effect_length"
+    ],
+    "effectGetters": [
+      "getUniqueInfo",
+      "getCastType",
+      "getDefaultConfig",
+      "getSpellResource",
+      "getPercentSpellPower",
+      "getManaBonus",
+      "getCastStartAnimation"
+    ]
+  },
+  {
+    "id": "somakespells:phantom_barrage",
+    "class": "com.somake.somakespells.spells.symmetry.PhantomBarrageSpell",
+    "originalDefaultMaxLevel": 10,
+    "originalDefaultMinRarity": "RARE",
+    "baseManaCost": 25,
+    "manaCostPerLevel": 5,
+    "castTime": 0,
+    "castType": "INSTANT",
+    "getManaCostOverride": false,
+    "effectKeys": [
+      "ui.irons_spellbooks.damage",
+      "ui.irons_spellbooks.projectile_count"
+    ],
+    "effectGetters": [
+      "getCastType",
+      "getDefaultConfig",
+      "getSpellResource",
+      "getCastStartSound",
+      "getCastStartAnimation",
+      "getUniqueInfo",
+      "getDamage",
+      "getProjectileCount"
+    ]
+  },
+  {
+    "id": "somakespells:overgrowth",
+    "class": "com.somake.somakespells.spells.nature.OvergrowthSpell",
+    "originalDefaultMaxLevel": 3,
+    "originalDefaultMinRarity": "RARE",
+    "baseManaCost": 50,
+    "manaCostPerLevel": 25,
+    "castTime": 0,
+    "castType": "INSTANT",
+    "getManaCostOverride": false,
+    "effectKeys": [
+      "ui.irons_spellbooks.effect_length"
+    ],
+    "effectGetters": [
+      "getUniqueInfo",
+      "getCastType",
+      "getDefaultConfig",
+      "getSpellResource",
+      "getPercentArrowDamage",
+      "getPercentArrowVelocity",
+      "getPercentSpellPower",
+      "getCastStartAnimation"
+    ]
+  },
+  {
+    "id": "somakespells:permafrost",
+    "class": "com.somake.somakespells.spells.ice.PermafrostSpell",
+    "originalDefaultMaxLevel": 3,
+    "originalDefaultMinRarity": "RARE",
+    "baseManaCost": 50,
+    "manaCostPerLevel": 25,
+    "castTime": 0,
+    "castType": "INSTANT",
+    "getManaCostOverride": false,
+    "effectKeys": [
+      "ui.irons_spellbooks.effect_length"
+    ],
+    "effectGetters": [
+      "getUniqueInfo",
+      "getCastType",
+      "getDefaultConfig",
+      "getSpellResource",
+      "getPercentSpellPower",
+      "getColdDamage",
+      "getCastStartAnimation"
+    ]
+  },
+  {
+    "id": "somakespells:blessing",
+    "class": "com.somake.somakespells.spells.holy.BlessingSpell",
+    "originalDefaultMaxLevel": 3,
+    "originalDefaultMinRarity": "RARE",
+    "baseManaCost": 50,
+    "manaCostPerLevel": 25,
+    "castTime": 0,
+    "castType": "INSTANT",
+    "getManaCostOverride": false,
+    "effectKeys": [
+      "ui.irons_spellbooks.effect_length"
+    ],
+    "effectGetters": [
+      "getUniqueInfo",
+      "getCastType",
+      "getDefaultConfig",
+      "getSpellResource",
+      "getPercentSpellPower",
+      "getPercentHealingReceive",
+      "getCastStartAnimation"
+    ]
+  },
+  {
+    "id": "somakespells:custodia_caeli",
+    "class": "com.somake.somakespells.spells.holy.CustodiaCaeliSpell",
+    "originalDefaultMaxLevel": 5,
+    "originalDefaultMinRarity": "EPIC",
+    "baseManaCost": 150,
+    "manaCostPerLevel": 0,
+    "castTime": 45,
+    "castType": "LONG",
+    "getManaCostOverride": false,
+    "effectKeys": [
+      "ui.irons_spellbooks.effect_length"
+    ],
+    "effectGetters": [
+      "getCastType",
+      "getDefaultConfig",
+      "getSpellResource",
+      "getCastStartSound",
+      "getCastFinishSound",
+      "getUniqueInfo",
+      "getBlessingDuration",
+      "getMaxHealthBonusPercent",
+      "getArmorBonus",
+      "getArmorToughnessBonus",
+      "getTargetedSigilPosition",
+      "getCastStartAnimation"
+    ]
+  },
+  {
+    "id": "somakespells:sovereign_armory",
+    "class": "com.somake.somakespells.spells.holy.SovereignArmorySpell",
+    "originalDefaultMaxLevel": 8,
+    "originalDefaultMinRarity": "EPIC",
+    "baseManaCost": 50,
+    "manaCostPerLevel": 8,
+    "castTime": 20,
+    "castType": "LONG",
+    "getManaCostOverride": false,
+    "effectKeys": [
+      "ui.irons_spellbooks.damage",
+      "ui.irons_spellbooks.projectile_count",
+      "ui.irons_spellbooks.effect_length"
+    ],
+    "effectGetters": [
+      "getCastType",
+      "getDefaultConfig",
+      "getSpellResource",
+      "getCastStartSound",
+      "getCastFinishSound",
+      "getCastStartAnimation",
+      "getUniqueInfo",
+      "getDamageSource",
+      "getDamage",
+      "getPortalCount",
+      "getTotalProjectileCount",
+      "getLaunchInterval",
+      "getPortalRadius",
+      "getAttackDurationTicks"
+    ]
+  },
+  {
+    "id": "somakespells:blessed_connection",
+    "class": "com.somake.somakespells.spells.holy.BlessedConnectionSpell",
+    "originalDefaultMaxLevel": 5,
+    "originalDefaultMinRarity": "EPIC",
+    "baseManaCost": 45,
+    "manaCostPerLevel": 10,
+    "castTime": 15,
+    "castType": "LONG",
+    "getManaCostOverride": false,
+    "effectKeys": [
+      "ui.irons_spellbooks.effect_length",
+      "ui.somakespells.healing",
+      "ui.somakespells.connection_max_distance"
+    ],
+    "effectGetters": [
+      "getCastType",
+      "getDefaultConfig",
+      "getSpellResource",
+      "getRecastCount",
+      "getUniqueInfo",
+      "getCastStartAnimation",
+      "getCastFinishAnimation",
+      "getCastStartSound",
+      "getCastFinishSound",
+      "getLivingTarget",
+      "getDuration",
+      "getSharePercent"
+    ]
+  },
+  {
+    "id": "somakespells:guardian_connection",
+    "class": "com.somake.somakespells.spells.holy.GuardianConnectionSpell",
+    "originalDefaultMaxLevel": 5,
+    "originalDefaultMinRarity": "EPIC",
+    "baseManaCost": 60,
+    "manaCostPerLevel": 15,
+    "castTime": 20,
+    "castType": "LONG",
+    "getManaCostOverride": false,
+    "effectKeys": [
+      "ui.irons_spellbooks.effect_length",
+      "ui.somakespells.connection_max_distance"
+    ],
+    "effectGetters": [
+      "getCastType",
+      "getDefaultConfig",
+      "getSpellResource",
+      "getRecastCount",
+      "getUniqueInfo",
+      "getCastStartAnimation",
+      "getCastFinishAnimation",
+      "getCastStartSound",
+      "getCastFinishSound",
+      "getDuration"
+    ]
+  },
+  {
+    "id": "somakespells:cursed_connection",
+    "class": "com.somake.somakespells.spells.blood.CursedConnectionSpell",
+    "originalDefaultMaxLevel": 5,
+    "originalDefaultMinRarity": "EPIC",
+    "baseManaCost": 45,
+    "manaCostPerLevel": 10,
+    "castTime": 15,
+    "castType": "LONG",
+    "getManaCostOverride": false,
+    "effectKeys": [
+      "ui.irons_spellbooks.effect_length",
+      "ui.irons_spellbooks.percent_damage",
+      "ui.somakespells.connection_max_distance"
+    ],
+    "effectGetters": [
+      "getCastType",
+      "getDefaultConfig",
+      "getSpellResource",
+      "getRecastCount",
+      "getUniqueInfo",
+      "getCastStartAnimation",
+      "getCastFinishAnimation",
+      "getCastStartSound",
+      "getCastFinishSound",
+      "getLivingTarget",
+      "getDuration",
+      "getSharePercent"
+    ]
+  },
+  {
+    "id": "somakespells:blood_rush",
+    "class": "com.somake.somakespells.spells.blood.BloodRushSpell",
+    "originalDefaultMaxLevel": 3,
+    "originalDefaultMinRarity": "RARE",
+    "baseManaCost": 50,
+    "manaCostPerLevel": 25,
+    "castTime": 0,
+    "castType": "INSTANT",
+    "getManaCostOverride": false,
+    "effectKeys": [
+      "ui.irons_spellbooks.effect_length"
+    ],
+    "effectGetters": [
+      "getUniqueInfo",
+      "getCastType",
+      "getDefaultConfig",
+      "getSpellResource",
+      "getPercentSpellPower",
+      "getPercentLifeSteal",
+      "getCastStartAnimation"
+    ]
+  },
+  {
+    "id": "somakespells:blood_cut",
+    "class": "com.somake.somakespells.spells.blood.BloodCutSpell",
+    "originalDefaultMaxLevel": 5,
+    "originalDefaultMinRarity": "RARE",
+    "baseManaCost": 50,
+    "manaCostPerLevel": 10,
+    "castTime": 0,
+    "castType": "INSTANT",
+    "getManaCostOverride": false,
+    "effectKeys": [
+      "ui.irons_spellbooks.percent_damage",
+      "ui.irons_spellbooks.effect_length"
+    ],
+    "effectGetters": [
+      "getUniqueInfo",
+      "getCastType",
+      "getDefaultConfig",
+      "getSpellResource",
+      "getCastStartAnimation",
+      "getDamageSource"
+    ]
+  },
+  {
+    "id": "somakespells:bloody_legacy",
+    "class": "com.somake.somakespells.spells.blood.BloodyLegacySpell",
+    "originalDefaultMaxLevel": 5,
+    "originalDefaultMinRarity": "RARE",
+    "baseManaCost": 40,
+    "manaCostPerLevel": 8,
+    "castTime": 16,
+    "castType": "LONG",
+    "getManaCostOverride": false,
+    "effectKeys": [
+      "ui.irons_spellbooks.damage"
+    ],
+    "effectGetters": [
+      "getEffectiveCastTime",
+      "getCastType",
+      "getDefaultConfig",
+      "getSpellResource",
+      "getCastStartSound",
+      "getCastFinishSound",
+      "getUniqueInfo",
+      "getRange",
+      "getHorizontalForward",
+      "getDamage",
+      "getCastStartAnimation",
+      "getCastFinishAnimation",
+      "getDamageSource"
+    ]
+  },
+  {
+    "id": "somakespells:bloodmark",
+    "class": "com.somake.somakespells.spells.blood.BloodmarkSpell",
+    "originalDefaultMaxLevel": 5,
+    "originalDefaultMinRarity": "EPIC",
+    "baseManaCost": 18,
+    "manaCostPerLevel": 4,
+    "castTime": 0,
+    "castType": "INSTANT",
+    "getManaCostOverride": false,
+    "effectKeys": [
+      "ui.irons_spellbooks.damage",
+      "ui.irons_spellbooks.effect_length"
+    ],
+    "effectGetters": [
+      "getCastType",
+      "getDefaultConfig",
+      "getSpellResource",
+      "getRecastCount",
+      "getCastStartSound",
+      "getCastFinishSound",
+      "getMarkedPoint",
+      "getUniqueInfo",
+      "getZoneDuration",
+      "getZoneDamage",
+      "getCastStartAnimation"
+    ]
+  },
+  {
+    "id": "somakespells:fragmented_requiem",
+    "class": "com.somake.somakespells.spells.blood.FragmentedRequiemSpell",
+    "originalDefaultMaxLevel": 5,
+    "originalDefaultMinRarity": "EPIC",
+    "baseManaCost": 40,
+    "manaCostPerLevel": 6,
+    "castTime": 15,
+    "castType": "LONG",
+    "getManaCostOverride": false,
+    "effectKeys": [
+      "ui.irons_spellbooks.damage",
+      "ui.irons_spellbooks.radius",
+      "ui.irons_spellbooks.projectile_count"
+    ],
+    "effectGetters": [
+      "getCastType",
+      "getDefaultConfig",
+      "getSpellResource",
+      "getCastStartSound",
+      "getCastFinishSound",
+      "getCastStartAnimation",
+      "getCastFinishAnimation",
+      "getUniqueInfo",
+      "getTargetCenter",
+      "getSwordCount",
+      "getSwordDamage"
+    ]
+  },
+  {
+    "id": "somakespells:rose_secret",
+    "class": "com.somake.somakespells.spells.blood.RoseSecretSpell",
+    "originalDefaultMaxLevel": 5,
+    "originalDefaultMinRarity": "EPIC",
+    "baseManaCost": 120,
+    "manaCostPerLevel": 15,
+    "castTime": 0,
+    "castType": "INSTANT",
+    "getManaCostOverride": false,
+    "effectKeys": [
+      "ui.irons_spellbooks.effect_length"
+    ],
+    "effectGetters": [
+      "getUniqueInfo",
+      "getCastType",
+      "getDefaultConfig",
+      "getSpellResource",
+      "getCastStartAnimation",
+      "getCastStartSound",
+      "getCastFinishSound",
+      "getEffectDuration"
+    ]
+  },
+  {
+    "id": "somakespells:bloodbound_blade",
+    "class": "com.somake.somakespells.spells.blood.BloodboundBladeSpell",
+    "originalDefaultMaxLevel": 5,
+    "originalDefaultMinRarity": "EPIC",
+    "baseManaCost": 35,
+    "manaCostPerLevel": 5,
+    "castTime": 8,
+    "castType": "LONG",
+    "getManaCostOverride": false,
+    "effectKeys": [
+      "ui.irons_spellbooks.damage",
+      "ui.irons_spellbooks.effect_length"
+    ],
+    "effectGetters": [
+      "getCastType",
+      "getEffectiveCastTime",
+      "getDefaultConfig",
+      "getSpellResource",
+      "getCastStartAnimation",
+      "getCastFinishAnimation",
+      "getCastFinishSound",
+      "getUniqueInfo",
+      "getSword",
+      "getDamage",
+      "getSwordDamage",
+      "getRootDuration",
+      "getDamageText",
+      "getDamageSource"
+    ]
+  },
+  {
+    "id": "somakespells:withered_rose_vortex",
+    "class": "com.somake.somakespells.spells.blood.WitheredRoseVortexSpell",
+    "originalDefaultMaxLevel": 5,
+    "originalDefaultMinRarity": "EPIC",
+    "baseManaCost": 70,
+    "manaCostPerLevel": 16,
+    "castTime": 28,
+    "castType": "LONG",
+    "getManaCostOverride": false,
+    "effectKeys": [
+      "ui.irons_spellbooks.damage",
+      "ui.irons_spellbooks.radius",
+      "ui.irons_spellbooks.duration",
+      "ui.irons_spellbooks.effect_length"
+    ],
+    "effectGetters": [
+      "getCastType",
+      "getDefaultConfig",
+      "getSpellResource",
+      "getCastStartAnimation",
+      "getCastStartSound",
+      "getCastFinishSound",
+      "getUniqueInfo",
+      "getDamagePerPulse",
+      "getRadius",
+      "getLifetimeTicks",
+      "getWitherDuration",
+      "getWitherAmplifier"
+    ]
+  },
+  {
+    "id": "somakespells:funeral_bloom",
+    "class": "com.somake.somakespells.spells.blood.FuneralBloomSpell",
+    "originalDefaultMaxLevel": 5,
+    "originalDefaultMinRarity": "LEGENDARY",
+    "baseManaCost": 110,
+    "manaCostPerLevel": 24,
+    "castTime": 42,
+    "castType": "LONG",
+    "getManaCostOverride": false,
+    "effectKeys": [
+      "ui.irons_spellbooks.damage",
+      "ui.irons_spellbooks.radius",
+      "ui.irons_spellbooks.duration",
+      "ui.irons_spellbooks.effect_length"
+    ],
+    "effectGetters": [
+      "getCastType",
+      "getDefaultConfig",
+      "getSpellResource",
+      "getCastStartAnimation",
+      "getCastStartSound",
+      "getCastFinishSound",
+      "getUniqueInfo",
+      "getRadius",
+      "getDuration",
+      "getWaveInterval",
+      "getTelegraphTicks",
+      "getMaxTargets",
+      "getImpactDamage",
+      "getWitherDuration",
+      "getWitherAmplifier"
+    ]
+  },
+  {
+    "id": "somakespells:eldritch_gambit",
+    "class": "com.somake.somakespells.spells.eldritch.EldritchGambitSpell",
+    "originalDefaultMaxLevel": 3,
+    "originalDefaultMinRarity": "RARE",
+    "baseManaCost": 50,
+    "manaCostPerLevel": 25,
+    "castTime": 0,
+    "castType": "INSTANT",
+    "getManaCostOverride": false,
+    "effectKeys": [
+      "ui.irons_spellbooks.effect_length"
+    ],
+    "effectGetters": [
+      "getUniqueInfo",
+      "getCastType",
+      "getDefaultConfig",
+      "getSpellResource",
+      "getPercentSpellPower",
+      "getCastStartAnimation"
+    ]
+  },
+  {
+    "id": "somakespells:chain_connection",
+    "class": "com.somake.somakespells.spells.evocation.ChainConnectionSpell",
+    "originalDefaultMaxLevel": 5,
+    "originalDefaultMinRarity": "EPIC",
+    "baseManaCost": 50,
+    "manaCostPerLevel": 10,
+    "castTime": 15,
+    "castType": "LONG",
+    "getManaCostOverride": false,
+    "effectKeys": [
+      "ui.irons_spellbooks.effect_length",
+      "ui.irons_spellbooks.distance"
+    ],
+    "effectGetters": [
+      "getCastType",
+      "getDefaultConfig",
+      "getSpellResource",
+      "getRecastCount",
+      "getUniqueInfo",
+      "getCastStartAnimation",
+      "getCastFinishAnimation",
+      "getCastStartSound",
+      "getCastFinishSound",
+      "getLivingTarget",
+      "getDuration",
+      "getMaxDistance"
+    ]
+  },
+  {
+    "id": "somakespells:evocation_fortitude",
+    "class": "com.somake.somakespells.spells.evocation.EvocationFortitudeSpell",
+    "originalDefaultMaxLevel": 3,
+    "originalDefaultMinRarity": "RARE",
+    "baseManaCost": 50,
+    "manaCostPerLevel": 25,
+    "castTime": 0,
+    "castType": "INSTANT",
+    "getManaCostOverride": false,
+    "effectKeys": [
+      "ui.irons_spellbooks.effect_length"
+    ],
+    "effectGetters": [
+      "getUniqueInfo",
+      "getCastType",
+      "getDefaultConfig",
+      "getSpellResource",
+      "getPercentSpellPower",
+      "getCastStartAnimation"
+    ]
+  },
+  {
+    "id": "somakespells:reverberation",
+    "class": "com.somake.somakespells.spells.sound.ReverberationSpell",
+    "originalDefaultMaxLevel": 3,
+    "originalDefaultMinRarity": "RARE",
+    "baseManaCost": 50,
+    "manaCostPerLevel": 25,
+    "castTime": 0,
+    "castType": "INSTANT",
+    "getManaCostOverride": false,
+    "effectKeys": [
+      "ui.irons_spellbooks.effect_length"
+    ],
+    "effectGetters": [
+      "getUniqueInfo",
+      "getCastType",
+      "getDefaultConfig",
+      "getSpellResource",
+      "getPercentSpellPower",
+      "getMelodySpellPowerLabel",
+      "getCastStartAnimation"
+    ]
+  },
+  {
+    "id": "somakespells:slumber_melody",
+    "class": "com.somake.somakespells.spells.sound.SlumberMelodySpell",
+    "originalDefaultMaxLevel": 5,
+    "originalDefaultMinRarity": "COMMON",
+    "baseManaCost": 25,
+    "manaCostPerLevel": 10,
+    "castTime": 40,
+    "castType": "LONG",
+    "getManaCostOverride": false,
+    "effectKeys": [
+      "ui.irons_spellbooks.effect_length"
+    ],
+    "effectGetters": [
+      "getUniqueInfo",
+      "getCastType",
+      "getDefaultConfig",
+      "getSpellResource",
+      "getCastStartSound",
+      "getDuration"
+    ]
+  },
+  {
+    "id": "somakespells:resonant_pulse",
+    "class": "com.somake.somakespells.spells.sound.ResonantPulseSpell",
+    "originalDefaultMaxLevel": 5,
+    "originalDefaultMinRarity": "UNCOMMON",
+    "baseManaCost": 20,
+    "manaCostPerLevel": 5,
+    "castTime": 0,
+    "castType": "INSTANT",
+    "getManaCostOverride": false,
+    "effectKeys": [
+      "ui.irons_spellbooks.damage"
+    ],
+    "effectGetters": [
+      "getUniqueInfo",
+      "getCastType",
+      "getDefaultConfig",
+      "getSpellResource",
+      "getCastStartSound",
+      "getCastFinishSound",
+      "getCastStartAnimation",
+      "getPulseParticle"
+    ]
+  },
+  {
+    "id": "somakespells:ram_tchum",
+    "class": "com.somake.somakespells.spells.sound.RamTchumSpell",
+    "originalDefaultMaxLevel": 5,
+    "originalDefaultMinRarity": "RARE",
+    "baseManaCost": 30,
+    "manaCostPerLevel": 10,
+    "castTime": 6,
+    "castType": "LONG",
+    "getManaCostOverride": false,
+    "effectKeys": [
+      "ui.irons_spellbooks.radius",
+      "ui.irons_spellbooks.damage"
+    ],
+    "effectGetters": [
+      "getUniqueInfo",
+      "getCastType",
+      "getDefaultConfig",
+      "getSpellResource",
+      "getCastStartSound",
+      "getCastFinishSound",
+      "getRadius",
+      "getCastStartAnimation"
+    ]
+  },
+  {
+    "id": "somakespells:jingle_bell",
+    "class": "com.somake.somakespells.spells.sound.JingleBellSpell",
+    "originalDefaultMaxLevel": 5,
+    "originalDefaultMinRarity": "RARE",
+    "baseManaCost": 34,
+    "manaCostPerLevel": 8,
+    "castTime": 10,
+    "castType": "LONG",
+    "getManaCostOverride": false,
+    "effectKeys": [
+      "ui.irons_spellbooks.damage",
+      "ui.irons_spellbooks.radius",
+      "ui.irons_spellbooks.effect_length"
+    ],
+    "effectGetters": [
+      "getUniqueInfo",
+      "getCastType",
+      "getDefaultConfig",
+      "getSpellResource",
+      "getCastStartSound",
+      "getCastFinishSound",
+      "getRadius",
+      "getDamagePerPulse",
+      "getHealingAmplifier",
+      "getLifetimeTicks",
+      "getGroundY",
+      "getCastStartAnimation"
+    ]
+  },
+  {
+    "id": "somakespells:comforting_lullaby",
+    "class": "com.somake.somakespells.spells.sound.ComfortingLullabySpell",
+    "originalDefaultMaxLevel": 4,
+    "originalDefaultMinRarity": "EPIC",
+    "baseManaCost": 3,
+    "manaCostPerLevel": 1,
+    "castTime": 120,
+    "castType": "CONTINUOUS",
+    "getManaCostOverride": false,
+    "effectKeys": [
+      "ui.irons_spellbooks.healing",
+      "ui.irons_spellbooks.radius",
+      "ui.irons_spellbooks.effect_length"
+    ],
+    "effectGetters": [
+      "getUniqueInfo",
+      "getCastType",
+      "getDefaultConfig",
+      "getSpellResource",
+      "getCastStartSound",
+      "getCastFinishSound",
+      "getCastStartAnimation",
+      "getHealing",
+      "getRadius"
+    ]
+  },
+  {
+    "id": "somakespells:lightning_ball",
+    "class": "com.somake.somakespells.spells.lightning.LightningBallSpell",
+    "originalDefaultMaxLevel": 5,
+    "originalDefaultMinRarity": "RARE",
+    "baseManaCost": 60,
+    "manaCostPerLevel": 15,
+    "castTime": 40,
+    "castType": "LONG",
+    "getManaCostOverride": false,
+    "effectKeys": [
+      "ui.irons_spellbooks.damage",
+      "ui.irons_spellbooks.radius"
+    ],
+    "effectGetters": [
+      "getUniqueInfo",
+      "getCastType",
+      "getDefaultConfig",
+      "getSpellResource",
+      "getCastStartSound",
+      "getDamage",
+      "getRadius"
+    ]
+  },
+  {
+    "id": "somakespells:lightning_dance",
+    "class": "com.somake.somakespells.spells.lightning.LightningDanceSpell",
+    "originalDefaultMaxLevel": 8,
+    "originalDefaultMinRarity": "EPIC",
+    "baseManaCost": 50,
+    "manaCostPerLevel": 10,
+    "castTime": 0,
+    "castType": "INSTANT",
+    "getManaCostOverride": false,
+    "effectKeys": [
+      "ui.irons_spellbooks.damage",
+      "ui.irons_spellbooks.projectile_count"
+    ],
+    "effectGetters": [
+      "getUniqueInfo",
+      "getCastType",
+      "getDefaultConfig",
+      "getSpellResource",
+      "getSwordCount",
+      "getCastStartAnimation"
+    ]
+  },
+  {
+    "id": "somakespells:lightning_field",
+    "class": "com.somake.somakespells.spells.lightning.LightningFieldSpell",
+    "originalDefaultMaxLevel": 5,
+    "originalDefaultMinRarity": "RARE",
+    "baseManaCost": 50,
+    "manaCostPerLevel": 20,
+    "castTime": 0,
+    "castType": "INSTANT",
+    "getManaCostOverride": false,
+    "effectKeys": [
+      "ui.irons_spellbooks.effect_length",
+      "ui.irons_spellbooks.damage"
+    ],
+    "effectGetters": [
+      "getCastType",
+      "getDefaultConfig",
+      "getSpellResource",
+      "getCastStartSound",
+      "getUniqueInfo",
+      "getDuration",
+      "getDamage",
+      "getCastStartAnimation"
+    ]
+  },
+  {
+    "id": "somakespells:lightning_strike",
+    "class": "com.somake.somakespells.spells.lightning.LightningStrikeSpell",
+    "originalDefaultMaxLevel": 5,
+    "originalDefaultMinRarity": "COMMON",
+    "baseManaCost": 30,
+    "manaCostPerLevel": 10,
+    "castTime": 0,
+    "castType": "INSTANT",
+    "getManaCostOverride": false,
+    "effectKeys": [
+      "ui.irons_spellbooks.effect_length",
+      "ui.irons_spellbooks.damage"
+    ],
+    "effectGetters": [
+      "getCastType",
+      "getDefaultConfig",
+      "getSpellResource",
+      "getCastStartSound",
+      "getUniqueInfo",
+      "getDamage",
+      "getDuration",
+      "getCastStartAnimation"
+    ]
+  },
+  {
+    "id": "somakespells:lightning_cut",
+    "class": "com.somake.somakespells.spells.lightning.LightningCutSpell",
+    "originalDefaultMaxLevel": 5,
+    "originalDefaultMinRarity": "COMMON",
+    "baseManaCost": 30,
+    "manaCostPerLevel": 15,
+    "castTime": 0,
+    "castType": "INSTANT",
+    "getManaCostOverride": false,
+    "effectKeys": [
+      "ui.irons_spellbooks.damage"
+    ],
+    "effectGetters": [
+      "getUniqueInfo",
+      "getCastStartSound",
+      "getCastFinishSound",
+      "getCastType",
+      "getDefaultConfig",
+      "getSpellResource",
+      "getEffectiveCastTime",
+      "getRecastCount",
+      "getDamage",
+      "getAdditionalDamage",
+      "getDamageText",
+      "getCastStartAnimation",
+      "getCastFinishAnimation"
+    ]
+  },
+  {
+    "id": "somakespells:lightning_spark",
+    "class": "com.somake.somakespells.spells.lightning.LightningSparkSpell",
+    "originalDefaultMaxLevel": 10,
+    "originalDefaultMinRarity": "COMMON",
+    "baseManaCost": 10,
+    "manaCostPerLevel": 2,
+    "castTime": 0,
+    "castType": "INSTANT",
+    "getManaCostOverride": false,
+    "effectKeys": [
+      "ui.irons_spellbooks.damage"
+    ],
+    "effectGetters": [
+      "getUniqueInfo",
+      "getCastType",
+      "getDefaultConfig",
+      "getSpellResource",
+      "getCastStartSound",
+      "getCastFinishSound",
+      "getDamage",
+      "getCastStartAnimation"
+    ]
+  },
+  {
+    "id": "somakespells:lightning_swarm",
+    "class": "com.somake.somakespells.spells.lightning.LightningSwarmSpell",
+    "originalDefaultMaxLevel": 10,
+    "originalDefaultMinRarity": "EPIC",
+    "baseManaCost": 60,
+    "manaCostPerLevel": 10,
+    "castTime": 0,
+    "castType": "INSTANT",
+    "getManaCostOverride": false,
+    "effectKeys": [
+      "ui.irons_spellbooks.damage",
+      "ui.irons_spellbooks.projectile_count"
+    ],
+    "effectGetters": [
+      "getUniqueInfo",
+      "getCastType",
+      "getDefaultConfig",
+      "getSpellResource",
+      "getCastStartSound",
+      "getCastFinishSound",
+      "getDamage",
+      "getCount",
+      "getCastStartAnimation"
+    ]
+  },
+  {
+    "id": "somakespells:lightning_lash",
+    "class": "com.somake.somakespells.spells.lightning.LightningLashSpell",
+    "originalDefaultMaxLevel": 5,
+    "originalDefaultMinRarity": "COMMON",
+    "baseManaCost": 25,
+    "manaCostPerLevel": 5,
+    "castTime": 0,
+    "castType": "INSTANT",
+    "getManaCostOverride": false,
+    "effectKeys": [
+      "ui.irons_spellbooks.damage"
+    ],
+    "effectGetters": [
+      "getCastType",
+      "getDefaultConfig",
+      "getSpellResource",
+      "getCastStartSound",
+      "getCastFinishSound",
+      "getUniqueInfo",
+      "getDamage"
+    ]
+  },
+  {
+    "id": "somakespells:halberd_strike",
+    "class": "com.somake.somakespells.spells.symmetry.HalberdStrikeSpell",
+    "originalDefaultMaxLevel": 8,
+    "originalDefaultMinRarity": "RARE",
+    "baseManaCost": 30,
+    "manaCostPerLevel": 5,
+    "castTime": 20,
+    "castType": "LONG",
+    "getManaCostOverride": false,
+    "effectKeys": [
+      "ui.irons_spellbooks.damage"
+    ],
+    "effectGetters": [
+      "getCastType",
+      "getDefaultConfig",
+      "getSpellResource",
+      "getCastStartSound",
+      "getCastStartAnimation",
+      "getUniqueInfo",
+      "getDamage"
+    ]
+  },
+  {
+    "id": "somakespells:render_rush",
+    "class": "com.somake.somakespells.spells.symmetry.RenderRushSpell",
+    "originalDefaultMaxLevel": 5,
+    "originalDefaultMinRarity": "COMMON",
+    "baseManaCost": 20,
+    "manaCostPerLevel": 5,
+    "castTime": 0,
+    "castType": "INSTANT",
+    "getManaCostOverride": false,
+    "effectKeys": [],
+    "effectGetters": [
+      "getCastType",
+      "getDefaultConfig",
+      "getSpellResource",
+      "getCastStartSound",
+      "getCastStartAnimation",
+      "getUniqueInfo"
+    ]
+  },
+  {
+    "id": "somakespells:axe_cleave",
+    "class": "com.somake.somakespells.spells.symmetry.AxeCleaveSpell",
+    "originalDefaultMaxLevel": 8,
+    "originalDefaultMinRarity": "RARE",
+    "baseManaCost": 30,
+    "manaCostPerLevel": 10,
+    "castTime": 0,
+    "castType": "INSTANT",
+    "getManaCostOverride": false,
+    "effectKeys": [
+      "ui.irons_spellbooks.damage"
+    ],
+    "effectGetters": [
+      "getCastType",
+      "getDefaultConfig",
+      "getSpellResource",
+      "getCastStartSound",
+      "getCastStartAnimation",
+      "getUniqueInfo",
+      "getDamage"
+    ]
+  },
+  {
+    "id": "somakespells:desert_wrath",
+    "class": "com.somake.somakespells.spells.symmetry.DesertWrathSpell",
+    "originalDefaultMaxLevel": 5,
+    "originalDefaultMinRarity": "LEGENDARY",
+    "baseManaCost": 100,
+    "manaCostPerLevel": 20,
+    "castTime": 40,
+    "castType": "LONG",
+    "getManaCostOverride": false,
+    "effectKeys": [
+      "ui.irons_spellbooks.damage",
+      "ui.irons_spellbooks.projectile_count",
+      "ui.irons_spellbooks.effect_length"
+    ],
+    "effectGetters": [
+      "getCastType",
+      "getDefaultConfig",
+      "getSpellResource",
+      "getCastStartSound",
+      "getCastStartAnimation",
+      "getUniqueInfo",
+      "getDamage",
+      "getDuration"
+    ]
+  },
+  {
+    "id": "somakespells:soul_grab",
+    "class": "com.somake.somakespells.spells.symmetry.SoulGrabSpell",
+    "originalDefaultMaxLevel": 8,
+    "originalDefaultMinRarity": "RARE",
+    "baseManaCost": 30,
+    "manaCostPerLevel": 5,
+    "castTime": 15,
+    "castType": "LONG",
+    "getManaCostOverride": false,
+    "effectKeys": [
+      "ui.irons_spellbooks.damage"
+    ],
+    "effectGetters": [
+      "getCastType",
+      "getDefaultConfig",
+      "getSpellResource",
+      "getCastStartSound",
+      "getCastStartAnimation",
+      "getUniqueInfo",
+      "getDamage"
+    ]
+  },
+  {
+    "id": "chronomancy:accelerated_zone",
+    "class": "com.chronomancy.spell.AcceleratedZoneSpell",
+    "originalDefaultMaxLevel": 5,
+    "originalDefaultMinRarity": "RARE",
+    "baseManaCost": null,
+    "manaCostPerLevel": 0,
+    "castTime": 12,
+    "castType": "LONG",
+    "getManaCostOverride": true,
+    "effectKeys": [
+      "spell.chronomancy.accelerated_zone.size",
+      "spell.chronomancy.accelerated_zone.speed",
+      "spell.chronomancy.accelerated_zone.damage",
+      "spell.chronomancy.accelerated_zone.crossing",
+      "spell.chronomancy.time_dilation_field.duration",
+      "spell.chronomancy.accelerated_zone.paradox",
+      "spell.chronomancy.accelerated_zone.sneak"
+    ],
+    "effectGetters": [
+      "getCastType",
+      "getDefaultConfig",
+      "getSpellResource",
+      "getManaCost",
+      "getCastStartAnimation",
+      "calculateHalfSize",
+      "calculateAcceleration",
+      "calculateTemporalRate",
+      "calculateDurationTicks",
+      "getUniqueInfo"
+    ]
+  },
+  {
+    "id": "chronomancy:sands_of_time",
+    "class": "com.chronomancy.spell.SandsOfTimeSpell",
+    "originalDefaultMaxLevel": 5,
+    "originalDefaultMinRarity": "COMMON",
+    "baseManaCost": 6,
+    "manaCostPerLevel": 1,
+    "castTime": 100,
+    "castType": "CONTINUOUS",
+    "getManaCostOverride": false,
+    "effectKeys": [
+      "spell.chronomancy.sands_of_time.damage",
+      "spell.chronomancy.sands_of_time.slow",
+      "spell.chronomancy.sands_of_time.stasis"
+    ],
+    "effectGetters": [
+      "getSpellResource",
+      "getDefaultConfig",
+      "getCastType",
+      "getDamage",
+      "getUniqueInfo"
+    ]
+  },
+  {
+    "id": "chronomancy:time_walk",
+    "class": "com.chronomancy.spell.TimeWalkSpell",
+    "originalDefaultMaxLevel": 5,
+    "originalDefaultMinRarity": "COMMON",
+    "baseManaCost": 40,
+    "manaCostPerLevel": 8,
+    "castTime": 0,
+    "castType": "INSTANT",
+    "getManaCostOverride": false,
+    "effectKeys": [
+      "ui.irons_spellbooks.distance",
+      "spell.chronomancy.time_walk.phase",
+      "spell.chronomancy.time_walk.pass"
+    ],
+    "effectGetters": [
+      "getSpellResource",
+      "getDefaultConfig",
+      "getCastType",
+      "getCastStartAnimation",
+      "getUniqueInfo"
+    ]
+  },
+  {
+    "id": "chronomancy:rift",
+    "class": "com.chronomancy.spell.RiftSpell",
+    "originalDefaultMaxLevel": 1,
+    "originalDefaultMinRarity": "LEGENDARY",
+    "baseManaCost": 80,
+    "manaCostPerLevel": 0,
+    "castTime": 0,
+    "castType": "INSTANT",
+    "getManaCostOverride": false,
+    "effectKeys": [
+      "spell.chronomancy.rift.copy",
+      "spell.chronomancy.rift.duration",
+      "spell.chronomancy.rift.vanish",
+      "spell.chronomancy.rift.no_bosses",
+      "ui.irons_spellbooks.distance"
+    ],
+    "effectGetters": [
+      "getSpellResource",
+      "getDefaultConfig",
+      "getCastType",
+      "getCastStartAnimation",
+      "getTargetingColor",
+      "getUniqueInfo"
+    ]
+  },
+  {
+    "id": "chronomancy:time_piercing_needle",
+    "class": "com.chronomancy.spell.TimePiercingNeedleSpell",
+    "originalDefaultMaxLevel": 5,
+    "originalDefaultMinRarity": "UNCOMMON",
+    "baseManaCost": null,
+    "manaCostPerLevel": 0,
+    "castTime": 0,
+    "castType": "INSTANT",
+    "getManaCostOverride": true,
+    "currentCostArray": [],
+    "effectKeys": [
+      "spell.chronomancy.time_piercing_needle.charge",
+      "spell.chronomancy.time_piercing_needle.stacks",
+      "spell.chronomancy.time_piercing_needle.collapse_delay",
+      "spell.chronomancy.time_piercing_needle.needle_delay",
+      "spell.chronomancy.time_piercing_needle.damage"
+    ],
+    "effectGetters": [
+      "getManaCost",
+      "getSpellResource",
+      "getDefaultConfig",
+      "getCastType",
+      "getCastStartAnimation",
+      "getUniqueInfo"
+    ]
+  },
+  {
+    "id": "chronomancy:temporal_stasis_beam",
+    "class": "com.chronomancy.spell.TemporalStasisBeamSpell",
+    "originalDefaultMaxLevel": 5,
+    "originalDefaultMinRarity": "COMMON",
+    "baseManaCost": null,
+    "manaCostPerLevel": 0,
+    "castTime": 15,
+    "castType": "INSTANT",
+    "getManaCostOverride": true,
+    "currentCostArray": [
+      100,
+      140,
+      190,
+      250,
+      320
+    ],
+    "effectKeys": [
+      "ui.chronomancy.distance"
+    ],
+    "effectGetters": [
+      "getCastType",
+      "getDefaultConfig",
+      "getSpellResource",
+      "getManaCost",
+      "getUniqueInfo",
+      "getCastStartSound",
+      "getCastFinishSound",
+      "getBaseStasisDamageCap",
+      "calculateStasisDamageCap",
+      "getCastStartAnimation"
+    ]
+  },
+  {
+    "id": "chronomancy:time_dilation_field",
+    "class": "com.chronomancy.spell.TimeDilationFieldSpell",
+    "originalDefaultMaxLevel": 5,
+    "originalDefaultMinRarity": "RARE",
+    "baseManaCost": null,
+    "manaCostPerLevel": 0,
+    "castTime": 12,
+    "castType": "LONG",
+    "getManaCostOverride": true,
+    "currentCostArray": [
+      150,
+      185,
+      225,
+      270,
+      320
+    ],
+    "effectKeys": [
+      "spell.chronomancy.time_dilation_field.radius",
+      "spell.chronomancy.time_dilation_field.slow",
+      "spell.chronomancy.time_dilation_field.duration",
+      "spell.chronomancy.time_dilation_field.thrown",
+      "spell.chronomancy.time_dilation_field.sneak"
+    ],
+    "effectGetters": [
+      "getCastType",
+      "getDefaultConfig",
+      "getSpellResource",
+      "getManaCost",
+      "getCastStartAnimation",
+      "calculateFieldRadius",
+      "calculateSlowStrength",
+      "calculateTemporalRate",
+      "calculateDurationSeconds",
+      "calculateDurationTicks",
+      "getUniqueInfo"
+    ]
+  },
+  {
+    "id": "chronomancy:rewind",
+    "class": "com.chronomancy.spell.RewindSpell",
+    "originalDefaultMaxLevel": 3,
+    "originalDefaultMinRarity": "RARE",
+    "baseManaCost": null,
+    "manaCostPerLevel": 0,
+    "castTime": 8,
+    "castType": "INSTANT",
+    "getManaCostOverride": true,
+    "currentCostArray": [
+      180,
+      220,
+      260
+    ],
+    "effectKeys": [
+      "spell.chronomancy.rewind.depth",
+      "spell.chronomancy.rewind.restores",
+      "spell.chronomancy.rewind.excludes"
+    ],
+    "effectGetters": [
+      "getCastType",
+      "getCastStartAnimation",
+      "getDefaultConfig",
+      "getSpellResource",
+      "getManaCost",
+      "calculateRewindSeconds",
+      "getUniqueInfo"
+    ]
+  },
+  {
+    "id": "chronomancy:backtrack",
+    "class": "com.chronomancy.spell.BacktrackSpell",
+    "originalDefaultMaxLevel": 5,
+    "originalDefaultMinRarity": "UNCOMMON",
+    "baseManaCost": 40,
+    "manaCostPerLevel": 2,
+    "castTime": 0,
+    "castType": "INSTANT",
+    "getManaCostOverride": false,
+    "effectKeys": [
+      "spell.chronomancy.backtrack.damage",
+      "spell.chronomancy.backtrack.distance_bonus",
+      "spell.chronomancy.backtrack.depth",
+      "spell.chronomancy.backtrack.delay"
+    ],
+    "effectGetters": [
+      "getCastType",
+      "getDefaultConfig",
+      "getSpellResource",
+      "getCastStartAnimation",
+      "getDamage",
+      "getBonusPerBlock",
+      "calculateDepthSeconds",
+      "getUniqueInfo"
+    ]
+  },
+  {
+    "id": "chronomancy:the_world_stop",
+    "class": "com.chronomancy.spell.TheWorldStopSpell",
+    "originalDefaultMaxLevel": 1,
+    "originalDefaultMinRarity": "LEGENDARY",
+    "baseManaCost": 1200,
+    "manaCostPerLevel": 0,
+    "castTime": 40,
+    "castType": "LONG",
+    "getManaCostOverride": false,
+    "effectKeys": [
+      "spell.chronomancy.the_world_stop.duration",
+      "spell.chronomancy.the_world_stop.mana_cost",
+      "spell.chronomancy.the_world_stop.global",
+      "spell.chronomancy.the_world_stop.potions",
+      "spell.chronomancy.the_world_stop.already_stopped"
+    ],
+    "effectGetters": [
+      "getCastType",
+      "getCastStartAnimation",
+      "getCastFinishAnimation",
+      "getDefaultConfig",
+      "getSpellResource",
+      "getUniqueInfo"
+    ]
+  },
+  {
+    "id": "chronomancy:borrowed_future",
+    "class": "com.chronomancy.spell.BorrowedFutureSpell",
+    "originalDefaultMaxLevel": 5,
+    "originalDefaultMinRarity": "UNCOMMON",
+    "baseManaCost": 300,
+    "manaCostPerLevel": 40,
+    "castTime": 20,
+    "castType": "LONG",
+    "getManaCostOverride": false,
+    "effectKeys": [
+      "spell.chronomancy.borrowed_future.empowered",
+      "spell.chronomancy.borrowed_future.debt",
+      "spell.chronomancy.borrowed_future.recovery",
+      "spell.chronomancy.borrowed_future.vulnerable",
+      "spell.chronomancy.borrowed_future.ward"
+    ],
+    "effectGetters": [
+      "getSpellResource",
+      "getDefaultConfig",
+      "getCastType",
+      "getCastStartAnimation",
+      "getCastFinishAnimation",
+      "getUniqueInfo"
+    ]
+  },
+  {
+    "id": "chronomancy:chrono_double",
+    "class": "com.chronomancy.spell.ChronoDoubleSpell",
+    "originalDefaultMaxLevel": 1,
+    "originalDefaultMinRarity": "LEGENDARY",
+    "baseManaCost": 500,
+    "manaCostPerLevel": 0,
+    "castTime": 25,
+    "castType": "LONG",
+    "getManaCostOverride": false,
+    "effectKeys": [
+      "spell.chronomancy.chrono_double.duration",
+      "spell.chronomancy.chrono_double.mirror"
+    ],
+    "effectGetters": [
+      "getCastType",
+      "getCastStartAnimation",
+      "getCastFinishAnimation",
+      "getDefaultConfig",
+      "getSpellResource",
+      "getUniqueInfo"
+    ]
+  },
+  {
+    "id": "arcane_ward:mana_transfer",
+    "class": "dev.minezinho.ward.spell.ManaTransferSpell",
+    "originalDefaultMaxLevel": 1,
+    "originalDefaultMinRarity": "COMMON",
+    "baseManaCost": 0,
+    "manaCostPerLevel": 0,
+    "castTime": 1200,
+    "castType": "CONTINUOUS",
+    "getManaCostOverride": true,
+    "effectKeys": [
+      "ui.arcane_ward.transfer_rate",
+      "ui.irons_spellbooks.distance",
+      "ui.arcane_ward.transfer_hold",
+      "ui.arcane_ward.transfer_mana",
+      "ui.arcane_ward.transfer_target"
+    ],
+    "effectGetters": [
+      "getCastType",
+      "getDefaultConfig",
+      "getSpellResource",
+      "getManaCost",
+      "getEffectiveCastTime",
+      "getCastStartSound",
+      "getCastFinishSound",
+      "getUniqueInfo"
+    ]
+  },
+  {
+    "id": "ironsable:tempests_grasp",
+    "class": "com.ironsable.spells.TempestsGraspSpell",
+    "originalDefaultMaxLevel": 6,
+    "originalDefaultMinRarity": "RARE",
+    "baseManaCost": 60,
+    "manaCostPerLevel": 8,
+    "castTime": 60,
+    "castType": "CONTINUOUS",
+    "getManaCostOverride": false,
+    "effectKeys": [],
+    "effectGetters": [
+      "getSpellResource",
+      "getDefaultConfig",
+      "getCastType"
+    ]
+  },
+  {
+    "id": "ironsable:maelstrom",
+    "class": "com.ironsable.spells.MaelstromSpell",
+    "originalDefaultMaxLevel": 8,
+    "originalDefaultMinRarity": "UNCOMMON",
+    "baseManaCost": 35,
+    "manaCostPerLevel": 5,
+    "castTime": 0,
+    "castType": "INSTANT",
+    "getManaCostOverride": false,
+    "effectKeys": [],
+    "effectGetters": [
+      "getSpellResource",
+      "getDefaultConfig",
+      "getCastType"
+    ]
+  },
+  {
+    "id": "ironsable:gyroscopic_spin",
+    "class": "com.ironsable.spells.GyroscopicSpinSpell",
+    "originalDefaultMaxLevel": 6,
+    "originalDefaultMinRarity": "UNCOMMON",
+    "baseManaCost": 30,
+    "manaCostPerLevel": 4,
+    "castTime": 60,
+    "castType": "CONTINUOUS",
+    "getManaCostOverride": false,
+    "effectKeys": [],
+    "effectGetters": [
+      "getSpellResource",
+      "getDefaultConfig",
+      "getCastType"
+    ]
+  },
+  {
+    "id": "ironsable:downburst",
+    "class": "com.ironsable.spells.DownburstSpell",
+    "originalDefaultMaxLevel": 6,
+    "originalDefaultMinRarity": "RARE",
+    "baseManaCost": 50,
+    "manaCostPerLevel": 7,
+    "castTime": 30,
+    "castType": "LONG",
+    "getManaCostOverride": false,
+    "effectKeys": [],
+    "effectGetters": [
+      "getSpellResource",
+      "getDefaultConfig",
+      "getCastType"
+    ]
+  },
+  {
+    "id": "ironsable:stasis_lock",
+    "class": "com.ironsable.spells.StasisLockSpell",
+    "originalDefaultMaxLevel": 6,
+    "originalDefaultMinRarity": "RARE",
+    "baseManaCost": 45,
+    "manaCostPerLevel": 6,
+    "castTime": 70,
+    "castType": "CONTINUOUS",
+    "getManaCostOverride": false,
+    "effectKeys": [],
+    "effectGetters": [
+      "getSpellResource",
+      "getDefaultConfig",
+      "getCastType"
+    ]
+  },
+  {
+    "id": "ironsable:kinetic_barrier",
+    "class": "com.ironsable.spells.KineticBarrierSpell",
+    "originalDefaultMaxLevel": 6,
+    "originalDefaultMinRarity": "UNCOMMON",
+    "baseManaCost": 50,
+    "manaCostPerLevel": 6,
+    "castTime": 100,
+    "castType": "CONTINUOUS",
+    "getManaCostOverride": false,
+    "effectKeys": [],
+    "effectGetters": [
+      "getSpellResource",
+      "getDefaultConfig",
+      "getCastType"
+    ]
+  },
+  {
+    "id": "ironsable:elastic_tether",
+    "class": "com.ironsable.spells.ElasticTetherSpell",
+    "originalDefaultMaxLevel": 6,
+    "originalDefaultMinRarity": "RARE",
+    "baseManaCost": 22,
+    "manaCostPerLevel": 3,
+    "castTime": 0,
+    "castType": "INSTANT",
+    "getManaCostOverride": false,
+    "effectKeys": [],
+    "effectGetters": [
+      "getSpellResource",
+      "getDefaultConfig",
+      "getCastType"
+    ]
+  },
+  {
+    "id": "ironsable:puppet_chains",
+    "class": "com.ironsable.spells.PuppetChainsSpell",
+    "originalDefaultMaxLevel": 5,
+    "originalDefaultMinRarity": "EPIC",
+    "baseManaCost": 50,
+    "manaCostPerLevel": 8,
+    "castTime": null,
+    "castType": "CONTINUOUS",
+    "getManaCostOverride": false,
+    "effectKeys": [],
+    "effectGetters": [
+      "getSpellResource",
+      "getDefaultConfig",
+      "getCastType",
+      "getCastTime"
+    ]
+  },
+  {
+    "id": "iss_sable_additions:wind_draft",
+    "class": "dev.iss_sable_additions.CurrentSpell",
+    "originalDefaultMaxLevel": 5,
+    "originalDefaultMinRarity": "UNCOMMON",
+    "baseManaCost": null,
+    "manaCostPerLevel": null,
+    "castTime": null,
+    "castType": null,
+    "getManaCostOverride": false,
+    "effectKeys": [
+      "ui.iss_sable_additions.strength",
+      "ui.iss_sable_additions.draft_shape",
+      "ui.iss_sable_additions.sailing_wind_shape",
+      "ui.iss_sable_additions.wind_steering"
+    ],
+    "effectGetters": [
+      "getSpellResource",
+      "getDefaultConfig",
+      "getCastType",
+      "getUniqueInfo"
+    ]
+  },
+  {
+    "id": "iss_sable_additions:sailing_wind",
+    "class": "dev.iss_sable_additions.CurrentSpell",
+    "originalDefaultMaxLevel": 5,
+    "originalDefaultMinRarity": "RARE",
+    "baseManaCost": null,
+    "manaCostPerLevel": null,
+    "castTime": null,
+    "castType": null,
+    "getManaCostOverride": false,
+    "effectKeys": [
+      "ui.iss_sable_additions.strength",
+      "ui.iss_sable_additions.draft_shape",
+      "ui.iss_sable_additions.sailing_wind_shape",
+      "ui.iss_sable_additions.wind_steering"
+    ],
+    "effectGetters": [
+      "getSpellResource",
+      "getDefaultConfig",
+      "getCastType",
+      "getUniqueInfo"
+    ]
+  },
+  {
+    "id": "iss_sable_additions:ascension_current",
+    "class": "dev.iss_sable_additions.LevitationSpell",
+    "originalDefaultMaxLevel": 5,
+    "originalDefaultMinRarity": "RARE",
+    "baseManaCost": null,
+    "manaCostPerLevel": null,
+    "castTime": null,
+    "castType": null,
+    "getManaCostOverride": false,
+    "effectKeys": [],
+    "effectGetters": [
+      "getSpellResource",
+      "getDefaultConfig",
+      "getCastType"
+    ]
+  },
+  {
+    "id": "iss_sable_additions:descent_current",
+    "class": "dev.iss_sable_additions.LevitationSpell",
+    "originalDefaultMaxLevel": 1,
+    "originalDefaultMinRarity": "RARE",
+    "baseManaCost": null,
+    "manaCostPerLevel": null,
+    "castTime": null,
+    "castType": null,
+    "getManaCostOverride": false,
+    "effectKeys": [],
+    "effectGetters": [
+      "getSpellResource",
+      "getDefaultConfig",
+      "getCastType"
+    ]
+  },
+  {
+    "id": "iss_sable_additions:gyroscopic_balance",
+    "class": "dev.iss_sable_additions.GyroscopicBalanceSpell",
+    "originalDefaultMaxLevel": 5,
+    "originalDefaultMinRarity": "RARE",
+    "baseManaCost": 10,
+    "manaCostPerLevel": 5,
+    "castTime": 0,
+    "castType": "INSTANT",
+    "getManaCostOverride": false,
+    "effectKeys": [],
+    "effectGetters": [
+      "getSpellResource",
+      "getDefaultConfig",
+      "getCastType"
+    ]
+  },
+  {
+    "id": "iss_sable_additions:arcane_burner",
+    "class": "dev.iss_sable_additions.ArcaneBurnerSpell",
+    "originalDefaultMaxLevel": 5,
+    "originalDefaultMinRarity": "UNCOMMON",
+    "baseManaCost": 40,
+    "manaCostPerLevel": 10,
+    "castTime": 0,
+    "castType": "INSTANT",
+    "getManaCostOverride": false,
+    "effectKeys": [
+      "ui.iss_sable_additions.burner_output",
+      "ui.iss_sable_additions.burner_duration"
+    ],
+    "effectGetters": [
+      "getSpellResource",
+      "getDefaultConfig",
+      "getCastType",
+      "getUniqueInfo"
+    ]
+  },
+  {
+    "id": "iss_sable_additions:flame_jet",
+    "class": "dev.iss_sable_additions.FlameJetSpell",
+    "originalDefaultMaxLevel": 5,
+    "originalDefaultMinRarity": "UNCOMMON",
+    "baseManaCost": 5,
+    "manaCostPerLevel": 2,
+    "castTime": 200,
+    "castType": "CONTINUOUS",
+    "getManaCostOverride": false,
+    "effectKeys": [
+      "ui.iss_sable_additions.jet_acceleration",
+      "ui.iss_sable_additions.jet_channel"
+    ],
+    "effectGetters": [
+      "getSpellResource",
+      "getDefaultConfig",
+      "getCastType",
+      "getCastFinishSound",
+      "getUniqueInfo"
+    ]
+  },
+  {
+    "id": "iss_sable_additions:boarding_wind",
+    "class": "dev.iss_sable_additions.utility.UtilitySpell",
+    "originalDefaultMaxLevel": 3,
+    "originalDefaultMinRarity": "RARE",
+    "baseManaCost": null,
+    "manaCostPerLevel": null,
+    "castTime": null,
+    "castType": "LONG",
+    "getManaCostOverride": false,
+    "effectKeys": [
+      "ui.iss_sable_additions.utility_duration",
+      "ui.iss_sable_additions.boarding_range",
+      "ui.iss_sable_additions.boarding_speed",
+      "ui.iss_sable_additions.boarding_boost",
+      "ui.iss_sable_additions.feather_mass",
+      "ui.iss_sable_additions.feather_inertia",
+      "ui.iss_sable_additions.phantom_trajectory",
+      "ui.iss_sable_additions.veil_viewers"
+    ],
+    "effectGetters": [
+      "getSpellResource",
+      "getDefaultConfig",
+      "getCastType",
+      "getUniqueInfo"
+    ]
+  },
+  {
+    "id": "iss_sable_additions:featherweight",
+    "class": "dev.iss_sable_additions.utility.UtilitySpell",
+    "originalDefaultMaxLevel": 3,
+    "originalDefaultMinRarity": "RARE",
+    "baseManaCost": null,
+    "manaCostPerLevel": null,
+    "castTime": null,
+    "castType": "LONG",
+    "getManaCostOverride": false,
+    "effectKeys": [
+      "ui.iss_sable_additions.utility_duration",
+      "ui.iss_sable_additions.boarding_range",
+      "ui.iss_sable_additions.boarding_speed",
+      "ui.iss_sable_additions.boarding_boost",
+      "ui.iss_sable_additions.feather_mass",
+      "ui.iss_sable_additions.feather_inertia",
+      "ui.iss_sable_additions.phantom_trajectory",
+      "ui.iss_sable_additions.veil_viewers"
+    ],
+    "effectGetters": [
+      "getSpellResource",
+      "getDefaultConfig",
+      "getCastType",
+      "getUniqueInfo"
+    ]
+  },
+  {
+    "id": "iss_sable_additions:phantom_vessel",
+    "class": "dev.iss_sable_additions.utility.UtilitySpell",
+    "originalDefaultMaxLevel": 3,
+    "originalDefaultMinRarity": "EPIC",
+    "baseManaCost": null,
+    "manaCostPerLevel": null,
+    "castTime": null,
+    "castType": "LONG",
+    "getManaCostOverride": false,
+    "effectKeys": [
+      "ui.iss_sable_additions.utility_duration",
+      "ui.iss_sable_additions.boarding_range",
+      "ui.iss_sable_additions.boarding_speed",
+      "ui.iss_sable_additions.boarding_boost",
+      "ui.iss_sable_additions.feather_mass",
+      "ui.iss_sable_additions.feather_inertia",
+      "ui.iss_sable_additions.phantom_trajectory",
+      "ui.iss_sable_additions.veil_viewers"
+    ],
+    "effectGetters": [
+      "getSpellResource",
+      "getDefaultConfig",
+      "getCastType",
+      "getUniqueInfo"
+    ]
+  },
+  {
+    "id": "iss_sable_additions:veil_of_air",
+    "class": "dev.iss_sable_additions.utility.UtilitySpell",
+    "originalDefaultMaxLevel": 3,
+    "originalDefaultMinRarity": "LEGENDARY",
+    "baseManaCost": null,
+    "manaCostPerLevel": null,
+    "castTime": null,
+    "castType": "LONG",
+    "getManaCostOverride": false,
+    "effectKeys": [
+      "ui.iss_sable_additions.utility_duration",
+      "ui.iss_sable_additions.boarding_range",
+      "ui.iss_sable_additions.boarding_speed",
+      "ui.iss_sable_additions.boarding_boost",
+      "ui.iss_sable_additions.feather_mass",
+      "ui.iss_sable_additions.feather_inertia",
+      "ui.iss_sable_additions.phantom_trajectory",
+      "ui.iss_sable_additions.veil_viewers"
+    ],
+    "effectGetters": [
+      "getSpellResource",
+      "getDefaultConfig",
+      "getCastType",
+      "getUniqueInfo"
+    ]
+  }
+]

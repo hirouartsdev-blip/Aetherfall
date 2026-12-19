@@ -1,0 +1,53 @@
+{
+  "status": "FAIL",
+  "time": "2026-10-11T01:20:35.036225500Z",
+  "world": "arcanum-tornado-smoke-5462d430-9940-4aa1-a58f-44bd6b894369",
+  "scope": "Native Use -\u003e Ars archmage book -\u003e Projectile/Hurricane/AOE/Amplify/Extend Time; actual mana, real husk, actual Sable/Rapier body, client particles and lifecycle",
+  "fixture": "Only vertical gravity counterforce supports the test deck. No horizontal force, velocity or orientation is assigned by the fixture.",
+  "observations": {
+    "selectedResourcePacks": [
+      "mod/punchy:resourcepacks/punchy",
+      "vanilla",
+      "mod_resources",
+      "file/MandalasGUI+Dakmode_1.21.8_v3.1.zip",
+      "file/FreshAnimations_v1.10.4.zip",
+      "file/FA+All_Extensions-v1.8.1.zip",
+      "file/-1.21.2 Fresh Moves v3.1 (With Animated Eyes).zip",
+      "file/cubic-sun-moon-v1.8.5.zip",
+      "file/LowOnFire 1.21.3.zip",
+      "file/§eTorches§8-§eReimagined§0_§8[v1.8]§0.zip",
+      "file/§9Drodi\u0027s Arsenal [V1.4.1].zip",
+      "file/waystones_1.21.1.zip",
+      "file/Ars Nouveau Refresh 1.2.0.zip",
+      "file/[1.6] Enhanced Boss Bars.zip"
+    ],
+    "resourceSource:ars_nouveau:textures/item/air_essence.png": "file/Ars Nouveau Refresh 1.2.0.zip",
+    "resourceSource:minecraft:textures/gui/sprites/boss_bar/blue_progress.png": "file/[1.6] Enhanced Boss Bars.zip",
+    "resourceSource:minecraft:optifine/cem/player.jem": "file/-1.21.2 Fresh Moves v3.1 (With Animated Eyes).zip",
+    "fieldCenters": [
+      "(1.5, 81.05, 12.5)"
+    ],
+    "targetAtFirstField": "(1.5, 81.0, 12.5)",
+    "normalArsResolveCost": 155.0,
+    "observedManaDebitWithRegeneration": 239.0,
+    "spawns": 3,
+    "arsCastEvents": 3,
+    "arsHurricaneResolutions": 3,
+    "radius": 5.0,
+    "durationTicks": 300,
+    "livingImpulses": 34,
+    "maximumMobHeight": 40.59897420141618,
+    "maximumMobTravel": 141.6113714750904,
+    "maximumSecondaryHorizontalTravel": 11.147347174135222,
+    "sableApplications": 17,
+    "maximumBodySpeed": 37.28783431852575,
+    "maximumBodyAngularSpeed": 56.946143858552055,
+    "renderedFrames": 2409,
+    "particles": 5346,
+    "cleanupComplete": true
+  },
+  "failures": [
+    "One native Use pulse must resolve exactly one hurricane"
+  ],
+  "screenshot": "screenshots/tornado-native-ars.png"
+}

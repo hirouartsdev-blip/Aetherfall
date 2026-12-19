@@ -1,0 +1,159 @@
+AETHERFALL EXPEDITIONS 0.1.3 — ENTREGA INICIAL PARA TESTE
+Minecraft Java 1.21.1 / NeoForge 21.1.259 / Java 21
+
+O mod cria expedições temporárias em uma dimensão vazia e usa o renderizador
+animado dos portais do Iron's. Testes usam copias separadas; a instalacao no
+perfil Aetherfall 2.0 foi autorizada pelo usuario e preserva backups dos JARs.
+O prompt do futuro balanceamento separado está em PROMPT_BALANCEAMENTO.txt.
+
+COBERTURA DESTA VERSÃO
+Há dois adaptadores: Dungeon Crawl (dungeoncrawl:dungeon) e Bandit Towers do
+When Dungeons Arise (dungeons_arise:bandit_towers). São os geradores reais dos
+mods, com suas salas, paredes, spawners, tabelas de loot e processadores.
+Não são corredores genéricos construídos para imitar esses mods.
+
+A geração FUTURA desses dois IDs é bloqueada somente no Overworld. Nenhuma
+estrutura minecraft: é bloqueada. Dungeons e construções já existentes não são
+apagadas. Outras dungeons dos mods ainda precisam de adaptadores e validação;
+continuam onde estavam. Não seria correto dizer que todo o pacote já foi migrado.
+O arquivo audit/estruturas.csv lista todos os arquivos de estruturas encontrados.
+
+COMO FUNCIONA
+- Um feixe luminoso animado sobe do portal na cor da dificuldade. A entrada
+  exterior tem feixe de 128 blocos e os retornos de 12 blocos. A visibilidade
+  respeita a distancia de renderizacao e os chunks carregados do cliente.
+- /expedicao testar materializa imediatamente uma entrada na coordenada do
+  jogador, no mundo normal. Ela mostra o preparo e so libera a passagem depois
+  de validar a dungeon. Repetir o comando reutiliza a tentativa; se a tentativa
+  anterior falhou e esta em limpeza, agenda uma nova para depois da limpeza.
+  Uma expedicao que ja abriu conserva sua origem, seu prazo e seu loot.
+- O atalho de teste prefere Bandit Towers. Se uma preparacao antiga do Dungeon
+  Crawl ainda nao abriu, o comando agenda as torres depois de limpar aquela
+  tentativa. /expedicao criar permite continuar testando Dungeon Crawl.
+- Encostar na entrada ainda pendente mostra o estado na barra da tela.
+- Restos de culturas quebradas durante a montagem sao descartados; a limpeza
+  de uma tentativa que nunca abriu nao envia esses alimentos para o portal.
+  Itens com dono e itens de expedicoes ja abertas continuam sendo recuperados.
+- Uma expedição ativa por padrão; intervalo de tentativa entre 30 e 60 minutos
+  reais com jogadores online. O portal só abre após geração e verificação de rota.
+- Exatamente três portais vinculados: exterior, retorno da entrada e retorno da
+  área final. Os dois retornos levam à mesma origem registrada no Overworld.
+- Reentrada mantém a dungeon, seus inventários, o orçamento e o prazo original.
+- Verde: dificuldade 1; azul: 2; roxo: 3; vermelho: 4. Aumentam a vida e o ataque
+  dos inimigos, a chance permitida de raros e a qualidade máxima dos raros.
+- Uma hora real após abertura. Logout e reinício não renovam esse prazo.
+- O portal mostra nome, dificuldade, tempo restante e risco de morte no vazio.
+  Dentro da dungeon há contador discreto e avisos de 15, 5 e 1 minuto.
+- A dimensão tem ar fora das construções. Cair pode matar. A chegada e os dois
+  retornos são escolhidos sobre pisos reais; não há chão invisível.
+- A destruição do exterior não perde a origem de retorno. Durante a abertura o
+  portal é recriado; no fechamento, procura-se um ponto seguro junto à origem.
+- Primeiro saem jogadores, corpos, itens soltos e companheiros com dono; só
+  depois os blocos da região são limpos aos poucos. Regiões não são reutilizadas.
+- Jogador desconectado em uma expedição encerrada retorna à origem ao entrar.
+- A limpeza para se a transferência de um jogador/corpo/item não for confirmada.
+
+LOOT E AS DUAS ESSÊNCIAS
+Se Aetherfall Reward Balance estiver instalado, a integracao dele assume o
+contador e as regras de recompensas. Nesse caso consulte a politica desse mod;
+os limites nativos descritos abaixo se aplicam ao portal sem esse substituto.
+O hotfix 0.1.1 do Reward Balance corrige a recursao ao ler baus ainda fechados.
+O limite é global por expedição, somando jogadores, baús e drops controlados:
+1/2/3/5 unidades raras conforme a dificuldade. Nunca mais de cinco. Uma pilha
+conta por unidade, e um registro persistente é gravado antes de liberar raros.
+A chance de conservar cada candidato raro é 8%/15%/28%/45%, antes do teto.
+Isso não significa que cada baú tenha essa chance de gerar um raro: a tabela
+original precisa gerar o candidato. Não há garantia de recompensa rara.
+
+A qualidade máxima padrão é incomum/rara/épica/perfeita. Pergaminhos usam a
+raridade do feitiço no nível real; gemas e afixos do Apotheosis usam componentes.
+IDs, tags, componentes e namespaces de EQUIPAMENTOS podem ser configurados.
+Ingredientes não entram só por pertencerem a um mod de magia.
+
+irons_spellbooks:arcane_essence e irons_spellbooks:cinder_essence são exceções
+obrigatórias: não são reduzidas nem consomem o orçamento, mesmo por regra extra.
+O Lootr mantém inventários individuais, com um orçamento comum da expedição.
+O filtro inclui resultado final de tabelas e modificadores, Lootr e eventos
+finais de drops de criaturas. Caixas/bundles vanilla aninhados também são lidos.
+Itens trazidos pelos jogadores e seu inventário de morte não são rerrolados.
+
+Este mod NÃO faz o balanceamento de recompensas no mundo normal. Isso ficou
+como prompt para o segundo projeto, conforme solicitado. Fontes especiais de
+outros mods — comércio, recompensas por interfaces próprias, inventários com
+componentes proprietários — exigem integrações específicas antes de afirmar
+que toda rota possível do pacote respeita o teto.
+
+INTEGRAÇÕES
+Obrigatórios: Iron's Spells 'n Spellbooks 1.21.1-3.16.3, Dungeon Crawl 2.3.17,
+Lootr 1.11.38.127 e suas dependências. Instale também When Dungeons Arise 2.1.68
+para Bandit Towers. Use as versões do perfil auditado e instale este JAR tanto
+no cliente quanto no servidor. Apotheosis, Corpse, Corpse Curios Compat e Quark
+são integrações opcionais detectadas no perfil de teste.
+O perfil também contém PlayerRevive 2.1.2: dano letal pode primeiro deixar o
+jogador caído. A expedição preserva esse fluxo; o corpo aparece após a morte
+definitiva. Um jogador caído ainda presente é retirado no fechamento, mantendo
+seu estado do PlayerRevive. O mod não desativa globalmente a possibilidade de
+resgate nem o sistema de vidas do Crystal Lives.
+
+Na dimensão de expedições, quando Corpse e Quark estão juntos, somente o
+Totem of Holding do Quark é desviado no evento de morte, para o Corpse poder
+capturar uma única cópia do inventário. Isso não altera mortes fora da dimensão.
+Outros mods de túmulo não foram certificados só por possuírem grave/tomb no ID.
+
+Portais automáticos verificam as barreiras do Arcane Ward e procuram evitar
+construções próximas. Essa heurística não identifica toda base sem proteção.
+FTB Chunks, Flan e Open Parties and Claims sem adaptador validado impedem
+aberturas automáticas por padrão, em vez de ignorar a proteção silenciosamente.
+Teleporte livre para fora/entre regiões é bloqueado somente na dimensão própria.
+
+CONFIGURAÇÃO
+Na primeira inicialização é criado config/aetherfall_expeditions-common.toml.
+Há uma cópia comentada na entrega. Não basta inserir um ID em structures:
+é necessário um adaptador que escolha entrada e área final do gerador nativo.
+additionalSuppressedStructures é uma opção administrativa explícita, vazia por
+padrão; não a use para esconder dungeons ainda sem substituto testado.
+Reinicie a cópia de teste depois de ajustar configurações para uma validação clara.
+
+COMANDOS (permissão de operador nível 2)
+/expedicao testar
+/expedicao testar 4
+/expedicao status
+/expedicao criar dungeoncrawl:dungeon 4
+/expedicao criar dungeons_arise:bandit_towers 2
+/expedicao debug UUID
+/expedicao fechar UUID
+/expedicao retomar_limpeza UUID
+
+criar exige um jogador sobre piso seguro e espaço para o portal. O fechamento
+é o mesmo processo seguro usado pela expiração. retomar_limpeza serve depois
+de inspecionar/corrigir a causa de uma transferência que falhou.
+
+INSTALAÇÃO EM CÓPIA
+1. Com o jogo fechado, duplique o perfil e o mundo. Faça backup.
+2. Coloque SOMENTE aetherfall-expeditions-1.21.1-0.1.3.jar na pasta mods da cópia.
+   Não coloque sources.jar nem os módulos de teste no perfil.
+3. Mantenha os mods de origem: o novo mod usa os geradores e recursos deles.
+4. Abra a cópia, confira a configuração e use os comandos acima para testar.
+5. A instalação/reinicialização em produção depende de confirmação separada.
+
+REVERSÃO
+Enquanto o mod ainda está instalado, feche todas as expedições e aguarde a
+limpeza. Confirme que jogadores, corpos e itens saíram da dimensão. Feche o
+jogo/servidor e remova o JAR. Remova a configuração se quiser. Não apague os
+dados da dimensão ou o registro de retorno enquanto alguém depender deles.
+Em caso de restauração, restaure um backup consistente do mundo inteiro,
+incluindo SavedData, inventários e o ledger; não apenas um contador isolado.
+
+FONTES E REPRODUÇÃO
+scripts/prepare_dependencies.py copia versões verificadas do perfil original
+para local-mods. scripts/prepare_full_profile.py prepara cópias completas de
+cliente e servidor. Nada desses mods de terceiros é redistribuído nos fontes.
+scripts/Build.ps1 resolve nomes de diretório com acentos sem copiar o projeto.
+Build: .\scripts\Build.ps1 -Tasks @('build')
+Servidor completo: .\scripts\Build.ps1 -Tasks @('runFullSmoke','-PmodDepsDir=server-mods')
+Execute duas vezes para o teste com reinício real de processo. Use um mundo
+de teste novo ou leia o contrato do harness antes de reutilizar um já encerrado.
+Prévia: .\scripts\Build.ps1 -Tasks @('runVisual','-PmodDepsDir=visual-mods')
+O teste visual usa uma cópia do mundo após a fase 1 e antes de sua expiração.
+
+Veja TESTES.txt para resultados e limites efetivamente observados.

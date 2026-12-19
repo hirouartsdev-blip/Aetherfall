@@ -1,0 +1,27 @@
+{
+  "status": "FAIL",
+  "time": "2026-10-11T00:56:30.179207500Z",
+  "world": "arcanum-tornado-smoke-e5c0fb9b-9159-4b22-ba69-96136b9900c3",
+  "scope": "Native Use -\u003e Ars archmage book -\u003e Projectile/Hurricane/AOE/Amplify/Extend Time; actual mana, real husk, actual Sable/Rapier body, client particles and lifecycle",
+  "fixture": "Only vertical gravity counterforce supports the test deck. No horizontal force, velocity or orientation is assigned by the fixture.",
+  "observations": {
+    "normalArsResolveCost": 155.0,
+    "observedManaDebitWithRegeneration": 155.0,
+    "spawns": 1,
+    "radius": 5.0,
+    "durationTicks": 300,
+    "livingImpulses": 283,
+    "maximumMobHeight": 0.0,
+    "maximumMobTravel": 0.0,
+    "sableApplications": 18,
+    "maximumBodySpeed": 39.26680686422006,
+    "maximumBodyAngularSpeed": 71.53841689484474,
+    "renderedFrames": 768,
+    "particles": 1710,
+    "cleanupComplete": true
+  },
+  "failures": [
+    "Vortex did not lift and move the mob"
+  ],
+  "screenshot": "screenshots/tornado-native-ars.png"
+}

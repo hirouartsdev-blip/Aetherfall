@@ -33,8 +33,11 @@ public final class LivingWorld {
 
     public LivingWorld(IEventBus modBus, ModContainer container) {
         container.registerConfig(ModConfig.Type.SERVER, LweConfig.SPEC);
+        container.registerConfig(ModConfig.Type.CLIENT, dev.aetherfall.lwe.core.LweClientConfig.SPEC);
+        container.registerConfig(ModConfig.Type.SERVER, dev.aetherfall.lwe.beast.BeastConfig.SPEC, "livingworld-beasts-server.toml");
         LweEntities.register(modBus);
         dev.aetherfall.lwe.block.LweBlocks.register(modBus);
+        dev.aetherfall.lwe.economy.EconomyHooks.register(modBus, container); // economia, caravanas e diplomacia
         modBus.addListener((ModConfigEvent.Reloading e) -> {
             if (e.getConfig().getSpec() == LweConfig.SPEC) LweServer.get().ifPresent(LweServer::reloadConfig);
         });
@@ -43,6 +46,15 @@ public final class LivingWorld {
         IEventBus bus = NeoForge.EVENT_BUS;
         bus.addListener((AddReloadListenerEvent e) -> e.addListener(new DefinitionsLoader()));
         bus.addListener((RegisterCommandsEvent e) -> LweCommands.register(e.getDispatcher()));
+        // Mundo vivo: conversa com os NPCs, pedidos ao jogador e a crônica.
+        dev.aetherfall.lwe.talk.TalkModule.register(bus);
+        // Combate tático: formações, escudo, besteiros, bando Goblin, Ogro e Simply Swords (opcional).
+        dev.aetherfall.lwe.combat.CombatEvents.register(bus);
+        // Travessuras dos Goblins: alvo único, casa do jogador por pistas e a festa Goblin (item 13.3).
+        container.registerConfig(ModConfig.Type.SERVER, dev.aetherfall.lwe.goblin.GoblinConfig.SPEC, "livingworld-goblins-server.toml");
+        dev.aetherfall.lwe.goblin.Goblins.register(bus);
+        // Cultura dos ogros (caça, pesca com lança, banquete) e música em grupo (festa, feira, funeral, banda na rua).
+        dev.aetherfall.lwe.culture.CultureModule.register(bus);
         bus.addListener((net.neoforged.neoforge.event.entity.living.LivingDeathEvent e) -> {
             if (!e.getEntity().level().isClientSide())
                 dev.aetherfall.lwe.core.LweServer.get().flatMap(dev.aetherfall.lwe.core.LweServer::herder).ifPresent(h -> h.onDeath(e));
@@ -63,6 +75,7 @@ public final class LivingWorld {
             bus.addListener((ServerStoppedEvent e) -> dev.aetherfall.lwe.ship.aero.AeroShips.clear());
         }
         bus.addListener((ServerStartingEvent e) -> LweServer.start(e.getServer()));
+        dev.aetherfall.lwe.beast.BeastWorld.init(bus); // feras do Ice and Fire (opcional)
         // Depois de um /reload (jogador nulo) as receitas novas já estão no servidor.
         bus.addListener((OnDatapackSyncEvent e) -> {
             if (e.getPlayer() == null) LweServer.get().ifPresent(LweServer::rebuildFoodBook);

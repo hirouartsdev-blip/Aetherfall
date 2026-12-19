@@ -1,0 +1,103 @@
+AUDITORIA DO PERFIL AETHERFALL — 17/10/2026
+
+Origem: C:\Users\Alan\curseforge\minecraft\Instances\Aetherfall 2.0
+Plataforma verificada no minecraftinstance.json: Minecraft 1.21.1, NeoForge
+21.1.259. O projeto e os mundos de teste são separados do perfil original.
+
+ESCOPO DA INSPEÇÃO
+Foram lidos metadados e recursos de TODOS os 242 JARs originais: 241 IDs de mods
+principais distintos, 8.468 arquivos de tabelas de loot, 352 modificadores,
+553 arquivos de estruturas e 5.579 entradas localizadas de itens. Os arquivos
+podem sobrepor IDs; tabelas de blocos também estão incluídas. Os números não
+representam fontes independentes de equipamentos raros.
+
+audit/mods.csv relaciona cada JAR, versão e quantidade de recursos encontrados.
+audit/inventory.json inclui os metadados e namespaces. audit/items.json é um
+índice de traduções; não substitui a lista de itens registrados em execução.
+audit/loot_tables.json e loot_modifiers.json indexam os recursos para rastrear
+injecções e tabelas aninhadas. audit/structures.json e estruturas.csv listam os
+geradores e separam candidatos de vilas, decoração e progressão a preservar.
+O catálogo de execução, quando presente em audit/registered_items.json/.csv,
+enumera itens realmente registrados no pacote de teste completo, inclusive os
+sem tradução. Componentes de instâncias especiais — pergaminhos preenchidos,
+joias e gemas — exigem examinar a pilha gerada, não só o item padrão.
+O servidor completo registrou 13.122 itens (nenhuma falha de inspeção), 220
+feitiços habilitados e 567 estruturas resolvidas. Essa última lista inclui
+vanilla e registros dinâmicos; não são 567 dungeons a mover. Os catálogos
+registered_spells.json e registered_structures.json trazem os registros reais.
+
+Isso é um inventário auditável de todo o pacote, acompanhado de inspeção das
+principais rotas de poder. Ainda não é uma medição antes/depois de TODOS os
+efeitos e fontes por código. Esse trabalho está explicitamente solicitado no
+prompt do futuro mod de balanceamento; não foi implementado neste projeto.
+
+ACHADOS DE RECOMPENSAS
+Artifacts 13.2.5: artifacts:aqua_dashers é o item para correr na água.
+Relics 0.10.7.8: relics:aqua_walker é outro item de mobilidade na água.
+Apotheosis 8.9.0: há conversão de equipamento e injecções de gemas/afixos em
+tabelas, além dos drops de entidades. Reduzir só o loot original é insuficiente.
+Iron's 3.16.3: pergaminhos guardam feitiço e nível em componentes. A mesma
+tabela additional_generic_loot pode conter essências, tintas e pergaminhos.
+Iron's Jewelry, Artifice, Simply Swords, Runic Arsenal e vários mods de bosses
+também fornecem equipamento com efeitos fortes e merecem regras específicas.
+No pacote completo, regras já existentes limitaram as magias observadas ao
+nível 1 e raridade incomum. Isso não prova que todos os feitiços tenham o mesmo
+poder. O futuro balanceamento precisa classificar efeito e ID, além da raridade
+atual. O teste de expedições respeita essas regras sem tentar desfazê-las.
+
+Lootr 1.11.38.127 tem randomise_seed=true e team_loot=false: baús dourados
+geram inventários pessoais. Loot Integrations 4.7 adiciona outra camada de
+sorteios, com moddedItemWeight=3 e skipExistingItems=false. O prompt exige
+medir a probabilidade final combinada, incluindo pity e modificadores.
+
+As essências Arcana e de Cinzas foram protegidas explicitamente. O prompt
+orienta preservar suas quantidades e fontes, materiais e progressão básica.
+Também propõe reduções efetivas iniciais de 90–95% para poderosos e 95–99%
+para excepcionais em fontes de baixo risco, sujeitas à medição e ajuste.
+PlayerRevive 2.1.2 está instalado com bleedTime=1200 (60 segundos em ritmo
+normal de ticks), bleedingHealth=10 e ressurreição individual desativada.
+Crystal Lives 1.0.2 gerencia cinco vidas e banimento ao esgotá-las. O teste de
+morte precisa atravessar o estado caído do PlayerRevive; um golpe letal não
+implica a criação imediata do Corpse. Essas regras não foram desativadas.
+
+ESTRUTURAS
+When Dungeons Arise 2.1.68, Dungeon Crawl 2.3.17 e Integrated Dungeons and
+Structures 2.1.3 já estão instalados. Não é necessário adicionar mais mods
+antes de validar o sistema. Esta entrega usa Dungeon Crawl e Bandit Towers.
+As demais estruturas do Dungeons Arise, Seven Seas, Integrated Dungeons,
+Iron's, Cataclysm, Ice and Fire e outros mods ainda precisam de integração.
+No pacote completo, Integrated Dungeons substitui Bandit Towers por seu tipo
+integrated_api:generic_structure. O teste usa essa definição efetiva; o índice
+dos JARs sozinho também mostra a definição original minecraft:jigsaw.
+
+Os geradores variam entre jigsaw, template, features e código próprio; alguns
+dependem de bioma, líquidos, terreno, bosses ou progresso. Não se deve trocar
+o destino de todos com uma regra genérica e declarar a migração concluída.
+A API NativeAdapter.registerLayout permite acrescentar entrada, área final e
+normalização do plano por estrutura, sem alterar os portais e a persistência.
+
+Todas as estruturas vanilla foram preservadas conforme a escolha do usuário.
+Vilas de mods, decoração, biomas e estruturas necessárias à progressão não são
+tratadas automaticamente como dungeons só por pertencerem a outro namespace.
+
+CÓPIA COMPLETA DE TESTE
+Foram detectadas versões duplicadas de Citadel e Curios no perfil de origem.
+Somente na cópia, mantiveram-se as versões mais novas de cada biblioteca.
+full-mods contém 240 JARs; server-mods contém 239 porque Punchy inicializa uma
+classe de tela no servidor dedicado. Punchy permanece na cópia de cliente.
+Nenhum desses arquivos foi removido do perfil original.
+Na prévia gráfica do ambiente Gradle, o carregamento do bootstrap/JAR interno
+do Sodium falhou, apesar de o arquivo ter sido descoberto. A cópia visual usa
+o renderizador padrão sem Sodium, Iris e seus complementos dependentes;
+voicechat também fica fora dessa prévia. As exclusões exatas estão no manifesto.
+Isso não certifica shaders ou toda a pilha gráfica do cliente original.
+
+Há erros/avisos de dados já fornecidos pelo pacote completo, como receitas com
+IDs ausentes, uma tabela de teste do Iron's Jewelry, decorações de mapa do
+Integrated API e o ingrediente incubation:fried_egg em estruturas do Dungeons
+Arise sem Incubation instalado. O relatório de teste não declara esses dados
+limpos nem instala outros mods silenciosamente para encobrir esses avisos.
+
+Os arquivos audit/full-profile-copy.json e scripts/dependencies.json registram
+o que foi copiado e as versões usadas. Os logs completos permanecem na pasta
+de testes; o resumo da entrega distingue aprovação de cenário e avisos nativos.

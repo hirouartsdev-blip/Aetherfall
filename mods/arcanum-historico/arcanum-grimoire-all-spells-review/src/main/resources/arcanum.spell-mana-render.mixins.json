@@ -1,0 +1,16 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "dev.arcanum.irons.mixin.client.spellcolor",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "CompositeRenderTypeSpellAccessor",
+    "CompositeStateSpellAccessor",
+    "TextureStateSpellAccessor",
+    "MultiTextureSpellBindingsMixin",
+    "EntityDispatcherSpellManaColorMixin",
+    "IronsableStateOwnerMixin",
+    "IronsableDirectRenderManaMixin"
+  ],
+  "injectors": { "defaultRequire": 1 }
+}

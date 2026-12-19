@@ -17,17 +17,25 @@ import java.util.UUID;
 public final class Communities {
     public static final Codec<Communities> CODEC = RecordCodecBuilder.create(i -> i.group(
             Settlement.CODEC.listOf().optionalFieldOf("settlements", List.of()).forGetter(c -> List.copyOf(c.settlements.values())),
-            Group.CODEC.listOf().optionalFieldOf("groups", List.of()).forGetter(c -> List.copyOf(c.groups.values()))
+            Group.CODEC.listOf().optionalFieldOf("groups", List.of()).forGetter(c -> List.copyOf(c.groups.values())),
+            // Estradas entre vilas (campo novo e opcional: saves antigos começam sem nenhuma).
+            Highway.CODEC.listOf().optionalFieldOf("highways", List.of()).forGetter(c -> List.copyOf(c.highways)),
+            // Muralhas das vilas (campo novo e opcional).
+            WallWork.CODEC.listOf().optionalFieldOf("walls", List.of()).forGetter(c -> List.copyOf(c.walls.values()))
     ).apply(i, Communities::new));
 
     private final Map<UUID, Settlement> settlements = new LinkedHashMap<>();
     private final Map<UUID, Group> groups = new LinkedHashMap<>();
     private final Map<UUID, List<UUID>> groupsOfPersona = new HashMap<>();
+    private final List<Highway> highways = new ArrayList<>();
+    private final Map<UUID, WallWork> walls = new LinkedHashMap<>();
     private long epoch;
 
     public Communities() {}
 
-    private Communities(List<Settlement> s, List<Group> g) {
+    private Communities(List<Settlement> s, List<Group> g, List<Highway> h, List<WallWork> w) {
+        highways.addAll(h);
+        for (WallWork x : w) walls.put(x.settlement(), x);
         for (Settlement x : s) settlements.put(x.id(), x);
         for (Group x : g) {
             groups.put(x.id(), x);
@@ -56,6 +64,33 @@ public final class Communities {
         groups.put(g.id(), g);
         for (UUID m : g.members()) groupsOfPersona.computeIfAbsent(m, k -> new ArrayList<>()).add(g.id());
         epoch++;
+    }
+
+    /** A muralha da vila, se ela já começou uma. */
+    public Optional<WallWork> wall(UUID settlement) {
+        return Optional.ofNullable(walls.get(settlement));
+    }
+
+    public void removeWall(UUID settlement) {
+        walls.remove(settlement);
+    }
+
+    public void putWall(WallWork w) {
+        walls.put(w.settlement(), w);
+    }
+
+    public Collection<WallWork> walls() {
+        return Collections.unmodifiableCollection(walls.values());
+    }
+
+    /** Estradas entre vilas (prontas e em obra). */
+    public List<Highway> highways() {
+        return highways;
+    }
+
+    public Optional<Highway> highway(UUID a, UUID b) {
+        for (Highway h : highways) if (h.links(a, b)) return Optional.of(h);
+        return Optional.empty();
     }
 
     public Optional<Settlement> settlement(UUID id) {

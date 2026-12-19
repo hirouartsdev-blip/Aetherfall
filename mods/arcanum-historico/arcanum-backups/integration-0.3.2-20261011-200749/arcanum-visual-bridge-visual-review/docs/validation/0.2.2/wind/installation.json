@@ -1,0 +1,681 @@
+{
+  "status": "INSTALLED",
+  "version": "0.2.2",
+  "time": "2026-10-10T17:28:21.0241395-03:00",
+  "instance": "C:\\Users\\Alan\\curseforge\\minecraft\\Instances\\Minezinho",
+  "minecraft": "1.21.1",
+  "loader": "neoforge-21.1.257",
+  "before": [
+    {
+      "name": "Apotheosis-1.21.1-8.9.0.jar",
+      "sha256": "23A8B4A21D0D8744F097C77C8A96FCBA14C4B95F3B1BB542412F40DAB272872E",
+      "modIds": [
+        "apotheosis"
+      ]
+    },
+    {
+      "name": "ApothicAttributes-1.21.1-2.11.0.jar",
+      "sha256": "17C42BB6DD5C0D820FE090E1BB5959578CD5AB7B70CAF98A2A59B319FCC7E1BA",
+      "modIds": [
+        "apothic_attributes"
+      ]
+    },
+    {
+      "name": "ApothicEnchanting-1.21.1-1.6.4.jar",
+      "sha256": "AFF9837F45C1C981D47A9E60B780C37A151EF881937FAF5F72092895104C8BBB",
+      "modIds": [
+        "apothic_enchanting"
+      ]
+    },
+    {
+      "name": "ApothicSpawners-1.21.1-1.4.0.jar",
+      "sha256": "F0CBC52AD606997789C36FAC94AE651AB7E2E21C841E26A952C64041CAD9CDBE",
+      "modIds": [
+        "apothic_spawners"
+      ]
+    },
+    {
+      "name": "appleskin-neoforge-mc1.21-3.0.9.jar",
+      "sha256": "38B48DD6231341C9F964CE6E42C57EC866C6CC8F72BEC938390A59BAFB3922DF",
+      "modIds": [
+        "appleskin"
+      ]
+    },
+    {
+      "name": "arcanum_visual_bridge-1.21.1-0.2.1.jar",
+      "sha256": "B1D62E53DE3355FDCDC5336D66F4FA1A030C5F27CEEA7578A526B0F8CD296382",
+      "modIds": [
+        "arcanum_visual_bridge"
+      ]
+    },
+    {
+      "name": "architectury-13.0.11-neoforge.jar",
+      "sha256": "9CC92F2C09533FC5482C60F993BD891C655A0E32B637037CDCB7C2B23ADEDEEB",
+      "modIds": [
+        "architectury"
+      ]
+    },
+    {
+      "name": "ars_nouveau-1.21.1-5.13.3.jar",
+      "sha256": "45C1B6022D8E63464177C1F822BDA22C3D6FB66970857FD7677E4E3CCFFD259F",
+      "modIds": [
+        "ars_nouveau"
+      ]
+    },
+    {
+      "name": "baguettelib-1.21.1-NeoForge-2.0.7.jar",
+      "sha256": "A1AF3AE5C2945240BFF3AFA779621D9D8E21FB23BB6B1433F584E746735BAE24",
+      "modIds": [
+        "baguettelib"
+      ]
+    },
+    {
+      "name": "balm-neoforge-1.21.1-21.0.66.jar",
+      "sha256": "6BE660E1F6D169553BF44F66D4F78BB9E96A1D66CE108D9608819E3CE6BFBA34",
+      "modIds": [
+        "balm"
+      ]
+    },
+    {
+      "name": "betterfpsdist-1.21.1-6.1.jar",
+      "sha256": "0C9A93977F574563B3FA425A8EA934333CE8AE4E282771DD3BCD4248D56F1B03",
+      "modIds": [
+        "betterfpsdist"
+      ]
+    },
+    {
+      "name": "BiomesOPlenty-neoforge-1.21.1-21.1.0.14.jar",
+      "sha256": "99E4EDEACFD7C9B0992144988DF4F190DCB7955A7CC1E7323715505B3579BC9B",
+      "modIds": [
+        "biomesoplenty"
+      ]
+    },
+    {
+      "name": "carryon-neoforge-1.21.1-2.2.6.13.jar",
+      "sha256": "D4F9576B6593DB9486A89D35C1D84C31EE89141D99DBAE2AA470350AB53C4E09",
+      "modIds": [
+        "carryon"
+      ]
+    },
+    {
+      "name": "chronomancy-1.0.3.jar",
+      "sha256": "11D564FC31B287DA20F8C1775B8FE312CFF27514EDAF1E7DE7C6C6614EE8D1F6",
+      "modIds": [
+        "chronomancy"
+      ]
+    },
+    {
+      "name": "cleanswing-1.10-1.21.jar",
+      "sha256": "2E4120E52CCD8A920F8DCE5361EC98C21EBD4A1DC49F2501BC97C877800813AA",
+      "modIds": [
+        "cleanswing"
+      ]
+    },
+    {
+      "name": "cloth-config-15.0.140-neoforge.jar",
+      "sha256": "65E722E0D98431A07C45F8BDD8D529A217CC8C175FDE1740248BD5C1B4F3C0D4",
+      "modIds": [
+        "cloth_config"
+      ]
+    },
+    {
+      "name": "collective-1.21.1-8.43.jar",
+      "sha256": "4C783ECDD708BEF5F2F02EC85E9A7B341CE320BFA62E3EFA843E603150EC3FD3",
+      "modIds": [
+        "collective"
+      ]
+    },
+    {
+      "name": "colorwheel-neoforge-1.3.0+mc1.21.1.jar",
+      "sha256": "3C7C1F91B1ADD47053F40A58375DE492B87CE83309BE378527F100CB842C07C0",
+      "modIds": [
+        "colorwheel"
+      ]
+    },
+    {
+      "name": "connectedglass-1.1.14-neoforge-mc1.21.jar",
+      "sha256": "E5B2A1CD8EF1B8A49A322AECCFC5CD9A53D8303613B9F30718F12A1E525D49FE",
+      "modIds": [
+        "connectedglass"
+      ]
+    },
+    {
+      "name": "corpse-neoforge-1.21.1-1.1.13.jar",
+      "sha256": "F61E750EB2CB49867483D34D6630E02597A52E41680FC38D1C65ECE4EF36FD2B",
+      "modIds": [
+        "corpse"
+      ]
+    },
+    {
+      "name": "corpsecurioscompat-1.21.1-NeoForge-3.1.3.jar",
+      "sha256": "43C1AC104381748439F92EA426207B86F93BC641F1D6CFEBC08BE4A563D91260",
+      "modIds": [
+        "corpsecurioscompat"
+      ]
+    },
+    {
+      "name": "create-1.21.1-6.0.10.jar",
+      "sha256": "EF87FE5709F1BA1F5B8BB20A2925B5AFB4669E178FD6D8BF10C167759EEFE37A",
+      "modIds": [
+        "create"
+      ]
+    },
+    {
+      "name": "create-aeronautics-bundled-1.21.1-1.3.2.jar",
+      "sha256": "A3F330D4757640F8715D991A43EEDB826E4D0E51558D859C843AE6693BD35F1E",
+      "modIds": [
+        "aeronautics_bundled"
+      ]
+    },
+    {
+      "name": "CreativeCore_NEOFORGE_v2.13.51_mc1.21.1.jar",
+      "sha256": "911B612783B00D9EBEF63A700D1FB96D700915991F71063A047796465CE7BE84",
+      "modIds": [
+        "creativecore"
+      ]
+    },
+    {
+      "name": "cristellib-neoforge-1.21.1-3.1.7.jar",
+      "sha256": "11E05DBC97BD3FE1790BD6361747240E314C1DBF40B590EA20CC691DC8396C38",
+      "modIds": [
+        "cristellib"
+      ]
+    },
+    {
+      "name": "cupboard-1.21.1-4.2.jar",
+      "sha256": "5162922647FE07C7B9F446870915B57DDD0AE9DCF56B243611130FEA30F2F77A",
+      "modIds": [
+        "cupboard"
+      ]
+    },
+    {
+      "name": "curios-neoforge-9.5.1+1.21.1.jar",
+      "sha256": "A45DF2125C26219974ABA7507FFC9AFE7B83ACC941A386AF3FAACB1CC0056FDE",
+      "modIds": [
+        "curios"
+      ]
+    },
+    {
+      "name": "DenseTrees-1.21.1-8.2.0.jar",
+      "sha256": "3CFA95C12FD555E7C01B43F60664A83E2EA237FFF65AB5FF1C3ED9C77D6A208B",
+      "modIds": [
+        "densetrees"
+      ]
+    },
+    {
+      "name": "dtarsnouveau-1.3.0.jar",
+      "sha256": "BAC02349D8C9A350A36B130FBAEFE84D5F4B3717D2D39CBCA48DD5E2ECCA17FB",
+      "modIds": [
+        "dtarsnouveau"
+      ]
+    },
+    {
+      "name": "dtbop-3.4.0.jar",
+      "sha256": "A4DAA50C3BCD78258CE2B4CB56D435C61C8E5AC2A66FF046FACC83FE3A485DA9",
+      "modIds": [
+        "dtbop"
+      ]
+    },
+    {
+      "name": "dtquark-2.6.1.jar",
+      "sha256": "F0FDB4762FF45FBC9EDB24871595EBD13C1567084E07DB8396DAA78EAAF53FE2",
+      "modIds": [
+        "dtquark"
+      ]
+    },
+    {
+      "name": "dtru-1.1.2.jar",
+      "sha256": "CEF23D6845196D9A35553EB025C49B1B5528DF135D4DC619C0505AC14F668EA4",
+      "modIds": [
+        "dtru"
+      ]
+    },
+    {
+      "name": "dtterralith-1.3.0.jar",
+      "sha256": "A4E043B1C81B2A3A915C46339AEDFD22E0364329283E75B6345BC8945C78A607",
+      "modIds": [
+        "dtterralith"
+      ]
+    },
+    {
+      "name": "Dynamic Trees for Nature's Spirit-1.21.1-neoforge-1.3.jar",
+      "sha256": "565B8CD4BB82AFA23CE823E49665188621BBDD53139ED854F4772CA18B01D7E8",
+      "modIds": [
+        "dtnatures_spirit"
+      ]
+    },
+    {
+      "name": "DynamicTrees-DenseTrees-1.21.1-1.1.1.jar",
+      "sha256": "A1FE8CAB8FA9F846257966F8DAF281B4D086720E5029F02B89EAA2595EFE1006",
+      "modIds": [
+        "dense_dynamictrees"
+      ]
+    },
+    {
+      "name": "dynamictrees-neoforge-1.21.1-1.7.2.jar",
+      "sha256": "EF94737B99E68A0B489B56F901FCC71A3AC8E7A16E3A22AC8413C5F66DF566F0",
+      "modIds": [
+        "dynamictrees"
+      ]
+    },
+    {
+      "name": "DynamicTreesPlus-neoforge-1.21.1-1.3.2.jar",
+      "sha256": "90D0404B3D312BDAC8B1133B2EA296E1204D4660937DD37227083CE8EBB91BBF",
+      "modIds": [
+        "dynamictreesplus"
+      ]
+    },
+    {
+      "name": "entity_model_features-3.3.11-1.21-neoforge.jar",
+      "sha256": "8337D6B71C8E026EFEF852A5905F46631CBEB2620AE16FD200264A9230932296",
+      "modIds": [
+        "entity_model_features"
+      ]
+    },
+    {
+      "name": "entity_texture_features-7.2.5-1.21-neoforge.jar",
+      "sha256": "2276E6C23E4EBB0C26AAC68E5C7B547BC31BDAFF0EE60BEB9B5060DE878FE91C",
+      "modIds": [
+        "entity_texture_features"
+      ]
+    },
+    {
+      "name": "entityculling-neoforge-1.11.3-mc1.21.1.jar",
+      "sha256": "FA73AC70A3766568203B730A1573B4B54D88FB48DFF4A33D8C4A80BE9B8D17D5",
+      "modIds": [
+        "entityculling"
+      ]
+    },
+    {
+      "name": "Essential_1-5-0-1_neoforge_1-21-1.jar",
+      "sha256": "DA6BAB631C7C8B0447CA9F7CE430A255B38A953E92EFFE7529D068907A123909",
+      "modIds": []
+    },
+    {
+      "name": "fallingleaves-1.21.1-2.5.1.jar",
+      "sha256": "3C03B49B5F35481D4BAF61EC1FE04233B39CB5A34F7447BE04F7D4EFD2976834",
+      "modIds": [
+        "fallingleaves"
+      ]
+    },
+    {
+      "name": "FarmersDelight-1.21.1-1.3.4.jar",
+      "sha256": "139AD7696462C89C03EEA463F805ABFFA552526C5DADAADAE221DD9624CB197C",
+      "modIds": [
+        "farmersdelight"
+      ]
+    },
+    {
+      "name": "ferritecore-7.0.3-neoforge.jar",
+      "sha256": "D87EA28262715EBFF45B8A82D493E6B468E7A4521BC021DF5D88302196D030A8",
+      "modIds": [
+        "ferritecore"
+      ]
+    },
+    {
+      "name": "framework-neoforge-1.21.1-0.13.11.jar",
+      "sha256": "429EA90A162D7C25C1463EE60979E4D7B1DDB525D9384A3A2A2F45D70BDA03F5",
+      "modIds": [
+        "framework"
+      ]
+    },
+    {
+      "name": "fusion-1.3.16-neoforge-mc1.21.1.jar",
+      "sha256": "29920A6838F4F942947D208349480D7F5737F9FAC6411C6EAC5F3E824A438048",
+      "modIds": [
+        "fusion"
+      ]
+    },
+    {
+      "name": "geckolib-neoforge-1.21.1-4.9.3.jar",
+      "sha256": "20A1995E4074F387FF549E2C57EA79DD7D41EE83C6AFB9DD6A6E840E592D1C47",
+      "modIds": [
+        "geckolib"
+      ]
+    },
+    {
+      "name": "GlitchCore-neoforge-1.21.1-2.1.0.2.jar",
+      "sha256": "D9EA421E7449A35CF3ADC41C9F740156342B7B17A08B1BE843660608AF7B60F9",
+      "modIds": [
+        "glitchcore"
+      ]
+    },
+    {
+      "name": "goblintraders-neoforge-1.21.1-1.11.2.jar",
+      "sha256": "523AEBC80BAAB377072FE26C5FF9D1C3649764F185131E7849ACD99833D406DD",
+      "modIds": [
+        "goblintraders"
+      ]
+    },
+    {
+      "name": "ImmediatelyFast-NeoForge-1.6.14+1.21.1.jar",
+      "sha256": "15BF9BD6D8E3AE8AD35C5A4D90680424B534D9762D698C0A466965AFCAB5DD78",
+      "modIds": [
+        "immediatelyfast"
+      ]
+    },
+    {
+      "name": "iris-neoforge-1.8.14-beta.1+mc1.21.1.jar",
+      "sha256": "60D5F8BF52F25E9986440F4A4270A6BD986D9CFF994510E1108AC1547063B314",
+      "modIds": [
+        "iris"
+      ]
+    },
+    {
+      "name": "irons_lib-1.21.1-2.2.0.jar",
+      "sha256": "9E086A4D449147BAAD6468B11FD34924A905D9CB6818C962676AA0C4589DCC3C",
+      "modIds": [
+        "irons_lib"
+      ]
+    },
+    {
+      "name": "irons_spellbooks-1.21.1-3.16.3.jar",
+      "sha256": "13D644474DDBA4F8478B4CE68294687FD509C994B3F344A224142B102DBE6F73",
+      "modIds": [
+        "irons_spellbooks"
+      ]
+    },
+    {
+      "name": "ironsable-1.2.1.jar",
+      "sha256": "72A39822D77F94D9C128FC94D9D436A8C95BC84CF12CFCBE0BC697FD62B9C93D",
+      "modIds": [
+        "ironsable"
+      ]
+    },
+    {
+      "name": "ironsable-wind-1.0.0.jar",
+      "sha256": "8F2A885BD21EE614C56B28C4558FC240290DD2FB64E6CCB1E799C5165AB67E2D",
+      "modIds": [
+        "ironsable_wind"
+      ]
+    },
+    {
+      "name": "ironssablecompat-1.0.4.jar",
+      "sha256": "8BFAE20BDD87C457FF6B0922CF97F690205F1828C4F942B1CD615BF762171EDF",
+      "modIds": [
+        "ironssablecompat"
+      ]
+    },
+    {
+      "name": "Jade-1.21.1-NeoForge-15.10.6.jar",
+      "sha256": "276F1F65A20D04F536989C4F311949D770B52C440C23C2B904A08860F3C93810",
+      "modIds": [
+        "jade"
+      ]
+    },
+    {
+      "name": "jei-1.21.1-neoforge-19.51.0.418.jar",
+      "sha256": "8BC3936D869E4040A5649C58B7E8BE1C78C82A245C0DC07BDD68AB49121A222C",
+      "modIds": [
+        "jei"
+      ]
+    },
+    {
+      "name": "konkrete_neoforge_1.9.9_MC_1.21.jar",
+      "sha256": "791C5538751DD3015EF3A2CE92D98719E1A28A48EBBD817B78506771256654CD",
+      "modIds": [
+        "konkrete"
+      ]
+    },
+    {
+      "name": "lithostitched-1.8.0-neoforge-21.1.jar",
+      "sha256": "204699B4E3AA3176E2DA5B145C6C66887363821F2BD671BA77BD94750036E169",
+      "modIds": [
+        "lithostitched"
+      ]
+    },
+    {
+      "name": "modernfix-neoforge-5.27.26+mc1.21.1.jar",
+      "sha256": "09F6842C63D14B3F1707F1F4A6F4602052F237F7EFA9BE135E41D3D97ACF2A13",
+      "modIds": [
+        "modernfix"
+      ]
+    },
+    {
+      "name": "MouseTweaks-neoforge-mc1.21-2.26.1.jar",
+      "sha256": "68E6F4201C5DE97B77929A7215C9552495696CA6A3BF3AE4EACC34E135F6CC8B",
+      "modIds": [
+        "mousetweaks"
+      ]
+    },
+    {
+      "name": "mowziesmobs-1.21.1-1.8.2.jar",
+      "sha256": "B8E7E39FB6430326DE7FBB193DB56588EE8BD04D0054527924FE588F37131E4F",
+      "modIds": [
+        "mowziesmobs"
+      ]
+    },
+    {
+      "name": "natures_spirit-2.2.5-1.21.1.jar",
+      "sha256": "D6DCC323E389C2687BACEC1457D677EF69BE0F1D32CE08D448242C479E57B074",
+      "modIds": [
+        "natures_spirit"
+      ]
+    },
+    {
+      "name": "OctoLib-NEOFORGE-0.6.2+1.21.jar",
+      "sha256": "92BA07D9D9E55A65421F3C3F203C72FE5149CB024D5277267E81D812E11A7F38",
+      "modIds": [
+        "octolib"
+      ]
+    },
+    {
+      "name": "Patchouli-1.21.1-93-NEOFORGE.jar",
+      "sha256": "959AF52ED6640C316C3A8469203420BE4AEEA11AD6603890BA83BF48F5D9F993",
+      "modIds": [
+        "patchouli"
+      ]
+    },
+    {
+      "name": "Pehkui-3.8.3+1.21-neoforge.jar",
+      "sha256": "50AAB835B0F98DEDF33383483B021789C2991786F02B00E6D1B7152DC43570EC",
+      "modIds": [
+        "pehkui"
+      ]
+    },
+    {
+      "name": "Placebo-1.21.1-9.9.3.jar",
+      "sha256": "4850DA9EEF598E00FBF4B1BD68DA0C6D15C3449F482ED8AE6D08047A58765A45",
+      "modIds": [
+        "placebo"
+      ]
+    },
+    {
+      "name": "player-animation-lib-forge-2.0.4+1.21.1.jar",
+      "sha256": "DBE5DE45F5CD60C0E5E47AF14E6D564534A98456E973CF670CB881F6938EEE92",
+      "modIds": [
+        "playeranimator"
+      ]
+    },
+    {
+      "name": "Quark-4.1-487.jar",
+      "sha256": "2A43E4FA6254AAAF755F4ECE5230708A2A6D587D8092D4DB3AA53626C7BB67AB",
+      "modIds": [
+        "quark"
+      ]
+    },
+    {
+      "name": "regions-unexplored-0.6.2-neoforge-21.1.jar",
+      "sha256": "CCF32ED714F2724F54406B9E02A8D6F94D87DC5C72397BC39B3D6ED8F32412EA",
+      "modIds": [
+        "regions_unexplored"
+      ]
+    },
+    {
+      "name": "relics-1.21.1-0.10.7.8.jar",
+      "sha256": "024F63A0706A94FBB4DFF5FB6534500817F72751A0E16577FE117E510B056E5C",
+      "modIds": [
+        "relics"
+      ]
+    },
+    {
+      "name": "sable-neoforge-1.21.1-2.0.6.jar",
+      "sha256": "9C199157843BF953A47DFF625FC5BB41C01A90538D35AD18E6996BBCB8A617C2",
+      "modIds": [
+        "sable"
+      ]
+    },
+    {
+      "name": "ShoulderSurfing-NeoForge-1.21.1-5.2.0.jar",
+      "sha256": "C5BE270DEBA5168999FDA26D71D28393DD1421397DD2708AD222F6D4E5F501C7",
+      "modIds": [
+        "shouldersurfing"
+      ]
+    },
+    {
+      "name": "sodium-neoforge-0.8.13+mc1.21.1.jar",
+      "sha256": "575D187B15328D7BDDD8A9B1BEE64333C22C14735F5780EC49EAC0CD5503C08D",
+      "modIds": [
+        "sodium"
+      ]
+    },
+    {
+      "name": "sophisticatedbackpacks-1.21.1-3.26.9.2195.jar",
+      "sha256": "1A5E08329D16DDB3579B0E76E657551AC6B976378EC01D5D173B4827447D694D",
+      "modIds": [
+        "sophisticatedbackpacks"
+      ]
+    },
+    {
+      "name": "sophisticatedcore-1.21.1-1.5.7.2381.jar",
+      "sha256": "55E917738A7C390F9F4CA93C63C98F811AD8285170442758B14B8732C00C7D42",
+      "modIds": [
+        "sophisticatedcore"
+      ]
+    },
+    {
+      "name": "StorageDrawers-neoforge-1.21.1-13.11.4.jar",
+      "sha256": "8BDBC98F32F4166061439E8DDA346345012788DDEBAEB743A3B585D8A0A0FBBC",
+      "modIds": [
+        "storagedrawers"
+      ]
+    },
+    {
+      "name": "supermartijn642corelib-1.1.25-neoforge-mc1.21.jar",
+      "sha256": "0824BDD7CD5B5654EEB05DC9B62B42003B081B781009C38DC83EE1E106CA4CE2",
+      "modIds": [
+        "supermartijn642corelib"
+      ]
+    },
+    {
+      "name": "t_and_t-fabric-neoforge-1.13.11.jar",
+      "sha256": "270FC0D1C99E54BC15F43D64BDAAC60A90CB896EFC357AF624988E677136440F",
+      "modIds": [
+        "t_and_t"
+      ]
+    },
+    {
+      "name": "TerraBlender-neoforge-1.21.1-4.1.0.8.jar",
+      "sha256": "EDB34C388FE17EA88D0A7FD11174BBF8AE8F28A4C8CE886F1BF9A5CF0EBC36B8",
+      "modIds": [
+        "terrablender"
+      ]
+    },
+    {
+      "name": "Terralith_1.21.x_v2.6.2.jar",
+      "sha256": "D38BD304897731B42F6C013CDC07E082E74411E80C74AABCEE385251BEB3B546",
+      "modIds": [
+        "terralith"
+      ]
+    },
+    {
+      "name": "waystones-neoforge-1.21.1-21.1.46.jar",
+      "sha256": "CA76A4457160E8353B1F013A21AB377B264141F466D84EC8952A123058B8AF78",
+      "modIds": [
+        "waystones"
+      ]
+    },
+    {
+      "name": "wind_spellbooks-1.0.5.jar",
+      "sha256": "2B3507ABFA36DF18BD49B289778CE59D1C3E3D9DC10B4E7AAE4CBE0756815D40",
+      "modIds": [
+        "wind_spellbooks"
+      ]
+    },
+    {
+      "name": "Windy_NeoForge-1.21.1-v1.2.0.jar",
+      "sha256": "EC224DC1507738864D9C0DDA530FD0CE3ECFD097CF20DAE80582E7EEAE0F0F8C",
+      "modIds": [
+        "windy"
+      ]
+    },
+    {
+      "name": "xaerominimap-neoforge-1.21.1-26.6.0.jar",
+      "sha256": "D3398221B2262ABFE2D394B588122E5B3FD2E4D8C4BF66A5FD357352FCF51B2E",
+      "modIds": [
+        "xaerominimap"
+      ]
+    },
+    {
+      "name": "xaeroworldmap-neoforge-1.21.1-1.47.0.jar",
+      "sha256": "6A42B6F01BD96B496E5FCC07D4541BAD1A699D9EC8AD58AD40D5DCFE23A7D4C7",
+      "modIds": [
+        "xaeroworldmap"
+      ]
+    },
+    {
+      "name": "Zeta-1.1-40.jar",
+      "sha256": "4F17D1A2B9FD6D18DDB7697AA451DB7FB154053B8648F79DE279AE0D7E68A2FA",
+      "modIds": [
+        "zeta"
+      ]
+    }
+  ],
+  "installed": [
+    {
+      "name": "arcanum_visual_bridge-1.21.1-0.2.2.jar",
+      "sha256": "75F4D2FDD7F32F37F001AAB830F0F0E148A446E185B4A8B5E8A6830E400F9736"
+    }
+  ],
+  "replaced": [
+    "arcanum_visual_bridge-1.21.1-0.2.1.jar"
+  ],
+  "backup": "C:\\Users\\Alan\\curseforge\\minecraft\\Instances\\Minezinho\\arcanum-backups\\20261010-172820-698",
+  "compatibility": {
+    "windDependency": {
+      "status": "existing-preserved",
+      "source": {
+        "name": "wind_spellbooks-1.0.5.jar",
+        "sha256": "2B3507ABFA36DF18BD49B289778CE59D1C3E3D9DC10B4E7AAE4CBE0756815D40",
+        "modIds": [
+          "wind_spellbooks"
+        ]
+      }
+    },
+    "irisSodium": {
+      "status": "tested-pair-already-present",
+      "iris": [
+        {
+          "name": "iris-neoforge-1.8.14-beta.1+mc1.21.1.jar",
+          "sha256": "60D5F8BF52F25E9986440F4A4270A6BD986D9CFF994510E1108AC1547063B314",
+          "modIds": [
+            "iris"
+          ]
+        }
+      ],
+      "sodium": [
+        {
+          "name": "sodium-neoforge-0.8.13+mc1.21.1.jar",
+          "sha256": "575D187B15328D7BDDD8A9B1BEE64333C22C14735F5780EC49EAC0CD5503C08D",
+          "modIds": [
+            "sodium"
+          ]
+        }
+      ],
+      "replacement": null
+    }
+  },
+  "stagingMetadata": "D:\\ALTERAÇÕES DE MODS\\mine magic\\arcanum-visual-bridge\\build\\profile-smoke-staging.json",
+  "sources": [
+    {
+      "source": "D:\\ALTERAÇÕES DE MODS\\mine magic\\arcanum-visual-bridge\\build\\libs\\arcanum_visual_bridge-1.21.1-0.2.2.jar",
+      "name": "arcanum_visual_bridge-1.21.1-0.2.2.jar",
+      "sha256": "75F4D2FDD7F32F37F001AAB830F0F0E148A446E185B4A8B5E8A6830E400F9736"
+    },
+    {
+      "source": "D:\\ALTERAÇÕES DE MODS\\mine magic\\arcanum-visual-bridge\\local-mods\\ars_nouveau-1.21.1-5.13.3.jar",
+      "name": "ars_nouveau-1.21.1-5.13.3.jar",
+      "sha256": "45C1B6022D8E63464177C1F822BDA22C3D6FB66970857FD7677E4E3CCFFD259F"
+    }
+  ]
+}

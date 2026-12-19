@@ -61,7 +61,23 @@ public final class LweConfig {
     public static final ModConfigSpec.IntValue FOUNDING_MIN_DISTANCE;
     public static final ModConfigSpec.IntValue FOUNDING_PLAYER_MIN;
     public static final ModConfigSpec.IntValue FOUNDING_PLAYER_MAX;
+    /** Teto de povoados por região (item 2.4). */
+    public static final ModConfigSpec.IntValue FOUNDING_REGION_SIZE, FOUNDING_MAX_PER_REGION;
+    /** Vilas que já existiam no mundo entram no sistema. */
+    public static final ModConfigSpec.BooleanValue FOUNDING_ADOPT;
+    /** Só para servidor de teste: comando /lwe testplayer. */
+    public static final ModConfigSpec.BooleanValue DEBUG_TEST_PLAYERS;
     public static final ModConfigSpec.IntValue ENGAGE_LEASH;
+    // Combate tático (formações, escudo, bando Goblin, Ogro, Simply Swords)
+    public static final ModConfigSpec.BooleanValue COMBAT_TACTICS;
+    public static final ModConfigSpec.BooleanValue GOBLIN_LOOT;
+    public static final ModConfigSpec.BooleanValue GATE_BREAKING;
+    public static final ModConfigSpec.BooleanValue BACKPACK_THEFT;
+    public static final ModConfigSpec.IntValue ADVENTURE_EVERY_DAYS;
+    public static final ModConfigSpec.ConfigValue<java.util.List<? extends String>> ADVENTURE_STRUCTURES;
+    public static final ModConfigSpec.DoubleValue HIGH_GROUND_BONUS, HIGH_GROUND_MAX_BONUS, HIGH_GROUND_PENALTY, HIGH_GROUND_MAX_PENALTY;
+    public static final ModConfigSpec.BooleanValue SIMPLY_SWORDS_ARMS;
+    public static final ModConfigSpec.BooleanValue SIMPLY_SWORDS_ABILITIES;
 
     static {
         ModConfigSpec.Builder b = new ModConfigSpec.Builder();
@@ -87,6 +103,14 @@ public final class LweConfig {
                 .defineInRange("playerMinDistance", 96, 32, 1000);
         FOUNDING_PLAYER_MAX = b.comment("E no máximo a esta distância de algum jogador: só em área já carregada, sem forçar chunks.")
                 .defineInRange("playerMaxDistance", 160, 48, 2000);
+        FOUNDING_REGION_SIZE = b.comment("Lado (blocos) de uma região para o teto de povoados abaixo.")
+                .defineInRange("regionSize", 1024, 256, 16384);
+        FOUNDING_MAX_PER_REGION = b.comment("Máximo de povoados (ruínas contam) numa região: o servidor não lota onde os jogadores ficam.",
+                "Povoados criados por comando também contam, mas o comando não é barrado.")
+                .defineInRange("maxPerRegion", 4, 1, 100);
+        FOUNDING_ADOPT = b.comment("Vilas que já existiam no mundo (geradas antes do mod) entram no sistema: viram povoados, os villagers",
+                        "ganham memória e profissão e continuam sendo eles mesmos (nada é quebrado nem duplicado).")
+                .define("adoptOldVillages", true);
         b.pop();
 
         b.comment("Guerra em terra entre assentamentos").push("war");
@@ -160,7 +184,7 @@ public final class LweConfig {
         CANNON_RELOAD_SECONDS = b.comment("Segundos para o artilheiro recarregar o canhão.")
                 .defineInRange("cannonReloadSeconds", 4, 1, 120);
         CANNON_RANGE = b.comment("Distância máxima em blocos para o artilheiro escolher um alvo.")
-                .defineInRange("cannonRange", 64, 8, 160);
+                .defineInRange("cannonRange", 110, 8, 160);
         CANNON_DAMAGE = b.comment("Dano do impacto direto da bala (corações x2).")
                 .defineInRange("cannonDamage", 10.0, 0.0, 100.0);
         CANNON_EXPLOSION = b.comment("Força da explosão da bala (TNT = 4).")
@@ -184,10 +208,56 @@ public final class LweConfig {
                 .defineInRange("repairSeconds", 5, 1, 300);
         b.pop();
 
+        b.comment("Ferramentas de teste (deixe desligado no servidor de verdade)").push("debug");
+        DEBUG_TEST_PLAYERS = b.comment("Libera /lwe testplayer: jogadores falsos para testar vilas sem ninguém conectado.")
+                .define("testPlayers", false);
+        b.pop();
+
+        b.comment("Combate tático: formações de Villagers e Pillagers, escudo, bando Goblin e Ogro").push("combat");
+        COMBAT_TACTICS = b.comment("Grupos de 3+ Villagers ou Pillagers fazem formação (parede de escudos, roda, cerco, recuo);",
+                "besteiros atiram de trás; Goblins atacam em bando e fogem; Ogros fazem investida. Desligado: luta simples",
+                "(o escudo continua levantando).").define("tactics", true);
+        GOBLIN_LOOT = b.comment("Goblins lutadores catam do chão itens que ninguém jogou (cai de volta se o Goblin morrer).")
+                .define("goblinLoot", true);
+        GATE_BREAKING = b.comment("Inimigos quebram o portão da vila (só os blocos que a vila registrou como portão; a vila repõe",
+                "pela obra). Desligado: batem, mas o portão não quebra.").define("gateBreaking", true);
+        ADVENTURE_EVERY_DAYS = b.comment("A cada quantos dias de jogo uma vila (nível Vila ou mais, 3+ lutadores) manda aventureiros à",
+                "masmorra mais perto (até 96 blocos): explora e saqueia se tiver força, senão tapa as entradas. 0 desliga.")
+                .defineInRange("adventureEveryDays", 3, 0, 365);
+        ADVENTURE_STRUCTURES = b.comment("Estruturas que contam como masmorra para os aventureiros (id da estrutura).")
+                .defineListAllowEmpty("adventureStructures", java.util.List.of("dungeoncrawl:dungeon"), () -> "dungeoncrawl:dungeon",
+                        o -> o instanceof String);
+        BACKPACK_THEFT = b.comment("Quem tenta mexer (agachado, por trás) na mochila de um NPC aventureiro tem o item da mão roubado.")
+                .define("backpackTheft", true);
+        HIGH_GROUND_BONUS = b.comment("Vantagem de altura: arqueiro, besteiro, vigia e mago acima do alvo (muro, torre, morro) alcançam",
+                "mais longe. Ganho de alcance por bloco de altura (0.04 = 4% por bloco). 0 desliga.")
+                .defineInRange("highGroundBonusPerBlock", 0.04, 0.0, 0.5);
+        HIGH_GROUND_MAX_BONUS = b.comment("Ganho máximo de alcance pela altura (0.5 = +50%).")
+                .defineInRange("highGroundMaxBonus", 0.5, 0.0, 3.0);
+        HIGH_GROUND_PENALTY = b.comment("Quem está embaixo alcança menos para cima: perda por bloco (0.03 = 3% por bloco). 0 desliga.")
+                .defineInRange("lowGroundPenaltyPerBlock", 0.03, 0.0, 0.5);
+        HIGH_GROUND_MAX_PENALTY = b.comment("Perda máxima de alcance para quem atira para cima (0.3 = -30%).")
+                .defineInRange("lowGroundMaxPenalty", 0.3, 0.0, 0.9);
+        SIMPLY_SWORDS_ARMS = b.comment("Com o Simply Swords instalado: veteranos e campeões usam armas dele, pela facção e pelo nível.")
+                .define("simplySwordsArms", true);
+        SIMPLY_SWORDS_ABILITIES = b.comment("Com o Simply Swords instalado: NPCs usam os efeitos e habilidades especiais das armas.")
+                .define("simplySwordsAbilities", true);
+        b.pop();
+
         SPEC = b.build();
     }
 
     private LweConfig() {}
+
+    /** Regra da vantagem de altura, da configuração (a padrão se a configuração ainda não carregou). */
+    public static dev.aetherfall.lwe.sim.combat.HighGround.Settings highGround() {
+        try {
+            return new dev.aetherfall.lwe.sim.combat.HighGround.Settings(HIGH_GROUND_BONUS.get(), HIGH_GROUND_MAX_BONUS.get(),
+                    HIGH_GROUND_PENALTY.get(), HIGH_GROUND_MAX_PENALTY.get());
+        } catch (IllegalStateException notLoaded) {
+            return dev.aetherfall.lwe.sim.combat.HighGround.Settings.DEFAULT;
+        }
+    }
 
     public static dev.aetherfall.lwe.sim.life.LifeConfig lifeConfig() {
         return dev.aetherfall.lwe.sim.life.LifeConfig.of(HOURS_UNTIL_HUNGRY.get(), DAYS_TO_STARVE.get());

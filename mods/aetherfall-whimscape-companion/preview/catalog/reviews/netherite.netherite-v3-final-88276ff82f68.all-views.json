@@ -1,0 +1,759 @@
+{
+  "name": "netherite",
+  "sourceJar": "C:\\Users\\Alan\\curseforge\\minecraft\\Instances\\Aetherfall 2.0\\mods\\irons_spellbooks-1.21.1-3.16.3.jar",
+  "model": "assets/irons_spellbooks/geo/netherite_armor.geo.json",
+  "texture": "assets/irons_spellbooks/textures/models/armor/netherite.png",
+  "modelPath": "assets/irons_spellbooks/geo/netherite_armor.geo.json",
+  "texturePath": "assets/irons_spellbooks/textures/models/armor/netherite.png",
+  "logicalAtlasSize": [
+    96,
+    96
+  ],
+  "pngSize": [
+    96,
+    96
+  ],
+  "bones": 24,
+  "cubes": 30,
+  "faces": 168,
+  "modelSha256": "09ea701acb899034c0b4211219757ae9c72fafbd55f8187d10a79b0e0ac73b67",
+  "textureSha256": "fad6c4f7825aa9fe6fa6dc9d3093cb6cc6485f2c67e1ae23b33a222b15f83fae",
+  "dyeBones": [
+    "dyeHat",
+    "dyehat_1",
+    "dyehat_2",
+    "dyeArmorBody",
+    "dyeArmorLeftArm",
+    "dyeArmorRightArm",
+    "dyeArmorLeftLeg",
+    "dyeArmorRightLeg"
+  ],
+  "defaultDye": [
+    140,
+    65,
+    65
+  ],
+  "activeRoots": "all wearable slots",
+  "cape": null,
+  "capeIncludedInModelPreview": false,
+  "alphaHistogram": {
+    "0": 7556,
+    "255": 1660
+  },
+  "protection": {
+    "rule": "Keep original transparent texels transparent. Component rectangles are guides, not masks; preserve listed pixels, not all pixels inside the rectangles.",
+    "scope": "Front-facing head quads overlapping the neutral wearer head region. No claim of animated occlusion parity.",
+    "nativePngSize": [
+      96,
+      96
+    ],
+    "protectedPixelCount": 72,
+    "protectedPixelsXY": [
+      [
+        64,
+        0
+      ],
+      [
+        65,
+        0
+      ],
+      [
+        66,
+        0
+      ],
+      [
+        67,
+        0
+      ],
+      [
+        68,
+        0
+      ],
+      [
+        69,
+        0
+      ],
+      [
+        70,
+        0
+      ],
+      [
+        71,
+        0
+      ],
+      [
+        72,
+        0
+      ],
+      [
+        73,
+        0
+      ],
+      [
+        74,
+        0
+      ],
+      [
+        75,
+        0
+      ],
+      [
+        76,
+        0
+      ],
+      [
+        77,
+        0
+      ],
+      [
+        78,
+        0
+      ],
+      [
+        79,
+        0
+      ],
+      [
+        9,
+        11
+      ],
+      [
+        10,
+        11
+      ],
+      [
+        11,
+        11
+      ],
+      [
+        12,
+        11
+      ],
+      [
+        13,
+        11
+      ],
+      [
+        14,
+        11
+      ],
+      [
+        51,
+        11
+      ],
+      [
+        52,
+        11
+      ],
+      [
+        53,
+        11
+      ],
+      [
+        54,
+        11
+      ],
+      [
+        55,
+        11
+      ],
+      [
+        56,
+        11
+      ],
+      [
+        57,
+        11
+      ],
+      [
+        58,
+        11
+      ],
+      [
+        59,
+        11
+      ],
+      [
+        60,
+        11
+      ],
+      [
+        9,
+        12
+      ],
+      [
+        10,
+        12
+      ],
+      [
+        11,
+        12
+      ],
+      [
+        12,
+        12
+      ],
+      [
+        13,
+        12
+      ],
+      [
+        14,
+        12
+      ],
+      [
+        51,
+        12
+      ],
+      [
+        52,
+        12
+      ],
+      [
+        53,
+        12
+      ],
+      [
+        54,
+        12
+      ],
+      [
+        55,
+        12
+      ],
+      [
+        56,
+        12
+      ],
+      [
+        57,
+        12
+      ],
+      [
+        58,
+        12
+      ],
+      [
+        59,
+        12
+      ],
+      [
+        60,
+        12
+      ],
+      [
+        10,
+        13
+      ],
+      [
+        11,
+        13
+      ],
+      [
+        12,
+        13
+      ],
+      [
+        13,
+        13
+      ],
+      [
+        51,
+        13
+      ],
+      [
+        52,
+        13
+      ],
+      [
+        53,
+        13
+      ],
+      [
+        54,
+        13
+      ],
+      [
+        55,
+        13
+      ],
+      [
+        56,
+        13
+      ],
+      [
+        57,
+        13
+      ],
+      [
+        58,
+        13
+      ],
+      [
+        59,
+        13
+      ],
+      [
+        60,
+        13
+      ],
+      [
+        10,
+        14
+      ],
+      [
+        11,
+        14
+      ],
+      [
+        12,
+        14
+      ],
+      [
+        13,
+        14
+      ],
+      [
+        8,
+        15
+      ],
+      [
+        10,
+        15
+      ],
+      [
+        11,
+        15
+      ],
+      [
+        12,
+        15
+      ],
+      [
+        13,
+        15
+      ],
+      [
+        15,
+        15
+      ]
+    ],
+    "headFrontFaces": [
+      {
+        "bone": "armorHead",
+        "face": "north",
+        "faceIndex": 0,
+        "uvBoundsPixelsXYXY": [
+          8,
+          8,
+          16,
+          16
+        ],
+        "transparentComponents": [
+          {
+            "boundsXYXY": [
+              9,
+              11,
+              15,
+              16
+            ],
+            "pixelCount": 24,
+            "pixelsXY": [
+              [
+                9,
+                11
+              ],
+              [
+                10,
+                11
+              ],
+              [
+                9,
+                12
+              ],
+              [
+                11,
+                11
+              ],
+              [
+                10,
+                12
+              ],
+              [
+                12,
+                11
+              ],
+              [
+                11,
+                12
+              ],
+              [
+                10,
+                13
+              ],
+              [
+                13,
+                11
+              ],
+              [
+                12,
+                12
+              ],
+              [
+                11,
+                13
+              ],
+              [
+                10,
+                14
+              ],
+              [
+                14,
+                11
+              ],
+              [
+                13,
+                12
+              ],
+              [
+                12,
+                13
+              ],
+              [
+                11,
+                14
+              ],
+              [
+                10,
+                15
+              ],
+              [
+                14,
+                12
+              ],
+              [
+                13,
+                13
+              ],
+              [
+                12,
+                14
+              ],
+              [
+                11,
+                15
+              ],
+              [
+                13,
+                14
+              ],
+              [
+                12,
+                15
+              ],
+              [
+                13,
+                15
+              ]
+            ]
+          },
+          {
+            "boundsXYXY": [
+              8,
+              15,
+              9,
+              16
+            ],
+            "pixelCount": 1,
+            "pixelsXY": [
+              [
+                8,
+                15
+              ]
+            ]
+          },
+          {
+            "boundsXYXY": [
+              15,
+              15,
+              16,
+              16
+            ],
+            "pixelCount": 1,
+            "pixelsXY": [
+              [
+                15,
+                15
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "bone": "hat",
+        "face": "north",
+        "faceIndex": 6,
+        "uvBoundsPixelsXYXY": [
+          51,
+          11,
+          61,
+          14
+        ],
+        "transparentComponents": [
+          {
+            "boundsXYXY": [
+              51,
+              11,
+              61,
+              14
+            ],
+            "pixelCount": 30,
+            "pixelsXY": [
+              [
+                51,
+                11
+              ],
+              [
+                52,
+                11
+              ],
+              [
+                51,
+                12
+              ],
+              [
+                53,
+                11
+              ],
+              [
+                52,
+                12
+              ],
+              [
+                51,
+                13
+              ],
+              [
+                54,
+                11
+              ],
+              [
+                53,
+                12
+              ],
+              [
+                52,
+                13
+              ],
+              [
+                55,
+                11
+              ],
+              [
+                54,
+                12
+              ],
+              [
+                53,
+                13
+              ],
+              [
+                56,
+                11
+              ],
+              [
+                55,
+                12
+              ],
+              [
+                54,
+                13
+              ],
+              [
+                57,
+                11
+              ],
+              [
+                56,
+                12
+              ],
+              [
+                55,
+                13
+              ],
+              [
+                58,
+                11
+              ],
+              [
+                57,
+                12
+              ],
+              [
+                56,
+                13
+              ],
+              [
+                59,
+                11
+              ],
+              [
+                58,
+                12
+              ],
+              [
+                57,
+                13
+              ],
+              [
+                60,
+                11
+              ],
+              [
+                59,
+                12
+              ],
+              [
+                58,
+                13
+              ],
+              [
+                60,
+                12
+              ],
+              [
+                59,
+                13
+              ],
+              [
+                60,
+                13
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "bone": "hat",
+        "face": "north",
+        "faceIndex": 11,
+        "uvBoundsPixelsXYXY": [
+          48,
+          0,
+          64,
+          1
+        ],
+        "transparentComponents": []
+      },
+      {
+        "bone": "dyeHat",
+        "face": "north",
+        "faceIndex": 21,
+        "uvBoundsPixelsXYXY": [
+          67,
+          11,
+          77,
+          14
+        ],
+        "transparentComponents": []
+      },
+      {
+        "bone": "dyeHat",
+        "face": "north",
+        "faceIndex": 26,
+        "uvBoundsPixelsXYXY": [
+          64,
+          0,
+          80,
+          1
+        ],
+        "transparentComponents": [
+          {
+            "boundsXYXY": [
+              64,
+              0,
+              80,
+              1
+            ],
+            "pixelCount": 16,
+            "pixelsXY": [
+              [
+                64,
+                0
+              ],
+              [
+                65,
+                0
+              ],
+              [
+                66,
+                0
+              ],
+              [
+                67,
+                0
+              ],
+              [
+                68,
+                0
+              ],
+              [
+                69,
+                0
+              ],
+              [
+                70,
+                0
+              ],
+              [
+                71,
+                0
+              ],
+              [
+                72,
+                0
+              ],
+              [
+                73,
+                0
+              ],
+              [
+                74,
+                0
+              ],
+              [
+                75,
+                0
+              ],
+              [
+                76,
+                0
+              ],
+              [
+                77,
+                0
+              ],
+              [
+                78,
+                0
+              ],
+              [
+                79,
+                0
+              ]
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "runtimeTest": false,
+  "candidate": {
+    "path": "D:\\ALTERA\u00c7\u00d5ES DE MODS\\mine magic\\aetherfall-whimscape-companion\\generated\\armor-pixel\\netherite-v3-final.png",
+    "sha256": "88276ff82f68e527177408d9bbeb52c9ee72448fd47dcff5b81d1015c6299e7d",
+    "missingVisiblePixels": 0,
+    "addedVisiblePixels": 0,
+    "filledProtectedHeadPixels": [],
+    "filledProtectedHeadPixelCount": 0
+  }
+}

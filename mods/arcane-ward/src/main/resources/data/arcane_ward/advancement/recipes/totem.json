@@ -1,0 +1,10 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_frame": {"trigger": "minecraft:inventory_changed", "conditions": {"items": [{"items": "arcane_ward:stone_totem"}]}},
+    "has_crystal": {"trigger": "minecraft:inventory_changed", "conditions": {"items": [{"items": "arcane_ward:defense_crystal"}]}},
+    "has_the_recipe": {"trigger": "minecraft:recipe_unlocked", "conditions": {"recipe": "arcane_ward:totem"}}
+  },
+  "requirements": [["has_frame", "has_crystal", "has_the_recipe"]],
+  "rewards": {"recipes": ["arcane_ward:totem"]}
+}

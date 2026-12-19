@@ -1,0 +1,268 @@
+Compiled from "SummonDrownedSpell.java"
+public class com.somake.somakespells.spells.aqua.SummonDrownedSpell extends io.redspace.ironsspellbooks.api.spells.AbstractSpell {
+  private final net.minecraft.resources.ResourceLocation spellId;
+
+  private final io.redspace.ironsspellbooks.api.config.DefaultConfig defaultConfig;
+
+  public com.somake.somakespells.spells.aqua.SummonDrownedSpell();
+    Code:
+       0: aload_0
+       1: invokespecial #1                  // Method io/redspace/ironsspellbooks/api/spells/AbstractSpell."<init>":()V
+       4: aload_0
+       5: ldc           #9                  // String somakespells
+       7: ldc           #11                 // String summon_drowned
+       9: invokestatic  #13                 // Method net/minecraft/resources/ResourceLocation.fromNamespaceAndPath:(Ljava/lang/String;Ljava/lang/String;)Lnet/minecraft/resources/ResourceLocation;
+      12: putfield      #19                 // Field spellId:Lnet/minecraft/resources/ResourceLocation;
+      15: aload_0
+      16: new           #25                 // class io/redspace/ironsspellbooks/api/config/DefaultConfig
+      19: dup
+      20: invokespecial #27                 // Method io/redspace/ironsspellbooks/api/config/DefaultConfig."<init>":()V
+      23: getstatic     #28                 // Field io/redspace/ironsspellbooks/api/spells/SpellRarity.COMMON:Lio/redspace/ironsspellbooks/api/spells/SpellRarity;
+      26: invokevirtual #34                 // Method io/redspace/ironsspellbooks/api/config/DefaultConfig.setMinRarity:(Lio/redspace/ironsspellbooks/api/spells/SpellRarity;)Lio/redspace/ironsspellbooks/api/config/DefaultConfig;
+      29: getstatic     #38                 // Field com/somake/somakespells/registries/ModSchools.AQUA:Lnet/neoforged/neoforge/registries/DeferredHolder;
+      32: invokevirtual #44                 // Method net/neoforged/neoforge/registries/DeferredHolder.getId:()Lnet/minecraft/resources/ResourceLocation;
+      35: invokevirtual #50                 // Method io/redspace/ironsspellbooks/api/config/DefaultConfig.setSchoolResource:(Lnet/minecraft/resources/ResourceLocation;)Lio/redspace/ironsspellbooks/api/config/DefaultConfig;
+      38: bipush        10
+      40: invokevirtual #54                 // Method io/redspace/ironsspellbooks/api/config/DefaultConfig.setMaxLevel:(I)Lio/redspace/ironsspellbooks/api/config/DefaultConfig;
+      43: ldc2_w        #58                 // double 60.0d
+      46: invokevirtual #60                 // Method io/redspace/ironsspellbooks/api/config/DefaultConfig.setCooldownSeconds:(D)Lio/redspace/ironsspellbooks/api/config/DefaultConfig;
+      49: invokevirtual #64                 // Method io/redspace/ironsspellbooks/api/config/DefaultConfig.build:()Lio/redspace/ironsspellbooks/api/config/DefaultConfig;
+      52: putfield      #68                 // Field defaultConfig:Lio/redspace/ironsspellbooks/api/config/DefaultConfig;
+      55: aload_0
+      56: bipush        10
+      58: putfield      #72                 // Field manaCostPerLevel:I
+      61: aload_0
+      62: bipush        10
+      64: putfield      #76                 // Field baseSpellPower:I
+      67: aload_0
+      68: iconst_2
+      69: putfield      #79                 // Field spellPowerPerLevel:I
+      72: aload_0
+      73: bipush        20
+      75: putfield      #82                 // Field castTime:I
+      78: aload_0
+      79: bipush        50
+      81: putfield      #85                 // Field baseManaCost:I
+      84: return
+
+  public io.redspace.ironsspellbooks.api.spells.CastType getCastType();
+    Code:
+       0: getstatic     #88                 // Field io/redspace/ironsspellbooks/api/spells/CastType.LONG:Lio/redspace/ironsspellbooks/api/spells/CastType;
+       3: areturn
+
+  public io.redspace.ironsspellbooks.api.config.DefaultConfig getDefaultConfig();
+    Code:
+       0: aload_0
+       1: getfield      #68                 // Field defaultConfig:Lio/redspace/ironsspellbooks/api/config/DefaultConfig;
+       4: areturn
+
+  public net.minecraft.resources.ResourceLocation getSpellResource();
+    Code:
+       0: aload_0
+       1: getfield      #19                 // Field spellId:Lnet/minecraft/resources/ResourceLocation;
+       4: areturn
+
+  public java.util.Optional<net.minecraft.sounds.SoundEvent> getCastStartSound();
+    Code:
+       0: getstatic     #94                 // Field net/minecraft/sounds/SoundEvents.EVOKER_PREPARE_SUMMON:Lnet/minecraft/sounds/SoundEvent;
+       3: invokestatic  #100                // Method java/util/Optional.of:(Ljava/lang/Object;)Ljava/util/Optional;
+       6: areturn
+
+  public io.redspace.ironsspellbooks.api.util.AnimationHolder getCastStartAnimation();
+    Code:
+       0: getstatic     #106                // Field io/redspace/ironsspellbooks/api/spells/SpellAnimations.CHARGE_RAISED_HAND:Lio/redspace/ironsspellbooks/api/util/AnimationHolder;
+       3: areturn
+
+  public java.util.List<net.minecraft.network.chat.MutableComponent> getUniqueInfo(int, net.minecraft.world.entity.LivingEntity);
+    Code:
+       0: ldc           #112                // String ui.irons_spellbooks.hp
+       2: iconst_1
+       3: anewarray     #114                // class java/lang/Object
+       6: dup
+       7: iconst_0
+       8: aload_0
+       9: iload_1
+      10: aload_2
+      11: invokevirtual #116                // Method getHealth:(ILnet/minecraft/world/entity/LivingEntity;)F
+      14: f2d
+      15: iconst_1
+      16: invokestatic  #120                // Method io/redspace/ironsspellbooks/api/util/Utils.stringTruncation:(DI)Ljava/lang/String;
+      19: aastore
+      20: invokestatic  #126                // InterfaceMethod net/minecraft/network/chat/Component.translatable:(Ljava/lang/String;[Ljava/lang/Object;)Lnet/minecraft/network/chat/MutableComponent;
+      23: ldc           #132                // String ui.irons_spellbooks.damage
+      25: iconst_1
+      26: anewarray     #114                // class java/lang/Object
+      29: dup
+      30: iconst_0
+      31: aload_0
+      32: iload_1
+      33: aload_2
+      34: invokevirtual #134                // Method getDamage:(ILnet/minecraft/world/entity/LivingEntity;)F
+      37: f2d
+      38: iconst_1
+      39: invokestatic  #120                // Method io/redspace/ironsspellbooks/api/util/Utils.stringTruncation:(DI)Ljava/lang/String;
+      42: aastore
+      43: invokestatic  #126                // InterfaceMethod net/minecraft/network/chat/Component.translatable:(Ljava/lang/String;[Ljava/lang/Object;)Lnet/minecraft/network/chat/MutableComponent;
+      46: invokestatic  #137                // InterfaceMethod java/util/List.of:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/util/List;
+      49: areturn
+
+  public void onCast(net.minecraft.world.level.Level, int, net.minecraft.world.entity.LivingEntity, io.redspace.ironsspellbooks.api.spells.CastSource, io.redspace.ironsspellbooks.api.magic.MagicData);
+    Code:
+       0: aload         5
+       2: invokevirtual #142                // Method io/redspace/ironsspellbooks/api/magic/MagicData.getPlayerRecasts:()Lio/redspace/ironsspellbooks/capabilities/magic/PlayerRecasts;
+       5: astore        6
+       7: aload         6
+       9: aload_0
+      10: invokevirtual #148                // Method io/redspace/ironsspellbooks/capabilities/magic/PlayerRecasts.hasRecastForSpell:(Lio/redspace/ironsspellbooks/api/spells/AbstractSpell;)Z
+      13: ifne          219
+      16: new           #154                // class io/redspace/ironsspellbooks/capabilities/magic/SummonedEntitiesCastData
+      19: dup
+      20: invokespecial #156                // Method io/redspace/ironsspellbooks/capabilities/magic/SummonedEntitiesCastData."<init>":()V
+      23: astore        7
+      25: sipush        12000
+      28: istore        8
+      30: new           #157                // class com/somake/somakespells/entity/SummonedDrownedEntity
+      33: dup
+      34: getstatic     #159                // Field com/somake/somakespells/registries/ModEntityTypes.SUMMONED_DROWNED:Lnet/neoforged/neoforge/registries/DeferredHolder;
+      37: invokevirtual #164                // Method net/neoforged/neoforge/registries/DeferredHolder.get:()Ljava/lang/Object;
+      40: checkcast     #168                // class net/minecraft/world/entity/EntityType
+      43: aload_1
+      44: invokespecial #170                // Method com/somake/somakespells/entity/SummonedDrownedEntity."<init>":(Lnet/minecraft/world/entity/EntityType;Lnet/minecraft/world/level/Level;)V
+      47: astore        9
+      49: aload         9
+      51: aload_3
+      52: invokevirtual #173                // Method net/minecraft/world/entity/LivingEntity.position:()Lnet/minecraft/world/phys/Vec3;
+      55: invokevirtual #179                // Method com/somake/somakespells/entity/SummonedDrownedEntity.setPos:(Lnet/minecraft/world/phys/Vec3;)V
+      58: aload         9
+      60: invokevirtual #183                // Method com/somake/somakespells/entity/SummonedDrownedEntity.getAttributes:()Lnet/minecraft/world/entity/ai/attributes/AttributeMap;
+      63: getstatic     #187                // Field net/minecraft/world/entity/ai/attributes/Attributes.ATTACK_DAMAGE:Lnet/minecraft/core/Holder;
+      66: invokevirtual #193                // Method net/minecraft/world/entity/ai/attributes/AttributeMap.hasAttribute:(Lnet/minecraft/core/Holder;)Z
+      69: ifeq          90
+      72: aload         9
+      74: getstatic     #187                // Field net/minecraft/world/entity/ai/attributes/Attributes.ATTACK_DAMAGE:Lnet/minecraft/core/Holder;
+      77: invokevirtual #199                // Method com/somake/somakespells/entity/SummonedDrownedEntity.getAttribute:(Lnet/minecraft/core/Holder;)Lnet/minecraft/world/entity/ai/attributes/AttributeInstance;
+      80: aload_0
+      81: iload_2
+      82: aload_3
+      83: invokevirtual #134                // Method getDamage:(ILnet/minecraft/world/entity/LivingEntity;)F
+      86: f2d
+      87: invokevirtual #203                // Method net/minecraft/world/entity/ai/attributes/AttributeInstance.setBaseValue:(D)V
+      90: aload         9
+      92: invokevirtual #183                // Method com/somake/somakespells/entity/SummonedDrownedEntity.getAttributes:()Lnet/minecraft/world/entity/ai/attributes/AttributeMap;
+      95: getstatic     #209                // Field net/minecraft/world/entity/ai/attributes/Attributes.MAX_HEALTH:Lnet/minecraft/core/Holder;
+      98: invokevirtual #193                // Method net/minecraft/world/entity/ai/attributes/AttributeMap.hasAttribute:(Lnet/minecraft/core/Holder;)Z
+     101: ifeq          122
+     104: aload         9
+     106: getstatic     #209                // Field net/minecraft/world/entity/ai/attributes/Attributes.MAX_HEALTH:Lnet/minecraft/core/Holder;
+     109: invokevirtual #199                // Method com/somake/somakespells/entity/SummonedDrownedEntity.getAttribute:(Lnet/minecraft/core/Holder;)Lnet/minecraft/world/entity/ai/attributes/AttributeInstance;
+     112: aload_0
+     113: iload_2
+     114: aload_3
+     115: invokevirtual #116                // Method getHealth:(ILnet/minecraft/world/entity/LivingEntity;)F
+     118: f2d
+     119: invokevirtual #203                // Method net/minecraft/world/entity/ai/attributes/AttributeInstance.setBaseValue:(D)V
+     122: aload         9
+     124: aload         9
+     126: invokevirtual #212                // Method com/somake/somakespells/entity/SummonedDrownedEntity.getMaxHealth:()F
+     129: invokevirtual #216                // Method com/somake/somakespells/entity/SummonedDrownedEntity.setHealth:(F)V
+     132: getstatic     #220                // Field net/neoforged/neoforge/common/NeoForge.EVENT_BUS:Lnet/neoforged/bus/api/IEventBus;
+     135: new           #226                // class io/redspace/ironsspellbooks/api/events/SpellSummonEvent
+     138: dup
+     139: aload_3
+     140: aload         9
+     142: aload_0
+     143: getfield      #19                 // Field spellId:Lnet/minecraft/resources/ResourceLocation;
+     146: iload_2
+     147: invokespecial #228                // Method io/redspace/ironsspellbooks/api/events/SpellSummonEvent."<init>":(Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/resources/ResourceLocation;I)V
+     150: invokeinterface #231,  2          // InterfaceMethod net/neoforged/bus/api/IEventBus.post:(Lnet/neoforged/bus/api/Event;)Lnet/neoforged/bus/api/Event;
+     155: checkcast     #226                // class io/redspace/ironsspellbooks/api/events/SpellSummonEvent
+     158: invokevirtual #237                // Method io/redspace/ironsspellbooks/api/events/SpellSummonEvent.getCreature:()Lnet/minecraft/world/entity/LivingEntity;
+     161: checkcast     #157                // class com/somake/somakespells/entity/SummonedDrownedEntity
+     164: astore        10
+     166: aload_1
+     167: aload         10
+     169: invokevirtual #241                // Method net/minecraft/world/level/Level.addFreshEntity:(Lnet/minecraft/world/entity/Entity;)Z
+     172: pop
+     173: aload_3
+     174: aload         10
+     176: iload         8
+     178: aload         7
+     180: invokestatic  #247                // Method io/redspace/ironsspellbooks/capabilities/magic/SummonManager.initSummon:(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/entity/Entity;ILio/redspace/ironsspellbooks/capabilities/magic/SummonedEntitiesCastData;)V
+     183: new           #253                // class io/redspace/ironsspellbooks/capabilities/magic/RecastInstance
+     186: dup
+     187: aload_0
+     188: invokevirtual #255                // Method getSpellId:()Ljava/lang/String;
+     191: iload_2
+     192: aload_0
+     193: iload_2
+     194: aload_3
+     195: invokevirtual #259                // Method getRecastCount:(ILnet/minecraft/world/entity/LivingEntity;)I
+     198: iload         8
+     200: aload         4
+     202: aload         7
+     204: invokespecial #263                // Method io/redspace/ironsspellbooks/capabilities/magic/RecastInstance."<init>":(Ljava/lang/String;IIILio/redspace/ironsspellbooks/api/spells/CastSource;Lio/redspace/ironsspellbooks/api/spells/ICastDataSerializable;)V
+     207: astore        11
+     209: aload         6
+     211: aload         11
+     213: aload         5
+     215: invokevirtual #266                // Method io/redspace/ironsspellbooks/capabilities/magic/PlayerRecasts.addRecast:(Lio/redspace/ironsspellbooks/capabilities/magic/RecastInstance;Lio/redspace/ironsspellbooks/api/magic/MagicData;)Z
+     218: pop
+     219: aload_0
+     220: aload_1
+     221: iload_2
+     222: aload_3
+     223: aload         4
+     225: aload         5
+     227: invokespecial #270                // Method io/redspace/ironsspellbooks/api/spells/AbstractSpell.onCast:(Lnet/minecraft/world/level/Level;ILnet/minecraft/world/entity/LivingEntity;Lio/redspace/ironsspellbooks/api/spells/CastSource;Lio/redspace/ironsspellbooks/api/magic/MagicData;)V
+     230: return
+
+  public int getRecastCount(int, net.minecraft.world.entity.LivingEntity);
+    Code:
+       0: iconst_2
+       1: ireturn
+
+  public void onRecastFinished(net.minecraft.server.level.ServerPlayer, io.redspace.ironsspellbooks.capabilities.magic.RecastInstance, io.redspace.ironsspellbooks.capabilities.magic.RecastResult, io.redspace.ironsspellbooks.api.spells.ICastDataSerializable);
+    Code:
+       0: aload_1
+       1: aload_2
+       2: aload_3
+       3: aload         4
+       5: invokestatic  #274                // Method io/redspace/ironsspellbooks/capabilities/magic/SummonManager.recastFinishedHelper:(Lnet/minecraft/server/level/ServerPlayer;Lio/redspace/ironsspellbooks/capabilities/magic/RecastInstance;Lio/redspace/ironsspellbooks/capabilities/magic/RecastResult;Lio/redspace/ironsspellbooks/api/spells/ICastDataSerializable;)Z
+       8: ifeq          20
+      11: aload_0
+      12: aload_1
+      13: aload_2
+      14: aload_3
+      15: aload         4
+      17: invokespecial #278                // Method io/redspace/ironsspellbooks/api/spells/AbstractSpell.onRecastFinished:(Lnet/minecraft/server/level/ServerPlayer;Lio/redspace/ironsspellbooks/capabilities/magic/RecastInstance;Lio/redspace/ironsspellbooks/capabilities/magic/RecastResult;Lio/redspace/ironsspellbooks/api/spells/ICastDataSerializable;)V
+      20: return
+
+  public io.redspace.ironsspellbooks.api.spells.ICastDataSerializable getEmptyCastData();
+    Code:
+       0: new           #154                // class io/redspace/ironsspellbooks/capabilities/magic/SummonedEntitiesCastData
+       3: dup
+       4: invokespecial #156                // Method io/redspace/ironsspellbooks/capabilities/magic/SummonedEntitiesCastData."<init>":()V
+       7: areturn
+
+  private float getHealth(int, net.minecraft.world.entity.LivingEntity);
+    Code:
+       0: bipush        28
+       2: iload_1
+       3: bipush        6
+       5: imul
+       6: iadd
+       7: i2f
+       8: aload_0
+       9: aload_2
+      10: invokevirtual #282                // Method getEntityPowerMultiplier:(Lnet/minecraft/world/entity/LivingEntity;)F
+      13: fmul
+      14: freturn
+
+  private float getDamage(int, net.minecraft.world.entity.LivingEntity);
+    Code:
+       0: aload_0
+       1: iload_1
+       2: aload_2
+       3: invokevirtual #286                // Method getSpellPower:(ILnet/minecraft/world/entity/Entity;)F
+       6: freturn
+}

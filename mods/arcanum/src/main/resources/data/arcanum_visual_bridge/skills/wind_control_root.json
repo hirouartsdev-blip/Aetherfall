@@ -1,0 +1,50 @@
+{
+  "id": "arcanum_visual_bridge:wind_control_root",
+  "bonuses": [
+    {
+      "amount": 0.01,
+      "id": "arcanum_visual_bridge:wind_control_root",
+      "operation": 0,
+      "attribute": "arcanum_visual_bridge:wind_power",
+      "type": "skilltree:attribute"
+    }
+  ],
+  "requirements": [
+    {
+      "logic": "AT_LEAST",
+      "required_value": 1,
+      "value_provider": {
+        "type": "skilltree:attribute_value",
+        "attribute": "arcanum_visual_bridge:mana_access"
+      },
+      "type": "skilltree:numeric_value"
+    }
+  ],
+  "directConnections": [
+    "arcanum_visual_bridge:core_wind_power_1",
+    "arcanum_visual_bridge:core_wind_power_2",
+    "arcanum_visual_bridge:core_wind_power_3",
+    "arcanum_visual_bridge:core_wind_power_4",
+    "arcanum_visual_bridge:core_wind_power_5",
+    "arcanum_visual_bridge:wind_power_6"
+  ],
+  "longConnections": [],
+  "oneWayConnections": [],
+  "tags": [
+    "arcanum_mana_required"
+  ],
+  "backgroundTexture": "skilltree:textures/icons/background/class.png",
+  "iconTexture": "arcanum:textures/skill_tree/icons/wind_control.png",
+  "borderTexture": "skilltree:textures/tooltip/lesser.png",
+  "positionX": 0,
+  "positionY": 0,
+  "buttonSize": 32,
+  "titleColor": "BDE0E4",
+  "isStartingPoint": true,
+  "isAlwaysStartingPoint": false,
+  "description": [
+    {
+      "translate": "arcanum_visual_bridge:wind_control_root.description"
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "id": "arcanum_visual_bridge:school_holy_3",
+  "bonuses": [
+    {
+      "amount": 0.05,
+      "id": "arcanum_visual_bridge:school_holy_3",
+      "operation": 0,
+      "attribute": "arcanum_visual_bridge:holy_efficiency",
+      "type": "skilltree:attribute"
+    }
+  ],
+  "requirements": [
+    {
+      "logic": "AT_LEAST",
+      "required_value": 1,
+      "value_provider": {
+        "type": "skilltree:attribute_value",
+        "attribute": "arcanum_visual_bridge:mana_access"
+      },
+      "type": "skilltree:numeric_value"
+    }
+  ],
+  "directConnections": [
+    "arcanum_visual_bridge:school_holy_2"
+  ],
+  "longConnections": [],
+  "oneWayConnections": [],
+  "tags": [
+    "arcanum_mana_required"
+  ],
+  "backgroundTexture": "skilltree:textures/icons/background/notable.png",
+  "iconTexture": "minecraft:textures/item/golden_apple.png",
+  "borderTexture": "skilltree:textures/tooltip/lesser.png",
+  "positionX": -22,
+  "positionY": -140,
+  "buttonSize": 20,
+  "titleColor": "E4CF77",
+  "isStartingPoint": false,
+  "isAlwaysStartingPoint": false,
+  "description": [
+    {
+      "translate": "arcanum_visual_bridge:school_holy_3.description"
+    }
+  ]
+}
