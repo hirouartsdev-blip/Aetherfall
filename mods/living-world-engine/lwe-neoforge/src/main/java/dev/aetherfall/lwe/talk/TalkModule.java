@@ -81,6 +81,10 @@ public final class TalkModule {
             Talk.tick(e.getServer().overworld().getGameTime());
             Conversations.tick(e.getServer());
             HouseLooks.tick(e.getServer());
+            Bubble.tick(e.getServer());
+        });
+        bus.addListener((net.neoforged.neoforge.event.entity.EntityJoinLevelEvent e) -> {
+            if (!e.getLevel().isClientSide() && Bubble.stale(e.getEntity())) e.setCanceled(true);
         });
         // Casas dos jogadores (ponto de renascer: cama ou âncora) que os exploradores podem achar.
         bus.addListener((net.neoforged.neoforge.event.server.ServerStartedEvent e) -> landmarks(e.getServer()));
@@ -92,6 +96,7 @@ public final class TalkModule {
             Dialogue.clear();
             Conversations.clear();
             GreetScript.clear();
+            Bubble.clear();
         });
     }
 }

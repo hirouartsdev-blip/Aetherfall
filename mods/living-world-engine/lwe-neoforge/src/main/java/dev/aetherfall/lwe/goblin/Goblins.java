@@ -311,10 +311,7 @@ public final class Goblins {
         if (p == null) return;
         lastLine = now;
         String text = GoblinLines.pick(when, GoblinTemper.of(p.id(), p.personality()), p.id(), now / 20);
-        Component c = Component.literal("[" + p.name() + "] ").withStyle(ChatFormatting.DARK_GREEN)
-                .append(Component.literal(text).withStyle(ChatFormatting.WHITE));
-        for (ServerPlayer pl : level.players())
-            if (!pl.isSpectator() && pl.distanceToSqr(body) < 24 * 24) pl.sendSystemMessage(c);
+        dev.aetherfall.lwe.talk.Bubble.say(body, text, 4); // balão sobre a cabeça, não no chat (A11)
     }
 
     // ------------------------------------------------------------------ ajudas

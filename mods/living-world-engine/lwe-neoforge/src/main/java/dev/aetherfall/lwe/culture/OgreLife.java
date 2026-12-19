@@ -526,10 +526,13 @@ public final class OgreLife {
 
     /** Fala do ogro no chat de quem está perto da fogueira (até 24 blocos). */
     static void say(ServerLevel level, Settlement s, String who, String line) {
+        // Balão sobre o ogro que conta (alinhamento A11: conversa entre NPCs não vai para o chat).
         Vec3 c = new Vec3(s.center().x(), s.center().y(), s.center().z());
-        for (ServerPlayer p : level.players())
-            if (p.distanceToSqr(c) < (s.radius() + 24) * (double) (s.radius() + 24))
-                p.sendSystemMessage(Component.literal("[" + who + "] ").withStyle(ChatFormatting.YELLOW).append(Component.literal(line).withStyle(ChatFormatting.WHITE)));
+        for (var b : level.getEntitiesOfClass(dev.aetherfall.lwe.entity.CivilianBody.class, new net.minecraft.world.phys.AABB(
+                c, c).inflate(s.radius() + 16, 24, s.radius() + 16), b -> b.persona().map(p -> p.name().equals(who)).orElse(false))) {
+            dev.aetherfall.lwe.talk.Bubble.say(b, line, 5);
+            return;
+        }
     }
 
     // ------------------------------------------------------------------ bicho de estimação
