@@ -11,6 +11,7 @@ public final class LweConfig {
     public static final ModConfigSpec SPEC;
 
     public static final ModConfigSpec.BooleanValue SIMULATION_ENABLED;
+    public static final ModConfigSpec.BooleanValue ADMIN_CHAT;
     public static final ModConfigSpec.IntValue TICK_BUDGET_MICROS;
     public static final ModConfigSpec.IntValue MAX_PERSONAS;
     public static final ModConfigSpec.IntValue MEMORY_CAPACITY;
@@ -89,6 +90,9 @@ public final class LweConfig {
                 .defineInRange("tickBudgetMicros", 2000, 100, 20000);
         MAX_PERSONAS = b.comment("Limite de NPCs (Personas) vivos no servidor inteiro.")
                 .defineInRange("maxPersonas", 2000, 0, 100000);
+        ADMIN_CHAT = b.comment("Mostra no chat dos administradores os avisos da simulação (fera avistada, guerra, expedições).",
+                        "Desligado: só no log do servidor. Notícias para os jogadores saem pela crônica e pelas conversas.")
+                .define("adminChat", false);
         b.pop();
 
         b.comment("Povoados que surgem sozinhos no mundo (tipos em data/<ns>/livingworld/founding/)").push("founding");

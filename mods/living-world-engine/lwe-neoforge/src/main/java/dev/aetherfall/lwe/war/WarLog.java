@@ -46,10 +46,6 @@ public final class WarLog {
     }
 
     private static void say(MinecraftServer server, String format, Object... args) {
-        String text = String.format(format, args);
-        LivingWorld.LOG.info("Living World: {}", text.replaceAll("§.", ""));
-        for (var p : server.getPlayerList().getPlayers()) {
-            if (server.getPlayerList().isOp(p.getGameProfile())) p.sendSystemMessage(Component.literal(text));
-        }
+        dev.aetherfall.lwe.core.LweChat.ops(server, String.format(format, args));
     }
 }

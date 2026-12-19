@@ -40,7 +40,7 @@ public final class BeastConfig {
         REBUILD = b.comment("A vila repõe os blocos que a fera queimou ou quebrou nas construções dela (só as da vila, nunca as do jogador).")
                 .define("rebuild", true);
         ALARM_RANGE = b.comment("A quantos blocos além do raio da vila uma fera acordada faz tocar o sino.")
-                .defineInRange("alarmRange", 64, 8, 256);
+                .defineInRange("alarmRange", 24, 8, 256);
         SHIP_HUNT = b.comment("Chance, a cada 10 segundos, de um dragão selvagem crescido perto de uma nave tripulada mergulhar contra ela.",
                         "0 = dragões nunca atacam naves sozinhos.")
                 .defineInRange("dragonsHuntShips", 0.2, 0.0, 1.0);

@@ -83,11 +83,10 @@ final class DragonShips {
         shipRest.put(ship.id, now + BeastConfig.shipRestTicks());
         String what = Beasts.label(java.util.Optional.of(BeastWorld.typeKey(dragon.getType())), "dragon");
         String text = "§6🐉§r Um " + what + " mergulhou contra a nave " + ship.id + " (" + ship.template + ")";
-        LivingWorld.LOG.info("Living World: {}", text.replaceAll("§.", ""));
         var server = level.getServer();
+        dev.aetherfall.lwe.core.LweChat.ops(server, text);
         for (var p : server.getPlayerList().getPlayers()) {
-            if (server.getPlayerList().isOp(p.getGameProfile())) p.sendSystemMessage(Component.literal(text));
-            else if (p.distanceToSqr(victim) < 160 * 160)
+            if (p.distanceToSqr(victim) < 160 * 160)
                 p.displayClientMessage(Component.literal("§6🐉 Um " + what + " está atacando a nave!"), true);
         }
     }

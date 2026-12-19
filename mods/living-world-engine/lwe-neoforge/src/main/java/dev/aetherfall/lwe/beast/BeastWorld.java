@@ -100,7 +100,7 @@ public final class BeastWorld {
     }
 
     /** O ataque acaba depois de tanto tempo sem a fera por perto. */
-    static final long QUIET_TICKS = 20 * 45;
+    static final long QUIET_TICKS = 20 * 120;
 
     private BeastWorld(MinecraftServer server, WorldSim sim, BeastSavedData saved) {
         this.server = server;
@@ -209,6 +209,25 @@ public final class BeastWorld {
         return true;
     }
 
+    /**
+     * O sino só toca para fera que alguém da vila vê de verdade: dentro da vila, ou à vista (sem parede nem morro no
+     * meio) de um morador com corpo a até 48 blocos. Sem moradores com corpo (ninguém olhando), vale a distância.
+     */
+    private boolean seenByVillage(Settlement s, LivingEntity e, double distSqrToCenter) {
+        double inside = s.radius() + 8;
+        if (distSqrToCenter < inside * inside) return true;
+        var bodies = LweServer.get().flatMap(LweServer::embodiment).orElse(null);
+        if (bodies == null) return true;
+        boolean anyBody = false;
+        for (UUID id : s.residents()) {
+            LivingEntity watcher = bodies.body(id).orElse(null);
+            if (watcher == null || !watcher.isAlive()) continue;
+            anyBody = true;
+            if (watcher.distanceToSqr(e) < 48 * 48 && watcher.hasLineOfSight(e)) return true;
+        }
+        return !anyBody;
+    }
+
     void look(ServerLevel level, Settlement s, long now) {
         double r = s.radius() + BeastConfig.alarmRange();
         Vec3 c = new Vec3(s.center().x(), s.center().y(), s.center().z());
@@ -217,7 +236,7 @@ public final class BeastWorld {
         double best = Double.MAX_VALUE;
         for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, box, Beasts::active)) {
             double d = e.position().distanceToSqr(c);
-            if (d < best) { best = d; seen = e; }
+            if (d < best && seenByVillage(s, e, d)) { best = d; seen = e; }
         }
         Encounter enc = encounters.get(s.id());
         if (seen == null) {
@@ -236,7 +255,7 @@ public final class BeastWorld {
             LivingWorld.LOG.info("Living World: 🔔 {} avistado a {} blocos de {} — sino tocando, moradores para dentro",
                     Beasts.label(type, family), Math.round(Math.sqrt(best)), s.name());
             for (ServerPlayer p : level.players()) {
-                if (p.position().distanceToSqr(c) < (r + 64) * (r + 64))
+                if (p.position().distanceToSqr(c) < (r + 32) * (r + 32))
                     p.displayClientMessage(Component.literal("§6🔔 O sino de " + s.name() + " está tocando: " + Beasts.label(type, family) + "!"), true);
             }
         }
@@ -272,9 +291,7 @@ public final class BeastWorld {
     }
 
     private void announceText(String text) {
-        LivingWorld.LOG.info("Living World: {}", text.replaceAll("§.", ""));
-        for (var p : server.getPlayerList().getPlayers())
-            if (server.getPlayerList().isOp(p.getGameProfile())) p.sendSystemMessage(Component.literal(text));
+        dev.aetherfall.lwe.core.LweChat.ops(server, text);
     }
 
     private void announce(ThreatBook.Expedition e) {
@@ -295,10 +312,7 @@ public final class BeastWorld {
         if (r.livestock() > 0) parts.add(r.livestock() + " animais levados");
         if (r.foodLost() > 0) parts.add(r.foodLost() + " de comida perdida");
         if (!parts.isEmpty()) sb.append(" · ").append(String.join(", ", parts));
-        String text = sb.toString();
-        LivingWorld.LOG.info("Living World: {}", text.replaceAll("§.", ""));
-        for (var p : server.getPlayerList().getPlayers())
-            if (server.getPlayerList().isOp(p.getGameProfile())) p.sendSystemMessage(Component.literal(text));
+        dev.aetherfall.lwe.core.LweChat.ops(server, sb.toString());
     }
 
     // ------------------------------------------------------------------ morte de fera
