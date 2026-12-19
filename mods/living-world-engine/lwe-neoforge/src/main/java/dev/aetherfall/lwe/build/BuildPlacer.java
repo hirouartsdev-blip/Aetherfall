@@ -479,6 +479,11 @@ public final class BuildPlacer {
             if (c == null) return Site.bad("chunk não carregado");
             for (int y = y0 - 1; y < y0 + size.getY() + (margin ? 0 : 3); y++) {
                 BlockState st = c.getBlockState(p.set(ox + dx, y, oz + dz));
+                if (tree(st) && st.is(BlockTags.LOGS) && !naturalCanopyNear(level, p)) {
+                    // Tronco sem copa: pilar de construção, não árvore. Na beira não atrapalha; dentro, o lote é de outro.
+                    if (margin) continue;
+                    return Site.bad("construção no lote (" + name(st) + " em " + p.toShortString() + ")");
+                }
                 if (tree(st)) {
                     if (!fell) return Site.bad("árvore no lote (" + name(st) + ")");
                     if (++trees > MAX_FELL) return Site.bad("mata fechada demais no lote");
@@ -511,6 +516,9 @@ public final class BuildPlacer {
                 for (int z = b.z() - 1; z <= b.z() + b.sizeZ() && n < limit; z++) {
                     BlockState st = level.getBlockState(p.set(x, y, z));
                     if (!tree(st)) continue;
+                    // Pilar de casa não é árvore (bug A8: a obra nova derrubava os troncos da casa vizinha que a própria
+                    // vila tinha construído). Só corta tronco fora de qualquer construção e com copa natural perto.
+                    if (insideAnyBuilding(b, x, y, z) || (st.is(BlockTags.LOGS) && !naturalCanopyNear(level, p))) continue;
                     ResourceLocation id = net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(st.getBlock());
                     Optional<ResourceLocation> log = st.is(BlockTags.LOGS) ? Optional.of(id)
                             : dev.aetherfall.lwe.compat.DynamicTreesCompat.logOf(id);
@@ -526,6 +534,27 @@ public final class BuildPlacer {
         wood.forEach((k, c) -> sim.stockIn(s, k, c, dev.aetherfall.lwe.sim.economy.StockReason.GATHERED, now));
         if (n > 0 && !wood.isEmpty()) LweServer.get().ifPresent(LweServer::markDirty);
         return n;
+    }
+
+    /** O bloco está dentro do lote de outra construção (de qualquer povoado). */
+    private boolean insideAnyBuilding(Building self, int x, int y, int z) {
+        for (Settlement other : sim.communities().settlements())
+            for (Building o : other.buildings()) {
+                if (o == self || !o.sited()) continue;
+                if (x >= o.x() && x < o.x() + o.sizeX() && z >= o.z() && z < o.z() + o.sizeZ() && y >= o.y() - 1 && y <= o.y() + 32) return true;
+            }
+        return false;
+    }
+
+    /** Folhas naturais (que sumiriam sozinhas) a até 4 blocos: o tronco é de árvore, não de construção. */
+    static boolean naturalCanopyNear(ServerLevel level, BlockPos log) {
+        for (BlockPos q : BlockPos.betweenClosed(log.offset(-4, -1, -4), log.offset(4, 6, 4))) {
+            if (!level.isLoaded(q)) continue;
+            BlockState st = level.getBlockState(q);
+            if (st.is(BlockTags.LEAVES) && !(st.hasProperty(net.minecraft.world.level.block.LeavesBlock.PERSISTENT)
+                    && st.getValue(net.minecraft.world.level.block.LeavesBlock.PERSISTENT))) return true;
+        }
+        return false;
     }
 
     /** A construção é uma toca cavada na encosta (definição com {@code "site": "hillside"}). */
