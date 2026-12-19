@@ -326,8 +326,8 @@ public final class VillageLeisure {
         long started = MEAL_START.computeIfAbsent(p.id(), k -> now);
         boolean hungry = p.needs().hunger() > 0.1f;
         boolean seated = body.hands() == CivilianBody.HANDS_SIT && !body.getNavigation().isInProgress();
-        // Longe demais ou sem caminho: depois de 20 s come onde está (ninguém fica sem comer por causa do caminho).
-        boolean late = now - started > 400;
+        // Longe demais ou sem caminho: depois de 10 s come onde está (ninguém fica sem comer por causa do caminho).
+        boolean late = now - started > 200;
         if (!seated && !late) {
             body.releaseHands(CivilianBody.HANDS_TALK);
             boolean there = sit(body, level, pl, p, now, spot, 7)

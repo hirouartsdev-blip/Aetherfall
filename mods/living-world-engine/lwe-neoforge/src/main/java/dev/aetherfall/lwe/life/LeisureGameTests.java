@@ -174,7 +174,12 @@ public final class LeisureGameTests {
             for (CivilianBody b : bs) if (b.hands() == CivilianBody.HANDS_SIT && sat[0] == null) sat[0] = b.getName().getString();
         });
         h.runAfterDelay(1000, () -> {
-            for (Persona p : ps) h.assertTrue(p.needs().hunger() < 0.8f, p.name() + " não comeu no jantar (em pé na roda)");
+            for (int i = 0; i < ps.size(); i++) {
+                Persona p = ps.get(i);
+                CivilianBody b = bs.get(i);
+                h.assertTrue(p.needs().hunger() < 0.8f, p.name() + " não comeu no jantar (em pé na roda; corpo "
+                        + (b.isRemoved() ? "recolhido" : "em " + b.blockPosition().toShortString()) + ", atividade " + b.activity().orElse(null) + ")");
+            }
             h.getLevel().setDayTime(13500);
         });
         h.runAfterDelay(2000, () -> {

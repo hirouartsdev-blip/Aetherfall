@@ -36,8 +36,11 @@ Longe dos jogadores, continua tudo em números (desempenho). A troca entre os do
 
 ## Situação (19/12, branch `claude/living-world-engine-phase-1-kpfpn4`)
 
-Compilado; 344 testes da simulação passam; os 97 testes dentro do jogo passaram numa rodada (a suíte tem testes
-instáveis que falham ao acaso, também na versão anterior às mudanças). **Ainda não testado no servidor com o pack.**
+Compilado; 345 testes da simulação passam. Testes dentro do jogo (97): 8 rodadas; 5 passaram inteiras e nas outras
+falhou 1 ou 2 testes diferentes a cada vez (guardas na casa, jantar sem banco, vaca no cercado, batalha da vila). A
+versão anterior às mudanças falha do mesmo jeito; os testes que falharam agora mostram o motivo na mensagem.
+Servidor com o modpack inteiro: ligou e rodou 7 min sem nenhum erro do mod. Vídeo no cliente: os construtores ficam
+colados na casa e põem as paredes e o telhado de perto ([foto](img/construtores-de-perto.jpg)).
 
 | # | Situação | O que foi feito |
 |---|---|---|
