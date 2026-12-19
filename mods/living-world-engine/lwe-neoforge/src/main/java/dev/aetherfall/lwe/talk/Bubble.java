@@ -34,6 +34,7 @@ public final class Bubble {
         CompoundTag tag = new CompoundTag();
         tag.putString("text", Component.Serializer.toJson(Component.literal(text), level.registryAccess()));
         tag.putString("billboard", "center");
+        tag.putString("alignment", "center"); // sem ele o jogo reclama ("Not a string")
         tag.putInt("line_width", 160);
         tag.putInt("background", 0x60000000);
         d.load(tag);
@@ -45,8 +46,23 @@ public final class Bubble {
         BY_SPEAKER.put(speaker.getUUID(), d);
     }
 
+    private record Later(Entity speaker, String text, int seconds, long at) {}
+    private static final java.util.List<Later> PENDING = new java.util.ArrayList<>();
+
+    /** Fala daqui a {@code delayTicks} (a resposta numa conversa). */
+    public static void later(Entity speaker, String text, int seconds, int delayTicks) {
+        if (speaker.level() instanceof ServerLevel level) PENDING.add(new Later(speaker, text, seconds, level.getGameTime() + delayTicks));
+    }
+
     public static void tick(MinecraftServer server) {
         long now = server.overworld().getGameTime();
+        if (!PENDING.isEmpty()) {
+            for (Later l : new java.util.ArrayList<>(PENDING)) {
+                if (now < l.at()) continue;
+                PENDING.remove(l);
+                if (l.speaker().isAlive()) say(l.speaker(), l.text(), l.seconds());
+            }
+        }
         for (Iterator<Map.Entry<Display.TextDisplay, Long>> it = LIVE.entrySet().iterator(); it.hasNext(); ) {
             var e = it.next();
             Display.TextDisplay d = e.getKey();
@@ -64,6 +80,7 @@ public final class Bubble {
     }
 
     public static void clear() {
+        PENDING.clear();
         LIVE.keySet().forEach(Entity::discard);
         LIVE.clear();
         BY_SPEAKER.clear();

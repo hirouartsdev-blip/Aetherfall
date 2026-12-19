@@ -9,6 +9,7 @@ import dev.aetherfall.lwe.sim.life.Activity;
 import dev.aetherfall.lwe.sim.life.ProfessionDef;
 import dev.aetherfall.lwe.sim.persona.Persona;
 import dev.aetherfall.lwe.sim.world.WorldSim;
+import net.minecraft.world.phys.Vec3;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
@@ -947,6 +948,8 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
         }
         tickShield();
         if (tickCount % 20 == 0) tickLeaveWater();
+        if (tickCount % 20 == 7) tickUnstuck();
+        if (tickCount % 100 == 33) tickGreet();
         // Ninguém fica parado no ar: sem posto, sem escalada e fora da corda, o corpo tem peso (o "sem gravidade" fica
         // salvo no corpo e sobrevivia a reinícios, deixando tripulante flutuando longe da nave).
         if (tickCount % 20 == 5 && isNoGravity() && dutyPost == null && climbTarget == null && !onRope()) {
@@ -1027,6 +1030,65 @@ public class CivilianBody extends PersonaBody implements GeoEntity, SmartBrainOw
     private int dutyPathAt;
     /** O posto preso à nave (ShipFrame), ou nulo. */
     @javax.annotation.Nullable private Object dutyFrame;
+
+    // ------------------------------------------------------------------ convívio e desvio (A12, A14)
+
+    private Vec3 stuckFrom;
+    private int stuckFor;
+    private long greetedAt = -100000;
+
+    /**
+     * Preso empurrando outro NPC (fila na porta, dois no mesmo ponto): depois de 2 s quase parado com caminho a fazer
+     * e alguém colado, dá um passo para o lado e refaz o caminho.
+     */
+    private void tickUnstuck() {
+        if (getNavigation().isDone() || onDuty() || getTarget() != null) { stuckFrom = null; stuckFor = 0; return; }
+        Vec3 now = position();
+        if (stuckFrom != null && stuckFrom.distanceToSqr(now) < 0.04) stuckFor++;
+        else { stuckFrom = now; stuckFor = 0; }
+        if (stuckFor < 2) return;
+        var others = level().getEntitiesOfClass(CivilianBody.class, getBoundingBox().inflate(0.6), o -> o != this && o.isAlive());
+        if (others.isEmpty()) return;
+        CivilianBody o = others.get(0);
+        Vec3 away = now.subtract(o.position()).multiply(1, 0, 1);
+        if (away.lengthSqr() < 1e-4) away = new Vec3(getRandom().nextDouble() - 0.5, 0, getRandom().nextDouble() - 0.5);
+        Vec3 side = new Vec3(-away.z, 0, away.x).normalize().scale(getRandom().nextBoolean() ? 1.2 : -1.2);
+        var path = getNavigation().getPath();
+        var dest = path == null ? null : path.getTarget();
+        setDeltaMovement(getDeltaMovement().add(side.x * 0.25, 0, side.z * 0.25));
+        if (dest != null) getNavigation().moveTo(dest.getX() + 0.5, dest.getY(), dest.getZ() + 0.5, 0.8);
+        stuckFor = 0;
+    }
+
+    private static final String[] GREETINGS = {
+            "Bom dia!", "Como vai o trabalho?", "Viu a casa nova?", "Precisa de ajuda com isso?", "Que calor hoje.",
+            "O estoque está enchendo.", "Cuidado com os monstros à noite.", "Depois a gente conversa.", "Já comeu?",
+            "Tá ficando bonita a vila."};
+    private static final String[] REPLIES = {
+            "Tudo certo!", "Indo bem.", "Vi sim, ficou boa.", "Pode deixar, eu dou conta.", "Nem me fale.",
+            "Ainda bem.", "Pode deixar.", "Combinado.", "Mais tarde.", "Verdade!"};
+
+    /**
+     * Dois moradores que se cruzam param um instante, se olham e trocam uma frase curta (balão), sem largar o
+     * trabalho por muito tempo. No máximo uma vez a cada 2 min por NPC.
+     */
+    private void tickGreet() {
+        if (!(level() instanceof net.minecraft.server.level.ServerLevel sl) || getTarget() != null || onDuty() || handWork != null) return;
+        if (sl.getGameTime() - greetedAt < 2400 || getRandom().nextInt(4) != 0) return;
+        var near = sl.getEntitiesOfClass(CivilianBody.class, getBoundingBox().inflate(4, 1, 4),
+                o -> o != this && o.isAlive() && o.isAlly(this) && o.getTarget() == null && !o.onDuty() && o.handWork == null
+                        && sl.getGameTime() - o.greetedAt >= 2400);
+        if (near.isEmpty()) return;
+        CivilianBody o = near.get(0);
+        greetedAt = o.greetedAt = sl.getGameTime();
+        int i = getRandom().nextInt(GREETINGS.length);
+        getNavigation().stop();
+        o.getNavigation().stop();
+        getLookControl().setLookAt(o, 30, 30);
+        o.getLookControl().setLookAt(this, 30, 30);
+        dev.aetherfall.lwe.talk.Bubble.say(this, GREETINGS[i], 3);
+        dev.aetherfall.lwe.talk.Bubble.later(o, REPLIES[i], 3, 40);
+    }
 
     public boolean onDuty() {
         return dutyPost != null;

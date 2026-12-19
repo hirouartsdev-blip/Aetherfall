@@ -840,6 +840,10 @@ public final class WorldSim {
             highways.day(s, now);
             walls.day(s, now, random);
             rebalanceJobs(s);
+        } else if (!s.abandoned() && s.buildings().stream().allMatch(b -> b.stage() == dev.aetherfall.lwe.sim.build.Building.Stage.DONE)) {
+            // Obra acabou no meio do dia: a próxima é escolhida na hora seguinte, não só amanhã (bug A9: a vila
+            // ficava até um dia parada com material no estoque esperando a virada do dia para decidir).
+            planBuilding(s, now, random);
         }
         return r;
     }

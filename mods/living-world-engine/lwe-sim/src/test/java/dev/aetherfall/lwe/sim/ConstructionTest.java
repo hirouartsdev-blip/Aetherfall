@@ -104,13 +104,31 @@ class ConstructionTest {
                 + "; estoque " + s.stockpile().asMap() + "; estações " + s.farm().stations());
         assertEquals(Building.Stage.DONE, b.stage(), "a casa ficou pronta em " + day + " dias: " + b.done() + "/" + b.steps()
                 + " entregue " + b.delivered() + " estoque " + s.stockpile().asMap());
-        assertEquals(2, w.beds(s));
+        // A próxima casa começa logo depois da primeira (no mesmo dia), então pode já haver mais camas.
+        assertTrue(w.beds(s) >= 2, "camas: " + w.beds(s));
         assertTrue(s.farm().stations().contains(mc("furnace")), "fizeram e instalaram uma fornalha para o vidro");
         assertEquals(4, b.delivered().get(GLASS), "o vidro veio da areia, na fornalha");
         assertEquals(List.of(), s.ledger().reconcile(s.stockpile()), "todo material passou pelo livro-caixa");
         assertTrue(s.ledger().total(StockReason.BUILT) < 0, "o material saiu do estoque para a obra");
         assertTrue(s.stockpile().slots() > Settlement.DEFAULT_STOCKPILE_SLOTS, "o baú da casa aumentou o estoque");
         assertTrue(b.x() * b.x() + b.z() * b.z() > 25, "o lote fica fora da praça");
+    }
+
+    /** A9: com todo o material no estoque, uma casa pequena fica pronta em até 1 dia de jogo. */
+    @Test
+    void aSmallHouseWithMaterialInStockIsDoneInOneDay() {
+        WorldSim w = world(22, hut(2));
+        Settlement s = village(w, FOREST_BEACH);
+        w.stockIn(s, PLANKS, 60, StockReason.ADMIN, 0);
+        w.stockIn(s, COBBLE, 40, StockReason.ADMIN, 0);
+        w.stockIn(s, DOOR, 1, StockReason.ADMIN, 0);
+        w.stockIn(s, TORCH, 4, StockReason.ADMIN, 0);
+        w.stockIn(s, GLASS, 4, StockReason.ADMIN, 0);
+        long hour = SimTime.TICKS_PER_DAY / 24, t = 0;
+        for (; t < 3 * SimTime.TICKS_PER_DAY && w.beds(s) == 0; t += hour) run(w, t, t + hour - 1);
+        System.out.println("casa pequena com material: pronta em " + (t / hour) + " h");
+        assertTrue(w.beds(s) > 0, "a casa não ficou pronta em 3 dias");
+        assertTrue(t <= SimTime.TICKS_PER_DAY, "a casa levou " + (t / hour) + " h (meta: até 24 h)");
     }
 
     @Test
@@ -241,7 +259,7 @@ class ConstructionTest {
         for (; t < 30 * SimTime.TICKS_PER_DAY && b.stage() != Building.Stage.DONE; t += hour) run(w, t, t + hour - 1);
         assertEquals(Building.Stage.DONE, b.stage(), "a casa ficou pronta só com pedra minerada: entregue " + b.delivered());
         assertFalse(miners.isEmpty(), "com a obra esperando pedra, os construtores foram minerar");
-        assertFalse(w.mining().buildingWaitsForMined(s), "sem obra, ninguém espera pedra");
+        assertTrue(b.remaining().isEmpty(), "a primeira casa não pede mais pedra (a próxima obra já pode pedir)");
     }
 
     /** A casa parada no fim esperando uma porta continua pedindo a porta: os artesãos fazem e ela fica pronta. */

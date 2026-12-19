@@ -43,7 +43,7 @@ public final class TargetGameTests {
         body.getBrain().setMemory(MemoryModuleType.ATTACK_TARGET, z);
         h.succeedWhen(() -> {
             h.assertTrue(!body.isFighter(), "o coletor não luta");
-            h.assertTrue(body.getTarget() == null, "o coletor ainda olha para o zumbi");
+            h.assertTrue(body.getTarget() == null, "o coletor ainda olha para o zumbi (removido " + body.isRemoved() + " ticks " + body.tickCount + " ai " + !body.isNoAi() + " atividade " + body.activity() + ")");
             h.assertTrue(body.getBrain().getMemory(MemoryModuleType.ATTACK_TARGET).isEmpty(), "o alvo ficou na memória");
             body.discard();
             z.discard();

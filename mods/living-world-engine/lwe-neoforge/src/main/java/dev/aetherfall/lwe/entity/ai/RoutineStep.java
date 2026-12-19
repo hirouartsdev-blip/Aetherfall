@@ -37,7 +37,7 @@ public class RoutineStep extends ExtendedBehaviour<CivilianBody> {
             List.of(Pair.of(MemoryModuleType.WALK_TARGET, MemoryStatus.REGISTERED));
 
     public RoutineStep() {
-        cooldownForBetween(40, 80);
+        cooldownForBetween(20, 40); // A2: menos tempo parado entre uma tarefa e outra
     }
 
     @Override

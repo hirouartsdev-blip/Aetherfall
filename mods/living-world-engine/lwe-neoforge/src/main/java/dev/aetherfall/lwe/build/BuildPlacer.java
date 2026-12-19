@@ -137,6 +137,27 @@ public final class BuildPlacer {
             }
             terrainReady.add(b.id());
         }
+        // Árvore no lote com jogador olhando: um construtor vai até o pé da árvore e corta com machado (como o
+        // jogador); quando o pé sai, a árvore cai e vai para o estoque.
+        if (!dug && !terrainReady.contains(b.id()) && watched && !crew.isEmpty()) {
+            BlockPos base = treeBase(level, b);
+            if (base != null) {
+                var cutter = crew.stream().filter(c -> c.handWork() != null && c.handWork().pos().equals(base)).findFirst()
+                        .orElse(crew.stream().filter(c -> c.handWork() == null)
+                                .min(java.util.Comparator.comparingDouble(c -> c.distanceToSqr(Vec3.atCenterOf(base)))).orElse(null));
+                if (cutter != null) {
+                    sendTo(level, b, cutter, base);
+                    if (cutter.handWork() == null && inReach(cutter, base))
+                        cutter.startHandWork(dev.aetherfall.lwe.entity.HandWork.of(base, dev.aetherfall.lwe.entity.HandWork.axe(s), w -> {
+                            fell(level, s, b, Integer.MAX_VALUE, base);
+                            level.playSound(null, base, net.minecraft.sounds.SoundEvents.WOOD_BREAK, net.minecraft.sounds.SoundSource.BLOCKS, 1f, 0.8f);
+                            lastWork.put(b.id(), level.getGameTime());
+                        }));
+                }
+                if (!stalled(level, b)) return 0;
+                return fell(level, s, b, 8, base); // ninguém chega ao pé da árvore há 1 min
+            }
+        }
         // Árvore no lote: os aldeões derrubam antes de mexer no terreno; o tronco vai para o estoque.
         if (!dug && !terrainReady.contains(b.id())) {
             int felled = fell(level, s, b, watched ? quota : Math.max(4, quota / 2));
@@ -659,12 +680,18 @@ public final class BuildPlacer {
      * terra. As folhas de fora do lote, sem galho, caem sozinhas como no jogo.
      */
     int fell(ServerLevel level, Settlement s, Building b, int limit) {
+        return fell(level, s, b, limit, null);
+    }
+
+    /** Como {@link #fell(ServerLevel, Settlement, Building, int)}; com {@code around}, só a árvore em volta desse tronco. */
+    int fell(ServerLevel level, Settlement s, Building b, int limit, @javax.annotation.Nullable BlockPos around) {
         int n = 0;
         java.util.Map<dev.aetherfall.lwe.sim.id.Key, Integer> wood = new java.util.LinkedHashMap<>();
         BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
         for (int y = b.y() + FELL_HEIGHT; y >= b.y() - 1 && n < limit; y--) {
             for (int x = b.x() - 1; x <= b.x() + b.sizeX() && n < limit; x++) {
                 for (int z = b.z() - 1; z <= b.z() + b.sizeZ() && n < limit; z++) {
+                    if (around != null && (Math.abs(x - around.getX()) > 3 || Math.abs(z - around.getZ()) > 3)) continue;
                     BlockState st = level.getBlockState(p.set(x, y, z));
                     if (!tree(st)) continue;
                     // Pilar de casa não é árvore (bug A8: a obra nova derrubava os troncos da casa vizinha que a própria
@@ -685,6 +712,23 @@ public final class BuildPlacer {
         wood.forEach((k, c) -> sim.stockIn(s, k, c, dev.aetherfall.lwe.sim.economy.StockReason.GATHERED, now));
         if (n > 0 && !wood.isEmpty()) LweServer.get().ifPresent(LweServer::markDirty);
         return n;
+    }
+
+    /** O pé (tronco mais baixo) de uma árvore de verdade no lote ou na beira; null se não há. */
+    @javax.annotation.Nullable
+    BlockPos treeBase(ServerLevel level, Building b) {
+        BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
+        for (int y = b.y() - 1; y <= b.y() + FELL_HEIGHT; y++)
+            for (int x = b.x() - 1; x <= b.x() + b.sizeX(); x++)
+                for (int z = b.z() - 1; z <= b.z() + b.sizeZ(); z++) {
+                    BlockState st = level.getBlockState(p.set(x, y, z));
+                    if (!tree(st) || !(st.is(BlockTags.LOGS) || st.getDestroySpeed(level, p) >= 0)) continue;
+                    if (insideAnyBuilding(b, x, y, z) || (st.is(BlockTags.LOGS) && !naturalCanopyNear(level, p))) continue;
+                    if (!st.is(BlockTags.LOGS) && !st.is(BlockTags.LEAVES) && !net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(st.getBlock()).getPath().contains("branch")) continue;
+                    if (st.is(BlockTags.LEAVES)) continue;
+                    return p.immutable();
+                }
+        return null;
     }
 
     /** O bloco está dentro do lote de outra construção (de qualquer povoado). */
